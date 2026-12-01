@@ -368,32 +368,34 @@ struct LioTextTranslationView: View {
         let title = language.text("Translations appear here", "译文会显示在这里")
         if LioStateKind.redesignEnabled {
             LioStateView(kind: .empty, title: title, identifier: "lio.translation.empty",
-                         message: { VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) { emptyInstructions } },
+                         message: { VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) { emptyInstructions(showIcons: false) } },
                          action: { EmptyView() })
         } else {
             VStack(alignment: .leading, spacing: 12) {
                 Text(title)
                     .font(LioTheme.display(.title3).weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
-                emptyInstructions
+                emptyInstructions(showIcons: true)
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("lio.translation.empty")
         }
     }
 
-    @ViewBuilder private var emptyInstructions: some View {
-        emptyRow("keyboard", language.text("Type below and tap the arrow", "在下方输入文字，点箭头翻译"))
-        emptyRow("mic.fill", language.text("Hold the mic, speak, then release", "按住麦克风说话，松开即翻译"))
-        emptyRow("camera", language.text("Tap the camera to take or choose a photo", "点相机，拍照或从相册选图"))
+    @ViewBuilder private func emptyInstructions(showIcons: Bool) -> some View {
+        emptyRow("keyboard", language.text("Type below and tap the arrow", "在下方输入文字，点箭头翻译"), showIcon: showIcons)
+        emptyRow("mic.fill", language.text("Hold the mic, speak, then release", "按住麦克风说话，松开即翻译"), showIcon: showIcons)
+        emptyRow("camera", language.text("Tap the camera to take or choose a photo", "点相机，拍照或从相册选图"), showIcon: showIcons)
     }
 
-    private func emptyRow(_ symbol: String, _ text: String) -> some View {
+    private func emptyRow(_ symbol: String, _ text: String, showIcon: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
-            Image(systemName: symbol)
-                .foregroundStyle(LioTheme.vermilion)
-                .frame(width: 22)
-                .accessibilityHidden(true)
+            if showIcon {
+                Image(systemName: symbol)
+                    .foregroundStyle(LioTheme.vermilion)
+                    .frame(width: 22)
+                    .accessibilityHidden(true)
+            }
             Text(text)
                 .font(.subheadline)
                 .foregroundStyle(LioTheme.inkSecondary)
