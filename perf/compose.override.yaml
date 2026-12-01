@@ -1,0 +1,144 @@
+# Layered over deploy/hk/compose.yaml + deploy/hk/compose.local-pg.yaml (the HK compose, unmodified).
+# Only host paths (/srv/g2c-beta/*) become named volumes, the PG server image is stock PG17 on the
+# same fixed /run/g2c-pg Unix socket, caddy (public TLS edge) is parked, and fakes/provision are added.
+name: g2c-perf
+x-rig-image: &rig-image g2c-perf:rig
+volumes:
+  control: {}
+  heartbeat: {}
+  secrets: {}
+  pgsock: {}
+  pgdata: {}
+  demoauth: {}
+  accesslog: {}
+  pluginstate: {}
+  liolog: {}
+  budget: {}
+  controlbudget: {}
+  rejected: {}
+  tmpstate: {}
+services:
+  prep:
+    image: *rig-image
+    user: "0:0"
+    entrypoint: [sh, -c, "mkdir -p /control/budget /home/cj/.local/share/g2c/m4-real-services && chown -R 10001:10001 /control /controlbudget /heartbeat /run/secrets /demoauth /accesslog /pluginstate /liolog /budget /rejected && chmod 0700 /control /controlbudget /budget /demoauth /rejected /liolog /accesslog /pluginstate && chmod 777 /run/g2c-pg"]
+    volumes:
+      - control:/control
+      - controlbudget:/controlbudget
+      - heartbeat:/heartbeat
+      - secrets:/run/secrets
+      - pgsock:/run/g2c-pg
+      - demoauth:/demoauth
+      - accesslog:/accesslog
+      - pluginstate:/pluginstate
+      - liolog:/liolog
+      - budget:/budget
+      - rejected:/rejected
+    restart: "no"
+  postgres:
+    image: postgres:17
+    entrypoint: !reset []
+    command: [postgres, -c, listen_addresses=, -c, unix_socket_directories=/run/g2c-pg, -c, unix_socket_permissions=0777, -c, max_connections=100]
+    user: !reset null
+    cap_drop: !reset []
+    security_opt: !reset []
+    read_only: false
+    tmpfs: !reset []
+    network_mode: !reset null
+    env_file: !reset []
+    environment: {POSTGRES_USER: cj, POSTGRES_HOST_AUTH_METHOD: trust}
+    volumes: !override
+      - pgdata:/var/lib/postgresql/data
+      - pgsock:/run/g2c-pg
+    depends_on: {prep: {condition: service_completed_successfully}}
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h /run/g2c-pg -U cj"]
+      interval: 3s
+      retries: 40
+  fakes:
+    image: *rig-image
+    user: "0:0"
+    entrypoint: [python, -B, /perf/fakes/server.py]
+    volumes:
+      - ./fakes:/perf/fakes:ro
+      - ./.rig/ca:/rig-ca:ro
+    networks:
+      default:
+        aliases: [dashscope.aliyuncs.com, restapi.amap.com, fakes]
+    ports: ["127.0.0.1:19000:9000"]
+    mem_limit: 512m
+    restart: unless-stopped
+  provision:
+    image: *rig-image
+    entrypoint: [python, -B, /perf/rig/provision.py]
+    environment: {CJ_ENV: local, PYTHONPATH: "/app:/app/scripts"}
+    volumes:
+      - ./rig:/perf/rig:ro
+      - ./.rig:/rig
+      - control:/control
+      - controlbudget:/control/budget
+      - secrets:/run/secrets
+      - pgsock:/run/g2c-pg
+      - budget:/home/cj/.local/share/g2c/m4-real-services
+    depends_on:
+      prep: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+    restart: "no"
+  migrate:
+    env_file: !override [./.rig/common.env]
+    volumes: !override
+      - secrets:/run/secrets
+      - pgsock:/run/g2c-pg:ro
+      - control:/control
+    depends_on: !override {provision: {condition: service_completed_successfully}}
+  api:
+    env_file: !override [./.rig/common.env]
+    environment:
+      PYTHONPATH: /perf/rig/site:/app:/app/scripts
+    volumes: !override
+      - ./rig/site:/perf/rig/site:ro
+      - secrets:/run/secrets:ro
+      - pgsock:/run/g2c-pg:ro
+      - demoauth:/run/g2c-demo:ro
+      - control:/control:ro
+      - heartbeat:/heartbeat:ro
+      - accesslog:/access-log
+      - pluginstate:/plugin-state
+      - liolog:/lio-log
+    ports: ["127.0.0.1:18765:8765"]
+    depends_on: !override {migrate: {condition: service_completed_successfully}}
+    mem_limit: ${RIG_API_MEM:-768m}
+    cpus: ${RIG_API_CPUS:-1.0}
+  worker:
+    env_file: !override [./.rig/common.env]
+    environment:
+      RIG_LIFT_LIMITS: "1"
+      PYTHONPATH: /perf/rig/site:/app:/app/scripts
+      CJ_M4_BUDGET_PRODUCER: hk-beta-47.83.147.176
+    volumes: !override
+      - ./rig/site:/perf/rig/site:ro
+      - secrets:/run/secrets:ro
+      - pgsock:/run/g2c-pg:ro
+      - demoauth:/run/g2c-demo
+      - control:/control:ro
+      - controlbudget:/control/budget
+      - heartbeat:/heartbeat
+      - budget:/home/cj/.local/share/g2c/m4-real-services
+      - rejected:/rejected-intakes
+      - liolog:/lio-log
+    depends_on: !override {migrate: {condition: service_completed_successfully}, fakes: {condition: service_started}}
+    mem_limit: ${RIG_WORKER_MEM:-768m}
+    cpus: ${RIG_WORKER_CPUS:-1.0}
+  caddy:
+    profiles: [parked]
+    depends_on: !reset {}
+  loadgen:
+    image: *rig-image
+    profiles: [load]
+    entrypoint: [python, -B, /perf/load/loadgen.py]
+    environment: {PYTHONPATH: "/app:/app/scripts"}
+    volumes:
+      - ./load:/perf/load:ro
+      - ./.rig:/rig:ro
+      - ./out:/out
+    depends_on: {api: {condition: service_healthy}}

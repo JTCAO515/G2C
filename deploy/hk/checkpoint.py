@@ -77,7 +77,21 @@ def operator():
             yield connection,config
 
 
-def versions():return [item['version'] for item in migrate.load()]
+_VERSIONS={}
+
+
+def versions():
+    """Registered migration versions.
+
+    CJ_CACHE_MIGRATION_VERSIONS=1 (default off): ``migrate.load`` re-reads and re-hashes every migration file, and the
+    release gate asks for the versions about 13 times per API request and 6 times per worker pass. The files of one
+    image never change, so the first (fully verified) answer is kept while the manifest file is unchanged.
+    """
+    if os.environ.get('CJ_CACHE_MIGRATION_VERSIONS')!='1':return [item['version'] for item in migrate.load()]
+    stat=migrate.MANIFEST.stat();key=(migrate.load,stat.st_mtime_ns,stat.st_size)
+    if _VERSIONS.get('key')!=key:
+        _VERSIONS.clear();_VERSIONS.update(key=key,value=tuple(item['version'] for item in migrate.load()))
+    return list(_VERSIONS['value'])
 
 
 def identity(connection):
