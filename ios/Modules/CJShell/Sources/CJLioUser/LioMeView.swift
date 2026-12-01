@@ -30,7 +30,13 @@ struct LioMeView<Menu: View>: View {
     var body: some View {
         NavigationStack {
             List {
-                Section { header }
+                Section {
+                    if LioRedesignFlags.current[.passport] {
+                        LioPassportHeader(language: language)
+                    } else {
+                        header
+                    }
+                }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
                 Section {

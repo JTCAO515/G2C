@@ -12,6 +12,7 @@ from dataclasses import dataclass, replace
 from contextlib import contextmanager, ExitStack, nullcontext
 import json
 import logging
+import os
 import time
 
 # The worker must be ready (or fail startup) before accepting any work (#176).
@@ -32,7 +33,20 @@ from .run_timing import RunTiming
 from .provider import CompleteUnsettledAnswer, FakeProvider, MeteredDashScopeProvider, ProviderFailed, ProviderUnknown
 
 FLUSH_CHARS = 24
+# Latency switch (off by default): with CJ_LIO_PERF_STREAM=1 a streamed answer is written to the RUN at most once per
+# PERF_FLUSH_SECONDS (and at least FLUSH_CHARS characters), and the 'is the RUN still running' read happens at most once per
+# PERF_CHECK_SECONDS instead of twice per provider chunk. Every durable event still validates the RUN state itself, so a stop
+# is noticed at the next event or check; the committed text is the same bytes in the same order.
+PERF_FLUSH_SECONDS = 0.5
+PERF_CHECK_SECONDS = 0.25
 _END = object()
+
+
+def perf_stream_enabled():
+    value = os.environ.get('CJ_LIO_PERF_STREAM', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit stream latency switch value required')
+    return value == '1'
 
 
 class _MemoryProvider(FakeProvider):
@@ -334,15 +348,26 @@ class RunWorker:
             nonlocal stream
             stream=source()
             return next(stream, _END)
+        throttle = perf_stream_enabled()
+        checked = None
+
+        def running():
+            nonlocal checked
+            if throttle:
+                at = time.monotonic()
+                if checked is not None and at - checked < PERF_CHECK_SECONDS:
+                    return
+                checked = at
+            self._running(binding)
         try:
             _, chunk = self._step(binding, start, draft=draft)
             while chunk is not _END:
                 if isinstance(chunk,GuardedWireWrite):
                     self._step(binding,chunk.write,draft=draft)
                 elif chunk is not UNLOCKED_WIRE_START:
-                    self._running(binding)
+                    running()
                     yield chunk
-                self._running(binding)
+                running()
                 chunk = next(stream, _END)
         finally:
             if stream is not None:
@@ -590,6 +615,8 @@ class RunWorker:
             safety_lines = locale is not None and safety_lines_enabled()
             phase='answer_stream'
             answered = ''
+            perf = perf_stream_enabled()
+            last_flush = None  # the first write is never delayed
             split_layout = False
             destinations = []
             hint_missing = None
@@ -606,8 +633,9 @@ class RunWorker:
                     continue
                 buffer += chunk
                 answered += chunk
-                if len(buffer) >= FLUSH_CHARS:
+                if len(buffer) >= FLUSH_CHARS and (not perf or last_flush is None or time.monotonic() - last_flush >= PERF_FLUSH_SECONDS):
                     state, buffer = self._event(binding, state, 'text_delta', buffer), ''
+                    last_flush = time.monotonic()
             if buffer:
                 state = self._event(binding, state, 'text_delta', buffer)
             if safety_lines:
