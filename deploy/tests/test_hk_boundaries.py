@@ -220,6 +220,52 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
             configuration.load_secret_environment(role,root=tmp_path)
 
 
+def test_perf_switches_are_registered_per_reading_role_without_breaking_common_env(tmp_path):
+    """#2210: performance switch names are optional keys of the role that reads them; absent stays the default;
+    a name registered for the other role or not registered at all is still refused; and a leftover common.env
+    copy (already in the container environment) does not stop startup, with the file value winning."""
+    api,worker=configuration.PERF_SWITCHES_API,configuration.PERF_SWITCHES_WORKER
+    assert api=={'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES'}
+    assert worker=={'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
+                    'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE'}
+    for role,mine,other in (('api',api,worker-api),('worker',worker,api-worker)):
+        base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
+        path=tmp_path/(role+'.env')
+        def write(text):path.write_text(text);path.chmod(0o600)
+        write(base+''.join(name+'=file-value\n'for name in sorted(mine)))
+        with patch.dict(os.environ,{},clear=True):
+            configuration.load_secret_environment(role,root=tmp_path)
+            assert all(os.environ[name]=='file-value' for name in mine)
+        write(base)
+        with patch.dict(os.environ,{},clear=True):
+            configuration.load_secret_environment(role,root=tmp_path)
+            assert not any(name in os.environ for name in mine)
+        for name in sorted(other):
+            write(base+name+'=on\n')
+            with patch.dict(os.environ,{},clear=True),pytest.raises(ValueError,match='explicit_secret_environment_fields'):
+                configuration.load_secret_environment(role,root=tmp_path)
+        write(base+'CJ_PERF_NOT_REGISTERED=on\n')
+        with patch.dict(os.environ,{},clear=True),pytest.raises(ValueError,match='explicit_secret_environment_fields'):
+            configuration.load_secret_environment(role,root=tmp_path)
+        # common.env still carries every switch today: startup must keep working, and the file value wins once moved.
+        write(base)
+        with patch.dict(os.environ,{name:'common-value' for name in mine},clear=True):
+            configuration.load_secret_environment(role,root=tmp_path)
+            assert all(os.environ[name]=='common-value' for name in mine)
+        write(base+''.join(name+'=file-value\n'for name in sorted(mine)))
+        with patch.dict(os.environ,{name:'common-value' for name in mine},clear=True):
+            configuration.load_secret_environment(role,root=tmp_path)
+            assert all(os.environ[name]=='file-value' for name in mine)
+        # the refusal for real secrets and LIO switches is unchanged.
+        write(base)
+        with patch.dict(os.environ,{'CJ_LIO_ANSWER_LAYOUT':'one-screen'},clear=True),\
+                pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
+            configuration.load_secret_environment(role,root=tmp_path)
+        with patch.dict(os.environ,{sorted(configuration.SECRET_FILES[role][role])[0]:'leak'},clear=True),\
+                pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
+            configuration.load_secret_environment(role,root=tmp_path)
+
+
 @pytest.mark.parametrize('count',[205,206,256])
 def test_full_profile_policy_fits_secret_bound_without_changing_permissions(tmp_path,count):
     from cj_memory.typed_local import TypedConfiguration

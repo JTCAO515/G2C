@@ -23,6 +23,7 @@ struct LioExploreView: View {
     @State private var kinds = Set(LioExploreGuide.Kind.allCases)
     @State private var radius = 1000
     @State private var here: LioTaxiPlace?
+    @State private var failureKind: LioStateKind = .error
     @State private var phase = Phase.locating
     @State private var items: [LioExploreGuide.Item] = []
     @State private var opened: LioPlaceCatalog.Entry?
@@ -125,31 +126,56 @@ struct LioExploreView: View {
                                             : language.text("Looking around…", "正在查找附近…"))
                 .frame(maxWidth: .infinity, minHeight: 80)
         case .failed(let failure):
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(message(failure)).accessibilityIdentifier("lio.explore.problem")
-                if failure == .consentNeeded {
-                    LioLocationConsentButton(language: language) { Task { await locate() } }
+            if LioStateKind.redesignEnabled {
+                LioStateView(kind: failureKind, title: message(failure), identifier: "lio.explore.problem") {
+                    exploreRecovery(failure)
                 }
-                Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
-                    .frame(minHeight: 44)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            } else {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                    Text(message(failure)).accessibilityIdentifier("lio.explore.problem")
+                    exploreRecovery(failure)
+                }
+                .padding(LioTheme.Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
             }
-            .padding(LioTheme.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         case .ready:
             if kinds.isEmpty {
-                note(language.text("Choose at least one kind of place.", "请至少选择一类地点。"), id: "lio.explore.choose")
+                let text = language.text("Choose at least one kind of place.", "请至少选择一类地点。")
+                if LioStateKind.redesignEnabled {
+                    LioStateView(kind: .empty, title: text, identifier: "lio.explore.choose")
+                } else {
+                    note(text, id: "lio.explore.choose")
+                }
             } else if items.isEmpty {
-                VStack(spacing: LioTheme.Spacing.sm) {
-                    note(language.text("No places in our guide nearby.", "附近暂无收录地点。"), id: "lio.explore.empty")
-                    Button(language.text("Search another area", "换个地方找")) { searchAnotherArea() }
-                        .buttonStyle(LioSecondaryButtonStyle())
-                        .accessibilityIdentifier("lio.explore.change-area")
+                let text = language.text("No places in our guide nearby.", "附近暂无收录地点。")
+                if LioStateKind.redesignEnabled {
+                    LioStateView(kind: .empty, title: text, identifier: "lio.explore.empty", action: anotherArea)
+                } else {
+                    VStack(spacing: LioTheme.Spacing.sm) {
+                        note(text, id: "lio.explore.empty")
+                        anotherArea()
+                    }
                 }
             } else {
                 ForEach(items) { item in card(item) }
             }
         }
+    }
+
+    @ViewBuilder private func exploreRecovery(_ failure: LioNearbyFailure) -> some View {
+        if failure == .consentNeeded {
+            LioLocationConsentButton(language: language) { Task { await locate() } }
+        }
+        Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
+            .frame(minHeight: 44)
+    }
+
+    private func anotherArea() -> some View {
+        Button(language.text("Search another area", "换个地方找")) { searchAnotherArea() }
+            .buttonStyle(LioSecondaryButtonStyle())
+            .accessibilityIdentifier("lio.explore.change-area")
     }
 
     private func card(_ item: LioExploreGuide.Item) -> some View {
@@ -245,6 +271,7 @@ struct LioExploreView: View {
         } catch is CancellationError {
             return
         } catch {
+            failureKind = LioStateKind(failure: error)
             phase = .failed(error as? LioNearbyFailure ?? .unavailable)
         }
     }
@@ -264,6 +291,7 @@ struct LioExploreView: View {
             return
         } catch {
             items = []
+            failureKind = LioStateKind(failure: error)
             phase = .failed(error as? LioNearbyFailure ?? .unavailable)
         }
     }

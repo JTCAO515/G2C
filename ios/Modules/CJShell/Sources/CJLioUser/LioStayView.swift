@@ -129,11 +129,14 @@ struct LioStayView: View {
     @ViewBuilder private var resultList: some View {
         let shown = results
         if shown.isEmpty {
-            VStack(spacing: LioTheme.Spacing.sm) {
-                empty(language.text("No hotels match your filters.", "没找到符合条件的酒店。"), id: "lio.stay.empty")
-                Button(language.text("Change filters", "调整筛选")) { filter = LioStayFilter() }
-                    .buttonStyle(LioSecondaryButtonStyle())
-                    .accessibilityIdentifier("lio.stay.reset")
+            let title = language.text("No hotels match your filters.", "没找到符合条件的酒店。")
+            if LioStateKind.redesignEnabled {
+                LioStateView(kind: .empty, title: title, identifier: "lio.stay.empty", action: changeFilters)
+            } else {
+                VStack(spacing: LioTheme.Spacing.sm) {
+                    empty(title, id: "lio.stay.empty")
+                    changeFilters()
+                }
             }
         } else {
             ForEach(shown) { entry in card(entry) }
@@ -207,12 +210,19 @@ struct LioStayView: View {
         language == .english ? "\(star)★ and up" : "\(star) 星及以上"
     }
 
+    private func changeFilters() -> some View {
+        Button(language.text("Change filters", "调整筛选")) { filter = LioStayFilter() }
+            .buttonStyle(LioSecondaryButtonStyle())
+            .accessibilityIdentifier("lio.stay.reset")
+    }
+
     private func empty(_ text: String, id: String) -> some View {
         Text(text)
             .foregroundStyle(LioTheme.inkSecondary)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 80)
             .accessibilityIdentifier(id)
+            .lioStateNotice(.empty, title: text, identifier: id)
     }
 
     // MARK: Cards
