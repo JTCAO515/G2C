@@ -38,7 +38,7 @@ struct LioTripCanvasPointPresentation: View {
                 HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
                     let name = point.nameZH.isEmpty ? point.name(language) : point.nameZH
                     Text(name)
-                        .lioTypeface(.hanziStop, text: name)
+                        .lioTypeface(.hanziStop)
                         .foregroundStyle(LioTheme.ink)
                         .fixedSize(horizontal: false, vertical: true)
                     if stamped { LioTripCanvasArrivalSeal(language: language) }
