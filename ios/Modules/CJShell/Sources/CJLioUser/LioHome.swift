@@ -357,7 +357,8 @@ public struct LioHome<MenuContent: View>: View {
         let canObserve = scenePhase == .active && pending == nil && !restoringChat && session?.available != false
         let tripCard = latestTripCard
         let tripPlan = tripPlan
-        LioTabContainer(language: language, router: router) {
+        let askDraftHandler: ((String) -> Void)? = LioAskLioBar.enabled ? askLioDraft : nil
+        let tabs = LioTabContainer(language: language, router: router) {
             chat
         } trips: {
             tripsTab(tripCard: tripCard, tripPlan: tripPlan, canObserve: canObserve)
@@ -376,7 +377,7 @@ public struct LioHome<MenuContent: View>: View {
                       memory: savedMemory.map { AnyView($0.environment(\.lioMemorySuggestions, memorySuggestions)) },
                       menu: menu)
         }
-        .environment(\.lioAskLioDraft, LioAskLioBar.enabled ? askLioDraft : nil)
+        .environment(\.lioAskLioDraft, askDraftHandler)
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
@@ -392,6 +393,8 @@ public struct LioHome<MenuContent: View>: View {
         // Menu ordering (#1606): the signed-in relay when the build enables it, or Debug's `--lio-menu-preview`.
         .environment(\.lioMenuService, menuService)
         .tint(LioTheme.vermilion)
+
+        return tabs
         .sensoryFeedback(.success, trigger: savedCelebrations)
         .disabled(chatControlsSuspended)
         .opacity(chatMasked ? 0 : 1)
