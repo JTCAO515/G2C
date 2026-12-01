@@ -1,5 +1,5 @@
 import CJCleanupClient
-import CJLioUser
+@testable import CJLioUser
 import Foundation
 import Testing
 @testable import CJShell
@@ -38,6 +38,8 @@ import Testing
 
         let selected = fixture.store(at: fixture.support)
         #expect(throws: CleanupFailure.unavailable) { try selected.load() }
+        #expect(throws: CleanupFailure.unavailable) { try selected.savedTripCount() }
+        #expect(throws: CleanupFailure.unavailable) { try selected.tripCityID() }
         #expect(throws: CleanupFailure.unavailable) { try selected.markArrived(placeKey: "wrong-account", city: "beijing") }
         #expect(try Data(contentsOf: archive) == original)
     }
@@ -67,6 +69,48 @@ import Testing
         #expect(try Data(contentsOf: archive) == original)
         current = false
         #expect(throws: CancellationError.self) { try selected.load() }
+    }
+
+    @Test func passportMetadataRejectsRedirectedFoldersAndFilesWithoutHidingValidStamps() throws {
+        let fixture = try Fixture()
+        defer { try? FileManager.default.removeItem(at: fixture.root) }
+        let owner = fixture.components(under: fixture.support)
+        let adjacent = fixture.components(under: fixture.adjacentSupport, account: UUID())
+        try fixture.createDirectories(owner)
+        try fixture.createDirectories(adjacent)
+
+        let ownerPlans = LioSavedPlans.storageDirectory(inMessageDirectory: owner[2])
+        let adjacentPlans = LioSavedPlans.storageDirectory(inMessageDirectory: adjacent[2])
+        let templates = LioRoadbookTemplates.all(.english)
+        let first = try #require(templates.first)
+        try LioSavedPlans(directory: ownerPlans, isCurrent: { true }).saveTemplate(first)
+        for template in templates {
+            try LioSavedPlans(directory: adjacentPlans, isCurrent: { true }).saveTemplate(template)
+        }
+
+        let ownerHome = LioTripHomeStore.storageDirectory(inMessageDirectory: owner[2])
+        let adjacentHome = LioTripHomeStore.storageDirectory(inMessageDirectory: adjacent[2])
+        for (directory, city) in [(ownerHome, "beijing"), (adjacentHome, "shanghai")] {
+            let profile = LioTripProfile(arrival: nil, stayDays: nil, cityID: city, startedAt: .now)
+            try LioTripHomeStore(directory: directory, isCurrent: { true }).save(.init(profile: profile))
+        }
+
+        let selected = fixture.store(at: fixture.support)
+        try selected.markArrived(placeKey: "own-visit", city: "beijing")
+        #expect(try selected.savedTripCount() == 1)
+        #expect(try selected.tripCityID() == "beijing")
+
+        let files = FileManager.default
+        try files.moveItem(at: ownerPlans, to: fixture.support.appendingPathComponent("original-plans"))
+        try files.createSymbolicLink(at: ownerPlans, withDestinationURL: adjacentPlans)
+        let ownerProfile = ownerHome.appendingPathComponent(LioTripHomeStore.fileName)
+        let adjacentProfile = adjacentHome.appendingPathComponent(LioTripHomeStore.fileName)
+        try files.moveItem(at: ownerProfile, to: fixture.support.appendingPathComponent("original-profile"))
+        try files.createSymbolicLink(at: ownerProfile, withDestinationURL: adjacentProfile)
+
+        #expect(throws: LioPassportStamps.Failure.unexpectedPath) { try selected.savedTripCount() }
+        #expect(throws: LioPassportStamps.Failure.unexpectedPath) { try selected.tripCityID() }
+        #expect(try selected.isArrived(placeKey: "own-visit", city: "beijing"))
     }
 
     private struct Fixture {

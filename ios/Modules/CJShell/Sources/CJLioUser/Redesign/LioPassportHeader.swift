@@ -1,35 +1,27 @@
 #if os(iOS)
 import SwiftUI
 
-private struct LioPassportSource: Sendable {
-    let stamps: LioPassportStamps
-    let savedPlans: LioSavedPlans
-    let tripHome: LioTripHomeStore
-}
-
-private struct LioPassportSourceKey: EnvironmentKey {
-    static let defaultValue: LioPassportSource? = nil
+private struct LioPassportStampsKey: EnvironmentKey {
+    static let defaultValue: LioPassportStamps? = nil
 }
 
 extension EnvironmentValues {
-    fileprivate var lioPassportSource: LioPassportSource? {
-        get { self[LioPassportSourceKey.self] }
-        set { self[LioPassportSourceKey.self] = newValue }
-    }
-
     /// The current account's store, shared by the passport, canvas and recap.
-    public var lioPassportStamps: LioPassportStamps? { lioPassportSource?.stamps }
+    public fileprivate(set) var lioPassportStamps: LioPassportStamps? {
+        get { self[LioPassportStampsKey.self] }
+        set { self[LioPassportStampsKey.self] = newValue }
+    }
 }
 
 public extension View {
-    func lioPassport(stamps: LioPassportStamps, savedPlans: LioSavedPlans, tripHome: LioTripHomeStore) -> some View {
-        environment(\.lioPassportSource, LioPassportSource(stamps: stamps, savedPlans: savedPlans, tripHome: tripHome))
+    func lioPassport(stamps: LioPassportStamps) -> some View {
+        environment(\.lioPassportStamps, stamps)
     }
 }
 
 struct LioPassportHeader: View {
     let language: LioLanguage
-    @Environment(\.lioPassportSource) private var source
+    @Environment(\.lioPassportStamps) private var source
     @Environment(\.dynamicTypeSize) private var dynamicType
     @Environment(\.scenePhase) private var scenePhase
     @Environment(LioRouter.self) private var router: LioRouter?
@@ -45,7 +37,7 @@ struct LioPassportHeader: View {
     }
 
     private var refresh: Refresh {
-        Refresh(storeID: source?.stamps.id,
+        Refresh(storeID: source?.id,
                 active: scenePhase == .active && (router?.tab ?? .me) == .me)
     }
 
@@ -78,7 +70,7 @@ struct LioPassportHeader: View {
                     .lioTypeface(language == .chinese ? .hanziTitle : .displayEN)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("lio.me.passport")
-                if source?.stamps.current == true, let savedTripCount {
+                if source?.current == true, let savedTripCount {
                     Text(language.text(
                         savedTripCount == 1 ? "Traveller · 1 trip with Lio" : "Traveller · \(savedTripCount) trips with Lio",
                         "旅行者 · 与 Lio 的 \(savedTripCount) 趟旅程"))
@@ -104,7 +96,7 @@ struct LioPassportHeader: View {
     }
 
     private func stampCollection(_ city: LioPassportPlaces.City) -> some View {
-        let recorded = source?.stamps.current == false ? nil : arrivals
+        let recorded = source?.current == false ? nil : arrivals
         let arrived = Set((recorded ?? []).filter { $0.city == city.id }.map(\.placeKey))
         let displayedCount = city.stops.count { arrived.contains($0.id) }
         let title = language.text("Stamps · \(city.name.name(language))", "集章 · \(city.name.name(language))")
@@ -163,16 +155,16 @@ struct LioPassportHeader: View {
     }
 
     private func readPassport() {
-        guard let source, source.stamps.current else {
+        guard let source, source.current else {
             tripCityID = nil
             savedTripCount = nil
             arrivals = nil
             return
         }
-        // These two sections depend independently on existing stores, so an unreadable source does not hide the others.
-        do { savedTripCount = try source.savedPlans.load().count } catch { savedTripCount = nil }
-        do { tripCityID = try source.tripHome.load().profile?.cityID } catch { tripCityID = nil }
-        do { arrivals = try source.stamps.load() } catch { arrivals = nil }
+        // These records can fail independently after the shared account scope is verified.
+        do { savedTripCount = try source.savedTripCount() } catch { savedTripCount = nil }
+        do { tripCityID = try source.tripCityID() } catch { tripCityID = nil }
+        do { arrivals = try source.load() } catch { arrivals = nil }
     }
 }
 #endif

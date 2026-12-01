@@ -48,7 +48,7 @@ import Foundation
         guard archive.cities[city]?[placeKey] == nil else { return }
         archive.cities[city, default: [:]][placeKey] = date
         let data = try JSONEncoder().encode(archive)
-        let access = try validateAccess()
+        let access = try scopedFile(directoryName: Self.directoryName, fileName: Self.fileName)
         if !access.directoryExists {
             try FileManager.default.createDirectory(at: access.directory, withIntermediateDirectories: false,
                                                     attributes: [.posixPermissions: 0o700])
@@ -83,11 +83,22 @@ import Foundation
         }
     }
 
-    private func validateAccess() throws -> (directory: URL, directoryExists: Bool, file: URL) {
+    // Passport-only metadata uses the same pinned scope and leaf checks as the stamp archive.
+    func savedTripCount() throws -> Int {
+        let access = try scopedFile(directoryName: LioSavedPlans.directoryName, fileName: LioSavedPlans.fileName)
+        return try LioSavedPlans(directory: access.directory, isCurrent: isCurrent).load().count
+    }
+
+    func tripCityID() throws -> String? {
+        let access = try scopedFile(directoryName: LioTripHomeStore.directoryName, fileName: LioTripHomeStore.fileName)
+        return try LioTripHomeStore(directory: access.directory, isCurrent: isCurrent).load().profile?.cityID
+    }
+
+    private func scopedFile(directoryName: String, fileName: String) throws -> (directory: URL, directoryExists: Bool, file: URL) {
         guard isCurrent() else { throw CancellationError() }
         let messageDirectory = try validatedMessageDirectory()
-        let directory = messageDirectory.appendingPathComponent(Self.directoryName, isDirectory: true)
-        let file = directory.appendingPathComponent(Self.fileName)
+        let directory = messageDirectory.appendingPathComponent(directoryName, isDirectory: true)
+        let file = directory.appendingPathComponent(fileName)
         // lstat checks the original entry, including links whose target does not exist.
         let directoryExists = try Self.validatePath(directory, type: S_IFDIR)
         _ = try Self.validatePath(file, type: S_IFREG)
@@ -107,7 +118,7 @@ import Foundation
     }
 
     private func read() throws -> Archive {
-        let file = try validateAccess().file
+        let file = try scopedFile(directoryName: Self.directoryName, fileName: Self.fileName).file
         let data: Data
         do {
             data = try Data(contentsOf: file)
