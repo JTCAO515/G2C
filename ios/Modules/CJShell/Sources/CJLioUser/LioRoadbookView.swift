@@ -259,7 +259,7 @@ struct LioRoadbookView: View {
                     NavigationLink {
                         LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
                     } label: {
-                        Label(language.text("Make a poster", "生成海报"), systemImage: "photo.on.rectangle")
+                        Label(LioShareCopy.poster.text(language), systemImage: "photo.on.rectangle")
                     }
                     .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                     .accessibilityIdentifier("lio.roadbook.poster")
