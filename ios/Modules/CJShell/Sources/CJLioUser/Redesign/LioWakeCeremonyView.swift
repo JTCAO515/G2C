@@ -101,6 +101,7 @@ struct LioWakeCeremonyView: View {
     private typealias Style = LioTheme.WakeCeremony
     private typealias Motion = LioTheme.Motion
     private var visibleStage: LioWakeCeremonyStage { stage.visible(reduceMotion: reduceMotion) }
+    private var skipTimer: Int? { visibleStage == .dotting && !voiceOver ? dotted.count : nil }
 
     var body: some View {
         GeometryReader { geometry in
@@ -122,10 +123,9 @@ struct LioWakeCeremonyView: View {
         }
         .background(LioTheme.paper.ignoresSafeArea())
         .task(id: visibleStage) { await playVisibleStage(visibleStage) }
-        .task(id: dotted) {
-            guard visibleStage == .dotting, !voiceOver else { return }
+        .task(id: skipTimer) {
+            guard skipTimer != nil else { return }
             do { try await Task.sleep(for: Motion.wakeCeremonyOfferSkip) } catch { return }
-            guard visibleStage == .dotting else { return }
             showSkip = true
         }
     }
