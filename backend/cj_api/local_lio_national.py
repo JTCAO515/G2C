@@ -18,7 +18,7 @@ from .lio_city import CityReference,forms,_normalize
 from .lio_sourced_intake import BookingSourceUnclear
 from .lio_positive_trip import destination_query,destination_request,known_city_term,known_destination,supports
 from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow
-from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_sources_complete,keep_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
+from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_declarations_complete,fixed_sources_complete,keep_fixed,projection_reason,salvage_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
 from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
@@ -598,6 +598,7 @@ class NationalLioPlanning:
             return self._answer(worker,binding,state,original.locale,
                 '请说明这条补充针对哪一项固定安排，并使用该安排的名称；尚未保存。',
                 'Please name the fixed arrangement this clarification applies to; nothing has been saved.')
+        dropped_fixed=[]   # CJ_LIO_FIXED_PARTIAL_SAVE: fixed items the projection itself refused; named in the follow-up
         try:
             fields,checked=fields_for(intake,city,message_id=binding.message_id,run_id=binding.run_id,
                                       source_text='\n'.join(t.text for t in turns))
@@ -616,12 +617,19 @@ class NationalLioPlanning:
             return self._answer(worker,binding,state,original.locale,
                 '起止日期和天数对不上，你想按这个日期范围，还是按说的天数来安排？',
                 'The date range and day count do not match. Should I use the date range or the number of days you gave?')
-        except (InvalidInput,ValueError):
-            logging.getLogger('cj_usage.audit').warning(
-                'LIO_PLANNING_PROJECTION_REJECTED run_id=%s code=invalid_planning_fields',binding.run_id)
-            worker.lio_city_context=None
-            self._hold_rejected_context(worker,binding,state)
-            return None
+        except (InvalidInput,ValueError) as error:
+            salvaged=salvage_fixed(intake,city,turns,binding) if partial else None
+            if salvaged is not None and not nameable([item.get('description') for item in salvaged[3]]):salvaged=None
+            if salvaged is None:
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_PLANNING_PROJECTION_REJECTED run_id=%s code=invalid_planning_fields reason=%s',
+                    binding.run_id,projection_reason(error))
+                worker.lio_city_context=None
+                self._hold_rejected_context(worker,binding,state)
+                return None
+            intake,fields,checked,dropped_fixed=salvaged
+            logging.getLogger('cj_usage.audit').info('LIO_FIXED_PROJECTION_SALVAGED run_id=%s reason=%s kept=%s dropped=%s',
+                binding.run_id,projection_reason(error),len(fields.get('fixed_items',[])),len(dropped_fixed))
         if not self.plan_and_save.supports_destination(binding,city):
             state=context(worker,binding,state,dict(authority='none',status='different_destination',city=resolution))
             return self._answer(worker,binding,state,original.locale,
@@ -679,7 +687,9 @@ class NationalLioPlanning:
         if partial and not missing and (questions or not complete_fixed or intake.fixed_detail_ambiguous):
             # CJ_LIO_FIXED_PARTIAL_SAVE: each fixed item on its own. The complete ones stay locked arrangements; the others are not
             # put into the saved itinerary (nothing invented, nothing dropped silently) and the answer asks about them.
-            kept,pending,uncovered=split_fixed(intake,fields,turns,city,ordinal_days=ordinal_days,bind_unbooked_self=True)
+            kept,pending,uncovered=split_fixed(intake,fields,turns,city,ordinal_days=ordinal_days,bind_unbooked_self=True,
+                                               dropped=dropped_fixed)
+            pending=[*(item.get('description') for item in dropped_fixed),*pending]
             reduced=keep_fixed(intake,kept)
             try:
                 reduced_fields,reduced_checked=fields_for(reduced,city,message_id=binding.message_id,run_id=binding.run_id,
@@ -694,6 +704,10 @@ class NationalLioPlanning:
                     binding.run_id,len(kept),len(pending),uncovered)
                 intake,fields,questions,complete_fixed=reduced,reduced_fields,[],True
                 followup=followup_text(pending,original.locale,unmatched=uncovered) if pending or uncovered else ''
+        elif partial and dropped_fixed and not missing and not questions and complete_fixed:
+            # Every remaining fixed item is complete; the ones the projection refused are still named.
+            uncovered=not fixed_declarations_complete(dict(fields,fixed_items=[*fields.get('fixed_items',[]),*dropped_fixed]),turns)
+            followup=followup_text([item.get('description') for item in dropped_fixed],original.locale,unmatched=uncovered)
         if intake.fixed_detail_ambiguous:
             # Partial save was not taken (the reduced plan did not check out): the ambiguity still stops it, exactly as without the switch.
             state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))

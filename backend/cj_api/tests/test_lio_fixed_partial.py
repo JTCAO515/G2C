@@ -236,3 +236,59 @@ class RealArrangementsAreNeverLostWithoutAWord(unittest.TestCase):
                     self.assertIn('行程已经保存', details.followup)
                 else:
                     self.assertIn('Your itinerary is saved', details.followup)
+
+
+class ProjectionRefusal(unittest.TestCase):
+    """Hong Kong v3 plan3, 2026-12-02: LIO_PLANNING_PROJECTION_REJECTED code=invalid_planning_fields, no Trip. The projection
+    (fields_for) refused the whole request before partial save could judge the items one by one."""
+
+    def refusing(self, marker, *, always=False):
+        import cj_api.lio_national_intake as intake_module
+        import cj_api.local_lio_national as national
+        real = intake_module.fields_for
+
+        def fields_for(intake, *args, **kwargs):
+            items = intake.extraction['fields'].get('fixed_items', [])
+            if always or any(marker in item['description'] for item in items):
+                from cj_needs.domain import InvalidInput
+                raise InvalidInput('unbound fixed arrangement')
+            return real(intake, *args, **kwargs)
+        return patch.object(intake_module, 'fields_for', fields_for), patch.object(national, 'fields_for', fields_for)
+
+    def run_case(self, marker, *, on=True, always=False):
+        first, second = self.refusing(marker, always=always)
+        with first, second, patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: on), \
+                self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            published, events, _, _ = scenario([loose_item('颐和园', '第二天颐和园')], tail=WISH_TEXT, env={})
+        return published, events, '\n'.join(logs.output)
+
+    def test_off_the_refusal_is_unchanged_and_now_says_why(self):
+        published, _, logs = self.run_case('颐和园', on=False)
+        self.assertEqual(published, [])
+        self.assertIn('LIO_PLANNING_PROJECTION_REJECTED', logs)
+        self.assertIn('reason=unbound_fixed', logs)
+        self.assertNotIn('颐和园', logs)
+
+    def test_on_the_refused_item_is_set_aside_named_and_the_rest_is_saved(self):
+        published, events, logs = self.run_case('颐和园')
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertNotIn('第二天颐和园', [item['description'] for item in details.fields['fixed_items']])
+        self.assertEqual(len(details.fields['fixed_items']), 1)                # the complete meetup stays locked
+        self.assertIn('「第二天颐和园」', details.followup)
+        self.assertIn('行程已经保存', details.followup)
+        self.assertIn('LIO_FIXED_PROJECTION_SALVAGED', logs)
+        self.assertIn('dropped=1', logs)
+        self.assertNotIn('颐和园', logs)
+
+    def test_a_refusal_that_is_not_about_the_fixed_items_is_still_refused(self):
+        published, _, logs = self.run_case('', always=True)
+        self.assertEqual(published, [])
+        self.assertIn('LIO_PLANNING_PROJECTION_REJECTED', logs)
+        self.assertNotIn('SALVAGED', logs)
+
+    def test_the_reason_is_a_code_word_never_the_message(self):
+        from cj_api.lio_national_intake import projection_reason
+        self.assertEqual(projection_reason(ValueError('unbound fixed arrangement')), 'unbound_fixed')
+        other = projection_reason(ValueError('value 第二天颐和园 is not allowed'))
+        self.assertRegex(other, r'^other_[0-9a-f]{12}$')

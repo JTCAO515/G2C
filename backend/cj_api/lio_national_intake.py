@@ -552,7 +552,7 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  return True
 
 
-def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phrases=False,bind_unbooked_self=True):
+def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phrases=False,bind_unbooked_self=True,dropped=()):
     """Judge every fixed item on its own (CJ_LIO_FIXED_PARTIAL_SAVE): (kept, pending, uncovered).
 
     `kept` are the indexes whose complete original declaration and values check out (exactly the check fixed_sources_complete makes
@@ -573,7 +573,7 @@ def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phra
         if ok:kept.append(index);all_items[index]=single['fixed_items'][0]   # the narrowed-to-self copy, as the whole-list check does
         else:pending.append(item['description'])
     # A declaration represented by NO item (kept or pending): the model left it out entirely, so no name can be given for it.
-    uncovered=not fixed_declarations_complete(dict(fields,fixed_items=list(all_items)),turns,rich_phrases=rich_phrases)
+    uncovered=not fixed_declarations_complete(dict(fields,fixed_items=[*all_items,*dropped]),turns,rich_phrases=rich_phrases)
     return kept,pending,uncovered
 
 
@@ -588,6 +588,48 @@ def keep_fixed(intake,kept):
     for number,index in enumerate(kept):
         sources['fixed_items.'+str(number)]=intake.sources['fixed_items.'+str(index)]
     return replace(intake,extraction=extraction,sources=sources,fixed_detail_ambiguous=False)
+
+
+_PROJECTION_REASONS={'structured trip event required':'trip_event',
+                     'stated timezone differs from the confirmed destination':'trip_timezone',
+                     'unbound fixed arrangement':'unbound_fixed'}
+
+
+def projection_reason(error):
+    """A code word for a refused projection: never the message itself (a preview error may quote a value)."""
+    text=str(error)
+    return _PROJECTION_REASONS.get(text) or 'other_'+sha256(text.encode('utf-8','surrogatepass')).hexdigest()[:12]
+
+
+def salvage_fixed(intake,city_reference,turns,binding):
+    """CJ_LIO_FIXED_PARTIAL_SAVE when the projection (fields_for) refuses the whole request: (intake, fields, checked, dropped)
+    with only the fixed items that project on their own, or None.
+
+    None when the request without any fixed item is refused too (the refusal is not about the fixed items: the caller
+    refuses as before) or when every item projects (nothing to set aside). `dropped` are the refused items as the model gave
+    them; the caller names each in the follow-up. The detail ambiguity the intake carried stays with the kept items.
+    """
+    items=intake.extraction['fields'].get('fixed_items',[])
+    if not items:return None
+    source='\n'.join(t.text for t in turns)
+    def project(kept):
+        reduced=replace(keep_fixed(intake,kept),fixed_detail_ambiguous=intake.fixed_detail_ambiguous)
+        fields,checked=fields_for(reduced,city_reference,message_id=binding.message_id,run_id=binding.run_id,source_text=source)
+        return reduced,fields,checked
+    refused=(InvalidInput,ValueError,KeyError,IndexError)
+    try:project([])
+    except refused:return None
+    kept=[]
+    for index in range(len(items)):
+        try:project([index])
+        except refused:continue
+        kept.append(index)
+    if len(kept)==len(items):return None
+    try:reduced,fields,checked=project(kept)
+    except refused:
+        kept=[]
+        reduced,fields,checked=project([])
+    return reduced,fields,checked,[items[i] for i in range(len(items)) if i not in kept]
 
 
 # Current data8 notation compiler; legacy parse functions above remain unchanged.
