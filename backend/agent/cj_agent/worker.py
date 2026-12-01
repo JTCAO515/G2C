@@ -42,11 +42,28 @@ PERF_CHECK_SECONDS = 0.25
 _END = object()
 
 
-def perf_stream_enabled():
+def perf_stream_enabled(scope=None):
+    """CJ_LIO_PERF_STREAM=1 turns the stream latency switch on. CJ_LIO_PERF_STREAM_SUBJECTS_JSON (a JSON list of subject names)
+    narrows it to those accounts; with the list present an account that is not named, or any unreadable list, means off."""
     value = os.environ.get('CJ_LIO_PERF_STREAM', '0')
     if value not in ('0', '1'):
         raise ValueError('explicit stream latency switch value required')
-    return value == '1'
+    if value == '0':
+        return False
+    raw = os.environ.get('CJ_LIO_PERF_STREAM_SUBJECTS_JSON')
+    if raw is None:
+        return True
+    try:
+        subjects = json.loads(raw)
+        if type(subjects) is not list or any(type(subject) is not str or not subject for subject in subjects):
+            raise ValueError
+    except ValueError:
+        logging.getLogger('cj_usage.audit').warning('LIO_PERF_STREAM_SUBJECTS_UNREADABLE')
+        return False
+    if scope is None:
+        return False
+    from cj_api.local_app import ISSUER, scope_for
+    return scope in {scope_for(ISSUER, subject) for subject in subjects}
 
 
 class _MemoryProvider(FakeProvider):
@@ -348,7 +365,7 @@ class RunWorker:
             nonlocal stream
             stream=source()
             return next(stream, _END)
-        throttle = perf_stream_enabled()
+        throttle = perf_stream_enabled(binding.scope)
         checked = None
 
         def running():
@@ -615,7 +632,7 @@ class RunWorker:
             safety_lines = locale is not None and safety_lines_enabled()
             phase='answer_stream'
             answered = ''
-            perf = perf_stream_enabled()
+            perf = perf_stream_enabled(binding.scope)
             last_flush = None  # the first write is never delayed
             split_layout = False
             destinations = []
