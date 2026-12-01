@@ -9,6 +9,13 @@ import unittest
 from tooling.redesign.check_assets import CATALOG, FIXTURE_ID, RESOURCES, dominant, read_json, validate
 
 
+class HowToTests(unittest.TestCase):
+    def test_bundled_how_to_cards(self):
+        from tooling.redesign.check_howto import validate_howto
+
+        self.assertEqual(validate_howto(), (12, 41))
+
+
 class RedesignAssetTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -43,6 +50,16 @@ class RedesignAssetTests(unittest.TestCase):
     def test_unregistered_resource(self):
         shutil.copytree(self.imageset, self.imageset.with_name("RDOrphan.imageset"))
         with self.assertRaisesRegex(ValueError, "unregistered catalog assets: RDOrphan"):
+            validate(self.resources)
+
+    def test_loose_artwork_cannot_bypass_manifest_or_budget(self):
+        from PIL import Image
+
+        stray = self.resources / "unregistered.png"
+        with Image.new("RGB", (1600, 1300)) as image:
+            image.save(stray, compress_level=0)
+        self.assertGreater(stray.stat().st_size, 6_000_000)
+        with self.assertRaisesRegex(ValueError, "unregistered image files: unregistered.png"):
             validate(self.resources)
 
     def test_wrong_dimensions(self):

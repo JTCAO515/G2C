@@ -73,7 +73,7 @@ def validate_entry(row):
         raise ValueError(f"{asset_id}: dimensions must fit {max_width}×{max_height} at that aspect ratio")
 
 
-def image_bytes(imageset, row):
+def validate_image(imageset, row):
     asset_id = row["id"]
     entries = read_json(imageset / "Contents.json")["images"]
     if len(entries) != 1 or entries[0].get("scale") != "3x" or entries[0].get("idiom") != "universal":
@@ -100,7 +100,7 @@ def image_bytes(imageset, row):
         image.load()
         if row["kind"] == "sticker" and ("A" not in image.getbands() or image.getchannel("A").getextrema()[0] == 255):
             raise ValueError(f"{asset_id}: sticker needs transparency")
-    return size_bytes
+    return image_path, size_bytes
 
 
 def validate(resources=RESOURCES, *, budget=BUDGET):
@@ -115,6 +115,7 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
         assets[imageset.stem] = imageset
 
     ids = set()
+    registered = set()
     total = 0
     for row in rows:
         validate_entry(row)
@@ -123,9 +124,18 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
         ids.add(row["id"])
         if (imageset := assets.pop(row["asset"], None)) is None:
             raise ValueError(f"{row['id']}: missing or duplicate catalog asset {row['asset']}")
-        total += image_bytes(imageset, row)
+        image_path, size_bytes = validate_image(imageset, row)
+        registered.add(image_path)
+        total += size_bytes
     if assets:
         raise ValueError(f"unregistered catalog assets: {', '.join(sorted(assets))}")
+    known_image_extensions = Image.registered_extensions()
+    unregistered = sorted(
+        str(path.relative_to(resources)) for path in resources.rglob("*")
+        if path.is_file() and path.suffix.lower() in known_image_extensions and path not in registered
+    )
+    if unregistered:
+        raise ValueError(f"unregistered image files: {', '.join(unregistered)}")
     if total > budget:
         raise ValueError(f"bitmap budget exceeded: {total} > {budget} bytes")
     return len(rows), total
