@@ -332,15 +332,16 @@ class Runtime:
     def database(self):
         authorization()
         if self._database is None:
-            size=os.environ.get('CJ_BETA_DB_POOL_SIZE')
-            if size is not None and re.fullmatch('[1-8]',size) is None:
-                raise ValueError('bounded_beta_runtime_pool_required')
+            from cj_api.composition import CompositionUnavailable
+            from cj_api.supabase_test_database import parse_pool_size
+            try:pool_size=parse_pool_size(os.environ.get('CJ_BETA_DB_POOL_SIZE'))
+            except CompositionUnavailable:raise ValueError('bounded_beta_runtime_pool_required') from None
             local=local_database_target()
             ca=None if local else os.environ['CJ_SUPABASE_CA_FILE']
             self._database=SupabaseTestDatabase(os.environ['CJ_SUPABASE_RUNTIME_URI'],ca,run_context=self.context,
                 travel_context=self.typed_memory is not None or self.memory_runtime is not None,
                 needs_context=bool(self.planning_subjects),transaction_guard=runtime_transaction,
-                pool_size=None if size is None else int(size),local_socket=local)
+                pool_size=pool_size,local_socket=local)
         return self._database
 
     def app(self):
