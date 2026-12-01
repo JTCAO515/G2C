@@ -66,12 +66,11 @@ import XCTest
     @objc func testRedesignToolsSuggestionsFollowStageAndHour() {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
-        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
-                    "-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools"]
         let heading = app.staticTexts["lio.tools.suggestions.title"]
         let suggested = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'lio.tools.suggestion.'"))
-        func launch(_ arguments: [String]) {
-            app.launchArguments = base + arguments
+        func launch(_ arguments: [String], language: String = "en", appearance: String = "light") {
+            app.launchArguments = base + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance] + arguments
             app.launch()
             XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
         }
@@ -112,6 +111,20 @@ import XCTest
         launch(enabled + ["3", "12"])
         XCTAssertFalse(heading.exists)
         checkOrder()
+        app.terminate()
+
+        for (language, appearance) in [("en", "light"), ("en", "dark"), ("zh-Hans", "light"), ("zh-Hans", "dark")] {
+            launch(enabled + ["0", "12"], language: language, appearance: appearance)
+            XCTAssertTrue(heading.exists)
+            checkOrder("payment-guide", "metro-guide", "translation")
+            capture("ru-2-\(language)-\(appearance)")
+            app.terminate()
+        }
+
+        launch(enabled + ["0", "12", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let first = app.buttons["lio.tools.suggestion.payment-guide"]
+        XCTAssertTrue(first.exists && first.frame.height >= 44)
+        capture("ru-2-accessibility")
     }
 
     @objc func testStayListsCollectedHotelsAndFiltersByPrice() throws {

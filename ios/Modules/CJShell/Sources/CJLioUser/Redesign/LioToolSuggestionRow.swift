@@ -36,6 +36,8 @@ struct LioToolSuggestionRow: View {
 
     private func tile(_ tool: LioTool, route: LioRoute) -> some View {
         let group = LioToolCatalog.groupsByTool[tool]
+        let name = tool.name(language)
+        let lines = name.contains(" ") ? 2 : 1
         let size = typeSize.isAccessibilitySize ? accessibleTileSize : 72
         return Button {
             open(route)
@@ -44,18 +46,22 @@ struct LioToolSuggestionRow: View {
                 if let group {
                     LioGlyphBadge(group.glyph, size: .header, tint: group == .transit ? .porcelain : .vermilion)
                 }
-                Text(tool.name(language))
+                Text(name)
                     .lioTypeface(.meta)
                     .foregroundStyle(LioTheme.ink)
-                    .lineLimit(2)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : lines)
+                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.75)
+                    .allowsTightening(!typeSize.isAccessibilitySize)
+                    .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.center)
             }
             .padding(.horizontal, LioTheme.Spacing.xxs)
-            .frame(width: size, height: size)
+            .frame(width: size)
+            .frame(minHeight: size)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(tool.name(language))
+        .accessibilityLabel(name)
         .accessibilityIdentifier("lio.tools.suggestion." + tool.rawValue)
     }
 
