@@ -1388,6 +1388,10 @@ public struct LioHome<MenuContent: View>: View {
                     lioReply(byline: false) { placeHosted(spans.tail) { answerText(tail, spans.tail, "lio.answer.2", true, tailKey) } }
                         .lioEntrance(.fade, active: entering.contains(tailKey)) { entering.remove(tailKey) }
                 }
+                if answerRichOn, turn.status == .finished, LioRedesignFlags.current[.placeImages] {
+                    LioAnswerPlaceCards(spans: spans.head + spans.tail, language: language,
+                                        animateImages: entering.contains(answerKey), addToTrip: placeAdder)
+                }
                 // #1993: the server's tool cards; a tap opens the card's tool with the card's parameters.
                 if answerRichOn, turn.status == .finished, !turn.cards.isEmpty {
                     LioAnswerCards(cards: turn.cards, language: language, routable: chatRoutableTools,
