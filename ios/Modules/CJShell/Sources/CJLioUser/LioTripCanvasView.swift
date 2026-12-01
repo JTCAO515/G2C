@@ -24,27 +24,19 @@ struct LioTripCanvasScreen: View {
     var memoryLabelEnabled = LioTripMemoryLabelFeature.enabledInBuild
     var canvasEnabled = LioTripCanvasFeature.enabledInBuild
     @State private var model: LioTripCanvasModel?
-    @State private var tripCity: String?
 
     var body: some View {
         Group {
             if let model {
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
                                   memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
-                                  tripCity: tripCity)
+                                  templateCity: plan?.templateCityID)
             } else {
                 LioTheme.paper.ignoresSafeArea()
             }
         }
         .task {
             if model == nil { model = LioTripCanvasModel(plan: plan, store: store) }
-            if LioRedesignFlags.current[.passport] {
-                tripCity = plan?.templateCityID
-                if tripCity == nil, let store {
-                    let tripHome = LioTripHomeStore(directory: store.directory, isCurrent: { store.current })
-                    tripCity = LioTripHomeModel(store: tripHome).profile?.cityID
-                }
-            }
         }
     }
 }
@@ -61,7 +53,7 @@ struct LioTripCanvasView: View {
     var map: ((LioTripCanvas) -> AnyView)?
     /// #2010: "Based on your preferences" for the whole plan; nil shows nothing.
     var memoryLabel: LioTripMemoryLabel?
-    var tripCity: String?
+    var templateCity: String?
     @Environment(\.lioTripCanvasDraft) private var prefillChat
     @Environment(\.lioPassportStamps) private var passportStore
     @Environment(\.scenePhase) private var scenePhase
@@ -315,7 +307,7 @@ struct LioTripCanvasView: View {
     private func pointRow(_ point: LioTripCanvas.Point, position: Position) -> some View {
         let stamp = activePassport.flatMap { _ -> LioTripCanvasStamp? in
             guard case .day(let day, _) = position else { return nil }
-            return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, tripCity: tripCity)
+            return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, templateCity: templateCity)
         }
         let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
         return HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
@@ -390,9 +382,16 @@ struct LioTripCanvasView: View {
                 .font(.footnote).foregroundStyle(hasRedesignRows ? LioTheme.porcelain : LioTheme.inkSecondary)
                 .frame(width: thumbnailSize)
                 .accessibilityHidden(true)
-            Text(leg?.description(language) ?? language.text("Travel to be set", "交通待定"))
-                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            let description = leg?.description(language) ?? language.text("Travel to be set", "交通待定")
+            Group {
+                if hasRedesignRows {
+                    Text(description).lioTypeface(.meta)
+                } else {
+                    Text(description).font(.footnote)
+                }
+            }
+            .foregroundStyle(LioTheme.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, LioTheme.Spacing.xs)

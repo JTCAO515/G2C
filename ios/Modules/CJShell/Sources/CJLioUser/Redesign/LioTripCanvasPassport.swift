@@ -1,4 +1,3 @@
-#if os(iOS)
 import Foundation
 
 struct LioTripCanvasStamp: Hashable {
@@ -10,17 +9,38 @@ struct LioTripCanvasStamp: Hashable {
         self.placeKey = placeKey
     }
 
-    init?(point: LioTripCanvas.Point, in canvas: LioTripCanvas, dayID: String, tripCity: String?) {
+    init?(point: LioTripCanvas.Point, in canvas: LioTripCanvas, dayID: String, templateCity: String?) {
         let segment = canvas.segments.first { $0.days.contains { $0.id == dayID } }
         let segmentCity = segment?.name.flatMap { name in
             LioMetroCity.allCases.first { $0.nameZH == name || $0.nameEN == name }?.id
         }
-        let city = segmentCity ?? (canvas.segments.count == 1 ? tripCity : nil)
-        let placeCity = point.placeID.flatMap { LioPlaceRepository.bundled.place(id: $0)?.city }
-        guard let city = placeCity ?? city,
-              let placeKey = LioPassportPlaces.placeKey(city: city, nameZH: point.nameZH,
-                                                       nameEN: point.nameEN, placeID: point.placeID) else { return nil }
+        let linkedPlace = point.placeID.flatMap { LioPlaceRepository.bundled.place(id: $0) }
+        if let linkedPlace {
+            let knownNames = [linkedPlace.nameZH, linkedPlace.nameEN] + linkedPlace.aliasesZH + linkedPlace.aliasesEN
+            guard Self.namesMatch(point, knownNames: knownNames) else { return nil }
+        }
+        let explicitCity = linkedPlace?.city ?? segmentCity
+        guard let city = explicitCity ?? templateCity,
+              let placeKey = LioPassportPlaces.placeKey(city: city, nameZH: linkedPlace?.nameZH ?? point.nameZH,
+                                                       nameEN: linkedPlace?.nameEN ?? point.nameEN,
+                                                       placeID: point.placeID) else { return nil }
+        if explicitCity == nil {
+            // A canvas may collapse several cities into one unnamed segment. A template can only
+            // supply the city of a stock stop that the passport lists for that city.
+            guard canvas.source == .template, canvas.segments.count == 1,
+                  let catalogCity = LioPassportPlaces.cities.first(where: { $0.id == city }),
+                  let stop = catalogCity.stops.first(where: { $0.id == placeKey }),
+                  Self.namesMatch(point, knownNames: [stop.nameZH, stop.nameEN]) else { return nil }
+        }
         self.init(city: city, placeKey: placeKey)
+    }
+
+    private static func namesMatch(_ point: LioTripCanvas.Point, knownNames: [String]) -> Bool {
+        let names = [point.nameZH, point.nameEN].map {
+            $0.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        }.filter { !$0.isEmpty }
+        let known = Set(knownNames.map { $0.lowercased() })
+        return !names.isEmpty && names.allSatisfy(known.contains)
     }
 }
 
@@ -55,4 +75,3 @@ struct LioTripCanvasPassport {
         }
     }
 }
-#endif
