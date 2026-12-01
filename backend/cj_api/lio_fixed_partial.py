@@ -104,6 +104,12 @@ def strip_fixed_output(raw):
         return None
     if type(value) is not dict or type(value.get('fixed_items')) is not list or not value['fixed_items']:
         return None
-    items = [item for item in value['fixed_items'] if type(item) is dict]
+    items = list(value['fixed_items'])      # every entry, objects or not: the caller names or mentions each one
     value['fixed_items'] = []
+    if type(value.get('unresolved')) is list:   # a fixed-item clarification has nothing left to refer to
+        value['unresolved'] = [u for u in value['unresolved'] if not (type(u) is dict and _fixed_field(u.get('field')))]
     return json.dumps(value, ensure_ascii=False), items
+
+
+def _fixed_field(field):
+    return type(field) is str and (field == 'fixed_items' or field.startswith('fixed_items.'))

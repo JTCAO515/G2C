@@ -582,6 +582,9 @@ def keep_fixed(intake,kept):
     extraction=json.loads(json.dumps(intake.extraction))
     items=extraction['fields'].get('fixed_items',[])
     extraction['fields']['fixed_items']=[items[i] for i in kept]
+    if not kept and type(extraction.get('unresolved'))is list:   # no item left for a fixed-item clarification to refer to
+        extraction['unresolved']=[u for u in extraction['unresolved'] if not (type(u)is dict and type(u.get('field'))is str
+                                  and (u['field']=='fixed_items' or u['field'].startswith('fixed_items.')))]
     sources={key:value for key,value in intake.sources.items() if not key.startswith('fixed_items')}
     primary=intake.sources.get('fixed_items',[])
     if kept:sources['fixed_items']=[primary[i] for i in kept]

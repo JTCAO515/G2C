@@ -396,10 +396,12 @@ class NationalLioPlanning:
                 output,items=bare
                 try:parsed=parse(output)
                 except (DateSourceUnclear,BookingSourceUnclear,InvalidInput,ValueError,UnicodeError):return None
-                quotes=[item.get('quote') for item in items]
-                intake_aside=[dict(description=q) for q in dict.fromkeys(quotes)
-                              if type(q) is str and q.strip() and any(q in turn.text for turn in turns)]
-                unnamed_aside=len(intake_aside)<len(set(q for q in quotes if type(q) is str))or any(type(q) is not str for q in quotes)
+                # An entry's words: its quote, or the entry itself when the model wrote a bare string (Opus review of #2234).
+                quotes=[item.get('quote') if type(item) is dict else item for item in items]
+                named=[q for q in dict.fromkeys(q for q in quotes if type(q) is str)
+                       if q.strip() and any(q in turn.text for turn in turns)]
+                intake_aside=[dict(description=q) for q in named]
+                unnamed_aside=any(type(q) is not str or q not in named for q in quotes)
                 logging.getLogger('cj_usage.audit').info('LIO_FIXED_INTAKE_SET_ASIDE run_id=%s code=%s count=%s named=%s',
                     binding.run_id,diagnostic_code(error),len(items),len(intake_aside))
                 return parsed

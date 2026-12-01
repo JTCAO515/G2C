@@ -387,6 +387,24 @@ class ModelConflicts(unittest.TestCase):
         self.assertIn('LIO_INTAKE_FIXED_UNKNOWN_KNOWN_DROPPED', logs)
         self.assertNotIn('颐和园', logs)
 
+    def test_a_bare_string_entry_is_named_or_mentioned_never_dropped(self):
+        # Opus review of #2234 (round 5, P1): the model wrote a string instead of an object; the intake is refused, the bare
+        # reparse used to keep only objects and the arrangement vanished.
+        tail = WISH_TEXT + '第二天晚上参加婚礼。'
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario(['第二天晚上参加婚礼'], tail=tail, env={})
+        self.assertEqual(len(published), 1, events)
+        self.assertIn('「第二天晚上参加婚礼」', published[0][3].followup)
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario(['一个模型自己写的安排'], tail=tail, env={})
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertNotIn('一个模型自己写的安排', followup)                  # not the traveler's words: never shown
+        self.assertTrue('你提到的固定安排我还没排进去' in followup or '你还提到了一项已经确定的安排' in followup, followup)
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: False):
+            published, _, _, _ = scenario(['第二天晚上参加婚礼'], tail=tail, env={})
+        self.assertEqual(published, [])                                    # switch off: refused as before
+
     def test_a_contradicted_lock_never_turns_an_item_into_a_dropped_wish(self):
         # Opus review of #2234 (P1): locked=True also declared unknown; dropping the value first made the wish rule delete the
         # item silently. The wish rule now runs before, so the item stays, is incomplete and is named.
