@@ -35,13 +35,15 @@ struct LioToolSuggestionRow: View {
     }
 
     private func tile(_ tool: LioTool, route: LioRoute) -> some View {
-        let glyph = glyph(for: tool)
+        let group = LioToolCatalog.groupsByTool[tool]
         let size = typeSize.isAccessibilitySize ? accessibleTileSize : 72
         return Button {
             open(route)
         } label: {
             VStack(spacing: LioTheme.Spacing.xxs) {
-                LioGlyphBadge(glyph, size: .header, tint: glyph == "行" ? .porcelain : .vermilion)
+                if let group {
+                    LioGlyphBadge(group.glyph, size: .header, tint: group == .transit ? .porcelain : .vermilion)
+                }
                 Text(tool.name(language))
                     .lioTypeface(.meta)
                     .foregroundStyle(LioTheme.ink)
@@ -57,14 +59,5 @@ struct LioToolSuggestionRow: View {
         .accessibilityIdentifier("lio.tools.suggestion." + tool.rawValue)
     }
 
-    private func glyph(for tool: LioTool) -> Character {
-        switch tool {
-        case .metro, .taxi, .returnHotel: "行"
-        case .arrival: "住"
-        case .menuOrder, .nearby: "食"
-        case .currency, .payment: "钱"
-        default: "话"
-        }
-    }
 }
 #endif
