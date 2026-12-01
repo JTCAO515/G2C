@@ -63,7 +63,6 @@ fi
 # moment within its bound it changes nothing and exits 75: this run then falls back to the stopping
 # export below with CJ_BACKUP_ONLINE=0, because a day without a backup is worse than a short stop.
 # Release check on failure, OSS upload, manifest and image selection are unchanged.
-offline_override=
 if grep -qx 'CJ_BACKUP_ONLINE=1' common.env; then
     backup_status=0
     backup_compose run --rm --no-deps backup || backup_status=$?
@@ -75,7 +74,6 @@ if grep -qx 'CJ_BACKUP_ONLINE=1' common.env; then
         exit "$backup_status"
     fi
     printf '%s\n' 'ALERT beta_backup_online_timeout_fallback_offline' >&2
-    offline_override='-e CJ_BACKUP_ONLINE=0'
 fi
 
 api_before=$(compose ps -q --status running api)
@@ -113,9 +111,10 @@ trap on_exit EXIT
 trap 'exit 143' TERM INT HUP
 
 stopped=yes
-# shellcheck disable=SC2086  # empty, or the two words '-e CJ_BACKUP_ONLINE=0'
+# The stopping export is always the offline one, whatever common.env says: a value the line check
+# above did not take (e.g. quoted) must never send it online over a stop that left runs 'running'.
 if compose stop api worker &&
-    backup_compose run $offline_override --rm --no-deps backup; then
+    backup_compose run -e CJ_BACKUP_ONLINE=0 --rm --no-deps backup; then
     resume_running || exit 1
 else
     backup_status=$?

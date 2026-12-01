@@ -36,8 +36,8 @@ def _runtime_gate(database, runtime):
     authorization()
     local_postgres.require_serving(control())
     with database._open_runtime_connection() as connection:
-        if checkpoint.backup_online():
-            # CJ_BACKUP_ONLINE=1: the export rotates the instance and rewrites release.json while serving.
+        if os.environ.get('CJ_BACKUP_ONLINE')=='1':
+            # Read leniently here: a malformed value must not close the gate (the backup refuses it). CJ_BACKUP_ONLINE=1: the export rotates the instance and rewrites release.json while serving.
             # Read both behind the shared release barrier, as every runtime transaction does, so this gate
             # never compares a committed rotation with the previous release file.
             with connection.transaction():

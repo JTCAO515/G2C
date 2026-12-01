@@ -89,12 +89,13 @@ class GateConnection:
         return Transaction()
 
 
-@pytest.mark.parametrize('online', [False, True])
-def test_runtime_gate_reads_the_release_behind_the_barrier_only_when_online(monkeypatch, online):
+@pytest.mark.parametrize('value,online', [('0', False), ('1', True), ('', False), ('true', False), (None, False)])
+def test_runtime_gate_reads_the_release_behind_the_barrier_only_when_online(monkeypatch, value, online):
     from deploy.hk import entrypoint
     connection = GateConnection()
     seen = []
-    monkeypatch.setenv('CJ_BACKUP_ONLINE', '1' if online else '0')
+    if value is None:monkeypatch.delenv('CJ_BACKUP_ONLINE', raising=False)
+    else:monkeypatch.setenv('CJ_BACKUP_ONLINE', value)
     monkeypatch.setattr(entrypoint, 'authorization', lambda: None)
     monkeypatch.setattr(entrypoint.local_postgres, 'require_serving', lambda control: None)
     monkeypatch.setattr(entrypoint, 'local_database_target', lambda: False)
