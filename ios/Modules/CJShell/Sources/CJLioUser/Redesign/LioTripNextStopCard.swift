@@ -45,7 +45,7 @@ struct LioTripNextStopCard: View {
                 .buttonStyle(LioSecondaryButtonStyle())
                 .accessibilityIdentifier("lio.trip-home.now.today")
         }
-        .sheet(isPresented: $showsDriver) {
+        .fullScreenCover(isPresented: $showsDriver) {
             if let driver {
                 LioShowCardSheet(language: language, content: driver, title: LioTripNowCopy.driver(language),
                                  identifierPrefix: "lio.trip-home.now.next-driver-card")
