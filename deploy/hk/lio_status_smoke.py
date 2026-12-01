@@ -13,6 +13,7 @@ identifiers, any value of the response.
 Exit status 0 when every check passes, 1 otherwise.
 """
 import argparse
+import http.client
 import json
 import os
 from pathlib import Path
@@ -20,15 +21,14 @@ import re
 import stat
 import sys
 import time
-import urllib.error
-import urllib.request
+import urllib.parse
 
 PATH = '/v4/lio/timeline/status'
 VERSION = 'LIO-timeline-status.1'
 FIELDS = ('conversation_id', 'latest', 'version')
 LATEST = ('message_id', 'position', 'revision', 'settled')
 CONVERSATION = re.compile(r'lio-dialogue-[0-9a-f]{32}')
-BURST = 40   # the contract allows 12 in a burst and 6 per second
+BURST = 80   # the contract allows 12 in a burst and 6 per second: 80 needs under ~140 ms a request to reach the limit
 
 
 def read_token(path):
@@ -43,15 +43,31 @@ def read_token(path):
 
 
 def http_get(base, timeout=15):
+    """One kept-alive HTTPS connection (so the burst is not slowed by a handshake per request); redirects are not followed."""
+    url = urllib.parse.urlsplit(base)
+    if url.scheme != 'https' or not url.hostname or url.path not in ('', '/') or url.query or url.fragment:
+        raise SystemExit('--base must be https://<host>[:port] without a path')
+    state = {}
+
+    def connection(fresh=False):
+        if fresh or 'c' not in state:
+            if 'c' in state:
+                state['c'].close()
+            state['c'] = http.client.HTTPSConnection(url.hostname, url.port or 443, timeout=timeout)
+        return state['c']
+
     def get(query, token):
-        request = urllib.request.Request(base.rstrip('/') + PATH + query, method='GET')
-        if token is not None:
-            request.add_header('Authorization', 'Bearer ' + token)
-        try:
-            with urllib.request.urlopen(request, timeout=timeout) as response:
-                return response.status, response.read(65536), {k.lower(): v for k, v in response.headers.items()}
-        except urllib.error.HTTPError as error:
-            return error.code, error.read(65536), {k.lower(): v for k, v in error.headers.items()}
+        headers = {} if token is None else {'Authorization': 'Bearer ' + token}
+        for attempt in (0, 1):
+            try:
+                c = connection(fresh=attempt == 1)
+                c.request('GET', PATH + query, headers=headers)
+                response = c.getresponse()
+                body = response.read(65536)
+                return response.status, body, {k.lower(): v for k, v in response.getheaders()}
+            except (http.client.RemoteDisconnected, BrokenPipeError, ConnectionResetError):
+                if attempt:
+                    raise
     return get
 
 
@@ -87,7 +103,7 @@ def _own_ok(status, body, headers):
             and type(latest['revision']) is int and latest['revision'] >= 0 and type(latest['settled']) is bool)
 
 
-def run(get, token, foreign, *, pause=time.sleep, out=print):
+def run(get, token, foreign, *, pause=time.sleep, out=print, clock=time.monotonic):
     """Each check prints one line: PASS/FAIL, the check name, status codes and the response shape. Returns all passed."""
     results = []
 
@@ -107,6 +123,8 @@ def run(get, token, foreign, *, pause=time.sleep, out=print):
 
     if own is None:
         report('own_explicit', False, reason='no conversation yet: send one Lio message with this account first')
+    elif not isinstance(own, str) or CONVERSATION.fullmatch(own) is None:
+        report('own_explicit', False, reason='the server returned a malformed conversation identifier')
     else:
         status, body, headers = get('?conversation_id=' + own, token)
         explicit = _json(body)
@@ -127,14 +145,19 @@ def run(get, token, foreign, *, pause=time.sleep, out=print):
     pause(3)   # let the account's bucket refill (6 per second) before the burst
     statuses = []
     quota = True
+    started = clock()
     for _ in range(BURST):
         status, body, _ = get('', token)
         statuses.append(status)
         if status == 429:
             quota = quota and _json(body) == {'failure': 'quota'}
+    rate = round(BURST / max(clock() - started, 1e-6), 1)
     counts = {str(code): statuses.count(code) for code in sorted(set(statuses))}
-    report('burst', statuses[0] == 200 and 429 in statuses and set(statuses) <= {200, 429} and quota,
-           requests=BURST, counts=counts, quota_body=quota)
+    facts = dict(requests=BURST, per_second=rate, counts=counts, quota_body=quota)
+    if 429 not in statuses and rate < 12:
+        # Too slow to empty a 12-token bucket refilled at 6 per second: inconclusive, not a server fault.
+        facts['reason'] = 'too slow to reach the limit: run it next to the server'
+    report('burst', statuses[0] == 200 and 429 in statuses and set(statuses) <= {200, 429} and quota, **facts)
     return all(results)
 
 
@@ -144,9 +167,12 @@ def main(argv=None):
     parser.add_argument('--token-file', required=True)
     parser.add_argument('--foreign-conversation-id', required=True)
     args = parser.parse_args(argv)
-    if not args.base.startswith('https://'):
-        raise SystemExit('--base must be an https URL')
-    return 0 if run(http_get(args.base), read_token(args.token_file), args.foreign_conversation_id) else 1
+    get, token = http_get(args.base), read_token(args.token_file)
+    try:
+        return 0 if run(get, token, args.foreign_conversation_id) else 1
+    except Exception as error:   # a network or protocol error: its type only (a message could carry the request path)
+        print('FAIL error type=' + type(error).__name__)
+        return 1
 
 
 if __name__ == '__main__':
