@@ -107,3 +107,16 @@ def test_runtime_gate_reads_the_release_behind_the_barrier_only_when_online(monk
         assert seen == [['BEGIN', 'SELECT pg_advisory_xact_lock_shared(%s)']] and connection.events[-1] == 'END'
     else:
         assert seen == [[]] and connection.events == []
+
+
+@pytest.mark.parametrize('reason,code,alert', [
+    ('online_backup_never_quiet', 75, 'ALERT beta_backup_online_timeout'),
+    ('online_backup_release_barrier_unavailable', 75, 'ALERT beta_backup_online_timeout'),
+    ('irreversible_fence_regressed', 1, 'ALERT beta_backup_unavailable_original_journal_retained'),
+])
+def test_backup_exit_75_only_for_an_online_export_that_changed_nothing(monkeypatch, capsys, reason, code, alert):
+    from deploy.hk import backup
+    monkeypatch.setattr(backup, 'load_secret_environment', lambda role: None)
+    monkeypatch.setattr(backup, 'run', lambda: (_ for _ in ()).throw(ValueError(reason)))
+    with pytest.raises(SystemExit) as stop:backup.main([])
+    assert stop.value.code == code and capsys.readouterr().err.strip() == alert

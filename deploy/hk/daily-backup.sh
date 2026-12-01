@@ -59,17 +59,23 @@ fi
 
 # CJ_BACKUP_ONLINE=1 in common.env (default off): the export holds the release barrier only for the
 # copy itself, so api/worker keep serving and are neither stopped nor started here. The backup
-# container reads the same common.env and takes the online export path. Release check on failure,
-# OSS upload, manifest and image selection are unchanged.
+# container reads the same common.env and takes the online export path. When it finds no quiet
+# moment within its bound it changes nothing and exits 75: this run then falls back to the stopping
+# export below with CJ_BACKUP_ONLINE=0, because a day without a backup is worse than a short stop.
+# Release check on failure, OSS upload, manifest and image selection are unchanged.
+offline_override=
 if grep -qx 'CJ_BACKUP_ONLINE=1' common.env; then
     backup_status=0
     backup_compose run --rm --no-deps backup || backup_status=$?
-    if [ "$backup_status" -ne 0 ]; then
+    if [ "$backup_status" -eq 0 ]; then exit 0; fi
+    if [ "$backup_status" -ne 75 ]; then
         if ! backup_compose run --rm --no-deps -T --entrypoint python backup -B -m deploy.hk.backup --check-release; then
             printf '%s\n' 'ALERT beta_backup_online_release_unverified' >&2
         fi
+        exit "$backup_status"
     fi
-    exit "$backup_status"
+    printf '%s\n' 'ALERT beta_backup_online_timeout_fallback_offline' >&2
+    offline_override='-e CJ_BACKUP_ONLINE=0'
 fi
 
 api_before=$(compose ps -q --status running api)
@@ -107,8 +113,9 @@ trap on_exit EXIT
 trap 'exit 143' TERM INT HUP
 
 stopped=yes
+# shellcheck disable=SC2086  # empty, or the two words '-e CJ_BACKUP_ONLINE=0'
 if compose stop api worker &&
-    backup_compose run --rm --no-deps backup; then
+    backup_compose run $offline_override --rm --no-deps backup; then
     resume_running || exit 1
 else
     backup_status=$?

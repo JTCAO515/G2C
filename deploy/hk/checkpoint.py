@@ -151,6 +151,7 @@ ONLINE_BARRIER_POLL_SECONDS=0.05
 ONLINE_QUIET_RETRY_SECONDS=2
 # A run in flight across the rotation would see a new instance (runtime_release_witness), and on a busy
 # 2-vCPU host even a 0.3 s barrier can start a lock-wait cascade (rig: 50 users, 22 row-lock timeouts).
+ONLINE_GAVE_UP=frozenset({'online_backup_release_barrier_unavailable','online_backup_never_quiet'})
 ONLINE_BUSY_SQL="SELECT EXISTS (SELECT 1 FROM cj_run_record WHERE status='running')"
 
 
