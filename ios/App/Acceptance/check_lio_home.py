@@ -188,6 +188,9 @@ private struct LioRootFailureView: View {
                                 + "\n" + "\n".join((HERE / name).read_text() for name in fixtures) + "\n" + beta_root)
     project_text = settings.read_text().replace("space.go2china.foundation.local", "space.go2china.lio.acceptance")
     project_text = project_text.replace(json.dumps(str(app_source)), json.dumps(str(generated_source)))
+    if args.case == ["testColdLaunchKeepsComposerAvailable"]:
+        assets = json.dumps(str(ROOT / "ios/Branding/LaunchAssets.xcassets"), ensure_ascii=False)
+        project_text = project_text.replace("path = Branding/LaunchAssets.xcassets;", f"path = {assets};")
     if args.tools:
         project_text = project_text.replace('G2C_DEBUG_LOCAL_NETWORK=1"', 'G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"')
     settings.write_text(project_text)
