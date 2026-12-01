@@ -212,10 +212,24 @@ def _run_once_isolating(run_once,*args,**kwargs):
         return failure.results
 
 
+def idle_backoff_cap():
+    """CJ_WORKER_IDLE_BACKOFF_SECONDS: longest idle wait between worker rounds, integer 1-5 (default 1 = a fixed 1s as before)."""
+    value=os.environ.get('CJ_WORKER_IDLE_BACKOFF_SECONDS','1')
+    if re.fullmatch('[1-5]',value) is None:raise ValueError('explicit idle backoff seconds 1-5 required')
+    return int(value)
+
+
+def idle_sleep(previous,had_work,cap):
+    """Next wait: 1s after any round with work; otherwise double the previous wait up to ``cap`` (cap 1 is always 1s)."""
+    if had_work or cap<=1:return 1
+    return min(cap,max(1,previous)*2)
+
+
 def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,*,smoke_capture=None,simulator=None):
     from cj_api.rejected_intake_capture import RejectedIntakeSink,use_rejected_intake_sink
     rejected=RejectedIntakeSink('/rejected-intakes')
     rejected.prune()
+    idle_cap=idle_backoff_cap();pause=1
     while True:
         component='deployment_gate';status='unavailable'
         try:
@@ -254,7 +268,8 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         if status!='ready':print('ALERT '+component+'_unavailable',file=sys.stderr,flush=True)
         path=heartbeat();temporary=path.with_suffix('.tmp')
         temporary.write_text(json.dumps(dict(at=time.time(),component=component,status=status)));temporary.replace(path)
-        time.sleep(1)
+        pause=idle_sleep(pause,bool(outcomes),idle_cap) if status=='ready' else 1
+        time.sleep(pause)
 
 
 def require_frozen_supabase_schema(connection,migrations):
