@@ -2,6 +2,57 @@ import XCTest
 
 /// #2004 Stay: only collected hotels, filtered by price band; "Add to trip" gives a notice.
 @MainActor extension LioToolsUITests {
+    @objc func testRedesignToolsSuggestionsFollowStageAndHour() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                    "-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
+        let heading = app.staticTexts["lio.tools.suggestions.title"]
+        let suggested = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'lio.tools.suggestion.'"))
+        func launch(_ arguments: [String]) {
+            app.launchArguments = base + arguments
+            app.launch()
+            XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
+        }
+        func capture(_ name: String) {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        func checkOrder(_ expected: String...) {
+            XCTAssertEqual(suggested.allElementsBoundByIndex.map(\.identifier),
+                           expected.map { "lio.tools.suggestion." + $0 })
+        }
+        launch([])
+        XCTAssertFalse(heading.exists)
+        checkOrder()
+        capture("ru-2-off")
+        app.terminate()
+
+        let enabled = ["--lio-rd-tools-groups", "--lio-rd-suggestion-moment"]
+        launch(enabled + ["0", "12"])
+        XCTAssertTrue(heading.exists)
+        checkOrder("payment-guide", "metro-guide", "translation")
+        capture("ru-2-before-trip")
+        app.terminate()
+
+        launch(enabled + ["2", "11"])
+        checkOrder("show-cards", "translation")
+        capture("ru-2-lunch")
+        app.buttons["lio.tools.suggestion.show-cards"].tap()
+        XCTAssertTrue(app.buttons["lio.phrases.card.dining-menu"].waitForExistence(timeout: 6))
+        app.terminate()
+
+        launch(enabled + ["2", "15"])
+        checkOrder("translation", "metro-guide")
+        app.terminate()
+
+        launch(enabled + ["3", "12"])
+        XCTAssertFalse(heading.exists)
+        checkOrder()
+    }
+
     @objc func testStayListsCollectedHotelsAndFiltersByPrice() throws {
         continueAfterFailure = false
         func capture(_ app: XCUIApplication, _ name: String) {
