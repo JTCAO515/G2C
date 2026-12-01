@@ -101,15 +101,21 @@ class CircuitBreaker:
         self.consecutive = 0
         self.opened_at = None
         self.probing = False
+        self.probe_started = None
         self.lock = threading.Lock()
 
     def allow(self):
         with self.lock:
             if self.opened_at is None:
                 return True
-            if self.clock() - self.opened_at < self.open_seconds or self.probing:
+            now = self.clock()
+            if now - self.opened_at < self.open_seconds:
                 return False
-            self.probing = True          # exactly one caller probes the provider
+            # A probe that never reported (its caller failed before the request, or the stream was closed) expires
+            # after another open period, so the breaker cannot stay half-open until a restart.
+            if self.probing and now - self.probe_started < self.open_seconds:
+                return False
+            self.probing, self.probe_started = True, now   # exactly one caller probes the provider
             return True
 
     def record(self, ok):

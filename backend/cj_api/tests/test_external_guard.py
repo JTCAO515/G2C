@@ -66,6 +66,18 @@ class Breaker(unittest.TestCase):
         breaker.release_probe()
         self.assertTrue(breaker.allow())
 
+    def test_an_unreported_probe_expires_instead_of_wedging_half_open(self):
+        clock = Clock()
+        breaker = g.CircuitBreaker(1, 10, clock=clock)
+        breaker.record(False)
+        clock.now += 10
+        self.assertTrue(breaker.allow())      # probe handed out, its caller never records (failed before the request)
+        self.assertFalse(breaker.allow())
+        clock.now += 9
+        self.assertFalse(breaker.allow())
+        clock.now += 1
+        self.assertTrue(breaker.allow())      # a new probe after another open period
+
     def test_success_resets_the_count(self):
         breaker = g.CircuitBreaker(2, 10, clock=Clock())
         breaker.record(False); breaker.record(True); breaker.record(False)
