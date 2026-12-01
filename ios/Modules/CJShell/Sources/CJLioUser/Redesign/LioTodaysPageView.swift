@@ -88,8 +88,9 @@ private struct LioTodaysPageImage: View {
                     Text(visitStatus(place, language))
                         .font(LioTheme.Share.Role.caption.font)
                         .foregroundStyle(LioTheme.inkSecondary)
-                    Text(place.displayName(language))
-                        .font(LioTheme.Share.Role.stop.font)
+                    let name = place.displayName(language)
+                    Text(name)
+                        .font(LioTheme.Share.todayStopFont(name, language: language))
                         .lineLimit(2)
                 }
             }
@@ -108,6 +109,12 @@ private struct LioTodaysPageImage: View {
         .foregroundStyle(LioTheme.ink)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(LioTheme.paper)
+    }
+}
+
+extension LioTheme.Share {
+    static func todayStopFont(_ text: String, language: LioLanguage) -> Font {
+        language == .chinese ? .custom(LioRedesignFont.fontName(for: text), fixedSize: 40) : Role.stop.font
     }
 }
 
