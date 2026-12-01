@@ -176,7 +176,7 @@ private struct LioQuestionOptionArtwork: View {
             if let id = Self.assets[optionID], let image = LioRedesignAssets.image(id: id) {
                 image.resizable().scaledToFill()
             } else {
-                LioGlyphBadge(Self.glyphs[groupID] ?? "游")
+                LioGlyphBadge(Self.optionGlyphs[optionID] ?? Self.groupGlyphs[groupID] ?? "游")
             }
         }
         .frame(width: LioTheme.Spacing.questionTapTarget, height: LioTheme.Spacing.questionTapTarget)
@@ -197,7 +197,11 @@ private struct LioQuestionOptionArtwork: View {
         "party_type.family": "option.with.family"
     ]
 
-    private static let glyphs: [String: Character] = [
+    private static let optionGlyphs: [String: Character] = [
+        "interests.food": "食", "must_see.market": "购", "avoid.shopping": "购", "avoid.late": "娱"
+    ]
+
+    private static let groupGlyphs: [String: Character] = [
         "duration_days": "行", "pace": "行", "party_type": "行", "mobility": "行",
         "arrival": "行", "departure": "行", "lodging_tier": "住", "dietary": "食"
     ]
