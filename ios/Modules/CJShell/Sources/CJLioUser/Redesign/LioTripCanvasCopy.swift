@@ -28,6 +28,6 @@ enum LioTripCanvasCopy {
     }
 
     static func stampProblem(_ language: LioLanguage) -> String {
-        language.text("This arrival stamp could not be saved on this phone.", "这枚到达印没能存到手机上。")
+        language.text("Arrival stamps are unavailable on this phone right now.", "这台手机上的到达印暂时打不开。")
     }
 }

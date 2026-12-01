@@ -385,7 +385,7 @@ struct LioTripCanvasView: View {
         let leg = canvas.leg(from: from.id, to: to.id)
         return HStack(spacing: LioTheme.Spacing.sm) {
             Image(systemName: leg?.symbol ?? "arrow.down")
-                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                .font(.footnote).foregroundStyle(hasRedesignRows ? LioTheme.porcelain : LioTheme.inkSecondary)
                 .frame(width: thumbnailSize)
                 .accessibilityHidden(true)
             Text(leg?.description(language) ?? language.text("Travel to be set", "交通待定"))

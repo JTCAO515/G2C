@@ -17,12 +17,14 @@ struct LioTripCanvasPointPresentation: View {
     let language: LioLanguage
     let thumbnail: Image?
     let stamped: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private let thumbnailSize: CGFloat = 44
 
     var body: some View {
         HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
-            if let glyph = glyph {
+            if !typeSize.isAccessibilitySize { clock }
+            if let glyph {
                 LioGlyphBadge(glyph, size: .regular, tint: glyph == "行" ? .porcelain : .vermilion)
             }
             if let thumbnail {
@@ -32,9 +34,7 @@ struct LioTripCanvasPointPresentation: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                if let time = point.time {
-                    Text(time).lioTypeface(.timeMono).foregroundStyle(LioTheme.inkSecondary)
-                }
+                if typeSize.isAccessibilitySize { clock }
                 HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
                     let name = point.nameZH.isEmpty ? point.name(language) : point.nameZH
                     Text(name)
@@ -49,6 +49,12 @@ struct LioTripCanvasPointPresentation: View {
                 let kind = point.kind.title(language)
                 if !kind.isEmpty { Text(kind).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary) }
             }
+        }
+    }
+
+    @ViewBuilder private var clock: some View {
+        if let time = point.time {
+            Text(time).lioTypeface(.timeMono).foregroundStyle(LioTheme.inkSecondary)
         }
     }
 
