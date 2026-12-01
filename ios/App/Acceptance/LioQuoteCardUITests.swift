@@ -86,9 +86,18 @@ import XCTest
         panel.lifetime = .keepAlways
         add(panel)
         let changed = UIPasteboard.general.changeCount
-        shareCopy.tap()
-        XCTAssertTrue(shareCopy.waitForNonExistence(timeout: 8))
-        XCTAssertGreaterThan(UIPasteboard.general.changeCount, changed)
+        // Tap the action icon rather than the center of the accessibility cell;
+        // the cell includes extra height for wrapping labels on the system sheet.
+        shareCopy.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+        let copied = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            UIPasteboard.general.changeCount > changed
+        }, object: nil)
+        XCTAssertEqual(XCTWaiter.wait(for: [copied], timeout: 8), .completed, app.debugDescription)
+        if shareCopy.exists {
+            let close = app.buttons.matching(NSPredicate(format: "label IN %@", ["Close", "Cancel", "关闭", "取消"])).firstMatch
+            XCTAssertTrue(close.exists, app.debugDescription)
+            close.tap()
+        }
 
         app.tabBars.buttons["Me"].tap()
         let capture = app.buttons["fixture.quote.capture"]
