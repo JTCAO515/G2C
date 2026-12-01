@@ -9,6 +9,13 @@ import unittest
 from tooling.redesign.check_assets import CATALOG, FIXTURE_ID, RESOURCES, dominant, read_json, validate
 
 
+class HowToTests(unittest.TestCase):
+    def test_bundled_how_to_cards(self):
+        from tooling.redesign.check_howto import validate_howto
+
+        self.assertEqual(validate_howto(), (12, 41))
+
+
 class RedesignAssetTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
