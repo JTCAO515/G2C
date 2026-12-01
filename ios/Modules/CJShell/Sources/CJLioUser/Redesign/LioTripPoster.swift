@@ -172,6 +172,7 @@ struct LioTripPoster: View {
                         Text(verbatim: day.names)
                             .font(LioTheme.Share.Role.stop.font)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.75)
                     }
                 }
             }
@@ -198,14 +199,37 @@ struct LioTripPoster: View {
             var line = Path()
             line.addLines(locations)
             context.stroke(line, with: .color(LioTheme.porcelain), style: StrokeStyle(lineWidth: LioTheme.Share.routeStroke, lineCap: .round))
+            var labelCentres: [CGPoint] = []
+            let diameter = LioTheme.Share.routeMarker
             for (index, point) in locations.enumerated() {
-                let diameter = LioTheme.Share.routeMarker
-                let marker = CGRect(x: point.x - diameter / 2, y: point.y - diameter / 2, width: diameter, height: diameter)
+                let center = labelCenter(near: point, used: labelCentres, in: size)
+                labelCentres.append(center)
+                if center != point {
+                    var leader = Path()
+                    leader.addLines([point, center])
+                    context.stroke(leader, with: .color(LioTheme.porcelain), lineWidth: LioTheme.outlineWidth)
+                }
+                let marker = CGRect(x: center.x - diameter / 2, y: center.y - diameter / 2, width: diameter, height: diameter)
                 context.fill(Path(ellipseIn: marker), with: .color(LioTheme.seal))
                 context.draw(Text(verbatim: String(index + 1)).font(LioTheme.Share.Role.caption.font)
-                    .foregroundStyle(LioTheme.onVermilion), at: point)
+                    .foregroundStyle(LioTheme.onVermilion), at: center)
             }
         }
+    }
+
+    private func labelCenter(near point: CGPoint, used: [CGPoint], in size: CGSize) -> CGPoint {
+        let radius = LioTheme.Share.routeMarker / 2
+        let gap = LioTheme.Share.routeMarker + LioTheme.Spacing.xs
+        let bounds = CGRect(origin: .zero, size: size).insetBy(dx: radius, dy: radius)
+        let directions: [(CGFloat, CGFloat)] = [(0, -1), (1, 0), (0, 1), (-1, 0), (1, -1), (1, 1), (-1, 1), (-1, -1)]
+        let neighbours = [point] + (1...3).flatMap { ring in
+            directions.map { x, y in
+                CGPoint(x: point.x + x * gap * CGFloat(ring), y: point.y + y * gap * CGFloat(ring))
+            }
+        }
+        return neighbours.first { candidate in
+            bounds.contains(candidate) && used.allSatisfy { hypot($0.x - candidate.x, $0.y - candidate.y) >= gap }
+        } ?? point
     }
 }
 
