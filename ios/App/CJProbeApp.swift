@@ -50,6 +50,9 @@ struct CJProbeRoot: View {
     #endif
 
     init() {
+        #if G2C_LIO_APP
+        LioRedesignFont.register()
+        #endif
         let shell = ShellState()
         _shell = State(initialValue: shell)
         #if G2C_DEMO_BETA
@@ -94,7 +97,13 @@ struct CJProbeRoot: View {
                 #elseif DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
                 #if targetEnvironment(simulator)
                 #if G2C_LIO_APP
-                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-onboarding-preview") {
+                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery") {
+                    if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-typeface") {
+                        LioRedesignTypefaceGallery(language: shell.language.lio)
+                    } else {
+                        LioRedesignGallery(language: shell.language.lio)
+                    }
+                } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-onboarding-preview") {
                     LioOnboardingPreview(shell: shell)
                         .lioEmergencySupportFallback(
                             language: shell.language.lio,
