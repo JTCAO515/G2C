@@ -78,8 +78,9 @@ private struct LioTodaysPageImage: View {
             Text(page.date.description)
                 .font(LioTheme.Share.Role.metadata.font)
                 .foregroundStyle(LioTheme.inkSecondary)
-            Text(language.text("Day \(page.day)", "第 \(page.day) 天"))
-                .font(LioTheme.Share.Role.city.font)
+            let day = language.text("Day \(page.day)", "第 \(page.day) 天")
+            Text(day)
+                .font(LioTheme.Share.cityFont(day, enlarged: false))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
             ForEach(Array(page.places.enumerated()), id: \.offset) { _, place in
