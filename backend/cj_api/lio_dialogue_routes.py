@@ -249,6 +249,18 @@ def _receipt(reader, context, binding, state):
         return None
 
 
+def _leased_read(read, *args):
+    """Run one synchronous Lio read inside the account-retirement read lease when the host opted this request in.
+
+    Without the host's permission (the default, and every composition other than the HK app with CJ_LIO_READ_LEASE=1)
+    this is a plain call. With it, every admission check of this read still SELECTs the current retirement state, but
+    through one leased connection instead of a new connection per check (local_account_admission_v2).
+    """
+    from .local_account_admission_v2 import retirement_read_operation
+    with retirement_read_operation(purpose='lio_read'):
+        return read(*args)
+
+
 def _timeline(boundary, resolve_runs, trip_cards, memory_cards, token, conversation_id, before, multiple=False,calendar=False,declared=False,receipt_reader=None):
     def compose(context, page, bindings, snapshots):
         messages = []
@@ -363,7 +375,7 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
         except (ValueError, UnicodeError):
             return _failure(400)
         try:
-            return await run_in_threadpool(_timeline, calendar_boundary if calendar else boundary, resolve_runs,
+            return await run_in_threadpool(_leased_read, _timeline, calendar_boundary if calendar else boundary, resolve_runs,
                                            calendar_cards if calendar else trip_cards, memory_cards, token,
                                            conversation, before, multiple,calendar,
                                            ('plan-memory' if calendar else 'rich') if params.get('accepts') == RICH_VERSION else 'accepts' in params,
@@ -410,7 +422,7 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
             return _failure(400)
         try:
             selected = calendar_boundary if calendar else boundary
-            receipt = await run_in_threadpool(selected.query_lio, token, original_id)
+            receipt = await run_in_threadpool(_leased_read, selected.query_lio, token, original_id)
         except Exception as exc:
             return _failure(message_failure(request, exc, False).status_code)
         value = None

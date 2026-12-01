@@ -433,12 +433,14 @@ class Runtime:
             current_authorization(local_socket=local_database_target())
             require_environment()
 
+        lio_reads=lio_read_lease_paths()
+
         @app.middleware('http')
         async def retirement_lease(request,call_next):
             path=request.url.path
             if ((request.method=='POST' and path in ('/v1/messages','/v2/messages'))
                     or (request.method=='GET' and (path in ('/v1/run-events','/v2/run-events')
-                        or self.typed_memory is not None and path=='/v2/memories'))):
+                        or self.typed_memory is not None and path=='/v2/memories' or path in lio_reads))):
                 with permit_retirement_read_lease(database,require_current):
                     return await call_next(request)
             return await call_next(request)
@@ -448,6 +450,19 @@ class Runtime:
         if self._database is not None:self._database.close()
         for fd in self.descriptors:os.close(fd)
         self.descriptors.clear()
+
+
+LIO_READ_PATHS=frozenset({'/v1/lio/timeline','/v2/lio/timeline','/v3/lio/timeline','/v2/lio/messages','/v3/lio/messages'})
+
+
+def lio_read_lease_paths():
+    """CJ_LIO_READ_LEASE=1: the Lio read-only GETs join the existing retirement read lease (default off: none do).
+
+    Each admission check still reads the current retirement state; only the per-check connection is shared.
+    """
+    value=os.environ.get('CJ_LIO_READ_LEASE','0')
+    if value not in ('0','1'):raise ValueError('explicit_lio_read_lease_0_or_1_required')
+    return LIO_READ_PATHS if value=='1' else frozenset()
 
 
 def runtime_transaction(cursor):
