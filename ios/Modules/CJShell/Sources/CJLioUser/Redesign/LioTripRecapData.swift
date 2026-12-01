@@ -120,6 +120,12 @@ private enum LioRecapLocations {
             if let place {
                 return LioRecapPlace(name: .init(en: place.nameEN, zh: place.nameZH), visited: true)
             }
+            let libraryPrefix = "place:"
+            if stamp.placeKey.hasPrefix(libraryPrefix),
+               let known = LioPlaceRepository.bundled.place(id: String(stamp.placeKey.dropFirst(libraryPrefix.count))),
+               known.city == stamp.city, known.category != .hotel, known.category != .hub {
+                return LioRecapPlace(name: .init(en: known.nameEN, zh: known.nameZH), visited: true)
+            }
             guard let stop = compatibleStops.first(where: {
                 LioPassportPlaces.placeKey(city: stamp.city, nameZH: $0.place.nameZH, nameEN: $0.place.nameEN) == stamp.placeKey
             }) else { return nil }
