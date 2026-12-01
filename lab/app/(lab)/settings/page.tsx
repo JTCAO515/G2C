@@ -24,10 +24,12 @@ export default async function SettingsPage() {
 
       <h2>运行参数</h2>
       <form action={updateSettings} className="card grid" style={{ gap: 10 }}>
-        <label className="field">裁判（每行一个；裁判不给同厂商的回答打分，所以至少放三家）<textarea name="judges" defaultValue={settings.judges.join('\n')} /></label>
+        <label className="field">裁判池（每行一个；每轮从不同厂商里随机抽几位，裁判不给同厂商的回答打分）<textarea name="judges" defaultValue={settings.judges.join('\n')} style={{ minHeight: 140 }} /></label>
         <label className="field">出题模型（轮流）<textarea name="generators" defaultValue={settings.generators.join('\n')} /></label>
         <label className="field">反思模型（改提示词，轮流）<textarea name="reflectors" defaultValue={settings.reflectors.join('\n')} /></label>
         <div className="row">
+          <label className="field">每轮几位裁判<input type="number" name="judgesPerRound" defaultValue={settings.judgesPerRound} /></label>
+          <label className="field">每轮几个参照组选手<input type="number" name="refPerRound" defaultValue={settings.refPerRound} /></label>
           <label className="field">每个模型每天最多调用<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
           <label className="field">每几轮提一版新提示词<input type="number" name="evolveEvery" defaultValue={settings.evolveEvery} /></label>
           <label className="field">每几轮出一批新题<input type="number" name="generateEvery" defaultValue={settings.generateEvery} /></label>

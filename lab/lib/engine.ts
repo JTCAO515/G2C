@@ -15,7 +15,17 @@ export type Question = {
 type Contestant = { id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean };
 type Prompt = { id: string; text_zh: string; text_en: string };
 
-const LABELS = 'ABCDEFGHIJ'.split('');
+const LABELS = 'ABCDEFGHIJKLMNOP'.split('');
+
+/** judgesPerRound judges from different vendors, drawn at random from the pool each round. */
+export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
+  const chosen: string[] = [];
+  for (const model of shuffle(settings.judges)) {
+    if (chosen.length >= settings.judgesPerRound) break;
+    if (!chosen.some((c) => vendorOf(c) === vendorOf(model))) chosen.push(model);
+  }
+  return chosen;
+}
 
 function shuffle<T>(items: T[]): T[] {
   const a = [...items];
@@ -175,8 +185,15 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
 type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: string; fact_issue?: string } & Record<string, unknown>;
 
 export async function runRound(question: Question, settings: Settings): Promise<string> {
-  const contestants = await q<Contestant>(`select * from contestants where enabled order by grp desc, created_at`);
+  // The production group plays every round; reference models take turns, least-played first.
+  const prod = await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`);
+  const ref = await q<Contestant>(
+    `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
+     where c.enabled and c.grp <> 'prod' group by c.id order by count(a.id) asc, random() limit $1`,
+    [settings.refPerRound]);
+  const contestants = [...prod, ...ref].slice(0, LABELS.length);
   if (!contestants.length) throw new Error('没有启用的选手');
+  const judges = pickJudges(settings);
   const roundId = newId('r');
   await q(`insert into rounds (id, question_id, status) values ($1, $2, 'running')`, [roundId, question.id]);
   const labels = shuffle(LABELS.slice(0, contestants.length));
@@ -214,13 +231,13 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const rules = await activeRules();
   const { today } = chinaDates();
   const perAnswer = new Map<string, number[]>();
-  await Promise.all(settings.judges.map(async (judge) => {
+  await Promise.all(judges.map(async (judge) => {
     const visible = shuffle(answered.filter((a) => vendorOf(a.contestant.model) !== vendorOf(judge)));
     if (!visible.length) return;
     const judgmentId = newId('j');
     try {
       const reply = await callModel({
-        model: judge, purpose: 'judge', context: { labels: visible.map((v) => v.label) }, maxOutputTokens: 4096,
+        model: judge, purpose: 'judge', context: { labels: visible.map((v) => v.label) }, maxOutputTokens: 6000,
         system: judgeSystem(),
         messages: [{ role: 'user', content: judgeUser({ locale: question.locale, scenario: question.scenario, turns: question.turns, today, rules, reference: question.reference_answer, answers: visible }) }],
       });

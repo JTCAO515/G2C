@@ -184,6 +184,8 @@ export async function updateSettings(form: FormData) {
     generateEvery: num('generateEvery', 1, 1000, current.generateEvery),
     generatedPoolTarget: num('generatedPoolTarget', 0, 5000, current.generatedPoolTarget),
     maxProdVariants: num('maxProdVariants', 1, 10, current.maxProdVariants),
+    judgesPerRound: num('judgesPerRound', 1, 7, current.judgesPerRound),
+    refPerRound: num('refPerRound', 0, 12, current.refPerRound),
   });
   await logEvent('settings', '更新了设置');
   revalidatePath('/settings');

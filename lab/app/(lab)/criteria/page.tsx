@@ -20,7 +20,8 @@ export default async function Criteria() {
         <div><b>回避</b>：裁判不给同一厂商模型的回答打分；裁判看不到模型名，回答顺序每轮打乱。</div>
         <div><b>名次胜率</b>：每位裁判给本轮回答排名，排在前面的算赢，后面的算输。</div>
         <div><b>进抽查队列</b>：你出的题第一次作答；裁判给同一份回答的分数相差 ≥ {settings.reviewDisagreement} 分；有选手出错；其他轮次按 {Math.round(settings.reviewRandomRate * 100)}% 随机抽。</div>
-        <div><b>裁判</b>：{settings.judges.join('、')}（在“设置”里改）</div>
+        <div><b>裁判</b>：每轮从裁判池里抽 {settings.judgesPerRound} 位不同厂商的模型。答题的模型也当裁判，互相评，但不评自家。裁判池：{settings.judges.join('、')}（在“设置”里改）</div>
+        <div><b>选手</b>：上线组每轮都上；参照组每轮上 {settings.refPerRound} 个，近 24 小时答得最少的优先，所以各家轮流出场。</div>
       </div>
 
       <h2>代码检查（不经过模型）</h2>

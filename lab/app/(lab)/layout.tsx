@@ -21,6 +21,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
           <Link href="/review">抽查{queue?.n ? `（${queue.n}）` : ''}</Link>
           <Link href="/questions">题库与出题</Link>
           <Link href="/contestants">选手与提示词</Link>
+          <Link href="/routing">模型选型</Link>
           <Link href="/criteria">评分标准</Link>
           <Link href="/settings">设置</Link>
         </nav>

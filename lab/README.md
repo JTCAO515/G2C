@@ -17,7 +17,9 @@
 5. 裁判分歧大、你出的题、有人出错的轮次进抽查队列。
 6. 每隔几轮：取上线组第一名的提示词，交给反思模型（轮流）读它的低分题、同题高分回答、你的规则和改写答案，提出新版。删改任何一条底线句（事实、入境、保存、紧急、内部信息）的提案直接作废。上线组最多保留 3 个变体，跑够轮数还垫底的停用。
 
-上线组 = 现役模型（`qwen3.8-flash` 不思考），只比提示词；参照组 = 千问 max、DeepSeek、Claude、flash 开思考，用同一份现役提示词，看上限在哪。
+上线组 = 现役模型（`qwen3.8-flash` 不思考），只比提示词。参照组 = 12 家模型，全部走 Vercel AI Gateway 一把钥匙：千问 flash 开思考、千问 4 Max、DeepSeek V4 Pro、智谱 GLM-5.3、豆包 Seed 2.1、Kimi K3、MiniMax M3、GPT-6、Claude Opus 5.5、Gemini 4、Grok 4.7，用同一份现役提示词，每轮轮流上 6 个。裁判每轮从 7 家裁判池里抽 3 家不同厂商，答题的模型也当裁判，但不评自家。
+
+“模型选型”页按题型和语言列出每个模型的分数、耗时和样本数，是以后“哪类问题交给哪个模型”的路由训练数据。
 
 现役提示词和题库来自仓库快照 `data/repo-snapshot.json`，由 `python3 -B lab/scripts/sync_repo.py`（在仓库根目录运行）生成，记着来源提交。
 
@@ -38,7 +40,7 @@ LAB_FAKE_MODELS=1 npm run dev
 1. 新建 Vercel 项目，连这个仓库，Root Directory 设为 `lab`，Framework 选 Next.js。
 2. Storage → 加一个 Postgres（例如 Marketplace 里的 Neon），它会写入 `DATABASE_URL`。表在第一次访问时自动建好并灌入题库。
 3. Environment Variables：`LAB_PASSWORD`（必填）、`CRON_SECRET`（随机长串）。模型走 Vercel AI Gateway，部署在 Vercel 上会自动用项目身份，也可以另设 `AI_GATEWAY_API_KEY`。要直连百炼就加 `DASHSCOPE_API_KEY`，再把选手模型写成 `dashscope/qwen3.8-flash`。
-4. 部署。`vercel.json` 里的 Cron 每 10 分钟调一次 `/api/tick`；Hobby 套餐的 Cron 频率有限制，要全天候就用 Pro。
+4. 部署。`vercel.json` 里的 Cron 每 5 分钟调一次 `/api/tick`（需要 Pro 套餐）；`lab/` 没变的提交跳过构建。
 5. 绑一个自己的域名：默认的 vercel.app 域名在中国大陆经常打不开。
 
 ## 费用和保护
