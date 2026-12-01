@@ -5,9 +5,9 @@ import XCTest
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
-                    "--lio-translation-relay-preview", "-cj.ui.language.v1", "en"]
-        func enter(_ flags: [String]) {
-            app.launchArguments = base + flags
+                    "--lio-translation-relay-preview"]
+        func enter(_ flags: [String], language: String = "en", appearance: String = "light") {
+            app.launchArguments = base + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance] + flags
             app.launch()
             let tool = app.buttons["lio.tools.translation"]
             XCTAssertTrue(tool.waitForExistence(timeout: 8))
@@ -44,6 +44,15 @@ import XCTest
         XCTAssertTrue(retry.exists)
         XCTAssertLessThan(error.staticTexts.firstMatch.frame.maxY, retry.frame.minY)
         recordToolState(app, "ru-5-translation-error")
+        app.terminate()
+
+        for (language, appearance) in [("en", "dark"), ("zh-Hans", "light"), ("zh-Hans", "dark")] {
+            enter(["--lio-rd-tool-states"], language: language, appearance: appearance)
+            XCTAssertTrue(empty.waitForExistence(timeout: 6))
+            XCTAssertEqual(empty.staticTexts.firstMatch.label, language == "en" ? "Translations appear here" : "译文会显示在这里")
+            recordToolState(app, "ru-5-\(language)-\(appearance)")
+            app.terminate()
+        }
     }
 
     @objc func testRedesignNearbyStatesKeepSettingsAndRetry() {
