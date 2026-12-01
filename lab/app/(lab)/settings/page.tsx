@@ -14,12 +14,24 @@ export default async function SettingsPage() {
   return (
     <>
       <h1>设置</h1>
-      <h2>密钥</h2>
-      <div className="card small grid" style={{ gap: 4 }}>
-        <div>Vercel AI Gateway：{keys.gateway ? <span className="tag good">已配置</span> : <span className="tag bad">未配置</span>}　（AI_GATEWAY_API_KEY，或部署在 Vercel 上时自动使用项目身份）</div>
-        <div>百炼直连：{keys.dashscope ? <span className="tag good">已配置</span> : <span className="tag">未配置</span>}　（DASHSCOPE_API_KEY，只有写成 dashscope/… 的选手用）</div>
-        {keys.fake && <div><span className="tag warn">假模型模式</span>　LAB_FAKE_MODELS=1：回答和分数都是随机生成的，只用来试页面。</div>}
-        <div className="muted">密钥只在 Vercel 环境变量里设置，页面上不显示也不能修改。现役提示词来自仓库提交 {sourceCommit.slice(0, 8)}。</div>
+      <h2>六家供应商的密钥</h2>
+      <p className="small muted">在 Vercel 项目 Settings → Environment Variables 里按下表的变量名填写（Production 和 Preview 都勾上），保存后重新部署才生效。没填密钥的供应商，它的选手和裁判自动跳过，不算失败。</p>
+      <table>
+        <thead><tr><th>供应商</th><th>密钥变量</th><th>状态</th><th>接口地址（可用对应的 _BASE_URL 变量改）</th></tr></thead>
+        <tbody>
+          {keys.providers.map((p) => (
+            <tr key={p.id}>
+              <td>{p.name}<div className="small muted">模型写成 {p.id}/…</div></td>
+              <td className="small"><code>{p.keyEnv}</code>{p.id === 'google' && <div className="muted">或 GEMINI_API_KEY</div>}</td>
+              <td>{p.ready ? <span className="tag good">已配置</span> : <span className="tag">未配置</span>}</td>
+              <td className="small muted">{p.base}<div><a href={p.console} target="_blank" rel="noreferrer">去控制台拿密钥</a></div></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="small muted" style={{ marginTop: 8 }}>
+        {keys.fake && <span className="tag warn" style={{ marginRight: 6 }}>假模型模式</span>}
+        密钥只在环境变量里，页面上不显示也不能修改。火山方舟的模型名可以写控制台里的模型 ID，也可以写你建的推理接入点 ID（ep-…）。现役提示词来自仓库提交 {sourceCommit.slice(0, 8)}。
       </div>
 
       <h2>运行参数</h2>
@@ -49,7 +61,7 @@ export default async function SettingsPage() {
           {!usage.length && <tr><td colSpan={5} className="muted">今天还没有调用。</td></tr>}
         </tbody>
       </table>
-      <p className="small muted">费用以 Vercel AI Gateway 和百炼控制台的账单为准；这里只计次数和 token。</p>
+      <p className="small muted">费用以各家控制台的账单为准；这里只计次数和 token。</p>
 
       {health.length > 0 && (
         <>

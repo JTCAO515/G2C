@@ -26,7 +26,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
           <Link href="/settings">设置</Link>
         </nav>
         <span className="status">
-          {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.gateway && !keys.dashscope ? <span className="tag bad">未配置模型密钥</span> : null}
+          {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
           {settings.paused ? <span className="tag warn">已暂停</span> : <span className="tag good">自动运行中</span>}
           {passwordRequired() && (
             <form action={logout} className="inline"><button className="link small" type="submit">退出</button></form>

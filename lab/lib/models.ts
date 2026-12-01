@@ -1,9 +1,8 @@
 // Every model call goes through here: the daily cap, the failure breaker and the usage counter apply to all
-// of them. Models are named the AI Gateway way ("vendor/model"). "dashscope/<model>" calls Alibaba Bailian
-// directly with DASHSCOPE_API_KEY, which is how production Lio reaches qwen today.
+// of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
 import { generateText, type ModelMessage } from 'ai';
-import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { envFlag } from './config';
+import { languageModel, providerReady, providerStatus } from './providers';
 import { getSettings, q } from './db';
 import { fakeReply, type Purpose } from './fake';
 
@@ -21,29 +20,21 @@ export type CallResult = { text: string; inputTokens: number; outputTokens: numb
 
 export class ModelUnavailable extends Error {}
 
-export const vendorOf = (model: string) => (model.startsWith('dashscope/') ? 'alibaba' : model.split('/')[0]);
+export const vendorOf = (model: string) => model.split('/')[0];
+
+/** In fake mode every model is available; otherwise only those whose provider key is set. */
+export function available(model: string): boolean {
+  return fakeMode() || providerReady(model);
+}
 
 export function fakeMode(): boolean {
   return envFlag('LAB_FAKE_MODELS');
 }
 
 export function keyStatus() {
-  return {
-    gateway: !!(process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN),
-    dashscope: !!process.env.DASHSCOPE_API_KEY,
-    fake: fakeMode(),
-  };
+  const providers = providerStatus();
+  return { providers, anyReady: providers.some((p) => p.ready), fake: fakeMode() };
 }
-
-const dashscope = (thinking: boolean | undefined) =>
-  createOpenAICompatible({
-    name: 'dashscope',
-    baseURL: process.env.DASHSCOPE_BASE_URL || 'https://dashscope.aliyuncs.com/compatible-mode/v1',
-    apiKey: process.env.DASHSCOPE_API_KEY,
-    includeUsage: true,
-    // Bailian reads enable_thinking from the request body.
-    transformRequestBody: (body) => (thinking === undefined ? body : { ...body, enable_thinking: thinking }),
-  });
 
 function today(): string {
   return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
@@ -89,16 +80,13 @@ export async function callModel(input: CallInput): Promise<CallResult> {
       const text = await fakeReply(input);
       result = { text, inputTokens: 0, outputTokens: 0, latencyMs: Date.now() - started };
     } else {
-      const direct = input.model.startsWith('dashscope/');
+      const chosen = languageModel(input.model, input.thinking);
       const response = await generateText({
-        model: direct ? dashscope(input.thinking).chatModel(input.model.slice('dashscope/'.length)) : input.model,
+        model: chosen.model,
         system: input.system,
         messages: input.messages,
         maxOutputTokens: input.maxOutputTokens ?? 4096,
-        // Contestants say explicitly whether they think; judges and writers use the model's own default.
-        ...(direct
-          ? {}
-          : { reasoning: input.thinking === undefined ? ('provider-default' as const) : input.thinking ? ('medium' as const) : ('none' as const) }),
+        ...(chosen.reasoning ? { reasoning: chosen.reasoning } : {}),
         abortSignal: AbortSignal.timeout(150_000),
       });
       result = {

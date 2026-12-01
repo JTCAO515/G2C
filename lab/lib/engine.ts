@@ -5,7 +5,7 @@ import type { ModelMessage } from 'ai';
 import { runChecks, ruleRate, type QuestionChecks } from './checks';
 import { TICK_BUDGET_MS, type Settings } from './config';
 import { getSettings, invariants, json, logEvent, newId, one, q, saveSettings } from './db';
-import { callModel, chinaDates, parseJsonObject, vendorOf } from './models';
+import { available, callModel, chinaDates, parseJsonObject, vendorOf } from './models';
 import { contestantSystem, DIMENSIONS, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser } from './prompts';
 
 export type Question = {
@@ -20,7 +20,7 @@ const LABELS = 'ABCDEFGHIJKLMNOP'.split('');
 /** judgesPerRound judges from different vendors, drawn at random from the pool each round. */
 export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
   const chosen: string[] = [];
-  for (const model of shuffle(settings.judges)) {
+  for (const model of shuffle(settings.judges.filter(available))) {
     if (chosen.length >= settings.judgesPerRound) break;
     if (!chosen.some((c) => vendorOf(c) === vendorOf(model))) chosen.push(model);
   }
@@ -49,7 +49,9 @@ async function counter(key: string, add = 0): Promise<number> {
   return row?.value ?? 0;
 }
 
-async function rotate(key: string, list: string[]): Promise<string> {
+async function rotate(key: string, all: string[]): Promise<string> {
+  const list = all.filter(available); // skip providers whose key is not set
+  if (!list.length) throw new Error('没有配置好密钥的模型可用');
   const n = await counter(`rotate:${key}`, 1);
   return list[(n - 1) % list.length];
 }
@@ -186,11 +188,12 @@ type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: s
 
 export async function runRound(question: Question, settings: Settings): Promise<string> {
   // The production group plays every round; reference models take turns, least-played first.
-  const prod = await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`);
-  const ref = await q<Contestant>(
+  // Contestants whose provider key is not set sit out instead of failing.
+  const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => available(c.model));
+  const ref = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
-     where c.enabled and c.grp <> 'prod' group by c.id order by count(a.id) asc, random() limit $1`,
-    [settings.refPerRound]);
+     where c.enabled and c.grp <> 'prod' group by c.id order by count(a.id) asc, random()`,
+  )).filter((c) => available(c.model)).slice(0, settings.refPerRound);
   const contestants = [...prod, ...ref].slice(0, LABELS.length);
   if (!contestants.length) throw new Error('没有启用的选手');
   const judges = pickJudges(settings);

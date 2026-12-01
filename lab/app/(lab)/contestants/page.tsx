@@ -40,9 +40,9 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
 
       <form action={addContestant} className="card grid" style={{ gap: 10, marginTop: 16 }}>
         <b>加一个选手</b>
-        {error === 'model' && <span className="small" style={{ color: 'var(--bad)' }}>模型名要写成“厂商/模型”，例如 zai/glm-4.5</span>}
+        {error === 'model' && <span className="small" style={{ color: 'var(--bad)' }}>模型名要写成“供应商/模型”，例如 deepseek/deepseek-v4-pro</span>}
         <div className="row">
-          <label className="field">模型（AI Gateway 的写法；直连百炼写 dashscope/qwen3.8-flash）<input type="text" name="model" placeholder="moonshotai/kimi-k2" required /></label>
+          <label className="field">模型（供应商/模型名：dashscope/、deepseek/、volcengine/、zhipu/、openai/、google/ 开头，后面写该家控制台里的模型名）<input type="text" name="model" placeholder="zhipu/glm-5.2" required /></label>
           <label className="field">显示名<input type="text" name="label" placeholder="Kimi" /></label>
           <label className="field">提示词
             <select name="prompt_id" defaultValue="p-baseline">
