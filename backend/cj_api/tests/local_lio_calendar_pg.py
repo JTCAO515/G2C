@@ -44,7 +44,7 @@ def exercise(root,conninfo):
     auth=root/'auth';dev_auth.init(auth,[SUBJECT,OUTSIDE])
     config=root/'connection.json';config.write_text(json.dumps(conninfo));now=int(time.time())
     meter=root/'meter.json';meter.write_text(json.dumps(dict(version='CJ-LOCAL-RUN@2',current=dict(meter=dict(
-        unit='provider_call',budget=200,period_start=now-60,period_end=int(DEMO_DEADLINE.timestamp()),
+        unit='provider_call',budget=200,period_start=now-60,period_end=max(int(DEMO_DEADLINE.timestamp()),now+86400),
         max_steps=24,max_tools=12,max_output=65536,max_seconds=600),
         output_limits=dict(model=12000,tool=48000,memory=12000)),history=[])))
     context=load_run_context(meter);database=LocalDatabase(config,run_context=context,travel_context=True,needs_context=True)

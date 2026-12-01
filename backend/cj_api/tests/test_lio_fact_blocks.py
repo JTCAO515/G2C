@@ -160,7 +160,10 @@ class RealAnswerPath(unittest.TestCase):
                 yield json.dumps(dict(version='MODEL-tool-turn.1', kind='answer', answer=dict(zh='好。', en='OK.'), calls=[]))
         worker = Worker()
         worker.provider = provider
-        with patch.dict(os.environ, {'CJ_LIO_FACT_BLOCKS': switch}):
+        # The answer path reads today's date itself; pin it so the reviewed entries
+        # (which expire) are judged on TODAY and not on the day the suite runs.
+        with patch.dict(os.environ, {'CJ_LIO_FACT_BLOCKS': switch}), \
+                patch.object(blocks, '_today', lambda today: TODAY if today is None else today):
             chunks = list(tools.answer(worker, binding, [dict(role='user', content=question)], lio_locale='zh'))
         return systems[0], [chunk for chunk in chunks if type(chunk).__name__ == 'LioCitation']
 

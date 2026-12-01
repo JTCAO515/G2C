@@ -39,7 +39,7 @@ def exercise(root,conninfo,*,basic_memory=False,fallback_only=False,max_steps=24
     auth=root/'auth';dev_auth.init(auth,[SUBJECT]);now=int(time.time())
     config=root/'connection.json';config.write_text(json.dumps(conninfo))
     meter=root/'meter.json';meter.write_text(json.dumps(dict(version='CJ-LOCAL-RUN@2',current=dict(meter=dict(
-        unit='provider_call',budget=800,period_start=now-60,period_end=int(DEMO_DEADLINE.timestamp()),
+        unit='provider_call',budget=800,period_start=now-60,period_end=max(int(DEMO_DEADLINE.timestamp()),now+86400),
         max_steps=max_steps,max_tools=12,max_output=65536,max_seconds=600),output_limits=dict(model=12000,tool=48000,memory=1000)),history=[])))
     context=load_run_context(meter);database=LocalDatabase(config,run_context=context,travel_context=True,needs_context=True)
     selected_slots=['travel.pace']if preference_locale is None else['lodging.style','travel.interests']
