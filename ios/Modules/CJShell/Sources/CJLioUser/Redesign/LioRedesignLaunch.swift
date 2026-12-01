@@ -1,6 +1,11 @@
 import Foundation
 
 extension LioLaunchMotion {
+    /// Only Chat has the portrait that receives the launch seal. Other initial tabs reveal directly.
+    static func skipOutsideChat(enabled: Bool, tab: LioTab) {
+        if enabled && tab != .chat { played = true }
+    }
+
     /// Shares the existing process-wide latch with the original avatar entrance.
     static func claim(reduceMotion: Bool) -> Bool {
         guard !played else { return false }

@@ -356,6 +356,7 @@ public struct LioHome<MenuContent: View>: View {
         let canObserve = scenePhase == .active && pending == nil && !restoringChat && session?.available != false
         let tripCard = latestTripCard
         let tripPlan = tripPlan
+        let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
         LioTabContainer(language: language, router: router) {
             chat
         } trips: {

@@ -11,6 +11,18 @@ struct LioRedesignLaunchTests {
         #expect(LioTheme.Motion.returnNod == 0.300)
     }
 
+    @Test @MainActor func launchDoesNotReplayWhenTheAppOpensOnTrips() {
+        let saved = LioLaunchMotion.played
+        defer { LioLaunchMotion.played = saved }
+        LioLaunchMotion.played = false
+        LioLaunchMotion.skipOutsideChat(enabled: false, tab: .trips)
+        #expect(!LioLaunchMotion.played)
+        LioLaunchMotion.skipOutsideChat(enabled: true, tab: .chat)
+        #expect(!LioLaunchMotion.played)
+        LioLaunchMotion.skipOutsideChat(enabled: true, tab: .trips)
+        #expect(!LioLaunchMotion.claim(reduceMotion: false))
+    }
+
     @Test @MainActor func oneLaunchPerProcessEvenWithReduceMotion() {
         let saved = LioLaunchMotion.played
         defer { LioLaunchMotion.played = saved }
