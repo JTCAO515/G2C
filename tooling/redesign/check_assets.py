@@ -12,6 +12,8 @@ from pillow_heif import register_heif_opener
 ROOT = Path(__file__).resolve().parents[2]
 RESOURCES = ROOT / "ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign"
 CATALOG = "RedesignAssets.xcassets"
+SUPPORT_FILES = {"assets.v1.json", "LioHowTo.v1.json", "NOTICE.md"}
+FONT_SUFFIXES = {".otf", ".txt", ".md"}
 BUDGET = 6_000_000
 LIMITS = {"cover": 220_000, "idea": 70_000, "option": 30_000, "howto": 45_000,
           "sticker": 90_000, "launch": 90_000}
@@ -73,7 +75,7 @@ def validate_entry(row):
         raise ValueError(f"{asset_id}: dimensions must fit {max_width}×{max_height} at that aspect ratio")
 
 
-def image_bytes(imageset, row):
+def validate_image(imageset, row):
     asset_id = row["id"]
     entries = read_json(imageset / "Contents.json")["images"]
     if len(entries) != 1 or entries[0].get("scale") != "3x" or entries[0].get("idiom") != "universal":
@@ -100,7 +102,29 @@ def image_bytes(imageset, row):
         image.load()
         if row["kind"] == "sticker" and ("A" not in image.getbands() or image.getchannel("A").getextrema()[0] == 255):
             raise ValueError(f"{asset_id}: sticker needs transparency")
-    return size_bytes
+    return image_path, size_bytes
+
+
+def is_support_file(path, resources):
+    relative = path.relative_to(resources)
+    if len(relative.parts) == 1:
+        expected = relative.name in SUPPORT_FILES
+    elif relative.parts[0] == CATALOG:
+        expected = relative.name == "Contents.json"
+    else:
+        expected = relative.parts[0] == "Fonts" and relative.suffix.lower() in FONT_SUFFIXES
+    if not expected:
+        return False
+
+    try:
+        if relative.suffix == ".json":
+            return isinstance(read_json(path), (dict, list))
+        if relative.suffix == ".otf":
+            with path.open("rb") as font:
+                return font.read(4) == b"OTTO"
+        return "\0" not in path.read_text(encoding="utf-8")
+    except ValueError:
+        return False
 
 
 def validate(resources=RESOURCES, *, budget=BUDGET):
@@ -115,6 +139,7 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
         assets[imageset.stem] = imageset
 
     ids = set()
+    registered = set()
     total = 0
     for row in rows:
         validate_entry(row)
@@ -123,9 +148,17 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
         ids.add(row["id"])
         if (imageset := assets.pop(row["asset"], None)) is None:
             raise ValueError(f"{row['id']}: missing or duplicate catalog asset {row['asset']}")
-        total += image_bytes(imageset, row)
+        image_path, size_bytes = validate_image(imageset, row)
+        registered.add(image_path)
+        total += size_bytes
     if assets:
         raise ValueError(f"unregistered catalog assets: {', '.join(sorted(assets))}")
+    unregistered = sorted(
+        str(path.relative_to(resources)) for path in resources.rglob("*")
+        if path.is_file() and path not in registered and not is_support_file(path, resources)
+    )
+    if unregistered:
+        raise ValueError(f"unregistered resource files: {', '.join(unregistered)}")
     if total > budget:
         raise ValueError(f"bitmap budget exceeded: {total} > {budget} bytes")
     return len(rows), total
