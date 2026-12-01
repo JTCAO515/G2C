@@ -201,6 +201,15 @@ def _run_worker(runtime, *, tool_evidence=None,runtime_manifest=None,app_smoke_m
         return _worker_loop(runtime,services,tools,database,lio_confirmation,bindings)
 
 
+def _run_once_isolating(run_once,*args,**kwargs):
+    """CJ_WORKER_ISOLATE_SCOPE_FAILURES: one account's failed run keeps the worker (and every other account) available."""
+    from cj_api.worker_concurrency import ScopeFailure
+    try:return run_once(*args,**kwargs)
+    except ScopeFailure as failure:
+        print('ALERT scope_failure error_type='+str(failure),file=sys.stderr,flush=True)
+        return failure.results
+
+
 def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,*,smoke_capture=None,simulator=None):
     from cj_api.rejected_intake_capture import RejectedIntakeSink,use_rejected_intake_sink
     rejected=RejectedIntakeSink('/rejected-intakes')
@@ -212,7 +221,7 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
             rejected.prune()
             with use_rejected_intake_sink(rejected),worker_pulse(), \
                     (nullcontext() if simulator is None else simulator.execution_lock):
-                outcomes=run_worker.run_once(database,services.model,runtime.auth,tools_configuration=tools,real_services=services,account_admission=True,
+                outcomes=_run_once_isolating(run_worker.run_once,database,services.model,runtime.auth,tools_configuration=tools,real_services=services,account_admission=True,
                     hk_beta_b_run_credential=True,
                     hk_assembly_scopes=frozenset(scope_for(ISSUER,subject) for subject in runtime.assembly_subjects),
                     hk_demo_scopes=frozenset(scope_for(ISSUER,subject) for subject in runtime.demo_subjects),

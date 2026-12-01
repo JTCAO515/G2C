@@ -87,7 +87,7 @@ struct LioTripCanvasView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .lioPage()
-        .navigationTitle(language.text("Trip canvas", "行程画布"))
+        .navigationTitle(LioNaming.editTrip.text(language))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(LioTheme.paper, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
