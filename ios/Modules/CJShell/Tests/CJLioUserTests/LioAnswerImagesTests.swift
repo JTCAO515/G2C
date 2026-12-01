@@ -42,7 +42,7 @@ struct LioAnswerImagesTests {
         }
     }
 
-    @Test(.enabled(if: LioHowToCatalog.bundleURL != nil, "RA-3 has not shipped its bundled guide catalog"))
+    @Test
     @MainActor func bundledGuidesHaveAllStepArtwork() throws {
         let url = try #require(LioHowToCatalog.bundleURL)
         let guides = try LioHowToCatalog.decode(Data(contentsOf: url))
