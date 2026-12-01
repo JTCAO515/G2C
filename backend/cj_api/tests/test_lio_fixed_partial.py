@@ -287,8 +287,50 @@ class ProjectionRefusal(unittest.TestCase):
         self.assertIn('LIO_PLANNING_PROJECTION_REJECTED', logs)
         self.assertNotIn('SALVAGED', logs)
 
+    def run_real(self, items, tail, *, on=True):
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: on), \
+                self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            published, events, _, _ = scenario(items, tail=tail, env={})
+        return published, events, '\n'.join(logs.output)
+
+    def test_two_items_quoting_the_same_words_no_longer_stop_the_plan(self):
+        # Opus review of #2234: the model gives 故宫 and 景山 the one quote 「第一天故宫和景山」; the projection refuses the pair as a
+        # duplicate though each projects alone (the real fields_for, nothing patched). Very likely Hong Kong v3 plan3.
+        items = [loose_item('故宫', '第一天故宫和景山'), loose_item('景山', '第一天故宫和景山')]
+        published, _, logs = self.run_real(items, WISH_TEXT, on=False)
+        self.assertEqual(published, [])
+        self.assertIn('reason=duplicate_fixed', logs)
+        published, events, logs = self.run_real(items, WISH_TEXT)
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertEqual(followup.count('「第一天故宫和景山」'), 1)
+        self.assertIn('LIO_FIXED_PROJECTION_SALVAGED', logs)
+        self.assertNotIn('故宫', logs)
+
+    def test_a_set_aside_item_and_an_incomplete_item_are_both_named(self):
+        first, second = self.refusing('颐和园')
+        with first, second, patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario([loose_item('颐和园', '第二天颐和园'), loose_item('故宫', '第一天故宫和景山')],
+                                               tail=WISH_TEXT, env={})
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertIn('「第二天颐和园」', followup)                          # set aside by the projection
+        self.assertIn('「第一天故宫和景山」', followup)                      # incomplete, judged by partial save
+        self.assertNotIn('另外', followup)
+
+    def test_a_set_aside_item_that_was_declared_fixed_is_named_not_reported_as_missing(self):
+        quote = '第二天颐和园，这项安排已确定，保持不变'
+        first, second = self.refusing('颐和园')
+        with first, second, patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario([loose_item('颐和园', quote)], tail=quote + '。', env={})
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertIn('「' + quote + '」', followup)
+        self.assertNotIn('另外', followup)
+
     def test_the_reason_is_a_code_word_never_the_message(self):
         from cj_api.lio_national_intake import projection_reason
         self.assertEqual(projection_reason(ValueError('unbound fixed arrangement')), 'unbound_fixed')
+        self.assertEqual(projection_reason(ValueError('duplicate item')), 'duplicate_fixed')
         other = projection_reason(ValueError('value 第二天颐和园 is not allowed'))
         self.assertRegex(other, r'^other_[0-9a-f]{12}$')

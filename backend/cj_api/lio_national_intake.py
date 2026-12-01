@@ -592,7 +592,8 @@ def keep_fixed(intake,kept):
 
 _PROJECTION_REASONS={'structured trip event required':'trip_event',
                      'stated timezone differs from the confirmed destination':'trip_timezone',
-                     'unbound fixed arrangement':'unbound_fixed'}
+                     'unbound fixed arrangement':'unbound_fixed',
+                     'duplicate item':'duplicate_fixed'}
 
 
 def projection_reason(error):
@@ -606,8 +607,11 @@ def salvage_fixed(intake,city_reference,turns,binding):
     with only the fixed items that project on their own, or None.
 
     None when the request without any fixed item is refused too (the refusal is not about the fixed items: the caller
-    refuses as before) or when every item projects (nothing to set aside). `dropped` are the refused items as the model gave
-    them; the caller names each in the follow-up. The detail ambiguity the intake carried stays with the kept items.
+    refuses as before) or when every item projects (nothing to set aside). Items are added one at a time and kept only while
+    the kept set still projects (two items quoting the same words are refused together as a duplicate, though each projects
+    alone: Hong Kong v3 plan3). `dropped` are the refused items as the model gave them, without the ones whose words a kept
+    item already carries; the caller names each in the follow-up. The detail ambiguity the intake carried stays with the
+    kept items.
     """
     items=intake.extraction['fields'].get('fixed_items',[])
     if not items:return None
@@ -621,15 +625,13 @@ def salvage_fixed(intake,city_reference,turns,binding):
     except refused:return None
     kept=[]
     for index in range(len(items)):
-        try:project([index])
+        try:project([*kept,index])
         except refused:continue
         kept.append(index)
     if len(kept)==len(items):return None
-    try:reduced,fields,checked=project(kept)
-    except refused:
-        kept=[]
-        reduced,fields,checked=project([])
-    return reduced,fields,checked,[items[i] for i in range(len(items)) if i not in kept]
+    reduced,fields,checked=project(kept)
+    carried={items[i].get('description') for i in kept}
+    return reduced,fields,checked,[items[i] for i in range(len(items)) if i not in kept and items[i].get('description') not in carried]
 
 
 # Current data8 notation compiler; legacy parse functions above remain unchanged.
