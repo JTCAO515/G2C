@@ -88,7 +88,8 @@ struct LioTripHeroHeader: View {
             } else {
                 photo.overlay(alignment: .bottom) {
                     caption(overPhoto: true)
-                        .padding(LioTheme.Spacing.gutter)
+                        .padding(.horizontal, LioTheme.Spacing.gutter)
+                        .padding(.bottom, LioTheme.Spacing.xs)
                 }
             }
         }
@@ -111,15 +112,17 @@ struct LioTripHeroHeader: View {
         .accessibilityHidden(true)
     }
 
-    private func caption(overPhoto: Bool) -> some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .bottom, spacing: LioTheme.Spacing.sm) {
-                cityAndDate(overPhoto: overPhoto)
+    @ViewBuilder private func caption(overPhoto: Bool) -> some View {
+        if overPhoto {
+            HStack(alignment: .bottom, spacing: LioTheme.Spacing.xs) {
+                cityAndDate(overPhoto: true)
                 Spacer(minLength: 0)
-                phase
+                phase.fixedSize(horizontal: false, vertical: true)
             }
+            .frame(maxWidth: .infinity)
+        } else {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                cityAndDate(overPhoto: overPhoto)
+                cityAndDate(overPhoto: false)
                 phase
             }
             .frame(maxWidth: .infinity, alignment: .leading)
