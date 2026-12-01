@@ -1,3 +1,4 @@
+import Darwin
 import Foundation
 
 /// The first explicit arrival at each place, scoped to the account's message directory.
@@ -75,7 +76,20 @@ import Foundation
 
     private func validateAccess() throws {
         guard isCurrent() else { throw CancellationError() }
-        guard file.resolvingSymlinksInPath().path == file.path else { throw Failure.unexpectedPath }
+        // lstat checks the original entry, including links whose target does not exist.
+        try validatePath(directory, type: S_IFDIR)
+        try validatePath(file, type: S_IFREG)
+    }
+
+    private func validatePath(_ url: URL, type: mode_t) throws {
+        var entry = stat()
+        if lstat(url.path, &entry) == 0 {
+            guard entry.st_mode & S_IFMT == type, entry.st_uid == getuid() else { throw Failure.unexpectedPath }
+            if type == S_IFDIR && entry.st_mode & 0o077 != 0 { throw Failure.unexpectedPath }
+            if type == S_IFREG && entry.st_nlink != 1 { throw Failure.unexpectedPath }
+        } else if errno != ENOENT {
+            throw Failure.unexpectedPath
+        }
     }
 
     private func read() throws -> Archive {

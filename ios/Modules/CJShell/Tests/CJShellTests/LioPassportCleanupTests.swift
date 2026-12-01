@@ -1,12 +1,15 @@
 import CJCleanupClient
 import CJLioUser
+import Darwin
 import Foundation
 import Testing
 @testable import CJShell
 
 @MainActor struct LioPassportCleanupTests {
     @Test func accountDeletionRemovesOnlyTheSelectedPassportEvenWhenTheArchiveIsUnreadable() throws {
-        let root = FileManager.default.temporaryDirectory.resolvingSymlinksInPath()
+        let physical = try #require(realpath(FileManager.default.temporaryDirectory.path, nil))
+        defer { free(physical) }
+        let root = URL(fileURLWithPath: String(cString: physical))
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         let selected = root.appendingPathComponent("selected", isDirectory: true)
         let adjacent = root.appendingPathComponent("adjacent", isDirectory: true)
