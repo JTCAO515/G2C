@@ -84,11 +84,14 @@ struct LioIdeaCard: View {
                     }
                     if language == .english {
                         Text(idea.title.en).lioTypeface(.secondary).foregroundStyle(LioTheme.ink)
+                            .lineLimit(separatesTitle ? nil : 1)
                     }
                     Text(hook).lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                        .lineLimit(separatesTitle ? nil : 2)
                 }
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(LioTheme.Spacing.xs)
+                .padding(.horizontal, LioTheme.Spacing.xs)
+                .padding(.vertical, LioTheme.Spacing.xxs)
             }
             .frame(width: width)
             .frame(minHeight: 176, alignment: .topLeading)
