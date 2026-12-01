@@ -1143,8 +1143,8 @@ import CryptoKit
             let chinese = language == "zh-Hans"
             for dark in [false, true] {
                 let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
-                let base = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-stable", "-cj.ui.language.v1", language]
-                    + (dark ? ["--lio-thinking-dark-acceptance"] : [])
+                let base = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-stable",
+                            "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", dark ? "dark" : "light"]
                 for redesign in [false, true] {
                     app.launchArguments = base + (redesign ? ["--lio-thinking-redesign"] : [])
                     app.launch()
