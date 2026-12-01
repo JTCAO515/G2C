@@ -57,7 +57,7 @@ def perf_stream_enabled(scope=None):
         subjects = json.loads(raw)
         if type(subjects) is not list or any(type(subject) is not str or not subject for subject in subjects):
             raise ValueError
-    except ValueError:
+    except (ValueError, RecursionError):  # a very deeply nested value raises RecursionError, not ValueError: still off
         logging.getLogger('cj_usage.audit').warning('LIO_PERF_STREAM_SUBJECTS_UNREADABLE')
         return False
     if scope is None:

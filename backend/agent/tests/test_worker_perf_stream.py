@@ -70,7 +70,7 @@ def test_the_subject_list_narrows_the_switch_to_named_accounts():
             assert perf_stream_enabled(other) is False and perf_stream_enabled() is False
         with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': '[]'}):
             assert perf_stream_enabled(named) is False  # an empty list names nobody
-        for bad in ('not json', '{"a":1}', '[1]', '[""]', '"named-account"', 'null'):
+        for bad in ('not json', '{"a":1}', '[1]', '[""]', '"named-account"', 'null', '[' * 100000, '["x",' * 50000):
             with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': bad}):
                 assert perf_stream_enabled(named) is False, bad
     with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM': '0', 'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': '["named-account"]'}):
