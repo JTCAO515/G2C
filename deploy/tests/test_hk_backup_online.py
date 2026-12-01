@@ -43,3 +43,42 @@ def test_barrier_gives_up_without_holding_anything(monkeypatch):
     with pytest.raises(ValueError, match='online_backup_release_barrier_unavailable'):
         with checkpoint.online_release_barrier(connection):pass
     assert set(connection.statements) == {'SELECT pg_try_advisory_lock'}
+
+
+class GateConnection:
+    def __init__(self):self.events = []
+
+    def __enter__(self):return self
+
+    def __exit__(self, *exc):return False
+
+    def execute(self, statement, parameters=None):self.events.append(statement)
+
+    def transaction(self):
+        events = self.events
+
+        class Transaction:
+            def __enter__(self):events.append('BEGIN')
+
+            def __exit__(self, *exc):events.append('END')
+        return Transaction()
+
+
+@pytest.mark.parametrize('online', [False, True])
+def test_runtime_gate_reads_the_release_behind_the_barrier_only_when_online(monkeypatch, online):
+    from deploy.hk import entrypoint
+    connection = GateConnection()
+    seen = []
+    monkeypatch.setenv('CJ_BACKUP_ONLINE', '1' if online else '0')
+    monkeypatch.setattr(entrypoint, 'authorization', lambda: None)
+    monkeypatch.setattr(entrypoint.local_postgres, 'require_serving', lambda control: None)
+    monkeypatch.setattr(entrypoint, 'local_database_target', lambda: False)
+    monkeypatch.setattr(entrypoint, 'control', lambda: 'control')
+    monkeypatch.setattr(entrypoint.checkpoint, 'require_release',
+                        lambda c, control: seen.append(list(connection.events)) or {'lineage': 'x'})
+    database = type('Database', (), {'_open_runtime_connection': lambda self: connection})()
+    entrypoint._runtime_gate(database, None)
+    if online:
+        assert seen == [['BEGIN', 'SELECT pg_advisory_xact_lock_shared(%s)']] and connection.events[-1] == 'END'
+    else:
+        assert seen == [[]] and connection.events == []
