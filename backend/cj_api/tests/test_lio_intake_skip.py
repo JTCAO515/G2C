@@ -1,0 +1,67 @@
+"""Latency switch CJ_LIO_SKIP_INTAKE (default off): the rule only skips surely-generic first questions and changes nothing after."""
+import json
+import os
+from datetime import date
+from unittest.mock import patch
+
+import pytest
+
+from cj_api import lio_intake_skip as skip
+from test_lio_planning_flow import answer, context, flow, run
+
+GENERIC = ['外国游客在中国怎么用支付宝？', '刚到中国怎么上网？Google 和 WhatsApp 能用吗？', '在中国吃饭有什么礼仪要注意吗？',
+           '美国护照能用 240 小时过境免签吗？需要什么条件？', 'Can I pay with my Visa card in China?', 'Will Google Maps and Gmail work in China?',
+           'Is it rude to tip in China?', 'Is Alipay easy for tourists to set up?', 'How do I get a SIM card in China?']
+# Anything that names a place, a time, a number of days, a plan or a tool-backed lookup must keep the intake.
+KEEP = ['我想去成都玩3天，需要用支付宝吗', '帮我规划行程，并告诉我怎么用支付宝', '去昆明可以用支付宝吗', '我到杭州能用支付宝吗',
+        '在丽江能用微信支付吗', 'Can I use Alipay in Kunming?', 'Plan 3 days in Chengdu, can I use Alipay?', 'Alipay near the Bund?',
+        '明天北京天气怎么样，要带现金吗', 'What is the weather in Beijing, do I need a SIM card?', 'Cancel the plan, I will pay with Alipay',
+        '先不保存，我用支付宝', "Don't save it. Alipay works?", '成都有什么必吃的？', '去成都', '三天北京怎么安排？', '你好', '']
+
+
+def first(text, **kw):
+    return skip.generic_first_question(text, turns=kw.pop('turns', [object()]), refs=kw.pop('refs', ()), previous=kw.pop('previous', None))
+
+
+@pytest.mark.parametrize('text', GENERIC)
+def test_generic_first_questions_are_skipped(text):
+    assert first(text) is True
+
+
+@pytest.mark.parametrize('text', KEEP)
+def test_anything_naming_a_place_time_plan_or_tool_keeps_the_intake(text):
+    assert first(text) is False
+
+
+def test_only_a_conversations_first_message_without_planning_state_is_skipped():
+    text = GENERIC[0]
+    assert first(text, previous={'status': 'consult'}) is False
+    assert first(text, turns=[object(), object()]) is False
+    assert first(text, refs=({'message_id': 'm'},)) is False
+    assert first('x' * 200 + GENERIC[0]) is False
+
+
+def test_switch_is_off_unless_exactly_one():
+    with patch.dict(os.environ, {}, clear=False):
+        os.environ.pop('CJ_LIO_SKIP_INTAKE', None)
+        assert skip.skip_intake_enabled() is False
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': '1'}):
+        assert skip.skip_intake_enabled() is True
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': 'on'}), pytest.raises(ValueError):
+        skip.skip_intake_enabled()
+
+
+@pytest.mark.parametrize('text,locale', [('外国游客在中国怎么用支付宝？', 'zh'), ('Can I pay with my Visa card in China?', 'en')])
+def test_the_skipped_intake_output_behaves_exactly_like_the_models_consult_answer(text, locale):
+    # What the model returns for such a question (the existing consult test) and what the rule substitutes give the same
+    # result, events and stored planning context.
+    model = flow(text, city=None, days=None, intent='consult', questions=(), reply='已了解。')
+    model.update(version='LIO-planning-intake.8', planning_request_index=None, needs_tools=False)
+    assert skip.consult_flow()['intent'] == 'consult'
+    modelled = run(model, text, locale=locale)
+    substituted = run(skip.consult_flow(), text, locale=locale)
+    assert substituted[3] is None and modelled[3] is None
+    assert substituted[0] == modelled[0] and substituted[2] == modelled[2]
+    assert answer(substituted[1]) == answer(modelled[1]) == ''
+    assert context(substituted[1]) == context(modelled[1])
+    assert (context(substituted[1])['authority'], context(substituted[1])['status']) == ('none', 'consult')
