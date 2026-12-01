@@ -1,0 +1,35 @@
+import Foundation
+
+public struct LioRedesignFlags: Sendable {
+    public enum Flag: String, CaseIterable, Sendable {
+        case launch = "G2CRDLaunchEnabled"
+        case wake = "G2CRDWakeEnabled"
+        case eyes = "G2CRDEyesEnabled"
+        case seal = "G2CRDSealEnabled"
+        case unroll = "G2CRDUnrollEnabled"
+        case chatHome = "G2CRDChatHomeEnabled"
+        case questionCards = "G2CRDQuestionCardsEnabled"
+        case placeImages = "G2CRDPlaceImagesEnabled"
+        case tripHome = "G2CRDTripHomeEnabled"
+        case landingTab = "G2CRDLandingTabEnabled"
+        case toolsGroups = "G2CRDToolsGroupsEnabled"
+        case askLio = "G2CRDAskLioEnabled"
+        case showCard = "G2CRDShowCardEnabled"
+        case passport = "G2CRDPassportEnabled"
+        case share = "G2CRDShareEnabled"
+        case recap = "G2CRDRecapEnabled"
+        case naming = "G2CRDNamingEnabled"
+    }
+
+    public static let current = LioRedesignFlags(info: Bundle.main.infoDictionary ?? [:])
+
+    private let enabled: Set<Flag>
+
+    public init(info: [String: Any]) {
+        enabled = Set(Flag.allCases.filter { info[$0.rawValue] as? String == "YES" })
+    }
+
+    public subscript(flag: Flag) -> Bool {
+        enabled.contains(flag)
+    }
+}
