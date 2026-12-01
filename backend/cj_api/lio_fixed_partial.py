@@ -16,7 +16,7 @@ import re
 SWITCH = 'CJ_LIO_FIXED_PARTIAL_SAVE'
 SUBJECTS = 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON'
 MAX_NAMES = 8   # every incomplete item is named; with more than this the plan is not saved partially (nameable() is False)
-MAX_NAME_CHARS = 40
+MAX_NAME_CHARS = 60   # names are shown whole (never cut: a cut could hide a booked arrangement); longer: no partial save
 _audit = logging.getLogger('cj_usage.audit')
 
 
@@ -48,13 +48,15 @@ def _names(descriptions):
         if not name or name in seen:
             continue
         seen.add(name)
-        names.append(name if len(name) <= MAX_NAME_CHARS else name[:MAX_NAME_CHARS - 1] + '…')
+        names.append(name)
     return names
 
 
 def nameable(descriptions):
-    """Partial save names EVERY item it leaves out; with more than MAX_NAMES of them it is not taken (the old question is asked)."""
-    return len(_names(descriptions)) <= MAX_NAMES
+    """Partial save names EVERY item it leaves out, each in full; with more than MAX_NAMES of them, or one longer than MAX_NAME_CHARS,
+    it is not taken (the old question is asked)."""
+    names = _names(descriptions)
+    return len(names) <= MAX_NAMES and all(len(name) <= MAX_NAME_CHARS for name in names)
 
 
 def followup_text(descriptions, locale, *, unmatched=False):
@@ -64,8 +66,8 @@ def followup_text(descriptions, locale, *, unmatched=False):
     represented by no item at all: a sentence about it follows the named ones, so it is never covered by "no need to reply".
     """
     names = _names(descriptions)
-    if len(names) > MAX_NAMES:
-        raise ValueError('more incomplete fixed items than can be named')
+    if not nameable(descriptions):
+        raise ValueError('more or longer incomplete fixed items than can be named')
     if locale == 'zh':
         generic = '你提到的固定安排我还没排进去，请告诉我它的名称、日期、时间和地点，补上后我会加进行程并锁定。'
         if not names:

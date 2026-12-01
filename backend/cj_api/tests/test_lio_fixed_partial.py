@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from dataclasses import replace
 
-from cj_api.lio_fixed_partial import MAX_NAMES, followup_text, nameable, partial_save_enabled
+from cj_api.lio_fixed_partial import MAX_NAME_CHARS, MAX_NAMES, followup_text, nameable, partial_save_enabled
 from cj_api.local_app import ISSUER, scope_for
 from test_lio_planning_flow import context, flow, original, run
 
@@ -101,8 +101,13 @@ class Switch(unittest.TestCase):
         en = followup_text(['Day 1 the Forbidden City'], 'en')
         self.assertIn('Your itinerary is saved', en)
         self.assertIn('“Day 1 the Forbidden City”', en)
-        long = followup_text(['x' * 100, 'a', 'b', 'c'], 'zh')
-        self.assertIn('…', long)
+        self.assertFalse(nameable(['x' * (MAX_NAME_CHARS + 1)]))   # never cut: a long name means no partial save
+        self.assertTrue(nameable(['x' * MAX_NAME_CHARS]))
+        with self.assertRaises(ValueError):
+            followup_text(['x' * (MAX_NAME_CHARS + 1)], 'zh')
+        long = followup_text(['x' * MAX_NAME_CHARS, 'a', 'b', 'c'], 'zh')
+        self.assertIn('「' + 'x' * MAX_NAME_CHARS + '」', long)
+        self.assertNotIn('…', long)
         for name in ('「a」', '「b」', '「c」'):          # every name is shown: none hides behind 等
             self.assertIn(name, long)
         self.assertNotIn('等', long)
@@ -168,6 +173,15 @@ class PartialSave(unittest.TestCase):
         items = [loose_item(q, q) for q in names]
         with self.patched():
             published, events, _, _ = scenario(items, tail='，'.join(names) + '。', env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
+        self.assertEqual(published, [])
+        self.assertTrue(any(kind == 'completed' for kind, _ in events))
+
+    def test_a_long_item_is_never_cut_it_keeps_the_old_question(self):
+        # Opus re-review of #2212: wishes and a booked dinner merged into one long quote must not be shown cut before "no need to reply".
+        quote = '第一天故宫和景山，第二天上午颐和园、下午圆明园，第二天晚上还要去王府井和南锣鼓巷逛逛，第三天中午后海，第三天晚上7点锦里吃饭已经订好了位子'
+        self.assertGreater(len(quote), MAX_NAME_CHARS)
+        with self.patched():
+            published, events, _, _ = scenario([loose_item('故宫', quote)], tail=quote + '。', env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
         self.assertEqual(published, [])
         self.assertTrue(any(kind == 'completed' for kind, _ in events))
 
