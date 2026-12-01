@@ -22,14 +22,15 @@ def test_fresh_ready_heartbeat_is_healthy(tmp_path):
     healthcheck.worker()
 
 
-@pytest.mark.parametrize('state', [
-    dict(at=time.time() - 120, component='worker', status='ready'),          # stale
-    dict(at=time.time(), component='deployment_gate', status='unavailable'),  # running but not serving
-    dict(at=time.time() + 30, component='worker', status='ready'),           # clock in the future
-    dict(component='worker', status='ready'),                                 # malformed
+# Offsets from "now" are applied when the test runs, not at collection time (CI collects long before it runs).
+@pytest.mark.parametrize('offset,state', [
+    (-120, dict(component='worker', status='ready')),                 # stale
+    (0, dict(component='deployment_gate', status='unavailable')),     # running but not serving
+    (30, dict(component='worker', status='ready')),                   # clock in the future
+    (None, dict(component='worker', status='ready')),                 # malformed: no timestamp
 ])
-def test_anything_else_is_unhealthy(tmp_path, state):
-    write(tmp_path, **state)
+def test_anything_else_is_unhealthy(tmp_path, offset, state):
+    write(tmp_path, **(state if offset is None else dict(state, at=time.time() + offset)))
     with pytest.raises(SystemExit):
         healthcheck.worker()
 
