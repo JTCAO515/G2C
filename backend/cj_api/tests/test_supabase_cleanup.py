@@ -1,11 +1,13 @@
 """Approved cleanup composition; offline only, never touches a cloud credential."""
 from contextlib import nullcontext
+from datetime import datetime,timezone
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock,patch
 import os
 import unittest
 
+from cj_api import supabase_test_database as boundary
 from cj_api.supabase_test_database import HOST,REF
 from cj_api.supabase_cleanup import SupabaseCleanupConfiguration,SupabaseCleanupRuntime
 from cj_api.local_cleanup import Configuration
@@ -14,6 +16,10 @@ from psycopg.pq import TransactionStatus
 
 
 class CloudCleanupBoundaries(unittest.TestCase):
+    def setUp(self):
+        # The cleanup connection checks the Supabase test authorization deadline; judge it on a fixed day, not the day the suite runs.
+        clock=patch.object(boundary,'datetime',SimpleNamespace(now=lambda tz:datetime(2026,11,4,tzinfo=timezone.utc)));clock.start();self.addCleanup(clock.stop)
+
     def configuration(self,guard):
         base=Configuration({'synthetic':b'01234567890123456789012345678901'},'synthetic',3600,('business/message',),Path('synthetic-registry'))
         return SupabaseCleanupConfiguration(base,'postgresql://cj_local_cleanup.'+REF+':synthetic-only@'+HOST+':5432/postgres',Path('synthetic-ca'),guard)

@@ -30,7 +30,9 @@ def runtime_pool(config,scopes,root):
             raise CompositionUnavailable('fixture retired')
 
     # Local Unix PG proves session mechanics only. Cloud checkout checks live TLS.
-    with patch('cj_api.supabase_test_database.decode_uri',return_value=role_config), \
+    # The authorization deadline is not what this fixture checks (session mechanics only), so it must not depend on today's date.
+    with patch('cj_api.supabase_test_database.current_authorization'), \
+            patch('cj_api.supabase_test_database.decode_uri',return_value=role_config), \
             patch('cj_api.supabase_test_database.pin_ca',side_effect=lambda _:tempfile.TemporaryFile(dir=root)), \
             patch('cj_api.supabase_test_database.require_identity',side_effect=lambda connection,role:local_identity(connection)):
         database=SupabaseTestDatabase('fixture','fixture',pool_size=1,transaction_guard=guard)
