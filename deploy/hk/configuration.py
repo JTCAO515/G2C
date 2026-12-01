@@ -19,7 +19,7 @@ from cj_api.local_run_context import LocalRunContext,load_run_context
 from cj_api.supabase_test_database import SupabaseTestDatabase
 from cj_strict_json import reject_duplicates
 from cj_trip.confirmation import ConfirmationSigner
-from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE
+from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
 from cj_usage.authorization_deadlines import deadline
 
 
@@ -159,17 +159,42 @@ def _worker_assembly_pair(key,worker,assembly_subjects,error):
     return assembly_subjects
 
 
-def demo_periods(context, now):
+def demo_chain(context):
+    """The original period, the first Demo period and the extension period, each a full run context.
+
+    Meter ledgers are keyed by their period, so the first Demo period ends at the fixed
+    ``DEMO_FIRST_END`` and only the extension period ends at ``DEMO_DEADLINE``.
+    """
     current=context.current
     meter=current.meter
     if meter.period_end!=int(DEADLINE.timestamp()):
         raise ValueError('original HK Demo Meter period required')
-    following=replace(context,current=replace(current,meter=replace(meter,
-        period_start=meter.period_end,period_end=int(DEMO_DEADLINE.timestamp()))),
+    first=replace(context,current=replace(current,meter=replace(meter,
+        period_start=meter.period_end,period_end=int(DEMO_FIRST_END.timestamp()))),
         history=(current,*context.history))
-    if meter.period_start<=now<meter.period_end:return context,following
-    if meter.period_end<=now<following.current.meter.period_end:return following,None
+    extension=replace(first,current=replace(first.current,meter=replace(first.current.meter,
+        period_start=int(DEMO_FIRST_END.timestamp()),period_end=int(DEMO_DEADLINE.timestamp()))),
+        history=(first.current,*first.history))
+    return context,first,extension
+
+
+def demo_periods(context, now):
+    """(active context, the one that follows it or None) for the wall-clock `now`."""
+    chain=demo_chain(context)
+    for index,period in enumerate(chain):
+        meter=period.current.meter
+        if meter.period_start<=now<meter.period_end:
+            return period,(chain[index+1] if index+1<len(chain) else None)
     raise ValueError('active HK Demo Meter period required')
+
+
+def demo_later_periods(context, now):
+    """Contexts after the next one (their ledgers are provisioned together with it)."""
+    chain=demo_chain(context)
+    index=next((i for i,period in enumerate(chain)
+                if period.current.meter.period_start<=now<period.current.meter.period_end),None)
+    if index is None:raise ValueError('active HK Demo Meter period required')
+    return tuple(chain[index+2:])
 
 
 def beta_subjects():
@@ -207,6 +232,7 @@ class Runtime:
     assembly_model_stream_subjects:frozenset=frozenset()
     demo_subjects:frozenset=frozenset()
     demo_next_context:LocalRunContext|None=None
+    demo_later_contexts:tuple=()
     _database:SupabaseTestDatabase|None=field(default=None,init=False)
 
     @classmethod
@@ -285,10 +311,13 @@ class Runtime:
         context=load_run_context(context_path,require_active=not demo_subjects)
         if context.version!='CJ-LOCAL-RUN@2':raise ValueError('registered_beta_run_context_required')
         next_context=None
-        if demo_subjects:context,next_context=demo_periods(context,datetime.now(timezone.utc).timestamp())
+        later=()
+        if demo_subjects:
+            now=datetime.now(timezone.utc).timestamp()
+            later=demo_later_periods(context,now);context,next_context=demo_periods(context,now)
         return cls(auth,context,context_path,descriptors,typed_memory,frozenset(subjects),memory_runtime,
                    typed_message_subjects,assembly_subjects,assembly_run_credential_subjects,assembly_model_stream_subjects,
-                   demo_subjects,next_context)
+                   demo_subjects,next_context,later)
 
     @property
     def planning_subjects(self):

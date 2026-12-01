@@ -27,9 +27,9 @@ from cj_api.local_run_context import load_run_context
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 from cj_message.travel import ABI
 from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,schema,staging
-from deploy.hk.configuration import Runtime,beta_subjects,demo_periods
+from deploy.hk.configuration import Runtime,beta_subjects,demo_chain,demo_later_periods,demo_periods
 from cj_run.step_usage import ledger_scope_for
-from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE
+from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
 ORIGINAL_NOW=int(DEADLINE.timestamp())-3600  # a moment inside the original Meter period, whatever today's date is
 import dev_auth
 import local_run_context
@@ -274,6 +274,7 @@ def clear_autosave_audit(db):
     When such rows are present this first proves that refusal on the real migration (coordinator
     2026-11-27: clearing must not hide the new protection), then clears them so the older down scripts
     below it reach their own original-data refusal, which is what these checks assert."""
+    db.execute("UPDATE public.cj_message_scope SET demo_invite_expires_at='2027-01-01T00:00:00+08:00'::timestamptz WHERE demo_invite_expires_at>'2027-01-01T00:00:00+08:00'::timestamptz")  # 0062 down refuses an invitation ending after the old 2027-01-01 bound
     if db.execute("SELECT to_regclass('public.cj_trip_commit_time')").fetchone()[0] is not None:
         tables=('cj_trip_withdrawal','cj_trip_commit_time','cj_trip_item_tombstone','cj_trip_item_origin')
         if any(db.execute(f'SELECT count(*) FROM public.{table}').fetchone()[0] for table in tables):
@@ -507,7 +508,7 @@ def verify_upgrade(root, blueprint, target):
     prior.mkdir(mode=0o700)
     key=Ed25519PrivateKey.generate()
     env=dict(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',CJ_DEPLOY_CONTROL=str(control),
-        CJ_TRIAL_VALID_UNTIL='2026-12-31T16:00:00+00:00',
+        CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),
         CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(key.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
         CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
     initialize,snapshot,negative,reserve_after_upgrade=(
@@ -2211,8 +2212,11 @@ def exercise(root,conninfo):
         output_limits=dict(model=4000,tool=2000,memory=1000)),history=[])))
     original=load_run_context(context_path,require_active=False)
     _,following=demo_periods(original,now)
-    assert demo_periods(original,int(DEADLINE.timestamp()))==(following,None)
-    assert following.history==(original.current,) and following.current.meter.period_end==int(DEMO_DEADLINE.timestamp())
+    extension=demo_chain(original)[2]
+    assert demo_periods(original,int(DEADLINE.timestamp()))==(following,extension)
+    assert demo_periods(original,int(DEMO_FIRST_END.timestamp()))==(extension,None)
+    assert following.history==(original.current,) and following.current.meter.period_end==int(DEMO_FIRST_END.timestamp())
+    assert extension.history==(following.current,original.current) and extension.current.meter.period_end==int(DEMO_DEADLINE.timestamp())
     # The services run on the wall clock: before the original period ends that is the original context, afterwards the Demo one.
     context,upcoming=demo_periods(original,int(time.time()))
     database=LocalDatabase(path,run_context=context,travel_context=True,needs_context=True)
@@ -2227,13 +2231,13 @@ def exercise(root,conninfo):
                     for subject in (SUBJECT,other,memory_actor,auth_actor)})).encode())
     # The roster provisions both periods' ledgers from the original context + its Demo successor, as before the hand-over.
     runtime=Runtime(auth,original,context_path,[],memory_runtime=memory,subjects=frozenset({SUBJECT,auth_actor}),
-        demo_subjects=frozenset({SUBJECT,auth_actor}),demo_next_context=following)
+        demo_subjects=frozenset({SUBJECT,auth_actor}),demo_next_context=following,demo_later_contexts=(extension,))
     runtime._database=database
     control=root/'control';operation=root/'operation';operation.mkdir(mode=0o700)
     endpoint=root/'signer';endpoint.mkdir(mode=0o700)
     key=Ed25519PrivateKey.generate()
     env=dict(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',
-        CJ_TRIAL_VALID_UNTIL='2026-12-31T16:00:00+00:00',CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT,auth_actor]),
+        CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT,auth_actor]),
         CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(key.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
         CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
 
