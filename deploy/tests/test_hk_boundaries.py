@@ -225,9 +225,13 @@ def test_perf_switches_are_registered_per_reading_role_without_breaking_common_e
     a name registered for the other role or not registered at all is still refused; and a leftover common.env
     copy (already in the container environment) does not stop startup, with the file value winning."""
     api,worker=configuration.PERF_SWITCHES_API,configuration.PERF_SWITCHES_WORKER
-    assert api=={'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES'}
+    assert api=={'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
+                 'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE'}
     assert worker=={'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
-                    'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE'}
+                    'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
+                    'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
+                    'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
+                    'CJ_GUARD_AMAP_OPEN_SECONDS'}
     for role,mine,other in (('api',api,worker-api),('worker',worker,api-worker)):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')
