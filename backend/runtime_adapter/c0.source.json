@@ -7,7 +7,7 @@
     "backend/agent/cj_agent/worker.py": "fde4f4fa63eeccd1956443f3b8a3df2c9ecb8640622d11ef0bcc29cca157e6ac",
     "backend/cj_api/real_services.py": "7739997ec4c9b04e01d74601ab360cc132f387b9aa610076343c27bc88833c57",
     "backend/cj_api/local_lio_planning.py": "91bff568f35eb8ddf2f1fb1e0fe88132d5970db6c0a37a2aa196ef1494e0ff5a",
-    "backend/cj_api/local_lio_national.py": "ee0026b2a12f88c01273a08e6f1eb7c497a450eeeb0a63179b0b6cff5033c524",
+    "backend/cj_api/local_lio_national.py": "89f529a8d321bab1883cf7c989879acb2097ea25dc2669c8830b775f08156ee1",
     "backend/cj_api/lio_scene.py": "b331831401b4a1ca9302257e607a03b1ab50990d1bb7c2da5377f47c87588fce",
     "backend/fact/cj_fact/visitor.py": "c1b47280fd6dd5a513974bfe4f8876f384c38ad34a6acf29427c0dbb871655e5",
     "backend/cj_api/lio_national_intake.py": "c2efb7932fa85253819f5a20cec1dc369f18b404a8ec552fc815cd29e354f221",
@@ -97,7 +97,7 @@
     "example.clarification": "UNRUN"
   },
   "national_clarification_hook": "NOT_CONNECTED_NO_BASELINE_ANCHOR",
-  "system_prompt_sha256": "2cc07771dac7ab1a9b8080d2385ac55612d7ca992b6c3c0a795cd09396707d45",
+  "system_prompt_sha256": "49491eb35026de05921a9f5d6446c81e961d93d1ad18c447995285f4d867efec",
   "model": {
     "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
     "id": "qwen3.8-flash",

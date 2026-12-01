@@ -23,7 +23,17 @@ ADVERSARIAL = [
     '在丽江能用微信支付吗', 'Can I use Alipay in Kunming?', 'Plan 3 days in Chengdu, can I use Alipay?', 'Alipay near the Bund?',
     '明天北京天气怎么样，要带现金吗', 'What is the weather in Beijing, do I need a SIM card?', 'Cancel the plan, I will pay with Alipay',
     '先不保存，我用支付宝', "Don't save it. Alipay works?", '成都有什么必吃的？', '去成都', '三天北京怎么安排？',
-    'Tipping in Shenzhen?', '桂林三天要用支付宝吗', 'WeChat Pay at Chengdu airport?', '我下周去西安，怎么上网']
+    'Tipping in Shenzhen?', '桂林三天要用支付宝吗', 'WeChat Pay at Chengdu airport?', '我下周去西安，怎么上网',
+    # Sonnet review of the skip rule: dates, companions, wishes, recommendations, edits and confirmations next to a topic word.
+    '春节来中国，支付宝能用吗', '下个月来中国，怎么上网', '五一来，支付宝', '周五到，要办 esim 吗', '国庆期间用现金吗',
+    "I'll arrive in March, esim?", 'this summer, need a vpn?', '我们一家四口来，支付宝', 'family of four, alipay', '我和老婆来，现金够吗',
+    'with two kids, esim', '带着老人，现金', '推荐几个能用支付宝的地方', '我想来中国旅行，用支付宝，帮我推荐',
+    'I want to go somewhere that accepts alipay', 'recommend places that take wechat pay', '哪里好逛，支付宝', '自由行用现金够吗',
+    '蜜月想来，信用卡行吗', '帮我看看吃什么，用微信支付', 'I like hiking, alipay', '预算不多，支付宝', '住宿用支付宝',
+    '改成便宜点的，现金支付', '换成室内的，用支付宝', 'add a museum, I pay with credit card', 'remove the last, google maps',
+    '就按这个来，现金', '确认，支付宝', '生成吧，信用卡', 'go ahead and make it, using wechat pay', 'yes please, alipay',
+    '我们俩下周末来，微信能用吗', 'Traveling solo next month, do I need cash?', '暑假带孩子来，要换现金吗', '第二天用现金',
+    'same as before but with alipay', 'ok, cash then', '再加一天，支付宝', '我对辣不太行，用微信支付可以吗']
 
 
 def _load(name):

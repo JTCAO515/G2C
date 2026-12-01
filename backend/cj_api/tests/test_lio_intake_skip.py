@@ -16,7 +16,11 @@ GENERIC = ['外国游客在中国怎么用支付宝？', '刚到中国怎么上�
 KEEP = ['我想去成都玩3天，需要用支付宝吗', '帮我规划行程，并告诉我怎么用支付宝', '去昆明可以用支付宝吗', '我到杭州能用支付宝吗',
         '在丽江能用微信支付吗', 'Can I use Alipay in Kunming?', 'Plan 3 days in Chengdu, can I use Alipay?', 'Alipay near the Bund?',
         '明天北京天气怎么样，要带现金吗', 'What is the weather in Beijing, do I need a SIM card?', 'Cancel the plan, I will pay with Alipay',
-        '先不保存，我用支付宝', "Don't save it. Alipay works?", '成都有什么必吃的？', '去成都', '三天北京怎么安排？', '你好', '']
+        '先不保存，我用支付宝', "Don't save it. Alipay works?", '成都有什么必吃的？', '去成都', '三天北京怎么安排？', '你好', '',
+        # Sonnet review: a date, companions, a wish, a recommendation, an edit or a confirmation next to a topic word
+        '春节来中国，支付宝能用吗', '我们一家四口来，支付宝', '推荐几个能用支付宝的地方', 'recommend places that take wechat pay',
+        '改成便宜点的，现金支付', '确认，支付宝', 'yes please, alipay', "I'll arrive in March, esim?", 'with two kids, esim',
+        '自由行用现金够吗', 'add a museum, I pay with credit card']
 
 
 def first(text, **kw):
@@ -77,3 +81,21 @@ def test_the_skipped_intake_output_behaves_exactly_like_the_models_consult_answe
     assert answer(substituted[1]) == answer(modelled[1]) == ''
     assert context(substituted[1]) == context(modelled[1])
     assert (context(substituted[1])['authority'], context(substituted[1])['status']) == ('none', 'consult')
+
+
+@pytest.mark.parametrize('sequence,skipped', [(1, True), (3, False)])
+def test_only_the_conversations_first_message_is_ever_skipped(sequence, skipped):
+    # Sonnet review: a later message can arrive with no planning context and one eligible turn (an earlier turn was a greeting
+    # or failed); the intake then still sees the conversation history, so it is never skipped.
+    from test_lio_national_execution import NationalExecution
+    text = GENERIC[0]
+    wire = flow(text, city=None, days=None, intent='consult', questions=(), reply='已了解。')
+    wire.update(version='LIO-planning-intake.8', planning_request_index=None, needs_tools=False)
+    runner = NationalExecution()
+    calls = []
+    real = skip.consult_flow
+    with patch('cj_api.lio_intake_skip.skip_intake_enabled', lambda scope: True), \
+            patch('cj_api.lio_intake_skip.consult_flow', lambda: calls.append(1) or real()):
+        runner.run_intake(runner.envelope(text), flow_output=wire, message_sequence=sequence)
+    assert bool(calls) is skipped
+

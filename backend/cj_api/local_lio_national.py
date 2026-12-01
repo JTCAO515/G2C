@@ -372,7 +372,8 @@ class NationalLioPlanning:
         booking_unclear=False;question_fields=[];facts={};rejected=False
         read_only=ReadOnlyPlanningData()
         from .lio_intake_skip import consult_flow,generic_first_question,skip_intake_enabled
-        skipped=skip_intake_enabled(getattr(binding,'scope',None)) and generic_first_question(text,turns=turns,refs=refs,previous=previous)
+        skipped=(skip_intake_enabled(getattr(binding,'scope',None)) and getattr(binding,'message_sequence',None)==1
+                 and generic_first_question(text,turns=turns,refs=refs,previous=previous))
         if skipped:
             # A generic first question with no place, date or plan word: the intake can only answer "consult". Latency switch.
             logging.getLogger('cj_usage.audit').info('LIO_INTAKE_SKIPPED run_id=%s',binding.run_id)
