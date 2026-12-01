@@ -28,6 +28,19 @@ struct LioToolSuggestionsTests {
         #expect(LioToolSuggestions.pick(stage: .arrivalDay, hour: 11, available: [.metro]).isEmpty)
     }
 
+    @Test func legacyDatedPlanWithoutDayRowsEndsLikeTheTripHome() throws {
+        let yesterday = try #require(LioTripDay("2026-12-01"))
+        let today = yesterday.adding(days: 1)
+        let plan = LioPlanSummary(tripID: "legacy", tripVersion: 1, title: "Beijing",
+                                  startDate: yesterday.description, undated: false, days: [])
+        let profile = LioTravelProfile.aggregate(tripHome: nil, plans: [plan], nationality: nil, hotel: nil,
+                                                 showCard: nil, today: today)
+        let phase = try #require(profile.tripPhase)
+        #expect(phase == .ended)
+        #expect(profile.stayDays == nil, "other tools retain their existing date inputs")
+        #expect(LioToolSuggestions.pick(stage: phase.stage, hour: 10, available: [.metro]).isEmpty)
+    }
+
     @Test func mealTimeOpensRestaurantCardsWhileNightOpensTheList() {
         #expect(LioToolSuggestions.route(for: .showCards, stage: .inChina, hour: 17)?[LioShowCardSection.routeKey]
                 == LioToolSuggestions.restaurantSection)
