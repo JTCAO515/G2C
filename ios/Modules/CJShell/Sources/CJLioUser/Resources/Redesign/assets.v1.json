@@ -1,0 +1,19 @@
+[
+  {
+    "id": "fixture.ra1.placeholder",
+    "kind": "option",
+    "city": null,
+    "asset": "RDAssetFixture",
+    "width": 48,
+    "height": 48,
+    "dominant": "#E7D7BE",
+    "alt_zh": "纯色测试块",
+    "alt_en": "Solid-color test swatch",
+    "hook_zh": null,
+    "hook_en": null,
+    "prompt": "RA-1 checker fixture",
+    "tool": "Pillow / pillow-heif",
+    "generated_at": "2026-12-01",
+    "approved_by": null
+  }
+]
