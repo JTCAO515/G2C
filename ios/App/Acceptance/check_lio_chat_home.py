@@ -39,6 +39,15 @@ def main():
     generated = output / original.name
     generated.write_text(source + "\n" + (HERE / "LioChatHomeFixture.swift").read_text())
 
+    original_plist = ROOT / "ios/App/Info.plist"
+    fixture_plist = output / "ChatHomeInfo.plist"
+    plist_source = original_plist.read_text()
+    trip_flag = '<key>G2CTripHomeEnabled</key><string>$(G2C_TRIP_HOME_ENABLED)</string>\n'
+    package = '<key>CFBundlePackageType</key><string>APPL</string>\n'
+    if plist_source.count(package) != 1 or plist_source.count(trip_flag) != 1:
+        raise ValueError("The fixture's Info.plist keys changed")
+    fixture_plist.write_text(plist_source.replace(trip_flag, "").replace(package, package + trip_flag))
+
     project = output / "G2CAcceptance.xcodeproj"
     pbx = project / "project.pbxproj"
     # Keep non-ASCII worktree and artifacts paths literal in the generated PBX project.
@@ -49,6 +58,8 @@ def main():
         contents = contents.replace(escaped, literal)
     contents = contents.replace(json.dumps(str(original), ensure_ascii=False),
                                 json.dumps(str(generated), ensure_ascii=False))
+    contents = contents.replace(json.dumps(str(original_plist), ensure_ascii=False),
+                                json.dumps(str(fixture_plist), ensure_ascii=False))
     pbx.write_text(contents.replace("space.go2china.foundation.local", "space.go2china.chathome.acceptance"))
     result = output / "chat-home.xcresult"
     suite = "G2CControl/LioChatHomeUITests"

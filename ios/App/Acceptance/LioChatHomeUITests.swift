@@ -68,9 +68,20 @@ import XCTest
         let hook = chinese ? "走着逛胡同，半天" : "Hutongs on foot, half a day"
         XCTAssertTrue((composer.value as? String)?.contains(hook) == true)
         XCTAssertFalse(app.staticTexts["A synthetic reply."].exists)
-        app.tabBars.buttons[chinese ? "我的" : "Me"].tap()
+        // Filling the draft focuses the composer, so dismiss its keyboard before tapping the tab bar.
+        if app.keyboards.firstMatch.exists {
+            app.buttons["lio.menu"].tap()
+            let done = app.navigationBars.buttons[chinese ? "完成" : "Done"]
+            XCTAssertTrue(done.waitForExistence(timeout: 5), app.debugDescription)
+            done.tap()
+            XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5))
+        }
+        let me = app.tabBars.buttons[chinese ? "我的" : "Me"]
+        me.tap()
+        XCTAssertTrue(me.isSelected)
         let sends = app.staticTexts["fixture.chat-home.sent"]
-        XCTAssertTrue(sends.waitForExistence(timeout: 10))
+        for _ in 0..<4 where !sends.isHittable { app.swipeUp() }
+        XCTAssertTrue(sends.waitForExistence(timeout: 10), app.debugDescription)
         let noSends = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "0"), object: sends)
         XCTAssertEqual(XCTWaiter.wait(for: [noSends], timeout: 5), .completed)
         app.tabBars.buttons[chinese ? "聊天" : "Chat"].tap()
