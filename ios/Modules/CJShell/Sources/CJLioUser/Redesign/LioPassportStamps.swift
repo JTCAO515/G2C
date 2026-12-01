@@ -23,13 +23,14 @@ import Foundation
     }
 
     let id = UUID()
+    private let messageDirectory: URL
     private let directory: URL
     private var file: URL { directory.appendingPathComponent(Self.fileName) }
     private let isCurrent: @MainActor () -> Bool
 
     public init(messageDirectory: URL, isCurrent: @escaping @MainActor () -> Bool) {
-        directory = messageDirectory.resolvingSymlinksInPath()
-            .appendingPathComponent(Self.directoryName, isDirectory: true)
+        self.messageDirectory = messageDirectory.standardizedFileURL
+        directory = self.messageDirectory.appendingPathComponent(Self.directoryName, isDirectory: true)
         self.isCurrent = isCurrent
     }
 
@@ -77,17 +78,18 @@ import Foundation
     private func validateAccess() throws {
         guard isCurrent() else { throw CancellationError() }
         // lstat checks the original entry, including links whose target does not exist.
+        try validatePath(messageDirectory, type: S_IFDIR, allowMissing: false)
         try validatePath(directory, type: S_IFDIR)
         try validatePath(file, type: S_IFREG)
     }
 
-    private func validatePath(_ url: URL, type: mode_t) throws {
+    private func validatePath(_ url: URL, type: mode_t, allowMissing: Bool = true) throws {
         var entry = stat()
         if lstat(url.path, &entry) == 0 {
             guard entry.st_mode & S_IFMT == type, entry.st_uid == getuid() else { throw Failure.unexpectedPath }
             if type == S_IFDIR && entry.st_mode & 0o077 != 0 { throw Failure.unexpectedPath }
             if type == S_IFREG && entry.st_nlink != 1 { throw Failure.unexpectedPath }
-        } else if errno != ENOENT {
+        } else if errno != ENOENT || !allowMissing {
             throw Failure.unexpectedPath
         }
     }
