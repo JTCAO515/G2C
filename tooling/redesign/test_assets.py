@@ -48,12 +48,27 @@ class RedesignAssetTests(unittest.TestCase):
     def test_loose_artwork_cannot_bypass_manifest_or_budget(self):
         from PIL import Image
 
-        stray = self.resources / "unregistered.png"
+        png = self.resources / "unregistered.png"
         with Image.new("RGB", (1600, 1300)) as image:
-            image.save(stray, compress_level=0)
-        self.assertGreater(stray.stat().st_size, 6_000_000)
-        with self.assertRaisesRegex(ValueError, "unregistered image files: unregistered.png"):
-            validate(self.resources)
+            image.save(png, compress_level=0)
+        self.assertGreater(png.stat().st_size, 6_000_000)
+        fonts = self.resources / "Fonts"
+        fonts.mkdir()
+        stray = png
+        for path in (png, self.resources / "unregistered", self.resources / "unregistered.bin", fonts / "OFL.txt"):
+            with self.subTest(path=path.name):
+                stray.rename(path)
+                stray = path
+                with self.assertRaisesRegex(ValueError, "unregistered resource files"):
+                    validate(self.resources)
+
+    def test_expected_support_resources_can_ship_alongside_images(self):
+        (self.resources / "NOTICE.md").write_text("# Artwork sources")
+        (self.resources / "LioHowTo.v1.json").write_text("[]")
+        fonts = self.resources / "Fonts"
+        fonts.mkdir()
+        (fonts / "OFL.txt").write_text("SIL Open Font License")
+        self.assertEqual(validate(self.resources)[0], 1)
 
     def test_wrong_dimensions(self):
         self.row["width"] = 49

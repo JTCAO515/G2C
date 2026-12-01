@@ -6,12 +6,14 @@ from pathlib import Path
 import re
 import sys
 
-from PIL import Image, ImageStat
+from PIL import Image, ImageStat, UnidentifiedImageError
 from pillow_heif import register_heif_opener
 
 ROOT = Path(__file__).resolve().parents[2]
 RESOURCES = ROOT / "ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign"
 CATALOG = "RedesignAssets.xcassets"
+SUPPORT_FILES = {"assets.v1.json", "LioHowTo.v1.json", "NOTICE.md"}
+FONT_SUFFIXES = {".otf", ".txt", ".md"}
 BUDGET = 6_000_000
 LIMITS = {"cover": 220_000, "idea": 70_000, "option": 30_000, "howto": 45_000,
           "sticker": 90_000, "launch": 90_000}
@@ -103,6 +105,25 @@ def validate_image(imageset, row):
     return image_path, size_bytes
 
 
+def is_support_file(path, resources):
+    relative = path.relative_to(resources)
+    if len(relative.parts) == 1:
+        expected = relative.name in SUPPORT_FILES
+    elif relative.parts[0] == CATALOG:
+        expected = relative.name == "Contents.json"
+    else:
+        expected = relative.parts[0] == "Fonts" and relative.suffix.lower() in FONT_SUFFIXES
+    if not expected:
+        return False
+
+    # SwiftPM processes the entire directory. A renamed bitmap can masquerade as support data.
+    try:
+        with Image.open(path):
+            return False
+    except UnidentifiedImageError:
+        return True
+
+
 def validate(resources=RESOURCES, *, budget=BUDGET):
     rows = read_json(resources / "assets.v1.json")
     if not isinstance(rows, list):
@@ -129,13 +150,12 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
         total += size_bytes
     if assets:
         raise ValueError(f"unregistered catalog assets: {', '.join(sorted(assets))}")
-    known_image_extensions = Image.registered_extensions()
     unregistered = sorted(
         str(path.relative_to(resources)) for path in resources.rglob("*")
-        if path.is_file() and path.suffix.lower() in known_image_extensions and path not in registered
+        if path.is_file() and path not in registered and not is_support_file(path, resources)
     )
     if unregistered:
-        raise ValueError(f"unregistered image files: {', '.join(unregistered)}")
+        raise ValueError(f"unregistered resource files: {', '.join(unregistered)}")
     if total > budget:
         raise ValueError(f"bitmap budget exceeded: {total} > {budget} bytes")
     return len(rows), total
