@@ -713,7 +713,11 @@ def test_trial_expiry_at_final_model_and_fact_guard_sends_nothing(tmp_path,monke
         def now(cls,tz=None):return now[0]
     monkeypatch.setattr(configuration,'datetime',MovingClock)
     monkeypatch.setenv('CJ_TRIAL_VALID_UNTIL','2026-11-04T00:00:01+00:00')
-    budget=AuthorizationBudget(tmp_path,authorization_guard=configuration.authorization)
+    from zoneinfo import ZoneInfo
+    # The budget's own clock is the test's moving clock too (Asia/Shanghai, as the real default). Without it the budget read the real
+    # date and, after 2026-12-01 00:00+08 (m4_original_period_end), failed with 'M4 authorization expired' whatever the test did.
+    budget=AuthorizationBudget(tmp_path,authorization_guard=configuration.authorization,
+                               clock=lambda:now[0].astimezone(ZoneInfo('Asia/Shanghai')))
     sent=[]
     def forbidden(request):sent.append(request);raise AssertionError('expired send')
     provider=MeteredDashScopeProvider(DashScopeConfig(M4_BASE,M4_MODEL,'synthetic-model-key-000000'),budget,
