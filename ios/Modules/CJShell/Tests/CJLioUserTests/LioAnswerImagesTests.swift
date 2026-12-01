@@ -19,11 +19,9 @@ struct LioAnswerImagesTests {
         #expect(guide.titleZH == "三步说明")
         #expect(guide.titleEN == "Three illustrated steps")
         #expect(guide.steps.allSatisfy { $0.textZH == "文字说明" && $0.textEN == "Written instructions" })
-        try LioHowToCatalog.validateArtwork(guides) { LioRedesignArtworkResource.image(named: $0) != nil }
+        try validateArtwork(guides)
         #expect(throws: LioHowToCatalog.Invalid.missingArtwork("MissingArtwork")) {
-            try LioHowToCatalog.validateArtwork(LioHowToCatalog.decode(catalog(steps: 4, asset: "MissingArtwork"))) {
-                LioRedesignArtworkResource.image(named: $0) != nil
-            }
+            try validateArtwork(LioHowToCatalog.decode(catalog(steps: 4, asset: "MissingArtwork")))
         }
     }
 
@@ -49,7 +47,35 @@ struct LioAnswerImagesTests {
         let url = try #require(LioHowToCatalog.bundleURL)
         let guides = try LioHowToCatalog.decode(Data(contentsOf: url))
         #expect(guides.count == 12)
+        try validateArtwork(guides)
+    }
+
+    @MainActor private func validateArtwork(_ guides: [LioHowToGuide]) throws {
+        #if os(iOS)
         try LioHowToCatalog.validateArtwork(guides) { LioRedesignArtworkResource.image(named: $0) != nil }
+        #else
+        // The Mac package build omits the iPhone's 3x renditions. Check the actual image-set
+        // entries and their source files here; the simulator uses the installed catalog.
+        struct ImageSet: Decodable {
+            struct Entry: Decodable { let filename: String? }
+            let images: [Entry]
+        }
+        let catalog = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/Resources/Redesign/RedesignAssets.xcassets")
+        let files = FileManager.default
+        let contents = try #require(files.enumerator(at: catalog, includingPropertiesForKeys: nil))
+        let imageSets = contents.compactMap { $0 as? URL }.filter { $0.pathExtension == "imageset" }
+        var available: Set<String> = []
+        for imageSet in imageSets {
+            let data = try Data(contentsOf: imageSet.appendingPathComponent("Contents.json"))
+            let entries = try JSONDecoder().decode(ImageSet.self, from: data).images
+            if entries.compactMap(\.filename).contains(where: { files.fileExists(atPath: imageSet.appendingPathComponent($0).path) }) {
+                available.insert(imageSet.deletingPathExtension().lastPathComponent)
+            }
+        }
+        try LioHowToCatalog.validateArtwork(guides) { available.contains($0) }
+        #endif
     }
 
     private func catalog(steps: Int, titleZH: String = "三步说明", titleEN: String = "Three illustrated steps",
