@@ -46,6 +46,7 @@ M1_ESTIMATED=1294*MODEL_INPUT_PRICE+129*MODEL_OUTPUT_PRICE
 M1_UNRESOLVED_CNY=MODEL_M1_HOLD_CNY-8
 # The original M4 period ends at a fixed boundary; Demo subjects continue to hk_demo.
 DEADLINE=boundary('m4_original_period_end')
+DEMO_FIRST_END=boundary('hk_demo_first_period_end')  # the first Demo period's fixed end; its ledgers are keyed by it
 DEMO_DEADLINE=deadline('hk_demo')
 MAC_PRODUCER='codex-mac'
 HK_PRODUCER='hk-beta-47.83.147.176'
