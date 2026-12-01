@@ -989,7 +989,8 @@ private var developmentHostEnvironment: [String: String] {
         lioSavedPlans = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: root), isCurrent: isCurrent)
         lioRoadbookDirectory = LioAccountFolders.roadbooks(inMessageDirectory: root)
         lioTripHomeStore = LioTripHomeStore(directory: LioTripHomeStore.storageDirectory(inMessageDirectory: root), isCurrent: isCurrent)
-        lioPassportStamps = LioPassportStamps(messageDirectory: root, isCurrent: { lifetime.current })
+        lioPassportStamps = LioPassportStamps.developmentAccount(applicationSupport: support,
+            environment: namespace.environment, account: namespace.account, isCurrent: { lifetime.current })
         lioMessageDirectory = root
         lioNationality = LioNationalityStore(account: configuration.accountID.uuidString)
         lioReminderScope = LioAttractionReminderScope(account: configuration.accountID.uuidString)
