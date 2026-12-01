@@ -20,33 +20,54 @@ import SwiftUI
 struct LioAnswerPlaceCards: View {
     let spans: [LioPlaceSpan]
     let language: LioLanguage
+    let finished: Bool
     let animateImages: Bool
-    var addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
-    var repository: LioPlaceRepository = .bundled
-    var artworkForPlace: (LioPlace) -> LioRedesignAssets.Asset? = Self.selectArtwork
+    let addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
+    let repository: LioPlaceRepository
+    let artworkForPlace: (LioPlace) -> LioRedesignAssets.Asset?
+
     @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var beganUnfinished: Bool
+
+    init(spans: [LioPlaceSpan], language: LioLanguage, finished: Bool = true, animateImages: Bool,
+         addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? = nil,
+         repository: LioPlaceRepository = .bundled,
+         artworkForPlace: (LioPlace) -> LioRedesignAssets.Asset? = LioAnswerPlaceCards.selectArtwork) {
+        self.spans = spans
+        self.language = language
+        self.finished = finished
+        self.animateImages = animateImages
+        self.addToTrip = addToTrip
+        self.repository = repository
+        self.artworkForPlace = artworkForPlace
+        _beganUnfinished = State(initialValue: !finished)
+    }
 
     var body: some View {
-        let places = LioAnswerPlaceSelection.places(spans, repository: repository)
-        if !places.isEmpty {
-            LioPlaceMentionHost(language: language, repository: repository, addToTrip: addToTrip) { choose in
-                ScrollView(.horizontal) {
-                    HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
-                        ForEach(places) { place in
-                            Button { choose(place.id) } label: {
-                                label(for: place)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(spoken(place))
-                            .accessibilityHint(LioPlaceBubbleCopy.mentionHint.text(language))
-                            .accessibilityIdentifier("lio.answer.place.\(place.id)")
+        if finished {
+            let places = LioAnswerPlaceSelection.places(spans, repository: repository)
+            if !places.isEmpty { carousel(places) }
+        }
+    }
+
+    private func carousel(_ places: [LioPlace]) -> some View {
+        LioPlaceMentionHost(language: language, repository: repository, addToTrip: addToTrip) { choose in
+            ScrollView(.horizontal) {
+                HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
+                    ForEach(places) { place in
+                        Button { choose(place.id) } label: {
+                            label(for: place)
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(spoken(place))
+                        .accessibilityHint(LioPlaceBubbleCopy.mentionHint.text(language))
+                        .accessibilityIdentifier("lio.answer.place.\(place.id)")
                     }
                 }
-                .scrollIndicators(.hidden)
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel(language.text("Places in this answer", "这条回答里的地点"))
             }
+            .scrollIndicators(.hidden)
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(language.text("Places in this answer", "这条回答里的地点"))
         }
     }
 
@@ -54,7 +75,7 @@ struct LioAnswerPlaceCards: View {
         let art = artworkForPlace(place)
         let outline = RoundedRectangle(cornerRadius: LioTheme.Radius.card)
         return VStack(alignment: .leading, spacing: 0) {
-            LioRedesignArtwork(assetName: art?.asset, dominant: art?.dominant, animateOnEntry: animateImages) {
+            LioRedesignArtwork(assetName: art?.asset, dominant: art?.dominant, animateOnEntry: beganUnfinished || animateImages) {
                 LioGlyphBadge(glyph(place.category), size: .header)
             }
             .frame(height: LioTheme.PlaceImage.artworkHeight)
