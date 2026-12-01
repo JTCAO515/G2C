@@ -86,3 +86,30 @@ def followup_text(descriptions, locale, *, unmatched=False):
             'tell me the time and place and I will add it and lock it; if it is just something you would like to do, no need to reply.')
     return text + (' You also mentioned an arrangement that is already fixed, which I have not added yet either: tell me its name, date, '
                    'time and place and I will add it and lock it.' if unmatched else '')
+
+
+def followup_for(descriptions, locale, *, unmatched=False):
+    """The follow-up for whatever partial save left out: every item named in full when they can be (nameable), otherwise the
+    generic sentence. Never cut, never silent: too many or too long names still say that fixed arrangements were left out."""
+    if nameable(descriptions):
+        return followup_text(descriptions, locale, unmatched=unmatched)
+    return followup_text([], locale, unmatched=True)
+
+
+def strip_fixed_output(raw):
+    """(the intake output with no fixed item, the items taken out) or None when it has none or is not a JSON object."""
+    try:
+        value = json.loads(raw)
+    except (ValueError, TypeError, RecursionError):
+        return None
+    if type(value) is not dict or type(value.get('fixed_items')) is not list or not value['fixed_items']:
+        return None
+    items = list(value['fixed_items'])      # every entry, objects or not: the caller names or mentions each one
+    value['fixed_items'] = []
+    if type(value.get('unresolved')) is list:   # a fixed-item clarification has nothing left to refer to
+        value['unresolved'] = [u for u in value['unresolved'] if not (type(u) is dict and _fixed_field(u.get('field')))]
+    return json.dumps(value, ensure_ascii=False), items
+
+
+def _fixed_field(field):
+    return type(field) is str and (field == 'fixed_items' or field.startswith('fixed_items.'))
