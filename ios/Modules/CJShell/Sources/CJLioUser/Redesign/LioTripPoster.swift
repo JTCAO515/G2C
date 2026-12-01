@@ -39,33 +39,6 @@ extension LioTheme {
     }
 }
 
-struct LioTripPosterData {
-    struct Day: Identifiable {
-        let id: Int
-        let names: String
-    }
-
-    let city: LioRoadbook.City?
-    let cityID: String?
-    let dateRange: String?
-    let days: [Day]
-    let route: [LioItinerary.Point]
-
-    init(book: LioRoadbook, language: LioLanguage) {
-        city = book.city
-        let name = book.city?.nameZH
-        cityID = LioMetroCity.allCases.first { $0.nameZH == name }?.id
-        dateRange = book.dateRange(language)
-        days = book.itinerary.days.map { day in
-            // Exclude lodging, free-form notes, trip titles, addresses and travel reservation information.
-            let stops = day.stops.filter { $0.kind != .hotel && $0.kind != .transport }
-            return Day(id: day.number, names: stops.map { $0.place.displayName(language) }.joined(separator: " · "))
-        }
-        route = book.itinerary.days.flatMap(\.stops).filter { $0.kind != .hotel && $0.kind != .transport }
-            .compactMap(\.place.mapPoint)
-    }
-}
-
 struct LioShareSignature: View {
     let language: LioLanguage
     var caption: LioTripText = LioShareCopy.plannedWithLio
