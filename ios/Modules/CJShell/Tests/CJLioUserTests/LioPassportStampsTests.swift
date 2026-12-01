@@ -83,6 +83,21 @@ import Testing
         #expect(!FileManager.default.fileExists(atPath: stampFile(in: adjacent).path))
     }
 
+    @Test func redirectedAccountDirectoryDoesNotBecomeAWriteTarget() throws {
+        let root = temporaryRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let active = root.appendingPathComponent("active", isDirectory: true)
+        let adjacent = root.appendingPathComponent("adjacent", isDirectory: true)
+        try FileManager.default.createDirectory(at: adjacent, withIntermediateDirectories: true,
+                                                attributes: [.posixPermissions: 0o700])
+        try FileManager.default.createSymbolicLink(at: active, withDestinationURL: adjacent)
+        let store = LioPassportStamps(messageDirectory: active, isCurrent: { true })
+        #expect(throws: LioPassportStamps.Failure.unexpectedPath) {
+            try store.markArrived(placeKey: "first", city: "beijing")
+        }
+        #expect(!FileManager.default.fileExists(atPath: stampFile(in: adjacent).path))
+    }
+
     @Test func templateSlotsUseTheSameKeysAsCanvasPlacesInBothLanguages() throws {
         #expect(Set(LioPassportPlaces.cities.map(\.id)) == ["beijing", "shanghai"])
         for city in LioPassportPlaces.cities {

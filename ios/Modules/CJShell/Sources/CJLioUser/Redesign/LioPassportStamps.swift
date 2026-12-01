@@ -23,13 +23,14 @@ import Foundation
     }
 
     let id = UUID()
+    private let messageDirectory: URL
     private let directory: URL
     private var file: URL { directory.appendingPathComponent(Self.fileName) }
     private let isCurrent: @MainActor () -> Bool
 
     public init(messageDirectory: URL, isCurrent: @escaping @MainActor () -> Bool) {
-        directory = messageDirectory.resolvingSymlinksInPath()
-            .appendingPathComponent(Self.directoryName, isDirectory: true)
+        self.messageDirectory = messageDirectory.standardizedFileURL
+        directory = self.messageDirectory.appendingPathComponent(Self.directoryName, isDirectory: true)
         self.isCurrent = isCurrent
     }
 
@@ -77,6 +78,7 @@ import Foundation
     private func validateAccess() throws {
         guard isCurrent() else { throw CancellationError() }
         // lstat checks the original entry, including links whose target does not exist.
+        try validatePath(messageDirectory, type: S_IFDIR)
         try validatePath(directory, type: S_IFDIR)
         try validatePath(file, type: S_IFREG)
     }
