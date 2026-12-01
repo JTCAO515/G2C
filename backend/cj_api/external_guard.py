@@ -1,0 +1,229 @@
+"""Shared guards for outbound provider calls: token bucket, circuit breaker and a small TTL cache (#2196, #4).
+
+Everything here is consulted *before* the authorization journal registers an INTENT, so a refused call is never
+metered, never billed and never becomes UNKNOWN. Nothing is on unless switched on:
+
+- ``CJ_EXTERNAL_GUARD=1``: token buckets and circuit breakers. Rates per bucket from
+  ``CJ_GUARD_<NAME>_RATE`` (tokens per second) and ``CJ_GUARD_<NAME>_BURST``; breaker from
+  ``CJ_GUARD_<NAME>_FAILURES`` (consecutive failures that open it) and ``CJ_GUARD_<NAME>_OPEN_SECONDS``.
+- ``CJ_EXTERNAL_CACHE=1``: in-process caches of provider answers (conservative tier: a cache hit is still
+  registered and finished in the journal exactly like a call, so allowances and cost ceilings are unchanged).
+
+Buckets are per process and shared by every caller of the same name (the AMap bucket is shared with the dialogue
+lane's planning pipeline). Logs carry only the bucket name and counts, never a query.
+"""
+from dataclasses import dataclass
+import logging
+import os
+import threading
+import time
+
+_log = logging.getLogger('cj_usage.audit')
+DEFAULTS = {
+    # name: (rate per second, burst, consecutive failures to open, open seconds)
+    'amap': (10.0, 20, 5, 30.0),
+    'model': (10.0, 20, 5, 30.0),
+}
+
+
+class GuardRefused(Exception):
+    """Refused before any INTENT: the provider was not contacted and nothing was metered."""
+
+    def __init__(self, name, reason):
+        super().__init__(name + ':' + reason)
+        self.name, self.reason = name, reason
+
+
+def _flag(name):
+    value = os.environ.get(name, '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit ' + name + ' 0 or 1 required')
+    return value == '1'
+
+
+def guard_enabled():
+    return _flag('CJ_EXTERNAL_GUARD')
+
+
+def cache_enabled():
+    return _flag('CJ_EXTERNAL_CACHE')
+
+
+def _number(name, default, *, minimum, maximum, cast=float):
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    try:
+        value = cast(raw)
+    except ValueError:
+        raise ValueError('explicit numeric ' + name + ' required') from None
+    if not minimum <= value <= maximum:
+        raise ValueError('bounded ' + name + ' required')
+    return value
+
+
+class TokenBucket:
+    def __init__(self, rate, burst, *, clock=time.monotonic):
+        if rate <= 0 or burst < 1:
+            raise ValueError('positive bucket rate and burst required')
+        self.rate, self.burst, self.clock = float(rate), float(burst), clock
+        self.tokens, self.stamp = float(burst), clock()
+        self.lock = threading.Lock()
+
+    def _refill(self):
+        now = self.clock()
+        self.tokens = min(self.burst, self.tokens + (now - self.stamp) * self.rate)
+        self.stamp = now
+
+    def take(self, wait=0.0, *, sleep=time.sleep):
+        """Take one token; wait at most ``wait`` seconds for it. True when taken."""
+        deadline = self.clock() + max(0.0, wait)
+        while True:
+            with self.lock:
+                self._refill()
+                if self.tokens >= 1:
+                    self.tokens -= 1
+                    return True
+                needed = (1 - self.tokens) / self.rate
+            remaining = deadline - self.clock()
+            if remaining <= 0 or needed > remaining:
+                return False
+            sleep(needed)
+
+
+class CircuitBreaker:
+    """Closed -> open after N consecutive failures -> one half-open probe after the open period."""
+
+    def __init__(self, failures, open_seconds, *, clock=time.monotonic):
+        if failures < 1 or open_seconds <= 0:
+            raise ValueError('positive breaker bounds required')
+        self.failures, self.open_seconds, self.clock = int(failures), float(open_seconds), clock
+        self.consecutive = 0
+        self.opened_at = None
+        self.probing = False
+        self.lock = threading.Lock()
+
+    def allow(self):
+        with self.lock:
+            if self.opened_at is None:
+                return True
+            if self.clock() - self.opened_at < self.open_seconds or self.probing:
+                return False
+            self.probing = True          # exactly one caller probes the provider
+            return True
+
+    def record(self, ok):
+        with self.lock:
+            if ok:
+                self.consecutive, self.opened_at, self.probing = 0, None, False
+                return
+            self.consecutive += 1
+            if self.probing or self.consecutive >= self.failures:
+                self.opened_at, self.probing = self.clock(), False
+
+    def release_probe(self):
+        with self.lock:
+            self.probing = False
+
+    @property
+    def state(self):
+        return 'closed' if self.opened_at is None else 'half_open' if self.probing else 'open'
+
+
+@dataclass
+class _Guard:
+    bucket: TokenBucket
+    breaker: CircuitBreaker
+    refused: int = 0
+
+
+_GUARDS = {}
+_LOCK = threading.Lock()
+
+
+def _guard(name):
+    with _LOCK:
+        guard = _GUARDS.get(name)
+        if guard is None:
+            rate, burst, failures, open_seconds = DEFAULTS[name]
+            key = 'CJ_GUARD_' + name.upper() + '_'
+            guard = _Guard(
+                TokenBucket(_number(key + 'RATE', rate, minimum=0.1, maximum=1000),
+                            _number(key + 'BURST', burst, minimum=1, maximum=1000, cast=int)),
+                CircuitBreaker(_number(key + 'FAILURES', failures, minimum=1, maximum=100, cast=int),
+                               _number(key + 'OPEN_SECONDS', open_seconds, minimum=1, maximum=600)))
+            _GUARDS[name] = guard
+        return guard
+
+
+def acquire(name, *, wait=0.0):
+    """Call before the journal INTENT. No-op while CJ_EXTERNAL_GUARD is off.
+
+    ``wait`` > 0 lets a caller that has already reserved its own quota (the planning pipeline) queue briefly instead
+    of failing; ordinary tool calls use 0 and take the existing degraded path on refusal.
+    """
+    if not guard_enabled():
+        return
+    guard = _guard(name)
+    if not guard.breaker.allow():
+        guard.refused += 1
+        _log.info('LIO_EXTERNAL_GUARD bucket=%s outcome=breaker_open refused=%d', name, guard.refused)
+        raise GuardRefused(name, 'breaker_open')
+    if not guard.bucket.take(wait):
+        guard.breaker.release_probe()   # a probe that never reached the provider must not wedge half-open
+        guard.refused += 1
+        _log.info('LIO_EXTERNAL_GUARD bucket=%s outcome=rate_limited refused=%d', name, guard.refused)
+        raise GuardRefused(name, 'rate_limited')
+
+
+def record(name, ok):
+    """Report the provider outcome of a call that passed ``acquire``. No-op while the guard is off."""
+    if not guard_enabled():
+        return
+    guard = _guard(name)
+    before = guard.breaker.state
+    guard.breaker.record(ok)
+    if guard.breaker.state != before:
+        _log.info('LIO_EXTERNAL_GUARD bucket=%s breaker=%s', name, guard.breaker.state)
+
+
+class TTLCache:
+    """Small thread-safe in-process cache of immutable bytes. Bounded by entry count; oldest entry evicted first."""
+
+    def __init__(self, ttl_seconds, max_entries, *, clock=time.monotonic):
+        self.ttl, self.max_entries, self.clock = float(ttl_seconds), int(max_entries), clock
+        self.entries = {}
+        self.lock = threading.Lock()
+        self.hits = self.misses = 0
+
+    def get(self, key):
+        with self.lock:
+            entry = self.entries.get(key)
+            if entry is None or self.clock() - entry[0] >= self.ttl:
+                self.entries.pop(key, None)
+                self.misses += 1
+                return None
+            self.hits += 1
+            return entry[1]
+
+    def put(self, key, value):
+        if type(value) is not bytes:
+            raise TypeError('cache holds immutable bytes only')
+        with self.lock:
+            if key not in self.entries and len(self.entries) >= self.max_entries:
+                del self.entries[min(self.entries, key=lambda k: self.entries[k][0])]
+            self.entries[key] = (self.clock(), value)
+
+
+# The AMap administrative catalog is the same ~400 KB for every query; weather is cached per exact original query.
+CITY_CATALOG = TTLCache(24 * 3600, 1)
+WEATHER = TTLCache(30 * 60, 512)
+
+
+def reset_for_tests():
+    with _LOCK:
+        _GUARDS.clear()
+    for cache in (CITY_CATALOG, WEATHER):
+        with cache.lock:
+            cache.entries.clear()
+            cache.hits = cache.misses = 0
