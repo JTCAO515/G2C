@@ -58,7 +58,6 @@ private struct LioChatTripSealFixture: View {
             Button("Confirm save") { received = true }.accessibilityIdentifier("fixture.trip.confirm")
             Button("Receive day") { dayArrived = true }.accessibilityIdentifier("fixture.trip.day")
         }
-        .environment(\.accessibilityReduceMotion, arguments.contains("--lio-home-reduced-motion"))
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(LioTheme.paper)

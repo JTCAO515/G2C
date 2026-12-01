@@ -3351,9 +3351,12 @@ import CryptoKit
     }
 
     func testRedesignTripSealUsesReceiptAndWaitsForRealDayData() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(true)
+        defer { _ = setSimulatorReduceMotion(original) }
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-seal-acceptance",
-                               "--lio-home-seal-redesign", "--lio-home-plan-redesign", "--lio-home-reduced-motion",
+                               "--lio-home-seal-redesign", "--lio-home-plan-redesign",
                                "-cj.ui.language.v1", "zh-Hans"]
         app.launch()
         let pending = app.staticTexts["尚未确认保存"]
