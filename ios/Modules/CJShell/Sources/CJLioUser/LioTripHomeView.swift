@@ -101,8 +101,8 @@ struct LioTripHome: View {
                                 header(list)
                             } nowCard: {
                                 if let now = list.now { nowCard(now, list, nowDate: nowDate) }
-                                LioTripMomentTools(phase: list.phase, now: nowDate, timeZone: timeZone, language: language)
                             }
+                            LioTripMomentTools(phase: list.phase, now: nowDate, timeZone: timeZone, language: language)
                         } else {
                             header(list)
                             if let now = list.now { nowCard(now, list, nowDate: nowDate) }
