@@ -24,6 +24,8 @@ def test_every_extended_allowance_has_its_approved_end():
     assert config.utc_text('oss_backup')=='2026-12-31T16:00:00+00:00'
     assert config.approved_utc_texts('oss_backup')==('2026-11-30T16:00:00+00:00','2026-12-31T16:00:00+00:00')
     assert config.boundary('m4_original_period_end')==datetime(2026,12,1,tzinfo=SHANGHAI)
+    # The first Demo period keeps its end: Meter ledgers are keyed by it, so extending hk_demo must not move it.
+    assert config.boundary('hk_demo_first_period_end')==NEW_YEAR
 
 
 def test_runtime_constants_read_the_config():
@@ -31,6 +33,7 @@ def test_runtime_constants_read_the_config():
     assert supabase_test_database.DEMO_DEADLINE==demo_accounts.DEADLINE==authorization_budget.DEMO_DEADLINE==config.deadline('hk_demo')
     # The HK run context persists this split; it is a period boundary, not an expiry.
     assert authorization_budget.DEADLINE==secret_setup.DEADLINE==config.boundary('m4_original_period_end')
+    assert authorization_budget.DEMO_FIRST_END==config.boundary('hk_demo_first_period_end')
 
 
 def test_copies_outside_python_imports_match_the_config():
@@ -69,6 +72,9 @@ def test_imported_deadline_readers_are_never_shadowed(path):
     (lambda d:d['deadlines'].update(oss_backup='2026-12-31T16:00:00+00:00'),'explicit_Asia_Shanghai_deadline_required'),
     (lambda d:d['previous'].update(oss_backup=['2027-01-01T00:00:00+08:00']),'previous_deadlines_must_precede_current'),
     (lambda d:d['previous'].update(oss_backup=[]),'authorization_deadline_config_invalid'),
+    (lambda d:(d['deadlines'].update(hk_demo='2027-01-01T00:00:00+08:00'),d['previous'].pop('hk_demo')),'demo_periods_must_be_ordered'),
+    (lambda d:d['boundaries'].update(hk_demo_first_period_end='2026-11-30T00:00:00+08:00'),'demo_periods_must_be_ordered'),
+    (lambda d:d['boundaries'].pop('hk_demo_first_period_end'),'authorization_deadline_config_invalid'),
 ])
 def test_config_shape_fails_closed(tmp_path,monkeypatch,mutate,error):
     data=json.loads(config.PATH.read_text());mutate(data)

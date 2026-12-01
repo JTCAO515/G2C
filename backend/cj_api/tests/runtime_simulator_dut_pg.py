@@ -77,7 +77,7 @@ def exercise(auth, conninfo):
         local_run_context.provision_budget(conninfo, context, name)
         dev_auth.activate_travel(conninfo, name, context, ABI)
     qualified=SimpleNamespace(planning_subjects=subjects,context=context,
-        demo_subjects=frozenset(),demo_next_context=None)
+        demo_subjects=frozenset(),demo_next_context=None,demo_later_contexts=())
     with checkpoint.lock(control),psycopg.connect(**json.loads(conninfo.read_bytes()))as db:
         native4_usage.qualify(db,qualified,subject,control,apply=True)
     database = LocalDatabase(conninfo, run_context=context, travel_context=True, needs_context=True)

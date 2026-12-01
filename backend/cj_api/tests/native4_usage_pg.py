@@ -58,7 +58,7 @@ def exercise(root,config):
         r=stored.receipt
         return Binding(selected_scope,r.conversation_id,r.generation,r.message_id,r.run_id,r.sequence)
     runtime=SimpleNamespace(planning_subjects=frozenset(('native-a','native-b')),context=context,
-        demo_subjects=frozenset(('native-a',)),demo_next_context=following)
+        demo_subjects=frozenset(('native-a',)),demo_next_context=following,demo_later_contexts=())
     with checkpoint.lock(control),psycopg.connect(**config)as db:
         preview=native4_usage.qualify(db,runtime,'native-a',control)
         assert preview['status']=='NATIVE4_USAGE_PREFLIGHT_ONLY'

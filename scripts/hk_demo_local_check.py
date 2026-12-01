@@ -27,9 +27,9 @@ from cj_api.local_run_context import load_run_context
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 from cj_message.travel import ABI
 from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,schema,staging
-from deploy.hk.configuration import Runtime,beta_subjects,demo_periods
+from deploy.hk.configuration import Runtime,beta_subjects,demo_chain,demo_later_periods,demo_periods
 from cj_run.step_usage import ledger_scope_for
-from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE
+from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
 ORIGINAL_NOW=int(DEADLINE.timestamp())-3600  # a moment inside the original Meter period, whatever today's date is
 import dev_auth
 import local_run_context
@@ -2212,8 +2212,11 @@ def exercise(root,conninfo):
         output_limits=dict(model=4000,tool=2000,memory=1000)),history=[])))
     original=load_run_context(context_path,require_active=False)
     _,following=demo_periods(original,now)
-    assert demo_periods(original,int(DEADLINE.timestamp()))==(following,None)
-    assert following.history==(original.current,) and following.current.meter.period_end==int(DEMO_DEADLINE.timestamp())
+    extension=demo_chain(original)[2]
+    assert demo_periods(original,int(DEADLINE.timestamp()))==(following,extension)
+    assert demo_periods(original,int(DEMO_FIRST_END.timestamp()))==(extension,None)
+    assert following.history==(original.current,) and following.current.meter.period_end==int(DEMO_FIRST_END.timestamp())
+    assert extension.history==(following.current,original.current) and extension.current.meter.period_end==int(DEMO_DEADLINE.timestamp())
     # The services run on the wall clock: before the original period ends that is the original context, afterwards the Demo one.
     context,upcoming=demo_periods(original,int(time.time()))
     database=LocalDatabase(path,run_context=context,travel_context=True,needs_context=True)
@@ -2228,7 +2231,7 @@ def exercise(root,conninfo):
                     for subject in (SUBJECT,other,memory_actor,auth_actor)})).encode())
     # The roster provisions both periods' ledgers from the original context + its Demo successor, as before the hand-over.
     runtime=Runtime(auth,original,context_path,[],memory_runtime=memory,subjects=frozenset({SUBJECT,auth_actor}),
-        demo_subjects=frozenset({SUBJECT,auth_actor}),demo_next_context=following)
+        demo_subjects=frozenset({SUBJECT,auth_actor}),demo_next_context=following,demo_later_contexts=(extension,))
     runtime._database=database
     control=root/'control';operation=root/'operation';operation.mkdir(mode=0o700)
     endpoint=root/'signer';endpoint.mkdir(mode=0o700)

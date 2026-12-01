@@ -14,6 +14,7 @@
     "hk_demo": ["2027-01-01T00:00:00+08:00"]
   },
   "boundaries": {
-    "m4_original_period_end": "2026-12-01T00:00:00+08:00"
+    "m4_original_period_end": "2026-12-01T00:00:00+08:00",
+    "hk_demo_first_period_end": "2027-01-01T00:00:00+08:00"
   }
 }
