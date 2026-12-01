@@ -6,9 +6,11 @@ import SwiftUI
 public enum LioTheme {
     struct Swatch: Sendable {
         let name: String
-        let asset: String
+        let asset: String?
         let light: UInt32
         let dark: UInt32
+        var lightOpacity: Double = 1
+        var darkOpacity: Double = 1
     }
 
     static let swatches: [Swatch] = [
@@ -21,7 +23,12 @@ public enum LioTheme {
         Swatch(name: "vermilion", asset: "LioVermilion", light: 0xC0352B, dark: 0xE86655),
         Swatch(name: "onVermilion", asset: "LioOnVermilion", light: 0xFFFFFF, dark: 0x16130F),
         Swatch(name: "jade", asset: "LioJade", light: 0x1D7556, dark: 0x4FB893),
-        Swatch(name: "gold", asset: "LioGold", light: 0x866116, dark: 0xD4AE5C)
+        Swatch(name: "gold", asset: "LioGold", light: 0x866116, dark: 0xD4AE5C),
+        Swatch(name: "porcelain", asset: "LioPorcelain", light: 0x1F3A68, dark: 0x8FB0E8),
+        Swatch(name: "seal", asset: "LioSeal", light: 0xC8281C, dark: 0xF06A55),
+        Swatch(name: "wash", asset: nil, light: 0xC0352B, dark: 0xE86655,
+               lightOpacity: washLightOpacity, darkOpacity: washDarkOpacity),
+        Swatch(name: "onPhoto", asset: nil, light: 0xFFFFFF, dark: 0xFFFFFF)
     ]
 
     /// Page background for chat, trips and memory.
@@ -44,6 +51,22 @@ public enum LioTheme {
     public static let jade = Color("LioJade", bundle: .module)
     /// Memory icons and emphasis.
     public static let gold = Color("LioGold", bundle: .module)
+    public static let porcelain = Color("LioPorcelain", bundle: .module)
+    public static let seal = Color("LioSeal", bundle: .module)
+    private static let washLightOpacity = 0.09
+    private static let washDarkOpacity = 0.14
+
+    public static func wash(_ colorScheme: ColorScheme) -> Color {
+        vermilion.opacity(colorScheme == .dark ? washDarkOpacity : washLightOpacity)
+    }
+
+    public static let onPhoto = Color.white
+    public static let photoScrimHeightRatio: CGFloat = 0.55
+    public static let photoScrim = LinearGradient(
+        colors: [.clear, .black.opacity(0.58)],
+        startPoint: .top, endPoint: .bottom
+    )
+
     /// Messages that couldn't be sent.
     public static let danger = Color.red
 
@@ -60,6 +83,11 @@ public enum LioTheme {
         public static let md: CGFloat = 16
         public static let lg: CGFloat = 24
         public static let xl: CGFloat = 32
+        public static let gutter = md
+    }
+
+    public enum SealSize: CaseIterable, Sendable {
+        case small, medium, large
     }
 
     /// Corner radii. Pills and the message field use `Capsule()`.
@@ -68,6 +96,15 @@ public enum LioTheme {
         public static let small: CGFloat = 12
         /// Cards and message bubbles.
         public static let card: CGFloat = 20
+        public static let hero: CGFloat = 28
+
+        public static func seal(_ size: SealSize) -> CGFloat {
+            switch size {
+            case .small: 5
+            case .medium: 6
+            case .large: 12
+            }
+        }
         /// The corner of a message bubble nearest its sender.
         public static let tail: CGFloat = 6
     }
