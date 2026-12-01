@@ -220,6 +220,7 @@ def exercise(root,conninfo):
     assert len(wire)==2*len(PROFILES) and all(row['state']=='RECEIVED' for row in journal.inspect())
     print('PASS four explicit native4 model profiles use genuine4 origin/declared schema/actual wire at1536 and768; dict flags, unknown profile and old3 refuse before vendor; HTTP fixture only',flush=True)
     with psycopg.connect(**conninfo,autocommit=True) as db:
+        db.execute("UPDATE public.cj_message_scope SET demo_invite_expires_at='2027-01-01T00:00:00+08:00'::timestamptz WHERE demo_invite_expires_at>'2027-01-01T00:00:00+08:00'::timestamptz")  # 0062 down refuses an invitation ending after the old 2027-01-01 bound
         try:migrate.down(db,migrate.load(),53)
         except psycopg.Error:pass
         else:raise AssertionError('down54 erased or relabelled actual4 originals')
