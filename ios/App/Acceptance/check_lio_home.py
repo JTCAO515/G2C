@@ -62,6 +62,7 @@ def main():
     parser.add_argument("--build-dir", required=True, type=Path)
     parser.add_argument("--case", action="append", help="Run just this XCTest method. May be repeated.")
     parser.add_argument("--voiceover", action="store_true", help="Run the separate real VoiceOver engine walk; requires Xcode/iOS 27. The normal audit suite is unchanged.")
+    parser.add_argument("--rd-launch", action="store_true", help="Build the R1 launch seal and animation enabled.")
     parser.add_argument("--tools", action="store_true", help="Select one or more OS-specific Tools cases.")
     args = parser.parse_args()
     if args.tools and (args.voiceover or not args.case):
@@ -216,13 +217,14 @@ private struct LioRootFailureView: View {
         "-derivedDataPath", str(build), "-resultBundlePath", str(result),
         "-onlyUsePackageVersionsFromResolvedFile", "-parallel-testing-enabled", "NO",
         "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
+        *(["G2C_RD_LAUNCH_ENABLED=YES", "G2C_RD_LAUNCH_IMAGE=LaunchSeal"] if args.rd_launch else []),
         *selectors, "test",
     ]
     with (output / "lio-home.log").open("w") as log:
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)
     summary = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)])
     (output / "summary.json").write_bytes(summary)
-    expected = 1 if args.voiceover else 89
+    expected = 1 if args.voiceover else 90
     assert json.loads(summary)["passedTests"] == (len(args.case) if args.case else expected), summary
 
 

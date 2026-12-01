@@ -717,6 +717,22 @@ import CryptoKit
 }
 
 @MainActor final class LioHomeUITests: XCTestCase {
+    func testColdLaunchKeepsComposerAvailable() {
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
+        app.launch()
+        let field = app.descendants(matching: .any)["lio.composer"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 1))
+        XCTAssertTrue(field.isHittable)
+        field.tap()
+        field.typeText("Beijing")
+        XCTAssertTrue((field.value as? String)?.contains("Beijing") == true)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "cold-launch-composer"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
     func testUnsentOriginalAndDifferentDraftStayVisibleAcrossRelaunchInBothLanguages() throws {
         continueAfterFailure = false
         for chinese in [false, true] {
