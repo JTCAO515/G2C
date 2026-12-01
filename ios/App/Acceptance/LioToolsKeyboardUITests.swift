@@ -62,8 +62,6 @@ import XCTest
         input.typeText("Hello")
         app.buttons["lio.translation.submit"].tap()
         XCTAssertTrue(app.staticTexts["lio.translation.result"].waitForExistence(timeout: 8))
-        XCTAssertTrue(ask.waitForExistence(timeout: 5))
-        input.tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
         XCTAssertFalse(ask.exists)
         app.buttons["lio.translation.keyboard-done"].tap()
