@@ -17,9 +17,10 @@ struct LioTripArrivalGreetingTests {
         #expect(!model.claimArrivalGreeting(phase: .beforeTrip(daysToGo: 1), planID: nil))
         #expect(model.claimArrivalGreeting(phase: .arrivalDay, planID: nil))
         #expect(!anotherView.claimArrivalGreeting(phase: .arrivalDay, planID: nil))
-        model.setTick("payment", done: true, at: date)
-        model.update { $0.cityID = "shanghai" }
+        anotherView.setTick("payment", done: true, at: date)
+        anotherView.update { $0.cityID = "shanghai" }
         model.reload()
+        #expect(model.ticks.isDone("payment"))
         #expect(!model.claimArrivalGreeting(phase: .arrivalDay, planID: "later-plan"))
 
         model.start(.init(arrival: LioTripDay("2027-02-16"), stayDays: 2, cityID: "shanghai",
@@ -59,10 +60,11 @@ struct LioTripArrivalGreetingTests {
     @Test func aStaleAccountCannotClaim() throws {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
-        var isCurrent = true
-        let store = LioTripHomeStore(directory: folder, isCurrent: { isCurrent })
+        final class AccountSelection { var isCurrent = true }
+        let account = AccountSelection()
+        let store = LioTripHomeStore(directory: folder, isCurrent: { account.isCurrent })
         let model = LioTripHomeModel(store: store)
-        isCurrent = false
+        account.isCurrent = false
         #expect(!model.claimArrivalGreeting(phase: .arrivalDay, planID: "plan"))
         #expect(!FileManager.default.fileExists(atPath: folder.path))
     }

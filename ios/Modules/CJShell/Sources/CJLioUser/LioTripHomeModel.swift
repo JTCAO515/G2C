@@ -353,7 +353,10 @@ final class LioTripHomeModel {
             unread = false
         }
         var greetings = snapshot.arrivalGreetings ?? .init()
-        guard greetings.claim(profileStartedAt: snapshot.profile?.startedAt, planID: planID) else { return false }
+        guard greetings.claim(profileStartedAt: snapshot.profile?.startedAt, planID: planID) else {
+            cached = snapshot
+            return false
+        }
         snapshot.arrivalGreetings = greetings
         return write(snapshot)
     }
