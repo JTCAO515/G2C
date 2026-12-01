@@ -226,7 +226,8 @@ def test_perf_switches_are_registered_per_reading_role_without_breaking_common_e
     copy (already in the container environment) does not stop startup, with the file value winning."""
     api,worker=configuration.PERF_SWITCHES_API,configuration.PERF_SWITCHES_WORKER
     assert api=={'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
-                 'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE'}
+                 'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
+                 'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER'}
     assert worker=={'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
                     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
                     'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
