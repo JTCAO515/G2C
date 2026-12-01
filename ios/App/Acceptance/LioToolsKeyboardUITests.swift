@@ -5,14 +5,14 @@ import XCTest
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         let arguments = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
-                         "--lio-translation-relay-preview", "-cj.ui.language.v1", "en"]
+                         "--lio-translation-relay-preview"]
         let ask = app.buttons["lio.ask-lio"]
         let composer = app.textViews["lio.composer"]
         let tools = app.tabBars.buttons["Tools"]
         let translation = app.buttons["lio.tools.translation"]
 
-        func launch(_ flags: [String]) {
-            app.launchArguments = arguments + flags
+        func launch(_ flags: [String], language: String = "en", appearance: String = "light") {
+            app.launchArguments = arguments + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance] + flags
             app.launch()
             XCTAssertTrue(translation.waitForExistence(timeout: 8))
         }
@@ -78,6 +78,16 @@ import XCTest
         capture("translation")
         ask.tap()
         checkDraft("About this translation: Hello")
+        app.terminate()
+
+        for (language, appearance) in [("en", "dark"), ("zh-Hans", "light"), ("zh-Hans", "dark")] {
+            launch(enabled, language: language, appearance: appearance)
+            XCTAssertTrue(ask.waitForExistence(timeout: 5))
+            let translatedTools = app.tabBars.buttons[language == "en" ? "Tools" : "工具"]
+            XCTAssertLessThanOrEqual(ask.frame.maxY, translatedTools.frame.minY + 1)
+            capture("\(language)-\(appearance)")
+            app.terminate()
+        }
     }
 
     @objc func testTranslationCardsAndHistoryPassFullAudit() throws {
