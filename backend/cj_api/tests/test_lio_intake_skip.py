@@ -41,14 +41,26 @@ def test_only_a_conversations_first_message_without_planning_state_is_skipped():
     assert first('x' * 200 + GENERIC[0]) is False
 
 
-def test_switch_is_off_unless_exactly_one():
+def test_switch_needs_one_and_a_list_naming_the_account():
+    from cj_api.local_app import ISSUER, scope_for
+    named, other = scope_for(ISSUER, 'named-account'), scope_for(ISSUER, 'other-account')
     with patch.dict(os.environ, {}, clear=False):
-        os.environ.pop('CJ_LIO_SKIP_INTAKE', None)
-        assert skip.skip_intake_enabled() is False
+        for name in ('CJ_LIO_SKIP_INTAKE', 'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON'):
+            os.environ.pop(name, None)
+        assert skip.skip_intake_enabled(named) is False
     with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': '1'}):
-        assert skip.skip_intake_enabled() is True
-    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': 'on'}), pytest.raises(ValueError):
-        skip.skip_intake_enabled()
+        os.environ.pop('CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON', None)
+        assert skip.skip_intake_enabled(named) is False            # no list: closed for everybody
+        with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': '["named-account"]'}):
+            assert skip.skip_intake_enabled(named) is True
+            assert skip.skip_intake_enabled(other) is False and skip.skip_intake_enabled(None) is False
+        for closed in ('[]', 'not json', '{"a":1}', '[1]', '[""]', 'null', '["a","a"]', '[' * 100000):
+            with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': closed}):
+                assert skip.skip_intake_enabled(named) is False, closed[:20]
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': '0', 'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': '["named-account"]'}):
+        assert skip.skip_intake_enabled(named) is False
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE': 'on', 'CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON': '["named-account"]'}):
+        assert skip.skip_intake_enabled(named) is False             # an invalid value is off, never an error in a RUN
 
 
 @pytest.mark.parametrize('text,locale', [('外国游客在中国怎么用支付宝？', 'zh'), ('Can I pay with my Visa card in China?', 'en')])

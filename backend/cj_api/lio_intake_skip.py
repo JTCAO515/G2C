@@ -7,8 +7,11 @@ no tools, no city", and the code then hands the question to the ordinary answer 
 This module decides that with a closed topic list and a long list of guards; anything it does not recognise goes to the
 intake as before. It never decides that something IS a planning request, only that it surely is not one.
 
-Switch: CJ_LIO_SKIP_INTAKE=1 (only 0/1; off unless set).
+Switch: CJ_LIO_SKIP_INTAKE=1 (only 0/1; off unless set) together with CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON, a JSON list of the subject
+names it applies to. The list is required: not set, empty, duplicated or unreadable means off for everybody.
 """
+import json
+import logging
 import os
 import re
 
@@ -35,11 +38,25 @@ _MAX_CHARS = 80
 _TRANSIT_HOURS = re.compile(r'240\s*(?:小时|hours?)', re.I)
 
 
-def skip_intake_enabled():
+def skip_intake_enabled(scope=None):
     value = os.environ.get('CJ_LIO_SKIP_INTAKE', '0')
     if value not in ('0', '1'):
-        raise ValueError('explicit skip-intake switch value required')
-    return value == '1'
+        logging.getLogger('cj_usage.audit').warning('LIO_SKIP_INTAKE_INVALID value_length=%d', len(value))
+        return False   # an invalid value never turns it on, and never fails a RUN
+    if value == '0' or scope is None:
+        return False
+    raw = os.environ.get('CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON')
+    if raw is None or not raw.strip():
+        return False
+    try:
+        subjects = json.loads(raw)
+        if type(subjects) is not list or len(set(subjects)) != len(subjects) or any(type(s) is not str or not s for s in subjects):
+            raise ValueError
+    except (ValueError, TypeError, RecursionError):   # a very deeply nested value raises RecursionError: still off
+        logging.getLogger('cj_usage.audit').warning('LIO_SKIP_INTAKE_SUBJECTS_UNREADABLE')
+        return False
+    from .local_app import ISSUER, scope_for
+    return scope in {scope_for(ISSUER, subject) for subject in subjects}
 
 
 def generic_first_question(text, *, turns, refs, previous):
