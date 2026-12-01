@@ -152,7 +152,7 @@ struct LioTimelinePage: Sendable {
 
 extension LioService {
     /// `readFailed` adds an on-device note for a failed timeline read; the failure itself is unchanged.
-    public static func signedTimeline(_ client: LioTimelineHTTP,
+    public static func signedTimeline(_ client: LioTimelineHTTP, adaptivePolling: Bool = false,
                                       readFailed: (@MainActor @Sendable (any Error) -> Void)? = nil) -> LioService {
         timeline(send: { original in
             try await signedSend(client, original, readFailed: readFailed)
@@ -160,13 +160,14 @@ extension LioService {
             try await noted(readFailed) {
                 try await client.timeline(conversationID: id, before: before)
             }
-        })
+        }, adaptive: adaptivePolling ? .standard() : nil)
     }
 
     public static func signedConversation(_ client: LioTimelineHTTP, destination: LioTimelineWire.V2Destination,
                                           version: LioTimelineWire.Version = .v2,
                                           answerLayout: Bool = false,
                                           answerRich: Bool = false,
+                                          adaptivePolling: Bool = false,
                                           readFailed: (@MainActor @Sendable (any Error) -> Void)? = nil,
                                           didCreate: @escaping @Sendable (String) async -> Void) -> LioService {
         timeline(send: { original in
@@ -180,7 +181,7 @@ extension LioService {
             try await noted(readFailed, stage: .firstSendLookup) {
                 try await client.reconcileFirstChat(messageID: id)
             }
-        }, didCreate: didCreate)
+        }, didCreate: didCreate, adaptive: adaptivePolling ? .standard() : nil)
     }
 
     /// Native4 is selected explicitly; existing public entrypoints retain their original protocol.
@@ -242,13 +243,14 @@ extension LioService {
         didCreate: @escaping @Sendable (String) async -> Void = { _ in },
         pollInterval: Duration = .seconds(2),
         observationWindow: Duration = .seconds(90),
-        recoveryInterval: Duration = .seconds(15)
+        recoveryInterval: Duration = .seconds(15),
+        adaptive: LioAdaptivePolling? = nil
     ) -> LioService {
         let session = LioTimelineSession(send: send, read: { id, before in
             LioTimelinePage(try await read(id, before))
         }, destination: destination, recoverFirst: recoverFirst, didCreate: didCreate, messageVersion: scopedVersion)
         return service(session: session, pollInterval: pollInterval, observationWindow: observationWindow,
-                       recoveryInterval: recoveryInterval)
+                       recoveryInterval: recoveryInterval, adaptive: adaptive)
     }
 
     static func exploration(
@@ -258,20 +260,21 @@ extension LioService {
         recoverFirst: @escaping @Sendable (String) async throws -> String? = { _ in nil },
         didCreate: @escaping @Sendable (String) async -> Void = { _ in },
         pollInterval: Duration = .seconds(2), observationWindow: Duration = .seconds(90),
-        recoveryInterval: Duration = .seconds(15)
+        recoveryInterval: Duration = .seconds(15), adaptive: LioAdaptivePolling? = nil
     ) -> LioService {
         let session = LioTimelineSession(send: send, read: { id, before in
             try LioTimelinePage(await read(id, before))
         }, destination: destination, recoverFirst: recoverFirst, didCreate: didCreate, messageVersion: .v4)
         return service(session: session, pollInterval: pollInterval, observationWindow: observationWindow,
-                       recoveryInterval: recoveryInterval)
+                       recoveryInterval: recoveryInterval, adaptive: adaptive)
     }
 
     private static func service(session: LioTimelineSession, pollInterval: Duration,
-                                observationWindow: Duration, recoveryInterval: Duration) -> LioService {
+                                observationWindow: Duration, recoveryInterval: Duration,
+                                adaptive: LioAdaptivePolling? = nil) -> LioService {
         return LioService(updates: { waiting in
             session.observe(waiting: waiting, interval: pollInterval, window: observationWindow,
-                            recoveryInterval: waiting.isEmpty ? nil : recoveryInterval)
+                            recoveryInterval: waiting.isEmpty ? nil : recoveryInterval, adaptive: adaptive)
         }, earlier: { cursor in
             try await session.page(before: cursor)
         }) { question in
@@ -286,7 +289,7 @@ extension LioService {
                         case .accepted, .uncertain: break
                         }
                         for await update in session.observe(waiting: [question.id], interval: pollInterval,
-                                                            window: observationWindow) {
+                                                            window: observationWindow, adaptive: adaptive) {
                             try Task.checkCancellation()
                             let timeline: LioTimelinePage
                             switch update {
@@ -397,18 +400,29 @@ private actor LioTimelineSession {
     }
 
     nonisolated func observe(waiting: [Data], interval: Duration, window: Duration,
-                             recoveryInterval: Duration? = nil) -> AsyncStream<LioTimelineUpdate> {
+                             recoveryInterval: Duration? = nil,
+                             adaptive: LioAdaptivePolling? = nil) -> AsyncStream<LioTimelineUpdate> {
         AsyncStream { continuation in
             let task = Task {
                 defer { continuation.finish() }
                 let clock = ContinuousClock()
-                let deadline = clock.now.advanced(by: window)
+                let start = clock.now
+                let deadline = start.advanced(by: window)
+                var schedule = adaptive.map { LioPollSchedule($0.tuning, ceiling: interval) }
                 let waitingIDs = Set(waiting)
                 var boundary: String?
                 var earlier: [(before: String, page: LioTimelinePage)] = []
                 var nextRefresh = 0
                 var knownActive = false
                 repeat {
+                    var readProgress: LioPollSchedule.Progress?
+                    var failureDelay: Duration?
+                    if let adaptive {
+                        // In the background nothing is requested; the first read after returning is immediate.
+                        while !adaptive.isForeground() {
+                            do { try await clock.sleep(for: adaptive.tuning.pausedCheckInterval) } catch { return }
+                        }
+                    }
                     do {
                         try Task.checkCancellation()
                         let latest = try await page()
@@ -441,21 +455,40 @@ private actor LioTimelineSession {
                         if !knownActive && waiting.allSatisfy({ id in timeline.turns.contains { $0.id == id } }) {
                             return
                         }
+                        if adaptive != nil { readProgress = .init(timeline.turns, waiting: waitingIDs) }
                     } catch is CancellationError {
                         return
                     } catch {
                         // Publish the failure immediately while preserving existing read-only
                         // recovery. It never grants another submission of the original.
-                        continuation.yield(.failed(LioRequestProblem(error, stage: .timeline)))
+                        let problem = LioRequestProblem(error, stage: .timeline)
+                        if let adaptive, schedule != nil {
+                            // Adaptive: back off, and tell the person once the failure has lasted a few reads
+                            // (at once when only they can fix it). Nothing here sends the question again.
+                            let needsPerson = problem.needsReconnect || problem.diagnosis.category == .localRecord
+                                || problem.diagnosis.category == .signIn
+                            let failure = schedule!.afterFailure(needsPerson: needsPerson, jitter: adaptive.jitter())
+                            failureDelay = failure.delay
+                            if failure.notify { continuation.yield(.failed(problem)) }
+                        } else {
+                            continuation.yield(.failed(problem))
+                        }
                         knownActive = false
                     }
-                    let withinWindow = clock.now < deadline
+                    let now = clock.now
+                    let withinWindow = now < deadline
                     guard knownActive || withinWindow || recoveryInterval != nil else { return }
-                    let delay = if knownActive || withinWindow {
-                        interval
+                    let delay: Duration
+                    if let failureDelay {
+                        delay = withinWindow ? failureDelay : max(failureDelay, recoveryInterval ?? failureDelay)
+                    } else if let readProgress, schedule != nil {
+                        delay = schedule!.afterRead(readProgress, knownActive: knownActive, withinWindow: withinWindow,
+                                                    at: start.duration(to: now), recovery: recoveryInterval)
+                    } else if knownActive || withinWindow {
+                        delay = interval
                     } else {
                         // The foreground observer keeps only read access after the send task ends.
-                        recoveryInterval ?? interval
+                        delay = recoveryInterval ?? interval
                     }
                     do {
                         try await clock.sleep(for: delay)
@@ -487,4 +520,20 @@ private actor LioTimelineSession {
 
 @MainActor private final class LioOperationObservation {
     var value: LioTimelineHTTP.Observation?
+}
+
+extension LioPollSchedule.Progress {
+    /// How far the answers being waited for have got: their text length and how far their state has moved.
+    init(_ turns: [LioTimelineTurn], waiting: Set<Data>) {
+        self.init()
+        for turn in turns where waiting.contains(turn.id) || turn.isActive {
+            scalars += turn.answer.unicodeScalars.count
+            switch turn.status {
+            case .thinking: break
+            case .working: rank += 1
+            case .answering: rank += 2
+            case .finished, .failed: rank += 3
+            }
+        }
+    }
 }
