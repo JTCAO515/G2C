@@ -85,7 +85,8 @@ class Switch(unittest.TestCase):
                 self.assertIn('LIO_TRIP_AUTOSAVE_INVALID', logs.output[0])
 
     def test_an_unusable_account_list_is_off_not_an_error(self):
-        for subjects in ('not json', '{}', '"x"', '["x"]', '[1]', '[null]', json.dumps([ON, ON]), json.dumps([ON, 'x'])):
+        for subjects in ('not json', '{}', '"x"', '["x"]', '[1]', '[null]', json.dumps([ON, ON]), json.dumps([ON, 'x']),
+                         '[' * 100000, '[' * 100000 + ']' * 100000, '[' * 500 + ']' * 500, '[["%s"]]' % ON):
             with self.subTest(subjects=subjects), \
                     environment(CJ_LIO_TRIP_AUTOSAVE='on', CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON=subjects), \
                     self.assertLogs('cj_usage.audit', 'WARNING') as logs:

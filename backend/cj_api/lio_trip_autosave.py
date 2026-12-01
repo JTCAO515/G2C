@@ -38,7 +38,7 @@ def autosave_subjects():
         if (type(values) is not list or len(set(map(repr, values))) != len(values)
                 or any(type(value) is not str or _SUBJECT.fullmatch(value) is None for value in values)):
             raise ValueError('autosave subjects must be distinct invite-cohort account names')
-    except ValueError as error:
+    except (ValueError, RecursionError) as error:   # a 100000-deep `[` value raises RecursionError, not ValueError: still closed
         _audit.warning('LIO_TRIP_AUTOSAVE_SUBJECTS_INVALID error=%s mode=off', type(error).__name__)
         return frozenset()
     return frozenset(values)
