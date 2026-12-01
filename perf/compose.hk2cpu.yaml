@@ -1,0 +1,9 @@
+# Optional layer (RIG_HK2CPU=1): model the Hong Kong ECS as one 2-vCPU host. api, worker and PostgreSQL share the
+# same two CPUs (no per-container CPU quota, as on Hong Kong); the fake providers and the load generator run on
+# other CPUs so they do not compete. Memory limits stay the Hong Kong 768m per application container.
+services:
+  api: {cpuset: "0,1", cpus: 2}
+  worker: {cpuset: "0,1", cpus: 2}
+  postgres: {cpuset: "0,1", mem_limit: 768m}
+  fakes: {cpuset: "2,3"}
+  loadgen: {cpuset: "4-7"}
