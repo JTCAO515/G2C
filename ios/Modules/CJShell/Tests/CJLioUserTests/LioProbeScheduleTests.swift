@@ -2,147 +2,332 @@ import Foundation
 import Testing
 @testable import CJLioUser
 
-/// 58.2 perf groundwork: the schedule for the future status probe (LIO-timeline-status.1 draft), driven by a fake probe
-/// and a fake clock. No endpoint, no HTTP client and no contract field exist yet; the App does not use this.
+/// 58.2 perf: the schedule of the status probe (LIO-timeline-status.1), driven by a fake clock. Every time is the offset
+/// since the observation started, in seconds.
 struct LioProbeScheduleTests {
     typealias Reading = LioStatusReading
+    typealias Schedule = LioProbeSchedule
 
-    private func schedule(interval: Duration = .milliseconds(400)) -> LioProbeSchedule {
+    private func schedule(interval: Duration = .milliseconds(400), watching: Set<Data> = []) -> Schedule {
         var tuning = LioPollSchedule.Tuning.standard
         tuning.probeInterval = interval
-        return LioProbeSchedule(tuning)
+        return Schedule(tuning, watching: watching)
     }
 
-    private func step(_ schedule: inout LioProbeSchedule, _ outcome: LioProbeSchedule.Outcome, at seconds: Double,
-                      jitter: Double = 0.5) -> LioProbeSchedule.Step {
-        schedule.afterProbe(outcome, at: .seconds(seconds), jitter: jitter)
-    }
-
-    private func reading(_ revision: Int, id: String = "m1", settled: Bool = false) -> LioProbeSchedule.Outcome {
+    private func reading(_ revision: Int, id: String = "m1", settled: Bool = false) -> Schedule.Outcome {
         .reading(Reading(messageID: id, revision: revision, settled: settled))
     }
 
-    @Test func aFullReadHappensOnlyWhenTheReadingChanged() {
-        var probe = schedule()
-        let first = step(&probe, reading(0), at: 0)
-        #expect(first.fullRead && first.wait == .milliseconds(400) && !first.stop, "nothing saved yet")
-        for time in [0.4, 0.8, 1.2] { #expect(!step(&probe, reading(0), at: time).fullRead, "t=\(time)") }
-        #expect(step(&probe, reading(1), at: 1.6).fullRead, "the answer moved on")
-        #expect(!step(&probe, reading(1), at: 2.0).fullRead)
-        #expect(step(&probe, reading(2), at: 2.4).fullRead)
-        #expect(step(&probe, reading(0, id: "m2"), at: 2.8).fullRead, "a new message")
-        #expect(!step(&probe, reading(0, id: "m2"), at: 3.2).fullRead)
+    private func at(_ seconds: Double) -> Duration { .milliseconds(Int((seconds * 1000).rounded())) }
+
+    private func millis(_ duration: Duration) -> Int {
+        Int((Double(duration.components.seconds) * 1000 + Double(duration.components.attoseconds) / 1e15).rounded())
     }
 
-    @Test func settledIsReadOnceAndProbingStops() {
+    /// Runs the schedule like the observer would, with a probe that always takes `probeRTT` and a full read `readRTT`.
+    /// Returns the action log: (kind, start second).
+    private struct Run {
+        var schedule: Schedule
+        var time = 0.0
+        var probes: [Double] = []
+        var reads: [(start: Double, end: Double)] = []
+        let probeRTT: Double, readRTT: Double
+        init(_ schedule: Schedule, probeRTT: Double = 0.1, readRTT: Double = 0.2) {
+            self.schedule = schedule
+            self.probeRTT = probeRTT
+            self.readRTT = readRTT
+        }
+
+        private func clock(_ seconds: Double) -> Duration { .milliseconds(Int((seconds * 1000).rounded())) }
+
+        /// Plays until `until`; `answer(time)` is what a probe taken at that moment says.
+        mutating func play(until: Double, answer: (Double) -> Schedule.Outcome) {
+            while time < until {
+                switch schedule.next(at: clock(time)) {
+                case .finished:
+                    return
+                case .wait(let pause):
+                    time += max(0.001, Double(pause.components.seconds) + Double(pause.components.attoseconds) / 1e18)
+                case .probe:
+                    probes.append(time)
+                    let outcome = answer(time + probeRTT / 2)
+                    time += probeRTT
+                    schedule.probed(outcome, at: clock(time), jitter: 0.5)
+                case .fullRead:
+                    reads.append((time, time + readRTT))
+                    time += readRTT
+                    schedule.fullReadDone(at: clock(time))
+                }
+            }
+        }
+    }
+
+    // MARK: when a full read happens
+
+    @Test func theFirstThingIsOneProbeAndThenOneFullReadBecauseNothingIsSavedYet() {
         var probe = schedule()
-        _ = step(&probe, reading(3), at: 0)
-        let last = step(&probe, reading(7, settled: true), at: 0.4)
-        #expect(last.fullRead && last.stop)
+        #expect(probe.next(at: .zero) == .probe)
+        probe.probed(reading(0), at: at(0.1))
+        #expect(probe.next(at: at(0.1)) == .fullRead)
+        probe.fullReadDone(at: at(0.3))
+        #expect(probe.next(at: at(0.3)) == .wait(.milliseconds(200)), "the next probe is 400 ms after the first")
+    }
+
+    @Test func aFullReadHappensOnlyWhenTheReadingChanged() {
+        var run = Run(schedule())
+        var revision = 0
+        run.play(until: 1.6) { time in
+            if time > 0.95 && revision == 0 { revision = 1 }
+            return reading(revision)
+        }
+        // Probes at 0 and 0.5, 0.9 (+0.1 RTT each) ... the one after the change starts a full read; none before.
+        #expect(run.reads.count == 2, "the baseline and the one change: \(run.reads)")
+        #expect(run.reads[0].start == 0.1)
+        #expect(run.reads[1].start >= 0.95)
+    }
+
+    @Test func eachDifferenceInIDRevisionOrSettledIsAChange() {
+        var probe = schedule()
+        probe.probed(reading(1), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(reading(1), at: at(1.0))
+        #expect(probe.next(at: at(1.0)) == .wait(.milliseconds(400)), "same: nothing to read")
+        probe.probed(reading(2), at: at(1.5))
+        #expect(probe.next(at: at(1.5)) == .fullRead, "revision")
+        probe.fullReadDone(at: at(1.7))
+        probe.probed(reading(2, id: "m2"), at: at(2.5))
+        #expect(probe.next(at: at(2.5)) == .fullRead, "a new message")
+        probe.fullReadDone(at: at(2.7))
+        probe.probed(reading(2, id: "m2", settled: true), at: at(3.5))
+        #expect(probe.next(at: at(3.5)) == .fullRead, "settled turned true")
+    }
+
+    @Test func aChangeSeenBeforeTheFloorWaitsForItAndTheFloorIsSixHundredFiftyMilliseconds() {
+        var probe = schedule()
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadDone(at: at(1.0))
+        probe.probed(reading(1), at: at(1.1))
+        #expect(probe.next(at: at(1.1)) == .wait(.milliseconds(550)), "650 ms after the read ended at 1.0")
+        #expect(probe.next(at: at(1.649)) == .wait(.milliseconds(1)))
+        #expect(probe.next(at: at(1.65)) == .fullRead)
+        #expect(LioPollSchedule.Tuning.standard.probeFullReadFloor == .milliseconds(650))
+    }
+
+    @Test func noTwoFullReadsAreCloserThanTheFloorOverAnyAnswerAndAnyProbeOutcomes() {
+        // A busy answer (revision up every 100 ms) and then flaky probes: reads still never come closer than 650 ms.
+        var run = Run(schedule(), probeRTT: 0.05, readRTT: 0.15)
+        var count = 0
+        run.play(until: 30) { time in
+            count += 1
+            if count % 11 == 0 { return .rateLimited }
+            if count % 17 == 0 { return .failed }
+            return reading(Int(time * 10))
+        }
+        #expect(run.reads.count > 10)
+        for (earlier, later) in zip(run.reads, run.reads.dropFirst()) {
+            #expect(later.start - earlier.end >= 0.65 - 0.0011, "read at \(later.start) after one ending \(earlier.end)")
+        }
+    }
+
+    @Test func aSettledAnswerBeingWaitedForIsReadOnceAndProbingStops() {
+        var probe = schedule(watching: [Data("m1".utf8)])
+        probe.probed(reading(3), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(reading(7, settled: true), at: at(1.0))
+        #expect(probe.next(at: at(1.0)) == .fullRead)
+        #expect(!probe.settledReadDone)
+        probe.fullReadDone(at: at(1.2))
+        #expect(probe.settledReadDone)
+        #expect(probe.next(at: at(1.2)) == .finished)
+        #expect(probe.next(at: at(60)) == .finished, "nothing more is asked")
     }
 
     @Test func anAlreadySettledAnswerIsReadOnceAndThatIsAll() {
         var probe = schedule()
-        let only = step(&probe, reading(9, settled: true), at: 0)
-        #expect(only.fullRead && only.stop)
+        probe.probed(reading(9, settled: true), at: at(0.1))
+        #expect(probe.next(at: at(0.1)) == .fullRead)
+        probe.fullReadDone(at: at(0.3))
+        #expect(probe.next(at: at(0.3)) == .finished)
+    }
+
+    @Test func aSettledAnswerNobodyIsWaitingForDoesNotEndProbing() {
+        var probe = schedule(watching: [Data("m2".utf8)])
+        probe.probed(reading(9, id: "m1", settled: true), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        #expect(probe.next(at: at(0.3)) != .finished, "m2 is the one being waited for, and it has not shown up")
+        probe.probed(reading(0, id: "m2"), at: at(1.0))
+        #expect(probe.next(at: at(1.0)) == .fullRead)
     }
 
     @Test func noMessageYetIsReadOnceThenWaitedFor() {
         var probe = schedule()
-        #expect(step(&probe, .reading(nil), at: 0).fullRead)
-        #expect(!step(&probe, .reading(nil), at: 0.4).fullRead)
-        #expect(step(&probe, reading(0), at: 0.8).fullRead, "the first message appeared")
+        probe.probed(.reading(nil), at: at(0.1))
+        #expect(probe.next(at: at(0.1)) == .fullRead)
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(.reading(nil), at: at(0.9))
+        #expect(probe.next(at: at(0.9)) == .wait(.milliseconds(400)))
+        probe.probed(reading(0), at: at(1.5))
+        #expect(probe.next(at: at(1.5)) == .fullRead, "the first message appeared")
     }
 
-    @Test func theSlowSafetyNetStillReadsWhenNothingChanged() {
-        var probe = schedule()
-        _ = step(&probe, reading(0), at: 0)
-        #expect(!step(&probe, reading(0), at: 4.8).fullRead)
-        #expect(step(&probe, reading(0), at: 5.0).fullRead, "5 s without a full read")
-        #expect(!step(&probe, reading(0), at: 5.4).fullRead)
-        #expect(step(&probe, reading(0), at: 10.0).fullRead)
-    }
+    // MARK: the safety net
 
-    @Test func aLimitedProbeBacksOffWithoutAskingTheServerForMoreAndRecovers() {
-        var probe = schedule()
-        _ = step(&probe, reading(0), at: 0)
-        var time = 0.4
-        for expected in [1.0, 2, 4, 8, 8] {
-            let limited = step(&probe, .rateLimited, at: time)
-            #expect(limited.wait == .seconds(expected))
-            #expect(!limited.fullRead && !limited.stop, "a limited server gets no extra full read")
-            time += 0.4
+    @Test func aFullReadHappensAtLeastEveryTwoSecondsHoweverQuietTheProbeIs() {
+        var run = Run(schedule())
+        run.play(until: 12) { _ in reading(0) }
+        let starts = run.reads.map(\.start)
+        #expect(starts.count >= 5)
+        for (earlier, later) in zip(run.reads, run.reads.dropFirst()) {
+            let gap = later.start - earlier.end
+            #expect(gap >= 1.999 && gap <= 2.101, "every 2 s after the last one ended (a probe may be under way): \(gap)")
         }
-        #expect(probe.mode == .probing, "429 never ends probing")
-        let low = step(&probe, .rateLimited, at: time, jitter: 0).wait, high = step(&probe, .rateLimited, at: time + 0.1, jitter: 0.999999).wait
-        #expect(low >= .milliseconds(6399) && low <= .milliseconds(6401), "8 s - 20%")
-        #expect(high < .milliseconds(9600) && high > .milliseconds(9590), "8 s + 20%")
-        let recovered = step(&probe, reading(0), at: time + 0.2)
-        #expect(recovered.wait == .milliseconds(400) && !recovered.fullRead)
-        #expect(step(&probe, .rateLimited, at: time + 0.6).wait == .seconds(1), "the count started over")
+        #expect(LioPollSchedule.Tuning.standard.probeFallbackFullRead == .seconds(2))
     }
 
-    @Test func aLimitedProbeStillAllowsTheSlowSafetyNet() {
+    @Test func theNextWakeUpIsTheEarlierOfTheNextProbeAndTheSafetyNet() {
         var probe = schedule()
-        _ = step(&probe, reading(0), at: 0)
-        #expect(!step(&probe, .rateLimited, at: 3).fullRead)
-        #expect(step(&probe, .rateLimited, at: 5.5).fullRead)
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(reading(0), at: at(1.9))
+        // Next probe at 2.3, the safety net at 2.3 too; nudge: a probe at 1.8 makes the next one 2.2, before the net.
+        #expect(probe.next(at: at(1.9)) == .wait(.milliseconds(400)))
+        probe.probed(reading(0), at: at(2.0))
+        #expect(probe.next(at: at(2.0)) == .wait(.milliseconds(300)), "the net at 2.3 comes before the probe at 2.4")
+        #expect(probe.next(at: at(2.3)) == .fullRead)
     }
+
+    // MARK: limits and failures
 
     @Test func aMissingEndpointGoesBackToFullReadsOnlyForGood() {
         var probe = schedule()
-        _ = step(&probe, reading(0), at: 0)
-        let missing = step(&probe, .unavailable, at: 0.4)
-        #expect(missing.fullRead && !missing.stop && probe.mode == .fullReadsOnly)
-        // Whatever a later probe says, nothing waits on it any more.
-        #expect(step(&probe, reading(0), at: 0.5).fullRead)
-        #expect(step(&probe, .rateLimited, at: 0.6).fullRead)
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(.unavailable, at: at(0.8))
+        #expect(probe.mode == .fullReadsOnly && probe.sawUnavailable)
+        #expect(probe.next(at: at(0.8)) == .finished)
+        probe.probed(reading(5), at: at(0.9))
+        #expect(probe.next(at: at(0.9)) == .finished, "whatever a later probe says, nothing waits on it any more")
     }
 
-    @Test func aProbeThatKeepsFailingIsGivenUp() {
+    @Test func aMissingEndpointOnTheVeryFirstProbeIsTheSame() {
         var probe = schedule()
-        _ = step(&probe, reading(0), at: 0)
-        #expect(!step(&probe, .failed, at: 0.4).fullRead && probe.mode == .probing)
-        #expect(!step(&probe, .failed, at: 1.6).fullRead && probe.mode == .probing)
-        #expect(step(&probe, .failed, at: 4).fullRead && probe.mode == .fullReadsOnly, "third failure in a row")
+        probe.probed(.unavailable, at: at(0.1))
+        #expect(probe.next(at: at(0.1)) == .finished && probe.sawUnavailable)
     }
 
-    @Test func theProbeIntervalComesFromTheTuningAndIsSeparateFromFullReadIntervals() {
+    @Test func aLostSignInEndsProbingForThisObservationOnlyAndIsNotRemembered() {
+        var probe = schedule()
+        probe.probed(.sessionInvalid, at: at(0.1))
+        #expect(probe.next(at: at(0.1)) == .finished)
+        #expect(!probe.sawUnavailable)
+    }
+
+    @Test func aLimitedProbeBacksOffAndNeverStopsProbing() {
+        var run = Run(schedule())
+        run.play(until: 40) { _ in .rateLimited }
+        #expect(run.schedule.mode == .probing, "429 never ends probing")
+        // Probe starts are one probe round trip plus the backoff apart: 1, 2, 4, 8, 8 ... seconds.
+        let gaps = zip(run.probes, run.probes.dropFirst()).map { ($1 - $0 - 0.1) }
+        #expect(gaps.count >= 5)
+        for (gap, expected) in zip(gaps, [1.0, 2, 4, 8, 8]) { #expect(abs(gap - expected) < 0.002, "gap \(gap)") }
+        // The slow safety net kept reading meanwhile, and only that.
+        #expect(run.reads.count >= 6)
+    }
+
+    @Test func aLimitedProbeIsNotAskedAgainBeforeTheBackoffEndsButTheSafetyNetStillReads() {
+        var probe = schedule()
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(.rateLimited, at: at(0.8))   // backoff 1 s: next probe at 1.8; the net is due at 2.3
+        #expect(probe.next(at: at(1.0)) == .wait(.milliseconds(800)))
+        #expect(probe.next(at: at(1.8)) == .probe)
+        probe.probed(.rateLimited, at: at(1.9))   // backoff 2 s: next probe at 3.9
+        #expect(probe.next(at: at(2.3)) == .fullRead, "a limited server still gets the slow safety net")
+        probe.fullReadDone(at: at(2.5))
+        #expect(probe.next(at: at(2.5)) == .wait(.milliseconds(1400)), "3.9 is the next probe")
+    }
+
+    @Test func theBackoffJitterIsBoundedAndAGoodProbeStartsTheCountOver() {
+        var low = schedule(), high = schedule()
+        low.probed(reading(0), at: .zero); low.fullReadDone(at: .zero)
+        high.probed(reading(0), at: .zero); high.fullReadDone(at: .zero)
+        low.probed(.rateLimited, at: .zero, jitter: 0)
+        high.probed(.rateLimited, at: .zero, jitter: 0.999999)
+        // Next probe: 1 s -20% / +20% after the 429.
+        guard case .wait(let floor) = low.next(at: .zero), case .wait(let ceiling) = high.next(at: .zero) else {
+            Issue.record("expected both to wait"); return
+        }
+        #expect(millis(floor) == 800 && millis(ceiling) == 1200)
+        var again = schedule()
+        again.probed(reading(0), at: .zero); again.fullReadDone(at: .zero)
+        again.probed(.rateLimited, at: .zero); again.probed(.rateLimited, at: .zero)
+        again.probed(reading(0), at: at(3))
+        again.fullReadDone(at: at(3))
+        again.probed(.rateLimited, at: at(3.5))
+        guard case .wait(let restarted) = again.next(at: at(3.5)) else { Issue.record("expected a wait"); return }
+        #expect(millis(restarted) == 1000, "the count started over: 1 s again")
+    }
+
+    @Test func aFirstProbeThatIsLimitedOrFailedReadsAtOnceBecauseThereIsNothingToCompareWith() {
+        var limited = schedule()
+        limited.probed(.rateLimited, at: at(0.1))
+        #expect(limited.next(at: at(0.1)) == .fullRead)
+        var failed = schedule()
+        failed.probed(.failed, at: at(0.1))
+        #expect(failed.next(at: at(0.1)) == .fullRead)
+    }
+
+    @Test func aProbeThatKeepsFailingIsGivenUpAfterThreeInARow() {
+        var probe = schedule()
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(.failed, at: at(0.5))
+        probe.probed(.failed, at: at(1.6))
+        #expect(probe.mode == .probing)
+        probe.probed(.failed, at: at(4))
+        #expect(probe.mode == .fullReadsOnly && probe.next(at: at(4)) == .finished && !probe.sawUnavailable)
+    }
+
+    @Test func aGoodProbeInBetweenResetsTheFailureCount() {
+        var probe = schedule()
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(.failed, at: at(0.5))
+        probe.probed(.failed, at: at(1.6))
+        probe.probed(reading(0), at: at(3.7))
+        probe.probed(.failed, at: at(4.2))
+        probe.probed(.failed, at: at(5.4))
+        #expect(probe.mode == .probing)
+    }
+
+    @Test func aFailedFullReadIsRetriedAsAFullReadNotAsAProbe() {
+        var probe = schedule()
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadFailed()
+        #expect(probe.next(at: at(1.2)) == .fullRead)
+        probe.fullReadDone(at: at(1.4))
+        #expect(probe.next(at: at(1.4)) != .fullRead, "a good read puts it back to comparing")
+    }
+
+    @Test func aFullReadSavesTheProbeBeforeItNotTheStateItFound() {
+        // The probe said revision 1; while the read ran the answer moved to 2. The next probe (2) differs from the saved
+        // one (1): another read, so a step committed during a read is never lost.
+        var probe = schedule()
+        probe.probed(reading(1), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(reading(2), at: at(0.9))
+        #expect(probe.next(at: at(0.95)) == .fullRead)
+    }
+
+    @Test func theProbeIntervalComesFromTheTuningAndIsSeparateFromTheFullReadIntervals() {
         var probe = schedule(interval: .milliseconds(300))
-        #expect(step(&probe, reading(0), at: 0).wait == .milliseconds(300))
+        probe.probed(reading(0), at: .zero)
+        probe.fullReadDone(at: .zero)
+        #expect(probe.next(at: .zero) == .wait(.milliseconds(300)))
         var plain = LioPollSchedule(.standard)
         #expect(plain.afterRead(.zero, knownActive: true, withinWindow: true, at: .zero, recovery: nil) == .milliseconds(650))
-        #expect(LioPollSchedule.Tuning.standard.probeInterval == nil, "no probe is configured today")
-    }
-
-    /// A fake probe closure of the shape the observer will get; its errors map onto the schedule's outcomes.
-    @Test func aFakeProbeDrivesTheScheduleThroughAnAnswer() async throws {
-        actor Script {
-            var calls = 0
-            let results: [Result<Reading?, LioStatusProbeError>]
-            init(_ results: [Result<Reading?, LioStatusProbeError>]) { self.results = results }
-            func next() throws -> Reading? { defer { calls += 1 }; return try results[min(calls, results.count - 1)].get() }
-        }
-        let script = Script([.success(nil), .success(Reading(messageID: "m1", revision: 0, settled: false)),
-                             .failure(.rateLimited), .success(Reading(messageID: "m1", revision: 4, settled: false)),
-                             .success(Reading(messageID: "m1", revision: 4, settled: false)),
-                             .success(Reading(messageID: "m1", revision: 9, settled: true))])
-        let probe: LioStatusProbe = { _ in try await script.next() }
-        var schedule = schedule()
-        var reads = 0, probes = 0, now = 0.0
-        while probes < 20 {
-            probes += 1
-            let outcome: LioProbeSchedule.Outcome
-            do { outcome = .reading(try await probe(nil)) }
-            catch LioStatusProbeError.unavailable { outcome = .unavailable }
-            catch LioStatusProbeError.rateLimited { outcome = .rateLimited }
-            catch { outcome = .failed }
-            let next = schedule.afterProbe(outcome, at: .seconds(now), jitter: 0.5)
-            if next.fullRead { reads += 1 }
-            if next.stop { break }
-            now += Double(next.wait.components.seconds) + Double(next.wait.components.attoseconds) / 1e18
-        }
-        // 6 probes; full reads at: the empty start, the first message, rev 4, and the settled one (the rest were quiet).
-        #expect(probes == 6 && reads == 4)
+        #expect(LioPollSchedule.Tuning.standard.probeInterval == nil, "no probe unless the switch is on")
+        #expect(LioAdaptivePolling.standard().tuning.probeInterval == nil)
+        #expect(LioAdaptivePolling.standard().probe == nil)
     }
 }

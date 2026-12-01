@@ -339,6 +339,24 @@ public final class LioTimelineHTTP {
         return page
     }
 
+    /// LIO-timeline-status.1: one cheap read that says whether the full timeline changed. Same bearer and session checks
+    /// as `timeline`. Nothing is recorded in `lastObservation` and nothing is logged: a probe never stands in for the
+    /// request a person's problem note is about. 404 and 429 are told apart (`LioTimelineStatusFailure`), as is a
+    /// lost sign-in; any other answer that is not the contract's 200 is `invalidResponse`.
+    public func timelineStatus(conversationID: String? = nil) async throws -> LioTimelineStatusWire.Status {
+        let token = try await bearer()
+        let (response, body) = try await transport.readLioTimelineStatus(conversationID: conversationID, bearer: token)
+        switch response.status.code {
+        case 200:
+            let bytes = try await json(response, body, limit: LioTimelineStatusWire.maximumBytes)
+            return try LioTimelineStatusWire.decode(bytes, for: conversationID)
+        case 404: throw LioTimelineStatusFailure.unavailable
+        case 429: throw LioTimelineStatusFailure.rateLimited
+        case 401, 403: throw LioTimelineStatusFailure.sessionInvalid
+        default: throw MessageHTTPFailure.invalidResponse
+        }
+    }
+
     /// Explicit native4 read, preserving its typed presentation instead of using the legacy page decoder.
     public func exploration(conversationID: String? = nil, before: String? = nil) async throws -> LioExplorationWire.Page {
         observe(.exploration)
