@@ -38,7 +38,7 @@ from cj_auth.interfaces import AdmissionStatus
 from cj_message.auth_boundary import Boundary
 from cj_message.travel import ABI
 from cj_strict_json import compact
-from cj_usage.authorization_budget import AuthorizationBudget
+from cj_usage.authorization_budget import AuthorizationBudget,DEMO_DEADLINE
 from runtime_adapter import Binding
 from runtime_adapter.contract import Unavailable
 from deploy.hk import checkpoint,native4_usage
@@ -63,7 +63,7 @@ def exercise(auth, conninfo):
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
     from cryptography.hazmat.primitives.serialization import Encoding,PrivateFormat,PublicFormat,NoEncryption
     recovery=Ed25519PrivateKey.generate()
-    os.environ.update(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',CJ_TRIAL_VALID_UNTIL='2026-12-31T16:00:00+00:00',
+    os.environ.update(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),
         CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(recovery.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
         CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(recovery.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
     control=root/'control'
@@ -77,7 +77,7 @@ def exercise(auth, conninfo):
         local_run_context.provision_budget(conninfo, context, name)
         dev_auth.activate_travel(conninfo, name, context, ABI)
     qualified=SimpleNamespace(planning_subjects=subjects,context=context,
-        demo_subjects=frozenset(),demo_next_context=None)
+        demo_subjects=frozenset(),demo_next_context=None,demo_later_contexts=())
     with checkpoint.lock(control),psycopg.connect(**json.loads(conninfo.read_bytes()))as db:
         native4_usage.qualify(db,qualified,subject,control,apply=True)
     database = LocalDatabase(conninfo, run_context=context, travel_context=True, needs_context=True)
