@@ -75,7 +75,10 @@ class LioCalendar:
                 'This chat has an older itinerary. Start a new chat to save a day-by-day itinerary. Shall we keep discussing the original here?')
         source = LioCalendarSource(self.database, worker.message_context, day_count=day_count,
             start_date=start_date, references=details.references)
-        rich_first=(context is None and details.fields.get('fixed_items')==[]
+        # CJ_LIO_FIXED_PARTIAL_SAVE: a plan whose fixed items were set aside (named in details.followup) keeps the grouped
+        # publisher. Hong Kong v3 plan3 2026-12-02 06:55: with every fixed item set aside the rich-first draft was refused
+        # (draft_outcome validation_failed) while a plain v3 plan with no fixed item saved through rich-first.
+        rich_first=(context is None and details.fields.get('fixed_items')==[] and not details.followup
                     and details.pace is not None and details.pace.value is not None)
         publisher = self._publisher(worker, binding, original, context, source,
                                     pace=details.pace.value if rich_first else None)
