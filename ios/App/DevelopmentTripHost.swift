@@ -926,6 +926,7 @@ private var developmentHostEnvironment: [String: String] {
     let lioRoadbookDirectory: URL
     /// #1647: the trip home's profile and ticks, and the account's message folder for tools that keep files there.
     let lioTripHomeStore: LioTripHomeStore
+    let lioPassportStamps: LioPassportStamps
     let lioMessageDirectory: URL
     /// #1741: the passport nationality, under a key scoped to this account.
     let lioNationality: LioNationalityStore
@@ -988,6 +989,8 @@ private var developmentHostEnvironment: [String: String] {
         lioSavedPlans = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: root), isCurrent: isCurrent)
         lioRoadbookDirectory = LioAccountFolders.roadbooks(inMessageDirectory: root)
         lioTripHomeStore = LioTripHomeStore(directory: LioTripHomeStore.storageDirectory(inMessageDirectory: root), isCurrent: isCurrent)
+        lioPassportStamps = LioPassportStamps.developmentAccount(applicationSupport: support,
+            environment: namespace.environment, account: namespace.account, isCurrent: { lifetime.current })
         lioMessageDirectory = root
         lioNationality = LioNationalityStore(account: configuration.accountID.uuidString)
         lioReminderScope = LioAttractionReminderScope(account: configuration.accountID.uuidString)
@@ -1737,6 +1740,7 @@ private struct DevelopmentVerificationTransport: ClientTransport {
             try LioShowCardDetailsCleanup.erase(in: captured[0])
             try LioRoadbookCleanup.erase(in: captured[0])
             try LioTripHomeCleanup.erase(in: captured[0])
+            try LioPassportCleanup.erase(in: captured[0])
             try LioLocationConsentCleanup.erase(in: captured[0])
             try LioConsentCleanup.erase(in: captured[0])
             #endif
