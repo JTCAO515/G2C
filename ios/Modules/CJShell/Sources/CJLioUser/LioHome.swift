@@ -199,7 +199,6 @@ public struct LioHome<MenuContent: View>: View {
         self.leaveToSignIn = leaveToSignIn
         self.isDemo = isDemo
         self.showsTools = showsTools
-        _router = State(initialValue: LioRouter(toolsShown: showsTools))
         self.toolsHistory = toolsHistory
         self.toolsDraftStorage = toolsDraftStorage
         self.toolsRelay = toolsRelay
@@ -235,7 +234,10 @@ public struct LioHome<MenuContent: View>: View {
         _autosaveNotice = State(initialValue: LioAutosaveNoticeFeature.activeInBuild
             ? LioAutosaveNotice(store: LioAutosaveNoticeStore(tripHome: tripHomeStore)) : nil)
         _autosaveUndo = State(initialValue: LioAutosaveUndoFeature.activeInBuild ? tripUndo.map { LioAutosaveUndo(client: $0) } : nil)
-        _savedPlans = State(initialValue: LioSavedPlansModel(store: plans))
+        let savedPlansModel = LioSavedPlansModel(store: plans)
+        _savedPlans = State(initialValue: savedPlansModel)
+        let initialTab = LioLandingTab.initial(phase: LioLandingTab.tripPhase(store: tripHomeStore, plans: savedPlansModel.plans))
+        _router = State(initialValue: LioRouter(tab: initialTab, toolsShown: showsTools))
         self.toolsSessionIsCurrent = toolsSessionIsCurrent
         self.answerFeedback = LioAnswerFeedbackFeature.enabledInBuild ? answerFeedback : nil
         self.chatTripPlaces = chatTripPlaces?.enabled == true ? chatTripPlaces : nil
@@ -1716,7 +1718,8 @@ public struct LioHome<MenuContent: View>: View {
         case .thinking, .working:
             let input = LioThinkingInput(turn.exploration?.progress)
             LioThinkingIndicator(since: timing.indicatorStart(turn.id), progress: input.progress, planningDays: input.planningDays,
-                                 language: language) { timing.mark(.indicator, turn.id) }
+                                 language: language, onVisible: { timing.mark(.indicator, turn.id) },
+                                 redesignCategory: LioThinkingCategory(status: turn.status))
         case .failed(let failure):
             if let readFailure = turn.readFailure {
                 readFailureMessage(readFailure)

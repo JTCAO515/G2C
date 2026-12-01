@@ -27,6 +27,26 @@ MAX_CONCURRENCY = 4
 _LOGGED = set()
 
 
+class ScopeFailure(Exception):
+    """One account's run failed (not the database, not the composition); the other accounts' outcomes are kept."""
+
+    def __init__(self, cause, results):
+        super().__init__(type(cause).__name__)
+        self.results = results
+
+
+def isolate_scope_failures():
+    """CJ_WORKER_ISOLATE_SCOPE_FAILURES=1: a failed scope no longer marks the whole worker (and so every API request) unavailable.
+
+    Default off keeps the old behaviour: run_once raises the first scope failure after every scope ran, and the
+    entrypoint then reports the worker unavailable, which makes the API answer 503 to everybody until a pass succeeds.
+    """
+    value = os.environ.get('CJ_WORKER_ISOLATE_SCOPE_FAILURES', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit worker scope failure isolation 0 or 1 required')
+    return value == '1'
+
+
 def configured_concurrency():
     """The server switch: 1 (default, sequential) to MAX_CONCURRENCY."""
     value = os.environ.get('CJ_WORKER_SCOPE_CONCURRENCY', '1')

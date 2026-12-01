@@ -18,7 +18,11 @@ def main():
     parser.add_argument('--build-dir', type=Path, required=True)
     parser.add_argument('--unit', action='store_true')
     parser.add_argument('--case', action='append')
+    parser.add_argument('--trip-landing', choices=['on', 'off'],
+                        help='Check the R1 cold-start and naming switches with the trip-home fixture')
     args = parser.parse_args()
+    if args.trip_landing and (args.unit or args.case):
+        parser.error('--trip-landing selects its own native UI test')
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or args.build_dir.resolve().is_relative_to(ROOT):
         parser.error('Keep evidence and products outside the repository')
@@ -76,6 +80,25 @@ import CJLioUser
     if args.unit:
         contents = contents.replace('com.apple.product-type.bundle.ui-testing', 'com.apple.product-type.bundle.unit-test')
         contents = contents.replace('TEST_TARGET_NAME = CJProbeApp;', 'TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CJProbeApp.app/CJProbeApp"; BUNDLE_LOADER = "$(TEST_HOST)";')
+    generated_files = ['G2CControl.swift', 'CJProbeApp.swift']
+    if args.trip_landing:
+        # Make just these two Beta-only plist keys visible to the local Debug preview.
+        original_info = ROOT / 'ios/App/Info.plist'
+        fixture_info = output / 'TripLanding.Info.plist'
+        info = original_info.read_text()
+        value = 'YES' if args.trip_landing == 'on' else 'NO'
+        flags = [('G2CRDLandingTabEnabled', 'G2C_RD_LANDING_TAB_ENABLED'),
+                 ('G2CRDNamingEnabled', 'G2C_RD_NAMING_ENABLED')]
+        entries = []
+        for key, setting in flags:
+            original = f'<key>{key}</key><string>$({setting})</string>\n'
+            if info.count(original) != 1:
+                raise ValueError(f'Expected one production plist entry for {key}')
+            info = info.replace(original, '')
+            entries.append(f'<key>{key}</key><string>{value}</string>\n')
+        fixture_info.write_text(info.replace('</dict></plist>', ''.join(entries) + '</dict></plist>'))
+        contents = contents.replace(json.dumps(str(original_info)), json.dumps(str(fixture_info)))
+        generated_files.append(fixture_info.name)
     pbx.write_text(contents)
     sources = [ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioHome.swift', test_path]
     if not args.unit:
@@ -86,12 +109,16 @@ import CJLioUser
     (output / 'source.json').write_text(json.dumps({
         'head': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
         'dirty': bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True)),
-        'simulator': args.simulator, 'unit': args.unit,
+        'simulator': args.simulator, 'unit': args.unit, 'trip_landing': args.trip_landing,
         'hashes': {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in sources},
-        'generated': {name: hashlib.sha256((output / name).read_bytes()).hexdigest() for name in ('G2CControl.swift', 'CJProbeApp.swift')}
+        'generated': {name: hashlib.sha256((output / name).read_bytes()).hexdigest() for name in generated_files}
     }, indent=2))
     suite = 'LioTabBarColorUnitTests' if args.unit else 'LioTabBarUITests'
     selectors = [f'-only-testing:G2CControl/{suite}/{case}' for case in args.case] if args.case else [f'-only-testing:G2CControl/{suite}']
+    if args.trip_landing:
+        enabled = args.trip_landing == 'on'
+        method = 'testRedesignColdLanding' if enabled else 'testExistingColdLanding'
+        selectors = [f'-only-testing:G2CControl/LioTripLandingUITests/{method}']
     command = ['xcodebuild', '-project', str(project), '-scheme', 'G2CControl', '-destination', f'platform=iOS Simulator,id={args.simulator}',
                '-derivedDataPath', str(args.build_dir), '-resultBundlePath', str(output / 'tabs.xcresult'),
                '-onlyUsePackageVersionsFromResolvedFile', '-parallel-testing-enabled', 'NO', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES',
@@ -102,7 +129,7 @@ import CJLioUser
         result = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=900)
     summary = json.loads(subprocess.check_output(['xcrun', 'xcresulttool', 'get', 'test-results', 'summary', '--path', str(output / 'tabs.xcresult')]))
     (output / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
-    expected = len(args.case) if args.case else (3 if args.unit else 5)
+    expected = 1 if args.trip_landing else (len(args.case) if args.case else (3 if args.unit else 5))
     if summary['passedTests'] + summary['failedTests'] != expected or summary['skippedTests'] != 0:
         raise RuntimeError('Actual method count does not match the requested native suite; do not treat as PASS')
     print(json.dumps({'native_exit': result.returncode, 'passed': summary['passedTests'], 'failed': summary['failedTests'], 'skipped': summary['skippedTests']}))

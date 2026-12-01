@@ -926,6 +926,7 @@ private var developmentHostEnvironment: [String: String] {
     let lioRoadbookDirectory: URL
     /// #1647: the trip home's profile and ticks, and the account's message folder for tools that keep files there.
     let lioTripHomeStore: LioTripHomeStore
+    let lioPassportStamps: LioPassportStamps
     let lioMessageDirectory: URL
     /// #1741: the passport nationality, under a key scoped to this account.
     let lioNationality: LioNationalityStore
@@ -988,6 +989,8 @@ private var developmentHostEnvironment: [String: String] {
         lioSavedPlans = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: root), isCurrent: isCurrent)
         lioRoadbookDirectory = LioAccountFolders.roadbooks(inMessageDirectory: root)
         lioTripHomeStore = LioTripHomeStore(directory: LioTripHomeStore.storageDirectory(inMessageDirectory: root), isCurrent: isCurrent)
+        lioPassportStamps = LioPassportStamps.developmentAccount(applicationSupport: support,
+            environment: namespace.environment, account: namespace.account, isCurrent: { lifetime.current })
         lioMessageDirectory = root
         lioNationality = LioNationalityStore(account: configuration.accountID.uuidString)
         lioReminderScope = LioAttractionReminderScope(account: configuration.accountID.uuidString)
@@ -1116,10 +1119,8 @@ private var developmentHostEnvironment: [String: String] {
     @ObservationIgnored private var medicalCardStorageForTrip: (UUID, LocalMedicalCardStorage)?
     @ObservationIgnored private var lioChatContinuity: LioChatContinuity?
     @ObservationIgnored private var lioPresentationOwner: LioPresentationOwner?
-    private struct LioPresentationOwner: Equatable {
-        let environment: UUID
-        let account: UUID
-    }
+    private typealias LioPresentationOwner = LioWakeReceipt.Scope
+    var lioWakeScope: LioWakeReceipt.Scope? { lioPresentationOwner }
     var lioRetainedTrip: DevelopmentTripHost?
     var lioPresentationID = UUID()
     var lioSessionProblem: LioRequestProblem?
@@ -1739,6 +1740,7 @@ private struct DevelopmentVerificationTransport: ClientTransport {
             try LioShowCardDetailsCleanup.erase(in: captured[0])
             try LioRoadbookCleanup.erase(in: captured[0])
             try LioTripHomeCleanup.erase(in: captured[0])
+            try LioPassportCleanup.erase(in: captured[0])
             try LioLocationConsentCleanup.erase(in: captured[0])
             try LioConsentCleanup.erase(in: captured[0])
             #endif
@@ -2058,6 +2060,7 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 LioDeviceDefaultsCleanup.erase()
                 // #1741: the nationality now lives under this account's own key; only this account's is removed.
                 LioNationalityStore.erase(account: scope.account.uuidString)
+                LioWakeReceipt().erase(for: .init(environment: scope.environment, account: scope.account))
                 // #1689 / #1922: the sight booking reminders this account set, waiting and shown; other notifications,
                 // other accounts' reminders and reminders set before #1922 stay.
                 // The lists were read asynchronously before this step (`reminderSnapshot`); none read: unknown.
@@ -2097,6 +2100,10 @@ private func developmentCleanupHash(_ value: Data) -> String {
                 // remove again (harmless), then read back and fail the step if anything is left.
                 LioNationalityStore.erase(account: scope.account.uuidString)
                 guard LioNationalityStore.isAbsent(account: scope.account.uuidString) else { throw CleanupFailure.unavailable }
+                let wakeReceipt = LioWakeReceipt()
+                let wakeScope = LioWakeReceipt.Scope(environment: scope.environment, account: scope.account)
+                wakeReceipt.erase(for: wakeScope)
+                try wakeReceipt.requireAbsent(for: wakeScope)
                 // A fresh snapshot (a resumed cleanup) that still lists a sight reminder removes it and leaves
                 // the step unknown, so the next pass reads again; the workflow also re-reads before the receipt.
                 let reminders = LioAttractionReminderScope(account: scope.account.uuidString)
