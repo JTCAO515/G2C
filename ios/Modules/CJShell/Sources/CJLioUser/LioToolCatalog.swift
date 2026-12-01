@@ -24,6 +24,54 @@ enum LioToolCatalog {
         var enabled: Set<LioTool> = []
     }
 
+    enum Group: String, CaseIterable {
+        case transit, stay, food, talk, money, urgent
+
+        var glyph: Character {
+            switch self {
+            case .transit: "行"
+            case .stay: "住"
+            case .food: "食"
+            case .talk: "话"
+            case .money: "钱"
+            case .urgent: "急"
+            }
+        }
+
+        func title(_ language: LioLanguage) -> String {
+            switch self {
+            case .transit: language.text("Getting around", "出行")
+            case .stay: language.text("Stay", "住宿")
+            case .food: language.text("Eat", "吃饭")
+            case .talk: language.text("Talk", "沟通")
+            case .money: language.text("Money", "钱")
+            case .urgent: language.text("Urgent", "应急")
+            }
+        }
+    }
+
+    static let groupsByTool: [LioTool: Group] = [
+        .taxi: .transit, .metro: .transit, .transport: .transit, .returnHotel: .transit, .roadbook: .transit,
+        .hotels: .stay, .arrival: .stay,
+        .eatPlay: .food, .nearby: .food, .menuOrder: .food, .attractionBooking: .food,
+        .translation: .talk, .showCards: .talk,
+        .money: .money, .payment: .money, .currency: .money,
+        .localSupport: .urgent, .convenience: .urgent
+    ]
+
+    struct GroupedTools: Identifiable {
+        let group: Group
+        let tools: [LioTool]
+        var id: Group { group }
+    }
+
+    static func grouped(_ tools: [LioTool]) -> [GroupedTools] {
+        Group.allCases.compactMap { group in
+            let matching = tools.filter { groupsByTool[$0] == group }
+            return matching.isEmpty ? nil : GroupedTools(group: group, tools: matching)
+        }
+    }
+
     static func title(_ language: LioLanguage) -> String {
         language.text("Tools", "工具")
     }
