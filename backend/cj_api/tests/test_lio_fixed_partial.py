@@ -307,6 +307,19 @@ class ProjectionRefusal(unittest.TestCase):
         self.assertIn('LIO_FIXED_PROJECTION_SALVAGED', logs)
         self.assertNotIn('故宫', logs)
 
+    def test_a_complete_twin_does_not_carry_the_other_arrangement_silently(self):
+        # Opus re-review of #2234: one sentence, two items; the meetup is complete and would be locked, the ticketed palace
+        # visit is set aside as its duplicate. Neither may be locked while the other is lost: the words are named once.
+        quote = '第一天我9:00–10:00要在酒店集合，之后去故宫，门票已经买好了，这项安排已确定，保持不变'
+        twin = meetup_item()
+        twin.update(label='酒店集合', quote=quote)
+        published, events, logs = self.run_real([twin, loose_item('故宫', quote)], quote + '。')
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertNotIn(quote, [item['description'] for item in details.fields['fixed_items']])
+        self.assertEqual(details.followup.count('「' + quote + '」'), 1)
+        self.assertNotIn('另外', details.followup)
+
     def test_a_set_aside_item_and_an_incomplete_item_are_both_named(self):
         first, second = self.refusing('颐和园')
         with first, second, patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):

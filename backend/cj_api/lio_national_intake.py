@@ -609,8 +609,8 @@ def salvage_fixed(intake,city_reference,turns,binding):
     None when the request without any fixed item is refused too (the refusal is not about the fixed items: the caller
     refuses as before) or when every item projects (nothing to set aside). Items are added one at a time and kept only while
     the kept set still projects (two items quoting the same words are refused together as a duplicate, though each projects
-    alone: Hong Kong v3 plan3). `dropped` are the refused items as the model gave them, without the ones whose words a kept
-    item already carries; the caller names each in the follow-up. The detail ambiguity the intake carried stays with the
+    alone: Hong Kong v3 plan3); an item set aside takes the kept items quoting the same words with it. `dropped` are all the
+    items not kept, as the model gave them; the caller names each (the same words once) in the follow-up. The detail ambiguity the intake carried stays with the
     kept items.
     """
     items=intake.extraction['fields'].get('fixed_items',[])
@@ -629,9 +629,15 @@ def salvage_fixed(intake,city_reference,turns,binding):
         except refused:continue
         kept.append(index)
     if len(kept)==len(items):return None
-    reduced,fields,checked=project(kept)
-    carried={items[i].get('description') for i in kept}
-    return reduced,fields,checked,[items[i] for i in range(len(items)) if i not in kept and items[i].get('description') not in carried]
+    # An item set aside takes every kept item quoting the same words with it: those words are named once in the follow-up
+    # and none of them is locked (a kept twin would otherwise carry them silently while the other arrangement is lost).
+    aside={items[i].get('description') for i in range(len(items)) if i not in kept}
+    kept=[i for i in kept if items[i].get('description') not in aside]
+    try:reduced,fields,checked=project(kept)
+    except refused:
+        kept=[]
+        reduced,fields,checked=project([])
+    return reduced,fields,checked,[items[i] for i in range(len(items)) if i not in kept]
 
 
 # Current data8 notation compiler; legacy parse functions above remain unchanged.
