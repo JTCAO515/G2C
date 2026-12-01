@@ -20,8 +20,8 @@ import XCTest
         attach(app, "rc-2-en-light-with-trip")
         strip.tap()
         XCTAssertTrue(app.tabBars.buttons["Trips"].isSelected)
-        XCTAssertTrue(app.otherElements["lio.trip-home.header"].waitForExistence(timeout: 10)
-                      || app.staticTexts["Shanghai"].exists)
+        let header = app.descendants(matching: .any)["lio.trip-home.header"].firstMatch
+        XCTAssertTrue(header.waitForExistence(timeout: 10))
     }
 
     func testLargestTextCanSwipeTheIdeas() {
@@ -76,6 +76,11 @@ import XCTest
         app.tabBars.buttons[chinese ? "聊天" : "Chat"].tap()
         firstShortcut.tap()
         XCTAssertEqual(composer.value as? String, chinese ? "美食：" : "Food: ")
+        if !chinese && !dark {
+            app.buttons["lio.send"].tap()
+            XCTAssertTrue(app.staticTexts["A synthetic reply."].waitForExistence(timeout: 10))
+            XCTAssertFalse(idea.exists)
+        }
     }
 
     private func launch(chinese: Bool, dark: Bool, redesign: Bool = true,

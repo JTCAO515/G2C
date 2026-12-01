@@ -669,6 +669,11 @@ public struct LioHome<MenuContent: View>: View {
         if tab == .chat { typing = true } else { tab = .chat }
     }
 
+    private var showsRedesignedChatHome: Bool {
+        redesignChatHome && opening == .beforeNext && conversation.turns.isEmpty
+            && conversation.timelineFailure == nil && conversation.hasLoadedTimeline
+    }
+
     @ViewBuilder
     private func chatMessages(_ scroll: ScrollViewProxy) -> some View {
         let pending = conversation.pending
@@ -691,7 +696,7 @@ public struct LioHome<MenuContent: View>: View {
         }
         if conversation.turns.isEmpty && conversation.timelineFailure == nil {
             if conversation.hasLoadedTimeline {
-                if redesignChatHome && opening == .beforeNext {
+                if showsRedesignedChatHome {
                     LioChatHomeView(language: language, tripStore: tripHomeStore, plans: savedPlans.plans,
                                     messageDirectory: messageDirectory, sessionIsCurrent: toolsSessionIsCurrent,
                                     openTrip: {
@@ -749,7 +754,7 @@ public struct LioHome<MenuContent: View>: View {
                         VStack(alignment: .leading, spacing: 22) { chatMessages(scroll) }
                         .frame(maxWidth: 680)
                         .padding(.horizontal, 18)
-                        .padding(.top, 12)
+                        .padding(.top, showsRedesignedChatHome ? LioTheme.Spacing.xs : 12)
                         .padding(.bottom, 12)
                         .frame(maxWidth: .infinity)
                         .opacity(chatFading ? 0 : 1)

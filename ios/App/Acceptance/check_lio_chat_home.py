@@ -41,8 +41,15 @@ def main():
 
     project = output / "G2CAcceptance.xcodeproj"
     pbx = project / "project.pbxproj"
-    pbx.write_text(pbx.read_text().replace(str(original), str(generated))
-                   .replace("space.go2china.foundation.local", "space.go2china.chathome.acceptance"))
+    # Keep non-ASCII worktree and artifacts paths literal in the generated PBX project.
+    contents = pbx.read_text()
+    for directory in (ROOT, output):
+        escaped = json.dumps(str(directory))[1:-1]
+        literal = json.dumps(str(directory), ensure_ascii=False)[1:-1]
+        contents = contents.replace(escaped, literal)
+    contents = contents.replace(json.dumps(str(original), ensure_ascii=False),
+                                json.dumps(str(generated), ensure_ascii=False))
+    pbx.write_text(contents.replace("space.go2china.foundation.local", "space.go2china.chathome.acceptance"))
     result = output / "chat-home.xcresult"
     suite = "G2CControl/LioChatHomeUITests"
     selectors = [f"-only-testing:{suite}/{name}" for name in args.case] if args.case else [f"-only-testing:{suite}"]

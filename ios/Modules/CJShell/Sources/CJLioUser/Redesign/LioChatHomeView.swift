@@ -1,5 +1,6 @@
 #if os(iOS)
 import SwiftUI
+import UIKit
 
 private struct LioChatHomeEnabledKey: EnvironmentKey {
     static let defaultValue = LioRedesignFlags.current[.chatHome]
@@ -95,18 +96,28 @@ struct LioChatHomeView: View {
     }
 
     private var greeting: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            Text(language.text("Hi, I'm Lio.", "你好，我是 Lio"))
+        let title = language.text("Hi, I'm Lio.", "你好，我是 Lio")
+        let subtitle = language.text("Where are you headed?", "这次想去哪儿？")
+        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+            Text(title)
                 .lioTypeface(language == .chinese ? .hanziTitle : .displayEN)
                 .foregroundStyle(LioTheme.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text(language.text("Where are you headed?", "这次想去哪儿？"))
+            Text(subtitle)
                 .lioTypeface(.secondary)
                 .foregroundStyle(LioTheme.inkSecondary)
         }
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("lio.opening")
+        .contextMenu {
+            Button {
+                UIPasteboard.general.string = title + "\n" + subtitle
+            } label: {
+                Label(language.text("Copy", "复制"), systemImage: "doc.on.doc")
+            }
+            .accessibilityIdentifier("lio.copy.opening")
+        }
     }
 
     @ViewBuilder private func ideas(city: String?) -> some View {
