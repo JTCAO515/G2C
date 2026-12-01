@@ -1,5 +1,3 @@
-import Foundation
-
 enum LioQuoteCopy {
     static func answer(_ display: LioExplorationPresentation, questionCount: Int) -> String? {
         if !display.segments.isEmpty {

@@ -2,17 +2,15 @@ import Testing
 @testable import CJLioUser
 
 struct LioQuoteCopyTests {
-    #if os(iOS)
-    @MainActor @Test func truncatesAfterThe280thVisibleCharacter() {
+    @Test func truncatesAfterThe280thVisibleCharacter() {
         let source = String(repeating: "👨‍👩‍👦去e\u{301}。", count: 70)
         #expect(source.count == 280)
-        #expect(LioQuoteCardView.excerpt("") == "")
-        #expect(LioQuoteCardView.excerpt("你好，Lio！") == "你好，Lio！")
-        #expect(LioQuoteCardView.excerpt(source) == source)
-        #expect(LioQuoteCardView.excerpt(source + "🇨🇳") == source + "…")
+        #expect(LioShareCopy.quoteExcerpt("") == "")
+        #expect(LioShareCopy.quoteExcerpt("你好，Lio！") == "你好，Lio！")
+        #expect(LioShareCopy.quoteExcerpt(source) == source)
+        #expect(LioShareCopy.quoteExcerpt(source + "🇨🇳") == source + "…")
     }
 
-    #endif
 
     @Test func explorationQuotesOnlyTheVisibleBodyInOrder() {
         let display = LioExplorationPresentation(
