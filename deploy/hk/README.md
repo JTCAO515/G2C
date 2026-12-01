@@ -720,7 +720,7 @@ docker compose --env-file /srv/g2c-beta/compose.env -f /srv/g2c-beta/deploy/hk/c
 
 - 0062 放宽 `cj_demo_invitation_shape` 的上界；同一步（`--target 62` 与 `--resume-schema62`）在事务里给**已在 Demo 名单、且已有第一期账本的账号**补延期期的账本（`deploy/hk/demo_period_extension.py`）；名单外账号、名单里从未 bootstrap 的账号不建，已有账本限额不同就拒绝，不重置。第一期账本已通过 native4 资格的账号，延期期账本同样建成 format 2 并写资格行；没有资格的保持 format 1，之后由 native4 的 qualify 一并处理。
 - 账本键含 `period_end`：第一期永远到 `hk_demo_first_period_end`（2027-01-01），只有延期期到 `hk_demo`。每个账号延期期拿一份新的同额配额（等 JT 确认）。
-- **跨过 2027-01-01 00:00+08 要重启 api 和 worker**：运行时只在启动时按当时的时间选当期（`Runtime.load`），不重启则仍拿第一期，`period_closed`。
+- **跨过 2027-01-01 00:00+08 要重启 api 和 worker**：运行时只在启动时按当时的时间选当期（`Runtime.load`），不重启则仍拿第一期，`period_closed`。仓库里唯一的自动重启是 03:00+08 的日备（先停 api/worker，结束后无论成败都拉起），所以不手动重启的话 00:00–03:00 Demo 不可用，03:00 之后随日备恢复；当天 `oss_backup` 已到期，备份可能失败，不要依赖它。
 - 回滚预检 `--check-rollback 62` 只认 `DROP TABLE`，对 0062 不会提示；0062 的 down 在有邀请期晚于 2027-01-01 时拒绝，先确认再回滚。延期期账本在 down 后保留为无人引用的数据，再次执行本步是幂等的。
 
 ### Native4 accounting schema55

@@ -96,3 +96,5 @@ def verify_applied(db):
             raise ValueError('Demo extension period ledger unavailable')
         if _qualified(db, subject, first) != _qualified(db, subject, extension):
             raise ValueError('Demo extension period qualification differs from the first Demo period')
+        if _qualified(db, subject, extension) and _ledger(db, subject, extension, lock=False)[0] != 2:
+            raise ValueError('qualified Demo extension period ledger must be format 2')

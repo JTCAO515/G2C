@@ -19,6 +19,8 @@ from cj_api.composition import CompositionUnavailable
 from cj_api.local_app import ISSUER,LocalDatabase,scope_for
 from cj_api.local_run_context import load_run_context
 from cj_run.step_usage import ledger_scope_for
+from cj_usage.codec import decode_v2,encode_v2
+from cj_usage.core import NATIVE4_PROFILE
 from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
 from deploy.hk import demo_period_extension
 from deploy.hk.configuration import demo_chain,demo_later_periods,demo_periods
@@ -76,8 +78,15 @@ def main():
             with psycopg.connect(**conninfo) as db:
                 for subject in (DEMO,DEMO_V1,ORDINARY):local_run_context.provision_budget_connection(db,original,subject)
                 for subject in (DEMO,DEMO_V1):local_run_context.provision_budget_connection(db,first,subject)
-                # DEMO's first period is already native4-qualified (format-2 ledger + profile row), DEMO_V1's is not.
-                demo_period_extension._qualify(db,DEMO,first)
+                # DEMO's first period is already native4-qualified (format-2 ledger + profile row, written here
+                # independently of the code under test), DEMO_V1's is not.
+                row=db.execute('SELECT ledger FROM cj_usage_ledger_candidate WHERE scope_id=%s',
+                               (ledger_scope_for(scope_for(ISSUER,DEMO),first.current.meter),)).fetchone()
+                db.execute('UPDATE cj_usage_ledger_candidate SET format_version=2,revision=revision+1,ledger=%s::jsonb WHERE scope_id=%s',
+                           (encode_v2(decode_v2(dict(row[0],run_profiles={},attempt_providers={}))),
+                            ledger_scope_for(scope_for(ISSUER,DEMO),first.current.meter)))
+                db.execute('INSERT INTO cj_native4_usage_profile VALUES(%s,%s,%s)',(scope_for(ISSUER,DEMO),
+                           ledger_scope_for(scope_for(ISSUER,DEMO),first.current.meter),NATIVE4_PROFILE))
                 assert ledger_format(db,first,DEMO)==2 and ledger_format(db,first,DEMO_V1)==1
             with patch.dict(os.environ,env):
                 with psycopg.connect(**conninfo) as db:
