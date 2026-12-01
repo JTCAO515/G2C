@@ -1,5 +1,5 @@
 import CJCleanupClient
-import CJLioUser
+@testable import CJLioUser
 import Darwin
 import Foundation
 import Testing

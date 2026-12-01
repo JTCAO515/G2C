@@ -23,15 +23,21 @@ import Foundation
     }
 
     let id = UUID()
-    private let messageDirectory: URL
-    private let directory: URL
-    private var file: URL { directory.appendingPathComponent(Self.fileName) }
+    private let validatedMessageDirectory: @MainActor () throws -> URL
     private let isCurrent: @MainActor () -> Bool
 
-    public init(messageDirectory: URL, isCurrent: @escaping @MainActor () -> Bool) {
-        self.messageDirectory = messageDirectory.standardizedFileURL
-        directory = self.messageDirectory.appendingPathComponent(Self.directoryName, isDirectory: true)
+    /// The host supplies an account directory that it has validated against its own trusted root.
+    public init(validatingMessageDirectory: @escaping @MainActor () throws -> URL,
+                isCurrent: @escaping @MainActor () -> Bool) {
+        validatedMessageDirectory = validatingMessageDirectory
         self.isCurrent = isCurrent
+    }
+
+    init(messageDirectory: URL, isCurrent: @escaping @MainActor () -> Bool) {
+        self.init(validatingMessageDirectory: {
+            _ = try Self.validatePath(messageDirectory, type: S_IFDIR, allowMissing: false)
+            return messageDirectory
+        }, isCurrent: isCurrent)
     }
 
     var current: Bool { isCurrent() }
@@ -42,17 +48,19 @@ import Foundation
         guard archive.cities[city]?[placeKey] == nil else { return }
         archive.cities[city, default: [:]][placeKey] = date
         let data = try JSONEncoder().encode(archive)
-        try validateAccess()
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
-                                                attributes: [.posixPermissions: 0o700])
-        var storedDirectory = directory
+        let access = try scopedFile(directoryName: Self.directoryName, fileName: Self.fileName)
+        if !access.directoryExists {
+            try FileManager.default.createDirectory(at: access.directory, withIntermediateDirectories: false,
+                                                    attributes: [.posixPermissions: 0o700])
+        }
+        var storedDirectory = access.directory
         var attributes = URLResourceValues()
         attributes.isExcludedFromBackup = true
         try storedDirectory.setResourceValues(attributes)
         #if os(iOS)
-        try data.write(to: file, options: [.atomic, .completeFileProtection])
+        try data.write(to: access.file, options: [.atomic, .completeFileProtection])
         #else
-        try data.write(to: file, options: .atomic)
+        try data.write(to: access.file, options: .atomic)
         #endif
     }
 
@@ -75,27 +83,42 @@ import Foundation
         }
     }
 
-    private func validateAccess() throws {
-        guard isCurrent() else { throw CancellationError() }
-        // lstat checks the original entry, including links whose target does not exist.
-        try validatePath(messageDirectory, type: S_IFDIR, allowMissing: false)
-        try validatePath(directory, type: S_IFDIR)
-        try validatePath(file, type: S_IFREG)
+    // Passport-only metadata uses the same pinned scope and leaf checks as the stamp archive.
+    func savedTripCount() throws -> Int {
+        let access = try scopedFile(directoryName: LioSavedPlans.directoryName, fileName: LioSavedPlans.fileName)
+        return try LioSavedPlans(directory: access.directory, isCurrent: isCurrent).load().count
     }
 
-    private func validatePath(_ url: URL, type: mode_t, allowMissing: Bool = true) throws {
+    func tripCityID() throws -> String? {
+        let access = try scopedFile(directoryName: LioTripHomeStore.directoryName, fileName: LioTripHomeStore.fileName)
+        return try LioTripHomeStore(directory: access.directory, isCurrent: isCurrent).load().profile?.cityID
+    }
+
+    private func scopedFile(directoryName: String, fileName: String) throws -> (directory: URL, directoryExists: Bool, file: URL) {
+        guard isCurrent() else { throw CancellationError() }
+        let messageDirectory = try validatedMessageDirectory()
+        let directory = messageDirectory.appendingPathComponent(directoryName, isDirectory: true)
+        let file = directory.appendingPathComponent(fileName)
+        // lstat checks the original entry, including links whose target does not exist.
+        let directoryExists = try Self.validatePath(directory, type: S_IFDIR)
+        _ = try Self.validatePath(file, type: S_IFREG)
+        return (directory, directoryExists, file)
+    }
+
+    private static func validatePath(_ url: URL, type: mode_t, allowMissing: Bool = true) throws -> Bool {
         var entry = stat()
         if lstat(url.path, &entry) == 0 {
             guard entry.st_mode & S_IFMT == type, entry.st_uid == getuid() else { throw Failure.unexpectedPath }
             if type == S_IFDIR && entry.st_mode & 0o077 != 0 { throw Failure.unexpectedPath }
             if type == S_IFREG && entry.st_nlink != 1 { throw Failure.unexpectedPath }
-        } else if errno != ENOENT || !allowMissing {
-            throw Failure.unexpectedPath
+            return true
         }
+        guard errno == ENOENT, allowMissing else { throw Failure.unexpectedPath }
+        return false
     }
 
     private func read() throws -> Archive {
-        try validateAccess()
+        let file = try scopedFile(directoryName: Self.directoryName, fileName: Self.fileName).file
         let data: Data
         do {
             data = try Data(contentsOf: file)
