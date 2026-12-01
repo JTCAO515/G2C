@@ -334,6 +334,8 @@ OSS固定香港内部HTTPS端点、私有/AES256、backups/前缀，SDK自动重
 每日阶段持久化，未完成的原检查点先查原制品和数据库identity，不再导出第二份冒充恢复成功。
 桶30天生命周期需按已授权能力核实，实际到期删除需经过30天，不以配置截图冒充实际删除。
 
+在线日备（#2245，开关默认关）：`common.env` 里有确切的一行 `CJ_BACKUP_ONLINE=1` 时，日备不停 api 和 worker。导出轮询取得会话级排他 release 屏障，取得后先确认没有 `status='running'` 的 run（有就放开，2 秒后重试），然后才建目录、开启快照、COPY、核对、`pg_dump`、轮换；`latest.json` 和 `release.json` 写完才放开屏障。开关打开时，部署门禁也在共享屏障下比对 release。300 秒内等不到空闲时，什么都不改，`backup.py` 以 75 退出并告警 `beta_backup_online_timeout`，脚本告警 `beta_backup_online_timeout_fallback_offline` 后改走原停服导出（停服导出一律带 `-e CJ_BACKUP_ONLINE=0`）。其他失败照旧做 release 读回、不停服。主机侧的 `daily-backup.sh` 要随这次改动同步（#2243）。启用前先在香港手动触发一次，核对屏障持有时间（日志 `online_backup_release_barrier`）、release 回读、OSS 上传和 manifest；另查是否有长期不收尾的 running 记录，否则会每天都退回停服。
+
 B 单独更新日备实现时，使用通过同一精确 CI 和 R 审查的 amd64 operator 镜像。暂停 timer，等原 backup service 退出，再安装已审 `daily_backup_image.py`、`daily-backup.sh` 和 `compose.backup-image.yaml`，最后原子安装 `/srv/g2c-beta/backup.image`（root:0600）。文件一行，依次为 `g2c-beta-operator:<40位source>`、空格和 `sha256:<64位image ID>`。脚本在停 writer 前核文件归属、写权限、image ID、架构和 source。选中独立镜像时，停止 writer 前先读回备份专用 Compose 的实际镜像 ID 和禁止拉取策略。原日备与签名 release 回读均以该 image ID 和 `pull_policy: never` 启动。保留原 `compose.env`、PostgreSQL 容器和账本。恢复原 timer 后按下一次原日备核签名状态。需要回退时，同样等当前任务结束后恢复原文件。无该文件时沿用默认 operator 选择器。
 
 首次OSS调用前，宿主root仅在JT明确答复后一次性安装非秘密授权文件 `/srv/g2c-beta/authorizations/oss.json`（root:0644、目录root:0755），只读绑定到 `/run/authorizations`。
