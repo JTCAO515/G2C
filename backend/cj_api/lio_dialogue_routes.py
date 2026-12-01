@@ -24,6 +24,7 @@ from .local_lio_planning import ITINERARY_PREVIEW_VERSION,read_itinerary_preview
 from .lio_weather import CITY_EFFECT,reference as city_weather_reference
 from .history_routes import _query
 from .message_routes import BodyError, _read_body, _token, message_failure
+from cj_message.auth_boundary import UserBusy
 
 
 TIMELINE_VERSION = 'LIO-timeline.1'
@@ -36,6 +37,15 @@ RECEIPT_EFFECT = 'lio_trip_receipt:'   # written by the trip side (T-1); this mo
 
 def _json(value, status=200):
     return JSONResponse(value, status_code=status, headers={'Cache-Control': 'no-store'})
+
+
+def _busy_user(retry_after=5):
+    """#2196 per-traveler limit: same 'busy' contract as the API admission limit (deploy/hk/admission.py)."""
+    response = _json({'failure': 'busy', 'retry_after': retry_after, 'busy': 'user'}, 503)
+    response.headers['Retry-After'] = str(retry_after)
+    response.headers['X-G2C-Busy'] = 'user'
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 
 def _failure(status):
@@ -356,6 +366,8 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
                                               version=version)
         except BodyError as exc:
             return _failure(exc.status)
+        except UserBusy:
+            return _busy_user()
         except Exception as exc:
             return _failure(message_failure(request, exc, True).status_code)
         accepted(receipt.message_id)
