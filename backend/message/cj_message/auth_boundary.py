@@ -154,11 +154,11 @@ class HistoryReadContext:
         self._check()
         return result
 
-    def lio_exploration_latest(self, conversation_id):
-        """Newest message id, run and sequence of a conversation; no text, nothing projected (status probe)."""
+    def lio_exploration_latest(self, conversation_id, limit=3):
+        """Newest message ids, runs and sequences of a conversation (at most `limit`); no text, nothing projected (status probe)."""
         from .lio_timeline import read_exploration_latest
         self._check()
-        result = read_exploration_latest(self._service, conversation_id)
+        result = read_exploration_latest(self._service, conversation_id, limit)
         self._check()
         return result
 

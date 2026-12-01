@@ -63,18 +63,28 @@ class AccountLimiter:
                     self._buckets.clear()  # an attack on the table itself: forget, never grow
 
 
+def message_status(state, expired):
+    """(revision, settled) of one message's answer from its run snapshot."""
+    return (0 if state is None else state.sequence), bool(expired or (state is not None and state.status in SETTLED))
+
+
+def pick(messages, statuses):
+    """The answer in progress, else the newest: the oldest unsettled of the given newest-first messages."""
+    open_ones = [(m, s) for m, s in zip(messages, statuses) if not s[1]]
+    return min(open_ones, key=lambda pair: pair[0].sequence) if open_ones else (messages[0], statuses[0])
+
+
 def status_value(boundary, resolve_runs, limiter, token, cid):
     def read(context):
         limiter.take(context.scope)
-        latest = context.lio_exploration_latest(cid)
-        if latest is None:
+        messages = context.lio_exploration_latest(cid)
+        if not messages:
             return dict(version=VERSION, conversation_id=None, latest=None)
-        binding = Binding(context.scope, latest.conversation_id, latest.generation, latest.message_id, latest.run_id, latest.sequence)
-        (state, expired), = resolve_runs(context.scope).lio_timeline([binding])
-        settled = expired or (state is not None and state.status in SETTLED)
-        revision = 0 if state is None else state.sequence
-        return dict(version=VERSION, conversation_id=latest.conversation_id,
-                    latest=dict(message_id=latest.message_id, position=latest.sequence, revision=revision, settled=settled))
+        bindings = [Binding(context.scope, m.conversation_id, m.generation, m.message_id, m.run_id, m.sequence) for m in messages]
+        snapshots = resolve_runs(context.scope).lio_timeline(bindings)
+        message, (revision, settled) = pick(messages, [message_status(state, expired) for state, expired in snapshots])
+        return dict(version=VERSION, conversation_id=message.conversation_id,
+                    latest=dict(message_id=message.message_id, position=message.sequence, revision=revision, settled=settled))
     return boundary.with_history_context(token, read)
 
 

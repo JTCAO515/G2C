@@ -112,14 +112,22 @@ def exercise(root, conninfo):
                 message_id='status-second', text='And a museum?', locale='en'))).status_code == 200
             second = probe.get(URL, headers=headers).json()['latest']
             assert (second['message_id'], second['position'], second['settled']) == ('status-second', 2, False), second
+            third = api.post('/v1/lio/messages', headers=headers, content=encode(dict(version='LIO-message.1',
+                message_id='status-third', text='And a market?', locale='en')))
+            assert third.status_code == 200
+            limiter.burst, limiter.per_second = 10 ** 6, 10 ** 6
+            progress = probe.get(URL, headers=headers).json()['latest']
+            # two answers are waiting: the probe follows the older one until it is final
+            assert (progress['message_id'], progress['position'], progress['settled']) == ('status-second', 2, False), progress
+            limiter.burst, limiter.per_second = 12, 6.0
+            limiter._buckets.clear()
             # --- the response carries no message text
             assert 'park' not in json.dumps(done) and 'museum' not in json.dumps(second)
             # --- the limiter: a burst beyond 12 is refused for that account only
-            codes = [probe.get(URL, headers=headers).status_code for _ in range(20)]
-            assert 429 in codes and codes.count(200) <= 12, codes
-            refused = next(probe.get(URL, headers=headers) for _ in range(3) if True)
-            if refused.status_code == 429:
-                assert refused.json() == {'failure': 'quota'}
+            responses = [probe.get(URL, headers=headers) for _ in range(40)]
+            refused = [r for r in responses if r.status_code == 429]
+            assert refused and all(r.json() == {'failure': 'quota'} for r in refused) and responses[0].status_code == 200
+            assert {r.status_code for r in responses} == {200, 429}
             assert probe.get(URL, headers=other).status_code == 200
             # --- cost against the full timeline (limiter relaxed so it does not interfere)
             limiter.burst, limiter.per_second = 10 ** 6, 10 ** 6
@@ -153,9 +161,16 @@ def exercise(root, conninfo):
                   f'median_ms probe={times["status"][0]:.1f} timeline={times["timeline"][0]:.1f} '
                   f'p95_ms probe={times["status"][1]:.1f} timeline={times["timeline"][1]:.1f} '
                   f'24 threads x 240 probes: {240 / elapsed:.0f}/s, {240 * statements["status"] / elapsed:.0f} statements/s', flush=True)
+    def rows(db):
+        return tuple(db.execute('SELECT count(*) FROM ' + table + ' WHERE scope=%s', (scope,)).fetchone()[0]
+                     for table in ('cj_run_event', 'cj_message_receipt', 'cj_run_record'))
     with database.connect(scope) as db:
-        # a probe writes nothing
-        assert db.execute("SELECT count(*) FROM cj_run_event WHERE scope=%s", (scope,)).fetchone()[0] >= 0
+        before = rows(db)
+    with TestClient(probe_app) as probe, patch.dict(os.environ, {'CJ_LIO_TIMELINE_STATUS': '1'}):
+        for _ in range(5):
+            assert probe.get(URL, headers=headers).status_code in (200, 429)
+    with database.connect(scope) as db:
+        assert rows(db) == before  # a probe writes nothing
     print('PASS timeline status probe: switch, identity, ownership, no text, progress, limiter, cost vs full timeline', flush=True)
 
 

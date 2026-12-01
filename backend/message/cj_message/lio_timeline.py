@@ -133,13 +133,13 @@ def _read_in_transaction(tx,conversation_id,before,*,multiple,exploration):
                         has_new_lio_wire(tx, conversation, head.generation),requires_exploration)
 
 
-def read_exploration_latest(service, conversation_id):
-    """The newest message of the conversation, or None. Same conversation validation as the page read, no message text."""
+def read_exploration_latest(service, conversation_id, limit=3):
+    """The newest messages (at most `limit`, newest first) of the conversation, or (). Same conversation validation as the page read."""
     with service.repository.transaction() as tx:
-        return _latest_in_transaction(tx, conversation_id)
+        return _latest_in_transaction(tx, conversation_id, limit)
 
 
-def _latest_in_transaction(tx, conversation_id):
+def _latest_in_transaction(tx, conversation_id, limit):
     conversation = lio_conversation(tx.scope)
     if conversation_id is not None and conversation_id != conversation:
         conversation = conversation_id
@@ -149,12 +149,10 @@ def _latest_in_transaction(tx, conversation_id):
     else:
         head = tx.active_head(conversation)
     if head is None:
-        return None
-    row = tx.cur.execute(
+        return ()
+    rows = tx.cur.execute(
         'SELECT message_id,run_id,sequence FROM cj_message_receipt '
         'WHERE scope=%s AND conversation_id=%s AND generation=%s AND demo_dialogue_protocol=%s '
-        'ORDER BY sequence DESC LIMIT 1',
-        (tx.scope, conversation, head.generation, LIO_VERSION)).fetchone()
-    if row is None:
-        return None
-    return LatestMessage(conversation, head.generation, row[0], row[1], row[2])
+        'ORDER BY sequence DESC LIMIT %s',
+        (tx.scope, conversation, head.generation, LIO_VERSION, limit)).fetchall()
+    return tuple(LatestMessage(conversation, head.generation, row[0], row[1], row[2]) for row in rows)

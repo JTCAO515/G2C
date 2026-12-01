@@ -10,8 +10,8 @@ content, only identifiers the same caller already holds and two counters.
 parameter is accepted. The probe answers only for the caller's own conversation: the identity binding, owner isolation,
 revocation and conversation checks are those of the timeline read.
 
-The server switch `CJ_LIO_TIMELINE_STATUS` (`0` or `1`, default `0`) gates it. While off the path answers 404
-`{"failure":"unavailable"}`, the same as an unknown path.
+The server switch `CJ_LIO_TIMELINE_STATUS` (`0` or `1`, default `0`) gates it. While off, or with any other value, the path
+answers 404 `{"failure":"unavailable"}` before the identity is looked at.
 
 ## Response
 
@@ -31,7 +31,9 @@ The server switch `CJ_LIO_TIMELINE_STATUS` (`0` or `1`, default `0`) gates it. W
 ```
 
 - `conversation_id` and `latest` are `null` before the first message.
-- `latest` describes the newest message of the conversation: `message_id` as sent by the app; `position` its order in the
+- `latest` describes the answer that is in progress: among the three newest messages of the conversation the oldest one
+  whose answer is not final yet (a second message can be accepted while the first is still being answered), or the newest
+  message when all are final. `message_id` is as sent by the app; `position` its order in the
   conversation; `revision` a non-negative integer that grows with every committed step of that message's answer (a
   piece of text, a tool progress, a result) and is `0` while the answer has not started; `settled` is `true` once the answer is
   final (completed, failed, or abandoned) and will no longer change.
@@ -53,6 +55,7 @@ read: keep the slower full-read interval for those.
 
 ## Cost
 
-A handful of indexed reads (conversation head, newest message row, that message's run record): no message text is read or
-hashed and nothing is projected, against about twenty message rows plus one run read per row, trip and memory cards,
-and a second full page read for the timeline. The measured numbers are in the pull request.
+A handful of indexed reads (conversation head, the three newest message rows without their text, those messages' run
+records, whose events are replayed but not returned): nothing is hashed or projected, against about twenty message rows
+plus one run read per row, trip and memory cards, and a second full page read for the timeline. The measured numbers are
+in the pull request.

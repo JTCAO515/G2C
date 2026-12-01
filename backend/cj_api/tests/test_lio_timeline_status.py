@@ -4,7 +4,9 @@ from unittest.mock import patch
 
 import pytest
 
-from cj_api.lio_timeline_status import AccountLimiter, RateLimited, status_enabled
+from types import SimpleNamespace
+
+from cj_api.lio_timeline_status import AccountLimiter, RateLimited, message_status, pick, status_enabled
 
 
 class Clock:
@@ -50,3 +52,26 @@ def test_switch_is_off_unless_exactly_one():
         assert status_enabled() is True
     with patch.dict(os.environ, {'CJ_LIO_TIMELINE_STATUS': 'on'}), pytest.raises(ValueError):
         status_enabled()
+
+
+@pytest.mark.parametrize('state,expired,expected', [
+    (None, False, (0, False)),
+    (SimpleNamespace(sequence=0, status='queued'), False, (0, False)),
+    (SimpleNamespace(sequence=5, status='running'), False, (5, False)),
+    (SimpleNamespace(sequence=9, status='completed'), False, (9, True)),
+    (SimpleNamespace(sequence=4, status='failed'), False, (4, True)),
+    (SimpleNamespace(sequence=4, status='cancelled'), False, (4, True)),
+    (SimpleNamespace(sequence=4, status='context_invalid'), False, (4, True)),
+    (SimpleNamespace(sequence=4, status='unknown'), False, (4, True)),
+    (SimpleNamespace(sequence=3, status='running'), True, (3, True)),  # a stale queued or running answer is final
+])
+def test_revision_and_settled_follow_the_run_snapshot(state, expired, expected):
+    assert message_status(state, expired) == expected
+
+
+def test_probe_follows_the_oldest_answer_in_progress_else_the_newest():
+    newest, middle, oldest = (SimpleNamespace(sequence=n) for n in (3, 2, 1))
+    done, working = (7, True), (2, False)
+    assert pick([newest, middle, oldest], [(0, False), working, done])[0] is middle
+    assert pick([newest, middle, oldest], [(0, False), working, working])[0] is oldest
+    assert pick([newest, middle, oldest], [done, done, done])[0] is newest
