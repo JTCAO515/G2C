@@ -14,9 +14,9 @@ import Foundation
 /// - A failed read backs off 1, 2, 4, 8, 15 s (capped, +-20% jitter) and raises a notice only after
 ///   `noticeThreshold` failures in a row (at once for a failure that needs the person: sign-in, a damaged record).
 ///
-/// The full read costs the server about 0.2 s and a few dozen queries, so the shortest interval is 650 ms. A cheap
-/// status probe (not in the contract yet) would use `probeInterval`, separately from the full-read intervals: with
-/// `probeInterval == nil`, the case today, only full reads happen.
+/// The full read costs the server about 0.2 s and a few dozen queries, so the shortest interval is 650 ms. The cheap
+/// status probe (LIO-timeline-status.1, `LioProbeSchedule`) uses `probeInterval`, separately from the full-read intervals:
+/// with `probeInterval == nil`, the case unless the probe switch is on, only full reads happen.
 struct LioPollSchedule: Sendable {
     struct Tuning: Sendable, Equatable {
         var burstWindow: Duration = .seconds(3)
@@ -30,12 +30,17 @@ struct LioPollSchedule: Sendable {
         var noticeThreshold = 3
         /// How often the observer re-checks the foreground while the App is in the background (no request is sent).
         var pausedCheckInterval: Duration = .milliseconds(250)
-        /// Interval of the future status probe; nil (the default) means there is none and nothing is probed.
+        /// Interval of the status probe (between the end of one probe and the start of the next); nil (the default) means
+        /// there is none and nothing is probed. A build with the probe switch on uses 400 ms (the contract says 300-500).
         var probeInterval: Duration?
-        /// With a probe, a full read still happens at least this often (the slow safety net for what a probe cannot see).
-        var probeFallbackFullRead: Duration = .seconds(5)
+        /// With a probe, a full read still happens at least this often (the slow safety net for what a probe cannot see:
+        /// a saved-trip card, a memory card, an earlier message).
+        var probeFallbackFullRead: Duration = .seconds(2)
         /// Waits after a status probe the server limited (429) or that failed; same cap and jitter rules as full reads.
         var probeBackoff: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
+        /// With a probe, two full reads are never closer than this (end of one to start of the next): the probe makes
+        /// full reads rarer, never more frequent than without it.
+        var probeFullReadFloor: Duration = .milliseconds(650)
 
         static let standard = Tuning()
     }
