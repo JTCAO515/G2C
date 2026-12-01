@@ -99,3 +99,48 @@ import XCTest
         }
     }
 }
+
+@MainActor final class LioTripLandingUITests: XCTestCase {
+    func testRedesignColdLanding() { exercise(redesign: true) }
+    func testExistingColdLanding() { exercise(redesign: false) }
+
+    private func exercise(redesign: Bool) {
+        continueAfterFailure = false
+        for chinese in [false, true] {
+            let language = chinese ? "zh-Hans" : "en"
+            for phase in ["before", "china"] {
+                let app = XCUIApplication(bundleIdentifier: "space.go2china.tab.acceptance")
+                app.launchArguments = ["--lio-preview", "--lio-trip-home-preview", phase, "-cj.ui.language.v1", language,
+                                       "-lio.ui.appearance.v1", "light"]
+                app.launch()
+                defer { app.terminate() }
+
+                let chat = app.tabBars.buttons[chinese ? "聊天" : "Chat"]
+                let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+                XCTAssertTrue(chat.waitForExistence(timeout: 10))
+                let landsOnTrip = redesign && phase == "china"
+                XCTAssertEqual(trips.isSelected, landsOnTrip)
+                XCTAssertEqual(chat.isSelected, !landsOnTrip)
+                capture(app, name: "\(language)-\(phase)-cold-\(redesign)")
+
+                if phase == "china" {
+                    if !landsOnTrip { trips.tap() }
+                    let schedule = chinese ? (redesign ? "每天安排" : "日程") : "Day by day"
+                    XCTAssertTrue(app.staticTexts[schedule].waitForExistence(timeout: 5))
+                    capture(app, name: "\(language)-\(phase)-schedule-\(redesign)")
+                    chat.tap()
+                    XCUIDevice.shared.press(.home)
+                    app.activate()
+                    XCTAssertTrue(chat.isSelected)
+                }
+            }
+        }
+    }
+
+    private func capture(_ app: XCUIApplication, name: String) {
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = name
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+}
