@@ -97,6 +97,64 @@ struct LioTimelineServiceTests {
         #expect(model.turns.first(where: { $0.id == first.id })?.status == .finished)
     }
 
+    // MARK: 58.2 the server is busy (503, X-G2C-Busy)
+
+    @Test func aBusyServerIsRetriedWithTheSameMessageAndTheTurnShowsItIsQueued() async throws {
+        let fixture = TimelineFixture(busyFirst: 2)
+        let model = LioConversation(service: service(fixture))
+        model.send("Where is the metro?", language: .english)
+        let question = try #require(model.pending)
+        await model.receive(question)
+
+        let sent = await fixture.sent
+        #expect(sent.count == 3, "two turned away, the third accepted")
+        #expect(Set(sent.map(\.messageID)) == [question.messageID], "never a new message")
+        #expect(Set(sent.map(\.originalUTF8)).count == 1, "the original bytes, unchanged")
+        #expect(model.turns.last?.status == .finished && model.turns.last?.answer == "Take the metro.")
+    }
+
+    @Test func busyEventsTellTheTurnToShowQueuedAndThenStop() async throws {
+        let fixture = TimelineFixture(busyFirst: 1)
+        let question = LioQuestion(messageID: "busy-events", text: "Where is the metro?", language: .english)
+        var queued: [Bool] = []
+        var failures: [LioFailure] = []
+        for await event in service(fixture).events(question) {
+            if case .queued(let waiting) = event { queued.append(waiting) }
+            if case .failed(let failure) = event { failures.append(failure) }
+        }
+        #expect(queued == [true, false], "queued while waiting, then on its way")
+        #expect(failures.isEmpty)
+    }
+
+    @Test func aServerThatStaysBusyEndsAsBusyNotAsNotSentAndTheSameMessageCanBeSentAgain() async throws {
+        let fixture = TimelineFixture(busyFirst: LioBusyRetry.maxAttempts + 1)
+        let model = LioConversation(service: service(fixture))
+        model.send("Where is the metro?", language: .english)
+        let question = try #require(model.pending)
+        await model.receive(question)
+        #expect(model.turns.last?.status == .failed(.busy))
+        #expect(await fixture.sent.count == LioBusyRetry.maxAttempts + 1, "the first try and the automatic ones, no more")
+
+        model.resend(question.id)   // the person taps the exclamation mark
+        await model.receive(try #require(model.pending))
+        let sent = await fixture.sent
+        #expect(Set(sent.map(\.messageID)) == [question.messageID])
+        #expect(model.turns.last?.status == .finished, "the server has room now")
+    }
+
+    @Test func theWaitFollowsTheServersAdviceGrowsAndStaysWithinTwentyPercentAndFifteenSeconds() {
+        func seconds(_ d: Duration) -> Double { Double(d.components.seconds) + Double(d.components.attoseconds) / 1e18 }
+        #expect(abs(seconds(LioBusyRetry.wait(advised: .seconds(3), attempt: 1, jitter: 1)) - 3) < 0.0001)
+        #expect(abs(seconds(LioBusyRetry.wait(advised: .seconds(3), attempt: 2, jitter: 1)) - 4.5) < 0.0001)
+        #expect(abs(seconds(LioBusyRetry.wait(advised: .seconds(3), attempt: 3, jitter: 1)) - 6.75) < 0.0001)
+        #expect(seconds(LioBusyRetry.wait(advised: .seconds(30), attempt: 5, jitter: 1)) == 15)
+        #expect(abs(seconds(LioBusyRetry.wait(advised: .seconds(5), attempt: 1, jitter: 0.8)) - 4) < 0.0001)
+        for _ in 0..<200 {
+            let wait = seconds(LioBusyRetry.wait(advised: .seconds(3), attempt: 1))
+            #expect(wait >= 2.4 - 0.0001 && wait <= 3.6 + 0.0001, "\(wait)")
+        }
+    }
+
     @Test func timelineServiceLimitDoesNotClaimDailyCapOrAllowAnotherWrite() async throws {
         let fixture = TimelineFixture(serviceLimit: true)
         let model = LioConversation(service: service(fixture))
@@ -403,6 +461,8 @@ private actor TimelineFixture {
     let firstRejected: Bool
     let serviceLimit: Bool
     let firstAnswerNeedsOlderReads: Int
+    /// The first this many sends are turned away as busy (58.2), each advising a wait of 1 ms.
+    let busyFirst: Int
     private(set) var olderRequests: [String] = []
     private(set) var sent: [LioTimelineWire.Send] = []
     private(set) var v2Reads: [String?] = []
@@ -413,7 +473,8 @@ private actor TimelineFixture {
     private var firstReceiptVisible = false
 
     init(loseResponse: Bool = false, firstNotSent: Bool = false, firstRejected: Bool = false, serviceLimit: Bool = false,
-         firstAnswerNeedsOlderReads: Int = 0) {
+         firstAnswerNeedsOlderReads: Int = 0, busyFirst: Int = 0) {
+        self.busyFirst = busyFirst
         self.loseResponse = loseResponse
         self.firstNotSent = firstNotSent
         self.firstRejected = firstRejected
@@ -441,6 +502,7 @@ private actor TimelineFixture {
     func submit(_ send: LioTimelineWire.Send) throws -> LioService.SendResult {
         sent.append(send)
         if firstNotSent, sent.count == 1 { return .notSent }
+        if sent.count <= busyFirst { return .busy(retryAfter: .milliseconds(1)) }
         if firstRejected, sent.count == 1 { return .rejected }
         accepted.append(send)
         readCount = 0
