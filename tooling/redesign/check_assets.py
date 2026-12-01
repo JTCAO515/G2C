@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from PIL import Image, ImageStat, UnidentifiedImageError
+from PIL import Image, ImageStat
 from pillow_heif import register_heif_opener
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -116,12 +116,15 @@ def is_support_file(path, resources):
     if not expected:
         return False
 
-    # SwiftPM processes the entire directory. A renamed bitmap can masquerade as support data.
     try:
-        with Image.open(path):
-            return False
-    except UnidentifiedImageError:
-        return True
+        if relative.suffix == ".json":
+            return isinstance(read_json(path), (dict, list))
+        if relative.suffix == ".otf":
+            with path.open("rb") as font:
+                return font.read(4) == b"OTTO"
+        return "\0" not in path.read_text(encoding="utf-8")
+    except ValueError:
+        return False
 
 
 def validate(resources=RESOURCES, *, budget=BUDGET):
