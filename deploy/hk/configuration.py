@@ -387,7 +387,7 @@ class Runtime:
 
             def lio_memory_factory(boundary):
                 candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory)
-                return LioMemoryCards(candidates.collection,candidates.current)
+                return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
         lio_undo_sources=None
         if self.demo_subjects:

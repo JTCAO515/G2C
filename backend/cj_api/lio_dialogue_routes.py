@@ -252,6 +252,9 @@ def _receipt(reader, context, binding, state):
 def _timeline(boundary, resolve_runs, trip_cards, memory_cards, token, conversation_id, before, multiple=False,calendar=False,declared=False,receipt_reader=None):
     def compose(context, page, bindings, snapshots):
         messages = []
+        page_reader = getattr(memory_cards, 'present', None)
+        present = (page_reader(context, token) if page_reader is not None and page.messages
+                   and any(state is not None and state.status == 'completed' for state, _ in snapshots) else None)
         if page.messages:
             for item, binding, (state, expired) in zip(page.messages, bindings, snapshots, strict=True):
                 trip = None
@@ -266,7 +269,8 @@ def _timeline(boundary, resolve_runs, trip_cards, memory_cards, token, conversat
                     elif BOUND_EFFECT in state.effects:
                         trip = trip_cards.read(token, binding)
                 memory = (memory_cards.project(context, token, item.message_id, binding.run_id)
-                          if memory_cards is not None and state is not None and state.status == 'completed' else None)
+                          if memory_cards is not None and state is not None and state.status == 'completed'
+                          and (present is None or item.message_id in present) else None)
                 messages.append(_message(item, state, expired=expired, trip=trip, memory=memory, declared=declared,
                                          receipt=_receipt(receipt_reader, context, binding, state) if declared == 'rich' else None,
                                          prompt_open=_prompt_open(memory_cards, context) if declared == 'rich' else None,
