@@ -210,6 +210,8 @@ private struct LioRootFailureView: View {
     suite = "G2CControl/LioVoiceOverUITests" if args.voiceover else "G2CControl/LioHomeUITests"
     if args.tools:
         suite = "G2CControl/LioToolsUITests"
+    elif args.case == ["testColdLaunchKeepsComposerAvailable"]:
+        suite = "G2CControl/LioLaunchUITests"
     selectors = [f"-only-testing:{suite}/{case}" for case in args.case] if args.case else [f"-only-testing:{suite}"]
     command = [
         "xcodebuild", "-project", str(project), "-scheme", "G2CControl",
@@ -224,7 +226,7 @@ private struct LioRootFailureView: View {
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)
     summary = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)])
     (output / "summary.json").write_bytes(summary)
-    expected = 1 if args.voiceover else 90
+    expected = 1 if args.voiceover else 89
     assert json.loads(summary)["passedTests"] == (len(args.case) if args.case else expected), summary
 
 

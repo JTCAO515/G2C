@@ -716,7 +716,7 @@ import CryptoKit
     }
 }
 
-@MainActor final class LioHomeUITests: XCTestCase {
+@MainActor final class LioLaunchUITests: XCTestCase {
     func testColdLaunchKeepsComposerAvailable() {
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
@@ -733,6 +733,9 @@ import CryptoKit
         add(screenshot)
     }
 
+}
+
+@MainActor final class LioHomeUITests: XCTestCase {
     func testUnsentOriginalAndDifferentDraftStayVisibleAcrossRelaunchInBothLanguages() throws {
         continueAfterFailure = false
         for chinese in [false, true] {

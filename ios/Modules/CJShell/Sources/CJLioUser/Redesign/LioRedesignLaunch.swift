@@ -225,7 +225,7 @@ extension View {
     }
 }
 
-@ViewBuilder func lioLaunchPortrait(redesigned: Bool) -> some View {
+@MainActor @ViewBuilder func lioLaunchPortrait(redesigned: Bool) -> some View {
     if redesigned {
         LioLaunchPortrait()
     } else {
