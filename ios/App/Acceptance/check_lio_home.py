@@ -63,7 +63,10 @@ def main():
     parser.add_argument("--case", action="append", help="Run just this XCTest method. May be repeated.")
     parser.add_argument("--voiceover", action="store_true", help="Run the separate real VoiceOver engine walk; requires Xcode/iOS 27. The normal audit suite is unchanged.")
     parser.add_argument("--tools", action="store_true", help="Select one or more OS-specific Tools cases.")
+    parser.add_argument("--rd-invite", choices=("off", "legacy", "passport"), help="Run the R1 invite-card fixture")
     args = parser.parse_args()
+    if args.rd_invite and (args.tools or args.voiceover or args.case):
+        parser.error("--rd-invite selects its own XCTest suite")
     if args.tools and (args.voiceover or not args.case):
         parser.error("--tools requires explicit --case selections and cannot be combined with --voiceover")
     output, build = args.output.resolve(), args.build_dir.resolve()
@@ -85,7 +88,10 @@ def main():
     builder = object.__new__(module.XCTestDriver)
     builder.directory = output
     builder.write_project(0)
-    tests = (HERE / ("LioVoiceOverUITests.swift" if args.voiceover else "LioHomeUITests.swift")).read_text()
+    if args.rd_invite:
+        tests = (HERE / "LioArrivalInviteUITests.swift").read_text().replace("__INVITE_MODE__", args.rd_invite)
+    else:
+        tests = (HERE / ("LioVoiceOverUITests.swift" if args.voiceover else "LioHomeUITests.swift")).read_text()
     if args.tools:
         tests += "\n" + (HERE / "LioToolsMediaUITests.swift").read_text()
         tests += "\n" + (HERE / "LioToolsRelayUITests.swift").read_text()
@@ -189,6 +195,14 @@ private struct LioRootFailureView: View {
     project_text = project_text.replace(json.dumps(str(app_source)), json.dumps(str(generated_source)))
     if args.tools:
         project_text = project_text.replace('G2C_DEBUG_LOCAL_NETWORK=1"', 'G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"')
+    if args.rd_invite:
+        app_info = ROOT / "ios/App/Info.plist"
+        fixture_info = output / "Invite.Info.plist"
+        values = plistlib.loads(app_info.read_bytes())
+        values["G2CRDShareEnabled"] = "NO" if args.rd_invite == "off" else "YES"
+        values["G2CRDPassportEnabled"] = "YES" if args.rd_invite == "passport" else "NO"
+        fixture_info.write_bytes(plistlib.dumps(values))
+        project_text = project_text.replace(json.dumps(str(app_info)), json.dumps(str(fixture_info)))
     settings.write_text(project_text)
     if args.tools and any(case in args.case for case in (
         "testLocalSupportDraftReopensAndClearsWithoutSending",
@@ -209,6 +223,8 @@ private struct LioRootFailureView: View {
     suite = "G2CControl/LioVoiceOverUITests" if args.voiceover else "G2CControl/LioHomeUITests"
     if args.tools:
         suite = "G2CControl/LioToolsUITests"
+    if args.rd_invite:
+        suite = "G2CControl/LioArrivalInviteUITests"
     selectors = [f"-only-testing:{suite}/{case}" for case in args.case] if args.case else [f"-only-testing:{suite}"]
     command = [
         "xcodebuild", "-project", str(project), "-scheme", "G2CControl",
@@ -222,7 +238,7 @@ private struct LioRootFailureView: View {
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)
     summary = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)])
     (output / "summary.json").write_bytes(summary)
-    expected = 1 if args.voiceover else 89
+    expected = 1 if args.voiceover or args.rd_invite else 89
     assert json.loads(summary)["passedTests"] == (len(args.case) if args.case else expected), summary
 
 
