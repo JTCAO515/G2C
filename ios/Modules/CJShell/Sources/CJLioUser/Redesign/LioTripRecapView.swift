@@ -59,7 +59,6 @@ struct LioTripRecapView: View {
                     .accessibilityIdentifier("lio.trip-home.recap.save")
             }
         }
-        .accessibilityIdentifier("lio.trip-home.recap.page.\(page.rawValue)")
     }
 
     private func save() {
@@ -115,6 +114,7 @@ private struct LioTripRecapPanel<Footer: View>: View {
                 .font(exported ? LioTheme.Share.Role.quote.font : nil)
                 .modifier(LioRecapTypeface(role: language == .chinese ? .hanziTitle : .displayEN, enabled: !exported))
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("lio.trip-home.recap.page.\(page.rawValue)")
             ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
                 Text(line)
                     .font(exported ? LioTheme.Share.Role.metadata.font : nil)

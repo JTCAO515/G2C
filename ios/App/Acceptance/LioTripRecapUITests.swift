@@ -22,17 +22,29 @@ import XCTest
         capture(app, "ended-entry")
         entry.tap()
 
-        let titles = ["Your China trip", "The trip in numbers", "Places you marked as visited", "Stamps collected",
-                      "Things you checked off", "A word from Lio", "Keep a page of your trip"]
-        for (index, title) in titles.enumerated() {
+        let pages = [
+            ("cover", "Your China trip"), ("overview", "The trip in numbers"),
+            ("visited", "Places you marked as visited"), ("stamps", "Stamps collected"),
+            ("checkmarks", "Things you checked off"), ("fromLio", "A word from Lio"),
+            ("export", "Keep a page of your trip")
+        ]
+        let viewport = app.frame.insetBy(dx: 0, dy: app.frame.height * 0.18)
+        for (index, page) in pages.enumerated() {
             if index > 0 {
                 let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.83))
                 let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.55, dy: 0.23))
                 start.press(forDuration: 0.05, thenDragTo: end)
             }
-            let visible = app.staticTexts[title]
-            XCTAssertTrue(visible.waitForExistence(timeout: 6))
-            XCTAssertTrue(visible.isHittable)
+            let heading = app.staticTexts["lio.trip-home.recap.page.\(page.0)"]
+            let inViewport = NSPredicate { _, _ in
+                guard heading.exists else { return false }
+                let frame = heading.frame
+                return !frame.isEmpty && viewport.contains(frame)
+            }
+            let centered = XCTNSPredicateExpectation(predicate: inViewport, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [centered], timeout: 6), .completed,
+                           "Recap page \(page.0) did not settle inside the visible viewport")
+            XCTAssertEqual(heading.label, page.1)
             capture(app, "recap-page-\(index + 1)")
         }
         XCTAssertTrue(app.buttons["lio.trip-home.recap.save"].isEnabled)
