@@ -94,7 +94,9 @@ struct CJProbeRoot: View {
                 #elseif DEBUG && (targetEnvironment(simulator) || (os(iOS) && G2C_M4_DEVICE_ACCEPTANCE))
                 #if targetEnvironment(simulator)
                 #if G2C_LIO_APP
-                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-onboarding-preview") {
+                if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery") {
+                    LioRedesignGallery(language: shell.language.lio)
+                } else if canPreviewLio, ProcessInfo.processInfo.arguments.contains("--lio-onboarding-preview") {
                     LioOnboardingPreview(shell: shell)
                         .lioEmergencySupportFallback(
                             language: shell.language.lio,
