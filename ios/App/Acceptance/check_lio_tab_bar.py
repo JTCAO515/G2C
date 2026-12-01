@@ -18,7 +18,11 @@ def main():
     parser.add_argument('--build-dir', type=Path, required=True)
     parser.add_argument('--unit', action='store_true')
     parser.add_argument('--case', action='append')
+    parser.add_argument('--trip-landing', choices=['on', 'off'],
+                        help='Check the R1 cold-start and naming switches with the trip-home fixture')
     args = parser.parse_args()
+    if args.trip_landing and (args.unit or args.case):
+        parser.error('--trip-landing selects its own native UI test')
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or args.build_dir.resolve().is_relative_to(ROOT):
         parser.error('Keep evidence and products outside the repository')
@@ -92,17 +96,24 @@ import CJLioUser
     }, indent=2))
     suite = 'LioTabBarColorUnitTests' if args.unit else 'LioTabBarUITests'
     selectors = [f'-only-testing:G2CControl/{suite}/{case}' for case in args.case] if args.case else [f'-only-testing:G2CControl/{suite}']
+    landing_settings = []
+    if args.trip_landing:
+        enabled = args.trip_landing == 'on'
+        method = 'testRedesignColdLanding' if enabled else 'testExistingColdLanding'
+        selectors = [f'-only-testing:G2CControl/LioTripLandingUITests/{method}']
+        setting = 'YES' if enabled else 'NO'
+        landing_settings = [f'G2C_RD_LANDING_TAB_ENABLED={setting}', f'G2C_RD_NAMING_ENABLED={setting}']
     command = ['xcodebuild', '-project', str(project), '-scheme', 'G2CControl', '-destination', f'platform=iOS Simulator,id={args.simulator}',
                '-derivedDataPath', str(args.build_dir), '-resultBundlePath', str(output / 'tabs.xcresult'),
                '-onlyUsePackageVersionsFromResolvedFile', '-parallel-testing-enabled', 'NO', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES',
-               'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', *selectors, 'test']
+               'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', *landing_settings, *selectors, 'test']
     (output / 'command.json').write_text(json.dumps(command, indent=2))
     env = {key: value for key, value in os.environ.items() if not key.startswith(('G2C_DEV_', 'SIMCTL_CHILD_'))}
     with (output / 'tabs.log').open('w') as log:
         result = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=900)
     summary = json.loads(subprocess.check_output(['xcrun', 'xcresulttool', 'get', 'test-results', 'summary', '--path', str(output / 'tabs.xcresult')]))
     (output / 'summary.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2))
-    expected = len(args.case) if args.case else (3 if args.unit else 5)
+    expected = 1 if args.trip_landing else (len(args.case) if args.case else (3 if args.unit else 5))
     if summary['passedTests'] + summary['failedTests'] != expected or summary['skippedTests'] != 0:
         raise RuntimeError('Actual method count does not match the requested native suite; do not treat as PASS')
     print(json.dumps({'native_exit': result.returncode, 'passed': summary['passedTests'], 'failed': summary['failedTests'], 'skipped': summary['skippedTests']}))
