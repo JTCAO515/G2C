@@ -45,3 +45,8 @@ if os.environ.get('RIG_WHATIF_POOL'):
                                         min_size=0, max_size=size, max_waiting=max(32, size * 4), timeout=10,
                                         max_lifetime=900, max_idle=60, open=True, name='hk-beta-runtime-whatif')
     _db.SupabaseTestDatabase.__init__ = _init_big
+
+if os.environ.get('RIG_WHATIF_MAX_CONC'):
+    # Allow CJ_WORKER_SCOPE_CONCURRENCY above the coded maximum of 4 (capacity what-if only).
+    import cj_api.worker_concurrency as _wc2
+    _wc2.MAX_CONCURRENCY = int(os.environ['RIG_WHATIF_MAX_CONC'])
