@@ -365,8 +365,10 @@ def _drop_unknown_known_fixed_values(items):
     for item in items:
         declared=set(item.get('unknown_fields')or())|set(item.get('uncertain_fields')or{})
         for path in FIXED_VALUES:
-            if path in declared and item.get(path) is not None:
-                item[path]=None;count+=1
+            # The flow output carries the booking value as booking_evidence; the declaration names it booking_status.
+            key='booking_evidence' if path=='booking_status' and 'booking_status' not in item else path
+            if path in declared and item.get(key) is not None:
+                item[key]=None;count+=1
     return count
 
 
@@ -621,15 +623,16 @@ def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_off
             import logging
             logging.getLogger('cj_usage.audit').info('LIO_INTAKE_FIXED_ITEMS message_id=%s count=%s items=%s',message_id,
                 len(data['fixed_items']),';'.join(fixed_items_structure(data['fixed_items'])))
+        wishes=_drop_wish_items(data['fixed_items'])
+        if wishes:
+            import logging
+            logging.getLogger('cj_usage.audit').info('LIO_INTAKE_WISH_ITEMS_DROPPED message_id=%s count=%s',message_id,wishes)
+        # After the wish rule (Opus review of #2234): a value the model contradicted must not turn a locked item into a wish.
         if lenient_fixed:
             dropped=_drop_unknown_known_fixed_values(data['fixed_items'])
             if dropped:
                 import logging
                 logging.getLogger('cj_usage.audit').info('LIO_INTAKE_FIXED_UNKNOWN_KNOWN_DROPPED message_id=%s count=%s',message_id,dropped)
-        wishes=_drop_wish_items(data['fixed_items'])
-        if wishes:
-            import logging
-            logging.getLogger('cj_usage.audit').info('LIO_INTAKE_WISH_ITEMS_DROPPED message_id=%s count=%s',message_id,wishes)
         _normalize_optional_fixed_items(data['fixed_items'],turns)
         _drop_unsourced_hotel_endpoint_aliases(data,turns)
         _normalize_city_phrase(data['city'],turns)

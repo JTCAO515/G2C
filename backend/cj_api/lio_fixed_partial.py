@@ -86,3 +86,24 @@ def followup_text(descriptions, locale, *, unmatched=False):
             'tell me the time and place and I will add it and lock it; if it is just something you would like to do, no need to reply.')
     return text + (' You also mentioned an arrangement that is already fixed, which I have not added yet either: tell me its name, date, '
                    'time and place and I will add it and lock it.' if unmatched else '')
+
+
+def followup_for(descriptions, locale, *, unmatched=False):
+    """The follow-up for whatever partial save left out: every item named in full when they can be (nameable), otherwise the
+    generic sentence. Never cut, never silent: too many or too long names still say that fixed arrangements were left out."""
+    if nameable(descriptions):
+        return followup_text(descriptions, locale, unmatched=unmatched)
+    return followup_text([], locale, unmatched=True)
+
+
+def strip_fixed_output(raw):
+    """(the intake output with no fixed item, the items taken out) or None when it has none or is not a JSON object."""
+    try:
+        value = json.loads(raw)
+    except (ValueError, TypeError, RecursionError):
+        return None
+    if type(value) is not dict or type(value.get('fixed_items')) is not list or not value['fixed_items']:
+        return None
+    items = [item for item in value['fixed_items'] if type(item) is dict]
+    value['fixed_items'] = []
+    return json.dumps(value, ensure_ascii=False), items
