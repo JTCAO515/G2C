@@ -1,6 +1,3 @@
-#if os(iOS)
-import Foundation
-
 enum LioShareCopy {
     static let poster = LioTripText(en: "Make a poster", zh: "生成海报")
     static let preview = LioTripText(en: "Trip poster preview", zh: "行程海报预览")
@@ -14,6 +11,12 @@ enum LioShareCopy {
     static let quoteSignature = LioTripText(en: "Lio · Go2China", zh: "Lio · Go2China")
     static let quoteSeal = LioTripText(en: "Lio seal", zh: "Lio 印章")
 
+    /// Count displayed characters so a combined emoji or accented letter stays intact.
+    static func quoteExcerpt(_ text: String) -> String {
+        let excerpt = text.prefix(280)
+        return excerpt.endIndex == text.endIndex ? text : String(excerpt) + "…"
+    }
+
     static func calendarDay(_ number: Int) -> LioTripText {
         .init(en: "DAY \(number)", zh: "第 \(number) 天")
     }
@@ -22,4 +25,3 @@ enum LioShareCopy {
         .init(en: "+\(count) more days", zh: "另有 \(count) 天")
     }
 }
-#endif

@@ -12,14 +12,9 @@ public struct LioQuoteCardView: View {
         self.language = language
     }
 
-    static func excerpt(_ text: String) -> String {
-        let prefix = text.prefix(280)
-        return prefix.endIndex == text.endIndex ? text : String(prefix) + "…"
-    }
-
     public var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Share.gap) {
-            Text(verbatim: Self.excerpt(text))
+            Text(verbatim: LioShareCopy.quoteExcerpt(text))
                 .font(LioTheme.Share.Role.quote.font)
                 .lineSpacing(LioTheme.Share.quoteLeading)
                 .frame(maxHeight: .infinity, alignment: .center)
