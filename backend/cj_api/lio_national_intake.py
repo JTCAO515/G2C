@@ -557,7 +557,7 @@ def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phra
 
     `kept` are the indexes whose complete original declaration and values check out (exactly the check fixed_sources_complete makes
     for the whole list, one item at a time) and whose later details bind to no other item; `pending` are the descriptions (the
-    traveler's own words) of every other item; `uncovered` says an original fixed declaration is represented by no kept item. Nothing is
+    traveler's own words) of every other item; `uncovered` says an original fixed declaration is represented by no item at all (kept or pending). Nothing is
     changed or invented: the caller publishes the kept items as before and asks about the rest.
     """
     all_items=fields.get('fixed_items',[])
@@ -572,7 +572,8 @@ def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phra
                                        bind_unbooked_self=bind_unbooked_self,check_coverage=False))
         if ok:kept.append(index);all_items[index]=single['fixed_items'][0]   # the narrowed-to-self copy, as the whole-list check does
         else:pending.append(item['description'])
-    uncovered=not fixed_declarations_complete(dict(fields,fixed_items=[all_items[i] for i in kept]),turns,rich_phrases=rich_phrases)
+    # A declaration represented by NO item (kept or pending): the model left it out entirely, so no name can be given for it.
+    uncovered=not fixed_declarations_complete(dict(fields,fixed_items=list(all_items)),turns,rich_phrases=rich_phrases)
     return kept,pending,uncovered
 
 

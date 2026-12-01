@@ -22,7 +22,7 @@ from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_sources_c
 from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
-from .lio_fixed_partial import followup_text,partial_save_enabled
+from .lio_fixed_partial import followup_text,nameable,partial_save_enabled
 from .lio_assistant_context import ASSISTANT_TURNS,assistant_context_enabled,interleave,read_replies
 
 CONTEXT='lio_planning_context.1:'
@@ -679,7 +679,7 @@ class NationalLioPlanning:
                                                           source_text='\n'.join(t.text for t in turns))
             except (InvalidInput,ValueError,StartDateConflict,FixedTimezoneConflict,DateDurationConflict):
                 reduced_fields=None
-            if (reduced_fields is not None
+            if (reduced_fields is not None and nameable(pending)
                     and not [q for q in reduced_checked.get('questions',[]) if q['field']=='fixed_items']
                     and fixed_sources_complete(reduced,reduced_fields,turns,city,ordinal_days=ordinal_days,
                                                bind_unbooked_self=True,check_coverage=False)):
@@ -687,6 +687,12 @@ class NationalLioPlanning:
                     binding.run_id,len(kept),len(pending),uncovered)
                 intake,fields,questions,complete_fixed=reduced,reduced_fields,[],True
                 followup=followup_text(pending,original.locale,unmatched=uncovered) if pending or uncovered else ''
+        if intake.fixed_detail_ambiguous:
+            # Partial save was not taken (the reduced plan did not check out): the ambiguity still stops it, exactly as without the switch.
+            state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
+            return self._answer(worker,binding,state,original.locale,
+                '请说明这条补充针对哪一项固定安排，并使用该安排的名称；尚未保存。',
+                'Please name the fixed arrangement this clarification applies to; nothing has been saved.')
         if missing or questions or not complete_fixed:
             # Which of the three stopped the plan (field names and counts only): Hong Kong v2 retest, 2026-11-28.
             logging.getLogger('cj_usage.audit').info('LIO_PLANNING_NEEDS_DETAILS run_id=%s missing=%s fixed_questions=%s complete_fixed=%s',

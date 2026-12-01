@@ -4,7 +4,9 @@ import os
 import unittest
 from unittest.mock import patch
 
-from cj_api.lio_fixed_partial import followup_text, partial_save_enabled
+from dataclasses import replace
+
+from cj_api.lio_fixed_partial import MAX_NAMES, followup_text, nameable, partial_save_enabled
 from cj_api.local_app import ISSUER, scope_for
 from test_lio_planning_flow import context, flow, original, run
 
@@ -101,7 +103,19 @@ class Switch(unittest.TestCase):
         self.assertIn('“Day 1 the Forbidden City”', en)
         long = followup_text(['x' * 100, 'a', 'b', 'c'], 'zh')
         self.assertIn('…', long)
-        self.assertIn('等', long)                      # more than three names
+        for name in ('「a」', '「b」', '「c」'):          # every name is shown: none hides behind 等
+            self.assertIn(name, long)
+        self.assertNotIn('等', long)
+        many = ['第%d项' % n for n in range(MAX_NAMES + 1)]
+        self.assertTrue(nameable(many[:MAX_NAMES]))
+        self.assertFalse(nameable(many))                 # too many to name: partial save is not taken
+        with self.assertRaises(ValueError):
+            followup_text(many, 'zh')
+        both = followup_text(['第一天故宫'], 'zh', unmatched=True)   # a named wish AND a declaration no item represents
+        self.assertIn('「第一天故宫」', both)
+        self.assertGreater(both.index('另外'), both.index('就不用管'))   # the unnamed real one comes after "no need to reply"
+        self.assertIn('You also mentioned', followup_text(['Day 1 park'], 'en', unmatched=True))
+        self.assertNotIn('另外', followup_text(['第一天故宫'], 'zh'))
         self.assertIn('行程已经保存', followup_text([], 'zh', unmatched=True))
         self.assertIn('Your itinerary is saved', followup_text([], 'en', unmatched=True))
 
@@ -129,6 +143,45 @@ class PartialSave(unittest.TestCase):
         self.assertIn('「第一天故宫和景山」', details.followup)
         self.assertIn('行程已经保存', details.followup)
         self.assertNotIn('酒店', details.followup)                       # the kept meetup is not asked about
+        self.assertNotIn('另外', details.followup)                       # plain wishes: no 'another arrangement' sentence
+
+    def test_a_declaration_the_model_left_out_is_still_asked_about_next_to_the_named_wishes(self):
+        # Opus review of #2212: the model structured only the two wishes; the dinner at Jinli (declared fixed) is in no item at all.
+        tail = WISH_TEXT + '第三天晚上7点在锦里吃饭，这项安排已确定，保持不变。'
+        with self.patched():
+            published, events, _, _ = scenario(self.wish(), tail=tail, env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertIn('「第一天故宫和景山」', followup)
+        self.assertIn('另外，你还提到了一项已经确定的安排', followup)
+
+    def test_every_left_out_item_is_named_however_many_wishes_come_first(self):
+        tail = '第一天故宫，第一天景山，第二天颐和园，第三天晚上参加婚礼。'
+        items = [loose_item(q, q) for q in ('第一天故宫', '第一天景山', '第二天颐和园', '第三天晚上参加婚礼')]
+        with self.patched():
+            published, events, _, _ = scenario(items, tail=tail, env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
+        self.assertEqual(len(published), 1, events)
+        self.assertIn('「第三天晚上参加婚礼」', published[0][3].followup)
+
+    def test_more_items_than_can_be_named_keeps_the_old_question(self):
+        names = ['第一天去第%d个地方' % n for n in range(MAX_NAMES + 1)]
+        items = [loose_item(q, q) for q in names]
+        with self.patched():
+            published, events, _, _ = scenario(items, tail='，'.join(names) + '。', env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
+        self.assertEqual(published, [])
+        self.assertTrue(any(kind == 'completed' for kind, _ in events))
+
+    def test_an_ambiguous_detail_still_stops_when_the_partial_plan_is_not_taken(self):
+        import cj_api.local_lio_national as national
+        real = national.parse_flow
+
+        def ambiguous(*args, **kwargs):
+            intake, fields, facts = real(*args, **kwargs)
+            return replace(intake, fixed_detail_ambiguous=True), fields, facts
+        with self.patched(), patch.object(national, 'parse_flow', ambiguous), patch.object(national, 'nameable', lambda d: False):
+            published, events, _, _ = scenario((), env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
+        self.assertEqual(published, [])                                  # the whole plan would check out: the ambiguity still stops it
+        self.assertIn('请说明这条补充针对哪一项固定安排', json.dumps(events, ensure_ascii=False))
 
     def test_nothing_incomplete_means_no_followup_and_the_normal_save(self):
         with self.patched():

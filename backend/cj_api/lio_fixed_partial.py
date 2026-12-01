@@ -15,7 +15,7 @@ import re
 
 SWITCH = 'CJ_LIO_FIXED_PARTIAL_SAVE'
 SUBJECTS = 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON'
-MAX_NAMES = 3
+MAX_NAMES = 8   # every incomplete item is named; with more than this the plan is not saved partially (nameable() is False)
 MAX_NAME_CHARS = 40
 _audit = logging.getLogger('cj_usage.audit')
 
@@ -52,19 +52,35 @@ def _names(descriptions):
     return names
 
 
+def nameable(descriptions):
+    """Partial save names EVERY item it leaves out; with more than MAX_NAMES of them it is not taken (the old question is asked)."""
+    return len(_names(descriptions)) <= MAX_NAMES
+
+
 def followup_text(descriptions, locale, *, unmatched=False):
-    """The one fixed sentence after a saved itinerary that left some fixed items out. Names are the traveler's own words."""
+    """The one fixed sentence after a saved itinerary that left some fixed items out. Names are the traveler's own words.
+
+    Every left-out item is named (the caller checks nameable() first). `unmatched` says a fixed declaration in the traveler's words is
+    represented by no item at all: a sentence about it follows the named ones, so it is never covered by "no need to reply".
+    """
     names = _names(descriptions)
-    shown, more = names[:MAX_NAMES], len(names) > MAX_NAMES
+    if len(names) > MAX_NAMES:
+        raise ValueError('more incomplete fixed items than can be named')
     if locale == 'zh':
-        if shown:
-            listed = '、'.join('「' + name + '」' for name in shown) + ('等' if more else '')
-            return ('\n\n行程已经保存。' + listed + '我还没把它当作固定安排排进去：如果这是已经约好的，请告诉我具体的时间和地点，'
-                    '补上后我会加进行程并锁定；如果只是想去，就不用管。')
-        return '\n\n行程已经保存。你提到的固定安排我还没排进去，请告诉我它的名称、日期、时间和地点，补上后我会加进行程并锁定。'
-    if shown:
-        listed = ', '.join('“' + name + '”' for name in shown) + (' and others' if more else '')
-        return ('\n\nYour itinerary is saved. I have not locked ' + listed + ' in as a fixed arrangement yet: if it is already arranged, '
-                'tell me the time and place and I will add it and lock it; if it is just something you would like to do, no need to reply.')
-    return ('\n\nYour itinerary is saved. I have not added the fixed arrangement you mentioned yet: tell me its name, date, time and '
-            'place and I will add it and lock it.')
+        generic = '你提到的固定安排我还没排进去，请告诉我它的名称、日期、时间和地点，补上后我会加进行程并锁定。'
+        if not names:
+            return '\n\n行程已经保存。' + generic
+        listed = '、'.join('「' + name + '」' for name in names)
+        text = ('\n\n行程已经保存。' + listed + '我还没把它当作固定安排排进去：如果这是已经约好的，请告诉我具体的时间和地点，'
+                '补上后我会加进行程并锁定；如果只是想去，就不用管。')
+        return text + ('另外，你还提到了一项已经确定的安排，我也还没排进去，请告诉我它的名称、日期、时间和地点，补上后我会加进行程并锁定。'
+                       if unmatched else '')
+    generic = ('I have not added the fixed arrangement you mentioned yet: tell me its name, date, time and place and I will add it and '
+               'lock it.')
+    if not names:
+        return '\n\nYour itinerary is saved. ' + generic
+    listed = ', '.join('“' + name + '”' for name in names)
+    text = ('\n\nYour itinerary is saved. I have not locked ' + listed + ' in as a fixed arrangement yet: if it is already arranged, '
+            'tell me the time and place and I will add it and lock it; if it is just something you would like to do, no need to reply.')
+    return text + (' You also mentioned an arrangement that is already fixed, which I have not added yet either: tell me its name, date, '
+                   'time and place and I will add it and lock it.' if unmatched else '')
