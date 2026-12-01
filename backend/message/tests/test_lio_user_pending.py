@@ -89,3 +89,19 @@ def test_busy_user_response_contract():
     assert response.status_code == 503
     assert json.loads(response.body) == {'failure': 'busy', 'retry_after': 5, 'busy': 'user'}
     assert response.headers['retry-after'] == '5' and response.headers['x-g2c-busy'] == 'user'
+
+
+def test_a_refused_message_is_absent_on_reconcile_and_accepted_once_later(monkeypatch, accepted):
+    """#2196 contract: the 503 'busy' send wrote nothing, so the App's reconcile finds no original; the same
+    message_id is accepted once there is room."""
+    monkeypatch.setenv('CJ_LIO_USER_MAX_PENDING', '1')
+    repo = Repo(pending=1)
+    boundary = boundary_with(repo)
+    with pytest.raises(UserBusy):
+        boundary.receive_lio('tok', raw('later'), prepare_scope=None, version='v')
+    assert accepted == []                                   # nothing reached the original write path
+    with repo.transaction() as tx:
+        assert tx.pending_and_known('later') == (1, False)  # reconcile: the original does not exist
+    repo.pending = 0                                        # the earlier answer arrived
+    assert boundary.receive_lio('tok', raw('later'), prepare_scope=None, version='v') == 'receipt'
+    assert accepted == [raw('later')]
