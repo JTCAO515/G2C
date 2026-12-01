@@ -80,6 +80,25 @@ import CJLioUser
     if args.unit:
         contents = contents.replace('com.apple.product-type.bundle.ui-testing', 'com.apple.product-type.bundle.unit-test')
         contents = contents.replace('TEST_TARGET_NAME = CJProbeApp;', 'TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CJProbeApp.app/CJProbeApp"; BUNDLE_LOADER = "$(TEST_HOST)";')
+    generated_files = ['G2CControl.swift', 'CJProbeApp.swift']
+    if args.trip_landing:
+        # Make just these two Beta-only plist keys visible to the local Debug preview.
+        original_info = ROOT / 'ios/App/Info.plist'
+        fixture_info = output / 'TripLanding.Info.plist'
+        info = original_info.read_text()
+        value = 'YES' if args.trip_landing == 'on' else 'NO'
+        flags = [('G2CRDLandingTabEnabled', 'G2C_RD_LANDING_TAB_ENABLED'),
+                 ('G2CRDNamingEnabled', 'G2C_RD_NAMING_ENABLED')]
+        entries = []
+        for key, setting in flags:
+            original = f'<key>{key}</key><string>$({setting})</string>\n'
+            if info.count(original) != 1:
+                raise ValueError(f'Expected one production plist entry for {key}')
+            info = info.replace(original, '')
+            entries.append(f'<key>{key}</key><string>{value}</string>\n')
+        fixture_info.write_text(info.replace('</dict></plist>', ''.join(entries) + '</dict></plist>'))
+        contents = contents.replace(json.dumps(str(original_info)), json.dumps(str(fixture_info)))
+        generated_files.append(fixture_info.name)
     pbx.write_text(contents)
     sources = [ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/LioHome.swift', test_path]
     if not args.unit:
@@ -90,23 +109,20 @@ import CJLioUser
     (output / 'source.json').write_text(json.dumps({
         'head': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
         'dirty': bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True)),
-        'simulator': args.simulator, 'unit': args.unit,
+        'simulator': args.simulator, 'unit': args.unit, 'trip_landing': args.trip_landing,
         'hashes': {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in sources},
-        'generated': {name: hashlib.sha256((output / name).read_bytes()).hexdigest() for name in ('G2CControl.swift', 'CJProbeApp.swift')}
+        'generated': {name: hashlib.sha256((output / name).read_bytes()).hexdigest() for name in generated_files}
     }, indent=2))
     suite = 'LioTabBarColorUnitTests' if args.unit else 'LioTabBarUITests'
     selectors = [f'-only-testing:G2CControl/{suite}/{case}' for case in args.case] if args.case else [f'-only-testing:G2CControl/{suite}']
-    landing_settings = []
     if args.trip_landing:
         enabled = args.trip_landing == 'on'
         method = 'testRedesignColdLanding' if enabled else 'testExistingColdLanding'
         selectors = [f'-only-testing:G2CControl/LioTripLandingUITests/{method}']
-        setting = 'YES' if enabled else 'NO'
-        landing_settings = [f'G2C_RD_LANDING_TAB_ENABLED={setting}', f'G2C_RD_NAMING_ENABLED={setting}']
     command = ['xcodebuild', '-project', str(project), '-scheme', 'G2CControl', '-destination', f'platform=iOS Simulator,id={args.simulator}',
                '-derivedDataPath', str(args.build_dir), '-resultBundlePath', str(output / 'tabs.xcresult'),
                '-onlyUsePackageVersionsFromResolvedFile', '-parallel-testing-enabled', 'NO', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES',
-               'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', *landing_settings, *selectors, 'test']
+               'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', *selectors, 'test']
     (output / 'command.json').write_text(json.dumps(command, indent=2))
     env = {key: value for key, value in os.environ.items() if not key.startswith(('G2C_DEV_', 'SIMCTL_CHILD_'))}
     with (output / 'tabs.log').open('w') as log:
