@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import asdict,replace
+from datetime import timezone
 from types import SimpleNamespace
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -18,6 +19,7 @@ from cj_message.auth_boundary import Boundary
 from cj_run.core import Binding
 from cj_run.step_usage import ledger_scope_for
 from cj_run.operation_usage import OperationStore
+from cj_usage.authorization_budget import DEMO_DEADLINE
 from cj_usage.codec import decode_v2
 from deploy.hk import checkpoint,native4_usage
 from cj_usage.core import LedgerV2,NATIVE4_PROFILE,Meter
@@ -218,7 +220,7 @@ def main():
     with TemporaryDirectory(prefix='b931-native4-')as temp,patch.dict(os.environ,pg_suites.clean_env(),clear=True):
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
         from cryptography.hazmat.primitives.serialization import Encoding,PrivateFormat,PublicFormat,NoEncryption
-        os.environ.update(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',CJ_TRIAL_VALID_UNTIL='2026-12-31T16:00:00+00:00')
+        os.environ.update(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat())
         recovery=Ed25519PrivateKey.generate()
         os.environ['CJ_BETA_RECOVERY_PRIVATE_B64']=base64.b64encode(recovery.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode()
         os.environ['CJ_BETA_RECOVERY_PUBLIC_B64']=base64.b64encode(recovery.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode()

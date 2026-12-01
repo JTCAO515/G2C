@@ -16,8 +16,11 @@ SHANGHAI=timezone(timedelta(hours=8))
 NEW_YEAR=datetime(2027,1,1,tzinfo=SHANGHAI)
 
 
-def test_jt_approved_2027_new_year_for_every_extended_allowance():
-    assert config.DEADLINES=={name:NEW_YEAR for name in ('oss_backup','supabase_test','mac_provider_acceptance','hk_demo')}
+PLACEHOLDER=datetime(2027,7,1,tzinfo=SHANGHAI)  # draft: the Demo/Supabase-test end JT has not decided yet
+
+
+def test_every_extended_allowance_has_its_approved_end():
+    assert config.DEADLINES=={'oss_backup':NEW_YEAR,'mac_provider_acceptance':NEW_YEAR,'supabase_test':PLACEHOLDER,'hk_demo':PLACEHOLDER}
     assert config.utc_text('oss_backup')=='2026-12-31T16:00:00+00:00'
     assert config.approved_utc_texts('oss_backup')==('2026-11-30T16:00:00+00:00','2026-12-31T16:00:00+00:00')
     assert config.boundary('m4_original_period_end')==datetime(2026,12,1,tzinfo=SHANGHAI)
@@ -32,9 +35,10 @@ def test_runtime_constants_read_the_config():
 
 def test_copies_outside_python_imports_match_the_config():
     assert readiness_monitor.ENDS_AT==config.deadline('hk_demo')
-    migration=(ROOT/'backend/migrations/0049_demo_invitation.sql').read_text()
-    assert f"demo_invite_expires_at <= '{config.deadline('hk_demo').isoformat()}'::timestamptz" in migration
-    assert '至 2026-12-31' in (ROOT/'deploy/supabase-test.md').read_text()
+    # The constraint is replaced, never edited in place: the newest migration that sets it must carry the current end.
+    constraint=[p for p in sorted((ROOT/'backend/migrations').glob('00*.sql')) if 'cj_demo_invitation_shape' in p.read_text() and 'ADD CONSTRAINT' in p.read_text()][-1]
+    assert f"demo_invite_expires_at <= '{config.deadline('hk_demo').isoformat()}'::timestamptz" in constraint.read_text()
+    assert f"至 {(config.deadline('supabase_test')-timedelta(days=1)).date()}" in (ROOT/'deploy/supabase-test.md').read_text()
 
 
 CALLERS=['backend/cj_api/supabase_test_database.py','backend/usage/cj_usage/authorization_budget.py',

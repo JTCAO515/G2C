@@ -16,7 +16,7 @@ from cj_api.real_services import RealServices,RealTools
 from cj_message.auth_boundary import Boundary
 from cj_message.travel import ABI
 from cj_strict_json import compact
-from cj_usage.authorization_budget import AuthorizationBudget
+from cj_usage.authorization_budget import AuthorizationBudget,DEMO_DEADLINE
 from cj_usage.codec import decode_stored,encode_v2
 from cj_usage.core import LedgerV2
 from dataclasses import asdict
@@ -29,7 +29,7 @@ def exercise(auth,conninfo):
  from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
  from cryptography.hazmat.primitives.serialization import Encoding,PrivateFormat,PublicFormat,NoEncryption
  recovery=Ed25519PrivateKey.generate()
- os.environ.update(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',CJ_TRIAL_VALID_UNTIL='2026-12-31T16:00:00+00:00',CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(recovery.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(recovery.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
+ os.environ.update(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(recovery.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(recovery.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
  @contextmanager
  def operator():
   with psycopg.connect(**config,autocommit=True)as db:yield db,config

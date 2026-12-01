@@ -490,6 +490,14 @@
       "sha256": "6ecf8b8bd3e7cbc8c2853a8d0b98f33c71ce7754f31a7c0ce0af3be2bfded89b",
       "down": "backend/migrations/down/0061_trip_autosave.down.sql",
       "down_sha256": "0048689d3ed0d6aa23b9f9538009acbb6eedfcd64af8ed05643d48cfa66d7a14"
+    },
+    {
+      "version": 62,
+      "name": "demo_invitation_extension",
+      "file": "backend/migrations/0062_demo_invitation_extension.sql",
+      "sha256": "1b1feee14431469ef3b45b501436861255368f53d749f5c6825a1ee816fda657",
+      "down": "backend/migrations/down/0062_demo_invitation_extension.down.sql",
+      "down_sha256": "cd9b9d42d90072693c110b02888c26275cd83d96cf0814df2870fdabce8bee67"
     }
   ]
 }

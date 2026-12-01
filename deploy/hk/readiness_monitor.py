@@ -9,7 +9,7 @@ import time
 HOST = 'api-beta.go2china.space'
 ROUTES = (('/health/live', 'alive'), ('/health/ready', 'ready'))
 MAX_BODY = 4096
-ENDS_AT = datetime(2027, 1, 1, tzinfo=timezone(timedelta(hours=8)))
+ENDS_AT = datetime(2027, 7, 1, tzinfo=timezone(timedelta(hours=8)))
 
 
 class ProbeFailure(Exception):
