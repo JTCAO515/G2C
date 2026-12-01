@@ -52,6 +52,16 @@ class RedesignAssetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unregistered catalog assets: RDOrphan"):
             validate(self.resources)
 
+    def test_loose_artwork_cannot_bypass_manifest_or_budget(self):
+        from PIL import Image
+
+        stray = self.resources / "unregistered.png"
+        with Image.new("RGB", (1600, 1300)) as image:
+            image.save(stray, compress_level=0)
+        self.assertGreater(stray.stat().st_size, 6_000_000)
+        with self.assertRaisesRegex(ValueError, "unregistered image files: unregistered.png"):
+            validate(self.resources)
+
     def test_wrong_dimensions(self):
         self.row["width"] = 49
         self.manifest.write_text(json.dumps([self.row]))
