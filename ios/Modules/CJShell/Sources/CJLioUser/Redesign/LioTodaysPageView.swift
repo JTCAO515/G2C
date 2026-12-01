@@ -7,6 +7,7 @@ struct LioTodaysPageView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
     @State private var preview: CGImage?
+    @State private var renderingFailed = false
     @State private var sharedImage: LioSharedImage?
 
     var body: some View {
@@ -19,7 +20,7 @@ struct LioTodaysPageView: View {
                             .scaledToFit()
                             .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.hero))
                             .accessibilityLabel(pageDescription)
-                    } else {
+                    } else if renderingFailed {
                         Text(language.text("Couldn’t make this page.", "暂时无法生成这一页。"))
                             .lioTypeface(.secondary)
                             .foregroundStyle(LioTheme.inkSecondary)
@@ -55,6 +56,7 @@ struct LioTodaysPageView: View {
         .task(id: colorScheme) {
             preview = LioShareRenderer.render(LioTodaysPageImage(page: page, language: language),
                                              pixels: LioTheme.Share.card, colorScheme: colorScheme)
+            renderingFailed = preview == nil
         }
         .sheet(item: $sharedImage) { LioShareSheet($0) }
     }
