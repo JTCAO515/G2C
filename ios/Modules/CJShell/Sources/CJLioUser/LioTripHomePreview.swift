@@ -37,6 +37,12 @@ extension LioTripHomePreview {
         return Scene(rawValue: arguments[index + 1]) ?? .before
     }
 
+    static var landingPhase: LioTripPhase {
+        let scene = scene
+        return LioTripChecklist(.init(now: now(scene), timeZone: beijing, profile: snapshot(scene).profile,
+                                      plans: scene == .none ? [] : [plan(.english)])).phase
+    }
+
     static let beijing = LioTripChecklist.beijing
 
     private static func at(_ text: String) -> Date {

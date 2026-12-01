@@ -199,7 +199,6 @@ public struct LioHome<MenuContent: View>: View {
         self.leaveToSignIn = leaveToSignIn
         self.isDemo = isDemo
         self.showsTools = showsTools
-        _router = State(initialValue: LioRouter(toolsShown: showsTools))
         self.toolsHistory = toolsHistory
         self.toolsDraftStorage = toolsDraftStorage
         self.toolsRelay = toolsRelay
@@ -235,7 +234,10 @@ public struct LioHome<MenuContent: View>: View {
         _autosaveNotice = State(initialValue: LioAutosaveNoticeFeature.activeInBuild
             ? LioAutosaveNotice(store: LioAutosaveNoticeStore(tripHome: tripHomeStore)) : nil)
         _autosaveUndo = State(initialValue: LioAutosaveUndoFeature.activeInBuild ? tripUndo.map { LioAutosaveUndo(client: $0) } : nil)
-        _savedPlans = State(initialValue: LioSavedPlansModel(store: plans))
+        let savedPlansModel = LioSavedPlansModel(store: plans)
+        _savedPlans = State(initialValue: savedPlansModel)
+        let initialTab = LioLandingTab.initial(phase: LioLandingTab.tripPhase(store: tripHomeStore, plans: savedPlansModel.plans))
+        _router = State(initialValue: LioRouter(tab: initialTab, toolsShown: showsTools))
         self.toolsSessionIsCurrent = toolsSessionIsCurrent
         self.answerFeedback = LioAnswerFeedbackFeature.enabledInBuild ? answerFeedback : nil
         self.chatTripPlaces = chatTripPlaces?.enabled == true ? chatTripPlaces : nil
