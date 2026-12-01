@@ -9,6 +9,7 @@ struct LioThinkingFixture: View {
 
     private let arguments = ProcessInfo.processInfo.arguments
     @State private var updated = false
+    @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
 
     var body: some View {
         let language: LioLanguage = chinese ? .chinese : .english
@@ -36,6 +37,7 @@ struct LioThinkingFixture: View {
                 if reduceMotion {
                     Button("Replace status") { updated = true }
                         .accessibilityIdentifier("fixture.thinking.replace")
+                        .accessibilityValue(systemReduceMotion ? "enabled" : "disabled")
                 }
             }
             .padding(18)
@@ -43,9 +45,6 @@ struct LioThinkingFixture: View {
         }
         .background(LioTheme.paper)
         .preferredColorScheme(arguments.contains("--lio-thinking-dark-acceptance") ? .dark : .light)
-        .transformEnvironment(\.accessibilityReduceMotion) { system in
-            if reduceMotion { system = true }
-        }
     }
 }
 

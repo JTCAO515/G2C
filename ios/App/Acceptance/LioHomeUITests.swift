@@ -1127,8 +1127,13 @@ import CryptoKit
         XCTAssertTrue(reduceMotion.waitForExistence(timeout: 8), settings.debugDescription)
         let original = reduceMotion.value as! String
         XCTAssertTrue(["0", "1"].contains(original))
-        if (original == "1") != enabled { reduceMotion.tap() }
-        XCTAssertEqual(reduceMotion.value as? String, enabled ? "1" : "0")
+        if (original == "1") != enabled {
+            // Settings may expose the whole labeled row as the switch on a recent iOS simulator.
+            reduceMotion.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        let setting = NSPredicate(format: "value == %@", enabled ? "1" : "0")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: setting, object: reduceMotion)],
+                                      timeout: 5), .completed)
         settings.terminate()
         return original == "1"
     }
@@ -1164,6 +1169,9 @@ import CryptoKit
     }
 
     func testRedesignEyesWithReduceMotion() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(true)
+        defer { _ = setSimulatorReduceMotion(original) }
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         app.launchArguments = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-redesign",
                                "--lio-thinking-stable", "--lio-thinking-reduced", "-cj.ui.language.v1", "en"]
@@ -1174,7 +1182,9 @@ import CryptoKit
         XCTAssertTrue(still.waitForExistence(timeout: 15))
         let stillBefore = still.screenshot().pngRepresentation
         let frame = updated.frame
-        app.buttons["fixture.thinking.replace"].tap()
+        let replace = app.buttons["fixture.thinking.replace"]
+        XCTAssertEqual(replace.value as? String, "enabled")
+        replace.tap()
         XCTAssertEqual(updated.value as? String, "Checking your next stop")
         XCTAssertEqual(updated.frame.origin, frame.origin)
         XCTAssertEqual(still.screenshot().pngRepresentation, stillBefore)
