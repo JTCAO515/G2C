@@ -381,6 +381,7 @@ public struct LioHome<MenuContent: View>: View {
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
         .environment(\.lioConsentSessionIsCurrent, toolsSessionIsCurrent)
+        .environment(\.lioTripSuggestionTools, LioRedesignFlags.current[.tripHome] ? { chatRoutableTools } : nil)
         .environment(\.lioNearbyService, nearbyService)
         .environment(\.lioMetroNearby, metroNearby)
         .environment(\.lioHotelFinder, hotelRelay.map { .internalBeta(relay: $0) })
