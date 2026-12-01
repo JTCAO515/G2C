@@ -109,11 +109,11 @@ import XCTest
         let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
         XCTAssertTrue(left.waitForExistence(timeout: 20))
         XCTAssertFalse(composer.exists, "Home must wait until the ceremony is complete")
+        keep(app, "wake-opening-__SIGNIN_LANGUAGE__-__SIGNIN_APPEARANCE__")
         switch "__SIGNIN_WAKE_SCENARIO__" {
         case "eyes":
             XCTAssertGreaterThanOrEqual(left.frame.height, 44)
             XCTAssertGreaterThanOrEqual(right.frame.height, 44)
-            keep(app, "wake-eyes-closed")
             left.tap()
             XCTAssertFalse(composer.exists)
             XCTAssertTrue(right.isEnabled)
