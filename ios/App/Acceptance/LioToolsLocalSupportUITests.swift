@@ -1,6 +1,92 @@
 import XCTest
 
 @MainActor extension LioToolsUITests {
+    @objc func testRedesignShowCardsFlipAtFourEntrances() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                    "--lio-taxi-preview", "--lio-return-hotel-preview", "--lio-tools-all-cards",
+                    "-lio.taxi.seen-guide.v1", "YES", "-cj.ui.language.v1", "en",
+                    "-lio.ui.appearance.v1", "dark"]
+
+        func launch(_ enabled: Bool) {
+            app.launchArguments = base + (enabled ? ["--lio-rd-show-card"] : [])
+            app.launch()
+            XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
+        }
+        func tap(_ identifier: String) {
+            let button = app.buttons[identifier]
+            XCTAssertTrue(button.waitForExistence(timeout: 6), identifier)
+            for _ in 0..<12 where !button.isHittable { app.swipeUp() }
+            XCTAssertTrue(button.isHittable, identifier)
+            button.tap()
+        }
+        func screenshot(_ label: String) {
+            let capture = XCTAttachment(screenshot: app.screenshot())
+            capture.name = "ru-3-" + label
+            capture.lifetime = .keepAlways
+            add(capture)
+        }
+        func flip(_ prefix: String, _ label: String) {
+            let original = app.staticTexts[prefix + ".name"]
+            XCTAssertTrue(original.waitForExistence(timeout: 6))
+            let sentence = original.label
+            tap(prefix + ".flip")
+            let bright = app.staticTexts[prefix + ".bright.name"]
+            XCTAssertTrue(bright.waitForExistence(timeout: 6))
+            XCTAssertEqual(bright.label, sentence)
+            XCTAssertFalse(app.staticTexts[prefix + ".english"].exists)
+            XCTAssertFalse(app.buttons[prefix + ".done"].exists)
+            XCTAssertTrue(app.frame.contains(bright.frame))
+            screenshot(label)
+            bright.tap()
+            XCTAssertTrue(original.waitForExistence(timeout: 6))
+            XCTAssertTrue(app.buttons[prefix + ".done"].exists)
+        }
+
+        launch(false)
+        tap("lio.tools.show-cards")
+        tap("lio.show-card.sameMedicine")
+        tap("lio.show-card.show")
+        XCTAssertTrue(app.staticTexts["lio.show-card.sheet.name"].waitForExistence(timeout: 6))
+        XCTAssertFalse(app.buttons["lio.show-card.sheet.flip"].exists)
+        screenshot("off")
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.show-cards")
+        tap("lio.show-card.sameMedicine")
+        tap("lio.show-card.show")
+        flip("lio.show-card.sheet", "long-chinese")
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.show-cards")
+        tap("lio.business.meeting")
+        let contact = app.textFields["lio.business.meeting.contact"]
+        XCTAssertTrue(contact.waitForExistence(timeout: 6))
+        contact.tap()
+        contact.typeText("广州某某贸易有限公司 李明")
+        tap("lio.business.meeting.show")
+        flip("lio.business.meeting.sheet", "meeting")
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.return-hotel")
+        tap("lio.return-hotel.driver")
+        flip("lio.return-hotel.driver-sign", "hotel")
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.taxi")
+        tap("lio.taxi.destination")
+        let location = app.buttons.containing(.staticText, identifier: "Summer Palace").firstMatch
+        XCTAssertTrue(location.waitForExistence(timeout: 6))
+        location.tap()
+        tap("lio.taxi.driver")
+        flip("lio.taxi.driver-card", "driver")
+    }
+
     @objc func testMedicalCardRequiresDisclosureAndCanBeShownAndCleared() throws {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
