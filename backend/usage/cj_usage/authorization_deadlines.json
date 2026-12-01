@@ -1,6 +1,6 @@
 {
   "version": "g2c-authorization-deadlines.2",
-  "approval": "2026-12-01 the user told the dialogue lane to decide the Demo extension (session instruction, not a JT quote): hk_demo, supabase_test and oss_backup end 2027-02-01 00:00 Asia/Shanghai, before the HK trial value 2027-02-03; the extension is one more Meter period (2027-01-01 to hk_demo) with the same per-period limits, the first Demo period keeps ending at 2027-01-01, the OSS renewal keeps counting against the original allowance with limits unchanged; mac_provider_acceptance stays 2027-01-01 (JT 2026-11-26 #1716; supplier and Supabase rows already 2026-12-31 since JT 2026-11-09 #495/6730489918)",
+  "approval": "Transitional extension decided 2026-12-01 by the coordinator under JT pre-authorization, after the session user said (verbatim) '全部通过你给决定' (not a JT quote): hk_demo, supabase_test and oss_backup end 2027-02-01 00:00 Asia/Shanghai, before the HK trial value 2027-02-03, to leave JT time for the long-term decision; the extension is one more Meter period (2027-01-01 to hk_demo) with the same per-period limits, the first Demo period keeps ending at 2027-01-01, the OSS renewal keeps counting against the original allowance with limits unchanged; mac_provider_acceptance stays 2027-01-01 (JT 2026-11-26 #1716; supplier and Supabase rows already 2026-12-31 since JT 2026-11-09 #495/6730489918)",
   "deadlines": {
     "oss_backup": "2027-02-01T00:00:00+08:00",
     "supabase_test": "2027-02-01T00:00:00+08:00",

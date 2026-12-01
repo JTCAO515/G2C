@@ -8,6 +8,6 @@
     {"expires_at": "2026-12-31T16:00:00+00:00", "request_limit": 600, "paid_hold_limit_fen": 1300,
      "approval": "600 requests: JT 2026-11-26 via coordinator; CNY13 hold cap: coordinator 2026-11-26 under JT pre-authorization (#1716)"},
     {"expires_at": "2027-01-31T16:00:00+00:00", "request_limit": 600, "paid_hold_limit_fen": 1300,
-     "approval": "2026-12-01 the user told the dialogue lane to decide: expiry to 2027-02-01 00:00 Asia/Shanghai, limits unchanged (session instruction, not a JT quote)"}
+     "approval": "transitional extension decided 2026-12-01 by the coordinator under JT pre-authorization (session user: 'all approved, you decide'; not a JT quote): expiry to 2027-02-01 00:00 Asia/Shanghai, limits unchanged"}
   ]
 }
