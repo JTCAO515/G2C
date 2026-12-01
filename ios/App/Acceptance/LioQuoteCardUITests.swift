@@ -126,8 +126,7 @@ import XCTest
 
     private func pressAnswerEdge(_ answer: XCUIElement) {
         // Use the padded bubble, leaving word selection inside the reply text available as before.
-        answer.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0.5))
-            .withOffset(CGVector(dx: -6, dy: 0))
+        answer.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.5))
             .press(forDuration: 1.2)
     }
 
