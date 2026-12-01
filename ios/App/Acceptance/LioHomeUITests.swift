@@ -3385,7 +3385,7 @@ import CryptoKit
         let pending = app.staticTexts["尚未确认保存"]
         XCTAssertTrue(pending.waitForExistence(timeout: 10))
         XCTAssertFalse(app.staticTexts["已保存"].exists)
-        let day = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day").firstMatch
+        let day = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.1").firstMatch
         XCTAssertFalse(day.exists)
         app.buttons["fixture.trip.confirm"].tap()
         XCTAssertTrue(app.staticTexts["已保存"].waitForExistence(timeout: 3))
@@ -3393,6 +3393,28 @@ import CryptoKit
         XCTAssertFalse(day.exists)
         app.buttons["fixture.trip.day"].tap()
         XCTAssertTrue(day.waitForExistence(timeout: 3))
+    }
+
+    func testRedesignTripUnrollWaitsForEachReceivedDay() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(false)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-seal-acceptance",
+                               "--lio-home-plan-redesign", "-cj.ui.language.v1", "en"]
+        app.launch()
+        let receive = app.buttons["fixture.trip.day"]
+        XCTAssertTrue(receive.waitForExistence(timeout: 10))
+        let first = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.1").firstMatch
+        let second = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.2").firstMatch
+        XCTAssertFalse(first.exists)
+        XCTAssertFalse(second.exists)
+        XCTAssertFalse(app.staticTexts["Save not confirmed"].exists)
+        receive.tap()
+        XCTAssertTrue(first.waitForExistence(timeout: 4))
+        XCTAssertFalse(second.exists)
+        receive.tap()
+        XCTAssertTrue(second.waitForExistence(timeout: 4))
     }
 
     private func exercisePlanCard(chinese: Bool) throws {

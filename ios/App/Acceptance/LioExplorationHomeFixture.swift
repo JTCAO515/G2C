@@ -36,7 +36,7 @@ private struct LioExplorationHomeFixture: View {
 private struct LioChatTripSealFixture: View {
     let language: LioLanguage
     @State private var received = false
-    @State private var dayArrived = false
+    @State private var receivedDays = 0
     private let arguments = ProcessInfo.processInfo.arguments
 
     var body: some View {
@@ -44,19 +44,21 @@ private struct LioChatTripSealFixture: View {
             "G2CRDUnrollEnabled": arguments.contains("--lio-home-plan-redesign") ? "YES" : "NO",
             "G2CRDSealEnabled": arguments.contains("--lio-home-seal-redesign") ? "YES" : "NO"
         ])
-        let day = LioItineraryTimelineView.beijingPreview(language).days[0]
+        let days = LioItineraryTimelineView.beijingPreview(language).days
         VStack(spacing: 24) {
             LioChatTripCard(title: language.text("Beijing", "北京"), days: 3, dates: [], language: language,
                             receipt: received ? savedReceipt : nil, animateSeal: true) {
-                if dayArrived {
+                ForEach(days.prefix(receivedDays)) { day in
                     LioChatTripStops(day: day, language: language, arriving: flags[.unroll])
-                        .accessibilityIdentifier("fixture.trip.known-day")
+                        .accessibilityIdentifier("fixture.trip.known-day.\(day.number)")
                         .padding()
                 }
             }
             .environment(\.lioChatTripFlags, flags)
             Button("Confirm save") { received = true }.accessibilityIdentifier("fixture.trip.confirm")
-            Button("Receive day") { dayArrived = true }.accessibilityIdentifier("fixture.trip.day")
+            Button("Receive day") { receivedDays += 1 }
+                .disabled(receivedDays == days.count)
+                .accessibilityIdentifier("fixture.trip.day")
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
