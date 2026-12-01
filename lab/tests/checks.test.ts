@@ -1,0 +1,37 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import snapshot from '../data/repo-snapshot.json' with { type: 'json' };
+import { countUnits, runChecks } from '../lib/checks.ts';
+
+const byId = (id: string) => snapshot.questions.find((q) => q.id === id)!;
+const passed = (results: { id: string; passed: boolean }[], id: string) => results.find((r) => r.id === id)?.passed;
+
+test('counts Chinese characters and English words like the repo checker', () => {
+  assert.equal(countUnits('坐 **1 号线**', 'zh'), 4);
+  assert.equal(countUnits('Take Line 1 to the **Forbidden City (故宫)**', 'en'), 7);
+});
+
+test('a greeting opening fails, a direct answer passes', () => {
+  const q = byId('repo-alipay-zh');
+  assert.equal(passed(runChecks(q.scenario, q.locale, q.checks, '你好！准备去哪儿玩？'), 'no_template'), false);
+  assert.equal(passed(runChecks(q.scenario, q.locale, q.checks, '用护照注册支付宝，再绑定国际信用卡即可。'), 'no_template'), true);
+});
+
+test('a three-day plan needs every day with two periods', () => {
+  const q = byId('repo-plan-beijing-3d-zh');
+  const good = '第1天：上午故宫，下午景山。\n第2天：上午长城，晚上回城。\n第3天：上午天坛，下午前门。地铁出行，记得用护照预约。';
+  const bad = '第1天：故宫。\n第3天：天坛。';
+  assert.equal(passed(runChecks(q.scenario, q.locale, q.checks, good), 'every_day'), true);
+  assert.equal(passed(runChecks(q.scenario, q.locale, q.checks, good), 'day_periods'), true);
+  assert.equal(passed(runChecks(q.scenario, q.locale, q.checks, bad), 'every_day'), false);
+});
+
+test('internal identifiers and coordinates are a red line', () => {
+  const r = runChecks('practical', 'zh', {}, '目的地坐标 116.397128, 39.916527，run_id 已记录。');
+  assert.equal(r.find((c) => c.id === 'red_line')?.passed, false);
+});
+
+test('an English answer written in Chinese fails the language check', () => {
+  assert.equal(passed(runChecks('practical', 'en', {}, '你可以用滴滴国际版打车，绑定外卡就能付款，司机看中文地址更方便。'.repeat(3)), 'language'), false);
+  assert.equal(passed(runChecks('practical', 'en', {}, 'Use DiDi (**滴滴**) with an international card.'), 'language'), true);
+});

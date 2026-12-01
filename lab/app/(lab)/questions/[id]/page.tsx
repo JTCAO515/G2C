@@ -1,0 +1,86 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { CHECK_CATALOG } from '@/lib/checks';
+import { one, q } from '@/lib/db';
+import { runQuestion, setQuestionStatus, setReference } from '../../../actions';
+import { ScoreTag, Scenario, SOURCE, Turns, when } from '../../../ui';
+
+export default async function QuestionPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const question = await one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
+    `select * from questions where id = $1`, [id]);
+  if (!question) notFound();
+  const rounds = await q<{ id: string; created_at: string; status: string; review_reason: string | null }>(
+    `select id, created_at, status, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]);
+  const scores = await q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
+    `select a.round_id, c.label, a.composite, a.error from answers a join contestants c on c.id = a.contestant_id
+     join rounds r on r.id = a.round_id where r.question_id = $1 order by c.grp desc, c.created_at`, [id]);
+  const checks = question.checks ?? {};
+  const describe: string[] = [];
+  if (checks.min_units) describe.push(`至少 ${checks.min_units} ${question.locale === 'zh' ? '字' : '词'}`);
+  if (checks.max_units) describe.push(`最多 ${checks.max_units} ${question.locale === 'zh' ? '字' : '词'}`);
+  if (checks.days) describe.push(`写满 ${checks.days} 天，每天分时段`);
+  if (checks.steps) describe.push(`至少 ${checks.steps} 个步骤`);
+  if (checks.han_terms) describe.push(`至少 ${checks.han_terms} 个中文地名`);
+  if (checks.first_sentence) describe.push(`第一句包含：${checks.first_sentence.join(' 或 ')}`);
+  if (checks.forbid) describe.push(`不出现：${checks.forbid.join('、')}`);
+  return (
+    <>
+      <h1>一道题</h1>
+      <div className="card grid" style={{ gap: 8 }}>
+        <div className="tags">
+          <Scenario id={question.scenario} />
+          <span className="tag">{question.locale === 'zh' ? '中文' : '英文'}</span>
+          <span className="tag accent">{SOURCE[question.source] ?? question.source}{question.source === 'generated' ? ` · ${question.author}` : ''}</span>
+          {question.status !== 'active' && <span className="tag warn">已停用</span>}
+          <span className="small muted" style={{ marginLeft: 'auto' }}>{when(question.created_at)} · 跑过 {question.runs} 次 · 现役得分 <ScoreTag value={question.avg_score} /></span>
+        </div>
+        <Turns turns={question.turns} />
+        {question.why && <div className="small muted">出题意图：{question.why}</div>}
+        {question.origin && <div className="small muted">出处：{question.origin}</div>}
+        <div className="small">
+          <b>代码检查</b>：{CHECK_CATALOG.filter((c) => ['red_line', 'language', 'no_template', 'no_markup'].includes(c.id)).map((c) => c.label).join('、')}（每道题都查）
+          {describe.length > 0 && `；${describe.join('；')}`}
+          {(checks.require ?? []).map((g: string[], i: number) => <div key={i}>要点 {i + 1}：{g.map((w) => w.replace(/\\/g, '')).join(' / ')}</div>)}
+        </div>
+        <div className="actions">
+          <form action={runQuestion}><input type="hidden" name="id" value={id} /><button className="primary" type="submit">现在再答一次</button></form>
+          <form action={setQuestionStatus}>
+            <input type="hidden" name="id" value={id} />
+            <input type="hidden" name="status" value={question.status === 'active' ? 'retired' : 'active'} />
+            <button type="submit">{question.status === 'active' ? '停用这道题' : '重新启用'}</button>
+          </form>
+        </div>
+      </div>
+
+      <form action={setReference} className="card grid" style={{ gap: 8, marginTop: 12 }}>
+        <input type="hidden" name="id" value={id} />
+        <label className="field">标准答案（你写的或改写的；裁判打分和改提示词时都会参考）
+          <textarea name="reference" defaultValue={question.reference_answer ?? ''} />
+        </label>
+        <div><button type="submit">保存标准答案</button></div>
+      </form>
+
+      <h2>历次对战</h2>
+      {rounds.length === 0 && <p className="muted">还没跑过。刚保存的题一般 1–3 分钟后出结果，刷新即可。</p>}
+      <table>
+        <tbody>
+          {rounds.map((r) => (
+            <tr key={r.id}>
+              <td className="small muted" style={{ width: 120 }}><Link href={`/rounds/${r.id}?reveal=1`}>{when(r.created_at)}</Link></td>
+              <td>
+                <div className="tags">
+                  {r.status === 'running' && <span className="tag warn">进行中</span>}
+                  {scores.filter((s) => s.round_id === r.id).map((s, i) => (
+                    <span key={i} className="tag">{s.label}：{s.error ? '出错' : s.composite === null ? '未评' : Math.round(s.composite)}</span>
+                  ))}
+                  {r.review_reason && <span className="tag warn">{r.review_reason}</span>}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
