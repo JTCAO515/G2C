@@ -69,7 +69,7 @@ public struct LioRedesignGallery: View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
             : AnyLayout(HStackLayout(spacing: spacing))
-        return layout(content: content)
+        return layout { content() }
     }
 
     private func eyeExample(_ state: LioEyes.State, _ size: LioEyes.Size, _ en: String, _ zh: String) -> some View {
