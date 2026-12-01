@@ -77,7 +77,7 @@ def ready(database, runtime=None):
     except (OSError,ValueError,KeyError,TypeError,CompositionUnavailable):return 'deployment_gate_unavailable'
 
 
-def api(runtime,*,app_smoke_api_manifest=None):
+def api(runtime,*,app_smoke_api_manifest=None,sock=None):
     app=runtime.app();database=runtime.database()
     from .translation_relay import register_translation_route
     register_translation_route(app)
@@ -117,7 +117,9 @@ def api(runtime,*,app_smoke_api_manifest=None):
         app.add_middleware(OuterMiddleware,observer=outer)
     app.add_middleware(AccessLog,sink=Sink())
     import uvicorn
-    try:uvicorn.run(app,host='0.0.0.0',port=8765,access_log=False)
+    try:
+        if sock is None:uvicorn.run(app,host='0.0.0.0',port=8765,access_log=False)
+        else:uvicorn.Server(uvicorn.Config(app,access_log=False)).run(sockets=[sock])
     finally:
         if outer is not None:outer.close()
 
@@ -282,6 +284,49 @@ def initialize(runtime):
     checkpoint.bootstrap(control(),seed)
 
 
+def api_processes():
+    """CJ_API_PROCESSES: API processes sharing one listening socket (default 1 = the single process as before)."""
+    value=os.environ.get('CJ_API_PROCESSES','1')
+    if re.fullmatch('[1-4]',value) is None:raise ValueError('explicit API process count 1-4 required')
+    return int(value)
+
+
+def prefork(count,child,*,terminate_after=10):
+    """Run ``child(index)`` in ``count`` forked processes and supervise them: when any exits, stop the rest.
+
+    The container restart policy then restarts the whole API, as it does for the single process. SIGTERM/SIGINT
+    reach the children, so ``docker stop`` drains them. Returns the exit status for the parent.
+    """
+    import signal
+    children={}
+    for index in range(count):
+        pid=os.fork()
+        if pid==0:
+            signal.signal(signal.SIGTERM,signal.SIG_DFL);signal.signal(signal.SIGINT,signal.SIG_DFL)
+            try:child(index);os._exit(0)
+            except SystemExit as exit_request:os._exit(exit_request.code if isinstance(exit_request.code,int) else 1)
+            except BaseException:os._exit(1)
+        children[pid]=index
+    stopping=[]
+    def forward(signum,frame):
+        stopping.append(signum)
+        for pid in children:
+            try:os.kill(pid,signal.SIGTERM)
+            except ProcessLookupError:pass
+    signal.signal(signal.SIGTERM,forward);signal.signal(signal.SIGINT,forward)
+    status=0
+    while children:
+        try:pid,raw=os.wait()
+        except InterruptedError:continue
+        except ChildProcessError:break
+        children.pop(pid,None)
+        code=os.waitstatus_to_exitcode(raw)
+        if not stopping:
+            status=code or 1   # an unrequested exit is a failure even when the child said 0
+            forward(signal.SIGTERM,None)
+    return 0 if stopping and status==0 else status
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('command',choices=['migrate','api','worker'])
     parser.add_argument('--tool-evidence-manifest',type=Path)
@@ -308,20 +353,40 @@ def main():
         parser.error('App HTTP capture is available only on the API')
     try:
         load_secret_environment(args.command)
+        slot=None
+        if args.command=='api' and api_processes()>1:
+            import socket
+            sock=socket.create_server(('0.0.0.0',8765),backlog=2048);sock.set_inheritable(True)
+            def child(index):
+                global _API_SOCKET
+                _API_SOCKET=sock;_run(args,slot=index)
+            raise SystemExit(prefork(api_processes(),child))
+        _run(args)
+    except (OSError,ValueError,KeyError,CompositionUnavailable,psycopg.Error):
+        print('ALERT beta_startup_configuration_or_database_unavailable',file=sys.stderr)
+        raise SystemExit(1) from None
+
+
+_API_SOCKET=None
+
+
+def _run(args,*,slot=None):
+    runtime=None
+    try:
         audit=logging.getLogger('cj_usage.audit');audit.setLevel(logging.INFO)
         audit.addHandler(logging.StreamHandler(sys.stderr));audit.propagate=False
         if args.command in ('api','worker'):
             # LIO_ lines also go to the host-mounted /lio-log store, kept across cutovers (#1828).
             from .lio_log import install as install_lio_log
             install_lio_log(args.command)
-        runtime=Runtime.load('/tmp/g2c-beta',worker=args.command=='worker')
+        runtime=Runtime.load('/tmp/g2c-beta' if slot is None else f'/tmp/g2c-beta-{slot}',worker=args.command=='worker')
         if args.command=='worker':
             from cj_api.tool_evidence import ToolEvidence
             evidence=(None if args.tool_evidence_manifest is None else
                       ToolEvidence.load(args.tool_evidence_manifest,runtime.demo_subjects))
             worker(runtime,tool_evidence=evidence,runtime_manifest=args.runtime_manifest,app_smoke_manifest=args.app_smoke_manifest,
                    simulator_manifest=args.simulator_manifest,start_simulator=args.start_simulator)
-        elif args.command=='api':api(runtime,app_smoke_api_manifest=args.app_smoke_api_manifest)
+        elif args.command=='api':api(runtime,app_smoke_api_manifest=args.app_smoke_api_manifest,sock=_API_SOCKET)
         else:initialize(runtime)
     except (OSError,ValueError,KeyError,CompositionUnavailable,psycopg.Error):
         print('ALERT beta_startup_configuration_or_database_unavailable',file=sys.stderr)

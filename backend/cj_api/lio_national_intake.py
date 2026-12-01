@@ -1,5 +1,6 @@
 """Model extraction boundary for nationwide Lio; never a model write capability."""
-from dataclasses import dataclass
+from copy import deepcopy
+from dataclasses import dataclass,replace
 from datetime import date,timedelta
 from hashlib import sha256
 import json
@@ -495,7 +496,7 @@ def fixed_detail_indexes(quote,bindings):
 
 
 def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phrases=False,
-                           bind_unbooked_self=False):
+                           bind_unbooked_self=False,check_coverage=True):
  """Check the model's fixed values against original declarations, before save.
 
  The existing city-independent fixed-source reader supplies a conservative
@@ -504,7 +505,7 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  original fixed event. Unverifiable commitments still require clarification.
  """
  from .lio_planning_grounding import RANGE,ISO,_fixed_item
- if not fixed_declarations_complete(fields,turns,rich_phrases=rich_phrases):return False
+ if check_coverage and not fixed_declarations_complete(fields,turns,rich_phrases=rich_phrases):return False
  fixed_declaration=_fixed_declaration(rich_phrases)
  items=fields.get('fixed_items',[])
  first=fields.get('arrival',{}).get('date',{})
@@ -549,6 +550,44 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  for item in confirmed_self:
   item['applies_to']=['self']
  return True
+
+
+def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phrases=False,bind_unbooked_self=True):
+    """Judge every fixed item on its own (CJ_LIO_FIXED_PARTIAL_SAVE): (kept, pending, uncovered).
+
+    `kept` are the indexes whose complete original declaration and values check out (exactly the check fixed_sources_complete makes
+    for the whole list, one item at a time) and whose later details bind to no other item; `pending` are the descriptions (the
+    traveler's own words) of every other item; `uncovered` says an original fixed declaration is represented by no item at all (kept or pending). Nothing is
+    changed or invented: the caller publishes the kept items as before and asks about the rest.
+    """
+    all_items=fields.get('fixed_items',[])
+    kept,pending=[],[]
+    for index,item in enumerate(all_items):
+        evidence=intake.sources.get('fixed_items.'+str(index),intake.sources.get('fixed_items',[]))
+        details=[ref for ref in evidence if item['description'] not in ref['quote']]
+        one=replace(intake,sources={**intake.sources,'fixed_items':[evidence[0]],'fixed_items.0':evidence})
+        single=dict(fields,fixed_items=[deepcopy(item)])
+        ok=(not (intake.fixed_detail_ambiguous and details)
+            and fixed_sources_complete(one,single,turns,city_reference,ordinal_days=ordinal_days,rich_phrases=rich_phrases,
+                                       bind_unbooked_self=bind_unbooked_self,check_coverage=False))
+        if ok:kept.append(index);all_items[index]=single['fixed_items'][0]   # the narrowed-to-self copy, as the whole-list check does
+        else:pending.append(item['description'])
+    # A declaration represented by NO item (kept or pending): the model left it out entirely, so no name can be given for it.
+    uncovered=not fixed_declarations_complete(dict(fields,fixed_items=list(all_items)),turns,rich_phrases=rich_phrases)
+    return kept,pending,uncovered
+
+
+def keep_fixed(intake,kept):
+    """The intake with only the kept fixed items, their sources renumbered; the detail ambiguity it carried no longer applies."""
+    extraction=json.loads(json.dumps(intake.extraction))
+    items=extraction['fields'].get('fixed_items',[])
+    extraction['fields']['fixed_items']=[items[i] for i in kept]
+    sources={key:value for key,value in intake.sources.items() if not key.startswith('fixed_items')}
+    primary=intake.sources.get('fixed_items',[])
+    if kept:sources['fixed_items']=[primary[i] for i in kept]
+    for number,index in enumerate(kept):
+        sources['fixed_items.'+str(number)]=intake.sources['fixed_items.'+str(index)]
+    return replace(intake,extraction=extraction,sources=sources,fixed_detail_ambiguous=False)
 
 
 # Current data8 notation compiler; legacy parse functions above remain unchanged.
