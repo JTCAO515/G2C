@@ -6,11 +6,11 @@ import XCTest
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
                     "--lio-taxi-preview", "--lio-return-hotel-preview", "--lio-tools-all-cards",
-                    "-lio.taxi.seen-guide.v1", "YES", "-cj.ui.language.v1", "en",
-                    "-lio.ui.appearance.v1", "dark"]
+                    "-lio.taxi.seen-guide.v1", "YES"]
 
-        func launch(_ enabled: Bool) {
-            app.launchArguments = base + (enabled ? ["--lio-rd-show-card"] : [])
+        func launch(_ enabled: Bool, language: String = "en", appearance: String = "dark") {
+            app.launchArguments = base + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance]
+                + (enabled ? ["--lio-rd-show-card"] : [])
             app.launch()
             XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
         }
@@ -85,6 +85,16 @@ import XCTest
         location.tap()
         tap("lio.taxi.driver")
         flip("lio.taxi.driver-card", "driver")
+        app.terminate()
+
+        for (language, appearance) in [("en", "light"), ("zh-Hans", "light"), ("zh-Hans", "dark")] {
+            launch(true, language: language, appearance: appearance)
+            tap("lio.tools.show-cards")
+            tap("lio.show-card.sameMedicine")
+            tap("lio.show-card.show")
+            flip("lio.show-card.sheet", "\(language)-\(appearance)")
+            app.terminate()
+        }
     }
 
     @objc func testMedicalCardRequiresDisclosureAndCanBeShownAndCleared() throws {
