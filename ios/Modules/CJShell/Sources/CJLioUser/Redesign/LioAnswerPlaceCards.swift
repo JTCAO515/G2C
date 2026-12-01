@@ -32,7 +32,7 @@ struct LioAnswerPlaceCards: View {
     init(spans: [LioPlaceSpan], language: LioLanguage, finished: Bool = true, animateImages: Bool,
          addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? = nil,
          repository: LioPlaceRepository = .bundled,
-         artworkForPlace: (LioPlace) -> LioRedesignAssets.Asset? = LioAnswerPlaceCards.selectArtwork) {
+         artworkForPlace: @escaping (LioPlace) -> LioRedesignAssets.Asset? = LioAnswerPlaceCards.selectArtwork) {
         self.spans = spans
         self.language = language
         self.finished = finished
