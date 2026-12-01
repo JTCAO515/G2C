@@ -188,6 +188,14 @@ class HistoryReadContext:
         self._check()
         return result
 
+    def lio_place_check(self, prefix):
+        """The newest place-check effect of one trip among the caller's own Lio runs, or None (LIO-place-check.1 read)."""
+        from .lio_timeline import read_place_check
+        self._check()
+        result = read_place_check(self._service, prefix)
+        self._check()
+        return result
+
     def require_lio_projection(self):
         """Public lifetime/identity guard; exposes no repository or transaction."""
         self._check()

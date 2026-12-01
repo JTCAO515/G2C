@@ -1,0 +1,79 @@
+# LIO-place-check.1 (draft, off by default)
+
+When a v2 (`plan_and_save`) or v3 (`calendar.plan`) planning run has saved an itinerary, the server looks up each place the
+model added once in AMap (keyword search limited to the destination city) and records the outcome next to the run. The trip
+itself is not touched: structured.3 content, its hash, its version and every existing read stay byte for byte what they
+were (build 58/59 decode structured.3 items with an exact key set). Only the 58.2 App reads the outcome, through a new
+route that older builds never request.
+
+Schema: `lio-place-check-schema.1.json`. Examples: `lio-place-check-examples.1.json`. Offline checker:
+`check_lio_place_check.py` (`python3 -B contracts/message/check_lio_place_check.py`).
+
+## Switches
+
+- `CJ_LIO_PLACE_CHECK` (`0` or `1`, default `0`) and the required list `CJ_LIO_PLACE_CHECK_SUBJECTS_JSON` (account subjects;
+  not set, empty or unreadable means nobody). A run checks places only when the switch is `1` and its account is listed.
+- The read route answers only while `CJ_LIO_PLACE_CHECK=1`; it does not consult the list (nothing is ever written for an
+  account off the list, so such an account reads `checks: []`).
+
+## The run effect
+
+After the trip commit succeeded and the answer text was written, and before `completed`, the run commits one effect:
+
+```
+lio_place_check.1:{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip_version":1,"checks":[{"item_id":"d1-palace","place_check":{...}}]}
+```
+
+- Compact JSON, keys in exactly this order (the read route finds a trip's effect by this prefix).
+- `trip_id` and `trip_version` are the trip and version this run committed, read back from the run's own accepted proposal.
+- `checks` has one row per activity this run's model added (at most 60): items kept from the previous version and the
+  traveler's own fixed items are never sent to AMap and have no row. A place name that appears twice is looked up once.
+- `item_id` is the structured item id; the App overlays the row on the item with that id in that `trip_version`.
+- The timeline (`LIO-timeline.*`) ignores this effect: it reads effects by their own prefixes only.
+
+### `place_check`
+
+- unverified: exactly `{"state":"unverified","provider":"amap","checked_at":"2026-12-02T06:30:05Z"}`.
+- matched: `{"state":"matched","provider":"amap","checked_at":…,"amap_id":"B000A8UIN8","name":"故宫博物院",
+  "coordinate":{"raw":"116.397026,39.918058","longitude":"116.397026","latitude":"39.918058","crs":"GCJ-02"},
+  "address":"景山前街4号"}`; `address` may be `null`.
+- `checked_at` is UTC to the second. `amap_id`, `name`, `coordinate` and `address` come only from the AMap result; the item's
+  own text is never changed and is not repeated here. `coordinate` is the structured.4 Coordinate (the provider's raw string
+  and its two parts, GCJ-02, no conversion).
+- matched means the name, after width/case/space/punctuation normalisation, equals one of the first three results' names,
+  or equals it apart from one trailing branch in brackets that is not a station, entrance, car park or service point.
+  Anything else is unverified: no result, a different name, a quota or rate-limit refusal, an open breaker, no time left,
+  a provider error or any other failure.
+
+### Bounds and metering
+
+- One registered AMap call per distinct name (`tool.lio_place_check.1`): the shared AMap guard is consulted before the
+  authorization ledger's INTENT, the INTENT is written before the request, RECEIVED after a complete response; one attempt;
+  an outcome that is not known is never retried. After a quota or guard refusal, or an unknown outcome, the run starts no
+  further lookup.
+- Lookups run in order within 1.2 s in total; a lookup is not started with less than 0.2 s left and is given the remaining
+  time as its request timeout (at most 20 s).
+- A check never stops the save or `completed`: if anything in it fails, nothing is committed and the run ends exactly as
+  with the switch off. The audit line `LIO_PLACE_CHECK` carries counts and milliseconds only, never a place name.
+
+## The read route
+
+`GET /v4/lio/trip/place-checks?trip_id=<id>` with the same bearer identity as `GET /v4/lio/timeline`. `trip_id` is required
+(pattern `^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$`); no other parameter is accepted.
+
+`200`, `Cache-Control: no-store`, `application/json`:
+
+```json
+{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip_version":3,"checks":[{"item_id":"d1-palace","place_check":{"state":"unverified","provider":"amap","checked_at":"2026-12-02T06:30:05Z"}}]}
+```
+
+- The newest effect for that trip among the caller's own Lio messages in their active conversations (an erased
+  conversation's runs are not read). `trip_version` says which trip version the rows belong to; when the App holds a newer
+  version, the rows of items whose text did not change can still be shown, the others should not.
+- Nothing stored for that trip, or a trip of another account: `trip_version: null`, `checks: []`, the same `200` (an
+  identifier the caller does not own reveals nothing).
+
+Errors, as the status probe (LIO-TIMELINE-STATUS-V1.md): `404 {"failure":"unavailable"}` while the switch is off or has any
+other value (before the identity is looked at); `401` without a valid bearer identity; `400` for a missing or malformed
+`trip_id` or an unknown parameter; `429 {"failure":"quota"}` beyond 12 reads in a burst or 6 per second per account;
+`503 {"failure":"unavailable"}` when the read is not available. The route never writes, never calls a model or a map service.

@@ -1,0 +1,276 @@
+{
+ "synthetic": true,
+ "notes": [
+  "Synthetic values only; the provider ids, names and coordinates are illustrative.",
+  "`effect` examples are the stored RUN effect string; `response` examples are the read route 200 body."
+ ],
+ "valid": [
+  {
+   "name": "effect: one matched place and one unverified place",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"d1-palace\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}},{\"item_id\":\"d1-shop\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "effect: matched without an address",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":4,\"checks\":[{\"item_id\":\"d2-summer\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A7O1CU\",\"name\":\"颐和园(东宫门)\",\"coordinate\":{\"raw\":\"116.275179,39.999617\",\"longitude\":\"116.275179\",\"latitude\":\"39.999617\",\"crs\":\"GCJ-02\"},\"address\":null}}]}"
+  },
+  {
+   "name": "effect: every check unverified (quota, guard, timeout or provider error)",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"a\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"b\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "response: the newest stored checks of the trip",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip-run-0001",
+    "trip_version": 3,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     },
+     {
+      "item_id": "d1-shop",
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "response: nothing stored for this trip (or another account's trip)",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip-run-0001",
+    "trip_version": null,
+    "checks": []
+   }
+  }
+ ],
+ "invalid": [
+  {
+   "name": "effect without the prefix",
+   "kind": "effect",
+   "value": "{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"d1-palace\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}},{\"item_id\":\"d1-shop\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "effect keys sorted instead of the fixed order",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"checks\":[{\"item_id\":\"d1-palace\",\"place_check\":{\"address\":\"景山前街4号\",\"amap_id\":\"B000A8UIN8\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"coordinate\":{\"crs\":\"GCJ-02\",\"latitude\":\"39.918058\",\"longitude\":\"116.397026\",\"raw\":\"116.397026,39.918058\"},\"name\":\"故宫博物院\",\"provider\":\"amap\",\"state\":\"matched\"}},{\"item_id\":\"d1-shop\",\"place_check\":{\"checked_at\":\"2026-12-02T06:30:05Z\",\"provider\":\"amap\",\"state\":\"unverified\"}}],\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"version\":\"LIO-place-check.1\"}"
+  },
+  {
+   "name": "effect not compact",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\n \"version\": \"LIO-place-check.1\",\n \"trip_id\": \"trip-run-0001\",\n \"trip_version\": 1,\n \"checks\": [\n  {\n   \"item_id\": \"d1-palace\",\n   \"place_check\": {\n    \"state\": \"matched\",\n    \"provider\": \"amap\",\n    \"checked_at\": \"2026-12-02T06:30:05Z\",\n    \"amap_id\": \"B000A8UIN8\",\n    \"name\": \"故宫博物院\",\n    \"coordinate\": {\n     \"raw\": \"116.397026,39.918058\",\n     \"longitude\": \"116.397026\",\n     \"latitude\": \"39.918058\",\n     \"crs\": \"GCJ-02\"\n    },\n    \"address\": \"景山前街4号\"\n   }\n  },\n  {\n   \"item_id\": \"d1-shop\",\n   \"place_check\": {\n    \"state\": \"unverified\",\n    \"provider\": \"amap\",\n    \"checked_at\": \"2026-12-02T06:30:05Z\"\n   }\n  }\n ]\n}"
+  },
+  {
+   "name": "effect trip_version 0",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":0,\"checks\":[{\"item_id\":\"d1-palace\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}},{\"item_id\":\"d1-shop\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "effect version LIO-place-check.2",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.2\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"d1-palace\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}},{\"item_id\":\"d1-shop\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "effect 61 checks",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-0\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-2\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-3\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-4\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-5\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-6\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-7\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-8\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-9\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-10\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-11\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-12\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-13\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-14\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-15\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-16\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-17\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-18\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-19\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-20\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-21\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-22\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-23\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-24\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-25\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-26\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-27\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-28\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-29\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-30\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-31\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-32\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-33\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-34\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-35\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-36\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-37\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-38\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-39\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-40\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-41\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-42\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-43\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-44\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-45\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-46\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-47\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-48\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-49\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-50\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-51\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-52\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-53\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-54\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-55\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-56\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-57\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-58\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-59\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"item-60\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "effect item_id twice",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"same\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}},{\"item_id\":\"same\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "unverified with a provider id",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\"}}]}"
+  },
+  {
+   "name": "state unconfirmed (superseded draft name)",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"unconfirmed\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "field named place instead of place_check",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"x\",\"place\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "matched without the address key",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"}}}]}"
+  },
+  {
+   "name": "matched coordinate parts differ from raw",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.9\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}}]}"
+  },
+  {
+   "name": "matched coordinate crs WGS-84",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"WGS-84\"},\"address\":\"景山前街4号\"}}]}"
+  },
+  {
+   "name": "matched latitude 99",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.3,99.1\",\"longitude\":\"116.3\",\"latitude\":\"99.1\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}}]}"
+  },
+  {
+   "name": "matched provider id with a space",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000 A8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}}]}"
+  },
+  {
+   "name": "matched name with a leading space",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\" 故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"景山前街4号\"}}]}"
+  },
+  {
+   "name": "matched empty address string",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"matched\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\",\"amap_id\":\"B000A8UIN8\",\"name\":\"故宫博物院\",\"coordinate\":{\"raw\":\"116.397026,39.918058\",\"longitude\":\"116.397026\",\"latitude\":\"39.918058\",\"crs\":\"GCJ-02\"},\"address\":\"\"}}]}"
+  },
+  {
+   "name": "checked_at with a +08:00 offset",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T14:30:05+08:00\"}}]}"
+  },
+  {
+   "name": "provider other than amap",
+   "kind": "effect",
+   "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"item-1\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"baidu\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
+  },
+  {
+   "name": "response with rows but no stored version",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip-run-0001",
+    "trip_version": null,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     },
+     {
+      "item_id": "d1-shop",
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "response carrying the item text",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip-run-0001",
+    "trip_version": 1,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     },
+     {
+      "item_id": "d1-shop",
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      }
+     }
+    ],
+    "text": "故宫"
+   }
+  },
+  {
+   "name": "response trip id with a slash",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip/1",
+    "trip_version": 1,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     },
+     {
+      "item_id": "d1-shop",
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
