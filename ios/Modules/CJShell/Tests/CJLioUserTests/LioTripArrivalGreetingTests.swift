@@ -17,9 +17,10 @@ struct LioTripArrivalGreetingTests {
         #expect(!model.claimArrivalGreeting(phase: .beforeTrip(daysToGo: 1), planID: nil))
         #expect(model.claimArrivalGreeting(phase: .arrivalDay, planID: nil))
         #expect(!anotherView.claimArrivalGreeting(phase: .arrivalDay, planID: nil))
-        model.setTick("payment", done: true, at: date)
-        model.update { $0.cityID = "shanghai" }
+        anotherView.setTick("payment", done: true, at: date)
+        anotherView.update { $0.cityID = "shanghai" }
         model.reload()
+        #expect(model.ticks.isDone("payment"))
         #expect(!model.claimArrivalGreeting(phase: .arrivalDay, planID: "later-plan"))
 
         model.start(.init(arrival: LioTripDay("2027-02-16"), stayDays: 2, cityID: "shanghai",
