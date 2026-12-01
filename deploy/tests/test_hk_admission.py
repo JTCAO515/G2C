@@ -82,3 +82,46 @@ def test_generic_routes_get_the_standard_error_envelope():
     assert body['error']['code'] == 'SERVER_BUSY' and body['error']['recovery'] == 'retry_safe_read'
     assert admission.busy_body('/v2/trip', 'POST', 5)['error']['recovery'] == 'reconcile_original'
     assert admission.busy_body('/v2/lio/messages', 'POST', 5) == {'failure': 'busy', 'retry_after': 5, 'busy': 'server'}
+
+
+def test_a_refused_write_is_not_stored_so_reconciling_finds_nothing():
+    """#2196 contract: a 503 'busy' write never reached the app, so the original is absent when the client reconciles;
+    retrying the same message_id later stores it exactly once."""
+    stored = []
+    gate = asyncio.Event()
+
+    async def inner(scope, receive, send):
+        path, method = scope['path'], scope['method']
+        if method == 'POST':
+            mid = scope['mid']
+            await gate.wait()                       # hold the only slot until released
+            if mid not in stored:
+                stored.append(mid)
+            status, body = 200, json.dumps({'message_id': mid}).encode()
+        else:
+            status, body = 200, json.dumps({'receipt': scope['mid'] if scope['mid'] in stored else None}).encode()
+        await send({'type': 'http.response.start', 'status': status, 'headers': []})
+        await send({'type': 'http.response.body', 'body': body})
+
+    middleware = admission.Admission(inner, 1, 0, 3)
+
+    async def call(method, mid):
+        out = []
+        async def send(message):
+            out.append(message)
+        await middleware(dict(type='http', path='/v1/lio/messages', method=method, mid=mid), None, send)
+        return out[0]['status'], json.loads(out[1]['body'])
+
+    async def main():
+        first = asyncio.create_task(call('POST', 'held'))
+        await asyncio.sleep(0.05)
+        refused = await call('POST', 'refused')     # the slot is taken: immediate 503
+        gate.set()
+        await first
+        lookup = await call('GET', 'refused')       # what a client's reconcile sees
+        retried = await call('POST', 'refused')     # the same original retried once there is room
+        return refused, lookup, retried
+    refused, lookup, retried = asyncio.run(main())
+    assert refused == (503, {'failure': 'busy', 'retry_after': 3, 'busy': 'server'})
+    assert lookup == (200, {'receipt': None})
+    assert retried[0] == 200 and stored == ['held', 'refused']
