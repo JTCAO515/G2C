@@ -1100,7 +1100,6 @@ import CryptoKit
         let original = setSimulatorReduceMotion(true)
         defer { _ = setSimulatorReduceMotion(original) }
         exerciseThinkingIndicator(reduceMotion: true)
-        exerciseThinkingIndicator(reduceMotion: true, redesign: true)
     }
 
     private func setSimulatorReduceMotion(_ enabled: Bool) -> Bool {
@@ -1128,8 +1127,13 @@ import CryptoKit
         XCTAssertTrue(reduceMotion.waitForExistence(timeout: 8), settings.debugDescription)
         let original = reduceMotion.value as! String
         XCTAssertTrue(["0", "1"].contains(original))
-        if (original == "1") != enabled { reduceMotion.tap() }
-        XCTAssertEqual(reduceMotion.value as? String, enabled ? "1" : "0")
+        if (original == "1") != enabled {
+            // Settings may expose the whole labeled row as the switch on a recent iOS simulator.
+            reduceMotion.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        let setting = NSPredicate(format: "value == %@", enabled ? "1" : "0")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: setting, object: reduceMotion)],
+                                      timeout: 5), .completed)
         settings.terminate()
         return original == "1"
     }
@@ -1139,8 +1143,8 @@ import CryptoKit
             let chinese = language == "zh-Hans"
             for dark in [false, true] {
                 let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
-                let base = ["--lio-preview", "--lio-thinking-acceptance", "-cj.ui.language.v1", language]
-                    + (dark ? ["--lio-thinking-dark-acceptance"] : [])
+                let base = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-stable",
+                            "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", dark ? "dark" : "light"]
                 for redesign in [false, true] {
                     app.launchArguments = base + (redesign ? ["--lio-thinking-redesign"] : [])
                     app.launch()
@@ -1164,13 +1168,34 @@ import CryptoKit
         }
     }
 
-    private func exerciseThinkingIndicator(reduceMotion: Bool, redesign: Bool = false) {
+    func testRedesignEyesWithReduceMotion() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(true)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-redesign",
+                               "--lio-thinking-stable", "--lio-thinking-reduced", "-cj.ui.language.v1", "en"]
+        app.launch()
+        let rows = app.staticTexts.matching(identifier: "lio.progress")
+        let still = rows.element(boundBy: 0)
+        let updated = rows.element(boundBy: 3)
+        XCTAssertTrue(still.waitForExistence(timeout: 15))
+        let stillBefore = still.screenshot().pngRepresentation
+        let frame = updated.frame
+        let replace = app.buttons["fixture.thinking.replace"]
+        XCTAssertEqual(replace.value as? String, "enabled")
+        replace.tap()
+        XCTAssertEqual(updated.value as? String, "Checking your next stop")
+        XCTAssertEqual(updated.frame.origin, frame.origin)
+        XCTAssertEqual(still.screenshot().pngRepresentation, stillBefore)
+    }
+
+    private func exerciseThinkingIndicator(reduceMotion: Bool) {
         continueAfterFailure = false
         for language in ["zh-Hans", "en"] {
             let chinese = language == "zh-Hans"
             let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
             app.launchArguments = ["--lio-preview", "--lio-thinking-acceptance", "-cj.ui.language.v1", language]
-                + (redesign ? ["--lio-thinking-redesign"] : [])
             app.launch()
             let indicators = app.staticTexts.matching(identifier: "lio.progress")
             XCTAssertTrue(indicators.firstMatch.waitForExistence(timeout: 12))
@@ -1179,17 +1204,15 @@ import CryptoKit
             for index in 0..<5 { XCTAssertEqual(indicators.element(boundBy: index).label, replying) }
             func value(_ index: Int) -> String { indicators.element(boundBy: index).value as? String ?? "" }
             XCTAssertEqual(value(0), "")
-            let idle = chinese ? (redesign ? "在想…" : "正在整理信息…")
-                : (redesign ? "Thinking…" : "Pulling the details together…")
-            XCTAssertEqual(value(1), redesign ? (chinese ? "在看地图…" : "Looking at the map…") : idle)
+            XCTAssertEqual(value(1), chinese ? "正在整理信息…" : "Pulling the details together…")
             XCTAssertEqual(value(2), chinese ? "这次要多想一会儿…" : "This one is taking a little longer…")
             XCTAssertEqual(value(3), chinese ? "正在比较几家酒店的位置" : "Comparing where the hotels are")
             XCTAssertEqual(value(4), chinese ? "开始安排 3 天行程" : "Starting your 3-day plan")
-            let general = NSPredicate(format: "value == %@", idle)
+            let general = NSPredicate(format: "value == %@", chinese ? "正在整理信息…" : "Pulling the details together…")
             XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: general, object: indicators.element(boundBy: 0))],
                                           timeout: 9), .completed)
             let capture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
-            capture.name = "Lio-thinking-" + language + (reduceMotion ? "-reduce-motion" : "") + (redesign ? "-redesign" : "")
+            capture.name = "Lio-thinking-" + language + (reduceMotion ? "-reduce-motion" : "")
             capture.lifetime = .keepAlways
             add(capture)
             app.terminate()

@@ -79,6 +79,7 @@ struct LioThinkingIndicator: View {
     var onAnnouncement: (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
     var redesignEyesEnabled = LioRedesignFlags.current[.eyes]
     var redesignCategory: LioThinkingCategory = .none
+    var presentationDate: Date? = nil
 
     @Environment(\.lioChatTripFlags) private var redesignTripFlags
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -93,7 +94,7 @@ struct LioThinkingIndicator: View {
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 0.25, paused: !visible)) { context in
-            let elapsed = context.date.timeIntervalSince(since)
+            let elapsed = (presentationDate ?? context.date).timeIntervalSince(since)
             let copy = LioThinkingCopy(redesignCategory)
             let phase = redesignEyesEnabled
                 ? copy.status(elapsed: elapsed, serverText: progress, language: language)
