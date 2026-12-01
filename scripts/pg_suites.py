@@ -631,6 +631,13 @@ def group_supabase_pool_reset():
 GROUPS.update(supabase_pool_reset=group_supabase_pool_reset)
 
 
+def group_hk_demo_period_extension():
+    return script('scripts/hk_demo_period_extension_check.py')
+
+
+GROUPS.update(hk_demo_period_extension=group_hk_demo_period_extension)
+
+
 def group_hk_recovery():
     pg=Path(os.environ.get('CJ_PG17_BINDIR',bindir()))
     return script('scripts/hk_recovery_local_check.py',env=dict(clean_env(),CJ_PG_BINDIR=str(pg),PATH=str(pg)+os.pathsep+os.environ['PATH']))
@@ -669,6 +676,13 @@ def group_lio_projection():
 
 
 GROUPS.update(lio_projection=group_lio_projection)
+
+
+def group_lio_timeline_status():
+    return script('backend/cj_api/tests/lio_timeline_status_pg.py')
+
+
+GROUPS.update(lio_timeline_status=group_lio_timeline_status)
 
 
 def group_lio_origin_compat():

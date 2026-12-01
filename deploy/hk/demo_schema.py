@@ -9,7 +9,7 @@ import psycopg
 from psycopg import sql
 
 import migrate
-from . import checkpoint,demo_quota,local_postgres,staging
+from . import checkpoint,demo_period_extension,demo_quota,local_postgres,staging
 from .configuration import load_secret_environment,local_database_target
 
 
@@ -75,6 +75,8 @@ def _require_original_schema55(control,lineage):
 # After the one reviewed 55 -> 59 chain, every later migration is appended one at a time
 # (0060 #1973, 0061 #1994, ...): one image, one signed anchor demo-schemaN, from N-1.
 FIRST_SINGLE=60
+# 0062 relaxes the Demo invitation bound; the same step gives existing Demo accounts the extension period's ledger.
+EXTENSION_SCHEMA=62
 
 
 def _require_original_schema(control,lineage,target):
@@ -262,6 +264,9 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
+            if target==EXTENSION_SCHEMA:
+                created,existing=demo_period_extension.provision(db)
+                print(f'Demo extension period: {created} ledgers created, {existing} already present')
     manifest=checkpoint.export(destination,control,schema_root=schema_root)
     _complete(marker,manifest,intent)
     if target==52:
@@ -372,9 +377,12 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
+            if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
-        elif target>=59:_ops_console_nologin(db,apply=False)
+        else:
+            if target>=59:_ops_console_nologin(db,apply=False)
+            if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)
             pending=marker.with_suffix('.tmp')

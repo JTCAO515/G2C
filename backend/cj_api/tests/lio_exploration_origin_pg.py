@@ -220,6 +220,7 @@ def exercise(root,conninfo):
     assert len(wire)==2*len(PROFILES) and all(row['state']=='RECEIVED' for row in journal.inspect())
     print('PASS four explicit native4 model profiles use genuine4 origin/declared schema/actual wire at1536 and768; dict flags, unknown profile and old3 refuse before vendor; HTTP fixture only',flush=True)
     with psycopg.connect(**conninfo,autocommit=True) as db:
+        db.execute("UPDATE public.cj_message_scope SET demo_invite_expires_at='2027-01-01T00:00:00+08:00'::timestamptz WHERE demo_invite_expires_at>'2027-01-01T00:00:00+08:00'::timestamptz")  # 0062 down refuses an invitation ending after the old 2027-01-01 bound
         try:migrate.down(db,migrate.load(),53)
         except psycopg.Error:pass
         else:raise AssertionError('down54 erased or relabelled actual4 originals')
@@ -245,7 +246,7 @@ def main():
                 migrations=migrate.load();migrate.up(db,migrations,migrations[-1]['version'])
             recovery=Ed25519PrivateKey.generate()
             env=dict(CJ_ENV='local',CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',
-                CJ_TRIAL_VALID_UNTIL='2026-12-31T16:00:00+00:00',CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT]),
+                CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT]),
                 CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(recovery.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
                 CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(recovery.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
             with patch.dict(os.environ,env):exercise(root,conninfo)
