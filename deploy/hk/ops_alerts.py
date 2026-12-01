@@ -1,10 +1,10 @@
-"""Host alerts for the HK synthetic beta: daily-backup heartbeat and disk (#1720).
+"""Host alerts for the HK synthetic beta: daily-backup heartbeat, disk, api/worker health (#1720).
 
 Runs with the host's own python3 (Alibaba Cloud Linux ships 3.6), stdlib only,
 so it keeps working when Docker or the application images do not.
 
     python3 deploy/hk/ops_alerts.py backup-succeeded   # ExecStartPost of the backup unit
-    python3 deploy/hk/ops_alerts.py check              # every 15 minutes from its timer
+    python3 deploy/hk/ops_alerts.py check              # every 2 minutes from its timer
     python3 deploy/hk/ops_alerts.py drill              # one explicit test notification
     python3 deploy/hk/ops_alerts.py probe-transition <outcome> <previous>   # GitHub probe job
 
@@ -15,6 +15,11 @@ The notification channel is configuration, not code: ``/srv/g2c-beta/ops/alert.e
 ``none`` (the default until JT picks a channel) alerts go to the journal as
 ``ALERT ...`` lines and ``check`` exits 1, so the unit shows as failed.
 
+The api and worker containers are read with ``docker inspect``; one of them must
+be unhealthy (or unreadable) on ``CONTAINER_CONSECUTIVE`` checks in a row before it
+alerts, and nothing is counted while the daily backup unit is running (it stops
+them on purpose). Every check appends one JSON line to ``CHECK_LOG``.
+
 A condition notifies when it starts, every ``ALERT_REMIND_HOURS`` while it lasts,
 and once when it clears. Messages carry only the condition and a number:
 never URLs, keys, subjects or file contents.
@@ -24,6 +29,7 @@ import json
 import os
 import shutil
 import ssl
+import subprocess
 import sys
 import time
 import urllib.request
@@ -33,6 +39,12 @@ OPS = os.path.join(ROOT, 'ops')
 CONFIG = os.path.join(OPS, 'alert.env')
 HEARTBEAT = os.path.join(OPS, 'backup-heartbeat.json')
 STATE = os.path.join(OPS, 'alert-state.json')
+CHECK_LOG = os.path.join(OPS, 'check-log.jsonl')
+CHECK_LOG_MAX_BYTES = 1024 * 1024
+CONTAINERS = (('api', 'g2c-beta-api-1'), ('worker', 'g2c-beta-worker-1'))
+CONTAINER_CONSECUTIVE = 2
+BACKUP_UNIT = 'g2c-beta-backup.service'
+COMMAND_TIMEOUT = 10
 HOST = 'api-beta'
 FORMATS = ('text', 'wecom', 'feishu', 'dingtalk')
 DEFAULTS = dict(ALERT_CHANNEL='none', ALERT_WEBHOOK_URL='', ALERT_WEBHOOK_FORMAT='text',
@@ -147,9 +159,76 @@ def backup_succeeded(now=None, path=HEARTBEAT):
     _atomic_json(path, dict(version='g2c-beta-backup-heartbeat.1', succeeded_at=int(now or time.time())))
 
 
-def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage):
-    """Current alert conditions as {key: message}; an empty dict means all clear."""
+def docker_inspect(container):
+    """State dict of one container, or None when docker cannot be read."""
+    try:
+        done = subprocess.run(['docker', 'inspect', '--format', '{{json .State}}', container],
+                              stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              universal_newlines=True, timeout=COMMAND_TIMEOUT)
+        if done.returncode != 0:
+            return None
+        state = json.loads(done.stdout)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    return state if isinstance(state, dict) else None
+
+
+def backup_unit_active(unit=BACKUP_UNIT):
+    """True while the daily backup runs (it stops api/worker on purpose)."""
+    try:
+        done = subprocess.run(['systemctl', 'is-active', unit], stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, universal_newlines=True, timeout=COMMAND_TIMEOUT)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return done.stdout.strip() in ('active', 'activating')
+
+
+def _container_problem(name, state):
+    """None when healthy, else a short fixed-vocabulary description."""
+    if not isinstance(state, dict):
+        return 'unreadable'
+    if state.get('Running') is not True:
+        return 'not running'
+    if name == 'api':
+        health = state.get('Health')
+        status = health.get('Status') if isinstance(health, dict) else None
+        if status == 'healthy':
+            return None
+        return 'health=%s' % (status if status in ('starting', 'unhealthy') else 'none')
+    return 'restarting' if state.get('Restarting') is not False else None
+
+
+def container_conditions(counts, inspect, backup_active, info=None):
+    """Consecutive-unhealthy tracking for api/worker; updates ``counts`` in place."""
     found = {}
+    suppressed = bool(backup_active())
+    if info is not None:
+        info['suppressed'] = suppressed
+    for name, container in CONTAINERS:
+        before = counts.get(name, 0)
+        if suppressed:
+            problem, now_count = 'unchanged during backup', before
+        else:
+            problem = _container_problem(name, inspect(container))
+            now_count = before + 1 if problem else 0
+            if problem:
+                counts[name] = now_count
+            else:
+                counts.pop(name, None)
+        if problem and now_count >= CONTAINER_CONSECUTIVE:
+            found['container:' + name] = '%s container unhealthy (%s, %d consecutive checks)' % (name, problem, now_count)
+    return found
+
+
+def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage,
+               inspect=None, backup_active=None, counts=None, info=None):
+    """Current alert conditions as {key: message}; an empty dict means all clear.
+
+    ``counts`` ({'api': n, 'worker': n}) carries consecutive unhealthy checks
+    between runs and is updated in place; ``info`` receives ``suppressed``.
+    """
+    found = container_conditions({} if counts is None else counts, inspect or docker_inspect,
+                                 backup_active or backup_unit_active, info)
     beat = _read_json(heartbeat_path)
     stamp = beat.get('succeeded_at') if beat and beat.get('version') == 'g2c-beta-backup-heartbeat.1' else None
     if not isinstance(stamp, int) or isinstance(stamp, bool):
@@ -168,16 +247,35 @@ def conditions(config, now, heartbeat_path=HEARTBEAT, usage=shutil.disk_usage):
     return found
 
 
-def check(config, now=None, state_path=STATE, deliver=send, **probes):
+def _append_check_log(path, record):
+    """One JSON line per check; keeps a single rotated ``.1``. Never raises."""
+    try:
+        try:
+            if os.path.getsize(path) > CHECK_LOG_MAX_BYTES:
+                os.replace(path, path + '.1')
+        except OSError:
+            pass
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        with os.fdopen(descriptor, 'a') as output:
+            output.write(json.dumps(record, sort_keys=True) + '\n')
+    except Exception:
+        pass
+
+
+def check(config, now=None, state_path=STATE, deliver=send, log_path=None, **probes):
     """Notify on start, on reminder interval and on clear.
 
     Returns (active alerts, failed deliveries). A failed delivery is not recorded
     as notified: the start or recovery message is retried on the next check.
     """
     now = int(now or time.time())
-    active = conditions(config, now, **probes)
-    previous = _read_json(state_path) or {}
-    previous = previous.get('alerts') if isinstance(previous.get('alerts'), dict) else {}
+    saved = _read_json(state_path) or {}
+    counts = saved.get('container_counts') if isinstance(saved.get('container_counts'), dict) else {}
+    counts = {k: v for k, v in counts.items() if k in dict(CONTAINERS) and isinstance(v, int)
+              and not isinstance(v, bool) and v > 0}
+    info = {}
+    active = conditions(config, now, counts=counts, info=info, **probes)
+    previous = saved.get('alerts') if isinstance(saved.get('alerts'), dict) else {}
     state = {}
     failed = 0
     for key, message in sorted(active.items()):
@@ -195,7 +293,10 @@ def check(config, now=None, state_path=STATE, deliver=send, **probes):
         if deliver(config, 'G2C %s RECOVERED: %s' % (HOST, key)) == 'delivery_failed':
             failed += 1
             state[key] = dict(notified_at=None, recovered_pending=True)
-    _atomic_json(state_path, dict(version='g2c-beta-alert-state.1', checked_at=now, alerts=state))
+    _atomic_json(state_path, dict(version='g2c-beta-alert-state.1', checked_at=now, alerts=state,
+                                  container_counts=counts, container_suppressed=bool(info.get('suppressed'))))
+    _append_check_log(log_path or CHECK_LOG, dict(time=now, active=sorted(active), channel=config['ALERT_CHANNEL'],
+                                                   failed=failed, suppressed=bool(info.get('suppressed'))))
     return len(active), failed
 
 
@@ -236,10 +337,15 @@ def main(argv):
         sys.stderr.write('usage: ops_alerts.py backup-succeeded|check|drill\n')
         return 2
     try:
-        config = load_config()
+        config = load_config(path=CONFIG)
     except ConfigError as error:
         sys.stderr.write('ALERT alert_config_invalid %s\n' % error)
         return 1
+    if argv == ['check']:
+        if not os.path.lexists(CONFIG):
+            sys.stderr.write('ALERT_CHANNEL_UNCONFIGURED: alert.env missing, alerts are journal-only\n')
+        elif config['ALERT_CHANNEL'] == 'none':
+            sys.stderr.write('ALERT_CHANNEL_NONE: alerts are journal-only\n')
     if argv == ['drill']:
         result = send(config, 'G2C %s DRILL: notification path test, no action needed' % HOST)
         print(json.dumps(dict(result=result)))
