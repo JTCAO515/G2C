@@ -13,10 +13,14 @@ private struct LioExplorationHomeFixture: View {
 
     var body: some View {
         Group {
-            if let host {
+            if ProcessInfo.processInfo.arguments.contains("--lio-home-seal-acceptance") {
+                LioChatTripSealFixture(language: shell.language.lio)
+            } else if let host {
                 LioHome(language: shell.language.lio, service: host.service, isDemo: false) {
                     ExplorationHomeCounts(wire: host.wire, timingsSince: host.timingsSince)
                 }
+                .environment(\.lioChatTripFlags, LioRedesignFlags(info: ProcessInfo.processInfo.arguments
+                    .contains("--lio-home-plan-redesign") ? ["G2CRDUnrollEnabled": "YES", "G2CRDSealEnabled": "YES"] : [:]))
             } else if failed {
                 Text("Sample unavailable").accessibilityIdentifier("fixture.failed")
             } else {
@@ -26,6 +30,46 @@ private struct LioExplorationHomeFixture: View {
                 }
             }
         }
+    }
+}
+
+private struct LioChatTripSealFixture: View {
+    let language: LioLanguage
+    @State private var received = false
+    @State private var dayArrived = false
+    private let arguments = ProcessInfo.processInfo.arguments
+
+    var body: some View {
+        let flags = LioRedesignFlags(info: [
+            "G2CRDUnrollEnabled": arguments.contains("--lio-home-plan-redesign") ? "YES" : "NO",
+            "G2CRDSealEnabled": arguments.contains("--lio-home-seal-redesign") ? "YES" : "NO"
+        ])
+        let day = LioItineraryTimelineView.beijingPreview(language).days[0]
+        VStack(spacing: 24) {
+            LioChatTripCard(title: language.text("Beijing", "北京"), days: 3, dates: [], language: language,
+                            receipt: received ? savedReceipt : nil, animateSeal: true) {
+                if dayArrived {
+                    LioChatTripStops(day: day, language: language, arriving: flags[.unroll])
+                        .accessibilityIdentifier("fixture.trip.known-day")
+                        .padding()
+                }
+            }
+            .environment(\.lioChatTripFlags, flags)
+            Button("Confirm save") { received = true }.accessibilityIdentifier("fixture.trip.confirm")
+            Button("Receive day") { dayArrived = true }.accessibilityIdentifier("fixture.trip.day")
+        }
+        .environment(\.accessibilityReduceMotion, arguments.contains("--lio-home-reduced-motion"))
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(LioTheme.paper)
+    }
+
+    private var savedReceipt: LioTripReceiptBlock {
+        let city = LioTimelineWire.CardCity(id: "beijing", zh: "北京", en: "Beijing")
+        let summary = LioTimelineWire.TripReceipt.Summary(days: [.init(day: 1, city: city, added: 2)])
+        let receipt = LioTimelineWire.TripReceipt(status: .saved, actionID: "fixture.save", tripID: "fixture.trip",
+                                                 committedVersion: 1, summary: summary)
+        return LioTripReceiptBlock(receipt: receipt, language: language, showsNotice: false, gotIt: {})
     }
 }
 
@@ -144,6 +188,7 @@ private actor ExplorationHomeWire: ClientTransport {
                     var waiting = messages[0]
                     waiting["answer"] = ""
                     waiting["status"] = "answering"
+                    waiting["trip"] = null
                     for field in ["segments", "question_groups", "profile", "notices", "exits"] { waiting[field] = [] }
                     waiting["progress"] = progressReads < 5
                         ? ["kind": "waiting", "text": chinese ? "正在比较酒店的位置" : "Comparing hotel locations"]
