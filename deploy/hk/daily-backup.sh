@@ -57,6 +57,21 @@ raise SystemExit(0 if valid else 1)
     unset backup_config
 fi
 
+# CJ_BACKUP_ONLINE=1 in common.env (default off): the export holds the release barrier only for the
+# copy itself, so api/worker keep serving and are neither stopped nor started here. The backup
+# container reads the same common.env and takes the online export path. Release check on failure,
+# OSS upload, manifest and image selection are unchanged.
+if grep -qx 'CJ_BACKUP_ONLINE=1' common.env; then
+    backup_status=0
+    backup_compose run --rm --no-deps backup || backup_status=$?
+    if [ "$backup_status" -ne 0 ]; then
+        if ! backup_compose run --rm --no-deps -T --entrypoint python backup -B -m deploy.hk.backup --check-release; then
+            printf '%s\n' 'ALERT beta_backup_online_release_unverified' >&2
+        fi
+    fi
+    exit "$backup_status"
+fi
+
 api_before=$(compose ps -q --status running api)
 worker_before=$(compose ps -q --status running worker)
 

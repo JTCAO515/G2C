@@ -189,3 +189,49 @@ def test_invalid_pin_fails_before_docker(tmp_path, pin_state):
     assert run.returncode == 1
     assert run.stdout == ''
     assert run.stderr.strip() == 'ALERT beta_backup_image_selection_invalid'
+
+
+@pytest.mark.parametrize('upload_exit,check_exit', [(0, 0), (37, 0), (37, 5)])
+def test_online_backup_neither_stops_nor_starts_the_application(tmp_path, upload_exit, check_exit):
+    """CJ_BACKUP_ONLINE=1 in common.env: no stop/up; a failed run still checks the release (#2196)."""
+    unit = tmp_path / 'daily-backup.sh'
+    unit.write_text(SCRIPT.read_text().replace('/srv/g2c-beta', str(tmp_path)))
+    (tmp_path / 'common.env').write_text('CJ_BETA_DB_TARGET=hk-local\nCJ_BACKUP_ONLINE=1\n')
+    docker = tmp_path / 'docker'
+    docker.write_text('''#!/bin/sh
+printf '%s\\n' "$*" >> "$BACKUP_TEST_CALLS"
+case "$*" in
+    *'--rm --no-deps backup') exit "$BACKUP_TEST_UPLOAD_EXIT" ;;
+    *'--check-release') exit "$BACKUP_TEST_CHECK_EXIT" ;;
+esac
+''')
+    docker.chmod(0o700)
+    calls = tmp_path / 'calls'
+    run = subprocess.run(['/bin/sh', str(unit)], text=True, capture_output=True, check=False, env={
+        'PATH': str(tmp_path) + os.pathsep + os.defpath, 'BACKUP_TEST_CALLS': str(calls),
+        'BACKUP_TEST_UPLOAD_EXIT': str(upload_exit), 'BACKUP_TEST_CHECK_EXIT': str(check_exit),
+    })
+    assert run.returncode == upload_exit, run.stderr
+    commands = calls.read_text().splitlines()
+    assert not any(' stop ' in command or ' up ' in command or ' ps ' in command for command in commands)
+    assert sum(command.endswith('--rm --no-deps backup') for command in commands) == 1
+    assert sum(command.endswith('--check-release') for command in commands) == (1 if upload_exit else 0)
+    assert ('ALERT beta_backup_online_release_unverified' in run.stderr) is bool(check_exit)
+
+
+@pytest.mark.parametrize('line', ['CJ_BACKUP_ONLINE=0', 'CJ_BACKUP_ONLINE=', 'CJ_BACKUP_ONLINE=1 ', '# CJ_BACKUP_ONLINE=1', ''])
+def test_anything_but_the_exact_online_line_keeps_the_stopping_backup(tmp_path, line):
+    unit = tmp_path / 'daily-backup.sh'
+    unit.write_text(SCRIPT.read_text().replace('/srv/g2c-beta', str(tmp_path)))
+    (tmp_path / 'common.env').write_text(f'CJ_BETA_DB_TARGET=hk-local\n{line}\n')
+    docker = tmp_path / 'docker'
+    docker.write_text('''#!/bin/sh
+printf '%s\\n' "$*" >> "$BACKUP_TEST_CALLS"
+case "$*" in *'ps -q --status running api') printf 'api\\n' ;; esac
+''')
+    docker.chmod(0o700)
+    calls = tmp_path / 'calls'
+    run = subprocess.run(['/bin/sh', str(unit)], text=True, capture_output=True, check=False,
+                         env={'PATH': str(tmp_path) + os.pathsep + os.defpath, 'BACKUP_TEST_CALLS': str(calls)})
+    assert run.returncode == 0, run.stderr
+    assert any(command.endswith('stop api worker') for command in calls.read_text().splitlines())

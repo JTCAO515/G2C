@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 
 from cryptography.exceptions import InvalidSignature
@@ -137,7 +138,43 @@ def bootstrap(control,initialize):
 
 
 
+def backup_online():
+    """CJ_BACKUP_ONLINE=1 (default off): the daily export runs while api/worker keep serving."""
+    value=os.environ.get('CJ_BACKUP_ONLINE','0')
+    if value not in ('0','1'):raise ValueError('explicit_backup_online_0_or_1_required')
+    return value=='1'
+
+
+ONLINE_BARRIER_WAIT_SECONDS=30
+ONLINE_BARRIER_POLL_SECONDS=0.05
+
+
+@contextmanager
+def online_release_barrier(connection):
+    """Session-level exclusive release lock, taken by polling and held past the commit.
+
+    Polling never queues this request ahead of runtime transactions (a blocking exclusive request
+    would make every new shared request wait behind it). Taking it outside the export transaction
+    means the repeatable-read snapshot starts only after every runtime transaction has ended, and
+    keeping it until release.json names the rotated instance means no runtime transaction ever sees
+    the new database identity with the old release file.
+    """
+    started=time.monotonic();deadline=started+ONLINE_BARRIER_WAIT_SECONDS
+    while not connection.execute('SELECT pg_try_advisory_lock(%s)',(RELEASE_LOCK,)).fetchone()[0]:
+        if time.monotonic()>=deadline:raise ValueError('online_backup_release_barrier_unavailable')
+        time.sleep(ONLINE_BARRIER_POLL_SECONDS)
+    acquired=time.monotonic()
+    try:yield
+    finally:
+        held=time.monotonic()-acquired
+        try:connection.execute('SELECT pg_advisory_unlock(%s)',(RELEASE_LOCK,))
+        except psycopg.Error:pass  # a lost session has already released it
+        print(json.dumps(dict(event='online_backup_release_barrier',waited=round(acquired-started,3),held=round(held,3))),
+            file=sys.stderr,flush=True)
+
+
 def export(destination,control,*,base=None,schema_root=None):
+    if backup_online():return export_online(destination,control,base=base,schema_root=schema_root)
     destination=Path(destination);control=Path(control)
     schema_root=Path(schema_root) if schema_root is not None else Path(__file__).parent/'schema'
     with lock(control),operator() as (connection,_):
@@ -166,6 +203,48 @@ def export(destination,control,*,base=None,schema_root=None):
             active=rotate(connection)
         atomic(control/'latest.json',dict(version='g2c-beta-latest.1',dump_sha256=value['dump_sha256'],lineage=family,consumed=False))
         atomic(control/'release.json',dict(version='g2c-beta-release.1',instance=active,lineage=family,checkpoint=value['dump_sha256']),public=True)
+    return value
+
+
+def export_online(destination,control,*,base=None,schema_root=None):
+    """The same checkpoint, manifest, rotation and control files as export(), taken while serving.
+
+    Differences, all about time behind the release barrier: the private staging cluster is created
+    and given its empty schema before the barrier; the barrier is the session-level poll above, so
+    the snapshot and table locks start after it; it is held until both control files are written.
+    """
+    destination=Path(destination);control=Path(control)
+    schema_root=Path(schema_root) if schema_root is not None else Path(__file__).parent/'schema'
+    with lock(control),operator() as (connection,_):
+        require_release(connection,control);destination.mkdir(mode=0o700)
+        prior=verified(Path(base)/'manifest.json') if base is not None else None
+        with staging.cluster() as stage:
+            staging.prepare(stage,schema_root)
+            with online_release_barrier(connection):
+                tables=migrate.inventory(connection)
+                if any(not name.startswith(('public.cj_','cj.')) for name in tables):raise ValueError('unexpected_application_inventory')
+                with connection.transaction():
+                    connection.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ')
+                    # LOCK TABLE does not start the repeatable-read snapshot; the first query after it does.
+                    for table in tables:
+                        connection.execute(sql.SQL('LOCK TABLE {} IN SHARE MODE').format(sql.Identifier(*table.split('.'))))
+                    if migrate.inventory(connection)!=tables:raise ValueError('application_inventory_changed')
+                    instance,family=identity(connection)
+                    fences=local.fence_state(connection)
+                    if prior is not None:
+                        for table in ('cj_account_fence','cj_memory_erasure_fence','cj_run_payload_erasure'):
+                            if not set(prior['fences'][table])<=set(fences[table]):raise ValueError('irreversible_fence_regressed')
+                    dump=destination/'database.dump'
+                    row_state,sequences=staging.dump(connection,tables,dump,schema_root,prepared=stage)
+                    authorization()
+                    value=dict(version='g2c-beta-data-checkpoint.1',schema=versions(),lineage=family,archived_instance=instance,
+                        dump_sha256=local.checksum(dump),at=time.time(),tables=tables,fences=fences,row_state=row_state,sequences=sequences,
+                        base=None if prior is None else prior['dump_sha256'])
+                    if prior is not None and (prior['lineage']!=family or prior['schema']!=value['schema']):raise ValueError('checkpoint_anchor_mismatch')
+                    atomic(destination/'manifest.json',value)
+                    active=rotate(connection)
+                atomic(control/'latest.json',dict(version='g2c-beta-latest.1',dump_sha256=value['dump_sha256'],lineage=family,consumed=False))
+                atomic(control/'release.json',dict(version='g2c-beta-release.1',instance=active,lineage=family,checkpoint=value['dump_sha256']),public=True)
     return value
 
 
