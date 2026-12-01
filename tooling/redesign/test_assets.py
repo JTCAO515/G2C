@@ -1,0 +1,95 @@
+"""The default Python suite runs these checks against the actual bundled assets."""
+
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from tooling.redesign.check_assets import CATALOG, FIXTURE_ID, RESOURCES, dominant, read_json, validate
+
+
+class RedesignAssetTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.resources = Path(scratch.name)
+        self.manifest = self.resources / "assets.v1.json"
+        source = RESOURCES / CATALOG / "Options/RDAssetFixture.imageset"
+        self.imageset = self.resources / CATALOG / "Options" / source.name
+        shutil.copytree(source, self.imageset)
+        self.row = next(row for row in read_json(RESOURCES / self.manifest.name) if row["id"] == FIXTURE_ID)
+        self.manifest.write_text(json.dumps([self.row]))
+        self.image = self.imageset / "RDAssetFixture.heic"
+
+    def test_repo_manifest_and_bundle(self):
+        self.assertGreaterEqual(validate()[0], 1)
+
+    def test_fixture_decodes_and_reports_its_average(self):
+        self.assertEqual(validate(self.resources), (1, self.image.stat().st_size))
+        self.assertEqual(dominant(self.image), self.row["dominant"])
+
+    def test_missing_field(self):
+        self.row.pop("alt_en")
+        self.manifest.write_text(json.dumps([self.row]))
+        with self.assertRaisesRegex(ValueError, "missing fields alt_en"):
+            validate(self.resources)
+
+    def test_missing_resource(self):
+        self.image.unlink()
+        with self.assertRaisesRegex(ValueError, "missing image file"):
+            validate(self.resources)
+
+    def test_unregistered_resource(self):
+        shutil.copytree(self.imageset, self.imageset.with_name("RDOrphan.imageset"))
+        with self.assertRaisesRegex(ValueError, "unregistered catalog assets: RDOrphan"):
+            validate(self.resources)
+
+    def test_loose_artwork_cannot_bypass_manifest_or_budget(self):
+        from PIL import Image
+
+        png = self.resources / "unregistered.png"
+        with Image.new("RGB", (1600, 1300)) as image:
+            image.save(png, compress_level=0)
+        self.assertGreater(png.stat().st_size, 6_000_000)
+        fonts = self.resources / "Fonts"
+        fonts.mkdir()
+        stray = png
+        for path in (png, self.resources / "unregistered", self.resources / "unregistered.bin",
+                     fonts / "OFL.txt", self.resources / "NOTICE.md"):
+            with self.subTest(path=path.name):
+                stray.rename(path)
+                stray = path
+                with self.assertRaisesRegex(ValueError, "unregistered resource files"):
+                    validate(self.resources)
+
+    def test_binary_data_cannot_be_marked_as_documentation(self):
+        notice = self.resources / "NOTICE.md"
+        # OpenEXR is understood by ImageIO; a Pillow-only probe misses its binary signature.
+        notice.write_bytes(bytes.fromhex("762f310102000000"))
+        with self.assertRaisesRegex(ValueError, "unregistered resource files: NOTICE.md"):
+            validate(self.resources)
+
+    def test_expected_support_resources_can_ship_alongside_images(self):
+        (self.resources / "NOTICE.md").write_text("# Artwork sources")
+        (self.resources / "LioHowTo.v1.json").write_text("[]")
+        fonts = self.resources / "Fonts"
+        fonts.mkdir()
+        (fonts / "OFL.txt").write_text("SIL Open Font License")
+        self.assertEqual(validate(self.resources)[0], 1)
+
+    def test_wrong_dimensions(self):
+        self.row["width"] = 49
+        self.manifest.write_text(json.dumps([self.row]))
+        with self.assertRaisesRegex(ValueError, "dimensions must fit"):
+            validate(self.resources)
+
+    def test_individual_limit(self):
+        with self.image.open("ab") as handle:
+            handle.write(b"\0" * 30_000)
+        with self.assertRaisesRegex(ValueError, "exceeds 30000 bytes"):
+            validate(self.resources)
+
+    def test_total_limit(self):
+        with self.assertRaisesRegex(ValueError, "bitmap budget exceeded"):
+            validate(self.resources, budget=self.image.stat().st_size - 1)
