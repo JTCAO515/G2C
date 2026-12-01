@@ -485,7 +485,7 @@ def main(*,basic_memory=False,fallback_only=False,max_steps=24,native_mode='buff
                 versions=migrate.load();migrate.up(db,versions,versions[-1]['version'])
             key=Ed25519PrivateKey.generate()
             env=dict(CJ_ENV='local',CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',
-                CJ_TRIAL_VALID_UNTIL='2026-12-31T16:00:00+00:00',CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT]),
+                CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT]),
                 CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(key.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
                 CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
             with patch.dict(os.environ,env):exercise(root,conninfo,basic_memory=basic_memory,

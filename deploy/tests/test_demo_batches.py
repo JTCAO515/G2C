@@ -1,5 +1,5 @@
 """Long-code batches per channel and attribution (#1749)."""
-from datetime import datetime,timezone
+from datetime import datetime,timedelta,timezone
 import hashlib
 import json
 
@@ -42,7 +42,7 @@ def test_generate_writes_private_codes_and_a_code_free_manifest(tmp_path):
     (dict(channel='ext-hotel'),'channel_not_issuing_codes'),
     (dict(channel='wechat-ads'),'registered_channel_required'),
     (dict(count=0),'bounded_batch_size_required'),(dict(count=51),'bounded_batch_size_required'),
-    (dict(expires_at='2027-01-01T00:00:01+08:00'),'bounded_invitation_expiry_required'),
+    (dict(expires_at=(demo_accounts.DEADLINE+timedelta(seconds=1)).isoformat()),'bounded_invitation_expiry_required'),
     (dict(expires_at='2026-11-26T00:00:00+00:00'),'bounded_invitation_expiry_required'),
     (dict(expires_at='2026-12-31T23:00:00'),'bounded_invitation_expiry_required'),
 ])
