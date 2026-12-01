@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from unittest.mock import Mock, patch
 
 import pytest
@@ -25,7 +25,7 @@ def test_any_start_hour_before_authorization_expiry(hour):
 
 def test_expired_authorization_and_drill_never_contact_server():
     fetch = Mock()
-    value, code = monitor.run(lambda: datetime(2027, 1, 1, 1, tzinfo=timezone.utc), fetch)
+    value, code = monitor.run(lambda: monitor.ENDS_AT + timedelta(hours=1), fetch)
     assert code == 0 and value['state'] == 'SKIPPED_EXPIRED'
     value, code = monitor.run(lambda: datetime(2026, 11, 17, 9, tzinfo=timezone.utc),
                               fetch, notification_drill=True)
@@ -66,8 +66,8 @@ def test_hour_change_between_gets_allows_second_request():
 
 
 def test_authorization_expiry_between_gets_stops_second_request():
-    before = datetime(2026, 12, 31, 15, 59, 59, tzinfo=timezone.utc)
     later = monitor.ENDS_AT
+    before = later.astimezone(timezone.utc) - timedelta(seconds=1)
     clock = Mock(side_effect=[before, before, later])
     fetch = Mock(return_value=dict(route='/health/live', status=200))
     value, code = monitor.run(clock, fetch)
