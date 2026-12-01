@@ -115,6 +115,9 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
         from .app_smoke_outer import create_capture,OuterMiddleware
         outer=create_capture(runtime,database,app_smoke_api_manifest)
         app.add_middleware(OuterMiddleware,observer=outer)
+    # #2196: optional admission limit (CJ_API_MAX_INFLIGHT), inside the access log so refusals are still logged.
+    from .admission import install as install_admission
+    install_admission(app)
     app.add_middleware(AccessLog,sink=Sink())
     import uvicorn
     try:
