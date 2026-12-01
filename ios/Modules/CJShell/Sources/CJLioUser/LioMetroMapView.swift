@@ -44,9 +44,14 @@ struct LioMetroMapScreen: View {
                 }
                 .safeAreaInset(edge: .bottom, spacing: 0) { sourceBar(map) }
             } else if failed {
-                ContentUnavailableView(language.text("Map unavailable", "地图暂不可用"), systemImage: "map",
-                                       description: Text(language.text("Use the operator's official map instead.",
-                                                                        "请改用运营方官方线路图。")))
+                let title = language.text("Map unavailable", "地图暂不可用")
+                let message = language.text("Use the operator's official map instead.", "请改用运营方官方线路图。")
+                if LioStateKind.redesignEnabled {
+                    LioStateView(kind: .error, title: title, identifier: "lio.metro.map.problem",
+                                 message: { Text(message) }, action: { EmptyView() })
+                } else {
+                    ContentUnavailableView(title, systemImage: "map", description: Text(message))
+                }
             } else {
                 ProgressView()
             }

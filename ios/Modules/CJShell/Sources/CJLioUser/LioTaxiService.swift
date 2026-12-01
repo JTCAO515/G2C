@@ -59,7 +59,7 @@ struct LioTaxiService: Sendable {
 #if DEBUG
 extension LioTaxiService {
     enum PreviewScenario {
-        case available, locationDenied, estimateUnavailable, missingApp, rateLimited, signedOut
+        case available, locationDenied, estimateUnavailable, missingApp, rateLimited, signedOut, searchOffline
     }
 
     static let previewDestinations: [LioTaxiPlace] = [
@@ -94,6 +94,7 @@ extension LioTaxiService {
         if arguments.contains("--lio-taxi-preview-no-app") { return preview(.missingApp) }
         if arguments.contains("--lio-taxi-preview-rate-limited") { return preview(.rateLimited) }
         if arguments.contains("--lio-taxi-preview-signed-out") { return preview(.signedOut) }
+        if arguments.contains("--lio-taxi-preview-search-offline") { return preview(.searchOffline) }
         return preview()
     }
 
@@ -105,7 +106,8 @@ extension LioTaxiService {
     static func preview(_ scenario: PreviewScenario = .available) -> LioTaxiService {
         LioTaxiService(
             search: { query in
-                (previewSearchPlaces[query.city] ?? []).filter {
+                if scenario == .searchOffline { throw URLError(.notConnectedToInternet) }
+                return (previewSearchPlaces[query.city] ?? []).filter {
                     $0.nameZH.localizedStandardContains(query.text) || $0.nameEN.localizedStandardContains(query.text)
                         || $0.addressZH?.localizedStandardContains(query.text) == true
                 }
