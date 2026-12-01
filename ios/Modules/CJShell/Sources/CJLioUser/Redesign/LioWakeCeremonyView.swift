@@ -28,6 +28,7 @@ extension LioTheme.Motion {
     fileprivate static let wakeCeremonyPreBlink = Duration.milliseconds(500)
     fileprivate static let wakeCeremonyBlink = Duration.milliseconds(120)
     fileprivate static let wakeCeremonyPostBlink = Duration.milliseconds(1300)
+    fileprivate static let wakeCeremonyGreetingRise = Duration.milliseconds(200)
     fileprivate static let wakeCeremonyGreeting = Duration.milliseconds(1200)
     fileprivate static let wakeCeremonyOpen = Animation.spring(duration: 0.45, bounce: 0.2)
     fileprivate static let wakeCeremonyRipple = Animation.easeOut(duration: 0.65)
@@ -253,8 +254,9 @@ struct LioWakeCeremonyView: View {
                     try await Task.sleep(for: Motion.wakeCeremonyBlink)
                 }
                 try await Task.sleep(for: Motion.wakeCeremonyPostBlink)
-                withAnimation(Motion.enter) { stage = .greeting }
+                withAnimation(Motion.change) { stage = .greeting }
             case .greeting:
+                if !reduceMotion { try await Task.sleep(for: Motion.wakeCeremonyGreetingRise) }
                 try await Task.sleep(for: Motion.wakeCeremonyGreeting)
                 complete()
             }
