@@ -19,7 +19,7 @@ from cj_memory_jobs.lio_candidates import LioCandidates
 from cj_memory_jobs.model_v2 import OUTPUT_VERSION
 from cj_memory_jobs.postgres import encode
 from cj_memory_jobs.service import OperationWithheld
-from cj_message.domain import CommitUnknown as MessageCommitUnknown
+from cj_message.domain import CommitUnknown as MessageCommitUnknown, Unavailable as MessageUnavailable
 from cj_message.source import SourceQuery
 from cj_usage.background_exit import ModelInput
 from cj_usage.metered_exit import BudgetExceeded, BudgetUnknown
@@ -129,6 +129,12 @@ class LioMemoryExtraction:
         if not self._consented(binding.scope):
             _record_hold('consent', Unavailable('memory consent not granted'))
             return None
+        # CJ_LIO_MEMORY_EXTRACT_GATE (`lio_memory_gate`): for a listed account, a turn with no preference cue is held
+        # the same way, before anything is prepared, any model is called or anything is written. Off (the default)
+        # this reads nothing; the text never reaches the log.
+        if _extract_gated(worker, binding):
+            logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATED run_id=%s', binding.run_id)
+            return None
         token = self.credential()
         coordinates = dict(message_id=binding.message_id, run_id=binding.run_id)
         options = dict(**coordinates, max_payload_bytes=32768)
@@ -215,6 +221,22 @@ class LioMemoryExtraction:
 
     def _owned(self, token, operation):
         return self.candidates.collection.boundary.with_history_context(token, operation)
+
+
+def _extract_gated(worker, binding):
+    """True only while the gate is on for this account and the original message has no preference cue. A message that
+    cannot be read is never gated: the existing path then runs exactly as before."""
+    from .lio_memory_gate import gate_for, has_preference_cue
+    if not gate_for(getattr(binding, 'scope', None)):
+        return False
+    try:
+        text = json.loads(worker.messages.query(binding.message_id).raw)['text']
+    except (AttributeError, KeyError, TypeError, ValueError, MessageUnavailable, Conflict, Unavailable,
+            OperationWithheld, MemoryCommitUnknown, MessageCommitUnknown, DatabaseError) as error:
+        logging.getLogger('cj_usage.audit').info('LIO_MEMORY_EXTRACT_GATE_UNREAD run_id=%s error=%s',
+                                                 binding.run_id, type(error).__name__)
+        return False
+    return not has_preference_cue(text)
 
 
 def _record_hold(stage, error):
