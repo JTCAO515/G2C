@@ -66,8 +66,8 @@ struct DemoBetaRootView: View {
                     })))
                 .id(root.lioPresentationID)
                 .lioWakeCeremony(enabled: LioRedesignFlags.current[.wake], language: shell.language.lio,
-                                 scope: root.lioWakeScope, isCurrent: { [scope = root.lioWakeScope] in
-                    scope != nil && root.lioWakeScope == scope && !root.finishingDemoCleanup
+                                 scope: root.lioWakeScope, isCurrent: {
+                    root.lioWakeScope == $0 && !root.finishingDemoCleanup
                 })
             } else if root.accounts.isResuming {
                 LioSessionRecoveryView(language: shell.language.lio,

@@ -1,3 +1,11 @@
+enum LioWakeCeremonyStage: Equatable {
+    case dotting, waking, greeting
+
+    func visible(reduceMotion: Bool) -> Self {
+        reduceMotion ? .greeting : self
+    }
+}
+
 #if os(iOS)
 import SwiftUI
 
@@ -28,7 +36,7 @@ extension LioTheme.Motion {
 public extension View {
     /// Interposes the ceremony before the signed-in home first mounts.
     @ViewBuilder func lioWakeCeremony(
-        enabled: Bool, language: LioLanguage, scope: LioWakeReceipt.Scope?, isCurrent: @escaping () -> Bool
+        enabled: Bool, language: LioLanguage, scope: LioWakeReceipt.Scope?, isCurrent: @escaping (LioWakeReceipt.Scope) -> Bool
     ) -> some View {
         if enabled, let scope {
             LioWakeGate(language: language, scope: scope, isCurrent: isCurrent, home: self)
@@ -42,7 +50,7 @@ public extension View {
 private struct LioWakeGate<Home: View>: View {
     let language: LioLanguage
     let scope: LioWakeReceipt.Scope
-    let isCurrent: () -> Bool
+    let isCurrent: (LioWakeReceipt.Scope) -> Bool
     let home: Home
     @State private var finishedHere = false
 
@@ -51,7 +59,7 @@ private struct LioWakeGate<Home: View>: View {
     var body: some View {
         if !finishedHere && receipt.shouldPresent(for: scope, enabled: true) {
             LioWakeCeremonyView(language: language) {
-                guard isCurrent() else { return }
+                guard isCurrent(scope) else { return }
                 receipt.complete(for: scope)
                 finishedHere = true
             }
@@ -74,26 +82,24 @@ struct LioWakeCeremonyView: View {
 
         func label(_ language: LioLanguage) -> String {
             switch self {
-            case .left: language.text("Dot the left eye", "点左眼")
-            case .right: language.text("Dot the right eye", "点右眼")
+            case .left: LioWakeCopy.leftEye(language)
+            case .right: LioWakeCopy.rightEye(language)
             }
         }
     }
-
-    private enum Stage: Hashable { case dotting, waking, greeting }
 
     let language: LioLanguage
     let complete: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
-    @State private var stage: Stage = .dotting
+    @State private var stage: LioWakeCeremonyStage = .dotting
     @State private var dotted: Set<Eye> = []
     @State private var blinking = false
     @State private var showSkip = false
 
     private typealias Style = LioTheme.WakeCeremony
     private typealias Motion = LioTheme.Motion
-    private var visibleStage: Stage { reduceMotion ? .greeting : stage }
+    private var visibleStage: LioWakeCeremonyStage { stage.visible(reduceMotion: reduceMotion) }
 
     var body: some View {
         GeometryReader { geometry in
@@ -138,7 +144,7 @@ struct LioWakeCeremonyView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(language.text("Wake Lio", "唤醒 Lio"))
+            .accessibilityLabel(LioWakeCopy.activate(language))
             .accessibilityIdentifier("lio.wake.activate")
             .disabled(visibleStage != .dotting)
         } else {
@@ -150,7 +156,7 @@ struct LioWakeCeremonyView: View {
                     }
                 }
                 Button(action: complete) {
-                    Text(language.text("Skip", "跳过"))
+                    Text(LioWakeCopy.skip(language))
                         .lioTypeface(.secondary)
                         .foregroundStyle(LioTheme.inkSecondary)
                         .frame(minWidth: 44, minHeight: 44)
@@ -168,13 +174,13 @@ struct LioWakeCeremonyView: View {
     private func instructions<Stamp: View>(@ViewBuilder stamp: () -> Stamp) -> some View {
         VStack(spacing: LioTheme.Spacing.sm) {
             stamp().padding(.bottom, LioTheme.Spacing.md)
-            Text("点睛，唤醒 Lio")
+            Text(LioWakeCopy.title.zh)
                 .lioTypeface(.hanziTitle)
                 .foregroundStyle(LioTheme.ink)
-            Text("Dot the eyes to wake the lion")
+            Text(LioWakeCopy.title.en)
                 .lioTypeface(.secondary)
                 .foregroundStyle(LioTheme.inkSecondary)
-            Text(language.text("In lion dance, a new lion wakes when its eyes are dotted.", "醒狮要点了眼睛才算醒。"))
+            Text(LioWakeCopy.guidance(language))
                 .lioTypeface(.meta)
                 .foregroundStyle(LioTheme.inkSecondary)
         }
@@ -211,16 +217,16 @@ struct LioWakeCeremonyView: View {
     private var greeting: some View {
         VStack(spacing: LioTheme.Spacing.sm) {
             LioPortrait(size: Style.portraitSize).padding(.bottom, LioTheme.Spacing.sm)
-            Text("Hi, I'm Lio.")
+            Text(LioWakeCopy.greeting.en)
                 .lioTypeface(.displayEN)
-            Text("你好，我是 Lio")
+            Text(LioWakeCopy.greeting.zh)
                 .lioTypeface(.hanziTitle)
         }
         .multilineTextAlignment(.center)
         .foregroundStyle(LioTheme.ink)
         .padding(LioTheme.Spacing.lg)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(language.text("Hi, I'm Lio.", "你好，我是 Lio"))
+        .accessibilityLabel(language.text(LioWakeCopy.greeting.en, LioWakeCopy.greeting.zh))
         .accessibilityIdentifier("lio.wake.greeting")
     }
 
@@ -232,7 +238,7 @@ struct LioWakeCeremonyView: View {
         if dotted.count == 2 { stage = .waking }
     }
 
-    private func playVisibleStage(_ step: Stage) async {
+    private func playVisibleStage(_ step: LioWakeCeremonyStage) async {
         do {
             switch step {
             case .dotting:

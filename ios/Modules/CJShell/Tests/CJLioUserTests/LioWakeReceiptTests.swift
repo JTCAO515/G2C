@@ -3,6 +3,13 @@ import Testing
 @testable import CJLioUser
 
 @MainActor struct LioWakeReceiptTests {
+    @Test func reduceMotionGoesDirectlyToTheGreeting() {
+        #expect(LioWakeCeremonyStage.dotting.visible(reduceMotion: true) == .greeting)
+        #expect(LioWakeCeremonyStage.waking.visible(reduceMotion: true) == .greeting)
+        #expect(LioWakeCeremonyStage.dotting.visible(reduceMotion: false) == .dotting)
+        #expect(LioWakeCeremonyStage.waking.visible(reduceMotion: false) == .waking)
+    }
+
     @Test func completionPersistsForThatAccountAndEnvironmentOnly() throws {
         let suite = "LioWakeReceiptTests.\(UUID())"
         let defaults = try #require(UserDefaults(suiteName: suite))
