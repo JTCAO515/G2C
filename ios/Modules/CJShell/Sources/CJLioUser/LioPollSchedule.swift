@@ -32,6 +32,10 @@ struct LioPollSchedule: Sendable {
         var pausedCheckInterval: Duration = .milliseconds(250)
         /// Interval of the future status probe; nil (the default) means there is none and nothing is probed.
         var probeInterval: Duration?
+        /// With a probe, a full read still happens at least this often (the slow safety net for what a probe cannot see).
+        var probeFallbackFullRead: Duration = .seconds(5)
+        /// Waits after a status probe the server limited (429) or that failed; same cap and jitter rules as full reads.
+        var probeBackoff: [Duration] = [.seconds(1), .seconds(2), .seconds(4), .seconds(8)]
 
         static let standard = Tuning()
     }
