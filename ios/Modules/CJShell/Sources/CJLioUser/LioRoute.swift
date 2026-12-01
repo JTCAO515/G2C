@@ -69,11 +69,13 @@ struct LioRoute: Hashable, Sendable, Identifiable {
 public enum LioTab: Hashable, Sendable {
     case chat, trips, tools, me
 
-    /// Chat, except that Debug builds accept `--lio-initial-tab tools` for local screenshots.
-    static func initial(arguments: [String] = ProcessInfo.processInfo.arguments) -> LioTab {
+    /// Debug builds accept an explicit initial tab for local screenshots.
+    static func initial(arguments: [String] = ProcessInfo.processInfo.arguments,
+                        defaultTab: @autoclosure () -> LioTab = .chat) -> LioTab {
         #if DEBUG
         if let index = arguments.firstIndex(of: "--lio-initial-tab"), index + 1 < arguments.count {
             switch arguments[index + 1] {
+            case "chat": return .chat
             case "trips": return .trips
             case "tools": return .tools
             case "memory", "me": return .me
@@ -81,7 +83,7 @@ public enum LioTab: Hashable, Sendable {
             }
         }
         #endif
-        return .chat
+        return defaultTab()
     }
 }
 
