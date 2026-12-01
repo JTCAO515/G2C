@@ -2,6 +2,118 @@ import XCTest
 
 /// #2004 Stay: only collected hotels, filtered by price band; "Add to trip" gives a notice.
 @MainActor extension LioToolsUITests {
+    @objc func testRedesignGroupsReorderTheSameCardsAndKeepTheirRoutes() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                    "--lio-taxi-preview", "--lio-nearby-preview", "--lio-nearby-essentials",
+                    "--lio-hotels-preview", "-lio.taxi.seen-guide.v1", "YES"]
+        let ids = ["show-cards", "translation", "taxi", "metro-guide", "hotels", "eat-play", "convenience", "money"]
+        let off = ["-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
+        func launch(_ arguments: [String]) {
+            app.launchArguments = base + arguments
+            app.launch()
+            XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
+        }
+        func capture(_ name: String) {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        func cards() -> [String] {
+            app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'lio.tools.' AND NOT identifier BEGINSWITH 'lio.tools.suggestion.'"))
+                .allElementsBoundByIndex.map(\.identifier)
+        }
+        launch(off)
+        let original = cards()
+        XCTAssertEqual(original, ids.map { "lio.tools." + $0 })
+        XCTAssertFalse(app.staticTexts["lio.tools.group.transit"].exists)
+        capture("ru-1-off")
+        app.terminate()
+
+        let enabled = ["--lio-rd-tools-groups", "--lio-rd-suggestion-moment", "3", "12"]
+        for language in ["en", "zh-Hans"] {
+            for appearance in ["light", "dark"] {
+                launch(enabled + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance])
+                XCTAssertEqual(Set(cards()), Set(original))
+                XCTAssertTrue(app.staticTexts["lio.tools.group.transit"].exists)
+                capture("ru-1-\(language)-\(appearance)")
+                if language == "en", appearance == "light" {
+                    for id in ids {
+                        let card = app.buttons["lio.tools." + id]
+                        for _ in 0..<8 where !card.isHittable { app.swipeUp() }
+                        for _ in 0..<8 where !card.isHittable { app.swipeDown() }
+                        XCTAssertTrue(card.isHittable, id)
+                        card.tap()
+                        let back = app.navigationBars.firstMatch.buttons.firstMatch
+                        XCTAssertTrue(back.waitForExistence(timeout: 6), id)
+                        back.tap()
+                    }
+                }
+                app.terminate()
+            }
+        }
+
+        launch(enabled + off + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let taxi = app.buttons["lio.tools.taxi"].frame
+        let metro = app.buttons["lio.tools.metro-guide"].frame
+        XCTAssertEqual(taxi.minX, metro.minX, accuracy: 1)
+        XCTAssertGreaterThan(metro.minY, taxi.maxY)
+        capture("ru-1-accessibility-single-column")
+    }
+
+    @objc func testRedesignToolsSuggestionsFollowStageAndHour() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                    "-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
+        let heading = app.staticTexts["lio.tools.suggestions.title"]
+        let suggested = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'lio.tools.suggestion.'"))
+        func launch(_ arguments: [String]) {
+            app.launchArguments = base + arguments
+            app.launch()
+            XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
+        }
+        func capture(_ name: String) {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        func checkOrder(_ expected: String...) {
+            XCTAssertEqual(suggested.allElementsBoundByIndex.map(\.identifier),
+                           expected.map { "lio.tools.suggestion." + $0 })
+        }
+        launch([])
+        XCTAssertFalse(heading.exists)
+        checkOrder()
+        capture("ru-2-off")
+        app.terminate()
+
+        let enabled = ["--lio-rd-tools-groups", "--lio-rd-suggestion-moment"]
+        launch(enabled + ["0", "12"])
+        XCTAssertTrue(heading.exists)
+        checkOrder("payment-guide", "metro-guide", "translation")
+        capture("ru-2-before-trip")
+        app.terminate()
+
+        launch(enabled + ["2", "11"])
+        checkOrder("show-cards", "translation")
+        capture("ru-2-lunch")
+        app.buttons["lio.tools.suggestion.show-cards"].tap()
+        XCTAssertTrue(app.buttons["lio.phrases.card.dining-menu"].waitForExistence(timeout: 6))
+        app.terminate()
+
+        launch(enabled + ["2", "15"])
+        checkOrder("translation", "metro-guide")
+        app.terminate()
+
+        launch(enabled + ["3", "12"])
+        XCTAssertFalse(heading.exists)
+        checkOrder()
+    }
+
     @objc func testStayListsCollectedHotelsAndFiltersByPrice() throws {
         continueAfterFailure = false
         func capture(_ app: XCUIApplication, _ name: String) {
