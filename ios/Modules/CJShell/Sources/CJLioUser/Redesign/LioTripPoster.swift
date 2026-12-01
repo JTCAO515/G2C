@@ -13,17 +13,22 @@ extension LioTheme {
         static let qr: CGFloat = 150
         static let routeHeight: CGFloat = 450
         static let citySeal: CGFloat = 120
+        static let routeStroke: CGFloat = 5
+        static let routeMarker: CGFloat = 44
+        static let qrQuietZone: CGFloat = 12
         static let cityTracking: CGFloat = 8
         static let labelTracking: CGFloat = 2
         static let quoteLeading: CGFloat = 22
 
+        static func cityFont(_ city: String, enlarged: Bool) -> Font {
+            .custom(LioRedesignFont.fontName(for: city), fixedSize: enlarged ? 320 : 200)
+        }
+
         enum Role {
-            case city, cityLarge, caption, metadata, stop, quote
+            case caption, metadata, stop, quote
 
             var font: Font {
                 switch self {
-                case .city: .system(size: 200, weight: .heavy, design: .serif)
-                case .cityLarge: .system(size: 320, weight: .heavy, design: .serif)
                 case .caption: .system(size: 28, weight: .semibold)
                 case .metadata: .system(size: 36, weight: .semibold)
                 case .stop: .system(size: 40, weight: .medium)
@@ -103,6 +108,15 @@ struct LioTripPoster: View {
 
     private var city: String { data.city?.nameZH ?? "中国" }
 
+    private var cityGlyph: String {
+        switch data.cityID {
+        case "beijing": "京"
+        case "shanghai": "沪"
+        case "guangzhou": "穗"
+        default: String(city.prefix(1))
+        }
+    }
+
     var body: some View {
         let cover = cover
         ZStack {
@@ -114,7 +128,6 @@ struct LioTripPoster: View {
                         .clipped()
                     VStack(spacing: 0) {
                         LioTheme.photoScrim.rotationEffect(.degrees(180))
-                        Spacer(minLength: 0)
                         LioTheme.photoScrim
                     }
                 } else {
@@ -140,7 +153,7 @@ struct LioTripPoster: View {
                     Image(decorative: qr, scale: 1)
                         .interpolation(.none)
                         .resizable()
-                        .padding(12)
+                        .padding(LioTheme.Share.qrQuietZone)
                         .frame(width: LioTheme.Share.qr, height: LioTheme.Share.qr)
                         .background(.white)
                 }
@@ -156,16 +169,13 @@ struct LioTripPoster: View {
         VStack(alignment: .leading, spacing: LioTheme.Share.gap) {
             HStack(alignment: .top) {
                 Text(verbatim: city)
-                    .font((template == .type ? LioTheme.Share.Role.cityLarge : .city).font)
+                    .font(LioTheme.Share.cityFont(city, enlarged: template == .type))
                     .minimumScaleFactor(0.4)
                     .lineLimit(1)
                 Spacer(minLength: LioTheme.Share.gap)
-                Text(String(city.prefix(1)))
-                    .font(LioTheme.Share.Role.stop.font)
+                LioSeal(cityGlyph, style: .solid, size: .large, accessibilityLabel: city)
+                    .scaleEffect(LioTheme.Share.citySeal / LioSeal.Size.large.sealWidth)
                     .frame(width: LioTheme.Share.citySeal, height: LioTheme.Share.citySeal)
-                    .foregroundStyle(LioTheme.onVermilion)
-                    .background(LioTheme.seal, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                    .rotationEffect(.degrees(-5))
             }
             let name = data.city?.nameEN ?? "China"
             let count = data.days.count
@@ -214,9 +224,10 @@ struct LioTripPoster: View {
             }
             var line = Path()
             line.addLines(locations)
-            context.stroke(line, with: .color(LioTheme.porcelain), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            context.stroke(line, with: .color(LioTheme.porcelain), style: StrokeStyle(lineWidth: LioTheme.Share.routeStroke, lineCap: .round))
             for (index, point) in locations.enumerated() {
-                let marker = CGRect(x: point.x - 22, y: point.y - 22, width: 44, height: 44)
+                let diameter = LioTheme.Share.routeMarker
+                let marker = CGRect(x: point.x - diameter / 2, y: point.y - diameter / 2, width: diameter, height: diameter)
                 context.fill(Path(ellipseIn: marker), with: .color(LioTheme.seal))
                 context.draw(Text(verbatim: String(index + 1)).font(LioTheme.Share.Role.caption.font)
                     .foregroundStyle(LioTheme.onVermilion), at: point)

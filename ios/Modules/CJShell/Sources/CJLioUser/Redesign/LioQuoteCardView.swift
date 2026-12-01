@@ -26,7 +26,7 @@ public struct LioQuoteCardView: View {
             HStack {
                 LioShareSignature(language: language, caption: .init(en: "Lio · Go2China", zh: "Lio · Go2China"))
                 Spacer()
-                LioSeal("印", style: .outline, size: .small)
+                LioSeal("印", style: .outline, size: .small, accessibilityLabel: language.text("Lio seal", "Lio 印章"))
                     .scaleEffect(2)
                     .accessibilityHidden(true)
             }
