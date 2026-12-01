@@ -116,6 +116,20 @@ struct LioTimelineProbeTests {
         }
     }
 
+    /// Polls `condition` every 2 ms until it holds (at most 20 s, then the test's own expectations report the shortfall).
+    private static func waitUntil(_ condition: () async -> Bool) async {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(20))
+        while ContinuousClock.now < deadline {
+            if await condition() { return }
+            try? await Task.sleep(for: .milliseconds(2))
+        }
+    }
+
+    private static func milliseconds(_ duration: Duration) -> Int {
+        let parts = duration.components
+        return Int(parts.seconds) * 1000 + Int(parts.attoseconds / 1_000_000_000_000_000)
+    }
+
     private final class Flag: @unchecked Sendable {
         private let lock = NSLock()
         private var value: Bool
@@ -229,13 +243,20 @@ struct LioTimelineProbeTests {
             probes: [.failure(LioStatusProbeError.rateLimited)])
         let stream = updates(backend, adaptive: polling(backend, tuning: tuning))
         let consumer = Task { await events(stream) }
-        try await Task.sleep(for: .milliseconds(130))
+        // Wait for the observer to have done its work rather than for a fixed time: a loaded CI runner (1600 tests
+        // in parallel) delays the timers, and the bounds below follow the time that really passed.
+        let began = ContinuousClock.now
+        await Self.waitUntil {
+            let probes = await backend.probeCount, reads = await backend.reads
+            return probes >= 2 && reads >= 3
+        }
+        let elapsed = Self.milliseconds(began.duration(to: .now))
         consumer.cancel()
         let seen = await consumer.value
         let probes = await backend.probeCount, reads = await backend.reads
-        // Backoff 10, 20, 40, 40 ... ms: at most a handful of probes in 130 ms (an unthrottled probe would make ~60).
-        #expect(probes >= 2 && probes <= 6, "probes: \(probes)")
-        #expect(reads >= 3 && reads <= 8, "the safety net every 25 ms, not a read per probe: \(reads)")
+        // Backoff 10, 20, 40, 40 ... ms: a handful of probes (an unthrottled probe would make one every 2 ms).
+        #expect(probes >= 2 && probes <= 4 + elapsed / 40, "probes: \(probes) in \(elapsed) ms")
+        #expect(reads >= 3 && reads <= 2 + elapsed / 25, "the safety net every 25 ms, not a read per probe: \(reads) in \(elapsed) ms")
         #expect(!seen.contains { $0.hasPrefix("failed") }, "429 is never shown to the person")
     }
 
@@ -305,11 +326,14 @@ struct LioTimelineProbeTests {
         tuning.probeFallbackFullRead = .milliseconds(20)
         let backend = Backend(pages: [.success(("", "sending"))], probes: [reading(0)])
         let consumer = Task { await events(updates(backend, adaptive: polling(backend, tuning: tuning))) }
-        try await Task.sleep(for: .milliseconds(110))
+        // As above: wait for the reads instead of a fixed time, and bound them by the time that really passed.
+        let began = ContinuousClock.now
+        await Self.waitUntil { await backend.reads >= 3 }
+        let elapsed = Self.milliseconds(began.duration(to: .now))
         consumer.cancel()
         _ = await consumer.value
         let reads = await backend.reads, probes = await backend.probeCount
-        #expect(reads >= 3 && reads <= 7, "a read about every 20 ms, none for the probes: \(reads)")
+        #expect(reads >= 3 && reads <= 2 + elapsed / 20, "a read about every 20 ms, none for the probes: \(reads) in \(elapsed) ms")
         #expect(probes > reads, "the probe ran far more often: \(probes)")
     }
 
