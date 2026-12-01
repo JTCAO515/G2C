@@ -371,9 +371,16 @@ class NationalLioPlanning:
                              scene=self.scene_context(binding,datetime.now(timezone.utc)))
         booking_unclear=False;question_fields=[];facts={};rejected=False
         read_only=ReadOnlyPlanningData()
+        from .lio_intake_skip import consult_flow,generic_first_question,skip_intake_enabled
+        skipped=(skip_intake_enabled(getattr(binding,'scope',None)) and getattr(binding,'message_sequence',None)==1
+                 and generic_first_question(text,turns=turns,refs=refs,previous=previous))
+        if skipped:
+            # A generic first question with no place, date or plan word: the intake can only answer "consult". Latency switch.
+            logging.getLogger('cj_usage.audit').info('LIO_INTAKE_SKIPPED run_id=%s',binding.run_id)
         with capture_rejected_intake(binding,check_running=lambda:worker._running(binding))as capture:
-            raw=''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
-                        (messages,system,worker.provider,len(turns)-1),message_refs=refs))
+            raw=(json.dumps(consult_flow()) if skipped else
+                 ''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
+                        (messages,system,worker.provider,len(turns)-1),message_refs=refs)))
             try:intake,question_fields,facts=parse_flow(raw,turns,refs,binding.message_id,previous,
                 schema=OptionalIntake,memory_offset=memory_offset,read_only=read_only)
             except DateSourceUnclear:

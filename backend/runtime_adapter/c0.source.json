@@ -107,7 +107,7 @@
     "backend/cj_api/local_lio_calendar_source.py": "2a23c23a88e719458bff00285a12986522a8c6c48b8fcdffea4c535712b56c0d",
     "backend/cj_api/local_lio_exploration.py": "4954ca53b2d4f6ca017d30427614be60acab5a181b6d3603b0dd2f591dd3871a",
     "backend/cj_api/local_lio_exploration_profile.py": "86997b7ddce5a3139e24f0803fe9a586e4a6569cf1d3877adad5fd5ae04f9ea8",
-    "backend/cj_api/local_lio_national.py": "ee0026b2a12f88c01273a08e6f1eb7c497a450eeeb0a63179b0b6cff5033c524",
+    "backend/cj_api/local_lio_national.py": "89f529a8d321bab1883cf7c989879acb2097ea25dc2669c8830b775f08156ee1",
     "backend/cj_api/local_lio_planning.py": "91bff568f35eb8ddf2f1fb1e0fe88132d5970db6c0a37a2aa196ef1494e0ff5a",
     "backend/cj_api/local_lio_provider_sources.py": "e660b41217d461c7dba4dbf29221829a3f7dfb0b8870d76080d0aeb35296a9b9",
     "backend/cj_api/local_lio_rich_calendar_source.py": "0c2a8d2595eb4368d5ea7002fc92ee40164a699229f38e09f9f8d839d27604e2",
@@ -137,7 +137,7 @@
     "eval/optimization/score_v2.py": "015fa9f21b418fe49a5ac07a5fb3027e0422620a6616029f2ba6438bfa1e9322",
     "tooling/optimization/uv.lock": "c3729fbcd04627cb07bde4f5f21b9c4fbfa4748b3d7468d550c7fc2af62bc343"
   },
-  "system_prompt_sha256": "6851d8e60d9139053653f6cf65cdfa3476b3a6456205de7c994b56e4c2f8e798",
+  "system_prompt_sha256": "250bfe3378ab5f45ccae033f38144df7948cda779e47662bf834296a156fcd4f",
   "task_sha256": "9d4376ba7512d6f3c0741036ae1bd0dda99752bbc9f8b8fb8dd7025c61a530ec",
   "task_version": "G2C-dialogue-cases.2",
   "tool_implementation_sha256": "3a841dd20a2656a59be3fc58b6858fcd3c89e7a3646aec2ca2b5852e6be89c33",
