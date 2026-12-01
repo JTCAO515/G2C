@@ -7,30 +7,45 @@ struct LioThinkingFixture: View {
     @State private var started = Date()
     private let redesignEyes = ProcessInfo.processInfo.arguments.contains("--lio-thinking-redesign")
 
+    private let arguments = ProcessInfo.processInfo.arguments
+    @State private var updated = false
+
     var body: some View {
         let language: LioLanguage = chinese ? .chinese : .english
-        let waiting = LioThinkingInput(.waiting(chinese ? "正在比较几家酒店的位置" : "Comparing where the hotels are"))
+        let reduceMotion = arguments.contains("--lio-thinking-reduced")
+        let snapshot = arguments.contains("--lio-thinking-stable") ? Date(timeIntervalSince1970: 1_000) : nil
+        let anchor = snapshot?.addingTimeInterval(-1) ?? started
+        let waiting = LioThinkingInput(.waiting(updated
+            ? (chinese ? "正在查看下一站" : "Checking your next stop")
+            : (chinese ? "正在比较几家酒店的位置" : "Comparing where the hotels are")))
         let planning = LioThinkingInput(.planningStarted(text: chinese ? "开始安排 3 天行程" : "Starting your 3-day plan", days: 3))
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                LioThinkingIndicator(since: started, progress: nil, planningDays: nil, language: language,
-                                     redesignEyesEnabled: redesignEyes)
-                LioThinkingIndicator(since: started.addingTimeInterval(-7), progress: nil, planningDays: nil, language: language,
-                                     redesignEyesEnabled: redesignEyes, redesignCategory: .place)
-                LioThinkingIndicator(since: started.addingTimeInterval(-16), progress: nil, planningDays: nil, language: language,
-                                     redesignEyesEnabled: redesignEyes)
-                LioThinkingIndicator(since: started.addingTimeInterval(-7), progress: waiting.progress,
+                LioThinkingIndicator(since: anchor, progress: nil, planningDays: nil, language: language,
+                                     redesignEyesEnabled: redesignEyes, presentationDate: snapshot)
+                LioThinkingIndicator(since: anchor.addingTimeInterval(-7), progress: nil, planningDays: nil, language: language,
+                                     redesignEyesEnabled: redesignEyes, redesignCategory: .place, presentationDate: snapshot)
+                LioThinkingIndicator(since: anchor.addingTimeInterval(-16), progress: nil, planningDays: nil, language: language,
+                                     redesignEyesEnabled: redesignEyes, presentationDate: snapshot)
+                LioThinkingIndicator(since: anchor.addingTimeInterval(-7), progress: waiting.progress,
                                      planningDays: waiting.planningDays, language: language,
-                                     redesignEyesEnabled: redesignEyes)
-                LioThinkingIndicator(since: started.addingTimeInterval(-7), progress: planning.progress,
+                                     redesignEyesEnabled: redesignEyes, presentationDate: snapshot)
+                LioThinkingIndicator(since: anchor.addingTimeInterval(-7), progress: planning.progress,
                                      planningDays: planning.planningDays, language: language,
-                                     redesignEyesEnabled: redesignEyes)
+                                     redesignEyesEnabled: redesignEyes, presentationDate: snapshot)
+                if reduceMotion {
+                    Button("Replace status") { updated = true }
+                        .accessibilityIdentifier("fixture.thinking.replace")
+                }
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(LioTheme.paper)
-        .preferredColorScheme(ProcessInfo.processInfo.arguments.contains("--lio-thinking-dark-acceptance") ? .dark : .light)
+        .preferredColorScheme(arguments.contains("--lio-thinking-dark-acceptance") ? .dark : .light)
+        .transformEnvironment(\.accessibilityReduceMotion) { system in
+            if reduceMotion { system = true }
+        }
     }
 }
 
