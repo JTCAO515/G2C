@@ -16,6 +16,12 @@ import XCTest
             app.launch()
             XCTAssertTrue(translation.waitForExistence(timeout: 8))
         }
+        func capture(_ label: String) {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = "ru-4-" + label
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+        }
         func checkDraft(_ prefix: String) {
             XCTAssertTrue(composer.waitForExistence(timeout: 8))
             XCTAssertEqual(composer.value as? String, prefix)
@@ -25,12 +31,14 @@ import XCTest
         }
         launch([])
         XCTAssertFalse(ask.exists)
+        capture("off")
         app.terminate()
 
         let enabled = ["--lio-rd-ask-lio"]
         launch(enabled)
         XCTAssertTrue(ask.waitForExistence(timeout: 8))
         XCTAssertLessThanOrEqual(ask.frame.maxY, tools.frame.minY + 1)
+        capture("tools")
         ask.tap()
         checkDraft("About travel tools:")
         app.terminate()
@@ -49,6 +57,7 @@ import XCTest
         XCTAssertTrue(station.waitForExistence(timeout: 6))
         station.tap()
         XCTAssertTrue(ask.waitForExistence(timeout: 6))
+        capture("metro")
         ask.tap()
         checkDraft("About Tiyu Xilu station on the Guangzhou metro:")
         app.terminate()
@@ -66,6 +75,7 @@ import XCTest
         XCTAssertFalse(ask.exists)
         app.buttons["lio.translation.keyboard-done"].tap()
         XCTAssertTrue(ask.waitForExistence(timeout: 5))
+        capture("translation")
         ask.tap()
         checkDraft("About this translation: Hello")
     }
