@@ -11,6 +11,7 @@ from cj_trip.calendar_history import CalendarUndo, protect_fixed
 from cj_trip.domain import Conflict, Trip, packed
 from cj_trip.lio_history import Undo
 from cj_trip.manual import ManualEdit
+from cj_trip.structured_v3 import place_matched, place_unverified, validate_document
 
 ROOT = Path(__file__).resolve().parents[3]
 FIXTURE = json.loads((ROOT/'contracts/trip/structured-examples.3.json').read_bytes())
@@ -110,3 +111,26 @@ def test_calendar_edit_keeps_the_independent_output_horizon_check_and_limits():
                                           selected_ids={'hotel-meetup'}, limits=limits)
     assert json.loads(candidate.content)['fixed_items'][0]['description'] == 'Original user replacement'
     assert any(c.code == 'PROTECTED_SCOPE_UNCHANGED' and c.status == 'PASS' for c in report.checks)
+
+
+def test_replacing_a_text_drops_the_place_check_of_the_old_name_and_keeps_the_other_items_checks():
+    document = deepcopy(FIXTURE['base'])
+    document['items'][0]['fixed'] = dict(state='known', value=False)
+    second = deepcopy(document['items'][0])
+    second['id'] = 'second-stop'
+    second['text'] = 'Temple of Heaven 天坛'
+    document['items'] += [second]
+    document['items'][0]['place'] = place_matched('2026-12-02T08:15:30Z', 'B000A8UIN8', '故宫博物院', '116.397029,39.917839')
+    document['items'][1]['place'] = place_unverified('2026-12-02T08:15:31Z')
+    validate_document(document)
+    trip = Trip('calendar-edit', 1, packed(document))
+    base = dict(request_id='calendar-edit-request', trip_id=trip.trip_id, expected_version=trip.version,
+                original_hash=sha256(trip.content).hexdigest())
+    request = dict(version='TRIP-scoped-request.1', **base, text='Replace the museum with Renmin Park 人民公园.',
+                   language='en', selection=dict(kind='items', item_ids=[document['items'][0]['id']]))
+    edit = dict(version=VERSION, **base, title=None, order=None,
+                changes=[dict(item_id=document['items'][0]['id'], field='text', value='Renmin Park 人民公园')])
+    after = replacement(trip, Request.parse(packed(request)), ManualEdit._parse(packed(edit), VERSION))
+    assert 'place' not in after['items'][0] and after['items'][0]['text'] == 'Renmin Park 人民公园'
+    assert after['items'][1]['place'] == document['items'][1]['place']          # untouched items keep theirs
+    validate_document(after)

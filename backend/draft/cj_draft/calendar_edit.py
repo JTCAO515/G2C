@@ -35,6 +35,7 @@ def replacement(trip, request, edit):
         raise Conflict('selected item unavailable, fixed or protection unknown')
     item = selected[0]
     item.update(text=value, verification='pending', evidence=[], source_category='unknown', source_refs=[])
+    item.pop('place', None)  # the Amap check was of the old name
     # Keep all original source records. Unselected items, schedules, calendar,
     # empty days, fixed flags and source bytes remain exactly unchanged.
     if after['calendar']['state'] == 'dated':

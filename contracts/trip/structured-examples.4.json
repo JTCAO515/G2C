@@ -5642,15 +5642,15 @@
     "contracts/trip/PROPOSAL-READ.md": "860e5cf5d5ef75682b493cb7ccaf02f846eaef631057faf8a34cfa42bac1b361",
     "contracts/trip/README.md": "ce3304cb71ea67d83c9c35cdeac3c72df6f6232ea4a09284b92d0836638bf169",
     "contracts/trip/STRUCTURED-V1.md": "84800174e8f45a2d7cc9aaae8bbd8db1d47dbc176a8aabef3b915326dade3d0d",
-    "contracts/trip/STRUCTURED-V3.md": "2c355fde6ba395a40d507c0adfcb3048b6c890351debd6b42a1fb20e0ee3d507",
-    "contracts/trip/check_structured_v3.py": "abcf360b3893e538576cbfa206391801b597eb5161bdc5b38251ae2e5dcac9e0",
-    "contracts/trip/structured-examples.3.json": "42d61cfb46ade738a47ecf3f52f98ace36aa8219907bc52574bff6ef41d4554e",
+    "contracts/trip/STRUCTURED-V3.md": "0a811fecf24f32572e734d12edeab776cc8ca591d35789eadb03250eb84946d1",
+    "contracts/trip/check_structured_v3.py": "6e518797f8476bb32b8c1fca945166a6c81af5835d38e4d616c2311787ffa41b",
+    "contracts/trip/structured-examples.3.json": "d741c95b87c826eea81b68a2bfaa4b507357eb62ecb94d90678f37a2372d10f4",
     "contracts/trip/structured-read-examples.2.json": "bc5590ec39a43279e77a87fdf95255d57380a60d3889976957a668e02c1c709e",
-    "contracts/trip/structured-read-schema.2.json": "7f00e58950c675468ea55d517830e926278f678832390c8af5a367f8de95f979",
-    "contracts/trip/structured-schema.3.json": "78c449b5ac1926ecd286cd601fef2df7744090477ff0cf9824ec72ee97358fb2",
+    "contracts/trip/structured-read-schema.2.json": "207edd6c3aa5e95143f6371c5fcd59c0ef9d04a75bf34de1359604c1f65ab928",
+    "contracts/trip/structured-schema.3.json": "927bc646b15ed7187d5046c6ea562078466c29d299c749c3b2427692c095d0a4",
     "backend/trip/cj_trip/structured.py": "6eecd19e3cee085c73e2fad5b5265e138da308a78b49522895be3d1a91f297f3",
     "backend/trip/cj_trip/structured_v2.py": "dd1e83a3ecc8f0234e5d65e94f8e034c4dd651f369aad5b7c606a61d86b95a57",
-    "backend/trip/cj_trip/structured_v3.py": "e56445f2957b81bd1753a3c13e9c43f17d389b758114c15d82f295e7ca5c1723"
+    "backend/trip/cj_trip/structured_v3.py": "be64a0ce18d12e64b9e086077017bb15c2026b2c223283b535a9157e5930b568"
   },
   "source_reject": [
     {

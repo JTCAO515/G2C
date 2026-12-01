@@ -15,7 +15,7 @@ no HTTP capability, writer, migration, account, resource, provider or authorizat
 | [rich-undo-schema.1.json](rich-undo-schema.1.json) | New canonical `TRIP-lio-undo.3` input, including the exact current content version |
 | [structured-examples.4.json](structured-examples.4.json) | Public synthetic positive/negative vectors and frozen legacy hashes |
 
-Frozen structured.1–3 and old reads/undo inputs are unchanged. Old decoders reject
+Frozen structured.1–3 and old reads/undo inputs are unchanged (the one additive exception, 2026-12: structured.3 items gained an optional `place`, see [STRUCTURED-V3.md](STRUCTURED-V3.md); the frozen hashes below were renewed for exactly the files that change was made in, and every old vector still passes unchanged). Old decoders reject
 new versions; there is no automatic flattening, calendar inference or legacy
 upgrade. The new read retains old content and original canonical hashes, including
 legacy calendar/day_count=null. Only structured.3/4 have explicit calendars.

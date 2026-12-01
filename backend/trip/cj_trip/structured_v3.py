@@ -1,11 +1,79 @@
 """Explicit day-ordinal calendars; no date, source or publishing inference."""
 from copy import deepcopy
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+import re
 
-from .structured import FieldRejected, _date, _fields, _text
+from cj_place.models import Coordinate, identifier as provider_id
+
+from .structured import FieldRejected, SourceRejected, _check, _date, _fields, _text
 from .structured_v2 import validate_document as validate_legacy_fields
 
 VERSION = 'structured.3'
+ITEM_FIELDS = frozenset({'id', 'text', 'verification', 'evidence', 'schedule', 'fixed', 'source_category', 'source_refs'})
+PLACE_FIELDS = {'unverified': frozenset({'state', 'provider', 'checked_at'}),
+                'matched': frozenset({'state', 'provider', 'checked_at', 'amap_id', 'name', 'coordinate', 'address'})}
+_CHECKED_AT = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z')
+
+
+def _checked_at(value, path):
+    """UTC seconds `YYYY-MM-DDTHH:MM:SSZ`: when the check ran. Format only; it is no evidence about the place."""
+    if type(value) is not str or _CHECKED_AT.fullmatch(value) is None:
+        raise FieldRejected(path, 'UTC second timestamp required')
+    try:
+        datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ')
+    except ValueError:
+        raise FieldRejected(path, 'valid UTC second timestamp required') from None
+
+
+def _place_coordinate(value, path):
+    _fields(value, {'raw', 'longitude', 'latitude', 'crs'}, path, 'lossless provider coordinate required')
+    try:
+        coordinate = Coordinate(value['raw'])
+    except (ValueError, TypeError):
+        raise FieldRejected(path, 'lossless GCJ-02 coordinate required') from None
+    if value != dict(raw=coordinate.raw, longitude=str(coordinate.longitude),
+                     latitude=str(coordinate.latitude), crs='GCJ-02'):
+        raise SourceRejected(path, 'raw GCJ-02 only; no conversion or rounding')
+
+
+def validate_place(place, path='place'):
+    """The optional item `place` (the result of checking the item's place name on Amap), shape only.
+
+    `unverified` says the check ran and found no strictly matching place (or could not run): provider and time
+    only. `matched` carries the provider's own id, name, original GCJ-02 coordinate and address (or null). It
+    never renames the item, adds no source and attests nothing about opening, booking or feasibility.
+    """
+    if type(place) is not dict or place.get('state') not in PLACE_FIELDS:
+        raise FieldRejected(path, 'unverified or matched place check required')
+    _fields(place, PLACE_FIELDS[place['state']], path, 'exact place check fields required')
+    if place['provider'] != 'amap':
+        raise FieldRejected(path + '.provider', 'amap required')
+    _checked_at(place['checked_at'], path + '.checked_at')
+    if place['state'] == 'matched':
+        try:
+            provider_id(place['amap_id'])
+        except (ValueError, TypeError):
+            raise FieldRejected(path + '.amap_id', 'provider identifier required') from None
+        _check(path + '.name', 'bounded explicit place name', _text, place['name'], 500)
+        _place_coordinate(place['coordinate'], path + '.coordinate')
+        if place['address'] is not None:
+            _check(path + '.address', 'bounded explicit address or null', _text, place['address'], 500)
+
+
+def place_unverified(checked_at):
+    result = dict(state='unverified', provider='amap', checked_at=checked_at)
+    validate_place(result)
+    return result
+
+
+def place_matched(checked_at, amap_id, name, raw, address=None):
+    """`raw` is the provider's original `longitude,latitude` text; longitude/latitude are derived from it."""
+    coordinate = Coordinate(raw)
+    result = dict(state='matched', provider='amap', checked_at=checked_at, amap_id=amap_id, name=name,
+                  coordinate=dict(raw=coordinate.raw, longitude=str(coordinate.longitude),
+                                  latitude=str(coordinate.latitude), crs='GCJ-02'), address=address)
+    validate_place(result)
+    return result
 
 
 def calendar_dates(start, count):
@@ -22,6 +90,7 @@ def legacy_validation_view(document):
                   sources=document['sources'], items=deepcopy(document['items']))
     dated = document['calendar']['state'] == 'dated'
     for item in result['items']:
+        item.pop('place', None)      # the optional place check is not part of the legacy grammar
         for edge in ('start', 'end'):
             event = item['schedule'][edge]
             index = event.pop('day_index')
@@ -55,8 +124,10 @@ def validate_document(document):
     if type(document['items']) is not list or not 1 <= len(document['items']) <= 60:
         raise FieldRejected('items', 'bounded structured items required')
     for index, item in enumerate(document['items']):
-        _fields(item, {'id', 'text', 'verification', 'evidence', 'schedule', 'fixed', 'source_category', 'source_refs'},
-                f'items[{index}]', 'exact structured item required')
+        has_place = type(item) is dict and 'place' in item
+        _fields(item, ITEM_FIELDS | {'place'} if has_place else ITEM_FIELDS, f'items[{index}]', 'exact structured item required')
+        if has_place:
+            validate_place(item['place'], f'items[{index}].place')
         _fields(item['schedule'], {'start', 'end'}, f'items[{index}].schedule', 'exact schedule required')
         for edge in ('start', 'end'):
             event = item['schedule'][edge]

@@ -9,6 +9,7 @@ import unittest
 from jsonschema import Draft202012Validator, FormatChecker
 from cj_trip.structured_v2 import validate_document as validate_legacy_fields
 from cj_trip.structured import validate_document as validate_legacy_v1
+from cj_trip.structured_v3 import validate_place
 from cj_trip.domain import packed
 
 HERE = Path(__file__).resolve().parent
@@ -39,6 +40,9 @@ def validate(document):
                   sources=document['sources'], items=[])
     for item in items:
         converted = deepcopy(item)
+        if 'place' in converted:
+            # Optional Amap check result: its own shape rules; the legacy grammar never sees it.
+            validate_place(converted.pop('place'))
         for edge in ('start', 'end'):
             event = item['schedule'][edge]
             index = event['day_index']

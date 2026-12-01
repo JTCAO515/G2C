@@ -265,6 +265,369 @@
           }
         }
       ]
+    },
+    {
+      "name": "place: unverified carrying a provider id",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "unverified",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: matched without coordinate",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: matched without address key",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: extra key",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号",
+            "rating": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: unknown state",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "partial",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: another provider",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "google",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: check time without the Z",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: check time is a date only",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: check time with an offset",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30+08:00",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: coordinate in WGS-84",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "WGS-84"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: coordinate numbers instead of text",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": 116.397029,
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: provider id with a space",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000 A8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: empty name",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: null instead of an object",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": null
+        }
+      ]
+    },
+    {
+      "name": "item: place misspelled as places",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "places"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
     }
   ],
   "semantic_reject": [
@@ -393,6 +756,110 @@
           }
         }
       ]
+    },
+    {
+      "name": "place: impossible check time",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-13-45T25:61:61Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: longitude/latitude not derived from raw",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917840",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: raw outside the valid range",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "200.000000,39.917839",
+              "longitude": "200.000000",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "place: latitude rounded away from raw",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.91784",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
     }
   ],
   "frozen_files_sha256": {
@@ -506,6 +973,79 @@
           ]
         }
       ]
+    },
+    {
+      "name": "item with a matched place check",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": "景山前街4号"
+          }
+        }
+      ]
+    },
+    {
+      "name": "item with an unverified place check",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "unverified",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "matched place without an address",
+      "changes": [
+        {
+          "path": [
+            "items",
+            0,
+            "place"
+          ],
+          "value": {
+            "state": "matched",
+            "provider": "amap",
+            "checked_at": "2026-12-02T08:15:30Z",
+            "amap_id": "B000A8UIN8",
+            "name": "故宫博物院",
+            "coordinate": {
+              "raw": "116.397029,39.917839",
+              "longitude": "116.397029",
+              "latitude": "39.917839",
+              "crs": "GCJ-02"
+            },
+            "address": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "old item without any place stays valid",
+      "changes": []
     }
   ]
 }
