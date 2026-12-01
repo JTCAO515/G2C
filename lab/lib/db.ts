@@ -1,0 +1,162 @@
+// One SQL entry for both places the lab runs: Neon Postgres on Vercel (DATABASE_URL) and an embedded
+// PGlite database on a laptop (lab/.data/pglite). Values that are objects go in as JSON text with ::jsonb.
+import { randomUUID } from 'node:crypto';
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+import snapshot from '../data/repo-snapshot.json';
+import { DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, type Settings } from './config';
+
+type Row = Record<string, any>;
+type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
+
+const SCHEMA = [
+  `create table if not exists questions (
+    id text primary key, subject text not null default 'dialogue', source text not null, author text not null,
+    locale text not null, scenario text not null, turns jsonb not null, checks jsonb not null default '{}',
+    why text, origin text, reference_answer text, priority int not null default 0,
+    status text not null default 'active', runs int not null default 0, avg_score double precision,
+    created_at timestamptz not null default now())`,
+  `create table if not exists prompts (
+    id text primary key, parent_id text, text_zh text not null, text_en text not null, author text not null,
+    rationale text, changes jsonb, created_at timestamptz not null default now())`,
+  `create table if not exists contestants (
+    id text primary key, label text not null, model text not null, thinking boolean not null default false,
+    prompt_id text not null, grp text not null, generation int not null default 0, parent_id text,
+    enabled boolean not null default true, protected boolean not null default false,
+    recommended boolean not null default false, created_at timestamptz not null default now())`,
+  `create table if not exists rounds (
+    id text primary key, question_id text not null, status text not null, disagreement double precision,
+    needs_review boolean not null default false, review_reason text, reviewed boolean not null default false,
+    error text, created_at timestamptz not null default now())`,
+  `create table if not exists answers (
+    id text primary key, round_id text not null, contestant_id text not null, prompt_id text,
+    blind_label text not null, transcript jsonb not null, final_text text, error text, latency_ms int,
+    input_tokens int, output_tokens int, rule_checks jsonb, rule_rate double precision,
+    jury_score double precision, composite double precision, wins int not null default 0,
+    losses int not null default 0, created_at timestamptz not null default now())`,
+  `create table if not exists judgments (
+    id text primary key, round_id text not null, judge_model text not null, raw text, ranking jsonb,
+    error text, created_at timestamptz not null default now())`,
+  `create table if not exists answer_scores (
+    answer_id text not null, judge_model text not null, dims jsonb, verdict text, reason text, quote text,
+    fact_issue text, overall double precision, primary key (answer_id, judge_model))`,
+  `create table if not exists reviews (
+    id text primary key, round_id text not null, pick_answer_id text, tie boolean not null default false,
+    rewrite text, note text, created_at timestamptz not null default now())`,
+  `create table if not exists rules (
+    id text primary key, text text not null, source text not null, status text not null default 'active',
+    round_id text, created_at timestamptz not null default now())`,
+  `create table if not exists usage (
+    day date not null, model text not null, calls int not null default 0, failures int not null default 0,
+    input_tokens bigint not null default 0, output_tokens bigint not null default 0, primary key (day, model))`,
+  `create table if not exists model_health (
+    model text primary key, consecutive_failures int not null default 0, disabled_until timestamptz,
+    last_error text)`,
+  `create table if not exists settings (key text primary key, value jsonb not null)`,
+  `create table if not exists events (
+    id bigserial primary key, at timestamptz not null default now(), kind text not null, message text not null,
+    ref text)`,
+];
+
+const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
+
+async function makeRunner(): Promise<Runner> {
+  const url = process.env.DATABASE_URL;
+  if (url) {
+    const { neon } = await import('@neondatabase/serverless');
+    const sql = neon(url);
+    return async (text, params = []) => (await sql.query(text, params as any[])) as Row[];
+  }
+  if (process.env.VERCEL) throw new Error('DATABASE_URL is required on Vercel');
+  const { PGlite } = await import('@electric-sql/pglite');
+  const dir = process.env.LAB_PGLITE_DIR || path.join(process.cwd(), '.data', 'pglite');
+  mkdirSync(path.dirname(dir), { recursive: true }); // PGlite creates the last folder only
+  const db = new PGlite(dir);
+  await db.waitReady;
+  return async (text, params = []) => (await db.query<Row>(text, params as any[])).rows;
+}
+
+async function raw(text: string, params: unknown[] = []): Promise<Row[]> {
+  g.__labRunner ??= makeRunner().catch((error) => {
+    g.__labRunner = undefined; // retry the connection on the next call instead of caching the failure
+    throw error;
+  });
+  return (await g.__labRunner)(text, params);
+}
+
+export async function q<T = Row>(text: string, params: unknown[] = []): Promise<T[]> {
+  await ready();
+  return (await raw(text, params)) as T[];
+}
+
+export async function one<T = Row>(text: string, params: unknown[] = []): Promise<T | undefined> {
+  return (await q<T>(text, params))[0];
+}
+
+export function newId(prefix: string): string {
+  return `${prefix}-${randomUUID().slice(0, 8)}`;
+}
+
+export function json(value: unknown): string {
+  return JSON.stringify(value ?? null);
+}
+
+function ready(): Promise<void> {
+  g.__labReady ??= (async () => {
+    for (const statement of SCHEMA) await raw(statement);
+    await seed();
+  })().catch((error) => {
+    g.__labReady = undefined;
+    throw error;
+  });
+  return g.__labReady;
+}
+
+async function seed() {
+  const [{ count }] = await raw('select count(*)::int as count from prompts');
+  if (count > 0) return;
+  const p = snapshot.prompts as Record<string, string>;
+  await raw(
+    `insert into prompts (id, text_zh, text_en, author, rationale) values ('p-baseline', $1, $2, 'repo', $3)`,
+    [p.zh_flat, p.en_flat, `现役 Lio 回答提示词（仓库 ${snapshot.source_commit.slice(0, 8)}，flat 版式）`],
+  );
+  for (const c of DEFAULT_CONTESTANTS) {
+    await raw(
+      `insert into contestants (id, label, model, thinking, prompt_id, grp, protected) values ($1,$2,$3,$4,'p-baseline',$5,$6)
+       on conflict (id) do nothing`,
+      [c.id, c.label, c.model, c.thinking, c.grp, !!c.protected],
+    );
+  }
+  for (const item of snapshot.questions) {
+    await raw(
+      `insert into questions (id, source, author, locale, scenario, turns, checks, origin)
+       values ($1, 'repo', 'repo', $2, $3, $4::jsonb, $5::jsonb, $6) on conflict (id) do nothing`,
+      [item.id, item.locale, item.scenario, json(item.turns), json(item.checks), item.origin],
+    );
+  }
+  await raw(`insert into settings (key, value) values ('main', $1::jsonb) on conflict (key) do nothing`, [
+    json(DEFAULT_SETTINGS),
+  ]);
+  await raw(`insert into events (kind, message) values ('seed', $1)`, [
+    `初始化：${snapshot.questions.length} 道题库题、${DEFAULT_CONTESTANTS.length} 个选手、现役提示词 ${snapshot.source_commit.slice(0, 8)}`,
+  ]);
+}
+
+export async function getSettings(): Promise<Settings> {
+  const row = await one<{ value: Partial<Settings> }>(`select value from settings where key = 'main'`);
+  return { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
+}
+
+export async function saveSettings(patch: Partial<Settings>) {
+  const next = { ...(await getSettings()), ...patch };
+  await q(`insert into settings (key, value) values ('main', $1::jsonb)
+           on conflict (key) do update set value = excluded.value`, [json(next)]);
+  return next;
+}
+
+export async function logEvent(kind: string, message: string, ref?: string) {
+  await q(`insert into events (kind, message, ref) values ($1, $2, $3)`, [kind, message, ref ?? null]);
+}
+
+export const invariants: string[] = snapshot.invariants;
+export const sourceCommit: string = snapshot.source_commit;

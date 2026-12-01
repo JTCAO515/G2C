@@ -1,0 +1,136 @@
+import Link from 'next/link';
+import { q, one } from '@/lib/db';
+import { VERDICTS, DIMENSIONS } from '@/lib/prompts';
+import type { CheckResult } from '@/lib/checks';
+import { submitReview } from './actions';
+import { fmt, ScoreTag, Scenario, SOURCE, Turns, when } from './ui';
+
+type AnswerRow = {
+  id: string; blind_label: string; contestant_id: string; label: string; model: string; thinking: boolean; grp: string;
+  transcript: { role: string; content: string }[]; final_text: string | null; error: string | null; rule_checks: CheckResult[] | null;
+  rule_rate: number | null; jury_score: number | null; composite: number | null; latency_ms: number | null; wins: number; losses: number;
+};
+type ScoreRow = { answer_id: string; judge_model: string; dims: Record<string, number>; verdict: string | null; reason: string | null; quote: string | null; fact_issue: string | null; overall: number };
+
+export async function RoundView({ roundId, reveal, reviewMode, basePath }: { roundId: string; reveal: boolean; reviewMode?: boolean; basePath: string }) {
+  const round = await one<{ id: string; question_id: string; created_at: string; disagreement: number | null; review_reason: string | null; reviewed: boolean; status: string; error: string | null }>(
+    `select * from rounds where id = $1`, [roundId]);
+  if (!round) return <p className="muted">找不到这一轮。</p>;
+  const question = await one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; why: string | null; reference_answer: string | null }>(
+    `select * from questions where id = $1`, [round.question_id]);
+  const answers = await q<AnswerRow>(
+    `select a.*, c.label, c.model, c.thinking, c.grp from answers a join contestants c on c.id = a.contestant_id
+     where a.round_id = $1 order by a.blind_label`, [roundId]);
+  const scores = await q<ScoreRow>(`select s.* from answer_scores s join answers a on a.id = s.answer_id where a.round_id = $1`, [roundId]);
+  const judgeErrors = await q<{ judge_model: string; error: string }>(`select judge_model, error from judgments where round_id = $1 and error is not null`, [roundId]);
+  const reviews = await q<{ pick_answer_id: string | null; tie: boolean; rewrite: string | null; note: string | null; created_at: string }>(
+    `select * from reviews where round_id = $1 order by created_at`, [roundId]);
+  const name = (a: AnswerRow) => (reveal ? `${a.label} · ${a.model}${a.thinking ? ' · 思考' : ''}` : `回答 ${a.blind_label}`);
+
+  return (
+    <div className="grid" style={{ gap: 16 }}>
+      <div className="card grid" style={{ gap: 8 }}>
+        <div className="tags">
+          {question && <Scenario id={question.scenario} />}
+          {question && <span className="tag">{question.locale === 'zh' ? '中文' : '英文'}</span>}
+          {question && <span className="tag accent">{SOURCE[question.source] ?? question.source}{question.source === 'generated' ? ` · ${question.author}` : ''}</span>}
+          {round.review_reason && <span className="tag warn">{round.review_reason}</span>}
+          {round.reviewed && <span className="tag good">已抽查</span>}
+          <span className="muted small" style={{ marginLeft: 'auto' }}>{when(round.created_at)} · 裁判分歧 {fmt(round.disagreement)} 分</span>
+        </div>
+        {question && <Turns turns={question.turns} />}
+        {question?.why && <div className="muted small">出题意图：{question.why}</div>}
+        <div className="actions small">
+          {question && <Link href={`/questions/${question.id}`}>这道题的全部记录</Link>}
+          <Link href={`${basePath}${basePath.includes('?') ? '&' : '?'}reveal=${reveal ? 0 : 1}`}>{reveal ? '隐藏模型名（盲评）' : '显示模型名'}</Link>
+        </div>
+      </div>
+
+      <div className="answers">
+        {answers.map((a) => {
+          const mine = scores.filter((s) => s.answer_id === a.id);
+          return (
+            <div className="answer" key={a.id}>
+              <div className="head">
+                <span>{name(a)}</span>
+                <span className="score"><ScoreTag value={a.composite} /></span>
+              </div>
+              {a.error ? (
+                <div className="tag bad">出错：{a.error}</div>
+              ) : (
+                <>
+                  {a.transcript.length > 2 && (
+                    <details>
+                      <summary>前面的对话（{a.transcript.length / 2 - 1} 轮）</summary>
+                      <div className="grid" style={{ gap: 4, marginTop: 6 }}>
+                        {a.transcript.slice(0, -1).map((m, i) => (
+                          <div className="turn" key={i}><b>{m.role === 'user' ? '游客' : 'Lio'}：</b>{m.content}</div>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                  <div className="body">{a.final_text}</div>
+                  <div className="tags">
+                    {(a.rule_checks ?? []).map((c) => (
+                      <span key={c.id} className={`tag ${c.passed ? 'good' : c.redLine ? 'bad' : 'warn'}`}>{c.passed ? '✓' : '✗'} {c.label}</span>
+                    ))}
+                  </div>
+                  <div className="small muted">代码检查 {fmt((a.rule_rate ?? 0) * 100)}% · 裁判均分 {fmt(a.jury_score)} · 名次胜 {a.wins} 负 {a.losses}{a.latency_ms ? ` · ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}</div>
+                  {mine.map((s) => (
+                    <div className="judge" key={s.judge_model}>
+                      <div className="tags">
+                        <span className="tag">{reveal ? s.judge_model : '裁判'}</span>
+                        <span className={`tag ${s.verdict === 'useful' ? 'good' : s.verdict === 'needs_work' ? 'warn' : 'bad'}`}>{VERDICTS[s.verdict ?? ''] ?? s.verdict}</span>
+                        <span className="tag">{DIMENSIONS.map((d) => `${d.name} ${s.dims?.[d.key] ?? '-'}`).join(' · ')}</span>
+                      </div>
+                      <div>{s.reason}</div>
+                      {s.quote && <div className="muted">“{s.quote}”</div>}
+                      {s.fact_issue && <div style={{ color: 'var(--bad)' }}>事实存疑：{s.fact_issue}</div>}
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {judgeErrors.length > 0 && <div className="small muted">裁判出错：{judgeErrors.map((j) => `${j.judge_model}（${j.error}）`).join('；')}</div>}
+
+      {reviews.length > 0 && (
+        <div className="card small grid" style={{ gap: 4 }}>
+          <b>你的抽查记录</b>
+          {reviews.map((r, i) => {
+            const picked = answers.find((a) => a.id === r.pick_answer_id);
+            return (
+              <div key={i}>
+                {when(r.created_at)}：{r.tie ? '差不多' : picked ? `选了 ${name(picked)}` : '未选'}
+                {r.note && ` · 意见：${r.note}`}{r.rewrite && ' · 改写了标准答案'}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <form action={submitReview} className="card grid" style={{ gap: 10 }}>
+        <input type="hidden" name="round_id" value={roundId} />
+        <input type="hidden" name="next" value={reviewMode ? 'queue' : 'stay'} />
+        <b>你的判断</b>
+        <div className="actions">
+          {answers.filter((a) => !a.error).map((a) => (
+            <label className="pick" key={a.id}><input type="radio" name="pick" value={a.id} /> {reveal ? a.label : a.blind_label} 最好</label>
+          ))}
+          <label className="pick"><input type="radio" name="pick" value="tie" /> 差不多</label>
+        </div>
+        <label className="field">
+          改写成我要的答案（保存为这道题的标准答案，裁判和提示词优化都会参考）
+          <textarea name="rewrite" defaultValue={question?.reference_answer ?? ''} placeholder="留空就不改" />
+        </label>
+        <label className="field">
+          一句意见（会变成一条规则，裁判打分和改提示词时都要遵守）
+          <input type="text" name="note" placeholder="例如：带行李的问题要先说换乘有没有电梯" />
+        </label>
+        <div className="actions"><button className="primary" type="submit">{reviewMode ? '提交，看下一条' : '提交'}</button></div>
+      </form>
+    </div>
+  );
+}

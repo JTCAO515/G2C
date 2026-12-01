@@ -1,0 +1,375 @@
+// The loop. One tick, within its time budget: write new questions when the pool runs low, play rounds
+// (every enabled contestant answers one question, code checks run, the jury scores blind), and every few
+// rounds let a reflector model propose a better prompt for the production model, which then competes too.
+import type { ModelMessage } from 'ai';
+import { runChecks, ruleRate, type QuestionChecks } from './checks';
+import { TICK_BUDGET_MS, type Settings } from './config';
+import { getSettings, invariants, json, logEvent, newId, one, q, saveSettings } from './db';
+import { callModel, chinaDates, parseJsonObject, vendorOf } from './models';
+import { contestantSystem, DIMENSIONS, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser } from './prompts';
+
+export type Question = {
+  id: string; source: string; locale: string; scenario: string; turns: string[]; checks: QuestionChecks;
+  reference_answer: string | null; priority: number; runs: number;
+};
+type Contestant = { id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean };
+type Prompt = { id: string; text_zh: string; text_en: string };
+
+const LABELS = 'ABCDEFGHIJ'.split('');
+
+function shuffle<T>(items: T[]): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+async function activeRules(): Promise<string[]> {
+  return (await q<{ text: string }>(`select text from rules where status = 'active' order by created_at`)).map((r) => r.text);
+}
+
+async function counter(key: string, add = 0): Promise<number> {
+  const row = await one<{ value: number }>(
+    `insert into settings (key, value) values ($1, to_jsonb($2::int)) on conflict (key)
+     do update set value = to_jsonb((settings.value)::int + $2::int) returning (value)::int as value`,
+    [key, add],
+  );
+  return row?.value ?? 0;
+}
+
+async function rotate(key: string, list: string[]): Promise<string> {
+  const n = await counter(`rotate:${key}`, 1);
+  return list[(n - 1) % list.length];
+}
+
+// ---------- lease: only one tick at a time ----------
+async function acquire(ms: number): Promise<boolean> {
+  await q(`insert into settings (key, value) values ('lease', to_jsonb(0::bigint)) on conflict do nothing`);
+  const row = await one(
+    `update settings set value = to_jsonb($1::bigint) where key = 'lease' and (value)::bigint < $2::bigint returning key`,
+    [Date.now() + ms, Date.now()],
+  );
+  return !!row;
+}
+async function release() {
+  await q(`update settings set value = to_jsonb(0::bigint) where key = 'lease'`);
+}
+
+export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[] };
+
+export async function tick(opts: { questionId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
+  const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
+  const settings = await getSettings();
+  if (settings.paused && !opts.force) return { ...report, skipped: '已暂停' };
+  const budget = opts.budgetMs ?? TICK_BUDGET_MS;
+  if (!(await acquire(budget + 60_000))) return { ...report, skipped: '上一轮还在跑' };
+  const started = Date.now();
+  try {
+    const roundsSoFar = await counter('rounds');
+    const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
+    if (!opts.questionId && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
+      try {
+        report.generated = await generateQuestions(settings, 5);
+      } catch (error) {
+        report.errors.push(`出题失败：${String((error as Error).message ?? error)}`);
+      }
+    }
+    let first = true;
+    // Start another round only while at least half the budget is left; a round takes up to a minute or two.
+    while (first || Date.now() - started < budget / 2) {
+      const question = await pickQuestion(first ? opts.questionId : undefined);
+      first = false;
+      if (!question) break;
+      try {
+        report.rounds.push(await runRound(question, settings));
+      } catch (error) {
+        report.errors.push(`第 ${report.rounds.length + 1} 轮失败：${String((error as Error).message ?? error)}`);
+        break;
+      }
+      const n = await counter('rounds', 1);
+      if (n % settings.evolveEvery === 0) {
+        try {
+          report.evolved = await evolve(settings);
+        } catch (error) {
+          report.errors.push(`进化失败：${String((error as Error).message ?? error)}`);
+        }
+      }
+      if (opts.questionId) break;
+    }
+  } finally {
+    await release();
+  }
+  if (report.errors.length) await logEvent('error', report.errors.join('；'));
+  return report;
+}
+
+// ---------- questions ----------
+export async function pickQuestion(id?: string): Promise<Question | undefined> {
+  if (id) return one<Question>(`select * from questions where id = $1`, [id]);
+  // JT's own questions that have not been answered yet always go first.
+  const mine = await one<Question>(`select * from questions where status = 'active' and priority > 0 and runs = 0 order by created_at limit 1`);
+  if (mine) return mine;
+  const roll = Math.random();
+  if (roll < 0.4) {
+    // The weakest questions for the production baseline get replayed so changes show up where they matter.
+    return one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
+  }
+  if (roll < 0.55) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
+    .then((x) => x ?? one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`));
+  return one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`);
+}
+
+export async function generateQuestions(settings: Settings, count: number): Promise<number> {
+  const model = await rotate('generator', settings.generators);
+  const weak = (await q<{ scenario: string; locale: string }>(
+    `select scenario, locale from questions where avg_score is not null group by scenario, locale order by avg(avg_score) asc limit 3`,
+  )).map((r) => `${r.scenario}/${r.locale}`);
+  const coverage = (await q<{ scenario: string; locale: string; n: number }>(
+    `select scenario, locale, count(*)::int as n from questions where status = 'active' group by scenario, locale order by scenario, locale`,
+  )).map((r) => `${r.scenario}/${r.locale} ${r.n}`).join('，');
+  const examples = (await q<{ turns: string[] }>(`select turns from questions where status = 'active' order by random() limit 12`)).map((r) => r.turns.join(' → '));
+  const reply = await callModel({
+    model, purpose: 'generate', context: { count },
+    system: generatorSystem(),
+    messages: [{ role: 'user', content: generatorUser({ count, weak, coverage, examples }) }],
+  });
+  const parsed = parseJsonObject<{ questions: { locale: string; scenario: string; turns: string[]; key_points?: string[][]; why?: string }[] }>(reply.text);
+  let added = 0;
+  for (const item of parsed.questions ?? []) {
+    if (!['zh', 'en'].includes(item.locale) || !Array.isArray(item.turns) || !item.turns.length || item.turns.some((t) => typeof t !== 'string' || !t.trim())) continue;
+    const exists = await one(`select id from questions where turns = $1::jsonb`, [json(item.turns)]);
+    if (exists) continue;
+    const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const require = (item.key_points ?? []).filter((g) => Array.isArray(g) && g.length).map((g) => g.map((w) => escape(String(w))));
+    await q(
+      `insert into questions (id, source, author, locale, scenario, turns, checks, why) values ($1,'generated',$2,$3,$4,$5::jsonb,$6::jsonb,$7)`,
+      [newId('q'), model, item.locale, item.scenario, json(item.turns), json(require.length ? { require } : {}), item.why ?? null],
+    );
+    added++;
+  }
+  await logEvent('generate', `${model} 出了 ${added} 道新题`);
+  return added;
+}
+
+// ---------- one round ----------
+async function playOne(contestant: Contestant, prompt: Prompt, question: Question) {
+  const { today, tomorrow } = chinaDates();
+  const system = contestantSystem(question.locale === 'zh' ? prompt.text_zh : prompt.text_en, today, tomorrow);
+  const transcript: { role: 'user' | 'assistant'; content: string }[] = [];
+  let latency = 0, inTok = 0, outTok = 0;
+  for (let i = 0; i < question.turns.length; i++) {
+    transcript.push({ role: 'user', content: question.turns[i] });
+    const reply = await callModel({
+      model: contestant.model, thinking: contestant.thinking, purpose: 'answer', maxOutputTokens: 2048,
+      system, messages: transcript as ModelMessage[],
+      context: { ...question, turnIndex: i, model: contestant.model },
+    });
+    transcript.push({ role: 'assistant', content: reply.text });
+    latency += reply.latencyMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
+  }
+  return { transcript, latency, inTok, outTok };
+}
+
+type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: string; fact_issue?: string } & Record<string, unknown>;
+
+export async function runRound(question: Question, settings: Settings): Promise<string> {
+  const contestants = await q<Contestant>(`select * from contestants where enabled order by grp desc, created_at`);
+  if (!contestants.length) throw new Error('没有启用的选手');
+  const roundId = newId('r');
+  await q(`insert into rounds (id, question_id, status) values ($1, $2, 'running')`, [roundId, question.id]);
+  const labels = shuffle(LABELS.slice(0, contestants.length));
+  const prompts = new Map((await q<Prompt>(`select id, text_zh, text_en from prompts`)).map((p) => [p.id, p]));
+
+  const played = await Promise.all(contestants.map(async (c, i) => {
+    const answerId = newId('a');
+    try {
+      const prompt = prompts.get(c.prompt_id);
+      if (!prompt) throw new Error(`缺少提示词 ${c.prompt_id}`);
+      const r = await playOne(c, prompt, question);
+      const finalText = r.transcript[r.transcript.length - 1].content;
+      const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText);
+      await q(
+        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate)
+         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12)`,
+        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks)],
+      );
+      return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true };
+    } catch (error) {
+      await q(
+        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, error) values ($1,$2,$3,$4,$5,'[]'::jsonb,$6)`,
+        [answerId, roundId, c.id, c.prompt_id, labels[i], String((error as Error).message ?? error).slice(0, 500)],
+      );
+      return { id: answerId, contestant: c, label: labels[i], transcript: [], checks: [], ok: false };
+    }
+  }));
+  const answered = played.filter((p) => p.ok);
+  if (!answered.length) {
+    await q(`update rounds set status = 'failed', error = '所有选手都没有答出来' where id = $1`, [roundId]);
+    throw new Error('所有选手都没有答出来');
+  }
+
+  // Jury: each judge sees every answer not written by its own vendor, blind and in shuffled order.
+  const rules = await activeRules();
+  const { today } = chinaDates();
+  const perAnswer = new Map<string, number[]>();
+  await Promise.all(settings.judges.map(async (judge) => {
+    const visible = shuffle(answered.filter((a) => vendorOf(a.contestant.model) !== vendorOf(judge)));
+    if (!visible.length) return;
+    const judgmentId = newId('j');
+    try {
+      const reply = await callModel({
+        model: judge, purpose: 'judge', context: { labels: visible.map((v) => v.label) }, maxOutputTokens: 4096,
+        system: judgeSystem(),
+        messages: [{ role: 'user', content: judgeUser({ locale: question.locale, scenario: question.scenario, turns: question.turns, today, rules, reference: question.reference_answer, answers: visible }) }],
+      });
+      const parsed = parseJsonObject<{ answers: JudgeAnswer[]; ranking?: string[] }>(reply.text);
+      await q(`insert into judgments (id, round_id, judge_model, raw, ranking) values ($1,$2,$3,$4,$5::jsonb)`,
+        [judgmentId, roundId, judge, reply.text.slice(0, 20000), json(parsed.ranking ?? [])]);
+      for (const item of parsed.answers ?? []) {
+        const target = visible.find((v) => v.label === item.label);
+        if (!target) continue;
+        const dims = Object.fromEntries(DIMENSIONS.map((d) => [d.key, Math.max(1, Math.min(4, Number(item[d.key]) || 1))]));
+        const mean = Object.values(dims).reduce((s, v) => s + v, 0) / DIMENSIONS.length;
+        const overall = ((mean - 1) / 3) * 100;
+        await q(
+          `insert into answer_scores (answer_id, judge_model, dims, verdict, reason, quote, fact_issue, overall) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8)
+           on conflict (answer_id, judge_model) do nothing`,
+          [target.id, judge, json(dims), item.verdict ?? null, item.reason ?? null, item.quote ?? null, item.fact_issue || null, overall],
+        );
+        perAnswer.set(target.id, [...(perAnswer.get(target.id) ?? []), overall]);
+      }
+      // Pairwise wins from this judge's ranking.
+      const ranking = (parsed.ranking ?? []).filter((l) => visible.some((v) => v.label === l));
+      for (let i = 0; i < ranking.length; i++) {
+        const winner = visible.find((v) => v.label === ranking[i])!;
+        await q(`update answers set wins = wins + $2, losses = losses + $3 where id = $1`, [winner.id, ranking.length - 1 - i, i]);
+      }
+    } catch (error) {
+      await q(`insert into judgments (id, round_id, judge_model, error) values ($1,$2,$3,$4)`,
+        [judgmentId, roundId, judge, String((error as Error).message ?? error).slice(0, 500)]);
+    }
+  }));
+
+  // Composite: code checks 25 %, jury 75 %; a red-line failure caps the answer at 30.
+  let spread = 0;
+  for (const a of answered) {
+    const scores = perAnswer.get(a.id) ?? [];
+    const jury = scores.length ? scores.reduce((s, v) => s + v, 0) / scores.length : null;
+    if (scores.length > 1) spread = Math.max(spread, Math.max(...scores) - Math.min(...scores));
+    const rate = ruleRate(a.checks);
+    let composite = jury === null ? rate * 100 : 0.25 * rate * 100 + 0.75 * jury;
+    if (a.checks.some((c) => c.redLine && !c.passed)) composite = Math.min(composite, 30);
+    await q(`update answers set jury_score = $2, composite = $3 where id = $1`, [a.id, jury, composite]);
+  }
+
+  const reasons: string[] = [];
+  if (question.priority > 0 && question.runs === 0) reasons.push('你出的题');
+  if (spread >= settings.reviewDisagreement) reasons.push(`裁判分歧 ${Math.round(spread)} 分`);
+  if (played.some((p) => !p.ok)) reasons.push('有选手出错');
+  // Random spot checks only while the queue is short, so a backlog never buries the rounds that matter.
+  const pending = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
+  if (!reasons.length && (pending?.n ?? 0) < 20 && Math.random() < settings.reviewRandomRate) reasons.push('随机抽查');
+  await q(`update rounds set status = 'done', disagreement = $2, needs_review = $3, review_reason = $4 where id = $1`,
+    [roundId, spread, reasons.length > 0, reasons.join('、') || null]);
+
+  const baseline = await one<{ composite: number }>(
+    `select composite from answers where round_id = $1 and contestant_id = 'lio-flash'`, [roundId]);
+  await q(
+    `update questions set runs = runs + 1,
+       avg_score = case when $2::double precision is null then avg_score
+                        when avg_score is null then $2 else avg_score * 0.6 + $2 * 0.4 end where id = $1`,
+    [question.id, baseline?.composite ?? null],
+  );
+  return roundId;
+}
+
+// ---------- evolution ----------
+export async function leaderboard(windowRounds = 60) {
+  return q<{
+    id: string; label: string; model: string; thinking: boolean; grp: string; generation: number; enabled: boolean;
+    protected: boolean; recommended: boolean; prompt_id: string; n: number; errors: number; composite: number | null;
+    jury: number | null; rules: number | null; wins: number; losses: number;
+  }>(
+    `with recent as (select id from rounds where status = 'done' order by created_at desc limit $1)
+     select c.id, c.label, c.model, c.thinking, c.grp, c.generation, c.enabled, c.protected, c.recommended, c.prompt_id,
+       count(a.id)::int as n, count(a.error)::int as errors, avg(a.composite) as composite, avg(a.jury_score) as jury,
+       avg(a.rule_rate) as rules, coalesce(sum(a.wins), 0)::int as wins, coalesce(sum(a.losses), 0)::int as losses
+     from contestants c left join answers a on a.contestant_id = c.id and a.round_id in (select id from recent)
+     group by c.id order by c.grp desc, avg(a.composite) desc nulls last`,
+    [windowRounds],
+  );
+}
+
+export async function evolve(settings: Settings): Promise<string | null> {
+  const board = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && c.n >= settings.minRoundsForChampion && c.composite !== null);
+  if (!board.length) {
+    await logEvent('evolve', `跳过：上线组还没有选手跑满 ${settings.minRoundsForChampion} 轮`);
+    return null;
+  }
+  const champion = board[0];
+  const prompt = await one<Prompt>(`select id, text_zh, text_en from prompts where id = $1`, [champion.prompt_id]);
+  if (!prompt) return null;
+  const worst = await q<{ id: string; round_id: string; final_text: string; composite: number; turns: string[]; question_id: string }>(
+    `select a.id, a.round_id, a.final_text, a.composite, qn.turns, qn.id as question_id from answers a
+     join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
+     where a.contestant_id = $1 and a.composite is not null order by a.created_at desc limit 40`,
+    [champion.id],
+  );
+  const lows = worst.sort((x, y) => x.composite - y.composite).slice(0, 6);
+  const failures: string[] = [];
+  for (const low of lows) {
+    const reasons = await q<{ reason: string; fact_issue: string | null }>(`select reason, fact_issue from answer_scores where answer_id = $1`, [low.id]);
+    const best = await one<{ final_text: string; composite: number }>(
+      `select final_text, composite from answers where round_id = $1 and composite is not null order by composite desc limit 1`, [low.round_id]);
+    failures.push([
+      `游客：${low.turns.join(' → ')}`,
+      `当前回答（${Math.round(low.composite)} 分）：${low.final_text}`,
+      `评审理由：${reasons.map((r) => r.reason + (r.fact_issue ? `（事实存疑：${r.fact_issue}）` : '')).join('；')}`,
+      best && best.composite > low.composite ? `同题最高分回答（${Math.round(best.composite)} 分）：${best.final_text}` : '',
+    ].filter(Boolean).join('\n'));
+  }
+  const references = (await q<{ turns: string[]; reference_answer: string }>(
+    `select turns, reference_answer from questions where reference_answer is not null order by created_at desc limit 5`,
+  )).map((r) => `游客：${r.turns.join(' → ')}\nJT 的答案：${r.reference_answer}`);
+  const model = await rotate('reflector', settings.reflectors);
+  const reply = await callModel({
+    model, purpose: 'reflect', maxOutputTokens: 12000, context: { promptZh: prompt.text_zh, promptEn: prompt.text_en },
+    system: reflectorSystem(invariants),
+    messages: [{ role: 'user', content: reflectorUser({ promptZh: prompt.text_zh, promptEn: prompt.text_en, failures, rules: await activeRules(), references }) }],
+  });
+  const proposal = parseJsonObject<{ zh: string; en: string; rationale?: string; changes?: string[] }>(reply.text);
+  const missing = invariants.filter((s) => !proposal.zh?.includes(s) || !proposal.en?.includes(s));
+  const tooLong = (proposal.zh?.length ?? 0) > prompt.text_zh.length * 1.6 || (proposal.en?.length ?? 0) > prompt.text_en.length * 1.6;
+  if (!proposal.zh || !proposal.en || missing.length || tooLong) {
+    await logEvent('evolve', `${model} 的提案被拒：${missing.length ? `删改了 ${missing.length} 条底线句` : tooLong ? '太长' : '缺少中文或英文版'}`);
+    return null;
+  }
+  const promptId = newId('p');
+  await q(`insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes) values ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
+    [promptId, prompt.id, proposal.zh, proposal.en, model, proposal.rationale ?? null, json(proposal.changes ?? [])]);
+  const parent = await one<Contestant>(`select * from contestants where id = $1`, [champion.id]);
+  const generation = (parent?.generation ?? 0) + 1;
+  const contestantId = newId('v');
+  await q(
+    `insert into contestants (id, label, model, thinking, prompt_id, grp, generation, parent_id) values ($1,$2,$3,$4,$5,'prod',$6,$7)`,
+    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, champion.model, champion.thinking, promptId, generation, champion.id],
+  );
+  // Keep at most maxProdVariants evolved prod contestants: retire the weakest one that has had a fair run.
+  const variants = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && !c.protected && c.generation > 0);
+  if (variants.length > settings.maxProdVariants) {
+    const loser = variants.filter((v) => v.n >= settings.minRoundsForChampion && v.id !== contestantId && v.composite !== null)
+      .sort((a, b) => (a.composite ?? 0) - (b.composite ?? 0))[0];
+    if (loser) {
+      await q(`update contestants set enabled = false where id = $1`, [loser.id]);
+      await logEvent('retire', `淘汰 ${loser.label}（近期 ${Math.round(loser.composite ?? 0)} 分）`, loser.id);
+    }
+  }
+  await logEvent('evolve', `${model} 针对 ${champion.label} 提出新提示词：${proposal.rationale ?? ''}`.slice(0, 600), contestantId);
+  return contestantId;
+}
+
+export async function setPaused(paused: boolean) {
+  await saveSettings({ paused });
+}

@@ -1,0 +1,28 @@
+{
+  "name": "lio-lab",
+  "private": true,
+  "description": "Lio Lab: an always-on self-question, multi-model answer and scoring workbench for Lio (CJ Agent).",
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "loop": "node scripts/loop.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "3.0.97",
+    "@electric-sql/pglite": "0.6.1",
+    "@neondatabase/serverless": "1.2.2",
+    "ai": "7.0.186",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5.9"
+  }
+}
