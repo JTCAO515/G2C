@@ -21,8 +21,8 @@ from cj_api.local_worker_context import checker_for
 from cj_message.auth_boundary import Boundary
 from cj_message.travel import ABI
 from runtime_adapter.contract import encode
+import local_history_pg as harness  # first: it puts the repository scripts directory on sys.path
 import dev_auth
-import local_history_pg as harness
 import local_run_context
 import run_worker
 
