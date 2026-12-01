@@ -121,7 +121,7 @@ services:
       - pgsock:/run/g2c-pg:ro
       - demoauth:/run/g2c-demo
       - control:/control:ro
-      - controlbudget:/control/budget
+      - controlbudget:/control/budget${RIG_BUDGET_RO:-}
       - heartbeat:/heartbeat
       - budget:/home/cj/.local/share/g2c/m4-real-services
       - rejected:/rejected-intakes
