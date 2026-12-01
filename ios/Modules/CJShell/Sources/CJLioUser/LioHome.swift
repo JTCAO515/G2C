@@ -1323,7 +1323,7 @@ public struct LioHome<MenuContent: View>: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 4) {
                 Spacer(minLength: dynamicTypeSize.isAccessibilitySize ? 12 : 64)
-                if turn.status == .failed(.notSent), consent.allowsAIProcessing {
+                if turn.status == .failed(.notSent) || turn.status == .failed(.busy), consent.allowsAIProcessing {
                     Button {
                         if turn.id == conversation.turns.last?.id { followsAnswer = true }
                         conversation.resend(turn.id)
@@ -1715,6 +1715,11 @@ public struct LioHome<MenuContent: View>: View {
     @ViewBuilder
     private func messageStatus(_ turn: LioTurn) -> some View {
         switch turn.status {
+        case .working(.queued):
+            Text(language.text("It’s busy right now. You’re in the queue.", "人有点多，正在排队"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .accessibilityIdentifier("lio.queued")
         case .thinking, .working:
             let input = LioThinkingInput(turn.exploration?.progress)
             LioThinkingIndicator(since: timing.indicatorStart(turn.id), progress: input.progress, planningDays: input.planningDays,
@@ -1727,6 +1732,8 @@ public struct LioHome<MenuContent: View>: View {
             let message = switch failure {
             case .notSent: language.text("Message couldn’t be sent. Check your connection and tap to try again.",
                                          "消息没发出去。检查网络后，点感叹号重发。")
+            case .busy: language.text("It’s still busy. The message wasn’t sent; tap to try again.",
+                                      "人还是有点多，消息没发出去。点感叹号再试一次。")
             case .invalidInput: language.text("This message couldn’t be sent. Please try a different message.",
                                               "这条消息没发出去，请换个说法再试。")
             case .dailyLimit: language.text("You’ve used all your questions for today. Try again tomorrow.",
