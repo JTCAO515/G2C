@@ -24,22 +24,7 @@ struct LioQuestionForm: View {
                 }
                 .accessibilityElement(children: .contain)
             }
-            Button {
-                onSend(draft.jointReply)
-            } label: {
-                RunReadableText(text: language.text("Done, continue", "好了，继续"), style: .headline,
-                                color: canSend && !draft.jointReply.isEmpty
-                                    ? LioTheme.onVermilion : LioTheme.inkSecondary)
-
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.vertical, LioTheme.Spacing.sm)
-                    .frame(maxWidth: .infinity, minHeight: 44)
-                    .padding(.horizontal, LioTheme.Spacing.sm)
-            }
-            .buttonStyle(LioQuestionSubmitStyle())
-            .disabled(!canSend || draft.jointReply.isEmpty)
-            .accessibilityLabel(language.text("Done, continue", "好了，继续"))
-            .accessibilityIdentifier("lio.questions.continue")
+            LioQuestionContinueButton(draft: $draft, language: language, canSend: canSend, onSend: onSend)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.questions.\(draft.messageID)")
@@ -83,6 +68,33 @@ struct LioQuestionForm: View {
         .accessibilityLabel(option.displayText)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("lio.questions.\(draft.messageID).\(option.id)")
+    }
+}
+
+/// Both presentations submit the same current draft through the same action.
+struct LioQuestionContinueButton: View {
+    @Binding var draft: LioQuestionDraft
+    let language: LioLanguage
+    let canSend: Bool
+    let onSend: (String) -> Void
+
+    var body: some View {
+        Button {
+            onSend(draft.jointReply)
+        } label: {
+            RunReadableText(text: language.text("Done, continue", "好了，继续"), style: .headline,
+                            color: canSend && !draft.jointReply.isEmpty
+                                ? LioTheme.onVermilion : LioTheme.inkSecondary)
+
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, LioTheme.Spacing.sm)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+        }
+        .buttonStyle(LioQuestionSubmitStyle())
+        .disabled(!canSend || draft.jointReply.isEmpty)
+        .accessibilityLabel(language.text("Done, continue", "好了，继续"))
+        .accessibilityIdentifier("lio.questions.continue")
     }
 }
 
