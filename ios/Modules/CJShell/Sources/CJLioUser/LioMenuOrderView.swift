@@ -63,6 +63,8 @@ struct LioMenuOrderView: View {
                         Text(problem)
                             .foregroundStyle(LioTheme.danger)
                             .accessibilityIdentifier("lio.menu.failed")
+                            .lioStateNotice(cameraProblem == nil && failure == .offline ? .offline : .error,
+                                            title: problem, identifier: "lio.menu.failed")
                     }
                 }
             }

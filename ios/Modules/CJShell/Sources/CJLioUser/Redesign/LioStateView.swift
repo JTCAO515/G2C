@@ -69,4 +69,13 @@ extension LioStateView where Message == EmptyView, Action == EmptyView {
         self.init(kind: kind, title: title, identifier: identifier, action: { EmptyView() })
     }
 }
+extension View {
+    @ViewBuilder func lioStateNotice(_ kind: LioStateKind, title: String, identifier: String) -> some View {
+        if LioStateKind.redesignEnabled {
+            LioStateView(kind: kind, title: title, identifier: identifier)
+        } else {
+            self
+        }
+    }
+}
 #endif
