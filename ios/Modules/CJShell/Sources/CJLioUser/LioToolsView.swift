@@ -86,7 +86,8 @@ struct LioToolsView: View {
         }
         #endif
         let (profile, today) = context.travelProfile(now: now)
-        let phase = LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: today)
+        let phase = profile.tripPhase
+            ?? LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: today)
         return (phase.stage, Calendar.autoupdatingCurrent.component(.hour, from: now))
     }
 
