@@ -355,6 +355,21 @@ def _drop_wish_items(items):
     return dropped
 
 
+def _drop_unknown_known_fixed_values(items):
+    """CJ_LIO_FIXED_PARTIAL_SAVE (the caller passes lenient_fixed only for its accounts): a fixed item value the model ALSO
+    declared unknown or uncertain is dropped, never kept. Without this the whole intake is refused ("unknown flat fact cannot
+    also be known", Hong Kong v3 plan3 2026-12-02 05:00). Dropping invents nothing: the item becomes incomplete and partial
+    save names it in the follow-up instead of locking it. Returns how many values were dropped."""
+    from cj_agent.lio_intake_flat_schema import FIXED_VALUES
+    count=0
+    for item in items:
+        declared=set(item.get('unknown_fields')or())|set(item.get('uncertain_fields')or{})
+        for path in FIXED_VALUES:
+            if path in declared and item.get(path) is not None:
+                item[path]=None;count+=1
+    return count
+
+
 def _normalize_optional_fixed_items(items,turns):
     paths=('start_place','end_place')
     endpoints=tuple(edge+'_'+part for edge in ('start','end') for part in ('date','time','timezone','place'))
@@ -554,7 +569,7 @@ def _restore_duration_source(value,turns):
     return 1
 
 
-def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_offset=0,read_only=None):
+def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_offset=0,read_only=None,lenient_fixed=False):
     value=decode(raw.encode() if type(raw)is str else raw)
     emptied=_drop_empty_field_sources(value)
     restored=_restore_duration_source(value,turns)if emptied else 0
@@ -606,6 +621,11 @@ def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_off
             import logging
             logging.getLogger('cj_usage.audit').info('LIO_INTAKE_FIXED_ITEMS message_id=%s count=%s items=%s',message_id,
                 len(data['fixed_items']),';'.join(fixed_items_structure(data['fixed_items'])))
+        if lenient_fixed:
+            dropped=_drop_unknown_known_fixed_values(data['fixed_items'])
+            if dropped:
+                import logging
+                logging.getLogger('cj_usage.audit').info('LIO_INTAKE_FIXED_UNKNOWN_KNOWN_DROPPED message_id=%s count=%s',message_id,dropped)
         wishes=_drop_wish_items(data['fixed_items'])
         if wishes:
             import logging

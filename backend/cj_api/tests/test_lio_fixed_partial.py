@@ -8,7 +8,7 @@ from dataclasses import replace
 
 from cj_api.lio_fixed_partial import MAX_NAME_CHARS, MAX_NAMES, followup_text, nameable, partial_save_enabled
 from cj_api.local_app import ISSUER, scope_for
-from test_lio_planning_flow import context, flow, original, run
+from test_lio_planning_flow import answer, context, flow, original, run
 
 FIRST = '去成都玩三天'
 DATE_REPLY = '从明天开始。'
@@ -347,3 +347,39 @@ class ProjectionRefusal(unittest.TestCase):
         self.assertEqual(projection_reason(ValueError('duplicate item')), 'duplicate_fixed')
         other = projection_reason(ValueError('value 第二天颐和园 is not allowed'))
         self.assertRegex(other, r'^other_[0-9a-f]{12}$')
+
+
+class ModelConflicts(unittest.TestCase):
+    """Hong Kong 2026-12-02 05:00 with step 8: v3 plan3 intake refused (unknown_known_conflict), v2 plan2d answered the
+    timezone question (FixedTimezoneConflict). Both stop at a fixed wish the model structured inconsistently."""
+
+    def run_case(self, item, *, on):
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: on), \
+                self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            published, events, _, _ = scenario([item], tail=WISH_TEXT, env={})
+        return published, events, '\n'.join(logs.output)
+
+    def test_a_value_also_declared_unknown_is_dropped_and_the_item_named(self):
+        item = loose_item('颐和园', '第二天颐和园', start_time='10:00', unknown_fields=['start_date', 'start_time', 'end_time'])
+        published, _, logs = self.run_case(item, on=False)
+        self.assertEqual(published, [])
+        self.assertIn('code=unknown_known_conflict', logs)
+        published, events, logs = self.run_case(item, on=True)
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertNotIn('第二天颐和园', [i['description'] for i in details.fields['fixed_items']])
+        self.assertIn('「第二天颐和园」', details.followup)
+        self.assertIn('LIO_INTAKE_FIXED_UNKNOWN_KNOWN_DROPPED', logs)
+        self.assertNotIn('颐和园', logs)
+
+    def test_an_unresolved_timezone_on_a_wish_is_set_aside_and_named(self):
+        item = loose_item('颐和园', '第二天颐和园', unknown_fields=['start_date', 'start_time', 'end_time', 'start_timezone'])
+        published, events, _ = self.run_case(item, on=False)
+        self.assertEqual(published, [])
+        self.assertIn('时区', answer(events))
+        published, events, logs = self.run_case(item, on=True)
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertIn('「第二天颐和园」', details.followup)
+        self.assertEqual(len(details.fields['fixed_items']), 1)                # the complete meetup stays locked
+        self.assertIn('reason=fixed_timezone', logs)

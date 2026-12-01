@@ -382,7 +382,8 @@ class NationalLioPlanning:
                  ''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
                         (messages,system,worker.provider,len(turns)-1),message_refs=refs)))
             try:intake,question_fields,facts=parse_flow(raw,turns,refs,binding.message_id,previous,
-                schema=OptionalIntake,memory_offset=memory_offset,read_only=read_only)
+                schema=OptionalIntake,memory_offset=memory_offset,read_only=read_only,
+                lenient_fixed=partial_save_enabled(getattr(binding,'scope',None)))
             except DateSourceUnclear:
                 return self._answer(worker,binding,state,original.locale,
                     '这个日期表达我还拿不准，可以给出具体的年月日吗？',
@@ -607,11 +608,19 @@ class NationalLioPlanning:
             return self._answer(worker,binding,state,original.locale,
                 '行程开始日与已给的到达日不同，行程范围应从哪一天算起？',
                 'The trip start and arrival dates differ. Which date should define the itinerary range?')
-        except FixedTimezoneConflict:
-            state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
-            return self._answer(worker,binding,state,original.locale,
-                '这项固定安排的时区与目的地不同或不明确，请确认应使用哪个时区；尚未保存。',
-                'The fixed arrangement has a different or unclear timezone. Please confirm which timezone to use; nothing has been saved.')
+        except FixedTimezoneConflict as error:
+            # CJ_LIO_FIXED_PARTIAL_SAVE: an item whose timezone is unresolved (often a sightseeing wish the model marked as a
+            # fixed appointment, Hong Kong v2 plan2d 2026-12-02 05:00) is set aside and named like any refused item.
+            salvaged=salvage_fixed(intake,city,turns,binding) if partial else None
+            if salvaged is not None and not nameable([item.get('description') for item in salvaged[3]]):salvaged=None
+            if salvaged is None:
+                state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
+                return self._answer(worker,binding,state,original.locale,
+                    '这项固定安排的时区与目的地不同或不明确，请确认应使用哪个时区；尚未保存。',
+                    'The fixed arrangement has a different or unclear timezone. Please confirm which timezone to use; nothing has been saved.')
+            intake,fields,checked,dropped_fixed=salvaged
+            logging.getLogger('cj_usage.audit').info('LIO_FIXED_PROJECTION_SALVAGED run_id=%s reason=fixed_timezone kept=%s dropped=%s',
+                binding.run_id,len(fields.get('fixed_items',[])),len(dropped_fixed))
         except DateDurationConflict:
             state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
             return self._answer(worker,binding,state,original.locale,
