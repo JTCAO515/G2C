@@ -59,6 +59,33 @@ def test_switch_is_off_unless_exactly_one():
         perf_stream_enabled()
 
 
+def test_the_subject_list_narrows_the_switch_to_named_accounts():
+    from cj_api.local_app import ISSUER, scope_for
+    named, other = scope_for(ISSUER, 'named-account'), scope_for(ISSUER, 'other-account')
+    with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM': '1'}):
+        os.environ.pop('CJ_LIO_PERF_STREAM_SUBJECTS_JSON', None)
+        assert perf_stream_enabled(other) is True and perf_stream_enabled() is True  # no list: everybody
+        with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': '["named-account"]'}):
+            assert perf_stream_enabled(named) is True
+            assert perf_stream_enabled(other) is False and perf_stream_enabled() is False
+        with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': '[]'}):
+            assert perf_stream_enabled(named) is False  # an empty list names nobody
+        for bad in ('not json', '{"a":1}', '[1]', '[""]', '"named-account"', 'null', '[' * 100000, '["x",' * 50000):
+            with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': bad}):
+                assert perf_stream_enabled(named) is False, bad
+    with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM': '0', 'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': '["named-account"]'}):
+        assert perf_stream_enabled(named) is False  # the list never turns the switch on
+
+
+def test_the_worker_honours_the_list_per_run():
+    # Stream relay reads the RUN at most every 0.25 s only for a named account.
+    binding_scope = 'scope'
+    with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM': '1', 'CJ_LIO_PERF_STREAM_SUBJECTS_JSON': '["someone-else"]'}):
+        assert stream_reads_with_env() >= 60  # `scope` is not named: the old per-chunk reads
+    with patch.dict(os.environ, {'CJ_LIO_PERF_STREAM': '1'}):
+        assert stream_reads_with_env() < 20
+
+
 def test_same_committed_text_with_the_switch_on_and_off():
     status_off, off, reads_off = run(None)
     status_on, on, reads_on = run('1')
@@ -84,6 +111,18 @@ def stream_reads(switch):
     with patch.dict(os.environ, env), patch.object(worker_module.time, 'monotonic', Clock()):
         got = list(worker._stream_source(binding, lambda: (c for c in CHUNKS), draft=False))
     assert got == CHUNKS
+    return len(reads)
+
+
+def stream_reads_with_env():
+    runs = Service(MemoryRepository(), lambda _: True)
+    worker = RunWorker(scope='scope', messages=Messages('x'), runs=runs, provider=None, drafts=Drafts())
+    binding = Binding('scope', 'chat', 'g', 'm', 'r', 1)
+    reads = []
+    worker.runs.snapshot = lambda b: (reads.append(1), type('S', (), {'status': 'running'})())[1]
+    worker._step = lambda b, invoke, **kw: (None, invoke())
+    with patch.object(worker_module.time, 'monotonic', Clock()):
+        list(worker._stream_source(binding, lambda: (c for c in CHUNKS), draft=False))
     return len(reads)
 
 
