@@ -193,7 +193,8 @@ private final class LioSignedChatSessions {
         return LioService.signedConversation(client, destination: destination, version: version,
                                              answerLayout: LioAnswerLayoutFeature.enabledInBuild,
                                              answerRich: LioAnswerRichFeature.enabledInBuild,
-                                             adaptivePolling: LioAdaptivePollingFeature.enabledInBuild, readFailed: { error in
+                                             adaptivePolling: LioAdaptivePollingFeature.enabledInBuild,
+                                             timelineProbe: LioTimelineProbeFeature.enabledInBuild, readFailed: { error in
             let observation = client.lastObservation.flatMap { $0.kind == .timeline ? $0 : nil }
             notes.record(error: error, stage: .timeline, observation: observation)
         }, didCreate: didCreate)

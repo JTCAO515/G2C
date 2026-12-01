@@ -153,6 +153,7 @@ struct LioTimelinePage: Sendable {
 extension LioService {
     /// `readFailed` adds an on-device note for a failed timeline read; the failure itself is unchanged.
     public static func signedTimeline(_ client: LioTimelineHTTP, adaptivePolling: Bool = false,
+                                      timelineProbe: Bool = false,
                                       readFailed: (@MainActor @Sendable (any Error) -> Void)? = nil) -> LioService {
         timeline(send: { original in
             try await signedSend(client, original, readFailed: readFailed)
@@ -160,7 +161,7 @@ extension LioService {
             try await noted(readFailed) {
                 try await client.timeline(conversationID: id, before: before)
             }
-        }, adaptive: adaptivePolling ? .standard() : nil)
+        }, adaptive: adaptivePolling ? .standard(probe: statusProbe(client), probeSwitch: timelineProbe) : nil)
     }
 
     public static func signedConversation(_ client: LioTimelineHTTP, destination: LioTimelineWire.V2Destination,
@@ -168,6 +169,7 @@ extension LioService {
                                           answerLayout: Bool = false,
                                           answerRich: Bool = false,
                                           adaptivePolling: Bool = false,
+                                          timelineProbe: Bool = false,
                                           readFailed: (@MainActor @Sendable (any Error) -> Void)? = nil,
                                           didCreate: @escaping @Sendable (String) async -> Void) -> LioService {
         timeline(send: { original in
@@ -181,7 +183,8 @@ extension LioService {
             try await noted(readFailed, stage: .firstSendLookup) {
                 try await client.reconcileFirstChat(messageID: id)
             }
-        }, didCreate: didCreate, adaptive: adaptivePolling ? .standard() : nil)
+        }, didCreate: didCreate,
+           adaptive: adaptivePolling ? .standard(probe: statusProbe(client), probeSwitch: timelineProbe) : nil)
     }
 
     /// Native4 is selected explicitly; existing public entrypoints retain their original protocol.
@@ -430,19 +433,70 @@ private actor LioTimelineSession {
                 let deadline = start.advanced(by: window)
                 var schedule = adaptive.map { LioPollSchedule($0.tuning, ceiling: interval) }
                 let waitingIDs = Set(waiting)
+                // The status probe (only with `adaptive.probe`, and not once the server has said it has none): the
+                // probe decides when a full read happens. nil otherwise, and then nothing below changes.
+                var probing: LioProbeSchedule?
+                if let adaptive, adaptive.probe != nil, !adaptive.probeAvailability.isUnavailable {
+                    probing = LioProbeSchedule(adaptive.tuning, watching: waitingIDs)
+                }
+                var lastFullRead: ContinuousClock.Instant?
                 var boundary: String?
                 var earlier: [(before: String, page: LioTimelinePage)] = []
                 var nextRefresh = 0
                 var knownActive = false
+                /// In the background nothing is requested; false when the observation was cancelled meanwhile.
+                func foreground() async -> Bool {
+                    guard let adaptive else { return true }
+                    while !adaptive.isForeground() {
+                        do { try await clock.sleep(for: adaptive.tuning.pausedCheckInterval) } catch { return false }
+                    }
+                    return true
+                }
                 repeat {
                     var readProgress: LioPollSchedule.Progress?
                     var failureDelay: Duration?
-                    if let adaptive {
-                        // In the background nothing is requested; the first read after returning is immediate.
-                        while !adaptive.isForeground() {
-                            do { try await clock.sleep(for: adaptive.tuning.pausedCheckInterval) } catch { return }
+                    // In the background nothing is requested; the first read after returning is immediate.
+                    guard await foreground() else { return }
+                    var probeGated = false
+                    if let adaptive, let probe = adaptive.probe, probing != nil, knownActive || clock.now < deadline {
+                        let target = await probeTarget()
+                        // A new chat whose conversation is not known yet has nothing to probe: it is read as before.
+                        probeGated = target.applicable
+                        while probeGated {
+                            let elapsed = start.duration(to: clock.now)
+                            let action = probing?.next(at: elapsed) ?? .finished
+                            if case .fullRead = action { break }
+                            if case .finished = action { probing = nil; probeGated = false; break }
+                            if case .wait(let pause) = action {
+                                do { try await clock.sleep(for: pause) } catch { return }
+                                continue
+                            }
+                            guard await foreground() else { return }
+                            let outcome: LioProbeSchedule.Outcome
+                            do {
+                                outcome = .reading(try await probe(target.conversationID))
+                            } catch is CancellationError {
+                                return
+                            } catch LioStatusProbeError.unavailable {
+                                outcome = .unavailable
+                            } catch LioStatusProbeError.rateLimited {
+                                outcome = .rateLimited
+                            } catch LioStatusProbeError.sessionInvalid {
+                                outcome = .sessionInvalid
+                            } catch {
+                                if Task.isCancelled { return }
+                                outcome = .failed
+                            }
+                            probing?.probed(outcome, at: start.duration(to: clock.now), jitter: adaptive.jitter())
+                            if probing?.sawUnavailable == true { adaptive.probeAvailability.markUnavailable() }
                         }
                     }
+                    if let adaptive, adaptive.probe != nil, let lastFullRead {
+                        // However a full read came about, it is never closer than the floor to the one before.
+                        let remaining = lastFullRead.advanced(by: adaptive.tuning.probeFullReadFloor) - clock.now
+                        if remaining > .zero { do { try await clock.sleep(for: remaining) } catch { return } }
+                    }
+                    if probing != nil || adaptive?.probe != nil { guard await foreground() else { return } }
                     do {
                         try Task.checkCancellation()
                         let latest = try await page()
@@ -476,6 +530,18 @@ private actor LioTimelineSession {
                             return
                         }
                         if adaptive != nil { readProgress = .init(timeline.turns, waiting: waitingIDs) }
+                        lastFullRead = clock.now
+                        if probeGated {
+                            // Probing serves only the wait for the first text: once a read shows the answer streaming
+                            // (or a settled one was read), the ordinary adaptive schedule goes on.
+                            let streaming = timeline.turns.contains { turn in
+                                guard waitingIDs.isEmpty ? turn.isActive : waitingIDs.contains(turn.id) else { return false }
+                                if case .answering = turn.status { return true }
+                                return !turn.answer.isEmpty
+                            }
+                            probing?.fullReadDone(at: start.duration(to: clock.now), streaming: streaming)
+                            if case .finished = probing?.next(at: start.duration(to: clock.now)) { probing = nil }
+                        }
                     } catch is CancellationError {
                         return
                     } catch {
@@ -494,6 +560,8 @@ private actor LioTimelineSession {
                             continuation.yield(.failed(problem))
                         }
                         knownActive = false
+                        lastFullRead = clock.now
+                        if probeGated { probing?.fullReadFailed() }
                     }
                     let now = clock.now
                     let withinWindow = now < deadline
@@ -510,6 +578,10 @@ private actor LioTimelineSession {
                         // The foreground observer keeps only read access after the send task ends.
                         delay = recoveryInterval ?? interval
                     }
+                    if failureDelay == nil, probing != nil, knownActive || withinWindow, await probeTarget().applicable {
+                        // The probe decides when the next full read is due (and never before the floor).
+                        continue
+                    }
                     do {
                         try await clock.sleep(for: delay)
                     } catch {
@@ -519,6 +591,13 @@ private actor LioTimelineSession {
             }
             continuation.onTermination = { _ in task.cancel() }
         }
+    }
+
+    /// What the status probe asks about: the conversation id (nil: the default one), and whether there is anything to probe
+    /// (a new chat whose first message is not confirmed yet has no conversation).
+    func probeTarget() -> (applicable: Bool, conversationID: String?) {
+        if case .some(.newChat) = destination, conversationID == nil { return (false, nil) }
+        return (true, conversationID)
     }
 
     func page(before: String? = nil) async throws -> LioTimelinePage {
