@@ -142,9 +142,19 @@ import XCTest
             XCTAssertFalse(left.exists)
             XCTAssertFalse(right.exists)
             XCTAssertFalse(skip.exists)
-            activate.tap()
-            let spoken = try voice.currentSpeech().utterance
-            XCTAssertTrue(spoken.contains("__SIGNIN_LANGUAGE__" == "zh-Hans" ? "唤醒 Lio" : "Wake Lio"), spoken)
+            let label = "__SIGNIN_LANGUAGE__" == "zh-Hans" ? "唤醒 Lio" : "Wake Lio"
+            XCTAssertEqual(activate.label, label)
+            var speech: [String] = []
+            for _ in 0..<12 {
+                let utterance = try voice.moveForward().utterance
+                speech.append(utterance)
+                if utterance.contains(label) { break }
+            }
+            XCTAssertTrue(speech.last?.contains(label) == true, speech.joined(separator: "\n"))
+            let spoken = XCTAttachment(string: speech.joined(separator: "\n"))
+            spoken.name = "Wake Lio VoiceOver focus"
+            spoken.lifetime = .keepAlways
+            add(spoken)
             activate.doubleTap()
             if !wasEnabled { try voice.disable() }
         default:
