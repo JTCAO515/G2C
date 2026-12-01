@@ -237,6 +237,29 @@ class Wiring(unittest.TestCase):
                 self.assertIn('LIO_PLACE_CHECK_SKIPPED run_id=run-1', line)
                 self.assertNotIn('故宫', line)
 
+    def test_generic_labels_are_neither_looked_up_nor_listed_and_are_counted(self):
+        # The rich PG fixture's meal rows ('Lunch（午餐）', '午餐') and other labels that are not places.
+        rows = [item('d1-a', '故宫博物院', 1), item('lunch-1', 'Lunch（午餐）', 1), item('dinner-1', '晚餐', 1),
+                item('d1-free', '自由活动', 2), item('lunch-2', '午餐：', 2), item('d2-in', 'Check-in', 2),
+                item('lunch-3', '午餐：鼎泰丰', 3)]
+        content = packed(dict(BASE, title='北京', items=rows))
+        for label, run in PATHS:
+            with self.subTest(path=label), switch(ON), self.assertLogs('cj_usage.audit', level='INFO') as logs:
+                tools = Tools()
+                events = run(Worker(tools), publisher(Repository(content)))
+                checks = pc.read_effect(events[1][1])['checks']
+                self.assertEqual(tools.calls[0][1], ('故宫博物院', '午餐：鼎泰丰'))
+                self.assertEqual([row['item_id'] for row in checks], ['d1-a', 'lunch-3'])
+                self.assertIn('skipped_generic=5', '\n'.join(logs.output))
+        only = packed(dict(BASE, title='北京', items=rows[1:6]))
+        for label, run in PATHS:
+            with self.subTest(path=label, only_generic=True), switch(ON), self.assertLogs('cj_usage.audit', level='INFO') as logs:
+                tools = Tools()
+                events = run(Worker(tools), publisher(Repository(only)))
+                self.assertEqual([kind for kind, _ in events], ['text_delta', 'completed'])
+                self.assertEqual(tools.calls, [])
+                self.assertIn('reason=no_new_places skipped_generic=5', '\n'.join(logs.output))
+
     def test_an_unsaved_plan_is_not_checked(self):
         class Unsaved(Worker):
             def _draft(self, binding, state, *args):

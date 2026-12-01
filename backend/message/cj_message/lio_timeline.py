@@ -142,21 +142,24 @@ def read_exploration_latest(service, conversation_id, limit=3):
 PLACE_CHECK_EFFECT = 'lio_place_check.1:'   # cj_api.lio_place_check.EFFECT, written only by a planning run
 
 
-def read_place_check(service, prefix):
-    """The newest stored place-check effect that starts with `prefix` (one trip's, LIO-place-check.1) among the caller's own
-    Lio messages in their active conversations, or None. Reads no message text; an erased conversation has no active head."""
+def read_place_checks(service, prefix, limit):
+    """The newest `limit` stored place-check effects that start with `prefix` (one trip's, LIO-place-check.1) among the
+    caller's own Lio messages in their active conversations, newest run first. Reads no message text; an erased conversation
+    has no active head."""
     if type(prefix) is not str or not prefix.startswith(PLACE_CHECK_EFFECT) or len(prefix) > 512:
         raise InvalidInput('place check prefix required')
+    if type(limit) is not int or not 1 <= limit <= 50:
+        raise InvalidInput('bounded place check read required')
     pattern = prefix.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
     with service.repository.transaction() as tx:
-        row = tx.cur.execute(
+        rows = tx.cur.execute(
             'SELECT e.value FROM cj_message_receipt m '
             'JOIN cj_message_chat c ON c.scope=m.scope AND c.conversation_id=m.conversation_id AND c.generation=m.generation '
             'JOIN cj_run_event e ON e.scope=m.scope AND e.run_id=m.run_id '
             "WHERE m.scope=%s AND c.active AND m.demo_dialogue_protocol=%s AND e.kind='effect_committed' AND e.value LIKE %s "
-            'ORDER BY m.sequence DESC, e.sequence DESC LIMIT 1',
-            (tx.scope, LIO_VERSION, pattern)).fetchone()
-    return None if row is None else row[0]
+            'ORDER BY m.sequence DESC, e.sequence DESC LIMIT %s',
+            (tx.scope, LIO_VERSION, pattern, limit)).fetchall()
+    return tuple(row[0] for row in rows)
 
 
 def _latest_in_transaction(tx, conversation_id, limit):

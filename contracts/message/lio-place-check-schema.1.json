@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://go2china.space/contracts/message/lio-place-check-schema.1.json",
   "title": "LIO-place-check.1: the planning run's place-check effect and the GET /v4/lio/trip/place-checks response",
-  "description": "Synthetic shapes only. `effect` is the JSON after the `lio_place_check.1:` prefix of the run effect; `response` is the read route's 200 body. Unique item ids, the coordinate/raw agreement, the fixed key order of the stored effect and the null-version rule are checked by check_lio_place_check.py.",
+  "description": "Synthetic shapes only. `effect` is the JSON after the `lio_place_check.1:` prefix of the run effect; `response` is the read route's 200 body. Unique item ids, the coordinate/raw agreement, the fixed key order of the stored effect, the null-version rule and the response's newest-version rule are checked by check_lio_place_check.py.",
   "$defs": {
     "Id": {
       "type": "string",
@@ -99,13 +99,27 @@
       "required": ["version", "trip_id", "trip_version", "checks"],
       "additionalProperties": false
     },
+    "ResponseCheck": {
+      "type": "object",
+      "properties": {
+        "item_id": {"$ref": "#/$defs/Id"},
+        "trip_version": {"type": "integer", "minimum": 1},
+        "place_check": {"$ref": "#/$defs/PlaceCheck"}
+      },
+      "required": ["item_id", "trip_version", "place_check"],
+      "additionalProperties": false
+    },
     "Response": {
       "type": "object",
       "properties": {
         "version": {"const": "LIO-place-check.1"},
         "trip_id": {"$ref": "#/$defs/Id"},
         "trip_version": {"oneOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]},
-        "checks": {"$ref": "#/$defs/Checks"}
+        "checks": {
+          "type": "array",
+          "maxItems": 1200,
+          "items": {"$ref": "#/$defs/ResponseCheck"}
+        }
       },
       "required": ["version", "trip_id", "trip_version", "checks"],
       "additionalProperties": false

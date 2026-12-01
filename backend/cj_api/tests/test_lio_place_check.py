@@ -83,6 +83,19 @@ class Matching(unittest.TestCase):
         self.assertIsNone(pc.matched(dict(PALACE, address='  '), AT)['address'])       # a blank address is no address
 
 
+class Generic(unittest.TestCase):
+    def test_generic_labels_are_not_places(self):
+        for label in ('早餐', '午餐', '晚餐', '早饭', '午饭', '晚饭', '用餐', '自由活动', '休息', '返回酒店', '回酒店', '酒店休息',
+                      '入住', '退房', '出发', '抵达', '到达', 'breakfast', 'Lunch', 'DINNER', 'meal', 'Free time', 'rest',
+                      'Back to hotel', 'hotel', 'check in', 'Check-in', 'check out', 'check-out', 'Departure', 'arrival',
+                      # a colon or spaces with nothing after them, full-width forms, the PG fixture's bilingual shape
+                      '午餐：', '午餐: ', 'Lunch ', 'Lunch:', 'Ｌｕｎｃｈ', 'Lunch（午餐）', 'Dinner（晚餐）', 'Breakfast (早餐)', '  晚餐  '):
+            self.assertTrue(pc.generic(label), label)
+        for label in ('午餐：鼎泰丰', 'Lunch: Din Tai Fung', '晚餐 全聚德', '故宫博物院', 'People Park（人民公园）', 'Lunch（鼎泰丰）',
+                      'Hotel Jen', '酒店', 'Restaurant', '', '  ', '（）', None, 7):
+            self.assertFalse(pc.generic(label), label)
+
+
 class Check(unittest.TestCase):
     def test_matched_unverified_and_every_failure_degrade_without_raising(self):
         calls = []
@@ -147,7 +160,7 @@ class Check(unittest.TestCase):
             pc.audit('run-1', counts)
         line = '\n'.join(logs.output)
         self.assertIn('LIO_PLACE_CHECK run_id=run-1 matched=1 unverified=0', line)
-        self.assertIn('call_ms=0', line)
+        self.assertIn('call_ms=0 skipped_generic=0', line)
         self.assertNotIn('故宫', line)
 
 

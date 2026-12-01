@@ -188,11 +188,11 @@ class HistoryReadContext:
         self._check()
         return result
 
-    def lio_place_check(self, prefix):
-        """The newest place-check effect of one trip among the caller's own Lio runs, or None (LIO-place-check.1 read)."""
-        from .lio_timeline import read_place_check
+    def lio_place_checks(self, prefix, limit):
+        """The newest `limit` place-check effects of one trip among the caller's own Lio runs (LIO-place-check.1 read)."""
+        from .lio_timeline import read_place_checks
         self._check()
-        result = read_place_check(self._service, prefix)
+        result = read_place_checks(self._service, prefix, limit)
         self._check()
         return result
 

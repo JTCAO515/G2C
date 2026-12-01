@@ -28,6 +28,12 @@ lio_place_check.1:{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip
 - `trip_id` and `trip_version` are the trip and version this run committed, read back from the run's own accepted proposal.
 - `checks` has one row per activity this run's model added (at most 60): items kept from the previous version and the
   traveler's own fixed items are never sent to AMap and have no row. A place name that appears twice is looked up once.
+- Generic labels are not places: they are never sent to AMap and have no row (they are not "unverified"). A label is
+  generic when, after the width/case/space/punctuation normalisation, it equals one of 早餐 午餐 晚餐 早饭 午饭 晚饭 用餐
+  自由活动 休息 返回酒店 回酒店 酒店休息 入住 退房 出发 抵达 到达 / breakfast lunch dinner meal "free time" rest
+  "back to hotel" hotel "check in" check-in "check out" check-out departure arrival (so "午餐：" and "Lunch " are generic,
+  "午餐：鼎泰丰" is not), or when each of its bracketed parts is generic ("Lunch（午餐）"). The audit line counts them as
+  `skipped_generic`. When nothing but generic labels was added, no effect is committed.
 - `item_id` is the structured item id; the App overlays the row on the item with that id in that `trip_version`.
 - The timeline (`LIO-timeline.*`) ignores this effect: it reads effects by their own prefixes only.
 
@@ -64,12 +70,21 @@ lio_place_check.1:{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip
 `200`, `Cache-Control: no-store`, `application/json`:
 
 ```json
-{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip_version":3,"checks":[{"item_id":"d1-palace","place_check":{"state":"unverified","provider":"amap","checked_at":"2026-12-02T06:30:05Z"}}]}
+{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip_version":3,"checks":[
+  {"item_id":"d2-summer","trip_version":3,"place_check":{"state":"unverified","provider":"amap","checked_at":"2026-12-02T06:30:05Z"}},
+  {"item_id":"d1-shop","trip_version":1,"place_check":{"state":"unverified","provider":"amap","checked_at":"2026-12-01T09:12:44Z"}}]}
 ```
 
-- The newest effect for that trip among the caller's own Lio messages in their active conversations (an erased
-  conversation's runs are not read). `trip_version` says which trip version the rows belong to; when the App holds a newer
-  version, the rows of items whose text did not change can still be shown, the others should not.
+- The server reads at most the **20 newest** effects for that trip among the caller's own Lio messages in their active
+  conversations (an erased conversation's runs are not read) and merges them: per `item_id` the row of the newest run wins
+  (a replan that checks an item again overrides the older row); rows of the newest effect come first, then the older rows
+  that were not overridden, each in its effect's order. Items from older effects are returned even when they are no longer
+  in the current trip.
+- Each row carries `trip_version`, the trip version its effect was made for. The top-level `trip_version` is the newest of
+  the rows' versions (`null` when there is no row).
+- **The route does not read the trip or its current version.** The App filters: it shows a row only for an `item_id`
+  present in the trip version it holds, and decides by the row's `trip_version` against that version (for example, show it
+  when the item's text has not changed since that version; otherwise treat the item as not checked).
 - Nothing stored for that trip, or a trip of another account: `trip_version: null`, `checks: []`, the same `200` (an
   identifier the caller does not own reveals nothing).
 

@@ -21,7 +21,7 @@
    "value": "lio_place_check.1:{\"version\":\"LIO-place-check.1\",\"trip_id\":\"trip-run-0001\",\"trip_version\":1,\"checks\":[{\"item_id\":\"a\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}},{\"item_id\":\"b\",\"place_check\":{\"state\":\"unverified\",\"provider\":\"amap\",\"checked_at\":\"2026-12-02T06:30:05Z\"}}]}"
   },
   {
-   "name": "response: the newest stored checks of the trip",
+   "name": "response: rows merged from two runs, the newest per item, each with its trip version",
    "kind": "response",
    "value": {
     "version": "LIO-place-check.1",
@@ -30,6 +30,7 @@
     "checks": [
      {
       "item_id": "d1-palace",
+      "trip_version": 3,
       "place_check": {
        "state": "matched",
        "provider": "amap",
@@ -46,12 +47,69 @@
       }
      },
      {
+      "item_id": "d2-summer",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A7O1CU",
+       "name": "颐和园(东宫门)",
+       "coordinate": {
+        "raw": "116.275179,39.999617",
+        "longitude": "116.275179",
+        "latitude": "39.999617",
+        "crs": "GCJ-02"
+       },
+       "address": null
+      }
+     },
+     {
       "item_id": "d1-shop",
+      "trip_version": 1,
       "place_check": {
        "state": "unverified",
        "provider": "amap",
        "checked_at": "2026-12-02T06:30:05Z"
       }
+     }
+    ]
+   }
+  },
+  {
+   "name": "response: one run only",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip-run-0001",
+    "trip_version": 1,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      },
+      "trip_version": 1
+     },
+     {
+      "item_id": "d1-shop",
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      },
+      "trip_version": 1
      }
     ]
    }
@@ -173,6 +231,7 @@
     "checks": [
      {
       "item_id": "d1-palace",
+      "trip_version": 3,
       "place_check": {
        "state": "matched",
        "provider": "amap",
@@ -189,7 +248,26 @@
       }
      },
      {
+      "item_id": "d2-summer",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A7O1CU",
+       "name": "颐和园(东宫门)",
+       "coordinate": {
+        "raw": "116.275179,39.999617",
+        "longitude": "116.275179",
+        "latitude": "39.999617",
+        "crs": "GCJ-02"
+       },
+       "address": null
+      }
+     },
+     {
       "item_id": "d1-shop",
+      "trip_version": 1,
       "place_check": {
        "state": "unverified",
        "provider": "amap",
@@ -200,7 +278,63 @@
    }
   },
   {
-   "name": "response carrying the item text",
+   "name": "response top-level version not the newest row version",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip-run-0001",
+    "trip_version": 1,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     },
+     {
+      "item_id": "d2-summer",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A7O1CU",
+       "name": "颐和园(东宫门)",
+       "coordinate": {
+        "raw": "116.275179,39.999617",
+        "longitude": "116.275179",
+        "latitude": "39.999617",
+        "crs": "GCJ-02"
+       },
+       "address": null
+      }
+     },
+     {
+      "item_id": "d1-shop",
+      "trip_version": 1,
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "response row without its trip version",
    "kind": "response",
    "value": {
     "version": "LIO-place-check.1",
@@ -232,20 +366,20 @@
        "checked_at": "2026-12-02T06:30:05Z"
       }
      }
-    ],
-    "text": "故宫"
+    ]
    }
   },
   {
-   "name": "response trip id with a slash",
+   "name": "response item_id twice (rows not merged)",
    "kind": "response",
    "value": {
     "version": "LIO-place-check.1",
-    "trip_id": "trip/1",
-    "trip_version": 1,
+    "trip_id": "trip-run-0001",
+    "trip_version": 3,
     "checks": [
      {
       "item_id": "d1-palace",
+      "trip_version": 3,
       "place_check": {
        "state": "matched",
        "provider": "amap",
@@ -262,7 +396,157 @@
       }
      },
      {
+      "item_id": "d2-summer",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A7O1CU",
+       "name": "颐和园(东宫门)",
+       "coordinate": {
+        "raw": "116.275179,39.999617",
+        "longitude": "116.275179",
+        "latitude": "39.999617",
+        "crs": "GCJ-02"
+       },
+       "address": null
+      }
+     },
+     {
       "item_id": "d1-shop",
+      "trip_version": 1,
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      }
+     },
+     {
+      "item_id": "d1-palace",
+      "trip_version": 1,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "response carrying the item text",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip-run-0001",
+    "trip_version": 3,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     },
+     {
+      "item_id": "d2-summer",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A7O1CU",
+       "name": "颐和园(东宫门)",
+       "coordinate": {
+        "raw": "116.275179,39.999617",
+        "longitude": "116.275179",
+        "latitude": "39.999617",
+        "crs": "GCJ-02"
+       },
+       "address": null
+      }
+     },
+     {
+      "item_id": "d1-shop",
+      "trip_version": 1,
+      "place_check": {
+       "state": "unverified",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z"
+      }
+     }
+    ],
+    "text": "故宫"
+   }
+  },
+  {
+   "name": "response trip id with a slash",
+   "kind": "response",
+   "value": {
+    "version": "LIO-place-check.1",
+    "trip_id": "trip/1",
+    "trip_version": 3,
+    "checks": [
+     {
+      "item_id": "d1-palace",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A8UIN8",
+       "name": "故宫博物院",
+       "coordinate": {
+        "raw": "116.397026,39.918058",
+        "longitude": "116.397026",
+        "latitude": "39.918058",
+        "crs": "GCJ-02"
+       },
+       "address": "景山前街4号"
+      }
+     },
+     {
+      "item_id": "d2-summer",
+      "trip_version": 3,
+      "place_check": {
+       "state": "matched",
+       "provider": "amap",
+       "checked_at": "2026-12-02T06:30:05Z",
+       "amap_id": "B000A7O1CU",
+       "name": "颐和园(东宫门)",
+       "coordinate": {
+        "raw": "116.275179,39.999617",
+        "longitude": "116.275179",
+        "latitude": "39.999617",
+        "crs": "GCJ-02"
+       },
+       "address": null
+      }
+     },
+     {
+      "item_id": "d1-shop",
+      "trip_version": 1,
       "place_check": {
        "state": "unverified",
        "provider": "amap",

@@ -5,6 +5,8 @@ import sys
 import unittest
 
 from cj_api import lio_place_check as pc
+from cj_api.lio_place_check_route import READ_LIMIT, merge
+from cj_message.domain import Unavailable
 from cj_message.lio_timeline import PLACE_CHECK_EFFECT
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -49,9 +51,30 @@ class Writer(unittest.TestCase):
         self.assertEqual(contract.check_effect(value), pc.read_effect(value))
         self.assertEqual(pc.EFFECT, PLACE_CHECK_EFFECT)
         self.assertEqual(pc.EFFECT, contract.PREFIX)
-        response = dict(version=pc.VERSION, trip_id='trip-run-0001', trip_version=3, checks=checks)
+        response = merge('trip-run-0001', [value])
+        self.assertEqual(response, dict(version=pc.VERSION, trip_id='trip-run-0001', trip_version=3,
+                                        checks=[dict(item_id=row['item_id'], trip_version=3, place_check=row['place_check'])
+                                                for row in checks]))
         contract.check_response(response)
-        contract.check_response(dict(response, trip_version=None, checks=[]))
+        contract.check_response(merge('trip-run-0001', []))
+
+
+class Reader(unittest.TestCase):
+    def test_the_route_merges_every_stored_effect_newest_run_first(self):
+        old = pc.effect('trip-run-0001', 1, [dict(item_id='d1-palace', place_check=pc.unverified(AT)),
+                                             dict(item_id='d1-shop', place_check=pc.unverified(AT))])
+        new = pc.effect('trip-run-0001', 4, [dict(item_id='d2-museum', place_check=pc.unverified(AT)),
+                                             dict(item_id='d1-palace', place_check=pc.matched(PALACE, AT))])
+        merged = merge('trip-run-0001', [new, old])                     # the reader's order: newest run first
+        contract.check_response(merged)
+        self.assertEqual(merged['trip_version'], 4)
+        self.assertEqual([(r['item_id'], r['trip_version'], r['place_check']['state']) for r in merged['checks']],
+                         [('d2-museum', 4, 'unverified'), ('d1-palace', 4, 'matched'), ('d1-shop', 1, 'unverified')])
+        # a row that is not readable, or of another trip, makes the read unavailable rather than partial
+        for broken in ([new, 'lio_place_check.1:{}'], [pc.effect('trip-other', 1, [])]):
+            with self.assertRaises(Unavailable):
+                merge('trip-run-0001', broken)
+        self.assertEqual(READ_LIMIT, 20)
 
 
 if __name__ == '__main__':

@@ -1,8 +1,9 @@
 """LIO-place-check.1 read: GET /v4/lio/trip/place-checks?trip_id=<id> (switch CJ_LIO_PLACE_CHECK, off by default).
 
-Only the 58.2 App asks; older builds never request it. It returns the newest `lio_place_check.1` effect a planning run of the
-caller wrote for that trip (lio_place_check.after_save): the trip version it was made for and, per checked item, the
-provider fields. No message text, no item text. Same bearer identity, owner isolation, revocation, per-account limiter,
+Only the 58.2 App asks; older builds never request it. It merges the newest READ_LIMIT `lio_place_check.1` effects the
+caller's planning runs wrote for that trip (lio_place_check.after_save): per item_id the newest row, with the trip version
+it was made for, and the provider fields. Items no longer in the current trip are returned too: the route does not read the
+trip; the App filters by each row's trip_version and item_id. No message text, no item text. Same bearer identity, owner isolation, revocation, per-account limiter,
 error mapping and `Cache-Control: no-store` as the status probe (lio_timeline_status.py). Contract:
 contracts/message/LIO-PLACE-CHECK-V1.md.
 
@@ -21,6 +22,7 @@ from .lio_place_check import EFFECT, SWITCH, VERSION, _IDENTIFIER_128, read_effe
 from .lio_timeline_status import AccountLimiter, RateLimited
 from .message_routes import _token, message_failure
 
+READ_LIMIT = 20   # at most the 20 newest effects of the trip are read and merged (contract)
 if EFFECT != PLACE_CHECK_EFFECT:
     raise ImportError('the writer and the reader must agree on the place check effect prefix')
 
@@ -32,20 +34,31 @@ def route_enabled():
     return value == '1'
 
 
-def place_checks_value(boundary, limiter, token, trip_id):
-    def read(context):
-        limiter.take(context.scope)
-        # The effect JSON has a fixed key order, so the trip is matched by an exact prefix.
-        stored = context.lio_place_check(EFFECT + '{"version":"' + VERSION + '","trip_id":"' + trip_id + '",')
-        if stored is None:
-            return dict(version=VERSION, trip_id=trip_id, trip_version=None, checks=[])
+def merge(trip_id, stored):
+    """The response from the trip's stored effects, newest run first: per item_id the newest row wins, each row carries the
+    trip version it was made for; rows of the newest effect first, then older rows not overridden, each in effect order."""
+    checks, seen = [], set()
+    for value in stored:
         try:
-            payload = read_effect(stored)
+            payload = read_effect(value)
         except (ValueError, TypeError, RecursionError):
             raise Unavailable('stored place check unreadable') from None
         if payload['trip_id'] != trip_id:
             raise Unavailable('stored place check belongs to another trip')
-        return dict(version=VERSION, trip_id=trip_id, trip_version=payload['trip_version'], checks=payload['checks'])
+        for row in payload['checks']:
+            if row['item_id'] not in seen:
+                seen.add(row['item_id'])
+                checks.append(dict(item_id=row['item_id'], trip_version=payload['trip_version'], place_check=row['place_check']))
+    return dict(version=VERSION, trip_id=trip_id, trip_version=max((row['trip_version'] for row in checks), default=None),
+                checks=checks)
+
+
+def place_checks_value(boundary, limiter, token, trip_id):
+    def read(context):
+        limiter.take(context.scope)
+        # The effect JSON has a fixed key order, so the trip is matched by an exact prefix.
+        stored = context.lio_place_checks(EFFECT + '{"version":"' + VERSION + '","trip_id":"' + trip_id + '",', READ_LIMIT)
+        return merge(trip_id, stored)
     return boundary.with_history_context(token, read)
 
 

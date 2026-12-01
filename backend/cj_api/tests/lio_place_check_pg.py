@@ -1,5 +1,6 @@
-"""LIO-place-check.1 read route on a real private PG: switch, identity, ownership, newest effect, limiter, no text, no writes,
-and the timeline byte for byte the same with and without the effect.
+"""LIO-place-check.1 read route on a real private PG: switch, identity, ownership, the trip's effects merged per item_id
+(a replan overrides its items, older items' rows stay), limiter, no text, no writes, and the timeline byte for byte the same
+with and without the effect.
 
 Local FakeProvider, no external calls. The planning run's effect is written through the real worker event path: the run's
 `completed` event is preceded by one `lio_place_check.1` effect (where lio_place_check.after_save puts it). Two accounts send
@@ -124,7 +125,9 @@ def exercise(root, conninfo):
             # --- the owner reads the checks of the trip
             r = reader.get(URL + '?trip_id=' + trip, headers=owner)
             assert r.status_code == 200 and r.headers['Cache-Control'] == 'no-store', r.text
-            assert r.json() == dict(version='LIO-place-check.1', trip_id=trip, trip_version=1, checks=checks), r.text
+            assert r.json() == dict(version='LIO-place-check.1', trip_id=trip, trip_version=1,
+                                    checks=[dict(item_id=row['item_id'], trip_version=1, place_check=row['place_check'])
+                                            for row in checks]), r.text
             contract.check_response(r.json())
             assert 'park' not in r.text and 'Tell me' not in r.text   # no message text, only provider fields
             # --- another account, an account without effects, or an unknown trip: the same empty 200
@@ -138,13 +141,23 @@ def exercise(root, conninfo):
             for other in ('trip-place-check', 'trip_place-check-1', 'trip-place-check-%'[:-1] + '_'):
                 r = reader.get(URL + '?trip_id=' + other, headers=owner)
                 assert r.status_code == 200 and r.json()['checks'] == [], (other, r.text)
-            # --- a newer run for the same trip: the newest effect is returned
+            # --- a replan of the same trip: its rows override the same item_id, the older items' rows are still returned
             send('place-owner', 'place-second', 'Replan it.')
-            newer = [dict(item_id='d2-museum', place_check=pc.unverified(AT))]
+            newer = [dict(item_id='d2-museum', place_check=pc.unverified(AT)),
+                     dict(item_id='d1-palace', place_check=pc.unverified(AT))]
             with with_effect(lambda binding: pc.effect(trip, 2, newer)):
                 assert [o.status for o in workers['place-owner'].process()] == ['completed']
+            # an effect of another trip in between changes nothing for this one
+            send('place-owner', 'place-third', 'And another trip.')
+            with with_effect(lambda binding: pc.effect(trip + '-b', 1, [dict(item_id='x', place_check=pc.unverified(AT))])):
+                assert [o.status for o in workers['place-owner'].process()] == ['completed']
             r = reader.get(URL + '?trip_id=' + trip, headers=owner)
-            assert r.json() == dict(version='LIO-place-check.1', trip_id=trip, trip_version=2, checks=newer), r.text
+            assert r.json() == dict(version='LIO-place-check.1', trip_id=trip, trip_version=2, checks=[
+                dict(item_id='d2-museum', trip_version=2, place_check=pc.unverified(AT)),
+                dict(item_id='d1-palace', trip_version=2, place_check=pc.unverified(AT)),
+                dict(item_id='d1-shop', trip_version=1, place_check=pc.unverified(AT))]), r.text
+            contract.check_response(r.json())
+            assert reader.get(URL + '?trip_id=' + trip + '-b', headers=owner).json()['checks'][0]['item_id'] == 'x'
             # --- the limiter: a burst beyond 12 is refused for that account only
             limiter._buckets.clear()
             responses = [reader.get(URL + '?trip_id=' + trip, headers=owner) for _ in range(40)]
@@ -166,7 +179,8 @@ def exercise(root, conninfo):
             assert reader.get(URL + '?trip_id=' + trip, headers=owner).status_code in (200, 429)
     with database.connect(scope) as db:
         assert rows(db) == before  # a read writes nothing
-    print('PASS place check route: switch, identity, ownership, newest effect, no text, limiter, timeline unchanged', flush=True)
+    print('PASS place check route: switch, identity, ownership, merged effects (replan overrides, older rows kept), no text, '
+          'limiter, timeline unchanged', flush=True)
 
 
 def main():

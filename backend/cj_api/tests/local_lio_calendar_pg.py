@@ -646,7 +646,10 @@ def place_check_plan(send,read,run_effects,api,headers,scope,conninfo,journal,te
     stored=on_effects[-1]
     payload=place_contract.check_effect(stored)
     assert (payload['trip_id'],payload['trip_version'])==(on_trip['trip_id'],on_trip['stored_version']),payload
-    items={item['id']:item['text'] for item in json.loads(on_content)['items']}
+    every={item['id']:item['text'] for item in json.loads(on_content)['items']}
+    # the rich fixture's meal rows ('Lunch（午餐）', 'Dinner（晚餐）') are generic labels: neither looked up nor listed
+    items={k:v for k,v in every.items() if not pc.generic(v)}
+    assert len(items)<len(every) and all(v.startswith(('Lunch','Dinner')) for k,v in every.items() if k not in items),every
     assert [row['item_id'] for row in payload['checks']]==list(items)
     names=list(dict.fromkeys(items.values()))
     # one metered call per distinct name, in item order, limited to the destination city, with the remaining time of the

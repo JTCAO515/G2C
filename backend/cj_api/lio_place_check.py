@@ -24,7 +24,8 @@ Which items are checked (`committed_items`): only the activities this run's mode
 accepted trip proposal (action `lio-plan-<run_id>`). Their `Item.text` is the model's place name verbatim
 (grouped_plan.expand puts the row's place_name in `text`; lio_plan._expand_compact copies the compact `text`). Items kept
 from the previous version and the traveler's fixed items (source_category user_provided, the traveler's own words) are
-never sent to AMap; they have no entry in `checks`.
+never sent to AMap; they have no entry in `checks`. Nor have generic labels that are not places (`generic`: 午餐, Lunch,
+free time, check-in, …): they are skipped, not "unverified", and counted as skipped_generic.
 
 The list is required (not set, empty or unreadable: off for everybody), as for the other Lio account switches.
 """
@@ -179,9 +180,31 @@ def check(names, lookup, *, budget=BUDGET_SECONDS, clock=time.monotonic, now=Non
 
 def audit(run_id, counts):
     """One line of counts and per-call milliseconds, no place name."""
-    _audit.info('LIO_PLACE_CHECK run_id=%s matched=%s unverified=%s quota=%s guard=%s timeout=%s error=%s elapsed_ms=%s call_ms=%s',
+    _audit.info('LIO_PLACE_CHECK run_id=%s matched=%s unverified=%s quota=%s guard=%s timeout=%s error=%s elapsed_ms=%s call_ms=%s '
+                'skipped_generic=%s',
                 run_id, *(counts.get(key, 0) for key in ('matched', 'unverified', 'quota', 'guard', 'timeout', 'error', 'elapsed_ms')),
-                ','.join(str(ms) for ms in counts.get('call_ms', ())) or '-')
+                ','.join(str(ms) for ms in counts.get('call_ms', ())) or '-', counts.get('skipped_generic', 0))
+
+
+# Coordinator 12-02: activity labels that are not places. They are never sent to AMap and get no row in `checks` (they are
+# not "unverified" places). Compared after normalize(), so width, case, spaces and punctuation do not matter ("午餐：",
+# "Lunch ", "check-in" and "Check in" are all generic).
+GENERIC = frozenset(normalize(term) for term in (
+    '早餐', '午餐', '晚餐', '早饭', '午饭', '晚饭', '用餐', '自由活动', '休息', '返回酒店', '回酒店', '酒店休息', '入住', '退房',
+    '出发', '抵达', '到达',
+    'breakfast', 'lunch', 'dinner', 'meal', 'free time', 'rest', 'back to hotel', 'hotel', 'check in', 'check-in',
+    'check out', 'check-out', 'departure', 'arrival'))
+_BRACKETS = re.compile(r'[(（)）]')
+
+
+def generic(name):
+    """The label is a generic term, alone or followed by a colon or spaces with nothing after it ("午餐：", "Lunch "), or a
+    generic term with its translation in brackets ("Lunch（午餐）"): every bracketed part is itself generic."""
+    if type(name) is not str:
+        return False
+    parts = [normalize(part) for part in _BRACKETS.split(name)]
+    parts = [part for part in parts if part]
+    return bool(parts) and all(part in GENERIC for part in parts)
 
 
 def effect(trip_id, trip_version, checks):
@@ -268,11 +291,15 @@ def after_save(worker, binding, state, publisher):
                         'no_city' if type(adcode) is not str else 'no_lookup')
             return state
         trip_id, version, items = committed_items(publisher, binding)
-        if not items:
-            _audit.info('LIO_PLACE_CHECK_SKIPPED run_id=%s reason=no_new_items', binding.run_id)
+        places = [(item_id, name) for item_id, name in items if not generic(name)]
+        if not places:
+            _audit.info('LIO_PLACE_CHECK_SKIPPED run_id=%s reason=no_new_places skipped_generic=%s',
+                        binding.run_id, len(items))
             return state
-        items = items[:MAX_ITEMS]
+        skipped = len(items) - len(places)
+        items = places[:MAX_ITEMS]
         results, counts = tools.place_check(worker, binding, [name for _, name in items], adcode)
+        counts['skipped_generic'] = skipped
         audit(binding.run_id, counts)
         value = effect(trip_id, version, [dict(item_id=item_id, place_check=results[name])
                                           for item_id, name in items if name in results])

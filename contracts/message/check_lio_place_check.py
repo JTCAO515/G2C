@@ -56,9 +56,12 @@ def check_effect(stored):
 
 
 def check_response(value):
+    """The merged read: one row per item_id (the newest), each with the trip version it was made for; the top-level
+    trip_version is the newest of them (null with no rows)."""
     RESPONSE_VALIDATOR.validate(value)
-    if value['trip_version'] is None and value['checks']:
-        raise ValueError('no stored check means no rows')
+    versions = [row['trip_version'] for row in value['checks']]
+    if value['trip_version'] != (max(versions) if versions else None):
+        raise ValueError('top-level trip_version must be the newest row version (null without rows)')
     _rules(value)
     return value
 
