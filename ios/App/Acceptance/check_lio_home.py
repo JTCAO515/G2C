@@ -191,6 +191,15 @@ private struct LioRootFailureView: View {
     if args.case == ["testColdLaunchKeepsComposerAvailable"]:
         assets = json.dumps(str(ROOT / "ios/Branding/LaunchAssets.xcassets"), ensure_ascii=False)
         project_text = project_text.replace("path = Branding/LaunchAssets.xcassets;", f"path = {assets};")
+        # The actual flag keys are in Beta's plist branch. The synthetic Debug app uses the same flag reader.
+        if args.rd_launch:
+            source_plist = ROOT / "ios/App/Info.plist"
+            test_plist = output / source_plist.name
+            original = source_plist.read_text()
+            end = original.rindex("</dict>")
+            flag = "<key>G2CRDLaunchEnabled</key><string>$(G2C_RD_LAUNCH_ENABLED)</string>\n"
+            test_plist.write_text(original[:end] + flag + original[end:])
+            project_text = project_text.replace(json.dumps(str(source_plist)), json.dumps(str(test_plist)))
     if args.tools:
         project_text = project_text.replace('G2C_DEBUG_LOCAL_NETWORK=1"', 'G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"')
     settings.write_text(project_text)
