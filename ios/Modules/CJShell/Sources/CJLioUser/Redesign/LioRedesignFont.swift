@@ -5,7 +5,7 @@ import OSLog
 public enum LioRedesignFont {
     static let name = "LioTravelSerifSC-Heavy"
     static let fallbackName = "PingFangSC-Semibold"
-    static let fileURL = Bundle.module.url(forResource: name, withExtension: "otf")
+    static let fileURL = Bundle.module.url(forResource: name, withExtension: "otf", subdirectory: "Fonts")
 
     private static let coverage: CharacterSet? = {
         guard let fileURL else {

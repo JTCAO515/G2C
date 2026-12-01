@@ -55,12 +55,20 @@ class RedesignAssetTests(unittest.TestCase):
         fonts = self.resources / "Fonts"
         fonts.mkdir()
         stray = png
-        for path in (png, self.resources / "unregistered", self.resources / "unregistered.bin", fonts / "OFL.txt"):
+        for path in (png, self.resources / "unregistered", self.resources / "unregistered.bin",
+                     fonts / "OFL.txt", self.resources / "NOTICE.md"):
             with self.subTest(path=path.name):
                 stray.rename(path)
                 stray = path
                 with self.assertRaisesRegex(ValueError, "unregistered resource files"):
                     validate(self.resources)
+
+    def test_binary_data_cannot_be_marked_as_documentation(self):
+        notice = self.resources / "NOTICE.md"
+        # OpenEXR is understood by ImageIO; a Pillow-only probe misses its binary signature.
+        notice.write_bytes(bytes.fromhex("762f310102000000"))
+        with self.assertRaisesRegex(ValueError, "unregistered resource files: NOTICE.md"):
+            validate(self.resources)
 
     def test_expected_support_resources_can_ship_alongside_images(self):
         (self.resources / "NOTICE.md").write_text("# Artwork sources")
