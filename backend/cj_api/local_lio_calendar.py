@@ -88,7 +88,7 @@ class LioCalendar:
         if committed is not None:
             state = worker._event(binding,state,'text_delta',saved_summary(locale,day_count,
                 details.pace,dated=start_date is not None,retained=context is not None,
-                rich_applied=rich_first and publisher.generation_used in RICH_GENERATION_PROFILES))
+                rich_applied=rich_first and publisher.generation_used in RICH_GENERATION_PROFILES)+details.followup)
         else:
             state=unsaved_plan_answer(worker,binding,state,locale,retained=context is not None)
         return worker._event(binding, state, 'completed')
