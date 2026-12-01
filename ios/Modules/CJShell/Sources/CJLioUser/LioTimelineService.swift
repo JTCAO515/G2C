@@ -512,8 +512,14 @@ private actor LioTimelineSession {
                         if adaptive != nil { readProgress = .init(timeline.turns, waiting: waitingIDs) }
                         lastFullRead = clock.now
                         if probeGated {
-                            probing?.fullReadDone(at: start.duration(to: clock.now))
-                            // A settled answer that was read once: probing is over, the ordinary schedule goes on.
+                            // Probing serves only the wait for the first text: once a read shows the answer streaming
+                            // (or a settled one was read), the ordinary adaptive schedule goes on.
+                            let streaming = timeline.turns.contains { turn in
+                                guard waitingIDs.isEmpty ? turn.isActive : waitingIDs.contains(turn.id) else { return false }
+                                if case .answering = turn.status { return true }
+                                return !turn.answer.isEmpty
+                            }
+                            probing?.fullReadDone(at: start.duration(to: clock.now), streaming: streaming)
                             if case .finished = probing?.next(at: start.duration(to: clock.now)) { probing = nil }
                         }
                     } catch is CancellationError {

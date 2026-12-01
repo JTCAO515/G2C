@@ -142,6 +142,31 @@ struct LioProbeScheduleTests {
         #expect(probe.next(at: at(60)) == .finished, "nothing more is asked")
     }
 
+    @Test func theFirstReadThatShowsTheAnswerStreamingEndsProbingForGood() {
+        var probe = schedule()
+        probe.probed(reading(0), at: at(0.1))
+        probe.fullReadDone(at: at(0.3))
+        probe.probed(reading(1), at: at(1.0))
+        #expect(probe.next(at: at(1.0)) == .fullRead, "revision moved, no text yet: probing goes on")
+        probe.fullReadDone(at: at(1.2), streaming: false)
+        #expect(probe.next(at: at(1.2)) != .finished)
+        probe.probed(reading(2), at: at(1.8))
+        probe.fullReadDone(at: at(2.0), streaming: true)
+        #expect(probe.streamingStarted)
+        #expect(probe.next(at: at(2.0)) == .finished)
+        #expect(probe.next(at: at(30)) == .finished, "no probe and no probe-driven read after the first text")
+    }
+
+    @Test func untilTheFirstTextAQuietAnswerIsStillReadEveryTwoSecondsAndNeverCloserThanTheFloor() {
+        var run = Run(schedule())
+        run.play(until: 10) { _ in reading(0) }
+        #expect(run.reads.count >= 4)
+        for (earlier, later) in zip(run.reads, run.reads.dropFirst()) {
+            #expect(later.start - earlier.end >= 0.65 - 0.0011)
+            #expect(later.start - earlier.end <= 2.101)
+        }
+    }
+
     @Test func anAlreadySettledAnswerIsReadOnceAndThatIsAll() {
         var probe = schedule()
         probe.probed(reading(9, settled: true), at: at(0.1))

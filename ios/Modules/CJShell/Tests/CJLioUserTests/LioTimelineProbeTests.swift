@@ -158,29 +158,48 @@ struct LioTimelineProbeTests {
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func aFullReadHappensOnlyWhenTheProbeShowsAChangeAndASettledAnswerEndsBothProbingAndTheObservation() async throws {
+    func beforeTheFirstTextAFullReadHappensOnlyWhenTheProbeShowsAChangeAndTheFirstTextEndsProbing() async throws {
         let backend = Backend(
-            pages: [.success(("", "sending")), .success(("Hel", "answering")), .success(("Hello", "completed"))],
+            pages: [.success(("", "sending")), .success(("", "sending")), .success(("Hel", "answering")),
+                    .success(("Hello", "completed"))],
             probes: [reading(0), reading(0), reading(0), reading(0), reading(0), reading(1), reading(1), reading(1),
-                     reading(1), reading(1), reading(1), reading(2, settled: true)])
+                     reading(2)])
         let seen = await events(updates(backend, adaptive: polling(backend)))
-        #expect(seen == ["snapshot:", "snapshot:Hel", "snapshot:Hello"])
-        #expect(await backend.reads == 3, "the baseline, the change, the settled answer: nothing in between")
-        #expect(await backend.probeCount == 12)
+        #expect(seen == ["snapshot:", "snapshot:", "snapshot:Hel", "snapshot:Hello"])
+        #expect(await backend.probeCount == 9, "no read for the quiet probes; the third read showed text")
+        #expect(await backend.reads == 4, "the last one is the ordinary adaptive read that finds the answer done")
         try await Task.sleep(for: .milliseconds(40))
-        #expect(await backend.probeCount == 12, "no probe after the settled answer was read")
+        #expect(await backend.probeCount == 9, "no probe once the answer streams")
     }
 
     @Test(.timeLimit(.minutes(1)))
-    func afterASettledAnswerThatTheReadStillShowsActiveProbingStopsAndFullReadsGoOn() async throws {
+    func afterTheFirstTextTheReadsFollowTheAdaptiveScheduleOfThe2193AndTheProbeIsSilent() async throws {
+        // The probe keeps changing, as it would while streaming; it is not asked, and the reads are #2193's.
         let backend = Backend(
-            pages: [.success(("", "sending")), .success(("Hel", "answering")), .success(("Hel", "answering")),
+            pages: [.success(("", "sending")), .success(("Hel", "answering")), .success(("Hello", "answering")),
+                    .success(("Hello", "answering")), .success(("Hello wor", "answering")), .success(("Hello world", "completed"))],
+            probes: (0..<100).map { reading($0) })
+        let probed = await events(updates(backend, adaptive: polling(backend)))
+        #expect(probed.count == 6)
+        #expect(await backend.probeCount == 2, "the baseline and the change that showed the text")
+        let reference = Backend(
+            pages: [.success(("", "sending")), .success(("Hel", "answering")), .success(("Hello", "answering")),
+                    .success(("Hello", "answering")), .success(("Hello wor", "answering")), .success(("Hello world", "completed"))])
+        var plain = LioAdaptivePolling(tuning: Self.fast)
+        plain.probeAvailability = LioProbeAvailability()
+        #expect(await events(updates(reference, adaptive: plain)) == probed)
+        #expect(await backend.reads == reference.reads)
+    }
+
+    @Test(.timeLimit(.minutes(1)))
+    func aSettledAnswerWithoutTextIsReadOnceAndProbingStopsThenFullReadsGoOn() async throws {
+        let backend = Backend(
+            pages: [.success(("", "sending")), .success(("", "sending")), .success(("", "sending")),
                     .success(("Hello", "completed"))],
             probes: [reading(0), reading(3, settled: true)])
         let seen = await events(updates(backend, adaptive: polling(backend)))
         #expect(seen.last == "snapshot:Hello")
-        let probes = await backend.probeCount
-        #expect(probes == 2, "the settled reading was the last probe")
+        #expect(await backend.probeCount == 2, "the settled reading was the last probe")
         #expect(await backend.reads >= 4, "the full reads kept the observation going")
     }
 
@@ -206,8 +225,7 @@ struct LioTimelineProbeTests {
         var tuning = Self.fast
         tuning.probeFallbackFullRead = .milliseconds(25)
         let backend = Backend(
-            pages: [.success(("", "sending"))] + Array(repeating: .success(("Hel", "answering")), count: 40)
-                + [.success(("Hello", "completed"))],
+            pages: Array(repeating: .success(("", "sending")), count: 41) + [.success(("Hello", "completed"))],
             probes: [.failure(LioStatusProbeError.rateLimited)])
         let stream = updates(backend, adaptive: polling(backend, tuning: tuning))
         let consumer = Task { await events(stream) }
@@ -271,7 +289,7 @@ struct LioTimelineProbeTests {
         tuning.probeInterval = .milliseconds(1)
         // The answer changes at every probe, so a read is wanted all the time.
         let backend = Backend(
-            pages: Array(repeating: .success(("Hel", "answering")), count: 6) + [.success(("Hello", "completed"))],
+            pages: Array(repeating: .success(("", "sending")), count: 6) + [.success(("Hello", "completed"))],
             probes: (0..<200).map { reading($0) } + [reading(500, settled: true)])
         _ = await events(updates(backend, adaptive: polling(backend, tuning: tuning)))
         let reads = await backend.readTimes.map(\.start)
@@ -445,21 +463,50 @@ struct LioTimelineProbeTests {
         return Run(firstText: firstText ?? 90, done: 90, reads: reads, probes: 0, peakReads: 1 / shortest, peakProbes: 0)
     }
 
-    /// The probe mode: probes taking `probeRTT`, full reads `readRTT`.
+    /// The probe mode: probes taking `probeRTT`, full reads `readRTT`. Probes only until the first read that shows the
+    /// answer streaming; from then on the adaptive schedule of #2193 (which has seen every read, as in the observer).
     private func probeMode(first: Double, probeRTT: Double, readRTT: Double) -> Run {
         let server = FakeServer(first: first)
         var tuning = LioPollSchedule.Tuning.standard
         tuning.probeInterval = .milliseconds(400)
         var schedule = LioProbeSchedule(tuning, watching: [Data("m1".utf8)])
+        var adaptive = LioPollSchedule()
         func clock(_ seconds: Double) -> Duration { .milliseconds(Int((seconds * 1000).rounded())) }
         var time = 0.0, reads = 0, probes = 0, firstText: Double?
         var lastRead: Double?, lastProbe: Double?
         var shortestRead = Double.infinity, shortestProbe = Double.infinity
+        var probing = true
+        var lastDelayAfterProbing = 0.0
+        func result(_ done: Double) -> Run {
+            Run(firstText: firstText ?? done, done: done, reads: reads, probes: probes,
+                peakReads: 1 / shortestRead, peakProbes: 1 / shortestProbe)
+        }
+        func fullRead() -> (done: Bool, delay: Double) {
+            reads += 1
+            if let lastRead { shortestRead = min(shortestRead, time - lastRead) }
+            lastRead = time
+            let seen = server.state(at: time + readRTT / 2)
+            time += readRTT
+            if seen.scalars > 0, firstText == nil { firstText = time }
+            let delay = seconds(adaptive.afterRead(Progress(scalars: seen.scalars, rank: seen.rank), knownActive: true,
+                                                   withinWindow: time < 90, at: clock(time), recovery: nil))
+            if probing {
+                schedule.fullReadDone(at: clock(time), streaming: seen.scalars > 0 || seen.rank >= 2)
+            }
+            return (seen.done, delay)
+        }
         while time < 90 {
+            if !probing {
+                let read = fullRead()
+                if read.done { return result(time) }
+                time += read.delay
+                continue
+            }
             switch schedule.next(at: clock(time)) {
             case .finished:
-                return Run(firstText: firstText ?? time, done: time, reads: reads, probes: probes,
-                           peakReads: 1 / shortestRead, peakProbes: 1 / shortestProbe)
+                probing = false
+                // The read that ended probing already set the pace: wait the adaptive delay it returned.
+                time += lastDelayAfterProbing
             case .wait(let pause):
                 time += max(0.001, seconds(pause))
             case .probe:
@@ -470,19 +517,12 @@ struct LioTimelineProbeTests {
                 time += probeRTT
                 schedule.probed(.reading(Reading(messageID: "m1", revision: seen.revision, settled: seen.done)), at: clock(time))
             case .fullRead:
-                reads += 1
-                if let lastRead { shortestRead = min(shortestRead, time - lastRead) }
-                lastRead = time
-                let seen = server.state(at: time + readRTT / 2)
-                time += readRTT
-                if seen.scalars > 0, firstText == nil { firstText = time }
-                schedule.fullReadDone(at: clock(time))
-                if seen.done { return Run(firstText: firstText ?? time, done: time, reads: reads, probes: probes,
-                                          peakReads: 1 / shortestRead, peakProbes: 1 / shortestProbe) }
+                let read = fullRead()
+                if read.done { return result(time) }
+                lastDelayAfterProbing = read.delay
             }
         }
-        return Run(firstText: firstText ?? 90, done: 90, reads: reads, probes: probes, peakReads: 1 / shortestRead,
-                   peakProbes: 1 / shortestProbe)
+        return result(90)
     }
 
     @Test func firstVisibleTextAndTheRequestsOfAnEightSecondAnswerOldVersusAdaptiveVersusProbe() {

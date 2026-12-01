@@ -3,8 +3,12 @@ import Foundation
 /// 58.2 perf: the status probe of LIO-timeline-status.1 (`GET /v4/lio/timeline/status`), behind
 /// `G2CTimelineProbeEnabled` (and only with `G2CAdaptivePollingEnabled` on). It returns, for the answer in progress, the
 /// message id, a `revision` that grows with every committed step of the answer (0 before it starts) and `settled` (the
-/// answer is final). The probe is one indexed read on the server, so it runs every `probeInterval` (400 ms) and a full
-/// timeline read happens only when the reading changed.
+/// answer is final). The probe is cheaper than a full read on the server, so it runs every `probeInterval` (400 ms) and a
+/// full timeline read happens only when the reading changed.
+///
+/// The probe is used ONLY UNTIL THE FIRST TEXT: once a full read shows the answer streaming (text, or the answering
+/// state), probing ends and the ordinary adaptive full reads of #2193 (`LioPollSchedule`) take over unchanged, so the
+/// streaming phase costs the server what #2193 costs.
 struct LioStatusReading: Sendable, Equatable {
     let messageID: String
     let revision: Int
@@ -35,7 +39,8 @@ typealias LioStatusProbe = @Sendable (String?) async throws -> LioStatusReading?
 /// - 404: the probe is over for good (`sawUnavailable`: the caller remembers it for the session). 401/403: over for this
 ///   observation. A 429 backs off 1, 2, 4, 8 s (+-20%) and keeps probing; any other failure backs off the same way and
 ///   after `noticeThreshold` in a row hands over to full reads for this observation.
-/// - A settled answer that was being waited for, once read, ends probing (`finished`): nothing more can change in it.
+/// - A settled answer that was being waited for (it failed or ended without text), once read, ends probing (`finished`).
+/// - The first full read that shows the answer streaming ends probing (`finished`): `fullReadDone(at:streaming:)`.
 struct LioProbeSchedule: Sendable {
     enum Outcome: Sendable, Equatable {
         case reading(LioStatusReading?)
@@ -64,6 +69,8 @@ struct LioProbeSchedule: Sendable {
     private(set) var consecutiveFailures = 0
     /// A settled answer was read after its probe said so.
     private(set) var settledReadDone = false
+    /// A full read showed the answer streaming: probing is over, the #2193 schedule goes on.
+    private(set) var streamingStarted = false
     /// A probe answered 404: this server has no probe (or it is switched off).
     private(set) var sawUnavailable = false
     private var saved: LioStatusReading??
@@ -81,7 +88,7 @@ struct LioProbeSchedule: Sendable {
     private var interval: Duration { tuning.probeInterval ?? .milliseconds(400) }
 
     func next(at now: Duration) -> Action {
-        guard mode == .probing, !settledReadDone else { return .finished }
+        guard mode == .probing, !settledReadDone, !streamingStarted else { return .finished }
         guard probedOnce else { return .probe }
         let fallback = lastFullRead.map { $0 + tuning.probeFallbackFullRead }
         if wantRead || fallback.map({ now >= $0 }) == true {
@@ -123,8 +130,10 @@ struct LioProbeSchedule: Sendable {
     }
 
     /// A full read finished successfully (`now`: when). The reading it is compared with later is the last probe before it.
-    mutating func fullReadDone(at now: Duration) {
+    /// `streaming`: the read showed text, or the answer in the answering state, for the message(s) waited for.
+    mutating func fullReadDone(at now: Duration, streaming: Bool = false) {
         lastFullRead = now
+        if streaming { streamingStarted = true }
         wantRead = false
         if let latest { saved = latest }
         if case .some(.some(let reading)) = latest, reading.settled,
