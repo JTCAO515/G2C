@@ -5,6 +5,7 @@ import CJMessageHTTP
 struct LioThinkingFixture: View {
     let chinese: Bool
     @State private var started = Date()
+    private let redesignEyes = ProcessInfo.processInfo.arguments.contains("--lio-thinking-redesign")
 
     var body: some View {
         let language: LioLanguage = chinese ? .chinese : .english
@@ -12,13 +13,18 @@ struct LioThinkingFixture: View {
         let planning = LioThinkingInput(.planningStarted(text: chinese ? "开始安排 3 天行程" : "Starting your 3-day plan", days: 3))
         ScrollView {
             VStack(alignment: .leading, spacing: 28) {
-                LioThinkingIndicator(since: started, progress: nil, planningDays: nil, language: language)
-                LioThinkingIndicator(since: started.addingTimeInterval(-7), progress: nil, planningDays: nil, language: language)
-                LioThinkingIndicator(since: started.addingTimeInterval(-16), progress: nil, planningDays: nil, language: language)
+                LioThinkingIndicator(since: started, progress: nil, planningDays: nil, language: language,
+                                     redesignEyesEnabled: redesignEyes)
+                LioThinkingIndicator(since: started.addingTimeInterval(-7), progress: nil, planningDays: nil, language: language,
+                                     redesignEyesEnabled: redesignEyes, redesignCategory: .place)
+                LioThinkingIndicator(since: started.addingTimeInterval(-16), progress: nil, planningDays: nil, language: language,
+                                     redesignEyesEnabled: redesignEyes)
                 LioThinkingIndicator(since: started.addingTimeInterval(-7), progress: waiting.progress,
-                                     planningDays: waiting.planningDays, language: language)
+                                     planningDays: waiting.planningDays, language: language,
+                                     redesignEyesEnabled: redesignEyes)
                 LioThinkingIndicator(since: started.addingTimeInterval(-7), progress: planning.progress,
-                                     planningDays: planning.planningDays, language: language)
+                                     planningDays: planning.planningDays, language: language,
+                                     redesignEyesEnabled: redesignEyes)
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)

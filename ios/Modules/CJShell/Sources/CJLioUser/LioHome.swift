@@ -1716,7 +1716,8 @@ public struct LioHome<MenuContent: View>: View {
         case .thinking, .working:
             let input = LioThinkingInput(turn.exploration?.progress)
             LioThinkingIndicator(since: timing.indicatorStart(turn.id), progress: input.progress, planningDays: input.planningDays,
-                                 language: language) { timing.mark(.indicator, turn.id) }
+                                 language: language, onVisible: { timing.mark(.indicator, turn.id) },
+                                 redesignCategory: LioThinkingCategory(status: turn.status))
         case .failed(let failure):
             if let readFailure = turn.readFailure {
                 readFailureMessage(readFailure)

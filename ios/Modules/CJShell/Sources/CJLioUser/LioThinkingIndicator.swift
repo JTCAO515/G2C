@@ -77,6 +77,8 @@ struct LioThinkingIndicator: View {
     let language: LioLanguage
     var onVisible: () -> Void = {}
     var onAnnouncement: (String) -> Void = { AccessibilityNotification.Announcement($0).post() }
+    var redesignEyesEnabled = LioRedesignFlags.current[.eyes]
+    var redesignCategory: LioThinkingCategory = .none
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -90,16 +92,21 @@ struct LioThinkingIndicator: View {
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 0.25, paused: !visible)) { context in
-            let phase = LioThinkingPhase.at(context.date.timeIntervalSince(since), progress: progress, language: language)
+            let elapsed = context.date.timeIntervalSince(since)
+            let copy = LioThinkingCopy(redesignCategory)
+            let phase = redesignEyesEnabled
+                ? copy.status(elapsed: elapsed, serverText: progress, language: language)
+                : LioThinkingPhase.at(elapsed, progress: progress, language: language)
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                row(phase)
+                row(phase, copy: copy)
                 if let planningDays, phase != .hidden {
                     LioItinerarySkeleton(days: planningDays, since: since, animating: animating)
                         .transition(.opacity)
                 }
             }
             .opacity(phase == .hidden ? 0 : 1)
-            .animation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion), value: phase)
+            .animation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion),
+                       value: redesignEyesEnabled ? (phase == .hidden ? .hidden : .breathing) : phase)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(language.text("Lio is replying…", "Lio 正在回复…"))
             .accessibilityValue(phase.statusText ?? "")
@@ -136,11 +143,16 @@ struct LioThinkingIndicator: View {
         }
     }
 
-    private func row(_ phase: LioThinkingPhase) -> some View {
+    private func row(_ phase: LioThinkingPhase, copy: LioThinkingCopy) -> some View {
         HStack(spacing: LioTheme.Spacing.xs) {
             LioPortrait(size: 22)
                 .scaleEffect(breath ? 1.04 : 1)
-            if let text = phase.statusText {
+            if redesignEyesEnabled {
+                LioEyes(state: phase.statusText == nil ? .idle : copy.gaze.eyesState, size: .inline)
+                if let text = phase.statusText {
+                    LioThinkingStatus(text: text, symbol: copy.symbol, animating: animating)
+                }
+            } else if let text = phase.statusText {
                 LioShimmerText(text: text, animating: animating)
             } else {
                 LioRisingDots(animating: animating)
