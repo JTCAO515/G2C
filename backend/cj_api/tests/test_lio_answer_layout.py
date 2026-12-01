@@ -46,7 +46,8 @@ class Switch(unittest.TestCase):
             self.assertEqual(layout.subjects(), frozenset({ONE, TWO}))
         for bad in ('', 'null', '[]', '{}', '"%s"' % ONE, '["G2C@01"]', '["m4-synthetic-demo-short"]',
                     '["%s","%s"]' % (ONE, ONE), '["M4-SYNTHETIC-DEMO-AAAAAAAAAAAA"]', '[1]', '["%s", null]' % ONE,
-                    '["%s "]' % ONE, '["m4-synthetic-one"]', 'nope'):
+                    '["%s "]' % ONE, '["m4-synthetic-one"]', 'nope',
+                    '[' * 100000, '[' * 100000 + ']' * 100000, '[' * 500 + ']' * 500, '[["%s"]]' % ONE, '[[],[]]'):
             with self.subTest(bad=bad), env('one-screen', bad):
                 with self.assertRaises(ValueError):
                     layout.subjects()

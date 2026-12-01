@@ -31,10 +31,12 @@ def subjects():
         return frozenset()
     try:
         values = json.loads(os.environ.get('CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON', ''))
-    except ValueError:
+    except (ValueError, RecursionError):   # a 100000-deep `[` value raises RecursionError: still the same loud ValueError
         raise ValueError('answer layout subjects must be a JSON list') from None
-    if (type(values) is not list or not values or len(set(values)) != len(values)
-            or any(type(value) is not str or _SUBJECT.fullmatch(value) is None for value in values)):
+    # Names are checked before the distinctness test: set() of a nested list would raise TypeError, not ValueError.
+    if (type(values) is not list or not values
+            or any(type(value) is not str or _SUBJECT.fullmatch(value) is None for value in values)
+            or len(set(values)) != len(values)):
         raise ValueError('answer layout subjects must be distinct invite-cohort account names')
     return frozenset(values)
 
