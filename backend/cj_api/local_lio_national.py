@@ -18,10 +18,11 @@ from .lio_city import CityReference,forms,_normalize
 from .lio_sourced_intake import BookingSourceUnclear
 from .lio_positive_trip import destination_query,destination_request,known_city_term,known_destination,supports
 from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow
-from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_sources_complete,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
+from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_sources_complete,keep_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
 from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
+from .lio_fixed_partial import followup_text,nameable,partial_save_enabled
 from .lio_assistant_context import ASSISTANT_TURNS,assistant_context_enabled,interleave,read_replies
 
 CONTEXT='lio_planning_context.1:'
@@ -584,7 +585,8 @@ class NationalLioPlanning:
             return self._answer(worker,binding,state,original.locale,
                 '请明确每项固定安排的名称、日期、时间、谁参加，以及哪一项确实已经预约；尚未保存。',
                 'Please name each fixed arrangement, its date, time, participants, and which reservation is confirmed; nothing has been saved.')
-        if intake.fixed_detail_ambiguous:
+        partial=partial_save_enabled(getattr(binding,'scope',None))
+        if intake.fixed_detail_ambiguous and not partial:
             state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
             return self._answer(worker,binding,state,original.locale,
                 '请说明这条补充针对哪一项固定安排，并使用该安排的名称；尚未保存。',
@@ -664,9 +666,33 @@ class NationalLioPlanning:
             return self._discuss(worker,binding,state,original.locale,turns,refs,day_count=days,
                            planning_window=window,introduction=introduction)
         questions=[q for q in checked.get('questions',[]) if q['field']=='fixed_items']
-        complete_fixed=fixed_sources_complete(intake,fields,turns,city,
-            ordinal_days=intake.duration_days if calendar is not None and undated else None,
-            bind_unbooked_self=True)
+        ordinal_days=intake.duration_days if calendar is not None and undated else None
+        complete_fixed=fixed_sources_complete(intake,fields,turns,city,ordinal_days=ordinal_days,bind_unbooked_self=True)
+        followup=''
+        if partial and not missing and (questions or not complete_fixed or intake.fixed_detail_ambiguous):
+            # CJ_LIO_FIXED_PARTIAL_SAVE: each fixed item on its own. The complete ones stay locked arrangements; the others are not
+            # put into the saved itinerary (nothing invented, nothing dropped silently) and the answer asks about them.
+            kept,pending,uncovered=split_fixed(intake,fields,turns,city,ordinal_days=ordinal_days,bind_unbooked_self=True)
+            reduced=keep_fixed(intake,kept)
+            try:
+                reduced_fields,reduced_checked=fields_for(reduced,city,message_id=binding.message_id,run_id=binding.run_id,
+                                                          source_text='\n'.join(t.text for t in turns))
+            except (InvalidInput,ValueError,StartDateConflict,FixedTimezoneConflict,DateDurationConflict):
+                reduced_fields=None
+            if (reduced_fields is not None and nameable(pending)
+                    and not [q for q in reduced_checked.get('questions',[]) if q['field']=='fixed_items']
+                    and fixed_sources_complete(reduced,reduced_fields,turns,city,ordinal_days=ordinal_days,
+                                               bind_unbooked_self=True,check_coverage=False)):
+                logging.getLogger('cj_usage.audit').info('LIO_FIXED_PARTIAL_SAVE run_id=%s kept=%s pending=%s uncovered=%s',
+                    binding.run_id,len(kept),len(pending),uncovered)
+                intake,fields,questions,complete_fixed=reduced,reduced_fields,[],True
+                followup=followup_text(pending,original.locale,unmatched=uncovered) if pending or uncovered else ''
+        if intake.fixed_detail_ambiguous:
+            # Partial save was not taken (the reduced plan did not check out): the ambiguity still stops it, exactly as without the switch.
+            state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
+            return self._answer(worker,binding,state,original.locale,
+                '请说明这条补充针对哪一项固定安排，并使用该安排的名称；尚未保存。',
+                'Please name the fixed arrangement this clarification applies to; nothing has been saved.')
         if missing or questions or not complete_fixed:
             # Which of the three stopped the plan (field names and counts only): Hong Kong v2 retest, 2026-11-28.
             logging.getLogger('cj_usage.audit').info('LIO_PLANNING_NEEDS_DETAILS run_id=%s missing=%s fixed_questions=%s complete_fixed=%s',
@@ -680,7 +706,7 @@ class NationalLioPlanning:
         if authority=='none':return self._reply(worker,binding,state,intake.reply)
         state=context(worker,binding,state,dict(authority='none',status='ready_to_publish',city=resolution))
         from .lio_plan_pace import from_needs_fields
-        details=PlanningDetails(city.name,fields,None,refs,pace=from_needs_fields(fields))
+        details=PlanningDetails(city.name,fields,None,refs,pace=from_needs_fields(fields),followup=followup)
         state=register(worker,binding,state,details)
         if calendar is not None:
             from datetime import date

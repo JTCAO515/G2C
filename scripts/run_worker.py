@@ -33,6 +33,7 @@ from cj_memory.local_runtime import load_runtime_configuration
 from cj_memory.runtime import RuntimeDenied, RuntimeUnknown
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 import dev_auth
+import psycopg
 from cj_message.domain import Service as MessageService, Unavailable as MessageUnavailable, read_active_message
 from cj_message.edit_reference import profile as edit_profile
 from cj_message.travel_reference import profile as travel_profile
@@ -471,7 +472,12 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
     scope_results,failure=run_scopes(list(pending_scopes),run_scope,pool_size=getattr(database,'pool_max_size',None))
     results+=scope_results
     if background_jobs is not None:results+=background_jobs.run_once(model)
-    if failure is not None: raise failure
+    if failure is not None:
+        from cj_api.worker_concurrency import ScopeFailure, isolate_scope_failures
+        # A database error still means the deployment is unavailable; any other failure belongs to one account's run.
+        if isolate_scope_failures() and not isinstance(failure, psycopg.Error):
+            raise ScopeFailure(failure, results) from failure
+        raise failure
     return results
 
 
