@@ -36,20 +36,16 @@ struct LioToolSuggestionRow: View {
 
     private func tile(_ tool: LioTool, route: LioRoute) -> some View {
         let glyph = glyph(for: tool)
-        let name = tool.name(language)
-        let lines = name.contains(" ") ? 2 : 1
         let size = typeSize.isAccessibilitySize ? accessibleTileSize : 72
         return Button {
             open(route)
         } label: {
             VStack(spacing: LioTheme.Spacing.xxs) {
                 LioGlyphBadge(glyph, size: .header, tint: glyph == "行" ? .porcelain : .vermilion)
-                Text(name)
+                Text(tileTitle(tool))
                     .lioTypeface(.meta)
                     .foregroundStyle(LioTheme.ink)
-                    .lineLimit(typeSize.isAccessibilitySize ? nil : lines)
-                    .minimumScaleFactor(typeSize.isAccessibilitySize ? 1 : 0.75)
-                    .allowsTightening(!typeSize.isAccessibilitySize)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
                     .fixedSize(horizontal: false, vertical: true)
                     .multilineTextAlignment(.center)
             }
@@ -59,8 +55,17 @@ struct LioToolSuggestionRow: View {
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.small))
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(name)
+        .accessibilityLabel(tool.name(language))
         .accessibilityIdentifier("lio.tools.suggestion." + tool.rawValue)
+    }
+
+    private func tileTitle(_ tool: LioTool) -> String {
+        switch tool {
+        case .payment: language.text("Payment guide", "支付指南")
+        case .translation: language.text("Translate", "翻译")
+        case .currency: language.text("Exchange rates", "汇率")
+        default: tool.name(language)
+        }
     }
 
     private func glyph(for tool: LioTool) -> Character {
