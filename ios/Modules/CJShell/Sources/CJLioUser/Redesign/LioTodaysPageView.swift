@@ -26,7 +26,7 @@ struct LioTodaysPageView: View {
                             .foregroundStyle(LioTheme.inkSecondary)
                     }
                     if page.stampsUnavailable {
-                        Text(language.text("Stamps are unavailable right now.", "暂时无法读取集章。"))
+                        Text(language.text("Stamps are unavailable right now.", "暂时看不了集章。"))
                             .lioTypeface(.secondary)
                             .foregroundStyle(LioTheme.inkSecondary)
                     }

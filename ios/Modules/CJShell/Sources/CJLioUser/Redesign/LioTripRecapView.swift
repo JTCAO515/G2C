@@ -146,7 +146,7 @@ private struct LioTripRecapPanel<Footer: View>: View {
                    ? [language.text("Visit marks in \(data.recordedCityCount) \(data.recordedCityCount == 1 ? "city" : "cities")",
                                     "在 \(data.recordedCityCount) 座城市标记到达")] : [])
                 + (data.stampsUnavailable && !exported
-                   ? [language.text("Stamps are unavailable right now.", "暂时无法读取集章。")] : [])
+                   ? [language.text("Stamps are unavailable right now.", "暂时看不了集章。")] : [])
         case .visited:
             placeLines
         case .stamps:
