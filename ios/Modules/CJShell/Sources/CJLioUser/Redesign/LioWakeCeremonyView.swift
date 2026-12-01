@@ -92,6 +92,7 @@ struct LioWakeCeremonyView: View {
     let complete: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.lioHaptics) private var haptics
     @State private var stage: LioWakeCeremonyStage = .dotting
     @State private var dotted: Set<Eye> = []
     @State private var blinking = false
@@ -234,7 +235,7 @@ struct LioWakeCeremonyView: View {
         guard visibleStage == .dotting, !eyes.isSubset(of: dotted) else { return }
         dotted.formUnion(eyes)
         showSkip = false
-        LioHaptics.wake()
+        haptics.play(.wake)
         if dotted.count == 2 { stage = .waking }
     }
 
