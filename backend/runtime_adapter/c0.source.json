@@ -47,7 +47,7 @@
     "backend/cj_api/lio_profile_cards.py": "15614a7171fd0f354809d5179e68ae0339db6345833c6ecf6b0ec641f8eaf405",
     "backend/cj_api/lio_positive_trip.py": "8fdf79071e15a5f2b732906f5f82ee9ac8562de9a3d01a43d2cee9950839783f",
     "backend/cj_api/lio_city.py": "b4aec7b89e869a5f5619927dbd0120eb54ef20806d3be8689e26495738f15fe5",
-    "backend/cj_api/lio_exploration_routes.py": "08802865abb5bb895202bdee510c2400e62a5b8f42393409062ec5fb23f13d20",
+    "backend/cj_api/lio_exploration_routes.py": "c62d400f3e9cefad30036842d0f5d0f5190c0970310a5a7b5d5f3ad0d6b06c89",
     "backend/message/cj_message/lio_exploration_schema.py": "3e4ca0e72352551034e2741f6994160fff7976a82f97ea9cfe1abf809774e48f",
     "backend/cj_api/local_lio_rich_source.py": "c9faf8b1688ef76be0879fd9dc0eddb92dad00c00f2ab87b4e0f5d94474eb04a",
     "backend/cj_api/local_lio_rich_calendar_source.py": "0c2a8d2595eb4368d5ea7002fc92ee40164a699229f38e09f9f8d839d27604e2",
@@ -97,7 +97,7 @@
     "example.clarification": "UNRUN"
   },
   "national_clarification_hook": "NOT_CONNECTED_NO_BASELINE_ANCHOR",
-  "system_prompt_sha256": "76f311c33e254a0f062203e1cd8e7dd13227d862fecdb755c4c8246dfa296153",
+  "system_prompt_sha256": "8f0d360175b1a307a79d220a41a8972be9de5676df7b5d1efe364f27dafaedeb",
   "model": {
     "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
     "id": "qwen3.8-flash",

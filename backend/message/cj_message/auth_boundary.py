@@ -154,6 +154,14 @@ class HistoryReadContext:
         self._check()
         return result
 
+    def lio_exploration_latest(self, conversation_id):
+        """Newest message id, run and sequence of a conversation; no text, nothing projected (status probe)."""
+        from .lio_timeline import read_exploration_latest
+        self._check()
+        result = read_exploration_latest(self._service, conversation_id)
+        self._check()
+        return result
+
     def require_lio_projection(self):
         """Public lifetime/identity guard; exposes no repository or transaction."""
         self._check()
