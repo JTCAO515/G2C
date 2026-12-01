@@ -8,12 +8,17 @@ struct LioExplorationReplyView: View {
     @Binding var questions: LioQuestionDraft
     let language: LioLanguage
     let canSend: Bool
+    var redesignFlags: LioRedesignFlags = .current
     var editProfile: ((LioExplorationPresentation.ProfileEntry) -> Void)? = nil
     let onSend: (String) -> Void
     @State private var exitsConsumed = false
     @State private var editing: LioExplorationPresentation.ProfileEntry?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
+
+    private var usesQuestionPager: Bool {
+        redesignFlags[.questionCards] && !typeSize.isAccessibilitySize && !questions.questions.isEmpty
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
@@ -29,7 +34,12 @@ struct LioExplorationReplyView: View {
             if let answer = presentation.plainAnswer(questionCount: questions.questions.count) {
                 bubble(answer, identifier: "lio.answer")
             }
-            if !questions.questions.isEmpty {
+            if usesQuestionPager {
+                LioQuestionPager(draft: $questions, language: language, canSend: canSend, onSend: onSend) {
+                    exitActions
+                }
+                .id(questions.messageID)
+            } else if !questions.questions.isEmpty {
                 LioQuestionForm(draft: $questions, language: language, canSend: canSend, onSend: onSend)
             }
             ForEach(presentation.notices) { notice in
@@ -65,21 +75,25 @@ struct LioExplorationReplyView: View {
                     card
                 }
             }
-            if !exitsConsumed && !presentation.exits.isEmpty {
-                if typeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: LioTheme.Spacing.xs) { exitButtons }
-                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
-                    }
-                }
-            }
+            if !usesQuestionPager { exitActions }
         }
         .accessibilityElement(children: .contain)
         .font(.body)
         .sheet(item: $editing) { entry in
             LioProfileChangeSheet(entry: entry, language: language, canSend: canSend, onSend: onSend)
+        }
+    }
+
+    @ViewBuilder private var exitActions: some View {
+        if !exitsConsumed && !presentation.exits.isEmpty {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: LioTheme.Spacing.xs) { exitButtons }
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
+                }
+            }
         }
     }
 
