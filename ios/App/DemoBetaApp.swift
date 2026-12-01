@@ -65,6 +65,10 @@ struct DemoBetaRootView: View {
                         return root.trip === trip
                     })))
                 .id(root.lioPresentationID)
+                .lioWakeCeremony(enabled: LioRedesignFlags.current[.wake], language: shell.language.lio,
+                                 scope: root.lioWakeScope, isCurrent: { [scope = root.lioWakeScope] in
+                    scope != nil && root.lioWakeScope == scope && !root.finishingDemoCleanup
+                })
             } else if root.accounts.isResuming {
                 LioSessionRecoveryView(language: shell.language.lio,
                                        showsRetry: root.accounts.state == .networkUnknown || root.accounts.state == .storageUnavailable,
