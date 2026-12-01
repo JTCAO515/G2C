@@ -13,17 +13,22 @@ extension LioTheme {
         static let qr: CGFloat = 150
         static let routeHeight: CGFloat = 450
         static let citySeal: CGFloat = 120
+        static let routeStroke: CGFloat = 5
+        static let routeMarker: CGFloat = 44
+        static let qrQuietZone: CGFloat = 12
         static let cityTracking: CGFloat = 8
         static let labelTracking: CGFloat = 2
         static let quoteLeading: CGFloat = 22
 
+        static func cityFont(_ city: String, enlarged: Bool) -> Font {
+            .custom(LioRedesignFont.fontName(for: city), fixedSize: enlarged ? 320 : 200)
+        }
+
         enum Role {
-            case city, cityLarge, caption, metadata, stop, quote
+            case caption, metadata, stop, quote
 
             var font: Font {
                 switch self {
-                case .city: .system(size: 200, weight: .heavy, design: .serif)
-                case .cityLarge: .system(size: 320, weight: .heavy, design: .serif)
                 case .caption: .system(size: 28, weight: .semibold)
                 case .metadata: .system(size: 36, weight: .semibold)
                 case .stop: .system(size: 40, weight: .medium)
@@ -34,36 +39,9 @@ extension LioTheme {
     }
 }
 
-struct LioTripPosterData {
-    struct Day: Identifiable {
-        let id: Int
-        let names: String
-    }
-
-    let city: LioRoadbook.City?
-    let cityID: String?
-    let dateRange: String?
-    let days: [Day]
-    let route: [LioItinerary.Point]
-
-    init(book: LioRoadbook, language: LioLanguage) {
-        city = book.city
-        let name = book.city?.nameZH
-        cityID = LioMetroCity.allCases.first { $0.nameZH == name }?.id
-        dateRange = book.dateRange(language)
-        days = book.itinerary.days.map { day in
-            // Exclude lodging, free-form notes, trip titles, addresses and travel reservation information.
-            let stops = day.stops.filter { $0.kind != .hotel && $0.kind != .transport }
-            return Day(id: day.number, names: stops.map { $0.place.displayName(language) }.joined(separator: " · "))
-        }
-        route = book.itinerary.days.flatMap(\.stops).filter { $0.kind != .hotel && $0.kind != .transport }
-            .compactMap(\.place.mapPoint)
-    }
-}
-
 struct LioShareSignature: View {
     let language: LioLanguage
-    var caption: LioTripText = .init(en: "Planned with Lio", zh: "和 Lio 一起规划")
+    var caption: LioTripText = LioShareCopy.plannedWithLio
 
     var body: some View {
         HStack(spacing: LioTheme.Share.gap) {
@@ -83,9 +61,9 @@ struct LioTripPoster: View {
 
         func title(_ language: LioLanguage) -> String {
             switch self {
-            case .illustrated: language.text("Illustrated", "插画款")
-            case .map: language.text("Map", "地图款")
-            case .type: language.text("Typography", "纯字款")
+            case .illustrated: LioShareCopy.illustrated.text(language)
+            case .map: LioShareCopy.map.text(language)
+            case .type: LioShareCopy.type.text(language)
             }
         }
     }
@@ -101,7 +79,16 @@ struct LioTripPoster: View {
         return LioRedesignAssets.image(id: entry.id)
     }
 
-    private var city: String { data.city?.nameZH ?? "中国" }
+    private var city: String { data.city?.nameZH ?? LioShareCopy.china.zh }
+
+    private var cityGlyph: String {
+        switch data.cityID {
+        case "beijing": "京"
+        case "shanghai": "沪"
+        case "guangzhou": "穗"
+        default: String(city.prefix(1))
+        }
+    }
 
     var body: some View {
         let cover = cover
@@ -114,7 +101,6 @@ struct LioTripPoster: View {
                         .clipped()
                     VStack(spacing: 0) {
                         LioTheme.photoScrim.rotationEffect(.degrees(180))
-                        Spacer(minLength: 0)
                         LioTheme.photoScrim
                     }
                 } else {
@@ -140,7 +126,7 @@ struct LioTripPoster: View {
                     Image(decorative: qr, scale: 1)
                         .interpolation(.none)
                         .resizable()
-                        .padding(12)
+                        .padding(LioTheme.Share.qrQuietZone)
                         .frame(width: LioTheme.Share.qr, height: LioTheme.Share.qr)
                         .background(.white)
                 }
@@ -156,18 +142,15 @@ struct LioTripPoster: View {
         VStack(alignment: .leading, spacing: LioTheme.Share.gap) {
             HStack(alignment: .top) {
                 Text(verbatim: city)
-                    .font((template == .type ? LioTheme.Share.Role.cityLarge : .city).font)
+                    .font(LioTheme.Share.cityFont(city, enlarged: template == .type))
                     .minimumScaleFactor(0.4)
                     .lineLimit(1)
                 Spacer(minLength: LioTheme.Share.gap)
-                Text(String(city.prefix(1)))
-                    .font(LioTheme.Share.Role.stop.font)
+                LioSeal(cityGlyph, style: .solid, size: .large, accessibilityLabel: city)
+                    .scaleEffect(LioTheme.Share.citySeal / LioSeal.Size.large.sealWidth)
                     .frame(width: LioTheme.Share.citySeal, height: LioTheme.Share.citySeal)
-                    .foregroundStyle(LioTheme.onVermilion)
-                    .background(LioTheme.seal, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                    .rotationEffect(.degrees(-5))
             }
-            let name = data.city?.nameEN ?? "China"
+            let name = data.city?.nameEN ?? LioShareCopy.china.en
             let count = data.days.count
             Text(verbatim: "\(name.uppercased()) · \(count) \(count == 1 ? "DAY" : "DAYS")")
                 .font(LioTheme.Share.Role.metadata.font)
@@ -182,19 +165,20 @@ struct LioTripPoster: View {
         VStack(alignment: .leading, spacing: LioTheme.Share.gap) {
             ForEach(data.days.prefix(limit)) { day in
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("DAY \(day.id)", "第 \(day.id) 天"))
+                    Text(LioShareCopy.calendarDay(day.id).text(language))
                         .font(LioTheme.Share.Role.caption.font)
                         .tracking(LioTheme.Share.labelTracking)
                     if !day.names.isEmpty {
                         Text(verbatim: day.names)
                             .font(LioTheme.Share.Role.stop.font)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.75)
                     }
                 }
             }
             if data.days.count > limit {
                 let count = data.days.count - limit
-                Text(language.text("+\(count) more days", "另有 \(count) 天"))
+                Text(LioShareCopy.moreDays(count).text(language))
                     .font(LioTheme.Share.Role.caption.font)
             }
         }
@@ -214,14 +198,38 @@ struct LioTripPoster: View {
             }
             var line = Path()
             line.addLines(locations)
-            context.stroke(line, with: .color(LioTheme.porcelain), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            context.stroke(line, with: .color(LioTheme.porcelain), style: StrokeStyle(lineWidth: LioTheme.Share.routeStroke, lineCap: .round))
+            var labelCentres: [CGPoint] = []
+            let diameter = LioTheme.Share.routeMarker
             for (index, point) in locations.enumerated() {
-                let marker = CGRect(x: point.x - 22, y: point.y - 22, width: 44, height: 44)
+                let center = labelCenter(near: point, used: labelCentres, in: size)
+                labelCentres.append(center)
+                if center != point {
+                    var leader = Path()
+                    leader.addLines([point, center])
+                    context.stroke(leader, with: .color(LioTheme.porcelain), lineWidth: LioTheme.outlineWidth)
+                }
+                let marker = CGRect(x: center.x - diameter / 2, y: center.y - diameter / 2, width: diameter, height: diameter)
                 context.fill(Path(ellipseIn: marker), with: .color(LioTheme.seal))
                 context.draw(Text(verbatim: String(index + 1)).font(LioTheme.Share.Role.caption.font)
-                    .foregroundStyle(LioTheme.onVermilion), at: point)
+                    .foregroundStyle(LioTheme.onVermilion), at: center)
             }
         }
+    }
+
+    private func labelCenter(near point: CGPoint, used: [CGPoint], in size: CGSize) -> CGPoint {
+        let radius = LioTheme.Share.routeMarker / 2
+        let gap = LioTheme.Share.routeMarker + LioTheme.Spacing.xs
+        let bounds = CGRect(origin: .zero, size: size).insetBy(dx: radius, dy: radius)
+        let directions: [(CGFloat, CGFloat)] = [(0, -1), (1, 0), (0, 1), (-1, 0), (1, -1), (1, 1), (-1, 1), (-1, -1)]
+        let neighbours = [point] + (1...3).flatMap { ring in
+            directions.map { x, y in
+                CGPoint(x: point.x + x * gap * CGFloat(ring), y: point.y + y * gap * CGFloat(ring))
+            }
+        }
+        return neighbours.first { candidate in
+            bounds.contains(candidate) && used.allSatisfy { hypot($0.x - candidate.x, $0.y - candidate.y) >= gap }
+        } ?? point
     }
 }
 
@@ -256,12 +264,12 @@ struct LioTripPosterComposer: View {
                 if let preview {
                     Image(uiImage: preview.image).resizable().scaledToFit()
                         .clipShape(.rect(cornerRadius: LioTheme.Radius.hero))
-                        .accessibilityLabel(language.text("Trip poster preview", "行程海报预览"))
+                        .accessibilityLabel(LioShareCopy.preview.text(language))
                 }
                 if failed {
-                    Text(language.text("Couldn’t make the poster.", "暂时无法生成海报。"))
+                    Text(LioShareCopy.failed.text(language))
                 }
-                Button(language.text("Share", "分享")) { shared = preview }
+                Button(LioShareCopy.share.text(language)) { shared = preview }
                     .buttonStyle(LioPrimaryButtonStyle())
                     .disabled(preview == nil)
                     .accessibilityIdentifier("lio.poster.share")
@@ -269,7 +277,7 @@ struct LioTripPosterComposer: View {
             .padding(LioTheme.Spacing.gutter)
         }
         .background(LioTheme.paper)
-        .navigationTitle(language.text("Make a poster", "生成海报"))
+        .navigationTitle(LioShareCopy.poster.text(language))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $shared) { LioShareSheet($0).ignoresSafeArea() }
         .task(id: renderKey) {

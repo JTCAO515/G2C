@@ -12,21 +12,16 @@ public struct LioQuoteCardView: View {
         self.language = language
     }
 
-    static func excerpt(_ text: String) -> String {
-        let prefix = text.prefix(280)
-        return prefix.endIndex == text.endIndex ? text : String(prefix) + "…"
-    }
-
     public var body: some View {
         VStack(alignment: .leading, spacing: LioTheme.Share.gap) {
-            Text(verbatim: Self.excerpt(text))
+            Text(verbatim: LioShareCopy.quoteExcerpt(text))
                 .font(LioTheme.Share.Role.quote.font)
                 .lineSpacing(LioTheme.Share.quoteLeading)
                 .frame(maxHeight: .infinity, alignment: .center)
             HStack {
-                LioShareSignature(language: language, caption: .init(en: "Lio · Go2China", zh: "Lio · Go2China"))
+                LioShareSignature(language: language, caption: LioShareCopy.quoteSignature)
                 Spacer()
-                LioSeal("印", style: .outline, size: .small)
+                LioSeal("印", style: .outline, size: .small, accessibilityLabel: LioShareCopy.quoteSeal.text(language))
                     .scaleEffect(2)
                     .accessibilityHidden(true)
             }

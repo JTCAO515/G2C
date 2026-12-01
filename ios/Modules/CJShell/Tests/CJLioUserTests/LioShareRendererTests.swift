@@ -5,6 +5,12 @@ import Vision
 @testable import CJLioUser
 
 struct LioShareRendererTests {
+    @Test func quoteUsesWholeDisplayedCharactersAndOnlyAddsEllipsisAfterTheLimit() {
+        let excerpt = String(repeating: "👩🏽‍🦽", count: 280)
+        #expect(LioShareCopy.quoteExcerpt(excerpt) == excerpt)
+        #expect(LioShareCopy.quoteExcerpt(excerpt + "游") == excerpt + "…")
+    }
+
     @Test @MainActor func exportsExactPixelDimensions() throws {
         for pixels in [CGSize(width: 1080, height: 1920), CGSize(width: 1080, height: 1350), CGSize(width: 1200, height: 630)] {
             let image = try #require(LioShareRenderer.render(Color.red, pixels: pixels, colorScheme: .light))
