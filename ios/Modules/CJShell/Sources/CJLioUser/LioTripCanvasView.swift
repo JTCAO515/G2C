@@ -65,8 +65,7 @@ struct LioTripCanvasView: View {
     @Environment(\.lioTripCanvasDraft) private var prefillChat
     @Environment(\.lioPassportStamps) private var passportStore
     @Environment(\.scenePhase) private var scenePhase
-    @State private var arrivals: Set<LioTripCanvasStamp> = []
-    @State private var stampProblem = false
+    @State private var passport = LioTripCanvasPassport()
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var mode: Mode = .timeline
     @State private var editing: LioTripCanvas.Point?
@@ -99,7 +98,7 @@ struct LioTripCanvasView: View {
                 case .timeline: timeline
                 case .map: mapSlot
                 }
-                if stampProblem {
+                if passport.hasProblem {
                     Label(LioTripCanvasCopy.stampProblem(language), systemImage: "exclamationmark.triangle")
                         .lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
                         .accessibilityIdentifier("lio.trip-canvas.stamp-failed")
@@ -126,7 +125,7 @@ struct LioTripCanvasView: View {
                 model.edit(point.id, name: name, in: language, time: time)
             }
         }
-        .task(id: stampStoreID) { loadArrivals() }
+        .task(id: stampStoreID) { passport.load(stampStoreID == nil ? nil : activePassport) }
         .accessibilityIdentifier("lio.trip-canvas")
     }
 
@@ -314,8 +313,11 @@ struct LioTripCanvasView: View {
     }
 
     private func pointRow(_ point: LioTripCanvas.Point, position: Position) -> some View {
-        let stamp = activePassport.flatMap { _ in stamp(for: point, position: position) }
-        let hasArrived = stamp.map { arrivals.contains($0) } ?? false
+        let stamp = activePassport.flatMap { _ -> LioTripCanvasStamp? in
+            guard case .day(let day, _) = position else { return nil }
+            return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, tripCity: tripCity)
+        }
+        let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
         return HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
             if hasRedesignRows {
                 LioTripCanvasPointPresentation(point: point, language: language,
@@ -413,7 +415,7 @@ struct LioTripCanvasView: View {
             }
             if let stamp, !hasArrived {
                 Button {
-                    markArrival(stamp)
+                    if let activePassport { passport.mark(stamp, in: activePassport) }
                 } label: {
                     Label(LioTripCanvasCopy.markArrival(language), systemImage: "checkmark.seal")
                 }
@@ -461,42 +463,6 @@ struct LioTripCanvasView: View {
     private func dayNumber(_ position: Position) -> Int? {
         if case .day(let day, _) = position { return canvas.dayNumber(day.id) }
         return nil
-    }
-
-    private func stamp(for point: LioTripCanvas.Point, position: Position) -> LioTripCanvasStamp? {
-        guard case .day(let day, _) = position else { return nil }
-        let segment = canvas.segments.first { $0.days.contains { $0.id == day.id } }
-        let segmentCity = segment?.name.flatMap { name in
-            LioMetroCity.allCases.first { $0.nameZH == name || $0.nameEN == name }?.id
-        }
-        let city = segmentCity ?? (canvas.segments.count == 1 ? tripCity : nil)
-        return LioTripCanvasStamp(point: point, city: city)
-    }
-
-    private func loadArrivals() {
-        guard stampStoreID != nil, let store = activePassport else {
-            arrivals = []
-            stampProblem = false
-            return
-        }
-        do {
-            arrivals = Set(try store.load().map { LioTripCanvasStamp(city: $0.city, placeKey: $0.placeKey) })
-            stampProblem = false
-        } catch {
-            arrivals = []
-            stampProblem = true
-        }
-    }
-
-    private func markArrival(_ stamp: LioTripCanvasStamp) {
-        guard let store = activePassport else { return }
-        do {
-            try store.markArrived(placeKey: stamp.placeKey, city: stamp.city)
-            arrivals.insert(stamp)
-            stampProblem = false
-        } catch {
-            stampProblem = true
-        }
     }
 
     private func isOn(_ day: LioTripCanvas.Day, _ point: LioTripCanvas.Point) -> Bool {
