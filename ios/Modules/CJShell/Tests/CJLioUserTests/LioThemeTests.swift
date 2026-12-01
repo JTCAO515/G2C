@@ -52,29 +52,30 @@ struct LioThemeTests {
     }
 
     @Test func colorSetsMatchTheSwiftTable() throws {
-        #expect(LioTheme.swatches.count == 10)
-        #expect(Set(LioTheme.swatches.map(\.name)).count == 10)
+        #expect(LioTheme.swatches.count == 14)
+        #expect(Set(LioTheme.swatches.map(\.name)).count == 14)
         let sets = try FileManager.default.contentsOfDirectory(atPath: Self.assets.path)
             .filter { $0.hasSuffix(".colorset") }
-        #expect(Set(sets) == Set(LioTheme.swatches.map { $0.asset + ".colorset" }))
+        #expect(Set(sets) == Set(LioTheme.swatches.compactMap(\.asset).map { $0 + ".colorset" }))
         for swatch in LioTheme.swatches {
-            let file = Self.assets.appendingPathComponent("\(swatch.asset).colorset/Contents.json")
+            guard let asset = swatch.asset else { continue }
+            let file = Self.assets.appendingPathComponent("\(asset).colorset/Contents.json")
             let set = try JSONDecoder().decode(ColorSet.self, from: Data(contentsOf: file))
-            #expect(set.colors.count == 2, "\(swatch.asset)")
-            let light = try #require(set.colors.first { $0.appearances == nil }, "\(swatch.asset)")
+            #expect(set.colors.count == 2, "\(asset)")
+            let light = try #require(set.colors.first { $0.appearances == nil }, "\(asset)")
             let dark = try #require(set.colors.first {
                 $0.appearances?.count == 1 && $0.appearances?.first?.appearance == "luminosity"
                     && $0.appearances?.first?.value == "dark"
-            }, "\(swatch.asset)")
+            }, "\(asset)")
             #expect(light.idiom == "universal" && dark.idiom == "universal")
-            #expect(try Self.hex(light) == swatch.light, "\(swatch.asset) light")
-            #expect(try Self.hex(dark) == swatch.dark, "\(swatch.asset) dark")
+            #expect(try Self.hex(light) == swatch.light, "\(asset) light")
+            #expect(try Self.hex(dark) == swatch.dark, "\(asset) dark")
         }
     }
 
     @Test func textColorsMeetFourAndAHalfToOneInBothAppearances() throws {
         let backgrounds = try ["paper", "surface", "surfaceSunken"].map(Self.swatch)
-        let texts = try ["ink", "inkSecondary", "vermilion", "jade", "gold"].map(Self.swatch)
+        let texts = try ["ink", "inkSecondary", "vermilion", "jade", "gold", "porcelain"].map(Self.swatch)
         for text in texts {
             for background in backgrounds {
                 let light = Self.contrast(text.light, background.light)
@@ -87,6 +88,21 @@ struct LioThemeTests {
         let onVermilion = try Self.swatch("onVermilion")
         #expect(Self.contrast(onVermilion.light, vermilion.light) >= 4.5)
         #expect(Self.contrast(onVermilion.dark, vermilion.dark) >= 4.5)
+    }
+
+    @Test func redesignedGraphicColorsMatchTheirRoles() throws {
+        let seal = try Self.swatch("seal")
+        for background in try ["paper", "surface", "surfaceSunken"].map(Self.swatch) {
+            #expect(Self.contrast(seal.light, background.light) >= 3)
+            #expect(Self.contrast(seal.dark, background.dark) >= 3)
+        }
+        let wash = try Self.swatch("wash")
+        let vermilion = try Self.swatch("vermilion")
+        #expect(wash.light == vermilion.light && wash.dark == vermilion.dark)
+        #expect(wash.lightOpacity == 0.09 && wash.darkOpacity == 0.14)
+        let onPhoto = try Self.swatch("onPhoto")
+        #expect(onPhoto.light == 0xFFFFFF && onPhoto.dark == 0xFFFFFF)
+        #expect(LioTheme.photoScrimHeightRatio == 0.55)
     }
 
     @Test func contrastMatchesKnownWCAGValues() {
