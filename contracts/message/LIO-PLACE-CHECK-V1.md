@@ -57,10 +57,30 @@ lio_place_check.1:{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip
   authorization ledger's INTENT, the INTENT is written before the request, RECEIVED after a complete response; one attempt;
   an outcome that is not known is never retried. After a quota or guard refusal, or an unknown outcome, the run starts no
   further lookup.
-- Lookups run in order within 1.2 s in total; a lookup is not started with less than 0.2 s left and is given the remaining
-  time as its request timeout (at most 20 s).
-- A check never stops the save or `completed`: if anything in it fails, nothing is committed and the run ends exactly as
-  with the switch off. The audit line `LIO_PLACE_CHECK` carries counts and milliseconds only, never a place name.
+- Refusals: a guard refusal (rate limit, open breaker) and an allowance/ceiling refusal write no authorization-ledger INTENT
+  and send nothing. A refusal inside the registered call still counts once by the run's own metering rules (the run
+  ledger's reserve/claim of a registered operation). An account that is not on the switch list, not national or not
+  admitted is refused before any operation is prepared: no reserve, no claim, every name unverified.
+- Time: the network time limit of the whole check is 1.2 s. A lookup is not started with less than 0.8 s left
+  (`MIN_REQUEST_SECONDS`), and every request started gets all the time left as its timeout (so at least 0.8 s, at most
+  20 s), so that a slightly slow answer is not cut into an unknown outcome. Ledger, operation and commit work come on top
+  (normally +50–150 ms). `completed` is therefore later by up to about 1.2 s plus that.
+- Each unknown outcome keeps its INTENT and its ¥1 place hold (authorization ledger, shared by all tools within ¥500).
+  Estimate under assumed latency distributions (no single-call timing exists for Hong Kong):
+  `eval/place_check/unknown_rate.py` (offline, the real `check()` timing over a simulated clock); results in the PR. With
+  the 0.8 s rule at most about two lookups fit in 1.2 s, so a plan checks its first one or two distinct names.
+- Two kinds of failure:
+  - **Optional, swallowed.** Whatever is a failure of this optional effect only: the AMap request of one lookup started and
+    its outcome is not known (`unknown`, that lookup and the names after it; no further lookup), no result, a different name,
+    a provider error (received), a quota or guard refusal, no time left, any other ordinary error. The names stay
+    unverified, or nothing is committed; the save and `completed` are exactly as with the switch off.
+  - **Not swallowed.** Every other budget outcome that is not known (the run ledger's claim or settle, the authorization
+    ledger's receipt write, the authority), and a stopped run, a denial or an unavailable lease (the worker's
+    `_NEVER_SWALLOWED`): raised as they are. The trip is already committed; the run ends by the worker's own rules for those.
+- The audit line `LIO_PLACE_CHECK` carries counts (matched, unverified, quota, guard, timeout, error, unknown,
+  skipped_generic) and milliseconds only, never a place name.
+- With the switch on, the status probe (LIO-TIMELINE-STATUS-V1.md) sees the run's `revision` grow by one more (the effect)
+  and `settled` arrive later by the check's time (up to about 1.2 s plus ledger work).
 
 ## The read route
 
@@ -79,7 +99,8 @@ lio_place_check.1:{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip
   conversations (an erased conversation's runs are not read) and merges them: per `item_id` the row of the newest run wins
   (a replan that checks an item again overrides the older row); rows of the newest effect come first, then the older rows
   that were not overridden, each in its effect's order. Items from older effects are returned even when they are no longer
-  in the current trip.
+  in the current trip. "Newest" is the order of the messages in their conversation: a trip is bound to the one
+  conversation whose plan created it, so all of a trip's effects are in that conversation.
 - Each row carries `trip_version`, the trip version its effect was made for. The top-level `trip_version` is the newest of
   the rows' versions (`null` when there is no row).
 - **The route does not read the trip or its current version.** The App filters: it shows a row only for an `item_id`

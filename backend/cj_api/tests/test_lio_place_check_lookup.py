@@ -127,7 +127,7 @@ class Lookup(unittest.TestCase):
         self.response = lambda request: TransportResult('unknown', 'response_deadline_exceeded')
         reported = []
         with patch.object(external_guard, 'record', lambda name, ok: reported.append((name, ok))):
-            with self.assertRaises(BudgetUnknown):
+            with self.assertRaises(pc.PlaceOutcomeUnknown):             # the check counts it as `unknown`, not swallowed blindly
                 self.invoke()
         self.assertEqual(self.states(), ['INTENT'])                   # never retried, never settled as received
         self.assertEqual(reported, [('amap', False)])
@@ -157,7 +157,15 @@ class PlaceCheckHelper(unittest.TestCase):
     """RealTools.place_check over the worker's registered stream: one operation per distinct name, a new key each time,
     no further lookup after a refusal or an unknown outcome."""
 
-    def run_check(self, names, outcomes):
+    def setUp(self):
+        self.env = patch.dict(os.environ, {pc.SWITCH: '1', pc.SUBJECTS: json.dumps([SUBJECT])})
+        self.env.start()
+        self.admitted = []
+
+    def tearDown(self):
+        self.env.stop()
+
+    def run_check(self, names, outcomes, *, national=frozenset({SUBJECT}), admitted=True):
         calls = []
         outcomes = iter(outcomes)
 
@@ -168,8 +176,14 @@ class PlaceCheckHelper(unittest.TestCase):
                 if isinstance(outcome, BaseException):
                     raise outcome
                 yield outcome
+
+        def require_scope(scope):
+            self.admitted.append(scope)
+            if not admitted:
+                raise BudgetUnknown('M4 synthetic subject not admitted')
         tools = RealTools.__new__(RealTools)
-        results, counts = tools.place_check(Worker(), 'binding', names, '110000')
+        tools.services = SimpleNamespace(national_subjects=national, require_scope=require_scope)
+        results, counts = tools.place_check(Worker(), SimpleNamespace(scope=SCOPE), names, '110000')
         return calls, results, counts
 
     def test_each_name_is_its_own_registered_operation_with_the_time_left(self):
@@ -178,19 +192,37 @@ class PlaceCheckHelper(unittest.TestCase):
         self.assertEqual([c[:4] for c in calls], [
             ('tool.lio_place_check.0.1', 'tool.lio_place_check.1', '故宫博物院', '110000'),
             ('tool.lio_place_check.0.2', 'tool.lio_place_check.1', '一家小店', '110000')])
-        self.assertTrue(all(0 < c[4] <= 1200 for c in calls))
+        self.assertTrue(all(800 <= c[4] <= 1200 for c in calls))        # never less than MIN_REQUEST_SECONDS
         self.assertEqual((counts['matched'], counts['unverified']), (1, 1))
         self.assertIsNone(results['故宫博物院']['address'])
 
     def test_no_lookup_after_a_refusal_or_an_unknown_outcome(self):
         for outcome, reason in ((pc.LookupSkipped('quota'), 'quota'), (pc.LookupSkipped('guard'), 'guard'),
-                                (BudgetExceeded('answer'), 'quota'), (BudgetUnknown('unknown'), 'error'),
+                                (BudgetExceeded('answer'), 'quota'), (pc.PlaceOutcomeUnknown('unknown'), 'unknown'),
                                 (RuntimeError('cancelled'), 'error')):
             with self.subTest(outcome=type(outcome).__name__):
                 calls, results, counts = self.run_check(['a', 'b', 'c'], [outcome])
                 self.assertEqual(len(calls), 1)
                 self.assertTrue(all(r['state'] == 'unverified' for r in results.values()))
                 self.assertEqual(counts[reason], 3)
+
+    def test_any_other_unknown_budget_outcome_is_not_swallowed(self):
+        # the run ledger's claim/settle, the receipt write, the authority: raised for the worker's own handlers
+        for message in ('original budget outcome unavailable', 'M4 original receipt unavailable'):
+            with self.subTest(message=message), self.assertRaises(BudgetUnknown) as raised:
+                self.run_check(['a', 'b'], [BudgetUnknown(message)])
+            self.assertNotIsInstance(raised.exception, pc.PlaceOutcomeUnknown)
+
+    def test_an_account_that_does_not_qualify_prepares_no_operation(self):
+        for label, env, kwargs in (('off the list', {pc.SUBJECTS: '["m4-synthetic-other"]'}, {}),
+                                   ('switch off', {pc.SWITCH: '0'}, {}),
+                                   ('not national', {}, dict(national=frozenset())),
+                                   ('not admitted', {}, dict(admitted=False))):
+            with self.subTest(label), patch.dict(os.environ, env):
+                calls, results, counts = self.run_check(['a', 'b'], [], **kwargs)
+                self.assertEqual(calls, [])                                 # no operation, no reserve, no claim
+                self.assertTrue(all(r['state'] == 'unverified' for r in results.values()))
+                self.assertEqual(counts['error'], 2)
 
     def test_a_name_amap_cannot_take_is_skipped_without_a_request(self):
         calls, results, counts = self.run_check(['a|b', 'x' * 300, '故宫'], ['[]'])

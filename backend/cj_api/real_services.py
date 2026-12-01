@@ -563,11 +563,19 @@ class RealTools:
         distinct name, in order, within the module's time budget; returns lio_place_check.check's (results, counts).
 
         Each search is its own registered operation (INTENT before the send, RECEIVED after it, one attempt). After a quota
-        or guard refusal, or a search that did not end with candidates (its outcome is UNKNOWN), no further search is started
-        in this run: an UNKNOWN is never retried."""
+        or guard refusal, or a search whose outcome is not known (PlaceOutcomeUnknown), no further search is started in this
+        run: an UNKNOWN is never retried. The account conditions the registration checks (the switch list, the national
+        list, the admitted scope) are checked here first, before any operation is prepared: an account that does not meet
+        them leaves no reserve or claim, and every name is unverified."""
         from cj_usage.metered_exit import BudgetExceeded
-        from .lio_place_check import CANDIDATES,LookupSkipped,check
-        stopped=[];count=[0]
+        from .local_app import ISSUER,scope_for
+        from .lio_place_check import CANDIDATES,LookupSkipped,PlaceOutcomeUnknown,check,place_check_enabled
+        eligible=(place_check_enabled(binding.scope)
+                  and binding.scope in {scope_for(ISSUER,s) for s in self.services.national_subjects})
+        if eligible:
+            try:self.services.require_scope(binding.scope)
+            except BudgetUnknown:eligible=False   # nothing was prepared: a precondition, not an unknown outcome
+        stopped=[] if eligible else ['ineligible'];count=[0]
         def lookup(name,timeout):
             if stopped:raise LookupSkipped(stopped[0])
             try:search=Search(name,city_adcode,1,CANDIDATES)
@@ -581,13 +589,15 @@ class RealTools:
                 stopped.append(skipped.reason);raise
             except BudgetExceeded:
                 stopped.append('quota');raise LookupSkipped('quota') from None
-            except BaseException:
+            except PlaceOutcomeUnknown:
                 stopped.append('unknown');raise
+            except BaseException:
+                stopped.append('error');raise
             return json.loads(raw)
         return check(names,lookup)
 
     def _place_check_input(self,argument):
-        from .lio_place_check import LookupSkipped,place_check_enabled
+        from .lio_place_check import LookupSkipped,PlaceOutcomeUnknown,place_check_enabled
         if (type(argument) is not PlaceCheckQuery or type(argument.search) is not Search
                 or type(argument.timeout_ms) is not int or not 1<=argument.timeout_ms<=PLACE_CHECK_TIMEOUT_MS):
             raise BudgetUnknown('explicit place check query required')
@@ -612,12 +622,13 @@ class RealTools:
             def invoke():
                 from . import external_guard
                 self.services.require_scope(operation.binding.scope)
-                # #2196 #4: the shared AMap bucket/breaker before the INTENT; a refusal is never metered.
+                # #2196 #4: the shared AMap bucket/breaker before the INTENT; a refusal writes no authorization INTENT (this
+                # registered operation still counts once by the run's own metering rules, like every registered call).
                 try:external_guard.acquire('amap')
                 except external_guard.GuardRefused:raise LookupSkipped('guard') from None
                 try:budget.begin(operation.command.attempt_id,'place',original)
                 except BudgetUnknown as error:
-                    # The allowance and ceiling refusals happen before the INTENT row: nothing was sent or metered.
+                    # The allowance and ceiling refusals happen before the INTENT row: nothing was sent, no INTENT written.
                     if str(error) in PLACE_CHECK_QUOTA:raise LookupSkipped('quota') from None
                     raise
                 budget.check_date()
@@ -640,7 +651,7 @@ class RealTools:
                             external_guard.record('amap',False)
                             raise
                         external_guard.record('amap',result.state=='received')
-                        if result.state!='received':raise BudgetUnknown('original place check outcome unknown')
+                        if result.state!='received':raise PlaceOutcomeUnknown('original place check outcome unknown')
                         parsed=parse_response(config,request,result.response,now=datetime.now(timezone.utc),basic=True)
                         raw=encode_result(parsed,evidence_kind='live_provider')
                     metadata.update(endpoint=ORIGIN+request.path,region='China',response_sha256=hashlib.sha256(raw).hexdigest(),
@@ -652,7 +663,9 @@ class RealTools:
                         self.tool_evidence.record(operation,'place_check',raw,metadata)
                     yield _place_candidates(parsed)
                 except (TimeoutError,OSError,UnicodeError,ValueError):
-                    raise BudgetUnknown('original place check outcome unknown') from None
+                    # The request was started after its INTENT; how it ended is not known. Any other BudgetUnknown (the
+                    # ledger, the authority, the receipt) is not this and is never swallowed by the check.
+                    raise PlaceOutcomeUnknown('original place check outcome unknown') from None
             return invoke
         return InvocationInput(original,None,bind,_receipt(metadata),tool_output_limit=PLACE_CHECK_OUTPUT_LIMIT)
 

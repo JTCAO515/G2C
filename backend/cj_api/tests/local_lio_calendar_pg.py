@@ -655,8 +655,8 @@ def place_check_plan(send,read,run_effects,api,headers,scope,conninfo,journal,te
     # one metered call per distinct name, in item order, limited to the destination city, with the remaining time of the
     # real 1.2 s budget (names it did not reach are unverified)
     asked=[s[0] for s in sent]
-    assert len(asked)>=2 and asked==names[:len(asked)] and all(s[1:3]==('510100','true') for s in sent),sent
-    assert all(0<s[3]<=1.2 and s[4]=='INTENT' for s in sent),sent
+    assert len(asked)>=1 and asked==names[:len(asked)] and all(s[1:3]==('510100','true') for s in sent),sent
+    assert all(0.8<=s[3]<=1.2 and s[4]=='INTENT' for s in sent),sent   # no request with less than 0.8 s
     assert places()==before+[('place','RECEIVED')]*len(asked),places()
     for row in payload['checks']:
         place,name=row['place_check'],items[row['item_id']]

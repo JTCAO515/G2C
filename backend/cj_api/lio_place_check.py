@@ -38,13 +38,24 @@ import re
 import time
 import unicodedata
 
+from cj_usage.metered_exit import BudgetUnknown
+
+
+def _never_swallowed():
+    """The worker's own list of exceptions an optional effect must let through (stopped, denied, lease or budget unknown)."""
+    from cj_agent.worker import _NEVER_SWALLOWED
+    return _NEVER_SWALLOWED
+
 SWITCH = 'CJ_LIO_PLACE_CHECK'
 SUBJECTS = 'CJ_LIO_PLACE_CHECK_SUBJECTS_JSON'
 VERSION = 'LIO-place-check.1'
 EFFECT = 'lio_place_check.1:'
 PROVIDER = 'amap'
-BUDGET_SECONDS = 1.2
-MIN_CALL_SECONDS = 0.2          # a lookup is not started with less time than this left
+BUDGET_SECONDS = 1.2            # network time limit of the whole check; ledger and commit work come on top
+# A lookup is not started with less time than this left, and every request started gets the remaining time (so at least
+# this) as its timeout (Opus review of #2244, P1): a short timeout turns a slightly slow AMap answer into an UNKNOWN
+# outcome whose INTENT keeps its ¥1 hold for good.
+MIN_REQUEST_SECONDS = 0.8
 CANDIDATES = 3                  # only the first few results are compared
 MAX_ITEMS = 60                  # a structured trip has at most 60 items
 _audit = logging.getLogger('cj_usage.audit')
@@ -60,11 +71,18 @@ _NOT_A_BRANCH = re.compile(r'站|地铁|公交|停车|车场|出入口|出口|�
 
 
 class LookupSkipped(Exception):
-    """Raised by the caller's lookup when no request was made: `reason` is 'quota' or 'guard'."""
+    """Raised by the caller's lookup when no request was made: `reason` is 'quota' or 'guard' (counted as such) or anything
+    else (counted as an error)."""
 
     def __init__(self, reason):
         super().__init__(reason)
         self.reason = reason
+
+
+class PlaceOutcomeUnknown(BudgetUnknown):
+    """The AMap request of one lookup was started (its INTENT is written) and its outcome is not known: no complete response
+    within its timeout, a transport failure. The INTENT stays, the call is never retried; the check counts it as `unknown`,
+    starts no further lookup, and the save goes on. Every other BudgetUnknown is not swallowed (worker._NEVER_SWALLOWED)."""
 
 
 def place_check_enabled(scope):
@@ -145,15 +163,27 @@ def _pick(name, candidates, at):
 
 def check(names, lookup, *, budget=BUDGET_SECONDS, clock=time.monotonic, now=None):
     """({name: result} for every distinct non-blank name, counts). `lookup(name, timeout)` returns the provider candidates of
-    one metered keyword search in the destination city (using `timeout` as its request timeout), or raises LookupSkipped /
-    anything else. Names are looked up in order while at least MIN_CALL_SECONDS of the budget is left. `counts['call_ms']`
-    lists each lookup's milliseconds; nothing here raises."""
+    one metered keyword search in the destination city (using `timeout` as its request timeout), or raises LookupSkipped,
+    PlaceOutcomeUnknown or anything else. Names are looked up in order while at least MIN_REQUEST_SECONDS of the budget is
+    left; each lookup gets all the time left (so at least MIN_REQUEST_SECONDS) as its timeout. `counts['call_ms']` lists each
+    lookup's milliseconds.
+
+    Every name ends unverified unless matched: no time left (`timeout`), a refusal before any request (`quota`, `guard`), an
+    outcome that is not known (`unknown`: that lookup and every name after it, none of which is looked up), any other
+    failure (`error`). What is never swallowed is raised: any other BudgetUnknown, a stopped run, a denial or an unavailable
+    lease (worker._NEVER_SWALLOWED) go on to the run's own handlers."""
+    never = _never_swallowed()
     at = checked_at(now)
     started = clock()
     results, counts, call_ms = {}, Counter(), []
+    stopped = False
     for name in dict.fromkeys(n for n in names if type(n) is str and n.strip()):
+        if stopped:
+            results[name] = unverified(at)
+            counts['unknown'] += 1
+            continue
         left = budget - (clock() - started)
-        if left < MIN_CALL_SECONDS:
+        if left < MIN_REQUEST_SECONDS:
             results[name] = unverified(at)
             counts['timeout'] += 1
             continue
@@ -165,6 +195,14 @@ def check(names, lookup, *, budget=BUDGET_SECONDS, clock=time.monotonic, now=Non
             results[name] = unverified(at)
             counts[skipped.reason if skipped.reason in ('quota', 'guard') else 'error'] += 1
             continue
+        except PlaceOutcomeUnknown:     # INTENT written, outcome unknown: never retried, nothing more is started
+            call_ms.append(int((clock() - begun) * 1000))
+            results[name] = unverified(at)
+            counts['unknown'] += 1
+            stopped = True
+            continue
+        except never:
+            raise
         except Exception:      # a failed check never stops the save; the place stays as the model wrote it
             call_ms.append(int((clock() - begun) * 1000))
             results[name] = unverified(at)
@@ -180,9 +218,10 @@ def check(names, lookup, *, budget=BUDGET_SECONDS, clock=time.monotonic, now=Non
 
 def audit(run_id, counts):
     """One line of counts and per-call milliseconds, no place name."""
-    _audit.info('LIO_PLACE_CHECK run_id=%s matched=%s unverified=%s quota=%s guard=%s timeout=%s error=%s elapsed_ms=%s call_ms=%s '
-                'skipped_generic=%s',
-                run_id, *(counts.get(key, 0) for key in ('matched', 'unverified', 'quota', 'guard', 'timeout', 'error', 'elapsed_ms')),
+    _audit.info('LIO_PLACE_CHECK run_id=%s matched=%s unverified=%s quota=%s guard=%s timeout=%s error=%s unknown=%s '
+                'elapsed_ms=%s call_ms=%s skipped_generic=%s',
+                run_id, *(counts.get(key, 0) for key in ('matched', 'unverified', 'quota', 'guard', 'timeout', 'error', 'unknown',
+                                                         'elapsed_ms')),
                 ','.join(str(ms) for ms in counts.get('call_ms', ())) or '-', counts.get('skipped_generic', 0))
 
 
@@ -280,7 +319,9 @@ def after_save(worker, binding, state, publisher):
     """CJ_LIO_PLACE_CHECK: after this run's plan was committed and its answer text written, before `completed`, check the new
     activities and commit one `lio_place_check.1` effect; returns the state to complete from. Off (the default, or an account
     not on the list): returns `state` at once, nothing read or written. Anything that goes wrong: one audit line, nothing
-    committed, `state` returned unchanged, so the run completes exactly as with the switch off."""
+    committed, `state` returned unchanged, so the run completes exactly as with the switch off; except what the worker
+    never lets an optional effect swallow (worker._NEVER_SWALLOWED: stopped, denied, lease or budget unknown), which is
+    raised as it is."""
     if not place_check_enabled(getattr(binding, 'scope', None)):
         return state
     try:
@@ -305,6 +346,11 @@ def after_save(worker, binding, state, publisher):
                                           for item_id, name in items if name in results])
         read_effect(value)
         return worker._event(binding, state, 'effect_committed', value)
-    except Exception as error:      # never stops the save or `completed`
+    except Exception as error:      # an optional effect failing never stops the save or `completed` ...
+        if isinstance(error, _never_swallowed()):
+            # ... but a stopped run, a denial, an unavailable lease or an unknown budget is not an optional effect failing
+            # (worker._NEVER_SWALLOWED): the trip is already committed and the run ends by the worker's own rules.
+            _audit.info('LIO_PLACE_CHECK_STOPPED run_id=%s error=%s', binding.run_id, type(error).__name__)
+            raise
         _audit.info('LIO_PLACE_CHECK_SKIPPED run_id=%s reason=error error=%s', binding.run_id, type(error).__name__)
         return state

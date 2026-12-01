@@ -200,6 +200,36 @@ class Wiring(unittest.TestCase):
                     self.assertEqual(len(checks), 3)
                     self.assertTrue(all(row['place_check']['state'] == 'unverified' for row in checks))
 
+    def test_an_unknown_place_outcome_still_saves_and_completes(self):
+        def unknown(name, timeout):
+            raise pc.PlaceOutcomeUnknown('original place check outcome unknown')
+        for label, run in PATHS:
+            with self.subTest(path=label), switch(ON), self.assertLogs('cj_usage.audit', level='INFO') as logs:
+                events = run(Worker(Tools(unknown)), publisher())
+                self.assertEqual([kind for kind, _ in events], ['text_delta', 'effect_committed', 'completed'])
+                self.assertTrue(all(r['place_check']['state'] == 'unverified' for r in pc.read_effect(events[1][1])['checks']))
+                self.assertIn('error=0 unknown=2', '\n'.join(logs.output))   # two distinct names: the call and the one after
+
+    def test_what_the_worker_never_swallows_is_raised_after_the_commit(self):
+        from cj_agent.worker import _Stopped
+        from cj_usage.metered_exit import BudgetUnknown
+
+        def ledger_unknown(name, timeout):
+            raise BudgetUnknown('original budget outcome unavailable')
+
+        class StoppedWorker(Worker):
+            def _event(self, binding, state, kind, value='', **kwargs):
+                if kind == 'effect_committed':
+                    raise _Stopped(None)
+                return super()._event(binding, state, kind, value, **kwargs)
+        for label, make, error in (('ledger unknown in a lookup', lambda: Worker(Tools(ledger_unknown)), BudgetUnknown),
+                                   ('run stopped at the effect', lambda: StoppedWorker(), _Stopped)):
+            for path, run in PATHS:
+                with self.subTest(case=label, path=path), switch(ON), self.assertRaises(error):
+                    worker = make()
+                    run(worker, publisher())
+                self.assertEqual([kind for kind, _ in worker.events], ['text_delta'])   # no effect, no `completed` here
+
     def test_the_time_budget_leaves_the_rest_unverified(self):
         clock = [0.0]
 

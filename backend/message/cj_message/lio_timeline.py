@@ -152,6 +152,8 @@ def read_place_checks(service, prefix, limit):
         raise InvalidInput('bounded place check read required')
     pattern = prefix.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
     with service.repository.transaction() as tx:
+        # Newest first by the message's sequence in its conversation: a trip is bound to the one conversation whose plan
+        # created it (its NEEDS binding), so all of one trip's effects share a conversation and its sequence orders them.
         rows = tx.cur.execute(
             'SELECT e.value FROM cj_message_receipt m '
             'JOIN cj_message_chat c ON c.scope=m.scope AND c.conversation_id=m.conversation_id AND c.generation=m.generation '
