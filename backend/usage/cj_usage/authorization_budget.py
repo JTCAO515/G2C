@@ -36,8 +36,8 @@ MODEL_INPUT_PRICE=8
 MODEL_OUTPUT_PRICE=27
 # Gaode list price, read 2026-12-01 from https://lbs.amap.com/pages/base_service_price and
 # https://lbs.amap.com/upgrade: basic search (keyword, around, ID lookup) 30 CNY per 10,000 calls
-# with no discount; basic LBS (walking, driving and transit routes) 30 CNY per 10,000 in the
-# highest tier; weather 30 CNY per 10,000. Neither page names an API version, so POI 2.0 (v5)
+# with no discount; basic LBS (walking, driving and transit routes, administrative districts)
+# 30 CNY per 10,000 in the highest tier; weather 30 CNY per 10,000. Neither page names an API version, so POI 2.0 (v5)
 # takes the same price as v3; 30 CNY per 10,000 is the highest per-call price either page lists.
 AMAP_PRICE=30_000
 # Only RECEIVED rows whose receipt names one of these exact endpoints and carries a 64-hex
@@ -47,7 +47,9 @@ AMAP_ENDPOINTS={
     'place': frozenset(('https://restapi.amap.com/v3/place/text','https://restapi.amap.com/v3/place/detail',
                         # POI 2.0, written by lio_poi2_tool (observe_poi2) since 2026-11-14.
                         'https://restapi.amap.com/v5/place/text','https://restapi.amap.com/v5/place/around',
-                        'https://restapi.amap.com/v5/place/detail')),
+                        'https://restapi.amap.com/v5/place/detail',
+                        # Administrative districts, written by the Lio city lookup (lio_city.py) since 2026-11-11.
+                        'https://restapi.amap.com/v3/config/district')),
     'route': frozenset(('https://restapi.amap.com/v3/direction/walking','https://restapi.amap.com/v3/direction/driving',
                         # Transit routes written by lio_route_tool (observe_route).
                         'https://restapi.amap.com/v3/direction/transit/integrated')),
