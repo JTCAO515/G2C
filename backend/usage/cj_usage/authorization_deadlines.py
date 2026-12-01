@@ -10,6 +10,9 @@ only removes scattered copies so docs, tests and runtime read one source.
 - ``boundaries``: fixed historical instants that are not expiries. The M4
   original period end splits the HK run Meter into the original period and the
   Demo period (``hk_demo``); the HK run context persists it, so it never moves.
+  ``hk_demo_first_period_end`` is where the first Demo period ended and the extension
+  period begins: Meter ledgers are keyed by (period_start, period_end), so the first
+  Demo period keeps this end forever and ``hk_demo`` only ends the extension period.
 """
 from datetime import datetime,timezone
 import json
@@ -19,7 +22,7 @@ from cj_strict_json import reject_duplicates
 
 PATH=Path(__file__).with_name('authorization_deadlines.json')
 NAMES=frozenset({'oss_backup','supabase_test','mac_provider_acceptance','hk_demo'})
-BOUNDARIES=frozenset({'m4_original_period_end'})
+BOUNDARIES=frozenset({'m4_original_period_end','hk_demo_first_period_end'})
 
 
 def _instant(text):
@@ -45,7 +48,10 @@ def _load():
         if list(values)!=sorted(set(values)) or values[-1]>=current[name]:
             raise ValueError('previous_deadlines_must_precede_current')
         previous[name]=values
-    return current,previous,{name:_instant(text) for name,text in data['boundaries'].items()}
+    fixed={name:_instant(text) for name,text in data['boundaries'].items()}
+    if not fixed['m4_original_period_end']<fixed['hk_demo_first_period_end']<current['hk_demo']:
+        raise ValueError('demo_periods_must_be_ordered')
+    return current,previous,fixed
 
 
 DEADLINES,PREVIOUS,FIXED=_load()
