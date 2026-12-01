@@ -45,6 +45,7 @@ def main():
         "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile",
         "-parallel-testing-enabled", "NO",
         "INFOPLIST_PREPROCESSOR_DEFINITIONS=G2C_DEBUG_LOCAL_NETWORK=1 G2C_DEMO_BETA_PLIST=1",
+        "MARKETING_VERSION=0.1", "CURRENT_PROJECT_VERSION=1",
         "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
         f"G2C_RD_SHARE_ENABLED={'NO' if args.mode == 'off' else 'YES'}",
         f"G2C_RD_PASSPORT_ENABLED={'YES' if args.mode == 'passport' else 'NO'}",
