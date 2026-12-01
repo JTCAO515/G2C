@@ -24,9 +24,9 @@ public struct LioQuoteCardView: View {
                 .lineSpacing(LioTheme.Share.quoteLeading)
                 .frame(maxHeight: .infinity, alignment: .center)
             HStack {
-                LioShareSignature(language: language, caption: .init(en: "Lio · Go2China", zh: "Lio · Go2China"))
+                LioShareSignature(language: language, caption: LioShareCopy.quoteSignature)
                 Spacer()
-                LioSeal("印", style: .outline, size: .small, accessibilityLabel: language.text("Lio seal", "Lio 印章"))
+                LioSeal("印", style: .outline, size: .small, accessibilityLabel: LioShareCopy.quoteSeal.text(language))
                     .scaleEffect(2)
                     .accessibilityHidden(true)
             }

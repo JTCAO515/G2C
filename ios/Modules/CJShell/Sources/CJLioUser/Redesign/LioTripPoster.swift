@@ -68,7 +68,7 @@ struct LioTripPosterData {
 
 struct LioShareSignature: View {
     let language: LioLanguage
-    var caption: LioTripText = .init(en: "Planned with Lio", zh: "和 Lio 一起规划")
+    var caption: LioTripText = LioShareCopy.plannedWithLio
 
     var body: some View {
         HStack(spacing: LioTheme.Share.gap) {
@@ -88,9 +88,9 @@ struct LioTripPoster: View {
 
         func title(_ language: LioLanguage) -> String {
             switch self {
-            case .illustrated: language.text("Illustrated", "插画款")
-            case .map: language.text("Map", "地图款")
-            case .type: language.text("Typography", "纯字款")
+            case .illustrated: LioShareCopy.illustrated.text(language)
+            case .map: LioShareCopy.map.text(language)
+            case .type: LioShareCopy.type.text(language)
             }
         }
     }
@@ -106,7 +106,7 @@ struct LioTripPoster: View {
         return LioRedesignAssets.image(id: entry.id)
     }
 
-    private var city: String { data.city?.nameZH ?? "中国" }
+    private var city: String { data.city?.nameZH ?? LioShareCopy.china.zh }
 
     private var cityGlyph: String {
         switch data.cityID {
@@ -177,7 +177,7 @@ struct LioTripPoster: View {
                     .scaleEffect(LioTheme.Share.citySeal / LioSeal.Size.large.sealWidth)
                     .frame(width: LioTheme.Share.citySeal, height: LioTheme.Share.citySeal)
             }
-            let name = data.city?.nameEN ?? "China"
+            let name = data.city?.nameEN ?? LioShareCopy.china.en
             let count = data.days.count
             Text(verbatim: "\(name.uppercased()) · \(count) \(count == 1 ? "DAY" : "DAYS")")
                 .font(LioTheme.Share.Role.metadata.font)
@@ -192,7 +192,7 @@ struct LioTripPoster: View {
         VStack(alignment: .leading, spacing: LioTheme.Share.gap) {
             ForEach(data.days.prefix(limit)) { day in
                 VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                    Text(language.text("DAY \(day.id)", "第 \(day.id) 天"))
+                    Text(LioShareCopy.calendarDay(day.id).text(language))
                         .font(LioTheme.Share.Role.caption.font)
                         .tracking(LioTheme.Share.labelTracking)
                     if !day.names.isEmpty {
@@ -204,7 +204,7 @@ struct LioTripPoster: View {
             }
             if data.days.count > limit {
                 let count = data.days.count - limit
-                Text(language.text("+\(count) more days", "另有 \(count) 天"))
+                Text(LioShareCopy.moreDays(count).text(language))
                     .font(LioTheme.Share.Role.caption.font)
             }
         }
@@ -267,12 +267,12 @@ struct LioTripPosterComposer: View {
                 if let preview {
                     Image(uiImage: preview.image).resizable().scaledToFit()
                         .clipShape(.rect(cornerRadius: LioTheme.Radius.hero))
-                        .accessibilityLabel(language.text("Trip poster preview", "行程海报预览"))
+                        .accessibilityLabel(LioShareCopy.preview.text(language))
                 }
                 if failed {
-                    Text(language.text("Couldn’t make the poster.", "暂时无法生成海报。"))
+                    Text(LioShareCopy.failed.text(language))
                 }
-                Button(language.text("Share", "分享")) { shared = preview }
+                Button(LioShareCopy.share.text(language)) { shared = preview }
                     .buttonStyle(LioPrimaryButtonStyle())
                     .disabled(preview == nil)
                     .accessibilityIdentifier("lio.poster.share")
@@ -280,7 +280,7 @@ struct LioTripPosterComposer: View {
             .padding(LioTheme.Spacing.gutter)
         }
         .background(LioTheme.paper)
-        .navigationTitle(language.text("Make a poster", "生成海报"))
+        .navigationTitle(LioShareCopy.poster.text(language))
         .navigationBarTitleDisplayMode(.inline)
         .sheet(item: $shared) { LioShareSheet($0).ignoresSafeArea() }
         .task(id: renderKey) {
