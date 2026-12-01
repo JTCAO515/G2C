@@ -1,0 +1,69 @@
+"""Run the RC-2 empty-chat acceptance on a task-owned iOS Simulator."""
+import argparse
+import importlib.util
+import json
+import os
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--simulator", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--build-dir", type=Path, required=True)
+    parser.add_argument("--case", action="append")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if output.is_relative_to(ROOT):
+        parser.error("Keep evidence outside the worktree")
+    output.mkdir(parents=True, exist_ok=False)
+
+    spec = importlib.util.spec_from_file_location("original_builder", ROOT / "scripts/check_ios_trip_confirm.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    builder = object.__new__(module.XCTestDriver)
+    builder.directory = output
+    builder.write_project(0)
+    (output / "G2CControl.swift").write_bytes((HERE / "LioChatHomeUITests.swift").read_bytes())
+
+    original = ROOT / "ios/App/CJProbeApp.swift"
+    source = original.read_text().replace("import CJLioUser\n", "@testable import CJLioUser\n")
+    marker = "                    lioPreview\n"
+    if source.count(marker) != 1:
+        raise ValueError("The preview composition changed")
+    source = source.replace(marker, "                    LioChatHomeFixture(language: shell.language.lio)\n")
+    generated = output / original.name
+    generated.write_text(source + "\n" + (HERE / "LioChatHomeFixture.swift").read_text())
+
+    project = output / "G2CAcceptance.xcodeproj"
+    pbx = project / "project.pbxproj"
+    pbx.write_text(pbx.read_text().replace(str(original), str(generated))
+                   .replace("space.go2china.foundation.local", "space.go2china.chathome.acceptance"))
+    result = output / "chat-home.xcresult"
+    suite = "G2CControl/LioChatHomeUITests"
+    selectors = [f"-only-testing:{suite}/{name}" for name in args.case] if args.case else [f"-only-testing:{suite}"]
+    command = [
+        "xcodebuild", "-project", str(project), "-scheme", "G2CControl",
+        "-destination", "platform=iOS Simulator,id=" + args.simulator,
+        "-derivedDataPath", str(args.build_dir.resolve()), "-resultBundlePath", str(result),
+        "-onlyUsePackageVersionsFromResolvedFile", "-parallel-testing-enabled", "NO",
+        "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=YES",
+        "CODE_SIGN_IDENTITY=-", "G2C_TRIP_HOME_ENABLED=YES", *selectors, "test",
+    ]
+    environment = {key: value for key, value in os.environ.items() if not key.startswith(("G2C_DEV_", "SIMCTL_CHILD_"))}
+    with (output / "chat-home.log").open("w") as log:
+        subprocess.run(command, cwd=ROOT, env=environment, stdout=log, stderr=subprocess.STDOUT,
+                       check=True, timeout=1200)
+    summary = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)])
+    (output / "summary.json").write_bytes(summary)
+    value = json.loads(summary)
+    if value["passedTests"] != (len(args.case) if args.case else 6) or value["failedTests"] or value["skippedTests"]:
+        raise RuntimeError(value)
+
+
+if __name__ == "__main__":
+    main()
