@@ -110,7 +110,8 @@ import XCTest
         XCTAssertTrue(left.waitForExistence(timeout: 20))
         XCTAssertFalse(composer.exists, "Home must wait until the ceremony is complete")
         keep(app, "wake-opening-__SIGNIN_LANGUAGE__-__SIGNIN_APPEARANCE__")
-        switch "__SIGNIN_WAKE_SCENARIO__" {
+        let scenario = "__SIGNIN_WAKE_SCENARIO__"
+        switch scenario {
         case "eyes":
             XCTAssertGreaterThanOrEqual(left.frame.height, 44)
             XCTAssertGreaterThanOrEqual(right.frame.height, 44)
@@ -122,7 +123,7 @@ import XCTest
             XCTAssertTrue(skip.waitForExistence(timeout: 5))
             XCTAssertGreaterThanOrEqual(skip.frame.height, 44)
             skip.tap()
-        case "voiceover":
+        case "voiceover", "voiceover-gesture":
             guard #available(iOS 27.0, *) else {
                 XCTFail("The VoiceOver simulator engine needs iOS 27")
                 return
@@ -138,24 +139,36 @@ import XCTest
                 }
             }
             if !wasEnabled { try voice.enable() }
+            XCTAssertTrue(voice.isEnabled)
             XCTAssertTrue(activate.waitForExistence(timeout: 5))
+            XCTAssertEqual(app.buttons.matching(identifier: "lio.wake.activate").count, 1)
             XCTAssertFalse(left.exists)
             XCTAssertFalse(right.exists)
             XCTAssertFalse(skip.exists)
             let label = "__SIGNIN_LANGUAGE__" == "zh-Hans" ? "唤醒 Lio" : "Wake Lio"
             XCTAssertEqual(activate.label, label)
-            var speech: [String] = []
-            for _ in 0..<12 {
-                let utterance = try voice.moveForward().utterance
-                speech.append(utterance)
-                if utterance.contains(label) { break }
+            if scenario == "voiceover" {
+                var speech: [String] = []
+                for _ in 0..<12 {
+                    let utterance = try voice.moveForward().utterance
+                    speech.append(utterance)
+                    if utterance.contains(label) { break }
+                }
+                XCTAssertTrue(speech.last?.contains(label) == true, speech.joined(separator: "\n"))
+                let spoken = XCTAttachment(string: speech.joined(separator: "\n"))
+                spoken.name = "Wake Lio VoiceOver focus"
+                spoken.lifetime = .keepAlways
+                add(spoken)
+                activate.doubleTap()
+            } else {
+                let point = activate.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                point.tap()
+                XCTAssertTrue(activate.isEnabled, "A single VoiceOver tap selects the button")
+                XCTAssertFalse(composer.exists)
+                point.doubleTap()
             }
-            XCTAssertTrue(speech.last?.contains(label) == true, speech.joined(separator: "\n"))
-            let spoken = XCTAttachment(string: speech.joined(separator: "\n"))
-            spoken.name = "Wake Lio VoiceOver focus"
-            spoken.lifetime = .keepAlways
-            add(spoken)
-            activate.doubleTap()
+            XCTAssertTrue(composer.waitForExistence(timeout: 10))
+            XCTAssertTrue(voice.isEnabled, "The main screen must appear with system VoiceOver still enabled")
             if !wasEnabled { try voice.disable() }
         default:
             XCTFail("Unexpected Wake test selection")
