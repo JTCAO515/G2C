@@ -1,7 +1,9 @@
 """CJ_LIO_MEMORY_EXTRACT_GATE: a listed account's turn with no preference cue skips the extraction call entirely."""
 import importlib.util
+import itertools
 import json
 import os
+import random
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -123,6 +125,71 @@ class Cue(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertTrue(any(_value(form, text) is not None for form in _FORMS.values()))   # a supported value
                 self.assertTrue(gate.has_preference_cue(text))
+
+
+def _strings(items):
+    """Every string a (lookaround-free) parsed pattern matches, with each repeat taken at its minimum and minimum + 1."""
+    from re import _constants as C
+    out = ['']
+    for op, av in items:
+        if op is C.LITERAL:
+            options = [chr(av)]
+        elif op is C.SUBPATTERN:
+            options = _strings(av[-1])
+        elif op is C.BRANCH:
+            options = [text for branch in av[1] for text in _strings(branch)]
+        elif op is C.IN:
+            options = list(dict.fromkeys(chr(value) if kind is C.LITERAL else chr(value[edge])
+                                         for kind, value in av for edge in ((0, 1) if kind is C.RANGE else (0,))))
+            assert all(kind in (C.LITERAL, C.RANGE) for kind, _ in av), av
+        elif op in (C.MAX_REPEAT, C.MIN_REPEAT):
+            low, high, sub = av
+            each = _strings(sub)
+            options = [''.join(parts) for count in sorted({low, min(high, low + 1)})
+                       for parts in itertools.product(each, repeat=count)]
+        else:
+            raise AssertionError(f'unsupported pattern element {op}')
+        out = [left + right for left in out for right in options]
+    return out
+
+
+class Writable(unittest.TestCase):
+    """Review 820452ee P2-2: the width the gate relies on is the form layer plus `supported_preference`, which writes a
+    turn only when every statement fully matches a pilot form. Every text built from `_FORMS` (with the remember prefix,
+    the travel suffix, case changes, punctuation and several statements) that could be written must be a cue."""
+
+    @staticmethod
+    def writable(text):
+        from cj_api import lio_memory_preferences as prefs
+        if prefs.sensitive(text):
+            return False
+        statements = prefs._statements(text)
+        return ((bool(statements) and all(any(prefs._value(form, statement) is not None for form in prefs._FORMS.values())
+                                          for statement in statements))
+                or prefs.explicit_pilot_preferences(text, tuple(prefs.PREFERENCE_SLOTS), max_entries=4) is not None)
+
+    @staticmethod
+    def candidates():
+        from re import _parser
+        from cj_api.lio_memory_preferences import _FORMS
+        base = list(dict.fromkeys(text for form in _FORMS.values() for text in _strings(_parser.parse(form.pattern, form.flags))))
+        remember = ('', '记住，', '请记住：', '请帮我记住 ', 'Remember that ', 'please remember, ', 'REMEMBER ')
+        travel = ('', ' when I travel', ' when travelling', ' when traveling')
+        case = (str, str.lower, str.upper, str.title, str.capitalize)
+        end = ('', '.', '。', '!', '！')
+        texts = list(base)
+        texts += [case[i % 5](remember[i % 7] + text + travel[i % 4]) + end[i % 5] for i, text in enumerate(base) if i % 4 == 0]
+        rng = random.Random(2203)
+        for _ in range(3000):
+            first, second = rng.sample(base, 2)
+            texts.append(case[rng.randrange(5)](first) + rng.choice(('. ', '。', '! ', '！', '.\n')) + second + rng.choice(end))
+        return texts
+
+    def test_every_writable_form_is_a_cue(self):
+        written = [text for text in self.candidates() if self.writable(text)]
+        self.assertGreater(len(written), 50000)                             # the generator really reaches the forms
+        gated = [text for text in written if not gate.has_preference_cue(text)]
+        self.assertEqual(gated, [])
 
 
 class Messages:

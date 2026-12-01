@@ -57,6 +57,14 @@ PREFERENCE = (
     # requests about how rather than what
     'No MSG please', 'Trains over planes please', '大床房', '要无烟房', '行程别太赶', '多安排点吃的', '能不能少走路',
     'Non-smoking room please', 'Lots of food, fewer temples', '安排得松一点', '海拔高的地方不去', 'nothing too touristy',
+    # review 820452ee (P3-1): non-sensitive phrasings an earlier word list gated
+    '怕冷', '怕热', '带娃', '低糖', '喜静', '不赶时间', '穷游', '五星级', '走不动', '少油少盐', '不吃内脏', '吃不惯西餐', '年纪大了',
+    'Foodie', 'travelling solo', 'Light sleeper', 'Morning person', 'low salt', 'keto', 'Hidden gems only', 'Into street food',
+    # more of the same kind: diet, pace, lodging class, company, stamina
+    '口味重一点', '爱吃甜的', '只喝热水', '不喝咖啡', 'dairy-free please', 'no caffeine', '睡到自然醒', '中午要午休',
+    'take it easy', 'need some downtime', '住好一点的', '四星就行', 'mid-range hotels', 'five-star only', '一个人旅行',
+    '和闺蜜一起', 'honeymoon trip', 'with friends', '体力不太好', '不能久站', 'not very fit', "can't walk far", '小众一点',
+    'off the beaten path', '地道的小馆子', 'Low energy these days', 'sun-sensitive, shade please',
     # bare slot values the local extractor accepts on their own
     'art and museums', 'local food', 'food markets', 'Sichuan cuisine', '川菜', '甜口', 'quiet entrances', '慢节奏旅行',
     'budget-friendly trips', 'family-friendly hotels', '城市漫步', '菜市场',

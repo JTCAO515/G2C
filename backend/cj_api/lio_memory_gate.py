@@ -10,10 +10,14 @@ not a list of non-empty strings or with a repeated name = off for everybody. Any
 audit line; nothing here ever raises into a worker.
 
 For a gated account, a message with no preference cue (`has_preference_cue`) is treated like the no-consent path:
-nothing is prepared, no model is called, nothing is written. The detector is deliberately wide: letting a plain
-question through costs one call, gating a preference loses it. It is a strict superset of what the publication rule
-can accept today: every statement of a turn must fully match one of the pilot's preference forms
-(`lio_memory_preferences.supported_preference`), and any such form anywhere in the text is a cue here.
+nothing is prepared, no model is called, nothing is written.
+
+The width is guaranteed by the form layer (`_forms` below): the publication rule
+(`lio_memory_preferences.supported_preference`) writes only a turn whose every statement fully matches one of the
+pilot's preference forms (`_FORMS`), and any such form anywhere in the text is a cue here, so no writable turn can be
+gated (property test `test_lio_memory_gate.Writable`). Relaxing that rule must change this module in the same PR.
+The heuristic word lists (first person + verb, bare preference words, statements about oneself) only widen it further:
+letting a plain question through costs one call, gating a preference loses it.
 """
 import json
 import logging
@@ -94,8 +98,18 @@ _WORDS_EN = (
     # requests about how rather than what ("no MSG", "fewer temples", "trains over planes", "non-smoking room")
     r"no(?= [a-z])|non[- ]?smoking|smok(?:e|ing|er)|less|fewer|lots of|plenty of|not too|nothing too|too (?:much|many)|"
     r"touristy|instead of|rather than|over (?:planes?|flights?|trains?|buses|taxis?|cars?|driving|the metro|the subway)|"
-    r"double bed|twin beds?|king bed|floor")
-_WORDS_ZH_HOW = r'少走|走路|少安排|多安排|多一点|少一点|松一点|宽松|别太|太赶|别安排|不安排|不去|不行|不能|不太|不爱|不怎么|爬|海拔|高反|无烟|吸烟|大床|双床|楼层|房型|'
+    r"double bed|twin beds?|king bed|floor|"
+    # diet, rhythm, comfort, company and stamina said without any of the words above
+    r"foodies?|street food|keto|paleo|low[- ]?(?:salt|sodium|sugar|fat|carbs?)|sugar[- ]free|dairy[- ]free|caffeine|"
+    r"decaf|organic|solo|alone|by myself|light sleeper|heavy sleeper|morning person|night person|hidden gems?|"
+    r"off the beaten|locals?|take it easy|downtime|mid[- ]range|(?:three|four|five|3|4|5)[- ]star|apartment|"
+    r"honeymoon|couple|friends?|girlfriends?|boyfriend|fit|fitness|stamina|energy|tired|walk far|long walks|"
+    r"cold|heat|hot weather|sun")
+_WORDS_ZH_HOW = (r'少走|走路|少安排|多安排|多一点|少一点|松一点|宽松|别太|太赶|别安排|不安排|不去|不行|不能|不太|不爱|不怎么|爬|'
+                 r'海拔|高反|无烟|吸烟|大床|双床|楼层|房型|'
+                 r'怕冷|怕热|怕晒|怕累|怕吵|带娃|娃|低糖|少糖|无糖|低脂|少油|少盐|清汤|内脏|吃不惯|西餐|中餐|爱吃|只喝|咖啡|'
+                 r'喜静|喜欢热闹|热闹|不赶|穷游|富游|五星|四星|三星|星级|档次|好一点|走不动|体力|膝盖|久站|容易累|'
+                 r'年纪大|岁数大|上年纪|一个人|独自|闺蜜|朋友|同事|蜜月|情侣|夫妻|自然醒|午休|小众|网红|地道|')
 _WORDS_ZH = _WORDS_ZH_HOW + (
     r'素食|吃素|斋|清真|穆斯林|犹太|佛教|信佛|拜佛|不辣|微辣|少辣|免辣|中辣|特辣|辣|清淡|重口|口味|甜口|咸口|酸口|忌口|过敏|'
     r'乳糖|麸质|海鲜|猪肉|牛肉|羊肉|鱼|虾|蟹|花生|坚果|鸡蛋|香菜|葱|蒜|酒|轮椅|婴儿车|推车|无障碍|电梯|楼梯|腿脚|行动不便|'
