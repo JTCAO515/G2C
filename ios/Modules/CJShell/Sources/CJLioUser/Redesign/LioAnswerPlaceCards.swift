@@ -101,7 +101,7 @@ struct LioAnswerPlaceCards: View {
         }
     }
 
-    private static func selectArtwork(_ place: LioPlace) -> LioRedesignAssets.Asset? {
+    nonisolated private static func selectArtwork(_ place: LioPlace) -> LioRedesignAssets.Asset? {
         let named = [
             "pl_bj_gugong": "idea.beijing.palace",
             "pl_bj_tiantan": "idea.beijing.heaven"
