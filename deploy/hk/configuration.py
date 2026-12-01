@@ -69,6 +69,19 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
     'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON'})
 
+# 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
+# common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
+# value is written by this change. Each is registered ONLY for the role that reads it (see the table in the PR).
+# Unlike LIO_SWITCHES these are NOT part of the "already in os.environ" refusal below: while common.env still
+# carries a switch, registering it must not stop the api/worker container from starting. Once the switch is moved
+# into api.env/worker.env (after two releases, per the roster rule) the file value wins over any leftover
+# common.env copy, because os.environ.update(values) runs last. Anything not listed here is still refused.
+PERF_SWITCHES_API=frozenset({
+    'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES'})
+PERF_SWITCHES_WORKER=frozenset({
+    'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
+    'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE'})
+
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
     """Docker receives only paths; secret bytes enter this process, not Config.Env."""
@@ -80,8 +93,9 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
                    NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES
                   if role=='worker' and file=='worker' else set())
-        allowed=names|optional
-        if any(name in os.environ for name in allowed):raise ValueError('persistent_container_secret_environment_refused')
+        perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
+        allowed=names|optional|perf
+        if any(name in os.environ for name in names|optional):raise ValueError('persistent_container_secret_environment_refused')
         descriptor=os.open(Path(root)/(file+'.env'),os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
         with os.fdopen(descriptor,'rb') as source:
             metadata=os.fstat(source.fileno())
