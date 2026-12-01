@@ -56,6 +56,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var showsProblemNotes = false
     @State private var showsEmergencySupport = false
     @State private var draft = ""
+    @State private var focusesAskedDraft = false
     @State private var chatDrafts: [Data: String] = [:]
     @State private var questionDrafts: [Data: LioQuestionDraft] = [:]
     @State private var profileEdit: ProfileEdit?
@@ -375,6 +376,7 @@ public struct LioHome<MenuContent: View>: View {
                       memory: savedMemory.map { AnyView($0.environment(\.lioMemorySuggestions, memorySuggestions)) },
                       menu: menu)
         }
+        .environment(\.lioAskLioDraft, LioAskLioBar.enabled ? askLioDraft : nil)
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
@@ -512,7 +514,10 @@ public struct LioHome<MenuContent: View>: View {
             guard let issue, scenePhase == .active else { return }
             LioDiagnosticLog.shared.record(error: issue.problem, stage: .localRecord, at: issue.at)
         }
-        .onChange(of: tab) { _, _ in typing = false }
+        .onChange(of: tab) { _, selection in
+            if selection != .chat { focusesAskedDraft = false }
+            if !focusesAskedDraft { typing = false }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { typing = false }
         }
@@ -611,6 +616,14 @@ public struct LioHome<MenuContent: View>: View {
     private func askFromTrips(_ sentence: String) {
         tab = .chat
         if case .draft(let text) = LioTodoChipAsk.run(sentence, currentDraft: draft, send: { sendQuestion($0) }) { setDraft(text) }
+    }
+
+    private func askLioDraft(_ prefix: String) {
+        if case .draft(let text) = LioTodoChipAsk.run(prefix, currentDraft: draft, send: { _ in false }) {
+            setDraft(text)
+        }
+        focusesAskedDraft = true
+        tab = .chat
     }
 
     private func planActions(_ plan: LioPlanSummary) -> LioItineraryTimelineView.Actions {
@@ -1186,6 +1199,13 @@ public struct LioHome<MenuContent: View>: View {
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
                 .focused($typing)
+                .task(id: focusesAskedDraft) {
+                    guard focusesAskedDraft, tab == .chat, scenePhase == .active else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, tab == .chat, scenePhase == .active else { return }
+                    typing = true
+                    focusesAskedDraft = false
+                }
                 .accessibilityIdentifier("lio.composer")
             Button {
                 if let continuity = chatLibrary?.continuity {

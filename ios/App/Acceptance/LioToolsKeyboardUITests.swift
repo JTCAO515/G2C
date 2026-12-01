@@ -1,6 +1,77 @@
 import XCTest
 
 @MainActor extension LioToolsUITests {
+    @objc func testRedesignAskLioFillsAndFocusesDraftFromThreeTools() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let arguments = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                         "--lio-translation-relay-preview", "-cj.ui.language.v1", "en"]
+        let ask = app.buttons["lio.ask-lio"]
+        let composer = app.textViews["lio.composer"]
+        let tools = app.tabBars.buttons["Tools"]
+        let translation = app.buttons["lio.tools.translation"]
+
+        func launch(_ flags: [String]) {
+            app.launchArguments = arguments + flags
+            app.launch()
+            XCTAssertTrue(translation.waitForExistence(timeout: 8))
+        }
+        func checkDraft(_ prefix: String) {
+            XCTAssertTrue(composer.waitForExistence(timeout: 8))
+            XCTAssertEqual(composer.value as? String, prefix)
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+            XCTAssertEqual(app.buttons["lio.send"].isEnabled, true)
+            XCTAssertFalse(app.staticTexts[prefix].exists, "the draft is not a sent message")
+        }
+        launch([])
+        XCTAssertFalse(ask.exists)
+        app.terminate()
+
+        let enabled = ["--lio-rd-ask-lio"]
+        launch(enabled)
+        XCTAssertTrue(ask.waitForExistence(timeout: 8))
+        XCTAssertLessThanOrEqual(ask.frame.maxY, tools.frame.minY + 1)
+        ask.tap()
+        checkDraft("About travel tools:")
+        app.terminate()
+
+        launch(enabled)
+        app.buttons["lio.tools.metro-guide"].tap()
+        app.buttons["lio.metro.city.guangzhou"].tap()
+        let find = app.buttons["lio.metro.map.find"]
+        XCTAssertTrue(find.waitForExistence(timeout: 8))
+        find.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 6))
+        search.tap()
+        search.typeText("Tiyu Xilu")
+        let station = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Tiyu Xilu")).firstMatch
+        XCTAssertTrue(station.waitForExistence(timeout: 6))
+        station.tap()
+        XCTAssertTrue(ask.waitForExistence(timeout: 6))
+        ask.tap()
+        checkDraft("About Tiyu Xilu station on the Guangzhou metro:")
+        app.terminate()
+
+        launch(enabled)
+        translation.tap()
+        let input = app.textViews["lio.translation.input"]
+        XCTAssertTrue(input.waitForExistence(timeout: 6))
+        XCTAssertFalse(ask.exists)
+        input.tap()
+        input.typeText("Hello")
+        app.buttons["lio.translation.submit"].tap()
+        XCTAssertTrue(app.staticTexts["lio.translation.result"].waitForExistence(timeout: 8))
+        XCTAssertTrue(ask.waitForExistence(timeout: 5))
+        input.tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(ask.exists)
+        app.buttons["lio.translation.keyboard-done"].tap()
+        XCTAssertTrue(ask.waitForExistence(timeout: 5))
+        ask.tap()
+        checkDraft("About this translation: Hello")
+    }
+
     @objc func testTranslationCardsAndHistoryPassFullAudit() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {

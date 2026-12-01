@@ -9,6 +9,8 @@ struct LioMetroMapScreen: View {
     let language: LioLanguage
     let city: LioMetroCity
     @Environment(\.lioTaxiEntry) private var taxiEntry
+    @Environment(\.lioAskLioDraft) private var openAskDraft
+    @State private var deferredAsk: String?
     @Environment(\.colorScheme) private var colorScheme
     @State private var map: LioMetroMap?
     @State private var failed = false
@@ -65,13 +67,19 @@ struct LioMetroMapScreen: View {
                 .accessibilityIdentifier("lio.metro.map.find")
             }
         }
-        .sheet(item: $sheet) { item in
+        .sheet(item: $sheet, onDismiss: {
+            if let deferredAsk {
+                self.deferredAsk = nil
+                openAskDraft?(deferredAsk)
+            }
+        }) { item in
             if let map {
                 switch item {
                 case .stations:
                     LioMetroStationList(map: map, language: language) { station in sheet = .station(station) }
                 case let .station(station):
-                    LioMetroStationSheet(map: map, station: station, language: language, taxiEntry: taxiEntry) { place in
+                    LioMetroStationSheet(map: map, station: station, language: language, taxiEntry: taxiEntry,
+                                         onAsk: { prefix in deferredAsk = prefix; sheet = nil }) { place in
                         sheet = nil
                         taxiDestination = TaxiTarget(place: place)
                     }
@@ -480,6 +488,7 @@ struct LioMetroStationSheet: View {
     let station: LioMetroMap.Station
     let language: LioLanguage
     let taxiEntry: LioTaxiEntry?
+    var onAsk: ((String) -> Void)? = nil
     let onTaxi: (LioTaxiPlace) -> Void
     @State private var searching = false
     @State private var notice: String?
@@ -566,6 +575,11 @@ struct LioMetroStationSheet: View {
             }
             .background(LioTheme.paper)
             .foregroundStyle(LioTheme.ink)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                LioAskLioBar(context: language.text("About \(station.nameEN) station on the \(map.city.nameEN) metro:",
+                                                   "关于\(map.city.nameZH)地铁\(station.nameZH)站："),
+                             language: language, onAsk: onAsk)
+            }
             .navigationBarTitleDisplayMode(.inline)
         }
     }

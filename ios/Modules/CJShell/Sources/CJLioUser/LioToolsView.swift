@@ -127,6 +127,9 @@ struct LioToolsView: View {
                 .padding(.vertical, 18)
             }
             .background(LioTheme.paper)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                LioAskLioBar(context: language.text("About travel tools:", "关于旅行工具："), language: language)
+            }
             .navigationTitle(LioToolCatalog.title(language))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
