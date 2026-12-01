@@ -716,6 +716,13 @@ docker compose --env-file /srv/g2c-beta/compose.env -f /srv/g2c-beta/deploy/hk/c
 - 回滚 N → N-1：先用新镜像跑只读核对 `python -B -m deploy.hk.demo_schema --check-rollback N`。它解析迁移 N 的 down 脚本，逐表统计其中 `DROP TABLE` 各表的行数，有任何一行就报错退出。以下几种情况也报错：文件里 `DROP TABLE` 出现的次数（不分大小写、不管空白和换行、包括 DO 块和注释）不等于单行 `DROP TABLE [public.]名字;` 的条数；出现 `DROP SCHEMA`、`DROP OWNED`、`DROP DATABASE`、`TRUNCATE` 或 `DELETE FROM`。报错时停下来找统筹转 JT，不能执行 down，因为这会删除香港真实用户数据。down 脚本删掉的列由各迁移自己的 down 守卫保护，这个核对不管列。核对通过后，执行 `migrate.down` 到 N-1，再换回 N-1 的镜像。和 59 那一节一样，要把 `demo-schemaN` 的 anchor 和备份目录改名归档（不删除），并恢复 N-1 的 release 和备份基准，否则以后再升到 N 会被拒绝。
 - 本地演练：`scripts/hk_demo_local_check.py` 在 main 还没有 0060 时，用一个只含一张表的合成 0060 演练。覆盖前置条件拒绝（包括 59 缺 `from_version`）、各处中断续跑、二次应用拒绝、NOLOGIN、回滚核对拒绝，以及 down 到 59。main 有了真 0060 以后，自动改用真的 0060。
 
+#### schema62：Demo 延期期（草稿，日期待 JT 定）
+
+- 0062 放宽 `cj_demo_invitation_shape` 的上界；同一步（`--target 62` 与 `--resume-schema62`）在事务里给**已在 Demo 名单、且已有第一期账本的账号**补延期期的账本（`deploy/hk/demo_period_extension.py`）；名单外账号、名单里从未 bootstrap 的账号不建，已有账本限额不同就拒绝，不重置。第一期账本已通过 native4 资格的账号，延期期账本同样建成 format 2 并写资格行；没有资格的保持 format 1，之后由 native4 的 qualify 一并处理。
+- 账本键含 `period_end`：第一期永远到 `hk_demo_first_period_end`（2027-01-01），只有延期期到 `hk_demo`。每个账号延期期拿一份新的同额配额（等 JT 确认）。
+- **跨过 2027-01-01 00:00+08 要重启 api 和 worker**：运行时只在启动时按当时的时间选当期（`Runtime.load`），不重启则仍拿第一期，`period_closed`。
+- 回滚预检 `--check-rollback 62` 只认 `DROP TABLE`，对 0062 不会提示；0062 的 down 在有邀请期晚于 2027-01-01 时拒绝，先确认再回滚。延期期账本在 down 后保留为无人引用的数据，再次执行本步是幂等的。
+
 ### Native4 accounting schema55
 
 Schema55 and original-account qualification are separate B operations. With the

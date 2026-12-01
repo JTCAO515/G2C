@@ -7,6 +7,7 @@ accounts; this step does the same for accounts that were bootstrapped before the
 accounts that are on the Demo roster and already hold the first Demo period's ledger. It never creates a
 ledger for any other account and never rewrites a ledger that exists.
 """
+from dataclasses import asdict
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -15,7 +16,8 @@ from local_run_context import provision_budget_connection
 from cj_api.local_app import ISSUER, scope_for
 from cj_api.local_run_context import load_run_context
 from cj_run.step_usage import ledger_scope_for
-from cj_usage.codec import decode_stored
+from cj_usage.codec import decode_stored,decode_v2,encode_v2
+from cj_usage.core import LedgerV2,NATIVE4_PROFILE
 
 from .configuration import authorization, beta_subjects, demo_chain
 
@@ -40,8 +42,38 @@ def _ledger(db, subject, context, *, lock):
     return row
 
 
+def _qualified(db, subject, context):
+    key = ledger_scope_for(scope_for(ISSUER, subject), context.current.meter)
+    row = db.execute('SELECT policy FROM cj_native4_usage_profile WHERE scope=%s AND ledger_scope=%s',
+                     (scope_for(ISSUER, subject), key)).fetchone()
+    if row not in (None, (NATIVE4_PROFILE,)):
+        raise ValueError('original qualification inconsistent; inspect only')
+    return row is not None
+
+
+def _qualify(db, subject, context):
+    """Same transformation as native4_usage.qualify(apply=True) for a ledger that holds no run history yet."""
+    scope = scope_for(ISSUER, subject)
+    key = ledger_scope_for(scope, context.current.meter)
+    row = db.execute('SELECT revision,format_version,ledger FROM cj_usage_ledger_candidate WHERE scope_id=%s FOR UPDATE',
+                     (key,)).fetchone()
+    ledger = decode_stored(row[1], row[2])
+    if isinstance(ledger, LedgerV2) and ledger.run_profiles:
+        raise ValueError('unqualified original native usage; inspect only')
+    if row[1] == 1:
+        updated = decode_v2(dict(asdict(ledger), run_profiles={}, attempt_providers={}))
+        if db.execute('UPDATE cj_usage_ledger_candidate SET format_version=2,ledger=%s::jsonb,revision=revision+1 '
+                      'WHERE scope_id=%s AND revision=%s', (encode_v2(updated), key, row[0])).rowcount != 1:
+            raise ValueError('original account changed')
+    db.execute('INSERT INTO cj_native4_usage_profile VALUES(%s,%s,%s)', (scope, key, NATIVE4_PROFILE))
+
+
 def provision(db):
-    """Create the extension period's ledger for each existing Demo account; return (created, existing)."""
+    """Create the extension period's ledger for each existing Demo account; return (created, existing).
+
+    An account whose first Demo period is already native4-qualified gets the extension period qualified the
+    same way (format-2 ledger and profile row), otherwise Lio4 messages would be refused once the period starts.
+    """
     roster, first, extension = _periods()
     created = existing = 0
     for subject in roster:
@@ -50,11 +82,17 @@ def provision(db):
         result = provision_budget_connection(db, extension, subject)
         created += result == 'created'
         existing += result == 'existing'
+        if _qualified(db, subject, first) and not _qualified(db, subject, extension):
+            _qualify(db, subject, extension)
     return created, existing
 
 
 def verify_applied(db):
     roster, first, extension = _periods()
     for subject in roster:
-        if _ledger(db, subject, first, lock=False) is not None and _ledger(db, subject, extension, lock=False) is None:
+        if _ledger(db, subject, first, lock=False) is None:
+            continue
+        if _ledger(db, subject, extension, lock=False) is None:
             raise ValueError('Demo extension period ledger unavailable')
+        if _qualified(db, subject, first) != _qualified(db, subject, extension):
+            raise ValueError('Demo extension period qualification differs from the first Demo period')

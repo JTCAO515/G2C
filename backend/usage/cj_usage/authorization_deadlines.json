@@ -1,6 +1,6 @@
 {
   "version": "g2c-authorization-deadlines.2",
-  "approval": "DRAFT, NOT YET APPROVED: hk_demo and supabase_test moved to the placeholder 2027-07-01 00:00 Asia/Shanghai until JT gives the real date; oss_backup and mac_provider_acceptance stay at 2027-01-01 (JT 2026-11-26 #1716, limits unchanged; supplier and Supabase rows already 2026-12-31 since JT 2026-11-09 #495/6730489918)",
+  "approval": "DRAFT, NOT YET APPROVED: hk_demo and supabase_test moved to the placeholder 2027-07-01 00:00 Asia/Shanghai until JT gives the real date; the extension is one more Meter period (2027-01-01 to hk_demo) with the same per-period limits, and the first Demo period keeps ending at 2027-01-01; oss_backup and mac_provider_acceptance stay at 2027-01-01 (JT 2026-11-26 #1716, limits unchanged; supplier and Supabase rows already 2026-12-31 since JT 2026-11-09 #495/6730489918)",
   "deadlines": {
     "oss_backup": "2027-01-01T00:00:00+08:00",
     "supabase_test": "2027-07-01T00:00:00+08:00",
