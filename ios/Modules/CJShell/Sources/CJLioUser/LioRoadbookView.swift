@@ -255,6 +255,15 @@ struct LioRoadbookView: View {
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 .disabled(exporting)
                 .accessibilityIdentifier("lio.roadbook.pdf")
+                if LioRedesignFlags.current[.share] {
+                    NavigationLink {
+                        LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
+                    } label: {
+                        Label(language.text("Make a poster", "生成海报"), systemImage: "photo.on.rectangle")
+                    }
+                    .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+                    .accessibilityIdentifier("lio.roadbook.poster")
+                }
             }
             .padding(.top, LioTheme.Spacing.xs)
             useAsTrip
