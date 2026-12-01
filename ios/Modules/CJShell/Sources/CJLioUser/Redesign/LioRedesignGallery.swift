@@ -3,6 +3,7 @@ import SwiftUI
 
 public struct LioRedesignGallery: View {
     private let language: LioLanguage
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     public init(language: LioLanguage) {
         self.language = language
@@ -53,12 +54,12 @@ public struct LioRedesignGallery: View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             heading("Eyes", "双眼")
             ForEach(LioEyes.Size.allCases, id: \.self) { size in
-                HStack(spacing: LioTheme.Spacing.xs) {
+                eyeRow {
                     eyeExample(.idle, size, "Idle", "待机")
                     eyeExample(.closed, size, "Closed", "闭眼")
                     eyeExample(.wide, size, "Wide", "睁大")
                 }
-                HStack(spacing: LioTheme.Spacing.xs) {
+                eyeRow {
                     eyeExample(.look(.left), size, "Left", "左看")
                     eyeExample(.look(.right), size, "Right", "右看")
                     eyeExample(.look(.up), size, "Up", "上看")
@@ -68,14 +69,25 @@ public struct LioRedesignGallery: View {
         }
     }
 
+    private func eyeRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        let spacing = LioTheme.Spacing.xs
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: spacing))
+            : AnyLayout(HStackLayout(spacing: spacing))
+        return layout { content() }
+    }
+
     private func eyeExample(_ state: LioEyes.State, _ size: LioEyes.Size, _ en: String, _ zh: String) -> some View {
-        VStack(spacing: LioTheme.Spacing.xs) {
+        let spacing = LioTheme.Spacing.xs
+        let accessibility = dynamicTypeSize.isAccessibilitySize
+        let layout = accessibility ? AnyLayout(HStackLayout(spacing: spacing)) : AnyLayout(VStackLayout(spacing: spacing))
+        return layout {
             LioEyes(state: state, size: size)
-                .padding(LioTheme.Spacing.xs)
+                .padding(spacing)
             Text(verbatim: language.text(en, zh))
                 .lioTypeface(.meta)
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: accessibility ? .leading : .center)
     }
 
     private var badges: some View {
