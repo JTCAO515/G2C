@@ -307,6 +307,7 @@ API和worker都使用独立cj_m1_runtime登录，每次连接校验前后身份�
 原ACCOUNT-ADMISSION@2在API和worker前台启用，不能重建退休账号。
 
 `CJ_BETA_DB_POOL_SIZE=4` 可在香港合成环境启用每进程有界的运行角色连接池，允许 1–8 条。
+`CJ_BETA_DB_POOL_LARGE=1`（默认关）把上限放到 32：一次 Lio run 峰值约占 7 条连接，池 ≤8 时 `CJ_WORKER_SCOPE_CONCURRENCY` 的有效值永远是 1，池 28 才能同时跑 4 个账号；api 与 worker 各自一个池，合计要小于 PG 的 `max_connections`（默认 100）。
 省略时逐次新建连接。每次借用仍在 5432 session 模式核实际 TLS 与身份，执行 DISCARD ALL，
 并确认 scope 已清空。事务入口重新绑定 LOCAL scope，原签名 release 与撤权查询每次重新核对。
 跨事务持有的 worker advisory lock 使用独立物理连接。operator、cleanup 及备份角色不入运行连接池。
