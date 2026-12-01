@@ -355,6 +355,35 @@ def _drop_wish_items(items):
     return dropped
 
 
+# A day-by-day sightseeing wish: the quote itself starts with the day (「第一天故宫和景山」「第二天颐和园」, 「Day 2: the Summer Palace」).
+_DAY_PREFIX=re.compile(r'\s*(?:第\s*[一二三四五六七八九十0-9]{1,3}\s*[天日]|day\s*(?:one|two|three|four|five|six|seven|eight|nine|ten|[0-9]{1,2})\b)',re.I)
+_WISH_KINDS=('intent','appointment','hotel')
+
+
+def _wide_wish(item):
+    """Hong Kong v3/v2 retests of 2026-12-01 (3 of 3 runs): the same day-by-day wish came back as `appointment` or `hotel` items with
+    later detail references, so the intent-only rule kept them, a detail could not be bound to one item, or the plan stopped for their
+    times. Under CJ_LIO_WISH_ITEMS_WIDE an item is also a wish when: kind intent, appointment or hotel; not locked; no booking status or
+    evidence; no date, clock, zone or place; its primary quote starts with a day (第N天 / Day N); and neither its quote, its label nor
+    any of its detail quotes carries a 「fixed / booked / timed」 word. Nothing else changes; a larger set only keeps more."""
+    if type(item)is not dict or item.get('kind')not in _WISH_KINDS or item.get('locked')is True:return False
+    if item.get('booking_status')is not None or item.get('booking_evidence')is not None:return False
+    if any(item.get(key)is not None for key in _WHEN_WHERE):return False
+    quote=str(item.get('quote'))
+    if _DAY_PREFIX.match(quote)is None:return False
+    texts=[quote+' '+str(item.get('label'))]
+    for detail in item.get('detail_refs')or ():
+        texts.append(str(detail.get('quote'))if type(detail)is dict else '?')
+    return not any(_FIXED_MARK.search(text)or _FIXED_HINT.search(text)for text in texts)
+
+
+def _drop_wide_wish_items(items):
+    kept=[item for item in items if not _wide_wish(item)]
+    dropped=len(items)-len(kept)
+    items[:]=kept
+    return dropped
+
+
 def _normalize_optional_fixed_items(items,turns):
     paths=('start_place','end_place')
     endpoints=tuple(edge+'_'+part for edge in ('start','end') for part in ('date','time','timezone','place'))
@@ -554,7 +583,7 @@ def _restore_duration_source(value,turns):
     return 1
 
 
-def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_offset=0,read_only=None):
+def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_offset=0,read_only=None,wide_wishes=False):
     value=decode(raw.encode() if type(raw)is str else raw)
     emptied=_drop_empty_field_sources(value)
     restored=_restore_duration_source(value,turns)if emptied else 0
@@ -610,6 +639,10 @@ def parse_flow(raw,turns,refs,message_id,previous,*,schema=FlowIntake,memory_off
         if wishes:
             import logging
             logging.getLogger('cj_usage.audit').info('LIO_INTAKE_WISH_ITEMS_DROPPED message_id=%s count=%s',message_id,wishes)
+        wide=_drop_wide_wish_items(data['fixed_items'])if wide_wishes else 0
+        if wide:
+            import logging
+            logging.getLogger('cj_usage.audit').info('LIO_INTAKE_WIDE_WISH_ITEMS_DROPPED message_id=%s count=%s',message_id,wide)
         _normalize_optional_fixed_items(data['fixed_items'],turns)
         _drop_unsourced_hotel_endpoint_aliases(data,turns)
         _normalize_city_phrase(data['city'],turns)

@@ -22,6 +22,7 @@ from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_sources_c
 from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
+from .lio_wish_switch import wide_wishes_enabled
 from .lio_assistant_context import ASSISTANT_TURNS,assistant_context_enabled,interleave,read_replies
 
 CONTEXT='lio_planning_context.1:'
@@ -374,7 +375,8 @@ class NationalLioPlanning:
             raw=''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
                         (messages,system,worker.provider,len(turns)-1),message_refs=refs))
             try:intake,question_fields,facts=parse_flow(raw,turns,refs,binding.message_id,previous,
-                schema=OptionalIntake,memory_offset=memory_offset,read_only=read_only)
+                schema=OptionalIntake,memory_offset=memory_offset,read_only=read_only,
+                wide_wishes=wide_wishes_enabled(getattr(binding,'scope',None)))
             except DateSourceUnclear:
                 return self._answer(worker,binding,state,original.locale,
                     '这个日期表达我还拿不准，可以给出具体的年月日吗？',
