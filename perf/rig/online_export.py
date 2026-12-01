@@ -49,7 +49,13 @@ for index, delay in enumerate(float(value) for value in (sys.argv[1:] or ['0']))
     time.sleep(delay)
     started = time.monotonic()
     destination = root / f'rig-{int(time.time())}-{index}'
-    value = checkpoint.export(destination, Path('/control'), schema_root=schema_root)
+    checkpoint.ONLINE_BARRIER_WAIT_SECONDS = float(os.environ.get('RIG_BARRIER_WAIT', '20'))
+    try:
+        value = checkpoint.export(destination, Path('/control'), schema_root=schema_root)
+    except ValueError as error:  # e.g. online_backup_never_quiet: nothing changed, try the next slot
+        print(json.dumps(dict(event='rig_export', at=time.strftime('%H:%M:%S', time.gmtime(time.time())),
+                              refused=str(error), seconds=round(time.monotonic() - started, 3))), flush=True)
+        continue
     print(json.dumps(dict(event='rig_export', at=time.strftime('%H:%M:%S', time.gmtime(time.time())), online=os.environ.get('CJ_BACKUP_ONLINE', '0'),
                           seconds=round(time.monotonic() - started, 3),
                           dump_bytes=(destination / 'database.dump').stat().st_size,

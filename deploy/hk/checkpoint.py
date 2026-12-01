@@ -145,31 +145,47 @@ def backup_online():
     return value=='1'
 
 
-ONLINE_BARRIER_WAIT_SECONDS=30
+# Bounded well inside the backup unit's TimeoutStartSec=900 together with the export and the OSS upload.
+ONLINE_BARRIER_WAIT_SECONDS=300
 ONLINE_BARRIER_POLL_SECONDS=0.05
+ONLINE_QUIET_RETRY_SECONDS=2
+# A run in flight across the rotation would see a new instance (runtime_release_witness), and on a busy
+# 2-vCPU host even a 0.3 s barrier can start a lock-wait cascade (rig: 50 users, 22 row-lock timeouts).
+ONLINE_BUSY_SQL="SELECT EXISTS (SELECT 1 FROM cj_run_record WHERE status='running')"
 
 
 @contextmanager
 def online_release_barrier(connection):
-    """Session-level exclusive release lock, taken by polling and held past the commit.
+    """Session-level exclusive release lock, taken by polling, only while no run is in flight, held past the commit.
 
     Polling never queues this request ahead of runtime transactions (a blocking exclusive request
-    would make every new shared request wait behind it). Taking it outside the export transaction
-    means the repeatable-read snapshot starts only after every runtime transaction has ended, and
-    keeping it until release.json names the rotated instance means no runtime transaction ever sees
-    the new database identity with the old release file.
+    would make every new shared request wait behind it). While it is held no runtime transaction can
+    start, so a quiet check made under it stays true until release; when runs are in flight it is
+    released at once and retried later. Taking it outside the export transaction means the
+    repeatable-read snapshot starts only after every runtime transaction has ended, and keeping it
+    until release.json names the rotated instance means no runtime transaction ever sees the new
+    database identity with the old release file. Gives up (nothing changed) after the wait bound.
     """
-    started=time.monotonic();deadline=started+ONLINE_BARRIER_WAIT_SECONDS
-    while not connection.execute('SELECT pg_try_advisory_lock(%s)',(RELEASE_LOCK,)).fetchone()[0]:
-        if time.monotonic()>=deadline:raise ValueError('online_backup_release_barrier_unavailable')
-        time.sleep(ONLINE_BARRIER_POLL_SECONDS)
+    started=time.monotonic();deadline=started+ONLINE_BARRIER_WAIT_SECONDS;busy=0
+    while True:
+        if connection.execute('SELECT pg_try_advisory_lock(%s)',(RELEASE_LOCK,)).fetchone()[0]:
+            try:quiet=not connection.execute(ONLINE_BUSY_SQL).fetchone()[0]
+            except BaseException:
+                connection.execute('SELECT pg_advisory_unlock(%s)',(RELEASE_LOCK,));raise
+            if quiet:break
+            connection.execute('SELECT pg_advisory_unlock(%s)',(RELEASE_LOCK,));busy+=1
+            pause=ONLINE_QUIET_RETRY_SECONDS
+        else:pause=ONLINE_BARRIER_POLL_SECONDS
+        if time.monotonic()>=deadline:
+            raise ValueError('online_backup_release_barrier_unavailable' if busy==0 else 'online_backup_never_quiet')
+        time.sleep(pause)
     acquired=time.monotonic()
     try:yield
     finally:
         held=time.monotonic()-acquired
         try:connection.execute('SELECT pg_advisory_unlock(%s)',(RELEASE_LOCK,))
         except psycopg.Error:pass  # a lost session has already released it
-        print(json.dumps(dict(event='online_backup_release_barrier',waited=round(acquired-started,3),held=round(held,3))),
+        print(json.dumps(dict(event='online_backup_release_barrier',waited=round(acquired-started,3),busy_retries=busy,held=round(held,3))),
             file=sys.stderr,flush=True)
 
 
