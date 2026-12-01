@@ -48,6 +48,61 @@ import CryptoKit
         checkOrder()
     }
 
+    func testRedesignGroupsReorderTheSameCardsAndKeepTheirRoutes() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                    "--lio-taxi-preview", "--lio-nearby-preview", "--lio-nearby-essentials",
+                    "--lio-hotels-preview", "-lio.taxi.seen-guide.v1", "YES"]
+        let ids = ["show-cards", "translation", "taxi", "metro-guide", "hotels", "eat-play", "convenience", "money"]
+        let off = ["-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
+        func launch(_ arguments: [String]) {
+            app.launchArguments = base + arguments
+            app.launch()
+            XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
+        }
+        func cards() -> [String] {
+            app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'lio.tools.' AND NOT identifier BEGINSWITH 'lio.tools.suggestion.'"))
+                .allElementsBoundByIndex.map(\.identifier)
+        }
+        launch(off)
+        let original = cards()
+        XCTAssertEqual(original, ids.map { "lio.tools." + $0 })
+        XCTAssertFalse(app.staticTexts["lio.tools.group.transit"].exists)
+        capture(app, "ru-1-off")
+        app.terminate()
+
+        let enabled = ["--lio-rd-tools-groups", "--lio-rd-suggestion-moment", "3", "12"]
+        for language in ["en", "zh-Hans"] {
+            for appearance in ["light", "dark"] {
+                launch(enabled + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance])
+                XCTAssertEqual(Set(cards()), Set(original))
+                XCTAssertTrue(app.staticTexts["lio.tools.group.transit"].exists)
+                capture(app, "ru-1-\(language)-\(appearance)")
+                if language == "en", appearance == "light" {
+                    for id in ids {
+                        let card = app.buttons["lio.tools." + id]
+                        for _ in 0..<8 where !card.isHittable { app.swipeUp() }
+                        for _ in 0..<8 where !card.isHittable { app.swipeDown() }
+                        XCTAssertTrue(card.isHittable, id)
+                        card.tap()
+                        let back = app.navigationBars.firstMatch.buttons.firstMatch
+                        XCTAssertTrue(back.waitForExistence(timeout: 6), id)
+                        back.tap()
+                    }
+                }
+                app.terminate()
+            }
+        }
+
+        launch(enabled + off + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        let taxi = app.buttons["lio.tools.taxi"].frame
+        let metro = app.buttons["lio.tools.metro-guide"].frame
+        XCTAssertEqual(taxi.minX, metro.minX, accuracy: 1)
+        XCTAssertGreaterThan(metro.minY, taxi.maxY)
+        capture(app, "ru-1-accessibility-single-column")
+    }
+
     func testPaymentGuideShowsSetupAndTroubleshootingInBothLanguages() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {
