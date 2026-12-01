@@ -357,7 +357,6 @@ public struct LioHome<MenuContent: View>: View {
         let canObserve = scenePhase == .active && pending == nil && !restoringChat && session?.available != false
         let tripCard = latestTripCard
         let tripPlan = tripPlan
-        let askDraftHandler: ((String) -> Void)? = LioAskLioBar.enabled ? askLioDraft : nil
         let tabs = LioTabContainer(language: language, router: router) {
             chat
         } trips: {
@@ -619,6 +618,11 @@ public struct LioHome<MenuContent: View>: View {
     private func askFromTrips(_ sentence: String) {
         tab = .chat
         if case .draft(let text) = LioTodoChipAsk.run(sentence, currentDraft: draft, send: { sendQuestion($0) }) { setDraft(text) }
+    }
+
+    private var askDraftHandler: ((String) -> Void)? {
+        guard LioAskLioBar.enabled else { return nil }
+        return { prefix in askLioDraft(prefix) }
     }
 
     private func askLioDraft(_ prefix: String) {
