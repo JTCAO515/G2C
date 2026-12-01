@@ -319,17 +319,14 @@ struct LioTextTranslationView: View {
                 resultContent(result)
             }
             if let problem {
-                Text(message(for: problem))
-                    .foregroundStyle(LioTheme.ink)
-                    .accessibilityIdentifier("lio.translation.problem")
-                if let retryAttempt {
-                    Button(language.text("Retry", "重试")) {
-                        begin(retryAttempt.input, text: retryAttempt.request.text,
-                              preparedPayload: retryAttempt.preparedPayload)
-                    }
-                    .frame(minHeight: 44)
-                    .disabled(!enabled)
-                    .accessibilityIdentifier("lio.translation.retry")
+                if LioStateKind.redesignEnabled {
+                    LioStateView(kind: problemKind(problem), title: message(for: problem),
+                                 identifier: "lio.translation.problem", action: retryButton)
+                } else {
+                    Text(message(for: problem))
+                        .foregroundStyle(LioTheme.ink)
+                        .accessibilityIdentifier("lio.translation.problem")
+                    retryButton()
                 }
             }
             if attempt == nil, result == nil, problem == nil {
@@ -347,17 +344,48 @@ struct LioTextTranslationView: View {
         return nil
     }
 
-    private var emptyState: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(language.text("Translations appear here", "译文会显示在这里"))
-                .font(LioTheme.display(.title3).weight(.semibold))
-                .foregroundStyle(LioTheme.ink)
-            emptyRow("keyboard", language.text("Type below and tap the arrow", "在下方输入文字，点箭头翻译"))
-            emptyRow("mic.fill", language.text("Hold the mic, speak, then release", "按住麦克风说话，松开即翻译"))
-            emptyRow("camera", language.text("Tap the camera to take or choose a photo", "点相机，拍照或从相册选图"))
+    private func problemKind(_ failure: LioTranslationFailure) -> LioStateKind {
+        switch failure {
+        case .network: .offline
+        case .noRecognizedText: .empty
+        default: .error
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("lio.translation.empty")
+    }
+
+    @ViewBuilder private func retryButton() -> some View {
+        if let retryAttempt {
+            Button(language.text("Retry", "重试")) {
+                begin(retryAttempt.input, text: retryAttempt.request.text,
+                      preparedPayload: retryAttempt.preparedPayload)
+            }
+            .frame(minHeight: 44)
+            .disabled(!enabled)
+            .accessibilityIdentifier("lio.translation.retry")
+        }
+    }
+
+    @ViewBuilder private var emptyState: some View {
+        let title = language.text("Translations appear here", "译文会显示在这里")
+        if LioStateKind.redesignEnabled {
+            LioStateView(kind: .empty, title: title, identifier: "lio.translation.empty",
+                         message: { VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) { emptyInstructions } },
+                         action: { EmptyView() })
+        } else {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(title)
+                    .font(LioTheme.display(.title3).weight(.semibold))
+                    .foregroundStyle(LioTheme.ink)
+                emptyInstructions
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("lio.translation.empty")
+        }
+    }
+
+    @ViewBuilder private var emptyInstructions: some View {
+        emptyRow("keyboard", language.text("Type below and tap the arrow", "在下方输入文字，点箭头翻译"))
+        emptyRow("mic.fill", language.text("Hold the mic, speak, then release", "按住麦克风说话，松开即翻译"))
+        emptyRow("camera", language.text("Tap the camera to take or choose a photo", "点相机，拍照或从相册选图"))
     }
 
     private func emptyRow(_ symbol: String, _ text: String) -> some View {

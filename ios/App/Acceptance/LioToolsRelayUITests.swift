@@ -1,6 +1,117 @@
 import XCTest
 
 @MainActor extension LioToolsUITests {
+    @objc func testRedesignTranslationStatesKeepCopyAndRecovery() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                    "--lio-translation-relay-preview", "-cj.ui.language.v1", "en"]
+        func enter(_ flags: [String]) {
+            app.launchArguments = base + flags
+            app.launch()
+            let tool = app.buttons["lio.tools.translation"]
+            XCTAssertTrue(tool.waitForExistence(timeout: 8))
+            tool.tap()
+        }
+        enter([])
+        let originalEmpty = app.staticTexts["lio.translation.empty"]
+        XCTAssertTrue(originalEmpty.waitForExistence(timeout: 6))
+        XCTAssertFalse(app.otherElements["lio.translation.empty.state.empty"].exists)
+        recordToolState(app, "ru-5-translation-off")
+        app.terminate()
+
+        enter(["--lio-rd-tool-states"])
+        let empty = app.otherElements["lio.translation.empty.state.empty"]
+        XCTAssertTrue(empty.waitForExistence(timeout: 6))
+        XCTAssertEqual(empty.staticTexts.firstMatch.label, "Translations appear here")
+        XCTAssertEqual(empty.images.count, 0)
+        recordToolState(app, "ru-5-translation-empty")
+        let input = app.textViews["lio.translation.input"]
+        input.tap()
+        input.typeText("Offline input")
+        app.buttons["lio.translation.submit"].tap()
+        let offline = app.otherElements["lio.translation.problem.state.offline"]
+        XCTAssertTrue(offline.waitForExistence(timeout: 8))
+        XCTAssertTrue(offline.staticTexts.firstMatch.label.contains("offline"))
+        XCTAssertEqual(offline.images.count, 0)
+        recordToolState(app, "ru-5-translation-offline")
+        input.tap()
+        input.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "Offline input".count) + "Unavailable input")
+        app.buttons["lio.translation.submit"].tap()
+        let error = app.otherElements["lio.translation.problem.state.error"]
+        XCTAssertTrue(error.waitForExistence(timeout: 8))
+        let retry = error.buttons["lio.translation.retry"]
+        XCTAssertTrue(retry.exists)
+        XCTAssertLessThan(error.staticTexts.firstMatch.frame.maxY, retry.frame.minY)
+        recordToolState(app, "ru-5-translation-error")
+    }
+
+    @objc func testRedesignNearbyStatesKeepSettingsAndRetry() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        for (fixture, identifier) in [("empty", "lio.nearby.empty.state.empty"),
+                                      ("location-denied", "lio.nearby.problem.state.error"),
+                                      ("offline", "lio.nearby.problem.state.offline")] {
+            app.launchArguments = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                                   "--lio-nearby-preview", "--lio-nearby-essentials", "--lio-rd-tool-states",
+                                   "--lio-nearby-preview-" + fixture, "-cj.ui.language.v1", "en"]
+            app.launch()
+            let tool = app.buttons["lio.tools.convenience"]
+            XCTAssertTrue(tool.waitForExistence(timeout: 8))
+            tool.tap()
+            let state = app.otherElements[identifier]
+            XCTAssertTrue(state.waitForExistence(timeout: 8))
+            for _ in 0..<6 where !state.staticTexts.firstMatch.isHittable { app.swipeUp() }
+            XCTAssertEqual(state.images.count, 0)
+            if fixture != "empty" { XCTAssertTrue(state.buttons["Try again"].exists) }
+            if fixture == "location-denied" { XCTAssertTrue(state.buttons["Open Settings"].exists) }
+            recordToolState(app, "ru-5-nearby-" + fixture)
+            app.terminate()
+        }
+    }
+
+    @objc func testRedesignTaxiStatesKeepSearchAndRetry() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        for fixture in ["empty", "estimate-fails", "search-offline"] {
+            app.launchArguments = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                                   "--lio-taxi-preview", "--lio-rd-tool-states", "--lio-taxi-preview-" + fixture,
+                                   "-lio.taxi.seen-guide.v1", "YES", "-cj.ui.language.v1", "en"]
+            app.launch()
+            let tool = app.buttons["lio.tools.taxi"]
+            XCTAssertTrue(tool.waitForExistence(timeout: 8))
+            tool.tap()
+            app.buttons["lio.taxi.destination"].tap()
+            let field = app.textFields["lio.taxi.search-field"]
+            XCTAssertTrue(field.waitForExistence(timeout: 6))
+            if fixture == "estimate-fails" {
+                app.buttons.containing(.staticText, identifier: "Summer Palace").firstMatch.tap()
+                XCTAssertTrue(app.buttons["lio.taxi.estimate"].waitForExistence(timeout: 6))
+                app.buttons["lio.taxi.estimate"].tap()
+            } else {
+                field.tap()
+                field.typeText("Absent")
+                app.buttons["Search"].firstMatch.tap()
+            }
+            let suffix = fixture == "empty" ? "empty" : (fixture == "estimate-fails" ? "error" : "offline")
+            let prefix = fixture == "estimate-fails" ? "lio.taxi.problem" : "lio.taxi.search-notice"
+            let state = app.otherElements[prefix + ".state." + suffix]
+            XCTAssertTrue(state.waitForExistence(timeout: 8))
+            for _ in 0..<6 where !state.staticTexts.firstMatch.isHittable { app.swipeUp() }
+            if fixture == "estimate-fails" { XCTAssertTrue(state.buttons["Try again"].exists) }
+            XCTAssertEqual(state.images.count, 0)
+            recordToolState(app, "ru-5-taxi-" + suffix)
+            app.terminate()
+        }
+    }
+
+    private func recordToolState(_ app: XCUIApplication, _ name: String) {
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = name
+        capture.lifetime = .keepAlways
+        add(capture)
+    }
+
     // Run on the dedicated simulator seeded with the two-line synthetic menu as its newest photo.
     @objc func testToolsPhotoPickerPairsRelayFixtureLinesOnIOS17() {
         continueAfterFailure = false
