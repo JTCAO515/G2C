@@ -18,7 +18,9 @@ private struct LioAnswerImagesFixture: View {
                     .accessibilityIdentifier("fixture.answer.text")
                 if flags[.placeImages] {
                     LioAnswerPlaceCards(spans: spans, language: language, animateImages: true, repository: repository,
-                                       assetID: { $0.id == "pl_bj_gugong" ? "fixture.ra1.placeholder" : nil })
+                                       artworkForPlace: {
+                        $0.id == "pl_bj_gugong" ? LioRedesignAssets.asset(id: "fixture.ra1.placeholder") : nil
+                    })
                     if ProcessInfo.processInfo.arguments.contains("--lio-howto-fixture") {
                         LioHowToCard(guide: guide, language: language)
                     }

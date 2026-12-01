@@ -99,7 +99,7 @@ public struct LioHowToCard: View {
                             let art = LioRedesignAssets.asset(id: "howto.\(guide.id).\(index + 1)")
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                                 LioRedesignArtwork(assetName: step.asset, dominant: art?.dominant, animateOnEntry: true) {
-                                    LioGlyphBadge("游", size: .header)
+                                    EmptyView()
                                 }
                                 .aspectRatio(1, contentMode: .fit)
                                 .clipShape(RoundedRectangle(cornerRadius: LioTheme.Radius.small))

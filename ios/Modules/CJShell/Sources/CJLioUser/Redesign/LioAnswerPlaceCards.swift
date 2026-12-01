@@ -23,7 +23,7 @@ struct LioAnswerPlaceCards: View {
     let animateImages: Bool
     var addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
     var repository: LioPlaceRepository = .bundled
-    var assetID: (LioPlace) -> String? = Self.assetID
+    var artworkForPlace: (LioPlace) -> LioRedesignAssets.Asset? = Self.selectArtwork
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -51,7 +51,7 @@ struct LioAnswerPlaceCards: View {
     }
 
     private func label(for place: LioPlace) -> some View {
-        let art = assetID(place).flatMap(LioRedesignAssets.asset(id:))
+        let art = artworkForPlace(place)
         let outline = RoundedRectangle(cornerRadius: LioTheme.Radius.card)
         return VStack(alignment: .leading, spacing: 0) {
             LioRedesignArtwork(assetName: art?.asset, dominant: art?.dominant, animateOnEntry: animateImages) {
@@ -101,14 +101,16 @@ struct LioAnswerPlaceCards: View {
         }
     }
 
-    private static func assetID(_ place: LioPlace) -> String? {
+    private static func selectArtwork(_ place: LioPlace) -> LioRedesignAssets.Asset? {
         let named = [
             "pl_bj_gugong": "idea.beijing.palace",
             "pl_bj_tiantan": "idea.beijing.heaven"
         ][place.id]
         let city = place.city.map { "city.\($0).cover.wide" }
-        return [place.id, named, city].compactMap { $0 }
-            .first { LioRedesignAssets.asset(id: $0) != nil }
+        for id in [place.id, named, city].compactMap({ $0 }) {
+            if let artwork = LioRedesignAssets.asset(id: id) { return artwork }
+        }
+        return nil
     }
 }
 
