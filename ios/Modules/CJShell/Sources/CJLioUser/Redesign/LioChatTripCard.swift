@@ -89,8 +89,10 @@ struct LioChatTripCard<Content: View>: View {
     private var summary: String {
         let duration = days == 1 ? language.text("1 day", "1 天") : language.text("\(days) days", "\(days) 天")
         let dateRange = dates.first.map { first in
-            if let last = dates.last, last != first { return "\(first)–\(last)" }
-            return first
+            let start = LioRoadbook.shortDate(first, language)
+            guard let last = dates.last, last != first else { return start }
+            let end = LioRoadbook.shortDate(last, language)
+            return language.text("\(start) – \(end)", "\(start)–\(end)")
         }
         let cityName = language == .english ? city?.en : nil
         return [cityName, duration, dateRange].compactMap { $0 }.joined(separator: " · ")

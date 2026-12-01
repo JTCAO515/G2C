@@ -15,6 +15,14 @@ struct LioChatTripStops: View {
                     .lioUnroll(index: index, total: stops.count, active: arriving)
             }
         }
+        .padding(.leading, LioTheme.Spacing.sm)
+        .overlay(alignment: .leading) {
+            Capsule()
+                .fill(LioTheme.hairline)
+                .frame(width: LioTheme.outlineWidth)
+                .lioUnroll(index: 0, total: stops.count, element: .line, active: arriving)
+                .accessibilityHidden(true)
+        }
     }
 
     private func row(_ stop: LioRichItinerary.Stop) -> some View {
