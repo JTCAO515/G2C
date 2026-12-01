@@ -232,11 +232,13 @@ def export_online(destination,control,*,base=None,schema_root=None):
     destination=Path(destination);control=Path(control)
     schema_root=Path(schema_root) if schema_root is not None else Path(__file__).parent/'schema'
     with lock(control),operator() as (connection,_):
-        require_release(connection,control);destination.mkdir(mode=0o700)
+        require_release(connection,control)
         prior=verified(Path(base)/'manifest.json') if base is not None else None
         with staging.cluster() as stage:
             staging.prepare(stage,schema_root)
             with online_release_barrier(connection):
+                # Only now: a barrier given up (never quiet) leaves no package for the daily runner to distrust.
+                destination.mkdir(mode=0o700)
                 tables=migrate.inventory(connection)
                 if any(not name.startswith(('public.cj_','cj.')) for name in tables):raise ValueError('unexpected_application_inventory')
                 with connection.transaction():

@@ -130,7 +130,7 @@ def main():
                     except ValueError as error:assert str(error)=='online_backup_release_barrier_unavailable',error
                     else:raise AssertionError('barrier_timeout_expected')
                 assert (control/'release.json').read_bytes()==release and (control/'latest.json').read_bytes()==latest_bytes
-                assert not (root/'blocked'/'manifest.json').exists()
+                assert not (root/'blocked').exists()
                 # A run in flight (here: the busy probe forced true) keeps the export from rotating at all.
                 with patch.object(checkpoint,'ONLINE_BUSY_SQL','SELECT true'),patch.object(checkpoint,'ONLINE_BARRIER_WAIT_SECONDS',0.5),\
                         patch.object(checkpoint,'ONLINE_QUIET_RETRY_SECONDS',0.1):
@@ -138,7 +138,7 @@ def main():
                     except ValueError as error:assert str(error)=='online_backup_never_quiet',error
                     else:raise AssertionError('never_quiet_expected')
                 assert (control/'release.json').read_bytes()==release and (control/'latest.json').read_bytes()==latest_bytes
-                assert not (root/'busy'/'manifest.json').exists()
+                assert not (root/'busy').exists()
                 with psycopg.connect(**config) as connection:assert checkpoint.identity(connection)[0]==current
                 print(json.dumps(dict(status='PASS',writes_before=len(old),writes_after=len(new))))
 
