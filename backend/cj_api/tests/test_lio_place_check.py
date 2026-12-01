@@ -1,5 +1,6 @@
-"""CJ_LIO_PLACE_CHECK (off by default): switch, name matching, time budget and degradation of the place check module."""
-import json
+"""CJ_LIO_PLACE_CHECK (off by default): switch, name matching, time budget, per-call timing and degradation of the place
+check module; results in the trip lane's side-table shape."""
+from datetime import datetime, timezone
 import os
 import unittest
 from unittest.mock import patch
@@ -9,16 +10,16 @@ from cj_api.local_app import ISSUER, scope_for
 
 PALACE = dict(id='B000A8UIN8', name='故宫博物院', location='116.397026,39.918058', address='景山前街4号')
 SUMMER = dict(id='B000A7O1CU', name='颐和园(东宫门)', location='116.275179,39.999617', address='新建宫门路19号')
+NOW = datetime(2026, 12, 2, 6, 30, 5, tzinfo=timezone.utc)
+AT = '2026-12-02T06:30:05Z'
 
 
 class Clock:
-    def __init__(self, step=0.0):
-        self.now, self.step = 0.0, step
+    def __init__(self):
+        self.now = 0.0
 
     def __call__(self):
-        value = self.now
-        self.now += self.step
-        return value
+        return self.now
 
 
 class Switch(unittest.TestCase):
@@ -56,23 +57,38 @@ class Matching(unittest.TestCase):
         self.assertFalse(pc.same_place('颐和园', None))
         self.assertFalse(pc.same_place('', ''))
 
-    def test_a_matched_place_has_the_structured_shape_and_an_incomplete_candidate_is_not_matched(self):
-        place = pc.matched(PALACE)
-        self.assertEqual(place, dict(state='matched', amap_id='B000A8UIN8', name_zh='故宫博物院',
-                                     coordinate=dict(raw='116.397026,39.918058', longitude='116.397026',
-                                                     latitude='39.918058', crs='GCJ-02'), address='景山前街4号'))
-        for broken in (dict(PALACE, location='116.39'), dict(PALACE, location=None), dict(PALACE, id=''), dict(PALACE, name=7)):
-            self.assertIsNone(pc.matched(broken))
-        self.assertIsNone(pc.matched(dict(PALACE, address='  '))['address'])       # a blank address is no address
-        self.assertEqual(pc.unconfirmed(), dict(state='unconfirmed', amap_id=None, name_zh=None, coordinate=None, address=None))
+    def test_a_station_entrance_or_car_park_in_brackets_is_another_place(self):
+        # Sonnet review of #2241: the coordinate would be the station's, not the sight's.
+        for candidate in ('朝阳门(地铁站)', '颐和园(地铁站)', '故宫(停车场)', '颐和园(北宫门出入口)', '天坛(公交站)',
+                          'Temple of Heaven (Metro Station)'):
+            name = candidate.split('(')[0].strip()
+            self.assertFalse(pc.same_place(name, candidate), candidate)
+
+    def test_symbols_are_part_of_a_name(self):
+        self.assertFalse(pc.same_place('11', '1+1'))
+        self.assertFalse(pc.same_place('C', 'C++'))
+        self.assertTrue(pc.same_place('7-11', '7-11'))
+
+    def test_the_results_have_the_side_table_shape_and_an_incomplete_candidate_is_not_matched(self):
+        self.assertEqual(pc.matched(PALACE, AT), dict(
+            state='matched', provider='amap', checked_at=AT, amap_id='B000A8UIN8', name='故宫博物院',
+            coordinate=dict(raw='116.397026,39.918058', longitude='116.397026', latitude='39.918058', crs='GCJ-02'),
+            address='景山前街4号'))
+        self.assertEqual(pc.unverified(AT), dict(state='unverified', provider='amap', checked_at=AT))
+        self.assertEqual(pc.checked_at(NOW), AT)
+        for broken in (dict(PALACE, location='116.39'), dict(PALACE, location=None), dict(PALACE, location='200.1,39.9'),
+                       dict(PALACE, location='116.3,99.1'), dict(PALACE, id=''), dict(PALACE, id='bad id!'),
+                       dict(PALACE, name=7), dict(PALACE, name='  ')):
+            self.assertIsNone(pc.matched(broken, AT), broken)
+        self.assertIsNone(pc.matched(dict(PALACE, address='  '), AT)['address'])       # a blank address is no address
 
 
 class Check(unittest.TestCase):
-    def test_matched_unconfirmed_and_every_failure_degrade_without_raising(self):
+    def test_matched_unverified_and_every_failure_degrade_without_raising(self):
         calls = []
 
         def lookup(name, timeout):
-            calls.append((name, round(timeout, 3)))
+            calls.append(name)
             if name == '故宫博物院':
                 return [dict(PALACE, name='故宫博物院-午门'), PALACE]      # the second candidate is the place
             if name == '颐和园':
@@ -83,16 +99,21 @@ class Check(unittest.TestCase):
                 raise pc.LookupSkipped('quota')
             if name == '熔断':
                 raise pc.LookupSkipped('guard')
+            if name == '怪形状':
+                return 5                                                  # not a list: an error, never raised
+            if name == '半路坏':
+                return (x for x in [{'name': None}, 1 / 0])
             raise RuntimeError('provider error that must not escape')
-        names = ['故宫博物院', '颐和园', '故宫博物院', '一家小店', '额度', '熔断', '坏', '', None]
-        results, counts = pc.check(names, lookup, clock=Clock())
+        names = ['故宫博物院', '颐和园', '故宫博物院', '一家小店', '额度', '熔断', '怪形状', '半路坏', '坏', '', None]
+        results, counts = pc.check(names, lookup, clock=Clock(), now=NOW)
         self.assertEqual(results['故宫博物院']['amap_id'], 'B000A8UIN8')
         self.assertEqual(results['颐和园']['state'], 'matched')
-        for name in ('一家小店', '额度', '熔断', '坏'):
-            self.assertEqual(results[name], pc.unconfirmed(), name)
-        self.assertEqual([c[0] for c in calls], ['故宫博物院', '颐和园', '一家小店', '额度', '熔断', '坏'])   # once per name, in order
-        self.assertEqual({k: counts[k] for k in ('matched', 'unconfirmed', 'quota', 'guard', 'error', 'timeout')},
-                         dict(matched=2, unconfirmed=1, quota=1, guard=1, error=1, timeout=0))
+        for name in ('一家小店', '额度', '熔断', '怪形状', '半路坏', '坏'):
+            self.assertEqual(results[name], pc.unverified(AT), name)
+        self.assertEqual(calls, ['故宫博物院', '颐和园', '一家小店', '额度', '熔断', '怪形状', '半路坏', '坏'])
+        self.assertEqual({k: counts[k] for k in ('matched', 'unverified', 'quota', 'guard', 'error', 'timeout')},
+                         dict(matched=2, unverified=1, quota=1, guard=1, error=3, timeout=0))
+        self.assertEqual(len(counts['call_ms']), 6)                       # skipped lookups made no request
 
     def test_the_budget_bounds_the_whole_check_and_each_call_gets_the_time_left(self):
         clock = Clock()
@@ -102,19 +123,31 @@ class Check(unittest.TestCase):
             given.append(round(timeout, 2))
             clock.now += 0.5                                             # every search takes half a second
             return [PALACE] if name == '故宫博物院' else []
-        results, counts = pc.check(['故宫博物院', 'b', 'c', 'd', 'e'], slow, clock=clock)
+        results, counts = pc.check(['故宫博物院', 'b', 'c', 'd', 'e'], slow, clock=clock, now=NOW)
         self.assertEqual(given, [1.2, 0.7])                              # the third would start with 0.2 s left: not started
         self.assertEqual(counts['timeout'], 3)
         self.assertEqual(results['故宫博物院']['state'], 'matched')
-        self.assertTrue(all(results[n] == pc.unconfirmed() for n in 'bcde'))
+        self.assertTrue(all(results[n] == pc.unverified(AT) for n in 'bcde'))
         self.assertEqual(counts['elapsed_ms'], 1000)
+        self.assertEqual(counts['call_ms'], [500, 500])
 
-    def test_the_audit_line_has_counts_only(self):
-        results, counts = pc.check(['故宫博物院'], lambda name, timeout: [PALACE], clock=Clock())
+    def test_a_lookup_that_overruns_its_timeout_stops_further_lookups(self):
+        # The caller must use the timeout; if one call overruns anyway, nothing more is started.
+        clock = Clock()
+
+        def stuck(name, timeout):
+            clock.now += 5
+            return []
+        results, counts = pc.check(['a', 'b'], stuck, clock=clock, now=NOW)
+        self.assertEqual((counts['unverified'], counts['timeout'], counts['call_ms']), (1, 1, [5000]))
+
+    def test_the_audit_line_has_counts_and_milliseconds_only(self):
+        results, counts = pc.check(['故宫博物院'], lambda name, timeout: [PALACE], clock=Clock(), now=NOW)
         with self.assertLogs('cj_usage.audit', level='INFO') as logs:
             pc.audit('run-1', counts)
         line = '\n'.join(logs.output)
-        self.assertIn('LIO_PLACE_CHECK run_id=run-1 matched=1 unconfirmed=0', line)
+        self.assertIn('LIO_PLACE_CHECK run_id=run-1 matched=1 unverified=0', line)
+        self.assertIn('call_ms=0', line)
         self.assertNotIn('故宫', line)
 
 

@@ -1,19 +1,26 @@
-"""CJ_LIO_PLACE_CHECK (off by default): check the places of a v2/v3 saved itinerary against AMap before it is committed.
+"""CJ_LIO_PLACE_CHECK (off by default): check the places of a v2/v3 saved itinerary against AMap when it is saved.
 
 The v2 (`plan_and_save`) and v3 (`calendar.plan`) paths let the model write the place names of each day; nothing looks them up.
 With the switch on and the account named in CJ_LIO_PLACE_CHECK_SUBJECTS_JSON, each distinct place name is searched once in the
 destination city, in order, within one time budget (BUDGET_SECONDS, coordinator 2026-12-02: the answer text is already shown;
 only `completed` waits). A name whose search returns a candidate with the same name becomes `matched` with the provider ID,
-name, coordinate and address; anything else becomes `unconfirmed`: no match, no time left, quota used up, AMap guard refusal,
+name, coordinate and address; anything else becomes `unverified`: no match, no time left, quota used up, AMap guard refusal,
 any error. A check never changes the place name, never removes an activity and never stops the save.
 
-The result has the structured.3 `Item.place` shape agreed with the trip lane (coord/notes/dlg-58.2-place-check.md), the same
-field names as structured.4 `Place`. The metered lookup itself (one registered AMap keyword search per name, ledger
-INTENT/RECEIVED, guard before the INTENT) is wired by the caller; this module only orders, times, matches and degrades.
+The structured.3 trip content is not touched (build 58/59 decode its items with an exact key set): the results go to the
+trip lane's side table (migration 0063) and are read only by clients that declare the capability. The result shape is the
+one the trip lane defined (coord/notes/dlg-58.2-place-check.md): unverified is exactly {state, provider, checked_at};
+matched adds amap_id, name, coordinate {raw, longitude, latitude, crs} (structured.4 Coordinate) and address.
+
+The metered lookup itself (one registered AMap keyword search per name, ledger INTENT/RECEIVED, guard before the INTENT) is
+wired by the caller, which must use the `timeout` it is given as the request timeout: the budget is enforced by not starting
+a lookup without enough time left, not by interrupting one. This module only orders, times, matches and degrades, and
+records each lookup's milliseconds so that a later decision on concurrent lookups has real numbers.
 
 The list is required (not set, empty or unreadable: off for everybody), as for the other Lio account switches.
 """
 from collections import Counter
+from datetime import datetime, timezone
 import json
 import logging
 import os
@@ -23,12 +30,18 @@ import unicodedata
 
 SWITCH = 'CJ_LIO_PLACE_CHECK'
 SUBJECTS = 'CJ_LIO_PLACE_CHECK_SUBJECTS_JSON'
+PROVIDER = 'amap'
 BUDGET_SECONDS = 1.2
 MIN_CALL_SECONDS = 0.2          # a lookup is not started with less time than this left
 CANDIDATES = 3                  # only the first few results are compared
 _audit = logging.getLogger('cj_usage.audit')
 _COORDINATE = re.compile(r'(-?[0-9]{1,3}(?:\.[0-9]{1,12})?),(-?[0-9]{1,2}(?:\.[0-9]{1,12})?)')
-_BRANCH = re.compile(r'[(（][^()（）]{1,40}[)）]$')
+_IDENTIFIER = re.compile(r'[A-Za-z0-9_-]{1,200}')
+_BRANCH = re.compile(r'[(（]([^()（）]{1,40})[)）]$')
+# A bracketed suffix naming a station, an entrance, a car park or a service point is a different place nearby, not a branch
+# of the named one (Sonnet review of #2241: 「朝阳门(地铁站)」 is not 「朝阳门」).
+_NOT_A_BRANCH = re.compile(r'站|地铁|公交|停车|车场|出入口|出口|入口|码头|售票|票务|服务中心|游客中心|厕所|卫生间|充电|加油'
+                           r'|station|subway|metro|bus|parking|car park|exit|entrance|gate|pier|ticket|toilet', re.I)
 
 
 class LookupSkipped(Exception):
@@ -61,74 +74,97 @@ def place_check_enabled(scope):
 
 
 def normalize(name):
-    """Width, case, spaces and punctuation do not distinguish two names; nothing else is dropped."""
+    """Width, case, spaces, punctuation and control characters do not distinguish two names. Symbols such as + stay:
+    「1+1」 is not 「11」."""
     text = unicodedata.normalize('NFKC', str(name)).casefold()
-    return ''.join(c for c in text if not unicodedata.category(c).startswith(('P', 'Z', 'S', 'C')))
+    return ''.join(c for c in text if not unicodedata.category(c).startswith(('P', 'Z', 'C')))
 
 
 def same_place(name, candidate):
     """The candidate is the named place: the same name, or the same name with one trailing branch in brackets
-    (「颐和园(东宫门)」 for 「颐和园」). A longer or different name (「故宫博物院」 for 「故宫」) is not assumed to be it."""
+    (「颐和园(东宫门)」 for 「颐和园」) that is not a station, entrance, car park or service point. A longer or different name
+    (「故宫博物院」 for 「故宫」) is not assumed to be it."""
     if type(candidate) is not str or not candidate.strip():
         return False
     wanted = normalize(name)
     if not wanted:
         return False
-    return normalize(candidate) == wanted or normalize(_BRANCH.sub('', candidate.strip())) == wanted
+    if normalize(candidate) == wanted:
+        return True
+    branch = _BRANCH.search(candidate.strip())
+    return (branch is not None and _NOT_A_BRANCH.search(branch[1]) is None
+            and normalize(candidate.strip()[:branch.start()]) == wanted)
 
 
-def unconfirmed():
-    return dict(state='unconfirmed', amap_id=None, name_zh=None, coordinate=None, address=None)
+def checked_at(now=None):
+    return (now or datetime.now(timezone.utc)).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
-def matched(candidate):
-    """A `matched` place from one provider candidate {id, name, location 'lng,lat', address}; None when it is incomplete."""
+def unverified(at):
+    return dict(state='unverified', provider=PROVIDER, checked_at=at)
+
+
+def matched(candidate, at):
+    """A `matched` result from one provider candidate {id, name, location 'lng,lat', address}; None when it is incomplete."""
     location = candidate.get('location')
     found = _COORDINATE.fullmatch(location) if type(location) is str else None
     provider_id, name = candidate.get('id'), candidate.get('name')
-    if found is None or type(provider_id) is not str or not provider_id.strip() or type(name) is not str:
+    if (found is None or abs(float(found[1])) > 180 or abs(float(found[2])) > 90
+            or type(provider_id) is not str or _IDENTIFIER.fullmatch(provider_id) is None
+            or type(name) is not str or not name.strip()):
         return None
     address = candidate.get('address')
     address = address.strip()[:500] if type(address) is str and address.strip() else None
-    return dict(state='matched', amap_id=provider_id.strip(), name_zh=name.strip()[:500],
+    return dict(state='matched', provider=PROVIDER, checked_at=at, amap_id=provider_id, name=name.strip()[:500],
                 coordinate=dict(raw=found[0], longitude=found[1], latitude=found[2], crs='GCJ-02'), address=address)
 
 
-def check(names, lookup, *, budget=BUDGET_SECONDS, clock=time.monotonic):
-    """{name: place} for every distinct name, plus counts for the audit line. `lookup(name, timeout)` returns the provider
-    candidates of one metered keyword search in the destination city, or raises LookupSkipped / anything else. Names are
-    looked up in order while at least MIN_CALL_SECONDS of the budget is left; each call is given the time that remains."""
+def _pick(name, candidates, at):
+    for candidate in list(candidates or ())[:CANDIDATES]:
+        if type(candidate) is dict and same_place(name, candidate.get('name')):
+            place = matched(candidate, at)
+            if place is not None:
+                return place
+    return None
+
+
+def check(names, lookup, *, budget=BUDGET_SECONDS, clock=time.monotonic, now=None):
+    """({name: result} for every distinct non-blank name, counts). `lookup(name, timeout)` returns the provider candidates of
+    one metered keyword search in the destination city (using `timeout` as its request timeout), or raises LookupSkipped /
+    anything else. Names are looked up in order while at least MIN_CALL_SECONDS of the budget is left. `counts['call_ms']`
+    lists each lookup's milliseconds; nothing here raises."""
+    at = checked_at(now)
     started = clock()
-    results, counts = {}, Counter()
+    results, counts, call_ms = {}, Counter(), []
     for name in dict.fromkeys(n for n in names if type(n) is str and n.strip()):
         left = budget - (clock() - started)
         if left < MIN_CALL_SECONDS:
-            results[name] = unconfirmed()
+            results[name] = unverified(at)
             counts['timeout'] += 1
             continue
+        begun = clock()
         try:
             candidates = lookup(name, left)
+            place = _pick(name, candidates, at)
         except LookupSkipped as skipped:
-            results[name] = unconfirmed()
+            results[name] = unverified(at)
             counts[skipped.reason if skipped.reason in ('quota', 'guard') else 'error'] += 1
             continue
         except Exception:      # a failed check never stops the save; the place stays as the model wrote it
-            results[name] = unconfirmed()
+            call_ms.append(int((clock() - begun) * 1000))
+            results[name] = unverified(at)
             counts['error'] += 1
             continue
-        place = None
-        for candidate in list(candidates or ())[:CANDIDATES]:
-            if type(candidate) is dict and same_place(name, candidate.get('name')):
-                place = matched(candidate)
-                if place is not None:
-                    break
-        results[name] = place or unconfirmed()
-        counts['matched' if place else 'unconfirmed'] += 1
+        call_ms.append(int((clock() - begun) * 1000))
+        results[name] = place or unverified(at)
+        counts['matched' if place else 'unverified'] += 1
     counts['elapsed_ms'] = int((clock() - started) * 1000)
+    counts['call_ms'] = call_ms
     return results, counts
 
 
 def audit(run_id, counts):
-    """One line of counts, no place name."""
-    _audit.info('LIO_PLACE_CHECK run_id=%s matched=%s unconfirmed=%s quota=%s guard=%s timeout=%s error=%s elapsed_ms=%s',
-                run_id, *(counts.get(key, 0) for key in ('matched', 'unconfirmed', 'quota', 'guard', 'timeout', 'error', 'elapsed_ms')))
+    """One line of counts and per-call milliseconds, no place name."""
+    _audit.info('LIO_PLACE_CHECK run_id=%s matched=%s unverified=%s quota=%s guard=%s timeout=%s error=%s elapsed_ms=%s call_ms=%s',
+                run_id, *(counts.get(key, 0) for key in ('matched', 'unverified', 'quota', 'guard', 'timeout', 'error', 'elapsed_ms')),
+                ','.join(str(ms) for ms in counts.get('call_ms', ())) or '-')
