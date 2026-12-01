@@ -36,9 +36,9 @@ public struct LioEyes: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
-    @State private var visible = true
-    @State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
-    @State private var blinkScale: CGFloat = 1
+    @SwiftUI.State private var visible = true
+    @SwiftUI.State private var lowPower = ProcessInfo.processInfo.isLowPowerModeEnabled
+    @SwiftUI.State private var blinkScale: CGFloat = 1
 
     public init(state: State, size: Size, palette: Palette = .ink) {
         self.state = state
