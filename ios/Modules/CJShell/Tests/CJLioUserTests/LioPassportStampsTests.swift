@@ -4,7 +4,7 @@ import Testing
 
 @MainActor struct LioPassportStampsTests {
     @Test func countsEachPlaceOncePerCityAndKeepsTheFirstDate() throws {
-        let root = temporaryRoot()
+        let root = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let stamps = LioPassportStamps(messageDirectory: root, isCurrent: { true })
         let first = Date(timeIntervalSince1970: 1_800_000_000)
@@ -29,10 +29,11 @@ import Testing
     }
 
     @Test func retiredAccountCanNeitherReadNorWrite() throws {
-        let root = temporaryRoot()
+        let root = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let first = root.appendingPathComponent("first", isDirectory: true)
         let second = root.appendingPathComponent("second", isDirectory: true)
+        for directory in [first, second] { try createPrivateDirectory(directory) }
         var activeAccount = first
         let retired = LioPassportStamps(messageDirectory: first, isCurrent: { activeAccount == first })
         let current = LioPassportStamps(messageDirectory: second, isCurrent: { activeAccount == second })
@@ -48,7 +49,7 @@ import Testing
     }
 
     @Test func damagedOrNewerArchiveIsNeverWrittenOver() throws {
-        let root = temporaryRoot()
+        let root = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let stamps = LioPassportStamps(messageDirectory: root, isCurrent: { true })
         try stamps.markArrived(placeKey: "first", city: "beijing")
@@ -67,11 +68,11 @@ import Testing
     }
 
     @Test func redirectedPassportDirectoryCannotReadOrCreateAdjacentRecords() throws {
-        let root = temporaryRoot()
+        let root = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let active = root.appendingPathComponent("active", isDirectory: true)
         let adjacent = root.appendingPathComponent("adjacent", isDirectory: true)
-        try FileManager.default.createDirectory(at: active, withIntermediateDirectories: true)
+        try createPrivateDirectory(active)
         try FileManager.default.createDirectory(at: stampFile(in: adjacent).deletingLastPathComponent(),
                                                 withIntermediateDirectories: true)
         try FileManager.default.createSymbolicLink(at: stampFile(in: active).deletingLastPathComponent(),
@@ -84,7 +85,7 @@ import Testing
     }
 
     @Test func redirectedAccountDirectoryDoesNotBecomeAWriteTarget() throws {
-        let root = temporaryRoot()
+        let root = try temporaryRoot()
         defer { try? FileManager.default.removeItem(at: root) }
         let active = root.appendingPathComponent("active", isDirectory: true)
         let adjacent = root.appendingPathComponent("adjacent", isDirectory: true)
@@ -111,8 +112,15 @@ import Testing
         }
     }
 
-    private func temporaryRoot() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+    private func temporaryRoot() throws -> URL {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try createPrivateDirectory(root)
+        return root
+    }
+
+    private func createPrivateDirectory(_ directory: URL) throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false,
+                                                attributes: [.posixPermissions: 0o700])
     }
 
     private func stampFile(in root: URL) -> URL {
