@@ -58,6 +58,38 @@ struct LioToolsView: View {
         return LioToolCatalog.cards(availability)
     }
 
+    var redesignGroups: Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--lio-rd-tools-groups") { return true }
+        #endif
+        return LioRedesignFlags.current[.toolsGroups]
+    }
+
+    @ViewBuilder private func suggestions(_ context: LioToolContext, visible: [LioTool]) -> some View {
+        if redesignGroups {
+            TimelineView(.everyMinute) { clock in
+                let (stage, hour) = suggestionMoment(context, now: clock.date)
+                LioToolSuggestionRow(stage: stage, hour: hour, available: Set(visible), language: language) { route in
+                    path.wrappedValue.append(route)
+                }
+            }
+        }
+    }
+
+    private func suggestionMoment(_ context: LioToolContext, now: Date) -> (LioTripStage, Int) {
+        #if DEBUG
+        let arguments = context.arguments
+        if let index = arguments.firstIndex(of: "--lio-rd-suggestion-moment"), arguments.count > index + 2,
+           let rawStage = Int(arguments[index + 1]), let stage = LioTripStage(rawValue: rawStage),
+           let hour = Int(arguments[index + 2]), (0...23).contains(hour) {
+            return (stage, hour)
+        }
+        #endif
+        let (profile, today) = context.travelProfile(now: now)
+        let phase = LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: today)
+        return (phase.stage, Calendar.autoupdatingCurrent.component(.hour, from: now))
+    }
+
     private var columnCount: Int { typeSize.isAccessibilitySize ? 1 : 2 }
 
     /// The cards in rows of `columnCount`.
@@ -79,6 +111,7 @@ struct LioToolsView: View {
                         .foregroundStyle(LioTheme.ink)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityAddTraits(.isHeader)
+                    suggestions(context, visible: visible)
                     // An eager grid (#1742): a lazy one dropped the cards that a larger text size pushed off screen,
                     // and the Dynamic Type audit then reported their text as not scaling. Cards in a row share its
                     // height.
@@ -124,7 +157,12 @@ struct LioToolsView: View {
     /// The route's page; a tool this build does not show opens a short notice instead.
     @ViewBuilder private func page(_ route: LioRoute, context: LioToolContext, visible: [LioTool]) -> some View {
         if visible.contains(route.tool), let entry = LioToolRegistry.entry(for: route.tool) {
-            entry.page(context, route)
+            if redesignGroups || LioRedesignFlags.current[.tripHome], route.tool == .showCards,
+               route[LioShowCardSection.routeKey] == LioToolSuggestions.restaurantSection {
+                LioShowCardPhraseList(category: .dining, language: language)
+            } else {
+                entry.page(context, route)
+            }
         } else {
             LioToolUnavailableView(language: language)
         }
