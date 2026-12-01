@@ -1,6 +1,14 @@
-# R1 素材声明
+# R1 image sources
 
-## 字体
+Artwork briefs and naming are specified in [#2138](https://github.com/JTCAO515/G2C/issues/2138). Each row in `assets.v1.json` records the source prompt, tool and generation date. The catalog uses universal @3x images.
+
+| ID | Date | Tool and source |
+|---|---|---|
+| `fixture.ra1.placeholder` | 2026-12-01 | Solid swatch made with Pillow and pillow-heif for [RA-1](https://github.com/JTCAO515/G2C/issues/2167). Used by the asset checks. |
+
+## R1 素材声明
+
+### 字体
 
 - 上游：Adobe Source Han Serif SC Heavy 2.003。Copyright 2017–2022 Adobe。
 - 随包文件：`Fonts/LioTravelSerifSC-Heavy.otf`，2,513,176 字节。修改版使用 Lio Travel Serif SC 名称，遵守 Adobe 对 Source 的保留字体名条款。
@@ -8,7 +16,7 @@
 - 上游文件 SHA-256：`d033af54f96530476faed924ab5d5e9e6ef0833495670fd57bab9a7758398048`。
 - 子集文件 SHA-256：`5b369475592e14c95fc4e13685b92224be2fddd9dc4bde2172ab0f8eec4e2b67`。
 
-### 复现子集
+#### 复现子集
 
 从仓库根目录执行。子集保留 3,885 个 Unicode 字符，包括 GB2312 一级字、R1 规格和素材清单汉字、现有热门路线与行程预览汉字、常用标点和可打印 ASCII。
 
