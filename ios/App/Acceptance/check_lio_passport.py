@@ -37,12 +37,13 @@ def main():
         "xcodebuild", "-project", str(project), "-scheme", "G2CControl",
         "-destination", f"platform=iOS Simulator,id={args.simulator}",
         "-derivedDataPath", str(args.build_dir.resolve()), "-resultBundlePath", str(result),
-        "-onlyUsePackageVersionsFromResolvedFile", "-parallel-testing-enabled", "NO",
+        "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile",
+        "-parallel-testing-enabled", "NO",
+        "INFOPLIST_PREPROCESSOR_DEFINITIONS=G2C_DEBUG_LOCAL_NETWORK=1 G2C_DEMO_BETA_PLIST=1",
         "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
         f"-only-testing:G2CControl/LioPassportUITests/{case}",
     ]
-    if args.enabled:
-        command.append("G2C_RD_PASSPORT_ENABLED=YES")
+    command.append("G2C_RD_PASSPORT_ENABLED=YES" if args.enabled else "G2C_RD_PASSPORT_ENABLED=NO")
     command.append("test")
     env = {key: value for key, value in os.environ.items() if not key.startswith(("G2C_DEV_", "SIMCTL_CHILD_"))}
     with (output / "passport.log").open("w") as log:
