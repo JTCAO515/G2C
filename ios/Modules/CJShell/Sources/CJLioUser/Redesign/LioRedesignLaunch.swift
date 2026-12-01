@@ -158,10 +158,10 @@ private struct LioRedesignLaunchModifier: ViewModifier {
         guard let tripHome, let profile = (try? tripHome.load())?.profile else { return nil }
         switch LioTripChecklist.phase(arrival: profile.arrival, lastDay: profile.lastDay, today: LioTripDay(date: .now)) {
         case .arrivalDay:
-            guard let city = profile.cityID.flatMap(LioMetroCity.named)?.name(in: language) else { return nil }
-            return language.text("Welcome to \(city)", "欢迎来到\(city)")
+            guard let city = profile.cityID.flatMap(LioMetroCity.named) else { return nil }
+            return LioLaunchCopy.welcome(city).text(language)
         case .departureDay:
-            return language.text("Departure day", "出发")
+            return LioLaunchCopy.departure.text(language)
         default:
             return nil
         }

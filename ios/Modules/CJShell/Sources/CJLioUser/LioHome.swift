@@ -771,10 +771,10 @@ public struct LioHome<MenuContent: View>: View {
                 }
                 .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
                 if let continuity = chatLibrary?.continuity, continuity.positionIssue != nil {
-                    positionSaveNotice(continuity)
+                    positionSaveNotice(continuity).lioRedesignLaunchBlock(2, enabled: redesignLaunch)
                 }
                 if !consent.allowsAIProcessing { LioAIOffNotice(language: language) }
-                composer.lioRedesignLaunchBlock(2, enabled: redesignLaunch)
+                composer
             }
         }
         .background(LioTheme.paper)
