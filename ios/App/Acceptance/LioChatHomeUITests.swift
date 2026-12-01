@@ -34,9 +34,12 @@ import XCTest
         XCTAssertTrue(ideas.exists)
         XCTAssertGreaterThan(first.frame.height, 176)
         attach(app, "rc-2-zh-light-accessibility-largest-first")
-        ideas.swipeLeft()
         let later = app.buttons["lio.chat-home.idea.beijing.wall"]
-        XCTAssertTrue(later.isHittable)
+        let start = first.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.11))
+        let end = first.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.11))
+        // Use the visible upper image area. At AX5 much of the carousel frame is below the viewport.
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+        XCTAssertTrue(later.isHittable, app.debugDescription)
         // The entire label and hook remain available after the carousel scrolls.
         XCTAssertEqual(later.label, "长城, 人少的那一段长城")
         attach(app, "rc-2-zh-light-accessibility-largest-swiped")
