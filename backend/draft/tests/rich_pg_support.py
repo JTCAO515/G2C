@@ -56,4 +56,7 @@ def prepare(root,conninfo):
             assert qualified['status']=='NATIVE4_USAGE_QUALIFIED_TRANSACTION_PENDING'
             assert all(account['new_budget_units']==0 for account in qualified['accounts'])
     journal=AuthorizationBudget(root/'native4-flow-journal',clock=lambda:datetime(2026,11,9,tzinfo=timezone.utc))
+    # The POI2 transport compares credentials.expires with the real wall clock. These native4 fixtures run Demo subjects, whose
+    # real deadline is DEMO_DEADLINE; the default (non-Demo) deadline 2026-12-01 made every plan RUN end unknown after that date.
+    journal.deadline=DEMO_DEADLINE
     return NativeFixture(auth,database,context,memory,subjects,scope,journal)

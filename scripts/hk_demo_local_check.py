@@ -30,6 +30,7 @@ from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema
 from deploy.hk.configuration import Runtime,beta_subjects,demo_periods
 from cj_run.step_usage import ledger_scope_for
 from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE
+ORIGINAL_NOW=int(DEADLINE.timestamp())-3600  # a moment inside the original Meter period, whatever today's date is
 import dev_auth
 import local_run_context
 import migrate
@@ -91,14 +92,14 @@ def quota_fixture(root,env):
     from cj_usage.core import Attempt, Blocked, Command, Meter, Run
     from cj_usage.postgres import PostgresRepository
 
-    now=int(time.time())
+    now=ORIGINAL_NOW
     other='m4-synthetic-local-quota-control'
     context_path=root/'quota-context.json'
     raw=json.dumps(dict(version='CJ-LOCAL-RUN@2',current=dict(meter=dict(unit='provider_call',budget=80,
-        period_start=now-60,period_end=int(DEADLINE.timestamp()),max_steps=8,max_tools=2,max_output=60000,max_seconds=600),
+        period_start=int(DEADLINE.timestamp())-30*86400,period_end=int(DEADLINE.timestamp()),max_steps=8,max_tools=2,max_output=60000,max_seconds=600),
         output_limits=dict(model=4000,tool=2000,memory=1000)),history=[]))
     context_path.write_text(raw)
-    context=load_run_context(context_path)
+    context=load_run_context(context_path,require_active=False)
     _,following=demo_periods(context,now)
     env.update(CJ_BETA_RUN_CONTEXT_JSON=raw,CJ_BETA_SUBJECTS_JSON=json.dumps([SUBJECT,other]),
                CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT]))
@@ -128,7 +129,7 @@ def quota_fixture(root,env):
         try:
             with db.transaction():
                 db.execute('DELETE FROM cj_usage_ledger_candidate WHERE scope_id=%s',(keys[-1],))
-                demo_quota.upgrade(db)
+                with patch.object(demo_quota,'time',SimpleNamespace(time=lambda:ORIGINAL_NOW)):demo_quota.upgrade(db)
         except ValueError as exc:
             assert 'original HK synthetic quota ledger unavailable' in str(exc)
         else:
@@ -139,7 +140,7 @@ def quota_fixture(root,env):
         repository=PostgresRepository(lambda:psycopg.connect(**conninfo),keys[0])
         with repository.transaction() as ledger:
             assert Meter.exposure(ledger)==80
-            meter=Meter(repository,ledger.config,time.time)
+            meter=Meter(repository,ledger.config,lambda:now)
         meter.reserve(Command('new-attempt','new-operation','new-run','model','b'*64,720,100))
         try:
             meter.reserve(Command('over-cap','over-operation','new-run','model','c'*64,1,100))
@@ -1534,7 +1535,10 @@ def check_lio_provider_wire(root, database, auth, runtime, actor, api, headers):
     ideas = '可以把北京三天分成历史文化、园林和长城三组体验。'
     attempts = []
     key = 'synthetic-wire-fixture-key-only'
-    journal = AuthorizationBudget(root/'lio-wire-journal')
+    # Fixed 2026-11-09 clock like the other fixtures; the Demo accounts here run to DEMO_DEADLINE, which the POI2 transport
+    # compares with the wall clock (the default non-Demo deadline, 2026-12-01, would make every plan RUN end unknown).
+    journal = AuthorizationBudget(root/'lio-wire-journal',clock=lambda:datetime(2026,11,9,tzinfo=timezone.utc))
+    journal.deadline=DEMO_DEADLINE
 
     def reply(request):
         assert str(request.url) == M4_BASE+'/chat/completions'
@@ -2200,15 +2204,17 @@ def exercise(root,conninfo):
     dev_auth.init(auth,[SUBJECT,other,'invited-outside-dialogue','legacy-dialogue-only',memory_actor,planning_actor,auth_actor])
     path=root/'conn.json'
     path.write_text(json.dumps(conninfo))
-    now=int(time.time())
+    now=ORIGINAL_NOW
     context_path=root/'meter.json'
     context_path.write_text(json.dumps(dict(version='CJ-LOCAL-RUN@2',current=dict(meter=dict(unit='provider_call',
-        budget=800,period_start=now-60,period_end=int(DEADLINE.timestamp()),max_steps=8,max_tools=2,max_output=60000,max_seconds=600),
+        budget=800,period_start=int(DEADLINE.timestamp())-30*86400,period_end=int(DEADLINE.timestamp()),max_steps=8,max_tools=2,max_output=60000,max_seconds=600),
         output_limits=dict(model=4000,tool=2000,memory=1000)),history=[])))
-    context=load_run_context(context_path)
-    _,following=demo_periods(context,now)
-    assert demo_periods(context,int(DEADLINE.timestamp()))==(following,None)
-    assert following.history==(context.current,) and following.current.meter.period_end==int(DEMO_DEADLINE.timestamp())
+    original=load_run_context(context_path,require_active=False)
+    _,following=demo_periods(original,now)
+    assert demo_periods(original,int(DEADLINE.timestamp()))==(following,None)
+    assert following.history==(original.current,) and following.current.meter.period_end==int(DEMO_DEADLINE.timestamp())
+    # The services run on the wall clock: before the original period ends that is the original context, afterwards the Demo one.
+    context,upcoming=demo_periods(original,int(time.time()))
     database=LocalDatabase(path,run_context=context,travel_context=True,needs_context=True)
     profile=dict(subjects=['self'],slots={'quiet.entrance':dict(kind='preference',collection_allowed=True,
         semantic_resolved=True)},extents=['long_term'],context_ids=[])
@@ -2219,7 +2225,8 @@ def exercise(root,conninfo):
     memory=TypedRuntimeConfiguration.from_bytes(json.dumps(dict(version='local-memory-run.2',collection=collection,
         selections={subject:dict(subject='self',slots=['quiet.entrance'],max_bytes=1000)
                     for subject in (SUBJECT,other,memory_actor,auth_actor)})).encode())
-    runtime=Runtime(auth,context,context_path,[],memory_runtime=memory,subjects=frozenset({SUBJECT,auth_actor}),
+    # The roster provisions both periods' ledgers from the original context + its Demo successor, as before the hand-over.
+    runtime=Runtime(auth,original,context_path,[],memory_runtime=memory,subjects=frozenset({SUBJECT,auth_actor}),
         demo_subjects=frozenset({SUBJECT,auth_actor}),demo_next_context=following)
     runtime._database=database
     control=root/'control';operation=root/'operation';operation.mkdir(mode=0o700)
@@ -2408,6 +2415,9 @@ def exercise(root,conninfo):
 
 
 if __name__=='__main__':
+    # The quota upgrade rehearses the original Meter period -> HK Demo period hand-over; it reads the wall clock itself, so
+    # give it the fixed in-period moment instead of today's date (the original period ended 2026-12-01 00:00+08).
+    patch.object(demo_quota,'time',SimpleNamespace(time=lambda:ORIGINAL_NOW)).start()
     with tempfile.TemporaryDirectory(prefix='g2c-demo-',dir='/tmp') as temp:
         root=Path(temp)
         with pg_suites.cluster('demo',port=55649,role='cj_demo_init',root=root/'pg',socket=root/'s') as conninfo:

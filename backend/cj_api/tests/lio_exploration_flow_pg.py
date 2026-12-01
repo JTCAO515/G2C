@@ -82,6 +82,9 @@ def exercise(root,conninfo,*,saved_runs=(),generation=False,languages=('zh','en'
     from contracts.message.check_lio_v4 import validate
     from test_lio_exploration_profile import packet
     journal=AuthorizationBudget(root/'native4-flow-journal',clock=lambda:datetime(2026,11,9,tzinfo=timezone.utc))
+    # The POI2 transport compares credentials.expires with the real wall clock. These native4 fixtures run Demo subjects, whose
+    # real deadline is DEMO_DEADLINE; the default (non-Demo) deadline 2026-12-01 made every plan RUN end unknown after that date.
+    journal.deadline=DEMO_DEADLINE
     locale='zh';current_text='';wire=[];fault=None;rollback_probe=False;rollback_factory_calls=[];saved_cids=[]
     def response(request):
         body=json.loads(request.content);wire.append(body)
