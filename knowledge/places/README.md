@@ -1,18 +1,18 @@
 # 自有收录库（places）
 
-行程与收录库线维护（#1985 F-3）。收景点、餐饮、购物、酒店、交通枢纽，只收适合外国游客的地点。**数据由 AI 起草，必须校验后再导入，人审之后才进库。** 流程照 `knowledge/attractions`：JSON 唯一数据源 → validate → generate → 服务端副本和 App 副本 → CI 逐字节比对。
+行程与收录库线维护（#1985 F-3）。收景点、餐饮、购物、酒店、交通枢纽，只收适合外国游客的地点。**数据由 AI 起草，必须校验后再导入。2026-12-02 JT 决定改为 AI 审核（Codex 互审或 Claude）。** 流程照 `knowledge/attractions`：JSON 唯一数据源 → validate → generate → 服务端副本和 App 副本 → CI 逐字节比对。
 
 ## 文件
 
 | 路径 | 作用 |
 |---|---|
-| `<城市>.v1.json` | **唯一数据源**。城市取 `beijing shanghai guangzhou shenzhen chengdu chongqing`。只放人审通过的条目 |
+| `<城市>.v1.json` | **唯一数据源**。城市取 `beijing shanghai guangzhou shenzhen chengdu chongqing`。只放通过审核的条目 |
 | `placelib.py` | 字段规则（草稿和库两种形态） |
 | `validate.py` | 校验全部城市文件，并比对副本；`--write` 规范化源文件并重写副本 |
 | `generate.py` | 生成服务端副本、App 精简版和大交通枢纽副本；`validate.py` 调用，也可单独运行 |
 | `import/import_drafts.py`、`import/amap.py`、`score.py` | 导入 Codex 草稿、高德补坐标、打分、审核表（#1986） |
 | `candidates/<城市>.cand.json` | 候选（待审、已决定的都在这里；不是库） |
-| `review/<城市>.review.csv`、`.md` | 给 JT 的审核表 |
+| `review/<城市>.review.csv`、`.md` | 给 AI 审核者的审核表 |
 | `SOURCES.md` | 数据来源条款核对结论 |
 | `placeimages.py`、`images/check_images.py`、`images/manifest.v1.json` | 图片清单：生成、校验（#1987） |
 
@@ -39,7 +39,7 @@ Codex 产出放在 `codex-inbox/C1`（景点）、`C7`（枢纽）、`C8`（餐�
 ## 库里的规则（validate 强制）
 
 - **id** `pl_<缩写>_<短名>`，缩写 bj sh gz sz cd cq 必须和城市一致，小写加下划线，全库唯一。
-- **来源**：`sources`、`hours_source`、`official_url`、`ticket.booking_url` 必须是 https 网页；点评、攻略、聚合站（Tripadvisor、携程、马蜂窝、大众点评、小红书、百科、订房站等）一律拒绝，列表在 `placelib.THIRD_PARTY_HOSTS`。是不是官方，仍由审核人判断。每条至少 1 个来源，写 `checked_on`。
+- **来源**：`sources`、`hours_source`、`official_url`、`ticket.booking_url` 必须是 https 网页；点评、攻略、聚合站（Tripadvisor、携程、马蜂窝、大众点评、小红书、百科、订房站等）一律拒绝，列表在 `placelib.THIRD_PARTY_HOSTS`。是不是官方，由 AI 审核者判断。每条至少 1 个来源，写 `checked_on`。
 - **坐标**：GCJ-02，最多 6 位小数，必须落在该城的范围框里（防止高德匹配到外地同名地点）；`(0,0)` 过不了。`method` 为 `amap-*` 时必须有 `amap_id`；`manual` 可以没有。
 - **文字**：单行、无首尾空格。字数限制：`intro_short_zh` ≤ 40、`intro_short_en` ≤ 90、`intro_long_zh` ≤ 200、`intro_long_en` ≤ 450。简介必须是我们自己写的，不复制原文。
 - **名称唯一**：同一城市里，中英文名和别名不能重复（实体链接靠它匹配，歧义宁可不收）。
@@ -53,7 +53,7 @@ Codex 产出放在 `codex-inbox/C1`（景点）、`C7`（枢纽）、`C8`（餐�
 
 ## 改库
 
-1. 条目经审核表确认（#1986 的 `import/` 生成审核表，人审之后才合入）。
+1. 用 #1986 的 `import/` 生成审核表，按下方「审核结果入库」填写 AI 审核决定。
 2. 在仓库根目录运行 `python3 -B knowledge/places/validate.py --write`：校验、规范化、重写副本。
 3. 把源文件和全部副本一起提交。改到 App 副本的 PR 受 `coord/main-freeze.md` 的 `ios/**` 约束。
 
@@ -92,29 +92,37 @@ python3 -B knowledge/places/images/check_images.py check --files ../codex-inbox/
 - 图里不许有文字、Logo、水印、能认出脸的人物，这一点脚本看不出来，由审核表上的人工抽查负责。
 - 清单是 `validate.py` 的一部分，CI 每次校验；App 精简版的 `thumb` 字段取自清单。App 副本一旦生成，`Package.swift` 要声明 `Resources/LioPlaces.v1.json`（有测试守着）。
 
-## 开发用数据包（未经人审，只给开发用）
+## 开发用数据包（未经审核，只给开发用）
 
-JT 审核要一天一批，库会空一阵，而实体链接（对话线 D-1）、地点页（App 线 D-4）、行程画布都要拿数据开发。所以由 `candidates/` 里所有待审候选生成一份**开发用数据包** `dev/places-dev-pack.v1.json`：库的字段形态，但每条 `review.status` 都是 `unreviewed`，`rank` 为空，坐标等高德跑完才有（之前为 null）。**它不是库，也不是事实**。
+实体链接（对话线 D-1）、地点页（App 线 D-4）和行程画布开发需要待审数据，所以由 `candidates/` 里所有待审候选生成一份**开发用数据包** `dev/places-dev-pack.v1.json`：库的字段形态，但每条 `review.status` 都是 `unreviewed`，`rank` 为空，坐标等高德跑完才有（之前为 null）。**它不是库，也不是事实**。
 
 - 生成与校验：`validate.py --write` 重新生成，`validate.py` 检查与候选一致；被 accept 的条目离开开发包（进了正式库），被 reject 的不在里面。校验拒绝任何看起来已审核的条目。
 - **生产不读**：不在 `backend/fact/cj_fact/` 里（不进服务端镜像），不是 App 的打包资源，也不在任何部署文件里；`test_places_devpack.py` 逐项守着。
 - 服务端：`cj_fact.places_dev`，**两个环境变量都设了才放行**：`CJ_PLACES_DEV_ENABLED=1` 和 `CJ_PLACES_DEV_PACK=<包的路径>`；否则一律 `FactFailure('places_dev_disabled')`。香港环境永远不设这两个变量（测试扫 deploy、.github、tooling 里的文件）。
 - App：`LioDevPlacesPack`（`#if DEBUG`，Release 和 Beta 编译里整个文件都没有），从启动参数 `--places-dev-pack <路径>` 或环境变量 `G2C_PLACES_DEV_PACK` 读；读不到、版本不对、有任何已审核条目就当没有。用到开发数据的界面必须标明这是开发数据。
-- JT 审核完、数据进了正式库，开发包自动缩小直至没有（没有待审候选时 `validate.py --write` 删除它）。
+- 审核决定应用后，开发包自动缩小直至没有（没有待审候选时 `validate.py --write` 删除它）。
 
 ## 审核结果入库（#1988）
 
-JT（或指定的人）在 `review/<城市>.review.csv` 的 `decision` 列填 `accept`、`reject` 或 `edit`（edit 必须在 `note` 写要改什么），可在 `rank` 列写同类别内的名次。然后：
+AI 审核者按每批约 25 条核对，在 `review/<城市>.review.csv` 的 `decision` 列填 `accept`、`reject` 或 `edit`，在 `note` 简写依据，可在 `rank` 写同类别内的名次。用 `--reviewer codex-ai` 记录审核人。
+
+- `accept`：适合外国游客，至少有一个经核实的官方来源。点评、攻略和订房站不算官方来源。简介为自写，描述具体且不夸张。酒店必须有 `accepts_foreigners: true` 及外宾入住依据。名称和别名在同城无冲突。高德匹配须为 `exact` 或 `close`，或经核对名称和地址均指向同一地点的 `weak`。
+- `reject`：已停业、不适合外国游客、核对后无官方来源、属于商务或医疗用途，或高德指向另一个地点。证据不足以作出决定时，保留为候选，在状态文件记录待查事项。
+- `edit`：错字、简介超长、别名冲突等小问题，在 `note` 写明原因。修正后重新核对，通过再填 `accept`。
+- `CJ_AMAP_WEB_KEY` 缺失时离线导入，并给 `apply_review.py` 加 `--offline`。审核只跳过高德匹配这一项，`location` 保持 `null`，App 副本的 `lat`、`lng`、`amap_id` 也保持 `null`。已联网查询但未命中的条目不能用此方式入库。拿到 key 后另开 PR 用高德补齐坐标。
+- 审查线对每个数据 PR 随机抽查 10% 的 `accept` 条目，向上取整且至少 5 条。`accept` 少于 5 条则全查。发现有问题的条目超过 2 条，退回本批重审。PR 作者不能审自己的 PR，合并前需有针对精确 head 的 `Review: APPROVE <完整 SHA>` 并通过 CI。
+
+应用决定并生成副本：
 
 ```bash
-python3 -B knowledge/places/import/apply_review.py beijing --reviewer JT --on 2026-11-30
+python3 -B knowledge/places/import/apply_review.py beijing --reviewer codex-ai --on 2026-12-02
 python3 -B knowledge/places/validate.py --write     # 重写副本，并与预约规则表交叉核对
 ```
 
-- `accept` 的条目拿候选里的草稿字段（去掉 `external_signals`）加高德坐标、`rank`、审核记录（审核人、日期、备注）进库；没有坐标（高德没找到）的不能 accept。
+- `accept` 的条目拿候选里的草稿字段（去掉 `external_signals`）加高德坐标、`rank`、审核记录（审核人、日期、备注）进库。离线审核按上述规则保留空坐标。
 - 整个城市文件先用 `validate.py` 同一套规则试校验，**有一条不过就整城都不写**并列出全部问题（常见的是同城名称重复）。
 - `reject` 留在候选文件里标 `rejected`，不进库；`edit` 保持待审，修完草稿重新导入。
 - 只有**待审**的候选能被决定；候选已经 accepted / rejected 的再填 decision 会被拦下并说明（改主意：先在候选文件里把它的 `status` 改回 `pending`）。reject 一个已进库的 id 也会被拦：库里的条目要在库文件里下架。
 - 库里已有的 id 再 accept 默认被拦（旧条目带着原审核人、日期、名次）；确实要改审，加 `--replace`（只用于候选已是 accepted 的条目），汇总会逐个列出被替换的 id。上一次运行写完库文件、没来得及改候选状态就被中断时，用同样的 `--reviewer`、`--on` 和答案再跑一遍就行（同一个答案得到同一个条目，只补上候选状态，不需要 `--replace`）。
 - 库文件和候选文件都是先写同目录临时文件再改名，写到一半被杀或磁盘满，旧文件原样还在；表头缺 `id` 或 `decision` 列、候选文件结构坏了，都是一条清楚的失败，不写任何文件。
-- 库里只有人点过 accept 的条目：这是「人审之后才进库」的唯一入口。
+- `apply_review.py` 是把审核通过的候选加入正式库的入口。

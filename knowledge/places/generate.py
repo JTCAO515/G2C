@@ -40,14 +40,15 @@ def server_copy(layout, city):
 
 
 def app_place(entry, thumb):
-    point = entry['location']['gcj02']
+    location = entry['location']
+    point = location['gcj02'] if location is not None else {'lat': None, 'lng': None}
     return {
         'id': entry['id'], 'city': entry['city'], 'category': entry['category'],
         'kind': entry['hub_type'] if entry['category'] == 'hub' else entry['subcategory'],
         'tier': entry['tier'], 'rank': entry['rank'],
         'name_zh': entry['name_zh'], 'name_en': entry['name_en'],
         'aliases_zh': entry['aliases_zh'], 'aliases_en': entry['aliases_en'],
-        'lat': point['lat'], 'lng': point['lng'], 'amap_id': entry['location']['amap_id'],
+        'lat': point['lat'], 'lng': point['lng'], 'amap_id': location['amap_id'] if location is not None else None,
         # Hotels only (null for every other category): "Stay" filters on these and intersects with Amap results.
         'price_band': entry.get('price_band'), 'star': entry.get('star'),
         'accepts_foreigners': entry.get('accepts_foreigners'),

@@ -391,7 +391,7 @@ def check_draft(entry, where='entry'):
 
 
 def check_library_entry(entry, city, where='entry'):
-    """Raise Invalid on the first problem of one library entry (all keys present, reviewed, located)."""
+    """Raise Invalid on the first problem of one reviewed library entry; location can be null."""
     _require(type(entry) is dict, f'{where}: an object')
     where = entry['id'] if type(entry.get('id')) is str else where
     category = entry.get('category')
@@ -407,7 +407,8 @@ def check_library_entry(entry, city, where='entry'):
     for key in LIBRARY_NONNULL[category]:
         _require(entry[key] is not None, f'{where}.{key}: required in the library')
     _require(entry['aliases_zh'] is not None and entry['aliases_en'] is not None, f'{where}: aliases_* must be lists (empty when none)')
-    location(entry['location'], f'{where}.location', city)
+    if entry['location'] is not None:
+        location(entry['location'], f'{where}.location', city)
     review(entry['review'], f'{where}.review')
     integer(entry['rank'], f'{where}.rank', 1, 100000)
     if category == 'hotel':
