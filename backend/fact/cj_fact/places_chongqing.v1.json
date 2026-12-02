@@ -1,0 +1,300 @@
+{
+  "version": "g2c-places.1",
+  "city": "chongqing",
+  "places": [
+    {
+      "id": "pl_cq_ckg",
+      "city": "chongqing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "重庆江北国际机场",
+      "name_en": "Chongqing Jiangbei International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.cq.gov.cn/ywdt/jrcq/202512/t20251223_15262778.html",
+      "sources": [
+        "https://www.cq.gov.cn/ywdt/jrcq/202512/t20251223_15262778.html",
+        "https://cq.gov.cn/ywdt/bmts/202605/t20260513_15675130.html",
+        "https://www.cq.gov.cn/ywdt/bmts/202607/t20260721_15837437.html",
+        "https://www.cqa.cn/jtzn/25/",
+        "https://www.cqa.cn/ykzn/29/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "CKG",
+      "terminals": [
+        {
+          "name": "T2",
+          "note_zh": "部分航司在此办理值机，请查看航司通知。"
+        },
+        {
+          "name": "T3A",
+          "note_zh": "T3 的主要办理区域之一，按航司查值机位置。"
+        },
+        {
+          "name": "T3B",
+          "note_zh": "按航班登机口及机场指引前往，部分航司提供现场中转服务。"
+        }
+      ],
+      "to_city_zh": [
+        "轨道交通10号线连接两处航站区，亦可向中心城区方向乘坐。"
+      ],
+      "to_city_en": [
+        "Take Chongqing Rail Transit Line 10 between the terminal areas or toward central Chongqing."
+      ],
+      "foreigner_tips_zh": [
+        "重庆江北机场的 T2、T3 分开。上车前把航站楼号和航班号给司机看。"
+      ],
+      "foreigner_tips_en": [
+        "T2 and T3 are in different parts of Chongqing Jiangbei Airport. Show your driver the terminal and flight number before leaving."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场公布的航站楼信息与市政府近期出行公告核对 T2、T3A、T3B。T2 提示已改为值机指引"
+      }
+    },
+    {
+      "id": "pl_cq_nananwanfeng",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆南岸万豪万枫酒店",
+      "name_en": "Fairfield by Marriott Chongqing Nan’an District",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市南岸区江南大道9号",
+      "address_en": "9 Jiangnan Avenue, Nan’an District, Chongqing, China 400060",
+      "district_zh": "南岸区",
+      "nearest_metro": {
+        "station_zh": "工贸",
+        "station_en": "Gongmao",
+        "line": "3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/",
+        "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/",
+        "https://cq.gov.cn/ywdt/jrcq/202407/t20240716_13374413.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥298。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "南岸江南大道的万枫，官网列出工贸地铁站。",
+      "intro_short_en": "A south-bank Fairfield with Gongmao station listed for metro trips.",
+      "intro_long_zh": "把南岸安排成单独半天，可在江南大道9号住一晚。酒店交通页给出工贸站，回酒店后可使用店内健身房。",
+      "intro_long_en": "Use Gongmao for local connections from this Fairfield. The hotel sits in Nan'an and offers a gym for time back at the property.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "重庆南岸万豪万枫酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪自营城市目录核对价格档，以国际预订和门店页核对外宾及工贸地铁位置"
+      }
+    },
+    {
+      "id": "pl_cq_niccolo_kitchen_cq",
+      "city": "chongqing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "欣厨（重庆）",
+      "name_en": "Niccolo Kitchen, Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "庆云路1号重庆尼依格罗酒店",
+      "address_en": "Level 62, Tower 1, Chongqing IFS, 1 Qingyun Road, Liangjiang New Area, Chongqing, China 400023",
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": null,
+        "evidence": [
+          "https://www.niccolohotels.com/en/niccolo-chongqing/dining/niccolo-kitchen",
+          "https://www.niccolohotels.com/en/niccolo-chongqing/faqs/dining-restaurants",
+          "https://www.niccolohotels.com/getmedia/676601cc-47d2-4a96-a5d3-338a0e7d15ae/niccolo-kitchen.pdf"
+        ]
+      },
+      "official_url": "https://www.niccolohotels.com/en/niccolo-chongqing/dining/niccolo-kitchen",
+      "sources": [
+        "https://www.niccolohotels.com/en/niccolo-chongqing/dining/niccolo-kitchen",
+        "https://www.niccolohotels.com/en/niccolo-chongqing/faqs/dining-restaurants",
+        "https://www.niccolohotels.com/getmedia/676601cc-47d2-4a96-a5d3-338a0e7d15ae/niccolo-kitchen.pdf",
+        "https://www.niccolohotels.com/en/niccolo-chongqing/faqs"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "官网 FAQ 列约 ¥270 午餐人均、¥380 晚餐人均，数值字段采用午餐口径。官网菜单有英文与素食标示，餐厅页明列外卡。 营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "western",
+      "hours_zh": "午餐12:00–14:00；晚餐18:00–22:30",
+      "hours_source": "https://www.niccolohotels.com/en/niccolo-chongqing/dining/niccolo-kitchen",
+      "intro_short_zh": "一道披萨或意面，都能搭成一顿托斯卡纳风味的饭。",
+      "intro_short_en": "Tuscan-inspired pizza and pasta in an open-kitchen dining room.",
+      "intro_long_zh": "一道披萨或意面，都能搭成一顿托斯卡纳风味的饭。按中文店名在庆云路1号重庆尼依格罗酒店定位。",
+      "intro_long_en": "Tuscan-inspired pizza and pasta in an open-kitchen dining room. Use the full Chinese name when looking up this location.",
+      "cuisine_zh": "意大利菜",
+      "price_per_person_cny": 270,
+      "english_menu": true,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营方单店核对托斯卡纳菜单、午晚餐时段、外卡及位置"
+      }
+    },
+    {
+      "id": "pl_cq_raffles_chongqing_shops",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "重庆来福士购物中心",
+      "name_en": "Raffles City Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "接圣街8号",
+      "address_en": "8 Jiesheng Street, Yuzhong District, Chongqing, China",
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "朝天门",
+        "station_en": "Chaotianmen",
+        "line": "1号线",
+        "exit": "2"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
+          "https://www.fornet.com.cn/cq"
+        ]
+      },
+      "official_url": "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
+      "sources": [
+        "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
+        "https://www.fornet.com.cn/cq",
+        "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202101/t20210104_8808495.html",
+        "https://www.capitaland.com/en/development/our-portfolio/residential/raffles-city-chongqing.html",
+        "https://www.capitaland.com/sg/en/lease/businesspark-industrial-logistics/campaign/global-property-listing/retail/raffles-city-chongqing.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "游完朝天门两江江岸，可进商场逛店和用餐。",
+      "intro_short_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront.",
+      "intro_long_zh": "游完朝天门两江江岸，可进商场逛店和用餐。按中文店名在接圣街8号定位。",
+      "intro_long_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营方凯德核对朝天门购物中心及接圣街8号"
+      }
+    },
+    {
+      "id": "pl_cq_sanxia_bowuguan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆中国三峡博物馆",
+      "name_en": "China Three Gorges Museum",
+      "aliases_zh": [
+        "三峡博物馆"
+      ],
+      "aliases_en": [
+        "Three Gorges Museum"
+      ],
+      "address_zh": "重庆市渝中区人民路236号",
+      "address_en": null,
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.3gmuseum.cn/",
+      "sources": [
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
+        "https://www.3gmuseum.cn/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": "馆方取消预约，入馆仍需出示有效证件。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "用三峡博物馆展陈认识长江与重庆",
+      "intro_short_en": "Explore Yangtze and Chongqing history at the Three Gorges Museum.",
+      "intro_long_zh": "用三峡博物馆展陈认识长江与重庆。先挑一个有关三峡或城市历史的展览，再到广场看周边建筑。",
+      "intro_long_en": "Explore Yangtze and Chongqing history at the Three Gorges Museum. Pick a collection on the river or the city and follow it with a look at the buildings around the square.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放"
+      }
+    }
+  ]
+}

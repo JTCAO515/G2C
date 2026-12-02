@@ -749,6 +749,45 @@
    ],
    "official_url": "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
    "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cq_ckg",
+   "city": "chongqing",
+   "hub_type": "airport",
+   "name_zh": "重庆江北国际机场",
+   "name_en": "Chongqing Jiangbei International Airport",
+   "code": "CKG",
+   "terminals": [
+    {
+     "name": "T2",
+     "note_zh": "部分航司在此办理值机，请查看航司通知。",
+     "note_en": null
+    },
+    {
+     "name": "T3A",
+     "note_zh": "T3 的主要办理区域之一，按航司查值机位置。",
+     "note_en": null
+    },
+    {
+     "name": "T3B",
+     "note_zh": "按航班登机口及机场指引前往，部分航司提供现场中转服务。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "轨道交通10号线连接两处航站区，亦可向中心城区方向乘坐。"
+   ],
+   "to_city_en": [
+    "Take Chongqing Rail Transit Line 10 between the terminal areas or toward central Chongqing."
+   ],
+   "foreigner_tips_zh": [
+    "重庆江北机场的 T2、T3 分开。上车前把航站楼号和航班号给司机看。"
+   ],
+   "foreigner_tips_en": [
+    "T2 and T3 are in different parts of Chongqing Jiangbei Airport. Show your driver the terminal and flight number before leaving."
+   ],
+   "official_url": "https://www.cq.gov.cn/ywdt/jrcq/202512/t20251223_15262778.html",
+   "checked_on": "2026-11-27"
   }
  ]
 }

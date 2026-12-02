@@ -1076,7 +1076,8 @@
           "url": "https://www.wikidata.org/wiki/Q21051796",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "市政府确认北站新华路151号，冬夏及节假日时段继续按运营方当天公告核对"
     },
     {
       "id": "pl_cq_chaotianmen",
@@ -2515,7 +2516,7 @@
     {
       "id": "pl_cq_chongqingzhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cq_chongqingzhan",
         "city": "chongqing",
@@ -2573,7 +2574,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市住建委确认菜园坝站已停办铁路客运，目前改造中"
     },
     {
       "id": "pl_cq_ciqikou",
@@ -2893,7 +2895,7 @@
     {
       "id": "pl_cq_ckg",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_ckg",
         "city": "chongqing",
@@ -10551,7 +10553,7 @@
     {
       "id": "pl_cq_nananwanfeng",
       "source_file": "C8/chongqing-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_nananwanfeng",
         "city": "chongqing",
@@ -11143,7 +11145,7 @@
     {
       "id": "pl_cq_niccolo_kitchen_cq",
       "source_file": "C8/chongqing-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_niccolo_kitchen_cq",
         "city": "chongqing",
@@ -12077,7 +12079,7 @@
     {
       "id": "pl_cq_raffles_chongqing_shops",
       "source_file": "C8/chongqing-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_raffles_chongqing_shops",
         "city": "chongqing",
@@ -12511,7 +12513,7 @@
     {
       "id": "pl_cq_sanxia_bowuguan",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_sanxia_bowuguan",
         "city": "chongqing",
