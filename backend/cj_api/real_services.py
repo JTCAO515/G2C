@@ -323,6 +323,34 @@ def _receipt(metadata):
     return complete
 
 
+PLACE_CHECK_TIMEOUT_MS=20000     # the existing PLACE request timeout; a check passes its remaining time, never more
+PLACE_CHECK_OUTPUT_LIMIT=2000    # at most lio_place_check.CANDIDATES short rows; within every run profile's tool limit (2000+)
+PLACE_CHECK_QUOTA=('M4 call allowance exhausted','M4 tool authorization ceiling')  # begin refusals that wrote no INTENT
+
+
+@dataclass(frozen=True,repr=False)
+class PlaceCheckQuery:
+    """One CJ_LIO_PLACE_CHECK keyword search (lio_place_check): a place name the model wrote, limited to the destination
+    city code; the request timeout comes from the check's remaining time."""
+    search:Search
+    request_ref:str
+    timeout_ms:int
+
+
+def _place_candidates(parsed):
+    """The first candidates of one keyword search as {id, name, location 'lng,lat', address}; a refusal or no result is []."""
+    from cj_place.models import FieldState
+    from .lio_place_check import CANDIDATES
+    rows=[dict(id=place.provider_id,name=place.name_zh[:120],
+               location=place.coordinate.value.raw if place.coordinate.state is FieldState.PRESENT else None,
+               address=place.address_zh.value[:120] if place.address_zh.state is FieldState.PRESENT else None)
+          for place in parsed.places[:CANDIDATES]]
+    while True:
+        raw=json.dumps(rows,ensure_ascii=False,separators=(',',':'))
+        if len(raw)<=PLACE_CHECK_OUTPUT_LIMIT:return raw
+        rows.pop()
+
+
 @dataclass(frozen=True,repr=False)
 class RealServices:
     model:MeteredDashScopeProvider
@@ -435,6 +463,7 @@ class RealTools:
             'model.lio_exploration.1':Registration('model',self._lio_exploration_input),
             'model.lio_tasks.1':Registration('model',self._lio_tasks_input),
             'tool.lio_city.1':Registration('tool',self._city_input),
+            'tool.lio_place_check.1':Registration('tool',self._place_check_input),
             **pipeline,
             'memory.lio_extract.1':Registration('memory',self._lio_memory_input),
             **{'tool.'+name:Registration('tool',lambda argument,name=name:self._tool_input(name,argument)) for name in {NATIVE_REGISTRATION[n] for n in self.names}},
@@ -528,6 +557,134 @@ class RealTools:
                     raise BudgetUnknown('original administrative resolution unavailable') from None
             return invoke
         return InvocationInput(raw,None,bind,_receipt(metadata))
+
+    def place_check(self,worker,binding,names,city_adcode):
+        """CJ_LIO_PLACE_CHECK (lio_place_check.after_save): one registered AMap keyword search in the destination city per
+        distinct name, in order, within the module's time budget; returns lio_place_check.check's (results, counts).
+
+        Each search is its own registered operation (INTENT before the send, RECEIVED after it, one attempt). After a quota
+        or guard refusal, or a search whose outcome is not known (PlaceOutcomeUnknown), no further search is started in this
+        run: an UNKNOWN is never retried. The conditions the registration checks (the switch list, the national list, the
+        admitted scope) and the run profile's tool output limit are checked here first, before any operation is prepared:
+        a run that does not meet them leaves no reserve or claim, and every name is unverified."""
+        from cj_usage.metered_exit import BudgetExceeded
+        from .local_app import ISSUER,scope_for
+        from .lio_place_check import CANDIDATES,LookupSkipped,PlaceOutcomeUnknown,check,place_check_enabled
+        # The run profile's tool output limit must hold this call's output, or prepare_operation would refuse it with a
+        # BudgetUnknown; a profile that cannot is skipped here, before any operation.
+        limits=getattr(getattr(worker,'budget_exit',None),'output_limits',None)
+        eligible=(place_check_enabled(binding.scope)
+                  and binding.scope in {scope_for(ISSUER,s) for s in self.services.national_subjects}
+                  and type(limits) is dict and type(limits.get('tool')) is int and limits['tool']>=PLACE_CHECK_OUTPUT_LIMIT)
+        if eligible:
+            try:self.services.require_scope(binding.scope)
+            except BudgetUnknown:eligible=False   # nothing was prepared: a precondition, not an unknown outcome
+        stopped=[] if eligible else ['ineligible'];count=[0]
+        def lookup(name,timeout):
+            if stopped:raise LookupSkipped(stopped[0])
+            try:search=Search(name,city_adcode,1,CANDIDATES)
+            except (ValueError,TypeError):raise LookupSkipped('invalid') from None   # no request for a name AMap cannot take
+            count[0]+=1
+            argument=PlaceCheckQuery(search,'lio-place-check-'+str(count[0]),max(1,min(int(timeout*1000),PLACE_CHECK_TIMEOUT_MS)))
+            try:
+                raw=''.join(worker._registered_stream(binding,'tool.lio_place_check.0.'+str(count[0]),
+                                                      'tool.lio_place_check.1',argument))
+            except LookupSkipped as skipped:
+                stopped.append(skipped.reason);raise
+            except BudgetExceeded:
+                stopped.append('quota');raise LookupSkipped('quota') from None
+            except PlaceOutcomeUnknown:
+                stopped.append('unknown');raise
+            except BaseException:
+                stopped.append('error');raise
+            return json.loads(raw)
+        return check(names,lookup)
+
+    def _place_check_input(self,argument):
+        from .lio_place_check import LookupSkipped,PlaceOutcomeUnknown,place_check_enabled
+        if (type(argument) is not PlaceCheckQuery or type(argument.search) is not Search
+                or type(argument.timeout_ms) is not int or not 1<=argument.timeout_ms<=PLACE_CHECK_TIMEOUT_MS):
+            raise BudgetUnknown('explicit place check query required')
+        query=argument.search
+        try:
+            config=Config(ORIGIN,8192,65536,argument.timeout_ms/1000,60)
+            prepare(config,query,argument.request_ref,datetime.now(timezone.utc),basic=True)  # refuse before any operation
+        except ValueError:raise BudgetUnknown('place check query unavailable') from None
+        original=canonical(dict(name='place_check',query=dict(keyword=query.keyword,city=query.city,page=query.page,
+                                page_size=query.page_size),request_ref=argument.request_ref,timeout_ms=argument.timeout_ms,
+                                synthetic_only=True,place_profile='basic-v3-default-zh',destination_adcode=query.city))
+        metadata={};budget=self.services.model.authorization
+        def bind(operation,guard):
+            self.services.require_scope(operation.binding.scope)
+            self._require_national(operation.binding.scope)
+            if not place_check_enabled(operation.binding.scope):
+                raise BudgetUnknown('place check is not enabled for this original identity')
+            def admitted():
+                valid=guard()
+                self.services.require_scope(operation.binding.scope)
+                return valid
+            def ledger(step,*args):
+                """A ledger, credential or evidence step: its own BudgetUnknown as it is, any other failure (OSError,
+                ValueError, sqlite3.Error, …) as a plain BudgetUnknown. Never PlaceOutcomeUnknown: the check does not
+                swallow these (worker._NEVER_SWALLOWED)."""
+                try:return step(*args)
+                except BudgetUnknown:raise
+                except Exception:raise BudgetUnknown('original place check ledger step unavailable') from None
+            def invoke():
+                from . import external_guard
+                self.services.require_scope(operation.binding.scope)
+                # #2196 #4: the shared AMap bucket/breaker before the INTENT; a refusal writes no authorization INTENT (this
+                # registered operation still counts once by the run's own metering rules, like every registered call).
+                try:external_guard.acquire('amap')
+                except external_guard.GuardRefused:raise LookupSkipped('guard') from None
+                try:ledger(budget.begin,operation.command.attempt_id,'place',original)
+                except BudgetUnknown as error:
+                    # The allowance and ceiling refusals happen before the INTENT row: nothing was sent, no INTENT written.
+                    if str(error) in PLACE_CHECK_QUOTA:raise LookupSkipped('quota') from None
+                    raise
+                ledger(budget.check_date)
+                with _external_timing('place',operation,admitted) as checked:
+                    request=ledger(lambda:prepare(config,query,argument.request_ref,datetime.now(timezone.utc),basic=True))
+                    credentials=ledger(ProviderCredentials,self.services.amap_key,budget.deadline)
+                    if checked() is not True:raise BudgetUnknown('original place check authority invalid')
+                    def receive(send_under_fence):
+                        return fetch_candidate(config,request,credentials,before_send=checked,basic=True,
+                                               send_under_fence=send_under_fence)
+                    yield ''
+                    # Only the exchange with AMap and the reading of its answer can end in PlaceOutcomeUnknown.
+                    try:
+                        with closing(_response_stream(receive)) as exchange:
+                            result=next(exchange)
+                            if isinstance(result,GuardedWireWrite):
+                                yield result
+                                result=next(exchange)
+                    except (TimeoutError,OSError,UnicodeError,ValueError):
+                        external_guard.record('amap',False)
+                        raise PlaceOutcomeUnknown('original place check outcome unknown') from None
+                    except BaseException:
+                        external_guard.record('amap',False)
+                        raise
+                    external_guard.record('amap',result.state=='received')
+                    if result.state!='received':
+                        # 'unknown': sent, no complete answer within the timeout. 'rejected': refused by the transport's own
+                        # checks before the connection (deadline, binding, configuration), so most likely never sent; the
+                        # INTENT is written and nothing proves it was not sent, so it is kept as unknown too (conservative).
+                        raise PlaceOutcomeUnknown('original place check outcome unknown')
+                    try:
+                        parsed=parse_response(config,request,result.response,now=datetime.now(timezone.utc),basic=True)
+                        raw=encode_result(parsed,evidence_kind='live_provider')
+                    except (UnicodeError,ValueError,TypeError):
+                        raise PlaceOutcomeUnknown('original place check outcome unreadable') from None
+                metadata.update(endpoint=ORIGIN+request.path,region='China',response_sha256=hashlib.sha256(raw).hexdigest(),
+                                result_status=parsed.outcome.value,actual_cost_cny='UNKNOWN',provider_code=parsed.provider_code)
+                ledger(budget.finish,operation.command.attempt_id,metadata)
+                if self.tool_evidence is not None:
+                    if admitted() is not True:
+                        raise BudgetUnknown('original tool authority changed before evidence capture')
+                    ledger(self.tool_evidence.record,operation,'place_check',raw,metadata)
+                yield _place_candidates(parsed)
+            return invoke
+        return InvocationInput(original,None,bind,_receipt(metadata),tool_output_limit=PLACE_CHECK_OUTPUT_LIMIT)
 
     def _lio_intake_input(self,argument):
         return self._model_input(argument,national_intake=True)
