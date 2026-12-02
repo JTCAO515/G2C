@@ -1,6 +1,6 @@
-# beijing 收录审核（2026-11-28）
+# beijing 收录审核（2026-12-02）
 
-共 155 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+共 235 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
 
 ## 第 1 批
 
@@ -19,6 +19,15 @@
 - 开放时间：4月1日–10月31日 08:30–17:00，16:00停止入馆。11月1日–次年3月31日 08:30–16:30，15:30停止入馆。通常周一闭馆，法定节假日除外。
 - 来源：https://english.beijing.gov.cn/travellinginbeijing/mustvisitsites/202306/t20230608_3127526.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京朝阳悠唐皇冠假日酒店 · Crowne Plaza Beijing Chaoyang U-Town  `pl_bj_crowne_ntown_extra`
+- hotel/international_brand · main · 分数 53 · 朝阳区
+- 高德：未查询
+- 简介：悠唐商场旁，酒店列英语为员工语言。 / Next to U-Town mall, with English listed among staff languages.
+- 开放时间：—
+- 来源：https://www.ihg.com/crowneplaza/hotels/us/en/beijing/pegut/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 北京首都国际机场 · Beijing Capital International Airport  `pl_bj_pek`
@@ -110,6 +119,42 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 如家·neo（北京西站首都博物馆木樨地店） · Home Inn neo Beijing Capital Museum Muxidi  `pl_bj_homeinn_muxidi_neo_extra`
+- hotel/hotel · main · 分数 34 · 西城区
+- 高德：未查询
+- 简介：在首都博物馆后方，靠木樨地站。 / Behind the Capital Museum, near Muxidi metro.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/010069
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（北京前门大街店） · Home Inn neo Beijing Qianmen Street  `pl_bj_homeinn_qianmen_neo_extra`
+- hotel/hotel · main · 分数 34 · 西城区
+- 高德：未查询
+- 简介：粮食店街靠前门，适合走老城商业街。 / A Qianmen-area stay on Liangshidian Street.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/010002
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（北京西客站北广场店） · Home Inn neo Beijing West Railway Station North Square  `pl_bj_homeinn_west_square_neo_extra`
+- hotel/hotel · main · 分数 34 · 丰台区
+- 高德：未查询
+- 简介：北京西站北广场侧，适合早班铁路。 / On the north-square side of Beijing West Railway Station.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/010094
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京华腾美居酒店 · Mercure Beijing Downtown  `pl_bj_mercure_dawanglu_extra`
+- hotel/international_brand · main · 分数 34 · 朝阳区
+- 高德：未查询
+- 简介：朝阳区西大望路，方便安排东部城区。 / On West Dawang Road for a stay in eastern Beijing.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/7565/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 慕田峪长城 · Mutianyu Great Wall  `pl_bj_mutianyu`
 - attraction/history · main · 分数 34 · 怀柔区
 - 高德：未查询
@@ -128,6 +173,33 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 北京延庆万怡酒店 · Courtyard by Marriott Beijing Yanqing  `pl_bj_courtyard_yanqing_extra`
+- hotel/international_brand · main · 分数 33 · 延庆区
+- 高德：未查询
+- 简介：延庆的万怡，适合安排世园和八达岭一带。 / A Yanqing hotel for the World Garden and Badaling area.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/bjsyc-courtyard-beijing-yanqing/overview/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京前门富力智选假日酒店 · Holiday Inn Express Beijing Temple of Heaven  `pl_bj_hiex_tiantan_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：可安排天坛和前门方向的老城行程。 / An IHG location for a visit to the Temple of Heaven and Qianmen.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/beijing/pegdr/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京金融街威斯汀大酒店 · The Westin Beijing Financial Street  `pl_bj_westin_fuchengmen_extra`
+- hotel/international_brand · main · 分数 33 · 西城区
+- 高德：未查询
+- 简介：西城的威斯汀，官网列出阜成门到店。 / A Xicheng hotel with Fuchengmen listed for metro access.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/bjsfw-the-westin-beijing-financial-street/overview/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 北京富力万丽酒店 · Renaissance Beijing Capital Hotel  `pl_bj_fuliwanli`
 - hotel/hotel · main · 分数 31 · 朝阳区
 - 高德：未查询
@@ -143,6 +215,8 @@
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/bjsal-aloft-beijing-haidian/overview/
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 北京首都机场万枫酒店 · Fairfield by Marriott Beijing Capital Airport  `pl_bj_shoudujichangwanfeng`
 - hotel/hotel · main · 分数 31 · 顺义区
@@ -208,8 +282,6 @@
 - 来源：https://www.hilton.com.cn/zh-cn/hotels/bjswawa-waldorf-astoria-beijing
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 2 批
-
 ### 北京金隅喜来登大酒店 · Sheraton Grand Beijing Dongcheng Hotel  `pl_bj_jinxiyixilaideng`
 - hotel/hotel · main · 分数 29 · 东城区
 - 高德：未查询
@@ -234,12 +306,30 @@
 - 来源：https://www.universalbeijingresort.com/zh_CN/map?content_type=restaurant&type=list
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 王府半岛酒店 · The Peninsula Beijing  `pl_bj_peninsula_goldfish_lane_extra`
+- hotel/international_brand · main · 分数 29 · 东城区
+- 高德：未查询
+- 简介：王府井金鱼胡同，便于把购物和老城分段走。 / On Goldfish Lane for shopping and visits around Wangfujing.
+- 开放时间：—
+- 来源：https://www.peninsula.com/en/beijing/5-star-luxury-hotel-wangfujing
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 北京前门文华东方酒店 · Mandarin Oriental Qianmen, Beijing  `pl_bj_qianmenwenhuadongfang`
 - hotel/hotel · main · 分数 29 · 东城区
 - 高德：未查询
 - 简介：住进草厂十条的院落客房，从前门胡同开始游览。 / Courtyard rooms set within the lanes of Beijing's old Qianmen area.
 - 开放时间：—
 - 来源：https://www.mandarinoriental.com.cn/zh-cn/beijing/qianmen
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京瑰丽酒店 · Rosewood Beijing  `pl_bj_rosewood_hujialou_extra`
+- hotel/international_brand · main · 分数 29 · 朝阳区
+- 高德：未查询
+- 简介：呼家楼京广中心，可把行程重点放在朝阳区。 / A Chaoyang hotel at Jing Guang Centre in Hujialou.
+- 开放时间：—
+- 来源：https://www.rosewoodhotels.com/en/beijing
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 北京瑞吉酒店 · The St. Regis Beijing  `pl_bj_ruiji`
@@ -330,6 +420,8 @@
 - 来源：https://english.beijing.gov.cn/specials/beijingmagazine/list/202603/P020260330589619504298.pdf
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 东来顺饭庄（北京APM总店） · Donglaishun Restaurant (Beijing APM)  `pl_bj_donglaishun_apm`
 - food/halal · main · 分数 28 · 东城区
 - 高德：未查询
@@ -410,8 +502,6 @@
 - 来源：https://www.beijing.gov.cn/ywdt/zwzt/gjxxfxcs/gjf/xftyq/tsssml/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
 ### 三里屯太古里 · Taikoo Li Sanlitun  `pl_bj_taikoo_li_sanlitun_shops`
 - shopping/mall · main · 分数 28 · 朝阳区
 - 高德：未查询
@@ -464,12 +554,52 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 中国科学技术馆 · China Science and Technology Museum  `pl_bj_cstm`
+- attraction/experience · main · 分数 26 · 朝阳区
+- 高德：未查询
+- 简介：科学展和互动装置可安排亲子半日 / Science exhibits and interactive displays make a family stop
+- 开放时间：周二至周日 09:30–17:00；周一闭馆（法定节假日除外），除夕至正月初二闭馆。
+- 来源：https://cstm.org.cn/ykfw/yygp/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 洪记小吃（牛街） · Hongji Snacks (Niujie)  `pl_bj_hongji_niujie_extra`
+- food/halal · main · 分数 26 · 区未知
+- 高德：未查询
+- 简介：牛街的清真小吃店，适合作短停。 / A quick stop for halal snacks on Niujie.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4RyX2qVCc6x?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 花家怡园（四合院旗舰店） · Hua's Restaurant (Siheyuan Flagship Store)  `pl_bj_huajiayiyuan_siheyuan`
 - food/local_cuisine · main · 分数 26 · 东城区
 - 高德：未查询
 - 简介：逛簋街时可到这家院落餐厅尝改良京菜。 / Try updated Beijing dishes in a courtyard on Gui Street.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 聚宝源（牛街店） · Jubaoyuan (Niujie)  `pl_bj_jubaoyuan_niujie_extra`
+- food/halal · main · 分数 26 · 区未知
+- 高德：未查询
+- 简介：牛街老牌清真涮肉。 / A longstanding halal hot pot stop on Niujie.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4RyX2qVCc6x?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 烤肉季饭庄（后海店） · Kaorouji (Houhai)  `pl_bj_kaorouji_houhai_extra`
+- food/halal · main · 分数 26 · 区未知
+- 高德：未查询
+- 简介：前海边的清真烤羊肉老店。 / A halal lamb grill by Qianhai in the old city.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4PqmKXLXu5f?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 烤肉宛饭庄（北新桥店） · Kaorouwan (Beixinqiao)  `pl_bj_kaorouwan_beixinqiao_extra`
+- food/local_cuisine · main · 分数 26 · 区未知
+- 高德：未查询
+- 简介：雍和宫大街上的烤肉坐席店。 / A sit-down Beijing grill on Yonghegong Street.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4PqmKXLXu5f?device=amp
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 兰斋 · Lamdre  `pl_bj_lanzhai_gongti`
@@ -496,12 +626,22 @@
 - 来源：https://wb.beijing.gov.cn/home/index/wsjx/202604/t20260420_4595761.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 三源里菜市场 · Sanyuanli Market  `pl_bj_sanyuanli_market_bj`
 - shopping/market · main · 分数 26 · 朝阳区
 - 高德：未查询
 - 简介：看本地和进口食材同场摆卖，是体验北京买菜的一站。 / See local and imported ingredients side by side at a Beijing food market.
 - 开放时间：—
 - 来源：https://www.bjwmb.gov.cn/wmdt/cyq/10131039.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 砂锅居（西四店） · Shaguoju (Xisi)  `pl_bj_shaguoju_xisi_extra`
+- food/local_cuisine · main · 分数 26 · 区未知
+- 高德：未查询
+- 简介：西四的老字号砂锅店，以砂锅白肉为代表。 / Beijing-style clay-pot cooking at the Xisi branch.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4PqmKXLXu5f?device=amp
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 吴裕泰茶庄（王府井店） · Wuyutai Tea Shop, Wangfujing  `pl_bj_wuyutai_wangfujing_shop`
@@ -539,6 +679,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 功德林素菜饭庄（前门店） · Gongdelin Vegetarian Restaurant (Qianmen)  `pl_bj_gongdelin_qianmen_extra`
+- food/vegetarian · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：前门方向的素食中餐老店。 / A longstanding Chinese vegetarian restaurant in the Qianmen area.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4TQrvW3GsNK
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 恭王府博物馆 · Prince Kung's Palace Museum  `pl_bj_gongwangfu`
 - attraction/history · main · 分数 25 · 西城区
 - 高德：未查询
@@ -546,6 +694,14 @@
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中国古动物馆 · Paleozoological Museum of China  `pl_bj_gudongwu`
+- attraction/museum · main · 分数 25 · 西城区
+- 高德：未查询
+- 简介：化石骨架和展柜带出古代动物演化 / Fossil skeletons and displays trace the history of ancient animals
+- 开放时间：—
+- 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/11037945/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 国家植物园 · China National Botanical Garden  `pl_bj_guojia_zhiwuyuan`
@@ -575,6 +731,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 王府半岛 JING 餐厅 · JING (The Peninsula Beijing)  `pl_bj_jing_peninsula_extra`
+- food/western · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：王府井的西式餐厅，有当年英文菜单。 / A Western restaurant in Wangfujing with a current English menu.
+- 开放时间：—
+- 来源：https://www.peninsula.com/en/beijing/special-offers/rooms/spring-escape
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 景山公园 · Jingshan Park  `pl_bj_jingshan`
 - attraction/park · main · 分数 25 · 西城区
 - 高德：未查询
@@ -602,6 +766,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 柳泉居饭庄（新街口店） · Liuquanju (Xinjiekou)  `pl_bj_liuquanju_xinjie_extra`
+- food/local_cuisine · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：新街口老字号，可点糟熘鱼片等家常菜。 / A Xinjiekou institution for traditional Beijing dishes.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4PqmKXLXu5f?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 明城墙遗址公园 · Ming City Wall Ruins Park  `pl_bj_mingchengqiang`
 - attraction/history · main · 分数 25 · 东城区
 - 高德：未查询
@@ -609,6 +781,22 @@
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京四季 Mio 意餐厅 · Mio (Four Seasons Beijing)  `pl_bj_mio_fourseasons_extra`
+- food/western · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：亮马桥路意大利餐厅，可看英文零点菜单。 / Italian dining with an English à la carte menu on Liangmaqiao Road.
+- 开放时间：—
+- 来源：https://www.fourseasons.com/beijing/dining/restaurants/mio/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 莫斯科餐厅 · Moscow Restaurant Beijing  `pl_bj_moscow_rest_xizhimen_extra`
+- food/western · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：北京展览馆一带的俄式正餐。 / Russian-style dining near the Beijing Exhibition Center.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/travellinginbeijing/dining/exoticcuisines/202005/t20200518_1899464.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 前门大街 · Qianmen Street  `pl_bj_qianmen`
@@ -628,8 +816,6 @@
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 4 批
 
 ### 首钢工业文化旅游区 · Shougang Industrial Cultural Tourism Area  `pl_bj_shougang`
 - attraction/street · main · 分数 25 · 石景山区
@@ -658,6 +844,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 颐和园 · Summer Palace  `pl_bj_yiheyuan`
 - attraction/history · main · 分数 25 · 海淀区
 - 高德：未查询
@@ -665,6 +853,14 @@
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中国园林博物馆 · Museum of Chinese Gardens and Landscape Architecture  `pl_bj_yuanlin_bowuguan`
+- attraction/museum · main · 分数 25 · 丰台区
+- 高德：未查询
+- 简介：室内展陈和室外园子便于对照观看 / Indoor displays complement outdoor gardens
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 圆明园遗址公园 · Old Summer Palace (Yuanmingyuan)  `pl_bj_yuanmingyuan`
@@ -703,12 +899,60 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 北京apm · Beijing apm  `pl_bj_beijing_apm_extra`
+- shopping/mall · main · 分数 24 · 东城区
+- 高德：未查询
+- 简介：王府井的综合商场，适合室内补给。 / An indoor department and shopping stop in Wangfujing.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260911_4859417.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京市百货大楼 · Beijing Department Store  `pl_bj_beijing_department_extra`
+- shopping/mall · main · 分数 24 · 东城区
+- 高德：未查询
+- 简介：老牌百货大楼，和王府井步行街顺路。 / A longstanding department store on a Wangfujing walk.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260911_4859417.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 戒台寺斋堂 · Jietai Temple Dining Hall  `pl_bj_jietaisi_zhaitang`
 - food/vegetarian · main · 分数 24 · 门头沟区
 - 高德：未查询
 - 简介：访寺时可体验素斋。到斋堂就餐需先进入景区。 / Try a vegetarian meal when visiting Jietai Temple.
 - 开放时间：官方线路指南列午斋11:30
 - 来源：https://english.beijing.gov.cn/specials/greenway2026/mbldwhtm/202606/t20260610_4694885.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 马聚源帽店（大栅栏） · Majuyuan Hat Shop (Dashilan)  `pl_bj_majuyuan_hats_extra`
+- shopping/time_honored_brand · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：大栅栏里可挑传统北京帽饰。 / Traditional hats from a longstanding Dashilan shop.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4RyX2qVCc6x?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
+### PAGEONE（北京坊店） · PAGEONE (Beijing Fun)  `pl_bj_pageone_beijing_fun_extra`
+- shopping/bookstore · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：前门一带可逛外文图书、黑胶和文创。 / Browse foreign-language books, records and gifts around Qianmen.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260906_4852254.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 王府中环 · WF CENTRAL  `pl_bj_wfcentral_extra`
+- shopping/mall · main · 分数 24 · 东城区
+- 高德：未查询
+- 简介：王府井的品牌零售和精品店。 / A Wangfujing shopping center for designer stores.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260911_4859417.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 予寻 YUXUN「中国礼物」旗舰店 · YUXUN China Gifts Flagship  `pl_bj_yuxun_wangfujing_extra`
+- shopping/specialty_store · main · 分数 24 · 东城区
+- 高德：未查询
+- 简介：工美大厦内的非遗与设计礼品店。 / A heritage and design gift shop inside the Wangfujing arts building.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/ywdt/gqrd/202610/t20261009_4894722.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 北京奥林匹克公园 · Beijing Olympic Park  `pl_bj_aolinpike`
@@ -745,6 +989,14 @@
 - 来源：https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202611/t20261117_4948860.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 法源寺 · Fayuan Temple  `pl_bj_fayuansi`
+- attraction/history · main · 分数 23 · 西城区
+- 高德：未查询
+- 简介：老城西侧的寺院有石碑和安静院落 / Stone inscriptions and quiet courts fill an old-city temple
+- 开放时间：—
+- 来源：https://www.163.com/dy/article/E8FRAE2705346KFL.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 芙蓉（金融街店） · Furong (Financial Street)  `pl_bj_furong_xicheng`
 - food/local_cuisine · main · 分数 23 · 西城区
 - 高德：未查询
@@ -759,6 +1011,22 @@
 - 简介：逛完琉璃厂，可以在老街附近试试湖北家常菜。 / Stop for Hubei home cooking near the Liulichang shops.
 - 开放时间：11:30–14:30，17:00–21:00
 - 来源：https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202611/t20261117_4948860.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 老舍纪念馆 · Lao She Memorial Hall  `pl_bj_laoshe_jinianguan`
+- attraction/museum · main · 分数 23 · 东城区
+- 高德：未查询
+- 简介：小型四合院介绍作家生活与作品 / A small courtyard house presents the life and writing of Lao She
+- 开放时间：—
+- 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/dcq/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 梅兰芳纪念馆 · Mei Lanfang Memorial Museum  `pl_bj_meilanfang`
+- attraction/museum · main · 分数 23 · 西城区
+- 高德：未查询
+- 简介：老宅陈设记录京剧表演者的生平 / A historic residence introduces the life of a Peking opera performer
+- 开放时间：—
+- 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/11037945/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 明十三陵 · Ming Tombs  `pl_bj_mingshisanling`
@@ -778,6 +1046,16 @@
 - 来源：https://english.beijing.gov.cn/specials/centralaxis/landmarksalongthecentralaxis/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+### 中国铁道博物馆正阳门展馆 · China Railway Museum, Zhengyangmen Branch  `pl_bj_tiedao_zhengyangmen`
+- attraction/museum · main · 分数 23 · 东城区
+- 高德：未查询
+- 简介：旧车站建筑内介绍中国铁路发展 / A former station houses an exhibition on Chinese railways
+- 开放时间：—
+- 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/dcq/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
 
 ### 同春园（新街口外大街） · Tong Chun Yuan  `pl_bj_tongchunyuan_xinjiekou`
 - food/local_cuisine · main · 分数 23 · 西城区
@@ -837,6 +1115,14 @@
 - 来源：https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202611/t20261117_4948860.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 智化寺 · Zhihua Temple  `pl_bj_zhihuasi`
+- attraction/history · main · 分数 23 · 东城区
+- 高德：未查询
+- 简介：胡同里的旧寺院以殿宇细节见长 / Historic halls stand inside a temple on a hutong lane
+- 开放时间：—
+- 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/dcq/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 钟餐厅（鼓楼西大街店） · Zhong (Gulou West Street)  `pl_bj_zhong_gulou`
 - food/local_cuisine · main · 分数 23 · 西城区
 - 高德：未查询
@@ -844,8 +1130,6 @@
 - 开放时间：11:00–14:00，17:00–21:00
 - 来源：https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/abiteofbeijing/updatesofabiteofbeijing/202611/t20261117_4948860.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 5 批
 
 ### 北京钟鼓楼 · Beijing Bell and Drum Towers  `pl_bj_zhonggulou`
 - attraction/landmark · main · 分数 23 · 东城区
@@ -880,6 +1164,14 @@
 - 来源：https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 丰泽园饭店（珠市口店） · Fengzeyuan (Zhushikou)  `pl_bj_fengzeyuan_zhushikou_extra`
+- food/local_cuisine · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：珠市口西大街的鲁菜正餐。 / A Shandong sit-down meal on Zhushikou West Street.
+- 开放时间：—
+- 来源：https://s.visitbeijing.com.cn/food/63
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 富华斋饽饽铺（护国寺街） · Fuhuazhai Pastry Shop (Huguosi Street)  `pl_bj_fuhuazhai_bobopu`
 - food/local_cuisine · main · 分数 21 · 西城区
 - 高德：未查询
@@ -894,6 +1186,14 @@
 - 简介：把糖油饼和豆腐脑搭起来，体验胡同早餐。 / Pair a fried sweet pancake with tofu pudding for a hutong breakfast.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 鸿宾楼（朝阳门店） · Hongbinlou (Chaoyangmen)  `pl_bj_hongbin_chaowai_extra`
+- food/halal · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：朝外南街的清真老字号正餐。 / A longstanding halal restaurant on Chaowai South Street.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4PqmKXLXu5f?device=amp
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 朝阳合生汇 · Chaoyang Hopson One  `pl_bj_hopson_one_chaoyang`
@@ -960,12 +1260,62 @@
 - 来源：https://english.beijing.gov.cn/latest/news/202602/t20260219_4526516.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 7 批
+
 ### 叶叶菩提（前门旗舰店） · Yeye Puti (Qianmen)  `pl_bj_yeyepudi_qianmen`
 - food/vegetarian · main · 分数 21 · 东城区
 - 高德：未查询
 - 简介：在前门胡同里坐下来吃一顿时蔬和菌菇。 / Settle in for vegetables and mushrooms in a Qianmen hutong.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/fwcj/chang/094ba075819d97194f353fad1f81c4e5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 壹条龙涮肉（前门东大街店） · Yitiaolong Hot Pot (Qianmen East Street)  `pl_bj_yitiaolong_qianmen_extra`
+- food/halal · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：前门东大街的清真铜锅涮肉。 / A halal copper-pot hot pot restaurant on Qianmen East Street.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4PqmKXLXu5f?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 宝瑞门钉肉饼（隆福潮集） · Baorui Mending Meat Pies (Longfu Market)  `pl_bj_baorui_roubing_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：隆福潮集可试一份门钉肉饼。 / A Beijing-style filled meat pie at Longfu Market.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4QsUG8QSWTF
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京四季采逸轩 · Cai Yi Xuan (Four Seasons Beijing)  `pl_bj_caiyixuan_fs_extra`
+- food/vegetarian · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：中餐厅双语菜单明确标有素菜。 / A Chinese restaurant with vegetarian dishes marked in its bilingual menu.
+- 开放时间：—
+- 来源：https://www.fourseasons.com/beijing/dining/menus/cai-yi-xuan/a-la-carte/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 王府半岛凰庭中餐厅 · Huang Ting (The Peninsula Beijing)  `pl_bj_huang_ting_peninsula_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：金鱼胡同酒店内的粤菜和点心。 / Cantonese dishes and dim sum on Goldfish Lane.
+- 开放时间：—
+- 来源：https://www.peninsula.com/en/beijing/hotel-fine-dining/huang-ting-chinese-restaurant/huang-ting-meet-the-chef
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 隆福寺小吃（隆福潮集） · Longfusi Snacks (Longfu Market)  `pl_bj_longfusi_snacks_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：隆福潮集的老北京风味小吃点。 / Old Beijing snacks at the ongoing Longfu Market.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4QsUG8QSWTF
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 明华烧麦馆（隆福潮集） · Minghua Shaomai (Longfu Market)  `pl_bj_minghua_shaomai_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：隆福寺一带可尝成笼的烧麦。 / Steamed shaomai at a named Longfu Market outlet.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4QsUG8QSWTF
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 潘家园旧货市场 · Panjiayuan Antique Market  `pl_bj_panjiayuan_flea`
@@ -976,6 +1326,62 @@
 - 来源：https://video.bjchy.gov.cn/vodfiles/992/2015/09/23/cyb/html/2026-09/30/nw.D110000cyb_20260930_10-02.htm?div=-1
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 肉串汪（崇文门店） · Rouchuanwang Skewers (Chongwenmen)  `pl_bj_rouchuanwang_chongwen_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：崇文门的烧烤店，适合多人点烤串。 / A skewer restaurant for a group meal in Chongwenmen.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fwcj/chang/094ba075819d97194f353fad1f81c4e5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 茶汤李京味餐厅（鼓楼东大街店） · Chatang Li (Gulou East Street)  `pl_bj_tangcha_li_gulou_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：鼓楼附近可试京味小吃与茶汤。 / Traditional Beijing snacks near the Drum Tower.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4TQrvW3GsNK
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京礼物集合店（北京坊） · Beijing Gifts (Beijing Fun)  `pl_bj_beijing_gifts_fun_extra`
+- shopping/specialty_store · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：北京坊可选北京主题文创和小纪念品。 / Beijing-themed gifts and souvenirs at Beijing Fun.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260906_4852254.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 朝阳大悦城 · Chaoyang Joy City  `pl_bj_joy_city_qingnian_extra`
+- shopping/mall · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：朝阳区商场，可集中购物和安排用餐。 / A Chaoyang mall with shops and places to eat.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fwcj/chang/94e41bd57882b2ded05bd6f87eec5d8b.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中国书店（隆福寺店） · China Bookstore (Longfusi)  `pl_bj_longfu_china_bookstore_extra`
+- shopping/bookstore · main · 分数 19 · 东城区
+- 高德：未查询
+- 简介：隆福寺东院恢复开放的老书店。 / The reopened China Bookstore in Longfusi’s east courtyard.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202604/t20260423_4604871.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 隆福潮集 · Longfu Market  `pl_bj_longfu_regular_market_extra`
+- shopping/market · main · 分数 19 · 东城区
+- 高德：未查询
+- 简介：有固定点位的隆福寺常态化市场。 / A regular market at a fixed site in Longfusi.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4QsUG8QSWTF
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 八大处公园 · Badachu Park  `pl_bj_badachu`
+- attraction/history · main · 分数 18 · 石景山区
+- 高德：未查询
+- 简介：京西山坡上分布多处寺院 / Temple courtyards sit at different heights on western Beijing's hills
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 妙应寺白塔 · White Stupa at Miaoying Temple  `pl_bj_baitasi`
 - attraction/history · main · 分数 18 · 西城区
 - 高德：未查询
@@ -983,6 +1389,30 @@
 - 开放时间：—
 - 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/11037945/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 百望山森林公园 · Baiwangshan Forest Park  `pl_bj_baiwangshan`
+- attraction/park · main · 分数 18 · 海淀区
+- 高德：未查询
+- 简介：海淀靠西的山地步道可看城市远景 / Hill paths offer views toward the city from western Haidian
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京汽车博物馆 · Beijing Auto Museum  `pl_bj_beijing_qiche`
+- attraction/museum · main · 分数 18 · 丰台区
+- 高德：未查询
+- 简介：从不同年代的车辆看汽车技术与设计 / Vehicles from several eras illustrate changes in design and engineering
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 朝阳公园 · Chaoyang Park  `pl_bj_chaoyang_gongyuan`
+- attraction/park · main · 分数 18 · 朝阳区
+- 高德：未查询
+- 简介：城区东北一大片水边绿地 / A broad area of waterfront parkland lies in northeastern Beijing
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大栅栏 · Dashilan  `pl_bj_dashilan`
@@ -1001,6 +1431,48 @@
 - 开放时间：—
 - 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/11037945/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中国航空博物馆 · China Aviation Museum  `pl_bj_hangkong`
+- attraction/museum · main · 分数 18 · 昌平区
+- 高德：未查询
+- 简介：成组航空器构成京北的主题展 / Aircraft displays make a themed visit north of the city
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 黄花城水长城旅游区 · Huanghuacheng Lakeside Great Wall  `pl_bj_huanghuacheng`
+- attraction/history · main · 分数 18 · 怀柔区
+- 高德：未查询
+- 简介：山脊的城墙在水库边折向湖湾 / The Great Wall follows ridges beside a reservoir
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 龙潭公园 · Longtan Park, Beijing  `pl_bj_longtan`
+- attraction/park · main · 分数 18 · 东城区
+- 高德：未查询
+- 简介：东城水面较开阔的环湖公园 / A spacious lake makes for an easy park walk in Dongcheng
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 卢沟桥 · Lugou Bridge  `pl_bj_lugouqiao`
+- attraction/landmark · main · 分数 18 · 丰台区
+- 高德：未查询
+- 简介：古石桥以栏杆石狮和连拱见长 / Rows of stone lions and arches define this historic bridge
+- 开放时间：—
+- 来源：https://s.visitbeijing.com.cn/attraction/120615
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
+
+### 模式口历史文化街区 · Moshikou Historic District  `pl_bj_moshikou`
+- attraction/street · main · 分数 18 · 石景山区
+- 高德：未查询
+- 简介：京西老路旁仍可看到低层院落和山势 / Low courtyard buildings line an old road in western Beijing
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/ywdt/gzdt/202509/t20250912_4200184.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南锣鼓巷 · Nanluoguxiang  `pl_bj_nanluoguxiang`
@@ -1030,6 +1502,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 陶然亭公园 · Taoranting Park  `pl_bj_taoranting`
+- attraction/park · main · 分数 18 · 西城区
+- 高德：未查询
+- 简介：亭榭布局在湖面和园路之间 / Pavilions sit between the lake and garden paths
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 天安门广场 · Tian'anmen Square  `pl_bj_tiananmen_guangchang`
 - attraction/landmark · main · 分数 18 · 东城区
 - 高德：未查询
@@ -1037,6 +1517,22 @@
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 王府井步行街 · Wangfujing Pedestrian Street  `pl_bj_wangfujing`
+- attraction/street · main · 分数 18 · 东城区
+- 高德：未查询
+- 简介：老百货和现代商铺沿市中心步行街排列 / Historic department stores and modern shops line this central street
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202502/t20250227_4020628.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中国电影博物馆 · China National Film Museum  `pl_bj_zhongguo_dianying`
+- attraction/museum · main · 分数 18 · 朝阳区
+- 高德：未查询
+- 简介：电影史与放映装置构成大型主题展 / Film history and projection technology fill a large museum
+- 开放时间：—
+- 来源：https://wwj.beijing.gov.cn/bjww/362771/362773/546511/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国美术馆 · National Art Museum of China  `pl_bj_zhongguo_meishuguan`
@@ -1057,7 +1553,50 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 6 批
+### 北京四季酒店 · Four Seasons Hotel Beijing  `pl_bj_four_seasons_liangma_extra`
+- hotel/international_brand · backup · 分数 54 · 朝阳区
+- 高德：未查询
+- 简介：亮马桥路，部分房型可看亮马河。 / A Liangma Road hotel with river views from some rooms.
+- 开放时间：—
+- 来源：https://www.fourseasons.com/beijing/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京东直门智选假日酒店 · Holiday Inn Express Beijing Dongzhimen  `pl_bj_hiex_dongzhimen_extra`
+- hotel/international_brand · backup · 分数 54 · 区未知
+- 高德：未查询
+- 简介：东城和朝阳交界方向，适合安排三里屯一带。 / An IHG branch for a stay around Dongzhimen and Sanlitun.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/beijing/pegdz/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京希尔顿酒店 · Hilton Beijing  `pl_bj_hilton_liangmaqiao_extra`
+- hotel/international_brand · backup · 分数 34 · 朝阳区
+- 高德：未查询
+- 简介：朝阳区东方路，便于安排亮马桥一带。 / A Hilton on Dongfang Road near the Liangmaqiao area.
+- 开放时间：—
+- 来源：https://www.hilton.com/en/hotels/bjshitw-hilton-beijing/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（北京长安街北京站店） · Home Inn neo Beijing Railway Station  `pl_bj_homeinn_beijing_station_neo_extra`
+- hotel/hotel · backup · 分数 34 · 东城区
+- 高德：未查询
+- 简介：北京站前广场一带，适合接续列车。 / Near the square in front of Beijing Railway Station.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/0100P1
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（北京什刹海鼓楼大街店） · Home Inn neo Beijing Shichahai Gulou Metro  `pl_bj_homeinn_shichahai_neo_extra`
+- hotel/hotel · backup · 分数 33 · 区未知
+- 高德：未查询
+- 简介：钟鼓楼和什刹海方向，适合走胡同。 / A branch for the Drum Tower and Shichahai lanes.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/wap/HotelInfo/0100T6?pt=info
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
 
 ### 北京宝格丽酒店 · Bvlgari Hotel Beijing  `pl_bj_baogeli`
 - hotel/hotel · backup · 分数 29 · 朝阳区
@@ -1138,6 +1677,8 @@
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/latest/news/202610/t20261008_4892631.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 9 批
 
 ### 侨福芳草地 · Parkview Green  `pl_bj_parkview_green_retail`
 - shopping/mall · backup · 分数 26 · 朝阳区
@@ -1252,6 +1793,14 @@
 - 来源：https://english.beijing.gov.cn/travellinginbeijing/routes/202609/t20260923_4878211.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 北京世园公园 · Beijing Expo Park  `pl_bj_beijing_shiyuan`
+- attraction/park · backup · 分数 18 · 延庆区
+- 高德：未查询
+- 简介：延庆大型园地展示不同的景观布局 / Large gardens in Yanqing showcase a range of landscape designs
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### CALMA葡萄牙餐厅 · CALMA Portuguese Restaurant  `pl_bj_calma_canting`
 - food/western · backup · 分数 18 · 朝阳区
 - 高德：未查询
@@ -1259,8 +1808,6 @@
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/latest/news/202610/t20261008_4892631.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 7 批
 
 ### 北京乐多港万怡酒店 · Courtyard by Marriott Beijing Changping  `pl_bj_changpingwanyi`
 - hotel/hotel · backup · 分数 18 · 区未知
@@ -1270,12 +1817,52 @@
 - 来源：https://www.marriott.com/en-us/hotels/bjsbp-courtyard-beijing-changping/overview/
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 大觉寺 · Dajue Temple  `pl_bj_dajuesi`
+- attraction/history · backup · 分数 18 · 海淀区
+- 高德：未查询
+- 简介：京西山脚的古寺以树木和院落见长 / Old trees and courtyards frame a temple at the foot of the hills
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 北京鲁迅博物馆 · Beijing Lu Xun Museum  `pl_bj_luxun_bowuguan`
 - attraction/museum · backup · 分数 18 · 西城区
 - 高德：未查询
 - 简介：从鲁迅故居读北京的文学生活 / Explore Lu Xun's Beijing years through his former home.
 - 开放时间：—
 - 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/11037945/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京南海子麋鹿苑博物馆 · Beijing Nanhaizi Milu Deer Park Museum  `pl_bj_nanhai_elu`
+- attraction/experience · backup · 分数 18 · 大兴区
+- 高德：未查询
+- 简介：在大兴湿地环境里了解麋鹿保护 / Wetland paths introduce deer conservation in Daxing
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 北京石花洞景区 · Shihua Cave Scenic Area  `pl_bj_shihuadong`
+- attraction/park · backup · 分数 18 · 房山区
+- 高德：未查询
+- 简介：房山洞穴里可看多种岩石沉积形态 / A cave in Fangshan displays a variety of rock formations
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中国印刷博物馆 · China Printing Museum  `pl_bj_yinshua_bowuguan`
+- attraction/museum · backup · 分数 18 · 大兴区
+- 高德：未查询
+- 简介：从字模和机器看印刷技术变化 / Type and machinery illustrate the development of printing
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 王府井文华东方紫膳餐厅 · Café Zi (Mandarin Oriental Wangfujing)  `pl_bj_zishan_mo_bj_extra`
+- food/local_cuisine · backup · 分数 18 · 区未知
+- 高德：未查询
+- 简介：王府井粤菜候补，露台有季节安排。 / A Wangfujing Cantonese option with a seasonal terrace.
+- 开放时间：—
+- 来源：https://www.mandarinoriental.com/zh-cn/beijing/wangfujing/dine/cafe-zi
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### MOJO澳式餐厅 · MOJO  `pl_bj_mojo_canting`
@@ -1294,10 +1881,84 @@
 - 来源：https://english.beijing.gov.cn/latest/news/202610/t20261008_4892631.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 10 批
+
+### 庆云楼饭庄 · Qingyunlou Restaurant  `pl_bj_qingyunlou_qianhai_extra`
+- food/local_cuisine · backup · 分数 17 · 区未知
+- 高德：未查询
+- 简介：前海一带的传统正餐备选。 / A traditional restaurant to verify near Qianhai.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4PqmKXLXu5f?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东方新天地 · Oriental Plaza  `pl_bj_oriental_plaza_extra`
+- shopping/mall · backup · 分数 16 · 东城区
+- 高德：未查询
+- 简介：王府井室内购物候补，当前商场导览待补。 / A Wangfujing indoor-shopping alternative with details to verify.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/ywdt/gqrd/202610/t20261009_4894722.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### Grounds 咖啡店 · Grounds  `pl_bj_grounds_bj_extra`
+- food/cafe · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：市英文文旅新店名录里的咖啡候补。 / A café lead from Beijing’s recent English first-store guide.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/travellinginbeijing/firststores/202611/t20261123_4955645.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 花开素食（东城） · Huakai Vegetarian (Dongcheng)  `pl_bj_huakai_veg_bj_extra`
+- food/vegetarian · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：东城素菜线索，近期门店地址需核。 / A Dongcheng vegetarian lead with the current entrance to check.
+- 开放时间：—
+- 来源：https://japanese.beijing.gov.cn/travellinginbeijing/dining/202410/t20241018_3923376.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 新加坡张记餐厅 · Singapore Cheung Restaurant  `pl_bj_singaporecheung`
 - food/international_brand · backup · 分数 12 · 区未知
 - 高德：未查询
 - 简介：可以尝叻沙或海南鸡饭，作为北京行程中的南洋一餐。 / Try laksa or Hainanese chicken rice during a stay in Beijing.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/latest/news/202610/t20261008_4892631.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 伊峰餐馆清真涮肉（鼓楼店） · Yifeng Halal Hot Pot (Gulou)  `pl_bj_yifeng_gulou_extra`
+- food/halal · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：鼓楼清真涮肉候补，宜补近期门店信息。 / A halal hot pot lead around Gulou with branch details to confirm.
+- 开放时间：—
+- 来源：https://german.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240926_3907622.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 步瀛斋布鞋店（大栅栏） · Buyingzhai Cloth Shoes (Dashilan)  `pl_bj_buyingzhai_dashilan_extra`
+- shopping/time_honored_brand · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：传统布鞋老字号，现行独立店面待核。 / A traditional cloth-shoe shop lead with its current branch to check.
+- 开放时间：—
+- 来源：https://www.visitbeijing.com.cn/article/4K3MMYJFBec?device=amp
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 隆福寺地下创意市集 · Longfusi Underground Creative Market  `pl_bj_longfu_below_market_extra`
+- shopping/market · backup · 分数 11 · 东城区
+- 高德：未查询
+- 简介：创意市集资料可查，最新场次待核。 / An underground creative-market lead with dates to check.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/ywdt/gqrd/202608/t20260827_4839979.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 全聚德中轴食礼体验店 · Quanjude Central Axis Gift Shop  `pl_bj_quanjude_zhongzhou_gifts_extra`
+- shopping/specialty_store · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：前门食品伴手礼候补，当前零售点待核。 / A Qianmen food-gift shop lead pending current visitor details.
+- 开放时间：—
+- 来源：https://gzw.beijing.gov.cn/gzdj/llwzjc/202411/t20241113_3940878.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 王府井外文书店 · Wangfujing Foreign Languages Bookstore  `pl_bj_wangfujing_foreign_bookstore_extra`
+- shopping/bookstore · backup · 分数 11 · 东城区
+- 高德：未查询
+- 简介：外文书籍购物候补，近期到访入口待核。 / A foreign-language books lead with the current entrance to check.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/ywdt/zwzt/gjxxfxcs/gjf/xftyq/tyts/202404/t20240410_3615089.html
 - [ ] accept　[ ] reject　[ ] edit：
