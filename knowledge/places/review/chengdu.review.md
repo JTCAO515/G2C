@@ -1471,6 +1471,22 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 彭镇观音阁老茶馆 · Guanyinge Century Teahouse in Pengzhen  `pl_cd_exp_pengzhen_guanyinge_teahouse`
+- experience/tea · main · 分数 47 · 双流区
+- 高德：名称一致（双流区观音阁百年老茶馆，成都市彭镇马市坝街60一64，30.583166,103.871063）
+- 简介：在彭镇观音阁喝盖碗茶，看看烧水的老虎灶。 / Order a covered-bowl tea and look for the old stove at Pengzhen’s teahouse.
+- 开放时间：05:00–18:00
+- 来源：https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 悦来茶园川剧折子戏 · Sichuan Opera Excerpts at Yuelai Tea Garden  `pl_cd_exp_yuelai_sichuan_operateahouse`
+- experience/show · main · 分数 45 · 锦江区
+- 高德：名称一致（成都悦来茶园，华兴正街54号(市二医院地铁站A口步行470米)，30.660075,104.080225）
+- 简介：在悦来茶园喝茶看川剧折子戏，去前核当周场次。 / Watch Sichuan opera excerpts over tea. Check the current weekend programme.
+- 开放时间：茶园09:00–21:00，川剧折子戏通常周六，时刻按当期节目
+- 来源：https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 成都国际金融中心即买即退集中退付点 · Chengdu IFS Tax Refund Counter  `pl_cd_service_44a5e49ca168`
 - service/tax_refund · main · 分数 41 · 区未知
 - 高德：只是第一条结果，请核对（成都国际金融中心，红星路三段1号楼国际金融中心(DVF L356)，30.654764,104.081503）
@@ -1528,6 +1544,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 9 批
+
 #### 崇州道明竹艺村竹编体验 · Bamboo Weaving in Daoming Village  `pl_cd_exp_daoming_bamboo_village`
 - experience/craft · main · 分数 33 · 崇州市
 - 高德：只是第一条结果，请核对（道明竹艺村，道明镇重庆路，30.653493,103.585117）
@@ -1543,8 +1561,6 @@
 - 开放时间：—
 - 来源：https://1016948mlv26.sjdzp.cn/Desktop/Index/buy.html?goods_id=3292691
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 9 批
 
 #### 都江堰非遗传承体验中心手作 · Hands-On Crafts at Dujiangyan Heritage Centre  `pl_cd_exp_dujiangyan_crafts_center`
 - experience/workshop · main · 分数 28 · 都江堰市
@@ -1617,22 +1633,12 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 彭镇观音阁老茶馆 · Guanyinge Century Teahouse in Pengzhen  `pl_cd_exp_pengzhen_guanyinge_teahouse`
-- experience/tea · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（双流区观音阁百年老茶馆，成都市彭镇马市坝街60一64，30.583166,103.871063）
-- 简介：在老茶馆看虎灶和传统喝茶方式。 / See an old-style Chengdu teahouse in Pengzhen.
-- 开放时间：—
-- 来源：https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 悦来茶园川剧折子戏 · Sichuan Opera Excerpts at Yuelai Tea Garden  `pl_cd_exp_yuelai_sichuan_operateahouse`
-- experience/show · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（成都悦来茶园，华兴正街54号(市二医院地铁站A口步行470米)，30.660075,104.080225）
-- 简介：在茶园里听川剧折子戏。 / Watch traditional Sichuan opera excerpts over tea.
-- 开放时间：—
-- 来源：https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866
-- 提醒：no address: verify the point of arrival before accepting
+#### 成都博物馆皮影活动 · Shadow Puppetry Activities at Chengdu Museum  `pl_cd_exp_cdmuseum_shadow_activity`
+- experience/workshop · backup · 分数 26 · 青羊区
+- 高德：只是第一条结果，请核对（成都博物馆，小河街1号，30.657297,104.063749）
+- 简介：成都博物馆5楼看皮影，体验场次按馆方公告。 / See shadow puppets on Floor 5. Check the museum’s schedule for activities.
+- 开放时间：馆区周二至周四、周日09:00–17:00，周五周六09:00–20:30，周一常规闭馆
+- 来源：https://www.cdmuseum.com/zhanlan/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 成都蜀宴赋主题餐秀 · Shuyanfu Sichuan-Themed Dinner Show  `pl_cd_exp_cd_shu_dinner_stage`
@@ -1641,15 +1647,6 @@
 - 简介：在东郊记忆南门边一边吃川菜，一边看礼乐表演 / Have a Sichuan dinner with music and dance at Eastern Suburb Memory
 - 开放时间：—
 - 来源：https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 成都博物馆皮影活动 · Shadow Puppetry Activities at Chengdu Museum  `pl_cd_exp_cdmuseum_shadow_activity`
-- experience/workshop · backup · 分数 15 · 区未知
-- 高德：只是第一条结果，请核对（成都博物馆，小河街1号，30.657297,104.063749）
-- 简介：皮影观摩与操作活动，等新场次。 / A museum activity for seeing and operating shadow puppets.
-- 开放时间：—
-- 来源：https://news.chengdu.cn/2026/0329/69c87cd53a56c94052c6771b.shtml
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 成都文化公园花间瓦肆市集 · Huajian Wasi Market at Chengdu Cultural Park  `pl_cd_exp_chengdu_huajianwasi_market`

@@ -12280,64 +12280,6 @@
    }
   },
   {
-   "id": "pl_cd_exp_cdmuseum_shadow_activity",
-   "city": "chengdu",
-   "category": "experience",
-   "tier": "backup",
-   "name_zh": "成都博物馆皮影活动",
-   "name_en": "Shadow Puppetry Activities at Chengdu Museum",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://news.chengdu.cn/2026/0329/69c87cd53a56c94052c6771b.shtml"
-    ]
-   },
-   "official_url": "https://news.chengdu.cn/2026/0329/69c87cd53a56c94052c6771b.shtml",
-   "sources": [
-    "https://news.chengdu.cn/2026/0329/69c87cd53a56c94052c6771b.shtml"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "low",
-   "notes": null,
-   "subcategory": "workshop",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "皮影观摩与操作活动，等新场次。",
-   "intro_short_en": "A museum activity for seeing and operating shadow puppets.",
-   "intro_long_zh": "成都博物馆曾有看戏与操作皮影活动。当前场次、年龄与语言要求均待核。",
-   "intro_long_en": "The museum has previously offered a hands-on shadow puppetry session. Check the current education calendar.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 30.657297,
-     "lng": 104.063749
-    },
-    "amap_id": "B001C8SBG2",
-    "amap_name": "成都博物馆",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_exp_chengdu_huajianwasi_market",
    "city": "chengdu",
    "category": "experience",
@@ -12803,64 +12745,6 @@
    }
   },
   {
-   "id": "pl_cd_exp_pengzhen_guanyinge_teahouse",
-   "city": "chengdu",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "彭镇观音阁老茶馆",
-   "name_en": "Guanyinge Century Teahouse in Pengzhen",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
-    ]
-   },
-   "official_url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
-   "sources": [
-    "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "tea",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在老茶馆看虎灶和传统喝茶方式。",
-   "intro_short_en": "See an old-style Chengdu teahouse in Pengzhen.",
-   "intro_long_zh": "城市英文指南将老茶馆定位在双流彭镇。可留一段从容的喝茶时间，留意这里也是街坊日常场所。",
-   "intro_long_en": "Watch how tea fits into everyday life in this Shuangliu town. Give local customers room and ask before photographing them.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 30.583166,
-     "lng": 103.871063
-    },
-    "amap_id": "B0J32C050K",
-    "amap_name": "双流区观音阁百年老茶馆",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_exp_pengzhou_guihua_dragon_kiln",
    "city": "chengdu",
    "category": "experience",
@@ -12967,64 +12851,6 @@
     },
     "amap_id": "B001C7WA8H",
     "amap_name": "蜀风雅韵",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_exp_yuelai_sichuan_operateahouse",
-   "city": "chengdu",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "悦来茶园川剧折子戏",
-   "name_en": "Sichuan Opera Excerpts at Yuelai Tea Garden",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
-    ]
-   },
-   "official_url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
-   "sources": [
-    "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "show",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在茶园里听川剧折子戏。",
-   "intro_short_en": "Watch traditional Sichuan opera excerpts over tea.",
-   "intro_long_zh": "城市英文指南介绍这里既是茶园也是戏台，平时有折子戏安排。看现行节目单后再前往。",
-   "intro_long_en": "Choose Yuelai for excerpts from the traditional repertoire in a teahouse setting. Verify the next performance rather than assuming a daily show.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 30.660075,
-     "lng": 104.080225
-    },
-    "amap_id": "B0MRHUE9Q8",
-    "amap_name": "成都悦来茶园",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },

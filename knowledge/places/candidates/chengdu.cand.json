@@ -2997,7 +2997,7 @@
     {
       "id": "pl_cd_exp_cdmuseum_shadow_activity",
       "source_file": "C10/chengdu-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_exp_cdmuseum_shadow_activity",
         "city": "chengdu",
@@ -3007,9 +3007,9 @@
         "name_en": "Shadow Puppetry Activities at Chengdu Museum",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "四川省成都市青羊区小河街1号成都博物馆5楼皮影展厅",
+        "address_en": "Fifth-floor shadow puppet gallery, Chengdu Museum, 1 Xiaohe Street, Qingyang, Chengdu",
+        "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -3019,22 +3019,26 @@
             "https://news.chengdu.cn/2026/0329/69c87cd53a56c94052c6771b.shtml"
           ]
         },
-        "official_url": "https://news.chengdu.cn/2026/0329/69c87cd53a56c94052c6771b.shtml",
+        "official_url": "https://www.cdmuseum.com/zhanlan/index.html",
         "sources": [
-          "https://news.chengdu.cn/2026/0329/69c87cd53a56c94052c6771b.shtml"
+          "https://www.cdmuseum.com/zhanlan/index.html",
+          "https://www.cdmuseum.com/zhinan/",
+          "https://www.cdmuseum.com/en/zhinan/",
+          "https://www.cdmuseum.com/xinwen/202605/4349.html",
+          "https://www.cdmuseum.com/xinwen/202608/4466.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": null,
         "subcategory": "workshop",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "皮影观摩与操作活动，等新场次。",
-        "intro_short_en": "A museum activity for seeing and operating shadow puppets.",
-        "intro_long_zh": "成都博物馆曾有看戏与操作皮影活动。当前场次、年龄与语言要求均待核。",
-        "intro_long_en": "The museum has previously offered a hands-on shadow puppetry session. Check the current education calendar.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "hours_zh": "馆区周二至周四、周日09:00–17:00，周五周六09:00–20:30，周一常规闭馆",
+        "hours_source": "https://www.cdmuseum.com/zhinan/",
+        "intro_short_zh": "成都博物馆5楼看皮影，体验场次按馆方公告。",
+        "intro_short_en": "See shadow puppets on Floor 5. Check the museum’s schedule for activities.",
+        "intro_long_zh": "在小河街1号成都博物馆上5楼看皮影常设展。部分馆方活动会演示影偶，或让观众动手操作。先查报名要求、年龄和活动语言。",
+        "intro_long_en": "Visit the permanent shadow puppet exhibition on Floor 5. Selected events demonstrate puppets or offer hands-on activities. Check registration, age requirements and language before going.",
+        "booking": "recommended",
+        "booking_channel_zh": "成都博物馆官方小程序或公众号，皮影体验按活动通知报名",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -3080,19 +3084,17 @@
         ]
       },
       "score": {
-        "total": 15,
+        "total": 26,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
-          "sources": 5,
-          "complete": 2,
+          "sources": 10,
+          "complete": 8,
           "amap": 4
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_cd_exp_chengdu_huajianwasi_market",
@@ -4155,7 +4157,7 @@
     {
       "id": "pl_cd_exp_pengzhen_guanyinge_teahouse",
       "source_file": "C10/chengdu-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_exp_pengzhen_guanyinge_teahouse",
         "city": "chengdu",
@@ -4163,11 +4165,14 @@
         "tier": "main",
         "name_zh": "彭镇观音阁老茶馆",
         "name_en": "Guanyinge Century Teahouse in Pengzhen",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "双流区观音阁百年老茶馆",
+          "观音阁老茶馆"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "四川省成都市双流区彭镇马市坝街64号",
+        "address_en": "64 Mashiba Street, Pengzhen, Shuangliu, Chengdu",
+        "district_zh": "双流区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -4179,18 +4184,19 @@
         },
         "official_url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
         "sources": [
-          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+          "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "tea",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "在老茶馆看虎灶和传统喝茶方式。",
-        "intro_short_en": "See an old-style Chengdu teahouse in Pengzhen.",
-        "intro_long_zh": "城市英文指南将老茶馆定位在双流彭镇。可留一段从容的喝茶时间，留意这里也是街坊日常场所。",
-        "intro_long_en": "Watch how tea fits into everyday life in this Shuangliu town. Give local customers room and ask before photographing them.",
+        "hours_zh": "05:00–18:00",
+        "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "intro_short_zh": "在彭镇观音阁喝盖碗茶，看看烧水的老虎灶。",
+        "intro_short_en": "Order a covered-bowl tea and look for the old stove at Pengzhen’s teahouse.",
+        "intro_long_zh": "到彭镇马市坝街的观音阁老茶馆喝盖碗茶。屋里保留了给茶客烧水的老虎灶。拍照前先问店员或同桌茶客。",
+        "intro_long_en": "Stop for a covered-bowl tea at the Guanyinge teahouse on Mashiba Street. Look for the old stove used to heat water. Ask before photographing staff or other guests.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -4209,7 +4215,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0J32C050K",
@@ -4230,19 +4236,17 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 47,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_cd_exp_pengzhou_guihua_dragon_kiln",
@@ -4521,7 +4525,7 @@
     {
       "id": "pl_cd_exp_yuelai_sichuan_operateahouse",
       "source_file": "C10/chengdu-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_exp_yuelai_sichuan_operateahouse",
         "city": "chengdu",
@@ -4529,11 +4533,13 @@
         "tier": "main",
         "name_zh": "悦来茶园川剧折子戏",
         "name_en": "Sichuan Opera Excerpts at Yuelai Tea Garden",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "成都悦来茶园"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "四川省成都市锦江区华兴正街54号悦来茶园",
+        "address_en": "Yuelai Tea Garden, 54 Huaxingzheng Street, Jinjiang, Chengdu",
+        "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -4547,18 +4553,18 @@
         "sources": [
           "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "在茶园里听川剧折子戏。",
-        "intro_short_en": "Watch traditional Sichuan opera excerpts over tea.",
-        "intro_long_zh": "城市英文指南介绍这里既是茶园也是戏台，平时有折子戏安排。看现行节目单后再前往。",
-        "intro_long_en": "Choose Yuelai for excerpts from the traditional repertoire in a teahouse setting. Verify the next performance rather than assuming a daily show.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "hours_zh": "茶园09:00–21:00，川剧折子戏通常周六，时刻按当期节目",
+        "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "intro_short_zh": "在悦来茶园喝茶看川剧折子戏，去前核当周场次。",
+        "intro_short_en": "Watch Sichuan opera excerpts over tea. Check the current weekend programme.",
+        "intro_long_zh": "悦来茶园在华兴正街54号，保留喝茶看戏的座席。市府英文指南列周六常有川剧折子戏，具体剧目和开演时间以当期票务为准。",
+        "intro_long_en": "Yuelai Tea Garden serves tea in a traditional theatre on Huaxingzheng Street. The city’s guide lists regular Saturday opera excerpts. Check the current date, programme and ticket before visiting.",
+        "booking": "recommended",
+        "booking_channel_zh": "按悦来茶园或成都市川剧研究院当期演出通知",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -4575,7 +4581,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0MRHUE9Q8",
@@ -4604,19 +4610,17 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "complete": 8,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_cd_feidachu_wanxiang",
