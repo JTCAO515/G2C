@@ -1625,6 +1625,806 @@
    }
   },
   {
+   "id": "pl_bj_exp_badaling_wall_night",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "八达岭长城夜游",
+   "name_en": "Badaling Great Wall Night Tour",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html"
+    ]
+   },
+   "official_url": "https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html",
+   "sources": [
+    "https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html",
+    "https://english.beijing.gov.cn/consuminginbeijing/onedayinbeijing/sleeplessinbeijing/updatesofnighttimeconsumption/202602/t20260209_4502618.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": "季节性活动，核实冬季是否售票和开放。",
+   "subcategory": "night_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "夜间登八达岭的季节性备选。",
+   "intro_short_en": "A seasonal after-dark visit to the Badaling Great Wall.",
+   "intro_long_zh": "北京曾发布夜游重启消息。入冬后开放范围、天气和是否售票易变，需看当天官方公告。",
+   "intro_long_en": "Save this for dates when the official night session is running. Weather and seasonal opening can change access.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 40.356188,
+     "lng": 116.016802
+    },
+    "amap_id": "B000A45467",
+    "amap_name": "八达岭长城",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_ctcm_heritage_workshop",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "中国非遗馆传统技艺活动",
+   "name_en": "Hands-On Heritage Activities at CTCM",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": true,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://en.gmfyg.org.cn/"
+    ]
+   },
+   "official_url": "https://en.gmfyg.org.cn/",
+   "sources": [
+    "https://en.gmfyg.org.cn/",
+    "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957897.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "市政府英文问答明确非遗活动和导览仅中文，中英文标识用于展览。",
+   "subcategory": "workshop",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "看双语展签，再按官方活动安排选择手作。",
+   "intro_short_en": "Read bilingual displays and check the museum’s hands-on programme.",
+   "intro_long_zh": "北京市英文问答确认馆内有中英展签，非遗活动和导览目前用中文。需要英文授课的旅客应先看清这一点。",
+   "intro_long_en": "The museum confirms bilingual display labels, but its hands-on heritage activities and tours are in Chinese. This suits visitors comfortable following demonstrations.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": false,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 40.003726,
+     "lng": 116.39758
+    },
+    "amap_id": "B0HDUSK5IO",
+    "amap_name": "中国工艺美术馆(中国非物质文化遗产馆)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_daiyue_brushmaking",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "戴月轩湖笔制作观摩",
+   "name_en": "Brush Making at Daiyuexuan",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+    ]
+   },
+   "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+   "sources": [
+    "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在琉璃厂看看毛笔笔头是怎么做的。",
+   "intro_short_en": "See how traditional writing brushes are made at Daiyuexuan.",
+   "intro_long_zh": "北京官方非遗路线把戴月轩列为湖笔制作体验点。适合和琉璃厂书画街的步行安排在一起。",
+   "intro_long_en": "Pair the brush-making stop with a walk through Liulichang. The city’s heritage route identifies Daiyuexuan as a place to see the craft.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.895286,
+     "lng": 116.386396
+    },
+    "amap_id": "B000A3C38D",
+    "amap_name": "戴月轩(琉璃厂东街店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_dongyun_dyeing",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "北京东韵丝绸文化艺术馆织染体验",
+   "name_en": "Weaving and Dyeing at Dongyun Silk Arts Museum",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+    ]
+   },
+   "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+   "sources": [
+    "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "workshop",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "通州看织染技艺，开放场次需确认。",
+   "intro_short_en": "A weaving and dyeing workshop lead in Tongzhou.",
+   "intro_long_zh": "市文旅把东韵列为固定织染技艺体验点。实际课程、年龄限制和报名方式仍待核对。",
+   "intro_long_en": "The tourism authority identifies this as a weaving and dyeing venue. Check whether the operator has a current workshop for visitors.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.96722,
+     "lng": 116.725779
+    },
+    "amap_id": "B0FFGEUDBR",
+    "amap_name": "北京东韵丝绸文化艺术馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_hepingguoju_memory_lanes",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "和平菓局京味街巷体验",
+   "name_en": "Old Beijing Street Scenes at Heping Guoju",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+    ]
+   },
+   "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+   "sources": [
+    "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "cultural_walk",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在王府井方向看室内复刻的京味街巷。",
+   "intro_short_en": "Explore recreated Beijing street scenes indoors at Heping Guoju.",
+   "intro_long_zh": "北京市文旅把和平菓局列进东城传统韵味体验线路。适合用室内街景做一次较轻松的京味短停留。",
+   "intro_long_en": "Take an indoor detour to see old Beijing street scenes. The city pairs this attraction with its Dongcheng traditional culture route.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.896175,
+     "lng": 116.394725
+    },
+    "amap_id": "B0MALL8A94",
+    "amap_name": "京味儿局烤鸭(前门店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_hutong_food_walk",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "The Hutong 美食步行体验",
+   "name_en": "Culinary Tour by The Hutong",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://thehutong.com/culinary-tour/"
+    ]
+   },
+   "official_url": "https://thehutong.com/culinary-tour/",
+   "sources": [
+    "https://thehutong.com/culinary-tour/"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "food_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "由固定运营方组织的城市美食体验。",
+   "intro_short_en": "Discover local food on a culinary outing run by The Hutong.",
+   "intro_long_zh": "想有人引路认识北京食物，可先和运营方核对当前公开团期、线路和集合点，再安排。",
+   "intro_long_en": "Ask The Hutong about its route and meeting point before planning a day around this culinary tour.",
+   "booking": "recommended",
+   "booking_channel_zh": "The Hutong 英文官网美食游页面",
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": null,
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_hutong_public_cooking",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "The Hutong 中式烹饪课",
+   "name_en": "Public Chinese Cooking Classes at The Hutong",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京市东城区北新桥九道湾中巷1号",
+   "address_en": null,
+   "district_zh": "东城区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://thehutong.com/beijing-cooking-classes-2/"
+    ]
+   },
+   "official_url": "https://thehutong.com/beijing-cooking-classes-2/",
+   "sources": [
+    "https://thehutong.com/beijing-cooking-classes-2/",
+    "https://thehutong.com/upcoming-events/"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "非会员公开课程标价；特定课程以班次页为准。",
+   "subcategory": "cooking_class",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在北新桥胡同里学做三道菜，再与同组用餐。",
+   "intro_short_en": "Learn three dishes at the Beixinqiao venue and sit down to eat with the class.",
+   "intro_long_zh": "查看英文日历选择合适的菜系和日期。公开课可一个人报名，亲手做完菜后同桌用餐。",
+   "intro_long_en": "Choose a cuisine from the English-language calendar. Solo travellers can join a public session, then try the dishes they made with the group.",
+   "booking": "required",
+   "booking_channel_zh": "The Hutong 英文官网课程日历",
+   "duration_minutes": 150,
+   "language_support": null,
+   "price_cny": 350,
+   "location": {
+    "gcj02": {
+     "lat": 39.939509,
+     "lng": 116.419543
+    },
+    "amap_id": "B0FFHWJSQR",
+    "amap_name": "The Hutong",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_jingren_paper_making",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "敬人文化纸文化乐园造纸手作",
+   "name_en": "Paper Making at Jingren Paper Culture Park",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+    ]
+   },
+   "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+   "sources": [
+    "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "workshop",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "昌平造纸与印刷手作线索。",
+   "intro_short_en": "A paper making and printing activity lead in Changping.",
+   "intro_long_zh": "北京官方体验路线介绍了纸文化乐园的造纸、印刷与纸文创。散客报名入口和近期班次待查。",
+   "intro_long_en": "The city describes paper making and printing at this fixed venue. Verify the next public session before planning a trip.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.808162,
+     "lng": 116.483989
+    },
+    "amap_id": "B0FFK7ZJTC",
+    "amap_name": "大兴区亦庄文化园",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_liangma_cruise_evening",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "亮马河游船",
+   "name_en": "Liangma River Cruise",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html"
+    ]
+   },
+   "official_url": "https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html",
+   "sources": [
+    "https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html",
+    "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": "以当期码头与班次为准，冬季开放待复核。",
+   "subcategory": "boat_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "从水面看亮马河，冬季船期需核实。",
+   "intro_short_en": "See the Liangma River by boat when sailings are running.",
+   "intro_long_zh": "市级英文站曾发布开航和票务。当前船期和码头以官方售票入口为准，冬季尤需复核。",
+   "intro_long_en": "Check the operating dates and boarding pier before choosing the boat. The city announced a seasonal reopening earlier this year.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.949254,
+     "lng": 116.4788
+    },
+    "amap_id": "B0HDZD0BPT",
+    "amap_name": "亮马河国际风情水岸",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_liangma_waterfront_night_walk",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "亮马河国际风情水岸夜间步行",
+   "name_en": "Liangma River Waterfront Evening Walk",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html"
+    ]
+   },
+   "official_url": "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html",
+   "sources": [
+    "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html",
+    "https://english.beijing.gov.cn/travellinginbeijing/citytours/202407/t20240701_3733735.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "night_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "沿亮马河步行看桥和水面夜景。",
+   "intro_short_en": "Take an evening walk along the Liangma River waterfront.",
+   "intro_long_zh": "可沿水岸安排一段晚间散步，河道和桥梁适合边走边看。此条为岸上步行，水上项目查看运营方安排。",
+   "intro_long_en": "Take the riverside path to see the bridges and waterfront after dark. You can shorten the walk to fit the rest of your evening.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": null,
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_lingshixiu_mountain_tea",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "灵之秀京西山茶体验基地",
+   "name_en": "Western Beijing Mountain Tea at Lingzhixiu",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+    ]
+   },
+   "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+   "sources": [
+    "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "tea",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "门头沟茶文化体验，散客档期待核。",
+   "intro_short_en": "A mountain tea experience lead in Mentougou.",
+   "intro_long_zh": "市文旅线路列出灵之秀京西山茶及品茶方式。是否对散客开放、怎么预约，建议人审确认。",
+   "intro_long_en": "The city names this tea experience in its western Beijing route. Verify whether individual or small-group visitors can book.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.885675,
+     "lng": 116.482175
+    },
+    "amap_id": "B0LBR9KNOT",
+    "amap_name": "北京朝阳安全体验培训教育基地",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_maliandao_tea_routes",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "马连道茶文化探访",
+   "name_en": "Maliandao Tea District Tasting Visit",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.beijing.gov.cn/travellinginbeijing/routes/202603/t20260323_4563917.html"
+    ]
+   },
+   "official_url": "https://english.beijing.gov.cn/travellinginbeijing/routes/202603/t20260323_4563917.html",
+   "sources": [
+    "https://english.beijing.gov.cn/travellinginbeijing/routes/202603/t20260323_4563917.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "tea",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在茶街辨别茶叶与冲泡方式。",
+   "intro_short_en": "Explore tea shops and tasting on a Maliandao visit.",
+   "intro_long_zh": "可沿北京公布的茶主题线路走访茶商，按具体店铺核实是否提供试饮或茶艺。不要把整个街区理解成一项统一课程。",
+   "intro_long_en": "Use Beijing’s tea route to choose where to stop. Individual shops set their own arrangements for tastings and demonstrations.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.880658,
+     "lng": 116.326861
+    },
+    "amap_id": "B0L1TU4PXG",
+    "amap_name": "宏亿瓷茶文化艺术中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_rongbaozhai_woodblock",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "荣宝斋木版水印体验",
+   "name_en": "Woodblock Water Printing at Rongbaozhai",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+    ]
+   },
+   "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+   "sources": [
+    "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+    "https://whlyj.beijing.gov.cn/zwgk/tzgg/202603/t20260313_4556609.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在琉璃厂看木版和水色怎样叠印。",
+   "intro_short_en": "Explore woodblock water printing on Liulichang Street.",
+   "intro_long_zh": "市文旅路线将荣宝斋工艺坊列为可观摩、可体验的点位。课程、讲解和材料按工坊当期公布。",
+   "intro_long_en": "See how a print builds up in layers at Rongbaozhai. Check whether there is a making session if you want to try the technique yourself.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.895564,
+     "lng": 116.3828
+    },
+    "amap_id": "B0MAMS5WH8",
+    "amap_name": "荣宝斋木版水印工艺坊",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_exp_yanjing_eight_crafts",
+   "city": "beijing",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "燕京八绝博物馆工艺观摩",
+   "name_en": "Yanjing Eight Crafts at the Museum",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+    ]
+   },
+   "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+   "sources": [
+    "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在固定馆内比较金漆镶嵌、玉雕等工艺。",
+   "intro_short_en": "Compare traditional carving and lacquer crafts in one museum.",
+   "intro_long_zh": "北京文旅路线把燕京八绝博物馆列作传统工艺观摩点。建议把看工艺与是否开放手作分开核实。",
+   "intro_long_en": "Use this stop to compare techniques rather than simply glance at the finished objects. Check the programme if you want to make something.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.935599,
+     "lng": 116.16475
+    },
+    "amap_id": "B0HBNCYXRE",
+    "amap_name": "北京燕京八绝博物馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_bj_fangshan_chashe",
    "city": "beijing",
    "category": "food",
@@ -6801,6 +7601,554 @@
    "intro_long_zh": "看本地和进口食材同场摆卖，是体验北京买菜的一站。按中文店名在顺源里2号楼东侧定位。",
    "intro_long_en": "See local and imported ingredients side by side at a Beijing food market. Use the full Chinese name when looking up this location.",
    "location": null,
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_38e2115511c6",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行北京东高地支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京市丰台区警备东路6号二区",
+   "address_en": null,
+   "district_zh": "丰台区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/407/414/index_124.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/407/414/index_124.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.792749,
+     "lng": 116.419631
+    },
+    "amap_id": "B000A85S66",
+    "amap_name": "中国银行(北京东高地支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_8ed72ec30f05",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "北京西站南1进站口行李寄存柜",
+   "name_en": "Beijing West Railway Station South Entrance 1 Lockers",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京西站南广场南1进站口大厅左侧",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "sources": [
+    "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "luggage",
+   "hours_zh": "08:00–22:00",
+   "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "intro_short_zh": "从南广场进南1口，在大厅左侧找寄存柜。",
+   "intro_short_en": "Find the lockers to the left inside South Entrance 1 from the south square.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "南1进站口大厅左侧自助寄存。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.893525,
+     "lng": 116.321185
+    },
+    "amap_id": "B0FFHGJRT2",
+    "amap_name": "北京西站(南进站口)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_9e8d87102a13",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "北京西站北1出站口行李寄存柜",
+   "name_en": "Beijing West Railway Station North Exit 1 Lockers",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京西站地下二层北1出站口西侧",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "sources": [
+    "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "luggage",
+   "hours_zh": "08:00–22:00",
+   "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "intro_short_zh": "在地下二层北1出站口的西侧找寄存柜。",
+   "intro_short_en": "Look west of North Exit 1 on basement level B2 for lockers.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "地下二层北1出站口旁自助寄存。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.896179,
+     "lng": 116.320904
+    },
+    "amap_id": "B0FFFAQ1Y8",
+    "amap_name": "北京西站(北出站口)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_a005230ef1f0",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "金融街购物中心即买即退服务点",
+   "name_en": "Financial Street Shopping Centre Tax Refund Counter",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京市西城区金城坊街2号",
+   "address_en": null,
+   "district_zh": "西城区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+   "sources": [
+    "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+    "https://taxfree.mofcom.gov.cn/taxfreeCnPc/"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "tax_refund",
+   "hours_zh": "随商场营业时间",
+   "hours_source": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+   "intro_short_zh": "西城区金城坊街2号有一处市内离境退税服务点。",
+   "intro_short_en": "Find an in-city departure tax refund counter at 2 Jinchengfang Street.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "按适用条件办理市内即买即退，离境仍需按要求验核。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.915619,
+     "lng": 116.361563
+    },
+    "amap_id": "B000A62FA1",
+    "amap_name": "金融街购物中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_d0da88ffb8d1",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "清河站地铁站厅行李寄存柜",
+   "name_en": "Qinghe Metro Station Concourse Luggage Lockers",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "清河地铁站负一层西北角非付费区",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "sources": [
+    "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "luggage",
+   "hours_zh": "05:30–23:00",
+   "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "intro_short_zh": "去地铁站负一层西北角寄存，无需刷卡进闸。",
+   "intro_short_en": "Use the lockers in the northwest corner of B1, outside the metro gates.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "地铁负一层非付费区自助寄存。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 40.041164,
+     "lng": 116.314961
+    },
+    "amap_id": "BV11467455",
+    "amap_name": "清河站(地铁站)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_e853e9927c80",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "北京服务首都机场服务点",
+   "name_en": "Beijing Service Counter at Capital Airport",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京首都国际机场T3二层国际到达区B出口对面（公共区）",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957891.html",
+   "sources": [
+    "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957891.html",
+    "https://zwfwj.beijing.gov.cn/zwgk/gzdt/202604/t20260429_4622570.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "首都机场T3二层，国际到达B出口对面可问入境服务。",
+   "intro_short_en": "Ask for arrival help opposite Exit B on level 2 of Capital Airport T3.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "面向入境旅客提供通信、交通、支付和旅游问询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 40.080213,
+     "lng": 116.602545
+    },
+    "amap_id": "B000A28DAE",
+    "amap_name": "北京首都国际机场",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_f2f9dce37431",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "北京丰台站换乘大厅行李寄存柜",
+   "name_en": "Beijing Fengtai Railway Station Transfer Hall Lockers",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京丰台站 B1 换乘大厅（不需刷票）",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "sources": [
+    "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "luggage",
+   "hours_zh": "24小时",
+   "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "intro_short_zh": "到铁路站B1换乘大厅寄存，无需刷票进闸。",
+   "intro_short_en": "Leave bags in the B1 rail transfer hall without going through ticket gates.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "国铁站B1换乘大厅全天自助寄存。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 39.896246,
+     "lng": 116.319562
+    },
+    "amap_id": "B0FFGF9FZT",
+    "amap_name": "行李寄存",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_f527030d3b76",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "首都机场 T2 行李寄存",
+   "name_en": "Beijing Capital Airport Terminal 2 Luggage Storage",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京首都国际机场 T2 一层前厅",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "sources": [
+    "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+    "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "luggage",
+   "hours_zh": "24小时",
+   "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "intro_short_zh": "到T2一层前厅找全天人工行李寄存柜台。",
+   "intro_short_en": "Find the 24-hour staffed baggage desk in the T2 ground-floor lobby.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "T2一层前厅全天人工寄存。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 40.079743,
+     "lng": 116.593542
+    },
+    "amap_id": "B0FFG4BLNO",
+    "amap_name": "北京首都国际机场T2航站楼-行李寄存",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_faf0880d8c78",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "首都机场 T3 行李寄存",
+   "name_en": "Beijing Capital Airport Terminal 3 Luggage Storage",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京首都国际机场 T3 二层前厅",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "sources": [
+    "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+    "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "luggage",
+   "hours_zh": "24小时",
+   "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+   "intro_short_zh": "到T3二层前厅找全天人工行李寄存柜台。",
+   "intro_short_en": "Hand over baggage at the 24-hour staffed desk in the T3 second-floor lobby.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "T3二层前厅全天人工寄存。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 40.079743,
+     "lng": 116.593542
+    },
+    "amap_id": "B0FFG4BLNO",
+    "amap_name": "北京首都国际机场T2航站楼-行李寄存",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_bj_service_pek_t2_mobile",
+   "city": "beijing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国移动首都机场 T2 营业厅",
+   "name_en": "China Mobile Beijing Capital Airport Terminal 2 Service Hall",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "北京首都国际机场T2航站楼",
+   "address_en": null,
+   "district_zh": "顺义区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+   "sources": [
+    "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+    "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+    "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "sim",
+   "hours_zh": "09:00–18:00",
+   "hours_source": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+   "intro_short_zh": "到首都机场T2的中国移动厅，带护照办理手机卡。",
+   "intro_short_en": "Bring your passport to the China Mobile counter in Terminal 2.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "外国游客凭有效护照可到营业厅实名购买手机卡。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 40.079697,
+     "lng": 116.594052
+    },
+    "amap_id": "B0FFK9OWJG",
+    "amap_name": "中国移动(首都机场2号航站楼营业厅)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",

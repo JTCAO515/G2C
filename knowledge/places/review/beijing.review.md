@@ -1962,3 +1962,345 @@
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/ywdt/zwzt/gjxxfxcs/gjf/xftyq/tyts/202404/t20240410_3615089.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## F 线体验和便利设施补充审核
+
+共 40 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+
+### 第 11 批
+
+#### 首都机场 T3 中国银行支付服务中心 ATM · Bank of China ATM at Beijing Capital Airport Terminal 3  `pl_bj_service_a87d87392d5f`
+- service/bank_atm · main · 分数 59 · 区未知
+- 高德：只是第一条结果，请核对（中国银行(北京首都机场支行)，首都机场二纬路9号中国服务大厦C区1层，40.046642,116.619329）
+- 简介：到首都机场T3国际到达口对面，持适用境外卡取人民币。 / Withdraw yuan across from the T3 international arrivals exit.
+- 开放时间：—
+- 来源：https://www.boc.cn/aboutboc/bi1/202604/t20260427_25663421.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 大兴国际机场营业厅 · China Mobile Beijing Daxing International Airport Service Hall  `pl_bj_service_5ece9b801f61`
+- service/sim · main · 分数 58 · 区未知
+- 高德：名称一致（中国移动(大兴-大兴国际机场营业厅)，大兴国际机场-等候区北侧180米，39.511325,116.422825）
+- 简介：在三层国内出发大厅S-AL03-003找中国移动。 / Find China Mobile at shop S-AL03-003 in domestic departures on level 3.
+- 开放时间：09:00–19:00
+- 来源：https://www.10086.cn/support/service/crossregion/buka/indexc.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行北京王府井支行 · Bank of China Wangfujing Branch  `pl_bj_service_d3b9ec192b85`
+- service/exchange · main · 分数 57 · 东城区
+- 高德：名称一致（中国银行(北京王府井支行)，东华门街道东长安街1号东方广场W2座SS02，39.909033,116.412135）
+- 简介：到东方广场首层SS02找柜台，带护照。 / Bring your passport to the branch counter at unit SS02 in Oriental Plaza.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/407/408/index_124.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中铁快运（北京南站营业部） · Beijing South Railway Station P3 Luggage Storage Desk  `pl_bj_service_d666b0bb8466`
+- service/luggage · main · 分数 52 · 区未知
+- 高德：名称一致（中铁快运(北京南站营业部)，右安门街道永外大街车站路12号北京南站P3地下停车场E6-02E-01正对，39.866758,116.379374）
+- 简介：在P3停车场E6通道找中铁快运营业部。 / Look for the staffed China Railway Express desk in P3 passage E6.
+- 开放时间：06:00–24:00
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行北京东高地支行 · —  `pl_bj_service_38e2115511c6`
+- service/exchange · main · 分数 49 · 丰台区
+- 高德：名称一致（中国银行(北京东高地支行)，警备东路6号二区，39.792749,116.419631）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/407/414/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国非遗馆传统技艺活动 · Hands-On Heritage Activities at CTCM  `pl_bj_exp_ctcm_heritage_workshop`
+- experience/workshop · main · 分数 48 · 区未知
+- 高德：只是第一条结果，请核对（中国工艺美术馆(中国非物质文化遗产馆)，湖景东路16号(奥林匹克公园地铁站G东北口步行430米)，40.003726,116.39758）
+- 简介：看双语展签，再按官方活动安排选择手作。 / Read bilingual displays and check the museum’s hands-on programme.
+- 开放时间：—
+- 来源：https://en.gmfyg.org.cn/
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### The Hutong 中式烹饪课 · Public Chinese Cooking Classes at The Hutong  `pl_bj_exp_hutong_public_cooking`
+- experience/cooking_class · main · 分数 42 · 东城区
+- 高德：名称相近（The Hutong，九道湾中巷1号(北新桥地铁站C东南口步行260米)，39.939509,116.419543）
+- 简介：在北新桥胡同里学做三道菜，再与同组用餐。 / Learn three dishes at the Beixinqiao venue and sit down to eat with the class.
+- 开放时间：—
+- 来源：https://thehutong.com/beijing-cooking-classes-2/
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 金融街购物中心即买即退服务点 · Financial Street Shopping Centre Tax Refund Counter  `pl_bj_service_a005230ef1f0`
+- service/tax_refund · main · 分数 42 · 西城区
+- 高德：只是第一条结果，请核对（金融街购物中心，金城坊街2号，39.915619,116.361563）
+- 简介：西城区金城坊街2号有一处市内离境退税服务点。 / Find an in-city departure tax refund counter at 2 Jinchengfang Street.
+- 开放时间：随商场营业时间
+- 来源：https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国移动首都机场 T2 营业厅 · China Mobile Beijing Capital Airport Terminal 2 Service Hall  `pl_bj_service_pek_t2_mobile`
+- service/sim · main · 分数 42 · 顺义区
+- 高德：只是第一条结果，请核对（中国移动(首都机场2号航站楼营业厅)，首都机场路11北京首都国际机场2号航站楼F1层7门内，40.079697,116.594052）
+- 简介：到首都机场T2的中国移动厅，带护照办理手机卡。 / Bring your passport to the China Mobile counter in Terminal 2.
+- 开放时间：09:00–18:00
+- 来源：https://www.10086.cn/support/service/crossregion/buka/indexc.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 首都机场 T2 行李寄存 · Beijing Capital Airport Terminal 2 Luggage Storage  `pl_bj_service_f527030d3b76`
+- service/luggage · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（北京首都国际机场T2航站楼-行李寄存，首都机场路11北京首都国际机场2号航站楼2F层，40.079743,116.593542）
+- 简介：到T2一层前厅找全天人工行李寄存柜台。 / Find the 24-hour staffed baggage desk in the T2 ground-floor lobby.
+- 开放时间：24小时
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 首都机场 T3 行李寄存 · Beijing Capital Airport Terminal 3 Luggage Storage  `pl_bj_service_faf0880d8c78`
+- service/luggage · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（北京首都国际机场T2航站楼-行李寄存，首都机场路11北京首都国际机场2号航站楼2F层，40.079743,116.593542）
+- 简介：到T3二层前厅找全天人工行李寄存柜台。 / Hand over baggage at the 24-hour staffed desk in the T3 second-floor lobby.
+- 开放时间：24小时
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京服务大兴机场服务点 · Beijing Service Counter at Daxing Airport  `pl_bj_service_0132448df4c7`
+- service/visitor_center · main · 分数 39 · 区未知
+- 高德：只是第一条结果，请核对（大兴机场生活服务中心，航兴路北京大兴国际机场，39.529086,116.421713）
+- 简介：在大兴一层国际到达出口外找北京服务柜台。 / Find Beijing Service just outside the international arrivals exit on level 1.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/latest/news/202501/t20250108_3984021.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京服务首都机场服务点 · Beijing Service Counter at Capital Airport  `pl_bj_service_e853e9927c80`
+- service/visitor_center · main · 分数 39 · 区未知
+- 高德：只是第一条结果，请核对（北京首都国际机场，首都机场路11号，40.080213,116.602545）
+- 简介：首都机场T3二层，国际到达B出口对面可问入境服务。 / Ask for arrival help opposite Exit B on level 2 of Capital Airport T3.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957891.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 吉祥大戏院京剧 · Peking Opera at Jixiang Theatre  `pl_bj_exp_jixiang_jingju`
+- experience/show · main · 分数 37 · 东城区
+- 高德：名称相近（吉祥大戏院，王府井大街88号吉祥大厦7层(金鱼胡同地铁站B东口旁)，39.916164,116.411855）
+- 简介：到王府井银泰七层看京剧，先选一场喜欢的戏。 / Pick a Peking Opera performance on the seventh floor of Wangfujing in88.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/renwen/rwzyd/qxdw/lywhgczl/jxdxy/202309/t20230918_3261625.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京站地铁 B 口附近行李寄存柜 · Beijing Railway Station Lockers near Metro Exit B  `pl_bj_service_51ad7ed29f93`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（中国邮政(天安门邮政所)，东交民巷37号，39.903194,116.400254）
+- 简介：北京站地铁B口约百米处有全天自助柜。 / Use the 24-hour lockers about 100 m from Metro Exit B.
+- 开放时间：24小时
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 大兴机场 P1 M 层行李寄存柜 · Daxing Airport P1 Mezzanine Luggage Lockers  `pl_bj_service_75a2d5dba19f`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（行李寄存，王府井大街99号世纪大厦A座B3层，39.918821,116.410265）
+- 简介：到大兴机场P1停车场M层找全天寄存柜。 / Find 24-hour lockers on level M of Daxing Airport parking garage P1.
+- 开放时间：24小时
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京西站南1进站口行李寄存柜 · Beijing West Railway Station South Entrance 1 Lockers  `pl_bj_service_8ed72ec30f05`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（北京西站(南进站口)，莲花池东路118号北京西站F1层，39.893525,116.321185）
+- 简介：从南广场进南1口，在大厅左侧找寄存柜。 / Find the lockers to the left inside South Entrance 1 from the south square.
+- 开放时间：08:00–22:00
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京南站北平层行李寄存柜 · Beijing South Railway Station North Concourse Lockers  `pl_bj_service_93477cac6452`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（行李寄存，王府井大街99号世纪大厦A座B3层，39.918821,116.410265）
+- 简介：从北平层出站口内找寄存柜，注意所选柜的时段。 / Use lockers inside the north concourse exit. Hours vary by locker operator.
+- 开放时间：24小时，小铁柜 05:00–24:00
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京西站北1出站口行李寄存柜 · Beijing West Railway Station North Exit 1 Lockers  `pl_bj_service_9e8d87102a13`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（北京西站(北出站口)，莲花池东路118号北京西站F1层，39.896179,116.320904）
+- 简介：在地下二层北1出站口的西侧找寄存柜。 / Look west of North Exit 1 on basement level B2 for lockers.
+- 开放时间：08:00–22:00
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京站西天桥行李寄存柜 · Beijing Railway Station West Footbridge Lockers  `pl_bj_service_ac3f48a64755`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（行李寄存，莲花池东路118号，39.896246,116.319562）
+- 简介：在西天桥西北侧的公交站台阶旁找全天寄存柜。 / Find 24-hour lockers by the bus-stop steps on the west footbridge side.
+- 开放时间：24小时
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 清河站地铁站厅行李寄存柜 · Qinghe Metro Station Concourse Luggage Lockers  `pl_bj_service_d0da88ffb8d1`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（清河站(地铁站)，(在建)19号线北延线支线;13号线;昌平线，40.041164,116.314961）
+- 简介：去地铁站负一层西北角寄存，无需刷卡进闸。 / Use the lockers in the northwest corner of B1, outside the metro gates.
+- 开放时间：05:30–23:00
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京丰台站换乘大厅行李寄存柜 · Beijing Fengtai Railway Station Transfer Hall Lockers  `pl_bj_service_f2f9dce37431`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（行李寄存，莲花池东路118号，39.896246,116.319562）
+- 简介：到铁路站B1换乘大厅寄存，无需刷票进闸。 / Leave bags in the B1 rail transfer hall without going through ticket gates.
+- 开放时间：24小时
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京北站候车大厅行李寄存柜 · Beijing North Railway Station First-Floor Waiting Hall Lockers  `pl_bj_service_ff0e5e171002`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（北京站，毛家湾胡同甲13号，39.90283,116.427354）
+- 简介：在一层候车大厅东侧找寄存柜。 / Find luggage lockers on the east side of the first-floor waiting hall.
+- 开放时间：05:30–21:30
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 老舍茶馆《四季北京·茶》 · Four Seasons of Beijing at Lao She Teahouse  `pl_bj_exp_laoshe_four_seasons`
+- experience/show · main · 分数 33 · 西城区
+- 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
+- 简介：在前门茶馆看曲艺、戏曲和茶艺等节目。 / Watch opera, folk performance and tea arts in a Qianmen teahouse.
+- 开放时间：—
+- 来源：https://www.laoshechaguan.cn/list/101457.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 老舍茶馆亲子皮影戏 · Family Shadow Puppetry at Lao She Teahouse  `pl_bj_exp_laoshe_shadow_puppet`
+- experience/show · main · 分数 33 · 西城区
+- 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
+- 简介：带孩子看皮影人物在灯幕上演传统故事。 / Watch shadow puppets act out traditional stories with the kids.
+- 开放时间：—
+- 来源：https://www.laoshechaguan.cn/list/306323524.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 第 12 批
+
+#### 国家大剧院建筑参观 · Architecture Visit at the National Centre for the Performing Arts  `pl_bj_exp_ncpa_architecture_visit`
+- experience/architecture_tour · main · 分数 33 · 西城区
+- 高德：只是第一条结果，请核对（国家大剧院，西长安街2号(天安门西地铁站出入口旁)，39.904909,116.389814）
+- 简介：持参观票进入大剧院，按官网当日列表选择开放场馆。 / Use a visitor ticket to see the public spaces and any halls open that day.
+- 开放时间：—
+- 来源：https://www.chncpa.org/cgylx/
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京市珐琅厂景泰蓝体验 · Cloisonné at the Beijing Enamel Factory  `pl_bj_exp_cloisonne_enamel_factory`
+- experience/craft · main · 分数 29 · 东城区
+- 高德：只是第一条结果，请核对（北京珐琅厂，北京市东城区安乐林路10号(景泰地铁站B东北口步行340米)，39.864055,116.413373）
+- 简介：在珐琅厂看铜丝勾出花纹，再细看釉色。 / Look at the copper outlines and coloured enamel on pieces at the factory museum.
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 龙顺成京作榫卯体验 · Beijing Joinery at Longshuncheng  `pl_bj_exp_longsun_joint_making`
+- experience/craft · main · 分数 29 · 东城区
+- 高德：只是第一条结果，请核对（北京龙顺成京作非遗博物馆，永外大街64号(永定门外地铁站C东南口步行400米)，39.86835,116.401255）
+- 简介：看京作硬木家具的榫卯接合，动手活动另看馆方安排。 / Look for interlocking joints in traditional hardwood furniture.
+- 开放时间：—
+- 来源：https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 荣宝斋木版水印体验 · Woodblock Water Printing at Rongbaozhai  `pl_bj_exp_rongbaozhai_woodblock`
+- experience/craft · main · 分数 28 · 区未知
+- 高德：只是第一条结果，请核对（荣宝斋木版水印工艺坊，玻璃厂西街19之3-4，39.895564,116.3828）
+- 简介：在琉璃厂看木版和水色怎样叠印。 / Explore woodblock water printing on Liulichang Street.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 亮马河国际风情水岸夜间步行 · Liangma River Waterfront Evening Walk  `pl_bj_exp_liangma_waterfront_night_walk`
+- experience/night_tour · main · 分数 24 · 区未知
+- 高德：高德没找到
+- 简介：沿亮马河步行看桥和水面夜景。 / Take an evening walk along the Liangma River waterfront.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 戴月轩湖笔制作观摩 · Brush Making at Daiyuexuan  `pl_bj_exp_daiyue_brushmaking`
+- experience/craft · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（戴月轩(琉璃厂东街店)，琉璃厂东街73号，39.895286,116.386396）
+- 简介：在琉璃厂看看毛笔笔头是怎么做的。 / See how traditional writing brushes are made at Daiyuexuan.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 和平菓局京味街巷体验 · Old Beijing Street Scenes at Heping Guoju  `pl_bj_exp_hepingguoju_memory_lanes`
+- experience/cultural_walk · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（京味儿局烤鸭(前门店)，大栅栏街39号(大栅栏西口牌坊向北20米)，39.896175,116.394725）
+- 简介：在王府井方向看室内复刻的京味街巷。 / Explore recreated Beijing street scenes indoors at Heping Guoju.
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 马连道茶文化探访 · Maliandao Tea District Tasting Visit  `pl_bj_exp_maliandao_tea_routes`
+- experience/tea · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（宏亿瓷茶文化艺术中心，北京城区马连道路14号31幢，39.880658,116.326861）
+- 简介：在茶街辨别茶叶与冲泡方式。 / Explore tea shops and tasting on a Maliandao visit.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/travellinginbeijing/routes/202603/t20260323_4563917.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 燕京八绝博物馆工艺观摩 · Yanjing Eight Crafts at the Museum  `pl_bj_exp_yanjing_eight_crafts`
+- experience/craft · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（北京燕京八绝博物馆，模式口大街20号，39.935599,116.16475）
+- 简介：在固定馆内比较金漆镶嵌、玉雕等工艺。 / Compare traditional carving and lacquer crafts in one museum.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### The Hutong 美食步行体验 · Culinary Tour by The Hutong  `pl_bj_exp_hutong_food_walk`
+- experience/food_tour · main · 分数 22 · 区未知
+- 高德：高德没找到
+- 简介：由固定运营方组织的城市美食体验。 / Discover local food on a culinary outing run by The Hutong.
+- 开放时间：—
+- 来源：https://thehutong.com/culinary-tour/
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 八达岭长城夜游 · Badaling Great Wall Night Tour  `pl_bj_exp_badaling_wall_night`
+- experience/night_tour · backup · 分数 28 · 区未知
+- 高德：名称相近（八达岭长城，西残路97号，40.356188,116.016802）
+- 简介：夜间登八达岭的季节性备选。 / A seasonal after-dark visit to the Badaling Great Wall.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京东韵丝绸文化艺术馆织染体验 · Weaving and Dyeing at Dongyun Silk Arts Museum  `pl_bj_exp_dongyun_dyeing`
+- experience/workshop · backup · 分数 23 · 区未知
+- 高德：名称相近（北京东韵丝绸文化艺术馆，双翼街与小堡工业区东路交汇处，39.96722,116.725779）
+- 简介：通州看织染技艺，开放场次需确认。 / A weaving and dyeing workshop lead in Tongzhou.
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 亮马河游船 · Liangma River Cruise  `pl_bj_exp_liangma_cruise_evening`
+- experience/boat_tour · backup · 分数 20 · 区未知
+- 高德：只是第一条结果，请核对（亮马河国际风情水岸，朝阳公园路6号蓝色港湾，39.949254,116.4788）
+- 简介：从水面看亮马河，冬季船期需核实。 / See the Liangma River by boat when sailings are running.
+- 开放时间：—
+- 来源：https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 敬人文化纸文化乐园造纸手作 · Paper Making at Jingren Paper Culture Park  `pl_bj_exp_jingren_paper_making`
+- experience/workshop · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（大兴区亦庄文化园，亦庄经济开发区东园，39.808162,116.483989）
+- 简介：昌平造纸与印刷手作线索。 / A paper making and printing activity lead in Changping.
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 灵之秀京西山茶体验基地 · Western Beijing Mountain Tea at Lingzhixiu  `pl_bj_exp_lingshixiu_mountain_tea`
+- experience/tea · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（北京朝阳安全体验培训教育基地，西大望路爱工场产业园25号楼3层，39.885675,116.482175）
+- 简介：门头沟茶文化体验，散客档期待核。 / A mountain tea experience lead in Mentougou.
+- 开放时间：—
+- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：

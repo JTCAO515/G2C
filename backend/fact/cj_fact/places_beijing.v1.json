@@ -833,6 +833,370 @@
       }
     },
     {
+      "id": "pl_bj_exp_cloisonne_enamel_factory",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "北京市珐琅厂景泰蓝体验",
+      "name_en": "Cloisonné at the Beijing Enamel Factory",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区安乐林路10号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+        ]
+      },
+      "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+      "sources": [
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+        "https://wwj.beijing.gov.cn/bjww/362771/362773/743762949/index.html",
+        "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html",
+        "https://www.beijing.gov.cn/fwcj/calendar/bwgzl/6a1d4b2fdaec8455186ed69c.html",
+        "https://s.visitbeijing.com.cn/appointment/97"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在珐琅厂看铜丝勾出花纹，再细看釉色。",
+      "intro_short_en": "Look at the copper outlines and coloured enamel on pieces at the factory museum.",
+      "intro_long_zh": "景泰蓝艺术博物馆在北京市珐琅厂里。先看掐丝怎样勾出纹样，再对照成品的色块；想体验点蓝可先问馆方。",
+      "intro_long_en": "Compare the wire outlines with the coloured areas on finished pieces at the factory museum. Ask before visiting if you want to try filling in the enamel.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.864055,
+          "lng": 116.413373
+        },
+        "amap_id": "B0IAZO4NHL",
+        "amap_name": "北京珐琅厂",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文物局名录与市府当月展览核对珐琅厂的景泰蓝艺术博物馆。高德 weak 是同一珐琅厂，安乐林路10号相符。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_jixiang_jingju",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "吉祥大戏院京剧",
+      "name_en": "Peking Opera at Jixiang Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区王府井大街88号银泰in88大厦7层",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/lywhgczl/jxdxy/202309/t20230918_3261625.html",
+      "sources": [
+        "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/lywhgczl/jxdxy/202309/t20230918_3261625.html",
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到王府井银泰七层看京剧，先选一场喜欢的戏。",
+      "intro_short_en": "Pick a Peking Opera performance on the seventh floor of Wangfujing in88.",
+      "intro_long_zh": "剧场在王府井银泰商场七层。市文旅局发布每周演出资讯，剧目和开演时间随节目调整。",
+      "intro_long_en": "Head to the seventh floor of the in88 mall on Wangfujing. Check the city’s weekly listings for the title and start time of each performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.916164,
+          "lng": 116.411855
+        },
+        "amap_id": "B0HR4UZG3X",
+        "amap_name": "吉祥大戏院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅局周表确认本周演出，市政府场馆页与高德 close 都指向王府井88号七层。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_laoshe_four_seasons",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "老舍茶馆《四季北京·茶》",
+      "name_en": "Four Seasons of Beijing at Lao She Teahouse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区前门西大街正阳市场3号楼",
+      "address_en": null,
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.laoshechaguan.cn/list/101457.html"
+        ]
+      },
+      "official_url": "https://www.laoshechaguan.cn/list/101457.html",
+      "sources": [
+        "https://www.laoshechaguan.cn/list/101457.html",
+        "https://www.laoshechaguan.cn/schedule/",
+        "https://map.beijing.gov.cn/place?categoryId=lyzxz&placeId=60cb3ca9bd15ba1c65342e83"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在前门茶馆看曲艺、戏曲和茶艺等节目。",
+      "intro_short_en": "Watch opera, folk performance and tea arts in a Qianmen teahouse.",
+      "intro_long_zh": "茶馆的综艺场把不同表演排在同一台节目里。先看官方排期，当晚演出的节目组合和顺序会调整。",
+      "intro_long_en": "The teahouse brings different short performances together in one show. Use the venue calendar to book and check the lineup on the day.",
+      "booking": "recommended",
+      "booking_channel_zh": "老舍茶馆官网演出页购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.899703,
+          "lng": 116.393316
+        },
+        "amap_id": "B000A36908",
+        "amap_name": "老舍茶馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "茶馆官网当季排期和自营售票均有该节目。高德 weak 的前门店和官方门牌前门西大街正阳市场3号楼一致。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_laoshe_shadow_puppet",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "老舍茶馆亲子皮影戏",
+      "name_en": "Family Shadow Puppetry at Lao She Teahouse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区前门西大街正阳市场3号楼",
+      "address_en": null,
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.laoshechaguan.cn/list/306323524.html"
+        ]
+      },
+      "official_url": "https://www.laoshechaguan.cn/list/306323524.html",
+      "sources": [
+        "https://www.laoshechaguan.cn/list/306323524.html",
+        "https://www.laoshechaguan.cn/schedule/",
+        "https://map.beijing.gov.cn/place?categoryId=lyzxz&placeId=60cb3ca9bd15ba1c65342e83"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "带孩子看皮影人物在灯幕上演传统故事。",
+      "intro_short_en": "Watch shadow puppets act out traditional stories with the kids.",
+      "intro_long_zh": "亲子场有单独的购票入口。不同场次可能演不同故事，购票后按茶馆指引取票。",
+      "intro_long_en": "Book the dedicated family show. The story varies by session, so check the listing and follow the venue’s instructions for collecting tickets.",
+      "booking": "recommended",
+      "booking_channel_zh": "老舍茶馆官网亲子皮影戏购票页",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.899703,
+          "lng": 116.393316
+        },
+        "amap_id": "B000A36908",
+        "amap_name": "老舍茶馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "茶馆本周公开售票。高德 weak 的前门店与市府名录的正阳市场3号楼同址；同场馆的独立亲子节目。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_longsun_joint_making",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "龙顺成京作榫卯体验",
+      "name_en": "Beijing Joinery at Longshuncheng",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区永外大街64号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html"
+        ]
+      },
+      "official_url": "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html",
+      "sources": [
+        "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html",
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "https://www.beijing.gov.cn/fwcj/calendar/bwgzl/6623ee0c81e5641581784f27.html",
+        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/hxqbaqzckfbwg75/325822194/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "看京作硬木家具的榫卯接合，动手活动另看馆方安排。",
+      "intro_short_en": "Look for interlocking joints in traditional hardwood furniture.",
+      "intro_long_zh": "永外大街馆址的常设展陈列京作硬木家具。参观时可以比较不同家具的榫卯，想试玩鲁班锁请向馆方确认。",
+      "intro_long_en": "The permanent exhibition on Yongwai Street shows how traditional Beijing furniture is put together. Ask the museum about hands-on activities such as the Luban puzzle.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.86835,
+          "lng": 116.401255
+        },
+        "amap_id": "B0H0ASSY3Y",
+        "amap_name": "北京龙顺成京作非遗博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文物局核到永外大街64号的常设家具展。高德 weak 为同址龙顺成京作非遗博物馆；不承诺动手时段。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_ncpa_architecture_visit",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "国家大剧院建筑参观",
+      "name_en": "Architecture Visit at the National Centre for the Performing Arts",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区西长安街2号",
+      "address_en": null,
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chncpa.org/cgylx/"
+        ]
+      },
+      "official_url": "https://www.chncpa.org/cgylx/",
+      "sources": [
+        "https://www.chncpa.org/cgylx/",
+        "https://m.chncpa.org/cgyl_1307/cgdl/?ap=1",
+        "https://www.chncpa.org/cgyl_278/cggp/?kfType=2"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "architecture_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "持参观票进入大剧院，按官网当日列表选择开放场馆。",
+      "intro_short_en": "Use a visitor ticket to see the public spaces and any halls open that day.",
+      "intro_long_zh": "个人可用护照实名购票。参观票和演出票分别销售，歌剧院等场馆是否开放要看当天的参观时刻表。",
+      "intro_long_en": "Bring your passport for the visitor ticket. A performance has its own ticket. Check the theatre’s daily list to see which halls you can enter.",
+      "booking": "required",
+      "booking_channel_zh": "国家大剧院官网参观购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 40,
+      "location": {
+        "gcj02": {
+          "lat": 39.904909,
+          "lng": 116.389814
+        },
+        "amap_id": "B000A68732",
+        "amap_name": "国家大剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "国家大剧院参观官网核到本部、当周参观安排与参观票。高德 weak 是西长安街2号同名本部。"
+      }
+    },
+    {
       "id": "pl_bj_gongwangfu",
       "city": "beijing",
       "category": "attraction",
@@ -1839,6 +2203,182 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "北京市文旅局非遗路线核对前门店和挂炉烤鸭"
+      }
+    },
+    {
+      "id": "pl_bj_service_5ece9b801f61",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大兴国际机场营业厅",
+      "name_en": "China Mobile Beijing Daxing International Airport Service Hall",
+      "aliases_zh": [
+        "中国移动（大兴-大兴国际机场营业厅）",
+        "中国移动大兴国际机场营业厅"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京大兴国际机场三层国内出发大厅S-AL03-003",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+      "sources": [
+        "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+        "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+        "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/",
+        "https://service.bj.10086.cn/bjyd/web/support/hksm/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "sim",
+      "hours_zh": "09:00–19:00",
+      "hours_source": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+      "intro_short_zh": "在三层国内出发大厅S-AL03-003找中国移动。",
+      "intro_short_en": "Find China Mobile at shop S-AL03-003 in domestic departures on level 3.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "外国游客可携有效护照到店实名购买和开通手机卡。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.511325,
+          "lng": 116.422825
+        },
+        "amap_id": "B0MDA60YB6",
+        "amap_name": "中国移动(大兴-大兴国际机场营业厅)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中国移动名录核实大兴国际机场三层国内出发厅S-AL03-003，市府面向境外游客指南确认同一营业厅。高德用名录分点名称重查为 exact，地点在大兴航站楼。"
+      }
+    },
+    {
+      "id": "pl_bj_service_d3b9ec192b85",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行北京王府井支行",
+      "name_en": "Bank of China Wangfujing Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区东长安街1号北京东方广场东方新天地商场首层SS02号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/407/408/index_124.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/407/408/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.bankofchina.com/sourcedb/operations2021/406/407/408/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到东方广场首层SS02找柜台，带护照。",
+      "intro_short_en": "Bring your passport to the branch counter at unit SS02 in Oriental Plaza.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换；出发前可向网点确认受理币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.909033,
+          "lng": 116.412135
+        },
+        "amap_id": "B0FFJKWHQ8",
+        "amap_name": "中国银行(北京王府井支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行当前营业网点名录和高德 exact 同指东方新天地首层SS02，该行现钞兑换说明列明境外旅客可持护照到营业网点办理。可受理币种请先向网点确认。"
+      }
+    },
+    {
+      "id": "pl_bj_service_d666b0bb8466",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中铁快运（北京南站营业部）",
+      "name_en": "Beijing South Railway Station P3 Luggage Storage Desk",
+      "aliases_zh": [
+        "北京南站 P3 行李寄存"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京市丰台区车站路12号北京南站P3停车场E6通道中铁快运营业部",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+      "sources": [
+        "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": "06:00–24:00",
+      "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+      "intro_short_zh": "在P3停车场E6通道找中铁快运营业部。",
+      "intro_short_en": "Look for the staffed China Railway Express desk in P3 passage E6.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "P3停车场E6通道人工寄存。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.866758,
+          "lng": 116.379374
+        },
+        "amap_id": "B0FFGHO6PH",
+        "amap_name": "中铁快运(北京南站营业部)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市重点站区官方指南确认北京南站P3停车场E6通道中铁快运寄存。用营业部名重查为 exact，同一P3 E6点位。"
       }
     },
     {
