@@ -280,8 +280,8 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "2026年10月8日至2027年4月14日，通常每天19:30一场。临时调整看当日公告。",
+      "hours_source": "https://hznews.hangzhou.com.cn/chengshi/content/2026-10/09/content_9330469.htm",
       "intro_short_zh": "在西湖东岸看水柱随音乐起落。",
       "intro_short_en": "Watch jets of water move to music on West Lake’s eastern shore.",
       "intro_long_zh": "沿湖滨步道走到三公园，看湖面上的水柱随音乐起落。喷放可能因天气调整，出发前查当日公告。",
@@ -306,7 +306,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。西湖水域管理处2026年度项目确认湖滨三公园点位，杭州市英文官网确认演出名称与形式，2026年10月发布的秋冬安排确认常规运营。高德 B0FFG977HY 为西湖景区内该音乐喷泉，位置在龙翔桥地铁站西侧湖滨，同一对象。"
+        "note": "2026-12-03 H 复核。西湖水域管理处项目确认湖滨三公园，同高德 B0FFG977HY。2026秋冬安排限定2026-10-08至2027-04-14常规19:30一场，临时调整查当日。"
       }
     },
     {
@@ -444,8 +444,8 @@
       "aliases_en": [
         "Living Craft Visit in the Qiaoxi Canal District"
       ],
-      "address_zh": "拱墅区桥弄街10号（拱宸桥西岸）",
-      "address_en": "10 Qiaonong Street, Gongshu District",
+      "address_zh": "拱墅区桥弄街10-1号（拱宸桥西岸，正门）",
+      "address_en": "Main entrance, 10-1 Qiaonong Street, Gongshu District",
       "district_zh": "拱墅区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -459,7 +459,8 @@
       "official_url": "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
       "sources": [
         "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
-        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf",
+        "https://www.hzlz.gov.cn/articles/29119.html"
       ],
       "checked_on": "2026-12-03",
       "confidence": "medium",
@@ -491,7 +492,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。杭州市文旅官方手册列桥弄街10号，拱墅区2026年8月文旅发布确认桥西原通益公纱厂2号与3号厂房及手作体验。高德 B0FFH0RBSJ 同一场馆、门牌10-1号。预约、语言和价格随活动保留未确认。"
+        "note": "2026-12-03 H 复核。拱墅区确认桥西原纱厂手作，杭州市2026年公共活动指引明确桥弄街10-1号正门，与同馆高德 B0FFH0RBSJ 一致。预约、语言和价格随活动。"
       }
     },
     {
@@ -1137,30 +1138,30 @@
       },
       "official_url": "https://www.lzmuseum.cn/",
       "sources": [
-        "https://www.ehangzhou.gov.cn/2020-04/22/c_271578.htm",
-        "https://www.liangzhusite.com/Web/Visit/59",
-        "https://www.lzmuseum.cn/LiangBoXinWen/2025374773379.html"
+        "https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4396",
+        "https://www.lzmuseum.cn/LiangBoXinWen/2026695233690.html",
+        "https://www.lzmuseum.cn/ZuiXinGongGao/2026945292944.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
-      "notes": "英文访客页预约说明带有旧措辞，预约执行方式待人工复核。",
+      "notes": "2026年馆方问答与较早常规须知的散客适用范围有差异，另查当日安排。团队预约按2026年11月公告。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。",
-      "hours_source": "https://www.liangzhusite.com/Web/Visit/59",
+      "hours_zh": "周二至周日09:00–17:00（16:30停止入馆），周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4396",
       "ticket": {
-        "booking": "required",
+        "booking": null,
         "passport_required": null,
         "price_cny": 0,
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": null,
-        "booking_url": "https://www.liangzhusite.com/Web/Visit/59"
+        "booking_channel_zh": "团队：微信「良渚古城」公众号或小程序；个人：查馆方参观须知。",
+        "booking_url": "https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4396"
       },
       "intro_short_zh": "玉器和考古展把良渚人的生活串起来",
       "intro_short_en": "Jade objects and archaeology introduce daily life in ancient Liangzhu",
-      "intro_long_zh": "玉器和考古展把良渚人的生活串起来。在展厅里先看地图和模型，再看玉器细部，会比较容易理解古城的规模与社会分工。",
-      "intro_long_en": "Jade objects and archaeology introduce daily life in ancient Liangzhu. Start with the plans and models before looking closely at the jades. The layout helps put the objects in the context of the ancient settlement.",
+      "intro_long_zh": "先看古城模型，再看玉器细部。馆方近期问答列散客可凭有效证件入馆；周末、节假日或使用护照时，建议出发前向馆方确认。团队须通过微信「良渚古城」提前预约。",
+      "intro_long_en": "Start with the model of the ancient city, then look closely at the jade objects. The museum’s recent FAQ says individual visitors can enter with valid ID. Check with the museum before a weekend or holiday visit, or if using a passport. Groups must book in advance through the Liangzhu Ancient City WeChat mini-program.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -1177,8 +1178,8 @@
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "院方现行展讯和馆址在美丽洲路1号，高德 exact 同址。"
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 H 复核改用馆方常规与近期问答：16:30停止入馆。散客持有效证件，护照和周末时段先确认，团队走11月更新后的「良渚古城」渠道。高德美丽洲路1号原点并未变动。"
       }
     },
     {

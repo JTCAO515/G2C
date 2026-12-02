@@ -295,8 +295,8 @@
 - attraction/museum · main · 分数 48 · 余杭区
 - 高德：名称一致（良渚博物院，良渚街道美丽洲路1号，30.377474,120.028083）
 - 简介：玉器和考古展把良渚人的生活串起来 / Jade objects and archaeology introduce daily life in ancient Liangzhu
-- 开放时间：周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。
-- 来源：https://www.ehangzhou.gov.cn/2020-04/22/c_271578.htm
+- 开放时间：周二至周日09:00–17:00（16:30停止入馆），周一闭馆，法定节假日除外。
+- 来源：https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4396
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -315,6 +315,14 @@
 - 开放时间：周二至周日09:00–17:00，16:30停止入馆；周一闭馆，法定节假日开放。
 - 来源：https://www.chinasilkmuseum.com/cgjyy/info_6.aspx?itemid=31404
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 西湖湖滨音乐喷泉 · West Lake Musical Fountain  `pl_hz_exp_hubin_music_fountain`
+- experience/show · main · 分数 47 · 上城区
+- 高德：名称一致（杭州西湖风景名胜区-音乐喷泉，杭州西湖风景名胜区内(龙翔桥地铁站出入口步行260米)，30.253911,120.161115）
+- 简介：在西湖东岸看水柱随音乐起落。 / Watch jets of water move to music on West Lake’s eastern shore.
+- 开放时间：2026年10月8日至2027年4月14日，通常每天19:30一场。临时调整看当日公告。
+- 来源：https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州博物馆 · Hangzhou Museum  `pl_hz_hangzhou_bowuguan`
@@ -375,14 +383,6 @@
 - 开放时间：—
 - 来源：https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_203b8c507e7941918e7ae0d2de550989.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 西湖湖滨音乐喷泉 · West Lake Musical Fountain  `pl_hz_exp_hubin_music_fountain`
-- experience/show · main · 分数 45 · 上城区
-- 高德：名称一致（杭州西湖风景名胜区-音乐喷泉，杭州西湖风景名胜区内(龙翔桥地铁站出入口步行260米)，30.253911,120.161115）
-- 简介：在西湖东岸看水柱随音乐起落。 / Watch jets of water move to music on West Lake’s eastern shore.
-- 开放时间：—
-- 来源：https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桥西手工艺活态展示体验 · Hangzhou Living Crafts Museum  `pl_hz_exp_qiaoxi_living_crafts`

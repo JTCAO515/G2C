@@ -1977,8 +1977,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "2026年10月8日至2027年4月14日，通常每天19:30一场。临时调整看当日公告。",
+        "hours_source": "https://hznews.hangzhou.com.cn/chengshi/content/2026-10/09/content_9330469.htm",
         "intro_short_zh": "在西湖东岸看水柱随音乐起落。",
         "intro_short_en": "Watch jets of water move to music on West Lake’s eastern shore.",
         "intro_long_zh": "沿湖滨步道走到三公园，看湖面上的水柱随音乐起落。喷放可能因天气调整，出发前查当日公告。",
@@ -2030,12 +2030,12 @@
         ]
       },
       "score": {
-        "total": 45,
+        "total": 47,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
+          "complete": 5,
           "amap": 20
         },
         "external_used": false
@@ -3032,8 +3032,8 @@
         "aliases_en": [
           "Living Craft Visit in the Qiaoxi Canal District"
         ],
-        "address_zh": "拱墅区桥弄街10号（拱宸桥西岸）",
-        "address_en": "10 Qiaonong Street, Gongshu District",
+        "address_zh": "拱墅区桥弄街10-1号（拱宸桥西岸，正门）",
+        "address_en": "Main entrance, 10-1 Qiaonong Street, Gongshu District",
         "district_zh": "拱墅区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3047,7 +3047,8 @@
         "official_url": "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
         "sources": [
           "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
-          "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+          "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf",
+          "https://www.hzlz.gov.cn/articles/29119.html"
         ],
         "checked_on": "2026-12-03",
         "confidence": "medium",
@@ -8733,30 +8734,30 @@
         },
         "official_url": "https://www.lzmuseum.cn/",
         "sources": [
-          "https://www.ehangzhou.gov.cn/2020-04/22/c_271578.htm",
-          "https://www.liangzhusite.com/Web/Visit/59",
-          "https://www.lzmuseum.cn/LiangBoXinWen/2025374773379.html"
+          "https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4396",
+          "https://www.lzmuseum.cn/LiangBoXinWen/2026695233690.html",
+          "https://www.lzmuseum.cn/ZuiXinGongGao/2026945292944.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
-        "notes": "英文访客页预约说明带有旧措辞，预约执行方式待人工复核。",
+        "notes": "2026年馆方问答与较早常规须知的散客适用范围有差异，另查当日安排。团队预约按2026年11月公告。",
         "subcategory": "museum",
-        "hours_zh": "周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。",
-        "hours_source": "https://www.liangzhusite.com/Web/Visit/59",
+        "hours_zh": "周二至周日09:00–17:00（16:30停止入馆），周一闭馆，法定节假日除外。",
+        "hours_source": "https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4396",
         "ticket": {
-          "booking": "required",
+          "booking": null,
           "passport_required": null,
           "price_cny": 0,
           "closed_weekdays": [
             1
           ],
-          "booking_channel_zh": null,
-          "booking_url": "https://www.liangzhusite.com/Web/Visit/59"
+          "booking_channel_zh": "团队：微信「良渚古城」公众号或小程序；个人：查馆方参观须知。",
+          "booking_url": "https://www.lzmuseum.cn/jgwmg/detail.aspx?artid=4396"
         },
         "intro_short_zh": "玉器和考古展把良渚人的生活串起来",
         "intro_short_en": "Jade objects and archaeology introduce daily life in ancient Liangzhu",
-        "intro_long_zh": "玉器和考古展把良渚人的生活串起来。在展厅里先看地图和模型，再看玉器细部，会比较容易理解古城的规模与社会分工。",
-        "intro_long_en": "Jade objects and archaeology introduce daily life in ancient Liangzhu. Start with the plans and models before looking closely at the jades. The layout helps put the objects in the context of the ancient settlement.",
+        "intro_long_zh": "先看古城模型，再看玉器细部。馆方近期问答列散客可凭有效证件入馆；周末、节假日或使用护照时，建议出发前向馆方确认。团队须通过微信「良渚古城」提前预约。",
+        "intro_long_en": "Start with the model of the ancient city, then look closely at the jade objects. The museum’s recent FAQ says individual visitors can enter with valid ID. Check with the museum before a weekend or holiday visit, or if using a passport. Groups must book in advance through the Liangzhu Ancient City WeChat mini-program.",
         "visit_minutes": null,
         "best_time_zh": null
       },
