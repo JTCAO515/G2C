@@ -95,7 +95,7 @@ def system_for(*, retained, ordinal, guidance=''):
     )
 
 
-def expand(raw, capture, *, retained, ordinal):
+def expand(raw, capture, *, retained, ordinal, repair_duplicates=False):
     """Decode the new external model shape; output is validation-only normalized data."""
     if type(raw) is not bytes or not 0 < len(raw) <= 1_000_000:
         raise FieldRejected('plan', 'bounded grouped model bytes required')
@@ -118,6 +118,7 @@ def expand(raw, capture, *, retained, ordinal):
         first, last, _ = LioSourceWindowPublisher._source_window(snapshot.fields)
     items, subjects, days = [], {}, set()
     copied_participant_ids = []
+    participants = set()
     for group in value['days']:
         if type(group) is not list or len(group) != 2:
             raise FieldRejected('days', 'exact day/rows pair required')
@@ -142,14 +143,34 @@ def expand(raw, capture, *, retained, ordinal):
             item_id, name, start, end, party = row
             identifier(item_id)
             if item_id in subjects:
-                if retained or ordinal or item_id != 'self' or party != subjects[item_id] or party != ['self']:
+                if (not retained and (not ordinal or repair_duplicates) and item_id == 'self'
+                        and party == subjects[item_id] == ['self']):
+                    # Wait until all explicit stop IDs are known before repairing
+                    # the copied participant placeholder in a new draft (dated; ordinal
+                    # only for the CJ_LIO_FIXED_PARTIAL_SAVE accounts).
+                    copied_participant_ids.append(len(items))
+                elif repair_duplicates and not retained and item_id != 'self' and item_id not in participants:
+                    # CJ_LIO_FIXED_PARTIAL_SAVE accounts, a new trip only (Hong Kong v3 plan3 2026-12-02: the
+                    # model repeated a new stop ID). An identical repeated row is the same stop and is dropped;
+                    # a different one gets a deterministic new ID. Retained, fixed and participant IDs still
+                    # stop the draft here or in the final publisher.
+                    # The same stop again (also a copy of a stop already renamed): kept once.
+                    if any((earlier['text'], earlier['start_time'], earlier['end_time'],
+                            earlier.get('day_index', earlier.get('date')), subjects[earlier['id']]) == (name, start, end, day, party)
+                           for earlier in items):
+                        continue
+                    validate_subjects(party)
+                    suffix = 2
+                    while (renamed := f'{item_id[:120]}-{suffix}') in subjects or renamed in participants:
+                        suffix += 1
+                    item_id = identifier(renamed)
+                    subjects[item_id] = party
+                else:
                     raise FieldRejected('items.id', 'duplicate new stop ID')
-                # Wait until all explicit stop IDs are known before repairing
-                # the copied participant placeholder in a new dated draft.
-                copied_participant_ids.append(len(items))
             else:
                 validate_subjects(party)
                 subjects[item_id] = party
+            participants.update(member for member in party if type(member) is str)
             items.append(dict(id=item_id, text=name, start_time=start, end_time=end,
                               timezone=zone['value'], **{('day_index' if ordinal else 'date'): day}))
     for position in copied_participant_ids:
@@ -186,6 +207,7 @@ class LioGroupedPlanPublisher(LioSourceWindowPublisher):
 
 class LioGroupedCalendarPublisher(LioCalendarPublisher):
     """Explicit ordinal opt-in; calendar source leases and commit guards are unchanged."""
+    repair_duplicate_ids = False   # set by the host for CJ_LIO_FIXED_PARTIAL_SAVE accounts
     def generation_profile(self, capture):
         return ORDINAL_DELTA if self.source.contexts[capture.binding] is not None else ORDINAL_FIRST
 
@@ -196,7 +218,8 @@ class LioGroupedCalendarPublisher(LioCalendarPublisher):
 
     def build_plan(self, raw, capture):
         retained = self.source.contexts[capture.binding] is not None
-        value, items, subjects = expand(raw, capture, retained=retained, ordinal=True)
+        value, items, subjects = expand(raw, capture, retained=retained, ordinal=True,
+                                        repair_duplicates=self.repair_duplicate_ids)
         normalized = dict(version=REPLAN_DELTA if retained else FIRST_PLAN, items=items, proposed_subjects=subjects)
         if not retained:
             normalized['title'] = value['title']
