@@ -82,8 +82,8 @@
 - attraction/museum · main · 分数 36 · 荔湾区
 - 高德：未查询
 - 简介：在白鹅潭看广东美术馆的展览 / See exhibitions at Guangdong Museum of Art in Bai'etan.
-- 开放时间：周二至周日09:00–17:00，周一闭馆。
-- 来源：https://www.gdmoa.org/
+- 开放时间：周二至周日09:00–17:00，16:30停止入场。通常周一闭馆，法定节假日除外。
+- 来源：https://www.gdmoa.org/visitor_guide/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -146,7 +146,7 @@
 - 高德：未查询
 - 简介：在粤博把地方历史与工艺串起来看 / Explore Guangdong's history and crafts at the provincial museum.
 - 开放时间：周二至周日09:00–17:00，周一闭馆。
-- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/rwjd/content/post_11020989.html
+- 来源：https://www.gdmuseum.org.cn/col843/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
