@@ -647,6 +647,40 @@
    ],
    "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10483759.html",
    "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sz_szx",
+   "city": "shenzhen",
+   "hub_type": "airport",
+   "name_zh": "深圳宝安国际机场",
+   "name_en": "Shenzhen Bao'an International Airport",
+   "code": "SZX",
+   "terminals": [
+    {
+     "name": "T3",
+     "note_zh": "公共交通入口在地面交通中心。",
+     "note_en": null
+    },
+    {
+     "name": "卫星厅",
+     "note_zh": "从 T3 安检后按登机口信息乘机场捷运。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "从地面交通中心坐地铁11号线，可到福田。"
+   ],
+   "to_city_en": [
+    "Take Metro Line 11 from the Ground Transportation Center to Futian."
+   ],
+   "foreigner_tips_zh": [
+    "去 T3 坐11号线，在「机场」站下车。看清地铁站名，福永方向另有「机场北」站。"
+   ],
+   "foreigner_tips_en": [
+    "For T3, take Line 11 to Airport (机场). Airport North (机场北), toward Fuyong, is a separate stop."
+   ],
+   "official_url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html",
+   "checked_on": "2026-11-27"
   }
  ]
 }

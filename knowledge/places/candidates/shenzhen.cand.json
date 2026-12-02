@@ -1154,7 +1154,7 @@
     {
       "id": "pl_sz_coastal_city_nanshan",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_coastal_city_nanshan",
         "city": "shenzhen",
@@ -1224,7 +1224,7 @@
     {
       "id": "pl_sz_coco_park_futian",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_coco_park_futian",
         "city": "shenzhen",
@@ -3228,7 +3228,7 @@
     {
       "id": "pl_sz_foo_futian",
       "source_file": "C8/shenzhen-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_foo_futian",
         "city": "shenzhen",
@@ -7884,7 +7884,7 @@
     {
       "id": "pl_sz_k11_ecoast_shekou",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_k11_ecoast_shekou",
         "city": "shenzhen",
@@ -8406,7 +8406,7 @@
     {
       "id": "pl_sz_lianhuashan",
       "source_file": "C1/shenzhen.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_lianhuashan",
         "city": "shenzhen",
@@ -8734,7 +8734,7 @@
     {
       "id": "pl_sz_luohu_mixc_shop",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_luohu_mixc_shop",
         "city": "shenzhen",
@@ -8863,7 +8863,7 @@
     {
       "id": "pl_sz_luohuruiji",
       "source_file": "C8/shenzhen-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_luohuruiji",
         "city": "shenzhen",
@@ -9400,7 +9400,7 @@
     {
       "id": "pl_sz_mixc_world_sz_shops",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_mixc_world_sz_shops",
         "city": "shenzhen",
@@ -10631,7 +10631,7 @@
     {
       "id": "pl_sz_qianhai_uniwalk",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_qianhai_uniwalk",
         "city": "shenzhen",
@@ -12143,7 +12143,7 @@
     {
       "id": "pl_sz_shenzhen_bay_mixc",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_shenzhen_bay_mixc",
         "city": "shenzhen",
@@ -12570,7 +12570,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪官方近期样本落到 500 元下方，需对照稿件所用日期与档位"
     },
     {
       "id": "pl_sz_shenzhendong",
@@ -13849,7 +13850,7 @@
     {
       "id": "pl_sz_szx",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_szx",
         "city": "shenzhen",
