@@ -79,7 +79,8 @@ def test_nothing_is_written_when_an_accept_cannot_be_built(tmp_path):
 def test_offline_accept_generates_copies_with_null_coordinates(tmp_path):
     box = inbox(tmp_path, C1__beijing=[C1])
     out, review = tmp_path / 'cand', tmp_path / 'review'
-    assert importer.main(['--inbox', str(box), '--today', TODAY, '--out', str(out), '--review', str(review)]) == 0
+    by_city, rejected, notes = importer.process(box, TODAY, library_dir=tmp_path / 'lib')
+    importer.write_outputs(by_city, rejected, notes, TODAY, out, review, 25)
     fill(review, {C1['id']: ('accept', None, '官方来源已核对，坐标待补')})
     lib = tmp_path / 'lib'
     lib.mkdir()

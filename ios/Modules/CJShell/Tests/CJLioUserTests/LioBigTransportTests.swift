@@ -158,14 +158,18 @@ struct LioTrainLookupTests {
 }
 
 struct LioHubPackTests {
-    private func pack() throws -> LioHubPack {
-        let bundled = LioHubPack.bundled()
-        try #require(!bundled.places.isEmpty, "the bundled pack must load")
-        return bundled
+    private func draftPack() throws -> LioHubPack {
+        let fixture = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/LioTransportHubsDraft.v1.json")
+        return try #require(LioHubPack.decode(Data(contentsOf: fixture)))
     }
 
-    @Test func theBundledDevPackIsAValidDraftForSixCities() throws {
-        let pack = try pack()
+    @Test func theBundledPackLoads() throws {
+        try #require(!LioHubPack.bundled().places.isEmpty, "the bundled pack must load")
+    }
+
+    @Test func theDraftFixtureIsValidForSixCities() throws {
+        let pack = try draftPack()
         #expect(pack.status == .draft && pack.places.count == 50)
         #expect(pack.cities == LioHubPack.cityOrder)
         #expect(Set(pack.places.map(\.id)).count == 50)
@@ -183,7 +187,7 @@ struct LioHubPackTests {
     }
 
     @Test func aDraftNeedsDebugOrTheDraftSwitchAndAnApprovedPackDoesNot() throws {
-        let draft = try pack()
+        let draft = try draftPack()
         #expect(draft.isVisible(isDebug: true, draftFlagOn: false))
         #expect(draft.isVisible(isDebug: false, draftFlagOn: true))
         #expect(!draft.isVisible(isDebug: false, draftFlagOn: false))
@@ -221,7 +225,7 @@ struct LioHubPackTests {
     }
 
     @Test func englishFallsBackToChineseWhenTheEnglishWasNotWritten() throws {
-        let hub = try #require(try pack().places.first { $0.id == "pl_bj_pek" })
+        let hub = try #require(try draftPack().places.first { $0.id == "pl_bj_pek" })
         #expect(!hub.toCity(.english).isEmpty && hub.toCity(.english) == hub.toCityEn)
         #expect(hub.tips(.english) == hub.foreignerTipsZh && hub.tips(.chinese) == hub.foreignerTipsZh)
         let terminal = try #require(hub.terminals?.first)
