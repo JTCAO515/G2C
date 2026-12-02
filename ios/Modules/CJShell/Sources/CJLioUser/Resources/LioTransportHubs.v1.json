@@ -461,6 +461,192 @@
    ],
    "official_url": "https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html",
    "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_gz_can",
+   "city": "guangzhou",
+   "hub_type": "airport",
+   "name_zh": "广州白云国际机场",
+   "name_en": "Guangzhou Baiyun International Airport",
+   "code": "CAN",
+   "terminals": [
+    {
+     "name": "T2",
+     "note_zh": "地铁机场北站连接该航站楼。",
+     "note_en": null
+    },
+    {
+     "name": "T3",
+     "note_zh": "综合交通中心连接城际白云机场东站，可换乘高增接驳公交。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "T2 可从机场北站乘地铁3号线。",
+    "T3 可乘城际铁路，或先坐接驳公交到高增换地铁。"
+   ],
+   "to_city_en": [
+    "From Terminal 2, take Metro Line 3 at Airport North.",
+    "From Terminal 3, take intercity rail or catch a shuttle bus to Gaozeng Metro Station."
+   ],
+   "foreigner_tips_zh": [
+    "T2 和 T3 的进城方式不同。出发前按航司通知确认航站楼，坐城际时核对「白云机场东」站名。"
+   ],
+   "foreigner_tips_en": [
+    "T2 and T3 have different routes into town. Confirm your terminal with the airline. For intercity rail at T3, look for 白云机场东."
+   ],
+   "official_url": "https://www.baiyunairport.com/guide/terminals?urlKey=terminals_en",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_gz_guangzhoubaiyun",
+   "city": "guangzhou",
+   "hub_type": "rail",
+   "name_zh": "广州白云站",
+   "name_en": "Guangzhou Baiyun Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可经石槎路、棠颂路乘车接驳。"
+   ],
+   "to_city_en": [
+    "Road access is available via Shicha Road and Tangsong Road."
+   ],
+   "foreigner_tips_zh": [
+    "「广州白云站」是铁路站。叫车时用铁路站中文全名。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "For a ride to the railway station, use the full Chinese name 广州白云站.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_gz_guangzhoubei",
+   "city": "guangzhou",
+   "hub_type": "rail",
+   "name_zh": "广州北站",
+   "name_en": "Guangzhou North Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可在花都换乘地铁或城际列车。"
+   ],
+   "to_city_en": [
+    "Transfer to the metro or intercity rail in Huadu."
+   ],
+   "foreigner_tips_zh": [
+    "转乘机场交通前，先确认航空航站楼和对应城际车站。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "If you are continuing to the airport, check your flight terminal and the intercity station that serves it.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtj.gz.gov.cn/gkmlpt/content/8/8494/post_8494489.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_gz_guangzhoudong",
+   "city": "guangzhou",
+   "hub_type": "rail",
+   "name_zh": "广州东站",
+   "name_en": "Guangzhou East Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁1号线可到广州东站。"
+   ],
+   "to_city_en": [
+    "Metro Line 1 serves Guangzhou East Railway Station."
+   ],
+   "foreigner_tips_zh": [
+    "转去香港时先确认车票上的始发站和检票口。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Heading to Hong Kong? Confirm your departure station on the ticket, then check the boarding gate at the station.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_gz_guangzhounan",
+   "city": "guangzhou",
+   "hub_type": "rail",
+   "name_zh": "广州南站",
+   "name_en": "Guangzhou South Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁2号线可进中心城区。"
+   ],
+   "to_city_en": [
+    "Take Metro Line 2 into central Guangzhou."
+   ],
+   "foreigner_tips_zh": [
+    "去广州南站前看清票面，广州站与广州南站相距较远。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Check the station on your ticket before leaving. Guangzhou South is some distance from Guangzhou Railway Station.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_gz_guangzhouzhan",
+   "city": "guangzhou",
+   "hub_type": "rail",
+   "name_zh": "广州站",
+   "name_en": "Guangzhou Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁2号线可在广州火车站换乘。"
+   ],
+   "to_city_en": [
+    "Metro Line 2 serves Guangzhou Railway Station."
+   ],
+   "foreigner_tips_zh": [
+    "给司机看中文「广州站」及车次。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Show your driver 广州站 and your train number.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_gz_xintang",
+   "city": "guangzhou",
+   "hub_type": "rail",
+   "name_zh": "广州新塘站",
+   "name_en": "Guangzhou Xintang Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "附近可换乘穗深城际新塘南站。"
+   ],
+   "to_city_en": [
+    "The Guangzhou–Shenzhen Intercity Railway is a short transfer away at Xintang South."
+   ],
+   "foreigner_tips_zh": [
+    "国铁新塘和城际新塘南的票面不同，换乘时分别核对站名和运营方。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "When transferring between Xintang and Xintang South, check the station name and rail operator on each ticket.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10483759.html",
+   "checked_on": "2026-11-27"
   }
  ]
 }

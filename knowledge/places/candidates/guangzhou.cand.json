@@ -1385,7 +1385,7 @@
     {
       "id": "pl_gz_can",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_can",
         "city": "guangzhou",
@@ -2469,7 +2469,7 @@
     {
       "id": "pl_gz_daxuechengyuelexuan",
       "source_file": "C8/guangzhou-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_daxuechengyuelexuan",
         "city": "guangzhou",
@@ -3983,7 +3983,7 @@
     {
       "id": "pl_gz_guangdong_bowuguan",
       "source_file": "C1/guangzhou.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangdong_bowuguan",
         "city": "guangzhou",
@@ -4160,7 +4160,7 @@
     {
       "id": "pl_gz_guangdong_meishuguan",
       "source_file": "C1/guangzhou.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangdong_meishuguan",
         "city": "guangzhou",
@@ -4821,7 +4821,7 @@
     {
       "id": "pl_gz_guangzhou_ta",
       "source_file": "C1/guangzhou.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangzhou_ta",
         "city": "guangzhou",
@@ -5053,7 +5053,7 @@
     {
       "id": "pl_gz_guangzhoubaiyun",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangzhoubaiyun",
         "city": "guangzhou",
@@ -5121,7 +5121,7 @@
     {
       "id": "pl_gz_guangzhoubei",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangzhoubei",
         "city": "guangzhou",
@@ -5191,7 +5191,7 @@
     {
       "id": "pl_gz_guangzhoudong",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangzhoudong",
         "city": "guangzhou",
@@ -5326,7 +5326,7 @@
     {
       "id": "pl_gz_guangzhounan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangzhounan",
         "city": "guangzhou",
@@ -5396,7 +5396,7 @@
     {
       "id": "pl_gz_guangzhouzhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_guangzhouzhan",
         "city": "guangzhou",
@@ -5547,7 +5547,7 @@
     {
       "id": "pl_gz_gztkh_shops",
       "source_file": "C8/guangzhou-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_gztkh_shops",
         "city": "guangzhou",
@@ -10811,7 +10811,7 @@
     {
       "id": "pl_gz_nanyue_wanggong",
       "source_file": "C1/guangzhou.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_nanyue_wanggong",
         "city": "guangzhou",
@@ -10934,7 +10934,7 @@
     {
       "id": "pl_gz_nanyue_wangmu",
       "source_file": "C1/guangzhou.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_nanyue_wangmu",
         "city": "guangzhou",
@@ -11885,7 +11885,7 @@
     {
       "id": "pl_gz_patina_zhujiangdong",
       "source_file": "C8/guangzhou-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_patina_zhujiangdong",
         "city": "guangzhou",
@@ -14182,7 +14182,7 @@
     {
       "id": "pl_gz_teemall_tianhe",
       "source_file": "C8/guangzhou-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_teemall_tianhe",
         "city": "guangzhou",
@@ -15299,7 +15299,7 @@
     {
       "id": "pl_gz_xintang",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_xintang",
         "city": "guangzhou",
@@ -15843,7 +15843,7 @@
     {
       "id": "pl_gz_yizhen_zhujiangxi",
       "source_file": "C8/guangzhou-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_yizhen_zhujiangxi",
         "city": "guangzhou",
