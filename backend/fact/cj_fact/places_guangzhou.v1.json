@@ -393,7 +393,16 @@
       "foreigner_tips_en": [
         "T2 and T3 have different routes into town. Confirm your terminal with the airline. For intercity rail at T3, look for 白云机场东."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.377894,
+          "lng": 113.304651
+        },
+        "amap_id": "B00140NZIQ",
+        "amap_name": "广州白云国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -799,7 +808,16 @@
           "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.039546,
+          "lng": 113.405935
+        },
+        "amap_id": "B0FFFABDXL",
+        "amap_name": "广州大学城雅乐轩酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -996,6 +1014,681 @@
       }
     },
     {
+      "id": "pl_gz_exp_canton_tower_river_evening",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "海心桥",
+      "name_en": "Canton Tower and Haixinsha Waterfront at Night",
+      "aliases_zh": [
+        "广州塔至海心沙滨水夜间步行"
+      ],
+      "aliases_en": [],
+      "address_zh": "海珠区阅江西路广州塔旁海心桥南端",
+      "address_en": null,
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html"
+        ]
+      },
+      "official_url": "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+      "sources": [
+        "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
+        "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_11009341.html",
+        "https://lyylj.gz.gov.cn/zhzx/zwyw/content/post_3028053.html",
+        "https://apply.planning.org.cn/line.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": "海心桥每日07:00–23:00，22:45停止上桥；临时管制看当日公告。",
+      "hours_source": "https://apply.planning.org.cn/line.htm",
+      "intro_short_zh": "从广州塔旁走上海心桥，沿珠江到海心沙看夜景。",
+      "intro_short_en": "Cross Haixin Bridge beside Canton Tower for an evening walk toward Haixinsha.",
+      "intro_long_zh": "从广州塔旁的南端上桥，过江到二沙岛东端，再沿滨水步道与连桥往海心沙走。沿途能回望广州塔和看珠江新城的灯光。",
+      "intro_long_en": "Start at the south end of Haixin Bridge beside Canton Tower. Cross to the east end of Ersha Island, then follow the riverside paths and footbridges to Haixinsha.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.107118,
+          "lng": 113.31951
+        },
+        "amap_id": "B0HU17BY3I",
+        "amap_name": "海心桥",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广州市规划资源局、市文旅与林业园林资料确认海心桥、二沙岛至海心沙岸上步行，坐标采用桥的高德点位。 规划学会广州东段调研资料列海心桥通行时段及最晚登桥时间，仅用于海心桥。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_chimelong_circus",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广州长隆国际大马戏",
+      "name_en": "Chimelong International Circus in Guangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市番禺区汉溪大道东299号长隆国际大马戏",
+      "address_en": null,
+      "district_zh": "番禺区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chimelong.com/gz/circus/"
+        ]
+      },
+      "official_url": "https://www.chimelong.com/gz/circus/",
+      "sources": [
+        "https://www.chimelong.com/gz/circus/",
+        "https://www.chimelong.com/group/contact/?from=group",
+        "https://www.chimelong.com/gz/traffic/type_7.html",
+        "https://www.chimelong.com/gz/circus/question/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "官网列常规19:30开演、17:00开园；购票和入场以所选日期及场次为准。",
+      "hours_source": "https://www.chimelong.com/gz/circus/",
+      "intro_short_zh": "在番禺长隆看马戏杂技，按选定场次进场。",
+      "intro_short_en": "See acrobatics at the Chimelong circus in Panyu. Check the day’s showtime.",
+      "intro_long_zh": "演出在广州番禺长隆的大马戏场馆。先在长隆官网选场次，再看当天的入场安排；从汉溪长隆地铁站出发可查询度假区接驳。",
+      "intro_long_en": "Pick a performance at the Guangzhou circus venue on Chimelong’s website. Check admission for that session and look up the resort shuttle from Hanxi Changlong metro.",
+      "booking": "recommended",
+      "booking_channel_zh": "长隆官网、官方小程序或马戏现场售票处",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.00342,
+          "lng": 113.331398
+        },
+        "amap_id": "B00140UE18",
+        "amap_name": "长隆国际大马戏",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "长隆自营演出页与高德 close 同指汉溪大道299号长隆国际大马戏；简介提示按官方排期。 长隆产品页区分常规时间和加场，复核10月最新活动亦有加开16:30，仍请按所选场次。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_guangdong_ich_workshops",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广东省非物质文化遗产馆工坊",
+      "name_en": "Hands-On Crafts at Guangdong’s Heritage Museum",
+      "aliases_zh": [
+        "广东省非物质文化遗产馆",
+        "广东省非遗馆手作工坊"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区白鹅潭南路19号之二广东省非物质文化遗产馆",
+      "address_en": "Guangdong Intangible Cultural Heritage Museum, 19-2 Bai’etan South Road, Liwan, Guangzhou",
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+      "sources": [
+        "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html",
+        "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+        "https://www.gdmoa.org/Media_Center/Notice/2025/202501/t20250122_17967.html",
+        "https://gjjy.gduf.edu.cn/info/1063/2194.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "workshop",
+      "hours_zh": "馆区周二至周日09:00–17:00，工坊按当期安排",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+      "intro_short_zh": "在白鹅潭省非遗馆看广东工艺，工坊活动按馆方排期。",
+      "intro_short_en": "Check the schedule for hands-on crafts at the Bai’etan heritage museum.",
+      "intro_long_zh": "在白鹅潭大湾区艺术中心找广东省非遗馆。馆里可看香云纱等广东工艺，想参加手作先查开放场次和语言。线上预约不便时，可向馆方询问少量现场名额。",
+      "intro_long_en": "Find the Guangdong heritage museum at the Bai’etan arts centre. See regional crafts such as gambiered silk, and confirm workshop times and language before visiting. Ask the museum about limited walk-up reservations if needed.",
+      "booking": "required",
+      "booking_channel_zh": "白鹅潭大湾区艺术中心预约小程序，不便线上预约可先询馆方",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.101403,
+          "lng": 113.239316
+        },
+        "amap_id": "B0I3FMQ7BJ",
+        "amap_name": "广东省非物质文化遗产馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅目录核对白鹅潭南路19号之二及馆时，官方预约须知列不能线上预约人士的少量现场名额。广东金融学院国际教育学院记录2026年11月外国学生在该馆参加工坊。高德同门牌省非遗馆，工艺活动按馆方公告。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_guangdong_puppet_stage",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广东省木偶艺术剧院木偶戏",
+      "name_en": "Guangdong Puppet Art Theatre Performances",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "洪德路43–51号",
+      "address_en": null,
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.haizhu.gov.cn/gzhzwglt/gkmlpt/content/10/10961/post_10961637.html",
+          "https://www.haizhu.gov.cn/hzdt/tzgg/qttz/content/post_10883541.html"
+        ]
+      },
+      "official_url": "https://www.gdmuou.net/",
+      "sources": [
+        "https://www.haizhu.gov.cn/gzhzwglt/gkmlpt/content/10/10961/post_10961637.html",
+        "https://www.haizhu.gov.cn/hzdt/tzgg/qttz/content/post_10883541.html",
+        "https://www.gdmuou.net/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到同福西附近的剧场看岭南木偶戏",
+      "intro_short_en": "See Guangdong puppetry at a theatre near Tongfuxi",
+      "intro_long_zh": "到同福西附近的剧场看岭南木偶戏。不同剧目会用到不同木偶和舞台布景，购票前先看剧院公布的场次和建议年龄。",
+      "intro_long_en": "See Guangdong puppetry at a theatre near Tongfuxi. The puppets and sets vary by programme. Check the show dates and suggested ages before choosing your tickets.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.103891,
+          "lng": 113.252107
+        },
+        "amap_id": "B00141IL2N",
+        "amap_name": "广东省木偶艺术剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "海珠区公开的木偶剧演出许可与高德 close 均为洪德路43–51号，运营方官网确认剧团与木偶戏。 排期依剧目和售票日期变化；官网联系地址和公演许可的观众到访门牌不同，用许可洪德路43–51号，固定时段留空。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_guangfutai_cantonese_opera",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "粤剧艺术博物馆广福台展演",
+      "name_en": "Cantonese Opera at Guangfu Stage",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区恩宁路127号粤剧艺术博物馆广福台",
+      "address_en": null,
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html"
+        ]
+      },
+      "official_url": "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html",
+      "sources": [
+        "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html",
+        "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
+        "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html",
+        "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10858082.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "博物馆周二至周日09:00–21:00，20:30停止入馆（周一闭馆，法定节假日除外）；演出看当日公告。",
+      "hours_source": "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10858082.html",
+      "intro_short_zh": "到粤剧艺术博物馆的水上戏台听粤剧粤曲。",
+      "intro_short_en": "Listen to Cantonese opera at the museum’s stage by the water.",
+      "intro_long_zh": "恩宁路的粤剧艺术博物馆在园林水边设有广福台，定期安排粤剧粤曲。到馆后看当天公告，留些时间在园中找戏台。",
+      "intro_long_en": "Find Guangfu Stage beside the pond in the Cantonese Opera Art Museum on Enning Road. Check the museum’s daily notice for a performance before you visit.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.115423,
+          "lng": 113.238235
+        },
+        "amap_id": "B0FFF2FCXB",
+        "amap_name": "粤剧艺术博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "荔湾区博物馆资料确认恩宁路127号的馆内广福台展演；高德 weak 同一粤剧艺术博物馆与门牌，具体安排见馆方。 荔湾区2026公共文化设施表列馆时，演出节目单按月更新，节庆场次会调整。仅指定博物馆入馆时段。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_guanghui_porcelain",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广辉彩瓷非遗广彩体验馆",
+      "name_en": "Guanghui Canton Porcelain Studio",
+      "aliases_zh": [
+        "广辉彩瓷工作室"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区恩宁路121号101房，粤剧艺术博物馆西南门旁",
+      "address_en": "Room 101, 121 Enning Road, beside the southwest entrance of the Cantonese Opera Art Museum, Liwan, Guangzhou",
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gzass.gd.cn/gzsky/contents/18/73777.html"
+        ]
+      },
+      "official_url": "https://www.gzass.gd.cn/gzsky/contents/18/73777.html",
+      "sources": [
+        "https://www.gzass.gd.cn/gzsky/contents/18/73777.html",
+        "https://wglj.gz.gov.cn/zlxz/content/post_10609532.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在永庆坊看广彩瓷杯上的荔枝纹样和描金。",
+      "intro_short_en": "See lychee patterns and gilt outlines on Canton porcelain at this studio.",
+      "intro_long_zh": "在恩宁路121号找广辉彩瓷工作室，看白瓷坯上怎样描线、填色。想动手画杯子，可先问工作室当天是否有可参加的体验。",
+      "intro_long_en": "Visit the Guanghui studio on Enning Road to see how a white porcelain blank is outlined and painted. Ask in advance whether a hands-on session is available.",
+      "booking": "recommended",
+      "booking_channel_zh": "动手体验可事先向广辉彩瓷工作室确认",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114557,
+          "lng": 113.237921
+        },
+        "amap_id": "B0G3RCC7XP",
+        "amap_name": "广辉彩瓷非遗广彩体验馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广州市社科院的原发记录确认2026年伦敦代表团到永庆坊这家工作室体验彩绘；市文旅局非遗名录确认传承人与技艺。高德精确同名，地址在恩宁路121号101房。未把交流活动的时段当成散客固定课。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_guangzhou_city_ich_workshop",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广州市文化馆非遗展教活动",
+      "name_en": "Heritage Demonstrations at Guangzhou Cultural Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市海珠区新滘中路288号广州市文化馆新馆",
+      "address_en": "Guangzhou Cultural Centre, 288 Xinjiao Middle Road, Haizhu, Guangzhou",
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html",
+        "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10424870.html",
+        "https://wglj.gz.gov.cn/ggfw/whl/bywhhdpq/content/post_11127675.html",
+        "https://wglj.gz.gov.cn/gkmlpt/content/10/10366/post_10366135.html",
+        "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_10695302.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "workshop",
+      "hours_zh": "馆区周二至周日09:00–17:30，周一闭馆，活动按当期公告",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10424870.html",
+      "intro_short_zh": "到广州市文化馆中心阁看广州非遗展，再按当期节目选体验。",
+      "intro_short_en": "See local crafts in the main pavilion. Check the schedule for hands-on sessions.",
+      "intro_long_zh": "到新滘中路288号的广州市文化馆，在中心阁看《花城百花开》常设非遗展。专题展会配套讲座或工艺体验，先预约参观，再按当期活动说明报名。",
+      "intro_long_en": "Visit the main pavilion at 288 Xinjiao Middle Road for the permanent Guangzhou heritage exhibition. Reserve your visit first, then check whether a craft session needs a separate booking.",
+      "booking": "required",
+      "booking_channel_zh": "广州市文化馆微信公众号预约进馆，活动另看当期安排",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.075673,
+          "lng": 113.329381
+        },
+        "amap_id": "B0IR9AP58S",
+        "amap_name": "广州市文化馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "主管部门目录给海珠新滘中路288号与馆区时段，长期展位于中心阁，官方12月排期入口可查活动。市文旅说明护照可用于预约。高德同名同门牌新馆，排除先烈中路旧点。 已有景点条目负责场馆名称，体验条目保留展教名称，高德锚定同一场馆。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_haisi_fu_dinner_show",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "黄埔《海丝赋》主题餐秀",
+      "name_en": "Maritime Silk Road Dinner Show in Huangpu",
+      "aliases_zh": [
+        "海丝赋·餐秀"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市黄埔区长洲岛金洲北路175号之四，隆平院士港二期",
+      "address_en": "Longping Academician Port Phase II, 175-4 Jinzhou North Road, Changzhou Island, Huangpu, Guangzhou",
+      "district_zh": "黄埔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hpculturegroup.com/page/12.htm"
+        ]
+      },
+      "official_url": "https://www.hpculturegroup.com/page/12.htm",
+      "sources": [
+        "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html",
+        "https://www.hpculturegroup.com/page/12.htm",
+        "https://www.hp.gov.cn/gzjg/qzfgwhgzbm/qwhgdlyj/xxgk/content/post_10887951.html",
+        "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10905394.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在长洲岛边用餐边看海上丝路故事，先查餐秀当期档期。",
+      "intro_short_en": "See a maritime Silk Road dinner show on Changzhou Island. Check current dates.",
+      "intro_long_zh": "到长洲岛隆平院士港二期看《海丝赋》。舞台和席间表演讲广州港与海上贸易，餐食随所订场次。先核票种、菜单和当期语言安排。",
+      "intro_long_en": "Watch Hai Si Fu on Changzhou Island. Staged scenes tell stories of Guangzhou’s port and maritime trade while dinner is served. Check the ticket, menu and language arrangements before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": 80,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.076454,
+          "lng": 113.430724
+        },
+        "amap_id": "B0MGDCR7WR",
+        "amap_name": "海丝赋·餐秀",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "制作方黄埔文化集团的官方介绍确认80分钟及各地观众到访。黄埔文旅行政许可列金洲北路175号之四和至2026年底的许可期间，市商务局公示地点为隆平院士港二期，高德实测同名同门牌。票和以后档期向经营方核对。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_jixiangfang_nanyue",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广州塔码头「吉祥舫」南越主题夜航",
+      "name_en": "Jixiang Cruise from Canton Tower Pier",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "海珠区阅江西路广州塔东北侧珠江岸边，广州塔码头5号登船口",
+      "address_en": null,
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10911009.html"
+        ]
+      },
+      "official_url": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10911009.html",
+      "sources": [
+        "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10911009.html",
+        "https://wglj.gz.gov.cn/attachment/8/8068/8068687/10987760.pdf",
+        "https://gwj.gz.gov.cn/ghzt/zdjsxm/content/post_11071076.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从广州塔码头登吉祥舫，沿珠江看夜景和南越主题舞乐。",
+      "intro_short_en": "Board Jixiang at Canton Tower Pier for river views and a Nanyue-themed show.",
+      "intro_long_zh": "去广州塔东北侧珠江岸边的广州塔码头，文旅资料标明5号登船口。购票时核对船名、场次和是否包含演出。",
+      "intro_long_en": "Find the pier on the river northeast of Canton Tower. The city brochure lists Boarding Gate 5. Check the boat, sailing and show access when you book.",
+      "booking": "required",
+      "booking_channel_zh": "广州水上游官方售票，选广州塔码头「吉祥舫」",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.107407,
+          "lng": 113.327096
+        },
+        "amap_id": "B0FFJCE769",
+        "amap_name": "广州塔码头",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市港务确认该船在广州塔码头启航，市文旅资料核到5号登船口，自营票页有演艺航班；高德命中广州塔东北珠江岸边同名码头。 港务局资料确认营运，广州文旅资料确认5号登船口；每班售票时间随日期调整，未填固定开航时段。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_lizhiwan_canal_boat",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "荔枝湾游船（永庆坊码头）",
+      "name_en": "Xiguan Canal Boat on Lizhiwan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "荔湾区恩宁路永庆坊二期码头",
+      "address_en": null,
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://swj.gz.gov.cn/swyw/gqsw/content/post_11101098.html"
+        ]
+      },
+      "official_url": "https://swj.gz.gov.cn/swyw/gqsw/content/post_11101098.html",
+      "sources": [
+        "https://swj.gz.gov.cn/swyw/gqsw/content/post_11101098.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930795.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在永庆坊二期码头找荔枝湾画舫，沿涌看西关桥景。",
+      "intro_short_en": "Board at Yongqingfang for a canal ride under the footbridges of old Xiguan.",
+      "intro_long_zh": "从永庆坊二期沿水走到码头，先看现场班次与购票安排。画舫在荔枝湾涌航行，沿途会经过几个西关步行桥。",
+      "intro_long_en": "Follow the waterfront in the eastern part of Yongqingfang to the pier. Check the day’s departures there. The boat passes several of Xiguan’s footbridges along the canal.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114548,
+          "lng": 113.239891
+        },
+        "amap_id": "B0HKOAG7SE",
+        "amap_name": "荔枝湾游船(永庆坊码头)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "荔湾区水务局2026年11月现场记载画舫停靠永庆坊二期码头；高德命中同名码头，排除龙津西路及荔湾湖的其他码头。 市水务局近期资料确认永庆坊二期登船位置；未核得运营方公开的现行班表，固定时段留空。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_tianzi_floating_yum_cha",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "天字码头珠水百年水上茶居",
+      "name_en": "Floating Yum Cha from Tianzi Pier",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区沿江中路200号天字码头内",
+      "address_en": "Inside Tianzi Pier, 200 Yanjiang Middle Road, Yuexiu, Guangzhou",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html"
+        ]
+      },
+      "official_url": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
+      "sources": [
+        "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
+        "https://www.gzbus.com/ssjt/index.aspx",
+        "https://wglj.gz.gov.cn/gzdt/zwxx/content/post_8820026.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从天字码头登船，在珠江上喝广式早茶。",
+      "intro_short_en": "Board at Tianzi Pier for Cantonese tea and dim sum on the Pearl River.",
+      "intro_long_zh": "在天字码头找「珠水百年·水上茶居」日游航次。船上提供广式茶点，出发码头和开船时间以当期票面为准。",
+      "intro_long_en": "Look for the daytime Floating Yum Cha sailing from Tianzi Pier. Cantonese dim sum is served on board. Check the pier and sailing time on your ticket.",
+      "booking": "required",
+      "booking_channel_zh": "向天字码头运营方确认并预订「珠水百年·水上茶居」日游航次",
+      "duration_minutes": 60,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114766,
+          "lng": 113.271198
+        },
+        "amap_id": "B0HG6CFO9B",
+        "amap_name": "广州好·水上茶居(天字码头店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅局原发明记「珠水百年·水上茶居」在天字码头，广州公交集团水上交通页列该产品，2026市港务局记录同主题船在营。高德专属水上茶居对应沿江中路200号天字码头。船舶和时刻按当天票面。"
+      }
+    },
+    {
       "id": "pl_gz_friendship_huanshi_extra",
       "city": "guangzhou",
       "category": "shopping",
@@ -1163,7 +1856,16 @@
       "intro_long_en": "Explore Guangdong's history and crafts at the provincial museum. Choose a permanent collection that interests you before deciding how much time to allow for temporary exhibitions.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114763,
+          "lng": 113.326369
+        },
+        "amap_id": "B00140U6L3",
+        "amap_name": "广东省博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1219,7 +1921,16 @@
       "intro_long_en": "See exhibitions at Guangdong Museum of Art in Bai'etan. Pair one or two galleries with a riverfront walk around the larger art center.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.101031,
+          "lng": 113.240088
+        },
+        "amap_id": "B0IUKSL389",
+        "amap_name": "广东美术馆(白鹅潭馆区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1672,7 +2383,16 @@
       "intro_long_en": "See Canton Tower's narrow waist above the Pearl River. Start across the river for the whole outline and then look up at the tower's lattice from the base.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.106428,
+          "lng": 113.324521
+        },
+        "amap_id": "B00140WBI1",
+        "amap_name": "广州塔",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1794,7 +2514,16 @@
         "For a ride to the railway station, use the full Chinese name 广州白云站.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.19091,
+          "lng": 113.246341
+        },
+        "amap_id": "B0FFLHQPEP",
+        "amap_name": "广州白云站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1848,7 +2577,16 @@
         "If you are continuing to the airport, check your flight terminal and the intercity station that serves it.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.377273,
+          "lng": 113.203846
+        },
+        "amap_id": "B00140UERW",
+        "amap_name": "广州北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1902,7 +2640,16 @@
         "Heading to Hong Kong? Confirm your departure station on the ticket, then check the boarding gate at the station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.150588,
+          "lng": 113.324964
+        },
+        "amap_id": "B00140TY64",
+        "amap_name": "广州东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1956,7 +2703,16 @@
         "Check the station on your ticket before leaving. Guangzhou South is some distance from Guangzhou Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.988344,
+          "lng": 113.269097
+        },
+        "amap_id": "B00140VAP3",
+        "amap_name": "广州南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2011,7 +2767,16 @@
         "Show your driver 广州站 and your train number.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.149243,
+          "lng": 113.257331
+        },
+        "amap_id": "B00140WEW0",
+        "amap_name": "广州站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2064,7 +2829,16 @@
       "intro_short_en": "Browse fashion, beauty and design shops near Shipaiqiao.",
       "intro_long_zh": "在石牌桥一带集中逛时装、美妆与设计生活门店。按中文店名在天河路383号定位。",
       "intro_long_en": "Browse fashion, beauty and design shops near Shipaiqiao. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.134218,
+          "lng": 113.332479
+        },
+        "amap_id": "B00141JO30",
+        "amap_name": "太古汇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2393,7 +3167,16 @@
       "intro_long_en": "Explore buried palace garden remains at the Nanyue Palace site. Look for traces of water channels and layers from different periods. This is a separate stop from the royal tomb.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.126878,
+          "lng": 113.269853
+        },
+        "amap_id": "B00140USZS",
+        "amap_name": "南越王博物院(王宫展区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2467,7 +3250,16 @@
       "intro_long_en": "See finds from the Nanyue king's tomb near the burial site. Use the tomb layout to understand where objects of different materials belonged.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.137823,
+          "lng": 113.261015
+        },
+        "amap_id": "B0014021B3",
+        "amap_name": "南越王博物院(王墓展区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2715,6 +3507,367 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市商务、食安及文旅联名公示核对侨美食家沙面门店，高德精确到沙面南街52号"
+      }
+    },
+    {
+      "id": "pl_gz_service_51461e698ae7",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "百脑汇即买即退集中退付点",
+      "name_en": "Buynow Guangzhou Central Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市天河区天河路598号百脑汇一楼",
+      "address_en": null,
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://guangdong.chinatax.gov.cn/gdsw/gzsw_jcdt/2026-07/06/content_fcd90aca04614736a3f0ffcaf958471f.shtml",
+      "sources": [
+        "https://guangdong.chinatax.gov.cn/gdsw/gzsw_jcdt/2026-07/06/content_fcd90aca04614736a3f0ffcaf958471f.shtml",
+        "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10906282.html",
+        "https://guangdong.chinatax.gov.cn/gdsw/gzsw_swxw/2026-07/10/content_e88a29a2bf214e24abd6780e95912b2d.shtml",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnPc/",
+        "https://sw.gz.gov.cn/swzx/gnmy/content/post_11050788.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到天河路598号百脑汇一楼办理符合条件的购物退税。",
+      "intro_short_en": "Ask about eligible shopping refunds on level 1 of Buynow at 598 Tianhe Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理符合条件的广州市内退税商店购物。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.134543,
+          "lng": 113.33985
+        },
+        "amap_id": "B0FFHIHK5U",
+        "amap_name": "广州百脑汇店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "天河区税务局证实百脑汇一楼集中退付点，商务局和高德 weak 同指天河路598号百脑汇。 近期市商务局案例确认百脑汇退付点仍运营；公开资料未列柜台营业时间，未以商场时间代填。"
+      }
+    },
+    {
+      "id": "pl_gz_service_609579935475",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行（国贸支行）",
+      "name_en": "Bank of China, International Trade Building Branch",
+      "aliases_zh": [
+        "中国银行广州国贸大厦支行"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市天河区林和西路1号国贸大厦首层",
+      "address_en": "Ground floor, International Trade Building, 1 Linhe West Road, Tianhe, Guangzhou",
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_1.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_1.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在林和西路1号国贸大厦首层的中行柜台兑换外币现钞。",
+      "intro_short_en": "Exchange foreign cash at the ground-floor bank counter at 1 Linhe West Road.",
+      "intro_long_zh": "带有效护照或其他适用身份证件到柜台。到店前可向网点确认所持币种和办理时段。",
+      "intro_long_en": "Bring a valid passport or other accepted ID. Ask the branch which currencies it handles and when the counter is open.",
+      "services_zh": "柜台外币现钞兑换人民币。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.141552,
+          "lng": 113.323181
+        },
+        "amap_id": "B00141J6R4",
+        "amap_name": "中国银行(国贸支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。中行现行网点清单列广州市天河区林和西路1号国贸大厦首层、正常营业。真实高德 B00141J6R4 同一支行、同门牌及具体楼层或铺位，已排除工会和公益设施。中行外币兑换说明覆盖其柜台，部分币种需事前问网点。仅收录旅客现钞兑换。"
+      }
+    },
+    {
+      "id": "pl_gz_service_8ab91cc70925",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "广州白云国际机场T3航站楼出发大厅（便民寄存）",
+      "name_en": "Baiyun Airport Terminal 3 Luggage Storage",
+      "aliases_zh": [
+        "广州白云国际机场T3航站楼",
+        "白云机场T3行李寄存"
+      ],
+      "aliases_en": [],
+      "address_zh": "机场大道东888号白云机场T3航站楼四层出发大厅D区后方，失物招领柜台旁",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.gbiac.net/guide/lost_found?urlKey=lost-found",
+          "https://www.gbiac.net/airportFacility/service"
+        ]
+      },
+      "official_url": "https://www.gbiac.net/guide/lost_found?urlKey=lost-found",
+      "sources": [
+        "https://www.gbiac.net/guide/lost_found?urlKey=lost-found",
+        "https://www.gbiac.net/airportFacility/service"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到白云机场T3四层出发大厅D区后方，在失物招领柜台旁寄存行李。",
+      "intro_short_en": "Find luggage storage next to lost and found behind Area D, T3 departures, level 4.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "机场行李寄存。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.368651,
+          "lng": 113.321681
+        },
+        "amap_id": "B0HR1HCJK4",
+        "amap_name": "广州白云国际机场T3航站楼",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场官网明确T3四层D区后方失物招领处旁有行李寄存，设施页亦列寄存服务。高德取机场大道东888号的T3航站楼主体，柜台位置按官方楼层指引。 机场设施页确认行李寄存位置及楼层，未发布T3这个柜台的运行时间。"
+      }
+    },
+    {
+      "id": "pl_gz_service_9fbc5433fb2c",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "广州塔东广场（咨询）",
+      "name_en": "Canton Tower Tourist Information Center",
+      "aliases_zh": [
+        "广州塔-东广场",
+        "广州塔旅游信息咨询中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "海珠区阅江西路222号广州塔东侧首层106B商铺",
+      "address_en": null,
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_11107832.html",
+          "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_11107832.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_11107832.html",
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从广州塔东广场到首层106B，向旅游信息咨询中心问本地线路。",
+      "intro_short_en": "Ask for local travel information at unit 106B, ground floor by Canton Tower East Plaza.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.106236,
+          "lng": 113.325324
+        },
+        "amap_id": "B00141W8AO",
+        "amap_name": "广州塔-东广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅局11月18日续租成交公告确认阅江西路222号首层106B，服务名录确认在塔东。高德同门牌首层东广场为到访锚点，排除另一个广州塔旅游区咨询点。 市文旅局2026年续租成交公告确认场地和门牌，未公开咨询中心的营业时段。"
+      }
+    },
+    {
+      "id": "pl_gz_service_b21bd0e95743",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "会展中心码头旅游信息咨询中心",
+      "name_en": "Tourist Information at the Pazhou Exhibition Center Wharf",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市海珠区阅江中路382号会展中心码头",
+      "address_en": "Exhibition Center Wharf, 382 Yuejiang Middle Road, Haizhu, Guangzhou",
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+          "https://wglj.gz.gov.cn/attachment/7/7973/7973549/10683463.pdf"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+        "https://wglj.gz.gov.cn/mdjl/cjwt/ggfw/content/post_8030870.html",
+        "https://wglj.gz.gov.cn/attachment/7/7973/7973549/10683463.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在阅江中路382号会展中心码头找咨询台，问景点和游览路线。",
+      "intro_short_en": "Ask for visitor information at the Exhibition Center Wharf on Yuejiang Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "在码头的旅游咨询台询问景点、路线及本地文旅信息。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.104562,
+          "lng": 113.363287
+        },
+        "amap_id": "B0FFG7F041",
+        "amap_name": "会展中心码头",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "主管部门2022网点名录列阅江中路382号；其2024–2027服务文件明确设在会展中心码头、提供游客问询，2026部门预算列该网点。高德弱匹配正是同名会展中心码头、同一门牌。位置按实际码头咨询台，未写未确认时段或语言。"
+      }
+    },
+    {
+      "id": "pl_gz_service_f1a559dc5596",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行股份有限公司广州二沙岛支行",
+      "name_en": "Bank of China, Ersha Island Branch",
+      "aliases_zh": [
+        "中国银行广州二沙岛支行"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区渔唱街5号101房",
+      "address_en": "Unit 101, 5 Yuchang Street, Yuexiu, Guangzhou",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_2.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_2.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在二沙岛渔唱街5号的中行柜台，用外币现钞兑换人民币。",
+      "intro_short_en": "Exchange foreign cash at the Ersha Island Bank of China counter.",
+      "intro_long_zh": "带有效护照或其他适用身份证件到柜台。到店前可向网点确认所持币种和办理时段。",
+      "intro_long_en": "Bring a valid passport or other accepted ID. Ask the branch which currencies it handles and when the counter is open.",
+      "services_zh": "柜台外币现钞兑换人民币。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.107569,
+          "lng": 113.3086
+        },
+        "amap_id": "B0GRKU5E5L",
+        "amap_name": "中国银行股份有限公司广州二沙岛支行",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。中行现行网点清单列广州市越秀区渔唱街5号101房、正常营业。真实高德 B0GRKU5E5L 同一支行、同门牌及具体楼层或铺位，已排除工会和公益设施。中行外币兑换说明覆盖其柜台，部分币种需事前问网点。仅收录旅客现钞兑换。"
       }
     },
     {
@@ -3032,7 +4185,16 @@
       "intro_short_en": "A Tianhe mall for shopping, a break and a meal near Tiyu Xilu.",
       "intro_long_zh": "体育西路一带可在同一座商场购物、休息与吃饭。按中文店名在天河路208号定位。",
       "intro_long_en": "A Tianhe mall for shopping, a break and a meal near Tiyu Xilu. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.132291,
+          "lng": 113.322642
+        },
+        "amap_id": "B00141UE4E",
+        "amap_name": "天河城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3232,7 +4394,16 @@
         "When transferring between Xintang and Xintang South, check the station name and rail operator on each ticket.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.134057,
+          "lng": 113.606262
+        },
+        "amap_id": "B0HGZS4309",
+        "amap_name": "广州新塘站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3292,7 +4463,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.117436,
+          "lng": 113.323402
+        },
+        "amap_id": "B00141ZEUP",
+        "amap_name": "广州四季酒店·Caffe Mondo意珍(广州四季酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",

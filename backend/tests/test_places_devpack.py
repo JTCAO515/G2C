@@ -43,6 +43,39 @@ def test_candidates_without_amap_have_a_null_location_and_still_validate(tmp_pat
     devpack.validate(pack)
 
 
+def test_pack_keeps_pending_services_with_no_english_name(tmp_path):
+    service = {
+        'id': 'pl_bj_demo_luggage', 'city': 'beijing', 'category': 'service', 'subcategory': 'luggage',
+        'name_zh': '行李寄存柜', 'address_zh': '北京市某站', 'services_zh': '自助寄存',
+        'intro_short_zh': '自助寄存行李。', 'intro_short_en': 'Store bags in self-service lockers.',
+        'checked_on': TODAY, 'confidence': 'high', 'sources': ['https://www.beijing.gov.cn/example/'],
+    }
+    named = {**service, 'id': 'pl_bj_named_luggage', 'name_zh': '寄存处', 'name_en': 'Luggage Storage'}
+    incoming = inbox(tmp_path, C11__beijing_service=[service, named])
+    by_city, rejected, _ = importer.process(incoming, TODAY, library_dir=tmp_path / 'none')
+    assert not rejected
+    candidate_dir = tmp_path / 'cand'
+    importer.write_outputs(by_city, rejected, [], TODAY, candidate_dir, tmp_path / 'review', 25)
+
+    pack = devpack.build(candidate_dir)
+    entry, named_entry = pack['places']
+    assert entry['name_en'] == entry['name_zh'] == '行李寄存柜'
+    assert named_entry['name_en'] == 'Luggage Storage'
+    stored = json.loads((candidate_dir / 'beijing.cand.json').read_bytes())['candidates']
+    unnamed = next(c for c in stored if c['id'] == service['id'])
+    assert unnamed['draft']['name_en'] is None and unnamed['status'] == 'pending'
+    devpack.validate(pack)
+    path = tmp_path / 'pack.json'
+    devpack.write(path, candidate_dir)
+    loaded = places_dev.load({'CJ_PLACES_DEV_ENABLED': '1', 'CJ_PLACES_DEV_PACK': str(path)})
+    assert places_dev.match_name(loaded, '行李寄存柜', city='beijing')['id'] == service['id']
+    assert places_dev.match_name(loaded, 'no matching place', city='beijing') is None
+
+    entry['name_en'] = None
+    with pytest.raises(placelib.Invalid, match=r'name_en'):
+        devpack.validate(pack)
+
+
 @pytest.mark.parametrize('change', [
     lambda p: p['places'][0].update(review={'status': 'approved', 'reviewer': 'JT', 'reviewed_on': '2026-11-30', 'note': None}),
     lambda p: p['places'][0].update(rank=3),
