@@ -19,7 +19,7 @@ from cj_agent.provider import DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 from cj_message.auth_boundary import Boundary
 from cj_message.travel import ABI
-from cj_usage.authorization_budget import AuthorizationBudget
+from cj_usage.authorization_budget import MODEL_PRICES,AuthorizationBudget
 from runtime_adapter.contract import encode,decode,Unavailable
 from test_lio_planning_flow import flow
 
@@ -154,7 +154,10 @@ def exercise(root,conninfo):
     cost_bytes=costs.collect(deadline=time.monotonic()+30);cost=decode(cost_bytes)
     assert cost['accounting_status']=='SETTLED'and cost['missing']==[]
     assert cost['totals']['attempts']==cost['totals']['settled']==4  # JT 2026-11-25 B: each consult = intake + detailed answer
-    assert cost['totals']['known_estimated_cny_1e7']==14000  # JT 2026-11-25 B: four fixture receipts of 100+100 tokens, 3500 each
+    # JT 2026-11-25 B: four fixture receipts of 100+100 tokens, priced at the answering model's list price
+    # (qwen4-max since #2262: 100*100+100*300 = 40000 each).
+    input_price,output_price=MODEL_PRICES[M4_MODEL]
+    assert cost['totals']['known_estimated_cny_1e7']==4*(100*input_price+100*output_price)
     assert cost['totals']['known_parent_conservative_hold_cny_1e7']==cost['totals']['unknown_hold_attempts']==0
     assert costs.collect(deadline=time.monotonic()+30)==cost_bytes
     assert model.calls==calls_before and budget.inspect()==fees_before
