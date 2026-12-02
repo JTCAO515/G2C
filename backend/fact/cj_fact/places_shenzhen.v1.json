@@ -1029,8 +1029,7 @@
       "name_zh": "观澜版画基地",
       "name_en": "Guanlan Printmaking Base",
       "aliases_zh": [
-        "观澜版画村",
-        "观澜版画原创产业基地"
+        "观澜版画村"
       ],
       "aliases_en": [],
       "address_zh": "深圳市龙华区观澜街道裕新路大水田古村落",
@@ -1085,7 +1084,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "城管和龙华区核对裕新路的观澜版画基地与古村范围，原高德点在同名本体"
+        "note": "城管与龙华区核对裕新路古村及版画基地，高德同址，保留游客常用简称「观澜版画村」"
       }
     },
     {
