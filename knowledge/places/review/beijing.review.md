@@ -1993,6 +1993,14 @@
 - 来源：https://www.boc.cn/sourcedb/operations2021/406/407/408/index_124.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 中国非遗馆手工艺体验 · Hands-On Heritage Activities at CTCM  `pl_bj_exp_ctcm_heritage_workshop`
+- experience/workshop · main · 分数 53 · 朝阳区
+- 高德：只是第一条结果，请核对（中国工艺美术馆(中国非物质文化遗产馆)，湖景东路16号(奥林匹克公园地铁站G东北口步行430米)，40.003726,116.39758）
+- 简介：在中国非遗馆活动中心选一堂传统手工课。 / Choose a traditional craft workshop at the China Traditional Culture Museum.
+- 开放时间：—
+- 来源：https://gmfyg.org.cn/service/volunteer/detail/742
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 中铁快运（北京南站营业部） · Beijing South Railway Station P3 Luggage Storage Desk  `pl_bj_service_d666b0bb8466`
 - service/luggage · main · 分数 52 · 区未知
 - 高德：名称一致（中铁快运(北京南站营业部)，右安门街道永外大街车站路12号北京南站P3地下停车场E6-02E-01正对，39.866758,116.379374）
@@ -2008,15 +2016,6 @@
 - 开放时间：—
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/407/414/index_124.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 中国非遗馆传统技艺活动 · Hands-On Heritage Activities at CTCM  `pl_bj_exp_ctcm_heritage_workshop`
-- experience/workshop · main · 分数 48 · 区未知
-- 高德：只是第一条结果，请核对（中国工艺美术馆(中国非物质文化遗产馆)，湖景东路16号(奥林匹克公园地铁站G东北口步行430米)，40.003726,116.39758）
-- 简介：看双语展签，再按官方活动安排选择手作。 / Read bilingual displays and check the museum’s hands-on programme.
-- 开放时间：—
-- 来源：https://en.gmfyg.org.cn/
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 亮马河国际风情水岸 · Liangma River Waterfront Evening Walk  `pl_bj_exp_liangma_waterfront_night_walk`
@@ -2189,12 +2188,28 @@
 - 来源：https://www.chncpa.org/cgylx/
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 燕京八绝博物馆工艺观摩 · Yanjing Eight Crafts at the Museum  `pl_bj_exp_yanjing_eight_crafts`
+- experience/craft · main · 分数 33 · 石景山区
+- 高德：只是第一条结果，请核对（北京燕京八绝博物馆，模式口大街20号，39.935599,116.16475）
+- 简介：在承恩寺的燕京八绝博物馆看北京传统工艺实物。 / See traditional Beijing crafts at the museum inside Cheng’en Temple.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 北京市珐琅厂景泰蓝体验 · Cloisonné at the Beijing Enamel Factory  `pl_bj_exp_cloisonne_enamel_factory`
 - experience/craft · main · 分数 29 · 东城区
 - 高德：只是第一条结果，请核对（北京珐琅厂，北京市东城区安乐林路10号(景泰地铁站B东北口步行340米)，39.864055,116.413373）
 - 简介：在珐琅厂看铜丝勾出花纹，再细看釉色。 / Look at the copper outlines and coloured enamel on pieces at the factory museum.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 和平菓局 · Old Beijing Street Scenes at Heping Guoju  `pl_bj_exp_hepingguoju_memory_lanes`
+- experience/cultural_walk · main · 分数 29 · 东城区
+- 高德：只是第一条结果，请核对（和平菓局老北京风物馆(北京市百货大楼店)，王府井大街253号北京市百货大楼B2层，39.913929,116.410605）
+- 简介：在王府井百货楼下走一圈，看旧北京胡同和街景。 / Walk through recreated old Beijing lanes below Wangfujing Department Store.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 龙顺成京作榫卯体验 · Beijing Joinery at Longshuncheng  `pl_bj_exp_longsun_joint_making`
@@ -2223,30 +2238,12 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 和平菓局京味街巷体验 · Old Beijing Street Scenes at Heping Guoju  `pl_bj_exp_hepingguoju_memory_lanes`
-- experience/cultural_walk · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（京味儿局烤鸭(前门店)，大栅栏街39号(大栅栏西口牌坊向北20米)，39.896175,116.394725）
-- 简介：在王府井方向看室内复刻的京味街巷。 / Explore recreated Beijing street scenes indoors at Heping Guoju.
-- 开放时间：—
-- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 马连道茶文化探访 · Maliandao Tea District Tasting Visit  `pl_bj_exp_maliandao_tea_routes`
 - experience/tea · main · 分数 23 · 区未知
 - 高德：只是第一条结果，请核对（宏亿瓷茶文化艺术中心，北京城区马连道路14号31幢，39.880658,116.326861）
 - 简介：在茶街辨别茶叶与冲泡方式。 / Explore tea shops and tasting on a Maliandao visit.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/travellinginbeijing/routes/202603/t20260323_4563917.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 燕京八绝博物馆工艺观摩 · Yanjing Eight Crafts at the Museum  `pl_bj_exp_yanjing_eight_crafts`
-- experience/craft · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（北京燕京八绝博物馆，模式口大街20号，39.935599,116.16475）
-- 简介：在固定馆内比较金漆镶嵌、玉雕等工艺。 / Compare traditional carving and lacquer crafts in one museum.
-- 开放时间：—
-- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 

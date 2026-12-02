@@ -896,6 +896,127 @@
       }
     },
     {
+      "id": "pl_bj_exp_ctcm_heritage_workshop",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国非遗馆手工艺体验",
+      "name_en": "Hands-On Heritage Activities at CTCM",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "朝阳区湖景东路16号中国工艺美术馆活动中心",
+      "address_en": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gmfyg.org.cn/service/volunteer/detail/742"
+        ]
+      },
+      "official_url": "https://gmfyg.org.cn/service/volunteer/detail/742",
+      "sources": [
+        "https://gmfyg.org.cn/service/volunteer/detail/742",
+        "https://www.gmfyg.org.cn/service/navDetail?key=visitInfo",
+        "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957897.html",
+        "https://en.gmfyg.org.cn/visit.html",
+        "https://gmfyg.org.cn/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "市政府英文问答明确非遗活动和导览仅中文，中英文标识用于展览。",
+      "subcategory": "workshop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在中国非遗馆活动中心选一堂传统手工课。",
+      "intro_short_en": "Choose a traditional craft workshop at the China Traditional Culture Museum.",
+      "intro_long_zh": "馆方活动中心发布竹编、制香等手工课，需按当期课程扫码报名。馆内有中英标识，手工课用中文授课。",
+      "intro_long_en": "Check the museum’s calendar for sessions such as bamboo weaving or incense making. Sign up separately. Museum signs are bilingual and workshops are taught in Mandarin.",
+      "booking": "required",
+      "booking_channel_zh": "中国工美馆中国非遗馆官网社教活动页扫码",
+      "duration_minutes": null,
+      "language_support": false,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.003726,
+          "lng": 116.39758
+        },
+        "amap_id": "B0HDUSK5IO",
+        "amap_name": "中国工艺美术馆(中国非物质文化遗产馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方列在营手工艺中心、预约及湖景东路16号入馆地址，英文入馆指南确认外宾预约方式，市府英文FAQ确认课程目前仅中文。高德为同门牌非遗馆。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_hepingguoju_memory_lanes",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "和平菓局",
+      "name_en": "Old Beijing Street Scenes at Heping Guoju",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "东城区王府井大街253号北京市百货大楼B2层",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html",
+      "sources": [
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html",
+        "https://jrj.beijing.gov.cn/jrgzdt/202112/t20211203_2553610.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在王府井百货楼下走一圈，看旧北京胡同和街景。",
+      "intro_short_en": "Walk through recreated old Beijing lanes below Wangfujing Department Store.",
+      "intro_long_zh": "从王府井大街253号进入北京市百货大楼，去地下二层。沿展区走一圈，看旧店招、街巷和老北京生活布景。",
+      "intro_long_en": "Go downstairs to B2 at 253 Wangfujing Street. Follow the indoor lanes to see period shop signs and recreated scenes of daily life.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.913929,
+          "lng": 116.410605
+        },
+        "amap_id": "B0HUV62822",
+        "amap_name": "和平菓局老北京风物馆(北京市百货大楼店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府近期资料核对北京市百货大楼B2的复原街巷，官方旧址名录给出王府井大街253号。高德按场地短名实查，排除前门烤鸭店。"
+      }
+    },
+    {
       "id": "pl_bj_exp_hutong_public_cooking",
       "city": "beijing",
       "category": "experience",
@@ -1317,6 +1438,66 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "国家大剧院参观官网核到本部、当周参观安排与参观票。高德 weak 是西长安街2号同名本部。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_yanjing_eight_crafts",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "燕京八绝博物馆工艺观摩",
+      "name_en": "Yanjing Eight Crafts at the Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "石景山区模式口大街20号承恩寺",
+      "address_en": null,
+      "district_zh": "石景山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
+      "sources": [
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
+        "https://english.beijing.gov.cn/latest/news/202601/t20260116_4435878.html",
+        "https://english.beijing.gov.cn/ceshilanmu1/csquickguideservicesvideodes/202401/P020240513504382149925.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在承恩寺的燕京八绝博物馆看北京传统工艺实物。",
+      "intro_short_en": "See traditional Beijing crafts at the museum inside Cheng’en Temple.",
+      "intro_long_zh": "到模式口大街20号承恩寺内的展厅，近看景泰蓝、漆器等工艺。参观票可先在馆方公众号查询；现场手作要另看排期。",
+      "intro_long_en": "Go to Cheng’en Temple at 20 Moshikou Street to see cloisonné, lacquerware and other crafts. Check tickets with the museum and ask separately about hands-on sessions.",
+      "booking": "recommended",
+      "booking_channel_zh": "「北京燕京八绝博物馆」公众号",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.935599,
+          "lng": 116.16475
+        },
+        "amap_id": "B0HBNCYXRE",
+        "amap_name": "北京燕京八绝博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "石景山区11月资料核定模式口20号承恩寺在营，市政府英文资料核对展陈和预约。高德为同名同门牌博物馆，排除异址暂停开放条目。"
       }
     },
     {

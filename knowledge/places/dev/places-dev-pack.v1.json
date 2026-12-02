@@ -1684,65 +1684,6 @@
    }
   },
   {
-   "id": "pl_bj_exp_ctcm_heritage_workshop",
-   "city": "beijing",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "中国非遗馆传统技艺活动",
-   "name_en": "Hands-On Heritage Activities at CTCM",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": true,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://en.gmfyg.org.cn/"
-    ]
-   },
-   "official_url": "https://en.gmfyg.org.cn/",
-   "sources": [
-    "https://en.gmfyg.org.cn/",
-    "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957897.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "市政府英文问答明确非遗活动和导览仅中文，中英文标识用于展览。",
-   "subcategory": "workshop",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "看双语展签，再按官方活动安排选择手作。",
-   "intro_short_en": "Read bilingual displays and check the museum’s hands-on programme.",
-   "intro_long_zh": "北京市英文问答确认馆内有中英展签，非遗活动和导览目前用中文。需要英文授课的旅客应先看清这一点。",
-   "intro_long_en": "The museum confirms bilingual display labels, but its hands-on heritage activities and tours are in Chinese. This suits visitors comfortable following demonstrations.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": false,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 40.003726,
-     "lng": 116.39758
-    },
-    "amap_id": "B0HDUSK5IO",
-    "amap_name": "中国工艺美术馆(中国非物质文化遗产馆)",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_bj_exp_daiyue_brushmaking",
    "city": "beijing",
    "category": "experience",
@@ -1847,64 +1788,6 @@
     },
     "amap_id": "B0FFGEUDBR",
     "amap_name": "北京东韵丝绸文化艺术馆",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_bj_exp_hepingguoju_memory_lanes",
-   "city": "beijing",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "和平菓局京味街巷体验",
-   "name_en": "Old Beijing Street Scenes at Heping Guoju",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
-    ]
-   },
-   "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
-   "sources": [
-    "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "cultural_walk",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在王府井方向看室内复刻的京味街巷。",
-   "intro_short_en": "Explore recreated Beijing street scenes indoors at Heping Guoju.",
-   "intro_long_zh": "北京市文旅把和平菓局列进东城传统韵味体验线路。适合用室内街景做一次较轻松的京味短停留。",
-   "intro_long_en": "Take an indoor detour to see old Beijing street scenes. The city pairs this attraction with its Dongcheng traditional culture route.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 39.896175,
-     "lng": 116.394725
-    },
-    "amap_id": "B0MALL8A94",
-    "amap_name": "京味儿局烤鸭(前门店)",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },
@@ -2187,64 +2070,6 @@
     },
     "amap_id": "B0MAMS5WH8",
     "amap_name": "荣宝斋木版水印工艺坊",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_bj_exp_yanjing_eight_crafts",
-   "city": "beijing",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "燕京八绝博物馆工艺观摩",
-   "name_en": "Yanjing Eight Crafts at the Museum",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
-    ]
-   },
-   "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
-   "sources": [
-    "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "craft",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在固定馆内比较金漆镶嵌、玉雕等工艺。",
-   "intro_short_en": "Compare traditional carving and lacquer crafts in one museum.",
-   "intro_long_zh": "北京文旅路线把燕京八绝博物馆列作传统工艺观摩点。建议把看工艺与是否开放手作分开核实。",
-   "intro_long_en": "Use this stop to compare techniques rather than simply glance at the finished objects. Check the programme if you want to make something.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 39.935599,
-     "lng": 116.16475
-    },
-    "amap_id": "B0HBNCYXRE",
-    "amap_name": "北京燕京八绝博物馆",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },

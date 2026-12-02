@@ -3541,45 +3541,48 @@
     {
       "id": "pl_bj_exp_ctcm_heritage_workshop",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_ctcm_heritage_workshop",
         "city": "beijing",
         "category": "experience",
         "tier": "main",
-        "name_zh": "中国非遗馆传统技艺活动",
+        "name_zh": "中国非遗馆手工艺体验",
         "name_en": "Hands-On Heritage Activities at CTCM",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "朝阳区湖景东路16号中国工艺美术馆活动中心",
         "address_en": null,
-        "district_zh": null,
+        "district_zh": "朝阳区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": true,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://en.gmfyg.org.cn/"
+            "https://gmfyg.org.cn/service/volunteer/detail/742"
           ]
         },
-        "official_url": "https://en.gmfyg.org.cn/",
+        "official_url": "https://gmfyg.org.cn/service/volunteer/detail/742",
         "sources": [
-          "https://en.gmfyg.org.cn/",
-          "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957897.html"
+          "https://gmfyg.org.cn/service/volunteer/detail/742",
+          "https://www.gmfyg.org.cn/service/navDetail?key=visitInfo",
+          "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957897.html",
+          "https://en.gmfyg.org.cn/visit.html",
+          "https://gmfyg.org.cn/"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "市政府英文问答明确非遗活动和导览仅中文，中英文标识用于展览。",
         "subcategory": "workshop",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "看双语展签，再按官方活动安排选择手作。",
-        "intro_short_en": "Read bilingual displays and check the museum’s hands-on programme.",
-        "intro_long_zh": "北京市英文问答确认馆内有中英展签，非遗活动和导览目前用中文。需要英文授课的旅客应先看清这一点。",
-        "intro_long_en": "The museum confirms bilingual display labels, but its hands-on heritage activities and tours are in Chinese. This suits visitors comfortable following demonstrations.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "intro_short_zh": "在中国非遗馆活动中心选一堂传统手工课。",
+        "intro_short_en": "Choose a traditional craft workshop at the China Traditional Culture Museum.",
+        "intro_long_zh": "馆方活动中心发布竹编、制香等手工课，需按当期课程扫码报名。馆内有中英标识，手工课用中文授课。",
+        "intro_long_en": "Check the museum’s calendar for sessions such as bamboo weaving or incense making. Sign up separately. Museum signs are bilingual and workshops are taught in Mandarin.",
+        "booking": "required",
+        "booking_channel_zh": "中国工美馆中国非遗馆官网社教活动页扫码",
         "duration_minutes": null,
         "language_support": false,
         "price_cny": null
@@ -3607,37 +3610,35 @@
             "lng": 116.39758
           },
           {
-            "id": "B0FFFCM1GT",
-            "name": "景泰蓝艺术博物馆",
-            "address": "北京市永定门外街道安乐林路10号景泰蓝博物馆",
-            "type": "科教文化服务;博物馆;博物馆",
-            "lat": 39.864045,
-            "lng": 116.413095
-          },
-          {
             "id": "B000A83SWT",
             "name": "中国紫檀博物馆",
             "address": "建国路23号",
             "type": "科教文化服务;博物馆;博物馆",
             "lat": 39.910684,
             "lng": 116.526055
+          },
+          {
+            "id": "B0IKFMXYGG",
+            "name": "北京工艺美术博物馆",
+            "address": "奥运村街道天辰东路12号下沉花园内",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 39.999425,
+            "lng": 116.393725
           }
         ]
       },
       "score": {
-        "total": 48,
+        "total": 53,
         "parts": {
           "foreigner": 20,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
+          "complete": 7,
           "amap": 4
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_bj_exp_daiyue_brushmaking",
@@ -3842,42 +3843,43 @@
     {
       "id": "pl_bj_exp_hepingguoju_memory_lanes",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_hepingguoju_memory_lanes",
         "city": "beijing",
         "category": "experience",
         "tier": "main",
-        "name_zh": "和平菓局京味街巷体验",
+        "name_zh": "和平菓局",
         "name_en": "Old Beijing Street Scenes at Heping Guoju",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "东城区王府井大街253号北京市百货大楼B2层",
         "address_en": null,
-        "district_zh": null,
+        "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+            "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html"
           ]
         },
-        "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "official_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html",
         "sources": [
-          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html",
+          "https://jrj.beijing.gov.cn/jrgzdt/202112/t20211203_2553610.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "cultural_walk",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在王府井方向看室内复刻的京味街巷。",
-        "intro_short_en": "Explore recreated Beijing street scenes indoors at Heping Guoju.",
-        "intro_long_zh": "北京市文旅把和平菓局列进东城传统韵味体验线路。适合用室内街景做一次较轻松的京味短停留。",
-        "intro_long_en": "Take an indoor detour to see old Beijing street scenes. The city pairs this attraction with its Dongcheng traditional culture route.",
+        "intro_short_zh": "在王府井百货楼下走一圈，看旧北京胡同和街景。",
+        "intro_short_en": "Walk through recreated old Beijing lanes below Wangfujing Department Store.",
+        "intro_long_zh": "从王府井大街253号进入北京市百货大楼，去地下二层。沿展区走一圈，看旧店招、街巷和老北京生活布景。",
+        "intro_long_en": "Go downstairs to B2 at 253 Wangfujing Street. Follow the indoor lanes to see period shop signs and recreated scenes of daily life.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -3887,11 +3889,11 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 39.896175,
-          "lng": 116.394725
+          "lat": 39.913929,
+          "lng": 116.410605
         },
-        "amap_id": "B0MALL8A94",
-        "amap_name": "京味儿局烤鸭(前门店)",
+        "amap_id": "B0HUV62822",
+        "amap_name": "和平菓局老北京风物馆(北京市百货大楼店)",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
@@ -3899,45 +3901,43 @@
         "status": "weak",
         "alternatives": [
           {
-            "id": "B0MALL8A94",
-            "name": "京味儿局烤鸭(前门店)",
-            "address": "大栅栏街39号(大栅栏西口牌坊向北20米)",
-            "type": "餐饮服务;中餐厅;中餐厅",
-            "lat": 39.896175,
-            "lng": 116.394725
-          },
-          {
-            "id": "B0K01BXRQQ",
-            "name": "和平饼干厂(和平菓局店)",
+            "id": "B0HUV62822",
+            "name": "和平菓局老北京风物馆(北京市百货大楼店)",
             "address": "王府井大街253号北京市百货大楼B2层",
-            "type": "公司企业;工厂;工厂",
-            "lat": 39.913995,
-            "lng": 116.410713
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 39.913929,
+            "lng": 116.410605
           },
           {
-            "id": "B0J2DMNVQ5",
-            "name": "牛街·马辈儿涮肉(和平里店)",
-            "address": "和平里西街69号1层-2层",
-            "type": "餐饮服务;中餐厅;火锅店",
-            "lat": 39.957541,
-            "lng": 116.418018
+            "id": "B0K1YK2UX7",
+            "name": "和平菓局邮政代办分局(北京市百货大楼店)",
+            "address": "王府井大街253号北京市百货大楼B2层",
+            "type": "生活服务;邮局;邮局",
+            "lat": 39.914175,
+            "lng": 116.410525
+          },
+          {
+            "id": "B0M1R4GHFJ",
+            "name": "和平菓局·演出售票(王府井店)",
+            "address": "王府井大街253号北京市百货大楼",
+            "type": "生活服务;售票处;售票处",
+            "lat": 39.91385,
+            "lng": 116.40985
           }
         ]
       },
       "score": {
-        "total": 23,
+        "total": 29,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
+          "sources": 10,
+          "complete": 3,
           "amap": 4
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_bj_exp_hutong_food_walk",
@@ -5159,7 +5159,7 @@
     {
       "id": "pl_bj_exp_yanjing_eight_crafts",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_yanjing_eight_crafts",
         "city": "beijing",
@@ -5169,34 +5169,36 @@
         "name_en": "Yanjing Eight Crafts at the Museum",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "石景山区模式口大街20号承恩寺",
         "address_en": null,
-        "district_zh": null,
+        "district_zh": "石景山区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+            "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html"
           ]
         },
-        "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+        "official_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
         "sources": [
-          "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
+          "https://english.beijing.gov.cn/latest/news/202601/t20260116_4435878.html",
+          "https://english.beijing.gov.cn/ceshilanmu1/csquickguideservicesvideodes/202401/P020240513504382149925.pdf"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在固定馆内比较金漆镶嵌、玉雕等工艺。",
-        "intro_short_en": "Compare traditional carving and lacquer crafts in one museum.",
-        "intro_long_zh": "北京文旅路线把燕京八绝博物馆列作传统工艺观摩点。建议把看工艺与是否开放手作分开核实。",
-        "intro_long_en": "Use this stop to compare techniques rather than simply glance at the finished objects. Check the programme if you want to make something.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "intro_short_zh": "在承恩寺的燕京八绝博物馆看北京传统工艺实物。",
+        "intro_short_en": "See traditional Beijing crafts at the museum inside Cheng’en Temple.",
+        "intro_long_zh": "到模式口大街20号承恩寺内的展厅，近看景泰蓝、漆器等工艺。参观票可先在馆方公众号查询；现场手作要另看排期。",
+        "intro_long_en": "Go to Cheng’en Temple at 20 Moshikou Street to see cloisonné, lacquerware and other crafts. Check tickets with the museum and ask separately about hands-on sessions.",
+        "booking": "recommended",
+        "booking_channel_zh": "「北京燕京八绝博物馆」公众号",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -5242,19 +5244,17 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
+          "sources": 10,
+          "complete": 7,
           "amap": 4
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_bj_fangshan_chashe",
