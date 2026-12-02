@@ -3,6 +3,75 @@
   "city": "chongqing",
   "places": [
     {
+      "id": "pl_cq_beizhanfupeng",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆北站福朋喜来登酒店",
+      "name_en": "Four Points by Sheraton Chongqing North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市天宫殿街道香锦路28号",
+      "address_en": "28 Xiangjin Road, Tiangongdian Subdistrict, Chongqing, China 401120",
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+        "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
+        "https://mzj.cq.gov.cn/zwgk_218/zfxxgkml/tzgg/202512/t20251205_15215632.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥324。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "重庆北站行程可考虑这家，门店列有中英文服务。",
+      "intro_short_en": "A rail-focused option that lists Chongqing North Railway Station for arrival.",
+      "intro_long_zh": "门店位于香锦路28号。万豪交通页列出重庆北站，适合从北站抵达或随后搭高铁的人。英语在门店的服务语言列表中。",
+      "intro_long_en": "Choose this property if your intercity trains use Chongqing North. Marriott provides the Xiangjin Road address and lists English among the languages spoken at the hotel.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "重庆北站福朋喜来登酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 29.610189,
+          "lng": 106.530124
+        },
+        "amap_id": "B0KAUHH7K1",
+        "amap_name": "重庆北站福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪自营页核对香锦路28号、外宾依据和价格档，高德匹配同店"
+      }
+    },
+    {
       "id": "pl_cq_chongqingbei",
       "city": "chongqing",
       "category": "hub",
@@ -225,6 +294,421 @@
       }
     },
     {
+      "id": "pl_cq_cq_hanguo_linzheng",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆大韩民国临时政府旧址陈列馆",
+      "name_en": "Provisional Government of Korea Site Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区七星岗莲花池38号",
+      "address_en": "38 Lianhuachi, Qixinggang, Yuzhong District, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hanguoguancq.cn/web/column/col5000830.html",
+      "sources": [
+        "https://www.hanguoguancq.cn/web/column/col5000830.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://www.hanguoguancq.cn/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00，节假日安排以馆方公告为准。",
+      "hours_source": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "老楼里的展陈介绍中韩近代历史",
+      "intro_short_en": "Exhibits in a historic house introduce a chapter of Chinese and Korean history",
+      "intro_long_zh": "老楼里的展陈介绍中韩近代历史。可按房间顺序走，留意院落和陈列并置的方式。",
+      "intro_long_en": "Exhibits in a historic house introduce a chapter of Chinese and Korean history. Visit the rooms in sequence to see how the displays fit into the original house.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.555752,
+          "lng": 106.569505
+        },
+        "amap_id": "B00178368U",
+        "amap_name": "重庆大韩民国临时政府旧址陈列馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方和文旅委确认莲花池38号及免费开放，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_hongyadong",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "洪崖洞民俗风貌区",
+      "name_en": "Hongyadong",
+      "aliases_zh": [
+        "洪崖洞",
+        "重庆洪崖洞民俗风貌区",
+        "洪崖洞民俗風貌區"
+      ],
+      "aliases_en": [
+        "Hongya Cave",
+        "Hongya dong"
+      ],
+      "address_zh": "重庆市渝中区嘉陵江滨江路88号",
+      "address_en": "88 Jialing River Riverside Road, Yuzhong District, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+      "sources": [
+        "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+        "https://whlyw.cq.gov.cn/zwxx_221/wlyw/202407/t20240724_13410469.html",
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta_205577/202601/t20260106_15295091.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "通常免费免预约，节假日客流较大时按景区现场导向入园。",
+      "subcategory": "landmark",
+      "hours_zh": "11:00–23:00，以景区当天公告为准。",
+      "hours_source": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在嘉陵江边看洪崖洞的层叠吊脚楼",
+      "intro_short_en": "See Hongyadong's stacked riverside buildings beside the Jialing.",
+      "intro_long_zh": "在嘉陵江边看洪崖洞的层叠吊脚楼。先在有完整视野的公共位置看楼群，再按现场动线进街区。",
+      "intro_long_en": "See Hongyadong's stacked riverside buildings beside the Jialing. Start from a public viewpoint that takes in the full cliffside complex, then follow the posted route inside.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.562204,
+          "lng": 106.579027
+        },
+        "amap_id": "B0FFG8V7SH",
+        "amap_name": "洪崖洞民俗风貌区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "渝中区现行景区表核对嘉滨路88号和开放时间，市文旅委确认免预约，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_ifs_chongqing_retail",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "重庆IFS购物中心",
+      "name_en": "Chongqing IFS",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "庆云路1号",
+      "address_en": "1 Qingyun Road, Liangjiang New Area, Chongqing, China",
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
+          "https://www.niccolohotels.com/en/niccolo-chongqing/contact-us",
+          "https://www.fornet.com.cn/cq"
+        ]
+      },
+      "official_url": "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
+      "sources": [
+        "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
+        "https://www.wharfholdings.com/storage/fm/PresentationAndOther/2018-08/post-demerger-wharf-presentation.pdf",
+        "https://www.niccolohotels.com/en/niccolo-chongqing/contact-us",
+        "https://www.fornet.com.cn/cq",
+        "https://www.niccolohotels.com/en/niccolo-chongqing"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "江北嘴游览途中，可进室内商场看时装和设计零售。",
+      "intro_short_en": "An indoor shopping stop for fashion and design in Jiangbeizui.",
+      "intro_long_zh": "在江北嘴的重庆IFS逛服饰和设计店，想吃饭时可留在同一座商场。",
+      "intro_long_en": "Browse fashion and design shops at Chongqing IFS in Jiangbeizui. Stay in the mall for a meal between stops.",
+      "location": {
+        "gcj02": {
+          "lat": 29.575714,
+          "lng": 106.57343
+        },
+        "amap_id": "B0FFF9Q677",
+        "amap_name": "重庆IFS国金中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "九龙仓官方资料核对江北嘴IFS的购物餐饮用途，高德为庆云路1号同一综合体"
+      }
+    },
+    {
+      "id": "pl_cq_jiefangbei",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "解放碑",
+      "name_en": "Jiefangbei Monument",
+      "aliases_zh": [
+        "抗战胜利纪功碑暨人民解放纪念碑",
+        "重庆解放碑",
+        "精神堡垒",
+        "重庆人民解放纪念碑",
+        "抗战胜利纪功碑",
+        "重慶解放碑",
+        "抗戰勝利紀功碑"
+      ],
+      "aliases_en": [
+        "Chongqing People's Liberation Monument",
+        "Liberation Monument in Chongqing",
+        "Jiefangbei"
+      ],
+      "address_zh": "重庆市渝中区邹容路、民族路、民权路交汇处",
+      "address_en": "Junction of Zourong, Minzu and Minquan roads, Yuzhong District, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html",
+        "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html",
+        "https://www.cq.gov.cn/igixmj/gkzxft/202512/tInterview_21689.html",
+        "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/wwbh/202605/t20260507_15657605.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从解放碑沿步行街看重庆市中心",
+      "intro_short_en": "Start at the Jiefangbei monument and explore downtown on foot.",
+      "intro_long_zh": "从解放碑沿步行街看重庆市中心。在碑旁辨认放射出去的街道，再走入周边较窄的巷道。",
+      "intro_long_en": "Start at the Jiefangbei monument and explore downtown on foot. Find the main pedestrian streets around the monument before turning into the smaller surrounding lanes.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.557204,
+          "lng": 106.577034
+        },
+        "amap_id": "B00170L5D4",
+        "amap_name": "人民解放纪念碑",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府和地方志认定解放碑是人民解放纪念碑，高德匹配步行街交叉口的实体"
+      }
+    },
+    {
+      "id": "pl_cq_jiefangbeiweisiting",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆解放碑威斯汀酒店",
+      "name_en": "The Westin Chongqing Liberation Square",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区新华路222号",
+      "address_en": "222 Xin Hua Road, Yuzhong District, Chongqing, China 400010",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+        "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥1,065。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
+      "subcategory": "hotel",
+      "intro_short_zh": "解放碑附近，出行可查小什字或临江门站。",
+      "intro_short_en": "A central Yuzhong stay with two subway options listed by Marriott.",
+      "intro_long_zh": "酒店在新华路222号。万豪交通页提示可分别用小什字和临江门站。想白天游渝中、晚餐后回店，也可用店方列出的英语服务。",
+      "intro_long_en": "Use Xiaoshizi on Line 1 or Linjiangmen on Line 2 depending on the day's plans. The property lists English as one of its spoken languages.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "重庆解放碑威斯汀酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 29.556856,
+          "lng": 106.579986
+        },
+        "amap_id": "B001790EYW",
+        "amap_name": "重庆解放碑威斯汀酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪官网核对新华路222号、英语服务和自营房价档，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_moxyjiudian",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆Moxy酒店",
+      "name_en": "Moxy Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区八一路168号",
+      "address_en": "168 Bayi Road, Yuzhong District, Chongqing, China 400010",
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "较场口",
+        "station_en": "Jiaochangkou",
+        "line": "2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+        "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/ckgox-moxy-chongqing/overview/",
+        "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "hotel",
+      "intro_short_zh": "八一路的Moxy，适合把解放碑和街巷小吃放在一起。",
+      "intro_short_en": "A Bayi Road base for exploring Jiefangbei, with English listed by the hotel.",
+      "intro_long_zh": "酒店在渝中区八一路168号。希望把解放碑周围的餐饮安排在多天行程里，可从这家店出发。门店还列中英文服务语言。",
+      "intro_long_en": "Start with the Jiefangbei neighborhood if this is your first visit to Chongqing. The property has English arrival information and lists English among the spoken languages.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "economy",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "重庆Moxy酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 29.556519,
+          "lng": 106.577701
+        },
+        "amap_id": "B0KGHC3XAK",
+        "amap_name": "重庆解放碑万豪Moxy酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪自营费率和英文单店资料核对住宿与外宾依据，高德复查匹配八一路168号酒店"
+      }
+    },
+    {
       "id": "pl_cq_nananwanfeng",
       "city": "chongqing",
       "category": "hotel",
@@ -287,6 +771,74 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "万豪自营城市目录核对价格档，以国际预订和门店页核对外宾及工贸地铁位置"
+      }
+    },
+    {
+      "id": "pl_cq_nanbinluwanhao",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆万豪酒店",
+      "name_en": "Chongqing Marriott Hotel",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市南岸区烟雨路9号",
+      "address_en": "9 Yan Yu Road, Nan’an District, Chongqing, China 400060",
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+        "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/ckgmc-chongqing-marriott-hotel/rooms/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥544。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
+      "subcategory": "hotel",
+      "intro_short_zh": "南岸烟雨路的万豪，适合把南滨片区排进多日游。",
+      "intro_short_en": "A Nan'an address for a trip focused on Chongqing's south bank.",
+      "intro_long_zh": "酒店在烟雨路9号。若想从南岸游览重庆，可先用万豪位置页查接驳。门店服务语言包括英语和中文。",
+      "intro_long_en": "Give the south bank time of its own. The hotel lists English and Chinese and publishes its Yanyu Road address for planning arrival.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "重庆万豪酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 29.53755,
+          "lng": 106.586375
+        },
+        "amap_id": "B0FFFWEFEB",
+        "amap_name": "重庆万豪酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪英文单店核对南岸烟雨路9号和外宾依据，官方价档匹配，高德精确"
       }
     },
     {
@@ -399,6 +951,67 @@
       }
     },
     {
+      "id": "pl_cq_robins_grill_cq",
+      "city": "chongqing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "罗宾斯牛排馆",
+      "name_en": "Robin's Grill",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "金沙门路66号重庆丽晶酒店2楼",
+      "address_en": "Level 2, Regent Chongqing, 66 Jinshamen Road, Liangjiang New District, Chongqing, China 400021",
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining"
+        ]
+      },
+      "official_url": "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining/robins-grill-teppanyaki",
+      "sources": [
+        "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining/robins-grill-teppanyaki",
+        "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining",
+        "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "western",
+      "hours_zh": "午餐11:30–14:30（14:00截止点单）；晚餐17:30–21:30（21:00截止点单）",
+      "hours_source": "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining",
+      "intro_short_zh": "喜欢牛排或铁板料理时，可以在江边安排此处用餐。",
+      "intro_short_en": "A riverfront dining option for steak and teppanyaki.",
+      "intro_long_zh": "到丽晶酒店二楼用餐，可选牛排，也可坐在铁板烧吧台附近看厨师烹调。",
+      "intro_long_en": "On the second floor of the Regent, order a steak or sit by the teppanyaki counter to watch the chef cook.",
+      "cuisine_zh": "牛排与海鲜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.571297,
+          "lng": 106.570815
+        },
+        "amap_id": "B0FFHHNAM9",
+        "amap_name": "重庆丽晶酒店·罗宾斯牛排馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "丽晶直接餐厅页与高德核对金沙门路66号酒店二楼牛排与铁板烧餐厅"
+      }
+    },
+    {
       "id": "pl_cq_sanxia_bowuguan",
       "city": "chongqing",
       "category": "attraction",
@@ -507,6 +1120,385 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市住建委线路资料确认沙坪坝铁路枢纽可换乘轨道环线。护照提示已按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_cq_sheraton_nanbin_cq_extra",
+      "city": "chongqing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "重庆喜来登大酒店",
+      "name_en": "Sheraton Chongqing Hotel",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市南岸区南滨路78号",
+      "address_en": "78 Nanbin Road, Nan'an District, Chongqing",
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/",
+        "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+        "https://www.marriott.com/en-us/brands.mi"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "分档依据：万豪 Premium。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "南滨路，可把长江岸线散步排在傍晚。",
+      "intro_short_en": "A Nanbin Road hotel for a walk along the Yangtze.",
+      "intro_long_zh": "万豪英文页将酒店定位在南岸南滨路，适合计划沿江活动、从南岸看渝中天际线的旅客。",
+      "intro_long_en": "Stay on the south bank if you want an easy evening walk along Nanbin Road. Use Marriott’s English address to find the property.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "Marriott Bonvoy 英文官网列出同一门店的入住信息与直订。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 29.543493,
+          "lng": 106.586504
+        },
+        "amap_id": "B001785FH4",
+        "amap_name": "重庆喜来登大酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪单店与自营目录核对南滨路78号、外宾依据和价格档，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_sklp_xinguangli_cq",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "SKLP（新光里+）",
+      "name_en": "SKLP Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "红锦大道89号",
+      "address_en": null,
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
+          "https://www.cqnews.net/app/content_1570011573897498624.html",
+          "https://www.lecreuset.com.cn/stores.html"
+        ]
+      },
+      "official_url": "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
+      "sources": [
+        "https://ljxq.gov.cn/zwgk/zfxxgkml/zcwj/qtwj/202603/t20260313_15529829.html",
+        "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
+        "https://www.cqnews.net/app/content_1570011573897498624.html",
+        "https://www.lecreuset.com.cn/stores.html",
+        "https://www.ljxq.gov.cn/zwxx/ljyw/202608/t20260805_15895057.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。 两江新区政府2026年8月确认SKLP C区焕新营业，项目沿用新光里+。该公告未列当前通用营业时间或入场预约要求，继续留空。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在嘉州一带可逛运动服饰、设计生活店与高层休闲空间。",
+      "intro_short_en": "Browse sportswear, design shops and leisure spaces in the Jiazhou area.",
+      "intro_long_zh": "从嘉州路一带进入新光里，沿商场公共区域逛零售店，休息后再继续附近行程。",
+      "intro_long_en": "From the Jiazhou Road area, step into SKLP to browse shops and take a break before continuing through the neighborhood.",
+      "location": {
+        "gcj02": {
+          "lat": 29.594166,
+          "lng": 106.521237
+        },
+        "amap_id": "B0FFH7ZJ8Q",
+        "amap_name": "SKLP(新光里+)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "两江新区商业规划确认新光里购物综合体，高德精确到红锦大道89号"
+      }
+    },
+    {
+      "id": "pl_cq_the_ring_cq_shops",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "重庆光环购物公园",
+      "name_en": "The Ring Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市两江新区湖彩路118号",
+      "address_en": "118 Hucai Road, Liangjiang New Area, Chongqing",
+      "district_zh": "两江新区",
+      "nearest_metro": {
+        "station_zh": "重光",
+        "station_en": "Chongguang",
+        "line": "5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
+          "https://www.ichongqing.info/2026/08/31/chongqings-green-heart-commercial-complex-attracts-niche-brands-and-shoppers/"
+        ]
+      },
+      "official_url": "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
+      "sources": [
+        "https://www.cq.gov.cn/ywdt/jrcq/202608/t20260803_15884283.html",
+        "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgfw/tcsfbz/202104/t20210428_9226913_wap.html",
+        "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
+        "https://www.ichongqing.info/2026/08/31/chongqings-green-heart-commercial-complex-attracts-niche-brands-and-shoppers/",
+        "https://scjgj.cq.gov.cn/zz/ljxq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/sp/202607/t20260707_15804899.html",
+        "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf",
+        "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202401/t20240124_12859925.html",
+        "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "适合把商场购物和室内绿植空间安排在一起。",
+      "intro_short_en": "Combine shopping with a look at the mall's indoor planted spaces.",
+      "intro_long_zh": "逛完商店，可以去商场内横跨多层的沐光森林，从不同楼层看植物。",
+      "intro_long_en": "Between shopping stops, look for The Ring’s indoor planted atrium. Different floors offer different views of the greenery.",
+      "location": {
+        "gcj02": {
+          "lat": 29.650527,
+          "lng": 106.529275
+        },
+        "amap_id": "B0G0XNX46G",
+        "amap_name": "重庆光环购物公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府核对光环购物公园的沐光森林与地址，区分光环花园城，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_times_paradise_walk_cq",
+      "city": "chongqing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "龙湖重庆时代天街",
+      "name_en": "Longfor Chongqing Times Paradise Walk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长江二路174号",
+      "address_en": null,
+      "district_zh": "渝中区",
+      "nearest_metro": {
+        "station_zh": "石油路",
+        "station_en": null,
+        "line": "1号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.longfor.com/space/operations.html",
+          "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447005&imageType=0&type=2"
+        ]
+      },
+      "official_url": "https://www.longfor.com/space/operations.html",
+      "sources": [
+        "https://www.longfor.com/space/operations.html",
+        "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447005&imageType=0&type=2",
+        "https://zfcxjw.cq.gov.cn/zwxx_166/gsgg/202201/P020220126659119065139.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在大坪可用半天逛服饰、生活零售和多栋商场。",
+      "intro_short_en": "Leave time to browse fashion and everyday shops across several Daping mall buildings.",
+      "intro_long_zh": "时代天街由多座商场连接。先选一家想去的店，再按馆区导向步行到其他店或餐厅。",
+      "intro_long_en": "Times Paradise Walk spans several mall buildings. Pick a shop first, then follow the building signs to other shops or restaurants.",
+      "location": {
+        "gcj02": {
+          "lat": 29.536138,
+          "lng": 106.51256
+        },
+        "amap_id": "B001797N7H",
+        "amap_name": "龙湖重庆时代天街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "龙湖自营商业资料与行业协会地址核对长江二路174号时代天街，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_wanzhoubei",
+      "city": "chongqing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "万州北站",
+      "name_en": "Wanzhou North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市万州区高铁大道万州北站",
+      "address_en": "Wanzhou North Railway Station, Gaotie Avenue, Wanzhou District, Chongqing",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.wz.gov.cn/zwxx_266/jdtp/202604/t20260416_15614258.html",
+      "sources": [
+        "https://www.wz.gov.cn/zwxx_266/jdtp/202604/t20260416_15614258.html",
+        "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202607/t20260702_15794707.html",
+        "https://www.wz.gov.cn/zwxx_266/jdtp/202601/t20260127_15356567.html",
+        "https://www.wz.gov.cn/zt_266/wzqsydwdjglgg/ndbg/2025nd/202606/t20260623_15770206.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://admin.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202607/t20260702_15794707.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "万州公交65路连接高铁北站与百安坝，也可乘出租车接驳。"
+      ],
+      "to_city_en": [
+        "Bus 65 connects Wanzhou North Railway Station with Baianba. Taxis are another option."
+      ],
+      "foreigner_tips_zh": [
+        "请核对车票上的站名是「万州北」，并按当天车站导向进站。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Check that your ticket says 万州北 and follow the signs for the current station entrance.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 30.862789,
+          "lng": 108.366965
+        },
+        "amap_id": "B0FFFZXRXR",
+        "amap_name": "万州北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万州区公布国铁万州北站当期运营并提示核对车次，高德精确到高铁大道"
+      }
+    },
+    {
+      "id": "pl_cq_wxn",
+      "city": "chongqing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "万州五桥机场",
+      "name_en": "Wanzhou Wuqiao Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市万州区机场路万州五桥机场",
+      "address_en": "Wanzhou Wuqiao Airport, Jichang Road, Wanzhou District, Chongqing",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.caac.gov.cn/PHONE/GYMH/MHGK/GNYSJC/XNDQ/CQ/",
+      "sources": [
+        "https://www.caac.gov.cn/PHONE/GYMH/MHGK/GNYSJC/XNDQ/CQ/",
+        "https://www.wz.gov.cn/zwxx_266/jdtp/202602/t20260203_15374523.html",
+        "https://www.wz.gov.cn/zt_266/wzqsydwdjglgg/ndbg/2025nd/202606/t20260623_15770206.html",
+        "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/ZFGW/201601/P020160122452786310808.pdf",
+        "https://www.wz.gov.cn/bmjz_89642/bm/jtj/zwgk_94768/zfxxgkml/ggqsydwxx/fjc/202601/t20260104_15287761.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "WXN",
+      "terminals": [
+        {
+          "name": "T2",
+          "note_zh": "地方政府近期出行信息列有 T2，按票面确认值机地点。"
+        }
+      ],
+      "to_city_zh": [
+        "机场有出租车候客区，可乘车进入万州城区。"
+      ],
+      "to_city_en": [
+        "Use the airport taxi pickup area for a ride into Wanzhou."
+      ],
+      "foreigner_tips_zh": [
+        "WXN 对应万州。若旅程要去重庆中心城区，请单独安排万州至主城的路段。"
+      ],
+      "foreigner_tips_en": [
+        "WXN means Wanzhou. If you're headed to central Chongqing, plan the onward trip from Wanzhou separately."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 30.79858,
+          "lng": 108.438368
+        },
+        "amap_id": "B0017820YT",
+        "amap_name": "万州五桥机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "民航局确认万州五桥机场，万州区确认T2旅客服务，高德匹配机场主体"
       }
     }
   ]

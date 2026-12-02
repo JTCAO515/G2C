@@ -1065,6 +1065,35 @@
    "checked_on": "2026-11-27"
   },
   {
+   "id": "pl_cq_wxn",
+   "city": "chongqing",
+   "hub_type": "airport",
+   "name_zh": "万州五桥机场",
+   "name_en": "Wanzhou Wuqiao Airport",
+   "code": "WXN",
+   "terminals": [
+    {
+     "name": "T2",
+     "note_zh": "地方政府近期出行信息列有 T2，按票面确认值机地点。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "机场有出租车候客区，可乘车进入万州城区。"
+   ],
+   "to_city_en": [
+    "Use the airport taxi pickup area for a ride into Wanzhou."
+   ],
+   "foreigner_tips_zh": [
+    "WXN 对应万州。若旅程要去重庆中心城区，请单独安排万州至主城的路段。"
+   ],
+   "foreigner_tips_en": [
+    "WXN means Wanzhou. If you're headed to central Chongqing, plan the onward trip from Wanzhou separately."
+   ],
+   "official_url": "https://www.caac.gov.cn/PHONE/GYMH/MHGK/GNYSJC/XNDQ/CQ/",
+   "checked_on": "2026-12-02"
+  },
+  {
    "id": "pl_cq_chongqingbei",
    "city": "chongqing",
    "hub_type": "rail",
@@ -1163,6 +1192,31 @@
    ],
    "official_url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202501/t20250113_14133075.html",
    "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cq_wanzhoubei",
+   "city": "chongqing",
+   "hub_type": "rail",
+   "name_zh": "万州北站",
+   "name_en": "Wanzhou North Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "万州公交65路连接高铁北站与百安坝，也可乘出租车接驳。"
+   ],
+   "to_city_en": [
+    "Bus 65 connects Wanzhou North Railway Station with Baianba. Taxis are another option."
+   ],
+   "foreigner_tips_zh": [
+    "请核对车票上的站名是「万州北」，并按当天车站导向进站。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Check that your ticket says 万州北 and follow the signs for the current station entrance.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://www.wz.gov.cn/zwxx_266/jdtp/202604/t20260416_15614258.html",
+   "checked_on": "2026-12-02"
   }
  ]
 }

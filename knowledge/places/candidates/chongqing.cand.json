@@ -647,7 +647,7 @@
     {
       "id": "pl_cq_beizhanfupeng",
       "source_file": "C8/chongqing-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_beizhanfupeng",
         "city": "chongqing",
@@ -671,13 +671,13 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
           "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+          "https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/",
           "https://mzj.cq.gov.cn/zwgk_218/zfxxgkml/tzgg/202512/t20251205_15215632.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥324。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
         "subcategory": "hotel",
@@ -701,23 +701,50 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.610189,
+          "lng": 106.530124
+        },
+        "amap_id": "B0KAUHH7K1",
+        "amap_name": "重庆北站福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0KAUHH7K1",
+            "name": "重庆北站福朋喜来登酒店",
+            "address": "两江新区天宫殿街道香锦路28号附8号",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.610189,
+            "lng": 106.530124
+          },
+          {
+            "id": "B0LGPZL0RO",
+            "name": "重庆北站福朋喜来登酒店大堂",
+            "address": "两江新区天宫殿街道香锦路28号附8号重庆北站福朋喜来登酒店",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.610181,
+            "lng": 106.530093
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪自营页核对香锦路28号、外宾依据和价格档，高德匹配同店"
     },
     {
       "id": "pl_cq_bishan_qingzhen_biquan",
@@ -961,19 +988,53 @@
         "intro_long_en": "Take a shopping break between Danzishi and the Nanbin Road waterfront. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.578216,
+          "lng": 106.58603
+        },
+        "amap_id": "B0FFH435WX",
+        "amap_name": "长嘉汇购物公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFH435WX",
+            "name": "长嘉汇购物公园",
+            "address": "泰昌路69号",
+            "type": "购物服务;商场;商场",
+            "lat": 29.578216,
+            "lng": 106.58603
+          },
+          {
+            "id": "B0GKKCY9BR",
+            "name": "长嘉汇购物公园地下停车场",
+            "address": "南滨路东段133号长嘉汇购物公园F3",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 29.578002,
+            "lng": 106.58631
+          },
+          {
+            "id": "B0KUBROLEG",
+            "name": "长嘉汇大景区",
+            "address": "泰昌路69号长嘉汇购物公园",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.579002,
+            "lng": 106.584498
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -1040,19 +1101,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.557845,
+          "lng": 106.582889
+        },
+        "amap_id": "B0FFKC768W",
+        "amap_name": "重庆长江索道北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0FFKC768W",
+            "name": "重庆长江索道北站",
+            "address": "重庆市解放碑街道新华路151号(小什字地铁站5B口旁)上新街4号重庆长江索道",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.557845,
+            "lng": 106.582889
+          },
+          {
+            "id": "B0FFLB84O8",
+            "name": "重庆长江索道北站售票处",
+            "address": "解放碑街道新华路151号(小什字地铁站5A口步行90米)",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 29.558006,
+            "lng": 106.582696
+          },
+          {
+            "id": "B0H6PMLUGO",
+            "name": "重庆长江索道景区游客中心",
+            "address": "联合国际写字楼1层(小什字地铁站5A口旁)",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 29.557638,
+            "lng": 106.581993
+          }
+        ]
       },
       "score": {
-        "total": 37,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
@@ -3250,7 +3345,7 @@
     {
       "id": "pl_cq_cq_hanguo_linzheng",
       "source_file": "C1/chongqing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_cq_hanguo_linzheng",
         "city": "chongqing",
@@ -3260,8 +3355,8 @@
         "name_en": "Provisional Government of Korea Site Museum",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "渝中区莲花池38号 大韩民国临时政府旧址陈列馆",
-        "address_en": null,
+        "address_zh": "重庆市渝中区七星岗莲花池38号",
+        "address_en": "38 Lianhuachi, Qixinggang, Yuzhong District, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3270,18 +3365,19 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": "https://www.hanguoguancq.cn/",
+        "official_url": "https://www.hanguoguancq.cn/web/column/col5000830.html",
         "sources": [
-          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+          "https://www.hanguoguancq.cn/web/column/col5000830.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
+          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://www.hanguoguancq.cn/"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
-        "hours_zh": "周二至周日 09:00–17:00，16:30 停止入馆。",
-        "hours_source": "https://www.hanguoguancq.cn/",
+        "hours_zh": "周二至周日09:00–17:00，节假日安排以馆方公告为准。",
+        "hours_source": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -3300,23 +3396,42 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.555752,
+          "lng": 106.569505
+        },
+        "amap_id": "B00178368U",
+        "amap_name": "重庆大韩民国临时政府旧址陈列馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00178368U",
+            "name": "重庆大韩民国临时政府旧址陈列馆",
+            "address": "七星岗莲花池38号",
+            "type": "科教文化服务;展览馆;展览馆",
+            "lat": 29.555752,
+            "lng": 106.569505
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 6,
-          "amap": 0
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "馆方和文旅委确认莲花池38号及免费开放，高德精确"
     },
     {
       "id": "pl_cq_cq_kangzhan_yizhi",
@@ -3436,19 +3551,53 @@
         "intro_long_en": "One stop for fashion, accessories and everyday shopping in Xiejiawan. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.517778,
+          "lng": 106.518844
+        },
+        "amap_id": "B0FFF3O598",
+        "amap_name": "重庆万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFF3O598",
+            "name": "重庆万象城",
+            "address": "谢家湾正街55号(谢家湾地铁站6号口步行450米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.517778,
+            "lng": 106.518844
+          },
+          {
+            "id": "B0FFFT9PDF",
+            "name": "Apple 重庆万象城",
+            "address": "谢家湾正街55号重庆华润万象城L2层",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 29.516111,
+            "lng": 106.517984
+          },
+          {
+            "id": "B0IAD7X422",
+            "name": "重庆中环万象城(建设中)",
+            "address": "建北四支路与建北六支路交叉口西南80米",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.576732,
+            "lng": 106.528229
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -3859,19 +4008,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.745938,
+          "lng": 105.76613
+        },
+        "amap_id": "BV09190830",
+        "amap_name": "大足石刻游客中心(公交站)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0IAKMDO1T",
+            "name": "大足石刻宝顶山景区游客中心",
+            "address": "宝棠路",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 29.746624,
+            "lng": 105.770225
+          },
+          {
+            "id": "B0FFJB6NA5",
+            "name": "大足石刻名胜风景区",
+            "address": "龙岗镇北山路7号",
+            "type": "风景名胜;风景名胜;世界遗产",
+            "lat": 29.746913,
+            "lng": 105.788535
+          },
+          {
+            "id": "BV09190830",
+            "name": "大足石刻游客中心(公交站)",
+            "address": "大足205路",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 29.745938,
+            "lng": 105.76613
+          }
+        ]
       },
       "score": {
-        "total": 23,
+        "total": 35,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 1,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
@@ -6052,7 +6235,7 @@
     {
       "id": "pl_cq_hongyadong",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_hongyadong",
         "city": "chongqing",
@@ -6069,8 +6252,8 @@
           "Hongya Cave",
           "Hongya dong"
         ],
-        "address_zh": "重庆市渝中区嘉滨路88号",
-        "address_en": null,
+        "address_zh": "重庆市渝中区嘉陵江滨江路88号",
+        "address_en": "88 Jialing River Riverside Road, Yuzhong District, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6079,21 +6262,24 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
         "sources": [
+          "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+          "https://whlyw.cq.gov.cn/zwxx_221/wlyw/202407/t20240724_13410469.html",
+          "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta_205577/202601/t20260106_15295091.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": null,
+        "notes": "通常免费免预约，节假日客流较大时按景区现场导向入园。",
         "subcategory": "landmark",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "11:00–23:00，以景区当天公告为准。",
+        "hours_source": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
         "ticket": {
-          "booking": null,
+          "booking": "none",
           "passport_required": null,
-          "price_cny": null,
+          "price_cny": 0,
           "closed_weekdays": null,
           "booking_channel_zh": null,
           "booking_url": null
@@ -6106,19 +6292,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.562204,
+          "lng": 106.579027
+        },
+        "amap_id": "B0FFG8V7SH",
+        "amap_name": "洪崖洞民俗风貌区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFG8V7SH",
+            "name": "洪崖洞民俗风貌区",
+            "address": "嘉陵江滨江路88号(小什字地铁站9号口步行430米)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.562204,
+            "lng": 106.579027
+          },
+          {
+            "id": "B0FFHFDE8N",
+            "name": "洪崖洞异国美食街",
+            "address": "嘉滨路88号洪崖洞民俗风貌区",
+            "type": "购物服务;特色商业街;特色商业街",
+            "lat": 29.56208,
+            "lng": 106.578794
+          },
+          {
+            "id": "B0M30GAU3R",
+            "name": "洪崖洞民俗风貌区人工瀑布景观",
+            "address": "嘉陵江滨江路88号洪崖洞民俗风貌区内(西侧)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.562149,
+            "lng": 106.578022
+          }
+        ]
       },
       "score": {
-        "total": 25,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
-          "amap": 0
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
@@ -6154,7 +6374,8 @@
           "url": "https://tw.trip.com/travel-guide/attraction/chongqing/hongya-cave-10558957",
           "kind": "ticketing"
         }
-      ]
+      ],
+      "review_note": "渝中区现行景区表核对嘉滨路88号和开放时间，市文旅委确认免预约，高德精确"
     },
     {
       "id": "pl_cq_hongyan",
@@ -6886,7 +7107,7 @@
     {
       "id": "pl_cq_ifs_chongqing_retail",
       "source_file": "C8/chongqing-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_ifs_chongqing_retail",
         "city": "chongqing",
@@ -6913,11 +7134,12 @@
         "official_url": "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
         "sources": [
           "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
+          "https://www.wharfholdings.com/storage/fm/PresentationAndOther/2018-08/post-demerger-wharf-presentation.pdf",
           "https://www.niccolohotels.com/en/niccolo-chongqing/contact-us",
           "https://www.fornet.com.cn/cq",
           "https://www.niccolohotels.com/en/niccolo-chongqing"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -6925,27 +7147,62 @@
         "hours_source": null,
         "intro_short_zh": "江北嘴游览途中，可进室内商场看时装和设计零售。",
         "intro_short_en": "An indoor shopping stop for fashion and design in Jiangbeizui.",
-        "intro_long_zh": "江北嘴游览途中，可进室内商场看时装和设计零售。按中文店名在庆云路1号定位。",
-        "intro_long_en": "An indoor shopping stop for fashion and design in Jiangbeizui. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "在江北嘴的重庆IFS逛服饰和设计店，想吃饭时可留在同一座商场。",
+        "intro_long_en": "Browse fashion and design shops at Chongqing IFS in Jiangbeizui. Stay in the mall for a meal between stops."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.575714,
+          "lng": 106.57343
+        },
+        "amap_id": "B0FFF9Q677",
+        "amap_name": "重庆IFS国金中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFF9Q677",
+            "name": "重庆IFS国金中心",
+            "address": "庆云路1号(江北城地铁站4号口步行70米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.575714,
+            "lng": 106.57343
+          },
+          {
+            "id": "B0G2C58QME",
+            "name": "IFS国金中心",
+            "address": "江北城庆云路6号(江北城地铁站3号口步行300米)",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 29.575926,
+            "lng": 106.57311
+          },
+          {
+            "id": "B0HD09Z2BX",
+            "name": "重庆IFS",
+            "address": "庆云路与东升门路交叉口北120米",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 29.576244,
+            "lng": 106.573515
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "九龙仓官方资料核对江北嘴IFS的购物餐饮用途，高德为庆云路1号同一综合体"
     },
     {
       "id": "pl_cq_jiahe_xiabu_store",
@@ -7380,7 +7637,7 @@
     {
       "id": "pl_cq_jiefangbei",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_jiefangbei",
         "city": "chongqing",
@@ -7402,8 +7659,8 @@
           "Liberation Monument in Chongqing",
           "Jiefangbei"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区邹容路、民族路、民权路交汇处",
+        "address_en": "Junction of Zourong, Minzu and Minquan roads, Yuzhong District, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7414,10 +7671,12 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html",
+          "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html",
           "https://www.cq.gov.cn/igixmj/gkzxft/202512/tInterview_21689.html",
           "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/wwbh/202605/t20260507_15657605.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
@@ -7439,19 +7698,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.557204,
+          "lng": 106.577034
+        },
+        "amap_id": "B00170L5D4",
+        "amap_name": "人民解放纪念碑",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0FFG33I2E",
+            "name": "解放碑步行街",
+            "address": "民族路177号",
+            "type": "购物服务;特色商业街;特色商业街",
+            "lat": 29.557253,
+            "lng": 106.575329
+          },
+          {
+            "id": "B00170L5D4",
+            "name": "人民解放纪念碑",
+            "address": "邹容路133号",
+            "type": "风景名胜;风景名胜;纪念馆",
+            "lat": 29.557204,
+            "lng": 106.577034
+          },
+          {
+            "id": "B0FFGI0JVF",
+            "name": "解放碑(商圈)",
+            "address": "渝中区",
+            "type": "地名地址信息;热点地名;热点地名",
+            "lat": 29.556728,
+            "lng": 106.57688
+          }
+        ]
       },
       "score": {
-        "total": 23,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
-          "amap": 0
+          "complete": 4,
+          "amap": 12
         },
         "external_used": false
       },
@@ -7517,7 +7810,8 @@
           "url": "https://zouzou.app/en/cities/chongqing",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "市政府和地方志认定解放碑是人民解放纪念碑，高德匹配步行街交叉口的实体"
     },
     {
       "id": "pl_cq_jiefangbeiwanhao",
@@ -7598,7 +7892,7 @@
     {
       "id": "pl_cq_jiefangbeiweisiting",
       "source_file": "C8/chongqing-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_jiefangbeiweisiting",
         "city": "chongqing",
@@ -7622,12 +7916,12 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/",
           "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+          "https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥1,065。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
         "subcategory": "hotel",
@@ -7651,23 +7945,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.556856,
+          "lng": 106.579986
+        },
+        "amap_id": "B001790EYW",
+        "amap_name": "重庆解放碑威斯汀酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001790EYW",
+            "name": "重庆解放碑威斯汀酒店",
+            "address": "新华路222号(小什字地铁站5A口步行190米)",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 29.556856,
+            "lng": 106.579986
+          },
+          {
+            "id": "B0LKTMVZ95",
+            "name": "重庆解放碑威斯汀酒店·锦肴轩·川上",
+            "address": "新华路222号重庆解放碑威斯汀酒店53-54层",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.556625,
+            "lng": 106.580425
+          },
+          {
+            "id": "B0FFHQQ3LC",
+            "name": "解放碑威斯汀酒店大堂吧(重庆解放碑店)",
+            "address": "新华路222号解放碑威斯汀酒店51楼",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 29.55683,
+            "lng": 106.58003
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪官网核对新华路222号、英语服务和自营房价档，高德精确"
     },
     {
       "id": "pl_cq_jindaoxia",
@@ -8415,7 +8744,7 @@
     {
       "id": "pl_cq_kitchen_on8_jfb",
       "source_file": "C8/chongqing-food.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cq_kitchen_on8_jfb",
         "city": "chongqing",
@@ -8460,23 +8789,58 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.555454,
+          "lng": 106.577205
+        },
+        "amap_id": "B0FFFYFIRP",
+        "amap_name": "在渝里重庆火锅(解放碑八一好吃街老店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFFYFIRP",
+            "name": "在渝里重庆火锅(解放碑八一好吃街老店)",
+            "address": "八一路218号(如家酒店)第2层",
+            "type": "餐饮服务;中餐厅;火锅店",
+            "lat": 29.555454,
+            "lng": 106.577205
+          },
+          {
+            "id": "B0LUP7244W",
+            "name": "岚启酒店(重庆解放碑洪崖洞店)",
+            "address": "解放碑街道新华路328号恒大解放碑中心2栋8楼",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.554525,
+            "lng": 106.578525
+          },
+          {
+            "id": "B0MRYLR2N8",
+            "name": "华寓酒店(重庆解放碑洪崖洞店)",
+            "address": "解放碑街道大井巷邹容广场B座8楼",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.558781,
+            "lng": 106.572933
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "两次高德查询各命中八一路火锅店、北城天街另一家凯悦，与解放碑8楼餐厅两处均不同"
     },
     {
       "id": "pl_cq_laifushizhouji",
@@ -10064,19 +10428,45 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.580242,
+          "lng": 106.535697
+        },
+        "amap_id": "B00178Y6TC",
+        "amap_name": "重庆富力凯悦酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B00178Y6TC",
+            "name": "重庆富力凯悦酒店",
+            "address": "北城天街11号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 29.580242,
+            "lng": 106.535697
+          },
+          {
+            "id": "B0FFGM5R5X",
+            "name": "重庆富力凯悦酒店(咖啡厅)",
+            "address": "北城天街11号重庆富力凯悦酒店5层",
+            "type": "餐饮服务;咖啡厅;咖啡厅",
+            "lat": 29.580216,
+            "lng": 106.535927
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
@@ -10335,7 +10725,7 @@
     {
       "id": "pl_cq_moxyjiudian",
       "source_file": "C8/chongqing-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_moxyjiudian",
         "city": "chongqing",
@@ -10364,15 +10754,15 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
           "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+          "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/ckgox-moxy-chongqing/overview/",
           "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥292。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将 Moxy 定位为平价的 Select 酒店品牌，本库按经济型处理。",
+        "notes": null,
         "subcategory": "hotel",
         "intro_short_zh": "八一路的Moxy，适合把解放碑和街巷小吃放在一起。",
         "intro_short_en": "A Bayi Road base for exploring Jiefangbei, with English listed by the hotel.",
@@ -10394,23 +10784,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.556519,
+          "lng": 106.577701
+        },
+        "amap_id": "B0KGHC3XAK",
+        "amap_name": "重庆解放碑万豪Moxy酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0KGHC3XAK",
+            "name": "重庆解放碑万豪Moxy酒店",
+            "address": "八一路168号渝都大厦F1层",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.556519,
+            "lng": 106.577701
+          },
+          {
+            "id": "B0KR9MJ3V5",
+            "name": "重庆Moxy酒店旋转餐厅",
+            "address": "八一路168号渝都大厦F29层",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 29.556605,
+            "lng": 106.577432
+          },
+          {
+            "id": "B0K3X5444S",
+            "name": "重庆Moxy酒店地下停车库",
+            "address": "八一路168号(临江门地铁站出入口步行400米)",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 29.556241,
+            "lng": 106.577504
+          }
+        ]
       },
       "score": {
-        "total": 31,
+        "total": 35,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 9,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪自营费率和英文单店资料核对住宿与外宾依据，高德复查匹配八一路168号酒店"
     },
     {
       "id": "pl_cq_mudong",
@@ -10709,7 +11134,7 @@
     {
       "id": "pl_cq_nanbinluwanhao",
       "source_file": "C8/chongqing-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_nanbinluwanhao",
         "city": "chongqing",
@@ -10733,12 +11158,12 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/",
           "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
+          "https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/ckgmc-chongqing-marriott-hotel/rooms/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥544。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
         "subcategory": "hotel",
@@ -10762,23 +11187,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.53755,
+          "lng": 106.586375
+        },
+        "amap_id": "B0FFFWEFEB",
+        "amap_name": "重庆万豪酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFWEFEB",
+            "name": "重庆万豪酒店",
+            "address": "烟雨路9号(海棠溪地铁站2A口步行320米)",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 29.53755,
+            "lng": 106.586375
+          },
+          {
+            "id": "B0017091IN",
+            "name": "重庆JW万豪酒店",
+            "address": "民生路235号(临江门地铁站3号口步行450米)",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 29.556963,
+            "lng": 106.571065
+          },
+          {
+            "id": "B0KGHC3XAK",
+            "name": "重庆解放碑万豪Moxy酒店",
+            "address": "八一路168号渝都大厦F1层",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.556519,
+            "lng": 106.577701
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪英文单店核对南岸烟雨路9号和外宾依据，官方价档匹配，高德精确"
     },
     {
       "id": "pl_cq_nanchuan_laostreet_douhua",
@@ -12238,7 +12698,7 @@
     {
       "id": "pl_cq_robins_grill_cq",
       "source_file": "C8/chongqing-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_robins_grill_cq",
         "city": "chongqing",
@@ -12260,12 +12720,13 @@
             "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining"
           ]
         },
-        "official_url": "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining",
+        "official_url": "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining/robins-grill-teppanyaki",
         "sources": [
+          "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining/robins-grill-teppanyaki",
           "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining",
           "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "western",
@@ -12273,8 +12734,8 @@
         "hours_source": "https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining",
         "intro_short_zh": "喜欢牛排或铁板料理时，可以在江边安排此处用餐。",
         "intro_short_en": "A riverfront dining option for steak and teppanyaki.",
-        "intro_long_zh": "喜欢牛排或铁板料理时，可以在江边安排此处用餐。按中文店名在金沙门路66号重庆丽晶酒店2楼定位。",
-        "intro_long_en": "A riverfront dining option for steak and teppanyaki. Use the full Chinese name when looking up this location.",
+        "intro_long_zh": "到丽晶酒店二楼用餐，可选牛排，也可坐在铁板烧吧台附近看厨师烹调。",
+        "intro_long_en": "On the second floor of the Regent, order a steak or sit by the teppanyaki counter to watch the chef cook.",
         "cuisine_zh": "牛排与海鲜",
         "price_per_person_cny": null,
         "english_menu": null,
@@ -12283,23 +12744,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.571297,
+          "lng": 106.570815
+        },
+        "amap_id": "B0FFHHNAM9",
+        "amap_name": "重庆丽晶酒店·罗宾斯牛排馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFHHNAM9",
+            "name": "重庆丽晶酒店·罗宾斯牛排馆",
+            "address": "金沙门路66号",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 29.571297,
+            "lng": 106.570815
+          },
+          {
+            "id": "B0LKM562DE",
+            "name": "重庆丽晶酒店·巴廊",
+            "address": "两江新区金沙门路66号重庆丽晶酒店1F",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.571304,
+            "lng": 106.57077
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "丽晶直接餐厅页与高德核对金沙门路66号酒店二楼牛排与铁板烧餐厅"
     },
     {
       "id": "pl_cq_rongchang_folding_fans",
@@ -13023,7 +13511,7 @@
     {
       "id": "pl_cq_sheraton_nanbin_cq_extra",
       "source_file": "C8/chongqing-hotel-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_sheraton_nanbin_cq_extra",
         "city": "chongqing",
@@ -13033,8 +13521,8 @@
         "name_en": "Sheraton Chongqing Hotel",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市南岸区南滨路78号",
+        "address_en": "78 Nanbin Road, Nan'an District, Chongqing",
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13048,9 +13536,10 @@
         "official_url": "https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/",
         "sources": [
           "https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/",
+          "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
           "https://www.marriott.com/en-us/brands.mi"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": "分档依据：万豪 Premium。",
         "subcategory": "international_brand",
@@ -13059,7 +13548,7 @@
         "intro_long_zh": "万豪英文页将酒店定位在南岸南滨路，适合计划沿江活动、从南岸看渝中天际线的旅客。",
         "intro_long_en": "Stay on the south bank if you want an easy evening walk along Nanbin Road. Use Marriott’s English address to find the property.",
         "star": null,
-        "price_band": null,
+        "price_band": "500-1000",
         "hotel_class": "upscale",
         "accepts_foreigners": true,
         "foreign_service": {
@@ -13074,25 +13563,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.543493,
+          "lng": 106.586504
+        },
+        "amap_id": "B001785FH4",
+        "amap_name": "重庆喜来登大酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001785FH4",
+            "name": "重庆喜来登大酒店",
+            "address": "南滨路78号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 29.543493,
+            "lng": 106.586504
+          },
+          {
+            "id": "B0FFF5X01P",
+            "name": "重庆喜来登大酒店·怡聚大堂吧",
+            "address": "南滨路78号重庆喜来登大酒店1楼",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 29.543577,
+            "lng": 106.58659
+          },
+          {
+            "id": "B0FFFQ1DGF",
+            "name": "重庆喜来登大酒店·雅味轩中餐厅",
+            "address": "南滨路78号重庆喜来登大酒店7楼",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 29.543577,
+            "lng": 106.58659
+          }
+        ]
       },
       "score": {
-        "total": 33,
+        "total": 57,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 3,
-          "amap": 0
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no price band: it cannot enter the library until the operator's own page gives a rate"
-      ]
+      "flags": [],
+      "review_note": "万豪单店与自营目录核对南滨路78号、外宾依据和价格档，高德精确"
     },
     {
       "id": "pl_cq_shi_diwei",
@@ -13547,7 +14069,7 @@
     {
       "id": "pl_cq_sklp_xinguangli_cq",
       "source_file": "C8/chongqing-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_sklp_xinguangli_cq",
         "city": "chongqing",
@@ -13573,12 +14095,13 @@
         },
         "official_url": "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
         "sources": [
+          "https://ljxq.gov.cn/zwgk/zfxxgkml/zcwj/qtwj/202603/t20260313_15529829.html",
           "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
           "https://www.cqnews.net/app/content_1570011573897498624.html",
           "https://www.lecreuset.com.cn/stores.html",
           "https://www.ljxq.gov.cn/zwxx/ljyw/202608/t20260805_15895057.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。 两江新区政府2026年8月确认SKLP C区焕新营业，项目沿用新光里+。该公告未列当前通用营业时间或入场预约要求，继续留空。",
         "subcategory": "mall",
@@ -13586,27 +14109,62 @@
         "hours_source": null,
         "intro_short_zh": "在嘉州一带可逛运动服饰、设计生活店与高层休闲空间。",
         "intro_short_en": "Browse sportswear, design shops and leisure spaces in the Jiazhou area.",
-        "intro_long_zh": "在嘉州一带可逛运动服饰、设计生活店与高层休闲空间。按中文店名在红锦大道89号定位。",
-        "intro_long_en": "Browse sportswear, design shops and leisure spaces in the Jiazhou area. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "从嘉州路一带进入新光里，沿商场公共区域逛零售店，休息后再继续附近行程。",
+        "intro_long_en": "From the Jiazhou Road area, step into SKLP to browse shops and take a break before continuing through the neighborhood."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.594166,
+          "lng": 106.521237
+        },
+        "amap_id": "B0FFH7ZJ8Q",
+        "amap_name": "SKLP(新光里+)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFH7ZJ8Q",
+            "name": "SKLP(新光里+)",
+            "address": "红锦大道89号(嘉州路地铁站1号口旁)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.594166,
+            "lng": 106.521237
+          },
+          {
+            "id": "B0MDY1VM2K",
+            "name": "SKLP新光里商场D区",
+            "address": "红锦大道89号SKLP(新光里)",
+            "type": "购物服务;购物相关场所;购物相关场所",
+            "lat": 29.593825,
+            "lng": 106.521125
+          },
+          {
+            "id": "B0L3OAXIDB",
+            "name": "重庆SKLP新光里城际酒店(旗舰店)",
+            "address": "嘉州路90号国际都会写字楼B1层(人车用行)",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.59338,
+            "lng": 106.52093
+          }
+        ]
       },
       "score": {
-        "total": 34,
+        "total": 54,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "两江新区商业规划确认新光里购物综合体，高德精确到红锦大道89号"
     },
     {
       "id": "pl_cq_small_yutuo_rice",
@@ -13882,7 +14440,7 @@
     {
       "id": "pl_cq_the_peak_cq",
       "source_file": "C8/chongqing-food.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cq_the_peak_cq",
         "city": "chongqing",
@@ -13929,28 +14487,47 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.506825,
+          "lng": 106.570575
+        },
+        "amap_id": "B0JU3NVE90",
+        "amap_name": "望源居(回龙湾店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0JU3NVE90",
+            "name": "望源居(回龙湾店)",
+            "address": "南坪镇回龙湾66号(重庆工商大学地铁站1号口步行380米)",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 29.506825,
+            "lng": 106.570575
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "高德首选为回龙湾望源居，别名重查只有康莱德酒店，不能定位至52楼望峰居"
     },
     {
       "id": "pl_cq_the_ring_cq_shops",
       "source_file": "C8/chongqing-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_the_ring_cq_shops",
         "city": "chongqing",
@@ -13980,6 +14557,8 @@
         },
         "official_url": "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
         "sources": [
+          "https://www.cq.gov.cn/ywdt/jrcq/202608/t20260803_15884283.html",
+          "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgfw/tcsfbz/202104/t20210428_9226913_wap.html",
           "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
           "https://www.ichongqing.info/2026/08/31/chongqings-green-heart-commercial-complex-attracts-niche-brands-and-shoppers/",
           "https://scjgj.cq.gov.cn/zz/ljxq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/sp/202607/t20260707_15804899.html",
@@ -13987,7 +14566,7 @@
           "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202401/t20240124_12859925.html",
           "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -13995,27 +14574,62 @@
         "hours_source": null,
         "intro_short_zh": "适合把商场购物和室内绿植空间安排在一起。",
         "intro_short_en": "Combine shopping with a look at the mall's indoor planted spaces.",
-        "intro_long_zh": "适合把商场购物和室内绿植空间安排在一起。按中文店名在两江新区定位。",
-        "intro_long_en": "Combine shopping with a look at the mall's indoor planted spaces. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "逛完商店，可以去商场内横跨多层的沐光森林，从不同楼层看植物。",
+        "intro_long_en": "Between shopping stops, look for The Ring’s indoor planted atrium. Different floors offer different views of the greenery."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.650527,
+          "lng": 106.529275
+        },
+        "amap_id": "B0G0XNX46G",
+        "amap_name": "重庆光环购物公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0G0XNX46G",
+            "name": "重庆光环购物公园",
+            "address": "湖彩路118号(重光地铁站1号口步行)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.650527,
+            "lng": 106.529275
+          },
+          {
+            "id": "B0MR1ZCGLZ",
+            "name": "重庆光环购物公园龙韵路落客区",
+            "address": "金州大道112号(重光地铁站2B口步行360米)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.649932,
+            "lng": 106.52795
+          },
+          {
+            "id": "B0KAL7GOEY",
+            "name": "光环购物公园A区",
+            "address": "湖彩路118号重庆光环购物公园(重光地铁站出入口旁)",
+            "type": "购物服务;购物相关场所;购物相关场所",
+            "lat": 29.650131,
+            "lng": 106.529191
+          }
+        ]
       },
       "score": {
-        "total": 30,
+        "total": 50,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市政府核对光环购物公园的沐光森林与地址，区分光环花园城，高德精确"
     },
     {
       "id": "pl_cq_tiangui_douhua_fuling",
@@ -14157,7 +14771,7 @@
     {
       "id": "pl_cq_times_paradise_walk_cq",
       "source_file": "C8/chongqing-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_times_paradise_walk_cq",
         "city": "chongqing",
@@ -14191,7 +14805,7 @@
           "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447005&imageType=0&type=2",
           "https://zfcxjw.cq.gov.cn/zwxx_166/gsgg/202201/P020220126659119065139.pdf"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -14199,27 +14813,62 @@
         "hours_source": null,
         "intro_short_zh": "在大坪可用半天逛服饰、生活零售和多栋商场。",
         "intro_short_en": "Leave time to browse fashion and everyday shops across several Daping mall buildings.",
-        "intro_long_zh": "在大坪可用半天逛服饰、生活零售和多栋商场。按中文店名在长江二路174号定位。",
-        "intro_long_en": "Leave time to browse fashion and everyday shops across several Daping mall buildings. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "时代天街由多座商场连接。先选一家想去的店，再按馆区导向步行到其他店或餐厅。",
+        "intro_long_en": "Times Paradise Walk spans several mall buildings. Pick a shop first, then follow the building signs to other shops or restaurants."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.536138,
+          "lng": 106.51256
+        },
+        "amap_id": "B001797N7H",
+        "amap_name": "龙湖重庆时代天街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001797N7H",
+            "name": "龙湖重庆时代天街",
+            "address": "长江二路174号(石油路地铁站1B口步行150米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.536138,
+            "lng": 106.51256
+          },
+          {
+            "id": "B0J2FS4Y20",
+            "name": "龙湖重庆时代天街D馆东",
+            "address": "长江二路174号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.533804,
+            "lng": 106.513566
+          },
+          {
+            "id": "B0FFGAX3H2",
+            "name": "龙湖重庆时代天街地下停车场",
+            "address": "大坪长江路174号龙湖时代天街",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 29.5375,
+            "lng": 106.511641
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "龙湖自营商业资料与行业协会地址核对长江二路174号时代天街，高德精确"
     },
     {
       "id": "pl_cq_tongliang_bowuguan",
@@ -14483,7 +15132,7 @@
     {
       "id": "pl_cq_wanzhoubei",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_wanzhoubei",
         "city": "chongqing",
@@ -14493,23 +15142,23 @@
         "name_en": "Wanzhou North Railway Station",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市万州区高铁大道万州北站",
+        "address_en": "Wanzhou North Railway Station, Gaotie Avenue, Wanzhou District, Chongqing",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
-        "official_url": "https://www.wz.gov.cn/zwxx_266/jdtp/202601/t20260127_15356567.html",
+        "official_url": "https://www.wz.gov.cn/zwxx_266/jdtp/202604/t20260416_15614258.html",
         "sources": [
+          "https://www.wz.gov.cn/zwxx_266/jdtp/202604/t20260416_15614258.html",
+          "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202607/t20260702_15794707.html",
           "https://www.wz.gov.cn/zwxx_266/jdtp/202601/t20260127_15356567.html",
           "https://www.wz.gov.cn/zt_266/wzqsydwdjglgg/ndbg/2025nd/202606/t20260623_15770206.html",
-          "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202607/t20260702_15794707.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://admin.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202607/t20260702_15794707.html",
-          "https://www.wz.gov.cn/zwxx_266/jdtp/202604/t20260416_15614258.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "hub_type": "rail",
@@ -14522,32 +15171,67 @@
           "Bus 65 connects Wanzhou North Railway Station with Baianba. Taxis are another option."
         ],
         "foreigner_tips_zh": [
-          "把「万州北」和车次一起给司机看，关注扩建期间的进站导向。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请核对车票上的站名是「万州北」，并按当天车站导向进站。",
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
-          "Show your driver 万州北 and your train number. Follow the posted entrance route while the station is being expanded.",
+          "Check that your ticket says 万州北 and follow the signs for the current station entrance.",
           "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.862789,
+          "lng": 108.366965
+        },
+        "amap_id": "B0FFFZXRXR",
+        "amap_name": "万州北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFZXRXR",
+            "name": "万州北站",
+            "address": "天城街道高铁大道2号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.862789,
+            "lng": 108.366965
+          },
+          {
+            "id": "B0H6GZWSH7",
+            "name": "万州北站(进站口)",
+            "address": "",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 30.862854,
+            "lng": 108.366825
+          },
+          {
+            "id": "BV10828423",
+            "name": "高铁北站(公交站)",
+            "address": "万州15路;万州30路;万州31路;万州32路;万州35路;万州62路;万州65路",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 30.861827,
+            "lng": 108.364808
+          }
+        ]
       },
       "score": {
-        "total": 38,
+        "total": 58,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万州区公布国铁万州北站当期运营并提示核对车次，高德精确到高铁大道"
     },
     {
       "id": "pl_cq_wanzhouzhan",
@@ -14592,19 +15276,53 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.754642,
+          "lng": 108.399991
+        },
+        "amap_id": "B00170IC5J",
+        "amap_name": "万州站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00170IC5J",
+            "name": "万州站",
+            "address": "站前路",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.754642,
+            "lng": 108.399991
+          },
+          {
+            "id": "B0FFHELGWJ",
+            "name": "万州站(进站口)",
+            "address": "站前路171号附近",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 30.754963,
+            "lng": 108.399627
+          },
+          {
+            "id": "B0FFFZXRXR",
+            "name": "万州北站",
+            "address": "天城街道高铁大道2号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.862789,
+            "lng": 108.366965
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -14932,7 +15650,7 @@
     {
       "id": "pl_cq_wxn",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_wxn",
         "city": "chongqing",
@@ -14942,8 +15660,8 @@
         "name_en": "Wanzhou Wuqiao Airport",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市万州区机场路万州五桥机场",
+        "address_en": "Wanzhou Wuqiao Airport, Jichang Road, Wanzhou District, Chongqing",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -14955,7 +15673,7 @@
           "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/ZFGW/201601/P020160122452786310808.pdf",
           "https://www.wz.gov.cn/bmjz_89642/bm/jtj/zwgk_94768/zfxxgkml/ggqsydwxx/fjc/202601/t20260104_15287761.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "hub_type": "airport",
@@ -14980,23 +15698,58 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.79858,
+          "lng": 108.438368
+        },
+        "amap_id": "B0017820YT",
+        "amap_name": "万州五桥机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0017820YT",
+            "name": "万州五桥机场",
+            "address": "机场路",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.79858,
+            "lng": 108.438368
+          },
+          {
+            "id": "B0FFMA0AQ9",
+            "name": "万州五桥机场T2航站楼",
+            "address": "机场路",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.796933,
+            "lng": 108.433667
+          },
+          {
+            "id": "B0JRTZ06IU",
+            "name": "万州五桥机场T2航站楼停车场",
+            "address": "机场路万州五桥机场T2航站楼",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.795784,
+            "lng": 108.433105
+          }
+        ]
       },
       "score": {
-        "total": 40,
+        "total": 60,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 10,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "民航局确认万州五桥机场，万州区确认T2旅客服务，高德匹配机场主体"
     },
     {
       "id": "pl_cq_xiahaoli",
@@ -15962,7 +16715,7 @@
     {
       "id": "pl_cq_yu_chongqing",
       "source_file": "C8/chongqing-food.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cq_yu_chongqing",
         "city": "chongqing",
@@ -16009,23 +16762,58 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.505821,
+          "lng": 106.512232
+        },
+        "amap_id": "B0M0B9SME7",
+        "amap_name": "渝城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0M0B9SME7",
+            "name": "渝城",
+            "address": "西郊支路与前进路交叉口西南60米",
+            "type": "商务住宅;住宅区;住宅小区",
+            "lat": 29.505821,
+            "lng": 106.512232
+          },
+          {
+            "id": "B0FFKKC762",
+            "name": "重庆呈怡电竞酒店(南滨路江南体育馆店)",
+            "address": "南坪东路587号海棠晓月C区12栋1-2层",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.539378,
+            "lng": 106.58374
+          },
+          {
+            "id": "B0J165WS8W",
+            "name": "呈渝酒店设备",
+            "address": "贵华名都东侧140米",
+            "type": "购物服务;专卖店;专营店|公司企业;公司;公司",
+            "lat": 30.321097,
+            "lng": 107.351321
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "高德首选为九龙坡的另一家同音餐厅，重查只命中康莱德酒店，未找到53楼渝呈"
     },
     {
       "id": "pl_cq_yunxiu_ciqikou",
@@ -16278,19 +17066,53 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.558202,
+          "lng": 106.548994
+        },
+        "amap_id": "B0MBD7GSE8",
+        "amap_name": "重庆渝中半岛福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0MBD7GSE8",
+            "name": "重庆渝中半岛福朋喜来登酒店",
+            "address": "中山三路156号",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.558202,
+            "lng": 106.548994
+          },
+          {
+            "id": "B0MDUNYGQR",
+            "name": "重庆渝中半岛福朋喜来登酒店·玩啤食社",
+            "address": "中山三路156号重庆渝中半岛福朋喜来登酒店2楼",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 29.558205,
+            "lng": 106.548836
+          },
+          {
+            "id": "B0MU2LEPTQ",
+            "name": "重庆渝中半岛福朋喜来登酒店G层上/下客区",
+            "address": "中山三路158号交行大厦",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.558352,
+            "lng": 106.549234
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
