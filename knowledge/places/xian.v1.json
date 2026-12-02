@@ -1,0 +1,1867 @@
+{
+  "version": "g2c-places.1",
+  "city": "xian",
+  "places": [
+    {
+      "id": "pl_xa_banpo",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西安半坡博物馆",
+      "name_en": "Xi'an Banpo Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "灞桥区半坡路155号",
+      "address_en": null,
+      "district_zh": "灞桥区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.banpomuseum.com.cn/index.php?a=lists&c=index&catid=8&kid=30&m=content",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://wwj.xa.gov.cn/xxgk/wbxx/62d8ba0ef8fd1c4c210ae016.html",
+        "https://wlj.xa.gov.cn/wbdw/bwgjs/1.html",
+        "https://www.banpomuseum.com.cn/index.php?a=lists&c=index&catid=8&kid=30&m=content",
+        "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html",
+        "https://wwj.xa.gov.cn/xxgk/zzjg/zsdw/607d3361f8fd1c207308c324.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "馆方公布成人票随季节变化，旺季55元，淡季40元。",
+      "subcategory": "museum",
+      "hours_zh": "3月1日至11月30日08:00–17:30，17:00停止入馆；12月1日至次年2月底08:00–17:00，16:30停止入馆。",
+      "hours_source": "https://www.banpomuseum.com.cn/index.php?a=lists&c=index&catid=8&kid=30&m=content",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "通过遗址展厅看史前聚落如何布局",
+      "intro_short_en": "Read the layout of a prehistoric settlement at Banpo.",
+      "intro_long_zh": "通过遗址展厅看史前聚落如何布局。可把房址残迹和出土器物一起观察，理解人在不同空间中生活和工作。",
+      "intro_long_en": "Read the layout of a prehistoric settlement at Banpo. Use the remains and household objects together to understand how different parts of the settlement were used.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.272958,
+          "lng": 109.053345
+        },
+        "amap_id": "B001D063YP",
+        "amap_name": "西安半坡博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "西安文旅景区名录和馆方服务指南支持半坡路155号及遗址参观。高德 exact 为同名同址博物馆。 馆方中文服务指南与市文物局2026直属单位资料的淡旺季开放时间一致；入馆截止以该服务指南为准。"
+      }
+    },
+    {
+      "id": "pl_xa_beilin",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西安碑林博物馆",
+      "name_en": "Xi'an Beilin Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "碑林区三学街15号",
+      "address_en": "15 Sanxue Street, Beilin District, Xi’an",
+      "district_zh": "碑林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.beilin-museum.com/index.php?lang=en",
+      "sources": [
+        "https://www.beilin-museum.com/index.php?lang=en",
+        "https://wwj.xa.gov.cn/xxgk/wbxx/62d8ba0ef8fd1c4c210ae016.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "市级名录列出的时段与馆方页面不同，当前采用馆方页面；请人工复核入场日期适用的季节时间。",
+      "subcategory": "museum",
+      "hours_zh": "09:00–18:30，17:00 停止检票；以馆方最近公告为准。",
+      "hours_source": "https://beilin-museum.com/",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在三学街看石碑上的书法和石刻",
+      "intro_short_en": "See calligraphy carved in stone at the Beilin Museum",
+      "intro_long_zh": "在三学街看石碑上的书法和石刻。挑几块不同年代的碑，看看字体和刻痕有什么变化。出发前看馆方当天开放的展厅。",
+      "intro_long_en": "See calligraphy carved in stone at the Beilin Museum. Compare inscriptions from different periods, and check which galleries are open on your visit.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.254497,
+          "lng": 108.95286
+        },
+        "amap_id": "B001D06484",
+        "amap_name": "西安碑林博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "博物馆英文官网及市文物局名录确认三学街15号，高德 exact 对应馆体。未录不同公告的门票与时段。"
+      }
+    },
+    {
+      "id": "pl_xa_canopy_qujiang",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安曲江希尔顿嘉悦里酒店",
+      "name_en": "Canopy by Hilton Xi'an Qujiang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市曲江新区雁南一路15号",
+      "address_en": "15 Yannan 1st Road, Qujiang New District, Xi'an, China 710061",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiypypy-canopy-xian-qujiang/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xiypypy-canopy-xian-qujiang/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xiypypy-canopy-xian-qujiang/",
+        "https://www.hilton.com/en/brands/",
+        "https://www.hilton.com/zh-hant/locations/china/xian/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "希尔顿自营西安房源页的会员参考起价为人民币1009元含费用。所列价格段随入住日期和房型变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住雁南一路，方便步行逛曲江的公园与街区。",
+      "intro_short_en": "Base yourself on Yannan First Road for walks around the Qujiang area.",
+      "intro_long_zh": "雁南一路这家店适合给曲江留一整天。希尔顿到店页把大雁塔和陕西历史博物馆列为附近可安排的两处景点。",
+      "intro_long_en": "The hotel is on Yannan First Road. Put it on your list if the Big Wild Goose Pagoda and Shaanxi History Museum are central to your trip.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿英文官网公开列出同一物业的英文到店与入住信息，并提供该门店直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiypypy-canopy-xian-qujiang/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 34.21236,
+          "lng": 108.963456
+        },
+        "amap_id": "B0H6Z5R6RZ",
+        "amap_name": "西安曲江希尔顿嘉悦里酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "同一物业英文直订、到店与入住页佐证接待外籍旅客。地址与高德 exact 一致；希尔顿自营房源页给出会员参考起价人民币1009元，使用对应价格段。"
+      }
+    },
+    {
+      "id": "pl_xa_changan_bridge_grand_hyatt",
+      "city": "xian",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "绣桥中餐厅（西安君悦酒店）",
+      "name_en": "Chang’an Bridge, Grand Hyatt Xi’an",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安市高新区锦业路12号",
+      "address_en": "12 Jinye Road, Xi’an High Tech Zone",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hyatt.com/grand-hyatt/zh-CN/xiygh-grand-hyatt-xian/dining"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/grand-hyatt/zh-CN/xiygh-grand-hyatt-xian/dining",
+      "sources": [
+        "https://www.hyatt.com/grand-hyatt/zh-CN/xiygh-grand-hyatt-xian/dining",
+        "https://www.hyatt.com/grand-hyatt/en-US/xiygh-grand-hyatt-xian/dining"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "每日午餐11:30–14:30，晚餐17:30–22:00。",
+      "hours_source": "https://www.hyatt.com/grand-hyatt/en-US/xiygh-grand-hyatt-xian/dining",
+      "intro_short_zh": "在锦业路吃果木烤鸭，也可点带油泼辣子的陕味菜。",
+      "intro_short_en": "Sit down for fruitwood roast duck and Shaanxi chili flavors.",
+      "intro_long_zh": "君悦的绣桥中餐厅把陕西油泼辣子的味道放进菜单，也有果木烤鸭。适合几个人同桌分菜。",
+      "intro_long_en": "Chang’an Bridge is the hotel’s Chinese dining room. Put the fruitwood roast duck on a shared order and ask about its Shaanxi chili dishes.",
+      "cuisine_zh": "陕菜、果木烤鸭",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.192431,
+          "lng": 108.880554
+        },
+        "amap_id": "B0FFJ6WK8U",
+        "amap_name": "绣桥中餐厅(西安君悦酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "凯悦餐饮官网列绣桥中餐厅的陕菜、果木烤鸭和锦业路12号，高德 exact 为酒店内同名餐厅。 凯悦中英文餐饮页均列Chang’an Bridge单店午、晚餐营业时间，没有采用酒店其他餐厅的时段。"
+      }
+    },
+    {
+      "id": "pl_xa_chenjia_huicai_dongxin",
+      "city": "xian",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "老陈家烩菜（东新街）",
+      "name_en": "Lao Chen Jia Stew, Dongxin Street",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "新城区东新街138号",
+      "address_en": null,
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlj.xa.gov.cn/wlxw/wlzx/2087336614999195650.html"
+        ]
+      },
+      "official_url": "https://wlj.xa.gov.cn/wlxw/wlzx/2087336614999195650.html",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlxw/wlzx/2087336614999195650.html",
+        "https://xasswj.xa.gov.cn/xwzx/tzgg/2064973584469602305.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到东新街的老陈家点一碗西安烩菜",
+      "intro_short_en": "Order a bowl of Xi’an-style stew at Lao Chen Jia on Dongxin Street",
+      "intro_long_zh": "到东新街的老陈家点一碗西安烩菜。138号是店面位置，逛夜市时可以坐下来用餐。",
+      "intro_long_en": "Order a bowl of Xi’an-style stew at Lao Chen Jia. The shop is at No. 138, a sit-down stop while exploring the Dongxin Street food area.",
+      "cuisine_zh": "烩菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.264187,
+          "lng": 108.96595
+        },
+        "amap_id": "B001D07FV0",
+        "amap_name": "老陈家烩菜(东新街总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅2026东新街线路点名陈家烩菜，高德 exact 为东新街138号总店。未加入未经官方独立核对的饮食标签。 市文旅报导确认东新街门店，未核得该分店的官方营业时间。"
+      }
+    },
+    {
+      "id": "pl_xa_daminggong",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大明宫国家遗址公园",
+      "name_en": "Daming Palace National Heritage Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市自强东路585号",
+      "address_en": null,
+      "district_zh": "未央区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从丹凤门一带认识唐代宫城尺度",
+      "intro_short_en": "Get a sense of a Tang palace complex at Daming Palace.",
+      "intro_long_zh": "从丹凤门一带认识唐代宫城尺度。在公园里观察遗址、通道和开阔地的相对位置，再按兴趣选择馆内展览。",
+      "intro_long_en": "Get a sense of a Tang palace complex at Daming Palace. Use the layout of open grounds and remains to orient yourself before choosing any museum exhibits to add.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.292586,
+          "lng": 108.96353
+        },
+        "amap_id": "B001D0ZYYD",
+        "amap_name": "大明宫国家遗址公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅名录和高德 exact 均指自强东路585号遗址公园。简介聚焦遗址格局，不承诺特定室内展出。 近期市文旅名录核到景区主体，常态时段未能用官方资料核对；免费区、收费区与馆舍分别运营。"
+      }
+    },
+    {
+      "id": "pl_xa_datang_buyecheng",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大唐不夜城",
+      "name_en": "Grand Tang All Day Mall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "雁塔区曲江新区雁塔南路428号",
+      "address_en": null,
+      "district_zh": "雁塔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2090369656621707266.html",
+      "sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2090369656621707266.html",
+        "https://wlj.xa.gov.cn/xxgk/tzgg/1839203941456883713.html",
+        "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/2104406003366875138.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "傍晚沿雁塔南路走过唐风街灯和雕塑",
+      "intro_short_en": "See Tang-inspired lights and sculptures on a walk along Yanta South Road",
+      "intro_long_zh": "傍晚沿雁塔南路走过唐风街灯和雕塑。可从大雁塔南广场向南步行，遇到人多时按现场通行指示走。",
+      "intro_long_en": "See Tang-inspired lights and sculptures on Yanta South Road. Start from the south square of the Big Wild Goose Pagoda and follow crowd signs on busy evenings.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.213866,
+          "lng": 108.964046
+        },
+        "amap_id": "B001D0VWAX",
+        "amap_name": "大唐不夜城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "文旅局列雁塔南路商业步行街，曲江管委会有现行游览介绍，高德 exact 同街区。未沿用节庆接驳安排。 区管委确认是公共街区，演出有各自场次，保留街区时段为空。"
+      }
+    },
+    {
+      "id": "pl_xa_datang_furongyuan",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大唐芙蓉园",
+      "name_en": "Tang Paradise",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市雁塔区曲江新区芙蓉西路99号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.tangparadise.cn/its.html?id=753",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://qjxq.xa.gov.cn/zjqj/qyts/5df21c46f99d657750e6dde3.html",
+        "https://www.tangparadise.cn/its.html?id=753",
+        "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在湖畔看唐风主题园林的楼阁与桥",
+      "intro_short_en": "Walk among Tang-inspired garden buildings at Tang Paradise.",
+      "intro_long_zh": "在湖畔看唐风主题园林的楼阁与桥。环湖可以把水面、楼阁、岸线放在一起看。演出与夜间项目依景区安排。",
+      "intro_long_en": "Walk among Tang-inspired garden buildings at Tang Paradise. Follow the lakeside to connect views of the buildings and bridges. Check which shows and evening events are running.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.212717,
+          "lng": 108.97436
+        },
+        "amap_id": "B001D092BB",
+        "amap_name": "大唐芙蓉园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "景区自营介绍、市文旅名录与高德 exact 均指芙蓉西路99号。园林参观及额外购票演出可分别核对。 园方的购票须知与游览须知未公开常规全园开闭园时段，保留为空。"
+      }
+    },
+    {
+      "id": "pl_xa_exp_xian_city_wall_cycling",
+      "city": "xian",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "西安城墙永宁门骑行",
+      "name_en": "Xi’an City Wall Cycling from Yongning Gate",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安市碑林区南门盘道西安城墙永宁门（骑行起点）",
+      "address_en": null,
+      "district_zh": "碑林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html"
+        ]
+      },
+      "official_url": "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+      "sources": [
+        "https://qjxq.xa.gov.cn/xwzx/xwdt/2029132399856680961.html",
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://wlj.xa.gov.cn/wlxw/wlzx/2092403114540838913.html",
+        "https://qjxq.xa.gov.cn/zwgk/ndzdxxgk/jytabl/2079470382543396866.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cycling",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从永宁门登城墙，再问当天的自行车租赁点。",
+      "intro_short_en": "Enter the city wall at Yongning Gate and check where bikes can be rented.",
+      "intro_long_zh": "在南门售票区进入城墙，沿城墙骑一段，经过城楼和敌台。当天能租及还车的点位请看现场告示。",
+      "intro_long_en": "Enter at the South Gate and ride past wall towers and projecting platforms. Check the posted locations for bike pick-up and return.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.251944,
+          "lng": 108.946929
+        },
+        "amap_id": "B0FFKG0HLX",
+        "amap_name": "西安城墙永宁门城楼北入口售票处",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅与曲江管委会均确认城墙游客可骑行，起点以永宁门上城墙；高德 weak 为同门址北入口售票处。 区管委资料确认租车，但未确认永宁门租车点当期租还时间，保留为空。"
+      }
+    },
+    {
+      "id": "pl_xa_fanji_rjiamo",
+      "city": "xian",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "樊记腊汁肉夹馍（竹笆市店）",
+      "name_en": "Fanji Roujiamo, Zhubashi Street",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "碑林区竹笆市街53号",
+      "address_en": null,
+      "district_zh": "碑林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f1b29e1774c04ec690cdab178e18f8ba"
+        ]
+      },
+      "official_url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f1b29e1774c04ec690cdab178e18f8ba",
+      "sources": [
+        "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/f1b29e1774c04ec690cdab178e18f8ba",
+        "https://xasswj.xa.gov.cn/xwzx/tzgg/2064973584469602305.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在竹笆市街买夹着慢炖猪肉的热馍",
+      "intro_short_en": "Pick up a warm flatbread with braised pork at Fanji on Zhubashi Street",
+      "intro_long_zh": "在竹笆市街买夹着慢炖猪肉的热馍。想在逛钟楼、鼓楼之间垫一口时，可到这家具体门店点肉夹馍。",
+      "intro_long_en": "Pick up a warm flatbread with braised pork at Fanji on Zhubashi Street. It makes a quick stop between the Bell and Drum towers.",
+      "cuisine_zh": "腊汁肉夹馍",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.257902,
+          "lng": 108.943654
+        },
+        "amap_id": "B001D0890W",
+        "amap_name": "樊记腊汁肉夹馍(竹笆市店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务部老字号档案和市级复核具名；竹笆市店高德 exact 补核当前53号，未使用档案中历史店址。 商务部老字号资料核到具体门店，未核得竹笆市店的官方营业时间。"
+      }
+    },
+    {
+      "id": "pl_xa_hampton_beidajie",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安钟楼北大街希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Xi'an Bell Tower North Street",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市北大街382号",
+      "address_en": "382 North Street, Xi'an, China 710003",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiyhxhx-hampton-by-hilton-xian-bell-tower-north-street/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xiyhxhx-hampton-by-hilton-xian-bell-tower-north-street/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xiyhxhx-hampton-by-hilton-xian-bell-tower-north-street/",
+        "https://www.hilton.com/en/brands/",
+        "https://www.hilton.com/zh-hans/locations/china/xian/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "希尔顿自营西安房源页的会员参考起价为人民币404元含费用。所列价格段随入住日期和房型变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住北大街，早餐后可沿街去钟楼和回民街。",
+      "intro_short_en": "Stay on North Street near the Bell Tower and the Muslim Quarter.",
+      "intro_long_zh": "门店在城墙内的北大街；官网指向北大街站A1口。想走访钟楼或回民街，可先在酒店吃早餐再出门。",
+      "intro_long_en": "Look for the hotel on North Street near Beidajie’s A1 exit. Its location works for walking the old city and for itineraries that use Xi’an Railway Station.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿英文官网公开列出同一物业的英文到店与入住信息，并提供该门店直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiyhxhx-hampton-by-hilton-xian-bell-tower-north-street/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 34.273044,
+          "lng": 108.946929
+        },
+        "amap_id": "B0FFHRI7I4",
+        "amap_name": "西安钟楼北大街希尔顿欢朋酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "同一物业英文直订、到店与入住页佐证接待外籍旅客。地址与高德 exact 一致；希尔顿自营房源页给出会员参考起价人民币404元，使用对应价格段。"
+      }
+    },
+    {
+      "id": "pl_xa_hampton_yongxingfang",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安钟楼永兴坊希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Xi'an Bell Tower Yongxingfang",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市环城东路中段1号",
+      "address_en": "1 Middle Section of Huancheng East Road, Xi'an, China 710000",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/siahehx-hampton-xian-bell-tower-yongxingfang/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/siahehx-hampton-xian-bell-tower-yongxingfang/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/siahehx-hampton-xian-bell-tower-yongxingfang/",
+        "https://www.hilton.com/en/brands/",
+        "https://www.hilton.com/zh-hans/locations/china/xian/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "希尔顿自营西安房源页的会员参考起价为人民币461元含费用。所列价格段随入住日期和房型变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住环城东路，可去永兴坊逛街吃饭。",
+      "intro_short_en": "Stay by the eastern city wall for a short trip to Yongxingfang.",
+      "intro_long_zh": "酒店在环城东路中段，可把城墙和永兴坊小吃安排在同一天。官网有英文到店说明，住客可用酒店早餐。",
+      "intro_long_en": "This side of the old city is handy for a food outing to Yongxingfang. The Hilton listing gives the ring-road address and includes breakfast details for planning the next morning.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿英文官网公开列出同一物业的英文到店与入住信息，并提供该门店直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/siahehx-hampton-xian-bell-tower-yongxingfang/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 34.259825,
+          "lng": 108.973025
+        },
+        "amap_id": "B0MUG5MXZB",
+        "amap_name": "西安钟楼永兴坊希尔顿欢朋酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "同一物业英文直订、到店与入住页佐证接待外籍旅客。地址与高德 exact 一致；希尔顿自营房源页给出会员参考起价人民币461元，使用对应价格段。"
+      }
+    },
+    {
+      "id": "pl_xa_hilton_city_wall",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安城墙希尔顿酒店",
+      "name_en": "Hilton Xi'an City Wall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市新城区东新街199号",
+      "address_en": "199 Dongxin Road, Xincheng District, Xi'an, China 710005",
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiyhihi-hilton-xian-city-wall/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xiyhihi-hilton-xian-city-wall/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xiyhihi-hilton-xian-city-wall/",
+        "https://www.hilton.com/en/brands/",
+        "https://www.hilton.com/zh-hans/locations/china/xian/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "希尔顿自营西安房源页的会员参考起价为人民币502元含费用。所列价格段随入住日期和房型变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住东新街，出门可逛对面的夜市。",
+      "intro_short_en": "Stay on Dongxin Street across from the evening food market.",
+      "intro_long_zh": "东新街夜市在酒店对面，住这里可把老城晚餐留给步行行程。酒店官网还列五路口为到店地铁参考站。",
+      "intro_long_en": "Cross Dongxin Road for the night market, or use Wulukou for trips beyond the old city. The hotel is within the walls and has English arrival details on Hilton’s site.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿英文官网公开列出同一物业的英文到店与入住信息，并提供该门店直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiyhihi-hilton-xian-city-wall/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 34.264905,
+          "lng": 108.966497
+        },
+        "amap_id": "B001D09VQI",
+        "amap_name": "西安城墙希尔顿酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "同一物业英文直订、到店与入住页佐证接待外籍旅客。地址与高德 exact 一致；希尔顿自营房源页给出会员参考起价人民币502元，使用对应价格段。"
+      }
+    },
+    {
+      "id": "pl_xa_huaqinggong",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "华清宫",
+      "name_en": "Huaqing Palace",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市临潼区华清路38号",
+      "address_en": null,
+      "district_zh": "临潼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.hqpalaceglobal.com/zh-CN/guide",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://www.hqpalaceglobal.com/zh-CN/guide",
+        "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html",
+        "https://www.hqpalaceglobal.com/zh-CN",
+        "https://www.hqpalaceglobal.com/en"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "日间景区07:30–17:30，17:00停止售票和入园；活动或天气调整以当期公告为准。",
+      "hours_source": "https://www.hqpalaceglobal.com/zh-CN",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在骊山山脚看昔日温泉宫苑",
+      "intro_short_en": "Explore the former hot-spring palace at the foot of Lishan.",
+      "intro_long_zh": "在骊山山脚看昔日温泉宫苑。可把汤池所在的院落与山势相对照。实际开放片区和演出项目各有安排。",
+      "intro_long_en": "Explore the former hot-spring palace at the foot of Lishan. Compare the courtyards around the former baths with their mountain setting. Check access and performances separately.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.356728,
+          "lng": 109.215759
+        },
+        "amap_id": "B001D006F1",
+        "amap_name": "华清宫",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营方和市文旅均确认临潼华清路38号，高德 exact 同场馆同门牌。 采用含2026年12月当期公告的中英文首页日间开放时段。购票页其他版本时段不一，演出不写入景区营业时间。"
+      }
+    },
+    {
+      "id": "pl_xa_joy_city_dayanta",
+      "city": "xian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "西安大悦城",
+      "name_en": "Xi’an Joy City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安市曲江新区慈恩路与慈恩西路交汇处",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.grandjoy.com/detail/335.html"
+        ]
+      },
+      "official_url": "https://www.grandjoy.com/detail/335.html",
+      "sources": [
+        "https://www.grandjoy.com/detail/335.html",
+        "https://en.xa.gov.cn/MediaCenter/News/1771092978208157697.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "大雁塔南广场旁，看完景点可进商场休息和购物。",
+      "intro_short_en": "An indoor shopping break by the south plaza of the pagoda.",
+      "intro_long_zh": "运营方把商场定位在慈恩路和慈恩西路交界，项目里有服装零售、书店和餐饮。适合留在曲江吃完饭再接夜游。",
+      "intro_long_en": "This mall is beside the Big Wild Goose Pagoda’s south plaza. Use it to fit shopping, books or a meal into the same Qujiang outing.",
+      "location": {
+        "gcj02": {
+          "lat": 34.216544,
+          "lng": 108.962048
+        },
+        "amap_id": "B0G0XR1FPH",
+        "amap_name": "西安大悦城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营方已开业名录确认慈恩路与慈恩西路交汇处、邻大雁塔南广场。高德 exact 指同一西安大悦城。 经营方项目页没有全场营业时段，保留为空。"
+      }
+    },
+    {
+      "id": "pl_xa_livat_yanta",
+      "city": "xian",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "西安荟聚",
+      "name_en": "LIVAT Xi’an",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "雁塔区西部大道与子午大道交叉口西北侧",
+      "address_en": null,
+      "district_zh": "雁塔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ingkacentres.com/zh-cn/where-we-are/china/livat-xian/"
+        ]
+      },
+      "official_url": "https://www.ingkacentres.com/zh-cn/where-we-are/china/livat-xian",
+      "sources": [
+        "https://www.ingkacentres.com/zh-cn/where-we-are/china/livat-xian",
+        "https://www.livat.cn/zh-cn/xian",
+        "https://xaic.xa.gov.cn/zxdt/gzdt/1780788812505948161.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在西安南边的荟聚逛商店、找餐饮",
+      "intro_short_en": "Shop and find a meal at LIVAT in southern Xi’an",
+      "intro_long_zh": "在西安南边的荟聚逛商店、找餐饮。商场和宜家在同一综合体，到西部大道与子午大道路口后看商场入口标识。",
+      "intro_long_en": "Shop and find a meal at LIVAT in southern Xi’an. IKEA shares the complex. At Xibu Avenue and Ziwu Avenue, follow signs to the mall.",
+      "location": {
+        "gcj02": {
+          "lat": 34.172518,
+          "lng": 108.901422
+        },
+        "amap_id": "B0GUKHBZ0E",
+        "amap_name": "西安荟聚",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "英格卡和荟聚官网确认城南商场、宜家和西部大道子午大道交叉口，高德 exact 对应商场主体。 经营方到访页未给整座荟聚时段，不以宜家单店时段代填。"
+      }
+    },
+    {
+      "id": "pl_xa_qinshihuang_diling",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "秦始皇帝陵博物院",
+      "name_en": "Emperor Qinshihuang's Mausoleum Site Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安市临潼区秦陵北路",
+      "address_en": null,
+      "district_zh": "临潼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html?pubDate=20250217",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html?pubDate=20250217",
+        "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "每日 08:30 开始检票；3月16日至11月15日 17:00 停止检票，其余日期 16:30 停止检票；节假日以公告为准。",
+      "hours_source": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html?pubDate=20250217",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 120,
+        "closed_weekdays": null,
+        "booking_channel_zh": "官网、秦始皇帝陵博物院或兵马俑票务在线微信公众号",
+        "booking_url": "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html?pubDate=20250217"
+      },
+      "intro_short_zh": "从兵马俑军阵看秦代陶塑的细节",
+      "intro_short_en": "See rows of terracotta figures in the Qin emperor's burial complex.",
+      "intro_long_zh": "从兵马俑军阵看秦代陶塑的细节。先在俑坑里观察阵列，再比较不同陶俑的姿态与装备。帝陵园区可另留时间。",
+      "intro_long_en": "See rows of terracotta figures in the Qin emperor's burial complex. Read the layout from the pit edge, then look for differences in stance and equipment. Allow separate time for the mausoleum park.",
+      "visit_minutes": 180,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.386299,
+          "lng": 109.282057
+        },
+        "amap_id": "B001D09OYW",
+        "amap_name": "秦始皇帝陵博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方英文预约指南、市文旅A级景区名录与高德 exact 指向临潼区秦陵北路秦始皇帝陵博物院。"
+      }
+    },
+    {
+      "id": "pl_xa_qujiang_haiyang",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "曲江海洋极地公园",
+      "name_en": "Qujiang Ocean and Polar Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安市雁塔区曲江二路1号",
+      "address_en": null,
+      "district_zh": "雁塔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://oceanpark.qjtourism.com/notice.html",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://oceanpark.qjtourism.com/notice.html",
+        "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官方售票窗口或授权线上渠道均可实名购票。",
+      "subcategory": "experience",
+      "hours_zh": "平日 09:00–18:30，售票至16:30。海洋馆16:45、极地馆17:45 停止检票；节假日以公告为准。",
+      "hours_source": "https://oceanpark.qjtourism.com/notice.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在曲江安排一站室内海洋亲子体验",
+      "intro_short_en": "Plan a family stop around aquatic exhibits in Qujiang.",
+      "intro_long_zh": "在曲江安排一站室内海洋亲子体验。按孩子的兴趣挑展区。想看节目时先确认当日场次，为换馆留时间。",
+      "intro_long_en": "Plan a family stop around aquatic exhibits in Qujiang. Choose habitats that interest your children and check the day's program if you want to add a presentation.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.21524,
+          "lng": 108.980537
+        },
+        "amap_id": "B001D1058R",
+        "amap_name": "曲江海洋极地公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营方入园须知、市文旅名录和高德 exact 均指曲江二路1号。公开售票与场次以场馆当日公告为准。"
+      }
+    },
+    {
+      "id": "pl_xa_service_1660dc2e0dc2",
+      "city": "xian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行西安临潼区支行",
+      "name_en": "Bank of China Xi’an Lintong Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "临潼区人民南路1号",
+      "address_en": null,
+      "district_zh": "临潼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到临潼人民南路1号的中行柜台兑换外币现钞",
+      "intro_short_en": "Exchange foreign cash at the Bank of China counter at 1 Renmin South Road, Lintong",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换；到柜台前可确认所持币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.37155,
+          "lng": 109.213672
+        },
+        "amap_id": "B001D0440N",
+        "amap_name": "中国银行(西安临潼区支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行现行网点名录与高德 exact 均为临潼人民南路1号，银行境外来宾手册确认柜台个人兑换。"
+      }
+    },
+    {
+      "id": "pl_xa_service_8d5ce1593d26",
+      "city": "xian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行西安大差市支行",
+      "name_en": "Bank of China Xi’an Dachashi Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安市碑林区和平路116号金鼎大厦一层",
+      "address_en": null,
+      "district_zh": "新城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/834/835/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/sourcedb/operations2021/406/834/835/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到和平路116号金鼎大厦一层找中行柜台。",
+      "intro_short_en": "Find the branch counter on the ground floor at 116 Heping Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换，可先问网点当天受理的币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.257735,
+          "lng": 108.962808
+        },
+        "amap_id": "B0HADUEKQ9",
+        "amap_name": "中国银行(西安大差市支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行正常营业网点与高德 exact 的和平路116号金鼎大厦一层一致。中行现钞指南支持外国游客持护照柜台兑换，可向网点核币种。"
+      }
+    },
+    {
+      "id": "pl_xa_service_935b3e3e9886",
+      "city": "xian",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行西安劳动南路支行",
+      "name_en": "Bank of China Xi’an Laodong South Road Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "莲湖区劳动南路178号",
+      "address_en": null,
+      "district_zh": "莲湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124_3.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124_3.htm",
+        "https://www.bankofchina.com/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在劳动南路178号中行柜台办理外币现钞兑换",
+      "intro_short_en": "Exchange foreign cash at the Bank of China counter at 178 Laodong South Road",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "银行柜台提供个人外币现钞兑换。可先向网点确认币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.248758,
+          "lng": 108.909719
+        },
+        "amap_id": "B001D00F36",
+        "amap_name": "中国银行(西安劳动南路支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行最新网点名录与高德 exact 同址劳动南路178号。银行外宾手册确认持有效证件可办理个人现钞兑换。"
+      }
+    },
+    {
+      "id": "pl_xa_shaanxi_lishi_bowuguan",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "陕西历史博物馆（小寨馆）",
+      "name_en": "Shaanxi History Museum (Xiaozhai)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "雁塔区小寨东路91号",
+      "address_en": null,
+      "district_zh": "雁塔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sxhm.com/guide.html",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://www.sxhm.com/guide.html",
+        "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html",
+        "https://wwj.xa.gov.cn/xwzx/tzgg/2103055898856439809.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "冬季（11月15日至次年3月14日）09:00–17:30，16:30 停止入场，每周一闭馆，法定节假日以公告为准。",
+      "hours_source": "https://www.sxhm.com/guide.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "陕西历史博物馆官方预约入口",
+        "booking_url": "https://www.sxhm.com/guide.html"
+      },
+      "intro_short_zh": "用不同时代的器物串起陕西历史",
+      "intro_short_en": "Explore Shaanxi's history through objects at the Xiaozhai museum.",
+      "intro_long_zh": "用不同时代的器物串起陕西历史。从最感兴趣的时代开始，比较同类器物在用途、材料和纹饰上的变化。",
+      "intro_long_en": "Explore Shaanxi's history through objects at the Xiaozhai museum. Start with an era that interests you and compare related objects for changes in use, material and decoration.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.224199,
+          "lng": 108.955044
+        },
+        "amap_id": "B001D03PEX",
+        "amap_name": "陕西历史博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方冬季公告确认小寨馆小寨东路91号，高德 exact 同地址，并与秦汉馆区分。"
+      }
+    },
+    {
+      "id": "pl_xa_tongshengxiang_zhonglou",
+      "city": "xian",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "同盛祥（钟楼店）",
+      "name_en": "Tongshengxiang, Bell Tower Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "莲湖区西大街5号",
+      "address_en": null,
+      "district_zh": "莲湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8ea7499ff4034e3ebc602297ac323064"
+        ]
+      },
+      "official_url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8ea7499ff4034e3ebc602297ac323064",
+      "sources": [
+        "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8ea7499ff4034e3ebc602297ac323064",
+        "https://xasswj.xa.gov.cn/xwzx/tzgg/2064973584469602305.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "halal",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到钟楼边的同盛祥吃牛羊肉泡馍",
+      "intro_short_en": "Try beef or lamb paomo near the Bell Tower at Tongshengxiang",
+      "intro_long_zh": "到钟楼边的同盛祥吃牛羊肉泡馍。这道菜把掰碎的馍同肉和汤配在一起，可按喜好问店里怎么点。",
+      "intro_long_en": "Try beef or lamb paomo near the Bell Tower at Tongshengxiang. The dish combines torn flatbread with meat and broth, and you can ask how the shop serves it.",
+      "cuisine_zh": "牛羊肉泡馍",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": true,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.260282,
+          "lng": 108.945254
+        },
+        "amap_id": "B001D03L3T",
+        "amap_name": "同盛祥(钟楼店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务部档案确认钟楼门店、传统泡馍与清真菜，高德 exact 为西大街5号现用钟楼门店。 商务部老字号资料确认实体，未核得经营方钟楼门店常态营业时段。"
+      }
+    },
+    {
+      "id": "pl_xa_weijia_liangpi_dayanta_south",
+      "city": "xian",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "魏家凉皮（大雁塔南广场店）",
+      "name_en": "Wei Jia Liangpi, Big Wild Goose Pagoda South Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西安市雁塔区雁塔南路大雁塔南广场东南角",
+      "address_en": null,
+      "district_zh": "雁塔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.weijia1999.com/html/address/index.html"
+        ]
+      },
+      "official_url": "https://www.weijia1999.com/html/address/index.html",
+      "sources": [
+        "https://www.weijia1999.com/html/address/index.html",
+        "https://www.weijia1999.com/html/weijia/index.html",
+        "https://xasswj.xa.gov.cn/xwzx/tzgg/2064973584469602305.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "逛过大雁塔南广场，可去东南角吃碗凉皮。",
+      "intro_short_en": "Grab a bowl of liangpi at the south plaza of the pagoda.",
+      "intro_long_zh": "这家魏家凉皮就在南广场东南角。留作大雁塔行程中的一顿快餐，点凉皮后还能接着走曲江步行路线。",
+      "intro_long_en": "Use the southeast corner of the south plaza to find this branch. It’s a quick noodle stop for a day around the pagoda and its squares.",
+      "cuisine_zh": "陕西凉皮、中式快餐",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.215539,
+          "lng": 108.96542
+        },
+        "amap_id": "B0FFHHD099",
+        "amap_name": "魏家凉皮(大雁塔南广场店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "魏家自有门店名录列大雁塔南广场东南角的同名分店，高德 exact 为同一南广场东南侧的一楼分店。 运营方门店列表能核到门牌，但未列此分店常态营业时段。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_bowuyuan",
+      "city": "xian",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西安博物院",
+      "name_en": "Xi'an Museum and Small Wild Goose Pagoda",
+      "aliases_zh": [
+        "西安博物院（小雁塔）"
+      ],
+      "aliases_en": [],
+      "address_zh": "碑林区友谊西路72号",
+      "address_en": null,
+      "district_zh": "碑林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xabwy.com/index.html",
+      "sources": [
+        "https://wlj.xa.gov.cn/wlml/lyjq/1.html",
+        "https://wwj.xa.gov.cn/xxgk/wbxx/62d8ba0ef8fd1c4c210ae016.html",
+        "https://wwj.xa.gov.cn/xwzx/tzgg/2122165331400085506.html",
+        "https://wlj.xa.gov.cn/wbdw/bwgjs/1.html",
+        "https://www.xabwy.com/index.html",
+        "https://www.xa.gov.cn/ztzl/ztzl/lzledc/ywdc/1824366329290301442.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "淡季（11月15日至次年3月14日）09:00–17:30，16:30 停止入园；每周二闭馆，法定节假日除外。",
+      "hours_source": "https://wwj.xa.gov.cn/xwzx/tzgg/2122165331400085506.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          2
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "把城市史展览与小雁塔放在一站",
+      "intro_short_en": "Pair city-history exhibits with the Small Wild Goose Pagoda.",
+      "intro_long_zh": "把城市史展览与小雁塔放在一站。先看小雁塔的砖砌轮廓，再按展项挑一段历史线索，和随后游览的街区相互对照。",
+      "intro_long_en": "Pair city-history exhibits with the Small Wild Goose Pagoda. See the brick pagoda before choosing a museum gallery that can help explain streets or sites you plan to visit later.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.238589,
+          "lng": 108.941673
+        },
+        "amap_id": "B001D06AOS",
+        "amap_name": "西安博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方预约页及市文旅名录确认西安博物院在友谊西路72号，按博物院名重查 exact，定位到馆址。"
+      }
+    },
+    {
+      "id": "pl_xa_xian_fanzhuang_dongdajie",
+      "city": "xian",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "西安饭庄·非遗（东大街总店）",
+      "name_en": "Xi’an Restaurant, East Street Flagship",
+      "aliases_zh": [
+        "西安饭庄（东大街总店）"
+      ],
+      "aliases_en": [],
+      "address_zh": "碑林区东大街298号菊花园口",
+      "address_en": null,
+      "district_zh": "碑林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
+        ]
+      },
+      "official_url": "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html",
+      "sources": [
+        "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html",
+        "https://xadfz.xa.gov.cn/xadq/dqtk/1958079224443572225.html",
+        "https://xasswj.xa.gov.cn/xwzx/tzgg/2064973584469602305.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在东大街总店坐下来分尝几道陕西菜",
+      "intro_short_en": "Share a few Shaanxi dishes at Xi’an Restaurant’s East Street flagship",
+      "intro_long_zh": "在东大街总店坐下来分尝几道陕西菜。到298号后按餐厅标识进店，结伴可以按当日菜单点几道不同菜。",
+      "intro_long_en": "Share a few Shaanxi dishes at Xi’an Restaurant’s East Street flagship. At No. 298, follow signs for the dining room and choose dishes from the menu.",
+      "cuisine_zh": "陕菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 34.259163,
+          "lng": 108.957843
+        },
+        "amap_id": "B0H2P7SMEN",
+        "amap_name": "西安饭庄·非遗(东大街总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府列东大街298号，西安市地方志及商务局确认总店和陕菜。按正式餐饮名复查高德取298号餐厅，排除楼上酒店。 近期市文旅名录仅列地址，暂未核得官方常态营业时间。"
+      }
+    },
+    {
+      "id": "pl_xa_xianbei",
+      "city": "xian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "西安北站",
+      "name_en": "Xi’an North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市未央区元朔路西安北站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.xa.gov.cn/zmhd/xxcx/hczxx/6502b33ff8fd1c1a7038fae1.html",
+      "sources": [
+        "https://jtj.xa.gov.cn/zmhd/xxcx/hczxx/6502b33ff8fd1c1a7038fae1.html",
+        "https://www.xa.gov.cn/gk/zcfg/gfxwj/zfgfxwj/1941109534449229825.html",
+        "https://www.cdeto.gov.hk/file/pdf/guidexnsc1.pdf",
+        "https://xetdz.xa.gov.cn/xwzx/jkdt/1831494658425413633.html",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://www.xa.gov.cn/gk/zfgb/2026ndeq/wjfb/2006196123949719554.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "西安北站有地铁2号线、4号线、14号线，可按目的地换乘。",
+        "去机场可搭地铁14号线，先确认正确的航站楼。"
+      ],
+      "to_city_en": [
+        "Xi’an North is served by Metro Lines 2, 4 and 14. Choose the line that fits your onward trip.",
+        "Use Line 14 for the airport, and check which terminal you need before leaving."
+      ],
+      "foreigner_tips_zh": [
+        "车票写「西安北」时，请按「西安北站」定位，并核对南、北广场的到站指引。",
+        "购票用护照的旅客请随身带原件。若证件未能自动读取，可询问工作人员。"
+      ],
+      "foreigner_tips_en": [
+        "If your ticket shows 西安北, navigate to Xi’an North Railway Station and check which station plaza you need.",
+        "Keep the passport you used to book with you. Ask station staff for help if the reader can’t scan it."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 34.37666,
+          "lng": 108.938757
+        },
+        "amap_id": "B001D09TZP",
+        "amap_name": "西安北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通局确认未央区元朔路，区划资料确认元朔大道一侧同站址。高德 exact 为西安北站铁路客运站。"
+      }
+    },
+    {
+      "id": "pl_xa_xiandong",
+      "city": "xian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "西安东站",
+      "name_en": "Xi’andong Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市灞桥区白鹿大道西安东站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://en.xa.gov.cn/MediaCenter/News/2072253459180654594.html",
+      "sources": [
+        "https://en.xa.gov.cn/MediaCenter/News/2072253459180654594.html",
+        "https://www.cscec.com.cn/zgjz_new/xwzx_new/zqydt_new/202607/3950898.html",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://mzj.xa.gov.cn/mzzx/tzgg/2019295213776293889.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "西安东站可换乘地铁5号线。",
+        "出站后公交、出租车和网约车使用不同乘车区，按站内标识前往。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 5 from Xi’andong Railway Station.",
+        "Buses, taxis and app-based rides use separate pickup areas. Follow the station signs for your ride."
+      ],
+      "foreigner_tips_zh": [
+        "订车或查地图时可直接出示「西安东站」。",
+        "进站带上购票用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Show 西安东站 when getting directions or arranging a ride.",
+        "Have the original passport used to book your ticket ready at the entrance."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 34.214093,
+          "lng": 109.063321
+        },
+        "amap_id": "B0IKUM16BZ",
+        "amap_name": "西安东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府确认6月30日开站并列地铁5号线换乘；市民政局道路公告和高德 exact 一致指向灞桥区白鹿大道。"
+      }
+    },
+    {
+      "id": "pl_xa_xianxi",
+      "city": "xian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "西安西站",
+      "name_en": "Xi’an West Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市西咸新区沣东新城王寺街道西安西站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.xixianxinqu.gov.cn/xwzx/ztzl/yjhj/jt/2027218997625282561.html",
+      "sources": [
+        "https://www.xixianxinqu.gov.cn/xwzx/ztzl/yjhj/jt/2027218997625282561.html",
+        "https://www.xixianxinqu.gov.cn/xwzx/tzgg/2053053899292655618.html",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://www.xixianxinqu.gov.cn/xwzx/ztzl/yjhj/jt/2072940901811900418.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "西安西站有公交接驳，西咸新区指引列有825路等服务。按现场站牌确认方向。"
+      ],
+      "to_city_en": [
+        "Local buses serve Xi’an West Railway Station, including route 825 in the Xixian New Area guide. Check the direction at the stop."
+      ],
+      "foreigner_tips_zh": [
+        "车票写「西安西」时，在地图查「西安西站」，把中文站名给司机看。",
+        "铁路实名购票所用的护照原件请随身带好。"
+      ],
+      "foreigner_tips_en": [
+        "For a ticket marked 西安西, enter 西安西站 in your map app or show the Chinese station name to your driver.",
+        "Keep the original passport you used to buy your train ticket with you."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 34.269633,
+          "lng": 108.756595
+        },
+        "amap_id": "B0JBTM52C3",
+        "amap_name": "西安西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "西咸新区管委会的现行运行图及站点资料确认沣东新城王寺街道西安西站；高德 exact 为该地同名铁路站。"
+      }
+    },
+    {
+      "id": "pl_xa_xianzhan",
+      "city": "xian",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "西安站",
+      "name_en": "Xi’an Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市新城区环城北路48号西安站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.xa.gov.cn/zmhd/xxcx/hczxx/6502b33ff8fd1c1a7038fae1.html",
+      "sources": [
+        "https://jtj.xa.gov.cn/zmhd/xxcx/hczxx/6502b33ff8fd1c1a7038fae1.html",
+        "https://www.12306.cn/mormhweb/czyd_2143/shx/xa/201001/t20100122_1633.html",
+        "https://static.sse.com.cn/disclosure/bond/announcement/corporate/c/new/2023-06-26/184181_20230626_3IXM.pdf",
+        "https://zygh.xa.gov.cn/ywpd/cxghgsgb/ghglpqgs/630ed578f8fd1c4c2114903c.html",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "西安站可接驳地铁4号线；沿站内「地铁」标识出站换乘。"
+      ],
+      "to_city_en": [
+        "Follow signs for Metro Line 4 when leaving Xi’an Railway Station."
+      ],
+      "foreigner_tips_zh": [
+        "票面写「西安」时，出发去新城区环城北路的西安站。",
+        "用护照购票时，进站携带同一本护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "If your ticket just says 西安, head to Xi’an Railway Station on Huancheng North Road in Xincheng District.",
+        "Bring the original passport you used to buy the ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 34.278498,
+          "lng": 108.962723
+        },
+        "amap_id": "B001D08UZ3",
+        "amap_name": "西安站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通局名录为环城北路48号，高德 exact 在同一环城北路西安站客运站范围。"
+      }
+    }
+  ]
+}
