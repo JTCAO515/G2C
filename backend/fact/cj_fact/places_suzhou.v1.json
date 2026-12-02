@@ -327,7 +327,7 @@
         "https://cgj.suzhou.gov.cn/srsz/sytp/202609/568c7c2067034d669271cd56e14e4810.shtml",
         "https://wglj.suzhou.gov.cn/szwhgdhlyj/cqty/202605/8dc90ea85aaa4b9bbd52f5a20e0724b3.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "boat_tour",
@@ -335,10 +335,10 @@
       "hours_source": null,
       "intro_short_zh": "从山塘街白居易码头上船，看两岸灯笼和石桥。",
       "intro_short_en": "Board at Bai Juyi Pier to see lanterns and stone bridges along the canal.",
-      "intro_long_zh": "从白居易码头看当天夜游船次。乘船时可以对照石桥、临水民居和灯笼，船线及停靠点按售票处安排。",
-      "intro_long_en": "Check evening departures at Bai Juyi Pier. From the boat, look for stone bridges and waterfront homes. Check the route and stops before buying a ticket.",
-      "booking": "required",
-      "booking_channel_zh": "古戏台或白居易码头官方售票",
+      "intro_long_zh": "到白居易码头先问当晚是否发船、船线及停靠点。乘船后可沿河辨认石桥、临水民居和灯笼。",
+      "intro_long_en": "Ask at Bai Juyi Pier about that evening’s departures, route and stops. From the boat, look for stone bridges, waterfront homes and lanterns.",
+      "booking": null,
+      "booking_channel_zh": "白居易码头官方售票处，查当日夜航",
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
@@ -356,8 +356,8 @@
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "市文旅明确白居易码头可搭山塘河夜游船，也有外国旅客实际乘船。高德 weak 为同名白居易游船码头。 文旅资料中开放式指山塘街，不代表白居易码头全时段发船；现行船班看运营方或码头公告。"
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。苏州市旅游咨询中心2026年明确白居易码头可搭夜游船，高德点不变。船票与开放式街区分开。官方资料未要求统一提前预约，保留当日码头售票及班次指引。"
       }
     },
     {

@@ -825,14 +825,6 @@
 - 来源：https://www.chinabound.cn/s/202605/07/WS6a02895b498e36855033c81a/a-foodies-map-of-suzhou-top-picks-for-traditional-halal-and-vegetarian-dining.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 山塘河夜游船 · Shantang Canal Night Boat  `pl_su_exp_su_shantang_boat`
-- experience/boat_tour · main · 分数 33 · 区未知
-- 高德：只是第一条结果，请核对（山塘街白居易码头游船，唐少傅白公祠内(东侧)，31.315316,120.604131）
-- 简介：从山塘街白居易码头上船，看两岸灯笼和石桥。 / Board at Bai Juyi Pier to see lanterns and stone bridges along the canal.
-- 开放时间：—
-- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/yeguang/202609/e247690defab4fa789a49d4b194bd997.shtml
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 中国银行吴江盛泽东方广场支行 · —  `pl_su_service_7c50c0787952`
 - service/exchange · main · 分数 33 · 吴江区
 - 高德：只是第一条结果，请核对（中国银行(盛泽东方广场支行)，盛泽镇舜湖中路210号(锦绣东方东南)，30.902564,120.660244）
@@ -874,8 +866,6 @@
 - 来源：https://www.songhelou.net/page/contacts/index.php
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 5 批
-
 ### 松鹤楼（苏州中心店） · Songhelou, Suzhou Center  `pl_su_songhelou_suzhou_center`
 - food/local_cuisine · main · 分数 33 · 区未知
 - 高德：只是第一条结果，请核对（松鹤楼(苏州中心商场店)，工业园区苏州中心南区3幢4楼04-19号铺，31.314859,120.678819）
@@ -883,6 +873,8 @@
 - 开放时间：—
 - 来源：https://www.songhelou.net/page/contacts/index.php
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 5 批
 
 ### 松鹤楼（吴中万达店） · Songhelou, Wuzhong Wanda Plaza  `pl_su_songhelou_wuzhong_wanda`
 - food/local_cuisine · main · 分数 33 · 区未知
@@ -1036,6 +1028,14 @@
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/yeyuan/202609/e60613bccec042c0812b1bd8ca7db12b.shtml
 - 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 山塘河夜游船 · Shantang Canal Night Boat  `pl_su_exp_su_shantang_boat`
+- experience/boat_tour · main · 分数 31 · 区未知
+- 高德：只是第一条结果，请核对（山塘街白居易码头游船，唐少傅白公祠内(东侧)，31.315316,120.604131）
+- 简介：从山塘街白居易码头上船，看两岸灯笼和石桥。 / Board at Bai Juyi Pier to see lanterns and stone bridges along the canal.
+- 开放时间：—
+- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/yeguang/202609/e247690defab4fa789a49d4b194bd997.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州丝绸博物馆缫丝工艺 · Silk Reeling at Suzhou Silk Museum  `pl_su_exp_su_silk_reeling`
