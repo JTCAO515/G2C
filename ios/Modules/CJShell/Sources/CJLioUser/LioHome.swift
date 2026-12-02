@@ -359,6 +359,7 @@ public struct LioHome<MenuContent: View>: View {
         let canObserve = scenePhase == .active && pending == nil && !restoringChat && session?.available != false
         let tripCard = latestTripCard
         let tripPlan = tripPlan
+        let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
         let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             chat
         } trips: {
@@ -742,12 +743,14 @@ public struct LioHome<MenuContent: View>: View {
         Color.clear.frame(height: 1).id("lio.bottom")
     }
 
+    private var redesignLaunch: Bool { LioRedesignFlags.current[.launch] }
+
     private var chat: some View {
         let pending = conversation.pending
         let latest = conversation.turns.last
         return ScrollViewReader { scroll in
             VStack(spacing: 0) {
-                floatingControls
+                floatingControls.lioRedesignLaunchBlock(0, enabled: redesignLaunch)
                 GeometryReader { viewport in
                     ScrollView {
                         // Eager stack: a lazy stack kept re-laying out without end when the text size changed once
@@ -789,14 +792,16 @@ public struct LioHome<MenuContent: View>: View {
                         }
                     }
                 }
+                .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
                 if let continuity = chatLibrary?.continuity, continuity.positionIssue != nil {
-                    positionSaveNotice(continuity)
+                    positionSaveNotice(continuity).lioRedesignLaunchBlock(2, enabled: redesignLaunch)
                 }
                 if !consent.allowsAIProcessing { LioAIOffNotice(language: language) }
                 composer
             }
         }
         .background(LioTheme.paper)
+        .lioRedesignLaunch(enabled: redesignLaunch, language: language, tripHome: tripHomeStore)
         .fullScreenCover(isPresented: Binding(get: { consent.map { !$0.storageAgreed } ?? false }, set: { _ in })) {
             if let consent {
                 LioConsentView(language: language, consent: consent) { leaveToSignIn?() }
@@ -989,8 +994,7 @@ public struct LioHome<MenuContent: View>: View {
             .frame(width: chatControlWidth, alignment: .leading)
             Spacer(minLength: 0)
             VStack(spacing: LioTheme.Spacing.xxs) {
-                LioPortrait(size: 44)
-                    .lioEntrance(.launch, active: !LioLaunchMotion.played) { LioLaunchMotion.played = true }
+                lioLaunchPortrait(redesigned: redesignLaunch)
                 // The identifier sits on the name alone so the accessibility frame doesn't include the avatar.
                 Text("Lio")
                     .font(.subheadline.weight(.semibold))
