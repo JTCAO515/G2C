@@ -359,7 +359,7 @@ public struct LioHome<MenuContent: View>: View {
         let tripCard = latestTripCard
         let tripPlan = tripPlan
         let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
-        LioTabContainer(language: language, router: router) {
+        LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             chat
         } trips: {
             tripsTab(tripCard: tripCard, tripPlan: tripPlan, canObserve: canObserve)
@@ -1153,6 +1153,10 @@ public struct LioHome<MenuContent: View>: View {
         else if opening == .beforeNext { opening = .hidden }
         typing = false
         return true
+    }
+
+    private func prefillTripDraft(_ prefix: String) {
+        setDraft(LioTripCanvasCopy.prefill(prefix, keeping: draft))
     }
 
     private func setDraft(_ value: String) {
