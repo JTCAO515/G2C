@@ -9,9 +9,11 @@ import sys
 from PIL import Image, ImageStat
 from pillow_heif import register_heif_opener
 
+ROOT = Path(__file__).resolve().parents[2]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
 from backend.strict_json.cj_strict_json import reject_duplicates
 
-ROOT = Path(__file__).resolve().parents[2]
 RESOURCES = ROOT / "ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign"
 CATALOG = "RedesignAssets.xcassets"
 SUPPORT_FILES = {"assets.v1.json", "LioHowTo.v1.json", "NOTICE.md"}
