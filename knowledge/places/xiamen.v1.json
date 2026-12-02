@@ -122,6 +122,129 @@
       }
     },
     {
+      "id": "pl_xm_exp_xm_gulangyu_piano_recitals",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "鼓浪屿钢琴博物馆演奏",
+      "name_en": "Piano Music at Kulangsu Piano Museum",
+      "aliases_zh": [
+        "鼓浪屿钢琴博物馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "思明区鼓浪屿港后路7号菽庄花园内",
+      "address_en": "Inside Shuzhuang Garden, 7 Ganghou Road, Kulangsu",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.glyylq.cn/article.php?id=157"
+        ]
+      },
+      "official_url": "https://www.glyylq.cn/article.php?id=157",
+      "sources": [
+        "https://www.glyylq.cn/article.php?id=157",
+        "https://www.glyylq.cn/article.php?id=1328"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在菽庄花园看古钢琴，按当天场次听演奏。",
+      "intro_short_en": "See historic pianos in Shuzhuang Garden and check the day’s recital times.",
+      "intro_long_zh": "一馆在讲解后有自动钢琴演示，二馆安排现场演奏。馆在菽庄花园内，抵达后到馆门口查当天场次。",
+      "intro_long_en": "Hall 1 demonstrates a player piano after the talk, while Hall 2 hosts live playing. Check the day’s times at the museum inside Shuzhuang Garden.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.4383,
+          "lng": 118.069799
+        },
+        "amap_id": "B025002ZSJ",
+        "amap_name": "鼓浪屿钢琴博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。鼓浪屿文旅发展中心列出钢琴两馆演示的区别和同园港后路7号。高德 B025002ZSJ 同名同址，和鼓新路的风琴博物馆不同；临时园区调整以运营方当天公告为准。"
+      }
+    },
+    {
+      "id": "pl_xm_exp_xm_heping_lujiang_night",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "和平码头鹭江夜游",
+      "name_en": "Lujiang Night Cruise from Heping Wharf",
+      "aliases_zh": [
+        "屿见厦门海上游(鹭江夜游)"
+      ],
+      "aliases_en": [],
+      "address_zh": "思明区鹭江道3号和平码头",
+      "address_en": "Heping Wharf, 3 Lujiang Road, Siming District",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/fj/202605/t20260529_966026.html"
+        ]
+      },
+      "official_url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/fj/202605/t20260529_966026.html",
+      "sources": [
+        "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/fj/202605/t20260529_966026.html",
+        "https://slt.fj.gov.cn/wzsy/mtjj/202611/t20261104_7244745.htm",
+        "https://swt.fj.gov.cn/xxgk/jgzn/jgcs/zmsyq/zmzhc_tpxw/202607/t20260720_7189920.htm"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在和平码头登船，从海上看鼓浪屿和厦门岸线。",
+      "intro_short_en": "Board at Heping Wharf for views of Kulangsu and Xiamen after dark.",
+      "intro_long_zh": "从鹭江道的和平码头登船，沿水面看鼓浪屿、演武大桥和厦门岸线。票种会因船型和班次不同，认准船票上的码头和检票时间。",
+      "intro_long_en": "Leave from Heping Wharf for views of Kulangsu and Yanwu Bridge. Check the pier and boarding time on your ticket, since sailings and boats vary.",
+      "booking": "required",
+      "booking_channel_zh": "屿见·厦门海上游官方渠道或和平码头",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.450051,
+          "lng": 118.07733
+        },
+        "amap_id": "B02500USLM",
+        "amap_name": "屿见厦门海上游(鹭江夜游)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。文旅部确认和平码头登船，福建省2026年11月发布仍列鹭江夜游在营。高德 B02500USLM 同项目，列鹭江道3-116号和平码头；避免选到鹭江道33号的鹭江码头。"
+      }
+    },
+    {
       "id": "pl_xm_exp_xm_hongyanzhuang_puppet",
       "city": "xiamen",
       "category": "experience",
@@ -372,6 +495,70 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "福建住建厅核世界遗产街区，厦门轮渡官方旅客说明及本月班次公告确认轮渡入口。高德精确为鼓浪屿岛本身。 岛上开放空间、单个预约场馆和客渡各自运营，不采用单一全岛时段。"
+      }
+    },
+    {
+      "id": "pl_xm_gulong",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "古龙酱文化园",
+      "name_en": "Gulong Sauce Culture Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "同安区同集中路1666号古龙工业园内",
+      "address_en": "Gulong Industrial Park, 1666 Tongji Middle Road, Tong’an District",
+      "district_zh": "同安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://gulongfoods.com/news_detail.aspx?CateID=20&NewsID=2025",
+      "sources": [
+        "https://gulongfoods.com/news_detail.aspx?CateID=20&NewsID=2025",
+        "https://www.gulongfoods.com/news_detail.aspx?CateID=20&NewsID=1538",
+        "https://jyt.fujian.gov.cn/xxgk/zfxxgkml/zcwj/202304/t20230406_6144849.htm",
+        "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在同安看晒场上的酱缸和闽南制酱工具。",
+      "intro_short_en": "See earthenware jars and traditional soy-sauce tools in Tong’an.",
+      "intro_long_zh": "从古龙酱文化园的展陈了解闽南传统制酱，再从木栈道看成排的晒酱缸。出发前问清当天展馆开放区域。",
+      "intro_long_en": "Learn how soy sauce was made in southern Fujian, then look out over rows of fermentation jars from the boardwalk. Check which areas are open that day.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.647071,
+          "lng": 118.142169
+        },
+        "amap_id": "B0FFFS32T3",
+        "amap_name": "古龙酱文化园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。福建文旅景区名录及研学点清单确认可参观的酱文化园与同集中路1666号，运营方说明公开参观主题；高德 B0FFFS32T3 同名同门牌。仅收售票或免费参观的文化园，企业园办公与商业接洽不涉及。"
       }
     },
     {
@@ -682,6 +869,68 @@
       }
     },
     {
+      "id": "pl_xm_riguangyan",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "日光岩",
+      "name_en": "Sunlight Rock",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区鼓浪屿晃岩路62号",
+      "address_en": "62 Huangyan Road, Kulangsu, Siming District",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.glyylq.cn/article.php?id=158",
+      "sources": [
+        "https://www.glyylq.cn/article.php?id=158",
+        "https://www.glyylq.cn/article.php?id=1265"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿鼓浪屿岛中石阶登顶，看岛上屋顶和海峡。",
+      "intro_short_en": "Climb the stone steps for a view of Kulangsu’s roofs and the strait.",
+      "intro_long_zh": "从晃岩路入园，沿石阶往岩顶走。上坡和观景台空间有限，有风雨或临时管控时先查景区公告。",
+      "intro_long_en": "Enter on Huangyan Road and follow the stone steps uphill. The viewing platform is small, so check for weather or access notices before you go.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.441312,
+          "lng": 118.064542
+        },
+        "amap_id": "B0250045AI",
+        "amap_name": "日光岩",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。鼓浪屿文旅发展中心确认晃岩路62号、石阶登顶观景和开放公告，高德 B0250045AI 同名同门牌。结构化时段与价格留待日期明确。"
+      }
+    },
+    {
       "id": "pl_xm_sea_world_dongdu",
       "city": "xiamen",
       "category": "shopping",
@@ -864,6 +1113,68 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "酒店英文直订、集团护照可用于入住。台东路168号和高德同一物业。自营含早报价每晚1250元起。"
+      }
+    },
+    {
+      "id": "pl_xm_shuzhuang",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "菽庄花园",
+      "name_en": "Shuzhuang Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区鼓浪屿港后路7号",
+      "address_en": "7 Ganghou Road, Kulangsu, Siming District",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.glyylq.cn/article.php?id=157",
+      "sources": [
+        "https://www.glyylq.cn/article.php?id=157",
+        "https://www.glyylq.cn/article.php?id=1328"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿菽庄花园的低桥走到海边，再回山石小径。",
+      "intro_short_en": "Follow low bridges to the sea and stone paths back through the garden.",
+      "intro_long_zh": "花园紧邻港仔后海滩。先沿桥面看海湾，再回到山石小径；想参观园内钢琴博物馆，可在进园前查开放公告。",
+      "intro_long_en": "The garden borders Gangzaihou Beach. Follow the bridge for a view across the bay, then return by the stone paths. Check opening notices if you plan to visit the piano museum.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.439035,
+          "lng": 118.06952
+        },
+        "amap_id": "B0250043TN",
+        "amap_name": "菽庄花园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。鼓浪屿文旅发展中心给出港后路7号与园内钢琴馆。高德 B0250043TN 同园，地图总景区道路描述用晃岩路；与港后路7号馆内钢琴点相距约87米，属同一园区。12月3日16时起临时关闭，官方公告明确次日复开。"
       }
     },
     {

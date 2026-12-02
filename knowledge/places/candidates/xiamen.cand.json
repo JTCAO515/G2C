@@ -2305,7 +2305,7 @@
     {
       "id": "pl_xm_exp_xm_gulangyu_piano_recitals",
       "source_file": "C10/xiamen-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_xm_exp_xm_gulangyu_piano_recitals",
         "city": "xiamen",
@@ -2313,35 +2313,37 @@
         "tier": "main",
         "name_zh": "鼓浪屿钢琴博物馆演奏",
         "name_en": "Piano Music at Kulangsu Piano Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "鼓浪屿钢琴博物馆"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "思明区鼓浪屿港后路7号菽庄花园内",
+        "address_en": "Inside Shuzhuang Garden, 7 Ganghou Road, Kulangsu",
+        "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.glyylq.cn/"
+            "https://www.glyylq.cn/article.php?id=157"
           ]
         },
-        "official_url": "https://www.glyylq.cn/",
+        "official_url": "https://www.glyylq.cn/article.php?id=157",
         "sources": [
-          "https://www.glyylq.cn/",
-          "https://fjnews.fjsen.com/2026-10/24/content_32272617.htm"
+          "https://www.glyylq.cn/article.php?id=157",
+          "https://www.glyylq.cn/article.php?id=1328"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "看老钢琴，再按场次听演奏。",
-        "intro_short_en": "See historic pianos and check for a live recital.",
-        "intro_long_zh": "厦门文旅资料记载钢琴博物馆有常态演奏。可与菽庄花园同游，具体时间按馆方。",
-        "intro_long_en": "Pair the collection with a recital during a garden visit. Ask for the current playing times when you arrive.",
+        "intro_short_zh": "在菽庄花园看古钢琴，按当天场次听演奏。",
+        "intro_short_en": "See historic pianos in Shuzhuang Garden and check the day’s recital times.",
+        "intro_long_zh": "一馆在讲解后有自动钢琴演示，二馆安排现场演奏。馆在菽庄花园内，抵达后到馆门口查当天场次。",
+        "intro_long_en": "Hall 1 demonstrates a player piano after the talk, while Hall 2 hosts live playing. Check the day’s times at the museum inside Shuzhuang Garden.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -2360,7 +2362,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "close",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B025002ZSJ",
@@ -2389,24 +2391,22 @@
         ]
       },
       "score": {
-        "total": 36,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 12
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_xm_exp_xm_heping_lujiang_night",
       "source_file": "C10/xiamen-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_xm_exp_xm_heping_lujiang_night",
         "city": "xiamen",
@@ -2414,35 +2414,38 @@
         "tier": "main",
         "name_zh": "和平码头鹭江夜游",
         "name_en": "Lujiang Night Cruise from Heping Wharf",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "屿见厦门海上游(鹭江夜游)"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "思明区鹭江道3号和平码头",
+        "address_en": "Heping Wharf, 3 Lujiang Road, Siming District",
+        "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.mct.gov.cn/whzx/qgwhxxlb/fj/202605/t20260529_966026.htm"
+            "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/fj/202605/t20260529_966026.html"
           ]
         },
-        "official_url": "https://www.mct.gov.cn/whzx/qgwhxxlb/fj/202605/t20260529_966026.htm",
+        "official_url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/fj/202605/t20260529_966026.html",
         "sources": [
-          "https://www.mct.gov.cn/whzx/qgwhxxlb/fj/202605/t20260529_966026.htm",
-          "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/fj/202605/t20260529_966026.html",
+          "https://slt.fj.gov.cn/wzsy/mtjj/202611/t20261104_7244745.htm",
+          "https://swt.fj.gov.cn/xxgk/jgzn/jgcs/zmsyq/zmzhc_tpxw/202607/t20260720_7189920.htm"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "night_tour",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "从和平码头看厦门与鼓浪屿夜景。",
-        "intro_short_en": "See Xiamen and Kulangsu from a boat after dark.",
-        "intro_long_zh": "文旅部门记录鹭江夜航和不同主题餐船。普通夜游、餐秀票种以运营方为准。",
-        "intro_long_en": "Choose a standard night sailing or a named entertainment cruise. Verify boarding and meal inclusions separately.",
+        "intro_short_zh": "在和平码头登船，从海上看鼓浪屿和厦门岸线。",
+        "intro_short_en": "Board at Heping Wharf for views of Kulangsu and Xiamen after dark.",
+        "intro_long_zh": "从鹭江道的和平码头登船，沿水面看鼓浪屿、演武大桥和厦门岸线。票种会因船型和班次不同，认准船票上的码头和检票时间。",
+        "intro_long_en": "Leave from Heping Wharf for views of Kulangsu and Yanwu Bridge. Check the pier and boarding time on your ticket, since sailings and boats vary.",
         "booking": "required",
         "booking_channel_zh": "屿见·厦门海上游官方渠道或和平码头",
         "duration_minutes": null,
@@ -2455,13 +2458,13 @@
           "lat": 24.450051,
           "lng": 118.07733
         },
-        "amap_id": "B0FFF9L0AO",
-        "amap_name": "鹭江夜游(和平码头店)",
+        "amap_id": "B02500USLM",
+        "amap_name": "屿见厦门海上游(鹭江夜游)",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFF9L0AO",
@@ -2490,19 +2493,17 @@
         ]
       },
       "score": {
-        "total": 31,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 5,
-          "amap": 4
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_xm_exp_xm_hongyanzhuang_puppet",
@@ -4773,7 +4774,7 @@
     {
       "id": "pl_xm_gulong",
       "source_file": "C1/xiamen.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_xm_gulong",
         "city": "xiamen",
@@ -4783,8 +4784,8 @@
         "name_en": "Gulong Sauce Culture Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "同安区同集中路1666号古龙工业园内",
+        "address_en": "Gulong Industrial Park, 1666 Tongji Middle Road, Tong’an District",
         "district_zh": "同安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4793,12 +4794,14 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://gulongfoods.com/news_detail.aspx?CateID=20&NewsID=2025",
         "sources": [
-          "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
-          "https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf"
+          "https://gulongfoods.com/news_detail.aspx?CateID=20&NewsID=2025",
+          "https://www.gulongfoods.com/news_detail.aspx?CateID=20&NewsID=1538",
+          "https://jyt.fujian.gov.cn/xxgk/zfxxgkml/zcwj/202304/t20230406_6144849.htm",
+          "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "experience",
@@ -4812,10 +4815,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "以本地传统制酱为主题的参观园区",
-        "intro_short_en": "A visitor park introduces traditional sauce production",
-        "intro_long_zh": "以本地传统制酱为主题的参观园区。看不同工序使用的器具，再结合展示了解风味从何而来。",
-        "intro_long_en": "A visitor park introduces traditional sauce production. Use the displays and tools to follow the steps that shape the finished flavors.",
+        "intro_short_zh": "在同安看晒场上的酱缸和闽南制酱工具。",
+        "intro_short_en": "See earthenware jars and traditional soy-sauce tools in Tong’an.",
+        "intro_long_zh": "从古龙酱文化园的展陈了解闽南传统制酱，再从木栈道看成排的晒酱缸。出发前问清当天展馆开放区域。",
+        "intro_long_en": "Learn how soy sauce was made in southern Fujian, then look out over rows of fermentation jars from the boardwalk. Check which areas are open that day.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -4860,12 +4863,12 @@
         ]
       },
       "score": {
-        "total": 43,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false
@@ -9953,7 +9956,7 @@
     {
       "id": "pl_xm_riguangyan",
       "source_file": "C1/xiamen.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_xm_riguangyan",
         "city": "xiamen",
@@ -9963,9 +9966,9 @@
         "name_en": "Sunlight Rock",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "思明区鼓浪屿晃岩路62号",
+        "address_en": "62 Huangyan Road, Kulangsu, Siming District",
+        "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -9973,12 +9976,12 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.glyylq.cn/article.php?id=158",
         "sources": [
-          "https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf",
-          "https://www.fj.gov.cn/english/cultureandtravel/attractions/202501/t20250107_6619424.htm"
+          "https://www.glyylq.cn/article.php?id=158",
+          "https://www.glyylq.cn/article.php?id=1265"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
@@ -9992,10 +9995,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "登上岛中岩丘俯看屋顶和海峡",
-        "intro_short_en": "A rocky summit overlooks island rooftops and the strait",
-        "intro_long_zh": "登上岛中岩丘俯看屋顶和海峡。向上走有石阶和窄处，有风雨时以景区当日放行为准。",
-        "intro_long_en": "A rocky summit overlooks island rooftops and the strait. The climb includes steep steps and narrow spots. Check for changes during windy or wet weather.",
+        "intro_short_zh": "沿鼓浪屿岛中石阶登顶，看岛上屋顶和海峡。",
+        "intro_short_en": "Climb the stone steps for a view of Kulangsu’s roofs and the strait.",
+        "intro_long_zh": "从晃岩路入园，沿石阶往岩顶走。上坡和观景台空间有限，有风雨或临时管控时先查景区公告。",
+        "intro_long_en": "Enter on Huangyan Road and follow the stone steps uphill. The viewing platform is small, so check for weather or access notices before you go.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -10040,12 +10043,12 @@
         ]
       },
       "score": {
-        "total": 43,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false
@@ -14127,7 +14130,7 @@
     {
       "id": "pl_xm_shuzhuang",
       "source_file": "C1/xiamen.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_xm_shuzhuang",
         "city": "xiamen",
@@ -14137,9 +14140,9 @@
         "name_en": "Shuzhuang Garden",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "思明区鼓浪屿港后路7号",
+        "address_en": "7 Ganghou Road, Kulangsu, Siming District",
+        "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -14147,12 +14150,12 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.glyylq.cn/article.php?id=157",
         "sources": [
-          "https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf",
-          "https://www.fj.gov.cn/english/cultureandtravel/attractions/202501/t20250107_6619424.htm"
+          "https://www.glyylq.cn/article.php?id=157",
+          "https://www.glyylq.cn/article.php?id=1328"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "history",
@@ -14166,10 +14169,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "海边园林把低桥、石径和海湾连在一起",
-        "intro_short_en": "Low bridges and rock paths connect a classical garden to the sea",
-        "intro_long_zh": "海边园林把低桥、石径和海湾连在一起。沿近水桥面往外看，再回到园内走小径。园里有些路段不平，宜慢走。",
-        "intro_long_en": "Low bridges and rock paths connect a classical garden to the sea. Look out from the low bridge, then explore the inner garden paths. Some of the surfaces are uneven.",
+        "intro_short_zh": "沿菽庄花园的低桥走到海边，再回山石小径。",
+        "intro_short_en": "Follow low bridges to the sea and stone paths back through the garden.",
+        "intro_long_zh": "花园紧邻港仔后海滩。先沿桥面看海湾，再回到山石小径；想参观园内钢琴博物馆，可在进园前查开放公告。",
+        "intro_long_en": "The garden borders Gangzaihou Beach. Follow the bridge for a view across the bay, then return by the stone paths. Check opening notices if you plan to visit the piano museum.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -14214,12 +14217,12 @@
         ]
       },
       "score": {
-        "total": 43,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false

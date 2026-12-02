@@ -135,6 +135,14 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 和平码头鹭江夜游 · Lujiang Night Cruise from Heping Wharf  `pl_xm_exp_xm_heping_lujiang_night`
+- experience/night_tour · main · 分数 49 · 思明区
+- 高德：名称一致（屿见厦门海上游(鹭江夜游)，鹭江道3-116号和平码头海上旅游集散中心，24.450051,118.07733）
+- 简介：在和平码头登船，从海上看鼓浪屿和厦门岸线。 / Board at Heping Wharf for views of Kulangsu and Xiamen after dark.
+- 开放时间：—
+- 来源：https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/fj/202605/t20260529_966026.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 中国银行厦门新阳支行 · —  `pl_xm_service_1bac44f49916`
 - service/exchange · main · 分数 49 · 海沧区
 - 高德：名称一致（中国银行(厦门新阳支行)，新阳工业区翁角路574号，24.523682,118.010366）
@@ -215,6 +223,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 2 批
+
 ### 中国银行厦门机场支行 · —  `pl_xm_service_e6690307404f`
 - service/exchange · main · 分数 49 · 湖里区
 - 高德：名称一致（中国银行(厦门机场支行)，埭辽路19号机场商务楼1层，24.535232,118.1361）
@@ -223,8 +233,6 @@
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/586/588/index_124.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 中国银行厦门会展中心支行 · —  `pl_xm_service_fcb5bfd4b32e`
 - service/exchange · main · 分数 49 · 思明区
@@ -258,6 +266,24 @@
 - 简介：走上胡里山的海边旧址，从石墙边看厦门海岸。 / Walk the coastal heritage site for views of the Xiamen waterfront.
 - 开放时间：冬令时10月8日至次年5月31日，日间08:00–17:30，17:15停售及停止入园。夜游按公告另购票。
 - 来源：https://zfgb.fujian.gov.cn/117
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 日光岩 · Sunlight Rock  `pl_xm_riguangyan`
+- attraction/landmark · main · 分数 48 · 思明区
+- 高德：名称一致（日光岩，晃岩路62号，24.441312,118.064542）
+- 简介：沿鼓浪屿岛中石阶登顶，看岛上屋顶和海峡。 / Climb the stone steps for a view of Kulangsu’s roofs and the strait.
+- 开放时间：—
+- 来源：https://www.glyylq.cn/article.php?id=158
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 菽庄花园 · Shuzhuang Garden  `pl_xm_shuzhuang`
+- attraction/history · main · 分数 48 · 思明区
+- 高德：名称一致（菽庄花园，晃岩路35-6号鼓浪屿风景名胜区(东南角)，24.439035,118.06952）
+- 简介：沿菽庄花园的低桥走到海边，再回山石小径。 / Follow low bridges to the sea and stone paths back through the garden.
+- 开放时间：—
+- 来源：https://www.glyylq.cn/article.php?id=157
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -301,6 +327,14 @@
 - 简介：到东渡邮轮母港边的海上世界购物中心逛店。 / Browse the waterfront shopping centre by Xiamen’s Dongdu cruise port.
 - 开放时间：—
 - 来源：https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/zmsyq/zmzhc_tpxw/202607/t20260706_7172587.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 鼓浪屿钢琴博物馆演奏 · Piano Music at Kulangsu Piano Museum  `pl_xm_exp_xm_gulangyu_piano_recitals`
+- experience/show · main · 分数 45 · 思明区
+- 高德：名称一致（鼓浪屿钢琴博物馆，港仔后路7号，24.4383,118.069799）
+- 简介：在菽庄花园看古钢琴，按当天场次听演奏。 / See historic pianos in Shuzhuang Garden and check the day’s recital times.
+- 开放时间：—
+- 来源：https://www.glyylq.cn/article.php?id=157
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门园林博览苑 · Xiamen Garden Expo Park  `pl_xm_yuanboyuan`
@@ -381,30 +415,12 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 日光岩 · Sunlight Rock  `pl_xm_riguangyan`
-- attraction/landmark · main · 分数 43 · 区未知
-- 高德：名称一致（日光岩，晃岩路62号，24.441312,118.064542）
-- 简介：登上岛中岩丘俯看屋顶和海峡 / A rocky summit overlooks island rooftops and the strait
-- 开放时间：—
-- 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 沙坡尾 · Shapowei  `pl_xm_shapowei`
 - attraction/street · main · 分数 43 · 区未知
 - 高德：名称一致（沙坡尾，思明区，24.43799,118.087854）
 - 简介：避风港附近有旧渔港街巷和创意空间 / Old fishing-port lanes and creative venues surround a sheltered harbor
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/hyjj/202603/t20260313_7109299.htm
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 菽庄花园 · Shuzhuang Garden  `pl_xm_shuzhuang`
-- attraction/history · main · 分数 43 · 区未知
-- 高德：名称一致（菽庄花园，晃岩路35-6号鼓浪屿风景名胜区(东南角)，24.439035,118.06952）
-- 简介：海边园林把低桥、石径和海湾连在一起 / Low bridges and rock paths connect a classical garden to the sea
-- 开放时间：—
-- 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -426,6 +442,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 中国银行厦门华大支行 · —  `pl_xm_service_1b930ff805a3`
 - service/exchange · main · 分数 41 · 集美区
 - 高德：名称相近（中国银行(厦门华大支行)(内部专用)，华侨大学厦门校区学生综合服务楼一层，24.604351,118.087994）
@@ -443,8 +461,6 @@
 - 来源：https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 3 批
 
 ### 如家（厦门中山路步行街中山公园地铁站店） · Home Inn Xiamen Zhongshan Park Metro  `pl_xm_rujia_zhongshan_park`
 - hotel/hotel · main · 分数 40 · 思明区
@@ -646,6 +662,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 中山路步行街 · Zhongshan Road Pedestrian Street  `pl_xm_zhongshanlu`
 - attraction/street · main · 分数 38 · 区未知
 - 高德：名称一致（中山路步行街，中山路56号，24.455453,118.079259）
@@ -662,8 +680,6 @@
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 4 批
 
 ### 惠和石文化园影雕手作 · Shadow Stone Carving at Huihe Stone Cultural Park  `pl_xm_exp_xm_huihe_shadow_carving`
 - experience/craft · main · 分数 37 · 区未知
@@ -688,15 +704,6 @@
 - 简介：五缘湾一带可兼顾购物和找餐厅。 / Combine shopping and a meal around Wuyuan Bay.
 - 开放时间：—
 - 来源：https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/ltyfzc/cssy/202503/t20250314_6779427.htm
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 鼓浪屿钢琴博物馆演奏 · Piano Music at Kulangsu Piano Museum  `pl_xm_exp_xm_gulangyu_piano_recitals`
-- experience/show · main · 分数 36 · 区未知
-- 高德：名称相近（鼓浪屿钢琴博物馆，港仔后路7号，24.4383,118.069799）
-- 简介：看老钢琴，再按场次听演奏。 / See historic pianos and check for a live recital.
-- 开放时间：—
-- 来源：https://www.glyylq.cn/
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门宝龙一城 · Xiamen Powerlong One Mall  `pl_xm_powerlong_one_xm`
@@ -872,6 +879,8 @@
 - 来源：https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 私厦里·新闽南 · Sixiali New Minnan  `pl_xm_sixiali`
 - food/local_cuisine · main · 分数 32 · 区未知
 - 高德：名称相近（私厦里·新闽南(古地石店)，金边路566号B区B3栋2楼206，24.491199,118.16796）
@@ -880,23 +889,12 @@
 - 来源：https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202412/t20241217_6592779.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 5 批
-
 ### 1980烧肉粽 · 1980 Pork Zongzi  `pl_xm_zongzi_1980`
 - food/local_cuisine · main · 分数 32 · 思明区
 - 高德：名称相近（1980烧肉粽(金榜店)，厦禾路881号之19号，24.467936,118.110324）
 - 简介：在中山路一带尝厦门烧肉粽。 / A sticky-rice dumpling stop in the Zhongshan Road area.
 - 开放时间：—
 - 来源：https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 和平码头鹭江夜游 · Lujiang Night Cruise from Heping Wharf  `pl_xm_exp_xm_heping_lujiang_night`
-- experience/night_tour · main · 分数 31 · 区未知
-- 高德：只是第一条结果，请核对（鹭江夜游(和平码头店)，鹭江道与水仙路交叉口东南240米，24.450051,118.07733）
-- 简介：从和平码头看厦门与鼓浪屿夜景。 / See Xiamen and Kulangsu from a boat after dark.
-- 开放时间：—
-- 来源：https://www.mct.gov.cn/whzx/qgwhxxlb/fj/202605/t20260529_966026.htm
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 磐基名品中心 · Paragon Shopping Center  `pl_xm_paragon_jialian`
@@ -1346,11 +1344,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 古龙酱文化园 · Gulong Sauce Culture Park  `pl_xm_gulong`
-- attraction/experience · backup · 分数 43 · 同安区
+- attraction/experience · backup · 分数 48 · 同安区
 - 高德：名称一致（古龙酱文化园，西柯镇同集中路1666号古龙工业园内(近潘涂)，24.647071,118.142169）
-- 简介：以本地传统制酱为主题的参观园区 / A visitor park introduces traditional sauce production
+- 简介：在同安看晒场上的酱缸和闽南制酱工具。 / See earthenware jars and traditional soy-sauce tools in Tong’an.
 - 开放时间：—
-- 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 来源：https://gulongfoods.com/news_detail.aspx?CateID=20&NewsID=2025
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 双龙潭生态运动景区 · Shuanglongtan Outdoor Recreation Area  `pl_xm_shuanglongtan`
