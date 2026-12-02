@@ -594,7 +594,16 @@
         "Check whether your ticket or directions point to North Square or South Square, and allow time to walk.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.609378,
+          "lng": 106.550953
+        },
+        "amap_id": "B001781ZYX",
+        "amap_name": "重庆北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -648,7 +657,16 @@
         "Show your driver 重庆东 on your ticket and leave time to reach the railway entrance.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.484365,
+          "lng": 106.673014
+        },
+        "amap_id": "B0FFI60WX5",
+        "amap_name": "重庆东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -701,7 +719,16 @@
         "For a transfer across town, double-check whether your ticket says 重庆西 or 重庆北 and leave time to enter the next station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.500386,
+          "lng": 106.437901
+        },
+        "amap_id": "B0FFG05MUM",
+        "amap_name": "重庆西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -832,7 +859,16 @@
       "foreigner_tips_en": [
         "T2 and T3 are in different parts of Chongqing Jiangbei Airport. Show your driver the terminal and flight number before leaving."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.722563,
+          "lng": 106.657653
+        },
+        "amap_id": "B00170133B",
+        "amap_name": "重庆江北国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2083,7 +2119,16 @@
           "https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.530004,
+          "lng": 106.566665
+        },
+        "amap_id": "B0M61SFUM9",
+        "amap_name": "重庆南岸万豪万枫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2255,7 +2300,16 @@
       "intro_short_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront.",
       "intro_long_zh": "游完朝天门两江江岸，可进商场逛店和用餐。按中文店名在接圣街8号定位。",
       "intro_long_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.564813,
+          "lng": 106.587247
+        },
+        "amap_id": "B0FFFQLXRT",
+        "amap_name": "重庆来福士",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2444,7 +2498,16 @@
       "intro_long_en": "Explore Yangtze and Chongqing history at the Three Gorges Museum. Pick a collection on the river or the city and follow it with a look at the buildings around the square.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.562014,
+          "lng": 106.550513
+        },
+        "amap_id": "B001709RVF",
+        "amap_name": "重庆中国三峡博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2563,7 +2626,16 @@
         "Follow the railway entrance signs to the ticket gates. The subway and shops have separate entrances nearby.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.554118,
+          "lng": 106.460662
+        },
+        "amap_id": "B0FFFGQ5M8",
+        "amap_name": "沙坪坝站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
