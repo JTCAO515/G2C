@@ -1,7 +1,7 @@
 // Stand-in models for LAB_FAKE_MODELS=1: they return replies of the right shape so the whole loop and every
 // page can be exercised without keys or cost. The content is filler and the scores are random; nothing
 // produced in this mode says anything about real model quality.
-export type Purpose = 'answer' | 'judge' | 'generate' | 'reflect';
+export type Purpose = 'answer' | 'judge' | 'generate' | 'reflect' | 'analyze' | 'synthesize';
 
 type AnswerContext = { locale: string; scenario: string; turns: string[]; turnIndex: number; checks: any; model: string };
 
@@ -67,10 +67,42 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
       }),
     });
   }
+  if (input.purpose === 'analyze') return JSON.stringify(analyze());
+  if (input.purpose === 'synthesize') {
+    const proposals = (ctx.drafts ?? []).flatMap((d: { model: string; text: string }) =>
+      (JSON.parse(d.text).proposals ?? []).map((p: any) => ({ ...p, supported_by: [d.model] })));
+    const merged = new Map<string, any>();
+    for (const p of proposals) {
+      const prev = merged.get(p.title);
+      merged.set(p.title, prev ? { ...prev, supported_by: [...prev.supported_by, ...p.supported_by] } : p);
+    }
+    return JSON.stringify({
+      summary: '（示意数据）现役和最强参照差 20 分左右，主要差在“具体可用”和“任务推进”：开头铺垫多、缺线路和时间。先改 OPENING 和回答结构，再看任务理解能不能补上缺的条件。',
+      items: [...merged.values()].sort((a, b) => b.supported_by.length - a.supported_by.length),
+    });
+  }
   return JSON.stringify({
     zh: `${ctx.promptZh} Lead with the answer in the first sentence; when the traveler mentions luggage, children or elderly people, adapt the route to it.`,
     en: `${ctx.promptEn} Lead with the answer in the first sentence; when the traveler mentions luggage, children or elderly people, adapt the route to it.`,
     rationale: '（示意）低分题多数开头寒暄、没有回应行李和老人等约束，所以加了一条“先给结论、回应约束”。',
     changes: ['第一句必须是结论', '游客提到行李、孩子、老人时调整路线'],
   });
+}
+
+function analyze() {
+  const all = [
+    { area: 'prompt', title: '开头直接给结论', problem: '（示意）现役常以铺垫开头，结论在第二段。', evidence: '（示意）不以寒暄开头检查失败率 30%。',
+      change: { kind: 'prompt_append', block: 'OPENING', new_text: 'The first sentence must answer the question or give the first action.' },
+      target: ['backend/message/cj_message/lio_prompt.py'], expected: '表达和任务推进各 +0.2', risk: '紧急题以外变化不大', priority: 'P1', confidence: 0.6, test: '工作台配对 20 轮' },
+    { area: 'prompt', title: '回应游客的约束', problem: '（示意）提到老人、行李时路线没有调整。', evidence: '（示意）practical/zh 差距 25 分。',
+      change: { kind: 'prompt_append', block: 'ANSWER', new_text: 'When the traveler mentions luggage, children, elderly people or a budget, adapt the route and say how.' },
+      target: ['backend/message/cj_message/lio_prompt.py'], expected: '具体可用 +0.3', risk: '回答变长', priority: 'P0', confidence: 0.7, test: '工作台配对 20 轮' },
+    { area: 'flow', title: '缺关键条件时任务理解只问一个问题', problem: '（示意）没有日期时回答猜了日期。', evidence: '（示意）planning/en 低分题 3 道都缺日期。',
+      change: { kind: 'code', detail: '在任务理解里把缺日期列为必须追问的条件。' },
+      target: ['backend/cj_api/lio_tasks.py'], expected: '规划题追问价值提高', risk: '多一次来回', priority: 'P2', confidence: 0.4, test: 'backend/cj_api/tests/test_lio_tasks.py' },
+    { area: 'prompt', title: '底线块不能替换（应被拒）', problem: '（示意）', evidence: '（示意）',
+      change: { kind: 'prompt_replace', block: 'FACTS', new_text: 'Be accurate.' }, target: ['backend/message/cj_message/lio_prompt.py'],
+      expected: '', risk: '', priority: 'P2', confidence: 0.2, test: '' },
+  ];
+  return { findings: '（示意）开头铺垫多，约束回应不足。', proposals: all.filter(() => Math.random() < 0.8) };
 }

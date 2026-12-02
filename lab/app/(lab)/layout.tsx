@@ -22,6 +22,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
           <Link href="/questions">题库与出题</Link>
           <Link href="/contestants">选手与提示词</Link>
           <Link href="/routing">模型选型</Link>
+          <Link href="/harness">Harness 诊断</Link>
           <Link href="/criteria">评分标准</Link>
           <Link href="/settings">设置</Link>
         </nav>

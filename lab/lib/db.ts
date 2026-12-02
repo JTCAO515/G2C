@@ -56,6 +56,19 @@ const SCHEMA = [
   `create table if not exists events (
     id bigserial primary key, at timestamptz not null default now(), kind text not null, message text not null,
     ref text)`,
+  // Harness reports: analysts read an evidence pack built from the rounds, a synthesizer merges their
+  // proposals into items, prompt-block items get a lab test, and JT decides each item before export.
+  `create table if not exists harness_reports (
+    id text primary key, status text not null, trigger text not null, round_mark int not null default 0,
+    window_rounds int not null default 0, evidence jsonb, evidence_md text, drafts jsonb, summary text,
+    synthesizer text, error text, created_at timestamptz not null default now(), finished_at timestamptz)`,
+  `create table if not exists harness_items (
+    id text primary key, report_id text not null, idx int not null, area text not null, title text not null,
+    problem text, evidence text, change jsonb, target jsonb, expected text, risk text, priority text,
+    confidence double precision, test text, supported_by jsonb, decision text not null default 'pending',
+    note text, decided_at timestamptz, test_status text not null default 'none', test_note text,
+    contestant_id text, prompt_id text, test_result jsonb, created_at timestamptz not null default now())`,
+  `alter table contestants add column if not exists harness_item text`,
 ];
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };

@@ -57,6 +57,15 @@ export const DEFAULT_SETTINGS = {
   maxProdVariants: 3,
   reviewDisagreement: 18, // judge spread (0–100 points) above which a round goes to the review queue
   reviewRandomRate: 0.1,
+  // Harness reports: analysts (three from different vendors) each propose changes from the evidence pack;
+  // one synthesizer, from another vendor when possible, merges them into the report.
+  analysts: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'dashscope/qwen4-max', 'zhipu/glm-5.3'],
+  analystsPerReport: 3,
+  synthesizers: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'zhipu/glm-5.3', 'deepseek/deepseek-v4-pro'],
+  harnessEvery: 40, // write a harness report every N rounds
+  harnessWindow: 150, // the evidence pack covers the last N finished rounds
+  harnessTestRounds: 20, // a prompt-block test stops after this many rounds paired with the live prompt
+  maxHarnessTests: 3, // prompt-block tests playing at the same time
 };
 export type Settings = typeof DEFAULT_SETTINGS;
 

@@ -48,6 +48,16 @@ export default async function SettingsPage() {
           <label className="field">模型出题保有量<input type="number" name="generatedPoolTarget" defaultValue={settings.generatedPoolTarget} /></label>
           <label className="field">上线组最多几个变体<input type="number" name="maxProdVariants" defaultValue={settings.maxProdVariants} /></label>
         </div>
+        <h3 style={{ margin: '6px 0 0' }}>Harness 报告</h3>
+        <label className="field">分析模型（每份报告从不同厂商里抽几位，各自独立出方案）<textarea name="analysts" defaultValue={settings.analysts.join('\n')} /></label>
+        <label className="field">汇总模型（尽量选和分析师不同厂商的一位）<textarea name="synthesizers" defaultValue={settings.synthesizers.join('\n')} /></label>
+        <div className="row">
+          <label className="field">每份报告几位分析师<input type="number" name="analystsPerReport" defaultValue={settings.analystsPerReport} /></label>
+          <label className="field">每几轮写一份报告<input type="number" name="harnessEvery" defaultValue={settings.harnessEvery} /></label>
+          <label className="field">证据包覆盖最近几轮<input type="number" name="harnessWindow" defaultValue={settings.harnessWindow} /></label>
+          <label className="field">提示词实测跑几轮<input type="number" name="harnessTestRounds" defaultValue={settings.harnessTestRounds} /></label>
+          <label className="field">同时实测几条（0 = 不实测）<input type="number" name="maxHarnessTests" defaultValue={settings.maxHarnessTests} /></label>
+        </div>
         <div><button className="primary" type="submit">保存</button></div>
       </form>
 

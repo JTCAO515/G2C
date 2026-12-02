@@ -1,0 +1,432 @@
+// Harness reports. Every harnessEvery rounds (or on the button): build an evidence pack from the rounds,
+// let analysts from different vendors propose harness changes, let a synthesizer merge them into ranked items,
+// and try every prompt-block item in the lab against the live prompt. JT decides each item; the export is a
+// Markdown brief Claude turns into a change to the G2C repository. Nothing here edits the product.
+import map from '../data/harness-snapshot.json';
+import { CHECK_CATALOG } from './checks';
+import { PRODUCTION_MODEL, SCENARIOS, type Settings } from './config';
+import { getSettings, invariants, json, logEvent, newId, one, q } from './db';
+import { available, callModel, parseJsonObject, vendorOf } from './models';
+import { applyChange, isPromptChange, type Change } from './harness-change';
+import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser, type HarnessMap } from './prompts';
+
+export const harnessMap = map as HarnessMap;
+const BASE = 'lio-flash';
+export { isPromptChange, type Change };
+
+export type Proposal = {
+  area: string; title: string; problem?: string; evidence?: string; change?: Change; target?: string[] | string;
+  expected?: string; risk?: string; priority?: string; confidence?: number; test?: string; supported_by?: string[];
+};
+export type HarnessReport = {
+  id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence_md: string | null;
+  drafts: { model: string; text: string; error?: string }[] | null; summary: string | null; synthesizer: string | null;
+  error: string | null; created_at: string; finished_at: string | null;
+};
+export type HarnessItem = {
+  id: string; report_id: string; idx: number; area: string; title: string; problem: string | null; evidence: string | null;
+  change: Change | null; target: string[] | null; expected: string | null; risk: string | null; priority: string | null;
+  confidence: number | null; test: string | null; supported_by: string[] | null; decision: string; note: string | null;
+  test_status: string; test_note: string | null; contestant_id: string | null; prompt_id: string | null;
+  test_result: PairedResult | null;
+};
+export type PairedResult = { n: number; delta: number | null; jury_delta: number | null; composite: number | null; base: number | null; latency_delta: number | null };
+
+const n0 = (v: unknown) => (v === null || v === undefined ? null : Number(v));
+const r1 = (v: number | null | undefined) => (v === null || v === undefined || Number.isNaN(v) ? '—' : (Math.round(v * 10) / 10).toString());
+const cut = (s: string | null | undefined, max: number) => (!s ? '' : s.length > max ? `${s.slice(0, max)}…` : s);
+
+/** Mean composite difference of a contestant against the live Lio over the rounds where both were scored. */
+export async function paired(contestantId: string): Promise<PairedResult> {
+  const row = await one<Record<string, unknown>>(
+    `select count(*)::int as n, avg(x.composite - b.composite) as delta, avg(x.jury_score - b.jury_score) as jury_delta,
+       avg(x.composite) as composite, avg(b.composite) as base, avg(x.latency_ms - b.latency_ms) as latency_delta
+     from answers x join answers b on b.round_id = x.round_id and b.contestant_id = $2
+     where x.contestant_id = $1 and x.composite is not null and b.composite is not null`,
+    [contestantId, BASE],
+  );
+  return {
+    n: Number(row?.n ?? 0), delta: n0(row?.delta), jury_delta: n0(row?.jury_delta), composite: n0(row?.composite),
+    base: n0(row?.base), latency_delta: n0(row?.latency_delta),
+  };
+}
+
+// ---------- evidence ----------
+export async function buildEvidence(windowRounds: number): Promise<{ data: Record<string, unknown>; markdown: string; rounds: number }> {
+  const recent = `(select id from rounds where status = 'done' order by created_at desc limit ${Math.max(10, Math.floor(windowRounds))})`;
+  const md: string[] = [];
+  const roundCount = (await one<{ n: number }>(`select count(*)::int as n from ${recent} x`))?.n ?? 0;
+
+  const board = await q<{ id: string; label: string; model: string; thinking: boolean; grp: string; harness_item: string | null; n: number; errors: number; composite: number | null; jury: number | null; rules: number | null; latency: number | null; out_tok: number | null }>(
+    `select c.id, c.label, c.model, c.thinking, c.grp, c.harness_item, count(a.id)::int as n, count(a.error)::int as errors,
+       avg(a.composite) as composite, avg(a.jury_score) as jury, avg(a.rule_rate) as rules, avg(a.latency_ms) as latency,
+       avg(a.output_tokens) as out_tok
+     from contestants c join answers a on a.contestant_id = c.id and a.round_id in ${recent}
+     group by c.id order by avg(a.composite) desc nulls last`,
+  );
+  md.push(`# 证据包\n\n窗口：最近 ${roundCount} 轮（每轮一道题，所有选手同题作答）。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，不思考，现役提示词）。`);
+  md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 组 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
+    board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 测试' : c.grp} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
+
+  // Gap by scenario and locale: the live Lio against the best reference model with at least two answers there.
+  const cells = await q<{ scenario: string; locale: string; id: string; label: string; grp: string; n: number; composite: number }>(
+    `select qn.scenario, qn.locale, c.id, c.label, c.grp, count(*)::int as n, avg(a.composite) as composite
+     from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id join contestants c on c.id = a.contestant_id
+     where a.round_id in ${recent} and a.composite is not null and c.harness_item is null group by 1, 2, 3, 4, 5`,
+  );
+  const gaps: { key: string; base: number; n: number; best: string; bestScore: number; gap: number }[] = [];
+  for (const key of [...new Set(cells.map((c) => `${c.scenario}/${c.locale}`))]) {
+    const here = cells.filter((c) => `${c.scenario}/${c.locale}` === key);
+    const base = here.find((c) => c.id === BASE);
+    const best = here.filter((c) => c.grp === 'ref' && c.n >= 2).sort((a, b) => Number(b.composite) - Number(a.composite))[0];
+    if (!base) continue;
+    gaps.push({ key, base: Number(base.composite), n: base.n, best: best ? `${best.label}` : '—', bestScore: best ? Number(best.composite) : NaN, gap: best ? Number(best.composite) - Number(base.composite) : NaN });
+  }
+  gaps.sort((a, b) => (Number.isNaN(b.gap) ? -1 : b.gap) - (Number.isNaN(a.gap) ? -1 : a.gap));
+  md.push('## 2. 按题型和语言：现役 vs 该格最强参照\n\n| 题型/语言 | 现役轮数 | 现役 | 最强参照 | 参照分 | 差距 |\n|---|---|---|---|---|---|\n' +
+    gaps.map((g) => `| ${SCENARIOS[g.key.split('/')[0]] ?? g.key.split('/')[0]}/${g.key.split('/')[1]} | ${g.n} | ${r1(g.base)} | ${g.best} | ${r1(g.bestScore)} | ${r1(g.gap)} |`).join('\n'));
+
+  // Per-dimension averages (1–4) for the live Lio, the reference group, and the best reference.
+  const dimSql = DIMENSIONS.map((d) => `avg((s.dims->>'${d.key}')::float) as ${d.key}`).join(', ');
+  const dims = await q<Record<string, any>>(
+    `select a.contestant_id as id, ${dimSql} from answer_scores s join answers a on a.id = s.answer_id
+     where a.round_id in ${recent} group by a.contestant_id`,
+  );
+  const refIds = new Set(board.filter((c) => c.grp === 'ref').map((c) => c.id));
+  const bestRef = board.find((c) => c.grp === 'ref' && c.n >= 5);
+  const dimRow = (rows: Record<string, any>[], key: string) => {
+    const vals = rows.map((r) => Number(r[key])).filter((v) => !Number.isNaN(v));
+    return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : NaN;
+  };
+  const baseDims = dims.filter((d) => d.id === BASE);
+  const refDims = dims.filter((d) => refIds.has(d.id));
+  const bestDims = dims.filter((d) => d.id === bestRef?.id);
+  md.push(`## 3. 五个评审维度（1–4 分）\n\n| 维度 | 现役 | 参照组平均 | 最强参照（${bestRef?.label ?? '—'}） |\n|---|---|---|---|\n` +
+    DIMENSIONS.map((d) => `| ${d.name}（${d.key}） | ${r1(dimRow(baseDims, d.key))} | ${r1(dimRow(refDims, d.key))} | ${r1(dimRow(bestDims, d.key))} |`).join('\n'));
+
+  // Code checks: failure rates for the live Lio and the reference group.
+  // Grouped by check kind: key points are element_1, element_2… per question, counted together as one row.
+  const checks = await q<{ grp: string; id: string; n: number; failed: number }>(
+    `select case when a.contestant_id = $1 then 'base' else c.grp end as grp, regexp_replace(e->>'id', '_[0-9]+$', '') as id,
+       count(*)::int as n, sum(case when (e->>'passed')::boolean then 0 else 1 end)::int as failed
+     from answers a join contestants c on c.id = a.contestant_id, jsonb_array_elements(a.rule_checks) e
+     where a.round_id in ${recent} and a.rule_checks is not null and c.harness_item is null
+       and (a.contestant_id = $1 or c.grp = 'ref') group by 1, 2`,
+    [BASE],
+  );
+  const checkIds = [...new Set(checks.map((c) => c.id))];
+  const rate = (grp: string, id: string) => {
+    const c = checks.find((x) => x.grp === grp && x.id === id);
+    return c && c.n ? `${Math.round((c.failed / c.n) * 100)}%（${c.failed}/${c.n}）` : '—';
+  };
+  md.push('## 4. 代码检查失败率\n\n| 检查 | 现役 | 参照组 |\n|---|---|---|\n' +
+    checkIds.map((id) => `| ${CHECK_CATALOG.find((c) => c.id === id)?.label ?? id} | ${rate('base', id)} | ${rate('ref', id)} |`).join('\n'));
+
+  // The lowest-scored live answers with what the judges said and the best answer to the same question.
+  const worst = await q<{ id: string; round_id: string; final_text: string | null; composite: number; turns: string[]; scenario: string; locale: string; rule_checks: { label: string; passed: boolean }[] | null }>(
+    `select a.id, a.round_id, a.final_text, a.composite, qn.turns, qn.scenario, qn.locale, a.rule_checks from answers a
+     join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
+     where a.contestant_id = $1 and a.composite is not null and a.round_id in ${recent} order by a.composite asc limit 8`,
+    [BASE],
+  );
+  const lows: string[] = [];
+  for (const w of worst) {
+    const reasons = await q<{ judge_model: string; verdict: string | null; reason: string | null; fact_issue: string | null }>(
+      `select judge_model, verdict, reason, fact_issue from answer_scores where answer_id = $1`, [w.id]);
+    const best = await one<{ label: string; model: string; final_text: string; composite: number }>(
+      `select c.label, c.model, a.final_text, a.composite from answers a join contestants c on c.id = a.contestant_id
+       where a.round_id = $1 and a.composite is not null and c.harness_item is null order by a.composite desc limit 1`, [w.round_id]);
+    const failed = (w.rule_checks ?? []).filter((c) => !c.passed).map((c) => c.label);
+    lows.push([
+      `### 轮次 ${w.round_id}（${SCENARIOS[w.scenario] ?? w.scenario}/${w.locale}，现役 ${r1(Number(w.composite))} 分）`,
+      `游客：${w.turns.join(' → ')}`,
+      `现役回答：${cut(w.final_text, 900)}`,
+      failed.length ? `没过的代码检查：${failed.join('、')}` : '',
+      `评审：${reasons.map((r) => `${r.judge_model.split('/')[0]}：${r.reason ?? ''}${r.fact_issue ? `（事实存疑：${r.fact_issue}）` : ''}`).join('；')}`,
+      best && Number(best.composite) > Number(w.composite) ? `同题最高分（${best.label}，${r1(Number(best.composite))} 分）：${cut(best.final_text, 900)}` : '',
+    ].filter(Boolean).join('\n'));
+  }
+  md.push(`## 5. 现役得分最低的 ${lows.length} 题\n\n${lows.join('\n\n')}`);
+
+  // Fact issues the judges flagged on live answers.
+  const facts = await q<{ round_id: string; fact_issue: string }>(
+    `select a.round_id, s.fact_issue from answer_scores s join answers a on a.id = s.answer_id
+     where a.contestant_id = $1 and a.round_id in ${recent} and s.fact_issue is not null and s.fact_issue <> '' order by a.created_at desc limit 12`,
+    [BASE],
+  );
+  const factTotal = await one<{ n: number; flagged: number }>(
+    `select count(distinct a.id)::int as n, count(distinct a.id) filter (where s.fact_issue is not null and s.fact_issue <> '')::int as flagged
+     from answers a join answer_scores s on s.answer_id = a.id where a.contestant_id = $1 and a.round_id in ${recent}`, [BASE]);
+  md.push(`## 6. 评审标出的事实疑点（现役）\n\n${factTotal?.flagged ?? 0}/${factTotal?.n ?? 0} 份现役回答被至少一位评审标出事实疑点。最近的：\n` +
+    facts.map((f) => `- ${f.round_id}：${cut(f.fact_issue, 200)}`).join('\n'));
+
+  // Thinking on the same model, and the evolved prompt variants, each paired against the live Lio.
+  const variants = await q<{ id: string; label: string; enabled: boolean; harness_item: string | null; rationale: string | null; changes: string[] | null; thinking: boolean }>(
+    `select c.id, c.label, c.enabled, c.harness_item, c.thinking, p.rationale, p.changes from contestants c join prompts p on p.id = c.prompt_id
+     where c.id <> $1 and (c.grp = 'prod' or c.id = 'lio-flash-think') order by c.created_at desc limit 12`, [BASE]);
+  const variantLines: string[] = [];
+  for (const v of variants) {
+    const p = await paired(v.id);
+    if (!p.n) continue;
+    variantLines.push(`- ${v.label}（${v.id}${v.enabled ? '' : '，已停用'}）：配对 ${p.n} 轮，综合 ${p.delta! >= 0 ? '+' : ''}${r1(p.delta)}，评审 ${p.jury_delta! >= 0 ? '+' : ''}${r1(p.jury_delta)}，延迟 ${p.latency_delta === null ? '—' : `${p.latency_delta >= 0 ? '+' : ''}${r1(p.latency_delta / 1000)} s`}。${v.harness_item ? '' : v.rationale ? `改动理由：${cut(v.rationale, 300)}` : ''}`);
+  }
+  md.push(`## 7. 同模型的其他配置（和现役配对比较：同一轮两者都有分时的平均差）\n\n${variantLines.join('\n') || '暂无足够数据。'}`);
+
+  // What JT said.
+  const rules = await q<{ text: string }>(`select text from rules where status = 'active' order by created_at`);
+  const reviews = await q<{ round_id: string; note: string | null; rewrite: string | null; tie: boolean; picked: string | null; turns: string[] }>(
+    `select rv.round_id, rv.note, rv.rewrite, rv.tie, c.label as picked, qn.turns from reviews rv
+     join rounds r on r.id = rv.round_id join questions qn on qn.id = r.question_id
+     left join answers a on a.id = rv.pick_answer_id left join contestants c on c.id = a.contestant_id
+     order by rv.created_at desc limit 15`);
+  md.push('## 8. JT 的要求和抽查\n\n' +
+    (rules.length ? `要求（最高优先级）：\n${rules.map((r) => `- ${r.text}`).join('\n')}\n\n` : '还没有写要求。\n\n') +
+    (reviews.length ? `抽查：\n${reviews.map((r) => `- ${r.round_id}（${cut(r.turns.join(' → '), 80)}）：${r.tie ? '打平' : r.picked ? `选了 ${r.picked}` : '没选'}${r.note ? `；意见：${r.note}` : ''}${r.rewrite ? `；改写：${cut(r.rewrite, 300)}` : ''}`).join('\n')}` : '还没有抽查记录。'));
+
+  // Earlier reports: what JT adopted or rejected, so analysts do not repeat rejected ideas.
+  const past = await q<{ title: string; decision: string; note: string | null; test_result: PairedResult | null; created_at: string }>(
+    `select i.title, i.decision, i.note, i.test_result, r.created_at from harness_items i join harness_reports r on r.id = i.report_id
+     where r.status = 'ready' order by r.created_at desc, i.idx limit 30`);
+  const decided = { adopt: '采纳', reject: '不采纳', later: '待定', pending: '未决定' } as Record<string, string>;
+  md.push('## 9. 之前的 harness 报告\n\n' + (past.length
+    ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.n ? `（实测配对 ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
+    : '这是第一份。'));
+
+  const data = { rounds: roundCount, board, gaps, checks, worst: worst.map((w) => w.round_id) };
+  return { data, markdown: md.join('\n\n'), rounds: roundCount };
+}
+
+// ---------- the report, in two phases so each fits one function call ----------
+function pickDistinct(models: string[], count: number, avoid: string[] = []): string[] {
+  const chosen: string[] = [];
+  const pool = models.filter(available);
+  for (const m of [...pool].sort(() => Math.random() - 0.5)) {
+    if (chosen.length >= count) break;
+    if (chosen.some((c) => vendorOf(c) === vendorOf(m)) || avoid.includes(vendorOf(m))) continue;
+    chosen.push(m);
+  }
+  return chosen;
+}
+
+/** Phase 1: evidence pack and analyst drafts. Leaves the report in 'synthesizing'. */
+export async function analyze(settings: Settings, trigger: string, roundMark: number): Promise<string> {
+  const id = newId('hr');
+  await q(`insert into harness_reports (id, status, trigger, round_mark) values ($1, 'analyzing', $2, $3)`, [id, trigger, roundMark]);
+  try {
+    const evidence = await buildEvidence(settings.harnessWindow);
+    if (evidence.rounds < 10) throw new Error(`只有 ${evidence.rounds} 轮数据，至少要 10 轮`);
+    await q(`update harness_reports set evidence = $2::jsonb, evidence_md = $3, window_rounds = $4 where id = $1`,
+      [id, json(evidence.data), evidence.markdown, evidence.rounds]);
+    const analysts = pickDistinct(settings.analysts, settings.analystsPerReport);
+    if (!analysts.length) throw new Error('没有可用的分析模型（检查密钥和设置里的分析模型）');
+    const drafts = await Promise.all(analysts.map(async (model) => {
+      try {
+        const reply = await callModel({
+          model, purpose: 'analyze', maxOutputTokens: 12000, context: { map: harnessMap },
+          system: analystSystem(harnessMap), messages: [{ role: 'user', content: analystUser(evidence.markdown) }],
+        });
+        parseJsonObject(reply.text); // reject replies that are not JSON here, so the synthesizer only sees usable drafts
+        return { model, text: reply.text };
+      } catch (error) {
+        return { model, text: '', error: String((error as Error).message ?? error).slice(0, 300) };
+      }
+    }));
+    const usable = drafts.filter((d) => !d.error);
+    if (!usable.length) throw new Error(`分析师都失败了：${drafts.map((d) => `${d.model} ${d.error}`).join('；')}`);
+    await q(`update harness_reports set drafts = $2::jsonb, status = 'synthesizing' where id = $1`, [id, json(drafts)]);
+    await logEvent('harness', `harness 报告 ${id}：${usable.length} 位分析师交了草稿（${usable.map((d) => d.model).join('、')}）`, id);
+  } catch (error) {
+    await q(`update harness_reports set status = 'failed', error = $2, finished_at = now() where id = $1`, [id, String((error as Error).message ?? error).slice(0, 500)]);
+    throw error;
+  }
+  return id;
+}
+
+/** Phase 2: merge the drafts into ranked items, queue lab tests for prompt-block items. */
+export async function synthesize(settings: Settings, id: string): Promise<number> {
+  const report = await one<HarnessReport>(`select * from harness_reports where id = $1`, [id]);
+  if (!report || report.status !== 'synthesizing') return 0;
+  const drafts = (report.drafts ?? []).filter((d) => !d.error);
+  try {
+    const avoid = drafts.map((d) => vendorOf(d.model));
+    const model = pickDistinct(settings.synthesizers, 1, avoid)[0] ?? pickDistinct(settings.synthesizers, 1)[0];
+    if (!model) throw new Error('没有可用的汇总模型');
+    const reply = await callModel({
+      model, purpose: 'synthesize', maxOutputTokens: 16000, context: { drafts },
+      system: synthesizerSystem(harnessMap), messages: [{ role: 'user', content: synthesizerUser(report.evidence_md ?? '', drafts) }],
+    });
+    const parsed = parseJsonObject<{ summary?: string; items?: Proposal[] }>(reply.text);
+    const items = (parsed.items ?? []).filter((i) => i && typeof i.title === 'string' && i.title.trim()).slice(0, 12);
+    for (const [idx, item] of items.entries()) {
+      const target = Array.isArray(item.target) ? item.target.map(String) : item.target ? [String(item.target)] : [];
+      const testable = isPromptChange(item.change);
+      await q(
+        `insert into harness_items (id, report_id, idx, area, title, problem, evidence, change, target, expected, risk, priority,
+           confidence, test, supported_by, test_status)
+         values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13,$14,$15::jsonb,$16)`,
+        [newId('hi'), id, idx + 1, HARNESS_AREAS[item.area] ? item.area : 'prompt', item.title.slice(0, 300), item.problem ?? null,
+          item.evidence ?? null, json(item.change ?? null), json(target), item.expected ?? null, item.risk ?? null,
+          ['P0', 'P1', 'P2'].includes(String(item.priority)) ? item.priority : 'P2',
+          Number.isFinite(Number(item.confidence)) ? Math.max(0, Math.min(1, Number(item.confidence))) : null,
+          item.test ?? null, json(item.supported_by ?? []), testable ? 'queued' : 'none'],
+      );
+    }
+    await q(`update harness_reports set status = 'ready', summary = $2, synthesizer = $3, finished_at = now() where id = $1`,
+      [id, parsed.summary ?? null, model]);
+    await logEvent('harness', `harness 报告 ${id} 写好了：${items.length} 条建议，${model} 汇总`, id);
+    await runTests(settings);
+    return items.length;
+  } catch (error) {
+    await q(`update harness_reports set status = 'failed', error = $2, finished_at = now() where id = $1`, [id, String((error as Error).message ?? error).slice(0, 500)]);
+    throw error;
+  }
+}
+
+// ---------- lab tests of prompt-block items ----------
+/** Finish tests that have enough paired rounds and start queued ones while there is room. */
+export async function runTests(settings: Settings): Promise<string[]> {
+  const notes: string[] = [];
+  const running = await q<{ id: string; contestant_id: string; title: string }>(
+    `select id, contestant_id, title from harness_items where test_status = 'running'`);
+  let active = 0;
+  for (const item of running) {
+    const result = await paired(item.contestant_id);
+    const contestant = await one<{ enabled: boolean }>(`select enabled from contestants where id = $1`, [item.contestant_id]);
+    if (result.n >= settings.harnessTestRounds || !contestant?.enabled) {
+      await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
+      await q(`update harness_items set test_status = 'done', test_result = $2::jsonb, test_note = $3 where id = $1`,
+        [item.id, json(result), contestant?.enabled ? null : '测试选手被手动停用，按停用时的数据计']);
+      notes.push(`${item.title}：配对 ${result.n} 轮，${result.delta === null ? '—' : `${result.delta >= 0 ? '+' : ''}${r1(result.delta)}`}`);
+      await logEvent('harness', `harness 实测结束：${item.title.slice(0, 60)}，配对 ${result.n} 轮，综合 ${result.delta === null ? '—' : `${result.delta >= 0 ? '+' : ''}${r1(result.delta)}`}`, item.id);
+    } else {
+      await q(`update harness_items set test_result = $2::jsonb where id = $1`, [item.id, json(result)]);
+      active++;
+    }
+  }
+  if (active >= settings.maxHarnessTests) return notes;
+  const base = await one<{ model: string; thinking: boolean; prompt_id: string; text_zh: string; text_en: string }>(
+    `select c.model, c.thinking, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
+  if (!base) return notes;
+  const queued = await q<HarnessItem>(
+    `select i.* from harness_items i join harness_reports r on r.id = i.report_id
+     where i.test_status = 'queued' and i.decision <> 'reject' order by r.created_at desc, i.idx limit 20`);
+  for (const item of queued) {
+    if (active >= settings.maxHarnessTests) break;
+    const applied = applyChange(item.change ?? { kind: '' }, base, harnessMap.prompt_blocks, invariants);
+    if ('error' in applied) {
+      await q(`update harness_items set test_status = 'invalid', test_note = $2 where id = $1`, [item.id, applied.error]);
+      continue;
+    }
+    const promptId = newId('p');
+    await q(`insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes) values ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
+      [promptId, base.prompt_id, applied.zh, applied.en, `harness:${item.report_id}`, `harness 建议：${item.title}`, json([`${item.change?.kind} ${item.change?.block}`])]);
+    const contestantId = newId('h');
+    await q(
+      `insert into contestants (id, label, model, thinking, prompt_id, grp, generation, parent_id, harness_item)
+       values ($1,$2,$3,$4,$5,'prod',0,$6,$7)`,
+      [contestantId, `harness 实测：${item.title.slice(0, 40)}`, base.model, base.thinking, promptId, BASE, item.id],
+    );
+    await q(`update harness_items set test_status = 'running', contestant_id = $2, prompt_id = $3 where id = $1`, [item.id, contestantId, promptId]);
+    await logEvent('harness', `harness 实测开始：${item.title.slice(0, 60)}`, contestantId);
+    active++;
+  }
+  return notes;
+}
+
+/** What a tick should do for harness reports. Returns a note when it did model work (the tick then skips rounds). */
+export async function harnessStep(settings: Settings, roundsSoFar: number, opts: { now?: boolean; deadline: number }): Promise<string | null> {
+  await runTests(settings);
+  // A report stuck in 'analyzing' for over ten minutes was cut off; mark it failed so a new one can start.
+  await q(`update harness_reports set status = 'failed', error = '分析阶段被中断', finished_at = now()
+           where status = 'analyzing' and created_at < now() - interval '10 minutes'`);
+  const pending = await one<{ id: string }>(`select id from harness_reports where status = 'synthesizing' order by created_at limit 1`);
+  if (pending) {
+    const n = await synthesize(settings, pending.id);
+    return `汇总了 harness 报告 ${pending.id}（${n} 条）`;
+  }
+  if (await one(`select id from harness_reports where status = 'analyzing'`)) return null;
+  const requested = await one<{ value: boolean }>(`select value from settings where key = 'harness:requested'`);
+  const last = await one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' order by created_at desc limit 1`);
+  // After a failed report, wait an hour before trying again on schedule, so a broken model is not called every tick.
+  const failedRecently = await one(`select id from harness_reports where status = 'failed' and created_at > now() - interval '1 hour'`);
+  const due = roundsSoFar >= 20 && roundsSoFar - (last?.round_mark ?? 0) >= settings.harnessEvery && !failedRecently;
+  if (!opts.now && !requested?.value && !due) return null;
+  await q(`delete from settings where key = 'harness:requested'`);
+  const id = await analyze(settings, opts.now || requested?.value ? 'manual' : 'auto', roundsSoFar);
+  // Synthesize in the same call when the analysts were quick enough to leave room for one more model call.
+  if (Date.now() < opts.deadline) {
+    const n = await synthesize(settings, id);
+    return `写好了 harness 报告 ${id}（${n} 条）`;
+  }
+  return `harness 报告 ${id} 分析完，下一次运行时汇总`;
+}
+
+export async function requestHarnessReport() {
+  await q(`insert into settings (key, value) values ('harness:requested', 'true'::jsonb) on conflict (key) do update set value = excluded.value`);
+}
+
+// ---------- export for Claude ----------
+const DECISION: Record<string, string> = { adopt: '采纳', reject: '不采纳', later: '待定', pending: '未决定' };
+
+export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | 'test_result'>, rounds: number): string {
+  const r = item.test_result;
+  const delta = r && r.n ? `配对 ${r.n} 轮，综合 ${r.delta! >= 0 ? '+' : ''}${r1(r.delta)}（${r1(r.base)} → ${r1(r.composite)}），评审 ${r.jury_delta! >= 0 ? '+' : ''}${r1(r.jury_delta)}${r.latency_delta === null ? '' : `，延迟 ${r.latency_delta >= 0 ? '+' : ''}${r1(r.latency_delta / 1000)} s`}` : '';
+  switch (item.test_status) {
+    case 'queued': return '排队等待工作台实测';
+    case 'running': return `工作台实测中（目标 ${rounds} 轮）${delta ? `：${delta}` : ''}`;
+    case 'done': return `工作台实测完成：${delta || '没有配对数据'}${item.test_note ? `（${item.test_note}）` : ''}`;
+    case 'invalid': return `工作台测不了：${item.test_note ?? ''}`;
+    default: return '不是提示词块改动，工作台不实测';
+  }
+}
+
+export async function exportMarkdown(id: string, opts: { all?: boolean; origin?: string } = {}): Promise<string | null> {
+  const report = await one<HarnessReport>(`select * from harness_reports where id = $1`, [id]);
+  if (!report) return null;
+  const items = await q<HarnessItem>(`select * from harness_items where report_id = $1 order by idx`, [id]);
+  const testRounds = (await getSettings()).harnessTestRounds;
+  const chosen = items.filter((i) => (opts.all ? i.decision !== 'reject' : i.decision === 'adopt'));
+  const rejected = items.filter((i) => i.decision === 'reject');
+  const date = new Date(report.created_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
+  const out: string[] = [
+    `# Lio harness 改进单 ${report.id}`,
+    `来源：Lio Lab${opts.origin ? `（${opts.origin}/harness/${report.id}）` : ''}，${date} 生成；数据窗口最近 ${report.window_rounds} 轮；工作台提示词基线来自仓库提交 ${harnessMap.source_commit.slice(0, 8)}（${harnessMap.prompt_file}，flat 版式、detailed）。汇总模型 ${report.synthesizer ?? '—'}，分析师 ${(report.drafts ?? []).filter((d) => !d.error).map((d) => d.model).join('、')}。`,
+    '## 给 Claude 的说明',
+    [
+      '- 下面每一条是 JT 在 Lio Lab 里确认过的 harness 改动。请在 G2C 仓库按 AGENTS.md 的流程实现：先读最新 origin/main，从 main 开分支，PR 正文第一行写 `Refs #2134`（或对应的票），合并要独立评审。',
+      '- 先核对每条的“目标文件”和现在 main 上的代码是否还对得上；提示词块的文字以 main 为准，如果块已被改过，按这条的意图重新落到现在的文字上。',
+      '- 提示词块在 `backend/message/cj_message/lio_prompt.py`，块名就是模块里的常量名（带 .zh/.en、.flat/.one-screen 的是 dict 的键）。改完跑相关测试（`backend/message/tests`、`backend/cj_api/tests` 里以 lio_ 开头的），再运行 `python3 -B lab/scripts/sync_repo.py` 和 `python3 -B lab/scripts/sync_harness.py` 更新工作台快照，让工作台下一轮用上新基线。',
+      '- 工作台实测只覆盖回答提示词（不含工具、任务理解、意图解析、安全必含句），数字是“同一轮里和现役提示词配对”的平均差，样本小时只看方向。',
+      '- 不确定的地方先问 JT，不要扩大改动范围。',
+    ].join('\n'),
+  ];
+  if (report.summary) out.push(`## 报告摘要\n\n${report.summary}`);
+  out.push(`## ${opts.all ? '待实现的改动（采纳、待定和未决定的都列出，以决定栏为准）' : 'JT 采纳的改动'}`);
+  if (!chosen.length) out.push(opts.all ? '没有条目。' : 'JT 还没有采纳任何一条。');
+  for (const [n, item] of chosen.entries()) {
+    const change = item.change;
+    const changeText = !change ? '（没有给出具体改动）'
+      : isPromptChange(change)
+        ? `${change.kind === 'prompt_replace' ? '替换' : '追加到'}提示词块 \`${change.block}\`${change.kind === 'prompt_replace' ? '，新文字' : '之后'}：\n\n\`\`\`text\n${change.new_text}\n\`\`\`${change.kind === 'prompt_replace' ? `\n\n现在的文字（仓库 ${harnessMap.source_commit.slice(0, 8)}）：\n\n\`\`\`text\n${harnessMap.prompt_blocks.find((b) => b.name === change.block)?.text ?? '（快照里没有这个块）'}\n\`\`\`` : ''}`
+        : `${change.kind}：${change.detail ?? ''}`;
+    out.push([
+      `### ${n + 1}. [${item.priority ?? 'P2'}][${HARNESS_AREAS[item.area] ?? item.area}] ${item.title}`,
+      `- 决定：${DECISION[item.decision] ?? item.decision}${item.note ? `；JT 备注：${item.note}` : ''}`,
+      `- 问题：${item.problem ?? ''}`,
+      `- 证据：${item.evidence ?? ''}`,
+      `- 目标文件：${(item.target ?? []).map((t) => `\`${t}\``).join('、') || '—'}`,
+      `- 预期效果：${item.expected ?? ''}`,
+      `- 风险：${item.risk ?? ''}`,
+      `- 验证方法：${item.test ?? ''}`,
+      `- 工作台实测：${testLine(item, testRounds)}`,
+      `- 提出者：${(item.supported_by ?? []).join('、') || '—'}；把握 ${item.confidence === null ? '—' : Math.round(item.confidence * 100) + '%'}`,
+      '',
+      `改动：${changeText}`,
+    ].join('\n'));
+  }
+  if (rejected.length) {
+    out.push(`## JT 不采纳的（不要做）\n\n${rejected.map((i) => `- ${i.title}${i.note ? `：${i.note}` : ''}`).join('\n')}`);
+  }
+  out.push(`## 附录：证据包\n\n${report.evidence_md ?? ''}`);
+  return out.join('\n\n') + '\n';
+}

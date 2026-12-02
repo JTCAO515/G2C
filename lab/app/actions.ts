@@ -8,6 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { evolve, generateQuestions, tick } from '@/lib/engine';
+import { requestHarnessReport } from '@/lib/harness';
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim();
 const lines = (value: string) => value.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -186,7 +187,40 @@ export async function updateSettings(form: FormData) {
     maxProdVariants: num('maxProdVariants', 1, 10, current.maxProdVariants),
     judgesPerRound: num('judgesPerRound', 1, 7, current.judgesPerRound),
     refPerRound: num('refPerRound', 0, 12, current.refPerRound),
+    analysts: models('analysts').length ? models('analysts') : current.analysts,
+    synthesizers: models('synthesizers').length ? models('synthesizers') : current.synthesizers,
+    analystsPerReport: num('analystsPerReport', 1, 6, current.analystsPerReport),
+    harnessEvery: num('harnessEvery', 5, 10000, current.harnessEvery),
+    harnessWindow: num('harnessWindow', 10, 2000, current.harnessWindow),
+    harnessTestRounds: num('harnessTestRounds', 3, 500, current.harnessTestRounds),
+    maxHarnessTests: num('maxHarnessTests', 0, 6, current.maxHarnessTests),
   });
   await logEvent('settings', '更新了设置');
   revalidatePath('/settings');
+}
+
+// ---------- harness reports ----------
+export async function harnessNow() {
+  await requireAuth();
+  // The request flag makes the next scheduled run start the report if this one finds another run in progress.
+  await requestHarnessReport();
+  background(() => tick({ harnessNow: true, force: true }), 'harness 报告');
+  await logEvent('manual', '手动要求生成 harness 报告');
+  revalidatePath('/harness');
+}
+
+export async function decideHarnessItem(form: FormData) {
+  await requireAuth();
+  const id = text(form, 'id');
+  const decision = ['adopt', 'reject', 'later', 'pending'].includes(text(form, 'decision')) ? text(form, 'decision') : 'pending';
+  const item = await one<{ report_id: string; contestant_id: string | null; test_status: string }>(
+    `update harness_items set decision = $2, note = $3, decided_at = now() where id = $1 returning report_id, contestant_id, test_status`,
+    [id, decision, text(form, 'note') || null]);
+  if (!item) redirect('/harness');
+  // A rejected item stops its lab test so it does not keep using rounds.
+  if (decision === 'reject' && item.contestant_id && item.test_status === 'running') {
+    await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
+  }
+  revalidatePath(`/harness/${item.report_id}`);
+  redirect(`/harness/${item.report_id}#${id}`);
 }

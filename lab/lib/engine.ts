@@ -5,6 +5,7 @@ import type { ModelMessage } from 'ai';
 import { runChecks, ruleRate, type QuestionChecks } from './checks';
 import { TICK_BUDGET_MS, type Settings } from './config';
 import { getSettings, invariants, json, logEvent, newId, one, q, saveSettings } from './db';
+import { harnessStep, runTests } from './harness';
 import { available, callModel, chinaDates, parseJsonObject, vendorOf } from './models';
 import { contestantSystem, DIMENSIONS, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser } from './prompts';
 
@@ -69,9 +70,10 @@ async function release() {
   await q(`update settings set value = to_jsonb(0::bigint) where key = 'lease'`);
 }
 
-export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[] };
+export type TickReport = { rounds: string[]; generated: number; evolved: string | null; harness?: string; skipped?: string; errors: string[] };
 
-export async function tick(opts: { questionId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
+/** harnessNow: write a harness report now (the button) and play no rounds in this call. */
+export async function tick(opts: { questionId?: string; force?: boolean; budgetMs?: number; harnessNow?: boolean } = {}): Promise<TickReport> {
   const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
   const settings = await getSettings();
   if (settings.paused && !opts.force) return { ...report, skipped: '已暂停' };
@@ -80,6 +82,18 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
   const started = Date.now();
   try {
     const roundsSoFar = await counter('rounds');
+    // Harness reports take one or two long model calls; a tick that does that work plays no rounds.
+    let harnessBusy = false;
+    if (!opts.questionId) {
+      try {
+        report.harness = (await harnessStep(settings, roundsSoFar, { now: opts.harnessNow, deadline: started + budget * 0.4 })) ?? undefined;
+        harnessBusy = !!report.harness;
+      } catch (error) {
+        report.errors.push(`harness 报告失败：${String((error as Error).message ?? error)}`);
+        harnessBusy = true;
+      }
+    }
+    if (harnessBusy || opts.harnessNow) return report;
     const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
     if (!opts.questionId && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
       try {
@@ -101,6 +115,8 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
         break;
       }
       const n = await counter('rounds', 1);
+      // Stop harness tests that reached their round count, and start queued ones, between rounds.
+      await runTests(settings).catch((error) => report.errors.push(`harness 实测记账失败：${String((error as Error).message ?? error)}`));
       if (n % settings.evolveEvery === 0) {
         try {
           report.evolved = await evolve(settings);
@@ -112,8 +128,9 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
     }
   } finally {
     await release();
+    // In finally, so a tick that stopped after harness work still records its errors.
+    if (report.errors.length) await logEvent('error', report.errors.join('；'));
   }
-  if (report.errors.length) await logEvent('error', report.errors.join('；'));
   return report;
 }
 
@@ -309,11 +326,11 @@ export async function runRound(question: Question, settings: Settings): Promise<
 export async function leaderboard(windowRounds = 60) {
   return q<{
     id: string; label: string; model: string; thinking: boolean; grp: string; generation: number; enabled: boolean;
-    protected: boolean; recommended: boolean; prompt_id: string; n: number; errors: number; composite: number | null;
+    protected: boolean; recommended: boolean; prompt_id: string; harness_item: string | null; n: number; errors: number; composite: number | null;
     jury: number | null; rules: number | null; wins: number; losses: number;
   }>(
     `with recent as (select id from rounds where status = 'done' order by created_at desc limit $1)
-     select c.id, c.label, c.model, c.thinking, c.grp, c.generation, c.enabled, c.protected, c.recommended, c.prompt_id,
+     select c.id, c.label, c.model, c.thinking, c.grp, c.generation, c.enabled, c.protected, c.recommended, c.prompt_id, c.harness_item,
        count(a.id)::int as n, count(a.error)::int as errors, avg(a.composite) as composite, avg(a.jury_score) as jury,
        avg(a.rule_rate) as rules, coalesce(sum(a.wins), 0)::int as wins, coalesce(sum(a.losses), 0)::int as losses
      from contestants c left join answers a on a.contestant_id = c.id and a.round_id in (select id from recent)
@@ -323,7 +340,8 @@ export async function leaderboard(windowRounds = 60) {
 }
 
 export async function evolve(settings: Settings): Promise<string | null> {
-  const board = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && c.n >= settings.minRoundsForChampion && c.composite !== null);
+  // Harness tests play in the production group but are not candidates to evolve from.
+  const board = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && !c.harness_item && c.n >= settings.minRoundsForChampion && c.composite !== null);
   if (!board.length) {
     await logEvent('evolve', `跳过：上线组还没有选手跑满 ${settings.minRoundsForChampion} 轮`);
     return null;
