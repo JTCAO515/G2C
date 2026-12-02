@@ -219,6 +219,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 2 批
+
 ### 回香楼清真餐厅 · Huixianglou Halal Restaurant  `pl_su_huixianglou_beiju`
 - food/halal · main · 分数 48 · 姑苏区
 - 高德：名称一致（回香楼清真餐厅，北局2弄20号，31.309343,120.624264）
@@ -233,6 +235,7 @@
 - 简介：沿虎丘山路走向云岩寺塔，途中可看剑池 / Follow the path up Tiger Hill past Sword Pool toward Yunyan Temple Pagoda
 - 开放时间：5–10月 07:30–18:00，17:30 停止检票；11月至次年4月 07:30–17:30，17:00 停止检票。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/fjmsq/201912/3ee3f5ee803240e0b2ae2feafa95173e.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 留园 · Lingering Garden  `pl_su_liuyuan`
@@ -241,6 +244,7 @@
 - 简介：长廊穿过小院，再进入开阔水景 / Long corridors lead through small courts into an open waterside garden
 - 开放时间：3–10月 07:30–17:30，17:00 停止检票；11月至次年2月 07:30–17:00，16:30 停止检票；节假日另行公告。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/b7c0f2058c75498c9ecbacf234e25b08.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州香格里拉 · Shangri-La Suzhou  `pl_su_shangrila_shishan`
@@ -257,6 +261,7 @@
 - 简介：太湖石叠成高低错落的假山 / Tall limestone rockeries form the focus of this classical garden
 - 开放时间：3–10月 07:30–17:30，17:00 停止检票；11月至次年2月 07:30–17:00，16:30 停止检票；节假日另行公告。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/767dcf47765b40549969f1a6989c689c.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州博物馆本馆 · Suzhou Museum, Main Branch  `pl_su_suzhou_bowuguan`
@@ -265,6 +270,7 @@
 - 简介：白墙灰线的馆舍里看苏州文物与园景 / White walls and grey rooflines frame Suzhou artifacts and garden views
 - 开放时间：周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://www.szmuseum.com/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州博物馆西馆 · Suzhou Museum, West Branch  `pl_su_suzhou_bowuguan_xi`
@@ -273,6 +279,7 @@
 - 简介：西馆空间宽敞，可看不同主题的展厅 / The west branch offers large rooms for exhibitions on several themes
 - 开放时间：周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://www.szmuseum.com/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 拙政园 · Humble Administrator's Garden  `pl_su_zhuozhengyuan`
@@ -281,6 +288,7 @@
 - 简介：以水池分隔院落的苏州名园 / Water divides the courtyards of Suzhou's best-known classical garden
 - 开放时间：3–10月 07:30–17:30，17:00 停止检票；11月至次年2月 07:30–17:00，16:30 停止检票；节假日另行公告。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 沧浪亭 · Canglang Pavilion  `pl_su_canglangting`
@@ -289,6 +297,7 @@
 - 简介：隔着水道先看园墙与长廊，再入园 / The wall and corridor of this garden face a quiet canal
 - 开放时间：3–10月07:30–17:30，17:00停止检票；11月至次年2月07:30–17:00，16:30停止检票；延时开放看当期公告。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201904/92cba6ca05a2451bb363c82895cc862e.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 寒山寺 · Hanshan Temple  `pl_su_hanshansi`
@@ -297,6 +306,7 @@
 - 简介：寺院院落可和枫桥水岸一起游览 / A temple visit pairs naturally with the nearby Fengqiao waterfront
 - 开放时间：07:30–18:00。
 - 来源：https://www.suzhou.gov.cn/szsrmzf/mszx/202604/ba4b50cf4b7942ab95950419bbcdef0d.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 甪直古镇 · Luzhi Water Town  `pl_su_luzhi`
@@ -305,6 +315,7 @@
 - 简介：多座小桥串起仍有人生活的水乡 / Small bridges link the lanes of this lived-in canal town
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州中惠铂尔曼酒店 · Pullman Suzhou Zhonghui  `pl_su_pullman_xiangcheng_jiayuan`
@@ -330,6 +341,7 @@
 - 简介：苏州西侧以山石和秋叶闻名的山地 / Rocky slopes and autumn leaves draw visitors west of the city
 - 开放时间：08:00–17:00，16:30 停止检票；11月红枫节期间 07:00 开园。
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 金鸡湖景区 · Jinji Lake Scenic Area  `pl_su_jinjihu`
@@ -338,6 +350,7 @@
 - 简介：走在金鸡湖边可看苏州新区天际线 / The Jinji Lake waterfront opens onto Suzhou's modern skyline
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州文博诺富特酒店 · Novotel Suzhou SIP  `pl_su_novotel_sip_expo`
@@ -355,6 +368,7 @@
 - 简介：城门把苏州城墙和水道结合在一起 / A historic gate combines walls with a passage for boats
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 七里山塘景区 · Shantang Historic District  `pl_su_shantangjie`
@@ -363,6 +377,7 @@
 - 简介：老街沿河延展，入夜可看桥上灯影 / This canal street is known for its bridges and evening reflections
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 时尚舞台奥特莱斯 · Fashion Stage Outlets  `pl_su_fashion_stage_outlets`
@@ -422,7 +437,10 @@
 - 简介：同里古镇里贴着水面展开的园林 / A classical garden spreads close to the surface of its pond
 - 开放时间：—
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/3fdb8e8723cc4a8a88f3e912d0c48af4.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 3 批
 
 ### 网师园 · Master of the Nets Garden  `pl_su_wangshiyuan`
 - attraction/history · main · 分数 43 · 区未知
@@ -430,6 +448,7 @@
 - 简介：围绕小水池布置得紧凑的古典园林 / A compact classical garden is arranged around a small pond
 - 开放时间：—
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/8aaf3adcfdaf485dada9a071aac3867f.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 哑巴生煎（临顿路店） · Yaba Shengjian, Lindun Road  `pl_su_yaba_shengjian_lindun`
@@ -462,6 +481,7 @@
 - 简介：湖湾边的老镇保留石桥和水岸街巷 / Stone bridges span lanes beside a lakeside old town
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州火车站美居酒店 · Mercure Suzhou Downtown  `pl_su_mercure_renmin`
@@ -479,6 +499,7 @@
 - 简介：山脚水镇里有桥巷和宅院 / This town below the hills combines canals and courtyard homes
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西洲厅（苏州柏悦酒店） · Xizhou Hall, Park Hyatt Suzhou  `pl_su_park_xizhouhall`
@@ -495,6 +516,7 @@
 - 简介：西部山麓的家庭游乐园 / A family amusement park sits near Suzhou's western hills
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州丝绸博物馆 · Suzhou Silk Museum  `pl_su_sichou_bowuguan`
@@ -503,6 +525,7 @@
 - 简介：织机、纹样与织物讲述苏州丝绸 / Looms, patterns and fabrics explain Suzhou's silk tradition
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/bwg/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州碑刻博物馆 · Suzhou Museum of Inscribed Stone Tablets  `pl_su_suzhou_beike`
@@ -511,6 +534,7 @@
 - 简介：在文庙环境里读古代地图与碑刻 / Historic maps and inscriptions are housed in a former Confucian temple
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/bwg/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州青少年科技馆 · Suzhou Youth Science and Technology Museum  `pl_su_suzhou_qingshaonian_keji`
@@ -519,6 +543,7 @@
 - 简介：吴江的科学展馆适合作为亲子停留点 / A science center in Wujiang offers a family stop indoors
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州湾黄金湖岸旅游区 · Suzhou Bay Golden Lakeshore  `pl_su_suzhou_wan`
@@ -527,6 +552,7 @@
 - 简介：东太湖边的步道和草地向湖面敞开 / Open lawns and paths face the waters of East Lake Tai
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州园林博物馆 · Suzhou Garden Museum  `pl_su_suzhou_yuanlin`
@@ -535,6 +561,7 @@
 - 简介：看模型和构件读懂古典园林的布局 / Models and building components explain how classical gardens fit together
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/bwg/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州太湖国家湿地公园 · Suzhou Taihu National Wetland Park  `pl_su_taihu_shidi`
@@ -543,6 +570,7 @@
 - 简介：湖边湿地有水道、鸟类和长步道 / Wetland channels and long paths stretch beside Lake Tai
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 吴文化博物馆 · Museum of Wu  `pl_su_wuwenhua_bowuguan`
@@ -551,6 +579,7 @@
 - 简介：在宝带桥旁看吴地出土的器物 / Explore the archaeology of the Wu region beside Baodai Bridge
 - 开放时间：09:00–17:00，周一闭馆，法定节假日除外。
 - 来源：https://www.wuzhongmuseum.com/en/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 云合（苏州四季酒店） · Yun He, Four Seasons Suzhou  `pl_su_yunhe_suzhou_fs`
@@ -567,6 +596,7 @@
 - 简介：巷子和河道在双桥一带交汇 / Narrow streets and canals converge around the Twin Bridges
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国洞庭山碧螺春茶博馆茶艺 · Biluochun Tea Experiences at Dongting Mountain Tea Museum  `pl_su_exp_su_biluochun_tasting`
@@ -608,6 +638,7 @@
 - 简介：湖边的公共步道适合看开阔湖面 / Public paths look out across the broad waters of Dushu Lake
 - 开放时间：—
 - 来源：https://water.suzhou.gov.cn/slj/hhjj/201711/e9468aecbdda44a0b9d9a6bc29994b73.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 观前街 · Guanqian Street  `pl_su_guanqianjie`
@@ -616,6 +647,7 @@
 - 简介：古城内适合逛老铺的步行商业街 / A pedestrian shopping street for traditional Suzhou businesses
 - 开放时间：—
 - 来源：https://dfzb.suzhou.gov.cn/dfzb/szdq/202512/613455ea0602466e80b22a7d26818cb4.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宜必思苏州三香路酒店 · Ibis Suzhou Sanxiang Road Hotel  `pl_su_ibis_sanxiang`
@@ -626,6 +658,8 @@
 - 来源：https://all.accor.com/hotel/B5G9/index.en.shtml
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
 
 ### 宜必思尚品苏州园区金鸡湖店 · Ibis Styles Suzhou Industrial Park Jinji Lake  `pl_su_ibis_styles_jinjihu`
 - hotel/international_brand · main · 分数 38 · 区未知
@@ -642,6 +676,7 @@
 - 简介：住宅两侧布置园景的临水院落 / Garden courts sit on either side of a historic waterside residence
 - 开放时间：—
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 如家·neo（苏州观前街人民路店） · Home Inn Neo Suzhou Guanqian Street and Renmin Road  `pl_su_rujia_neo_guanqian_renmin`
@@ -677,6 +712,7 @@
 - 简介：巷子深处的小园以池水和石岸见长 / A small garden at the end of old lanes opens onto water and stone
 - 开放时间：—
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州观前街平江美居酒店 · Mercure Suzhou City Center  `pl_su_mercure_pingjiang`
@@ -694,6 +730,7 @@
 - 简介：街和河并行，支巷里是古城日常 / Parallel lanes and canals show the old city's everyday character
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 上方山国家森林公园 · Shangfang Mountain National Forest Park  `pl_su_shangfangshan`
@@ -702,6 +739,7 @@
 - 简介：石湖附近的山林步道和花木 / Wooded paths and planted slopes rise near Shihu Lake
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州御窑金砖博物馆 · Suzhou Imperial Kiln Gold Brick Museum  `pl_su_yuyao_jinzhuan`
@@ -710,6 +748,7 @@
 - 简介：用砖坯和窑场解释宫廷铺地砖的来历 / Clay and kiln displays trace the making of imperial paving bricks
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 吴江太湖雪蚕桑文化园手作 · Silk and Cocoon Crafts at Taihuxue Cultural Park  `pl_su_exp_su_taihuxue_crafts`
@@ -839,6 +878,8 @@
 - 来源：https://www.songhelou.net/page/contacts/index.php
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 松鹤楼（苏州中心店） · Songhelou, Suzhou Center  `pl_su_songhelou_suzhou_center`
 - food/local_cuisine · main · 分数 33 · 区未知
 - 高德：只是第一条结果，请核对（松鹤楼(苏州中心商场店)，工业园区苏州中心南区3幢4楼04-19号铺，31.314859,120.678819）
@@ -965,6 +1006,7 @@
 - 简介：在平江旁了解苏州说唱和弦乐 / A museum near Pingjiang introduces local storytelling and string music
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/bwg/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 万丽轩（苏州太湖万丽酒店） · Wanli Restaurant, Renaissance Suzhou Taihu Lake  `pl_su_wanli_renaissance_taihu`
@@ -1041,12 +1083,15 @@
 - 来源：https://guozw.suzhou.gov.cn/gzw/flxmzs/202609/6e1049acf74f45c288dc2cff01899aad.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 6 批
+
 ### 枫桥景区 · Fengqiao Scenic Area  `pl_su_fengqiao`
 - attraction/history · main · 分数 29 · 区未知
 - 高德：只是第一条结果，请核对（苏州市枫桥风景名胜区，枫桥路底(何山大桥东堍)，31.309475,120.568304）
 - 简介：古运河沿岸的小桥与旧关遗迹 / Small bridges and old riverside defenses line this canal stop
 - 开放时间：3–10月 06:00–21:30；11月至次年2月 06:30–21:00。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州动物园 · Suzhou Zoo  `pl_su_suzhou_dongwuyuan`
@@ -1055,6 +1100,7 @@
 - 简介：上方山一带的动物园可独立游览 / A zoo near Shangfang Mountain makes a separate family outing
 - 开放时间：08:30–17:00，16:30 停止检票。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Café Soo（苏州香格里拉） · Café Soo, Shangri-La Suzhou  `pl_su_cafe_soo_shishan`
@@ -1224,6 +1270,7 @@
 - 简介：太湖岛上能看湖湾、果园与村落 / A large Lake Tai island combines bays, orchards and villages
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 同里古镇 · Tongli Water Town  `pl_su_tongli`
@@ -1232,6 +1279,7 @@
 - 简介：水巷之间分布桥梁、老宅和园林 / Water lanes link bridges, courtyard houses and gardens in Tongli
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 裕面堂（姑苏阊门） · Yumiantang, Changmen  `pl_su_yumiantang_changmen`
@@ -1248,7 +1296,10 @@
 - 简介：在苏绣产地看线色与针法 / See color and needlework in a district known for Su embroidery
 - 开放时间：—
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 7 批
 
 ### 苏州往事沉浸街区 · Suzhou Past Immersive Street Experience  `pl_su_exp_su_past_streets_immersive`
 - experience/immersive_show · main · 分数 23 · 区未知
@@ -1290,6 +1341,7 @@
 - 简介：苏州城西寺院的院落和水边园子 / Courtyards and a garden form a temple stop in western Suzhou
 - 开放时间：—
 - 来源：https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202309/7817aefc06fe4b9da7f602d4d8ca08b6.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 金鸡湖环湖夜间步行 · Jinji Lake Waterfront Evening Walk  `pl_su_exp_su_golden_rooster_lake_evening`
@@ -1458,6 +1510,8 @@
 - 开放时间：—
 - 来源：https://www.hyatt.com/park-hyatt/en-US/suzph-park-hyatt-suzhou/dining
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 松鹤楼（苏州吾悦店） · Songhelou, Suzhou Wuyue Plaza  `pl_su_songhelou_wuyue_wujiang`
 - food/local_cuisine · backup · 分数 32 · 区未知
