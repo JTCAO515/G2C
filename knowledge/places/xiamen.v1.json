@@ -139,15 +139,13 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm",
-          "https://news.xmnn.cn/xmxw/202510/t20251030_373830.html"
+          "https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm"
         ]
       },
       "official_url": "https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm",
       "sources": [
         "https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm",
-        "https://news.xmnn.cn/xmxw/202510/t20251030_373830.html",
-        "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+        "https://www.xmcdi.gov.cn/gzdt/xcgz1/sxcgz/202303/t20230321_268893.htm"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -179,7 +177,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "省文旅确认传习单位，市文旅活动报道确认人民剧场二楼及木偶皮影展陈。2026旅讯在用，高德 close 同中山路217号。 馆内木偶观摩按馆方安排，未找到常态场次公告。"
+        "note": "福建省文旅厅名录确认布袋木偶戏传习单位，厦门文联公开活动说明该馆接待参观和体验。高德同名艺术馆匹配中山路217号人民剧场，馆内演示随场次。"
       }
     },
     {

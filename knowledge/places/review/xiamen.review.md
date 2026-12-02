@@ -224,6 +224,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 2 批
+
 ### 中国银行厦门会展中心支行 · —  `pl_xm_service_fcb5bfd4b32e`
 - service/exchange · main · 分数 49 · 思明区
 - 高德：名称一致（中国银行(厦门会展中心支行)，文兴东路197号第1-2层，24.466289,118.177762）
@@ -247,6 +249,7 @@
 - 简介：从老船票、侨批和生活物件了解华侨迁徙史。 / Explore overseas Chinese history through old tickets, letters and household objects.
 - 开放时间：09:00–18:00，17:30停止入馆。周一闭馆，法定节假日除外。
 - 来源：https://www.fujian.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777612.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 胡里山炮台 · Hulishan Fortress  `pl_xm_hulishan`
@@ -255,6 +258,7 @@
 - 简介：走上胡里山的海边旧址，从石墙边看厦门海岸。 / Walk the coastal heritage site for views of the Xiamen waterfront.
 - 开放时间：冬令时10月8日至次年5月31日，日间08:00–17:30，17:15停售及停止入园。夜游按公告另购票。
 - 来源：https://zfgb.fujian.gov.cn/117
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门园林植物园 · Xiamen Botanical Garden  `pl_xm_xiamen_zhiwu`
@@ -263,6 +267,7 @@
 - 简介：山地园路串联雨林、岩石与植物专类区 / Hillside paths link rainforest plants, rock gardens and other collections
 - 开放时间：5月1日至10月7日 06:30–18:00；10月8日至次年4月30日 06:30–17:30。
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 鼓浪屿 · Kulangsu  `pl_xm_gulangyu`
@@ -271,6 +276,7 @@
 - 简介：乘轮渡到鼓浪屿，沿步行街巷看老建筑和海边。 / Take a ferry to Gulangyu for pedestrian lanes, historic buildings and sea views.
 - 开放时间：—
 - 来源：https://zjt.fujian.gov.cn/xxgk/gzdt/bmdt/202511/t20251121_7036599.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 黄则和花生汤（中山路总店） · Huang Zehe Peanut Soup (Zhongshan Road)  `pl_xm_huangzehe_zhongshan`
@@ -303,6 +309,7 @@
 - 简介：大片园林由水系、桥和步道串联 / Bridges connect gardens arranged around a broad system of waterways
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中华城 · China City  `pl_xm_china_city_zhongshan`
@@ -335,6 +342,7 @@
 - 简介：在集美看陈嘉庚与侨乡办学的故事 / A museum tells how Tan Kah Kee supported education and his hometown
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海沧湾公园 · Haicang Bay Park  `pl_xm_haicangwan`
@@ -343,6 +351,7 @@
 - 简介：从海沧岸线看岛内城市轮廓 / The Haicang waterfront looks toward central Xiamen across the bay
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海湾公园 · Haiwan Park  `pl_xm_haiwan_gongyuan`
@@ -351,6 +360,7 @@
 - 简介：靠西侧海湾的一段公众绿地 / A public park looks over the bay on Xiamen's west side
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 惠和石文化园 · Huihe Stone Culture Park  `pl_xm_huli_shiwenhua`
@@ -359,6 +369,7 @@
 - 简介：在石文化园了解雕刻材料与做法 / A culture park introduces the materials and methods of stone carving
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门老院子景区 · Xiamen Old Courtyard Scenic Area  `pl_xm_laoyuanzi`
@@ -367,6 +378,7 @@
 - 简介：借院落场景呈现闽南生活和民俗 / Courtyard scenes introduce folk customs of southern Fujian
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 日光岩 · Sunlight Rock  `pl_xm_riguangyan`
@@ -375,6 +387,7 @@
 - 简介：登上岛中岩丘俯看屋顶和海峡 / A rocky summit overlooks island rooftops and the strait
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 沙坡尾 · Shapowei  `pl_xm_shapowei`
@@ -383,6 +396,7 @@
 - 简介：避风港附近有旧渔港街巷和创意空间 / Old fishing-port lanes and creative venues surround a sheltered harbor
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/sdjj/hyjj/202603/t20260313_7109299.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 菽庄花园 · Shuzhuang Garden  `pl_xm_shuzhuang`
@@ -391,6 +405,7 @@
 - 简介：海边园林把低桥、石径和海湾连在一起 / Low bridges and rock paths connect a classical garden to the sea
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 铁路文化公园 · Railway Culture Park  `pl_xm_tielu_gongyuan`
@@ -399,6 +414,7 @@
 - 简介：旧铁路一线改成可步行的绿道 / A former railway line is now a public walking route
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 五缘湾湿地公园 · Wuyuan Bay Wetland Park  `pl_xm_wuyuanwan_shidi`
@@ -407,6 +423,7 @@
 - 简介：湾底水域有水鸟和木栈道 / Boardwalks overlook waterbird habitat at the head of the bay
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国银行厦门华大支行 · —  `pl_xm_service_1b930ff805a3`
@@ -424,7 +441,10 @@
 - 简介：从海港、古物和地方展读厦门历史 / Artifacts and local exhibitions trace the city's maritime story
 - 开放时间：09:00–17:30，17:00 停止入馆。
 - 来源：https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 3 批
 
 ### 如家（厦门中山路步行街中山公园地铁站店） · Home Inn Xiamen Zhongshan Park Metro  `pl_xm_rujia_zhongshan_park`
 - hotel/hotel · main · 分数 40 · 思明区
@@ -449,6 +469,7 @@
 - 简介：校园中可看嘉庚风格建筑与湖畔环境 / Campus buildings combine Tan Kah Kee architecture with lakeside grounds
 - 开放时间：—
 - 来源：https://baowei.xmu.edu.cn/info/1003/1005.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宴遇·福建荟馆（新景中心店） · Yanyu Fujian Restaurant (Xinjing Center)  `pl_xm_yanyu_xinjing`
@@ -506,6 +527,7 @@
 - 简介：同安的大型主题乐园有多种体验项目 / A large theme park in Tong'an offers rides and family activities
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宜必思厦门火车站酒店 · ibis Xiamen Kaiyuan  `pl_xm_ibis_kaiyuan_xiahe`
@@ -532,6 +554,7 @@
 - 简介：集美岸边有红瓦建筑和学村街巷 / Red-tiled buildings and school streets cluster near the Jimei shore
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/zwgk/zxwj/szfwj/202110/t20211009_5702111.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门 K11 Select · Xiamen K11 Select  `pl_xm_k11_select_xm`
@@ -548,6 +571,7 @@
 - 简介：五老峰下的闽南寺院有层层殿宇 / A temple at the foot of Wulao Peak rises through several courtyards
 - 开放时间：—
 - 来源：https://mzzjt.fj.gov.cn/ztbd/hxsgcjdx/201812/t20181228_4727930.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门中心诺富特酒店 · Novotel Xiamen Downtown  `pl_xm_novotel_talent_center`
@@ -574,6 +598,7 @@
 - 简介：多段步行线沿丘陵和城区穿行 / Walking routes cross wooded hills and neighborhoods
 - 开放时间：—
 - 来源：https://www.xmjkbd.com/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 天竺山森林公园 · Tianzhushan Forest Park  `pl_xm_tianzhushan`
@@ -582,6 +607,7 @@
 - 简介：海沧山林中的湖水和步道可供郊游 / Forest trails and lakes offer a day outing in Haicang
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门科技馆 · Xiamen Science and Technology Museum  `pl_xm_xiamen_keji`
@@ -590,6 +616,7 @@
 - 简介：室内互动展厅适合家庭按主题体验 / Interactive rooms offer hands-on activities for families
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/xwdt/mszx/202607/t20260706_7172337.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 仙岳公园 · Xianyue Park  `pl_xm_xianyue_gongyuan`
@@ -598,6 +625,7 @@
 - 简介：岛内山坡有登高步道和树林 / Hill paths and trees offer an uphill walk on the island
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 演武大桥观景平台 · Yanwu Bridge Viewing Platform  `pl_xm_yanwu`
@@ -606,6 +634,7 @@
 - 简介：在贴近水面的平台看桥梁与海岸 / A platform near the water overlooks the bridge and coast
 - 开放时间：—
 - 来源：https://tyjrswt.fj.gov.cn/xwzx/sxdt/202610/t20261008_7221772.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 曾厝垵 · Zengcuoan  `pl_xm_zengcuoan`
@@ -614,6 +643,7 @@
 - 简介：海边村落的巷道适合短逛 / Lanes through a seaside village make for a short walk
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202405/t20240510_6446361.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中山路步行街 · Zhongshan Road Pedestrian Street  `pl_xm_zhongshanlu`
@@ -622,6 +652,7 @@
 - 简介：骑楼下是厦门老城的步行商业街 / Covered arcades line this pedestrian street in old Xiamen
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202404/t20240427_6440504.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 弘晏庄木偶艺术馆木偶观摩 · Puppetry at Hongyanzhuang Puppet Art Museum  `pl_xm_exp_xm_hongyanzhuang_puppet`
@@ -631,6 +662,8 @@
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
 
 ### 惠和石文化园影雕手作 · Shadow Stone Carving at Huihe Stone Cultural Park  `pl_xm_exp_xm_huihe_shadow_carving`
 - experience/craft · main · 分数 37 · 区未知
@@ -680,6 +713,7 @@
 - 简介：临水纪念园中可看闽南石雕细节 / Stone carvings give this waterfront memorial garden its character
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 白鹭洲公园 · Bailuzhou Park  `pl_xm_bailuzhou`
@@ -688,6 +722,7 @@
 - 简介：筼筜湖边有开阔草地和散步路线 / Lawns and public paths line Yundang Lake
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 诚毅科技探索中心 · Chengyi Science Discovery Center  `pl_xm_chengyi_keji`
@@ -696,6 +731,7 @@
 - 简介：集美可安排亲子参观的科技展馆 / An indoor science center in Jimei makes a family stop
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 黄厝沙滩 · Huangcuo Beach  `pl_xm_huangcuo`
@@ -704,6 +740,7 @@
 - 简介：沿环岛路看开阔沙岸和东侧海面 / An open sandy shore faces east along Island Ring Road
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门康莱德闽南烹饪体验 · Minnan Cooking Experience at Conrad Xiamen  `pl_xm_exp_conrad_minnan_cooking`
@@ -843,6 +880,8 @@
 - 来源：https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202412/t20241217_6592779.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 1980烧肉粽 · 1980 Pork Zongzi  `pl_xm_zongzi_1980`
 - food/local_cuisine · main · 分数 32 · 思明区
 - 高德：名称相近（1980烧肉粽(金榜店)，厦禾路881号之19号，24.467936,118.110324）
@@ -874,6 +913,7 @@
 - 简介：岛南的沙滩靠近校园与临海步道 / A south-shore beach sits close to the university and coastal path
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202405/t20240510_6446361.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中茶海堤（SM店） · Sea Dyke Tea (SM Xiamen)  `pl_xm_hai_di_sm_tea`
@@ -890,6 +930,7 @@
 - 简介：龙舟比赛水面旁是学村建筑群 / A dragon-boat basin borders the buildings of Jimei School Village
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/xwdt/mszx/202505/t20250519_6915398.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 同安影视城 · Tong'an Film and Television City  `pl_xm_tonganyingshicheng`
@@ -898,6 +939,7 @@
 - 简介：可步行参观的影视场景建筑群 / A film-set complex offers walkable streets and architectural scenes
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 在厦有礼（镇海路旗舰店） · XMENLY Flagship (Zhenhai Road)  `pl_xm_xiamenly_zhenhai`
@@ -989,6 +1031,7 @@
 - 简介：老建筑内可看来自不同地区的工艺品 / Objects from several cultures fill galleries in an old building
 - 开放时间：—
 - 来源：https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 皓月园 · Haoyue Garden  `pl_xm_haoyueyuan`
@@ -997,6 +1040,7 @@
 - 简介：鼓浪屿岸边以海景和纪念景观为主 / A seaside garden combines views of the strait with memorial grounds
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/english/cultureandtravel/attractions/202501/t20250107_6619424.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 环岛路滨海步道 · Island Ring Road Coastal Promenade  `pl_xm_huandaolu`
@@ -1005,6 +1049,7 @@
 - 简介：沿东南海岸步行能看沙滩和湾口 / A walk along the southeastern coast passes beaches and bays
 - 开放时间：—
 - 来源：https://www.fj.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202405/t20240510_6446361.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Café Amoy 厦门香格里拉 · Café Amoy (Shangri-La Xiamen)  `pl_xm_shangrila_amoy`
@@ -1046,6 +1091,8 @@
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/xmnsj-sheraton-grand-xiamen-jimei/dining/
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
 
 ### HEAT 屋顶酒吧 · HEAT (W Xiamen)  `pl_xm_w_heat`
 - food/western · main · 分数 25 · 思明区
@@ -1252,6 +1299,8 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 7 批
+
 ### 新华书店中山·阅埕 · Xinhua Bookstore, Zhongshan Reading Courtyard  `pl_xm_xinhua_zhongshan_yuecheng`
 - shopping/bookstore · main · 分数 23 · 思明区
 - 高德：只是第一条结果，请核对（新华书店(中山路店)，中山路151-165号，24.453993,118.080072）
@@ -1266,6 +1315,7 @@
 - 简介：旧街巷里集中着海产铺和小吃摊 / Seafood counters and snack stalls fill several old lanes
 - 开放时间：—
 - 来源：https://mzt.fujian.gov.cn/gk/wpldq/202509/t20250908_7002320.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 屿见闽南·时光幻境 · Meet Minnan Cultural Park  `pl_xm_minnan_huanyan`
@@ -1274,6 +1324,7 @@
 - 简介：以闽南文化为主题的沉浸式体验区 / An immersive park stages scenes inspired by southern Fujian culture
 - 开放时间：—
 - 来源：https://en.ftz.xm.gov.cn/2025-05/08/c_1090977.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 日月谷温泉主题公园 · Riyuegu Hot Springs Park  `pl_xm_riyuegu`
@@ -1282,6 +1333,7 @@
 - 简介：海沧的温泉园区适合留半日休闲 / Hot spring pools make for a half-day break in Haicang
 - 开放时间：—
 - 来源：https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 厦门SM城市广场voco酒店 · voco Xiamen SM City  `pl_xm_voco_sm_city`
@@ -1456,6 +1508,8 @@
 - 开放时间：—
 - 来源：https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/dining/
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 侨批文化广场光影秀 · Qiaopi Letter Heritage Light Show  `pl_xm_exp_xm_qiaopi_light_project`
 - experience/show · backup · 分数 23 · 区未知
