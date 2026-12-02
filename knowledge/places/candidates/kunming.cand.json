@@ -2441,7 +2441,7 @@
     {
       "id": "pl_km_exp_km_dounan_flower_night",
       "source_file": "C10/kunming-experience.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_km_exp_km_dounan_flower_night",
         "city": "kunming",
@@ -2536,7 +2536,8 @@
       },
       "flags": [
         "no address: verify the point of arrival before accepting"
-      ]
+      ],
+      "review_note": "同一金桂街游客入口、同一高德 B0FFGF6XB3。已有 shopping 条目斗南花卉市场，夜间仍是同一花市，无独立活动或可导航场所。保留已核正式条目。"
     },
     {
       "id": "pl_km_exp_km_dynamic_yunnan",
@@ -3709,7 +3710,7 @@
     {
       "id": "pl_km_exp_km_wutong_silver_craft",
       "source_file": "C10/kunming-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_km_exp_km_wutong_silver_craft",
         "city": "kunming",
@@ -3717,34 +3718,38 @@
         "tier": "main",
         "name_zh": "官渡乌铜走银传习馆",
         "name_en": "Silver Inlay at the Guandu Craft Centre",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "官渡古镇-乌铜走银传习馆"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "官渡区云秀路官渡古镇E-3区1栋3号",
+        "address_en": "No. 3, Building 1, Zone E-3, Guandu Old Town, Yunxiu Road",
+        "district_zh": "官渡区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://zixun.kunming.cn/c/9475083.shtml"
+            "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html"
           ]
         },
-        "official_url": "https://zixun.kunming.cn/c/9475083.shtml",
+        "official_url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
         "sources": [
-          "https://zixun.kunming.cn/c/9475083.shtml"
+          "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
+          "https://mz.yn.gov.cn/html/2020/gongzuodongtai_0706/35859.html",
+          "https://www.ynxc.gov.cn/html/2025/whxdfocus_0416/3022943.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "从铜坯錾刻到银纹，了解乌铜走银。",
-        "intro_short_en": "See how silver designs appear against dark copper.",
-        "intro_long_zh": "固定传习馆有工艺和材料展示，曾开亲子体验课。报名前核实是否可操作、适龄和开放批次。",
-        "intro_long_en": "Start by comparing the finished dark copper and silver. Ask what a beginner can try when a workshop is open.",
+        "intro_short_zh": "到官渡古镇看银纹怎样嵌入深色铜器。",
+        "intro_short_en": "See how artisans inlay silver patterns into dark copper in Guandu.",
+        "intro_long_zh": "传习馆在官渡古镇内。可看乌铜走银器物，留意花纹如何嵌入铜底；若想观摩现场工序或体验，先问馆方当日安排。",
+        "intro_long_en": "Look for the silver lines against the dark copper in the Guandu workshop. Ask what demonstrations or hands-on activities are available that day.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -3763,7 +3768,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFHI09W4",
@@ -3776,19 +3781,17 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_km_exp_km_xiongda_puer_tea",
@@ -8439,7 +8442,7 @@
     {
       "id": "pl_km_kunming_zhiwuyuan",
       "source_file": "C1/kunming.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_km_kunming_zhiwuyuan",
         "city": "kunming",
@@ -8449,9 +8452,9 @@
         "name_en": "Kunming Botanical Garden",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "盘龙区蓝黑路132号",
+        "address_en": "132 Lanhei Road, Panlong District",
+        "district_zh": "盘龙区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -8459,12 +8462,12 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://kbg.kib.cas.cn/",
         "sources": [
-          "https://en.www.km.gov.cn/2021-09/24/c_663314.htm",
-          "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf"
+          "https://kbg.kib.cas.cn/",
+          "https://kbg.kib.cas.cn/yyzn/mpxx/jjsf/"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -8478,10 +8481,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "植物专类园和开阔温室区域适合慢看",
-        "intro_short_en": "Plant collections and greenhouse areas make a relaxed visit",
-        "intro_long_zh": "植物专类园和开阔温室区域适合慢看。按花期挑感兴趣的区域。园路不必走全，留意不同片区开放安排。",
-        "intro_long_en": "Plant collections and greenhouse areas make a relaxed visit. Pick a collection based on the season and check which areas are open.",
+        "intro_short_zh": "在植物园看云南珍稀植物，想进扶荔宫先查预约。",
+        "intro_short_en": "Explore Yunnan’s plants and check booking if you want to visit the greenhouse.",
+        "intro_long_zh": "园内有保存云南特色植物的专类园。户外可顺路看不同种类的树木和草本，想进扶荔宫温室时提前查园方预约。",
+        "intro_long_en": "Walk through the outdoor collections for plants native to Yunnan. If you plan to visit the Fuli Palace greenhouse, check its separate booking arrangements first.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -8526,12 +8529,12 @@
         ]
       },
       "score": {
-        "total": 43,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false
@@ -16919,7 +16922,7 @@
     {
       "id": "pl_km_yunnan_minzu_bowuguan",
       "source_file": "C1/kunming.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_km_yunnan_minzu_bowuguan",
         "city": "kunming",
@@ -16929,9 +16932,9 @@
         "name_en": "Yunnan Nationalities Museum",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "西山区滇池路1503号",
+        "address_en": "1503 Dianchi Road, Xishan District",
+        "district_zh": "西山区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -16939,11 +16942,12 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.ynnmuseum.cn/",
         "sources": [
+          "https://www.ynnmuseum.cn/",
           "https://en.www.km.gov.cn/2021-09/26/c_663801.htm"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
@@ -16957,10 +16961,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "服饰和工艺品展示云南多样的生活方式",
-        "intro_short_en": "Clothing and crafts show different ways of life in Yunnan",
-        "intro_long_zh": "服饰和工艺品展示云南多样的生活方式。可以从展品的材料和用途入手，再用导览了解不同社区。",
-        "intro_long_en": "Clothing and crafts show different ways of life in Yunnan. Start with the materials and uses of objects, then read about the communities that made them.",
+        "intro_short_zh": "在滇池边看云南各地的服饰、织具与乐器。",
+        "intro_short_en": "See clothing, weaving tools and instruments from around Yunnan.",
+        "intro_long_zh": "在滇池路的主馆看云南各民族的服饰、纺织工具和乐器。散客可凭有效证件到大厅领取参观券，特展的参观规则另查。",
+        "intro_long_en": "Visit the main museum for collections of dress, textiles and musical instruments. Bring valid ID to collect a ticket for the permanent galleries, and check rules for any special exhibitions.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -17005,12 +17009,12 @@
         ]
       },
       "score": {
-        "total": 38,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
+          "sources": 10,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false

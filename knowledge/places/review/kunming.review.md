@@ -185,6 +185,15 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 昆明植物园 · Kunming Botanical Garden  `pl_km_kunming_zhiwuyuan`
+- attraction/park · main · 分数 48 · 盘龙区
+- 高德：名称一致（昆明植物园，茨坝街道蓝黑路132号，25.137912,102.742754）
+- 简介：在植物园看云南珍稀植物，想进扶荔宫先查预约。 / Explore Yunnan’s plants and check booking if you want to visit the greenhouse.
+- 开放时间：—
+- 来源：https://kbg.kib.cas.cn/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 昆明恒隆广场 · Spring City 66  `pl_km_spring_city66_mall`
 - shopping/mall · main · 分数 48 · 盘龙区
 - 高德：名称一致（昆明恒隆广场，东风东路23号(东风广场地铁站出入口步行280米)，25.036892,102.721608）
@@ -211,6 +220,17 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 2 批
+
+### 云南民族博物馆 · Yunnan Nationalities Museum  `pl_km_yunnan_minzu_bowuguan`
+- attraction/museum · main · 分数 48 · 西山区
+- 高德：名称一致（云南民族博物馆，滇池路1503号，24.965068,102.6692）
+- 简介：在滇池边看云南各地的服饰、织具与乐器。 / See clothing, weaving tools and instruments from around Yunnan.
+- 开放时间：—
+- 来源：https://www.ynnmuseum.cn/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 翠湖公园 · Green Lake Park  `pl_km_cuihu`
 - attraction/park · main · 分数 46 · 五华区
 - 高德：名称一致（翠湖公园，翠湖南路67号，25.048416,102.703621）
@@ -219,8 +239,6 @@
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663299.htm
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 滇池边上·臻萃云南菜 · Dianchi Bianshang Yunnan Restaurant  `pl_km_dianchi_bianshang`
 - food/local_cuisine · main · 分数 46 · 西山区
@@ -244,6 +262,14 @@
 - 简介：雨天可在岔街站旁的万象城逛店和用餐。 / Shop or eat indoors at MixC by Chajie metro station.
 - 开放时间：—
 - 来源：https://swt.yn.gov.cn/swxx/202608/t20260807_3732771.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 官渡乌铜走银传习馆 · Silver Inlay at the Guandu Craft Centre  `pl_km_exp_km_wutong_silver_craft`
+- experience/craft · main · 分数 45 · 官渡区
+- 高德：名称一致（官渡古镇-乌铜走银传习馆，官渡古镇E-3区1栋3号，24.954718,102.756418）
+- 简介：到官渡古镇看银纹怎样嵌入深色铜器。 / See how artisans inlay silver patterns into dark copper in Guandu.
+- 开放时间：—
+- 来源：https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明七彩云南温德姆至尊豪廷大酒店 · Wyndham Grand Plaza Royale Colorful Yunnan Kunming  `pl_km_wyndham_colorful_km`
@@ -333,15 +359,6 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 昆明植物园 · Kunming Botanical Garden  `pl_km_kunming_zhiwuyuan`
-- attraction/park · main · 分数 43 · 区未知
-- 高德：名称一致（昆明植物园，茨坝街道蓝黑路132号，25.137912,102.742754）
-- 简介：植物专类园和开阔温室区域适合慢看 / Plant collections and greenhouse areas make a relaxed visit
-- 开放时间：—
-- 来源：https://en.www.km.gov.cn/2021-09/24/c_663314.htm
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 西华湿地公园 · Xihua Wetland Park  `pl_km_xihua`
 - attraction/park · main · 分数 43 · 区未知
 - 高德：名称一致（西华湿地公园，碧鸡街道收费站东侧，24.874848,102.660726）
@@ -419,6 +436,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 昆明新迎万枫酒店 · Fairfield by Marriott Kunming Xinying  `pl_km_fairfield_xinying_km`
 - hotel/international_brand · main · 分数 38 · 盘龙区
 - 高德：只是第一条结果，请核对（昆明新迎新城万豪万枫酒店，新迎路182号新迎新城1栋23楼，25.051769,102.738605）
@@ -436,8 +455,6 @@
 - 来源：https://www.marriott.com/en-us/hotels/kmgxf-fairfield-kunming-xishan/overview/
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 3 批
 
 ### 如家·neo（昆明北京路火车站店） · Home Inn neo Kunming Beijing Road Railway Station  `pl_km_homeinn_beijing_station_km`
 - hotel/hotel · main · 分数 38 · 官渡区
@@ -555,15 +572,6 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 云南民族博物馆 · Yunnan Nationalities Museum  `pl_km_yunnan_minzu_bowuguan`
-- attraction/museum · main · 分数 38 · 区未知
-- 高德：名称一致（云南民族博物馆，滇池路1503号，24.965068,102.6692）
-- 简介：服饰和工艺品展示云南多样的生活方式 / Clothing and crafts show different ways of life in Yunnan
-- 开放时间：—
-- 来源：https://en.www.km.gov.cn/2021-09/26/c_663801.htm
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 云南铁路博物馆 · Yunnan Railway Museum  `pl_km_yunnan_tielu`
 - attraction/museum · main · 分数 38 · 区未知
 - 高德：名称一致（云南铁路博物馆，北京路913号，25.057228,102.721465）
@@ -654,6 +662,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 长水机场三楼出发层行李寄存 · —  `pl_km_service_73c2da70fcac`
 - service/luggage · main · 分数 34 · 区未知
 - 高德：只是第一条结果，请核对（祥鹏航空行李查询(昆明长水国际机场)，大板桥街道长水社区昆明长水国际机场B1层，25.097244,102.927806）
@@ -662,8 +672,6 @@
 - 来源：https://km.ynairport.com/passenger06.jhtml
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 4 批
 
 ### 渤海通汇长水机场出发外币兑换点 · —  `pl_km_service_eb4d6e5ded5c`
 - service/exchange · main · 分数 34 · 区未知
@@ -873,6 +881,8 @@
 - 来源：https://www.kunming.cn/news/c/2025-06-18/13954004.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 昆明索菲特锦厨国际餐厅 · Kwee Zeen (Sofitel Kunming)  `pl_km_kwee_zeen_km`
 - food/western · main · 分数 29 · 区未知
 - 高德：只是第一条结果，请核对（锦厨国际自助餐厅，金碧街道环城南路777号昆明索菲特大酒店4楼，25.023181,102.701524）
@@ -880,8 +890,6 @@
 - 开放时间：—
 - 来源：https://sofitel.accor.com/zh/hotels/8529/R001.restaurant.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 5 批
 
 ### 昆明索菲特 LAN 澜餐厅 · LAN Restaurant (Sofitel Kunming)  `pl_km_lan_sofitel_km`
 - food/international · main · 分数 29 · 区未知
@@ -1082,6 +1090,8 @@
 - 来源：https://kunming.cn/news/c/2026-11-26/14089214.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 6 批
+
 ### 八两海咖啡（文化巷店） · Balianghai Coffee (Wenhua Lane)  `pl_km_balianghai_wenhua`
 - food/cafe · main · 分数 24 · 区未知
 - 高德：只是第一条结果，请核对（八两海(云南大学东陆校区熙苑店)，华山街道一二一大街197号3栋2单元104室，25.053871,102.698372）
@@ -1089,8 +1099,6 @@
 - 开放时间：—
 - 来源：https://kunming.cn/news/c/2026-11-26/14089214.shtml
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 6 批
 
 ### 椿云莱·清真过桥米线（一隅山海） · Chunyunlai Halal Crossing-the-Bridge Rice Noodles  `pl_km_chunyunlai_halal`
 - food/halal · main · 分数 24 · 区未知
@@ -1280,15 +1288,6 @@
 - 简介：跟随任务在石林认识阿诗玛故事。 / Follow an interactive Ashima story through the karst landscape.
 - 开放时间：—
 - 来源：https://zixun.kunming.cn/c/9484152.shtml
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 官渡乌铜走银传习馆 · Silver Inlay at the Guandu Craft Centre  `pl_km_exp_km_wutong_silver_craft`
-- experience/craft · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（官渡古镇-乌铜走银传习馆，官渡古镇E-3区1栋3号，24.954718,102.756418）
-- 简介：从铜坯錾刻到银纹，了解乌铜走银。 / See how silver designs appear against dark copper.
-- 开放时间：—
-- 来源：https://zixun.kunming.cn/c/9475083.shtml
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 

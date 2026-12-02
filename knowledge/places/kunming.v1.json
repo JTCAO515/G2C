@@ -385,6 +385,68 @@
       }
     },
     {
+      "id": "pl_km_exp_km_wutong_silver_craft",
+      "city": "kunming",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "官渡乌铜走银传习馆",
+      "name_en": "Silver Inlay at the Guandu Craft Centre",
+      "aliases_zh": [
+        "官渡古镇-乌铜走银传习馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "官渡区云秀路官渡古镇E-3区1栋3号",
+      "address_en": "No. 3, Building 1, Zone E-3, Guandu Old Town, Yunxiu Road",
+      "district_zh": "官渡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html"
+        ]
+      },
+      "official_url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
+        "https://mz.yn.gov.cn/html/2020/gongzuodongtai_0706/35859.html",
+        "https://www.ynxc.gov.cn/html/2025/whxdfocus_0416/3022943.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到官渡古镇看银纹怎样嵌入深色铜器。",
+      "intro_short_en": "See how artisans inlay silver patterns into dark copper in Guandu.",
+      "intro_long_zh": "传习馆在官渡古镇内。可看乌铜走银器物，留意花纹如何嵌入铜底；若想观摩现场工序或体验，先问馆方当日安排。",
+      "intro_long_en": "Look for the silver lines against the dark copper in the Guandu workshop. Ask what demonstrations or hands-on activities are available that day.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.954718,
+          "lng": 102.756418
+        },
+        "amap_id": "B0FFHI09W4",
+        "amap_name": "官渡古镇-乌铜走银传习馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。云南省委宣传部门2026年介绍官渡传习馆在云秀路古镇1幢3号，并介绍现存工艺、展陈和研学；高德 B0FFHI09W4 同名同1栋3号。当前散客课程与语言未填。"
+      }
+    },
+    {
       "id": "pl_km_jiangwutang",
       "city": "kunming",
       "category": "attraction",
@@ -634,6 +696,68 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "昆明客运接驳公开指引及高德 exact 均为呈贡昆明南客运站，真实 POI 在联大街。"
+      }
+    },
+    {
+      "id": "pl_km_kunming_zhiwuyuan",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "昆明植物园",
+      "name_en": "Kunming Botanical Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "盘龙区蓝黑路132号",
+      "address_en": "132 Lanhei Road, Panlong District",
+      "district_zh": "盘龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://kbg.kib.cas.cn/",
+      "sources": [
+        "https://kbg.kib.cas.cn/",
+        "https://kbg.kib.cas.cn/yyzn/mpxx/jjsf/"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在植物园看云南珍稀植物，想进扶荔宫先查预约。",
+      "intro_short_en": "Explore Yunnan’s plants and check booking if you want to visit the greenhouse.",
+      "intro_long_zh": "园内有保存云南特色植物的专类园。户外可顺路看不同种类的树木和草本，想进扶荔宫温室时提前查园方预约。",
+      "intro_long_en": "Walk through the outdoor collections for plants native to Yunnan. If you plan to visit the Fuli Palace greenhouse, check its separate booking arrangements first.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.137912,
+          "lng": 102.742754
+        },
+        "amap_id": "B03670000E",
+        "amap_name": "昆明植物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。中科院昆明植物研究所植物园官网列蓝黑路132号及对公众开放的园区；园方另列扶荔宫预约，未把温室规则写成全园规则。高德 B03670000E 同名同门牌。"
       }
     },
     {
@@ -1164,6 +1288,68 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "云南美术馆官网给出五一路118号及当前展览，真实高德命中同一场馆和门牌。 馆方带有2026年11月开放调整公告的资讯页页脚公开常规延时时段，单展厅可因布展另行关闭。"
+      }
+    },
+    {
+      "id": "pl_km_yunnan_minzu_bowuguan",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云南民族博物馆",
+      "name_en": "Yunnan Nationalities Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西山区滇池路1503号",
+      "address_en": "1503 Dianchi Road, Xishan District",
+      "district_zh": "西山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ynnmuseum.cn/",
+      "sources": [
+        "https://www.ynnmuseum.cn/",
+        "https://en.www.km.gov.cn/2021-09/26/c_663801.htm"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在滇池边看云南各地的服饰、织具与乐器。",
+      "intro_short_en": "See clothing, weaving tools and instruments from around Yunnan.",
+      "intro_long_zh": "在滇池路的主馆看云南各民族的服饰、纺织工具和乐器。散客可凭有效证件到大厅领取参观券，特展的参观规则另查。",
+      "intro_long_en": "Visit the main museum for collections of dress, textiles and musical instruments. Bring valid ID to collect a ticket for the permanent galleries, and check rules for any special exhibitions.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.965068,
+          "lng": 102.6692
+        },
+        "amap_id": "B036703129",
+        "amap_name": "云南民族博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。云南民族博物馆官网列公众常设展览、散客凭有效证件领票，高德 B036703129 同名、滇池路1503号。此条只指公共主馆，东侧馆另行限制的临展未收。"
       }
     },
     {
