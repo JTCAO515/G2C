@@ -498,6 +498,31 @@ def test_new_city_drafts_and_both_new_categories_are_read_and_scoped(tmp_path):
     assert '行李寄存柜 · —' in importer.render_preview('beijing', rows, tmp_path, TODAY)
 
 
+
+def test_scoped_import_rejects_malformed_rows_from_the_selected_source(tmp_path):
+    experience = {**C1, 'category': 'experience', 'subcategory': 'cooking_class'}
+    missing_city = {**experience, 'id': 'pl_bj_missing_city'}
+    del missing_city['city']
+    missing_category = {**experience, 'id': 'pl_bj_missing_category'}
+    del missing_category['category']
+    bad_city = {**experience, 'id': 'pl_bj_bad_city', 'city': []}
+    box = inbox(
+        tmp_path, C10__beijing_experience=[experience, missing_city, missing_category, bad_city],
+        C10__shanghai_experience=[[], {'id': 'pl_sh_missing_city'}],
+        C11__beijing_service=[{'id': 'pl_bj_unselected_kind'}],
+        C7__hubs=[{'id': 'pl_bj_unselected_hub'}],
+    )
+    candidates, rejected, _ = importer.process(box, TODAY, library_dir=tmp_path / 'none',
+                                                city='beijing', categories=['experience'])
+    assert [candidate['id'] for candidate in candidates['beijing']] == [experience['id']]
+    assert all(row['file'] == 'C10/beijing-experience.json' for row in rejected)
+    failures = {row['id']: ' '.join(row['errors']) for row in rejected}
+    assert set(failures) == {missing_city['id'], missing_category['id'], bad_city['id']}
+    assert 'city' in failures[missing_city['id']]
+    assert 'category' in failures[missing_category['id']]
+
+
+
 def test_review_table_uses_the_address_of_the_matching_poi(tmp_path):
     candidates, _, _ = importer.process(
         inbox(tmp_path, C1__beijing=[C1]), TODAY, library_dir=tmp_path / 'none',
