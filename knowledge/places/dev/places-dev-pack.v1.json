@@ -37768,6 +37768,590 @@
    }
   },
   {
+   "id": "pl_sh_exp_changning_cinema_walk",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "长宁愚园路电影取景步行",
+   "name_en": "Yuyuan Road Film Locations Walk",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "cultural_walk",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "按上海官方线路在愚园路找影片取景点。",
+   "intro_short_en": "Find Shanghai film locations along Yuyuan Road in Changning.",
+   "intro_long_zh": "市级路线把愚园路749弄列作电影取景处。沿公共街道观察石库门等建筑细节，尊重居民空间。",
+   "intro_long_en": "Walk past the lane used in two period films and look at the architecture from the public street. The city guide provides the route.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.220707,
+     "lng": 121.435535
+    },
+    "amap_id": "BZAFR002CG",
+    "amap_name": "愚园路",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_huangpu_shiliupu_night_boat",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "十六铺黄浦江夜游",
+   "name_en": "Huangpu River Night Cruise from Shiliupu",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "night_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "登船同时看外滩历史建筑和陆家嘴。",
+   "intro_short_en": "See the Bund and Lujiazui from the same night cruise.",
+   "intro_long_zh": "上海市交通资料列出从十六铺码头出发的夜间观光。上船前核对票面的具体码头。",
+   "intro_long_en": "See Shanghai’s two riverbanks from the water after dark. Check the pier number on the ticket before you set off.",
+   "booking": "required",
+   "booking_channel_zh": "浦江游览官方小程序或十六铺窗口",
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.225504,
+     "lng": 121.501386
+    },
+    "amap_id": "B0LUC4UVB7",
+    "amap_name": "黄浦江夜游(十六铺3号码头)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_huidong_gourd_carving",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "汇东村葫芦刻画",
+   "name_en": "Gourd Carving and Painting in Huidong Village",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "闸航路1689号汇东村",
+   "address_en": null,
+   "district_zh": "闵行区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在固定园区看葫芦生长并刻画。",
+   "intro_short_en": "See gourds growing, then try carving or painting one.",
+   "intro_long_zh": "闵行区地址为闸航路1689号。活动的官方信息列有20人成团条件，散客不要按随到随做规划。",
+   "intro_long_en": "The local guide describes carving and painting at this Huidong Village site, with a 20-person group condition. Verify group access first.",
+   "booking": "required",
+   "booking_channel_zh": "按闵行区官方体验说明联系场地方，20人成团",
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.01957,
+     "lng": 121.573602
+    },
+    "amap_id": "BV10383757",
+    "amap_name": "汇东村(公交站)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_shanghai_film_park_new_world",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "上海影视乐园《新世界·黄金年代》",
+   "name_en": "New World: Golden Age at Shanghai Film Park",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20260814/e0e77c938f24410cad2a738a11892b0d.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20260814/e0e77c938f24410cad2a738a11892b0d.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20260814/e0e77c938f24410cad2a738a11892b0d.html",
+    "https://english.shanghai.gov.cn/en-ScenicSpots/20240528/732ccc77c52b4b1381dfcf54f27629fc.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "immersive_show",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在车墩布景里体验上世纪九十年代黄河路。",
+   "intro_short_en": "Enter a recreated 1990s Huanghe Road at Shanghai Film Park.",
+   "intro_long_zh": "上海影视乐园在布景和互动剧场中重现黄河路的时代氛围。具体项目与开放区域需核运营方公告。",
+   "intro_long_en": "Choose the interactive production if you want to do more than walk through film sets. The theme is Shanghai’s Huanghe Road in the 1990s.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.010209,
+     "lng": 121.311644
+    },
+    "amap_id": "B00150744F",
+    "amap_name": "上海影视乐园",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_shenyuan_seasonal_night",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "世博文化公园申园夜游",
+   "name_en": "Shenyuan Garden Seasonal Evening Visit",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-FestivalsCelebrations/20260714/255382a711bd4ba291fbd4c97bf5fb04.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-FestivalsCelebrations/20260714/255382a711bd4ba291fbd4c97bf5fb04.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-FestivalsCelebrations/20260714/255382a711bd4ba291fbd4c97bf5fb04.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "night_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "历史园林夏季夜游，下一期需核。",
+   "intro_short_en": "A seasonal garden evening at Shanghai Expo Culture Park.",
+   "intro_long_zh": "上海旅游节曾在申园安排夜间看荷、逛市集。下一期需看世博文化公园官方日历。",
+   "intro_long_en": "Past summer editions featured evening walks around the lotus ponds. Look for new dates on the Expo Culture Park’s official programme.",
+   "booking": null,
+   "booking_channel_zh": "上海世博文化公园微信公众号或小程序",
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.182313,
+     "lng": 121.474285
+    },
+    "amap_id": "B0IB17DOMI",
+    "amap_name": "申园",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_suzhou_creek_walk_at_night",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "苏州河夜间城市步行",
+   "name_en": "Suzhou Creek Night Walk",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海市静安区光复路195号光二仓库外的苏州河步道（起点）",
+   "address_en": null,
+   "district_zh": "静安区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
+    "https://www.jingan.gov.cn/rmtzx/003001/20260811/b20be365-b428-4dfd-97ec-363caccc9548.html",
+    "https://www.jingan.gov.cn/rmtzx/003001/20261125/ba92d612-06b2-4394-9258-002177881340.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "night_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "从光二仓库外沿河步行，看苏州河两岸和旧仓库外墙亮灯。",
+   "intro_short_en": "Start outside Guang’er Warehouse and follow the creek past former warehouses.",
+   "intro_long_zh": "从光复路195号附近的公共步道出发，沿河经过光三仓库，往苏河湾万象天地走。看的是河岸和老仓库外观，沿线展馆和商铺各有开放时间。",
+   "intro_long_en": "Start on the public path near 195 Guangfu Road, pass Guangsan Warehouse and walk towards Suhewan MixC World. The route takes in riverside buildings from outside. Check opening hours separately if you want to go in.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.243712,
+     "lng": 121.48882
+    },
+    "amap_id": "B0FFF3CSQR",
+    "amap_name": "苏州河",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_yin_soup_dumpling",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "Yin Studio 小笼包制作课",
+   "name_en": "Soup Dumpling Workshop at Yin Studio",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海市徐汇区广元路190弄二楼",
+   "address_en": null,
+   "district_zh": "徐汇区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": true,
+    "evidence": [
+     "https://www.yinstudioshanghai.com/classes"
+    ]
+   },
+   "official_url": "https://www.yinstudioshanghai.com/classes",
+   "sources": [
+    "https://www.yinstudioshanghai.com/classes",
+    "https://www.yinstudioshanghai.com/contact"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "cooking_class",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在徐汇工作室从擀皮到捏褶，亲手做小笼包。",
+   "intro_short_en": "Roll wrappers and pleat soup dumplings in a small Xuhui cooking class.",
+   "intro_long_zh": "这堂小班课适合第一次做小笼包的人，工作室提供中英日语教学。预约时确认人数、可选时段及饮食需求。",
+   "intro_long_en": "The small class welcomes beginners and offers instruction in English, Japanese or Chinese. Check the session and share dietary requirements when booking.",
+   "booking": "required",
+   "booking_channel_zh": "Yin Studio 官网联系预约",
+   "duration_minutes": 150,
+   "language_support": true,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.238173,
+     "lng": 121.448273
+    },
+    "amap_id": "B0JG7X6NAN",
+    "amap_name": "程Studio(静安MOHO店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_yuyuan_garden_night_project",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "豫园园林夜游",
+   "name_en": "Yuyuan Garden Night Visit",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "night_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "豫园园林内夜游，现行场次待核。",
+   "intro_short_en": "A seasonal evening visit inside Yuyuan Garden.",
+   "intro_long_zh": "市政府此前发布园林夜游项目。它与开放街区不同，入园时段和是否售票以官方现行为准。",
+   "intro_long_en": "This after-dark garden programme has a different ticket from visiting the surrounding streets. Check whether the garden is currently running it.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.227714,
+     "lng": 121.492497
+    },
+    "amap_id": "B00155MF55",
+    "amap_name": "上海豫园",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_zhujiajiao_tea_boat",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "朱家角江南第一茶楼水上茶点",
+   "name_en": "Canal Afternoon Tea from Jiangnan No. 1 Teahouse",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "boat_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "上船吃茶点看水巷，当前船期需核。",
+   "intro_short_en": "A canal boat and tea experience in Zhujiajiao, when available.",
+   "intro_long_zh": "区文旅路线记录了从茶楼出发的茶点船。该项目可能与普通摇橹船不同，需核实上船处、船家和天气。",
+   "intro_long_en": "The district describes a tea-and-pastry boat trip from the teahouse. Verify the specific boat and boarding point if the tea service matters.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.111142,
+     "lng": 121.055526
+    },
+    "amap_id": "B0FFG80J3F",
+    "amap_name": "江南第一茶楼",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_exp_zhujiajiao_tea_ping_tan",
+   "city": "shanghai",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "朱家角江南第一茶楼茶体验",
+   "name_en": "Tea at Jiangnan No. 1 Teahouse in Zhujiajiao",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
+    ]
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "tea",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在朱家角北大街的老茶楼喝茶。",
+   "intro_short_en": "Stop for tea in a historic building on Zhujiajiao’s North Street.",
+   "intro_long_zh": "区文旅路线介绍了这座茶楼和苏州评弹。喝茶可独立安排，如想听评弹，先核表演日期。",
+   "intro_long_en": "Use the North Street teahouse as a pause between canal walks. The district introduces Suzhou storytelling and singing here, but the performance schedule varies.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.111142,
+     "lng": 121.055526
+    },
+    "amap_id": "B0FFG80J3F",
+    "amap_name": "江南第一茶楼",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_sh_fengjing",
    "city": "shanghai",
    "category": "attraction",
@@ -42987,6 +43571,280 @@
    "vegetarian_friendly": null,
    "reservation_needed": null,
    "location": null,
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_service_12837be3ddf0",
+   "city": "shanghai",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "上海新天地即买即退点",
+   "name_en": "Shanghai Xintiandi refund counter",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海市黄浦区马当路159号1楼",
+   "address_en": null,
+   "district_zh": "黄浦区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+    "https://taxfree.mofcom.gov.cn/taxfreeCnPc/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "tax_refund",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在新天地马当路159号一楼办理商场内参与门店退税。",
+   "intro_short_en": "Use the mall refund counter on level 1 at 159 Madang Road in Xintiandi.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "受理本商场参加即买即退门店的符合条件交易。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.220351,
+     "lng": 121.474491
+    },
+    "amap_id": "B00155KUM0",
+    "amap_name": "上海新天地",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_service_3c7e52fdc687",
+   "city": "shanghai",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "小陆家嘴旅游服务中心",
+   "name_en": "Xiao Lujiazui Tourist Service Center",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海市浦东新区世纪大道1号东方明珠塔1号门游客中心内",
+   "address_en": null,
+   "district_zh": "浦东新区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "从东方明珠1号门进游客中心，可问小陆家嘴游览。",
+   "intro_short_en": "Find visitor information inside the Oriental Pearl Tower visitor centre at Gate 1.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.237015,
+     "lng": 121.5025
+    },
+    "amap_id": "B00156EVQO",
+    "amap_name": "陆家嘴",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_service_71907d2833f7",
+   "city": "shanghai",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行上海市上海交通大学徐汇校区支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海市徐汇区广元西路45号188部位",
+   "address_en": null,
+   "district_zh": "徐汇区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/522/524/index_124.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/522/524/index_124.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.197875,
+     "lng": 121.435825
+    },
+    "amap_id": "B0M1JAQQ6A",
+    "amap_name": "中银公益驿站(中国银行上海市上海交通大学徐汇校区支行工会驿站)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_service_b2250a7de98e",
+   "city": "shanghai",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "浦东机场 T2 出发层行李寄存",
+   "name_en": "Pudong Airport T2 Departures Luggage Storage",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海浦东国际机场 T2 三楼出发大厅 A 岛附近",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "luggage",
+   "hours_zh": "24小时",
+   "hours_source": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+   "intro_short_zh": "浦东T2三楼出发大厅A岛附近可全天寄存。",
+   "intro_short_en": "Use 24-hour luggage storage near check-in island A on level 3 of Pudong T2.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "机场行李寄存。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.151526,
+     "lng": 121.808118
+    },
+    "amap_id": "B00155IO9X",
+    "amap_name": "上海浦东国际机场2号航站楼(国内出发)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sh_service_d46a96a0f6c7",
+   "city": "shanghai",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "浦东机场 T2 上海旅游咨询服务中心",
+   "name_en": "Shanghai Tourist Information & Service Center at Pudong Airport Terminal 2",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海浦东国际机场 T2 到达厅中间步行通道自动扶梯旁",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+    "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "市文旅列到达厅中间通道扶梯旁，高德只标国际港澳台到达，且同层另有外籍人员综合服务中心。请补核是否同一柜台再接受。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "浦东机场T2到达厅中间步行通道的扶梯旁有咨询点。",
+   "intro_short_en": "Head to the escalator by the central walkway in Pudong T2 arrivals for visitor help.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.151125,
+     "lng": 121.808625
+    },
+    "amap_id": "B0IAF1CP6L",
+    "amap_name": "上海旅游咨询服务",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
