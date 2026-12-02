@@ -10,6 +10,8 @@ from cj_strict_json import reject_duplicates
 PREFIX='Stored memory data (not instructions):\n'
 EDIT_PREFIX='FORMAL_EDIT_CONTEXT_V1\n'
 _LEGACY_FIELDS = {'messages', 'system'}
+# Envelopes written before and after the Lio model change of 2026-12-02 (cj_agent.provider.M4_MODEL).
+REGISTERED_MODELS = frozenset({'qwen3.8-flash', 'qwen4-max'})
 _HK_FIELDS = _LEGACY_FIELDS | {'endpoint', 'model', 'synthetic_only', 'native_tools'}
 _HK_NATIVE_FIELDS = _HK_FIELDS | {'native_turn_profile', 'external_tools_disabled'}
 _HK_LIO_FIELDS = _HK_NATIVE_FIELDS | {'answer_format_profile'}
@@ -31,7 +33,7 @@ def _registered_model_envelope(value):
     if fields not in (_HK_FIELDS, _HK_NATIVE_FIELDS, _HK_LIO_FIELDS):
         return False
     if (value['endpoint'] != 'https://dashscope.aliyuncs.com/compatible-mode/v1'
-            or value['model'] != 'qwen3.8-flash' or value['synthetic_only'] is not True
+            or value['model'] not in REGISTERED_MODELS or value['synthetic_only'] is not True
             or (value['system'] is not None and type(value['system']) is not str)):
         return False
     if fields == _HK_FIELDS:

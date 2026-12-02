@@ -19,7 +19,7 @@ import uvicorn
 from fastapi import FastAPI, Request, Response
 from fastapi.responses import JSONResponse, StreamingResponse
 
-MODEL_ID = 'qwen3.8-flash'
+MODEL_ID = 'qwen4-max'  # must equal cj_agent.provider.M4_MODEL: the provider rejects any other model in the stream
 DEFAULT = dict(
     model=dict(first_ms=700, chunk_ms=30, chunks=20, jitter=0.35, error=0.0, hang=0.0, hang_s=120, tool_rate=1.0),
     amap=dict(ms=140, jitter=0.4, error=0.0, hang=0.0),

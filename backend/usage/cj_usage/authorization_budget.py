@@ -34,6 +34,10 @@ TOOL_TOTAL_CNY=500
 CNY_SCALE=10_000_000
 MODEL_INPUT_PRICE=8
 MODEL_OUTPUT_PRICE=27
+# Beijing list prices per token for each model the M4 exit has used. Receipts already in the journal keep
+# the price of the model that answered them. qwen4-max: 10 / 30 CNY per million tokens, thinking or not,
+# one tier up to 1M input tokens (read 2026-12-02 from https://help.aliyun.com/zh/model-studio/qwen4-max).
+MODEL_PRICES={'qwen3.8-flash':(MODEL_INPUT_PRICE,MODEL_OUTPUT_PRICE),'qwen4-max':(100,300)}
 # Gaode list price, read 2026-12-01 from https://lbs.amap.com/pages/base_service_price and
 # https://lbs.amap.com/upgrade: basic search (keyword, around, ID lookup) 30 CNY per 10,000 calls
 # with no discount; basic LBS (walking, driving and transit routes, administrative districts)
@@ -100,7 +104,8 @@ def _price_receipt(kind, raw):
         if receipt.get('service') == 'menu.1':
             from .menu_budget import menu_price
             return menu_price(receipt)
-        if (receipt.get('model_id')!='qwen3.8-flash' or receipt.get('region')!='cn-beijing'
+        prices=MODEL_PRICES.get(receipt.get('model_id'))
+        if (prices is None or receipt.get('region')!='cn-beijing'
                 or receipt.get('endpoint')!='https://dashscope.aliyuncs.com/compatible-mode/v1'):
             return None
         usage=receipt.get('usage')
@@ -110,7 +115,7 @@ def _price_receipt(kind, raw):
         if (any(type(value) is not int or not 0<=value<=1_000_000 for value in (prompt,completion,total))
                 or not 0<total==prompt+completion):
             return None
-        return prompt*MODEL_INPUT_PRICE+completion*MODEL_OUTPUT_PRICE
+        return prompt*prices[0]+completion*prices[1]
     endpoint=receipt.get('endpoint')
     services=shared_tool_services()
     if receipt.get('service') in services:

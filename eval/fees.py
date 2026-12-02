@@ -6,10 +6,12 @@ no effect on B's actual spending/authorization guard.
 from decimal import Decimal
 from collections import Counter
 
-SOURCE='https://help.aliyun.com/zh/model-studio/qwen3-8-flash'
-AS_OF='2026-11-05'
-INPUT=Decimal('0.8')
-OUTPUT=Decimal('2.7')
+# Public Beijing list prices, CNY per million tokens: (input, output, source, as_of).
+# qwen4-max became Lio's model on 2026-12-02 (cj_agent.provider.M4_MODEL); older runs carry qwen3.8-flash receipts.
+PRICES={
+    'qwen3.8-flash':(Decimal('0.8'),Decimal('2.7'),'https://help.aliyun.com/zh/model-studio/qwen3-8-flash','2026-11-05'),
+    'qwen4-max':(Decimal('10'),Decimal('30'),'https://help.aliyun.com/zh/model-studio/qwen4-max','2026-12-02'),
+}
 
 
 def receipt_tokens(row):
@@ -22,19 +24,20 @@ def receipt_tokens(row):
 
 
 def token_estimate(attempts):
-    known=0;unknown=0;input_tokens=0;output_tokens=0
+    known=0;unknown=0;input_tokens=0;output_tokens=0;subtotal=Decimal(0);models=Counter()
     for row in attempts:
         if row['kind']!='model':continue
         receipt=row.get('receipt')
         usage=receipt_tokens(row)
-        if (usage is None
-                or receipt.get('model_id')!='qwen3.8-flash'
-                or receipt.get('region')!='cn-beijing'):
+        price=None if usage is None else PRICES.get(receipt.get('model_id'))
+        if price is None or receipt.get('region')!='cn-beijing':
             unknown+=1;continue
         known+=1;input_tokens+=usage['prompt_tokens'];output_tokens+=usage['completion_tokens']
-    subtotal=(Decimal(input_tokens)*INPUT+Decimal(output_tokens)*OUTPUT)/Decimal(1000000)
-    return dict(currency='CNY',basis='estimated_public_price_not_billed',source=SOURCE,source_as_of=AS_OF,
-        model='qwen3.8-flash',region='cn-beijing',input_per_million=str(INPUT),output_per_million=str(OUTPUT),
+        models[receipt['model_id']]+=1
+        subtotal+=(Decimal(usage['prompt_tokens'])*price[0]+Decimal(usage['completion_tokens'])*price[1])/Decimal(1000000)
+    prices={m:dict(input_per_million=str(PRICES[m][0]),output_per_million=str(PRICES[m][1]),source=PRICES[m][2],
+                   source_as_of=PRICES[m][3],receipts=n) for m,n in sorted(models.items())}
+    return dict(currency='CNY',basis='estimated_public_price_not_billed',region='cn-beijing',prices=prices,
         complete_model_receipts=known,unknown_model_attempts=unknown,prompt_tokens=input_tokens,completion_tokens=output_tokens,
         known_receipt_subtotal_cny=str(subtotal),entire_model_estimate_cny=str(subtotal) if known and not unknown else None,
         actual_billed_cny='UNKNOWN',tool_monetary_cost='UNKNOWN',

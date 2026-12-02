@@ -65,7 +65,7 @@ adapter = RuntimeAdapter(b_registered_backend, b_original_binding, pins,
   answer/discussion 仅替换其声明的唯一锚点；authority/intake/save 策略不替换 system。
   lookup 只改变 place_search 的 description；parameters、其他工具/字段均保留。
   未匹配或重复锚点拒绝，不猜值或自动适配未知版本。
-- 固定北京 DashScope endpoint、`qwen3.8-flash`、实际代码参数档（thinking/stream/输出等）、
+- 固定北京 DashScope endpoint、`qwen4-max`（2026-12-02 前为 `qwen3.8-flash`）、实际代码参数档（thinking/stream/输出等）、
   静态系统策略 bundle、全C0工具与不可调结构、工具实现、D源码/数据和E登记正文摘要。
   每次实际消息/日期/记忆/工具续接输入的原字节另由原件 ref/hash 留存，不以静态策略hash替代。
 - `adapter_sha256` 是本目录 Python 源文件集合的hash。code_sha 与 image_digest 必须是

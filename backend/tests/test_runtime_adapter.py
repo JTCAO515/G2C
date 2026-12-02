@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def pins():
     return Pins.from_dict(dict(version=VERSION, code_sha='a'*40, image_digest='sha256:'+'b'*64,
         adapter_sha256='c'*64, model=dict(endpoint='https://dashscope.aliyuncs.com/compatible-mode/v1',
-        id='qwen3.8-flash', parameters={'stream': True, 'enable_thinking': False}),
+        id='qwen4-max', parameters={'stream': True, 'enable_thinking': False}),
         system_prompt_sha256='d'*64, tool_schema_sha256='e'*64, tool_implementation_sha256='f'*64,
         c0=C0, task_version='G2C-dialogue-cases.2', task_sha256=raw_digest(
         (ROOT/'eval/optimization/cases.v2.json').read_bytes()), score_version='G2C-dialogue-score.2',

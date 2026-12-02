@@ -7,7 +7,7 @@ Memory fence、原动作只读恢复均继续生效。默认 local/Fake 路径�
 
 密钥只从 `CJ_MODEL_API_KEY`、`CJ_AMAP_WEB_KEY` 环境变量或各自 `_FILE` 600 文件读取，
 每项只能选一个。Mac operator 可在进程内从已授权 Keychain 取值；不在命令行、响应或日志打印。
-北京固定 `qwen3.8-flash` / `https://dashscope.aliyuncs.com/compatible-mode/v1`，
+北京固定 `qwen4-max`（JT 2026-12-02 由 `qwen3.8-flash` 改换）/ `https://dashscope.aliyuncs.com/compatible-mode/v1`，
 无国际站、重试、HTTP 重定向或请求输入指定 URL。
 线上模型请求使用固定端点的 asyncio/h11 窄 HTTP 流，DNS/TLS/写入/读取共用一个可中止的总时限，
 按原始字节（含空行）与单行缓冲限制 SSE；HTTPX 只用于显式离线 fixture。

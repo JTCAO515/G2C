@@ -208,7 +208,9 @@ class DashScopeProvider:
 
 
 M4_BASE='https://dashscope.aliyuncs.com/compatible-mode/v1'
-M4_MODEL='qwen3.8-flash'
+# JT 2026-12-02: Lio's model moves from qwen3.8-flash to qwen4-max (Lio Lab: 85 -> 96 composite, about +2.5 s).
+# Same Beijing endpoint and parameters (no thinking); the authorization journal prices both (MODEL_PRICES).
+M4_MODEL='qwen4-max'
 M4_REAL_OUTPUT_TOKENS=1536
 M4_NATIVE_ANSWER_PROFILE='bilingual-json-schema.1'
 M4_NATIVE_TURN_PROFILE='model-tool-turn-function.1'

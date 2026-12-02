@@ -2319,7 +2319,7 @@ class Boundaries(unittest.TestCase):
 
     def test_jt_receipt_cost_and_original_unknown_holds(self):
         from cj_usage.authorization_budget import (
-            CNY_SCALE,M1_ESTIMATED,TOOL_TOTAL_CNY,authorization_usage,
+            CNY_SCALE,M1_ESTIMATED,MODEL_PRICES,TOOL_TOTAL_CNY,authorization_usage,
         )
         self.assertEqual(TOOL_TOTAL_CNY,500)
         for attempt,kind in (
@@ -2340,7 +2340,9 @@ class Boundaries(unittest.TestCase):
         with self.budget.connect() as db:
             counts,estimates,holds=authorization_usage(db)
         self.assertEqual(counts,dict(model=3,place=1,route=1,weather=1,fact=0))
-        self.assertEqual(estimates,dict(model=M1_ESTIMATED+15_800,place=30_000,route=0,weather=0,fact=0))
+        input_price,output_price=MODEL_PRICES[M4_MODEL]
+        self.assertEqual(estimates,dict(model=M1_ESTIMATED+1300*input_price+200*output_price,
+                                        place=30_000,route=0,weather=0,fact=0))
         self.assertEqual(holds,dict(model=7*CNY_SCALE,place=0,route=CNY_SCALE,weather=CNY_SCALE,fact=0))
         self.assertEqual(self.budget.inspect(),before)
         self.assertEqual(self.sent,[])

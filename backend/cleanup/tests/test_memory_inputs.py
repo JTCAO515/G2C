@@ -37,7 +37,8 @@ class OriginalMemoryInputChecks(unittest.TestCase):
         native = dict(registered, native_turn_profile='MODEL-TOOL-TURN-STREAM@2',
                       external_tools_disabled=False, native_tools=[{'type': 'function'}])
         lio = dict(native, answer_format_profile='lio-user.1')
-        for envelope in (registered, native, lio):
+        max_model = dict(lio, model='qwen4-max')  # Lio's model since 2026-12-02
+        for envelope in (registered, native, lio, max_model):
             with self.subTest(envelope=envelope.keys()):
                 self.assertTrue(consumes_sources(json.dumps(envelope).encode(), original, refs))
                 quote = dict(envelope, messages=[dict(role='user', content=self.memory()['content'])])
@@ -48,6 +49,7 @@ class OriginalMemoryInputChecks(unittest.TestCase):
             dict(lio, synthetic_only=1),
             dict(lio, external_tools_disabled='false'),
             dict(lio, extra_field=True),
+            dict(lio, model='qwen-unregistered'),
         ):
             with self.subTest(envelope=unknown), self.assertRaises(Denied):
                 consumes_sources(json.dumps(unknown).encode(), original, refs)

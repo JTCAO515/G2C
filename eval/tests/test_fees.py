@@ -5,8 +5,8 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from fees import token_estimate
 
 
-def received(i,o):
-    return dict(kind='model',state='RECEIVED',receipt=dict(model_id='qwen3.8-flash',region='cn-beijing',
+def received(i,o,model='qwen3.8-flash'):
+    return dict(kind='model',state='RECEIVED',receipt=dict(model_id=model,region='cn-beijing',
         usage=dict(prompt_tokens=i,completion_tokens=o,total_tokens=i+o)))
 
 
@@ -26,6 +26,22 @@ class FeesChecks(unittest.TestCase):
         r=token_estimate([dict(kind='model',state='INTENT',receipt=None),dict(kind='route',state='RECEIVED',receipt={})])
         self.assertIsNone(r['entire_model_estimate_cny'])
         self.assertEqual(r['tool_monetary_cost'],'UNKNOWN')
+
+    def test_qwen4_max_receipts_use_their_own_public_price(self):
+        r=token_estimate([received(1294,129,'qwen4-max')])
+        self.assertEqual(r['known_receipt_subtotal_cny'],'0.01681')
+        self.assertEqual(r['prices']['qwen4-max']['input_per_million'],'10')
+
+    def test_mixed_models_are_summed_per_model(self):
+        r=token_estimate([received(1294,129),received(1294,129,'qwen4-max')])
+        self.assertEqual(r['known_receipt_subtotal_cny'],'0.0181935')
+        self.assertEqual(r['entire_model_estimate_cny'],'0.0181935')
+        self.assertEqual(sorted(r['prices']),['qwen3.8-flash','qwen4-max'])
+
+    def test_unpriced_model_is_unknown_not_zero(self):
+        r=token_estimate([received(100,10,'qwen-unlisted')])
+        self.assertEqual(r['unknown_model_attempts'],1)
+        self.assertIsNone(r['entire_model_estimate_cny'])
 
     def test_unreconciled_token_usage_is_unknown(self):
         row=received(100,10);row['receipt']['usage']['total_tokens']=99
