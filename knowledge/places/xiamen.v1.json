@@ -1450,27 +1450,27 @@
       "sources": [
         "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
         "https://www.xiamenbg.cn/Home/yyzn2",
-        "https://www.xiamenbg.cn/Home/yyzn3",
-        "https://www.xiamenbg.cn/Dp/jtzn"
+        "https://www.xiamenbg.cn/Dp/jtzn",
+        "https://www.xiamenbg.cn/Home/newsDetail?newsId=9156&typeId=1"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
-      "notes": "运营方明确全票可现场闸机购票，优惠票通过指定窗口或票务小程序。",
+      "notes": "普通全票30元，以园方公告为准。2026年4月公告以现场窗口和官方微信渠道为准。",
       "subcategory": "park",
       "hours_zh": "5月1日至10月7日 06:30–18:00；10月8日至次年4月30日 06:30–17:30。",
       "hours_source": "https://www.xiamenbg.cn/Home/yyzn2",
       "ticket": {
         "booking": "none",
         "passport_required": null,
-        "price_cny": null,
+        "price_cny": 30,
         "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": "https://book.xiamenbg.cn/"
+        "booking_channel_zh": "现场窗口或微信「厦门园林植物园智慧购票」小程序",
+        "booking_url": "https://www.xiamenbg.cn/Home/newsDetail?newsId=9156&typeId=1"
       },
       "intro_short_zh": "山地园路串联雨林、岩石与植物专类区",
       "intro_short_en": "Hillside paths link rainforest plants, rock gardens and other collections",
-      "intro_long_zh": "山地园路串联雨林、岩石与植物专类区。挑一两个感兴趣的专类区游览，入口不同会影响步行坡度和距离。",
-      "intro_long_en": "Hillside paths link rainforest plants, rock gardens and other collections. Choose one or two plant collections and check which gate gives the best route for your group.",
+      "intro_long_zh": "山地园路串联雨林与植物专类区。按想看的展区选入口。园方支持现场窗口购票，也可用微信「厦门园林植物园智慧购票」。",
+      "intro_long_en": "Hillside paths link the rainforest with other plant collections. Choose a gate for the areas you want to visit. Buy tickets at the garden’s ticket window or through its official WeChat mini-program.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -1487,8 +1487,8 @@
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "园方游园及交通指南都明确推荐虎园路25号西门，高德 exact 同植物园同地址。"
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。运营方重新公布的2026年4月票务公告明确全票30元、可现场或走官方微信，取代泛化旧票务链接。游园时段和高德虎园路25号西门不变。"
       }
     }
   ]
