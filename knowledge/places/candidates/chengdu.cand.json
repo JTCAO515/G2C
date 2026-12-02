@@ -4576,6 +4576,1912 @@
       "flags": []
     },
     {
+      "id": "pl_cd_exp_cd_daxitai_teahouse_performance",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_cd_daxitai_teahouse_performance",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "东郊记忆大戏台茶馆",
+        "name_en": "Big Stage Teahouse at Eastern Suburb Memory",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0629/6a41be3227964c1b4e1ef81e.shtml?phone=yes"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0629/6a41be3227964c1b4e1ef81e.shtml?phone=yes",
+        "sources": [
+          "https://news.chengdu.cn/2026/0629/6a41be3227964c1b4e1ef81e.shtml?phone=yes"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "tea",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在改造厂房里喝盖碗茶，有川剧演出线索。",
+        "intro_short_en": "Try lidded-bowl tea in a former industrial building.",
+        "intro_long_zh": "大戏台茶馆在东郊记忆园区。可独立安排喝茶，想看变脸和茶艺须核当天节目。",
+        "intro_long_en": "Pause for gaiwan tea in a converted factory. Check the venue’s programme if a live performance is important to you.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.669675,
+          "lng": 104.119275
+        },
+        "amap_id": "B0L267FBXD",
+        "amap_name": "永荟里茶楼",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L267FBXD",
+            "name": "永荟里茶楼",
+            "address": "建设南路26号3栋附201号2楼",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.669675,
+            "lng": 104.119275
+          },
+          {
+            "id": "B0MDRRCNYY",
+            "name": "大戏台·茶馆",
+            "address": "建设南路99号",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.670385,
+            "lng": 104.124301
+          },
+          {
+            "id": "B0J2LR0ODX",
+            "name": "里堂茶巷",
+            "address": "东郊记忆成都舞台15号楼",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 30.669727,
+            "lng": 104.123937
+          }
+        ]
+      },
+      "score": {
+        "total": 23,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_cd_shu_dinner_stage",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_cd_shu_dinner_stage",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "backup",
+        "name_zh": "成都蜀宴赋主题餐秀",
+        "name_en": "Shuyanfu Sichuan-Themed Dinner Show",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "建设南支路4号东郊记忆南门27栋",
+        "address_en": null,
+        "district_zh": "成华区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
+            "https://www.weibo.com/1857743674/N9O4cp4yB"
+          ]
+        },
+        "official_url": "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
+        "sources": [
+          "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
+          "https://www.weibo.com/1857743674/N9O4cp4yB"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "show",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在东郊记忆南门边一边吃川菜，一边看礼乐表演",
+        "intro_short_en": "Have a Sichuan dinner with music and dance at Eastern Suburb Memory",
+        "intro_long_zh": "在东郊记忆南门边一边吃川菜，一边看礼乐表演。开席时段按餐秀场次走，选定日期前可向场馆询问菜单和饮食需求。",
+        "intro_long_en": "Have a Sichuan dinner with music and dance at Eastern Suburb Memory. The meal follows the show schedule. Ask about the menu and dietary needs before choosing a date.",
+        "booking": "recommended",
+        "booking_channel_zh": "蜀宴赋场馆",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.667574,
+          "lng": 104.123075
+        },
+        "amap_id": "B0IUL5RY71",
+        "amap_name": "蜀宴赋 · 成都",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0IUL5RY71",
+            "name": "蜀宴赋 · 成都",
+            "address": "建设南支路4号27栋(东郊记忆南大门)",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 30.667574,
+            "lng": 104.123075
+          },
+          {
+            "id": "B001C8NUD2",
+            "name": "东郊记忆",
+            "address": "跳蹬河街道建设南支路1号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.668697,
+            "lng": 104.122906
+          }
+        ]
+      },
+      "score": {
+        "total": 25,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 10,
+          "complete": 7,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_cd_sichuan_cuisine_cook",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_cd_sichuan_cuisine_cook",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "成都川菜博物馆「玩川菜」",
+        "name_en": "Hands-On Cooking at the Chengdu Sichuan Cuisine Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市郫都区古城镇荣华北巷8号",
+        "address_en": null,
+        "district_zh": "郫都区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.cmuseum.com/changzhan.html"
+          ]
+        },
+        "official_url": "https://www.cmuseum.com/service.html?article_id=78",
+        "sources": [
+          "https://www.cmuseum.com/service.html?article_id=78",
+          "https://www.cmuseum.com/online-reservation.html",
+          "https://www.cmuseum.com/changzhan.html",
+          "https://www.cmuseum.com/about.html",
+          "https://www.cmuseum.com/about.html?article_id=4&menu_id=5"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "medium",
+        "notes": "官网基本预约说明使用身份证；外籍游客购票路径与可保证的体验语言待查。",
+        "subcategory": "cooking_class",
+        "hours_zh": "博物馆09:00–18:00，烹饪班次需向馆方确认",
+        "hours_source": "https://www.cmuseum.com/about.html?article_id=4&menu_id=5",
+        "intro_short_zh": "在川菜博物馆看原料和厨具，再跟着老师做三道川菜。",
+        "intro_short_en": "At the Sichuan Cuisine Museum, see local ingredients and cook three dishes.",
+        "intro_long_zh": "博物馆的项目把参观和下厨放在一起。你可以先了解川菜原料和烹饪工具，再跟着指导做菜。散客场次请先向馆方确认。",
+        "intro_long_en": "Start by looking at Sichuan ingredients and traditional kitchen tools, then cook with guidance. Contact the museum to ask about sessions for individual visitors.",
+        "booking": "recommended",
+        "booking_channel_zh": "成都川菜博物馆官网预约，先与馆方确认烹饪班次。",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.895112,
+          "lng": 103.930192
+        },
+        "amap_id": "B001C7U21B",
+        "amap_name": "成都川菜博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B001C7U21B",
+            "name": "成都川菜博物馆",
+            "address": "荣华北巷8号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.895112,
+            "lng": 103.930192
+          }
+        ]
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 8,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_cdmuseum_shadow_activity",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_cdmuseum_shadow_activity",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "backup",
+        "name_zh": "成都博物馆皮影活动",
+        "name_en": "Shadow Puppetry Activities at Chengdu Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市青羊区小河街1号成都博物馆5楼皮影展厅",
+        "address_en": "Fifth-floor shadow puppet gallery, Chengdu Museum, 1 Xiaohe Street, Qingyang, Chengdu",
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.cdmuseum.com/en/zhinan/"
+          ]
+        },
+        "official_url": "https://www.cdmuseum.com/zhanlan/index.html",
+        "sources": [
+          "https://www.cdmuseum.com/zhanlan/index.html",
+          "https://www.cdmuseum.com/zhinan/",
+          "https://www.cdmuseum.com/en/zhinan/",
+          "https://www.cdmuseum.com/xinwen/202605/4349.html",
+          "https://www.cdmuseum.com/xinwen/202608/4466.html"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "workshop",
+        "hours_zh": "馆区周二至周四、周日09:00–17:00，周五周六09:00–20:30，周一常规闭馆",
+        "hours_source": "https://www.cdmuseum.com/zhinan/",
+        "intro_short_zh": "成都博物馆5楼看皮影，体验场次按馆方公告。",
+        "intro_short_en": "See shadow puppets on Floor 5. Check the museum’s schedule for activities.",
+        "intro_long_zh": "在小河街1号成都博物馆上5楼看皮影常设展。部分馆方活动会演示影偶，或让观众动手操作。先查报名要求、年龄和活动语言。",
+        "intro_long_en": "Visit the permanent shadow puppet exhibition on Floor 5. Selected events demonstrate puppets or offer hands-on activities. Check registration, age requirements and language before going.",
+        "booking": "recommended",
+        "booking_channel_zh": "成都博物馆官方小程序或公众号，皮影体验按活动通知报名",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.657297,
+          "lng": 104.063749
+        },
+        "amap_id": "B001C8SBG2",
+        "amap_name": "成都博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B001C8SBG2",
+            "name": "成都博物馆",
+            "address": "小河街1号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.657297,
+            "lng": 104.063749
+          },
+          {
+            "id": "B001C7Y7I2",
+            "name": "四川博物院",
+            "address": "青华路5号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.660792,
+            "lng": 104.034127
+          },
+          {
+            "id": "B0FFHJ45XR",
+            "name": "四川大学博物馆",
+            "address": "望江路19号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.636303,
+            "lng": 104.090711
+          }
+        ]
+      },
+      "score": {
+        "total": 26,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 10,
+          "complete": 8,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_chengdu_huajianwasi_market",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_chengdu_huajianwasi_market",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "backup",
+        "name_zh": "成都文化公园花间瓦肆市集",
+        "name_en": "Huajian Wasi Market at Chengdu Cultural Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0619/6a34fabacfd50212c36e5610.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0619/6a34fabacfd50212c36e5610.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0619/6a34fabacfd50212c36e5610.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "market",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "固定公园的节庆市集，等下一期。",
+        "intro_short_en": "A seasonal craft market at Chengdu Cultural Park.",
+        "intro_long_zh": "过去一期有香囊与古琴。等主办方再公布开放日期后，可结合公园旁的文化场馆。",
+        "intro_long_en": "Past editions included sachet making and guqin music. Use the current event notice to decide when to go.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.660523,
+          "lng": 104.043118
+        },
+        "amap_id": "B001C8P5DI",
+        "amap_name": "文化公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B001C8P5DI",
+            "name": "文化公园",
+            "address": "琴台路73号(青羊宫地铁站C口旁)",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 30.660523,
+            "lng": 104.043118
+          },
+          {
+            "id": "B0MU7Z5A4C",
+            "name": "花间瓦肆非遗生活美学市集",
+            "address": "琴台路73号文化公园(青羊宫地铁站C口步行80米)",
+            "type": "购物服务;购物相关场所;购物相关场所",
+            "lat": 30.659664,
+            "lng": 104.041064
+          },
+          {
+            "id": "B0LGVHY3RB",
+            "name": "花间集(仁和路店)",
+            "address": "康和西一街199号3栋附105号",
+            "type": "购物服务;购物相关场所;购物相关场所",
+            "lat": 30.559347,
+            "lng": 104.097985
+          }
+        ]
+      },
+      "score": {
+        "total": 15,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_chengdu_ichpark_embroider",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_chengdu_ichpark_embroider",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "成都非遗博览园蜀绣手作",
+        "name_en": "Shu Embroidery at Chengdu’s Heritage Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0430/69f2c3638f007a160c628976.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0430/69f2c3638f007a160c628976.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0430/69f2c3638f007a160c628976.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "craft",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在园区工作室看丝线如何形成蜀绣纹样。",
+        "intro_short_en": "See the stitches behind Shu embroidery at the heritage park.",
+        "intro_long_zh": "园区运营方列出固定蜀绣工作室，部分体验可在指导下试针。准备听外语讲解的游客应先问语言。",
+        "intro_long_en": "Start with the finished pieces, then look at the stitches that make the pattern. Ask the studio about a beginner session.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.666557,
+          "lng": 103.929802
+        },
+        "amap_id": "B001C8MVRR",
+        "amap_name": "国际非物质文化遗产博览园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B001C8MVRR",
+            "name": "国际非物质文化遗产博览园",
+            "address": "光华大道二段601号",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 30.666557,
+            "lng": 103.929802
+          }
+        ]
+      },
+      "score": {
+        "total": 23,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_chengdu_ichpark_mengshan_tea",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_chengdu_ichpark_mengshan_tea",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "成都非遗博览园蒙山茶艺馆",
+        "name_en": "Mengshan Tea Experience at Chengdu’s Heritage Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0430/69f2c3638f007a160c628976.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0430/69f2c3638f007a160c628976.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0430/69f2c3638f007a160c628976.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "tea",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "到园区固定茶馆了解炒茶。",
+        "intro_short_en": "Explore how Mengshan tea is pan-fired at a fixed teahouse.",
+        "intro_long_zh": "园区运营方发布蒙山茶艺馆可品茶、体验炒茶。散客体验以茶馆现场安排为准。",
+        "intro_long_en": "Visit the tea studio to connect the taste of tea with the work of firing the leaves. Check what visitors can try on the day.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.666557,
+          "lng": 103.929802
+        },
+        "amap_id": "B001C8MVRR",
+        "amap_name": "国际非物质文化遗产博览园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B001C8MVRR",
+            "name": "国际非物质文化遗产博览园",
+            "address": "光华大道二段601号",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 30.666557,
+            "lng": 103.929802
+          },
+          {
+            "id": "B0H25ROH9O",
+            "name": "国际非物质文化遗产博览园-微光营地",
+            "address": "光华大道二段601号国际非遗博览园内(2门进入)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.663319,
+            "lng": 103.934215
+          },
+          {
+            "id": "BV10536819",
+            "name": "非遗博览园(地铁站)",
+            "address": "4号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.674086,
+            "lng": 103.922478
+          }
+        ]
+      },
+      "score": {
+        "total": 23,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_chengxiang_lantern_museum",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_chengxiang_lantern_museum",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "青白江城厢古城花灯体验",
+        "name_en": "Lantern Crafts in Chengxiang Ancient Town",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "青白江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0502/69f5535d8f007a160c62eab5.shtml?phone=yes"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0502/69f5535d8f007a160c62eab5.shtml?phone=yes",
+        "sources": [
+          "https://news.chengdu.cn/2026/0502/69f5535d8f007a160c62eab5.shtml?phone=yes"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "craft",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "从竹编到鱼灯，在花灯馆看做法。",
+        "intro_short_en": "Compare traditional lantern forms in the Chengxiang lantern hall.",
+        "intro_long_zh": "城厢古城固定花灯馆陈列宫灯、竹编灯笼和鱼灯。近看骨架和灯面，具体手作以场馆为准。",
+        "intro_long_en": "Look at the frames and coverings to see what distinguishes the lanterns. Check the hall’s programme before expecting to make one.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.855901,
+          "lng": 104.321624
+        },
+        "amap_id": "B0J1C7GM5B",
+        "amap_name": "城厢古城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0J1C7GM5B",
+            "name": "城厢古城",
+            "address": "城厢镇大东街与公安街交叉口东50米",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.855901,
+            "lng": 104.321624
+          },
+          {
+            "id": "B0M66ZAL4I",
+            "name": "城厢花灯馆",
+            "address": "古城西街122号院",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.853651,
+            "lng": 104.31826
+          },
+          {
+            "id": "B0FFGFPKMK",
+            "name": "古城小区",
+            "address": "古城路一段96号",
+            "type": "商务住宅;住宅区;住宅小区",
+            "lat": 30.498835,
+            "lng": 104.059292
+          }
+        ]
+      },
+      "score": {
+        "total": 23,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_daoming_bamboo_village",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_daoming_bamboo_village",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "崇州道明竹艺村竹编体验",
+        "name_en": "Bamboo Weaving in Daoming Village",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "崇州市道明镇重庆路竹艺村",
+        "address_en": null,
+        "district_zh": "崇州市",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html",
+            "https://youth.swjtu.edu.cn/info/1231/179591.htm"
+          ]
+        },
+        "official_url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html",
+        "sources": [
+          "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html",
+          "https://youth.swjtu.edu.cn/info/1231/179591.htm",
+          "https://www.scsw.edu.cn/lyx/info/1016/6091.htm"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "craft",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在崇州道明的竹艺村看竹编，问工坊有没有体验课",
+        "intro_short_en": "See bamboo weaving in Daoming and ask a workshop about lessons",
+        "intro_long_zh": "在崇州道明的竹艺村看竹编。沿村路走访竹艺馆和工坊，可以询问当天是否有适合初学者的体验课。",
+        "intro_long_en": "See bamboo weaving in Daoming. Visit the craft museum and workshops along the village lanes, then ask whether a beginner class is available.",
+        "booking": "recommended",
+        "booking_channel_zh": "竹艺村内开设体验的工坊",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.653493,
+          "lng": 103.585117
+        },
+        "amap_id": "B0FFKZYH80",
+        "amap_name": "道明竹艺村",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFKZYH80",
+            "name": "道明竹艺村",
+            "address": "道明镇重庆路",
+            "type": "地名地址信息;普通地名;村庄级地名|风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.653493,
+            "lng": 103.585117
+          }
+        ]
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_dongmen_heritage_walk",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_dongmen_heritage_walk",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "东门市井传统手工体验街区",
+        "name_en": "Traditional Crafts Walk at Dongmen Shijing",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "cultural_walk",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "走复刻的老成都街巷，找传统工艺展示。",
+        "intro_short_en": "Explore the craft area inside Dongmen Shijing’s old-style lanes.",
+        "intro_long_zh": "成都文旅路线列东门市井为市井体验点。把看街巷与走访非遗体验区放在同一次行程。",
+        "intro_long_en": "Take the city’s street-life route into Dongmen Shijing. Check which craft displays are open during your walk.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.617677,
+          "lng": 104.125115
+        },
+        "amap_id": "B0FFJNPVQZ",
+        "amap_name": "东门市井",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFJNPVQZ",
+            "name": "东门市井",
+            "address": "狮子山街道菱窠西路9号(狮子山地铁站A口步行160米)",
+            "type": "购物服务;特色商业街;特色商业街",
+            "lat": 30.617677,
+            "lng": 104.125115
+          },
+          {
+            "id": "B0LBOU9PBD",
+            "name": "荣耀体验店(成都京东MALL店)",
+            "address": "盛和一路66号成都交投写字楼",
+            "type": "购物服务;家电电子卖场;手机销售",
+            "lat": 30.603775,
+            "lng": 104.064025
+          },
+          {
+            "id": "B0KKOAXDGV",
+            "name": "华为智慧屏旗舰体验店(成都京东MALL店)",
+            "address": "盛和一路37号成都京东MALL一楼中庭",
+            "type": "购物服务;家电电子卖场;手机销售",
+            "lat": 30.603092,
+            "lng": 104.064815
+          }
+        ]
+      },
+      "score": {
+        "total": 23,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_dujiangyan_crafts_center",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_dujiangyan_crafts_center",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "都江堰非遗传承体验中心手作",
+        "name_en": "Hands-On Crafts at Dujiangyan Heritage Centre",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "都江堰市",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0117/696b2c4b55808711169c87a7.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0117/696b2c4b55808711169c87a7.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0117/696b2c4b55808711169c87a7.shtml",
+          "https://news.chengdu.cn/2026/0119/696d73d655808711169ca49b.shtml?phone=yes"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "workshop",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在固定中心选竹编或扎染等体验。",
+        "intro_short_en": "Choose a bamboo weaving or dyeing activity in Dujiangyan.",
+        "intro_long_zh": "开园资料介绍了手工文创工坊和全年活动。可与都江堰城区行程搭配，按当期场次选。",
+        "intro_long_en": "Use the centre’s programme to add a making session to a Dujiangyan outing. Published examples include bamboo weaving and tie-dye.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 31.004655,
+          "lng": 103.654572
+        },
+        "amap_id": "B0L3OSYLX7",
+        "amap_name": "都江堰市非遗传承体验中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L3OSYLX7",
+            "name": "都江堰市非遗传承体验中心",
+            "address": "彩虹大道北段848号",
+            "type": "政府机构及社会团体;政府机关;区县级政府及事业单位",
+            "lat": 31.004655,
+            "lng": 103.654572
+          },
+          {
+            "id": "B0L2KCGYMB",
+            "name": "非物质文化遗产体验中心",
+            "address": "高攀西巷3-附9号3层",
+            "type": "科教文化服务;科教文化场所;科教文化场所",
+            "lat": 30.614312,
+            "lng": 104.080155
+          },
+          {
+            "id": "B0K31SJ75F",
+            "name": "天府非遗传承体验中心",
+            "address": "三河场承顺街17号锦门4A景区16栋",
+            "type": "体育休闲服务;体育休闲服务场所;体育休闲服务场所|购物服务;购物相关场所;购物相关场所",
+            "lat": 30.77898,
+            "lng": 104.130394
+          }
+        ]
+      },
+      "score": {
+        "total": 28,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_furong_guocui_stage",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_furong_guocui_stage",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "芙蓉国粹川剧秀（四川省川剧院）",
+        "name_en": "Furong Guocui at the Sichuan Opera Theatre",
+        "aliases_zh": [
+          "四川省川剧院《芙蓉国粹》",
+          "芙蓉国粹·蜀戏冠天下"
+        ],
+        "aliases_en": [],
+        "address_zh": "成都市锦江区指挥街108号四川省川剧院",
+        "address_en": "Sichuan Opera Theatre, 108 Zhihui Street, Jinjiang, Chengdu",
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://cdfrgc.com/24612/"
+          ]
+        },
+        "official_url": "https://www.cdfrgc.com/20730/",
+        "sources": [
+          "https://www.cdfrgc.com/20730/",
+          "https://www.cdfrgc.com/20734/",
+          "https://cdfrgc.com/24612/",
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202410/t20241017_955759.html"
+        ],
+        "checked_on": "2026-12-03",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "show",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "到指挥街的省川剧院看变脸和川剧折戏。",
+        "intro_short_en": "See face-changing and scenes from Sichuan opera at the provincial theatre.",
+        "intro_long_zh": "演出在锦江区指挥街108号四川省川剧院。舞台用变脸和传统折戏讲川剧师徒的故事，可在出发前向演出方核对当天场次。",
+        "intro_long_en": "At the theatre on Zhihui Street, face-changing and scenes from Sichuan opera tell a story about a performer and their teacher. Ask the show’s box office about dates.",
+        "booking": "recommended",
+        "booking_channel_zh": "芙蓉国粹演出方售票咨询",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.651461,
+          "lng": 104.06885
+        },
+        "amap_id": "B0G3KLMP9G",
+        "amap_name": "芙蓉国粹川剧秀(四川省川剧院)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0G3KLMP9G",
+            "name": "芙蓉国粹川剧秀(四川省川剧院)",
+            "address": "指挥街108号(锦江宾馆地铁站C2口步行370米)",
+            "type": "体育休闲服务;影剧院;剧场",
+            "lat": 30.651461,
+            "lng": 104.06885
+          },
+          {
+            "id": "B0JK06NMJQ",
+            "name": "芙蓉国粹川剧秀传奇变脸售票处",
+            "address": "指挥街108号四川省川剧院",
+            "type": "生活服务;售票处;售票处",
+            "lat": 30.651616,
+            "lng": 104.068645
+          },
+          {
+            "id": "BY0001PDGZ",
+            "name": "四川省川剧院(烟袋巷)",
+            "address": "指挥街108号附1号",
+            "type": "体育休闲服务;影剧院;剧场",
+            "lat": 30.651464,
+            "lng": 104.068856
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_hetang_fuxing_teahouse",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_hetang_fuxing_teahouse",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "黄龙溪复兴老茶馆",
+        "name_en": "Fuxing Old Teahouse in Huanglongxi",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "双流区黄龙溪古镇复兴街52号",
+        "address_en": null,
+        "district_zh": "双流区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "tea",
+        "hours_zh": "08:00–18:00",
+        "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "intro_short_zh": "在黄龙溪复兴街的老茶馆坐竹椅、喝盖碗茶。",
+        "intro_short_en": "Pause for tea in a bamboo chair on Huanglongxi’s Fuxing Street.",
+        "intro_long_zh": "在黄龙溪古镇沿复兴街找复兴老茶馆。坐在竹椅上喝茶时，可以看看茶馆的老水灶和木桌。",
+        "intro_long_en": "Look for Fuxing Old Teahouse on Fuxing Street in the old town. Order tea and have a look at the water-boiling stove and wooden tables.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.315227,
+          "lng": 103.972167
+        },
+        "amap_id": "B0FFKW00QJ",
+        "amap_name": "复兴老茶馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0FFKW00QJ",
+            "name": "复兴老茶馆",
+            "address": "黄龙溪镇复兴街52号",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.315227,
+            "lng": 103.972167
+          },
+          {
+            "id": "B0IUPR4YOX",
+            "name": "福兴号老茶馆",
+            "address": "黄龙溪镇复兴街2号",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.316152,
+            "lng": 103.971486
+          }
+        ]
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 5,
+          "amap": 12
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_jinjiang_dongmen_night_cruise",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_jinjiang_dongmen_night_cruise",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "东门码头夜游锦江",
+        "name_en": "Jinjiang River Night Cruise from Dongmen Pier",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市锦江区天仙桥滨河路东门码头",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/column_167083285087556/4790"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/column_167083285087556/4790",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/column_167083285087556/4790"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "night_tour",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "从东门码头坐船，看安顺廊桥的灯光。",
+        "intro_short_en": "Board at Dongmen Wharf for river views of the lit Anshun Covered Bridge.",
+        "intro_long_zh": "从东门码头登船，通常经过合江亭、安顺廊桥一带。订票时看清所选航线的上下船码头。",
+        "intro_long_en": "Board at Dongmen Wharf to see riverside landmarks such as Hejiang Pavilion. Confirm the departure and return wharves when booking.",
+        "booking": "recommended",
+        "booking_channel_zh": "夜游锦江官方微信小程序或东门码头现场窗口",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.649944,
+          "lng": 104.086761
+        },
+        "amap_id": "B0FFMHC88N",
+        "amap_name": "夜游锦江(东门码头)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFMHC88N",
+            "name": "夜游锦江(东门码头)",
+            "address": "天仙桥滨河路东门码头夜游锦江售票处",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.649944,
+            "lng": 104.086761
+          },
+          {
+            "id": "B0FFL5GF8E",
+            "name": "夜游锦江(东门码头)售票处",
+            "address": "夜游锦江(东门码头)",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.649923,
+            "lng": 104.086719
+          },
+          {
+            "id": "B0M2KGHQU0",
+            "name": "成都夜游锦江",
+            "address": "锦官驿街道天仙桥滨河路东门码头",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.649906,
+            "lng": 104.086692
+          }
+        ]
+      },
+      "score": {
+        "total": 28,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 7,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_jinmen_palm_weave",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_jinmen_palm_weave",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "backup",
+        "name_zh": "新都锦门巧帆棕编工坊",
+        "name_en": "Palm-Fibre Weaving at Jinmen",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/1005/6ac2eda044deea573f29bde6.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/1005/6ac2eda044deea573f29bde6.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/1005/6ac2eda044deea573f29bde6.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "craft",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在新都的固定工坊尝试棕编，档期待核。",
+        "intro_short_en": "A lead for trying palm-fibre craft at Jinmen in Xindu.",
+        "intro_long_zh": "文旅报道有棕编蚕丝扇等体验。相关活动随节庆变化，核实现场工坊的现行课程。",
+        "intro_long_en": "This workshop has offered palm-fibre objects and silk fans. Verify the next workshop before making a special trip.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.779275,
+          "lng": 104.131375
+        },
+        "amap_id": "B0L3MUKO7D",
+        "amap_name": "巧帆棕编",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L3MUKO7D",
+            "name": "巧帆棕编",
+            "address": "三河街道承顺街17号(绕城新都出口)锦门景区内(东侧)",
+            "type": "购物服务;购物相关场所;购物相关场所|公司企业;公司;公司",
+            "lat": 30.779275,
+            "lng": 104.131375
+          },
+          {
+            "id": "B0FFHU0ZI1",
+            "name": "成都市新都区巧帆棕编专业合作社",
+            "address": "新军路213号",
+            "type": "政府机构及社会团体;社会团体;社会团体相关",
+            "lat": 30.83648,
+            "lng": 104.155454
+          },
+          {
+            "id": "B0FFHSK4GJ",
+            "name": "锦门景区",
+            "address": "三河街道承顺街17号(绕城新都出口)",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.779332,
+            "lng": 104.130358
+          }
+        ]
+      },
+      "score": {
+        "total": 15,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_pengzhen_guanyinge_teahouse",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_pengzhen_guanyinge_teahouse",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "彭镇观音阁老茶馆",
+        "name_en": "Guanyinge Century Teahouse in Pengzhen",
+        "aliases_zh": [
+          "双流区观音阁百年老茶馆",
+          "观音阁老茶馆"
+        ],
+        "aliases_en": [],
+        "address_zh": "四川省成都市双流区彭镇马市坝街64号",
+        "address_en": "64 Mashiba Street, Pengzhen, Shuangliu, Chengdu",
+        "district_zh": "双流区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+          "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "tea",
+        "hours_zh": "05:00–18:00",
+        "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "intro_short_zh": "在彭镇观音阁喝盖碗茶，看看烧水的老虎灶。",
+        "intro_short_en": "Order a covered-bowl tea and look for the old stove at Pengzhen’s teahouse.",
+        "intro_long_zh": "到彭镇马市坝街的观音阁老茶馆喝盖碗茶。屋里保留了给茶客烧水的老虎灶。拍照前先问店员或同桌茶客。",
+        "intro_long_en": "Stop for a covered-bowl tea at the Guanyinge teahouse on Mashiba Street. Look for the old stove used to heat water. Ask before photographing staff or other guests.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.583166,
+          "lng": 103.871063
+        },
+        "amap_id": "B0J32C050K",
+        "amap_name": "双流区观音阁百年老茶馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0J32C050K",
+            "name": "双流区观音阁百年老茶馆",
+            "address": "成都市彭镇马市坝街60一64",
+            "type": "购物服务;专卖店;专营店|餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.583166,
+            "lng": 103.871063
+          },
+          {
+            "id": "B0LAUNX0M1",
+            "name": "香橙酒店(彭镇古镇店)",
+            "address": "罗汉路南二段与交通路二段交叉口西北60米",
+            "type": "住宿服务;住宿服务相关;住宿服务相关",
+            "lat": 30.582674,
+            "lng": 103.880239
+          }
+        ]
+      },
+      "score": {
+        "total": 47,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_pengzhou_guihua_dragon_kiln",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_exp_pengzhou_guihua_dragon_kiln",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "backup",
+        "name_zh": "彭州桂花龙窑陶艺体验",
+        "name_en": "Pottery at the Guihua Dragon Kiln in Pengzhou",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "craft",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "成都文旅路线中的传统窑艺线索。",
+        "intro_short_en": "A pottery experience lead at a traditional kiln in Pengzhou.",
+        "intro_long_zh": "市文旅把桂花龙窑放入宝藏工坊主题线路。散客土陶制作、场次及预约入口待核。",
+        "intro_long_en": "The city highlights this kiln in its craft route. Ask whether visitor pottery sessions are currently offered.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 31.033035,
+          "lng": 103.777473
+        },
+        "amap_id": "B0FFH2I1V0",
+        "amap_name": "桂花龙窑",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFH2I1V0",
+            "name": "桂花龙窑",
+            "address": "桂花镇双红村7组40号",
+            "type": "公司企业;工厂;工厂|公司企业;公司;公司",
+            "lat": 31.033035,
+            "lng": 103.777473
+          },
+          {
+            "id": "B0G2CS8A6G",
+            "name": "桂花龙窑博物馆",
+            "address": "桂花镇双红村14组1号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 31.033125,
+            "lng": 103.777377
+          }
+        ]
+      },
+      "score": {
+        "total": 15,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 2,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no address: verify the point of arrival before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_exp_shu_brocade_loom_museum",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_shu_brocade_loom_museum",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "成都蜀锦织绣博物馆织机观摩",
+        "name_en": "Shu Brocade Loom Demonstration Visit",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "青羊区草堂东路18号锦绣工场古玩城3号楼",
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/column_167084631172793/4690"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/column_167084631172793/4690",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/column_167084631172793/4690"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "craft",
+        "hours_zh": "馆区每日09:30–18:30，18:00停止入馆，织机演示以现场为准",
+        "hours_source": "https://www.gochengdu.cn/en/article/column_167084631172793/4690",
+        "intro_short_zh": "在草堂东路看蜀锦的织机、成品和织造过程。",
+        "intro_short_en": "See how traditional looms make Shu brocade at the museum on Caotang East Road.",
+        "intro_long_zh": "从草堂东路进入锦绣工场古玩城，去3号楼的织绣博物馆。看完织机再看陈列的锦缎，找找经纬线如何组成花纹。",
+        "intro_long_en": "Find the brocade museum in Building 3 of the market. Look at the looms first, then see how the silk threads make the patterns on the finished pieces.",
+        "booking": null,
+        "booking_channel_zh": null,
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.657296,
+          "lng": 104.037045
+        },
+        "amap_id": "B001C80EYV",
+        "amap_name": "成都蜀锦织绣博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B001C80EYV",
+            "name": "成都蜀锦织绣博物馆",
+            "address": "草堂东路18号锦绣工场古玩城3号楼",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.657296,
+            "lng": 104.037045
+          }
+        ]
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 5,
+          "amap": 12
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_shufeng_yayun_sichuan_revue",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_shufeng_yayun_sichuan_revue",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "蜀风雅韵川剧综艺",
+        "name_en": "Shufeng Yayun Sichuan Opera Revue",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市青羊区琴台路73号文化公园东门内蜀风雅韵剧场",
+        "address_en": "Shufeng Yayun Theatre, inside the east gate of Culture Park, 73 Qintai Road, Qingyang, Chengdu",
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": "https://cdsfyy.com/",
+        "sources": [
+          "https://cdsfyy.com/"
+        ],
+        "checked_on": "2026-12-03",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "show",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "进琴台路文化公园东门，到蜀风雅韵看川剧变脸。",
+        "intro_short_en": "Enter Culture Park from Qintai Road to watch face-changing Sichuan opera.",
+        "intro_long_zh": "从琴台路文化公园东门入园，到蜀风雅韵剧场看变脸和手影。出发前打剧场电话确认当日场次、购票和取票方式。",
+        "intro_long_en": "Enter through the east gate of Culture Park on Qintai Road for face-changing and hand-shadow performances. Call the theatre to confirm showtimes, booking and ticket collection.",
+        "booking": "recommended",
+        "booking_channel_zh": "蜀风雅韵剧场票务电话 028-87764530",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.660299,
+          "lng": 104.045767
+        },
+        "amap_id": "B001C7WA8H",
+        "amap_name": "蜀风雅韵",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B001C7WA8H",
+            "name": "蜀风雅韵",
+            "address": "琴台路73号文化公园东门(通惠门地铁站E口步行400米)",
+            "type": "体育休闲服务;影剧院;剧场|餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.660299,
+            "lng": 104.045767
+          },
+          {
+            "id": "B0FFLJ039H",
+            "name": "梅花剧社(太古里店)",
+            "address": "望平街23号纸箱厂3F-002号",
+            "type": "体育休闲服务;影剧院;剧场",
+            "lat": 30.653666,
+            "lng": 104.089477
+          },
+          {
+            "id": "B0J065MCSQ",
+            "name": "蜀风雅韵售票处",
+            "address": "蜀风雅韵(通惠门地铁站E口步行400米)",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.660372,
+            "lng": 104.045609
+          }
+        ]
+      },
+      "score": {
+        "total": 28,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 7,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_exp_yuelai_sichuan_operateahouse",
+      "source_file": "C10/chengdu-experience.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_exp_yuelai_sichuan_operateahouse",
+        "city": "chengdu",
+        "category": "experience",
+        "tier": "main",
+        "name_zh": "悦来茶园川剧折子戏",
+        "name_en": "Sichuan Opera Excerpts at Yuelai Tea Garden",
+        "aliases_zh": [
+          "成都悦来茶园"
+        ],
+        "aliases_en": [],
+        "address_zh": "四川省成都市锦江区华兴正街54号悦来茶园",
+        "address_en": "Yuelai Tea Garden, 54 Huaxingzheng Street, Jinjiang, Chengdu",
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "show",
+        "hours_zh": "茶园09:00–21:00，川剧折子戏通常周六，时刻按当期节目",
+        "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+        "intro_short_zh": "在悦来茶园喝茶看川剧折子戏，去前核当周场次。",
+        "intro_short_en": "Watch Sichuan opera excerpts over tea. Check the current weekend programme.",
+        "intro_long_zh": "悦来茶园在华兴正街54号，保留喝茶看戏的座席。市府英文指南列周六常有川剧折子戏，具体剧目和开演时间以当期票务为准。",
+        "intro_long_en": "Yuelai Tea Garden serves tea in a traditional theatre on Huaxingzheng Street. The city’s guide lists regular Saturday opera excerpts. Check the current date, programme and ticket before visiting.",
+        "booking": "recommended",
+        "booking_channel_zh": "按悦来茶园或成都市川剧研究院当期演出通知",
+        "duration_minutes": null,
+        "language_support": null,
+        "price_cny": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.660075,
+          "lng": 104.080225
+        },
+        "amap_id": "B0MRHUE9Q8",
+        "amap_name": "成都悦来茶园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0MRHUE9Q8",
+            "name": "成都悦来茶园",
+            "address": "华兴正街54号(市二医院地铁站A口步行470米)",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.660075,
+            "lng": 104.080225
+          },
+          {
+            "id": "B0K36UF3KU",
+            "name": "锦秀戏冠-川剧变脸剧场(春熙路店)",
+            "address": "走马街55号友谊广场A座3层附3号(3楼人行天桥入口或1楼电梯)",
+            "type": "体育休闲服务;影剧院;剧场",
+            "lat": 30.653375,
+            "lng": 104.075475
+          },
+          {
+            "id": "B0G3KLMP9G",
+            "name": "芙蓉国粹川剧秀(四川省川剧院)",
+            "address": "指挥街108号(锦江宾馆地铁站C2口步行370米)",
+            "type": "体育休闲服务;影剧院;剧场",
+            "lat": 30.651461,
+            "lng": 104.06885
+          }
+        ]
+      },
+      "score": {
+        "total": 45,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 8,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_feidachu_wanxiang",
       "source_file": "C8/chengdu-food.json",
       "status": "pending",
@@ -12344,6 +14250,1868 @@
         "external_used": false
       },
       "flags": []
+    },
+    {
+      "id": "pl_cd_service_04f48d2d816f",
+      "source_file": "C11/chengdu-service.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_service_04f48d2d816f",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "携程外币兑换天府机场到达店",
+        "name_en": "Ctrip Currency Exchange at Tianfu Airport T1 Arrivals",
+        "aliases_zh": [
+          "携程外币兑换（成都天府机场T1到达店）",
+          "携程货币成都天府机场 T1 到达大厅网点"
+        ],
+        "aliases_en": [],
+        "address_zh": "成都市东部新区天府国际机场 T1 到达大厅 E2506T1",
+        "address_en": null,
+        "district_zh": "东部新区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+        "sources": [
+          "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+          "https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "high",
+        "notes": null,
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在天府机场T1到达大厅E2506T1找现钞兑换。",
+        "intro_short_en": "Look for the cash exchange at E2506T1 in Chengdu Tianfu T1 arrivals.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "个人外币现钞兑换。",
+        "needs_passport": null,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.312419,
+          "lng": 104.442994
+        },
+        "amap_id": "B0MRVAB3PC",
+        "amap_name": "携程外币兑换(成都天府机场T1到达店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0MRVAB3PC",
+            "name": "携程外币兑换(成都天府机场T1到达店)",
+            "address": "天府机场T1航站楼2楼国际到达口旁",
+            "type": "金融保险服务;金融保险服务机构;金融保险机构",
+            "lat": 30.312419,
+            "lng": 104.442994
+          }
+        ]
+      },
+      "score": {
+        "total": 55,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_service_2196b0df5ea2",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_2196b0df5ea2",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都金牛万达广场支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市金牛区肖家村三巷23号、25号、27号、29号、33号",
+        "address_en": null,
+        "district_zh": "金牛区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.690045,
+          "lng": 104.074631
+        },
+        "amap_id": "B001C92GUA",
+        "amap_name": "中国银行(成都金牛万达广场支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C92GUA",
+            "name": "中国银行(成都金牛万达广场支行)",
+            "address": "肖家村三巷23-33",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.690045,
+            "lng": 104.074631
+          },
+          {
+            "id": "B0FFF2E4ZK",
+            "name": "中国银行24小时自助银行(成都金牛万达广场支行)",
+            "address": "肖家村三巷23-33",
+            "type": "金融保险服务;自动提款机;中国银行ATM",
+            "lat": 30.690139,
+            "lng": 104.074678
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_44a5e49ca168",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_44a5e49ca168",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "成都国际金融中心即买即退集中退付点",
+        "name_en": "Chengdu IFS Tax Refund Counter",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市锦江区红星路三段1号成都IFS商场3楼",
+        "address_en": "Level 3, Chengdu IFS mall, 1 Hongxing Road Section 3, Jinjiang, Chengdu",
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": [
+            "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html"
+          ]
+        },
+        "official_url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html",
+        "sources": [
+          "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html",
+          "https://www.ifsresidences.com/en-us/attractions/detail/4",
+          "https://www.wharfholdings.com/en/our-businesses/china-investment-properties"
+        ],
+        "checked_on": "2026-12-03",
+        "confidence": "high",
+        "notes": "四川省税务局确认红星路三段1号成都IFS商场三楼的集中退付服务。旧高德匹配为办公及服装铺位相关结果。已用商场名、地址、入口等10组重查，现用高德接口未返回可核的商场或入口 POI。",
+        "subcategory": "tax_refund",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "去春熙路成都IFS商场三楼找即买即退集中退付点。",
+        "intro_short_en": "Find the instant tax refund counter on level 3 of Chengdu IFS mall.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "为符合条件的境外旅客提供离境退税即买即退办理。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.654764,
+          "lng": 104.081503
+        },
+        "amap_id": "B0L2RCN7OZ",
+        "amap_name": "成都国际金融中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L2RCN7OZ",
+            "name": "成都国际金融中心",
+            "address": "红星路三段1号楼国际金融中心(DVF L356)",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 30.654764,
+            "lng": 104.081503
+          },
+          {
+            "id": "B0JUMG0991",
+            "name": "西部国际金融中心",
+            "address": "下东大街258号(东门大桥地铁站D2口步行330米)",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 30.648572,
+            "lng": 104.08358
+          },
+          {
+            "id": "B0LUV7E56O",
+            "name": "soho成都国际金融中心",
+            "address": "成都国际金融中心(春熙路地铁站C口步行460米)",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 30.655048,
+            "lng": 104.082543
+          }
+        ]
+      },
+      "score": {
+        "total": 41,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 7,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_service_59b4bcb6757a",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_59b4bcb6757a",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行双流九江支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市双流区九江街道鸿雁路92号1层、94号1层、96号1层、98号1层",
+        "address_en": null,
+        "district_zh": "双流区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.620073,
+          "lng": 103.913321
+        },
+        "amap_id": "B0FFLNOKQ9",
+        "amap_name": "中国银行(双流九江支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFLNOKQ9",
+            "name": "中国银行(双流九江支行)",
+            "address": "鸿雁路92号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.620073,
+            "lng": 103.913321
+          },
+          {
+            "id": "B0MRKU446C",
+            "name": "中国银行双流分行九江支行工会驿站",
+            "address": "鸿雁路与锦泉上街交叉口东40米",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.620152,
+            "lng": 103.913377
+          },
+          {
+            "id": "B0L22L0E42",
+            "name": "中银公益驿站(中国银行双流九江支行)",
+            "address": "鸿雁路与锦泉上街交叉口东南60米",
+            "type": "金融保险服务;金融保险服务机构;金融保险机构",
+            "lat": 30.620052,
+            "lng": 103.913371
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_5a53ced0ce45",
+      "source_file": "C11/chengdu-service.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_service_5a53ced0ce45",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都人民南路支行",
+        "name_en": "Bank of China Chengdu Renmin South Road Branch",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市锦江区新光华街7号航天科技大厦",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+          ]
+        },
+        "official_url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "sources": [
+          "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "high",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "到新光华街7号航天科技大厦找中行柜台。",
+        "intro_short_en": "Find the branch counter in the Aerospace Technology Building at 7 Xinguanghua Street.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "个人外币现钞柜台兑换；出发前可向网点确认受理币种。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.652887,
+          "lng": 104.067192
+        },
+        "amap_id": "B001C8O7WF",
+        "amap_name": "中国银行(成都人民南路支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8O7WF",
+            "name": "中国银行(成都人民南路支行)",
+            "address": "新光华街7号航天科技大厦1号楼F1层",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.652887,
+            "lng": 104.067192
+          },
+          {
+            "id": "B0HB2SVM0R",
+            "name": "中国银行(成都火车南站支行)",
+            "address": "人民南路四段48号附211中国银行二楼三楼",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.613301,
+            "lng": 104.066627
+          },
+          {
+            "id": "B001C05UXW",
+            "name": "中国银行(成都玉洁支行)",
+            "address": "人民南路四段28号成达综合楼1层",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.62254,
+            "lng": 104.066493
+          }
+        ]
+      },
+      "score": {
+        "total": 57,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_service_67ef76e34744",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_67ef76e34744",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行双流机场支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市双流区机场东二路28号",
+        "address_en": null,
+        "district_zh": "双流区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.568149,
+          "lng": 103.963594
+        },
+        "amap_id": "B001C8MQYL",
+        "amap_name": "中国银行(双流机场支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8MQYL",
+            "name": "中国银行(双流机场支行)",
+            "address": "四川省机场集团有限公司南门旁",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.568149,
+            "lng": 103.963594
+          },
+          {
+            "id": "B0HKDC25TG",
+            "name": "秀域智能健康(航空港店)",
+            "address": "长江路三段74号中国银行楼上",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.575645,
+            "lng": 103.990896
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_68de643e0975",
+      "source_file": "C11/chengdu-service.json",
+      "status": "rejected",
+      "draft": {
+        "id": "pl_cd_service_68de643e0975",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "渤海通汇成都天府机场兑换点",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市东部新区芦葭镇云悦路2号附202号天府国际机场 T1",
+        "address_en": null,
+        "district_zh": "东部新区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf",
+        "sources": [
+          "https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": null,
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "个人本外币兑换。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "个人本外币兑换。",
+        "needs_passport": null,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.523665,
+          "lng": 104.068631
+        },
+        "amap_id": "B0FFHCL2OI",
+        "amap_name": "四川天府新区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFHCL2OI",
+            "name": "四川天府新区",
+            "address": "天府大道南段辅路与会龙大道交叉口西160米",
+            "type": "商务住宅;产业园区;产业园区",
+            "lat": 30.523665,
+            "lng": 104.068631
+          },
+          {
+            "id": "B001C8RATP",
+            "name": "天府软件园B区",
+            "address": "天华一路99号(天府三街地铁站C2口步行140米)",
+            "type": "商务住宅;产业园区;产业园区",
+            "lat": 30.54465,
+            "lng": 104.070821
+          },
+          {
+            "id": "B0KU2U45GQ",
+            "name": "通汇货币兑换exchange(天府机场店)",
+            "address": "成都天府国际机场",
+            "type": "金融保险服务;金融保险服务机构;金融保险机构",
+            "lat": 30.312575,
+            "lng": 104.444875
+          }
+        ]
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 5,
+          "complete": 5,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ],
+      "review_note": "外汇局名单备注机场租期到期、交回证件，暂时停业。"
+    },
+    {
+      "id": "pl_cd_service_7b1cbf62fcd5",
+      "source_file": "C11/chengdu-service.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_service_7b1cbf62fcd5",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "携程货币成都天府机场 T1 出发大厅网点",
+        "name_en": "Ctrip Currency Exchange at Tianfu Airport T1 Departures",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市东部新区天府国际机场 T1 四楼出发大厅",
+        "address_en": null,
+        "district_zh": "东部新区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+        "sources": [
+          "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+          "https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "high",
+        "notes": null,
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "到天府机场T1四楼出发大厅找携程货币兑换。",
+        "intro_short_en": "Find the Ctrip exchange in the departures hall on level 4 of Tianfu T1.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "个人外币现钞兑换。",
+        "needs_passport": null,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.311882,
+          "lng": 104.441446
+        },
+        "amap_id": "B0JDHX74LQ",
+        "amap_name": "携程外币兑换(成都天府国际机场T1出发店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0JDHX74LQ",
+            "name": "携程外币兑换(成都天府国际机场T1出发店)",
+            "address": "成都天府国际机场T1航站楼内4层国际出发16号门附近值机岛D区旁",
+            "type": "金融保险服务;金融保险服务机构;金融保险机构",
+            "lat": 30.311882,
+            "lng": 104.441446
+          },
+          {
+            "id": "B0HDLCVI7I",
+            "name": "成都天府国际机场1号航站楼停车楼",
+            "address": "芦葭镇成都天府国际机场T1航站楼",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.313663,
+            "lng": 104.444157
+          },
+          {
+            "id": "B0MRVAB3PC",
+            "name": "携程外币兑换(成都天府机场T1到达店)",
+            "address": "天府机场T1航站楼2楼国际到达口旁",
+            "type": "金融保险服务;金融保险服务机构;金融保险机构",
+            "lat": 30.312419,
+            "lng": 104.442994
+          }
+        ]
+      },
+      "score": {
+        "total": 39,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 5,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_service_7eb48b42f5df",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_7eb48b42f5df",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都橡树林支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市锦江区橡树林路193号、195号、197号、199号、201号、203号一层",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.621531,
+          "lng": 104.093137
+        },
+        "amap_id": "B0FFJ7E2SL",
+        "amap_name": "中国银行(成都橡树林支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFJ7E2SL",
+            "name": "中国银行(成都橡树林支行)",
+            "address": "橡树林路189号瑞升国际中心F1层",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.621531,
+            "lng": 104.093137
+          },
+          {
+            "id": "B0K04HSJXB",
+            "name": "中国银行橡树林支行工会驿站",
+            "address": "东湖街道橡树林路193号瑞升国际中心",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.621625,
+            "lng": 104.093175
+          },
+          {
+            "id": "B0FFJKF9J0",
+            "name": "中国银行24小时自助银行(橡树林支行)",
+            "address": "橡树林路与二环路东五段交叉口北80米",
+            "type": "金融保险服务;自动提款机;中国银行ATM",
+            "lat": 30.621506,
+            "lng": 104.093171
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_9a01b84e88ee",
+      "source_file": "C11/chengdu-service.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_service_9a01b84e88ee",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都猛追湾支行",
+        "name_en": "Bank of China, Mengzhuiwan Branch",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市成华区成华大道新鸿路71、73、75号",
+        "address_en": "71, 73 and 75 Xinhong Road, Chenghua, Chengdu",
+        "district_zh": "成华区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": [
+            "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+            "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+          ]
+        },
+        "official_url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_1.htm",
+        "sources": [
+          "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_1.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-12-03",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在新鸿路71至75号的猛追湾中行柜台用外币现钞兑换人民币。",
+        "intro_short_en": "Exchange foreign cash at the Mengzhuiwan branch on Xinhong Road.",
+        "intro_long_zh": "请带有效护照或其他适用身份证件到柜台，先问网点是否收所持币种及办理时段。",
+        "intro_long_en": "Bring a valid passport or other accepted ID and ask the branch about its hours and supported currencies.",
+        "services_zh": "柜台外币现钞兑换人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.662301,
+          "lng": 104.098917
+        },
+        "amap_id": "B001C0AHGL",
+        "amap_name": "中国银行(成都猛追湾支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C0AHGL",
+            "name": "中国银行(成都猛追湾支行)",
+            "address": "成华大道新鸿路71-75号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.662301,
+            "lng": 104.098917
+          },
+          {
+            "id": "B0FFHGLH0L",
+            "name": "中国银行成都猛追湾支行停车场",
+            "address": "成华大道新鸿路与新鸿南一巷交叉口东北50米",
+            "type": "交通设施服务;停车场;专用停车场",
+            "lat": 30.662278,
+            "lng": 104.099281
+          },
+          {
+            "id": "B001C7WFHV",
+            "name": "中国银行24小时自助银行(望平街支行)",
+            "address": "望平街167号",
+            "type": "金融保险服务;自动提款机;中国银行ATM",
+            "lat": 30.656932,
+            "lng": 104.091405
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_service_9b745abb1d20",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_9b745abb1d20",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都两江国际支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "中国（四川）自由贸易试验区成都市高新区天府一街535号1栋1层1号",
+        "address_en": null,
+        "district_zh": "武侯区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.55984,
+          "lng": 104.057314
+        },
+        "amap_id": "B0H2PCSLCI",
+        "amap_name": "中国银行(成都两江国际支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0H2PCSLCI",
+            "name": "中国银行(成都两江国际支行)",
+            "address": "天府一街535号两江国际A座1层1",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.55984,
+            "lng": 104.057314
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_9d2ce324f2e7",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_9d2ce324f2e7",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都东区音乐公园支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市成华区建设南支路成都东区音乐公园北入口19号楼1-1",
+        "address_en": null,
+        "district_zh": "成华区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_3.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_3.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.669576,
+          "lng": 104.121242
+        },
+        "amap_id": "B0ID7H0TM7",
+        "amap_name": "中国银行(成都东区音乐公园支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0ID7H0TM7",
+            "name": "中国银行(成都东区音乐公园支行)",
+            "address": "建设南路83号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.669576,
+            "lng": 104.121242
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_a46b502eca0b",
+      "source_file": "C11/chengdu-service.json",
+      "status": "rejected",
+      "draft": {
+        "id": "pl_cd_service_a46b502eca0b",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "携程货币成都天府机场 T1 D3501 网点",
+        "name_en": "Ctrip Currency Exchange at Tianfu Airport T1 D3501",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都天府国际机场 T1 D3501T1-2",
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+        "sources": [
+          "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+          "https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf"
+        ],
+        "checked_on": "2026-12-02",
+        "confidence": "high",
+        "notes": null,
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "天府机场T1的D3501T1-2铺位有现钞兑换点。",
+        "intro_short_en": "Look for the exchange at unit D3501T1-2 in Chengdu Tianfu Terminal 1.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "个人外币现钞兑换。",
+        "needs_passport": null,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.523665,
+          "lng": 104.068631
+        },
+        "amap_id": "B0FFHCL2OI",
+        "amap_name": "四川天府新区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFHCL2OI",
+            "name": "四川天府新区",
+            "address": "天府大道南段辅路与会龙大道交叉口西160米",
+            "type": "商务住宅;产业园区;产业园区",
+            "lat": 30.523665,
+            "lng": 104.068631
+          },
+          {
+            "id": "B0HDLCVI7I",
+            "name": "成都天府国际机场1号航站楼停车楼",
+            "address": "芦葭镇成都天府国际机场T1航站楼",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.313663,
+            "lng": 104.444157
+          },
+          {
+            "id": "B0G3YAV4AV",
+            "name": "成都天府国际机场1号航站楼",
+            "address": "成都天府国际机场",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.312431,
+            "lng": 104.441227
+          }
+        ]
+      },
+      "score": {
+        "total": 39,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 5,
+          "amap": 4
+        },
+        "external_used": false
+      },
+      "flags": [],
+      "review_note": "高德原定位在天府新区会龙大道一带，明确不在天府机场内。重查到机场安检内候选，但未核准店号D3501。"
+    },
+    {
+      "id": "pl_cd_service_ab3418d60fad",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_ab3418d60fad",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都中华名园支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市武侯区顺和街10号附44-49号一层",
+        "address_en": null,
+        "district_zh": "武侯区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.633089,
+          "lng": 104.002051
+        },
+        "amap_id": "B001C8O585",
+        "amap_name": "中国银行(成都中华名园支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8O585",
+            "name": "中国银行(成都中华名园支行)",
+            "address": "顺和街10号中华名园一期1幢44-49号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.633089,
+            "lng": 104.002051
+          },
+          {
+            "id": "B001C8O2M8",
+            "name": "中国银行24小时自助银行(成都中华名园支行)",
+            "address": "顺和街10号附44-49号",
+            "type": "金融保险服务;自动提款机;中国银行ATM",
+            "lat": 30.633101,
+            "lng": 104.00207
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_b326d030b4b3",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_b326d030b4b3",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行双流万顺支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市双流区协和街道万顺路一段334号、336号",
+        "address_en": null,
+        "district_zh": "双流区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.492838,
+          "lng": 104.025564
+        },
+        "amap_id": "B0FFK94GKP",
+        "amap_name": "中国银行(双流万顺支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFK94GKP",
+            "name": "中国银行(双流万顺支行)",
+            "address": "怡心街道万顺路一段334、336号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.492838,
+            "lng": 104.025564
+          },
+          {
+            "id": "B0MUYZPY0C",
+            "name": "中国银行万顺路支行工会驿站",
+            "address": "万顺路一段334号",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.492838,
+            "lng": 104.025564
+          },
+          {
+            "id": "B0FFL03B6A",
+            "name": "中国银行24小时自助银行(万顺支行)",
+            "address": "万顺路一段中海右岸二期",
+            "type": "金融保险服务;自动提款机;中国银行ATM",
+            "lat": 30.49289,
+            "lng": 104.025553
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_b8a390b5ff93",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_b8a390b5ff93",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都府青路支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市成华区前锋街2号附1号",
+        "address_en": null,
+        "district_zh": "成华区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.678995,
+          "lng": 104.091788
+        },
+        "amap_id": "B001C7TLGE",
+        "amap_name": "中国银行(成都府青路支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7TLGE",
+            "name": "中国银行(成都府青路支行)",
+            "address": "前锋街2号阳光欣园底层商铺(前锋路地铁站D口旁)",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.678995,
+            "lng": 104.091788
+          },
+          {
+            "id": "B001C0AHG0",
+            "name": "中国银行24小时自助银行(成都府青路支行)",
+            "address": "府青路14号(前锋路地铁站D口旁)",
+            "type": "金融保险服务;自动提款机;中国银行ATM",
+            "lat": 30.679012,
+            "lng": 104.091781
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_c932fab1a068",
+      "source_file": "C11/chengdu-service.json",
+      "status": "accepted",
+      "draft": {
+        "id": "pl_cd_service_c932fab1a068",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都同仁路支行",
+        "name_en": "Bank of China, Tongren Road Branch",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市青羊区中同仁路8号",
+        "address_en": "8 Middle Tongren Road, Qingyang, Chengdu",
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": [
+            "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+            "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+          ]
+        },
+        "official_url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "sources": [
+          "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-12-03",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在宽窄巷子附近的同仁路中行柜台，用外币现钞兑换人民币。",
+        "intro_short_en": "Exchange foreign cash at the Tongren Road branch near the Wide and Narrow Alleys.",
+        "intro_long_zh": "请带有效护照或其他适用身份证件到柜台，先问网点是否收所持币种及办理时段。",
+        "intro_long_en": "Bring a valid passport or other accepted ID and ask the branch about its hours and supported currencies.",
+        "services_zh": "柜台外币现钞兑换人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.667689,
+          "lng": 104.052009
+        },
+        "amap_id": "B001C0AHHP",
+        "amap_name": "中国银行(成都同仁路支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C0AHHP",
+            "name": "中国银行(成都同仁路支行)",
+            "address": "中同仁路6号附2号(宽窄巷子地铁站B口步行370米)",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.667689,
+            "lng": 104.052009
+          },
+          {
+            "id": "B001C0AHHQ",
+            "name": "中国银行24小时自助银行(成都同仁路支行)",
+            "address": "中同仁路6号附2号",
+            "type": "金融保险服务;自动提款机;中国银行ATM",
+            "lat": 30.667675,
+            "lng": 104.051964
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_service_cba513974053",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_cba513974053",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都火车南站支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市人民南路四段48号附18-20号",
+        "address_en": null,
+        "district_zh": "武侯区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.613301,
+          "lng": 104.066627
+        },
+        "amap_id": "B0HB2SVM0R",
+        "amap_name": "中国银行(成都火车南站支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0HB2SVM0R",
+            "name": "中国银行(成都火车南站支行)",
+            "address": "人民南路四段48号附211中国银行二楼三楼",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.613301,
+            "lng": 104.066627
+          },
+          {
+            "id": "B001C7Y97M",
+            "name": "中国银行(成都高攀支行)",
+            "address": "火车南站东路5号附7-9号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.608019,
+            "lng": 104.078606
+          },
+          {
+            "id": "B0K2FHIOZ2",
+            "name": "火车南站街道中国银行风华苑支行工会驿站",
+            "address": "火车南站街道新光路7号附12-15号",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.613325,
+            "lng": 104.057693
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_cceedae53e36",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_cceedae53e36",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都华侨城支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市金牛区北三环一段221号“华侨城.创想中心”A栋116、117、204、205号",
+        "address_en": null,
+        "district_zh": "金牛区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.713229,
+          "lng": 104.029735
+        },
+        "amap_id": "B0FFHH25SO",
+        "amap_name": "中国银行(成都华侨城支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFHH25SO",
+            "name": "中国银行(成都华侨城支行)",
+            "address": "西华街道北三环路一段221号华侨城创想中心A座",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.713229,
+            "lng": 104.029735
+          },
+          {
+            "id": "B0KR4U1J98",
+            "name": "中国银行成都华侨城支行工会驿站",
+            "address": "北三环路一段221号116-117号",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.713225,
+            "lng": 104.029731
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
+    },
+    {
+      "id": "pl_cd_service_dbc385470fa5",
+      "source_file": "C11/chengdu-service.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_service_dbc385470fa5",
+        "city": "chengdu",
+        "category": "service",
+        "tier": "main",
+        "name_zh": "中国银行成都光华支行",
+        "name_en": null,
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市青羊区光华北三路98号17栋1楼附102-105号及2楼附201号",
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "english_service": null,
+          "foreign_cards": null,
+          "evidence": []
+        },
+        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+        "sources": [
+          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "subcategory": "exchange",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_en": "Exchange foreign cash for RMB.",
+        "intro_long_zh": null,
+        "intro_long_en": null,
+        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "needs_passport": true,
+        "english_support": null
+      },
+      "external_signals": [],
+      "location": {
+        "gcj02": {
+          "lat": 30.670859,
+          "lng": 103.963564
+        },
+        "amap_id": "B0FFGFTQO2",
+        "amap_name": "中国银行(成都光华支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "amap": {
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFGFTQO2",
+            "name": "中国银行(成都光华支行)",
+            "address": "光华街道光华北三路98号17栋1楼附102-105号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.670859,
+            "lng": 103.963564
+          },
+          {
+            "id": "B001C8O7WF",
+            "name": "中国银行(成都人民南路支行)",
+            "address": "新光华街7号航天科技大厦1号楼F1层",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.652887,
+            "lng": 104.067192
+          },
+          {
+            "id": "B001C7WG2S",
+            "name": "中国银行(成都青华路支行)",
+            "address": "青华路42号附1-3号",
+            "type": "金融保险服务;银行;中国银行",
+            "lat": 30.662505,
+            "lng": 104.02352
+          }
+        ]
+      },
+      "score": {
+        "total": 49,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no English name: supply a verified name or an editorial translation before accepting"
+      ]
     },
     {
       "id": "pl_cd_shakeshack_taiguli",
