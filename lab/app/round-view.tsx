@@ -57,13 +57,13 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
           {question && <span className="tag accent">{SOURCE[question.source] ?? question.source}{question.source === 'generated' ? ` · ${question.author}` : ''}</span>}
           {round.review_reason && <span className="tag warn">{round.review_reason}</span>}
           {round.reviewed && <span className="tag good">已抽查</span>}
-          <span className="muted small" style={{ marginLeft: 'auto' }}>{when(round.created_at)} · 裁判分歧 {fmt(round.disagreement)} 分</span>
+          <span className="muted small" style={{ marginLeft: 'auto' }}>{when(round.created_at)} · 老师之间最多差 {fmt(round.disagreement)} 分</span>
         </div>
         {question && <Turns turns={question.turns} />}
-        {question?.why && <div className="muted small">出题意图：{question.why}</div>}
+        {question?.why && <div className="muted small">这题想考什么：{question.why}</div>}
         <div className="actions small">
           {question && <Link href={`/questions/${question.id}`}>这道题的全部记录</Link>}
-          <Link href={`${basePath}${basePath.includes('?') ? '&' : '?'}reveal=${reveal ? 0 : 1}`}>{reveal ? '隐藏模型名（盲评）' : '显示模型名'}</Link>
+          <Link href={`${basePath}${basePath.includes('?') ? '&' : '?'}reveal=${reveal ? 0 : 1}`}>{reveal ? '隐藏是哪个 AI（先凭内容判断）' : '显示是哪个 AI 答的'}</Link>
         </div>
       </div>
 
@@ -92,7 +92,7 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
                   )}
                   <AppReply text={a.final_text ?? ''} />
                   <details className="small">
-                    <summary>Markdown 原文{a.format_stats ? ` · ${statsLine(a.format_stats, question?.locale)}` : ''}</summary>
+                    <summary>AI 写出的原文{a.format_stats ? ` · ${statsLine(a.format_stats, question?.locale)}` : ''}</summary>
                     <div className="body" style={{ marginTop: 6 }}>{a.final_text}</div>
                   </details>
                   <div className="tags">
@@ -100,7 +100,7 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
                       <span key={c.id} className={`tag ${c.passed ? 'good' : c.redLine ? 'bad' : 'warn'}`}>{c.passed ? '✓' : '✗'} {c.label}</span>
                     ))}
                   </div>
-                  <div className="small muted">代码检查 {fmt((a.rule_rate ?? 0) * 100)}% · 裁判均分 {fmt(a.jury_score)} · 名次胜 {a.wins} 负 {a.losses}{a.latency_ms ? ` · ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}{a.output_tokens ? ` · 输出 ${a.output_tokens} token` : ''}</div>
+                  <div className="small muted">硬规则过关 {fmt((a.rule_rate ?? 0) * 100)}% · 老师打分 {fmt(a.jury_score)} · 和别人比赢 {a.wins} 输 {a.losses}{a.latency_ms ? ` · 等了 ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}{a.output_tokens ? ` · 写了 ${a.output_tokens} token` : ''}</div>
                   {mine.map((s) => (
                     <div className="judge" key={s.judge_model}>
                       <div className="tags">

@@ -28,14 +28,15 @@ export default async function Routing({ searchParams }: { searchParams: Promise<
   }).sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   return (
     <>
-      <h1>模型选型</h1>
+      <h1>哪个 AI 更合适</h1>
       <p className="small muted">
-        同一份现役提示词下，每个模型在每类问题上的综合分（近 {window} 天）。每类问题里分数最高、样本不少于 5 的模型标绿。积累够了，这张表就是“哪类问题交给哪个模型”的路由训练数据。
+        所有 AI 用同一份说明书，看它们在每类问题上的平均分（最近 {window} 天）。每类问题里分数最高、至少答过 5 次的标绿。
+        数据攒够了，就能决定“哪类问题交给哪个 AI 回答”——比如紧急求助交给最稳的，闲聊交给最快的。
         换时间范围：{[1, 7, 30].map((d) => <a key={d} href={`/routing?days=${d}`} style={{ marginLeft: 8 }}>{d} 天</a>)}
       </p>
-      <h2>总体</h2>
+      <h2>整体排名</h2>
       <table>
-        <thead><tr><th>模型</th><th className="num">样本</th><th className="num">综合</th><th className="num">平均耗时</th></tr></thead>
+        <thead><tr><th>AI</th><th className="num">答了几次</th><th className="num">平均分</th><th className="num">平均要等</th></tr></thead>
         <tbody>
           {overall.map((o) => (
             <tr key={o.m}><td>{o.m}</td><td className="num">{o.n}</td><td className="num">{fmt(o.score)}</td><td className="num">{o.latency ? `${fmt(o.latency / 1000, 1)} 秒` : '—'}</td></tr>
@@ -43,7 +44,7 @@ export default async function Routing({ searchParams }: { searchParams: Promise<
           {!overall.length && <tr><td colSpan={4} className="muted">还没有数据。</td></tr>}
         </tbody>
       </table>
-      <h2>按题型和语言</h2>
+      <h2>按问题类型和语言分开看</h2>
       <div style={{ overflowX: 'auto' }}>
         <table style={{ minWidth: 300 + models.length * 90 }}>
           <thead>

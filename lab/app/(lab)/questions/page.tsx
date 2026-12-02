@@ -21,11 +21,11 @@ export default async function Questions({ searchParams }: { searchParams: Promis
   const imported_ = new Map(batches.map((b) => [b.batch, b]));
   return (
     <>
-      <h1>题库与出题</h1>
+      <h1>题目</h1>
 
       <form action={addQuestion} className="card grid" style={{ gap: 10 }}>
         <b>我来出题</b>
-        <span className="small muted">你出的题会排在最前面，下一轮就作答；之后和其他题一起反复跑，每次提示词有新版本都会再测。</span>
+        <span className="small muted">你出的题会排在最前面，下一轮就考；之后会和其他题一起反复考，说明书每改一版都会再考一遍。</span>
         {error === 'turns' && <span className="small" style={{ color: 'var(--bad)' }}>先写游客的问题</span>}
         <label className="field">
           游客说的话（多轮对话就每行一句，按顺序）
@@ -129,7 +129,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
           ))}
         </tbody>
       </table>
-      <p className="small muted">现役得分是现役 Lio 在这道题上的滑动平均（新的一次占 40%）。共 {rows.length} 题{rows.length >= 300 ? '（只显示前 300）' : ''}。</p>
+      <p className="small muted">“Lio 得分”是 App 里的 Lio 在这道题上最近几次的平均分（越新的一次算得越重）。共 {rows.length} 题{rows.length >= 300 ? '（只显示前 300）' : ''}。</p>
     </>
   );
 }

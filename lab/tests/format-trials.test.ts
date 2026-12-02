@@ -87,7 +87,7 @@ test('paired verdicts follow the quantitative rules', () => {
   assert.equal(summarize(many((i) => pair(i % 2 ? 3 : -3)), ['accuracy']).verdict, 'same');
   const slow = summarize(many((i) => pair(5 + (i % 3), { tl: 12_000 })), ['accuracy']);
   assert.equal(slow.verdict, 'costly');
-  assert.match(slow.why, /多 7\.0 秒/);
+  assert.match(slow.why, /多等 7\.0 秒/);
   const wrong = summarize(many((i) => pair(5 + (i % 3), { tdims: { accuracy: 2.5 } })), ['accuracy']);
   assert.equal(wrong.verdict, 'costly');
 });
