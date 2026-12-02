@@ -78,11 +78,11 @@
       "district_zh": "静安区",
       "nearest_metro": null,
       "foreigner_signals": {
-        "english_signage": true,
+        "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
+          "https://en.caeg.cn/202603/16/article_1983358154874095984_13580.html",
           "https://www.era-shanghai.com/era/en/"
         ]
       },
@@ -90,10 +90,10 @@
       "sources": [
         "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
         "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html",
-        "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
-        "https://www.era-shanghai.com/era/en/"
+        "https://www.era-shanghai.com/era/en/",
+        "https://en.caeg.cn/202603/16/article_1983358154874095984_13580.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
@@ -101,8 +101,8 @@
       "hours_source": null,
       "intro_short_zh": "到上海马戏城看杂技、灯光与舞台表演",
       "intro_short_en": "See acrobatics and stage effects at Shanghai Circus World",
-      "intro_long_zh": "到上海马戏城看杂技、灯光与舞台表演。大部分内容靠动作和画面表达，剧场有中英文标识。票房可查询所选日期的场次。",
-      "intro_long_en": "See acrobatics and stage effects at Shanghai Circus World. Movement carries much of the story, and the venue has bilingual signs. Ask the box office which shows are on during your visit.",
+      "intro_long_zh": "到上海马戏城看杂技、舞蹈和灯光舞台表演。剧情多由动作和画面展开，所选日期的场次可向剧场票房查询。",
+      "intro_long_en": "See acrobatics, dance and lighting effects at Shanghai Circus World. Movement and visuals carry much of the story. Ask the box office about shows on your chosen date.",
       "booking": "recommended",
       "booking_channel_zh": "上海马戏城票房",
       "duration_minutes": null,
@@ -123,7 +123,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "静安区2026年演出许可列上海时空之旅文化发展有限公司及《时空之旅2》。市文旅局剧场名录与高德均指共和新路2266号，市文旅局政协答复明确中英双语标识。演出方英文入口仅作查场次，固定时段未填。"
+        "note": "静安区2026年演出许可核对《时空之旅2》，市文旅剧场名录、高德与项目投资方均指共和新路2266号。投资方列主要舞台形式和演出方票务；场次随日期查票房。"
       }
     },
     {
@@ -1463,14 +1463,15 @@
       },
       "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
       "sources": [
-        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": null,
       "subcategory": "visitor_center",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "09:00–18:30（1号门旅游咨询台）",
+      "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
       "intro_short_zh": "到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。",
       "intro_short_en": "Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.",
       "intro_long_zh": null,
@@ -1493,7 +1494,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "上海市政府英文旅游服务中心名录给世纪大道1号东方明珠1号门游客中心。真实高德 B0FFK6VE71 同名游客服务中心在同门牌塔区东南角，区别于塔本身，名录未公布时段或语言服务。"
+        "note": "市政府英文名录列世纪大道1号东方明珠1号门游客中心。高德 B0FFK6VE71 为同一游客服务中心。市文旅旅游服务指引公布该咨询台09:00–18:30，适用小陆家嘴咨询点。"
       }
     },
     {
@@ -1961,63 +1962,6 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市税务局列虹桥路1号，徐汇区政府确认北座1楼集中退付。高德取同门牌北座，按楼层找柜台。"
-      }
-    },
-    {
-      "id": "pl_sh_service_d46a96a0f6c7",
-      "city": "shanghai",
-      "category": "service",
-      "tier": "main",
-      "name_zh": "浦东机场 T2 上海旅游咨询服务中心",
-      "name_en": "Shanghai Tourist Information & Service Center at Pudong Airport Terminal 2",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "上海浦东国际机场 T2 到达厅中间步行通道自动扶梯旁",
-      "address_en": null,
-      "district_zh": null,
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "english_service": null,
-        "foreign_cards": null,
-        "evidence": []
-      },
-      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
-      "sources": [
-        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
-        "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
-        "https://whlyj.sh.gov.cn/zxta/20241028/68b21363b08a4701b20652206ae74ab1.html",
-        "https://www.avinex.com/jyta/info_itemid_41979.html"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "市文旅列到达厅中间通道扶梯旁，高德只标国际港澳台到达，且同层另有外籍人员综合服务中心。请补核是否同一柜台再接受。",
-      "subcategory": "visitor_center",
-      "hours_zh": null,
-      "hours_source": null,
-      "intro_short_zh": "浦东机场T2到达厅中间步行通道的扶梯旁有咨询点。",
-      "intro_short_en": "Head to the escalator by the central walkway in Pudong T2 arrivals for visitor help.",
-      "intro_long_zh": null,
-      "intro_long_en": null,
-      "services_zh": "旅游信息咨询。",
-      "needs_passport": null,
-      "english_support": null,
-      "location": {
-        "gcj02": {
-          "lat": 31.151125,
-          "lng": 121.808625
-        },
-        "amap_id": "B0IAF1CP6L",
-        "amap_name": "上海旅游咨询服务",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "市府英文地址核到T2到达厅中间步行通道扶梯旁，市文旅说明浦东机场旅游咨询支持英语。高德同名柜台位于T2国际港澳台到达，排除T1同名点。当前柜台时段未核实。"
       }
     },
     {

@@ -2549,11 +2549,11 @@
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
-          "english_signage": true,
+          "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
+            "https://en.caeg.cn/202603/16/article_1983358154874095984_13580.html",
             "https://www.era-shanghai.com/era/en/"
           ]
         },
@@ -2561,10 +2561,10 @@
         "sources": [
           "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
           "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html",
-          "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
-          "https://www.era-shanghai.com/era/en/"
+          "https://www.era-shanghai.com/era/en/",
+          "https://en.caeg.cn/202603/16/article_1983358154874095984_13580.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
@@ -2572,8 +2572,8 @@
         "hours_source": null,
         "intro_short_zh": "到上海马戏城看杂技、灯光与舞台表演",
         "intro_short_en": "See acrobatics and stage effects at Shanghai Circus World",
-        "intro_long_zh": "到上海马戏城看杂技、灯光与舞台表演。大部分内容靠动作和画面表达，剧场有中英文标识。票房可查询所选日期的场次。",
-        "intro_long_en": "See acrobatics and stage effects at Shanghai Circus World. Movement carries much of the story, and the venue has bilingual signs. Ask the box office which shows are on during your visit.",
+        "intro_long_zh": "到上海马戏城看杂技、舞蹈和灯光舞台表演。剧情多由动作和画面展开，所选日期的场次可向剧场票房查询。",
+        "intro_long_en": "See acrobatics, dance and lighting effects at Shanghai Circus World. Movement and visuals carry much of the story. Ask the box office about shows on your chosen date.",
         "booking": "recommended",
         "booking_channel_zh": "上海马戏城票房",
         "duration_minutes": null,
@@ -2621,9 +2621,9 @@
         ]
       },
       "score": {
-        "total": 53,
+        "total": 33,
         "parts": {
-          "foreigner": 20,
+          "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
@@ -12624,14 +12624,15 @@
         },
         "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+          "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "09:00–18:30（1号门旅游咨询台）",
+        "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
         "intro_short_zh": "到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。",
         "intro_short_en": "Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.",
         "intro_long_zh": null,
@@ -12665,12 +12666,12 @@
         ]
       },
       "score": {
-        "total": 50,
+        "total": 57,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 5,
+          "sources": 10,
+          "complete": 7,
           "amap": 20
         },
         "external_used": false
@@ -13825,7 +13826,7 @@
     {
       "id": "pl_sh_service_d46a96a0f6c7",
       "source_file": "C11/shanghai-service.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_sh_service_d46a96a0f6c7",
         "city": "shanghai",
@@ -13852,12 +13853,12 @@
           "https://whlyj.sh.gov.cn/zxta/20241028/68b21363b08a4701b20652206ae74ab1.html",
           "https://www.avinex.com/jyta/info_itemid_41979.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "high",
-        "notes": "市文旅列到达厅中间通道扶梯旁，高德只标国际港澳台到达，且同层另有外籍人员综合服务中心。请补核是否同一柜台再接受。",
+        "notes": "市政府英文名录标到达厅中步道自动扶梯旁及咨询电话021-68331817；市文旅指引的09:00–21:00是这个咨询台。高德近似点只有国际及港澳台到达区且联系电话不符，未确认咨询台导航点。",
         "subcategory": "visitor_center",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "09:00–21:00",
+        "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
         "intro_short_zh": "浦东机场T2到达厅中间步行通道的扶梯旁有咨询点。",
         "intro_short_en": "Head to the escalator by the central walkway in Pudong T2 arrivals for visitor help.",
         "intro_long_zh": null,
@@ -13907,12 +13908,12 @@
         ]
       },
       "score": {
-        "total": 39,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 5,
+          "complete": 7,
           "amap": 4
         },
         "external_used": false

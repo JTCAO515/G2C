@@ -46418,6 +46418,63 @@
    }
   },
   {
+   "id": "pl_sh_service_d46a96a0f6c7",
+   "city": "shanghai",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "浦东机场 T2 上海旅游咨询服务中心",
+   "name_en": "Shanghai Tourist Information & Service Center at Pudong Airport Terminal 2",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "上海浦东国际机场 T2 到达厅中间步行通道自动扶梯旁",
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+   "sources": [
+    "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+    "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+    "https://whlyj.sh.gov.cn/zxta/20241028/68b21363b08a4701b20652206ae74ab1.html",
+    "https://www.avinex.com/jyta/info_itemid_41979.html"
+   ],
+   "checked_on": "2026-12-03",
+   "confidence": "high",
+   "notes": "市政府英文名录标到达厅中步道自动扶梯旁及咨询电话021-68331817；市文旅指引的09:00–21:00是这个咨询台。高德近似点只有国际及港澳台到达区且联系电话不符，未确认咨询台导航点。",
+   "subcategory": "visitor_center",
+   "hours_zh": "09:00–21:00",
+   "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+   "intro_short_zh": "浦东机场T2到达厅中间步行通道的扶梯旁有咨询点。",
+   "intro_short_en": "Head to the escalator by the central walkway in Pudong T2 arrivals for visitor help.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.151125,
+     "lng": 121.808625
+    },
+    "amap_id": "B0IAF1CP6L",
+    "amap_name": "上海旅游咨询服务",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_sh_sh_classical_fuyou_extra",
    "city": "shanghai",
    "category": "food",

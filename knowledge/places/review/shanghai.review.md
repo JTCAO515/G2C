@@ -1953,6 +1953,14 @@
 - 来源：https://www.yinstudioshanghai.com/classes
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 东方明珠广播电视塔游客服务中心 · Xiao Lujiazui Tourist Service Center  `pl_sh_service_3c7e52fdc687`
+- service/visitor_center · main · 分数 57 · 浦东新区
+- 高德：名称一致（东方明珠广播电视塔-游客服务中心，世纪大道1号东方明珠广播电视塔(东南角)，31.239046,121.500699）
+- 简介：到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。 / Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.
+- 开放时间：09:00–18:30（1号门旅游咨询台）
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 上海旅游咨询服务中心（旧校场路店） · Yuyuan Tourist Service Center  `pl_sh_service_8a727715d4f9`
 - service/visitor_center · main · 分数 57 · 黄浦区
 - 高德：名称一致（上海旅游咨询服务中心(旧校场路店)，旧校场路123号(豫园地铁站7号口步行430米)，31.226092,121.490987）
@@ -1969,28 +1977,12 @@
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 上海马戏城《时空之旅2》 · ERA2 at Shanghai Circus World  `pl_sh_exp_era_circus_shanghai`
-- experience/show · main · 分数 53 · 静安区
-- 高德：只是第一条结果，请核对（上海马戏城，共和新路2266号(上海马戏城地铁站3号口步行90米)，31.277829,121.451111）
-- 简介：到上海马戏城看杂技、灯光与舞台表演 / See acrobatics and stage effects at Shanghai Circus World
-- 开放时间：—
-- 来源：https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 十六铺旅游码头2号码头 · Huangpu River Night Cruise from Shiliupu Pier 2  `pl_sh_exp_huangpu_shiliupu_night_boat`
 - experience/night_tour · main · 分数 50 · 黄浦区
 - 高德：名称一致（十六铺游船码头二区，中山东二路551号，31.227,121.499109）
 - 简介：按夜航船票到十六铺2号码头，从船上看外滩和陆家嘴。 / Board at Shiliupu Pier 2 for nighttime views of the Bund and Lujiazui.
 - 开放时间：2号码头17:00–22:00开放，夜航班次依票面
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 东方明珠广播电视塔游客服务中心 · Xiao Lujiazui Tourist Service Center  `pl_sh_service_3c7e52fdc687`
-- service/visitor_center · main · 分数 50 · 浦东新区
-- 高德：名称一致（东方明珠广播电视塔-游客服务中心，世纪大道1号东方明珠广播电视塔(东南角)，31.239046,121.500699）
-- 简介：到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。 / Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 上海IFC商场（退税） · Shanghai IFC Mall Tax Refund Counter  `pl_sh_service_20944641d9cd`
@@ -2122,10 +2114,10 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 浦东机场 T2 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Pudong Airport Terminal 2  `pl_sh_service_d46a96a0f6c7`
-- service/visitor_center · main · 分数 39 · 区未知
+- service/visitor_center · main · 分数 41 · 区未知
 - 高德：只是第一条结果，请核对（上海旅游咨询服务，T2国际港澳台到达，31.151125,121.808625）
 - 简介：浦东机场T2到达厅中间步行通道的扶梯旁有咨询点。 / Head to the escalator by the central walkway in Pudong T2 arrivals for visitor help.
-- 开放时间：—
+- 开放时间：09:00–21:00
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -2145,8 +2137,6 @@
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 第 12 批
-
 #### 浦东机场 T1 出发层行李寄存 · Pudong Airport T1 Departures Luggage Storage  `pl_sh_service_a8370cb306da`
 - service/luggage · main · 分数 36 · 区未知
 - 高德：只是第一条结果，请核对（星巴克臻选(浦东机场T1出发区店)，浦东机场T1出发公众区店，31.149257,121.803799）
@@ -2154,6 +2144,8 @@
 - 开放时间：06:00–24:00
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+### 第 12 批
 
 #### 浦东机场 T2 到达层行李寄存 · Pudong Airport T2 Arrivals Luggage Storage  `pl_sh_service_c37ff9cc9b29`
 - service/luggage · main · 分数 36 · 区未知
@@ -2177,6 +2169,14 @@
 - 简介：虹桥机场T2一层到达出口对面有旅游咨询。 / For visitor information, cross from the arrivals exit on level 1 of Hongqiao T2.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海马戏城《时空之旅2》 · ERA2 at Shanghai Circus World  `pl_sh_exp_era_circus_shanghai`
+- experience/show · main · 分数 33 · 静安区
+- 高德：只是第一条结果，请核对（上海马戏城，共和新路2266号(上海马戏城地铁站3号口步行90米)，31.277829,121.451111）
+- 简介：到上海马戏城看杂技、灯光与舞台表演 / See acrobatics and stage effects at Shanghai Circus World
+- 开放时间：—
+- 来源：https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 光二仓库滨河步行 · Suzhou Creek Walk from Guang’er Warehouse  `pl_sh_exp_suzhou_creek_walk_at_night`
