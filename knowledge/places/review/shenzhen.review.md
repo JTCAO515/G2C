@@ -162,8 +162,8 @@
 - attraction/landmark · main · 分数 48 · 福田区
 - 高德：名称相近（深圳平安金融中心云际观光层，益田路5033号平安金融中心A座B1层，22.533744,114.055174）
 - 简介：到平安金融中心观景层看深圳街网 / Look down on Shenzhen's street grid from Ping An Finance Centre.
-- 开放时间：—
-- 来源：https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf
+- 开放时间：周一至周四10:00–20:00；周五至周日闭馆时间请向运营方核对。
+- 来源：https://w000007.tabccc.com/home.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -523,7 +523,7 @@
 - food/local_cuisine · main · 分数 40 · 福田区
 - 高德：名称相近（深圳文华东方酒店·东湾·The Bay by Chef Fei，皇岗路5001号文华东方酒店，22.55754,114.072025）
 - 简介：在福田安排精致粤菜的一处选择。 / An option for refined Cantonese food in Futian.
-- 开放时间：—
+- 开放时间：工作日午餐11:00–14:30，周末午餐10:30–14:30；晚餐17:30–21:30。
 - 来源：https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -531,16 +531,16 @@
 - food/western · main · 分数 32 · 福田区
 - 高德：只是第一条结果，请核对（Ensue(深圳福田香格里拉大酒店)，益田路4088号(福田香格里拉大酒店40楼)，22.536362,114.057079）
 - 简介：在福田香格里拉40层尝岭南风味菜单。 / Try a Lingnan tasting menu on the 40th floor of Futian Shangri-La.
-- 开放时间：—
-- 来源：https://www.ensue-sz.com/?new=menu
+- 开放时间：周二至周六18:00–23:00。
+- 来源：https://www.ensue-sz.com/?page_id=22
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 馥餐厅 · FOO  `pl_sz_foo_futian`
 - food/international_brand · main · 分数 28 · 福田区
 - 高德：未查询
 - 简介：福田一处国际风味自助餐厅，可安排一顿较完整的正餐。 / An international buffet in Futian for a sit-down meal.
-- 开放时间：—
-- 来源：https://www.fourseasons.com/shenzhen/dining/restaurants/foo/?_s_icmp=far_restaurant_learnmore
+- 开放时间：每日早餐06:30–10:30；周五至周三午间自助12:00–14:30，晚间自助17:30–21:30。
+- 来源：https://www.fourseasons.com/shenzhen/dining/restaurants/foo/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳福田福朋喜来登酒店 · Four Points by Sheraton Shenzhen Futian CBD  `pl_sz_futianfupeng`
@@ -555,7 +555,7 @@
 - food/western · main · 分数 32 · 福田区
 - 高德：只是第一条结果，请核对（深圳柏悦酒店皓堂，益田路5023号深圳柏悦酒店47层，22.532025,114.055625）
 - 简介：想安排一顿西式正餐，可先查看英文单点菜单。 / Check the English à la carte menu for a Western dinner.
-- 开放时间：—
+- 开放时间：早餐06:30–10:30；工作日午餐和周末早午餐12:00–14:30；晚餐18:00–21:30。
 - 来源：https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -596,7 +596,7 @@
 - food/local_cuisine · main · 分数 32 · 罗湖区
 - 高德：只是第一条结果，请核对（香宫(深圳香格里拉大酒店)，建设路1002号深圳香格里拉大酒店2层，22.533674,114.117755）
 - 简介：走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。 / A Cantonese option near Luohu Port and Shenzhen Railway Station.
-- 开放时间：—
+- 开放时间：周末早餐09:00–11:00；午餐11:00–14:30，晚餐17:30–21:30。
 - 来源：https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -621,8 +621,8 @@
 - food/local_cuisine · main · 分数 32 · 福田区
 - 高德：只是第一条结果，请核对（深圳四季酒店·卓粤轩，福华三路138号四季酒店3楼(近会展中心)，22.53296,114.058135）
 - 简介：在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。 / Try Cantonese roast meats or seafood using the English menu.
-- 开放时间：—
-- 来源：https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/
+- 开放时间：工作日午餐11:30–14:30，周末午餐10:30–14:30；晚餐17:30–22:30。
+- 来源：https://www.fourseasons.com/zh/shenzhen/dining/restaurants/zhuo_yue_xuan/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ## 第 4 批
@@ -687,8 +687,8 @@
 - attraction/experience · main · 分数 46 · 光明区
 - 高德：名称一致（深圳科学技术馆，新湖街道科韵社区光辉大道8号(光明地铁站C/D口)，22.772078,113.943531）
 - 简介：光明的科技场馆有多层互动展厅 / Interactive galleries fill a large museum in Guangming
-- 开放时间：周二至周五 10:00–17:00，周六至周日 09:30–17:00。
-- 来源：https://szjgdj.sz.gov.cn/home/ztzl/mxq/jmlb/content/post_1735653.html
+- 开放时间：周二至周五10:00–17:00，周末及节假日09:30–18:00；周一闭馆（节假日除外）。
+- 来源：https://www.szgm.gov.cn/english/news/latestnews/content/post_12957625.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 天屿水·茶蔬（卓悦中心店） · Tian yo Shui (One Avenue)  `pl_sz_tianyushui_zhuoyue`
@@ -783,8 +783,8 @@
 - attraction/museum · main · 分数 46 · 福田区
 - 高德：名称一致（深圳市当代艺术与城市规划馆，福中路184号(少年宫地铁站A2口步行130米)，22.545783,114.061828）
 - 简介：把城市规划模型和当代艺术展安排在一站 / Pair urban planning with art in a sculptural civic building.
-- 开放时间：—
-- 来源：https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf
+- 开放时间：周二至周日10:00–18:00，周一闭馆；特展按当期公告。
+- 来源：https://www.szft.gov.cn/es/news/activity/content/post_12997515.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -946,7 +946,7 @@
 - attraction/park · main · 分数 40 · 福田区
 - 高德：名称一致（笔架山公园，梅岗路26号，22.562893,114.080876）
 - 简介：林地步道与城市楼群相邻 / Wooded paths sit close to the city skyline
-- 开放时间：—
+- 开放时间：06:00–23:00。
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775283.html
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -997,8 +997,8 @@
 - attraction/history · main · 分数 45 · 大鹏新区
 - 高德：名称一致（大鹏所城文化旅游区，南门西路5号，22.595262,114.512664）
 - 简介：从大鹏所城城门走进旧海防聚落 / Explore a former coastal garrison at Dapeng Fortress.
-- 开放时间：—
-- 来源：https://www.dpxq.gov.cn/ztzl/ly/cydp/dply/rwzl/content/post_11145004.html
+- 开放时间：古城公共街巷全天开放；馆舍按各自公告。
+- 来源：https://www.dpxq.gov.cn/ztzl/pyxsj/wzdp/zjd/content/post_11551556.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1066,8 +1066,8 @@
 - attraction/museum · main · 分数 45 · 福田区
 - 高德：名称一致（关山月美术馆，红荔路6026号(莲花村地铁站D口步行340米)，22.549384,114.064243）
 - 简介：在关山月美术馆看绘画与展览 / See painting exhibitions at the Guan Shanyue Art Museum.
-- 开放时间：—
-- 来源：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Events/Whatshappening/content/post_12364031.html
+- 开放时间：周二至周日09:00–17:00，16:30停止入馆，周一闭馆；延时展览见公告。
+- 来源：https://wtl.sz.gov.cn/bsfw/mzwhhd/mzzl/content/post_11473398.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1075,7 +1075,7 @@
 - attraction/museum · main · 分数 46 · 南山区
 - 高德：名称一致（海上世界文化艺术中心，望海路1187号，22.4802,113.916901）
 - 简介：在蛇口的滨海艺术中心看展 / Pair a design exhibition with a waterside walk in Shekou.
-- 开放时间：—
+- 开放时间：中心每日10:00–22:00；展馆周一至周五10:00–19:00，周末10:00–21:00，闭馆前30分钟停止入场。
 - 来源：https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1084,8 +1084,8 @@
 - attraction/museum · main · 分数 46 · 南山区
 - 高德：名称一致（何香凝美术馆，沙河街道东方社区深南大道9013号(华侨城地铁站C口步行320米)，22.533223,113.981624）
 - 简介：在何香凝美术馆安排一段看展时间 / Explore an exhibition at the He Xiangning Art Museum.
-- 开放时间：—
-- 来源：https://hxnart.org.cn/cn
+- 开放时间：周二至周日09:30–17:00，16:30停止入馆；周一闭馆（节假日除外）。
+- 来源：https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588362.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1118,8 +1118,8 @@
 - attraction/landmark · main · 分数 46 · 宝安区
 - 高德：名称一致（欢乐港湾，海天路15-4号，22.544558,113.883731）
 - 简介：在欢乐港湾看湾区摩天轮与水岸 / See the Ferris wheel and bayfront at OH Bay.
-- 开放时间：—
-- 来源：https://www.octohbay.net/home/index/notice.html
+- 开放时间：滨水文化公园06:00–23:00；摩天轮及商业空间各有时段。
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841306.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1128,7 +1128,7 @@
 - 高德：名称一致（深圳欢乐谷，沙河街道侨城西街18号，22.54159,113.980295）
 - 简介：在深圳欢乐谷按强度选游乐项目 / Pick rides for different ages at Shenzhen Happy Valley.
 - 开放时间：—
-- 来源：https://sz.happyvalley.cn/
+- 来源：https://sz.happyvalley.cn/frmparkmap.aspx
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1230,8 +1230,8 @@
 - attraction/museum · main · 分数 37 · 区未知
 - 高德：名称相近（深圳博物馆金田路馆，福中路市民中心A区(市民中心地铁站B口步行350米)，22.543681,114.062126）
 - 简介：在深圳博物馆金田路馆看城市与民俗 / Explore Shenzhen's city history and folk culture at the Jintian Road museum.
-- 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/whl/bwgylb/
+- 开放时间：周二至周日10:00–18:00，17:30停止入馆；周一闭馆，节假日见公告。
+- 来源：https://mobile.shenzhenmuseum.com/newsDetail?clazzName=CmsInformation&from=1&resId=8070ff15620a423ba14961a28684acdc&type=2
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1248,7 +1248,7 @@
 - attraction/park · main · 分数 40 · 南山区
 - 高德：名称一致（深圳湾公园，滨海大道，22.518968,113.972602）
 - 简介：顺深圳湾水岸看开阔潮面 / Follow the tidal waterfront at Shenzhen Bay Park.
-- 开放时间：—
+- 开放时间：滨海休闲带06:00–23:00。
 - 来源：https://www.szns.gov.cn/mlns/stns/kh/bhgy/content/post_12595646.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1259,8 +1259,8 @@
 - attraction/experience · main · 分数 45 · 南山区
 - 高德：名称一致（深圳世界之窗，深南大道9037号(世界之窗地铁站旁)，22.534662,113.972981）
 - 简介：在世界之窗步行看各地地标的缩景 / Compare miniature landmarks at Window of the World.
-- 开放时间：—
-- 来源：https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf
+- 开放时间：常规09:00–21:30；夜场入园和演出按园方当日公告。
+- 来源：https://www.ctgii.com/scenic/theme_park/62
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1284,8 +1284,8 @@
 - attraction/park · main · 分数 46 · 罗湖区
 - 高德：名称一致（深圳仙湖植物园，莲塘街道仙湖社区仙湖路160号，22.576476,114.174834）
 - 简介：沿仙湖植物园的山坡看林木与水面 / See hillside plant collections and water at Fairylake Botanical Garden.
-- 开放时间：—
-- 来源：https://www.szbg.org/cn/page_nodecode-105009003.html
+- 开放时间：08:00–18:00收费，18:00–21:30免费；早间时段请查园方当期公告。
+- 来源：https://www.szbg.org/english/visitor_open.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1328,7 +1328,7 @@
 - attraction/park · main · 分数 41 · 福田区
 - 高德：名称一致（深圳国际园林花卉博览园，深南大道8002号，22.537601,114.003766）
 - 简介：在深圳园博园看园林手法的变化 / Compare gardens at Shenzhen's Garden and Flower Expo Park.
-- 开放时间：—
+- 开放时间：06:00–23:00。
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774656.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1402,7 +1402,7 @@
 - 高德：名称一致（大芬油画村，大芬地铁站A1口步行340米，22.609661,114.136236）
 - 简介：沿大芬油画村小巷看画室和画框 / Walk narrow lanes past painting studios in Dafen.
 - 开放时间：—
-- 来源：https://www.sz.gov.cn/attachment/1/1297/1297529/10591712.pdf
+- 来源：https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12264255.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1472,8 +1472,8 @@
 - attraction/history · main · 分数 46 · 南山区
 - 高德：名称一致（南头古城，南头街道南头城社区深南大道12024号(南头古城地铁站C口)，22.543019,113.921429）
 - 简介：从南头城门走进老城小巷 / Enter Nantou Ancient Town through its old gate.
-- 开放时间：—
-- 来源：https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12494469.html
+- 开放时间：公共街巷全天开放；展馆和服务中心各有时段。
+- 来源：https://www.nantoucity.com/newsCompany/115.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
