@@ -12,12 +12,17 @@ public struct LioRedesignGallery: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                Text(verbatim: language.text("R1 component gallery", "R1 组件画廊"))
-                    .lioTypeface(.pageTitle)
-                    .accessibilityAddTraits(.isHeader)
-                seals
-                eyes
-                badges
+                if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-motion") {
+                    LioRedesignMotionGallery(language: language)
+                } else {
+                    Text(verbatim: language.text("R1 component gallery", "R1 组件画廊"))
+                        .lioTypeface(.pageTitle)
+                        .accessibilityAddTraits(.isHeader)
+                    seals
+                    eyes
+                    badges
+                    LioRedesignMotionGallery(language: language)
+                }
             }
             .padding(LioTheme.Spacing.gutter)
             .frame(maxWidth: .infinity, alignment: .leading)

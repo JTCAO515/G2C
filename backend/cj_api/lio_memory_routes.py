@@ -71,12 +71,22 @@ def _tags(projected, mid):
         yield dict(id=candidate['candidate_id'], kind=candidate['kind'], text=candidate['text'], target=target)
 
 
+def memory_prefilter():
+    import os
+    value = os.environ.get('CJ_LIO_MEMORY_PREFILTER', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit Lio memory prefilter 0 or 1 required')
+    return value == '1'
+
+
 class LioMemoryCards:
     """Mount only with a trusted C reader that accepts original Lio Travel messages."""
 
-    def __init__(self, collection, read_current, consent=None):
+    def __init__(self, collection, read_current, consent=None, read_present=None):
         self.collection = collection
         self.read_current = read_current
+        # Optional page-level reader (DemoCandidates.messages_with_candidates): message IDs that can have a tag.
+        self.read_present = read_present
         # #1970: the account's consent record, set by the composition root. With CJ_LIO_MEMORY_CONSENT_REQUIRED
         # on, a store that is missing counts as no consent.
         self.consent = consent
@@ -97,6 +107,20 @@ class LioMemoryCards:
         """False while the consent switch is on and the account is not granted (never chosen, or withdrawn)."""
         from .lio_memory_consent import consent_required
         return not (consent_required() and (self.consent is None or not self.consent.granted(scope)))
+
+    def present(self, context, token):
+        """Message IDs that may carry memory tags on this page, or None to project every message as before.
+
+        CJ_LIO_MEMORY_PREFILTER=1 (default off) with a mounted page reader: one candidate query per page instead of a
+        full projection (and its own admission checks and connections) for every completed message. A message outside
+        the returned set would have projected to None anyway.
+        """
+        from .lio_memory_consent import consent_required
+        if self.read_present is None or not memory_prefilter():
+            return None
+        if consent_required() and (self.consent is None or not self.consent.granted(context.scope)):
+            return frozenset()
+        return self.read_present(context, token)
 
     def project(self, context, token, mid, run_id=None):
         from .lio_memory_consent import consent_required

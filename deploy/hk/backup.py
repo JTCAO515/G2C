@@ -61,8 +61,7 @@ def run():
     print(json.dumps(dict(status='COMPLETE',day=state['day'],objects=result,actual_cost='UNKNOWN')))
 
 
-if __name__=='__main__':
-    arguments = sys.argv[1:]
+def main(arguments):
     try:
         if arguments == ['--check-release']:
             load_secret_environment('recovery')
@@ -72,8 +71,22 @@ if __name__=='__main__':
             run()
         else:
             raise ValueError('explicit backup operation required')
-    except (oss_backup.oss.exceptions.BaseError,OSError,ValueError,KeyError,psycopg.Error):
+    except ValueError as error:
+        if not arguments and str(error) in checkpoint.ONLINE_GAVE_UP:
+            # CJ_BACKUP_ONLINE=1 only: no barrier/quiet moment within the bound and nothing was changed.
+            # daily-backup.sh answers 75 by falling back to the stopping export.
+            print('ALERT beta_backup_online_timeout',file=sys.stderr)
+            raise SystemExit(75) from None
         alert = ('beta_backup_source_release_unavailable' if arguments == ['--check-release']
                  else 'beta_backup_unavailable_original_journal_retained')
         print('ALERT '+alert,file=sys.stderr)
         raise SystemExit(1) from None
+    except (oss_backup.oss.exceptions.BaseError,OSError,KeyError,psycopg.Error):
+        alert = ('beta_backup_source_release_unavailable' if arguments == ['--check-release']
+                 else 'beta_backup_unavailable_original_journal_retained')
+        print('ALERT '+alert,file=sys.stderr)
+        raise SystemExit(1) from None
+
+
+if __name__=='__main__':
+    main(sys.argv[1:])
