@@ -290,6 +290,30 @@ class Wiring(unittest.TestCase):
                 self.assertEqual(tools.calls, [])
                 self.assertIn('reason=no_new_places skipped_generic=5', '\n'.join(logs.output))
 
+    def test_a_run_profile_with_a_2000_tool_limit_checks_or_skips_cleanly_and_completes(self):
+        # Opus re-review of #2244 P2-2: deploy/local.py and deploy/hk/runtime_check.py give tools 2000 characters.
+        from cj_api.real_services import RealTools
+
+        class Profiled(Worker):
+            def __init__(self, tool_limit):
+                super().__init__(tools=RealTools.__new__(RealTools))
+                self.tools.services = SimpleNamespace(national_subjects=frozenset({SUBJECT}), require_scope=lambda scope: None)
+                self.budget_exit = SimpleNamespace(output_limits=dict(model=2000, tool=tool_limit, memory=2000))
+                self.streams = []
+
+            def _registered_stream(self, binding, key, registration, argument):
+                self.streams.append(key)
+                yield json.dumps([dict(id='B000A8UIN8', name=argument.search.keyword, location='116.397026,39.918058',
+                                       address=None)])
+        for tool_limit, prepared, state in ((2000, 2, 'matched'), (1999, 0, 'unverified')):
+            for label, run in PATHS:
+                with self.subTest(tool_limit=tool_limit, path=label), switch(ON):
+                    worker = Profiled(tool_limit)
+                    events = run(worker, publisher())
+                    self.assertEqual([kind for kind, _ in events], ['text_delta', 'effect_committed', 'completed'])
+                    self.assertEqual(len(worker.streams), prepared)          # 1999: no operation prepared at all
+                    self.assertEqual({r['place_check']['state'] for r in pc.read_effect(events[1][1])['checks']}, {state})
+
     def test_an_unsaved_plan_is_not_checked(self):
         class Unsaved(Worker):
             def _draft(self, binding, state, *args):

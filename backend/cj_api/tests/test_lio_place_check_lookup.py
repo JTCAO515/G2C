@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import sqlite3
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -132,6 +133,49 @@ class Lookup(unittest.TestCase):
         self.assertEqual(self.states(), ['INTENT'])                   # never retried, never settled as received
         self.assertEqual(reported, [('amap', False)])
 
+    def test_a_ledger_step_failure_is_a_plain_budget_unknown_never_a_place_outcome(self):
+        # Opus re-review of #2244 P2-1: only the exchange with AMap and the reading of its answer may end in
+        # PlaceOutcomeUnknown; the authorization ledger (begin, finish) is never swallowed as "AMap did not answer".
+        for step, error, states in (('finish', OSError('disk'), ['INTENT']), ('finish', ValueError('bad'), ['INTENT']),
+                                    ('finish', sqlite3.OperationalError('database is locked'), ['INTENT']),
+                                    ('begin', OSError('disk'), []), ('begin', sqlite3.OperationalError('locked'), [])):
+            with self.subTest(step=step, error=type(error).__name__):
+                self.tearDown()
+                self.setUp()
+                with patch.object(self.budget, step, side_effect=error), self.assertRaises(BudgetUnknown) as raised:
+                    self.invoke()
+                self.assertNotIsInstance(raised.exception, pc.PlaceOutcomeUnknown)
+                self.assertEqual(self.states(), states)
+                sent = [e for e in self.events if e[0] == 'send']
+                self.assertEqual(len(sent), 1 if step == 'finish' else 0)
+                # and the check lets it through (it is worker._NEVER_SWALLOWED), never counting it as unknown
+
+                def lookup(name, timeout):
+                    raise raised.exception
+                with self.assertRaises(BudgetUnknown):
+                    pc.check(['a', 'b'], lookup)
+
+    def test_a_transport_exception_or_an_unreadable_answer_is_a_place_outcome_unknown(self):
+        def reset(request):
+            raise OSError('connection reset')
+        for label, response, parse in (('transport', reset, real_services.parse_response),
+                                       ('unreadable', self.response, lambda *a, **k: (_ for _ in ()).throw(ValueError('x')))):
+            with self.subTest(label):
+                self.tearDown()
+                self.setUp()
+                self.response = response
+                with patch.object(real_services, 'parse_response', parse), self.assertRaises(pc.PlaceOutcomeUnknown):
+                    self.invoke()
+                self.assertEqual(self.states(), ['INTENT'])
+        # a received answer the parser classifies (here: an impossible receive time) is RECEIVED with no candidates
+        self.tearDown()
+        self.setUp()
+        self.response = lambda request: TransportResult('received', 'ok', Response(
+            request.binding_digest, request.origin, request.path, 200, body(), datetime(2020, 1, 1, tzinfo=timezone.utc)))
+        _, raw = self.invoke()
+        self.assertEqual((raw, self.states(), self.budget.inspect()[0]['receipt']['result_status']),
+                         ('[]', ['RECEIVED'], 'invalid_response'))
+
     def test_a_provider_refusal_is_received_with_no_candidates(self):
         self.response = lambda request: TransportResult('received', 'ok', Response(
             request.binding_digest, request.origin, request.path, 200, body([], status='0', infocode='10001', info='INVALID'),
@@ -165,11 +209,13 @@ class PlaceCheckHelper(unittest.TestCase):
     def tearDown(self):
         self.env.stop()
 
-    def run_check(self, names, outcomes, *, national=frozenset({SUBJECT}), admitted=True):
+    def run_check(self, names, outcomes, *, national=frozenset({SUBJECT}), admitted=True, tool_limit=2000):
         calls = []
         outcomes = iter(outcomes)
 
         class Worker:
+            budget_exit = SimpleNamespace(output_limits=dict(model=2000, tool=tool_limit, memory=2000))
+
             def _registered_stream(self, binding, key, registration, argument):
                 calls.append((key, registration, argument.search.keyword, argument.search.city, argument.timeout_ms))
                 outcome = next(outcomes)
@@ -217,7 +263,8 @@ class PlaceCheckHelper(unittest.TestCase):
         for label, env, kwargs in (('off the list', {pc.SUBJECTS: '["m4-synthetic-other"]'}, {}),
                                    ('switch off', {pc.SWITCH: '0'}, {}),
                                    ('not national', {}, dict(national=frozenset())),
-                                   ('not admitted', {}, dict(admitted=False))):
+                                   ('not admitted', {}, dict(admitted=False)),
+                                   ('run tool output limit 1999', {}, dict(tool_limit=1999))):
             with self.subTest(label), patch.dict(os.environ, env):
                 calls, results, counts = self.run_check(['a', 'b'], [], **kwargs)
                 self.assertEqual(calls, [])                                 # no operation, no reserve, no claim

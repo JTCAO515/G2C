@@ -1,8 +1,8 @@
 """Offline estimate: how often a CJ_LIO_PLACE_CHECK run leaves an UNKNOWN AMap call (an INTENT that keeps its ¥1 hold).
 
-No network, no ledger, ¥0. The real `lio_place_check.check()` timing logic (1.2 s network limit, no request started with less
-than MIN_REQUEST_SECONDS left, every request given all the time left as its timeout, no lookup after an unknown outcome)
-runs over a simulated clock and a fake lookup:
+No network, no ledger, ¥0. The real `lio_place_check.check()` timing logic (1.2 s total limit, ledger work included; no
+request started with less than MIN_REQUEST_SECONDS left; every request given all the time left as its timeout; no lookup
+after an unknown outcome) runs over a simulated clock and a fake lookup:
 
 - one call's latency is log-normal with the given median and p95 = 2.5 x median (ASSUMED: Hong Kong has no single-call
   timing for this search yet; the audit line's call_ms will give real numbers);

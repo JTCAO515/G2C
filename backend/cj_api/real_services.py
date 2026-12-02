@@ -324,7 +324,7 @@ def _receipt(metadata):
 
 
 PLACE_CHECK_TIMEOUT_MS=20000     # the existing PLACE request timeout; a check passes its remaining time, never more
-PLACE_CHECK_OUTPUT_LIMIT=2400    # at most lio_place_check.CANDIDATES short rows of provider fields
+PLACE_CHECK_OUTPUT_LIMIT=2000    # at most lio_place_check.CANDIDATES short rows; within every run profile's tool limit (2000+)
 PLACE_CHECK_QUOTA=('M4 call allowance exhausted','M4 tool authorization ceiling')  # begin refusals that wrote no INTENT
 
 
@@ -564,14 +564,18 @@ class RealTools:
 
         Each search is its own registered operation (INTENT before the send, RECEIVED after it, one attempt). After a quota
         or guard refusal, or a search whose outcome is not known (PlaceOutcomeUnknown), no further search is started in this
-        run: an UNKNOWN is never retried. The account conditions the registration checks (the switch list, the national
-        list, the admitted scope) are checked here first, before any operation is prepared: an account that does not meet
-        them leaves no reserve or claim, and every name is unverified."""
+        run: an UNKNOWN is never retried. The conditions the registration checks (the switch list, the national list, the
+        admitted scope) and the run profile's tool output limit are checked here first, before any operation is prepared:
+        a run that does not meet them leaves no reserve or claim, and every name is unverified."""
         from cj_usage.metered_exit import BudgetExceeded
         from .local_app import ISSUER,scope_for
         from .lio_place_check import CANDIDATES,LookupSkipped,PlaceOutcomeUnknown,check,place_check_enabled
+        # The run profile's tool output limit must hold this call's output, or prepare_operation would refuse it with a
+        # BudgetUnknown; a profile that cannot is skipped here, before any operation.
+        limits=getattr(getattr(worker,'budget_exit',None),'output_limits',None)
         eligible=(place_check_enabled(binding.scope)
-                  and binding.scope in {scope_for(ISSUER,s) for s in self.services.national_subjects})
+                  and binding.scope in {scope_for(ISSUER,s) for s in self.services.national_subjects}
+                  and type(limits) is dict and type(limits.get('tool')) is int and limits['tool']>=PLACE_CHECK_OUTPUT_LIMIT)
         if eligible:
             try:self.services.require_scope(binding.scope)
             except BudgetUnknown:eligible=False   # nothing was prepared: a precondition, not an unknown outcome
@@ -619,6 +623,13 @@ class RealTools:
                 valid=guard()
                 self.services.require_scope(operation.binding.scope)
                 return valid
+            def ledger(step,*args):
+                """A ledger, credential or evidence step: its own BudgetUnknown as it is, any other failure (OSError,
+                ValueError, sqlite3.Error, …) as a plain BudgetUnknown. Never PlaceOutcomeUnknown: the check does not
+                swallow these (worker._NEVER_SWALLOWED)."""
+                try:return step(*args)
+                except BudgetUnknown:raise
+                except Exception:raise BudgetUnknown('original place check ledger step unavailable') from None
             def invoke():
                 from . import external_guard
                 self.services.require_scope(operation.binding.scope)
@@ -626,46 +637,52 @@ class RealTools:
                 # registered operation still counts once by the run's own metering rules, like every registered call).
                 try:external_guard.acquire('amap')
                 except external_guard.GuardRefused:raise LookupSkipped('guard') from None
-                try:budget.begin(operation.command.attempt_id,'place',original)
+                try:ledger(budget.begin,operation.command.attempt_id,'place',original)
                 except BudgetUnknown as error:
                     # The allowance and ceiling refusals happen before the INTENT row: nothing was sent, no INTENT written.
                     if str(error) in PLACE_CHECK_QUOTA:raise LookupSkipped('quota') from None
                     raise
-                budget.check_date()
-                try:
-                    with _external_timing('place',operation,admitted) as checked:
-                        request=prepare(config,query,argument.request_ref,datetime.now(timezone.utc),basic=True)
-                        credentials=ProviderCredentials(self.services.amap_key,budget.deadline)
-                        if checked() is not True:raise BudgetUnknown('original place check authority invalid')
-                        def receive(send_under_fence):
-                            return fetch_candidate(config,request,credentials,before_send=checked,basic=True,
-                                                   send_under_fence=send_under_fence)
-                        yield ''
-                        try:
-                            with closing(_response_stream(receive)) as exchange:
+                ledger(budget.check_date)
+                with _external_timing('place',operation,admitted) as checked:
+                    request=ledger(lambda:prepare(config,query,argument.request_ref,datetime.now(timezone.utc),basic=True))
+                    credentials=ledger(ProviderCredentials,self.services.amap_key,budget.deadline)
+                    if checked() is not True:raise BudgetUnknown('original place check authority invalid')
+                    def receive(send_under_fence):
+                        return fetch_candidate(config,request,credentials,before_send=checked,basic=True,
+                                               send_under_fence=send_under_fence)
+                    yield ''
+                    # Only the exchange with AMap and the reading of its answer can end in PlaceOutcomeUnknown.
+                    try:
+                        with closing(_response_stream(receive)) as exchange:
+                            result=next(exchange)
+                            if isinstance(result,GuardedWireWrite):
+                                yield result
                                 result=next(exchange)
-                                if isinstance(result,GuardedWireWrite):
-                                    yield result
-                                    result=next(exchange)
-                        except BaseException:
-                            external_guard.record('amap',False)
-                            raise
-                        external_guard.record('amap',result.state=='received')
-                        if result.state!='received':raise PlaceOutcomeUnknown('original place check outcome unknown')
+                    except (TimeoutError,OSError,UnicodeError,ValueError):
+                        external_guard.record('amap',False)
+                        raise PlaceOutcomeUnknown('original place check outcome unknown') from None
+                    except BaseException:
+                        external_guard.record('amap',False)
+                        raise
+                    external_guard.record('amap',result.state=='received')
+                    if result.state!='received':
+                        # 'unknown': sent, no complete answer within the timeout. 'rejected': refused by the transport's own
+                        # checks before the connection (deadline, binding, configuration), so most likely never sent; the
+                        # INTENT is written and nothing proves it was not sent, so it is kept as unknown too (conservative).
+                        raise PlaceOutcomeUnknown('original place check outcome unknown')
+                    try:
                         parsed=parse_response(config,request,result.response,now=datetime.now(timezone.utc),basic=True)
                         raw=encode_result(parsed,evidence_kind='live_provider')
-                    metadata.update(endpoint=ORIGIN+request.path,region='China',response_sha256=hashlib.sha256(raw).hexdigest(),
-                                    result_status=parsed.outcome.value,actual_cost_cny='UNKNOWN',provider_code=parsed.provider_code)
-                    budget.finish(operation.command.attempt_id,metadata)
-                    if self.tool_evidence is not None:
-                        if admitted() is not True:
-                            raise BudgetUnknown('original tool authority changed before evidence capture')
-                        self.tool_evidence.record(operation,'place_check',raw,metadata)
-                    yield _place_candidates(parsed)
-                except (TimeoutError,OSError,UnicodeError,ValueError):
-                    # The request was started after its INTENT; how it ended is not known. Any other BudgetUnknown (the
-                    # ledger, the authority, the receipt) is not this and is never swallowed by the check.
-                    raise PlaceOutcomeUnknown('original place check outcome unknown') from None
+                    except (UnicodeError,ValueError,TypeError):
+                        raise PlaceOutcomeUnknown('original place check outcome unreadable') from None
+                metadata.update(endpoint=ORIGIN+request.path,region='China',response_sha256=hashlib.sha256(raw).hexdigest(),
+                                result_status=parsed.outcome.value,actual_cost_cny='UNKNOWN',provider_code=parsed.provider_code)
+                ledger(budget.finish,operation.command.attempt_id,metadata)
+                if self.tool_evidence is not None:
+                    if admitted() is not True:
+                        raise BudgetUnknown('original tool authority changed before evidence capture')
+                    ledger(self.tool_evidence.record,operation,'place_check',raw,metadata)
+                yield _place_candidates(parsed)
             return invoke
         return InvocationInput(original,None,bind,_receipt(metadata),tool_output_limit=PLACE_CHECK_OUTPUT_LIMIT)
 

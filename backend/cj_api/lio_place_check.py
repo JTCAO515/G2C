@@ -51,7 +51,8 @@ SUBJECTS = 'CJ_LIO_PLACE_CHECK_SUBJECTS_JSON'
 VERSION = 'LIO-place-check.1'
 EFFECT = 'lio_place_check.1:'
 PROVIDER = 'amap'
-BUDGET_SECONDS = 1.2            # network time limit of the whole check; ledger and commit work come on top
+BUDGET_SECONDS = 1.2            # total time limit of the check, each lookup's ledger work included; only the last lookup's
+                                # ledger finish and the effect commit can run past it
 # A lookup is not started with less time than this left, and every request started gets the remaining time (so at least
 # this) as its timeout (Opus review of #2244, P1): a short timeout turns a slightly slow AMap answer into an UNKNOWN
 # outcome whose INTENT keeps its ¥1 hold for good.

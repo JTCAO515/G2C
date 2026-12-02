@@ -60,23 +60,31 @@ lio_place_check.1:{"version":"LIO-place-check.1","trip_id":"trip-run-0001","trip
 - Refusals: a guard refusal (rate limit, open breaker) and an allowance/ceiling refusal write no authorization-ledger INTENT
   and send nothing. A refusal inside the registered call still counts once by the run's own metering rules (the run
   ledger's reserve/claim of a registered operation). An account that is not on the switch list, not national or not
-  admitted is refused before any operation is prepared: no reserve, no claim, every name unverified.
-- Time: the network time limit of the whole check is 1.2 s. A lookup is not started with less than 0.8 s left
-  (`MIN_REQUEST_SECONDS`), and every request started gets all the time left as its timeout (so at least 0.8 s, at most
-  20 s), so that a slightly slow answer is not cut into an unknown outcome. Ledger, operation and commit work come on top
-  (normally +50–150 ms). `completed` is therefore later by up to about 1.2 s plus that.
+  admitted, or a run whose profile gives tools less than 2000 characters of output (the call's limit), is refused before
+  any operation is prepared: no reserve, no claim, every name unverified.
+- Time: the check's total time limit is 1.2 s, ledger and operation work of each lookup included. A lookup is not
+  started with less than 0.8 s left (`MIN_REQUEST_SECONDS`), and every request started gets all the time left as its
+  timeout (so at least 0.8 s, at most 20 s), so that a slightly slow answer is not cut into an unknown outcome. Only the
+  last lookup's ledger finish (RECEIVED, settle) and the effect's commit can run past 1.2 s (normally +50–150 ms).
+  `completed` is therefore later by up to about 1.2 s plus that.
 - Each unknown outcome keeps its INTENT and its ¥1 place hold (authorization ledger, shared by all tools within ¥500).
   Estimate under assumed latency distributions (no single-call timing exists for Hong Kong):
   `eval/place_check/unknown_rate.py` (offline, the real `check()` timing over a simulated clock); results in the PR. With
-  the 0.8 s rule at most about two lookups fit in 1.2 s, so a plan checks its first one or two distinct names.
+  the 0.8 s rule at most about two lookups fit in the 1.2 s total, so a plan checks its first one or two distinct names.
 - Two kinds of failure:
   - **Optional, swallowed.** Whatever is a failure of this optional effect only: the AMap request of one lookup started and
     its outcome is not known (`unknown`, that lookup and the names after it; no further lookup), no result, a different name,
     a provider error (received), a quota or guard refusal, no time left, any other ordinary error. The names stay
-    unverified, or nothing is committed; the save and `completed` are exactly as with the switch off.
+    unverified, or nothing is committed; the save and `completed` are exactly as with the switch off. `unknown` covers
+    only the exchange with AMap and the reading of its answer: a transport failure, an answer that cannot be read, or a
+    transport result that is not `received`. That includes `rejected` (refused by the transport's own checks before the
+    connection, so most likely never sent): the INTENT is written and nothing proves the request was not sent, so it is
+    kept as unknown, conservatively.
   - **Not swallowed.** Every other budget outcome that is not known (the run ledger's claim or settle, the authorization
-    ledger's receipt write, the authority), and a stopped run, a denial or an unavailable lease (the worker's
-    `_NEVER_SWALLOWED`): raised as they are. The trip is already committed; the run ends by the worker's own rules for those.
+    ledger's INTENT or RECEIVED write, the authority, the request preparation, the credentials, the evidence record —
+    any failure there, an OSError, ValueError or database error included, is a plain budget-unknown), and a stopped run,
+    a denial or an unavailable lease (the worker's `_NEVER_SWALLOWED`): raised as they are. The trip is already committed;
+    the run ends by the worker's own rules for those.
 - The audit line `LIO_PLACE_CHECK` carries counts (matched, unverified, quota, guard, timeout, error, unknown,
   skipped_generic) and milliseconds only, never a place name.
 - With the switch on, the status probe (LIO-TIMELINE-STATUS-V1.md) sees the run's `revision` grow by one more (the effect)
