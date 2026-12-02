@@ -77,10 +77,17 @@ LIO_SWITCHES=frozenset({
 # into api.env/worker.env (after two releases, per the roster rule) the file value wins over any leftover
 # common.env copy, because os.environ.update(values) runs last. Anything not listed here is still refused.
 PERF_SWITCHES_API=frozenset({
-    'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES'})
+    'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
+    # #2196 later perf switches (#2224 #2225): names only.
+    'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
+    'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER'})
 PERF_SWITCHES_WORKER=frozenset({
     'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
-    'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE'})
+    'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
+    # #2196 later perf switches (#2222 #2226 and this change): names only, still optional and off by default.
+    'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
+    'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
+    'CJ_GUARD_AMAP_OPEN_SECONDS'})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -247,6 +254,7 @@ class Runtime:
     demo_subjects:frozenset=frozenset()
     demo_next_context:LocalRunContext|None=None
     demo_later_contexts:tuple=()
+    worker:bool=False
     _database:SupabaseTestDatabase|None=field(default=None,init=False)
 
     @classmethod
@@ -331,7 +339,7 @@ class Runtime:
             later=demo_later_periods(context,now);context,next_context=demo_periods(context,now)
         return cls(auth,context,context_path,descriptors,typed_memory,frozenset(subjects),memory_runtime,
                    typed_message_subjects,assembly_subjects,assembly_run_credential_subjects,assembly_model_stream_subjects,
-                   demo_subjects,next_context,later)
+                   demo_subjects,next_context,later,worker=worker)
 
     @property
     def planning_subjects(self):
@@ -348,7 +356,9 @@ class Runtime:
         if self._database is None:
             from cj_api.composition import CompositionUnavailable
             from cj_api.supabase_test_database import parse_pool_size
-            try:pool_size=parse_pool_size(os.environ.get('CJ_BETA_DB_POOL_SIZE'))
+            # #2196: the worker may take its own (larger) pool; absent, both processes keep the shared size.
+            name='CJ_BETA_DB_POOL_SIZE_WORKER' if self.worker and 'CJ_BETA_DB_POOL_SIZE_WORKER' in os.environ else 'CJ_BETA_DB_POOL_SIZE'
+            try:pool_size=parse_pool_size(os.environ.get(name))
             except CompositionUnavailable:raise ValueError('bounded_beta_runtime_pool_required') from None
             local=local_database_target()
             ca=None if local else os.environ['CJ_SUPABASE_CA_FILE']
@@ -401,7 +411,7 @@ class Runtime:
 
             def lio_memory_factory(boundary):
                 candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory)
-                return LioMemoryCards(candidates.collection,candidates.current)
+                return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
         lio_undo_sources=None
         if self.demo_subjects:
@@ -447,12 +457,14 @@ class Runtime:
             current_authorization(local_socket=local_database_target())
             require_environment()
 
+        lio_reads=lio_read_lease_paths()
+
         @app.middleware('http')
         async def retirement_lease(request,call_next):
             path=request.url.path
             if ((request.method=='POST' and path in ('/v1/messages','/v2/messages'))
                     or (request.method=='GET' and (path in ('/v1/run-events','/v2/run-events')
-                        or self.typed_memory is not None and path=='/v2/memories'))):
+                        or self.typed_memory is not None and path=='/v2/memories' or path in lio_reads))):
                 with permit_retirement_read_lease(database,require_current):
                     return await call_next(request)
             return await call_next(request)
@@ -462,6 +474,19 @@ class Runtime:
         if self._database is not None:self._database.close()
         for fd in self.descriptors:os.close(fd)
         self.descriptors.clear()
+
+
+LIO_READ_PATHS=frozenset({'/v1/lio/timeline','/v2/lio/timeline','/v3/lio/timeline','/v2/lio/messages','/v3/lio/messages'})
+
+
+def lio_read_lease_paths():
+    """CJ_LIO_READ_LEASE=1: the Lio read-only GETs join the existing retirement read lease (default off: none do).
+
+    Each admission check still reads the current retirement state; only the per-check connection is shared.
+    """
+    value=os.environ.get('CJ_LIO_READ_LEASE','0')
+    if value not in ('0','1'):raise ValueError('explicit_lio_read_lease_0_or_1_required')
+    return LIO_READ_PATHS if value=='1' else frozenset()
 
 
 def runtime_transaction(cursor):

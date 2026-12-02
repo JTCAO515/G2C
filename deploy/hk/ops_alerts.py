@@ -195,7 +195,14 @@ def _container_problem(name, state):
         if status == 'healthy':
             return None
         return 'health=%s' % (status if status in ('starting', 'unhealthy') else 'none')
-    return 'restarting' if state.get('Restarting') is not False else None
+    if state.get('Restarting') is not False:
+        return 'restarting'
+    # #2196: once the worker has its heartbeat healthcheck, an 'unhealthy' worker (stale or not-ready heartbeat)
+    # counts too. 'starting' (first 60 s) and a worker without a healthcheck keep the old behaviour.
+    health = state.get('Health')
+    if isinstance(health, dict) and health.get('Status') == 'unhealthy':
+        return 'health=unhealthy'
+    return None
 
 
 def container_conditions(counts, inspect, backup_active, info=None):

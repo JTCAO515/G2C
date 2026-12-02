@@ -38,7 +38,7 @@ services:
   postgres:
     image: postgres:17
     entrypoint: !reset []
-    command: [postgres, -c, listen_addresses=, -c, unix_socket_directories=/run/g2c-pg, -c, unix_socket_permissions=0777, -c, max_connections=100]
+    command: [postgres, -c, listen_addresses=, -c, unix_socket_directories=/run/g2c-pg, -c, unix_socket_permissions=0777, -c, "max_connections=${RIG_PG_MAXCONN:-100}"]
     user: !reset null
     cap_drop: !reset []
     security_opt: !reset []
@@ -132,6 +132,18 @@ services:
   caddy:
     profiles: [parked]
     depends_on: !reset {}
+  exporter:
+    image: g2c-perf:operator
+    profiles: [backup]
+    entrypoint: [python, -B, /perf/rig/online_export.py]
+    environment: {PYTHONPATH: "/app:/app/scripts", CJ_BACKUP_ONLINE: "${RIG_BACKUP_ONLINE:-1}", RIG_INFLATE_ROWS: "${RIG_INFLATE_ROWS:-0}"}
+    volumes:
+      - ./rig:/perf/rig:ro
+      - ./.rig:/rig:ro
+      - secrets:/run/secrets:ro
+      - pgsock:/run/g2c-pg
+      - control:/control
+    restart: "no"
   loadgen:
     image: *rig-image
     profiles: [load]

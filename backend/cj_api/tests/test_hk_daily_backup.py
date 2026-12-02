@@ -20,7 +20,7 @@ case "$*" in
         if [ "$ACTIVE_BACKUP" = yes ]; then echo original-backup-id; fi ;;
     *" stop api worker") echo stop >> "$TRACE"; exit "$STOP" ;;
     *" --check-release") echo verify >> "$TRACE"; exit "$VERIFY" ;;
-    *" run --rm --no-deps backup")
+    *" run -e CJ_BACKUP_ONLINE=0 --rm --no-deps backup")
         echo backup >> "$TRACE"
         if [ "$BACKUP" = term ]; then kill -TERM "$PPID"; sleep 1; exit 1; fi
         exit "$BACKUP" ;;

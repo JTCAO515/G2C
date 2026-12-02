@@ -1,3 +1,5 @@
+import CJMessageClient
+import CJMessageHTTP
 import Foundation
 #if canImport(UIKit)
 import UIKit
@@ -19,6 +21,38 @@ enum LioAdaptivePollingFeature {
     }
 }
 
+/// 58.2 perf: the status probe (LIO-timeline-status.1) behind `G2CTimelineProbeEnabled`. Off unless the build says YES, and
+/// then only with adaptive polling on as well: the probe is a mode of the adaptive observer, never of the fixed one. With
+/// the flag off nothing is probed and the observer is exactly the adaptive one.
+enum LioTimelineProbeFeature {
+    static let infoKey = "G2CTimelineProbeEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+
+    /// The probe applies only when both switches are on.
+    static func applies(adaptive: Bool, probe: Bool) -> Bool { adaptive && probe }
+
+    static var enabledInBuild: Bool {
+        guard LioAdaptivePollingFeature.enabledInBuild else { return false }
+        if enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey)) { return true }
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments.contains("--lio-timeline-probe-preview")
+        #else
+        return false
+        #endif
+    }
+}
+
+/// Remembers, for the App session, that the server has no status probe (404), so a later observation does not ask again.
+/// A restart asks again once. Shared by every observation of the process; tests pass their own.
+final class LioProbeAvailability: @unchecked Sendable {
+    static let shared = LioProbeAvailability()
+    private let lock = NSLock()
+    private var missing = false
+
+    var isUnavailable: Bool { lock.withLock { missing } }
+    func markUnavailable() { lock.withLock { missing = true } }
+}
+
 /// What the observer needs to poll adaptively. The service layer knows nothing of UIKit: the foreground check is a closure.
 struct LioAdaptivePolling: Sendable {
     var tuning: LioPollSchedule.Tuning = .standard
@@ -26,8 +60,49 @@ struct LioAdaptivePolling: Sendable {
     var isForeground: @Sendable () -> Bool = { true }
     /// A random draw in 0..<1 for the failure backoff.
     var jitter: @Sendable () -> Double = { Double.random(in: 0..<1) }
+    /// The status probe (LIO-timeline-status.1); nil (the default) means none: adaptive full reads only.
+    var probe: LioStatusProbe?
+    var probeAvailability: LioProbeAvailability = .shared
 
-    static func standard() -> Self { Self(isForeground: { LioForeground.shared.isForeground }) }
+    /// `probe` is used only when `LioTimelineProbeFeature` says both switches are on; its interval is 400 ms.
+    static func standard(probe: LioStatusProbe? = nil, probeSwitch: Bool = false) -> Self {
+        var value = Self(isForeground: { LioForeground.shared.isForeground })
+        if LioTimelineProbeFeature.applies(adaptive: true, probe: probeSwitch), let probe {
+            value.tuning.probeInterval = .milliseconds(400)
+            value.probe = probe
+        }
+        return value
+    }
+}
+
+extension LioService {
+    /// The probe of a signed client. Errors are mapped onto what the observer acts on; nothing is logged or noted, and the
+    /// client records no observation for it.
+    static func statusProbe(_ client: LioTimelineHTTP) -> LioStatusProbe {
+        statusProbe { conversationID in try await client.timelineStatus(conversationID: conversationID) }
+    }
+
+    static func statusProbe(
+        fetch: @escaping @Sendable (String?) async throws -> LioTimelineStatusWire.Status) -> LioStatusProbe {
+        { conversationID in
+            do {
+                let status = try await fetch(conversationID)
+                return status.latest.map { LioStatusReading(messageID: $0.messageID, revision: $0.revision, settled: $0.settled) }
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch let failure as LioTimelineStatusFailure {
+                switch failure {
+                case .unavailable: throw LioStatusProbeError.unavailable
+                case .rateLimited: throw LioStatusProbeError.rateLimited
+                case .sessionInvalid: throw LioStatusProbeError.sessionInvalid
+                }
+            } catch MessageHTTPFailure.credentialsUnavailable {
+                throw LioStatusProbeError.sessionInvalid
+            } catch RecoveryError.inactive {
+                throw LioStatusProbeError.sessionInvalid
+            }
+        }
+    }
 }
 
 /// The App's foreground state, from the system's own notifications (no UIKit outside this file). Elsewhere (macOS tests)

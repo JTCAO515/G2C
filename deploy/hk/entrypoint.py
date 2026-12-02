@@ -36,7 +36,14 @@ def _runtime_gate(database, runtime):
     authorization()
     local_postgres.require_serving(control())
     with database._open_runtime_connection() as connection:
-        release=checkpoint.require_release(connection,control())
+        if os.environ.get('CJ_BACKUP_ONLINE')=='1':
+            # Read leniently here: a malformed value must not close the gate (the backup refuses it). CJ_BACKUP_ONLINE=1: the export rotates the instance and rewrites release.json while serving.
+            # Read both behind the shared release barrier, as every runtime transaction does, so this gate
+            # never compares a committed rotation with the previous release file.
+            with connection.transaction():
+                connection.execute('SELECT pg_advisory_xact_lock_shared(%s)',(checkpoint.RELEASE_LOCK,))
+                release=checkpoint.require_release(connection,control())
+        else:release=checkpoint.require_release(connection,control())
     if runtime is not None and local_database_target():
         marker=checkpoint.verified(control()/'demo-schema52.json')
         if (marker['state']!='COMPLETE' or marker['lineage']!=release['lineage']
@@ -115,6 +122,9 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
         from .app_smoke_outer import create_capture,OuterMiddleware
         outer=create_capture(runtime,database,app_smoke_api_manifest)
         app.add_middleware(OuterMiddleware,observer=outer)
+    # #2196: optional admission limit (CJ_API_MAX_INFLIGHT), inside the access log so refusals are still logged.
+    from .admission import install as install_admission
+    install_admission(app)
     app.add_middleware(AccessLog,sink=Sink())
     import uvicorn
     try:

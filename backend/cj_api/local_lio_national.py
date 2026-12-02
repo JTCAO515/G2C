@@ -18,11 +18,11 @@ from .lio_city import CityReference,forms,_normalize
 from .lio_sourced_intake import BookingSourceUnclear
 from .lio_positive_trip import destination_query,destination_request,known_city_term,known_destination,supports
 from .lio_flow_intake import ReadOnlyPlanningData,ReadOnlyPlanningQuestion,parse_flow
-from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_sources_complete,keep_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
+from .lio_national_intake import Intake,NONPERSISTENT,fields_for,fixed_declarations_complete,fixed_sources_complete,keep_fixed,projection_reason,salvage_fixed,split_fixed,province_evidence,diagnostic_code,StartDateConflict,FixedTimezoneConflict,DateDurationConflict,DateSourceUnclear
 from .lio_planning_grounding import PlanningTurn,standalone_question,NUMBER,_number,PLAN_REQUEST,discussion_reply
 from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register,discuss
 from .rejected_intake_capture import capture_rejected_intake
-from .lio_fixed_partial import followup_text,nameable,partial_save_enabled
+from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
 from .lio_assistant_context import ASSISTANT_TURNS,assistant_context_enabled,interleave,read_replies
 
 CONTEXT='lio_planning_context.1:'
@@ -370,23 +370,59 @@ class NationalLioPlanning:
         system=intake_prompt(original.locale,turns,discussion_only=previous is not None and previous.get('status')=='different_trip',
                              scene=self.scene_context(binding,datetime.now(timezone.utc)))
         booking_unclear=False;question_fields=[];facts={};rejected=False
+        partial=partial_save_enabled(getattr(binding,'scope',None))
+        intake_aside=[];unnamed_aside=False   # CJ_LIO_FIXED_PARTIAL_SAVE: fixed items taken out of a refused intake
         read_only=ReadOnlyPlanningData()
+        from .lio_intake_skip import consult_flow,generic_first_question,skip_intake_enabled
+        skipped=(skip_intake_enabled(getattr(binding,'scope',None)) and getattr(binding,'message_sequence',None)==1
+                 and generic_first_question(text,turns=turns,refs=refs,previous=previous))
+        if skipped:
+            # A generic first question with no place, date or plan word: the intake can only answer "consult". Latency switch.
+            logging.getLogger('cj_usage.audit').info('LIO_INTAKE_SKIPPED run_id=%s',binding.run_id)
         with capture_rejected_intake(binding,check_running=lambda:worker._running(binding))as capture:
-            raw=''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
-                        (messages,system,worker.provider,len(turns)-1),message_refs=refs))
-            try:intake,question_fields,facts=parse_flow(raw,turns,refs,binding.message_id,previous,
-                schema=OptionalIntake,memory_offset=memory_offset,read_only=read_only)
+            raw=(json.dumps(consult_flow()) if skipped else
+                 ''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
+                        (messages,system,worker.provider,len(turns)-1),message_refs=refs)))
+            def parse(output):
+                return parse_flow(output,turns,refs,binding.message_id,previous,schema=OptionalIntake,
+                                  memory_offset=memory_offset,read_only=read_only,lenient_fixed=partial)
+
+            def without_fixed(error):
+                # CJ_LIO_FIXED_PARTIAL_SAVE, last resort at the intake: the same output without any fixed item. Their
+                # words (when they are the traveler's) are named in the follow-up; a refusal without them is a refusal.
+                nonlocal intake_aside,unnamed_aside
+                bare=strip_fixed_output(raw) if partial else None
+                if bare is None:return None
+                output,items=bare
+                try:parsed=parse(output)
+                except (DateSourceUnclear,BookingSourceUnclear,InvalidInput,ValueError,UnicodeError):return None
+                # An entry's words: its quote, or the entry itself when the model wrote a bare string (Opus review of #2234).
+                quotes=[item.get('quote') if type(item) is dict else item for item in items]
+                named=[q for q in dict.fromkeys(q for q in quotes if type(q) is str)
+                       if q.strip() and any(q in turn.text for turn in turns)]
+                intake_aside=[dict(description=q) for q in named]
+                unnamed_aside=any(type(q) is not str or q not in named for q in quotes)
+                logging.getLogger('cj_usage.audit').info('LIO_FIXED_INTAKE_SET_ASIDE run_id=%s code=%s count=%s named=%s',
+                    binding.run_id,diagnostic_code(error),len(items),len(intake_aside))
+                return parsed
+            try:intake,question_fields,facts=parse(raw)
             except DateSourceUnclear:
                 return self._answer(worker,binding,state,original.locale,
                     '这个日期表达我还拿不准，可以给出具体的年月日吗？',
                     'I am not sure which date that expression means. Could you give the year, month and day?')
             except BookingSourceUnclear as error:
-                intake=error.control;booking_unclear=True
+                retried=without_fixed(error)
+                if retried is None:intake=error.control;booking_unclear=True
+                else:intake,question_fields,facts=retried
             except (InvalidInput,ValueError,UnicodeError) as error:
-                logging.getLogger('cj_usage.audit').warning('LIO_INTAKE_REJECTED run_id=%s code=%s detail=%s output_sha256=%s output_bytes=%s',
-                    binding.run_id,diagnostic_code(error),getattr(error,'detail','')or'-',sha256(raw.encode('utf-8','surrogatepass')).hexdigest(),len(raw.encode('utf-8','surrogatepass')))
-                capture.reject(diagnostic_code(error),raw.encode('utf-8'))
-                rejected=True
+                retried=without_fixed(error)
+                if retried is not None:
+                    intake,question_fields,facts=retried
+                else:
+                    logging.getLogger('cj_usage.audit').warning('LIO_INTAKE_REJECTED run_id=%s code=%s detail=%s output_sha256=%s output_bytes=%s',
+                        binding.run_id,diagnostic_code(error),getattr(error,'detail','')or'-',sha256(raw.encode('utf-8','surrogatepass')).hexdigest(),len(raw.encode('utf-8','surrogatepass')))
+                    capture.reject(diagnostic_code(error),raw.encode('utf-8'))
+                    rejected=True
         if rejected:
             clarification=self._clarify_bare_destination(worker,binding,state,original.locale,text,previous)
             if clarification is not None:return clarification
@@ -585,12 +621,12 @@ class NationalLioPlanning:
             return self._answer(worker,binding,state,original.locale,
                 '请明确每项固定安排的名称、日期、时间、谁参加，以及哪一项确实已经预约；尚未保存。',
                 'Please name each fixed arrangement, its date, time, participants, and which reservation is confirmed; nothing has been saved.')
-        partial=partial_save_enabled(getattr(binding,'scope',None))
         if intake.fixed_detail_ambiguous and not partial:
             state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
             return self._answer(worker,binding,state,original.locale,
                 '请说明这条补充针对哪一项固定安排，并使用该安排的名称；尚未保存。',
                 'Please name the fixed arrangement this clarification applies to; nothing has been saved.')
+        dropped_fixed=list(intake_aside)   # CJ_LIO_FIXED_PARTIAL_SAVE: fixed items set aside before or by the projection; named
         try:
             fields,checked=fields_for(intake,city,message_id=binding.message_id,run_id=binding.run_id,
                                       source_text='\n'.join(t.text for t in turns))
@@ -599,22 +635,35 @@ class NationalLioPlanning:
             return self._answer(worker,binding,state,original.locale,
                 '行程开始日与已给的到达日不同，行程范围应从哪一天算起？',
                 'The trip start and arrival dates differ. Which date should define the itinerary range?')
-        except FixedTimezoneConflict:
-            state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
-            return self._answer(worker,binding,state,original.locale,
-                '这项固定安排的时区与目的地不同或不明确，请确认应使用哪个时区；尚未保存。',
-                'The fixed arrangement has a different or unclear timezone. Please confirm which timezone to use; nothing has been saved.')
+        except FixedTimezoneConflict as error:
+            # CJ_LIO_FIXED_PARTIAL_SAVE: an item whose timezone is unresolved (often a sightseeing wish the model marked as a
+            # fixed appointment, Hong Kong v2 plan2d 2026-12-02 05:00) is set aside and named like any refused item.
+            salvaged=salvage_fixed(intake,city,turns,binding) if partial else None
+            if salvaged is None:
+                state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
+                return self._answer(worker,binding,state,original.locale,
+                    '这项固定安排的时区与目的地不同或不明确，请确认应使用哪个时区；尚未保存。',
+                    'The fixed arrangement has a different or unclear timezone. Please confirm which timezone to use; nothing has been saved.')
+            intake,fields,checked,dropped_fixed=salvaged
+            logging.getLogger('cj_usage.audit').info('LIO_FIXED_PROJECTION_SALVAGED run_id=%s reason=fixed_timezone kept=%s dropped=%s',
+                binding.run_id,len(fields.get('fixed_items',[])),len(dropped_fixed))
         except DateDurationConflict:
             state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))
             return self._answer(worker,binding,state,original.locale,
                 '起止日期和天数对不上，你想按这个日期范围，还是按说的天数来安排？',
                 'The date range and day count do not match. Should I use the date range or the number of days you gave?')
-        except (InvalidInput,ValueError):
-            logging.getLogger('cj_usage.audit').warning(
-                'LIO_PLANNING_PROJECTION_REJECTED run_id=%s code=invalid_planning_fields',binding.run_id)
-            worker.lio_city_context=None
-            self._hold_rejected_context(worker,binding,state)
-            return None
+        except (InvalidInput,ValueError) as error:
+            salvaged=salvage_fixed(intake,city,turns,binding) if partial else None
+            if salvaged is None:
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_PLANNING_PROJECTION_REJECTED run_id=%s code=invalid_planning_fields reason=%s',
+                    binding.run_id,projection_reason(error))
+                worker.lio_city_context=None
+                self._hold_rejected_context(worker,binding,state)
+                return None
+            intake,fields,checked,dropped_fixed=salvaged
+            logging.getLogger('cj_usage.audit').info('LIO_FIXED_PROJECTION_SALVAGED run_id=%s reason=%s kept=%s dropped=%s',
+                binding.run_id,projection_reason(error),len(fields.get('fixed_items',[])),len(dropped_fixed))
         if not self.plan_and_save.supports_destination(binding,city):
             state=context(worker,binding,state,dict(authority='none',status='different_destination',city=resolution))
             return self._answer(worker,binding,state,original.locale,
@@ -672,21 +721,51 @@ class NationalLioPlanning:
         if partial and not missing and (questions or not complete_fixed or intake.fixed_detail_ambiguous):
             # CJ_LIO_FIXED_PARTIAL_SAVE: each fixed item on its own. The complete ones stay locked arrangements; the others are not
             # put into the saved itinerary (nothing invented, nothing dropped silently) and the answer asks about them.
-            kept,pending,uncovered=split_fixed(intake,fields,turns,city,ordinal_days=ordinal_days,bind_unbooked_self=True)
+            kept,pending,uncovered=split_fixed(intake,fields,turns,city,ordinal_days=ordinal_days,bind_unbooked_self=True,
+                                               dropped=dropped_fixed)
+            pending=[*(item.get('description') for item in dropped_fixed),*pending]
             reduced=keep_fixed(intake,kept)
             try:
                 reduced_fields,reduced_checked=fields_for(reduced,city,message_id=binding.message_id,run_id=binding.run_id,
                                                           source_text='\n'.join(t.text for t in turns))
             except (InvalidInput,ValueError,StartDateConflict,FixedTimezoneConflict,DateDurationConflict):
                 reduced_fields=None
-            if (reduced_fields is not None and nameable(pending)
+            if (reduced_fields is not None
                     and not [q for q in reduced_checked.get('questions',[]) if q['field']=='fixed_items']
                     and fixed_sources_complete(reduced,reduced_fields,turns,city,ordinal_days=ordinal_days,
                                                bind_unbooked_self=True,check_coverage=False)):
                 logging.getLogger('cj_usage.audit').info('LIO_FIXED_PARTIAL_SAVE run_id=%s kept=%s pending=%s uncovered=%s',
                     binding.run_id,len(kept),len(pending),uncovered)
                 intake,fields,questions,complete_fixed=reduced,reduced_fields,[],True
-                followup=followup_text(pending,original.locale,unmatched=uncovered) if pending or uncovered else ''
+                followup=followup_for(pending,original.locale,unmatched=uncovered or unnamed_aside) if pending or uncovered or unnamed_aside else ''
+        elif partial and (dropped_fixed or unnamed_aside) and not missing and not questions and complete_fixed:
+            # Every remaining fixed item is complete; the ones the projection refused are still named.
+            uncovered=not fixed_declarations_complete(dict(fields,fixed_items=[*fields.get('fixed_items',[]),*dropped_fixed]),turns)
+            followup=followup_for([item.get('description') for item in dropped_fixed],original.locale,unmatched=uncovered or unnamed_aside)
+        if (partial and not missing and (intake.fixed_detail_ambiguous or questions or not complete_fixed)
+                and (intake.extraction or {}).get('fields',{}).get('fixed_items')):
+            # CJ_LIO_FIXED_PARTIAL_SAVE, last resort: whatever stopped the fixed items (detail ambiguity, a question, an item
+            # that does not check out), set ALL of them aside, save the rest of the plan and name them. Only a plan that is
+            # refused even without any fixed item is refused.
+            every=list(intake.extraction['fields']['fixed_items'])
+            bare=keep_fixed(intake,[])
+            try:
+                bare_fields,bare_checked=fields_for(bare,city,message_id=binding.message_id,run_id=binding.run_id,
+                                                    source_text='\n'.join(t.text for t in turns))
+            except (InvalidInput,ValueError) as error:
+                logging.getLogger('cj_usage.audit').warning(
+                    'LIO_PLANNING_PROJECTION_REJECTED run_id=%s code=invalid_planning_fields reason=%s',
+                    binding.run_id,projection_reason(error))
+                worker.lio_city_context=None
+                self._hold_rejected_context(worker,binding,state)
+                return None
+            if not [q for q in bare_checked.get('questions',[]) if q['field']=='fixed_items']:
+                aside=[*dropped_fixed,*every]
+                uncovered=not fixed_declarations_complete(dict(bare_fields,fixed_items=aside),turns)
+                logging.getLogger('cj_usage.audit').info('LIO_FIXED_ALL_SET_ASIDE run_id=%s count=%s uncovered=%s',
+                    binding.run_id,len(aside),uncovered)
+                intake,fields,questions,complete_fixed=bare,bare_fields,[],True
+                followup=followup_for([item.get('description') for item in aside],original.locale,unmatched=uncovered or unnamed_aside)
         if intake.fixed_detail_ambiguous:
             # Partial save was not taken (the reduced plan did not check out): the ambiguity still stops it, exactly as without the switch.
             state=context(worker,binding,state,dict(authority=authority,status='needs_details',city=resolution))

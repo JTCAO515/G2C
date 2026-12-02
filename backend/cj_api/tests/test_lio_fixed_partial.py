@@ -8,7 +8,7 @@ from dataclasses import replace
 
 from cj_api.lio_fixed_partial import MAX_NAME_CHARS, MAX_NAMES, followup_text, nameable, partial_save_enabled
 from cj_api.local_app import ISSUER, scope_for
-from test_lio_planning_flow import context, flow, original, run
+from test_lio_planning_flow import answer, context, flow, original, run
 
 FIRST = '去成都玩三天'
 DATE_REPLY = '从明天开始。'
@@ -168,34 +168,49 @@ class PartialSave(unittest.TestCase):
         self.assertEqual(len(published), 1, events)
         self.assertIn('「第三天晚上参加婚礼」', published[0][3].followup)
 
-    def test_more_items_than_can_be_named_keeps_the_old_question(self):
+    def test_more_items_than_can_be_named_save_with_the_generic_sentence(self):
+        # Coordinator, 2026-12-02: never "nothing saved" for fixed items; too many to name are still mentioned, never cut.
         names = ['第一天去第%d个地方' % n for n in range(MAX_NAMES + 1)]
         items = [loose_item(q, q) for q in names]
         with self.patched():
             published, events, _, _ = scenario(items, tail='，'.join(names) + '。', env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
-        self.assertEqual(published, [])
-        self.assertTrue(any(kind == 'completed' for kind, _ in events))
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertIn('你提到的固定安排我还没排进去', followup)
+        self.assertNotIn('「', followup)
 
-    def test_a_long_item_is_never_cut_it_keeps_the_old_question(self):
-        # Opus re-review of #2212: wishes and a booked dinner merged into one long quote must not be shown cut before "no need to reply".
+    def test_a_long_item_is_never_cut_it_is_mentioned_generically(self):
+        # Opus re-review of #2212: a long quote merging wishes and a booked dinner is never shown cut before "no need to reply".
         quote = '第一天故宫和景山，第二天上午颐和园、下午圆明园，第二天晚上还要去王府井和南锣鼓巷逛逛，第三天中午后海，第三天晚上7点锦里吃饭已经订好了位子'
         self.assertGreater(len(quote), MAX_NAME_CHARS)
         with self.patched():
             published, events, _, _ = scenario([loose_item('故宫', quote)], tail=quote + '。', env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
-        self.assertEqual(published, [])
-        self.assertTrue(any(kind == 'completed' for kind, _ in events))
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertNotIn(quote, [item['description'] for item in details.fields['fixed_items']])
+        self.assertIn('你提到的固定安排我还没排进去', details.followup)
+        self.assertNotIn('…', details.followup)
+        self.assertNotIn('就不用管', details.followup)
 
-    def test_an_ambiguous_detail_still_stops_when_the_partial_plan_is_not_taken(self):
+    def test_when_partial_save_cannot_settle_the_items_all_are_set_aside_and_named(self):
+        # Coordinator's last resort: whatever stops the fixed items (here an ambiguous detail and an item that never checks
+        # out), every fixed item is set aside, the rest of the plan is saved and the items are named.
         import cj_api.local_lio_national as national
         real = national.parse_flow
 
         def ambiguous(*args, **kwargs):
             intake, fields, facts = real(*args, **kwargs)
             return replace(intake, fixed_detail_ambiguous=True), fields, facts
-        with self.patched(), patch.object(national, 'parse_flow', ambiguous), patch.object(national, 'nameable', lambda d: False):
+        with self.patched(), patch.object(national, 'parse_flow', ambiguous), \
+                patch.object(national, 'fixed_sources_complete', lambda *a, **k: False), \
+                self.assertLogs('cj_usage.audit', level='INFO') as logs:
             published, events, _, _ = scenario((), env={'CJ_LIO_FIXED_PARTIAL_SAVE': '1'})
-        self.assertEqual(published, [])                                  # the whole plan would check out: the ambiguity still stops it
-        self.assertIn('请说明这条补充针对哪一项固定安排', json.dumps(events, ensure_ascii=False))
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertEqual(details.fields.get('fixed_items', []), [])
+        self.assertIn('「' + MEETUP, details.followup)
+        self.assertIn('LIO_FIXED_ALL_SET_ASIDE', '\n'.join(logs.output))
+        self.assertNotIn('请说明这条补充', json.dumps(events, ensure_ascii=False))
 
     def test_nothing_incomplete_means_no_followup_and_the_normal_save(self):
         with self.patched():
@@ -236,3 +251,187 @@ class RealArrangementsAreNeverLostWithoutAWord(unittest.TestCase):
                     self.assertIn('行程已经保存', details.followup)
                 else:
                     self.assertIn('Your itinerary is saved', details.followup)
+
+
+class ProjectionRefusal(unittest.TestCase):
+    """Hong Kong v3 plan3, 2026-12-02: LIO_PLANNING_PROJECTION_REJECTED code=invalid_planning_fields, no Trip. The projection
+    (fields_for) refused the whole request before partial save could judge the items one by one."""
+
+    def refusing(self, marker, *, always=False):
+        import cj_api.lio_national_intake as intake_module
+        import cj_api.local_lio_national as national
+        real = intake_module.fields_for
+
+        def fields_for(intake, *args, **kwargs):
+            items = intake.extraction['fields'].get('fixed_items', [])
+            if always or any(marker in item['description'] for item in items):
+                from cj_needs.domain import InvalidInput
+                raise InvalidInput('unbound fixed arrangement')
+            return real(intake, *args, **kwargs)
+        return patch.object(intake_module, 'fields_for', fields_for), patch.object(national, 'fields_for', fields_for)
+
+    def run_case(self, marker, *, on=True, always=False):
+        first, second = self.refusing(marker, always=always)
+        with first, second, patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: on), \
+                self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            published, events, _, _ = scenario([loose_item('颐和园', '第二天颐和园')], tail=WISH_TEXT, env={})
+        return published, events, '\n'.join(logs.output)
+
+    def test_off_the_refusal_is_unchanged_and_now_says_why(self):
+        published, _, logs = self.run_case('颐和园', on=False)
+        self.assertEqual(published, [])
+        self.assertIn('LIO_PLANNING_PROJECTION_REJECTED', logs)
+        self.assertIn('reason=unbound_fixed', logs)
+        self.assertNotIn('颐和园', logs)
+
+    def test_on_the_refused_item_is_set_aside_named_and_the_rest_is_saved(self):
+        published, events, logs = self.run_case('颐和园')
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertNotIn('第二天颐和园', [item['description'] for item in details.fields['fixed_items']])
+        self.assertEqual(len(details.fields['fixed_items']), 1)                # the complete meetup stays locked
+        self.assertIn('「第二天颐和园」', details.followup)
+        self.assertIn('行程已经保存', details.followup)
+        self.assertIn('LIO_FIXED_PROJECTION_SALVAGED', logs)
+        self.assertIn('dropped=1', logs)
+        self.assertNotIn('颐和园', logs)
+
+    def test_a_refusal_that_is_not_about_the_fixed_items_is_still_refused(self):
+        published, _, logs = self.run_case('', always=True)
+        self.assertEqual(published, [])
+        self.assertIn('LIO_PLANNING_PROJECTION_REJECTED', logs)
+        self.assertNotIn('SALVAGED', logs)
+
+    def run_real(self, items, tail, *, on=True):
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: on), \
+                self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            published, events, _, _ = scenario(items, tail=tail, env={})
+        return published, events, '\n'.join(logs.output)
+
+    def test_two_items_quoting_the_same_words_no_longer_stop_the_plan(self):
+        # Opus review of #2234: the model gives 故宫 and 景山 the one quote 「第一天故宫和景山」; the projection refuses the pair as a
+        # duplicate though each projects alone (the real fields_for, nothing patched). Very likely Hong Kong v3 plan3.
+        items = [loose_item('故宫', '第一天故宫和景山'), loose_item('景山', '第一天故宫和景山')]
+        published, _, logs = self.run_real(items, WISH_TEXT, on=False)
+        self.assertEqual(published, [])
+        self.assertIn('reason=duplicate_fixed', logs)
+        published, events, logs = self.run_real(items, WISH_TEXT)
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertEqual(followup.count('「第一天故宫和景山」'), 1)
+        self.assertIn('LIO_FIXED_PROJECTION_SALVAGED', logs)
+        self.assertNotIn('故宫', logs)
+
+    def test_a_complete_twin_does_not_carry_the_other_arrangement_silently(self):
+        # Opus re-review of #2234: one sentence, two items; the meetup is complete and would be locked, the ticketed palace
+        # visit is set aside as its duplicate. Neither may be locked while the other is lost: the words are named once.
+        quote = '第一天我9:00–10:00要在酒店集合，之后去故宫，门票已经买好了，这项安排已确定，保持不变'
+        twin = meetup_item()
+        twin.update(label='酒店集合', quote=quote)
+        published, events, logs = self.run_real([twin, loose_item('故宫', quote)], quote + '。')
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertNotIn(quote, [item['description'] for item in details.fields['fixed_items']])
+        self.assertEqual(details.followup.count('「' + quote + '」'), 1)
+        self.assertNotIn('另外', details.followup)
+
+    def test_a_set_aside_item_and_an_incomplete_item_are_both_named(self):
+        first, second = self.refusing('颐和园')
+        with first, second, patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario([loose_item('颐和园', '第二天颐和园'), loose_item('故宫', '第一天故宫和景山')],
+                                               tail=WISH_TEXT, env={})
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertIn('「第二天颐和园」', followup)                          # set aside by the projection
+        self.assertIn('「第一天故宫和景山」', followup)                      # incomplete, judged by partial save
+        self.assertNotIn('另外', followup)
+
+    def test_a_set_aside_item_that_was_declared_fixed_is_named_not_reported_as_missing(self):
+        quote = '第二天颐和园，这项安排已确定，保持不变'
+        first, second = self.refusing('颐和园')
+        with first, second, patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario([loose_item('颐和园', quote)], tail=quote + '。', env={})
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertIn('「' + quote + '」', followup)
+        self.assertNotIn('另外', followup)
+
+    def test_the_reason_is_a_code_word_never_the_message(self):
+        from cj_api.lio_national_intake import projection_reason
+        self.assertEqual(projection_reason(ValueError('unbound fixed arrangement')), 'unbound_fixed')
+        self.assertEqual(projection_reason(ValueError('duplicate item')), 'duplicate_fixed')
+        other = projection_reason(ValueError('value 第二天颐和园 is not allowed'))
+        self.assertRegex(other, r'^other_[0-9a-f]{12}$')
+
+
+class ModelConflicts(unittest.TestCase):
+    """Hong Kong 2026-12-02 05:00 with step 8: v3 plan3 intake refused (unknown_known_conflict), v2 plan2d answered the
+    timezone question (FixedTimezoneConflict). Both stop at a fixed wish the model structured inconsistently."""
+
+    def run_case(self, item, *, on):
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: on), \
+                self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            published, events, _, _ = scenario([item], tail=WISH_TEXT, env={})
+        return published, events, '\n'.join(logs.output)
+
+    def test_a_value_also_declared_unknown_is_dropped_and_the_item_named(self):
+        item = loose_item('颐和园', '第二天颐和园', start_time='10:00', unknown_fields=['start_date', 'start_time', 'end_time'])
+        published, _, logs = self.run_case(item, on=False)
+        self.assertEqual(published, [])
+        self.assertIn('code=unknown_known_conflict', logs)
+        published, events, logs = self.run_case(item, on=True)
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertNotIn('第二天颐和园', [i['description'] for i in details.fields['fixed_items']])
+        self.assertIn('「第二天颐和园」', details.followup)
+        self.assertIn('LIO_INTAKE_FIXED_UNKNOWN_KNOWN_DROPPED', logs)
+        self.assertNotIn('颐和园', logs)
+
+    def test_a_bare_string_entry_is_named_or_mentioned_never_dropped(self):
+        # Opus review of #2234 (round 5, P1): the model wrote a string instead of an object; the intake is refused, the bare
+        # reparse used to keep only objects and the arrangement vanished.
+        tail = WISH_TEXT + '第二天晚上参加婚礼。'
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario(['第二天晚上参加婚礼'], tail=tail, env={})
+        self.assertEqual(len(published), 1, events)
+        self.assertIn('「第二天晚上参加婚礼」', published[0][3].followup)
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: True):
+            published, events, _, _ = scenario(['一个模型自己写的安排'], tail=tail, env={})
+        self.assertEqual(len(published), 1, events)
+        followup = published[0][3].followup
+        self.assertNotIn('一个模型自己写的安排', followup)                  # not the traveler's words: never shown
+        self.assertTrue('你提到的固定安排我还没排进去' in followup or '你还提到了一项已经确定的安排' in followup, followup)
+        with patch('cj_api.local_lio_national.partial_save_enabled', side_effect=lambda scope: False):
+            published, _, _, _ = scenario(['第二天晚上参加婚礼'], tail=tail, env={})
+        self.assertEqual(published, [])                                    # switch off: refused as before
+
+    def test_a_contradicted_lock_never_turns_an_item_into_a_dropped_wish(self):
+        # Opus review of #2234 (P1): locked=True also declared unknown; dropping the value first made the wish rule delete the
+        # item silently. The wish rule now runs before, so the item stays, is incomplete and is named.
+        item = loose_item('颐和园', '第二天颐和园', kind='intent', locked=True,
+                          unknown_fields=['start_date', 'start_time', 'end_time', 'locked'])
+        published, events, logs = self.run_case(item, on=True)
+        self.assertEqual(len(published), 1, events)
+        self.assertIn('「第二天颐和园」', published[0][3].followup)
+        self.assertNotIn('WISH_ITEMS_DROPPED', logs)
+
+    def test_a_booking_also_declared_unknown_is_dropped_and_the_item_named(self):
+        item = loose_item('颐和园', '第二天颐和园', locked=True, unknown_fields=['start_date', 'start_time', 'end_time', 'booking_status'],
+                          booking_evidence=dict(status='booked', source_index=1, quote='第二天颐和园'))
+        published, _, logs = self.run_case(item, on=False)
+        self.assertEqual(published, [])
+        published, events, logs = self.run_case(item, on=True)
+        self.assertEqual(len(published), 1, events)
+        self.assertIn('「第二天颐和园」', published[0][3].followup)
+
+    def test_an_unresolved_timezone_on_a_wish_is_set_aside_and_named(self):
+        item = loose_item('颐和园', '第二天颐和园', unknown_fields=['start_date', 'start_time', 'end_time', 'start_timezone'])
+        published, events, _ = self.run_case(item, on=False)
+        self.assertEqual(published, [])
+        self.assertIn('时区', answer(events))
+        published, events, logs = self.run_case(item, on=True)
+        self.assertEqual(len(published), 1, events)
+        details = published[0][3]
+        self.assertIn('「第二天颐和园」', details.followup)
+        self.assertEqual(len(details.fields['fixed_items']), 1)                # the complete meetup stays locked
+        self.assertIn('reason=fixed_timezone', logs)
