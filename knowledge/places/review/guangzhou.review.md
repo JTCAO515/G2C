@@ -24,7 +24,7 @@
 
 ### 广州白云国际机场 · Guangzhou Baiyun International Airport  `pl_gz_can`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（广州白云国际机场，机场大道东888号，23.377894,113.304651）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.baiyunairport.com/guide/terminals?urlKey=terminals_en
@@ -32,7 +32,7 @@
 
 ### 广州白云站 · Guangzhou Baiyun Railway Station  `pl_gz_guangzhoubaiyun`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（广州白云站，石槎路与潭涌路交叉口东南侧(石潭地铁站出入口旁)，23.19091,113.246341）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html
@@ -40,7 +40,7 @@
 
 ### 广州北站 · Guangzhou North Railway Station  `pl_gz_guangzhoubei`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（广州北站，站前路1号，23.377273,113.203846）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtj.gz.gov.cn/gkmlpt/content/8/8494/post_8494489.html
@@ -48,7 +48,7 @@
 
 ### 广州东站 · Guangzhou East Railway Station  `pl_gz_guangzhoudong`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（广州东站，东站路1号，23.150588,113.324964）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html
@@ -56,7 +56,7 @@
 
 ### 广州南站 · Guangzhou South Railway Station  `pl_gz_guangzhounan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（广州南站，石山大道南中15号，22.988344,113.269097）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html
@@ -64,7 +64,7 @@
 
 ### 广州站 · Guangzhou Railway Station  `pl_gz_guangzhouzhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（广州站，流花街道环市西路159号，23.149243,113.257331）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html
@@ -72,7 +72,7 @@
 
 ### 新塘站 · Xintang Railway Station  `pl_gz_xintang`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（广州新塘站，新塘地铁站E3口步行120米，23.134057,113.606262）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html
@@ -80,7 +80,7 @@
 
 ### 广东美术馆（白鹅潭馆区） · Guangdong Museum of Art (Bai'etan)  `pl_gz_guangdong_meishuguan`
 - attraction/museum · main · 分数 36 · 荔湾区
-- 高德：未查询
+- 高德：名称一致（广东美术馆(白鹅潭馆区)，白鹅潭南路19号，23.101031,113.240088）
 - 简介：在白鹅潭看广东美术馆的展览 / See exhibitions at Guangdong Museum of Art in Bai'etan.
 - 开放时间：周二至周日09:00–17:00，16:30停止入场。通常周一闭馆，法定节假日除外。
 - 来源：https://www.gdmoa.org/visitor_guide/
@@ -89,7 +89,7 @@
 
 ### 南越王博物院（王宫展区） · Nanyue King Museum (Palace Exhibition Area)  `pl_gz_nanyue_wanggong`
 - attraction/museum · main · 分数 36 · 越秀区
-- 高德：未查询
+- 高德：名称一致（南越王博物院(王宫展区)，中山四路316号，23.126878,113.269853）
 - 简介：在王宫展区看老广州地下的宫苑遗迹 / Explore buried palace garden remains at the Nanyue Palace site.
 - 开放时间：周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。
 - 来源：https://duc.nywmuseum.org.cn/News/VisitIndex/Visit
@@ -98,7 +98,7 @@
 
 ### 南越王博物院（王墓展区） · Nanyue King Museum (Tomb Exhibition Area)  `pl_gz_nanyue_wangmu`
 - attraction/museum · main · 分数 36 · 越秀区
-- 高德：未查询
+- 高德：名称一致（南越王博物院(王墓展区)，解放北路867号(地铁2号线越秀公园站E出口步行150米)，23.137823,113.261015）
 - 简介：在南越王墓展区结合墓址看出土器物 / See finds from the Nanyue king's tomb near the burial site.
 - 开放时间：周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。
 - 来源：https://duc.nywmuseum.org.cn/News/VisitIndex/Visit
@@ -143,7 +143,7 @@
 
 ### 广东省博物馆 · Guangdong Museum  `pl_gz_guangdong_bowuguan`
 - attraction/museum · main · 分数 34 · 天河区
-- 高德：未查询
+- 高德：名称一致（广东省博物馆，珠江东路2号(大剧院地铁站B口步行180米)，23.114763,113.326369）
 - 简介：在粤博把地方历史与工艺串起来看 / Explore Guangdong's history and crafts at the provincial museum.
 - 开放时间：周二至周日09:00–17:00，周一闭馆。
 - 来源：https://www.gdmuseum.org.cn/col843/
@@ -161,7 +161,7 @@
 
 ### 广州塔 · Canton Tower  `pl_gz_guangzhou_ta`
 - attraction/landmark · main · 分数 34 · 海珠区
-- 高德：未查询
+- 高德：名称一致（广州塔，阅江西路222号，23.106428,113.324521）
 - 简介：从珠江边看广州塔的收腰轮廓 / See Canton Tower's narrow waist above the Pearl River.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11108636.html
@@ -268,7 +268,7 @@
 
 ### 广州大学城雅乐轩酒店 · Aloft Guangzhou University Park  `pl_gz_daxuechengyuelexuan`
 - hotel/hotel · main · 分数 31 · 番禺区
-- 高德：未查询
+- 高德：名称一致（广州大学城雅乐轩酒店，小谷围街立德街66号，23.039546,113.405935）
 - 简介：小谷围岛上的住宿，可经大学城南站出行。 / An island stay near Higher Education Mega Center South station.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/overview/
@@ -324,7 +324,7 @@
 
 ### 广州太古汇 · Taikoo Hui Guangzhou  `pl_gz_gztkh_shops`
 - shopping/mall · main · 分数 30 · 天河区
-- 高德：未查询
+- 高德：名称相近（太古汇，天河路383号(地铁3号线石牌桥站D出口)，23.134218,113.332479）
 - 简介：在石牌桥一带集中逛时装、美妆与设计生活门店。 / Browse fashion, beauty and design shops near Shipaiqiao.
 - 开放时间：—
 - 来源：https://www.taikoohui.com/zh-cn/
@@ -340,7 +340,7 @@
 
 ### 天河城购物中心 · TEEMALL  `pl_gz_teemall_tianhe`
 - shopping/mall · main · 分数 30 · 天河区
-- 高德：未查询
+- 高德：名称相近（天河城，天河南街道南一路社区天河路208号，23.132291,113.322642）
 - 简介：体育西路一带可在同一座商场购物、休息与吃饭。 / A Tianhe mall for shopping, a break and a meal near Tiyu Xilu.
 - 开放时间：—
 - 来源：https://www.teemall.com.cn/gzthcgwzx/txfw/jtzn/index.html
@@ -396,7 +396,7 @@
 
 ### 意珍餐厅（珠江西路） · Caffe Mondo  `pl_gz_yizhen_zhujiangxi`
 - food/western · main · 分数 29 · 天河区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（广州四季酒店·Caffe Mondo意珍(广州四季酒店)，珠江新城珠江西路5号广州四季酒店72层，23.117436,113.323402）
 - 简介：想安排有江景的意式正餐，可考虑这一家。 / A high-floor Italian restaurant for a meal with river views.
 - 开放时间：—
 - 来源：https://www.fourseasons.com/guangzhou/dining/restaurants/caffe_mondo/

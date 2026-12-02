@@ -1,6 +1,6 @@
-# chongqing 收录审核（2026-11-28）
+# chongqing 收录审核（2026-12-02）
 
-共 154 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+共 234 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
 
 ## 第 1 批
 
@@ -41,15 +41,15 @@
 
 ### 重庆江北国际机场 · Chongqing Jiangbei International Airport  `pl_cq_ckg`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆江北国际机场，两路街道机场路，29.722563,106.657653）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/ywdt/jrcq/202512/t20251223_15262778.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 万州五桥机场 · Wanzhou Wuqiao Airport  `pl_cq_wxn`
-- hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- hub/airport · main · 分数 60 · 区未知
+- 高德：名称一致（万州五桥机场，机场路，30.79858,108.438368）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.caac.gov.cn/PHONE/GYMH/MHGK/GNYSJC/XNDQ/CQ/
@@ -57,7 +57,7 @@
 
 ### 重庆北站 · Chongqing North Railway Station  `pl_cq_chongqingbei`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆北站，昆仑大道51号附8号，29.609378,106.550953）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtj.cq.gov.cn/sy_240/bmdt/202101/t20210120_8788761.html
@@ -65,7 +65,7 @@
 
 ### 重庆东站 · Chongqing East Railway Station  `pl_cq_chongqingdong`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆东站，长生桥镇开城大道518号，29.484365,106.673014）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtysw.cq.gov.cn/sy_240/jdtp/202506/t20250627_14753977.html
@@ -73,7 +73,7 @@
 
 ### 重庆西站 · Chongqing West Railway Station  `pl_cq_chongqingxi`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆西站，新桥街道凤中路168号(重庆西站地铁站2号口步行440米)，29.500386,106.437901）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202607/t20260701_15791713.html
@@ -81,23 +81,23 @@
 
 ### 沙坪坝站 · Shapingba Railway Station  `pl_cq_shapingba`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（沙坪坝站，北站东路200号(沙坪坝地铁站7号口步行150米)，29.554118,106.460662）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202501/t20250113_14133075.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 万州北站 · Wanzhou North Railway Station  `pl_cq_wanzhoubei`
-- hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- hub/rail · main · 分数 58 · 区未知
+- 高德：名称一致（万州北站，天城街道高铁大道2号，30.862789,108.366965）
 - 简介：— / —
 - 开放时间：—
-- 来源：https://www.wz.gov.cn/zwxx_266/jdtp/202601/t20260127_15356567.html
+- 来源：https://www.wz.gov.cn/zwxx_266/jdtp/202604/t20260416_15614258.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 长江索道 · Yangtze River Cableway  `pl_cq_changjiang_suodao`
-- attraction/experience · main · 分数 37 · 渝中区
-- 高德：未查询
+- attraction/experience · main · 分数 49 · 渝中区
+- 高德：名称相近
 - 简介：坐长江索道从空中看重庆两岸 / Cross the Yangtze above the water on Chongqing's cableway.
 - 开放时间：3–11月08:00–22:00，法定节假日07:30–23:00。12月–次年2月08:00–21:00，法定节假日07:30–22:30。临时调整见运营公告。
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
@@ -121,6 +121,24 @@
 - 来源：https://jtj.cq.gov.cn/sy_240/bmdt/202505/t20250526_14656238.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 如家酒店（重庆北站高铁站店） · Home Inn Chongqing North Railway Station  `pl_cq_homeinn_chongqing_north_thail_extra`
+- hotel/hotel · main · 分数 34 · 渝北区
+- 高德：未查询
+- 简介：泰山大道东段，适合由重庆北站进出。 / On East Taishan Avenue for trips through Chongqing North.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/023013
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（重庆观音桥北滨路金源时代购物广场店） · Home Inn neo Chongqing Jinyuan Time Square  `pl_cq_homeinn_jinyuan_jiangbei_extra`
+- hotel/hotel · main · 分数 34 · 江北区
+- 高德：未查询
+- 简介：金源路店，在金源时代购物广场对面。 / On Jinyuan Road, across from Jinyuan Time Square.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/023015
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 如家·neo（重庆解放碑洪崖洞店） · Home Inn neo — Jiefangbei / Hongyadong  `pl_cq_rujia_neo_hongyadong`
 - hotel/hotel · main · 分数 34 · 渝中区
 - 高德：未查询
@@ -132,19 +150,83 @@
 
 ### 重庆中国三峡博物馆 · China Three Gorges Museum  `pl_cq_sanxia_bowuguan`
 - attraction/museum · main · 分数 34 · 渝中区
-- 高德：未查询
+- 高德：名称一致（重庆中国三峡博物馆，人民路236号，29.562014,106.550513）
 - 简介：用三峡博物馆展陈认识长江与重庆 / Explore Yangtze and Chongqing history at the Three Gorges Museum.
-- 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 开放时间：周二至周日09:00–17:00，16:00停止入场，16:45开始清场；周一闭馆（法定节假日除外）。
+- 来源：https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### SKLP（新光里+） · SKLP Chongqing  `pl_cq_sklp_xinguangli_cq`
-- shopping/mall · main · 分数 34 · 两江新区
-- 高德：未查询
+- shopping/mall · main · 分数 54 · 两江新区
+- 高德：名称一致（SKLP(新光里+)，红锦大道89号(嘉州路地铁站1号口旁)，29.594166,106.521237）
 - 简介：在嘉州一带可逛运动服饰、设计生活店与高层休闲空间。 / Browse sportswear, design shops and leisure spaces in the Jiazhou area.
 - 开放时间：—
-- 来源：https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html
+- 来源：https://ljxq.gov.cn/zwgk/zfxxgkml/zcwj/qtwj/202603/t20260313_15529829.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆保利花园皇冠假日酒店 · Crowne Plaza Chongqing New North Zone  `pl_cq_crowne_poly_cq_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：靠重庆北部城区，可安排园博园方向。 / A northern Chongqing option for the Garden Expo area.
+- 开放时间：—
+- 来源：https://www.ihg.com/crowneplaza/hotels/gb/en/chongqing/ckghi/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆白象街智选假日酒店 · Holiday Inn Express Chongqing Baixiang Street  `pl_cq_hiex_baixiang_cq_extra`
+- hotel/international_brand · main · 分数 33 · 渝中区
+- 高德：未查询
+- 简介：靠较场口站，可串白象街和十八梯。 / Near Jiaochangkou metro for Baixiang Street and Shibati.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/chongqing/ckgbs/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆中央公园智选假日酒店 · Holiday Inn Express Chongqing Central Park  `pl_cq_hiex_centralpark_cq_extra`
+- hotel/international_brand · main · 分数 33 · 渝北区
+- 高德：未查询
+- 简介：想住渝北、安排中央公园时可考虑。 / A Yubei stay for a visit to Chongqing Central Park.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/chongqing/ckgcp/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆洪崖洞智选假日酒店 · Holiday Inn Express Chongqing Hongya Cave  `pl_cq_hiex_hongyacave_cq_extra`
+- hotel/international_brand · main · 分数 33 · 渝中区
+- 高德：未查询
+- 简介：洪崖洞附近，物业有高低层两侧通道。 / Two levels of access for Hongya Cave and Jiefangbei.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/chongqing/ckgxp/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（重庆沙坪坝火车站步行街店） · Home Inn neo Chongqing Shapingba Pedestrian Street  `pl_cq_homeinn_shapingba_station_walk_extra`
+- hotel/hotel · main · 分数 33 · 沙坪坝区
+- 高德：未查询
+- 简介：可串联沙坪坝站、三峡广场和本地小吃。 / A Shapingba branch for the railway station and shopping streets.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/023009
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆丽思瑞酒店 · The Lixury Hotel Chongqing  `pl_cq_lixury_jiefangbei_cq_extra`
+- hotel/international_brand · main · 分数 33 · 渝中区
+- 高德：未查询
+- 简介：解放碑旁，可安排国泰艺术中心和洪崖洞。 / Near Jiefangbei, Guotai Arts Centre and Hongya Cave.
+- 开放时间：—
+- 来源：https://www.hyatt.com/unbound-collection/en-US/ckgub-the-lixury-hotel
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
+
+### 重庆喜来登大酒店 · Sheraton Chongqing Hotel  `pl_cq_sheraton_nanbin_cq_extra`
+- hotel/international_brand · main · 分数 57 · 南岸区
+- 高德：名称一致（重庆喜来登大酒店，南滨路78号，29.543493,106.586504）
+- 简介：南滨路，可把长江岸线散步排在傍晚。 / A Nanbin Road hotel for a walk along the Yangtze.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/overview/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆来福士洲际酒店 · InterContinental Chongqing Raffles City  `pl_cq_laifushizhouji`
@@ -156,16 +238,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆Moxy酒店 · Moxy Chongqing  `pl_cq_moxyjiudian`
-- hotel/hotel · main · 分数 31 · 渝中区
-- 高德：未查询
+- hotel/hotel · main · 分数 35 · 渝中区
+- 高德：只是第一条结果，请核对（重庆解放碑万豪Moxy酒店，八一路168号渝都大厦F1层，29.556519,106.577701）
 - 简介：八一路的Moxy，适合把解放碑和街巷小吃放在一起。 / A Bayi Road base for exploring Jiefangbei, with English listed by the hotel.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/chongqing.mi
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆南岸万豪万枫酒店 · Fairfield by Marriott Chongqing Nan’an District  `pl_cq_nananwanfeng`
 - hotel/hotel · main · 分数 31 · 南岸区
-- 高德：未查询
+- 高德：名称一致（重庆南岸万豪万枫酒店，江南大道9号(工贸地铁站1号口步行420米)，29.530004,106.566665）
 - 简介：南岸江南大道的万枫，官网列出工贸地铁站。 / A south-bank Fairfield with Gongmao station listed for metro trips.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/
@@ -173,26 +255,26 @@
 
 ### 重庆来福士购物中心 · Raffles City Chongqing  `pl_cq_raffles_chongqing_shops`
 - shopping/mall · main · 分数 30 · 渝中区
-- 高德：未查询
+- 高德：名称一致（重庆来福士，朝天门街道接圣街8号，29.564813,106.587247）
 - 简介：游完朝天门两江江岸，可进商场逛店和用餐。 / Browse shops and take a meal break after visiting the Chaotianmen waterfront.
 - 开放时间：—
 - 来源：https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆光环购物公园 · The Ring Chongqing  `pl_cq_the_ring_cq_shops`
-- shopping/mall · main · 分数 30 · 两江新区
-- 高德：未查询
+- shopping/mall · main · 分数 50 · 两江新区
+- 高德：名称一致（重庆光环购物公园，湖彩路118号(重光地铁站1号口步行)，29.650527,106.529275）
 - 简介：适合把商场购物和室内绿植空间安排在一起。 / Combine shopping with a look at the mall's indoor planted spaces.
 - 开放时间：—
-- 来源：https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html
+- 来源：https://www.cq.gov.cn/ywdt/jrcq/202608/t20260803_15884283.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆北站福朋喜来登酒店 · Four Points by Sheraton Chongqing North Railway Station  `pl_cq_beizhanfupeng`
-- hotel/hotel · main · 分数 29 · 两江新区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 两江新区
+- 高德：名称一致（重庆北站福朋喜来登酒店，两江新区天宫殿街道香锦路28号附8号，29.610189,106.530124）
 - 简介：重庆北站行程可考虑这家，门店列有中英文服务。 / A rail-focused option that lists Chongqing North Railway Station for arrival.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/ckgnu-four-points-chongqing-north-railway-station/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/chongqing.mi
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆江北嘴希尔顿花园酒店 · Hilton Garden Inn Chongqing Jiangbeizui  `pl_cq_jiangbeizuixierdun`
@@ -204,14 +286,12 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆解放碑威斯汀酒店 · The Westin Chongqing Liberation Square  `pl_cq_jiefangbeiweisiting`
-- hotel/hotel · main · 分数 29 · 渝中区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 渝中区
+- 高德：名称一致（重庆解放碑威斯汀酒店，新华路222号(小什字地铁站5A口步行190米)，29.556856,106.579986）
 - 简介：解放碑附近，出行可查小什字或临江门站。 / A central Yuzhong stay with two subway options listed by Marriott.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/ckgwi-the-westin-chongqing-liberation-square/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/chongqing.mi
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 重庆康莱德酒店 · Conrad Chongqing  `pl_cq_kanglaide`
 - hotel/hotel · main · 分数 29 · 南岸区
@@ -222,8 +302,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 8楼餐厅（解放碑） · Kitchen on 8, Jiefangbei  `pl_cq_kitchen_on8_jfb`
-- food/western · main · 分数 29 · 渝中区
-- 高德：未查询
+- food/western · main · 分数 33 · 渝中区
+- 高德：只是第一条结果，请核对（在渝里重庆火锅(解放碑八一好吃街老店)，八一路218号(如家酒店)第2层，29.555454,106.577205）
 - 简介：解放碑旁的开放式餐厅，能选本地和国际菜。 / An open-kitchen restaurant near Jiefangbei with local and international dishes.
 - 开放时间：单点每日06:30–22:30
 - 来源：https://www.hyatt.com/hyatt-regency/en-US/ckgro-hyatt-regency-metropolitan-chongqing/dining
@@ -246,27 +326,27 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 咖啡厅（观音桥凯悦） · Market Café, Guanyinqiao  `pl_cq_market_cafe_guanyin`
-- food/western · main · 分数 29 · 两江新区
-- 高德：未查询
+- food/western · main · 分数 33 · 两江新区
+- 高德：只是第一条结果，请核对
 - 简介：同行者口味不同时，可在一间餐厅选不同菜式。 / An international buffet for travelers looking for different dishes at one table.
 - 开放时间：周六、周日午餐12:00–14:30；周五至周日晚餐17:30–21:30
 - 来源：https://www.hyatt.com/hyatt-regency/en-US/chong-hyatt-regency-chongqing/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆万豪酒店 · Chongqing Marriott Hotel  `pl_cq_nanbinluwanhao`
-- hotel/hotel · main · 分数 29 · 南岸区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 南岸区
+- 高德：名称一致（重庆万豪酒店，烟雨路9号(海棠溪地铁站2A口步行320米)，29.53755,106.586375）
 - 简介：南岸烟雨路的万豪，适合把南滨片区排进多日游。 / A Nan'an address for a trip focused on Chongqing's south bank.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/ckgmc-chongqing-marriott-hotel/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/chongqing.mi
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 罗宾斯牛排馆 · Robin's Grill  `pl_cq_robins_grill_cq`
-- food/western · main · 分数 29 · 两江新区
-- 高德：未查询
+- food/western · main · 分数 33 · 两江新区
+- 高德：只是第一条结果，请核对（重庆丽晶酒店·罗宾斯牛排馆，金沙门路66号，29.571297,106.570815）
 - 简介：喜欢牛排或铁板料理时，可以在江边安排此处用餐。 / A riverfront dining option for steak and teppanyaki.
 - 开放时间：午餐11:30–14:30（14:00截止点单）；晚餐17:30–21:30（21:00截止点单）
-- 来源：https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining
+- 来源：https://www.ihg.com/regent/hotels/cn/zh/chongqing/ckgrh/hoteldetail/dining/robins-grill-teppanyaki
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 洲至奢选重庆TFT酒店 · TFT Chongqing, Vignette Collection  `pl_cq_tftjiudian`
@@ -278,8 +358,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 望峰居 · The Peak  `pl_cq_the_peak_cq`
-- food/western · main · 分数 29 · 南岸区
-- 高德：未查询
+- food/western · main · 分数 33 · 南岸区
+- 高德：只是第一条结果，请核对（望源居(回龙湾店)，南坪镇回龙湾66号(重庆工商大学地铁站1号口步行380米)，29.506825,106.570575）
 - 简介：南坪的高层餐厅，能单点，也有分时段的自助餐。 / A high-floor restaurant in Nanping with à la carte and buffet service.
 - 开放时间：单点06:30–22:00；周四至周日自助晚餐17:30–21:30
 - 来源：https://www.hilton.com/en-gb/hotels/ckgcici-conrad-chongqing/dining/
@@ -294,16 +374,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 渝呈 · YU  `pl_cq_yu_chongqing`
-- food/local_cuisine · main · 分数 29 · 南岸区
-- 高德：未查询
+- food/local_cuisine · main · 分数 33 · 南岸区
+- 高德：只是第一条结果，请核对（渝城，西郊支路与前进路交叉口西南60米，29.505821,106.512232）
 - 简介：在南坪高层用餐，可安排川菜与甜点。 / A high-floor Nanping restaurant for Sichuan dishes and desserts.
 - 开放时间：午餐11:30–14:30；晚餐17:30–21:30
 - 来源：https://www.hilton.com/en-gb/hotels/ckgcici-conrad-chongqing/dining/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆渝中半岛福朋喜来登酒店 · Four Points by Sheraton Chongqing Yuzhong Peninsula  `pl_cq_yuzhongfupeng`
-- hotel/hotel · main · 分数 29 · 渝中区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 渝中区
+- 高德：名称一致
 - 简介：中山三路的门店，万豪列明英语与中文。 / A Yuzhong Peninsula option on Zhongshan 3rd Road, with English listed.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ckgyp-four-points-chongqing-yuzhong-peninsula/overview/
@@ -317,25 +397,44 @@
 - 来源：https://zfcxjw.cq.gov.cn/zwxx_166/zwyw/202608/t20260827_15989274.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 重庆大韩民国临时政府旧址陈列馆 · Provisional Government of Korea Site Museum  `pl_cq_cq_hanguo_linzheng`
+- attraction/museum · main · 分数 49 · 渝中区
+- 高德：名称一致（重庆大韩民国临时政府旧址陈列馆，七星岗莲花池38号，29.555752,106.569505）
+- 简介：老楼里的展陈介绍中韩近代历史 / Exhibits in a historic house introduce a chapter of Chinese and Korean history
+- 开放时间：周二至周日09:00–17:00，节假日安排以馆方公告为准。
+- 来源：https://www.hanguoguancq.cn/web/column/col5000830.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 重庆万象城 · The MixC Chongqing  `pl_cq_cq_mixc_retail`
-- shopping/mall · main · 分数 28 · 九龙坡区
-- 高德：未查询
+- shopping/mall · main · 分数 48 · 九龙坡区
+- 高德：名称一致
 - 简介：在谢家湾找一站式服装、配饰及生活零售。 / One stop for fashion, accessories and everyday shopping in Xiejiawan.
 - 开放时间：—
 - 来源：https://cq.gov.cn/ywdt/zwhd/bmdt/202411/t20241106_13774850.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆IFS购物中心 · Chongqing IFS  `pl_cq_ifs_chongqing_retail`
-- shopping/mall · main · 分数 28 · 两江新区
-- 高德：未查询
+- shopping/mall · main · 分数 32 · 两江新区
+- 高德：只是第一条结果，请核对（重庆IFS国金中心，庆云路1号(江北城地铁站4号口步行70米)，29.575714,106.57343）
 - 简介：江北嘴游览途中，可进室内商场看时装和设计零售。 / An indoor shopping stop for fashion and design in Jiangbeizui.
 - 开放时间：—
 - 来源：https://www.wharfholdings.com/en/our-businesses/china-investment-properties
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 龙湖重庆时代天街 · Longfor Chongqing Times Paradise Walk  `pl_cq_times_paradise_walk_cq`
-- shopping/mall · main · 分数 28 · 渝中区
+## 第 3 批
+
+### 重庆凯宾斯基酒店 · Kempinski Hotel Chongqing  `pl_cq_kempinski_nanan_cq_extra`
+- hotel/international_brand · main · 分数 28 · 南岸区
 - 高德：未查询
+- 简介：南岸区江南大道，可从南岸探访山城。 / A Jiangnan Avenue stay on Chongqing’s south bank.
+- 开放时间：—
+- 来源：https://www.kempinski.com/en/hotel-chongqing
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 龙湖重庆时代天街 · Longfor Chongqing Times Paradise Walk  `pl_cq_times_paradise_walk_cq`
+- shopping/mall · main · 分数 48 · 渝中区
+- 高德：名称一致（龙湖重庆时代天街，长江二路174号(石油路地铁站1B口步行150米)，29.536138,106.51256）
 - 简介：在大坪可用半天逛服饰、生活零售和多栋商场。 / Leave time to browse fashion and everyday shops across several Daping mall buildings.
 - 开放时间：—
 - 来源：https://www.longfor.com/space/operations.html
@@ -359,6 +458,14 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 白市驿板鸭一门市 · Baishiyi Pressed Duck Shop No. 1  `pl_cq_baishiyi_preserved_duck_first`
+- shopping/old_brand · main · 分数 26 · 区未知
+- 高德：未查询
+- 简介：白兴街选购白市驿板鸭。 / Baishiyi pressed duck from the producer’s first shop.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 璧山区清真美食店 · Bishan Qingzhen Restaurant  `pl_cq_bishan_qingzhen_biquan`
 - food/halal · main · 分数 26 · 璧山区
 - 高德：未查询
@@ -368,8 +475,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 长嘉汇购物公园 · Changjiahui Shopping Park  `pl_cq_changjiahui_retail_cq`
-- shopping/mall · main · 分数 26 · 南岸区
-- 高德：未查询
+- shopping/mall · main · 分数 46 · 南岸区
+- 高德：名称一致
 - 简介：在弹子石和南滨路的行程间，可留一站逛店歇脚。 / Take a shopping break between Danzishi and the Nanbin Road waterfront.
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/ywdt/zwhd/qxdt/202602/t20260214_15445478.html
@@ -389,6 +496,22 @@
 - 简介：逛解放碑时进老百货，可看服饰、钟表和日用零售。 / A long-running department store for fashion, watches and everyday goods.
 - 开放时间：—
 - 来源：https://travel.cnr.cn/dsywzl/20260106/t20260106_527484364.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆大轰炸遗址陈列馆 · Chongqing Bombing Site Exhibition Hall  `pl_cq_cq_dahongzha`
+- attraction/museum · main · 分数 26 · 渝中区
+- 高德：未查询
+- 简介：遗址空间和材料记录战时城市经历 / A historic site and records document the city's wartime experience
+- 开放时间：10:00–17:30，法定节假日照常开放。
+- 来源：https://www.cqkz.gov.cn/kz/fzhggwyh_80934/zwgk_72016/zfxxgkml/jczwgk/ggwhfwlyjczwgk/ggfw/ggwljgml/202603/t20260304_15493778.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆抗战遗址博物馆 · Chongqing War of Resistance Site Museum  `pl_cq_cq_kangzhan_yizhi`
+- attraction/museum · main · 分数 26 · 南岸区
+- 高德：未查询
+- 简介：南山散落的历史建筑群可按路线参观 / Historic buildings are arranged along visitor paths on Nanshan
+- 开放时间：3月5日至10月15日 09:00–18:00；10月16日至次年3月4日 09:00–17:30；闭馆前一小时停止售票。
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 龙湖重庆北城天街 · Longfor Chongqing North Paradise Walk  `pl_cq_north_paradise_walk_cq`
@@ -415,11 +538,9 @@
 - 来源：https://ljxq.gov.cn/zwxx/ljyw/202602/t20260209_15399691.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
 ### 万州站 · Wanzhou Railway Station  `pl_cq_wanzhouzhan`
-- hub/rail · main · 分数 26 · 区未知
-- 高德：未查询
+- hub/rail · main · 分数 46 · 区未知
+- 高德：名称一致
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.wz.gov.cn/zwxx_266/jdtp/202602/t20260203_15374523.html
@@ -434,26 +555,66 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 白鹤梁水下博物馆 · Baiheliang Underwater Museum  `pl_cq_baiheliang`
-- attraction/museum · main · 分数 25 · 涪陵区
-- 高德：未查询
+- attraction/museum · main · 分数 46 · 涪陵区
+- 高德：名称一致（白鹤梁水下博物馆，白鹤梁大道388号，29.712169,107.392403）
 - 简介：在白鹤梁水下博物馆认识古代水位记录 / Learn about historic river levels at Baiheliang Underwater Museum.
-- 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 开放时间：常规09:00–17:00，周一闭馆；节假日按馆方公告。
+- 来源：https://www.3gmuseum.cn/web/article/1480535899476484096/web/content_1480535899476484096.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 洪崖洞民俗风貌区 · Hongyadong  `pl_cq_hongyadong`
-- attraction/landmark · main · 分数 25 · 渝中区
-- 高德：未查询
+- attraction/landmark · main · 分数 49 · 渝中区
+- 高德：名称一致（洪崖洞民俗风貌区，嘉陵江滨江路88号(小什字地铁站9号口步行430米)，29.562204,106.579027）
 - 简介：在嘉陵江边看洪崖洞的层叠吊脚楼 / See Hongyadong's stacked riverside buildings beside the Jialing.
-- 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 开放时间：11:00–23:00，以景区当天公告为准。
+- 来源：https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 重庆大足石刻景区 · Dazu Rock Carvings  `pl_cq_dazu_shike`
-- attraction/history · main · 分数 23 · 大足区
+### 老四川酒楼（解放碑店） · Lao Sichuan Restaurant (Jiefangbei)  `pl_cq_lao_sichuan_jiefangbei_extra`
+- food/local_restaurant · main · 分数 25 · 区未知
 - 高德：未查询
+- 简介：解放碑一带尝灯影牛肉。 / Try thinly sliced dengying beef in Jiefangbei.
+- 开放时间：—
+- 来源：https://www.cqstjt.cn/news/212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 必胜客（解放碑国际友好主题餐厅） · Pizza Hut International-Friendly Restaurant (Jiefangbei)  `pl_cq_pyszguojiyouhao_pizza`
+- food/western · main · 分数 25 · 渝中区
+- 高德：未查询
+- 简介：解放碑商圈的国际友好主题餐厅。 / A Pizza Hut in Jiefangbei with a visitor support initiative.
+- 开放时间：—
+- 来源：https://www.cqyz.gov.cn/bm_229/zqjfbzyswqglwyh/zwxx_97154/dt/202608/t20260826_15980817.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 磁器口古镇传统手作街区 · Ciqikou Heritage Craft Shopping Lanes  `pl_cq_ciqikou_heritage_retail_lanes`
+- shopping/market · main · 分数 24 · 沙坪坝区
+- 高德：未查询
+- 简介：老街找陶瓷和工艺品。 / Shop for ceramics and crafts in Ciqikou's old lanes.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202511/t20251124_15184222_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 戴家巷街区小店 · Daijiaxiang Shopping Lanes  `pl_cq_daijiaxiang_local_goods`
+- shopping/market · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：解放碑与洪崖洞之间逛巷子。 / Browse the Daijiaxiang lanes during a central Yuzhong visit.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 十八梯传统风貌区商铺 · Shibati Heritage District Shops  `pl_cq_shibati_retail_lanes`
+- shopping/market · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：逛连接上下半城的坡巷，顺路选伴手礼。 / Souvenir browsing along Shibati’s stepped lanes.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202511/t20251124_15184222_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆大足石刻景区 · Dazu Rock Carvings  `pl_cq_dazu_shike`
+- attraction/history · main · 分数 35 · 大足区
+- 高德：名称相近
 - 简介：在大足石刻看贴着崖面的成组造像 / See groups of figures carved into the cliffs at Dazu.
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
@@ -461,21 +622,31 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 解放碑 · Jiefangbei Monument  `pl_cq_jiefangbei`
-- attraction/landmark · main · 分数 23 · 渝中区
-- 高德：未查询
+- attraction/landmark · main · 分数 38 · 渝中区
+- 高德：名称相近（人民解放纪念碑，邹容路133号，29.557204,106.577034）
 - 简介：从解放碑沿步行街看重庆市中心 / Start at the Jiefangbei monument and explore downtown on foot.
 - 开放时间：—
-- 来源：https://www.cq.gov.cn/igixmj/gkzxft/202512/tInterview_21689.html
+- 来源：https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982337.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 龙门浩老街 · Longmenhao Old Street  `pl_cq_longmenhao`
-- attraction/street · main · 分数 23 · 南岸区
-- 高德：未查询
+- attraction/street · main · 分数 46 · 南岸区
+- 高德：名称一致（龙门浩老街，南滨路105号，29.555993,106.594746）
 - 简介：从龙门浩老街的坡道回望渝中半岛 / Climb Longmenhao's old lanes for views toward central Chongqing.
 - 开放时间：—
-- 来源：https://www.cqna.gov.cn/bm/qcgj/sy/dt_59966/202503/t20250317_14411210.html
+- 来源：https://www.cqna.gov.cn/zjna/nbl/zbnb/nbzjxm/202210/t20221018_11197006.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 南滨路滨江步道 · Nanbin Road Waterfront  `pl_cq_nanbinlu`
+- attraction/street · main · 分数 43 · 南岸区
+- 高德：名称一致
+- 简介：南岸沿江步道可以隔水看半岛夜景 / A waterfront walk looks across the river toward the peninsula
+- 开放时间：—
+- 来源：https://cgj.cq.gov.cn/cgyw/zqzm/yjsp/202506/t20250617_14718197.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 武隆喀斯特旅游区 · Wulong Karst Scenic Area  `pl_cq_wulong_kasite`
@@ -535,6 +706,14 @@
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 王南跳水鱼（昌州古城） · Wang Nan Fish (Changzhou Ancient Town)  `pl_cq_dazu_wangnan_fish`
+- food/local_restaurant · main · 分数 21 · 大足区
+- 高德：未查询
+- 简介：大足昌州古城内的鱼菜馆。 / A fish restaurant in Dazu’s Changzhou Ancient Town.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 丁家坡王淑华小吃店 · Dingjiapo Wang Shuhua Snacks  `pl_cq_dingjiapo_wangshuhua`
 - food/local_cuisine · main · 分数 21 · 大足区
 - 高德：未查询
@@ -567,6 +746,14 @@
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 厚庐（邹容路） · Houlu (Zourong Road)  `pl_cq_houlu_zourong_cq`
+- food/local_restaurant · main · 分数 21 · 渝中区
+- 高德：未查询
+- 简介：解放碑片区的坐席餐厅。 / A sit-down dining stop on Zourong Road.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 黄明康酒家 · Huang Mingkang Restaurant  `pl_cq_huangmingkang`
 - food/local_cuisine · main · 分数 21 · 南岸区
 - 高德：未查询
@@ -579,6 +766,14 @@
 - food/local_cuisine · main · 分数 21 · 两江新区
 - 高德：未查询
 - 简介：在鎏嘉码头散步后，可和同伴分吃一锅火锅。 / Share a pot of Chongqing hot pot after walking along Liujia Wharf.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 萃煜（李子坝正街） · Cuiyu (Liziba Main Street)  `pl_cq_jingshan_cuiyu_tea`
+- food/local_restaurant · main · 分数 21 · 渝中区
+- 高德：未查询
+- 简介：李子坝正街的茶汤餐饮点。 / A tea-and-dining stop on Liziba Main Street.
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -623,12 +818,28 @@
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 4 批
-
 ### 民仓餐馆（观音桥） · Mincang Restaurant, Guanyinqiao  `pl_cq_mincang_guanyinqiao`
 - food/local_cuisine · main · 分数 21 · 两江新区
 - 高德：未查询
 - 简介：逛观音桥时可去附近街巷吃一顿家常菜。 / A place for a home-style meal in the lanes around Guanyinqiao.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 民间粮仓（时代天街店） · Minjian Liangcang (Times Paradise Walk)  `pl_cq_minjian_liangcang_longfor`
+- food/local_restaurant · main · 分数 21 · 渝中区
+- 高德：未查询
+- 简介：大坪时代天街C馆的本地餐饮。 / A local dining choice in Times Paradise Walk's Building C.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 5 批
+
+### 老街豆花饭（南川） · Old Street Tofu and Rice (Nanchuan)  `pl_cq_nanchuan_laostreet_douhua`
+- food/local_snack · main · 分数 21 · 南川区
+- 高德：未查询
+- 简介：南川学堂路的豆花饭。 / Soft tofu and rice on Xuetang Road in Nanchuan.
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -665,10 +876,34 @@
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 千阅鸣餐厅 · Qianyue Ming Restaurant  `pl_cq_qianyue_ming_north_bank`
+- food/local_restaurant · main · 分数 21 · 江北区
+- 高德：未查询
+- 简介：五里店北滨一路上吃正餐。 / A Qianyue Ming dining stop on North Binjiang Road.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 丘二馆 · Qiu Er Guan  `pl_cq_qiuer_guan`
 - food/local_cuisine · main · 分数 21 · 渝中区
 - 高德：未查询
 - 简介：七星岗一带的本地餐馆，适合安排一顿中式正餐。 / A local sit-down restaurant in the Qixinggang neighborhood.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 三峡船说（南滨路店） · Sanxia Chuanshuo (Nanbin Road)  `pl_cq_sanxia_chuanshuo_nanan`
+- food/local_restaurant · main · 分数 21 · 南岸区
+- 高德：未查询
+- 简介：野猫溪正街的南岸用餐点。 / A Nan’an dining stop near Yemaoxi Main Street.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 泉荷创意融合菜 · Quanhe Creative Fusion Restaurant  `pl_cq_sichuan_flavour_quanhe`
+- food/local_restaurant · main · 分数 21 · 沙坪坝区
+- 高德：未查询
+- 简介：沙坪坝汇泉路的融合菜。 / A fusion restaurant on Huiquan Road in Shapingba.
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -681,10 +916,34 @@
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 万婆婆家宴 · Wan Popo Family Restaurant  `pl_cq_wans_popos_family_ban`
+- food/local_restaurant · main · 分数 21 · 巴南区
+- 高德：未查询
+- 简介：巴南龙洲湾的家宴风格餐厅。 / Family-style dining in Banan’s Longzhouwan area.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 五斗米饭店（中山四路） · Wudoumi Restaurant, Zhongshan 4th Road  `pl_cq_wudoumi_zhongshan`
 - food/local_cuisine · main · 分数 21 · 渝中区
 - 高德：未查询
 - 简介：走完中山四路，可到附近的这家餐馆吃重庆菜。 / A local restaurant to visit after a walk along Zhongshan 4th Road.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 喜舍空间（磁器口） · Xishe Space (Ciqikou)  `pl_cq_xishe_ciqikou_vegetable_extra`
+- food/vegetarian · main · 分数 21 · 沙坪坝区
+- 高德：未查询
+- 简介：磁器口正街80号的蔬食餐厅。 / Vegetable-focused dining at 80 Ciqikou Main Street.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 夕拾未央（鎏嘉码头店） · Xishi Weiyang (Liujia Wharf)  `pl_cq_xishi_wei_yang_liujia`
+- food/local_restaurant · main · 分数 21 · 江北区
+- 高德：未查询
+- 简介：五里店鎏嘉码头内的正餐选择。 / Sit-down dining at Liujia Wharf, on the north bank.
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -701,6 +960,14 @@
 - food/local_cuisine · main · 分数 21 · 渝中区
 - 高德：未查询
 - 简介：逛解放碑时可安排一顿重庆江湖菜。 / A place for Chongqing sharing dishes near Jiefangbei.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 映山红老火锅（龙洲湾） · Yingshanhong Hot Pot (Longzhouwan)  `pl_cq_ying_shan_hong_banan`
+- food/hotpot · main · 分数 21 · 巴南区
+- 高德：未查询
+- 简介：巴南龙洲湾一带的老火锅。 / A local hot pot choice in Longzhouwan, Banan.
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -761,43 +1028,92 @@
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 重庆动物园 · Chongqing Zoo  `pl_cq_chongqing_dongwuyuan`
-- attraction/experience · main · 分数 20 · 九龙坡区
+### 彩云湖国家湿地公园 · Caiyun Lake National Wetland Park  `pl_cq_caiyunhu`
+- attraction/park · main · 分数 20 · 九龙坡区
 - 高德：未查询
+- 简介：城区湿地有绕水步道与植物群 / Paths and planted banks surround an urban wetland
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
+
+### 重庆动物园 · Chongqing Zoo  `pl_cq_chongqing_dongwuyuan`
+- attraction/experience · main · 分数 38 · 九龙坡区
+- 高德：名称一致（重庆动物园，西郊一村1号，29.504023,106.505799）
 - 简介：在重庆动物园按动物主题做亲子路线 / Plan a family visit around favorite animals at Chongqing Zoo.
 - 开放时间：08:00–17:30，16:30停止检票。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://cgj.cq.gov.cn/zwgk_173/fdzdgknr/jgzn/xsdw/202602/t20260225_15454557.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆科技馆 · Chongqing Science and Technology Museum  `pl_cq_chongqing_kejiguan`
-- attraction/museum · main · 分数 20 · 江北区
-- 高德：未查询
+- attraction/museum · main · 分数 40 · 江北区
+- 高德：名称一致（重庆科技馆，文星门街7号，29.570973,106.577789）
 - 简介：在重庆科技馆找适合孩子的动手展项 / Try hands-on family exhibits at Chongqing Science and Technology Museum.
 - 开放时间：周二至周日09:30–17:00。周一闭馆，法定节假日及特殊情况看馆方通告。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://www.cqkjg.cn/web/article/1435492770967257088/web/content_1435492770967257088.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆美术馆 · Chongqing Art Museum  `pl_cq_chongqing_meishuguan`
-- attraction/museum · main · 分数 20 · 渝中区
-- 高德：未查询
+- attraction/museum · main · 分数 40 · 渝中区
+- 高德：名称一致（重庆美术馆，临江路1号解放碑国泰艺术中心5层，29.560017,106.576909）
 - 简介：在解放碑附近看重庆美术馆展览 / See the interlocking red forms of Chongqing Art Museum.
 - 开放时间：周二至周日10:00–18:00，17:30停止入馆。周一通常闭馆，法定节假日正常开放。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html
+- 来源：https://www.cqartmuseum.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 重庆自然博物馆 · Chongqing Natural History Museum  `pl_cq_chongqing_ziran`
-- attraction/museum · main · 分数 20 · 北碚区
+### 重庆丽笙世嘉 River Café · River Café at Radisson Blu Plaza Chongqing  `pl_cq_chongqing_radisson_river_cafe`
+- food/western · main · 分数 20 · 区未知
 - 高德：未查询
+- 简介：南滨路酒店的早餐自助选项。 / A breakfast buffet option on Nanbin Road.
+- 开放时间：—
+- 来源：https://www.radissonhotels.com/en-us/hotels/radisson-blu-chongqing/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆丽笙世嘉雅苑中餐厅 · Ya Yuan Chinese Restaurant  `pl_cq_chongqing_radisson_ya_yuan`
+- food/local_restaurant · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：南滨路的川菜、粤菜餐厅。 / Sichuan and Cantonese cooking at Ya Yuan.
+- 开放时间：—
+- 来源：https://www.radissonhotels.com/en-us/hotels/radisson-blu-chongqing/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆喜来登盛宴餐厅 · Feast Signature Restaurant at Sheraton Chongqing  `pl_cq_chongqing_sheraton_feast`
+- food/western · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：南滨路吃西式和亚洲风味。 / Western and Asian dishes at the Nanbin Road Sheraton.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/dining/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆喜来登雅中餐厅 · YA Chinese Restaurant at Sheraton Chongqing  `pl_cq_chongqing_sheraton_ya`
+- food/local_restaurant · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：南滨路尝本地菜，也可点粤菜。 / Local dishes and Cantonese cooking on Nanbin Road.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/ckgsi-sheraton-chongqing-hotel/dining/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆自然博物馆 · Chongqing Natural History Museum  `pl_cq_chongqing_ziran`
+- attraction/museum · main · 分数 40 · 北碚区
+- 高德：名称一致（重庆自然博物馆，金华路398号，29.818862,106.407804）
 - 简介：在北碚从化石展品探索自然史 / Explore fossils and natural history at the Beibei museum.
-- 开放时间：主馆09:00–17:00，周一闭馆，法定节假日除外。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 开放时间：周二至周日09:00–17:00，16:30停止入馆。通常周一闭馆，法定节假日看馆方公告。
+- 来源：https://www.cmnh.org.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 丰盛古镇 · Fengsheng Ancient Town  `pl_cq_fengsheng_guzhen`
+- attraction/history · main · 分数 20 · 巴南区
+- 高德：未查询
+- 简介：巴南山间老镇保留旧街屋与石板路 / Stone lanes and historic houses sit in a market town in Banan
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 红岩革命纪念馆 · Hongyan Revolution Memorial Hall  `pl_cq_hongyan`
@@ -807,6 +1123,39 @@
 - 开放时间：红岩村52号馆09:00–17:00，停止入场时间及临时安排见馆方公告。
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 黄家码头重庆老火锅（石桥铺店） · Huangjia Matou Hot Pot (Shiqiaopu)  `pl_cq_huangjia_shiqiaopu_hotpot`
+- food/hotpot · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：石桥铺可安排重庆老火锅。 / A Chongqing hot pot stop in Shiqiaopu.
+- 开放时间：—
+- 来源：https://www.hjmthot.com/contact
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆建川博物馆 · Jianchuan Museum  `pl_cq_jianchuan_bowuguan`
+- attraction/museum · main · 分数 20 · 九龙坡区
+- 高德：未查询
+- 简介：在重庆建川博物馆看防空洞展陈 / See museum displays inside former air-raid tunnels.
+- 开放时间：09:00–17:30，17:00停止入馆。除夕闭馆。
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆两江国际影视城 · Liangjiang International Film City  `pl_cq_liangjiang_yingshicheng`
+- attraction/experience · main · 分数 20 · 渝北区
+- 高德：未查询
+- 简介：渝北的影视场景作为独立游乐场所 / Film-set streets make a separate outing in Yubei
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 龙兴古镇 · Longxing Ancient Town  `pl_cq_longxing_guzhen`
+- attraction/street · main · 分数 20 · 渝北区
+- 高德：未查询
+- 简介：老镇巷道里可看山地场镇格局 / Historic lanes show the layout of a hillside market town
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆南山植物园 · Chongqing Nanshan Botanical Garden  `pl_cq_nanshan_zhiwuyuan`
@@ -820,13 +1169,69 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆人民大礼堂及人民广场 · Chongqing People's Auditorium and People's Square  `pl_cq_renmin_dalitang`
-- attraction/landmark · main · 分数 20 · 渝中区
-- 高德：未查询
+- attraction/landmark · main · 分数 41 · 渝中区
+- 高德：名称一致（重庆市人民大礼堂，人民路173号(曾家岩地铁站3号口步行240米)，29.561674,106.553277）
 - 简介：在人民广场看大礼堂的层叠圆顶 / See the tiered roof of Chongqing People's Auditorium.
 - 开放时间：礼堂参观08:00–18:00，17:30停止入场。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 山城胖妹老火锅（解放碑总店） · Shancheng Pangmei Hot Pot (Jiefangbei)  `pl_cq_shan_cheng_pangmei_hotpot`
+- food/hotpot · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：解放碑附近的重庆火锅。 / A local hot pot option around Jiefangbei.
+- 开放时间：—
+- 来源：https://www.hjmthot.com/contact
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 朝天门·城里 · Chaotianmen Chengli  `pl_cq_chaotianmen_chengli_cq`
+- shopping/mall · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：朝天门江边的室内购物和茶馆。 / Indoor shopping and tea by the river confluence.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/2026/05/06/old-chongqing-new-vibes-a-cultural-journey-through-chaotianmen%c2%b7chengli/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 观音桥大九街 · Dajiu Street Night District  `pl_cq_dajiu_street_night_market`
+- shopping/market · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：观音桥片区的夜间街区。 / An evening browsing stop in the Guanyinqiao area.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202511/t20251124_15184222_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 鹅岭贰厂文创园零售 · Eling Testbed 2 Creative Shops  `pl_cq_erchang_design_retail`
+- shopping/specialty_store · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：在改造厂区看设计与文创店。 / Creative shops in a converted industrial site at Eling.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202511/t20251124_15184222_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 龙门浩老街商铺 · Longmenhao Old Street Shops  `pl_cq_longmenhao_retail_lanes`
+- shopping/market · main · 分数 19 · 南岸区
+- 高德：未查询
+- 简介：在南滨路的坡地老街逛店。 / Shop along the hillside lanes of Longmenhao Old Street.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202511/t20251124_15184222_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 鲁祖庙街区小店 · Luzumiao Independent Shops  `pl_cq_luzumiao_independent_retail`
+- shopping/market · main · 分数 19 · 渝中区
+- 高德：未查询
+- 简介：解放碑旁的旧花市街巷，以小店为主。 / Small shops in the lanes of the former Luzumiao flower market.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202511/t20251124_15184222_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 曾家农贸市场 · Zengjia Farmers’ Market  `pl_cq_zengjia_farmers_market_cq`
+- shopping/market · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：在固定赶场区看山城日常买卖。 / A fixed farmers’ market with traditional market days.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/2026/10/21/why-young-people-in-chongqing-are-flocking-to-centuries-old-market-days/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 白帝城·瞿塘峡景区 · Baidi City and Qutang Gorge  `pl_cq_baidicheng_qutangxia`
@@ -839,33 +1244,75 @@
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 5 批
-
 ### 朝天门广场 · Chaotianmen Square  `pl_cq_chaotianmen`
-- attraction/landmark · main · 分数 18 · 渝中区
-- 高德：未查询
+- attraction/landmark · main · 分数 30 · 渝中区
+- 高德：名称相近
 - 简介：在朝天门看两江汇流与来福士轮廓 / See the meeting of Chongqing's two rivers at Chaotianmen.
 - 开放时间：—
 - 来源：https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11178872.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 7 批
+
 ### 重庆欢乐谷 · Chongqing Happy Valley  `pl_cq_chongqing_huanlegu`
-- attraction/experience · main · 分数 18 · 两江新区
-- 高德：未查询
+- attraction/experience · main · 分数 38 · 两江新区
+- 高德：名称一致（重庆欢乐谷，礼嘉国际商务旅游城金渝大道29号，29.668184,106.517099）
 - 简介：在重庆欢乐谷按设施强度安排游玩 / Choose a mix of rides and shows at Chongqing Happy Valley.
 - 开放时间：街道公示参考日场10:00–18:30，节假日或暑期夜场与实际开闭园看公园当日公告。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://cq.gov.cn/zjcq/cycq/zmjd/zqajjq/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 弹子石老街 · Danzishi Old Street  `pl_cq_danzishi`
-- attraction/street · main · 分数 18 · 南岸区
+### 重庆园博园 · Yuanbo Garden  `pl_cq_chongqing_yuanboyuan`
+- attraction/park · main · 分数 38 · 两江新区
+- 高德：名称一致（重庆园博园，鸳鸯街道龙景路1号，29.680232,106.552207）
+- 简介：在重庆园博园沿湖比较不同园景 / Compare different garden styles beside the lake at Chongqing Garden Expo Park.
+- 开放时间：—
+- 来源：https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- 提醒：hours_zh: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 慈云寺 · Ciyun Temple  `pl_cq_ciyunsi`
+- attraction/history · main · 分数 18 · 南岸区
 - 高德：未查询
+- 简介：南岸江边寺院能接入滨江散步 / A temple on the south bank fits into a riverside walk
+- 开放时间：—
+- 来源：https://admin.cq.gov.cn/zwgk/zfxxgkml/szfwj/qtgw/201606/t20160620_8613944.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆大剧院 · Chongqing Grand Theatre  `pl_cq_cq_dajuyuan`
+- attraction/landmark · main · 分数 46 · 江北区
+- 高德：名称一致（重庆大剧院，江北城文华街东路2号(大剧院地铁站3-1号口步行260米)，29.569832,106.581333）
+- 简介：江北嘴滨江有外形醒目的剧院建筑 / An angular theatre stands by the river in Jiangbeizui
+- 开放时间：—
+- 来源：https://www.cqciig.com/content/1332309517703413760/web/content_1332309517703413760.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆国际马戏城 · Chongqing International Circus City  `pl_cq_cq_guoji_maxi`
+- attraction/experience · main · 分数 18 · 南岸区
+- 高德：未查询
+- 简介：江边场馆按节目场次开放参观 / A riverside venue hosts scheduled circus performances
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zjwl/yzq_486357/zyycyg/202608/t20260803_15884802.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆中央公园 · Chongqing Central Park  `pl_cq_cq_zhongyang_gongyuan`
+- attraction/park · main · 分数 41 · 渝北区
+- 高德：名称一致（重庆中央公园，同茂大道，29.716529,106.583839）
+- 简介：渝北大型草地和步道方便分段游览 / Large lawns and walking paths offer short loops in Yubei
+- 开放时间：—
+- 来源：https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202301/t20230112_11493965.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 弹子石老街 · Danzishi Old Street  `pl_cq_danzishi`
+- attraction/street · main · 分数 38 · 南岸区
+- 高德：名称一致（长嘉汇弹子石老街，泰昌路69号，29.579709,106.588015）
 - 简介：沿弹子石老街在台阶与江景之间漫步 / Walk between riverside paths and stepped lanes at Danzishi.
 - 开放时间：10:00–22:00。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://www.cqna.gov.cn/zjna/nbl/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -880,21 +1327,29 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 鹅岭贰厂 · Testbed 2 Arts Center  `pl_cq_eling_erchang`
-- attraction/street · main · 分数 18 · 渝中区
-- 高德：未查询
+- attraction/street · main · 分数 30 · 渝中区
+- 高德：只是第一条结果，请核对（TESTBED2贰厂文创公园，鹅岭正街1号，29.551101,106.540183）
 - 简介：在鹅岭贰厂看印刷旧厂与新店共处 / Explore shops and studios in the former Eling printing works.
 - 开放时间：—
-- 来源：https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html
+- 来源：https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 鹅岭公园 · Eling Park  `pl_cq_eling_gongyuan`
-- attraction/park · main · 分数 18 · 渝中区
-- 高德：未查询
+- attraction/park · main · 分数 46 · 渝中区
+- 高德：名称一致（鹅岭公园，鹅岭正街176号(鹅岭地铁站2A口步行360米)，29.549688,106.536235）
 - 简介：在鹅岭公园找渝中半岛的高处视野 / Find views from high on the Yuzhong Peninsula at Eling Park.
 - 开放时间：—
-- 来源：https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html
+- 来源：https://admin.cq.gov.cn/ywdt/bmts/202512/t20251229_15276983.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 佛图关公园 · Fotuguan Park  `pl_cq_fotuguan`
+- attraction/park · main · 分数 46 · 渝中区
+- 高德：名称一致（佛图关公园，长江一路鹅颈巷8号，29.547599,106.526914）
+- 简介：半岛山坡上的园路连接多个高度 / Hillside paths connect several levels above the peninsula
+- 开放时间：—
+- 来源：https://zfcxjw.cq.gov.cn/zwxx_166/zwyw/202511/t20251112_15158397.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆工业文化博览园 · Chongqing Industrial Museum Park  `pl_cq_gongye_bolanyuan`
@@ -907,24 +1362,38 @@
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 重庆湖广会馆 · Huguang Guild Hall  `pl_cq_huguang_huiguan`
-- attraction/history · main · 分数 18 · 渝中区
+### 黄桷坪涂鸦艺术街 · Huangjueping Art Street  `pl_cq_huangjueping`
+- attraction/street · main · 分数 18 · 九龙坡区
 - 高德：未查询
-- 简介：在湖广会馆看会馆院落与戏台 / Explore courtyards and stages at Huguang Guild Hall.
-- 开放时间：09:00–18:00，17:00停售。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
+- 简介：沿街建筑和公共艺术构成街景 / Street buildings and public art shape the neighborhood
+- 开放时间：—
+- 来源：https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14233171.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 重庆建川博物馆 · Jianchuan Museum  `pl_cq_jianchuan_bowuguan`
-- attraction/museum · main · 分数 18 · 九龙坡区
+### 黄桷垭老街 · Huangjueya Old Street  `pl_cq_huangjueya`
+- attraction/street · main · 分数 18 · 南岸区
 - 高德：未查询
-- 简介：在重庆建川博物馆看防空洞展陈 / See museum displays inside former air-raid tunnels.
-- 开放时间：09:00–17:30，17:00停止入馆。除夕闭馆。
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 简介：南山旧街的坡路串过台阶和小院 / Sloping lanes connect steps and courtyards on Nanshan
+- 开放时间：—
+- 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240816_13513807.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆华岩寺 · Huayan Temple  `pl_cq_huayansi`
+- attraction/history · main · 分数 18 · 九龙坡区
+- 高德：未查询
+- 简介：城西寺院借山坡、水面组织院落 / Temple courtyards follow the hills and water on the city's west side
+- 开放时间：—
+- 来源：https://jda.cq.gov.cn/web/article/1471267784607813632/web/content_1471267784607813632.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆湖广会馆 · Huguang Guild Hall  `pl_cq_huguang_huiguan`
+- attraction/history · main · 分数 38 · 渝中区
+- 高德：名称一致（湖广会馆，长江滨江路芭蕉园1号，29.557921,106.586915）
+- 简介：在湖广会馆看会馆院落与戏台 / Explore courtyards and stages at Huguang Guild Hall.
+- 开放时间：09:00–18:00，17:00停售。
+- 来源：https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510896.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- 提醒：official_url: Codex could not confirm it from an official page; check by hand
+- 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 乐和乐都 · Leheledu Theme Park  `pl_cq_leheledu`
@@ -937,13 +1406,29 @@
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 李子坝轨道穿楼观景平台 · Liziba Monorail Viewing Platform  `pl_cq_liziba`
-- attraction/landmark · main · 分数 18 · 渝中区
+### 重庆两江夜游 · Chongqing Two Rivers Night Cruise  `pl_cq_liangjiang_yeyou`
+- attraction/experience · main · 分数 18 · 区未知
 - 高德：未查询
+- 简介：从游船看两江交汇处与桥灯 / Cruise the meeting of two rivers for views of the lit bridges
+- 开放时间：—
+- 来源：https://www.cq.gov.cn/ywdt/jrcq/202604/t20260405_15591125.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 李子坝轨道穿楼观景平台 · Liziba Monorail Viewing Platform  `pl_cq_liziba`
+- attraction/landmark · main · 分数 46 · 渝中区
+- 高德：名称一致（李子坝单轨穿楼观景平台，李子坝正街62号(李子坝地铁站1号口步行110米)，29.553629,106.537916）
 - 简介：到李子坝看单轨列车穿过楼体 / Watch the monorail pass through a building at Liziba.
 - 开放时间：—
-- 来源：https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html
+- 来源：https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆罗汉寺 · Luohan Temple, Chongqing  `pl_cq_luohansi`
+- attraction/history · main · 分数 33 · 渝中区
+- 高德：名称相近（罗汉寺，解放碑街道罗汉寺街7号，29.559756,106.581619）
+- 简介：高楼街区中保留一组寺院院落 / Temple courtyards stand amid modern towers
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/zdww/202608/t20260827_15987819.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南山一棵树观景园 · Nanshan One Tree Viewpoint  `pl_cq_nanshan_yikeshu`
@@ -955,9 +1440,25 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 山城巷 · Mountain City Alley  `pl_cq_shancheng_xiang`
-- attraction/street · main · 分数 18 · 渝中区
+### 枇杷山公园 · Pipashan Park  `pl_cq_pipashan`
+- attraction/park · main · 分数 18 · 渝中区
 - 高德：未查询
+- 简介：城中小山可以登台阶看屋顶层次 / A small city hill offers stepped views over rooftops
+- 开放时间：—
+- 来源：https://dfz.cq.gov.cn/zqlswh/rwby_417819/202512/t20251203_15207801.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 千厮门嘉陵江大桥 · Qiansimen Bridge  `pl_cq_qiansimen`
+- attraction/landmark · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：跨嘉陵江的斜拉桥连接半岛与江北 / A cable-stayed bridge joins the peninsula and Jiangbei
+- 开放时间：—
+- 来源：https://admin.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202512/t20251230_15280352.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 山城巷 · Mountain City Alley  `pl_cq_shancheng_xiang`
+- attraction/street · main · 分数 41 · 渝中区
+- 高德：名称一致（山城巷，领事巷与金汤街交叉口西南140米，29.551978,106.565949）
 - 简介：沿山城巷看贴着坡地的街屋 / Explore hillside lanes and river views in Mountain City Alley.
 - 开放时间：—
 - 来源：https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164462.html
@@ -973,15 +1474,7 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 重庆园博园 · Yuanbo Garden  `pl_cq_chongqing_yuanboyuan`
-- attraction/park · main · 分数 17 · 两江新区
-- 高德：未查询
-- 简介：在重庆园博园沿湖比较不同园景 / Compare different garden styles beside the lake at Chongqing Garden Expo Park.
-- 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
-- [ ] accept　[ ] reject　[ ] edit：
+## 第 8 批
 
 ### 万盛黑山谷 · Wansheng Black Valley  `pl_cq_heishangu`
 - attraction/park · main · 分数 17 · 万盛经开区
@@ -994,11 +1487,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆磁器口古镇 · Ciqikou Ancient Town  `pl_cq_ciqikou`
-- attraction/history · main · 分数 12 · 沙坪坝区
-- 高德：未查询
+- attraction/history · main · 分数 37 · 沙坪坝区
+- 高德：名称一致（磁器口古镇，磁南街1号，29.581184,106.449705）
 - 简介：沿磁器口老街看江边山地聚落 / Explore Ciqikou's old lanes and hillside steps.
 - 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982326.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1014,21 +1507,21 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 鸿恩寺公园 · Hong'en Temple Park  `pl_cq_hongensi`
-- attraction/park · main · 分数 12 · 江北区
-- 高德：未查询
+- attraction/park · main · 分数 32 · 江北区
+- 高德：名称一致（鸿恩寺森林公园，鸿恩路，29.568621,106.507674）
 - 简介：沿鸿恩寺公园的坡道找城市远景 / Find city views from hillside paths at Hong'en Temple Park.
 - 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://cgj.cq.gov.cn/zwgk_173/hygq/202502/t20250208_14281017.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 观音桥商圈 · Guanyinqiao Shopping District  `pl_cq_guanyinqiao`
-- attraction/street · main · 分数 10 · 江北区
-- 高德：未查询
+- attraction/street · main · 分数 38 · 江北区
+- 高德：名称一致（观音桥步行街，建新东路73号，29.574602,106.532427）
 - 简介：在观音桥走一段江北商圈步行街 / Explore the Guanyinqiao shopping district on foot.
 - 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/szfwj/qtgw/202602/W020260214728052989210.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1044,11 +1537,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 十八梯传统风貌区 · Shibati  `pl_cq_shibati`
-- attraction/street · main · 分数 10 · 渝中区
-- 高德：未查询
+- attraction/street · main · 分数 30 · 渝中区
+- 高德：名称相近（重庆十八梯传统风貌区，中兴路1号(较场口地铁站出入口旁)，29.551015,106.573042）
 - 简介：沿十八梯在坡地街道间换高度 / Move between levels on the stone steps of Shibati.
 - 开放时间：—
-- 来源：https://sww.cq.gov.cn/zwgk_247/zfxxgkml/qtfdxx/tzgg/202511/t20251124_15183087.html
+- 来源：https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1073,6 +1566,42 @@
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 重庆大学城智选假日酒店 · Holiday Inn Express Chongqing University Town  `pl_cq_hiex_universitytown_cq_extra`
+- hotel/international_brand · backup · 分数 33 · 沙坪坝区
+- 高德：未查询
+- 简介：沙坪坝大学城方向的住宿备选。 / A University Town alternative in western Chongqing.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/chongqing/chgcq/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（重庆大学沙坪坝火车站店） · Home Inn neo Chongqing University Shapingba Station  `pl_cq_homeinn_cqu_shapingba_extra`
+- hotel/hotel · backup · 分数 33 · 沙坪坝区
+- 高德：未查询
+- 简介：重庆大学、沙坪坝站方向的经济型备选。 / An economy branch for Chongqing University or Shapingba station.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/023050
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆巫山华邑酒店 · HUALUXE Chongqing Wushan  `pl_cq_hualuxe_wushan_cq_extra`
+- hotel/international_brand · backup · 分数 33 · 巫山县
+- 高德：未查询
+- 简介：在巫山龙门街道，可单独安排三峡段。 / A Wushan County stay for the Three Gorges leg of a trip.
+- 开放时间：—
+- 来源：https://www.ihg.com/hualuxe/hotels/gb/en/chongqing/ckgcw/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆丽笙世嘉酒店 · Radisson Blu Plaza Hotel Chongqing  `pl_cq_radisson_plaza_nanbin_extra`
+- hotel/international_brand · backup · 分数 33 · 南岸区
+- 高德：未查询
+- 简介：南滨路长江边，可安排岸边散步。 / On Nanbin Road beside the Yangtze.
+- 开放时间：—
+- 来源：https://www.radissonhotels.com/en-us/hotels/radisson-blu-chongqing
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 重庆江北希尔顿逸林酒店 · DoubleTree by Hilton Hotel Chongqing North  `pl_cq_jiangbeiyilin`
 - hotel/hotel · backup · 分数 31 · 江北区
 - 高德：未查询
@@ -1080,8 +1609,6 @@
 - 开放时间：—
 - 来源：https://www.hilton.com.cn/zh-cn/hotels/ckgjbdi-doubletree-by-hilton-hotel-chongqing-north
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 6 批
 
 ### 重庆开元名都臻品之选酒店 · MajesTang Hotel, Chongqing, a Tribute Portfolio Hotel  `pl_cq_kaiyuanmingdu`
 - hotel/hotel · backup · 分数 31 · 渝中区
@@ -1115,6 +1642,15 @@
 - 来源：https://www.marriott.com/en-us/hotels/ckgjw-jw-marriott-hotel-chongqing/overview/
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 重庆新世界酒店 · New World Chongqing Hotel  `pl_cq_newworld_bishan_cq_extra`
+- hotel/international_brand · backup · 分数 29 · 璧山区
+- 高德：未查询
+- 简介：璧山玉湖岛上，毗邻秀湖公园。 / On Yuhu Island in Bishan, next to Xiuhu Park.
+- 开放时间：—
+- 来源：https://newworldhotels.com/en/chongqing/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 龙湖重庆金沙天街 · Longfor Chongqing Jinsha Paradise Walk  `pl_cq_jinsha_paradise_walk_cq`
 - shopping/mall · backup · 分数 28 · 沙坪坝区
 - 高德：未查询
@@ -1139,6 +1675,14 @@
 - 来源：https://paper.people.com.cn/rmrb/pc/attachement/202512/31/ec069756-8900-40e2-9933-09be583f3f5d.pdf
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 铜梁博物馆 · Tongliang Museum  `pl_cq_tongliang_bowuguan`
+- attraction/museum · backup · 分数 25 · 铜梁区
+- 高德：未查询
+- 简介：区内展馆介绍铜梁地方文物和历史 / A district museum presents Tongliang's history and artifacts
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 龙湖重庆龙兴天街 · Longfor Chongqing Longxing Paradise Walk  `pl_cq_longxing_paradise_walk_cq`
 - shopping/mall · backup · 分数 23 · 两江新区
 - 高德：未查询
@@ -1154,6 +1698,8 @@
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 9 批
 
 ### 酱园巷鸡杂馆 · Jiangyuan Lane Chicken Giblets  `pl_cq_jiangyuan_qianjiang`
 - food/local_cuisine · backup · 分数 21 · 黔江区
@@ -1235,6 +1781,14 @@
 - 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 歌乐山森林公园 · Gele Mountain Forest Park  `pl_cq_geleshan`
+- attraction/park · backup · 分数 20 · 沙坪坝区
+- 高德：未查询
+- 简介：城区西缘的山林可分段步行 / Wooded hills on the western edge of the city offer shorter walks
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 龚滩古镇 · Gongtan Ancient Town  `pl_cq_gongtan`
 - attraction/history · backup · 分数 20 · 酉阳县
 - 高德：未查询
@@ -1242,6 +1796,30 @@
 - 开放时间：古镇官方攻略列入园08:30–17:30。
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 涞滩古镇 · Laitan Ancient Town  `pl_cq_laitan`
+- attraction/history · backup · 分数 20 · 合川区
+- 高德：未查询
+- 简介：合川老镇的石巷与旧城墙相接 / Stone lanes meet old walls in a small Hechuan town
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 木洞古镇 · Mudong Ancient Town  `pl_cq_mudong`
+- attraction/street · backup · 分数 20 · 巴南区
+- 高德：未查询
+- 简介：巴南江边老镇可看街屋与公共水岸 / Old streets and the public waterfront meet in this Banan town
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 璧山秀湖公园 · Xiuhu Park, Bishan  `pl_cq_xiuhu`
+- attraction/park · backup · 分数 20 · 璧山区
+- 高德：未查询
+- 简介：水面旁的庭园和游步道可作郊游 / Gardens and paths line a lake in Bishan
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 丰都名山风景区 · Fengdu Mingshan Scenic Area  `pl_cq_fengdu_mingshan`
@@ -1284,12 +1862,10 @@
 - attraction/museum · backup · 分数 18 · 渝中区
 - 高德：未查询
 - 简介：在嘉陵江一带了解史迪威的战时经历 / Learn about General Stilwell's wartime role at his former residence.
-- 开放时间：名录载09:00–17:00，具体闭馆日需查馆方公告。
+- 开放时间：09:00–17:00，周一闭馆。
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 7 批
 
 ### 江津四面山 · Simian Mountain  `pl_cq_simianshan`
 - attraction/park · backup · 分数 17 · 江津区
@@ -1310,6 +1886,48 @@
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 菩提素（新南路线索） · Pu Ti Su Vegetarian Restaurant (Xinnan Road)  `pl_cq_pu_ti_su_xinnan`
+- food/vegetarian · backup · 分数 13 · 渝北区
+- 高德：未查询
+- 简介：城市英文指南曾标注渝北的素食点。 / A vegetarian restaurant lead in Yubei.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/restaurant/pu-ti-su-restaurant/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 巴将军·非遗原味火锅（解放碑店） · Ba Jiangjun Heritage Hot Pot (Jiefangbei)  `pl_cq_bajiangjun_jiefangbei`
+- food/hotpot · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：解放碑的重庆原味火锅线索。 / A Chongqing hot pot lead in Jiefangbei.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202409/P020240905415808843475.pdf
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 重庆82老火锅 · Chongqing 82 Old Hot Pot  `pl_cq_hotpot_82_cq_extra`
+- food/hotpot · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：重庆文旅报道里出现的老火锅门店线索。 / An old-style Chongqing hot pot lead from the city guide.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/2026/09/17/hotpot-bilingual-food-maps-and-100-events-to-experience-chongqing/
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 10 批
+
+### 山城羊肉馆（解放碑总店） · Mountain City Mutton Restaurant (Jiefangbei)  `pl_cq_shancheng_mutton_jiefangbei`
+- food/local_restaurant · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：解放碑附近吃羊肉的线索。 / A mutton restaurant lead around Jiefangbei.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202409/P020240905415808843475.pdf
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 外婆桥重庆餐厅 · Wai Po Qiao Restaurant  `pl_cq_waipoqiao_chongqing_extra`
+- food/local_restaurant · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：城市英文指南里的重庆口味餐厅线索。 / A Chongqing restaurant lead in the city’s English guide.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/restaurant/wai-po-qiao/
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 武陵山大裂谷 · Wuling Mountain Rift Valley  `pl_cq_wulingshan_daligu`
 - attraction/park · backup · 分数 12 · 涪陵区
 - 高德：未查询
@@ -1326,4 +1944,44 @@
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 融汇西流沱小镇街区零售 · Xiliutuo Town Retail Lanes  `pl_cq_banan_xiliutuo_retail`
+- shopping/market · backup · 分数 11 · 巴南区
+- 高德：未查询
+- 简介：巴滨路小镇商铺，零售范围待核。 / A retail lead in Xiliutuo Town on Babin Road.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202602/t20260212_15436601.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 喵儿石创艺特区小店 · Miaoershi Creative District Shops  `pl_cq_miaoershi_art_retail`
+- shopping/specialty_store · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：旧厂区改造的创艺街区零售线索。 / Creative retail in a repurposed factory district.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202511/t20251124_15184222_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 黔江城北农贸市场 · Chengbei Farmers’ Market (Qianjiang)  `pl_cq_qianjiang_chengbei_market`
+- shopping/market · backup · 分数 11 · 黔江区
+- 高德：未查询
+- 简介：黔江区看果蔬和赶场，日期待核。 / Fruit and produce at a Qianjiang market. Check the market date.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/2026/10/21/why-young-people-in-chongqing-are-flocking-to-centuries-old-market-days/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 砂之船（重庆）奥莱 · Sasseur Outlets Chongqing  `pl_cq_sasseur_yubei_outlets`
+- shopping/mall · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：品牌折扣购物中心，去前核实店铺目录。 / An outlet mall for brand shopping. Check the store directory before going.
+- 开放时间：—
+- 来源：https://www.sasseur.com/zh-cn/outlet-opened/chongqing
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中梁镇赶场 · Zhongliang Town Market  `pl_cq_zhongliang_ganchang`
+- shopping/market · backup · 分数 11 · 沙坪坝区
+- 高德：未查询
+- 简介：沙坪坝中梁镇赶场，具体日期待核。 / A market-day lead in Zhongliang Town, Shapingba.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/2026/10/21/why-young-people-in-chongqing-are-flocking-to-centuries-old-market-days/
 - [ ] accept　[ ] reject　[ ] edit：

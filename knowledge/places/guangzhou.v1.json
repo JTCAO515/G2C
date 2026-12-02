@@ -393,7 +393,16 @@
       "foreigner_tips_en": [
         "T2 and T3 have different routes into town. Confirm your terminal with the airline. For intercity rail at T3, look for 白云机场东."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.377894,
+          "lng": 113.304651
+        },
+        "amap_id": "B00140NZIQ",
+        "amap_name": "广州白云国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -799,7 +808,16 @@
           "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.039546,
+          "lng": 113.405935
+        },
+        "amap_id": "B0FFFABDXL",
+        "amap_name": "广州大学城雅乐轩酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1838,7 +1856,16 @@
       "intro_long_en": "Explore Guangdong's history and crafts at the provincial museum. Choose a permanent collection that interests you before deciding how much time to allow for temporary exhibitions.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114763,
+          "lng": 113.326369
+        },
+        "amap_id": "B00140U6L3",
+        "amap_name": "广东省博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1894,7 +1921,16 @@
       "intro_long_en": "See exhibitions at Guangdong Museum of Art in Bai'etan. Pair one or two galleries with a riverfront walk around the larger art center.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.101031,
+          "lng": 113.240088
+        },
+        "amap_id": "B0IUKSL389",
+        "amap_name": "广东美术馆(白鹅潭馆区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2347,7 +2383,16 @@
       "intro_long_en": "See Canton Tower's narrow waist above the Pearl River. Start across the river for the whole outline and then look up at the tower's lattice from the base.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.106428,
+          "lng": 113.324521
+        },
+        "amap_id": "B00140WBI1",
+        "amap_name": "广州塔",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2469,7 +2514,16 @@
         "For a ride to the railway station, use the full Chinese name 广州白云站.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.19091,
+          "lng": 113.246341
+        },
+        "amap_id": "B0FFLHQPEP",
+        "amap_name": "广州白云站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2523,7 +2577,16 @@
         "If you are continuing to the airport, check your flight terminal and the intercity station that serves it.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.377273,
+          "lng": 113.203846
+        },
+        "amap_id": "B00140UERW",
+        "amap_name": "广州北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2577,7 +2640,16 @@
         "Heading to Hong Kong? Confirm your departure station on the ticket, then check the boarding gate at the station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.150588,
+          "lng": 113.324964
+        },
+        "amap_id": "B00140TY64",
+        "amap_name": "广州东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2631,7 +2703,16 @@
         "Check the station on your ticket before leaving. Guangzhou South is some distance from Guangzhou Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.988344,
+          "lng": 113.269097
+        },
+        "amap_id": "B00140VAP3",
+        "amap_name": "广州南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2686,7 +2767,16 @@
         "Show your driver 广州站 and your train number.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.149243,
+          "lng": 113.257331
+        },
+        "amap_id": "B00140WEW0",
+        "amap_name": "广州站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2739,7 +2829,16 @@
       "intro_short_en": "Browse fashion, beauty and design shops near Shipaiqiao.",
       "intro_long_zh": "在石牌桥一带集中逛时装、美妆与设计生活门店。按中文店名在天河路383号定位。",
       "intro_long_en": "Browse fashion, beauty and design shops near Shipaiqiao. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.134218,
+          "lng": 113.332479
+        },
+        "amap_id": "B00141JO30",
+        "amap_name": "太古汇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3068,7 +3167,16 @@
       "intro_long_en": "Explore buried palace garden remains at the Nanyue Palace site. Look for traces of water channels and layers from different periods. This is a separate stop from the royal tomb.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.126878,
+          "lng": 113.269853
+        },
+        "amap_id": "B00140USZS",
+        "amap_name": "南越王博物院(王宫展区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3142,7 +3250,16 @@
       "intro_long_en": "See finds from the Nanyue king's tomb near the burial site. Use the tomb layout to understand where objects of different materials belonged.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.137823,
+          "lng": 113.261015
+        },
+        "amap_id": "B0014021B3",
+        "amap_name": "南越王博物院(王墓展区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3946,7 +4063,16 @@
       "intro_short_en": "A Tianhe mall for shopping, a break and a meal near Tiyu Xilu.",
       "intro_long_zh": "体育西路一带可在同一座商场购物、休息与吃饭。按中文店名在天河路208号定位。",
       "intro_long_en": "A Tianhe mall for shopping, a break and a meal near Tiyu Xilu. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.132291,
+          "lng": 113.322642
+        },
+        "amap_id": "B00141UE4E",
+        "amap_name": "天河城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4146,7 +4272,16 @@
         "When transferring between Xintang and Xintang South, check the station name and rail operator on each ticket.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.134057,
+          "lng": 113.606262
+        },
+        "amap_id": "B0HGZS4309",
+        "amap_name": "广州新塘站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4206,7 +4341,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.117436,
+          "lng": 113.323402
+        },
+        "amap_id": "B00141ZEUP",
+        "amap_name": "广州四季酒店·Caffe Mondo意珍(广州四季酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
