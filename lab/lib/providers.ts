@@ -67,18 +67,32 @@ export function providerStatus() {
   return Object.values(PROVIDERS).map((p) => ({ ...p, ready: !!key(p), base: process.env[p.baseEnv] || p.defaultBase }));
 }
 
-/** The model object for one call, plus the shared reasoning option for providers that understand it. */
-export function languageModel(model: string, thinking: boolean | undefined): { model: LanguageModel; reasoning?: 'provider-default' | 'high' } {
+type Reasoning = 'provider-default' | 'low' | 'high';
+
+/** The model object for one call, the shared reasoning option for providers that understand it, and how many extra
+ * output tokens to allow for reasoning (OpenAI counts reasoning tokens against max_output_tokens). */
+export function languageModel(model: string, thinking: boolean | undefined): {
+  model: LanguageModel; reasoning?: Reasoning; reasoningHeadroom: number; providerOptions?: Record<string, Record<string, null>>;
+} {
   const { provider, id } = splitModel(model);
   if (!provider) throw new Error(`未知的供应商：${model}（应写成 dashscope/、deepseek/、volcengine/、zhipu/、openai/、google/ 开头）`);
   const apiKey = key(provider);
   if (!apiKey) throw new Error(`${provider.name} 没有配置 ${provider.keyEnv}`);
   const baseURL = process.env[provider.baseEnv] || provider.defaultBase;
   if (provider.id === 'openai') {
-    return { model: createOpenAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default' };
+    // GPT-6.x always reasons (its lowest effort is "low"), and the reasoning tokens come out of the same output
+    // budget: with a 2,048-token answer budget the reasoning used it all and the reply came back empty. "Thinking
+    // off" is the lowest effort, and every call gets room for the reasoning on top of the answer.
+    const reasoning: Reasoning = thinking === true ? 'high' : thinking === false ? 'low' : 'provider-default';
+    // With an effort set, the SDK also asks for "detailed" reasoning summaries, which OpenAI only gives verified
+    // organizations; the lab never shows them, so ask for none.
+    return {
+      model: createOpenAI({ apiKey, baseURL })(id), reasoning, providerOptions: { openai: { reasoningSummary: null } },
+      reasoningHeadroom: reasoning === 'high' ? 24_000 : reasoning === 'low' ? 6_000 : 12_000,
+    };
   }
   if (provider.id === 'google') {
-    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default' };
+    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default', reasoningHeadroom: 0 };
   }
   const compatible = createOpenAICompatible({
     name: provider.id,
@@ -87,5 +101,5 @@ export function languageModel(model: string, thinking: boolean | undefined): { m
     includeUsage: true,
     transformRequestBody: (body) => (thinking === undefined || !provider.thinkingBody ? body : { ...body, ...provider.thinkingBody(thinking) }),
   });
-  return { model: compatible.chatModel(id) };
+  return { model: compatible.chatModel(id), reasoningHeadroom: 0 };
 }

@@ -1,6 +1,6 @@
 // Every model call goes through here: the daily cap, the failure breaker and the usage counter apply to all
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
-import { generateText, type ModelMessage } from 'ai';
+import { APICallError, generateText, type ModelMessage } from 'ai';
 import { envFlag } from './config';
 import { languageModel, providerReady, providerStatus } from './providers';
 import { getSettings, q } from './db';
@@ -83,14 +83,19 @@ export async function callModel(input: CallInput): Promise<CallResult> {
       result = { text, inputTokens: 0, outputTokens: 0, latencyMs: Date.now() - started };
     } else {
       const chosen = languageModel(input.model, input.thinking);
+      const maxOutputTokens = (input.maxOutputTokens ?? 4096) + chosen.reasoningHeadroom;
       const response = await generateText({
         model: chosen.model,
         system: input.system,
         messages: input.messages,
-        maxOutputTokens: input.maxOutputTokens ?? 4096,
+        maxOutputTokens,
         ...(chosen.reasoning ? { reasoning: chosen.reasoning } : {}),
+        ...(chosen.providerOptions ? { providerOptions: chosen.providerOptions } : {}),
         abortSignal: AbortSignal.timeout(input.timeoutMs ?? 150_000),
       });
+      if (!response.text.trim()) {
+        throw new Error(`empty reply (finish: ${response.finishReason}, ${response.usage.outputTokens ?? '?'} of ${maxOutputTokens} output tokens)`);
+      }
       result = {
         text: response.text,
         inputTokens: response.usage.inputTokens ?? 0,
@@ -102,10 +107,27 @@ export async function callModel(input: CallInput): Promise<CallResult> {
     await record(input.model, true, result.inputTokens, result.outputTokens);
     return result;
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const message = describeError(error);
+    console.error(`[model] ${input.model} ${input.purpose} failed: ${message}`);
     await record(input.model, false, 0, 0, message);
     throw error;
   }
+}
+
+/** The HTTP status and the provider's own error code, so a failure says why (bad key, no access, quota, region…). */
+export function describeError(error: unknown): string {
+  let message = error instanceof Error ? error.message : String(error);
+  if (APICallError.isInstance(error)) {
+    let code = '';
+    try {
+      const body = JSON.parse(error.responseBody ?? '') as { error?: { code?: string; type?: string } };
+      code = body.error?.code || body.error?.type || '';
+    } catch {
+      // not JSON
+    }
+    message = `HTTP ${error.statusCode ?? '?'}${code ? ` ${code}` : ''}: ${message}`;
+  }
+  return message.replace(/sk-[\w*-]{6,}/g, 'sk-…').slice(0, 500);
 }
 
 /** The first JSON object in a model reply, tolerating code fences and text around it. */
