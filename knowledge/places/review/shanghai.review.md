@@ -2033,6 +2033,14 @@
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 愚园路严家花园 · Yuyuan Road Cinema Walk from Yan’s Garden  `pl_sh_exp_changning_cinema_walk`
+- experience/cultural_walk · main · 分数 45 · 长宁区
+- 高德：名称一致（严家花园，愚园路699号(江苏路地铁站3号口步行300米)，31.22071,121.43603）
+- 简介：从严家花园外沿愚园路走，认认老洋房和电影取景。 / Start outside Yan’s Garden and follow Yuyuan Road past historic filming locations.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 上海儿童艺术剧场 · Family Performances at Shanghai Children’s Art Theatre  `pl_sh_exp_shcat_family_show`
 - experience/show · main · 分数 45 · 黄浦区
 - 高德：名称一致（荣威·上海儿童艺术剧场，苗江路800号，31.19636,121.494585）
@@ -2138,6 +2146,8 @@
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 七宝皮影艺术馆皮影戏 · Shadow Puppetry at Qibao Shadow Play Art Museum  `pl_sh_exp_qibao_shadow_show`
 - experience/show · main · 分数 34 · 闵行区
 - 高德：名称相近（七宝皮影艺术馆，七宝古镇北西街95号(近七宝老街)，31.152359,121.354092）
@@ -2145,8 +2155,6 @@
 - 开放时间：展馆09:00–17:00；皮影通常周日13:30–15:00演出，临时调整看馆方公告。
 - 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 虹桥机场 T2 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Hongqiao Airport Terminal 2  `pl_sh_service_2a57cbdf84dd`
 - service/visitor_center · main · 分数 34 · 区未知
@@ -2211,15 +2219,6 @@
 - 简介：到江川路看马桥豆腐干的传统做法。 / See how Maqiao dried tofu is made on Jiangchuan Road.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 长宁愚园路电影取景步行 · Yuyuan Road Film Locations Walk  `pl_sh_exp_changning_cinema_walk`
-- experience/cultural_walk · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（愚园路，长宁区，31.220707,121.435535）
-- 简介：按上海官方线路在愚园路找影片取景点。 / Find Shanghai film locations along Yuyuan Road in Changning.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 朱家角江南第一茶楼茶体验 · Tea at Jiangnan No. 1 Teahouse in Zhujiajiao  `pl_sh_exp_zhujiajiao_tea_ping_tan`

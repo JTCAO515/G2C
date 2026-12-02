@@ -2448,19 +2448,22 @@
     {
       "id": "pl_sh_exp_changning_cinema_walk",
       "source_file": "C10/shanghai-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_exp_changning_cinema_walk",
         "city": "shanghai",
         "category": "experience",
         "tier": "main",
-        "name_zh": "长宁愚园路电影取景步行",
-        "name_en": "Yuyuan Road Film Locations Walk",
-        "aliases_zh": [],
+        "name_zh": "愚园路严家花园",
+        "name_en": "Yuyuan Road Cinema Walk from Yan’s Garden",
+        "aliases_zh": [
+          "长宁愚园路电影取景步行",
+          "严家花园"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "上海市长宁区愚园路699号严家花园外的公共人行道（步行起点）",
+        "address_en": "Public sidewalk by Yan’s Garden, 699 Yuyuan Road, Changning, Shanghai",
+        "district_zh": "长宁区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -2472,18 +2475,19 @@
         },
         "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html"
+          "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
+          "https://www.meet-in-shanghai.net/cn/news/this-23km-wutong-road-hides-a-movie-easter-egg-at-every-step-273038/"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "cultural_walk",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "按上海官方线路在愚园路找影片取景点。",
-        "intro_short_en": "Find Shanghai film locations along Yuyuan Road in Changning.",
-        "intro_long_zh": "市级路线把愚园路749弄列作电影取景处。沿公共街道观察石库门等建筑细节，尊重居民空间。",
-        "intro_long_en": "Walk past the lane used in two period films and look at the architecture from the public street. The city guide provides the route.",
+        "intro_short_zh": "从严家花园外沿愚园路走，认认老洋房和电影取景。",
+        "intro_short_en": "Start outside Yan’s Garden and follow Yuyuan Road past historic filming locations.",
+        "intro_long_zh": "从愚园路699号外的人行道开始。严家花园曾出现在《最后的贵族》，沿愚园路走到749弄口能看到《色·戒》和《黄金时代》取景的街巷。沿公共道路看外景，请勿进入住宅院落。",
+        "intro_long_en": "Start on the sidewalk at No. 699, where Yan’s Garden appeared in The Last Aristocrats. Continue to the entrance of Lane 749, a location in Lust, Caution and The Golden Era. View the street from public sidewalks and respect private entrances.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -2493,57 +2497,39 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 31.220707,
-          "lng": 121.435535
+          "lat": 31.22071,
+          "lng": 121.43603
         },
-        "amap_id": "BZAFR002CG",
-        "amap_name": "愚园路",
+        "amap_id": "B0015746QO",
+        "amap_name": "严家花园",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
-            "id": "BZAFR002CG",
-            "name": "愚园路",
-            "address": "长宁区",
-            "type": "地名地址信息;交通地名;道路名",
-            "lat": 31.220707,
-            "lng": 121.435535
-          },
-          {
-            "id": "BZAFR0027V",
-            "name": "愚园路",
-            "address": "静安区",
-            "type": "地名地址信息;交通地名;道路名",
-            "lat": 31.223282,
-            "lng": 121.4428
-          },
-          {
-            "id": "B00156EITO",
-            "name": "愚园108",
-            "address": "愚园路108号(静安寺地铁站出入口步行230米)",
-            "type": "商务住宅;楼宇;商务写字楼",
-            "lat": 31.224931,
-            "lng": 121.445645
+            "id": "B0015746QO",
+            "name": "严家花园",
+            "address": "愚园路699号(江苏路地铁站3号口步行300米)",
+            "type": "商务住宅;商务住宅相关;商务住宅相关",
+            "lat": 31.22071,
+            "lng": 121.43603
           }
         ]
       },
       "score": {
-        "total": 23,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_sh_exp_era_circus_shanghai",

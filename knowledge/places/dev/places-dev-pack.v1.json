@@ -37768,64 +37768,6 @@
    }
   },
   {
-   "id": "pl_sh_exp_changning_cinema_walk",
-   "city": "shanghai",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "长宁愚园路电影取景步行",
-   "name_en": "Yuyuan Road Film Locations Walk",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html"
-    ]
-   },
-   "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
-   "sources": [
-    "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "cultural_walk",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "按上海官方线路在愚园路找影片取景点。",
-   "intro_short_en": "Find Shanghai film locations along Yuyuan Road in Changning.",
-   "intro_long_zh": "市级路线把愚园路749弄列作电影取景处。沿公共街道观察石库门等建筑细节，尊重居民空间。",
-   "intro_long_en": "Walk past the lane used in two period films and look at the architecture from the public street. The city guide provides the route.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 31.220707,
-     "lng": 121.435535
-    },
-    "amap_id": "BZAFR002CG",
-    "amap_name": "愚园路",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sh_exp_huidong_gourd_carving",
    "city": "shanghai",
    "category": "experience",

@@ -3,6 +3,68 @@
   "city": "shanghai",
   "places": [
     {
+      "id": "pl_sh_exp_changning_cinema_walk",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "愚园路严家花园",
+      "name_en": "Yuyuan Road Cinema Walk from Yan’s Garden",
+      "aliases_zh": [
+        "长宁愚园路电影取景步行",
+        "严家花园"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市长宁区愚园路699号严家花园外的公共人行道（步行起点）",
+      "address_en": "Public sidewalk by Yan’s Garden, 699 Yuyuan Road, Changning, Shanghai",
+      "district_zh": "长宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
+        "https://www.meet-in-shanghai.net/cn/news/this-23km-wutong-road-hides-a-movie-easter-egg-at-every-step-273038/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从严家花园外沿愚园路走，认认老洋房和电影取景。",
+      "intro_short_en": "Start outside Yan’s Garden and follow Yuyuan Road past historic filming locations.",
+      "intro_long_zh": "从愚园路699号外的人行道开始。严家花园曾出现在《最后的贵族》，沿愚园路走到749弄口能看到《色·戒》和《黄金时代》取景的街巷。沿公共道路看外景，请勿进入住宅院落。",
+      "intro_long_en": "Start on the sidewalk at No. 699, where Yan’s Garden appeared in The Last Aristocrats. Continue to the entrance of Lane 749, a location in Lust, Caution and The Golden Era. View the street from public sidewalks and respect private entrances.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.22071,
+          "lng": 121.43603
+        },
+        "amap_id": "B0015746QO",
+        "amap_name": "严家花园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "上海市府英文页与市文旅路线发布说明均列愚园路699号严家花园和749弄的取景。实际高德定位同名同门牌严家花园。只收公共道路上的步行体验，房屋和住宅院落不列为可进景点。"
+      }
+    },
+    {
       "id": "pl_sh_exp_era_circus_shanghai",
       "city": "shanghai",
       "category": "experience",
