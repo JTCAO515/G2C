@@ -2143,9 +2143,9 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 成都国际金融中心即买即退集中退付点 · Chengdu IFS Tax Refund Counter  `pl_cd_service_44a5e49ca168`
-- service/tax_refund · main · 分数 41 · 区未知
+- service/tax_refund · main · 分数 41 · 锦江区
 - 高德：只是第一条结果，请核对（成都国际金融中心，红星路三段1号楼国际金融中心(DVF L356)，30.654764,104.081503）
-- 简介：在春熙路成都IFS三楼找集中退付点。 / Ask about eligible purchases at the tax refund counter on level 3 of Chengdu IFS.
+- 简介：去春熙路成都IFS商场三楼找即买即退集中退付点。 / Find the instant tax refund counter on level 3 of Chengdu IFS mall.
 - 开放时间：—
 - 来源：https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html
 - [ ] accept　[ ] reject　[ ] edit：

@@ -14238,7 +14238,7 @@
     {
       "id": "pl_cd_service_44a5e49ca168",
       "source_file": "C11/chengdu-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_service_44a5e49ca168",
         "city": "chengdu",
@@ -14248,32 +14248,36 @@
         "name_en": "Chengdu IFS Tax Refund Counter",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "成都市春熙路商圈成都 IFS 商场 3 楼",
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "成都市锦江区红星路三段1号成都IFS商场3楼",
+        "address_en": "Level 3, Chengdu IFS mall, 1 Hongxing Road Section 3, Jinjiang, Chengdu",
+        "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "english_service": null,
           "foreign_cards": null,
-          "evidence": []
+          "evidence": [
+            "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html"
+          ]
         },
         "official_url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html",
         "sources": [
           "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html",
-          "https://taxfree.mofcom.gov.cn/taxfreeCnPc/"
+          "https://www.ifsresidences.com/en-us/attractions/detail/4",
+          "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
+          "https://www.sina.cn/news/detail/5365945138676856.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": null,
         "subcategory": "tax_refund",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在春熙路成都IFS三楼找集中退付点。",
-        "intro_short_en": "Ask about eligible purchases at the tax refund counter on level 3 of Chengdu IFS.",
+        "intro_short_zh": "去春熙路成都IFS商场三楼找即买即退集中退付点。",
+        "intro_short_en": "Find the instant tax refund counter on level 3 of Chengdu IFS mall.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "符合条件交易的离境退税服务。",
+        "services_zh": "为符合条件的境外旅客提供离境退税即买即退办理。",
         "needs_passport": true,
         "english_support": null
       },

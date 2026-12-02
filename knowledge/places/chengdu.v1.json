@@ -2958,6 +2958,65 @@
       }
     },
     {
+      "id": "pl_cd_service_44a5e49ca168",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "成都国际金融中心即买即退集中退付点",
+      "name_en": "Chengdu IFS Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市锦江区红星路三段1号成都IFS商场3楼",
+      "address_en": "Level 3, Chengdu IFS mall, 1 Hongxing Road Section 3, Jinjiang, Chengdu",
+      "district_zh": "锦江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html"
+        ]
+      },
+      "official_url": "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html",
+      "sources": [
+        "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html",
+        "https://www.ifsresidences.com/en-us/attractions/detail/4",
+        "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
+        "https://www.sina.cn/news/detail/5365945138676856.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "去春熙路成都IFS商场三楼找即买即退集中退付点。",
+      "intro_short_en": "Find the instant tax refund counter on level 3 of Chengdu IFS mall.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "为符合条件的境外旅客提供离境退税即买即退办理。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.654764,
+          "lng": 104.081503
+        },
+        "amap_id": "B0L2RCN7OZ",
+        "amap_name": "成都国际金融中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03复核：四川税务局确认春熙路成都IFS商场三楼集中退付点。九龙仓同物业资料及成都IFS运营方11月认证账号确认红星路三段1号、三楼L356。高德同名锚点B0L2RCN7OZ地址含该门牌及DVF L356，公示版高德亦列为商场。进楼后去三楼办理；未填未经证实的柜台开放时段。"
+      }
+    },
+    {
       "id": "pl_cd_service_5a53ced0ce45",
       "city": "chengdu",
       "category": "service",
