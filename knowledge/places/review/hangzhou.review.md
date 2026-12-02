@@ -144,7 +144,7 @@
 - 高德：名称一致（千岛湖站，文昌镇文昌村北侧，29.735485,119.191992）
 - 简介：— / —
 - 开放时间：—
-- 来源：https://www.qdhnews.com.cn/content/content_9921246.html
+- 来源：https://www.crecg.com/web/cyyfw/jcssjs88/zf/2025021110095014643/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州中心四季酒店 · Four Seasons Hotel Hangzhou Centre  `pl_hz_four_seasons_hangzhou_centre`
