@@ -155,6 +155,14 @@
 - 来源：https://www.qingdao.gov.cn/ywdt/zwyw/202409/t20240902_8218814.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 胶州《丝路千古情》 · Romance of the Silk Road in Jiaozhou  `pl_qd_exp_qd_silk_road_show`
+- experience/show · main · 分数 49 · 胶州市
+- 高德：名称一致（青岛丝路千古情景区，上合示范区和谐大道1号，36.16134,120.116071）
+- 简介：在胶州看以青岛海运和丝路为主题的舞台演出。 / See a stage show in Jiaozhou about Qingdao’s maritime Silk Road.
+- 开放时间：—
+- 来源：https://www.songcn.com/park/27
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 中国银行青岛五四广场支行 · Bank of China Qingdao May Fourth Square Branch  `pl_qd_service_0ee81e80c0e8`
 - service/exchange · main · 分数 49 · 市南区
 - 高德：名称一致（中国银行(青岛五四广场支行)，香港中路10号颐和国际A座1层104204，36.064343,120.382159）
@@ -207,6 +215,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 2 批
+
 ### 中国银行青岛兴阳路支行 · —  `pl_qd_service_7cbae1c7181c`
 - service/exchange · main · 分数 49 · 城阳区
 - 高德：名称一致（中国银行青岛兴阳路支行，兴阳路777-1号1-2层，36.290154,120.380694）
@@ -215,8 +225,6 @@
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/608/610/index_124.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 中国银行青岛城阳支行 · —  `pl_qd_service_abb4ceeda066`
 - service/exchange · main · 分数 49 · 城阳区
@@ -244,6 +252,15 @@
 - 来源：https://www.qdgxwl.com/about.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 鲁迅公园 · Lu Xun Park  `pl_qd_luxun_gongyuan`
+- attraction/park · main · 分数 48 · 市南区
+- 高德：名称一致（鲁迅公园，琴屿路1号，36.055007,120.333117）
+- 简介：从琴屿路走进松林，沿汇泉湾看礁石。 / Walk through the pines from Qinyu Road to the rocks on Huiquan Bay.
+- 开放时间：—
+- 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 泊里大集便民市场 · Poli Traditional Market  `pl_qd_poli_fair_qd`
 - shopping/market · main · 分数 48 · 黄岛区
 - 高德：名称一致（泊里大集便民市场，兴泊路52号，35.689775,119.778188）
@@ -258,6 +275,15 @@
 - 简介：地方文物和专题展可串成一段室内游览 / Local artifacts and changing exhibitions make an indoor stop
 - 开放时间：5–10月 09:00–17:00，16:30 停止入场；11月至次年4月 09:00–16:30，16:00 停止入场；周一闭馆，法定节假日除外。
 - 来源：https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 青岛海底世界 · Qingdao Underwater World  `pl_qd_qingdao_haidishijie`
+- attraction/experience · main · 分数 48 · 市南区
+- 高德：名称一致（青岛海底世界，莱阳路2号，36.057077,120.33602）
+- 简介：在第一海水浴场旁看水母和海底隧道。 / See jellyfish and walk the aquarium tunnel beside No. 1 Bathing Beach.
+- 开放时间：—
+- 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -277,6 +303,24 @@
 - 开放时间：—
 - 来源：https://www.shangri-la.com/qingdao/shangrila/
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 小青岛公园 · Little Qingdao Park  `pl_qd_xiaoqingdao`
+- attraction/park · main · 分数 48 · 市南区
+- 高德：名称一致（小青岛公园，琴屿路26号，36.053098,120.323783）
+- 简介：沿海堤走到小青岛灯塔附近，看青岛湾。 / Walk the causeway toward the lighthouse for a view of Qingdao Bay.
+- 开放时间：—
+- 来源：https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 信号山公园 · Signal Hill Park  `pl_qd_xinhaoshan`
+- attraction/park · main · 分数 48 · 市南区
+- 高德：名称一致（信号山公园，龙山路16号甲，36.066446,120.331561）
+- 简介：从龙山路上信号山，看青岛老城和海湾。 / Climb Signal Hill from Longshan Road for views of the old town and bay.
+- 开放时间：—
+- 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛奥林匹克帆船中心 · Qingdao Olympic Sailing Center  `pl_qd_aofan`
@@ -377,6 +421,14 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 青岛大剧院现场演出 · Live Performances at Qingdao Grand Theatre  `pl_qd_exp_qd_grand_theatre_show`
+- experience/show · main · 分数 45 · 崂山区
+- 高德：名称一致（青岛大剧院，云岭路5号，36.098895,120.474471）
+- 简介：在崂山看音乐会或舞剧，按票面找演出厅。 / Choose a concert or dance show in Laoshan and check the hall on your ticket.
+- 开放时间：—
+- 来源：https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260323_10542819.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 中国人民解放军海军博物馆 · PLA Naval Museum  `pl_qd_haijun_bowuguan`
 - attraction/museum · main · 分数 45 · 区未知
 - 高德：名称一致（中国人民解放军海军博物馆，琴屿路22号，36.054786,120.327714）
@@ -386,21 +438,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 青岛方特梦幻王国 · Qingdao Fantawild Dreamland  `pl_qd_qingdao_fangte`
 - attraction/experience · main · 分数 45 · 区未知
 - 高德：名称一致（青岛方特梦幻王国，红岛街道岙东南路华强文化产业基地内，36.208054,120.283343）
 - 简介：城阳的主题乐园有多类游乐项目 / A large theme park in Chengyang offers several types of rides
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 青岛海底世界 · Qingdao Underwater World  `pl_qd_qingdao_haidishijie`
-- attraction/experience · main · 分数 45 · 区未知
-- 高德：名称一致（青岛海底世界，莱阳路2号，36.057077,120.33602）
-- 简介：海滨场馆设有水族展和室内参观线 / Aquarium exhibits form an indoor route near the coast
-- 开放时间：—
-- 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -438,17 +483,6 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
-### 鲁迅公园 · Lu Xun Park  `pl_qd_luxun_gongyuan`
-- attraction/park · main · 分数 43 · 区未知
-- 高德：名称一致（鲁迅公园，琴屿路1号，36.055007,120.333117）
-- 简介：红色海岸岩石与松树形成散步环境 / Red shore rocks and pines frame a coastal walk
-- 开放时间：—
-- 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 青岛贝林自然博物馆 · Qingdao Behring Natural History Museum  `pl_qd_qingdao_bailin`
 - attraction/museum · main · 分数 43 · 区未知
 - 高德：名称一致（青岛贝林自然博物馆，辽宁路280号少年宫对面，36.079478,120.333705）
@@ -482,24 +516,6 @@
 - 简介：草坡步道可从多面看海岸 / A grassy headland offers coastal views from several sides
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202603/t20260303_10522933.shtml
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 小青岛公园 · Little Qingdao Park  `pl_qd_xiaoqingdao`
-- attraction/park · main · 分数 43 · 区未知
-- 高德：名称一致（小青岛公园，琴屿路26号，36.053098,120.323783）
-- 简介：海边小岛的白色灯塔醒目 / A white lighthouse stands on a small island by the harbor
-- 开放时间：—
-- 来源：https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 信号山公园 · Signal Hill Park  `pl_qd_xinhaoshan`
-- attraction/park · main · 分数 43 · 区未知
-- 高德：名称一致（信号山公园，龙山路16号甲，36.066446,120.331561）
-- 简介：低山视野朝向青岛老城红瓦与海湾 / A low hill looks over the old city's tiled roofs and the bay
-- 开放时间：—
-- 来源：https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -642,6 +658,8 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 如家·neo（青岛北站地铁站店） · Home Inn neo Qingdao North Railway Station  `pl_qd_homeinn_north_rail_qd`
 - hotel/hotel · main · 分数 38 · 李沧区
 - 高德：只是第一条结果，请核对（如家酒店·neo(青岛台东步行街台东地铁站店)，东光路53号，36.078222,120.357452）
@@ -659,8 +677,6 @@
 - 来源：https://www.bthhotels.com/hotel/053299
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 4 批
 
 ### 宜必思酒店（青岛新都心凯德店） · ibis Qingdao Xinduxin CapitaMall  `pl_qd_ibis_xinduxin_qd`
 - hotel/international_brand · main · 分数 38 · 市北区
@@ -863,14 +879,7 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 胶州《丝路千古情》 · Romance of the Silk Road in Jiaozhou  `pl_qd_exp_qd_silk_road_show`
-- experience/show · main · 分数 31 · 胶州市
-- 高德：只是第一条结果，请核对（青岛丝路千古情景区，上合示范区和谐大道1号，36.16134,120.116071）
-- 简介：在如意湖畔看以齐鲁与海丝为题的演出。 / See stories of Shandong and the maritime Silk Road onstage.
-- 开放时间：—
-- 来源：https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
+## 第 5 批
 
 ### 利群西海岸金鼎购物广场 · Liqun Jinding Shopping Plaza (West Coast)  `pl_qd_liqun_jinding_west`
 - shopping/mall · main · 分数 31 · 黄岛区
@@ -879,8 +888,6 @@
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/ywdt/qsdt/202609/t20260901_10718368.shtml
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 5 批
 
 ### 上街里MALL容匯城 · Shangjieli Mall Ronghui City  `pl_qd_ronghuicheng_qd`
 - shopping/mall · main · 分数 31 · 市南区
@@ -1054,15 +1061,6 @@
 - 简介：在奥帆海上剧场看航海题材音乐剧。 / See a maritime musical at the Olympic Sailing Center.
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 青岛大剧院现场演出 · Live Performances at Qingdao Grand Theatre  `pl_qd_exp_qd_grand_theatre_show`
-- experience/show · main · 分数 28 · 区未知
-- 高德：只是第一条结果，请核对（青岛大剧院，云岭路5号，36.098895,120.474471）
-- 简介：按青岛大剧院节目单选音乐、舞剧或戏剧。 / Choose music, dance or theatre from the venue’s programme.
-- 开放时间：—
-- 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721449.shtml
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 

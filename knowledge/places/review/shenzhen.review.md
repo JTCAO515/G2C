@@ -24,7 +24,7 @@
 
 ### 深圳宝安国际机场 · Shenzhen Bao'an International Airport  `pl_sz_szx`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳宝安国际机场，机场南路，22.636116,113.808156）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html
@@ -32,7 +32,7 @@
 
 ### 福田站 · Futian Railway Station  `pl_sz_futian`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（福田站，福田街道深南大道与益田路交汇处，22.538136,114.057201）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -40,7 +40,7 @@
 
 ### 光明城站 · Guangmingcheng Railway Station  `pl_sz_guangmingcheng`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（光明城站，凤凰街道凤凰社区三十八号路8号，22.732419,113.954945）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -56,7 +56,7 @@
 
 ### 深圳北站 · Shenzhen North Railway Station  `pl_sz_shenzhenbei`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳北站，民治街道北站社区致远中路28号，22.609878,114.029506）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -64,7 +64,7 @@
 
 ### 深圳东站 · Shenzhen East Railway Station  `pl_sz_shenzhendong`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳东站，布吉街道南三社区吉华路94号，22.601897,114.11986）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -80,7 +80,7 @@
 
 ### 深圳站 · Shenzhen Railway Station  `pl_sz_shenzhenzhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳站，南湖街道罗湖桥社区建设路1001号，22.531951,114.117716）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -97,7 +97,7 @@
 
 ### 莲花山公园 · Lianhua Mountain Park  `pl_sz_lianhuashan`
 - attraction/park · main · 分数 36 · 福田区
-- 高德：未查询
+- 高德：名称一致（莲花山公园，红荔路6030号，22.553594,114.058673）
 - 简介：从莲花山顶辨认深圳中心区天际线 / Look over central Shenzhen from Lianhua Mountain Park.
 - 开放时间：06:00–23:00，22:30停止入园。
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/twf/dgwy/content/post_10841225.html
@@ -231,7 +231,7 @@
 
 ### 深圳瑞吉酒店 · The St. Regis Shenzhen  `pl_sz_luohuruiji`
 - hotel/hotel · main · 分数 31 · 罗湖区
-- 高德：未查询
+- 高德：名称一致（深圳瑞吉酒店，深南东路5016号，22.542925,114.106666）
 - 简介：罗湖深南东路的瑞吉，酒店列有英语服务。 / A Luohu stay with English listed and a high-floor pool.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/
@@ -263,7 +263,7 @@
 
 ### 海岸城购物中心 · Coastal City Mall  `pl_sz_coastal_city_nanshan`
 - shopping/mall · main · 分数 30 · 南山区
-- 高德：未查询
+- 高德：名称相近（南山海岸城购物中心，粤海街道海珠社区文心五路33号，22.516961,113.935647）
 - 简介：在后海有一处可以购物、看电影和歇脚的室内商场。 / An indoor Houhai mall for shopping, a movie or a break.
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
@@ -271,7 +271,7 @@
 
 ### 福田星河COCO Park · COCO Park, Futian  `pl_sz_coco_park_futian`
 - shopping/mall · main · 分数 30 · 福田区
-- 高德：未查询
+- 高德：名称一致（星河COCO Park(福田店)，福田街道福安社区福华三路268-269号，22.532539,114.054083）
 - 简介：福田中心区可顺路逛服装、数码和休闲餐饮。 / Browse fashion and electronics or stop for a meal in central Futian.
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
@@ -295,7 +295,7 @@
 
 ### K11 ECOAST海滨文化艺术区 · K11 ECOAST  `pl_sz_k11_ecoast_shekou`
 - shopping/mall · main · 分数 30 · 南山区
-- 高德：未查询
+- 高德：名称一致（K11 ECOAST，招商街道太子湾社区太子湾路56号(太子湾地铁站B口可抵商场北馆)，22.471771,113.914368）
 - 简介：到太子湾逛海边商铺，也可把展览放进同一次行程。 / Pair waterfront shopping with an exhibition in Prince Bay.
 - 开放时间：—
 - 来源：https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html
@@ -303,7 +303,7 @@
 
 ### 深圳万象城（罗湖） · The MixC, Luohu  `pl_sz_luohu_mixc_shop`
 - shopping/mall · main · 分数 30 · 罗湖区
-- 高德：未查询
+- 高德：名称一致（深圳万象城，桂园街道人民桥社区宝安南路1881号，22.53923,114.11068）
 - 简介：在罗湖可集中逛时装、配饰与生活门店。 / A Luohu stop for fashion, accessories and lifestyle stores.
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13000497.html
@@ -327,7 +327,7 @@
 
 ### 前海壹方城 · Uniwalk, Qianhai  `pl_sz_qianhai_uniwalk`
 - shopping/mall · main · 分数 30 · 宝安区
-- 高德：未查询
+- 高德：名称相近（深圳前海壹方城，新安街道海旺社区新湖路99、101号，22.552141,113.887684）
 - 简介：可在宝安中心地带把家庭休闲、购物和吃饭放在一起。 / Combine family activities, shopping and dining in central Bao'an.
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12822082.html
@@ -335,7 +335,7 @@
 
 ### 深圳湾万象城 · Shenzhen Bay MixC  `pl_sz_shenzhen_bay_mixc`
 - shopping/mall · main · 分数 30 · 南山区
-- 高德：未查询
+- 高德：名称一致（深圳湾万象城，科苑南路2888号(后海地铁站L口步行310米)，22.515475,113.9444）
 - 简介：逛过人才公园后，可步行去看时装与生活品牌。 / Walk over from Shenzhen Talent Park for fashion and lifestyle shops.
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
@@ -537,7 +537,7 @@
 
 ### 馥餐厅 · FOO  `pl_sz_foo_futian`
 - food/international_brand · main · 分数 28 · 福田区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（深圳四季酒店·馥自助餐厅，福华路138号四季酒店六楼，22.532954,114.058354）
 - 简介：福田一处国际风味自助餐厅，可安排一顿较完整的正餐。 / An international buffet in Futian for a sit-down meal.
 - 开放时间：每日早餐06:30–10:30；周五至周三午间自助12:00–14:30，晚间自助17:30–21:30。
 - 来源：https://www.fourseasons.com/shenzhen/dining/restaurants/foo/
@@ -1949,4 +1949,351 @@
 - 简介：深圳书店候补，最近入场信息待核。 / A bookshop lead with visitor details to verify.
 - 开放时间：—
 - 来源：https://www.eyeshenzhen.com/content/2025-11/06/content_31757591.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+## F 线体验和便利设施补充审核
+
+共 40 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+
+### 第 11 批
+
+#### 深圳机场中国银行 ATM · —  `pl_sz_service_5bcd06968e75`
+- service/bank_atm · main · 分数 59 · 宝安区
+- 高德：只是第一条结果，请核对（中国银行24小时自助银行(深圳宝安国际机场T3航站楼支行)，空港九道与领航五路交叉口东北300米，22.625,113.813587）
+- 简介：持适用的境外银行卡在中国银行 ATM 支取人民币。 / Withdraw RMB with an eligible overseas bank card.
+- 开放时间：—
+- 来源：https://www.szairport.com/szairport/xfzn/Shopping_Guide.shtml
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 明华轮《交易人生》 · The Deal aboard Minghua Ship  `pl_sz_exp_minghua_the_deal`
+- experience/immersive_show · main · 分数 49 · 南山区
+- 高德：名称一致（《交易人生》沉浸剧场，太子路32号海上世界明华轮，22.483471,113.916898）
+- 简介：登明华轮看《交易人生》，跟着演员走入不同船舱。 / Follow the performers through cabins aboard the Minghua Ship.
+- 开放时间：—
+- 来源：https://qh.sz.gov.cn/en/news/content/post_12990341.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 福田非物质文化遗产主题馆 · Heritage Workshops at Futian Cultural and Sports Centre  `pl_sz_exp_futian_heritage_workshop`
+- experience/workshop · main · 分数 47 · 福田区
+- 高德：名称一致（福田非遗馆，福华路与福庆街交叉口西南50米，22.536583,114.079179）
+- 简介：到福田非遗馆三楼找手作课堂，出发前核当周报名。 / Look for hands-on craft sessions on level 3 of Futian’s Heritage Hall.
+- 开放时间：主题馆每日09:00–21:00；农历正月初一至初三14:00–18:00；手作按活动排期
+- 来源：https://www.szft.gov.cn/bmxx/qwtzx/ggwt/whcg/content/post_11490569.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 盐田疍家文化展馆鱼贴体验 · Danjia Fish-Print Craft in Yantian  `pl_sz_exp_danjia_fish_rubbing`
+- experience/craft · main · 分数 41 · 盐田区
+- 高德：名称相近（盐田疍家文化展馆，盐田社区党群服务中心二楼(盐田墟地铁站A口旁)，22.58733,114.274728）
+- 简介：在盐田疍家文化展馆看鱼贴年画雕版 / See the carved blocks used for Danjia fish prints in Yantian
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13053864.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 深圳宝安机场行李寄存 · Luggage Storage at Shenzhen Bao’an Airport  `pl_sz_service_46fe7d3ac286`
+- service/luggage · main · 分数 41 · 宝安区
+- 高德：只是第一条结果，请核对（行李查询(深圳宝安国际机场T3航站楼)，福永街道深圳宝安国际机场深圳宝安国际机场T3航站楼1F层，22.626013,113.812918）
+- 简介：从机场四楼出发厅1号门到A岛尾找全天寄存。 / Find the 24-hour baggage desk at the end of check-in island A on level 4.
+- 开放时间：24小时
+- 来源：https://www.szairport.com/szairport/blss/202008/cb582e6c448747baa95797085dcf4d45.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 蛇口邮轮母港游客中心 · Shekou Cruise Homeport Visitor Center  `pl_sz_service_95e9768f47bf`
+- service/visitor_center · main · 分数 41 · 南山区
+- 高德：只是第一条结果，请核对（深圳蛇口国际邮轮母港，招商街道太子湾社区海运路1号(太子湾地铁站A口步行380米)，22.468754,113.913338）
+- 简介：到蛇口邮轮中心一楼大厅问游览信息或请工作人员协助连 Wi‑Fi / Ask for visitor information or Wi-Fi help in the ground-floor hall of Shekou Cruise Center
+- 开放时间：07:00–20:00
+- 来源：https://www.cmskchp.com/common?code=FWSS
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳时代金融中心支行 · —  `pl_sz_service_dd670ade7c77`
+- service/exchange · main · 分数 41 · 福田区
+- 高德：名称相近（中银公益驿站(中国银行深圳时代金融中心支行)，深南大道4001号时代金融中心，22.538075,114.054825）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 海上世界文化艺术中心V&A展厅 · Design Society V&A Gallery Activities  `pl_sz_exp_sea_world_design_activities`
+- experience/workshop · main · 分数 39 · 南山区
+- 高德：名称相近（海上世界文化艺术中心，望海路1187号，22.4802,113.916901）
+- 简介：到蛇口望海路的设计互联看展，互动活动按展期查。 / See design exhibitions in Shekou. Check the calendar for workshops and talks.
+- 开放时间：展馆工作日10:00–19:00、周末10:00–21:00，闭馆前30分钟停止入场
+- 来源：https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 小梅沙海洋世界水下演艺 · Underwater Performances at Xiaomeisha Sea World  `pl_sz_exp_xiaomeisha_underwater_show`
+- experience/show · main · 分数 37 · 盐田区
+- 高德：名称相近（小梅沙海洋世界，小梅沙海滨旅游区，22.603716,114.331416）
+- 简介：进小梅沙海洋世界后，看场次牌找水下美人鱼表演。 / Check the aquarium’s show board for its underwater mermaid performance.
+- 开放时间：—
+- 来源：https://www.js.sdg.com.cn/col54/1834
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 深圳北站游客中心 · Shenzhen North Railway Station Visitor Center  `pl_sz_service_e93b4e32f853`
+- service/visitor_center · main · 分数 36 · 龙华区
+- 高德：只是第一条结果，请核对（深圳北站中心公园-游客服务中心，北站中心公园(东北角)，22.607375,114.024925）
+- 简介：到深圳北站东广场A1出站口找旅游咨询点。 / Find the visitor desk by the A1 exit at Shenzhen North’s East Square.
+- 开放时间：08:30–20:00
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/dyzxzxylb/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 欢乐港湾「湾区之光」摩天轮 · Bay Glory Ferris Wheel at OH Bay  `pl_sz_exp_oh_bay_ferris_wheel`
+- experience/night_tour · main · 分数 34 · 宝安区
+- 高德：只是第一条结果，请核对（湾区之光摩天轮，新安街道滨海文化公园(临海地铁站出入口步行240米)，22.541133,113.887927）
+- 简介：从欢乐港湾东端登摩天轮，看前海湾和海滨公园。 / Ride the wheel at the east end of OH Bay for views over Qianhai Bay.
+- 开放时间：周一、三、四10:30–22:00；周五至周日10:30–22:30；节假日、检修及天气变动查当日票务；闭场前30分钟停检
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841306.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 观澜版画艺术博物馆版画拓印 · Printmaking at Guanlan Printmaking Museum  `pl_sz_exp_guanlan_printmaking`
+- experience/craft · main · 分数 33 · 龙华区
+- 高德：只是第一条结果，请核对（观澜版画美术馆，观澜街道牛湖社区裕新路125号，22.736353,114.085834）
+- 简介：到裕新路125号的美术馆体验版画拓印 / Try printmaking at the gallery on Yuxin Road
+- 开放时间：—
+- 来源：https://www.szlhq.gov.cn/bmdt/content/post_13070870.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳大浪支行 · —  `pl_sz_service_03accb87f80b`
+- service/exchange · main · 分数 33 · 龙华区
+- 高德：只是第一条结果，请核对（中国银行(大浪支行)，大浪街道同胜社区华旺路同富裕工业园内第一栋A101，22.675178,113.996427）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳中兴支行 · —  `pl_sz_service_31ac404927b2`
+- service/exchange · main · 分数 33 · 南山区
+- 高德：只是第一条结果，请核对（中国银行(中兴支行)，高新南道13号中兴通讯科技研发大楼一层西侧，22.535882,113.948892）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_2.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳沙头角保税区支行 · —  `pl_sz_service_52bbaa9eeb0a`
+- service/exchange · main · 分数 33 · 盐田区
+- 高德：只是第一条结果，请核对（中国银行(沙头角保税区支行)，海山街道沙头角海山路壹海城二区152-154、225-226号商铺，22.553982,114.239688）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳东滨路支行 · —  `pl_sz_service_5316738c9070`
+- service/exchange · main · 分数 33 · 南山区
+- 高德：只是第一条结果，请核对（中国银行(东滨路支行)，东滨路与南山大道交汇华联城市山林花园B106、B107、B108商铺，22.511564,113.914487）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳文锦广场支行 · —  `pl_sz_service_7e1b5cc13c17`
+- service/exchange · main · 分数 33 · 罗湖区
+- 高德：只是第一条结果，请核对（中国银行(文锦广场支行)，文锦北路文锦广场首层，22.557835,114.125358）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_2.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳前进支行 · —  `pl_sz_service_96e3345ef954`
+- service/exchange · main · 分数 33 · 宝安区
+- 高德：只是第一条结果，请核对（中国银行(前进支行)，前进一路冠利达大厦诺铂广场一层，22.573565,113.898693）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行深圳宝安支行 · —  `pl_sz_service_e100eee115bc`
+- service/exchange · main · 分数 33 · 宝安区
+- 高德：只是第一条结果，请核对（中国银行(宝安支行)，新安街道宝兴路西侧万骏经贸大厦1栋1层101-111、118号,1栋二楼整层，22.549329,113.880495）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 蛇口湾区海上观光 · Greater Bay Sightseeing Cruise from Shekou  `pl_sz_exp_shekou_greater_bay_cruise`
+- experience/boat_tour · main · 分数 31 · 区未知
+- 高德：只是第一条结果，请核对（海上世界-鲨鱼公园，蛇口街道望海路1128号海上世界，22.483904,113.916997）
+- 简介：从蛇口出发，按航线看深圳湾或港珠澳大桥。 / Choose a Shenzhen Bay or bridge-view voyage from Shekou.
+- 开放时间：—
+- 来源：https://www.cmskchp.com/hsy
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 前海韵汇通罗湖地铁口兑换店 · Yunhuitong Currency Exchange at Luohu Metro Station  `pl_sz_service_66495d8179db`
+- service/exchange · main · 分数 31 · 罗湖区
+- 高德：只是第一条结果，请核对（韵汇通外币兑换(罗湖地铁口店)，南湖街道罗湖地铁站A出口负二楼，22.529893,114.118447）
+- 简介：到罗湖地铁站003B找前海韵汇通兑换柜台。 / Look for the Yunhuitong exchange at unit 003B in Luohu metro station.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 通济隆深圳宝安机场到达店 · Travelex at Shenzhen Airport T3 International Arrivals  `pl_sz_service_86fff663afd2`
+- service/exchange · main · 分数 31 · 宝安区
+- 高德：只是第一条结果，请核对（Travelex通济隆外币兑换(深圳宝安机场到达店)，宝安国际机场1层国际到达大厅，22.624825,113.814325）
+- 简介：宝安机场T3国际到达大厅1A-01-01可换现钞。 / Use the Travelex counter at 1A-01-01 in Shenzhen T3 international arrivals.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 星旺货币福田站一店 · Xingwang Currency Exchange at Futian Metro Station  `pl_sz_service_91f530a1a67e`
+- service/exchange · main · 分数 31 · 福田区
+- 高德：只是第一条结果，请核对（星旺货币兑换福田一店，地铁福田站负一层3A口(福田地铁站2B口旁)，22.539493,114.053899）
+- 简介：深圳地铁11号线福田站便民服务点设有货币兑换。 / Find the Xingwang exchange at the service point in Futian Station on Metro Line 11.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 星旺货币罗湖商业城兑换店 · Xingwang Currency Exchange at Luohu Commercial City  `pl_sz_service_9e5a48639ef2`
+- service/exchange · main · 分数 31 · 罗湖区
+- 高德：只是第一条结果，请核对（星旺货币兑换(商业城店)，南湖街道广场路25号罗湖商业城1F1101号，22.529975,114.119125）
+- 简介：到罗湖商业城一层1F1101找星旺兑换点。 / Find the Xingwang exchange at shop 1F1101 in Luohu Commercial City.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 前海韵汇通蛇口邮轮中心国际到达店 · Yunhuitong Currency Exchange at Shekou Cruise Arrivals  `pl_sz_service_a09583bcc4ed`
+- service/exchange · main · 分数 31 · 南山区
+- 高德：只是第一条结果，请核对（韵汇通外币兑换(国际厅店)，蛇口海运路1号太子湾蛇口邮轮中心DP(1层7号门内)，22.468782,113.91309）
+- 简介：到蛇口邮轮中心国际到达厅DP01找兑换点。 / Look for unit DP01 in the international arrivals hall at Shekou Cruise Center.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 第 12 批
+
+#### 星旺货币莲塘口岸一店 · Xingwang Currency Exchange at Liantang Port  `pl_sz_service_b33c2d0d8180`
+- service/exchange · main · 分数 31 · 罗湖区
+- 高德：只是第一条结果，请核对（星旺货币兑换(莲塘口岸商业店)，罗沙路莲塘口岸一层A-26(中国银行对面)，22.553875,114.158125）
+- 简介：莲塘口岸商业城一层A-26铺设有货币兑换点。 / Use the Xingwang exchange at shop A-26, level 1 of Liantang Port shopping centre.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 星旺货币皇岗口岸一店 · Xingwang Currency Exchange at Huanggang Port Metro Station  `pl_sz_service_c7a9b6f60d9a`
+- service/exchange · main · 分数 31 · 福田区
+- 高德：只是第一条结果，请核对（星旺货币兑换(皇岗一店)，皇岗口岸地铁站负一层C口，22.521788,114.074274）
+- 简介：在7号线皇岗口岸站S07-HGKA-3-01找兑换点。 / Find the exchange at S07-HGKA-3-01 in Huanggang Port metro station.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 通济隆深圳宝安机场出发店 · Travelex at Shenzhen Airport T3 Departures  `pl_sz_service_fc3a96192b3a`
+- service/exchange · main · 分数 31 · 宝安区
+- 高德：只是第一条结果，请核对（Travelex通济隆外币兑换(深圳宝安国际机场出发店)，福永街道深圳宝安国际机场T3航站楼4层出发大厅B岛岛尾，22.624825,113.814325）
+- 简介：宝安机场T3出发厅安检前4D-16-02可换现钞。 / Find Travelex at 4D-16-02 in Shenzhen T3 departures, before security.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/shenzhen/2026/0127/2310.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 甘坑客家巷道夜间步行 · Gankeng Hakka Lanes After Dark  `pl_sz_exp_gankeng_hakka_walk`
+- experience/night_tour · main · 分数 29 · 龙岗区
+- 高德：只是第一条结果，请核对（甘坑古镇，吉华街道甘坑社区甘李路18号，22.656694,114.103888）
+- 简介：从甘李路18号进入古镇，在灯笼巷看客家围屋。 / Enter at 18 Ganli Road and walk the lantern-lined lanes past Hakka houses.
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/content/post_11729434.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 深圳世界之窗《盛世纪》 · Grand Century Show at Window of the World  `pl_sz_exp_window_world_grand_show`
+- experience/show · main · 分数 29 · 南山区
+- 高德：只是第一条结果，请核对（深圳世界之窗，深南大道9037号(世界之窗地铁站旁)，22.534662,113.972981）
+- 简介：到世界之窗看广场演出，入园前核对当日节目单。 / Check the park’s schedule for the main square show at Window of the World.
+- 开放时间：—
+- 来源：https://www.ctgii.com/en/scenic/theme_park/62
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 大芬油画村油画体验 · Oil Painting in Dafen Village  `pl_sz_exp_dafen_oil_painting`
+- experience/workshop · main · 分数 28 · 区未知
+- 高德：只是第一条结果，请核对（大芬油画村，大芬地铁站A1口步行340米，22.609661,114.136236）
+- 简介：在布吉的油画村拿起画笔。 / Try painting with oils in Dafen’s art village.
+- 开放时间：—
+- 来源：https://zjj.sz.gov.cn/csml/zfjsxxzx/xxgk/gzdt_365/content/post_12330920.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 二十四史书院《客从盛唐来》 · Hakka Migration MR Experience at 24 Histories Academy  `pl_sz_exp_gankeng_hakka_mr`
+- experience/immersive_show · main · 分数 28 · 区未知
+- 高德：只是第一条结果，请核对（二十四史书院(公交站)，339路;882路;M491路;M547路，22.658984,114.099351）
+- 简介：戴设备体验客家迁徙故事。 / Explore a Hakka migration story in mixed reality.
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ztzl_78228/tszl/sz_intangible/intangible_news/content/post_12763882.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 锦绣中华《龙凤舞中华》 · Dragon and Phoenix Dance of China at Splendid China  `pl_sz_exp_splendid_china_dragon_phoenix`
+- experience/show · main · 分数 28 · 区未知
+- 高德：只是第一条结果，请核对（锦绣中华-黎寨，深南大道9003锦绣中华，22.529329,113.985265）
+- 简介：在主题园看综合舞台表演。 / See Splendid China’s large-scale music and dance production.
+- 开放时间：—
+- 来源：https://www.szjxzh.com.cn/festival/yanyi/
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 龙华宇新奇机器人体验馆 · Yuxinqi Robot Experience Center  `pl_sz_exp_yuxinqi_robot_lab`
+- experience/interactive · main · 分数 24 · 龙华区
+- 高德：只是第一条结果，请核对（泡泡玛特机器人商店(石厦时代广场店)，石厦北二街89号马成时代广场1F，22.520762,114.053038）
+- 简介：在壹方天地近距离看互动机器人。 / Meet interactive robots at the Longhua experience centre.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-09/01/content_31679779.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 沙头角鱼灯舞民俗展厅 · Fish Lantern Dance Heritage Gallery in Shatoujiao  `pl_sz_exp_shatoujiao_fish_lantern_gallery`
+- experience/cultural_walk · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（深圳沙头角鱼灯舞民俗博物馆，中英街内沙头角鱼灯舞广场旁沙栏吓办公楼二层，22.54264,114.230879）
+- 简介：在盐田看鱼灯道具，了解舞灯民俗。 / See the fish-lantern tradition at a fixed gallery in Yantian.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 南澳「海上游大鹏」玻璃底船 · Glass-Bottom Boat at Nan’ao, Dapeng  `pl_sz_exp_dapeng_sailing_glass_bottom`
+- experience/boat_tour · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（深圳大鹏南澳海景别墅，洋畴湾花园田洋路27C，22.510609,114.48298）
+- 简介：从透明船底观察近岸海水，航次待核。 / Look through the boat floor into Dapeng’s coastal waters.
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/bsfw/mzwhhd/mzly/content/post_12988743.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 盐田邓家传文糕点工作室 · Deng Family Pastry Workshop in Yantian  `pl_sz_exp_deng_family_pastry`
+- experience/cooking_class · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（邓家传文糕点店(南头店)，南头中山南街75号101，22.543053,113.920242）
+- 简介：官方非遗路线中的糕点工作室线索。 / A pastry-making workshop lead on Yantian’s heritage route.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 二十四史书院「时空茶境」 · Time and Space Tea Experience at 24 Histories Academy  `pl_sz_exp_gankeng_time_tea`
+- experience/tea · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（二十四史书院(暂停营业)，甘坑古镇北区，22.661492,114.100146）
+- 简介：书院的沉浸茶文化活动线索。 / A seasonal tea-culture experience in the Gankeng academy.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12416689.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 南头古城民艺手作市集 · Nantou Ancient Town Folk Craft Market  `pl_sz_exp_nantou_handicraft_market`
+- experience/market · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（南头古城，南头街道南头城社区深南大道12024号(南头古城地铁站C口)，22.543019,113.921429）
+- 简介：在古城固定街区逛手作市集，等新档期。 / Look for the next folk craft market in Nantou.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12995929.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 欢乐港湾民俗创意市集 · Folk Arts Market at OH Bay  `pl_sz_exp_oh_bay_folklore_market`
+- experience/market · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（欢乐港湾，海天路15-4号，22.544558,113.883731）
+- 简介：民俗演出季的短期手作与风物市集。 / A short-run folk craft market at OH Bay.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13071786.html
+- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：

@@ -2590,7 +2590,7 @@
     {
       "id": "pl_qd_exp_qd_grand_theatre_show",
       "source_file": "C10/qingdao-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_qd_exp_qd_grand_theatre_show",
         "city": "qingdao",
@@ -2598,36 +2598,38 @@
         "tier": "main",
         "name_zh": "青岛大剧院现场演出",
         "name_en": "Live Performances at Qingdao Grand Theatre",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "青岛大剧院"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "崂山区云岭路5号",
+        "address_en": "5 Yunling Road, Laoshan District",
+        "district_zh": "崂山区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721449.shtml"
+            "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260323_10542819.shtml"
           ]
         },
-        "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721449.shtml",
+        "official_url": "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260323_10542819.shtml",
         "sources": [
-          "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721449.shtml",
+          "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260323_10542819.shtml",
           "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml",
-          "https://www.qosmcareas.com/en/news.html"
+          "https://qingdaograndtheatre.polyt.cn/"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "按青岛大剧院节目单选音乐、舞剧或戏剧。",
-        "intro_short_en": "Choose music, dance or theatre from the venue’s programme.",
-        "intro_long_zh": "青岛文旅确认大剧院有多种演出，按剧目查场馆、日期和使用语言。",
-        "intro_long_en": "For visitors who want a theatre evening, choose a current performance by format and language rather than relying on a festival listing.",
+        "intro_short_zh": "在崂山看音乐会或舞剧，按票面找演出厅。",
+        "intro_short_en": "Choose a concert or dance show in Laoshan and check the hall on your ticket.",
+        "intro_long_zh": "剧院安排音乐会、舞剧及话剧等现场演出。先查当天节目单和演出语言，购票后按票面上的厅名入场。",
+        "intro_long_en": "The theatre hosts concerts, dance and plays. Check the programme and performance language before buying a ticket, then use the hall shown on the ticket.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -2646,7 +2648,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B021409I60",
@@ -2675,19 +2677,17 @@
         ]
       },
       "score": {
-        "total": 28,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 4
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_qd_exp_qd_laokuang_play_tea",
@@ -3470,7 +3470,7 @@
     {
       "id": "pl_qd_exp_qd_silk_road_show",
       "source_file": "C10/qingdao-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_qd_exp_qd_silk_road_show",
         "city": "qingdao",
@@ -3478,10 +3478,12 @@
         "tier": "main",
         "name_zh": "胶州《丝路千古情》",
         "name_en": "Romance of the Silk Road in Jiaozhou",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "青岛丝路千古情景区"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "胶州市上合示范区和谐大道1号",
+        "address_en": "1 Hexie Avenue, SCO Demonstration Zone, Jiaozhou",
         "district_zh": "胶州市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3489,24 +3491,24 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml"
+            "https://www.songcn.com/park/27"
           ]
         },
-        "official_url": "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml",
+        "official_url": "https://www.songcn.com/park/27",
         "sources": [
-          "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml",
-          "https://www.qingdao.gov.cn/ywdt/zwyw/202606/t20260614_10634323.shtml"
+          "https://www.songcn.com/park/27",
+          "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在如意湖畔看以齐鲁与海丝为题的演出。",
-        "intro_short_en": "See stories of Shandong and the maritime Silk Road onstage.",
-        "intro_long_zh": "青岛政府确认固定千古情剧院和主题园。游客从市区出发先看胶州交通与演出票。",
-        "intro_long_en": "Allow travel time to Jiaozhou for this show. Check whether your chosen ticket covers the theatre as well as the surrounding park.",
+        "intro_short_zh": "在胶州看以青岛海运和丝路为主题的舞台演出。",
+        "intro_short_en": "See a stage show in Jiaozhou about Qingdao’s maritime Silk Road.",
+        "intro_long_zh": "演出在和谐大道的丝路千古情景区，内容从齐鲁风情讲到海上丝路。出发前核当日演出场次和入园票是否含演出。",
+        "intro_long_en": "The show at Silk Road Romance Park traces local traditions and maritime travel. Check the day’s showtimes and whether your admission includes a seat.",
         "booking": "required",
         "booking_channel_zh": "丝路千古情景区官方售票",
         "duration_minutes": null,
@@ -3525,7 +3527,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0M6HM8K1M",
@@ -3554,19 +3556,17 @@
         ]
       },
       "score": {
-        "total": 31,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 5,
-          "amap": 4
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_qd_exp_qd_sugar_ball_fair",
@@ -8786,7 +8786,7 @@
     {
       "id": "pl_qd_luxun_gongyuan",
       "source_file": "C1/qingdao.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_qd_luxun_gongyuan",
         "city": "qingdao",
@@ -8796,9 +8796,9 @@
         "name_en": "Lu Xun Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "市南区琴屿路1号",
+        "address_en": "1 Qinyu Road, Shinan District",
+        "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -8806,12 +8806,12 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml",
         "sources": [
           "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml",
-          "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml"
+          "https://www.qd-metro.com/news/view.php?id=4584"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -8825,10 +8825,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "红色海岸岩石与松树形成散步环境",
-        "intro_short_en": "Red shore rocks and pines frame a coastal walk",
-        "intro_long_zh": "红色海岸岩石与松树形成散步环境。沿岩岸看海时留在开放步道。风浪较大时选远离水边的一段。",
-        "intro_long_en": "Red shore rocks and pines frame a coastal walk. Stay on open paths along the rocky coast and move inland in rough weather.",
+        "intro_short_zh": "从琴屿路走进松林，沿汇泉湾看礁石。",
+        "intro_short_en": "Walk through the pines from Qinyu Road to the rocks on Huiquan Bay.",
+        "intro_long_zh": "公园正门有鲁迅雕像，松林小径沿着汇泉湾。可以从琴屿路进园，在岸上看礁石和海湾，遇风浪按路口提示通行。",
+        "intro_long_en": "Look for the Lu Xun statue at the entrance, then follow the pine-shaded paths along Huiquan Bay. Stay on the paths by the rocks when the sea is rough.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -8873,12 +8873,12 @@
         ]
       },
       "score": {
-        "total": 43,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false
@@ -11078,7 +11078,7 @@
     {
       "id": "pl_qd_qingdao_haidishijie",
       "source_file": "C1/qingdao.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_qd_qingdao_haidishijie",
         "city": "qingdao",
@@ -11088,9 +11088,9 @@
         "name_en": "Qingdao Underwater World",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "市南区莱阳路2号",
+        "address_en": "2 Laiyang Road, Shinan District",
+        "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -11098,12 +11098,13 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": "https://www.qdhdworld.com/",
+        "official_url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml",
         "sources": [
           "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml",
+          "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202512/t20251208_10396255.shtml",
           "https://www.qdhdworld.com/"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "experience",
@@ -11117,10 +11118,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "海滨场馆设有水族展和室内参观线",
-        "intro_short_en": "Aquarium exhibits form an indoor route near the coast",
-        "intro_long_zh": "海滨场馆设有水族展和室内参观线。按门票范围和入口规划游览，亲子同行可先挑感兴趣的展区。",
-        "intro_long_en": "Aquarium exhibits form an indoor route near the coast. Check the entrances and exhibitions included in your ticket, then choose a route for your group.",
+        "intro_short_zh": "在第一海水浴场旁看水母和海底隧道。",
+        "intro_short_en": "See jellyfish and walk the aquarium tunnel beside No. 1 Bathing Beach.",
+        "intro_long_zh": "青岛海底世界就在鲁迅公园与第一海水浴场之间。可安排先看水母，再走海底隧道，购票时核对所含场馆。",
+        "intro_long_en": "Between Lu Xun Park and No. 1 Bathing Beach, visit the jellyfish displays and walk the underwater tunnel. Check which exhibition halls your ticket covers.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -11165,12 +11166,12 @@
         ]
       },
       "score": {
-        "total": 45,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false
@@ -16836,7 +16837,7 @@
     {
       "id": "pl_qd_xiaoqingdao",
       "source_file": "C1/qingdao.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_qd_xiaoqingdao",
         "city": "qingdao",
@@ -16846,9 +16847,9 @@
         "name_en": "Little Qingdao Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "市南区琴屿路26号",
+        "address_en": "26 Qinyu Road, Shinan District",
+        "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -16856,12 +16857,12 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml",
         "sources": [
           "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml",
-          "https://www.qdseaside.cn/"
+          "https://news.qtv.com.cn/system/2026/08/12/016165054.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -16875,10 +16876,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "海边小岛的白色灯塔醒目",
-        "intro_short_en": "A white lighthouse stands on a small island by the harbor",
-        "intro_long_zh": "海边小岛的白色灯塔醒目。沿开放岸线步行可看灯塔和不同方向的海面。",
-        "intro_long_en": "A white lighthouse stands on a small island by the harbor. Follow open paths along the edge for views of the lighthouse and harbor.",
+        "intro_short_zh": "沿海堤走到小青岛灯塔附近，看青岛湾。",
+        "intro_short_en": "Walk the causeway toward the lighthouse for a view of Qingdao Bay.",
+        "intro_long_zh": "从琴屿路沿海堤步行到小青岛，远看白色灯塔和湾对面的栈桥。遇强风浪时出发前查公园公告。",
+        "intro_long_en": "Follow Qinyu Road and the causeway out to Little Qingdao. Look for the white lighthouse and Zhanqiao Pier across the bay, and check park notices in rough weather.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -16923,12 +16924,12 @@
         ]
       },
       "score": {
-        "total": 43,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false
@@ -17131,7 +17132,7 @@
     {
       "id": "pl_qd_xinhaoshan",
       "source_file": "C1/qingdao.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_qd_xinhaoshan",
         "city": "qingdao",
@@ -17141,9 +17142,9 @@
         "name_en": "Signal Hill Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "市南区龙山路16号甲",
+        "address_en": "16A Longshan Road, Shinan District",
+        "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -17151,12 +17152,12 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml",
         "sources": [
-          "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml",
-          "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202606/t20260618_10638992.shtml"
+          "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml",
+          "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -17170,10 +17171,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "低山视野朝向青岛老城红瓦与海湾",
-        "intro_short_en": "A low hill looks over the old city's tiled roofs and the bay",
-        "intro_long_zh": "低山视野朝向青岛老城红瓦与海湾。沿山路选择可停留的开阔位置。室内观景设施开放以现场为准。",
-        "intro_long_en": "A low hill looks over the old city's tiled roofs and the bay. Pause where public paths open onto views and check access to any indoor viewing areas.",
+        "intro_short_zh": "从龙山路上信号山，看青岛老城和海湾。",
+        "intro_short_en": "Climb Signal Hill from Longshan Road for views of the old town and bay.",
+        "intro_long_zh": "从龙山路沿山路上行，找红色圆顶附近的观景位置。从山上能看老城屋顶和港湾，观景楼当日是否开放另查。",
+        "intro_long_en": "Follow the path uphill from Longshan Road to the viewpoints near the red domes. Look out over the old town and bay, and check whether the viewing building is open.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -17218,12 +17219,12 @@
         ]
       },
       "score": {
-        "total": 43,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false

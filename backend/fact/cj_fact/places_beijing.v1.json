@@ -58,7 +58,16 @@
       "intro_long_en": "Climb the Badaling Great Wall for a view over the pass. The parapets and watchtowers make a good first introduction to how the wall guarded a mountain crossing.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.356188,
+          "lng": 116.016802
+        },
+        "amap_id": "B000A45467",
+        "amap_name": "八达岭长城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -110,7 +119,16 @@
       "halal": true,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.933689,
+          "lng": 116.408979
+        },
+        "amap_id": "B000A80HUG",
+        "amap_name": "白魁老号饭庄(交道口店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -164,7 +182,16 @@
         "Heading to the Great Wall or Zhangjiakou? Check whether your ticket says Beijing North or Qinghe.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.944699,
+          "lng": 116.353464
+        },
+        "amap_id": "B000A833V8",
+        "amap_name": "北京北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -217,7 +244,16 @@
         "Coming from the subway? Follow the signs for the railway entrance.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.944819,
+          "lng": 116.50841
+        },
+        "amap_id": "B000A9S5OF",
+        "amap_name": "北京朝阳站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -270,7 +306,16 @@
         "High-speed and conventional trains may use different waiting areas. Check the screens for your train number once inside.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.850889,
+          "lng": 116.301463
+        },
+        "amap_id": "B0H6XMWL0S",
+        "amap_name": "北京丰台站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -323,7 +368,16 @@
         "The subway and railway have separate ticket checks. Arrive early enough for railway security.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.865246,
+          "lng": 116.378517
+        },
+        "amap_id": "B000A83AJN",
+        "amap_name": "北京南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -377,7 +431,16 @@
         "For the Beijing–Tangshan intercity train, check that the ticket says 北京通州. Allow time to walk through the subway transfer passage.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.907451,
+          "lng": 116.705056
+        },
+        "amap_id": "B0JULSGPSI",
+        "amap_name": "北京通州站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -430,7 +493,16 @@
         "Show your driver 北京西站. Inside the station, use your train number to find the boarding gate.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.894912,
+          "lng": 116.322033
+        },
+        "amap_id": "B000A83M61",
+        "amap_name": "北京西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -483,7 +555,16 @@
         "If the ticket says 北京, look up 北京站 when getting directions.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.90283,
+          "lng": 116.427354
+        },
+        "amap_id": "B000A83C36",
+        "amap_name": "北京站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -537,7 +618,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.89644,
+          "lng": 116.400768
+        },
+        "amap_id": "B000A8ULHM",
+        "amap_name": "便宜坊烤鸭(鲜鱼口老字号美食街店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -592,7 +682,16 @@
       "intro_short_en": "Browse clothes and lifestyle shops using the mall's bilingual directories.",
       "intro_long_zh": "逛服装和生活品牌时，可用商场的双语导购屏定位。按中文店名在建国门外大街1号定位。",
       "intro_long_en": "Browse clothes and lifestyle shops using the mall's bilingual directories. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.910882,
+          "lng": 116.459288
+        },
+        "amap_id": "B000A853CF",
+        "amap_name": "国贸商城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -648,7 +747,16 @@
       "intro_long_en": "Science exhibits and interactive displays make a family stop. Pick exhibit areas by age and check separate arrangements for films or special shows.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.006023,
+          "lng": 116.398595
+        },
+        "amap_id": "B000A83GVH",
+        "amap_name": "中国科学技术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -711,7 +819,16 @@
       "intro_long_en": "Walk under cypresses at the Temple of Earth's park. Paths between old trees lead toward the formal altar and offer a different pace from the surrounding streets.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.953624,
+          "lng": 116.412441
+        },
+        "amap_id": "B0FFFE2KYA",
+        "amap_name": "地坛公园西门售票处",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -771,7 +888,16 @@
       "intro_long_en": "Plan a family route through Beijing Zoo. The grounds cover a large area, so pick a few animals to see and group nearby enclosures together.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.942105,
+          "lng": 116.336701
+        },
+        "amap_id": "B000A87IUX",
+        "amap_name": "北京动物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -823,13 +949,880 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.896168,
+          "lng": 116.398284
+        },
+        "amap_id": "B000A84FX4",
+        "amap_name": "都一处烧卖馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市政府外语页核对前门第一家门店、地址与烧麦"
+      }
+    },
+    {
+      "id": "pl_bj_exp_cloisonne_enamel_factory",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "北京市珐琅厂景泰蓝体验",
+      "name_en": "Cloisonné at the Beijing Enamel Factory",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区安乐林路10号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+        ]
+      },
+      "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+      "sources": [
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+        "https://wwj.beijing.gov.cn/bjww/362771/362773/743762949/index.html",
+        "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html",
+        "https://www.beijing.gov.cn/fwcj/calendar/bwgzl/6a1d4b2fdaec8455186ed69c.html",
+        "https://s.visitbeijing.com.cn/appointment/97",
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202510/t20251027_4240700.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "馆区09:00–16:30；掐丝、点蓝体验请向馆方核当天场次。",
+      "hours_source": "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html",
+      "intro_short_zh": "在珐琅厂看铜丝勾出花纹，再细看釉色。",
+      "intro_short_en": "Look at the copper outlines and coloured enamel on pieces at the factory museum.",
+      "intro_long_zh": "景泰蓝艺术博物馆在北京市珐琅厂里。先看掐丝怎样勾出纹样，再对照成品的色块；想体验点蓝可先问馆方。",
+      "intro_long_en": "Compare the wire outlines with the coloured areas on finished pieces at the factory museum. Ask before visiting if you want to try filling in the enamel.",
+      "booking": "recommended",
+      "booking_channel_zh": "按市文旅局公布的体验预约电话010-67211677确认",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.864055,
+          "lng": 116.413373
+        },
+        "amap_id": "B0IAZO4NHL",
+        "amap_name": "北京珐琅厂",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文物局名录与市府当月展览核对珐琅厂的景泰蓝艺术博物馆。高德 weak 是同一珐琅厂，安乐林路10号相符。 市文物局明确安乐林路10号的展馆开放09:00–16:30。市文旅局非遗周资料另给手工接待和预约方式，因此常规馆时与工坊场次分别说明。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_ctcm_heritage_workshop",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国非遗馆手工艺体验",
+      "name_en": "Hands-On Heritage Activities at CTCM",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "朝阳区湖景东路16号中国工艺美术馆活动中心",
+      "address_en": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": true,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gmfyg.org.cn/service/volunteer/detail/742"
+        ]
+      },
+      "official_url": "https://gmfyg.org.cn/service/volunteer/detail/742",
+      "sources": [
+        "https://gmfyg.org.cn/service/volunteer/detail/742",
+        "https://www.gmfyg.org.cn/service/navDetail?key=visitInfo",
+        "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957897.html",
+        "https://en.gmfyg.org.cn/visit.html",
+        "https://gmfyg.org.cn/",
+        "https://www.gmfyg.org.cn/service/nav"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "市政府英文问答明确非遗活动和导览仅中文，中英文标识用于展览。",
+      "subcategory": "workshop",
+      "hours_zh": "馆区09:00–17:00（16:00停止入馆），周一例行闭馆，节假日按公告；工坊按预约场次。",
+      "hours_source": "https://www.gmfyg.org.cn/service/nav",
+      "intro_short_zh": "在中国非遗馆活动中心选一堂传统手工课。",
+      "intro_short_en": "Choose a traditional craft workshop at the China Traditional Culture Museum.",
+      "intro_long_zh": "馆方活动中心发布竹编、制香等手工课，需按当期课程扫码报名。馆内有中英标识，手工课用中文授课。",
+      "intro_long_en": "Check the museum’s calendar for sessions such as bamboo weaving or incense making. Sign up separately. Museum signs are bilingual and workshops are taught in Mandarin.",
+      "booking": "required",
+      "booking_channel_zh": "中国工美馆中国非遗馆官网社教活动页扫码",
+      "duration_minutes": null,
+      "language_support": false,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.003726,
+          "lng": 116.39758
+        },
+        "amap_id": "B0HDUSK5IO",
+        "amap_name": "中国工艺美术馆(中国非物质文化遗产馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方列在营手工艺中心、预约及湖景东路16号入馆地址，英文入馆指南确认外宾预约方式，市府英文FAQ确认课程目前仅中文。高德为同门牌非遗馆。 馆方参观须知核入馆时段、最后入馆时间、闭馆安排及外籍预约。手工活动另查当期。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_daiyue_brushmaking",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "戴月轩湖笔制作观摩",
+      "name_en": "Brush Making at Daiyuexuan",
+      "aliases_zh": [
+        "戴月轩(琉璃厂东街店)"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京市西城区琉璃厂东街73号戴月轩总店",
+      "address_en": "Daiyuexuan main shop, 73 Liulichang East Street, Xicheng, Beijing",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+      "sources": [
+        "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+        "https://www.bjxch.gov.cn/zt/syndsg.html",
+        "https://www.bjxch.gov.cn/xcfw/whfw/xxxq/pnidpv992638.html",
+        "https://s.visitbeijing.com.cn/gift/153"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "东街店09:00–18:00，制笔观摩先向店里确认",
+      "hours_source": "https://s.visitbeijing.com.cn/gift/153",
+      "intro_short_zh": "到琉璃厂东街戴月轩总店看看湖笔，先问有无现场示范。",
+      "intro_short_en": "Visit the original Liulichang East Street brush shop and ask about demonstrations.",
+      "intro_long_zh": "到琉璃厂东街73号看不同形状和大小的湖笔，询问有无师傅示范择毛和成形。手作活动分店另排，想动手前先问具体地点和日期。",
+      "intro_long_en": "Look for brushes in different sizes at No. 73 and ask when the maker demonstrates selecting and shaping brush hairs. Confirm the branch and date before booking a hands-on session.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.895286,
+          "lng": 116.386396
+        },
+        "amap_id": "B000A3C38D",
+        "amap_name": "戴月轩(琉璃厂东街店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "西城区线路确认总店琉璃厂东街73号，区文化安排区分东街总店参观与西街手作。市文旅平台公示东街店时段，高德同名东街店同址。旅客文案提醒先问示范。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_dongyun_dyeing",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "北京东韵丝绸文化艺术馆织染体验",
+      "name_en": "Weaving and Dyeing at Dongyun Silk Arts Museum",
+      "aliases_zh": [
+        "北京东韵丝绸文化艺术馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京市通州区宋庄镇艺术东区，双翼街与小堡工业区东路交叉口东韵丝绸文化艺术馆",
+      "address_en": "Dongyun Silk Arts Museum, Shuangyi Street at Xiaobao Industrial Area East Road, Songzhuang, Tongzhou, Beijing",
+      "district_zh": "通州区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+        ]
+      },
+      "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+      "sources": [
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "https://www.bjszwhg.org.cn/detail/13619",
+        "https://map.beijing.gov.cn/correction/655342a74817df6f8d6f7d26?categoryId=whlvtyjd"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": null,
+      "subcategory": "workshop",
+      "hours_zh": "馆区周二至周日09:00–17:00，织染展示和体验依场次",
+      "hours_source": "https://www.bjszwhg.org.cn/detail/13619",
+      "intro_short_zh": "在宋庄看传统织机和缂丝，体验需问馆方场次。",
+      "intro_short_en": "See traditional looms and kesi silk in Songzhuang. Ask about the next workshop.",
+      "intro_long_zh": "去宋庄艺术东区的东韵丝绸文化艺术馆，看传统织机和缂丝纹样。想了解缂丝怎么换色，先问馆方当天是否安排织染演示或体验。",
+      "intro_long_en": "At the museum in Songzhuang, look for traditional looms and silk tapestry patterns. Ask whether a weaving or dyeing demonstration or workshop is scheduled for your visit.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.96722,
+          "lng": 116.725779
+        },
+        "amap_id": "B0FFGEUDBR",
+        "amap_name": "北京东韵丝绸文化艺术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅与公共文化场馆页核对宋庄艺术东区织染体验和馆区时段。高德匹配同名馆并明确双翼街与小堡工业区东路路口。具体活动不定期，行前问馆方。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_hepingguoju_memory_lanes",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "和平菓局",
+      "name_en": "Old Beijing Street Scenes at Heping Guoju",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "东城区王府井大街253号北京市百货大楼B2层",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html",
+      "sources": [
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html",
+        "https://jrj.beijing.gov.cn/jrgzdt/202112/t20211203_2553610.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在王府井百货楼下走一圈，看旧北京胡同和街景。",
+      "intro_short_en": "Walk through recreated old Beijing lanes below Wangfujing Department Store.",
+      "intro_long_zh": "从王府井大街253号进入北京市百货大楼，去地下二层。沿展区走一圈，看旧店招、街巷和老北京生活布景。",
+      "intro_long_en": "Go downstairs to B2 at 253 Wangfujing Street. Follow the indoor lanes to see period shop signs and recreated scenes of daily life.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.913929,
+          "lng": 116.410605
+        },
+        "amap_id": "B0HUV62822",
+        "amap_name": "和平菓局老北京风物馆(北京市百货大楼店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府近期资料核对北京市百货大楼B2的复原街巷，官方旧址名录给出王府井大街253号。高德按场地短名实查，排除前门烤鸭店。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_hutong_public_cooking",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "The Hutong 中式烹饪课",
+      "name_en": "Public Chinese Cooking Classes at The Hutong",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区北新桥九道湾中巷1号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://thehutong.com/beijing-cooking-classes-2/"
+        ]
+      },
+      "official_url": "https://thehutong.com/beijing-cooking-classes-2/",
+      "sources": [
+        "https://thehutong.com/beijing-cooking-classes-2/",
+        "https://thehutong.com/calendar/December.html",
+        "https://thehutong.com/the-full-menu/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "非会员公开课程标价；特定课程以班次页为准。",
+      "subcategory": "cooking_class",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在北新桥胡同里学做三道菜，再与同组用餐。",
+      "intro_short_en": "Learn three dishes at the Beixinqiao venue and sit down to eat with the class.",
+      "intro_long_zh": "查看英文日历选择合适的菜系和日期。公开课可一个人报名，亲手做完菜后同桌用餐。",
+      "intro_long_en": "Choose a cuisine from the English-language calendar. Solo travellers can join a public session, then try the dishes they made with the group.",
+      "booking": "required",
+      "booking_channel_zh": "The Hutong 英文官网课程日历",
+      "duration_minutes": 150,
+      "language_support": null,
+      "price_cny": 350,
+      "location": {
+        "gcj02": {
+          "lat": 39.939509,
+          "lng": 116.419543
+        },
+        "amap_id": "B0FFHWJSQR",
+        "amap_name": "The Hutong",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营者官网列公开课可单人英文预约，12月当期日历有排课；官方地址与高德 The Hutong 点位同为北新桥九道湾中巷1号。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_jixiang_jingju",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "吉祥大戏院京剧",
+      "name_en": "Peking Opera at Jixiang Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区王府井大街88号银泰in88大厦7层",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/lywhgczl/jxdxy/202309/t20230918_3261625.html",
+      "sources": [
+        "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/lywhgczl/jxdxy/202309/t20230918_3261625.html",
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到王府井银泰七层看京剧，先选一场喜欢的戏。",
+      "intro_short_en": "Pick a Peking Opera performance on the seventh floor of Wangfujing in88.",
+      "intro_long_zh": "剧场在王府井银泰商场七层。市文旅局发布每周演出资讯，剧目和开演时间随节目调整。",
+      "intro_long_en": "Head to the seventh floor of the in88 mall on Wangfujing. Check the city’s weekly listings for the title and start time of each performance.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.916164,
+          "lng": 116.411855
+        },
+        "amap_id": "B0HR4UZG3X",
+        "amap_name": "吉祥大戏院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅局周表确认本周演出，市政府场馆页与高德 close 都指向王府井88号七层。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_laoshe_four_seasons",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "老舍茶馆《四季北京·茶》",
+      "name_en": "Four Seasons of Beijing at Lao She Teahouse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区前门西大街正阳市场3号楼",
+      "address_en": "Third-floor performance hall, Lao She Teahouse, Building 3, Zhengyang Market, Qianmen West Street, Beijing",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.laosheteahouse.com/product/203.html"
+        ]
+      },
+      "official_url": "https://www.laosheteahouse.com/product/203.html",
+      "sources": [
+        "https://www.laosheteahouse.com/product/203.html",
+        "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html",
+        "https://map.beijing.gov.cn/place?categoryId=lyzxz&placeId=60cb3ca9bd15ba1c65342e83"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在前门茶馆看曲艺、戏曲和茶艺等节目。",
+      "intro_short_en": "Watch opera, folk performance and tea arts in a Qianmen teahouse.",
+      "intro_long_zh": "在前门老舍茶馆三楼看一场以北京四季生活为主题的演出。节目可包括京剧、鼓曲和杂技，开演时间以当期排期为准。",
+      "intro_long_en": "The third-floor show takes its theme from Beijing through the four seasons, with acts such as opera and acrobatics. Check the current schedule for the start time.",
+      "booking": "recommended",
+      "booking_channel_zh": "从老舍茶馆官网进入「在线订票」查询当期场次",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.899703,
+          "lng": 116.393316
+        },
+        "amap_id": "B000A36908",
+        "amap_name": "老舍茶馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "北京老舍茶馆有限公司官网演出大厅确认节目、形式及三楼。北京市文旅局当周商业演出清单同名确认在演，馆页与当周开演时刻有差异，保留当期查询。高德为相同门牌老舍茶馆。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_laoshe_shadow_puppet",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "老舍茶馆亲子皮影戏",
+      "name_en": "Family Shadow Puppetry at Lao She Teahouse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区前门西大街正阳市场3号楼",
+      "address_en": "Second-floor heritage activity center, Lao She Teahouse, Building 3, Zhengyang Market, Qianmen West Street, Beijing",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html",
+      "sources": [
+        "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html",
+        "https://www.laosheteahouse.com/",
+        "https://map.beijing.gov.cn/place?categoryId=lyzxz&placeId=60cb3ca9bd15ba1c65342e83"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "带孩子看皮影人物在灯幕上演传统故事。",
+      "intro_short_en": "Watch shadow puppets act out traditional stories with the kids.",
+      "intro_long_zh": "在前门老舍茶馆二楼非遗体验中心看亲子皮影戏。演出场次随日期变化，出发前向场馆确认当天安排。",
+      "intro_long_en": "The family shadow puppet show takes place in the teahouse’s second-floor heritage activity center. Check the session with the venue before going.",
+      "booking": "recommended",
+      "booking_channel_zh": "向老舍茶馆官方入口查询亲子皮影戏当期场次",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.899703,
+          "lng": 116.393316
+        },
+        "amap_id": "B000A36908",
+        "amap_name": "老舍茶馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "北京市文旅局2026-11-30至12-06商业演出信息明确老舍茶馆出品亲子皮影戏体验、本周场次及二楼非遗体验中心。茶馆经营方官网及北京市旅游咨询地图核实前门总店，实际高德同门牌。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_liangma_waterfront_night_walk",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "亮马河国际风情水岸",
+      "name_en": "Liangma River Waterfront Evening Walk",
+      "aliases_zh": [
+        "亮马河国际风情水岸夜间步行"
+      ],
+      "aliases_en": [],
+      "address_zh": "朝阳区朝阳公园路6号蓝色港湾亮马河步道",
+      "address_en": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.beijing.gov.cn/travellinginbeijing/events/202606/t20260622_4709442.html"
+        ]
+      },
+      "official_url": "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html",
+      "sources": [
+        "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html",
+        "https://english.beijing.gov.cn/travellinginbeijing/events/202606/t20260622_4709442.html",
+        "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202601/t20260130_4477184.html",
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260724_4783066.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沿亮马河从蓝色港湾走到燕莎桥，傍晚可看两岸灯光。",
+      "intro_short_en": "Follow the Liangma River path from Solana to Yansha Bridge for an evening walk.",
+      "intro_long_zh": "从枣营站出发到蓝色港湾，沿河步道往燕莎桥方向走约两公里。步道可从桥下穿过东三环，再从亮马桥站乘地铁离开。",
+      "intro_long_en": "Start from Solana near Zaoying station and follow the riverside for about two kilometres. The path goes under the Third Ring Road at Yansha Bridge, close to Liangmaqiao subway station.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.949254,
+          "lng": 116.4788
+        },
+        "amap_id": "B0HDZD0BPT",
+        "amap_name": "亮马河国际风情水岸",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "北京市水务局确认燕莎至蓝港约两公里的滨水步道贯通；市府中英文资料确认可步行及冬季到访。选蓝色港湾岸上入口，高德点位和位置核实。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_longsun_joint_making",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "龙顺成京作榫卯体验",
+      "name_en": "Beijing Joinery at Longshuncheng",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区永外大街64号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html"
+        ]
+      },
+      "official_url": "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html",
+      "sources": [
+        "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html",
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+        "https://www.beijing.gov.cn/fwcj/calendar/bwgzl/6623ee0c81e5641581784f27.html",
+        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/hxqbaqzckfbwg75/325822194/index.html",
+        "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "馆区09:00–17:00（16:30停止入馆）；动手体验按馆方活动安排。",
+      "hours_source": "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html",
+      "intro_short_zh": "看京作硬木家具的榫卯接合，动手活动另看馆方安排。",
+      "intro_short_en": "Look for interlocking joints in traditional hardwood furniture.",
+      "intro_long_zh": "永外大街馆址的常设展陈列京作硬木家具。参观时可以比较不同家具的榫卯，想试玩鲁班锁请向馆方确认。",
+      "intro_long_en": "The permanent exhibition on Yongwai Street shows how traditional Beijing furniture is put together. Ask the museum about hands-on activities such as the Luban puzzle.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.86835,
+          "lng": 116.401255
+        },
+        "amap_id": "B0H0ASSY3Y",
+        "amap_name": "北京龙顺成京作非遗博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文物局核到永外大街64号的常设家具展。高德 weak 为同址龙顺成京作非遗博物馆；不承诺动手时段。 市政府常设展日历与市文物局馆介均确认馆区09:00–17:00，后者明确16:30停止入馆。网页页脚通州地址为文物局机关，正文和名录均标东城区永外大街64号。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_ncpa_architecture_visit",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "国家大剧院建筑参观",
+      "name_en": "Architecture Visit at the National Centre for the Performing Arts",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区西长安街2号",
+      "address_en": null,
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.chncpa.org/cgylx/"
+        ]
+      },
+      "official_url": "https://www.chncpa.org/cgylx/",
+      "sources": [
+        "https://www.chncpa.org/cgylx/",
+        "https://m.chncpa.org/cgyl_1307/cgdl/?ap=1",
+        "https://www.chncpa.org/cgyl_278/cggp/?kfType=2",
+        "https://www.chncpa.org/cgyl_278/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "architecture_tour",
+      "hours_zh": "周二至周日及法定节假日09:00–17:00，非节假日周一闭馆；各剧场开放范围以当日为准。",
+      "hours_source": "https://www.chncpa.org/cgyl_278/",
+      "intro_short_zh": "持参观票进入大剧院，按官网当日列表选择开放场馆。",
+      "intro_short_en": "Use a visitor ticket to see the public spaces and any halls open that day.",
+      "intro_long_zh": "个人可用护照实名购票。参观票和演出票分别销售，歌剧院等场馆是否开放要看当天的参观时刻表。",
+      "intro_long_en": "Bring your passport for the visitor ticket. A performance has its own ticket. Check the theatre’s daily list to see which halls you can enter.",
+      "booking": "required",
+      "booking_channel_zh": "国家大剧院官网参观购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": 40,
+      "location": {
+        "gcj02": {
+          "lat": 39.904909,
+          "lng": 116.389814
+        },
+        "amap_id": "B000A68732",
+        "amap_name": "国家大剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "国家大剧院参观官网核到本部、当周参观安排与参观票。高德 weak 是西长安街2号同名本部。 大剧院2026年近期参观页与购票页均确认西长安街院址的日间参观时段；单个剧场依当日开放范围。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_rongbaozhai_woodblock",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "荣宝斋木版水印体验",
+      "name_en": "Woodblock Water Printing at Rongbaozhai",
+      "aliases_zh": [
+        "荣宝斋木版水印工艺坊"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京市西城区琉璃厂西街19-4号荣宝斋木版水印工艺坊",
+      "address_en": "Rongbaozhai Woodblock Printing Workshop, 19-4 Liulichang West Street, Xicheng, Beijing",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+      "sources": [
+        "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+        "https://whlyj.beijing.gov.cn/zwgk/tzgg/202603/t20260313_4556609.html",
+        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742753/674354/index.html",
+        "https://s.visitbeijing.com.cn/appointment/86",
+        "https://lyzz.visitbeijing.com.cn/news/detail?id=24897"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "经营场所09:00–17:30，工艺演示和体验按场次",
+      "hours_source": "https://s.visitbeijing.com.cn/appointment/86",
+      "intro_short_zh": "在琉璃厂看木版和水色怎样叠印。",
+      "intro_short_en": "Explore woodblock water printing on Liulichang Street.",
+      "intro_long_zh": "市文旅路线将荣宝斋工艺坊列为可观摩、可体验的点位。课程、讲解和材料按工坊当期公布。",
+      "intro_long_en": "See how a print builds up in layers at Rongbaozhai. Check whether there is a making session if you want to try the technique yourself.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.895564,
+          "lng": 116.3828
+        },
+        "amap_id": "B0MAMS5WH8",
+        "amap_name": "荣宝斋木版水印工艺坊",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅列木版水印工艺坊为对外开放场所，市文旅宣传中心地址说明给琉璃厂西街19-4号，高德标同组19之3-4。经营场所09:00–17:30，工艺演示和体验场次提前确认。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_yanjing_eight_crafts",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "燕京八绝博物馆工艺观摩",
+      "name_en": "Yanjing Eight Crafts at the Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "石景山区模式口大街20号承恩寺",
+      "address_en": null,
+      "district_zh": "石景山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html"
+        ]
+      },
+      "official_url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
+      "sources": [
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
+        "https://english.beijing.gov.cn/latest/news/202601/t20260116_4435878.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "周二至周日09:00–16:00，15:30停止检票；现场手作场次另查当期安排。",
+      "hours_source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
+      "intro_short_zh": "在承恩寺的燕京八绝博物馆看北京传统工艺实物。",
+      "intro_short_en": "See traditional Beijing crafts at the museum inside Cheng’en Temple.",
+      "intro_long_zh": "到模式口大街20号承恩寺内的展厅，近看景泰蓝、漆器等工艺。参观票可先在馆方公众号查询；现场手作要另看排期。",
+      "intro_long_en": "Go to Cheng’en Temple at 20 Moshikou Street to see cloisonné, lacquerware and other crafts. Check tickets with the museum and ask separately about hands-on sessions.",
+      "booking": "recommended",
+      "booking_channel_zh": "「北京燕京八绝博物馆」公众号",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.935599,
+          "lng": 116.16475
+        },
+        "amap_id": "B0HBNCYXRE",
+        "amap_name": "北京燕京八绝博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "石景山区11月资料核定模式口20号承恩寺在营，市政府英文资料核对展陈和预约。高德为同名同门牌博物馆，排除异址暂停开放条目。 石景山区11月公告确认承恩寺馆开放和检票截止；开放时间只对应常设工艺观览，手作另排。"
       }
     },
     {
@@ -879,7 +1872,16 @@
       "intro_long_en": "Compare a princely residence with its private garden. Pass through formal courtyards to winding paths and rockwork to see how the two halves of the estate were designed.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.937222,
+          "lng": 116.386315
+        },
+        "amap_id": "B000A645D9",
+        "amap_name": "恭王府博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -960,7 +1962,16 @@
       "intro_long_en": "Walk the Forbidden City's axis past red walls and palace halls. Compare the ceremonial courts around the Hall of Supreme Harmony with the more intimate courtyards of the inner palace.",
       "visit_minutes": 120,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.917839,
+          "lng": 116.397029
+        },
+        "amap_id": "B000A8UIN8",
+        "amap_name": "故宫博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1020,7 +2031,16 @@
       "intro_long_en": "Trace long stretches of Chinese history through objects. Choose a permanent exhibition and use its artifacts, inscriptions and images to follow changes across dynasties.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.905374,
+          "lng": 116.401304
+        },
+        "amap_id": "B000A83U0P",
+        "amap_name": "中国国家博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1085,7 +2105,16 @@
           "https://www.marriott.com/en-us/hotels/bjsal-aloft-beijing-haidian/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.958046,
+          "lng": 116.279131
+        },
+        "amap_id": "B000A81FCI",
+        "amap_name": "北京海淀雅乐轩酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1146,7 +2175,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.850901,
+          "lng": 116.67678
+        },
+        "amap_id": "B0G0TAD1TP",
+        "amap_name": "城市大道红炉披萨烘焙坊",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1202,7 +2240,16 @@
       "intro_short_en": "Browse pearl jewelry and crafts after a visit to the Temple of Heaven.",
       "intro_long_zh": "走完天坛后，能顺路逛珍珠饰品和手工艺品。按中文店名在天坛东路46号定位。",
       "intro_long_en": "Browse pearl jewelry and crafts after a visit to the Temple of Heaven. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.886248,
+          "lng": 116.420577
+        },
+        "amap_id": "B000A20FEA",
+        "amap_name": "红桥市场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1263,7 +2310,16 @@
           "https://www.hilton.com.cn/zh-cn/hotels/bjswawa-waldorf-astoria-beijing"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.915951,
+          "lng": 116.413998
+        },
+        "amap_id": "B000AA0F26",
+        "amap_name": "北京华尔道夫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1318,7 +2374,16 @@
       "halal": true,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.93509,
+          "lng": 116.37487
+        },
+        "amap_id": "B000A7YYPF",
+        "amap_name": "护国寺小吃(护国寺西巷店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1379,7 +2444,16 @@
       "intro_long_en": "Look down the Forbidden City's roofline from Jingshan. From the hilltop, the roofs reveal the alignment of the palace courts. This makes a good companion stop to the Palace Museum.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.925875,
+          "lng": 116.396551
+        },
+        "amap_id": "B000A7I1OL",
+        "amap_name": "景山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1432,7 +2506,16 @@
       "halal": null,
       "vegetarian_friendly": true,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.948033,
+          "lng": 116.416253
+        },
+        "amap_id": "B000A8ZJ71",
+        "amap_name": "京兆尹(雍和宫店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1493,7 +2576,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.851881,
+          "lng": 116.677454
+        },
+        "amap_id": "B0G0TAE4OI",
+        "amap_name": "酷巧-巧克力商店和美味盛宴厨房",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1552,7 +2644,16 @@
       "intro_long_en": "Pair a cup of tea with a performance at Lao She Teahouse. Plan around the performance you want to see and check the current program before going.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.899703,
+          "lng": 116.393316
+        },
+        "amap_id": "B000A36908",
+        "amap_name": "老舍茶馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1612,7 +2713,16 @@
       "intro_long_en": "Follow the Great Wall along wooded ridges at Mutianyu. From bends in the stone path, look back to see how the wall links towers across the contours of the mountains.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.431668,
+          "lng": 116.565052
+        },
+        "amap_id": "B000A09F5A",
+        "amap_name": "慕田峪长城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1670,7 +2780,16 @@
       "foreigner_tips_en": [
         "Show your driver PEK and the terminal number together. Check with your airline whether you need T2 or T3."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.080213,
+          "lng": 116.602545
+        },
+        "amap_id": "B000A28DAE",
+        "amap_name": "北京首都国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1724,7 +2843,16 @@
       "foreigner_tips_en": [
         "PKX means Daxing Airport. When booking a ride, show the airport name in Chinese and your flight number."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.510561,
+          "lng": 116.429172
+        },
+        "amap_id": "B0FFJKHNUU",
+        "amap_name": "北京大兴国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1778,7 +2906,16 @@
         "If the ticket says 清河, select Qinghe Railway Station when looking up directions.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.041059,
+          "lng": 116.314619
+        },
+        "amap_id": "B000A9NILR",
+        "amap_name": "清河站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1832,13 +2969,365 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.89663,
+          "lng": 116.398244
+        },
+        "amap_id": "B000A81B55",
+        "amap_name": "全聚德(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "北京市文旅局非遗路线核对前门店和挂炉烤鸭"
+      }
+    },
+    {
+      "id": "pl_bj_service_5ece9b801f61",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "大兴国际机场营业厅",
+      "name_en": "China Mobile Beijing Daxing International Airport Service Hall",
+      "aliases_zh": [
+        "中国移动（大兴-大兴国际机场营业厅）",
+        "中国移动大兴国际机场营业厅"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京大兴国际机场三层国内出发大厅S-AL03-003",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+      "sources": [
+        "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+        "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+        "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/",
+        "https://service.bj.10086.cn/bjyd/web/support/hksm/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "sim",
+      "hours_zh": "09:00–19:00",
+      "hours_source": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+      "intro_short_zh": "在三层国内出发大厅S-AL03-003找中国移动。",
+      "intro_short_en": "Find China Mobile at shop S-AL03-003 in domestic departures on level 3.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "外国游客可携有效护照到店实名购买和开通手机卡。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.511325,
+          "lng": 116.422825
+        },
+        "amap_id": "B0MDA60YB6",
+        "amap_name": "中国移动(大兴-大兴国际机场营业厅)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中国移动名录核实大兴国际机场三层国内出发厅S-AL03-003，市府面向境外游客指南确认同一营业厅。高德用名录分点名称重查为 exact，地点在大兴航站楼。"
+      }
+    },
+    {
+      "id": "pl_bj_service_8ed72ec30f05",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "北京西站南1进站口行李寄存柜",
+      "name_en": "Beijing West Railway Station South Entrance 1 Lockers",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市丰台区莲花池东路118号，北京西站南广场一层南1进站口大厅左侧",
+      "address_en": "Left side of South Entrance 1 hall, ground floor, south square, Beijing West Railway Station, 118 Lianhuachi East Road, Fengtai, Beijing",
+      "district_zh": "丰台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+      "sources": [
+        "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260311_4554596.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": "08:00–22:00",
+      "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+      "intro_short_zh": "北京西站南广场一层，进南1口后往大厅左侧找寄存柜。",
+      "intro_short_en": "Enter South Entrance 1 on the ground floor and look for the lockers on the left.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "南1进站口自助寄存。高德导航到南进站口，进门后向左。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.893525,
+          "lng": 116.321185
+        },
+        "amap_id": "B0FFHGJRT2",
+        "amap_name": "北京西站(南进站口)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026年站区管委会发布的照片和寄存说明核到南广场一层南1进站口大厅左侧、08:00–22:00。市府进站指引和高德同指南广场F1铁路南进站口。高德为同一个进站口，进门左侧才是寄存柜。"
+      }
+    },
+    {
+      "id": "pl_bj_service_a005230ef1f0",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "金融街购物中心即买即退服务点",
+      "name_en": "Financial Street Shopping Centre Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区金城坊街2号金融街购物中心",
+      "address_en": "Financial Street Shopping Centre, 2 Jinchengfang Street, Xicheng District",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnPc/",
+        "https://www.beijing.gov.cn/ywdt/gqrd/202607/t20260728_4794644.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": "随商场营业时间",
+      "hours_source": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+      "intro_short_zh": "购物后到金融街购物中心，向服务台询问即买即退办理点。",
+      "intro_short_en": "Ask at the Financial Street Shopping Centre information desk for the tax refund counter.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "按适用条件办理市内即买即退，离境仍需按要求验核。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.915619,
+          "lng": 116.361563
+        },
+        "amap_id": "B000A62FA1",
+        "amap_name": "金融街购物中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府服务导图及2026年西城通报确认退付点设在金城坊街2号金融街购物中心。高德 weak 命中同名同门牌商场，坐标导到商场，店内按服务台指引。"
+      }
+    },
+    {
+      "id": "pl_bj_service_d3b9ec192b85",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行北京王府井支行",
+      "name_en": "Bank of China Wangfujing Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区东长安街1号北京东方广场东方新天地商场首层SS02号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/407/408/index_124.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/407/408/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.bankofchina.com/sourcedb/operations2021/406/407/408/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到东方广场首层SS02找柜台，带护照。",
+      "intro_short_en": "Bring your passport to the branch counter at unit SS02 in Oriental Plaza.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换；出发前可向网点确认受理币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.909033,
+          "lng": 116.412135
+        },
+        "amap_id": "B0FFJKWHQ8",
+        "amap_name": "中国银行(北京王府井支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行当前营业网点名录和高德 exact 同指东方新天地首层SS02，该行现钞兑换说明列明境外旅客可持护照到营业网点办理。可受理币种请先向网点确认。"
+      }
+    },
+    {
+      "id": "pl_bj_service_d666b0bb8466",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中铁快运（北京南站营业部）",
+      "name_en": "Beijing South Railway Station P3 Luggage Storage Desk",
+      "aliases_zh": [
+        "北京南站 P3 行李寄存"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京市丰台区车站路12号北京南站P3停车场E6通道中铁快运营业部",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+      "sources": [
+        "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": "06:00–24:00",
+      "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+      "intro_short_zh": "在P3停车场E6通道找中铁快运营业部。",
+      "intro_short_en": "Look for the staffed China Railway Express desk in P3 passage E6.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "P3停车场E6通道人工寄存。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.866758,
+          "lng": 116.379374
+        },
+        "amap_id": "B0FFGHO6PH",
+        "amap_name": "中铁快运(北京南站营业部)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市重点站区官方指南确认北京南站P3停车场E6通道中铁快运寄存。用营业部名重查为 exact，同一P3 E6点位。"
+      }
+    },
+    {
+      "id": "pl_bj_service_pek_t2_mobile",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国移动首都机场 T2 营业厅",
+      "name_en": "China Mobile Beijing Capital Airport Terminal 2 Service Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京首都国际机场T2航站楼一层7号门内",
+      "address_en": "Inside Door 7, Level 1, Terminal 2, Beijing Capital International Airport",
+      "district_zh": "顺义区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+      "sources": [
+        "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+        "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+        "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "sim",
+      "hours_zh": "09:00–18:00",
+      "hours_source": "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+      "intro_short_zh": "到首都机场T2一层7号门内找中国移动，带护照办理手机卡。",
+      "intro_short_en": "Bring your passport to China Mobile inside Door 7 on Level 1 of Terminal 2.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "外国游客凭有效护照可到营业厅实名购买手机卡。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.079697,
+          "lng": 116.594052
+        },
+        "amap_id": "B0FFK9OWJG",
+        "amap_name": "中国移动(首都机场2号航站楼营业厅)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中国移动校验同名营业厅在首都机场T2一层7号门内，高德 weak 名称及门牌均吻合。市府英文购卡指南确认外宾可办理。"
       }
     },
     {
@@ -1891,7 +3380,16 @@
       "intro_long_en": "Connect Beijing's city history with everyday life. Visit early in your stay to put some of the streets and historic sites you will see later into context.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.906412,
+          "lng": 116.342067
+        },
+        "amap_id": "B000A76B0A",
+        "amap_name": "首都博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1956,7 +3454,16 @@
           "https://www.marriott.com/en-us/hotels/bjspe-fairfield-beijing-capital-airport/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.061884,
+          "lng": 116.578449
+        },
+        "amap_id": "B0L3CCK1JB",
+        "amap_name": "北京首都机场万豪万枫酒店(新国展店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2010,7 +3517,16 @@
       "intro_short_en": "An indoor market for silk, clothing and small gifts.",
       "intro_long_zh": "室内市场，适合找中国丝绸、服饰和小件礼物。按中文店名在秀水东街8号定位。",
       "intro_long_en": "An indoor market for silk, clothing and small gifts. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.909476,
+          "lng": 116.449683
+        },
+        "amap_id": "B000A19E0A",
+        "amap_name": "秀水街大厦",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2060,7 +3576,16 @@
       "intro_short_en": "Shop for clothes and everyday items after a stroll by the Liangma River.",
       "intro_long_zh": "在亮马河边散步后，可去商场买衣服和生活用品。按中文店名在朝阳公园路6号定位。",
       "intro_long_en": "Shop for clothes and everyday items after a stroll by the Liangma River. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.949336,
+          "lng": 116.475944
+        },
+        "amap_id": "B000A87M2X",
+        "amap_name": "SOLANA蓝色港湾",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2110,7 +3635,16 @@
       "intro_short_en": "Open-air lanes with fashion, design shops and coffee stops.",
       "intro_long_zh": "开敞式店街，适合把时装、设计店和咖啡安排在一起。按中文店名在三里屯路19号一带定位。",
       "intro_long_en": "Open-air lanes with fashion, design shops and coffee stops. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.934871,
+          "lng": 116.45399
+        },
+        "amap_id": "B0FFFT5A1C",
+        "amap_name": "三里屯太古里",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2167,7 +3701,16 @@
       "intro_long_en": "Explore space at the Beijing Planetarium. Allow separate time for the exhibits and any sky show you choose, and check which program and ticket are available.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.937306,
+          "lng": 116.336833
+        },
+        "amap_id": "B000A88EDQ",
+        "amap_name": "北京天文馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2232,7 +3775,16 @@
       "intro_long_en": "Follow wooded slopes up Fragrant Hills. Climb gradually for changing views. In autumn, the hillsides change color as the season progresses.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.990107,
+          "lng": 116.188746
+        },
+        "amap_id": "B000A7O684",
+        "amap_name": "香山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2343,7 +3895,16 @@
       "intro_short_en": "Ask about small packs and flavor strength at this Dashilan tea shop.",
       "intro_long_zh": "在大栅栏挑花茶时，可先问小包装和茶叶浓淡。按中文店名在大栅栏街22号定位。",
       "intro_long_en": "Ask about small packs and flavor strength at this Dashilan tea shop. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.895792,
+          "lng": 116.396298
+        },
+        "amap_id": "B000A8X3S4",
+        "amap_name": "张一元茶庄(总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
