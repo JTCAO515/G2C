@@ -160,7 +160,7 @@ def expand(raw, capture, *, retained, ordinal, repair_duplicates=False):
                         continue
                     validate_subjects(party)
                     suffix = 2
-                    while (renamed := f'{item_id[:120]}-{suffix}') in subjects:
+                    while (renamed := f'{item_id[:120]}-{suffix}') in subjects or renamed in participants:
                         suffix += 1
                     item_id = identifier(renamed)
                     subjects[item_id] = party

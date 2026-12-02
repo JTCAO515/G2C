@@ -89,3 +89,27 @@ def test_dated_plans_are_unchanged():
     value['days'][1][1][0][0] = value['days'][0][1][0][0]
     with pytest.raises(FieldRejected, match='duplicate new stop ID'):
         build(value, repair=False, ordinal=False)
+
+
+def test_on_a_renamed_id_never_takes_a_participant_id_and_every_stop_has_one_subjects_entry():
+    value = reply(4, 'zh', ordinal=True, party=3)                   # rows apply to ['party']
+    value['days'][0][1][0][0] = 'party-1'
+    value['days'][1][1][0][0] = 'party-1'
+    host, capture = publisher(4, 'zh', ordinal=True, party=3)
+    _, items, subjects = expand(packed(value), capture, retained=False, ordinal=True, repair_duplicates=True)
+    ids = [item['id'] for item in items]
+    assert len(ids) == len(set(ids)) == 8 and 'party-1-2' in ids
+    assert set(subjects) == set(ids)                                # exactly one subjects entry per new stop
+    value['days'][1][1][0][0] = 'party'                              # a stop named after a participant: refused
+    value['days'][0][1][0][0] = 'party'
+    with pytest.raises(FieldRejected, match='duplicate new stop ID'):
+        expand(packed(value), capture, retained=False, ordinal=True, repair_duplicates=True)
+
+
+def test_on_rows_with_the_same_id_and_text_but_another_time_are_both_kept():
+    value = reply(4, 'zh', ordinal=True)
+    row = list(value['days'][0][1][0])
+    row[2], row[3] = '19:00', '20:00'                               # same id and name, another slot the same day
+    value['days'][0][1].append(row)
+    items = build(value, repair=True)
+    assert len(items) == 10 and [item['text'] for item in items].count(row[1]) == 2
