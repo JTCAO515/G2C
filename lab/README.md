@@ -50,7 +50,7 @@ LAB_FAKE_MODELS=1 npm run dev
 
 1. 新建 Vercel 项目，连这个仓库，Root Directory 设为 `lab`，Framework 选 Next.js。
 2. Storage → 加一个 Postgres（例如 Marketplace 里的 Neon），它会写入 `DATABASE_URL`。表在第一次访问时自动建好并灌入题库。
-3. Environment Variables：`LAB_PASSWORD`（必填）、`CRON_SECRET`（随机长串），以及六家的密钥：`DASHSCOPE_API_KEY`、`DEEPSEEK_API_KEY`、`ARK_API_KEY`、`ZHIPU_API_KEY`、`OPENAI_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY`（用哪家填哪家，设置页显示每家是否已配置）。
+3. Environment Variables：`LAB_PASSWORD`（必填）、`CRON_SECRET`（随机长串），以及六家的密钥：`DASHSCOPE_API_KEY`、`DEEPSEEK_API_KEY`、`ARK_API_KEY`、`ZHIPU_API_KEY`、`OPENAI_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY`（用哪家填哪家，设置页显示每家是否已配置）。豆包要先在火山方舟“在线推理”里为每个模型建推理接入点，再加 `ARK_ENDPOINTS`，写法 `doubao-seed-2-1-pro=ep-…,doubao-seed-2-1-lite=ep-…`（工作台里的模型名照旧，调用时换成接入点）。
 4. 部署。`vercel.json` 里的 Cron 每 5 分钟调一次 `/api/tick`（需要 Pro 套餐）；`lab/` 没变的提交跳过构建。
 5. 绑一个自己的域名：默认的 vercel.app 域名在中国大陆经常打不开。
 

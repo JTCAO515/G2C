@@ -48,6 +48,21 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
   },
 };
 
+/**
+ * Volcengine Ark serves a model through an inference endpoint the account creates ("ep-…"), not by its model name.
+ * ARK_ENDPOINTS maps the names the lab uses to those endpoints, so contestants and history keep their model names:
+ *   ARK_ENDPOINTS="doubao-seed-2-1-pro=ep-2026…-abcde, doubao-seed-2-1-lite=ep-2026…-fghij"
+ * A model written as "volcengine/ep-…" is sent as it is.
+ */
+export function arkEndpoints(raw = process.env.ARK_ENDPOINTS ?? ''): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const pair of raw.split(/[,;\n]/)) {
+    const [name, endpoint] = pair.split(/[=:]/).map((s) => s.trim());
+    if (name && endpoint) map[name] = endpoint;
+  }
+  return map;
+}
+
 export function splitModel(model: string): { provider: Provider | undefined; id: string } {
   const slash = model.indexOf('/');
   const provider = PROVIDERS[model.slice(0, slash) as ProviderId];
@@ -101,5 +116,6 @@ export function languageModel(model: string, thinking: boolean | undefined): {
     includeUsage: true,
     transformRequestBody: (body) => (thinking === undefined || !provider.thinkingBody ? body : { ...body, ...provider.thinkingBody(thinking) }),
   });
-  return { model: compatible.chatModel(id), reasoningHeadroom: 0 };
+  const sent = provider.id === 'volcengine' ? arkEndpoints()[id] ?? id : id;
+  return { model: compatible.chatModel(sent), reasoningHeadroom: 0 };
 }

@@ -126,6 +126,7 @@ export function describeError(error: unknown): string {
       // not JSON
     }
     message = `HTTP ${error.statusCode ?? '?'}${code ? ` ${code}` : ''}: ${message}`;
+    if (code.startsWith('InvalidEndpointOrModel')) message = `${message}（火山方舟要用推理接入点：在 ARK_ENDPOINTS 里写 模型名=ep-…）`;
   }
   return message.replace(/sk-[\w*-]{6,}/g, 'sk-…').slice(0, 500);
 }
