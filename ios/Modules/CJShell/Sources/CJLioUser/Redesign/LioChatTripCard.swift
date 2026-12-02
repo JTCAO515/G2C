@@ -99,12 +99,13 @@ struct LioChatTripCard<Content: View>: View {
     }
 
     private var stampBand: some View {
-        HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
+        let overlapsCover = flags[.unroll]
+        return HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
             if let receipt { receipt.padding(.top, LioTheme.Spacing.sm) }
             Spacer(minLength: 0)
             seal
                 .lioPress(trigger: press)
-                .alignmentGuide(.top) { dimensions in flags[.unroll] ? dimensions.height / 2 : 0 }
+                .alignmentGuide(.top) { dimensions in overlapsCover ? dimensions.height / 2 : 0 }
         }
         .padding(.horizontal, LioTheme.Spacing.md)
         .zIndex(1)
