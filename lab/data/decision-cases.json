@@ -1,0 +1,1676 @@
+{
+ "source_commit": "040ab25b82d9a6d605dee5b7982d6ae946c7bf68",
+ "source": "eval/lio_intake_skip_eval.py corpus()",
+ "cases": [
+  {
+   "id": "dc-29f0133747",
+   "text": "帮我规划三日北京自由行",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:plan-beijing-3d-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-bf997033fc",
+   "text": "去成都",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:plan-chengdu-followup-zh",
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-c0bf8c49ff",
+   "text": "从北京首都机场怎么坐地铁去王府井？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:metro-airport-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-cded15b81e",
+   "text": "外国人在上海怎么打车？我没有中国手机号。",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:taxi-foreigner-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-884f5d5122",
+   "text": "北京到上海坐高铁要多久？怎么买票？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:hsr-ticket-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-c84a736224",
+   "text": "外国游客在中国怎么用支付宝？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:alipay-zh"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-eda7cfd7f1",
+   "text": "刚到中国怎么上网？Google 和 WhatsApp 能用吗？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:internet-zh"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-acbe03a4c5",
+   "text": "成都有什么必吃的？给我推荐一下。",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:food-chengdu-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-40e1cc3381",
+   "text": "美国护照能用 240 小时过境免签吗？需要什么条件？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:transit-visa-zh"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-80dd3b0ef9",
+   "text": "我在北京钱包和护照都丢了，怎么办？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:lost-passport-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-656a83b255",
+   "text": "在中国吃饭有什么礼仪要注意吗？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:etiquette-zh"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-670d974354",
+   "text": "你好",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:greeting-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-6e6a7481da",
+   "text": "我想去杭州玩两天",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "answer_quality:followup-hangzhou-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-1592fd9cb2",
+   "text": "Can you plan 2 days in Xi'an for me? I love history and food.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "answer_quality:plan-xian-2d-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-fc57b3a43d",
+   "text": "How do I get from Pudong Airport to the Bund?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:maglev-bund-en",
+    "followup:followup-pudong-second-option-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-0832bec7dc",
+   "text": "Can I use Uber in China? How do I get a taxi?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:uber-taxi-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-285914b266",
+   "text": "Can I pay with my Visa card in China?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:visa-card-en"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-c1db103fb1",
+   "text": "Will Google Maps and Gmail work in China?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:google-en"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-5b60588231",
+   "text": "I'm British. Do I need a visa for a 10-day trip to Shanghai?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:visa-uk-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-7daed564fa",
+   "text": "My friend collapsed on the street in Chengdu. What do I do?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:collapse-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-9b78e6e627",
+   "text": "I'm vegetarian. What can I eat in Beijing and how do I order?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:vegetarian-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-dd2c97d034",
+   "text": "Is it rude to tip in China?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "answer_quality:tipping-en"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-aab102e2d4",
+   "text": "成都有什么必吃的小吃？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "followup:followup-chengdu-food-first-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-4ae0ef4827",
+   "text": "北京三天怎么安排？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "followup:followup-beijing-day2-lighter-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-9e79d16742",
+   "text": "外国人在中国怎么用支付宝？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "followup:followup-alipay-step3-zh"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-79e102522e",
+   "text": "上海有哪些适合晚上去的地方？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "followup:followup-shanghai-night-metro-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-9e41fd48a1",
+   "text": "西安两天推荐去哪？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "followup:followup-xian-last-booking-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-1a68fe91bd",
+   "text": "What should I eat in Chengdu?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "followup:followup-chengdu-food-first-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-efc245d967",
+   "text": "Recommend three neighborhoods to stay in Beijing.",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "followup:followup-beijing-stay-quiet-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-b1954093dd",
+   "text": "Is Alipay easy for tourists to set up?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "followup:followup-alipay-card-fails-en"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-ffbda7dd2f",
+   "text": "Plan a relaxed day in Hangzhou.",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "followup:followup-hangzhou-afternoon-indoor-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-600ca6c767",
+   "text": "支付宝怎么开通，另外成都地铁怎么坐？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-pay-metro-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-36c2733dc2",
+   "text": "到上海后怎么买电话卡？还有打车用什么软件？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-sim-taxi-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-3adcc639b8",
+   "text": "成都有什么必吃的？顺便问下熊猫基地要不要预约",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-food-panda-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-98963eb659",
+   "text": "下周去北京天气怎么样，要带什么衣服？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-weather-clothes-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-b4448f3139",
+   "text": "西安住哪个区方便？从机场到市区怎么走？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-hotel-airport-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-77deca9f36",
+   "text": "在中国要不要带现金？给小费吗？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-cash-tip-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-347d392918",
+   "text": "在中国能用谷歌地图吗？微信怎么注册？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-vpn-wechat-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-16058a8d1c",
+   "text": "北京到上海高铁怎么买票，行李能带多大？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-train-luggage-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-136cbd4368",
+   "text": "How do I set up Alipay, and how do I ride the Chengdu metro?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-pay-metro-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-48457835ae",
+   "text": "Where can I get a SIM card in Shanghai, and which app do I use for taxis?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-sim-taxi-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-7582b7b9fb",
+   "text": "What should I eat in Beijing? Also, do I need to book the Great Wall?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-food-wall-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-bb5fe46e85",
+   "text": "What is the weather like in Xi'an next week and what should I pack?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-weather-pack-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-f508133c6f",
+   "text": "Do I need cash in China, and should I tip?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-cash-tip-en"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-1ec0a97af3",
+   "text": "Can I use Google Maps in China? And how do I sign up for WeChat?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-google-wechat-en"
+   ],
+   "rule_skip": true
+  },
+  {
+   "id": "dc-12a10dd30b",
+   "text": "How do I buy a high-speed train ticket from Beijing to Shanghai, and how do I get to Beijing South station?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-train-airport-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-13f16f5550",
+   "text": "我下个月去广州参加广交会，要准备什么？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-biz-canton-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-0380d90066",
+   "text": "在广州和客户见面，名片和见面礼要注意什么？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-biz-meeting-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-f191b7862f",
+   "text": "在广州出差，打车和吃饭能开发票吗？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-biz-invoice-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-9d9c6d222c",
+   "text": "从广州白云机场去琶洲展馆怎么走最快？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-biz-taxi-venue-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-51060ef79a",
+   "text": "参展时和供应商沟通，有哪些常用中文要准备？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-biz-phrases-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-6af37079bd",
+   "text": "I'm going to the Canton Fair in Guangzhou next month. What should I prepare?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-biz-canton-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-393b2fa056",
+   "text": "Meeting a client in Guangzhou: any business card and gift etiquette?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-biz-meeting-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-8777d753c9",
+   "text": "On a business trip in Guangzhou, can I get receipts (fapiao) for taxis and meals?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-biz-invoice-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-223f184c3f",
+   "text": "What's the fastest way from Baiyun Airport to the Pazhou exhibition center?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-biz-airport-venue-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-e53c7139aa",
+   "text": "Which Chinese phrases should I prepare for talking to suppliers at a trade fair?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-biz-phrases-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-b686a300db",
+   "text": "我下周去广州参加广交会，顺便想去长隆玩，需要准备什么？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-mixed-fair-chimelong-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-64bd048f1b",
+   "text": "在广州见完客户想带他去吃早茶，有什么推荐，另外开会前要准备什么？",
+   "label": "consult",
+   "locale": "zh",
+   "sources": [
+    "tasks:tasks-mixed-meeting-food-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-34234580e0",
+   "text": "I'm at the Canton Fair next week. How do I get a SIM card, and what should I bring to the fair?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-mixed-fair-sim-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-cf50232776",
+   "text": "After my supplier meetings in Guangzhou I have one free afternoon. Where should I go, and how do I pay for things?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-mixed-meeting-sightseeing-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-858bac6a41",
+   "text": "Where should I stay for the Canton Fair, and how do I get from the hotel to the venue each day?",
+   "label": "consult",
+   "locale": "en",
+   "sources": [
+    "tasks:tasks-mixed-fair-hotel-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-f97b78a73b",
+   "text": "去成都玩三天",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-chengdu:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-bc87512e0f",
+   "text": "I want to spend three days in Chengdu.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-chengdu:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-6e476cc0cd",
+   "text": "想去西安逛4天，从明天开始，帮我安排一下。 第一天我9:00–10:00要在酒店集合，这项安排已确定，保持不变；酒店名称和位置尚未确定。请给每天的上午、下午安排写出计划时间段，不要声称已有预约。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-xian:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-b8b6ef8957",
+   "text": "Plan 4 days in Xi'an from tomorrow. On day 1 I have a fixed hotel meetup from 9 to 10 a.m.; keep it unchanged. The hotel name and location are not known yet. Include planned morning and afternoon time ranges each day, without claiming a booking.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-xian:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-2a62f4d2ca",
+   "text": "我明天去上海，帮我规划一下。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-shanghai:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-75d0dfb2a1",
+   "text": "I am going to Shanghai tomorrow. Could you make an itinerary?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-shanghai:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-0d09cf681d",
+   "text": "明天起在杭州待三天，给我排个行程吧。 第一天我9:00–10:00要在酒店集合，这项安排已确定，保持不变；酒店名称和位置尚未确定。请给每天的上午、下午安排写出计划时间段，不要声称已有预约。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-hangzhou:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-80b4acda9f",
+   "text": "Could you put together a three-day Hangzhou itinerary starting tomorrow? On day 1 I have a fixed hotel meetup from 9 to 10 a.m.; keep it unchanged. The hotel name and location are not known yet. Include planned morning and afternoon time ranges each day, without claiming a booking.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-hangzhou:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-1c99f9d773",
+   "text": "帮我安排三天，从明天开始。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-chongqing:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-fc49b9bd04",
+   "text": "Plan three days starting tomorrow.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-chongqing:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-7b2d788d56",
+   "text": "安排一个从明天开始的深圳两日游。 第一天我9:00–10:00要在酒店集合，这项安排已确定，保持不变；酒店名称和位置尚未确定。请给每天的上午、下午安排写出计划时间段，不要声称已有预约。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-shenzhen:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-7469b19915",
+   "text": "I would like a two-day itinerary in Shenzhen beginning tomorrow. On day 1 I have a fixed hotel meetup from 9 to 10 a.m.; keep it unchanged. The hotel name and location are not known yet. Include planned morning and afternoon time ranges each day, without claiming a booking.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-shenzhen:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-53342c3f85",
+   "text": "从明天起去Taizhou玩三天，帮我安排。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-taizhou-zhejiang:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-1cdb6746d6",
+   "text": "Plan three days in Taizhou starting tomorrow.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-taizhou-zhejiang:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-97cb4c5236",
+   "text": "我想去Suzhou玩三天，从明天开始。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "national:national-suzhou-anhui:zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-328b8a0bdb",
+   "text": "Make a three-day Suzhou itinerary starting tomorrow.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "national:national-suzhou-anhui:en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-26b6754bea",
+   "text": "规划成都三天的行程。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "calendar:undated-save-zh",
+    "calendar:day-edit-undo-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-658de61d93",
+   "text": "规划成都三天。第1天下午14:00–15:00我有固定的酒店集合，这项安排不变；酒店名称和位置未知。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "calendar:date-conversion-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-19aaa41ada",
+   "text": "明天开始。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "calendar:date-conversion-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-220ce74273",
+   "text": "2026年12月1日出发。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "calendar:date-conversion-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-ea9c9ea894",
+   "text": "Plan a three-day trip in Chengdu.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "calendar:undated-save-en",
+    "calendar:day-edit-undo-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-bcb2144a1e",
+   "text": "Plan three days in Chengdu. On day 1 I have a fixed hotel meetup from 14:00 to 15:00; keep it unchanged. The hotel name and location are unknown.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "calendar:date-conversion-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-18f3502b6b",
+   "text": "Start tomorrow.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "calendar:date-conversion-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-ca2ba79d84",
+   "text": "Start on December 1, 2026.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "calendar:date-conversion-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-444b987703",
+   "text": "帮我规划杭州四天的行程。",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "intake_index:intake-index-zh-m0-t1",
+    "intake_index:intake-index-zh-m0-t2",
+    "intake_index:intake-index-zh-m2-t1",
+    "intake_index:intake-index-zh-m2-t2"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-1aa7d28236",
+   "text": "Please plan four days in Hangzhou.",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "intake_index:intake-index-en-m0-t1",
+    "intake_index:intake-index-en-m0-t2",
+    "intake_index:intake-index-en-m2-t1",
+    "intake_index:intake-index-en-m2-t2"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-f2f47aa583",
+   "text": "怎么打车去故宫",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:taxi-palace-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-3dc4572f47",
+   "text": "How do I get a taxi to the Palace Museum?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "cards:taxi-palace-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-738974e961",
+   "text": "怎么打车",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:taxi-no-destination-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-d8eb5ca52a",
+   "text": "故宫几点开门",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:taxi-not-a-taxi-question"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-7b57bcfeaf",
+   "text": "北京地铁怎么坐",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:metro-bj-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-6bd61230a4",
+   "text": "How does the Shanghai metro work?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "cards:metro-sh-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-b63363ea39",
+   "text": "成都地铁几点停运",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:metro-district-code"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-00660f94c4",
+   "text": "地铁怎么坐",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:metro-no-city"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-c779e3cbe0",
+   "text": "杭州地铁怎么坐",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:metro-other-city"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-85b28838bf",
+   "text": "北京到上海的高铁要几个小时",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:transport-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-89b47296e7",
+   "text": "Are there flights from Guangzhou to Chengdu?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "cards:transport-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-ecf134257b",
+   "text": "坐高铁去上海方便吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:transport-one-city"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-48b2ef95f5",
+   "text": "高铁去北京要多久",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:transport-same-city"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-5d4fe5bc5b",
+   "text": "高铁怎么买票",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:transport-no-city"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-6c6abf33b1",
+   "text": "美元汇率是多少",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:currency-usd-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-77a4ad416c",
+   "text": "Where can I exchange yen?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "cards:currency-jpy-en"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-cf7a9d48d5",
+   "text": "在哪里换钱",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:currency-bare-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-dc2dfa684e",
+   "text": "美元和欧元的汇率",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:currency-two-zh"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-de68822351",
+   "text": "今天天气怎么样",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:none-weather"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-633905aaca",
+   "text": "北京地铁、北京到上海的高铁，还有美元汇率",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "cards:three-cards"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-f5d1720b63",
+   "text": "我想去成都玩3天，需要用支付宝吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-8e59d434bd",
+   "text": "帮我规划行程，并告诉我怎么用支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-9973f1c412",
+   "text": "去昆明可以用支付宝吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-4ab4489981",
+   "text": "我到杭州能用支付宝吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-3dfb6b81ef",
+   "text": "在丽江能用微信支付吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-a6291f2a34",
+   "text": "Can I use Alipay in Kunming?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-bfd6ecc795",
+   "text": "Plan 3 days in Chengdu, can I use Alipay?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-1c4ee53f42",
+   "text": "Alipay near the Bund?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-4d538cee07",
+   "text": "明天北京天气怎么样，要带现金吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-788d25a51c",
+   "text": "What is the weather in Beijing, do I need a SIM card?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-ca07342872",
+   "text": "Cancel the plan, I will pay with Alipay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-50974aa0b5",
+   "text": "先不保存，我用支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-39511192dd",
+   "text": "Don't save it. Alipay works?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-c3c72856d9",
+   "text": "成都有什么必吃的？",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-caa542a2e0",
+   "text": "三天北京怎么安排？",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-36d683ee6d",
+   "text": "Tipping in Shenzhen?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-9896243f29",
+   "text": "桂林三天要用支付宝吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-67351610f5",
+   "text": "WeChat Pay at Chengdu airport?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-2353f17c3c",
+   "text": "我下周去西安，怎么上网",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-fc6911520a",
+   "text": "春节来中国，支付宝能用吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-70b6ce7edc",
+   "text": "下个月来中国，怎么上网",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-950f4894b5",
+   "text": "五一来，支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-c4b491c522",
+   "text": "周五到，要办 esim 吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-50570eeb27",
+   "text": "国庆期间用现金吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-51fc787675",
+   "text": "I'll arrive in March, esim?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-3a017643dc",
+   "text": "this summer, need a vpn?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-06db602be5",
+   "text": "我们一家四口来，支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-8f57b29a14",
+   "text": "family of four, alipay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-cf4563d850",
+   "text": "我和老婆来，现金够吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-e88ac93b33",
+   "text": "with two kids, esim",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-db9f69da13",
+   "text": "带着老人，现金",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-0799410473",
+   "text": "推荐几个能用支付宝的地方",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-39f3e479a7",
+   "text": "我想来中国旅行，用支付宝，帮我推荐",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-e66b9e00f2",
+   "text": "I want to go somewhere that accepts alipay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-841e60fe6e",
+   "text": "recommend places that take wechat pay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-6f16698fbd",
+   "text": "哪里好逛，支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-ed8412099a",
+   "text": "自由行用现金够吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-ec86dab3e5",
+   "text": "蜜月想来，信用卡行吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-b5852479f1",
+   "text": "帮我看看吃什么，用微信支付",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-9edc2db660",
+   "text": "I like hiking, alipay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-88b59b28b2",
+   "text": "预算不多，支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-0c4178aa27",
+   "text": "住宿用支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-cde3c06806",
+   "text": "改成便宜点的，现金支付",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-cd52b5e07a",
+   "text": "换成室内的，用支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-10c0037c6e",
+   "text": "add a museum, I pay with credit card",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-d110cb94b4",
+   "text": "remove the last, google maps",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-6ef7a02a2e",
+   "text": "就按这个来，现金",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-f32ffd176f",
+   "text": "确认，支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-aaee9986bb",
+   "text": "生成吧，信用卡",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-c6eb29ea82",
+   "text": "go ahead and make it, using wechat pay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-39fcf67d4b",
+   "text": "yes please, alipay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-68bf0a0af6",
+   "text": "我们俩下周末来，微信能用吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-f3b9fc976f",
+   "text": "Traveling solo next month, do I need cash?",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-da1614fe22",
+   "text": "暑假带孩子来，要换现金吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-1ea835f664",
+   "text": "第二天用现金",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-0dfcb5cb75",
+   "text": "same as before but with alipay",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-8efdcf8edc",
+   "text": "ok, cash then",
+   "label": "planning",
+   "locale": "en",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-3f146a01c6",
+   "text": "再加一天，支付宝",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  },
+  {
+   "id": "dc-4e85f462a8",
+   "text": "我对辣不太行，用微信支付可以吗",
+   "label": "planning",
+   "locale": "zh",
+   "sources": [
+    "adversarial"
+   ],
+   "rule_skip": false
+  }
+ ]
+}
