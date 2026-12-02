@@ -105,6 +105,14 @@
 - 来源：https://www.hilton.com/en/hotels/siahehx-hampton-xian-bell-tower-yongxingfang/
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 西安钟楼希尔顿花园酒店 · Hilton Garden Inn Xi'an Bell Tower  `pl_xa_hgi_bell_tower`
+- hotel/international_brand · main · 分数 57 · 碑林区
+- 高德：名称一致（西安钟楼希尔顿花园酒店，南苑中央广场东南门南120米，34.255522,108.943069）
+- 简介：粉巷的酒店，步行可到钟楼和鼓楼。 / Stay on Fenxiang Road within walking distance of the Bell and Drum Towers.
+- 开放时间：—
+- 来源：https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 西安城墙希尔顿酒店 · Hilton Xi'an City Wall  `pl_xa_hilton_city_wall`
 - hotel/international_brand · main · 分数 57 · 新城区
 - 高德：名称一致（西安城墙希尔顿酒店，东新街199号，34.264905,108.966497）
@@ -128,15 +136,6 @@
 - 简介：锦业路住宿，可留时间走访木塔寺公园和永阳公园。 / A Jinye Road stay for Muta Temple Park and Yongyang Park.
 - 开放时间：—
 - 来源：https://www.hyatt.com/grand-hyatt/en-US/xiygh-grand-hyatt-xian
-- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 西安钟楼希尔顿花园酒店 · Hilton Garden Inn Xi'an Bell Tower  `pl_xa_hgi_bell_tower`
-- hotel/international_brand · main · 分数 54 · 碑林区
-- 高德：名称一致（西安钟楼希尔顿花园酒店，南苑中央广场东南门南120米，34.255522,108.943069）
-- 简介：粉巷的希尔顿花园，适合逛完钟鼓楼再找晚餐。 / Stay on Fenxiang Road for the Bell and Drum towers.
-- 开放时间：—
-- 来源：https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 

@@ -832,6 +832,75 @@
       }
     },
     {
+      "id": "pl_xa_hgi_bell_tower",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安钟楼希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Xi'an Bell Tower",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市碑林区粉巷路15号",
+      "address_en": "15 Fenxiang Road, Beilin District, Xi'an, China 710000",
+      "district_zh": "碑林区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/",
+          "https://www.hilton.com/zh-hans/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/hotel-location/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/",
+        "https://www.hilton.com/zh-hans/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/hotel-location/",
+        "https://www.hilton.com/zh-hans/locations/china/xian/hilton-garden-inn/?cid=OM",
+        "https://www.hilton.com.cn/zh-cn/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": "分档依据：希尔顿集团官网品牌定位为精选服务，本库按中档处理。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "粉巷的酒店，步行可到钟楼和鼓楼。",
+      "intro_short_en": "Stay on Fenxiang Road within walking distance of the Bell and Drum Towers.",
+      "intro_long_zh": "酒店在碑林区粉巷路15号，二层设有全日餐厅。逛完钟楼和鼓楼，可沿粉巷步行回酒店。",
+      "intro_long_en": "The hotel is at 15 Fenxiang Road and has an all-day restaurant on the second floor. Walk back along Fenxiang Road after visiting the Bell and Drum Towers.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿英文官网公开列出同一物业的英文到店与入住信息，并提供该门店直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 34.255522,
+          "lng": 108.943069
+        },
+        "amap_id": "B0KDPXB01L",
+        "amap_name": "西安钟楼希尔顿花园酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。希尔顿双语物业、直营和到店页面指向碑林区粉巷路15号；其中国官网另列二楼花荟味餐厅和前台电话029-81308888。高德 B0KDPXB01L 同名同区、电话逐位一致；地图使用南苑中央广场附近的地标写法。希尔顿含费用公开会员提前预付参考起价477元，归入500元以下。"
+      }
+    },
+    {
       "id": "pl_xa_hgi_boshi",
       "city": "xian",
       "category": "hotel",

@@ -6521,7 +6521,7 @@
     {
       "id": "pl_xa_hgi_bell_tower",
       "source_file": "C8/xian-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_xa_hgi_bell_tower",
         "city": "xian",
@@ -6531,7 +6531,7 @@
         "name_en": "Hilton Garden Inn Xi'an Bell Tower",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "陕西省西安市碑林区粉巷路15号",
         "address_en": "15 Fenxiang Road, Beilin District, Xi'an, China 710000",
         "district_zh": "碑林区",
         "nearest_metro": null,
@@ -6540,24 +6540,27 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/"
+            "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/",
+            "https://www.hilton.com/zh-hans/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/hotel-location/"
           ]
         },
         "official_url": "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/",
         "sources": [
           "https://www.hilton.com/en/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/",
-          "https://www.hilton.com/en/brands/"
+          "https://www.hilton.com/zh-hans/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower/hotel-location/",
+          "https://www.hilton.com/zh-hans/locations/china/xian/hilton-garden-inn/?cid=OM",
+          "https://www.hilton.com.cn/zh-cn/hotels/xiybtgi-hilton-garden-inn-xian-bell-tower"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": "分档依据：希尔顿集团官网品牌定位为精选服务，本库按中档处理。",
         "subcategory": "international_brand",
-        "intro_short_zh": "粉巷的希尔顿花园，适合逛完钟鼓楼再找晚餐。",
-        "intro_short_en": "Stay on Fenxiang Road for the Bell and Drum towers.",
-        "intro_long_zh": "这家店在碑林区粉巷，周围有餐饮和商店。逛过钟鼓楼或城墙后，若想留在酒店用餐，门店也设有全日餐厅。",
-        "intro_long_en": "Make Fenxiang Road your starting point if you are exploring the historic center. There is an on-site restaurant for an easy meal before a long day out.",
+        "intro_short_zh": "粉巷的酒店，步行可到钟楼和鼓楼。",
+        "intro_short_en": "Stay on Fenxiang Road within walking distance of the Bell and Drum Towers.",
+        "intro_long_zh": "酒店在碑林区粉巷路15号，二层设有全日餐厅。逛完钟楼和鼓楼，可沿粉巷步行回酒店。",
+        "intro_long_en": "The hotel is at 15 Fenxiang Road and has an all-day restaurant on the second floor. Walk back along Fenxiang Road after visiting the Bell and Drum Towers.",
         "star": null,
-        "price_band": null,
+        "price_band": "<500",
         "hotel_class": "midscale",
         "accepts_foreigners": true,
         "foreign_service": {
@@ -6612,19 +6615,17 @@
         ]
       },
       "score": {
-        "total": 54,
+        "total": 57,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 4,
+          "complete": 7,
           "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no price band: it cannot enter the library until the operator's own page gives a rate"
-      ]
+      "flags": []
     },
     {
       "id": "pl_xa_hgi_boshi",
