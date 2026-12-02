@@ -684,11 +684,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳科学技术馆 · Shenzhen Science and Technology Museum  `pl_sz_sz_keji`
-- attraction/experience · main · 分数 26 · 光明区
-- 高德：未查询
+- attraction/experience · main · 分数 46 · 光明区
+- 高德：名称一致（深圳科学技术馆，新湖街道科韵社区光辉大道8号(光明地铁站C/D口)，22.772078,113.943531）
 - 简介：光明的科技场馆有多层互动展厅 / Interactive galleries fill a large museum in Guangming
 - 开放时间：周二至周五 10:00–17:00，周六至周日 09:30–17:00。
-- 来源：https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_12328610.html
+- 来源：https://szjgdj.sz.gov.cn/home/ztzl/mxq/jmlb/content/post_1735653.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 天屿水·茶蔬（卓悦中心店） · Tian yo Shui (One Avenue)  `pl_sz_tianyushui_zhuoyue`
@@ -780,11 +780,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳市当代艺术与城市规划馆 · Shenzhen Museum of Contemporary Art and Urban Planning  `pl_sz_dangdai_yishu_guihua`
-- attraction/museum · main · 分数 23 · 福田区
-- 高德：未查询
+- attraction/museum · main · 分数 46 · 福田区
+- 高德：名称一致（深圳市当代艺术与城市规划馆，福中路184号(少年宫地铁站A2口步行130米)，22.545783,114.061828）
 - 简介：把城市规划模型和当代艺术展安排在一站 / Pair urban planning with art in a sculptural civic building.
 - 开放时间：—
-- 来源：https://www.sz.gov.cn/en_szgov/life/cultural/galleries/index.html
+- 来源：https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -943,8 +943,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 笔架山公园 · Bijia Mountain Park  `pl_sz_bijia_gongyuan`
-- attraction/park · main · 分数 20 · 福田区
-- 高德：未查询
+- attraction/park · main · 分数 40 · 福田区
+- 高德：名称一致（笔架山公园，梅岗路26号，22.562893,114.080876）
 - 简介：林地步道与城市楼群相邻 / Wooded paths sit close to the city skyline
 - 开放时间：—
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775283.html
@@ -976,11 +976,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大梅沙海滨公园 · Dameisha Beach Park  `pl_sz_dameisha`
-- attraction/park · main · 分数 20 · 盐田区
-- 高德：未查询
+- attraction/park · main · 分数 46 · 盐田区
+- 高德：名称一致（大梅沙海滨公园，梅沙街道盐梅路105号(大梅沙地铁站A口步行100米)，22.592429,114.307954）
 - 简介：在大梅沙看海湾、沙滩与山线 / Walk the beach and mountain-backed bay at Dameisha.
-- 开放时间：—
-- 来源：http://cgj.sz.gov.cn/xsmh/gysz/twf/bhxx/content/post_10841311.html
+- 开放时间：07:00–23:00，22:00开始清场。涉水安排以园方当日指引为准。
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/twf/bhxx/content/post_10841311.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -994,8 +994,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大鹏所城文化旅游区 · Dapeng Fortress Cultural Tourism Area  `pl_sz_dapeng_suocheng`
-- attraction/history · main · 分数 20 · 大鹏新区
-- 高德：未查询
+- attraction/history · main · 分数 45 · 大鹏新区
+- 高德：名称一致（大鹏所城文化旅游区，南门西路5号，22.595262,114.512664）
 - 简介：从大鹏所城城门走进旧海防聚落 / Explore a former coastal garrison at Dapeng Fortress.
 - 开放时间：—
 - 来源：https://www.dpxq.gov.cn/ztzl/ly/cydp/dply/rwzl/content/post_11145004.html
@@ -1028,11 +1028,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 甘坑古镇文化旅游区 · Gankeng Ancient Town Cultural Tourism Area  `pl_sz_gankeng`
-- attraction/history · main · 分数 20 · 龙岗区
-- 高德：未查询
+- attraction/history · main · 分数 45 · 龙岗区
+- 高德：名称一致（甘坑古镇，吉华街道甘坑社区甘李路18号，22.656694,114.103888）
 - 简介：在甘坑古镇看客家建筑与山地小巷 / Explore Hakka buildings and hillside lanes in Gankeng.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/content/post_11729434.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1063,29 +1063,29 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳市关山月美术馆 · Guan Shanyue Art Museum  `pl_sz_guanshanyue`
-- attraction/museum · main · 分数 20 · 福田区
-- 高德：未查询
+- attraction/museum · main · 分数 45 · 福田区
+- 高德：名称一致（关山月美术馆，红荔路6026号(莲花村地铁站D口步行340米)，22.549384,114.064243）
 - 简介：在关山月美术馆看绘画与展览 / See painting exhibitions at the Guan Shanyue Art Museum.
 - 开放时间：—
-- 来源：https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11127115.html
+- 来源：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Events/Whatshappening/content/post_12364031.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海上世界文化艺术中心 · Sea World Culture and Arts Center  `pl_sz_haishang_wenhua`
-- attraction/museum · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/museum · main · 分数 46 · 南山区
+- 高德：名称一致（海上世界文化艺术中心，望海路1187号，22.4802,113.916901）
 - 简介：在蛇口的滨海艺术中心看展 / Pair a design exhibition with a waterside walk in Shekou.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/whl/msgylb/index_2.html
+- 来源：https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 何香凝美术馆 · He Xiangning Art Museum  `pl_sz_hexiangning`
-- attraction/museum · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/museum · main · 分数 46 · 南山区
+- 高德：名称一致（何香凝美术馆，沙河街道东方社区深南大道9013号(华侨城地铁站C口步行320米)，22.533223,113.981624）
 - 简介：在何香凝美术馆安排一段看展时间 / Explore an exhibition at the He Xiangning Art Museum.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/whl/msgylb/index.html
+- 来源：https://hxnart.org.cn/cn
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1107,37 +1107,37 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 欢乐海岸 · OCT Harbour  `pl_sz_huanle_haian`
-- attraction/street · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/street · main · 分数 29 · 南山区
+- 高德：只是第一条结果，请核对（华侨城欢乐海岸，滨海大道2008号(深圳湾公园地铁E出口)，22.523405,113.987914）
 - 简介：滨水商业街区有涌道和公共步道 / Public paths follow waterways through this visitor district
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 欢乐港湾 · OH Bay  `pl_sz_huanlegangwan`
-- attraction/landmark · main · 分数 20 · 宝安区
-- 高德：未查询
+- attraction/landmark · main · 分数 46 · 宝安区
+- 高德：名称一致（欢乐港湾，海天路15-4号，22.544558,113.883731）
 - 简介：在欢乐港湾看湾区摩天轮与水岸 / See the Ferris wheel and bayfront at OH Bay.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- 来源：https://www.octohbay.net/home/index/notice.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳欢乐谷 · Shenzhen Happy Valley  `pl_sz_huanlegu`
-- attraction/experience · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/experience · main · 分数 46 · 南山区
+- 高德：名称一致（深圳欢乐谷，沙河街道侨城西街18号，22.54159,113.980295）
 - 简介：在深圳欢乐谷按强度选游乐项目 / Pick rides for different ages at Shenzhen Happy Valley.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- 来源：https://sz.happyvalley.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 华强北步行街景区 · Huaqiangbei Pedestrian Street Scenic Area  `pl_sz_huaqiangbei`
-- attraction/street · main · 分数 20 · 福田区
-- 高德：未查询
+- attraction/street · main · 分数 45 · 福田区
+- 高德：名称一致（华强北步行街，福田区，22.546776,114.086648）
 - 简介：沿华强北感受电子商圈的街道尺度 / Walk the electronic-market district of Huaqiangbei.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/content/post_11729439.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1175,8 +1175,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 锦绣中华民俗文化村 · Splendid China Folk Village  `pl_sz_jinxiu_zhonghua`
-- attraction/experience · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/experience · main · 分数 40 · 南山区
+- 高德：名称一致
 - 简介：把微缩景观和民俗主题园区串起来 / See miniature landscapes and folk culture at Splendid China.
 - 开放时间：—
 - 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
@@ -1217,21 +1217,21 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 人才公园 · Talent Park  `pl_sz_rencai_gongyuan`
-- attraction/park · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/park · main · 分数 40 · 南山区
+- 高德：名称一致（深圳人才公园，粤海街道科苑南路3329号，22.511353,113.946958）
 - 简介：在人才公园环湖看深圳湾高楼 / Walk around Talent Park with Shenzhen Bay's towers in view.
 - 开放时间：06:00–23:00。
-- 来源：https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10826592.html
+- 来源：https://www.szns.gov.cn/mlns/stns/lc/csgy/content/post_12595660.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳博物馆（金田路馆·历史民俗） · Shenzhen Museum (Jintian Road Branch · History and Folk Culture)  `pl_sz_shenzhen_bowuguan`
-- attraction/museum · main · 分数 20 · 区未知
-- 高德：未查询
+- attraction/museum · main · 分数 37 · 区未知
+- 高德：名称相近（深圳博物馆金田路馆，福中路市民中心A区(市民中心地铁站B口步行350米)，22.543681,114.062126）
 - 简介：在深圳博物馆金田路馆看城市与民俗 / Explore Shenzhen's city history and folk culture at the Jintian Road museum.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ztzl_78228/zdly/ssbwg/gk_81824/content/post_12589991.html
+- 来源：https://wtl.sz.gov.cn/ggfw/whl/bwgylb/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1245,8 +1245,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳湾公园（滨海休闲带） · Shenzhen Bay Park  `pl_sz_shenzhenwan`
-- attraction/park · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/park · main · 分数 40 · 南山区
+- 高德：名称一致（深圳湾公园，滨海大道，22.518968,113.972602）
 - 简介：顺深圳湾水岸看开阔潮面 / Follow the tidal waterfront at Shenzhen Bay Park.
 - 开放时间：—
 - 来源：https://www.szns.gov.cn/mlns/stns/kh/bhgy/content/post_12595646.html
@@ -1256,11 +1256,11 @@
 ## 第 7 批
 
 ### 深圳世界之窗 · Window of the World  `pl_sz_shijiezhi_chuang`
-- attraction/experience · main · 分数 20 · 南山区
-- 高德：未查询
+- attraction/experience · main · 分数 45 · 南山区
+- 高德：名称一致（深圳世界之窗，深南大道9037号(世界之窗地铁站旁)，22.534662,113.972981）
 - 简介：在世界之窗步行看各地地标的缩景 / Compare miniature landmarks at Window of the World.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- 来源：https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1281,11 +1281,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳仙湖植物园 · Fairylake Botanical Garden  `pl_sz_xianhu_zhiwuyuan`
-- attraction/park · main · 分数 20 · 罗湖区
-- 高德：未查询
+- attraction/park · main · 分数 46 · 罗湖区
+- 高德：名称一致（深圳仙湖植物园，莲塘街道仙湖社区仙湖路160号，22.576476,114.174834）
 - 简介：沿仙湖植物园的山坡看林木与水面 / See hillside plant collections and water at Fairylake Botanical Garden.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- 来源：https://www.szbg.org/cn/page_nodecode-105009003.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1324,9 +1324,9 @@
 - 来源：https://www.fourseasons.com/shenzhen/dining/
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 北京园博园 · Beijing Garden Expo Park  `pl_sz_yuanboyuan`
-- attraction/park · main · 分数 20 · 福田区
-- 高德：未查询
+### 深圳国际园林花卉博览园 · Shenzhen International Garden and Flower Expo Park  `pl_sz_yuanboyuan`
+- attraction/park · main · 分数 41 · 福田区
+- 高德：名称一致（深圳国际园林花卉博览园，深南大道8002号，22.537601,114.003766）
 - 简介：在深圳园博园看园林手法的变化 / Compare gardens at Shenzhen's Garden and Flower Expo Park.
 - 开放时间：—
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774656.html
@@ -1398,11 +1398,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大芬油画村 · Dafen Oil Painting Village  `pl_sz_dafen`
-- attraction/street · main · 分数 18 · 龙岗区
-- 高德：未查询
+- attraction/street · main · 分数 46 · 龙岗区
+- 高德：名称一致（大芬油画村，大芬地铁站A1口步行340米，22.609661,114.136236）
 - 简介：沿大芬油画村小巷看画室和画框 / Walk narrow lanes past painting studios in Dafen.
 - 开放时间：—
-- 来源：https://www.sz.gov.cn/attachment/1/1544/1544562/12044087.pdf
+- 来源：https://www.sz.gov.cn/attachment/1/1297/1297529/10591712.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1424,11 +1424,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 蛇口海上世界 · Sea World  `pl_sz_haishang_shijie`
-- attraction/landmark · main · 分数 18 · 南山区
-- 高德：未查询
+- attraction/landmark · main · 分数 46 · 南山区
+- 高德：名称一致（海上世界，蛇口街道望海路1128号，22.482264,113.917846）
 - 简介：到蛇口看明华轮与海上世界广场 / See the Minghua ship at Sea World in Shekou.
 - 开放时间：—
-- 来源：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11884972.html
+- 来源：https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12494469.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1469,11 +1469,11 @@
 ## 第 8 批
 
 ### 南头古城（新安古城） · Nantou Ancient City (Xin'an Ancient City)  `pl_sz_nantou`
-- attraction/history · main · 分数 18 · 南山区
-- 高德：未查询
+- attraction/history · main · 分数 46 · 南山区
+- 高德：名称一致（南头古城，南头街道南头城社区深南大道12024号(南头古城地铁站C口)，22.543019,113.921429）
 - 简介：从南头城门走进老城小巷 / Enter Nantou Ancient Town through its old gate.
 - 开放时间：—
-- 来源：https://wtl.sz.gov.cn/lyfw/lyxw/content/post_10984289.html
+- 来源：https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12494469.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1520,21 +1520,21 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 观澜版画基地 · Guanlan Printmaking Base  `pl_sz_guanlan_banhua`
-- attraction/experience · main · 分数 15 · 龙华区
-- 高德：未查询
+- attraction/experience · main · 分数 22 · 龙华区
+- 高德：只是第一条结果，请核对（观澜版画村版画基地，观澜街道裕新路(观澜版画村)，22.741534,114.088637）
 - 简介：在观澜版画基地看工作空间和古村 / See printmaking spaces and old houses at Guanlan Printmaking Base.
 - 开放时间：—
-- 来源：http://www.szlhq.gov.cn/zjlh/tslh/yxlh/content/post_4613509.html
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/sqgy/content/post_10809131.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 东门老街 · Dongmen Old Street  `pl_sz_dongmen`
-- attraction/street · main · 分数 10 · 罗湖区
-- 高德：未查询
+- attraction/street · main · 分数 38 · 罗湖区
+- 高德：名称一致（东门老街，罗湖区，22.544098,114.115817）
 - 简介：在东门老街看罗湖的步行商圈 / Explore the shopping lanes of Dongmen Old Street.
 - 开放时间：—
-- 来源：https://www.sz.gov.cn//zl/gbm/content/post_12702007.html
+- 来源：https://zjj.sz.gov.cn/csml/csgx/xxgk/csyjgx/content/post_12905845.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
