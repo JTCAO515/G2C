@@ -178,7 +178,16 @@
       "intro_short_en": "An indoor Houhai mall for shopping, a movie or a break.",
       "intro_long_zh": "在后海有一处可以购物、看电影和歇脚的室内商场。按中文店名在文心五路33号定位。",
       "intro_long_en": "An indoor Houhai mall for shopping, a movie or a break. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.516961,
+          "lng": 113.935647
+        },
+        "amap_id": "B02F37TR93",
+        "amap_name": "南山海岸城购物中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -230,7 +239,16 @@
       "intro_short_en": "Browse fashion and electronics or stop for a meal in central Futian.",
       "intro_long_zh": "福田中心区可顺路逛服装、数码和休闲餐饮。按中文店名在福华三路购物公园片区定位。",
       "intro_long_en": "Browse fashion and electronics or stop for a meal in central Futian. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.532539,
+          "lng": 114.054083
+        },
+        "amap_id": "B0HBMHLQ5G",
+        "amap_name": "星河COCO Park(福田店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1195,7 +1213,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.532954,
+          "lng": 114.058354
+        },
+        "amap_id": "B02F38OQAZ",
+        "amap_name": "深圳四季酒店·馥自助餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1252,7 +1279,16 @@
         "For Hong Kong West Kowloon, confirm your train departs from Futian Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.538136,
+          "lng": 114.057201
+        },
+        "amap_id": "B0FFG3UVLH",
+        "amap_name": "福田站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1379,7 +1415,16 @@
         "From the metro, follow signs to the railway entrance and check that your ticket says 光明城.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.732419,
+          "lng": 113.954945
+        },
+        "amap_id": "B02F38IYKJ",
+        "amap_name": "光明城站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2159,7 +2204,16 @@
       "intro_short_en": "Pair waterfront shopping with an exhibition in Prince Bay.",
       "intro_long_zh": "到太子湾逛海边商铺，也可把展览放进同一次行程。按中文店名在蛇口太子湾定位。",
       "intro_long_en": "Pair waterfront shopping with an exhibition in Prince Bay. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.471771,
+          "lng": 113.914368
+        },
+        "amap_id": "B0I1NCDQF9",
+        "amap_name": "K11 ECOAST",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2225,7 +2279,16 @@
       "intro_long_en": "Look over central Shenzhen from Lianhua Mountain Park. Follow the wooded paths up and identify the civic center and the towers around it from the summit.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.553594,
+          "lng": 114.058673
+        },
+        "amap_id": "B02F306L5G",
+        "amap_name": "莲花山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2278,7 +2341,16 @@
       "intro_short_en": "A Luohu stop for fashion, accessories and lifestyle stores.",
       "intro_long_zh": "在罗湖可集中逛时装、配饰与生活门店。按中文店名在宝安南路1881号定位。",
       "intro_long_en": "A Luohu stop for fashion, accessories and lifestyle stores. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.53923,
+          "lng": 114.11068
+        },
+        "amap_id": "B02F30AAQI",
+        "amap_name": "深圳万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2343,7 +2415,16 @@
           "https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.542925,
+          "lng": 114.106666
+        },
+        "amap_id": "B02F38IYKF",
+        "amap_name": "深圳瑞吉酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2789,7 +2870,16 @@
       "intro_short_en": "Combine family activities, shopping and dining in central Bao'an.",
       "intro_long_zh": "可在宝安中心地带把家庭休闲、购物和吃饭放在一起。按中文店名在新湖路99号定位。",
       "intro_long_en": "Combine family activities, shopping and dining in central Bao'an. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.552141,
+          "lng": 113.887684
+        },
+        "amap_id": "B0FFIRU7K1",
+        "amap_name": "深圳前海壹方城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3426,7 +3516,16 @@
       "intro_short_en": "Walk over from Shenzhen Talent Park for fashion and lifestyle shops.",
       "intro_long_zh": "逛过人才公园后，可步行去看时装与生活品牌。按中文店名在后海片区深圳人才公园旁定位。",
       "intro_long_en": "Walk over from Shenzhen Talent Park for fashion and lifestyle shops. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.515475,
+          "lng": 113.9444
+        },
+        "amap_id": "B02F38ZQUM",
+        "amap_name": "深圳湾万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3549,7 +3648,16 @@
         "Check your high-speed train ticket to see whether your transfer is at Shenzhen North or Futian.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.609878,
+          "lng": 114.029506
+        },
+        "amap_id": "B02F38IPWZ",
+        "amap_name": "深圳北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3606,7 +3714,16 @@
         "Get off the metro at Buji and follow the signs on foot to Shenzhen East Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.601897,
+          "lng": 114.11986
+        },
+        "amap_id": "B02F38MIAX",
+        "amap_name": "深圳东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3860,7 +3977,16 @@
         "A ticket marked 深圳 refers to Shenzhen Railway Station in Luohu.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.531951,
+          "lng": 114.117716
+        },
+        "amap_id": "B02F30A89U",
+        "amap_name": "深圳站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -4117,7 +4243,16 @@
       "foreigner_tips_en": [
         "For T3, take Line 11 to Airport (机场). Airport North (机场北), toward Fuyong, is a separate stop."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.636116,
+          "lng": 113.808156
+        },
+        "amap_id": "B02F37T239",
+        "amap_name": "深圳宝安国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",

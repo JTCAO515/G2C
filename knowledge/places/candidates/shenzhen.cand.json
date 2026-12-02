@@ -1274,10 +1274,44 @@
         "intro_long_en": "An indoor Houhai mall for shopping, a movie or a break. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.516961,
+          "lng": 113.935647
+        },
+        "amap_id": "B02F37TR93",
+        "amap_name": "南山海岸城购物中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B02F37TR93",
+            "name": "南山海岸城购物中心",
+            "address": "粤海街道海珠社区文心五路33号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.516961,
+            "lng": 113.935647
+          },
+          {
+            "id": "B0IUMMJ7QD",
+            "name": "海岸城购物中心西区",
+            "address": "文心五路33号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.517366,
+            "lng": 113.935141
+          },
+          {
+            "id": "B0FFHOJC19",
+            "name": "海岸城购物中心东区",
+            "address": "文心四路与海德一道交叉口东北120米",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.516877,
+            "lng": 113.936262
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -1341,10 +1375,44 @@
         "intro_long_en": "Browse fashion and electronics or stop for a meal in central Futian. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.532539,
+          "lng": 114.054083
+        },
+        "amap_id": "B0HBMHLQ5G",
+        "amap_name": "星河COCO Park(福田店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0HBMHLQ5G",
+            "name": "星河COCO Park(福田店)",
+            "address": "福田街道福安社区福华三路268-269号",
+            "type": "购物服务;商场;普通商场",
+            "lat": 22.532539,
+            "lng": 114.054083
+          },
+          {
+            "id": "B0IUTM1F01",
+            "name": "福田星河COCO Park一期",
+            "address": "福华三路268-269号(购物公园地铁站E口旁)",
+            "type": "购物服务;商场;普通商场|购物服务;商场;购物中心",
+            "lat": 22.533544,
+            "lng": 114.054002
+          },
+          {
+            "id": "B0FFGDPSS3",
+            "name": "星河COCO Park福田店地下停车场",
+            "address": "福华三路268号星河·Coco ParkB2层",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 22.533606,
+            "lng": 114.053285
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -5620,10 +5688,36 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.532954,
+          "lng": 114.058354
+        },
+        "amap_id": "B02F38OQAZ",
+        "amap_name": "深圳四季酒店·馥自助餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B02F38OQAZ",
+            "name": "深圳四季酒店·馥自助餐厅",
+            "address": "福华路138号四季酒店六楼",
+            "type": "餐饮服务;外国餐厅;西餐厅(综合风味)",
+            "lat": 22.532954,
+            "lng": 114.058354
+          },
+          {
+            "id": "B0J3RYW4IL",
+            "name": "橙果四季酒店(深圳宝安翻身地铁站店)",
+            "address": "翻身路77号建红商务写字楼",
+            "type": "住宿服务;住宿服务相关;住宿服务相关",
+            "lat": 22.556404,
+            "lng": 113.898805
+          }
+        ]
       },
       "score": {
         "total": 28,
@@ -5767,10 +5861,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.538136,
+          "lng": 114.057201
+        },
+        "amap_id": "B0FFG3UVLH",
+        "amap_name": "福田站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFG3UVLH",
+            "name": "福田站",
+            "address": "福田街道深南大道与益田路交汇处",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 22.538136,
+            "lng": 114.057201
+          },
+          {
+            "id": "B0HRJSLN7J",
+            "name": "福田站(15进站口)",
+            "address": "深南大道辅路(福田地铁站15号口旁)",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 22.54053,
+            "lng": 114.058582
+          },
+          {
+            "id": "BV10249929",
+            "name": "福田(地铁站)",
+            "address": "11号线/机场线;2号线(8号线);3号线/龙岗线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 22.540087,
+            "lng": 114.052879
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -6694,10 +6822,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.732419,
+          "lng": 113.954945
+        },
+        "amap_id": "B02F38IYKJ",
+        "amap_name": "光明城站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F38IYKJ",
+            "name": "光明城站",
+            "address": "凤凰街道凤凰社区三十八号路8号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 22.732419,
+            "lng": 113.954945
+          },
+          {
+            "id": "B0IBZL550N",
+            "name": "光明城站停车场",
+            "address": "侨凯路与凤恩路交汇处",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 22.733667,
+            "lng": 113.956006
+          },
+          {
+            "id": "B0FFGXNG4Q",
+            "name": "光明城站(东出站口)",
+            "address": "光明城站地铁站A口步行150米",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 22.732183,
+            "lng": 113.955254
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -10817,10 +10979,44 @@
         "intro_long_en": "Pair waterfront shopping with an exhibition in Prince Bay. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.471771,
+          "lng": 113.914368
+        },
+        "amap_id": "B0I1NCDQF9",
+        "amap_name": "K11 ECOAST",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0I1NCDQF9",
+            "name": "K11 ECOAST",
+            "address": "招商街道太子湾社区太子湾路56号(太子湾地铁站B口可抵商场北馆)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.471771,
+            "lng": 113.914368
+          },
+          {
+            "id": "B0LU97CTZK",
+            "name": "K11 ECOAST南馆",
+            "address": "太子湾路56号(太子湾地铁站C口步行440米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.471199,
+            "lng": 113.915276
+          },
+          {
+            "id": "B0LA9U08A3",
+            "name": "K11 ECOAST南馆落客区",
+            "address": "太子湾路56号K11 ECOAST南馆",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 22.471225,
+            "lng": 113.915375
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -11355,10 +11551,44 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.553594,
+          "lng": 114.058673
+        },
+        "amap_id": "B02F306L5G",
+        "amap_name": "莲花山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F306L5G",
+            "name": "莲花山公园",
+            "address": "红荔路6030号",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 22.553594,
+            "lng": 114.058673
+          },
+          {
+            "id": "BV10243539",
+            "name": "莲花山公园(公交站)",
+            "address": "111路;236路;38路;60路;M105路;M134路;M390路;M555路;高快巴士18号;高快巴士28路",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 22.548223,
+            "lng": 114.054075
+          },
+          {
+            "id": "B0FFH0LIRP",
+            "name": "莲花山公园山顶广场",
+            "address": "红荔路6030号",
+            "type": "风景名胜;公园广场;公园广场",
+            "lat": 22.553186,
+            "lng": 114.059469
+          }
+        ]
       },
       "score": {
         "total": 36,
@@ -11680,10 +11910,44 @@
         "intro_long_en": "A Luohu stop for fashion, accessories and lifestyle stores. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.53923,
+          "lng": 114.11068
+        },
+        "amap_id": "B02F30AAQI",
+        "amap_name": "深圳万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F30AAQI",
+            "name": "深圳万象城",
+            "address": "桂园街道人民桥社区宝安南路1881号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.53923,
+            "lng": 114.11068
+          },
+          {
+            "id": "B02F38ZQUM",
+            "name": "深圳湾万象城",
+            "address": "科苑南路2888号(后海地铁站L口步行310米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.515475,
+            "lng": 113.9444
+          },
+          {
+            "id": "B0JGVRB5CI",
+            "name": "Apple 深圳万象城",
+            "address": "宝安南路5001号万象城1期B1层",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 22.541192,
+            "lng": 114.110753
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -11821,10 +12085,44 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.542925,
+          "lng": 114.106666
+        },
+        "amap_id": "B02F38IYKF",
+        "amap_name": "深圳瑞吉酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F38IYKF",
+            "name": "深圳瑞吉酒店",
+            "address": "深南东路5016号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 22.542925,
+            "lng": 114.106666
+          },
+          {
+            "id": "B0IRTZDSYA",
+            "name": "深圳前海华侨城瑞吉酒店",
+            "address": "兴业路1088号(宝安地铁站B口步行500米)",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 22.550919,
+            "lng": 113.880434
+          },
+          {
+            "id": "B0HKJUZ1JT",
+            "name": "深圳瑞吉酒店停车点",
+            "address": "蔡屋围一街KKMall(大剧院地铁站D口步行360米)",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 22.543459,
+            "lng": 114.10741
+          }
+        ]
       },
       "score": {
         "total": 31,
@@ -13788,10 +14086,44 @@
         "intro_long_en": "Combine family activities, shopping and dining in central Bao'an. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.552141,
+          "lng": 113.887684
+        },
+        "amap_id": "B0FFIRU7K1",
+        "amap_name": "深圳前海壹方城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0FFIRU7K1",
+            "name": "深圳前海壹方城",
+            "address": "新安街道海旺社区新湖路99、101号",
+            "type": "商务住宅;楼宇;商住两用楼宇|购物服务;商场;购物中心|商务住宅;楼宇;商务写字楼",
+            "lat": 22.552141,
+            "lng": 113.887684
+          },
+          {
+            "id": "B0LR9CPODE",
+            "name": "Apple 前海壹方城",
+            "address": "海秀路38号前海壹方城L1",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 22.552408,
+            "lng": 113.888493
+          },
+          {
+            "id": "B0LKSUIQ1W",
+            "name": "壹方城购物中心(壹方中心店)",
+            "address": "新湖路99深圳前海壹方城L2M层",
+            "type": "购物服务;家居建材市场;家居建材市场",
+            "lat": 22.551294,
+            "lng": 113.888006
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -17204,10 +17536,44 @@
         "intro_long_en": "Walk over from Shenzhen Talent Park for fashion and lifestyle shops. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.515475,
+          "lng": 113.9444
+        },
+        "amap_id": "B02F38ZQUM",
+        "amap_name": "深圳湾万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F38ZQUM",
+            "name": "深圳湾万象城",
+            "address": "科苑南路2888号(后海地铁站L口步行310米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.515475,
+            "lng": 113.9444
+          },
+          {
+            "id": "B0L2UCF2VM",
+            "name": "深圳湾万象城A区",
+            "address": "科苑南路2888号(后海地铁站L口步行330米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.516103,
+            "lng": 113.946146
+          },
+          {
+            "id": "B0L2UCEWW6",
+            "name": "深圳湾万象城C区",
+            "address": "粤海街道海珠社区海德一道1218号C栋",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.514828,
+            "lng": 113.943718
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -17521,10 +17887,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.609878,
+          "lng": 114.029506
+        },
+        "amap_id": "B02F38IPWZ",
+        "amap_name": "深圳北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F38IPWZ",
+            "name": "深圳北站",
+            "address": "民治街道北站社区致远中路28号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 22.609878,
+            "lng": 114.029506
+          },
+          {
+            "id": "BV10244305",
+            "name": "深圳北站(地铁站)",
+            "address": "4号线/龙华线;5号线/环中线;6号线/光明线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 22.610815,
+            "lng": 114.030865
+          },
+          {
+            "id": "B0FFGPMJ6Z",
+            "name": "深圳北站(东进站口)",
+            "address": "民治街道致远中路28号深圳北站1层",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 22.610406,
+            "lng": 114.030277
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -17676,10 +18076,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.601897,
+          "lng": 114.11986
+        },
+        "amap_id": "B02F38MIAX",
+        "amap_name": "深圳东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F38MIAX",
+            "name": "深圳东站",
+            "address": "布吉街道南三社区吉华路94号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 22.601897,
+            "lng": 114.11986
+          },
+          {
+            "id": "B0FFGI6DHA",
+            "name": "深圳东站(检票口5)",
+            "address": "布吉地铁站东3口步行210米",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 22.602039,
+            "lng": 114.119329
+          },
+          {
+            "id": "B0FFFCUUTX",
+            "name": "深圳东站(出站口)",
+            "address": "布吉街道办吉华路94号深圳东站B1层",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 22.602268,
+            "lng": 114.120473
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -18077,10 +18511,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.531951,
+          "lng": 114.117716
+        },
+        "amap_id": "B02F30A89U",
+        "amap_name": "深圳站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F30A89U",
+            "name": "深圳站",
+            "address": "南湖街道罗湖桥社区建设路1001号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 22.531951,
+            "lng": 114.117716
+          },
+          {
+            "id": "B0FFGYZO8C",
+            "name": "深圳站(西出站口)",
+            "address": "和平路1008号(罗湖地铁站A3出口步行50米)",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 22.532372,
+            "lng": 114.116456
+          },
+          {
+            "id": "B0FFGI68IE",
+            "name": "深圳站(检票口)",
+            "address": "建设路1001号深圳站-1F层",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 22.532007,
+            "lng": 114.117685
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -19209,10 +19677,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.636116,
+          "lng": 113.808156
+        },
+        "amap_id": "B02F37T239",
+        "amap_name": "深圳宝安国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F37T239",
+            "name": "深圳宝安国际机场",
+            "address": "机场南路",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 22.636116,
+            "lng": 113.808156
+          },
+          {
+            "id": "B0FFFZRC7K",
+            "name": "深圳宝安国际机场T3航站楼",
+            "address": "福永街道深圳宝安国际机场(机场地铁站A口旁)",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 22.627554,
+            "lng": 113.81184
+          },
+          {
+            "id": "B02F38ZM54",
+            "name": "深圳宝安国际机场T3航站楼(国内出发)",
+            "address": "航站四路3003号(机场地铁站D口步行280米)",
+            "type": "交通设施服务;机场相关;机场出发/到达",
+            "lat": 22.625128,
+            "lng": 113.81461
+          }
+        ]
       },
       "score": {
         "total": 40,
