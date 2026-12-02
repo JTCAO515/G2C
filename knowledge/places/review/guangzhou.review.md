@@ -14,8 +14,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州广交会威斯汀酒店 · The Westin Pazhou  `pl_gz_westin_pazhou_gz_extra`
-- hotel/international_brand · main · 分数 53 · 海珠区
-- 高德：未查询
+- hotel/international_brand · main · 分数 73 · 海珠区
+- 高德：名称一致（广州广交会威斯汀酒店，凤浦中路681号广交会展馆C区，23.09608,113.36369）
 - 简介：在琶洲方向，部分房型可以看珠江。 / A Pazhou hotel with Pearl River views from selected rooms.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/CANWI
@@ -133,11 +133,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 陈家祠 · Chen Clan Ancestral Hall  `pl_gz_chenjiaci`
-- attraction/history · main · 分数 34 · 荔湾区
-- 高德：未查询
+- attraction/history · main · 分数 56 · 荔湾区
+- 高德：名称一致（陈家祠堂，中山七路恩龙里34号(地铁1,8号线陈家祠站D出口步行110米)，23.126692,113.245158）
 - 简介：在陈家祠抬头找屋脊上的陶塑 / Look for ceramic figures along the Chen Clan Academy roofs.
-- 开放时间：09:00–17:30，4月15日–10月15日延长至18:00。通常周二闭馆，国家法定节假日除外。
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 开放时间：常规开放09:00–17:30，17:00停止入场。闭馆日与季节调整见馆方公告。
+- 来源：https://www.gzcjc.com.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -151,11 +151,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州博物馆（镇海楼展区） · Guangzhou Museum (Zhenhai Tower)  `pl_gz_guangzhou_bowuguan`
-- attraction/museum · main · 分数 34 · 越秀区
-- 高德：未查询
+- attraction/museum · main · 分数 57 · 越秀区
+- 高德：名称一致（广州博物馆(镇海楼展区)，镇海路9号(越秀公园地铁站A口步行250米)，23.137978,113.265624）
 - 简介：从镇海楼了解广州城的历史 / Explore city history inside Zhenhai Tower.
-- 开放时间：09:00–17:30，通常周一闭馆，国家法定节假日除外。
-- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html
+- 开放时间：周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。
+- 来源：https://www.guangzhoumuseum.cn/website_cn/Web/Visit/VisitGuide.aspx?id=11
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -243,24 +243,24 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州白鹅潭福朋喜来登酒店 · Four Points by Sheraton Guangzhou Bai’e Tan  `pl_gz_baietanfupeng`
-- hotel/hotel · main · 分数 31 · 荔湾区
-- 高德：未查询
+- hotel/hotel · main · 分数 51 · 荔湾区
+- 高德：名称一致（广州白鹅潭福朋喜来登酒店，东漖北路588号耀诚中心23-33层，23.086867,113.22749）
 - 简介：荔湾芳村的福朋，花地湾可乘地铁1号线。 / A Fangcun option with Huadiwan station listed on Metro Line 1.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canbu-four-points-guangzhou-baie-tan/overview/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州白云国际会议中心越秀万豪酒店 · Guangzhou Marriott Hotel Baiyun  `pl_gz_baiyunwanhao`
-- hotel/hotel · main · 分数 31 · 白云区
-- 高德：未查询
+- hotel/hotel · main · 分数 35 · 白云区
+- 高德：只是第一条结果，请核对（广州白云越秀万豪酒店，云城街云城中二路6、8、10号，23.188527,113.275359）
 - 简介：在白云文化广场安排地铁出行，酒店支持英文沟通。 / A Baiyun Culture Square stop with English listed by the hotel.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canbm-guangzhou-marriott-hotel-baiyun/overview/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州白云国际会议中心越秀源宿酒店 · Element Guangzhou Baiyun  `pl_gz_baiyunyuan`
-- hotel/hotel · main · 分数 31 · 白云区
-- 高德：未查询
+- hotel/hotel · main · 分数 35 · 白云区
+- 高德：只是第一条结果，请核对（广州白云万达广场，云城东路509号(飞翔公园地铁站出入口步行470米)，23.172397,113.266727）
 - 简介：白云文化广场站可作到店参照，官网也列白云站。 / A Baiyun base with metro and railway options listed by Marriott.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canbe-element-guangzhou-baiyun/overview/
@@ -307,8 +307,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州正佳广场万豪酒店 · Guangzhou Marriott Hotel Tianhe  `pl_gz_tianhewanhao`
-- hotel/hotel · main · 分数 31 · 天河区
-- 高德：未查询
+- hotel/hotel · main · 分数 51 · 天河区
+- 高德：名称一致（广州正佳广场万豪酒店，天河路228号，23.132718,113.32614）
 - 简介：天河路228号，体育中心站可接地铁1号线。 / A shopping-focused Tianhe stay with Line 1 directions on the hotel page.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canti-guangzhou-marriott-hotel-tianhe/overview/
@@ -331,8 +331,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 天环广场 · Parc Central  `pl_gz_parc_central_gz`
-- shopping/mall · main · 分数 30 · 天河区
-- 高德：未查询
+- shopping/mall · main · 分数 50 · 天河区
+- 高德：名称一致（天环Parc Central，天河路218号(地铁体育西路站B出口)，23.132257,113.324701）
 - 简介：可沿开放式步道看日常服饰、数码店和餐饮。 / Open walkways connect fashion, electronics and dining at Parc Central.
 - 开放时间：—
 - 来源：https://www.parccentral.com.cn/zh-CN/aboutUs
@@ -379,8 +379,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州天河公园万枫酒店 · Fairfield by Marriott Guangzhou Tianhe Park  `pl_gz_tianhegongyuanwanfeng`
-- hotel/hotel · main · 分数 29 · 区未知
-- 高德：未查询
+- hotel/hotel · main · 分数 41 · 区未知
+- 高德：名称相近（广州天河公园万枫酒店(天河区店)，中山大道西277号，23.131244,113.369839）
 - 简介：天河公园片区的万枫，回店可使用全天健身房。 / A Tianhe Park area stay with a gym that stays open around the clock.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canfi-fairfield-guangzhou-tianhe-park/overview/
@@ -403,8 +403,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州粤海喜来登酒店 · Sheraton Guangzhou Hotel  `pl_gz_yuehaixilaideng`
-- hotel/hotel · main · 分数 29 · 天河区
-- 高德：未查询
+- hotel/hotel · main · 分数 41 · 天河区
+- 高德：名称相近（粤海喜来登酒店，天河路208号体育西路与天河路交汇处，23.132699,113.322188）
 - 简介：天河路上的喜来登，就近用体育西路站逛街。 / Tiyu Xilu and Tianhe shopping are close to this Sheraton.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/cansi-sheraton-guangzhou-hotel/overview/
@@ -419,8 +419,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 长隆野生动物世界 · Chimelong Safari Park  `pl_gz_changlong_dongwu`
-- attraction/experience · main · 分数 28 · 番禺区
-- 高德：未查询
+- attraction/experience · main · 分数 56 · 番禺区
+- 高德：名称一致（长隆野生动物世界，汉溪大道东299号，23.00266,113.315593）
 - 简介：在长隆野生动物世界看不同动物主题 / Plan a day of animal habitats at Chimelong Safari Park.
 - 开放时间：—
 - 来源：https://www.chimelong.com/gz/safaripark/index.html
@@ -430,8 +430,8 @@
 ## 第 3 批
 
 ### 长隆欢乐世界 · Chimelong Paradise  `pl_gz_changlong_huanle`
-- attraction/experience · main · 分数 28 · 番禺区
-- 高德：未查询
+- attraction/experience · main · 分数 56 · 番禺区
+- 高德：名称一致（长隆欢乐世界，汉溪大道299号，22.999065,113.329601）
 - 简介：把长隆欢乐世界的游乐项目按强度安排 / Choose your ride intensity at Chimelong Paradise.
 - 开放时间：—
 - 来源：https://www.chimelong.com/gz/chimelongparadise/
@@ -439,8 +439,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大佛寺素食阁 · Dafo Temple Vegetarian Restaurant  `pl_gz_dafosi_sushige`
-- food/vegetarian · main · 分数 28 · 越秀区
-- 高德：未查询
+- food/vegetarian · main · 分数 32 · 越秀区
+- 高德：只是第一条结果，请核对（大佛寺，惠新中街21号，23.122373,113.268027）
 - 简介：逛北京路时可找寺内二楼，点几样中式素菜。 / Order vegetarian dishes upstairs at Dafo Temple by Beijing Road.
 - 开放时间：11:00–14:00，17:00–21:00
 - 来源：https://www.dafosi.com/sys-nd/6236.html
@@ -455,16 +455,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 正佳广场 · Grandview Mall  `pl_gz_grandview_retail_gz`
-- shopping/mall · main · 分数 28 · 天河区
-- 高德：未查询
+- shopping/mall · main · 分数 48 · 天河区
+- 高德：名称一致（正佳广场，天河路228号(体育中心地铁站D3口步行130米)，23.132145,113.327019）
 - 简介：适合把买衣服、餐饮和室内亲子活动安排在一起。 / Combine clothes shopping, a meal and indoor family activities.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8929272.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州大剧院 · Guangzhou Opera House  `pl_gz_guangzhou_dajuyuan`
-- attraction/landmark · main · 分数 28 · 区未知
-- 高德：未查询
+- attraction/landmark · main · 分数 56 · 区未知
+- 高德：名称一致（广州大剧院，珠江西路1号(珠江新城地铁站B1口步行350米)，23.115025,113.322547）
 - 简介：在广州大剧院看两组折面的建筑 / See the angular forms of Guangzhou Opera House.
 - 开放时间：—
 - 来源：https://www.gzdjy.org/
@@ -480,16 +480,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州聚龙湾太古里 · Taikoo Li Julong Wan Guangzhou  `pl_gz_julong_taikoo_li`
-- shopping/mall · main · 分数 28 · 荔湾区
-- 高德：未查询
+- shopping/mall · main · 分数 48 · 荔湾区
+- 高德：名称一致（广州聚龙湾太古里，芳村大道东146-166号，23.089473,113.246299）
 - 简介：在白鹅潭江边逛已开业的一期零售店街。 / Browse the open phase-one shops along the Bai'etan waterfront.
 - 开放时间：—
 - 来源：https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-julong-wan-guangzhou/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州K11购物艺术中心 · Guangzhou K11 Art Mall  `pl_gz_k11_retail_gz`
-- shopping/mall · main · 分数 28 · 天河区
-- 高德：未查询
+- shopping/mall · main · 分数 48 · 天河区
+- 高德：名称一致（广州K11购物艺术中心，珠江东路6号，23.117789,113.326132）
 - 简介：在珠江新城体验同一座商场里的零售店与艺术空间。 / Explore shops and art spaces together in Zhujiang New Town.
 - 开放时间：—
 - 来源：https://sw.gz.gov.cn/swzx/swyw/content/post_10468673.html
@@ -512,11 +512,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 陶陶居酒家（第十甫路总店） · Taotao Ju (Dishifu Road)  `pl_gz_taotaoju_dishifu`
-- food/local_cuisine · main · 分数 28 · 荔湾区
-- 高德：未查询
+- food/local_cuisine · main · 分数 49 · 荔湾区
+- 高德：名称一致（陶陶居酒家(第十甫路总店)，第十甫路20号1-5层(黄沙地铁站B口步行490米)，23.113365,113.242484）
 - 简介：在第十甫路尝广式点心，可从蒸点开始。 / Start with steamed dim sum at the old Dishifu Road location.
 - 开放时间：—
-- 来源：https://cguan.cancilleria.gob.ar/userfiles/guia_de_guangzhou.pdf
+- 来源：https://www.gzr.com.cn/product/taotaoju/1022.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宜必思广州琶洲国际会展中心酒店 · ibis Guangzhou International Exhibition Center Hotel  `pl_gz_yibisi_pazhou`
@@ -538,16 +538,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 悦轩（华夏路） · Dining Room at Park Hyatt Guangzhou  `pl_gz_yuexuan_huaxia`
-- food/western · main · 分数 28 · 天河区
-- 高德：未查询
+- food/western · main · 分数 32 · 天河区
+- 高德：只是第一条结果，请核对（广州柏悦酒店·悦景轩中餐厅，珠江新城华夏路十六号广州柏悦酒店68楼，23.118549,113.321904）
 - 简介：珠江新城的意式餐厅，菜单可用英文查阅。 / An Italian dining room in Zhujiang New Town with an English menu.
 - 开放时间：—
 - 来源：https://www.hyatt.com/park-hyatt/zh-CN/guaph-park-hyatt-guangzhou/dining/dining-room
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大佛寺素食自助餐厅 · Dafo Temple Vegetarian Buffet  `pl_gz_dafosi_zizhu`
-- food/vegetarian · main · 分数 26 · 越秀区
-- 高德：未查询
+- food/vegetarian · main · 分数 30 · 越秀区
+- 高德：只是第一条结果，请核对（熊猫纪·融合素食自助(北京路光明广场店)，西湖路63号8楼804B，23.12224,113.26736）
 - 简介：想在同一餐尝多种素菜，可选择寺内负一层自助。 / Sample several vegetarian dishes at the temple's basement buffet.
 - 开放时间：—
 - 来源：https://www.dafosi.com/sys-nd/6236.html
@@ -562,27 +562,27 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州友谊商店（环市东店） · Guangzhou Friendship Store (Huanshi East Road)  `pl_gz_friendship_huanshi_extra`
-- shopping/time_honored_brand · main · 分数 26 · 越秀区
-- 高德：未查询
+- shopping/time_honored_brand · main · 分数 46 · 越秀区
+- 高德：名称一致（广州友谊商店(环市东店)，环市东路369号，23.137345,113.287426）
 - 简介：环市东路的广州老字号百货。 / A longstanding Guangzhou department store on Huanshi East Road.
 - 开放时间：—
 - 来源：https://gzw.gz.gov.cn/zt/gzgz/content/post_11034867.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州购书中心（天河路） · Guangzhou Book Center (Tianhe Road)  `pl_gz_guangzhou_book_tianhe_extra`
-- shopping/bookstore · main · 分数 26 · 天河区
-- 高德：未查询
+- shopping/bookstore · main · 分数 28 · 天河区
+- 高德：只是第一条结果，请核对（广州购书中心(天河店)，天河路123号5层(地铁1、3号线体育西路站E出口步行360米)，23.13429,113.32072）
 - 简介：天河路的图书和文创零售点。 / A large book and culture shopping stop on Tianhe Road.
 - 开放时间：—
-- 来源：https://wglj.gz.gov.cn/zlxz/content/post_10878688.html
+- 来源：https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8560824.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州地铁博物馆 · Guangzhou Metro Museum  `pl_gz_guangzhou_ditie`
-- attraction/experience · main · 分数 26 · 海珠区
-- 高德：未查询
+- attraction/experience · main · 分数 48 · 海珠区
+- 高德：名称一致（广州地铁博物馆，新港东路1228号万胜广场C塔，23.095556,113.382837）
 - 简介：用模型和互动展示理解轨道交通 / Models and interactive exhibits explain urban rail
 - 开放时间：周二至周五 10:00–16:00，15:30 停止派票；周六日 09:00–17:00，16:30 停止派票；周一闭馆，节假日以公告为准。
-- 来源：https://www.haizhu.gov.cn/hzdt/ztlm/ggqsy/wtsy/whfw/content/mpost_8727141.html
+- 来源：https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/yxdk/content/post_9177382.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 皇上皇腊味店（下九路） · Huangshanghuang, Xiajiu Road  `pl_gz_huangshanghuang_xiajiu_shop`
@@ -618,8 +618,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 白云山风景名胜区 · Baiyun Mountain Scenic Area  `pl_gz_baiyunshan`
-- attraction/park · main · 分数 25 · 白云区
-- 高德：未查询
+- attraction/park · main · 分数 37 · 白云区
+- 高德：名称相近（广州市白云山风景名胜区，广园中路801号，23.180245,113.297041）
 - 简介：到白云山沿林道找广州的开阔视野 / Walk wooded slopes above Guangzhou at Baiyun Mountain.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
@@ -627,11 +627,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宝墨园 · Baomo Garden  `pl_gz_baomoyuan`
-- attraction/history · main · 分数 25 · 番禺区
-- 高德：未查询
+- attraction/history · main · 分数 45 · 番禺区
+- 高德：名称一致（宝墨园，沙湾街道紫坭村东安路，22.894472,113.294359）
 - 简介：在宝墨园看岭南园林、廊桥与水面 / Follow covered walkways and bridges through Baomo Garden.
 - 开放时间：—
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8904612.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
