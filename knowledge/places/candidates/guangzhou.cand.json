@@ -4925,7 +4925,7 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html"
+            "https://www.hpculturegroup.com/page/12.htm"
           ]
         },
         "official_url": "https://www.hpculturegroup.com/page/12.htm",
@@ -4935,7 +4935,7 @@
           "https://www.hp.gov.cn/gzjg/qzfgwhgzbm/qwhgdlyj/xxgk/content/post_10887951.html",
           "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10905394.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
@@ -5599,10 +5599,10 @@
         "official_url": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
         "sources": [
           "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
-          "https://www.yuexiu.gov.cn/zjyx/lyzx/content/post_10032161.html",
-          "https://www.gzbus.com/ssjt/index.aspx"
+          "https://www.gzbus.com/ssjt/index.aspx",
+          "https://wglj.gz.gov.cn/gzdt/zwxx/content/post_8820026.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "tea",
@@ -5770,7 +5770,7 @@
     {
       "id": "pl_gz_exp_yongqing_letterpress",
       "source_file": "C10/guangzhou-experience.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_gz_exp_yongqing_letterpress",
         "city": "guangzhou",
@@ -5788,17 +5788,14 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://www.qb.gd.gov.cn/jrqx/content/post_315126.html"
-          ]
+          "evidence": []
         },
-        "official_url": "https://www.qb.gd.gov.cn/jrqx/content/post_315126.html",
+        "official_url": null,
         "sources": [
-          "https://www.qb.gd.gov.cn/jrqx/content/post_315126.html",
           "https://lncaa.gzhu.edu.cn/info/1087/3431.htm",
           "https://www1.xinhuanet.com/ci/20250522/8ed0694fa5614055b3bbbc91f9cc4e8c/c.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
@@ -5839,12 +5836,12 @@
         ]
       },
       "score": {
-        "total": 45,
+        "total": 44,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
+          "complete": 2,
           "amap": 20
         },
         "external_used": false

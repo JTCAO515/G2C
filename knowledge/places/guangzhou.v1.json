@@ -1448,7 +1448,7 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html"
+          "https://www.hpculturegroup.com/page/12.htm"
         ]
       },
       "official_url": "https://www.hpculturegroup.com/page/12.htm",
@@ -1458,7 +1458,7 @@
         "https://www.hp.gov.cn/gzjg/qzfgwhgzbm/qwhgdlyj/xxgk/content/post_10887951.html",
         "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10905394.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
@@ -1488,7 +1488,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "黄埔文化集团介绍演出约80分钟，黄埔文旅行政许可列至2026年底、金洲北路175号之四，市商务局公示地点为隆平院士港二期。实测高德同名同门牌餐秀。12月当期票和以后档期需向经营方核对，未填不明时段。"
+        "note": "制作方黄埔文化集团的官方介绍确认80分钟及各地观众到访。黄埔文旅行政许可列金洲北路175号之四和至2026年底的许可期间，市商务局公示地点为隆平院士港二期，高德实测同名同门牌。票和以后档期向经营方核对。"
       }
     },
     {
@@ -1634,10 +1634,10 @@
       "official_url": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
       "sources": [
         "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
-        "https://www.yuexiu.gov.cn/zjyx/lyzx/content/post_10032161.html",
-        "https://www.gzbus.com/ssjt/index.aspx"
+        "https://www.gzbus.com/ssjt/index.aspx",
+        "https://wglj.gz.gov.cn/gzdt/zwxx/content/post_8820026.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "tea",
@@ -1667,67 +1667,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "广州公交集团水上交通页明确珠水百年产品名。越秀区确认从天字码头出发，2026市港务局记录该主题船在营，高德专属水上茶居返回沿江中路200号天字码头。两网页显示不同船名，删除原草稿把夜游船写成早茶船的描述；时刻按当天票面。"
-      }
-    },
-    {
-      "id": "pl_gz_exp_yongqing_letterpress",
-      "city": "guangzhou",
-      "category": "experience",
-      "tier": "main",
-      "name_zh": "字活活字印刷体验馆（永庆坊店）",
-      "name_en": "Movable-Type Printing at Yong Qing Fang",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "荔湾区恩宁路99号永庆坊内，李小龙祖居旁",
-      "address_en": null,
-      "district_zh": "荔湾区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.qb.gd.gov.cn/jrqx/content/post_315126.html"
-        ]
-      },
-      "official_url": "https://www.qb.gd.gov.cn/jrqx/content/post_315126.html",
-      "sources": [
-        "https://www.qb.gd.gov.cn/jrqx/content/post_315126.html",
-        "https://lncaa.gzhu.edu.cn/info/1087/3431.htm",
-        "https://www1.xinhuanet.com/ci/20250522/8ed0694fa5614055b3bbbc91f9cc4e8c/c.html"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "medium",
-      "notes": null,
-      "subcategory": "craft",
-      "hours_zh": null,
-      "hours_source": null,
-      "intro_short_zh": "在永庆坊的字活体验馆排字、滚墨，印一张自己的作品。",
-      "intro_short_en": "Set movable type and make a print at the Zihuo workshop in Yongqingfang.",
-      "intro_long_zh": "到李小龙祖居旁找字活体验馆。小店展示铅字和印刷工具，想自己排字和印刷时可在店内询问体验。",
-      "intro_long_en": "Look for the Zihuo shop beside Bruce Lee’s ancestral home. Browse the lead type and printing tools, and ask the workshop about trying a print yourself.",
-      "booking": null,
-      "booking_channel_zh": null,
-      "duration_minutes": null,
-      "language_support": null,
-      "price_cny": null,
-      "location": {
-        "gcj02": {
-          "lat": 23.115183,
-          "lng": 113.237367
-        },
-        "amap_id": "B0FFJCPNKF",
-        "amap_name": "字活活字印刷体验馆(永庆坊店)",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "广东省侨办及近期广州大学实地记录确认永庆坊的活字体验，新华社访谈与高德对应同一字活门店。 场馆官方来源支持固定地址以及印刷体验，未公开当期营业时段或统一上课时间。"
+        "note": "市文旅局原发明记「珠水百年·水上茶居」在天字码头，广州公交集团水上交通页列该产品，2026市港务局记录同主题船在营。高德专属水上茶居对应沿江中路200号天字码头。船舶和时刻按当天票面。"
       }
     },
     {

@@ -2046,11 +2046,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 字活活字印刷体验馆（永庆坊店） · Movable-Type Printing at Yong Qing Fang  `pl_gz_exp_yongqing_letterpress`
-- experience/craft · main · 分数 45 · 荔湾区
+- experience/craft · main · 分数 44 · 荔湾区
 - 高德：名称一致（字活活字印刷体验馆(永庆坊店)，恩宁路99号永庆坊内(北侧)，23.115183,113.237367）
 - 简介：在永庆坊的字活体验馆排字、滚墨，印一张自己的作品。 / Set movable type and make a print at the Zihuo workshop in Yongqingfang.
 - 开放时间：—
-- 来源：https://www.qb.gd.gov.cn/jrqx/content/post_315126.html
+- 来源：https://lncaa.gzhu.edu.cn/info/1087/3431.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 广州长隆国际大马戏 · Chimelong International Circus in Guangzhou  `pl_gz_exp_chimelong_circus`
