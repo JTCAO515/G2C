@@ -2845,8 +2845,7 @@
         "official_url": "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
         "sources": [
           "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
-          "https://www.weibo.com/1857743674/N9O4cp4yB",
-          "https://news.chengdu.cn/2026/0608/6a2672d4cfd50212c36c2b58.shtml"
+          "https://www.weibo.com/1857743674/N9O4cp4yB"
         ],
         "checked_on": "2026-12-02",
         "confidence": "low",
@@ -2940,7 +2939,6 @@
           "https://www.cmuseum.com/online-reservation.html",
           "https://www.cmuseum.com/changzhan.html",
           "https://www.cmuseum.com/about.html",
-          "https://news.chengdu.cn/2026/0710/6a50646c2e768511f6aebb20.shtml",
           "https://www.cmuseum.com/about.html?article_id=4&menu_id=5"
         ],
         "checked_on": "2026-12-02",
@@ -3983,8 +3981,7 @@
         },
         "official_url": "https://www.gochengdu.cn/en/article/column_167083285087556/4790",
         "sources": [
-          "https://www.gochengdu.cn/en/article/column_167083285087556/4790",
-          "https://sichuan.scol.com.cn/ggxw/202611/83355738.html"
+          "https://www.gochengdu.cn/en/article/column_167083285087556/4790"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -4043,11 +4040,11 @@
         ]
       },
       "score": {
-        "total": 33,
+        "total": 28,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 10,
+          "sources": 5,
           "complete": 7,
           "amap": 4
         },

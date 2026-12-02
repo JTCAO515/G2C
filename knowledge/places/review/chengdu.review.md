@@ -1536,16 +1536,6 @@
 - 来源：https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 东门码头夜游锦江 · Jinjiang River Night Cruise from Dongmen Pier  `pl_cd_exp_jinjiang_dongmen_night_cruise`
-- experience/night_tour · main · 分数 33 · 锦江区
-- 高德：只是第一条结果，请核对（夜游锦江(东门码头)，天仙桥滨河路东门码头夜游锦江售票处，30.649944,104.086761）
-- 简介：从东门码头坐船，看安顺廊桥的灯光。 / Board at Dongmen Wharf for river views of the lit Anshun Covered Bridge.
-- 开放时间：—
-- 来源：https://www.gochengdu.cn/en/article/column_167083285087556/4790
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 第 9 批
-
 #### 蜀风雅韵川剧综艺 · Shufeng Yayun Sichuan Opera Revue  `pl_cd_exp_shufeng_yayun_sichuan_revue`
 - experience/show · main · 分数 33 · 青羊区
 - 高德：只是第一条结果，请核对（蜀风雅韵，琴台路73号文化公园东门(通惠门地铁站E口步行400米)，30.660299,104.045767）
@@ -1554,6 +1544,8 @@
 - 来源：https://1016948mlv26.sjdzp.cn/Desktop/Index/buy.html?goods_id=3292691
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 9 批
+
 #### 都江堰非遗传承体验中心手作 · Hands-On Crafts at Dujiangyan Heritage Centre  `pl_cd_exp_dujiangyan_crafts_center`
 - experience/workshop · main · 分数 28 · 都江堰市
 - 高德：只是第一条结果，请核对（都江堰市非遗传承体验中心，彩虹大道北段848号，31.004655,103.654572）
@@ -1561,6 +1553,14 @@
 - 开放时间：—
 - 来源：https://news.chengdu.cn/2026/0117/696b2c4b55808711169c87a7.shtml
 - 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 东门码头夜游锦江 · Jinjiang River Night Cruise from Dongmen Pier  `pl_cd_exp_jinjiang_dongmen_night_cruise`
+- experience/night_tour · main · 分数 28 · 锦江区
+- 高德：只是第一条结果，请核对（夜游锦江(东门码头)，天仙桥滨河路东门码头夜游锦江售票处，30.649944,104.086761）
+- 简介：从东门码头坐船，看安顺廊桥的灯光。 / Board at Dongmen Wharf for river views of the lit Anshun Covered Bridge.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/column_167083285087556/4790
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 东郊记忆大戏台茶馆 · Big Stage Teahouse at Eastern Suburb Memory  `pl_cd_exp_cd_daxitai_teahouse_performance`

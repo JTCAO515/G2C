@@ -27,8 +27,7 @@
       "official_url": "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
       "sources": [
         "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
-        "https://www.weibo.com/1857743674/N9O4cp4yB",
-        "https://news.chengdu.cn/2026/0608/6a2672d4cfd50212c36c2b58.shtml"
+        "https://www.weibo.com/1857743674/N9O4cp4yB"
       ],
       "checked_on": "2026-12-02",
       "confidence": "low",
@@ -60,7 +59,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "中国驻槟城总领馆所载入境消费指南推荐蜀宴赋；园区运营账号确认南门27号楼，高德 weak 是同名餐秀餐厅。 现有官方材料确认餐秀，午晚餐和夜场信息来自第三方且结束时间有差异，随日期向场馆查场次。"
+        "note": "中国驻槟城总领馆所载入境消费指南列蜀宴赋，园区运营方认证账号确认南门27号楼。高德为同名、同址餐秀餐厅。运营方旧季节餐时不作当前常态，按日期联系场馆。"
       }
     },
     {
@@ -90,7 +89,6 @@
         "https://www.cmuseum.com/online-reservation.html",
         "https://www.cmuseum.com/changzhan.html",
         "https://www.cmuseum.com/about.html",
-        "https://news.chengdu.cn/2026/0710/6a50646c2e768511f6aebb20.shtml",
         "https://www.cmuseum.com/about.html?article_id=4&menu_id=5"
       ],
       "checked_on": "2026-12-02",
@@ -123,7 +121,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "川菜博物馆自营项目页列烹饪体验及荣华北巷8号馆址；高德 weak 为同名川菜博物馆、同门牌。 馆方同时公示馆区09:00–18:00与烹饪项目，未公布散客下厨固定场次。"
+        "note": "馆方核到郫都区荣华北巷8号，馆区09:00–18:00，烹饪项目和预约方式见馆方。外宾可先用英文入口核对场次。高德定位到同址川菜博物馆，散客下厨时刻需向馆方确认。"
       }
     },
     {
@@ -268,8 +266,7 @@
       },
       "official_url": "https://www.gochengdu.cn/en/article/column_167083285087556/4790",
       "sources": [
-        "https://www.gochengdu.cn/en/article/column_167083285087556/4790",
-        "https://sichuan.scol.com.cn/ggxw/202611/83355738.html"
+        "https://www.gochengdu.cn/en/article/column_167083285087556/4790"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -301,7 +298,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "成都面向外宾的英文旅游资料列东门码头及合江亭、安顺廊桥等航线地点。高德 weak 指向天仙桥滨河路东门码头夜游锦江售票处。 8月新主题船的滚动班次是一个特定产品。现有内容为东门码头常规夜游，保留小程序按航线日期核票，未填通用时间。"
+        "note": "成都国际传播官方英文页说明东门码头、合江亭和安顺廊桥水路，高德实测同址夜游锦江售票处。新主题船时刻只对应特定产品，常规夜游按官方小程序选航线和日期。"
       }
     },
     {
