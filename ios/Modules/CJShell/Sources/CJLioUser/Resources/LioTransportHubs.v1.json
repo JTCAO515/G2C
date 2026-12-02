@@ -264,6 +264,203 @@
    ],
    "official_url": "https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html",
    "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sh_pvg",
+   "city": "shanghai",
+   "hub_type": "airport",
+   "name_zh": "上海浦东国际机场",
+   "name_en": "Shanghai Pudong International Airport",
+   "code": "PVG",
+   "terminals": [
+    {
+     "name": "T1",
+     "note_zh": "地铁和机场联络线都可接驳。",
+     "note_en": null
+    },
+    {
+     "name": "T2",
+     "note_zh": "地铁和机场联络线都可接驳。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "地铁2号线可到人民广场，磁浮线接驳龙阳路。",
+    "去虹桥机场 T2 可走市域机场线。"
+   ],
+   "to_city_en": [
+    "Take Metro Line 2 to People's Square, or the maglev to Longyang Road.",
+    "For Hongqiao Airport Terminal 2, take the Airport Link Line."
+   ],
+   "foreigner_tips_zh": [
+    "跨机场转机时核对 PVG 与 SHA，另留前往航站楼和重新安检的时间。"
+   ],
+   "foreigner_tips_en": [
+    "For a transfer between airports, check the PVG and SHA codes on your tickets and leave time to reach the next terminal and clear security again."
+   ],
+   "official_url": "https://www.shairport.com/gdjt/index.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sh_sha",
+   "city": "shanghai",
+   "hub_type": "airport",
+   "name_zh": "上海虹桥国际机场",
+   "name_en": "Shanghai Hongqiao International Airport",
+   "code": "SHA",
+   "terminals": [
+    {
+     "name": "T1",
+     "note_zh": "地铁10号线接驳。",
+     "note_en": null
+    },
+    {
+     "name": "T2",
+     "note_zh": "地铁和市域机场线接驳，可步行换乘虹桥火车站。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "T1 可乘地铁10号线。T2 可乘2号线或10号线。",
+    "T2 的市域机场线可坐到浦东机场。"
+   ],
+   "to_city_en": [
+    "At Terminal 1, take Metro Line 10. At Terminal 2, take Line 2 or 10.",
+    "From Terminal 2, the Airport Link Line runs to Pudong International Airport."
+   ],
+   "foreigner_tips_zh": [
+    "虹桥火车站和虹桥机场是同一枢纽内的不同目的地，打车时说清机场和航站楼。"
+   ],
+   "foreigner_tips_en": [
+    "Hongqiao's railway station and airport are separate stops in the same hub. Tell your driver which airport terminal you need."
+   ],
+   "official_url": "https://www.shairport.com/gdjt/index.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sh_hongqiaozhan",
+   "city": "shanghai",
+   "hub_type": "rail",
+   "name_zh": "上海虹桥站",
+   "name_en": "Shanghai Hongqiao Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可乘地铁2号线、10号线、17号线。"
+   ],
+   "to_city_en": [
+    "Served by Metro lines 2, 10 and 17."
+   ],
+   "foreigner_tips_zh": [
+    "从虹桥机场前往时跟随「虹桥火车站」导向。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "From Hongqiao Airport, look for signs to Hongqiao Railway Station.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sh_shanghainan",
+   "city": "shanghai",
+   "hub_type": "rail",
+   "name_zh": "上海南站",
+   "name_en": "Shanghai South Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可乘地铁1号线、3号线、15号线。"
+   ],
+   "to_city_en": [
+    "Served by Metro lines 1, 3 and 15."
+   ],
+   "foreigner_tips_zh": [
+    "给司机看票面中文站名，别只说 Shanghai station。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Show your driver the Chinese station name on your ticket. Saying “Shanghai station” alone can be confusing.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sh_shanghaixi",
+   "city": "shanghai",
+   "hub_type": "rail",
+   "name_zh": "上海西站",
+   "name_en": "Shanghai West Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可乘地铁11号线、15号线。"
+   ],
+   "to_city_en": [
+    "Served by Metro lines 11 and 15."
+   ],
+   "foreigner_tips_zh": [
+    "如需在上海换站，先核对下一段车票是否写上海西站。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Changing stations in Shanghai? Check whether your next ticket says Shanghai West Railway Station.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sh_shanghaizhan",
+   "city": "shanghai",
+   "hub_type": "rail",
+   "name_zh": "上海站",
+   "name_en": "Shanghai Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可乘地铁1号线、3号线、4号线。"
+   ],
+   "to_city_en": [
+    "Served by Metro lines 1, 3 and 4."
+   ],
+   "foreigner_tips_zh": [
+    "票面「上海」一般对应上海站，请以实际订单为准。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "A ticket marked 上海 usually means Shanghai Railway Station. Confirm against your booking.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sh_songjiang",
+   "city": "shanghai",
+   "hub_type": "rail",
+   "name_zh": "上海松江站",
+   "name_en": "Shanghai Songjiang Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可乘地铁9号线。"
+   ],
+   "to_city_en": [
+    "Served by Metro Line 9."
+   ],
+   "foreigner_tips_zh": [
+    "在地图上选「上海松江站」，预留从市中心前往松江区的时间。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Select 上海松江站 when getting directions and leave enough time for the trip from central Shanghai.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html",
+   "checked_on": "2026-11-27"
   }
  ]
 }

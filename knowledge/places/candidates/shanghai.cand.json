@@ -2802,7 +2802,7 @@
     {
       "id": "pl_sh_global_harbor_shop",
       "source_file": "C8/shanghai-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_global_harbor_shop",
         "city": "shanghai",
@@ -2959,7 +2959,7 @@
     {
       "id": "pl_sh_grand_gateway_retail",
       "source_file": "C8/shanghai-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_grand_gateway_retail",
         "city": "shanghai",
@@ -3620,7 +3620,7 @@
     {
       "id": "pl_sh_hkri_taikoo_hui",
       "source_file": "C8/shanghai-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_hkri_taikoo_hui",
         "city": "shanghai",
@@ -4345,7 +4345,7 @@
     {
       "id": "pl_sh_hongqiaozhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_hongqiaozhan",
         "city": "shanghai",
@@ -6050,7 +6050,7 @@
     {
       "id": "pl_sh_lanxin_jinxian",
       "source_file": "C8/shanghai-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_lanxin_jinxian",
         "city": "shanghai",
@@ -6625,7 +6625,7 @@
     {
       "id": "pl_sh_legaoleyuan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_legaoleyuan",
         "city": "shanghai",
@@ -9292,7 +9292,7 @@
     {
       "id": "pl_sh_putuomoxy",
       "source_file": "C8/shanghai-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_putuomoxy",
         "city": "shanghai",
@@ -9371,7 +9371,7 @@
     {
       "id": "pl_sh_puxiwanyi",
       "source_file": "C8/shanghai-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_puxiwanyi",
         "city": "shanghai",
@@ -9450,7 +9450,7 @@
     {
       "id": "pl_sh_pvg",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_pvg",
         "city": "shanghai",
@@ -10108,7 +10108,7 @@
     {
       "id": "pl_sh_sha",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_sha",
         "city": "shanghai",
@@ -10183,7 +10183,7 @@
     {
       "id": "pl_sh_shangbo_dongguan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shangbo_dongguan",
         "city": "shanghai",
@@ -10266,7 +10266,7 @@
     {
       "id": "pl_sh_shangbo_renmin",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shangbo_renmin",
         "city": "shanghai",
@@ -10416,7 +10416,7 @@
     {
       "id": "pl_sh_shanghai_ifc_retail",
       "source_file": "C8/shanghai-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghai_ifc_retail",
         "city": "shanghai",
@@ -10849,7 +10849,7 @@
     {
       "id": "pl_sh_shanghainan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghainan",
         "city": "shanghai",
@@ -10916,7 +10916,7 @@
     {
       "id": "pl_sh_shanghaixi",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghaixi",
         "city": "shanghai",
@@ -10983,7 +10983,7 @@
     {
       "id": "pl_sh_shanghaizhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghaizhan",
         "city": "shanghai",
@@ -12128,7 +12128,7 @@
     {
       "id": "pl_sh_songjiang",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_songjiang",
         "city": "shanghai",
@@ -12437,7 +12437,7 @@
     {
       "id": "pl_sh_super_brand_mall_pd",
       "source_file": "C8/shanghai-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_super_brand_mall_pd",
         "city": "shanghai",
@@ -15944,7 +15944,7 @@
     {
       "id": "pl_sh_yuyuan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_yuyuan",
         "city": "shanghai",
