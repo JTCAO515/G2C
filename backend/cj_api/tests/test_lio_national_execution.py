@@ -29,7 +29,7 @@ class NationalExecution(unittest.TestCase):
             extraction=dict(version='NEEDS-extraction.1',fields=fields,unresolved=[],long_term_requests=[]),
             field_sources=sources,current_request=text)
 
-    def run_intake(self,value,*,turns=None,previous=None,resolution=None,same_destination=True,model_output=None,flow_output=None,locale='zh',source_conflict=False,discussion_output=None):
+    def run_intake(self,value,*,turns=None,previous=None,resolution=None,same_destination=True,model_output=None,flow_output=None,locale='zh',source_conflict=False,discussion_output=None,message_sequence=None):
         text=value['current_request'];turns=turns or (PlanningTurn(text,date(2026,11,11)),)
         city=CityReference('310000','上海市','上海市',None,'province','Asia/Shanghai')
         resolution=resolution or dict(status='resolved',candidates=[city.__dict__],requested_name='上海',source={})
@@ -79,7 +79,8 @@ class NationalExecution(unittest.TestCase):
             def planning_window_conflict(self,binding,fields):return source_conflict
         planning=NationalLioPlanning(None,Save())
         planning.context=lambda *a:(turns,tuple(dict(message_id='prior-'+str(n),sequence=n+1)for n in range(len(turns)-1)),previous)
-        binding=SimpleNamespace(message_id='national-message',run_id='national-run',message_sequence=len(turns))
+        binding=SimpleNamespace(message_id='national-message',run_id='national-run',
+                                message_sequence=len(turns) if message_sequence is None else message_sequence)
         with patch('cj_api.local_lio_national.register',side_effect=lambda w,b,s,d:events.append(('registered',BOUND_EFFECT)) or s):
             result=planning.execute(worker,binding,SimpleNamespace(sequence=0),text,SimpleNamespace(question_day=date(2026,11,11),locale=locale))
         return published,events,lookups,result

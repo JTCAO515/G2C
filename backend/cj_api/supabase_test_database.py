@@ -242,6 +242,35 @@ class _RuntimeLease:
         self._pool.putconn(self._connection)
 
 
+POOL_MAX=8
+LARGE_POOL_MAX=32
+XLARGE_POOL_MAX=140
+
+
+def pool_limit():
+    """Largest runtime pool a process may configure.
+
+    8 (the original bound) unless CJ_BETA_DB_POOL_LARGE=1, which allows up to 32 physical sessions per process. One Lio
+    run needs about 7 sessions at its peak (worker_concurrency.PEAK_CONNECTIONS), so a pool of 8 can never run two
+    accounts' runs at once; a pool of 28 can run four. Keep api + worker pools under the PG max_connections.
+    """
+    value=os.environ.get('CJ_BETA_DB_POOL_LARGE','0')
+    if value not in ('0','1'):raise CompositionUnavailable('explicit runtime pool bound 0 or 1 required')
+    # CJ_BETA_DB_POOL_XLARGE=1 (#2196): up to 140 sessions, for a worker with CJ_WORKER_CONCURRENCY_LARGE on a PG
+    # whose max_connections was raised (~200). Independent of the switch above; default off.
+    extra=os.environ.get('CJ_BETA_DB_POOL_XLARGE','0')
+    if extra not in ('0','1'):raise CompositionUnavailable('explicit runtime pool bound 0 or 1 required')
+    return XLARGE_POOL_MAX if extra=='1' else LARGE_POOL_MAX if value=='1' else POOL_MAX
+
+
+def parse_pool_size(text):
+    """CJ_BETA_DB_POOL_SIZE text -> int within pool_limit(), or None when unset."""
+    if text is None:return None
+    if re.fullmatch('[1-9][0-9]{0,2}',text) is None or not 1<=int(text)<=pool_limit():
+        raise CompositionUnavailable('bounded beta runtime pool required')
+    return int(text)
+
+
 class SupabaseTestDatabase(LocalDatabase):
     _pool:ConnectionPool|None=None
     _local_socket=False
@@ -259,11 +288,11 @@ class SupabaseTestDatabase(LocalDatabase):
                         trip_context=trip_context,edit_configuration=edit_configuration)
         self.conninfo=config
         if pool_size is not None:
-            if type(pool_size) is not int or not 1 <= pool_size <= 8:
+            if type(pool_size) is not int or not 1 <= pool_size <= pool_limit():
                 raise CompositionUnavailable('bounded beta runtime pool required')
             self._pool = ConnectionPool(connection_class=_TimedConnection,
                                         kwargs=dict(self.conninfo,autocommit=True,prepare_threshold=None),
-                                        min_size=0,max_size=pool_size,max_waiting=32,timeout=10,
+                                        min_size=0,max_size=pool_size,max_waiting=max(32,4*pool_size),timeout=10,
                                         max_lifetime=900,max_idle=60,open=True,name='hk-beta-runtime')
 
     @property

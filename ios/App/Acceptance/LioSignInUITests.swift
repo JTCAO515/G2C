@@ -101,6 +101,81 @@ import XCTest
         add(shot)
     }
 
+    private func finishWakeCeremony(_ app: XCUIApplication) throws {
+        let left = app.buttons["lio.wake.leftEye"]
+        let right = app.buttons["lio.wake.rightEye"]
+        let skip = app.buttons["lio.wake.skip"]
+        let activate = app.buttons["lio.wake.activate"]
+        let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+        XCTAssertTrue(left.waitForExistence(timeout: 20))
+        XCTAssertFalse(composer.exists, "Home must wait until the ceremony is complete")
+        keep(app, "wake-opening-__SIGNIN_LANGUAGE__-__SIGNIN_APPEARANCE__")
+        let scenario = "__SIGNIN_WAKE_SCENARIO__"
+        switch scenario {
+        case "eyes":
+            XCTAssertGreaterThanOrEqual(left.frame.height, 44)
+            XCTAssertGreaterThanOrEqual(right.frame.height, 44)
+            left.tap()
+            XCTAssertFalse(composer.exists)
+            XCTAssertTrue(right.isEnabled)
+            right.tap()
+        case "skip":
+            XCTAssertTrue(skip.waitForExistence(timeout: 5))
+            XCTAssertGreaterThanOrEqual(skip.frame.height, 44)
+            skip.tap()
+        case "voiceover", "voiceover-gesture":
+            guard #available(iOS 27.0, *) else {
+                XCTFail("The VoiceOver simulator engine needs iOS 27")
+                return
+            }
+            let voice = XCUIDevice.shared.voiceOverService
+            let wasEnabled = voice.isEnabled
+            addTeardownBlock {
+                try await MainActor.run {
+                    let service = XCUIDevice.shared.voiceOverService
+                    if service.isEnabled != wasEnabled {
+                        if wasEnabled { try service.enable() } else { try service.disable() }
+                    }
+                }
+            }
+            if !wasEnabled { try voice.enable() }
+            XCTAssertTrue(voice.isEnabled)
+            XCTAssertTrue(activate.waitForExistence(timeout: 5))
+            XCTAssertEqual(app.buttons.matching(identifier: "lio.wake.activate").count, 1)
+            XCTAssertFalse(left.exists)
+            XCTAssertFalse(right.exists)
+            XCTAssertFalse(skip.exists)
+            let label = "__SIGNIN_LANGUAGE__" == "zh-Hans" ? "唤醒 Lio" : "Wake Lio"
+            XCTAssertEqual(activate.label, label)
+            if scenario == "voiceover" {
+                var speech: [String] = []
+                for _ in 0..<12 {
+                    let utterance = try voice.moveForward().utterance
+                    speech.append(utterance)
+                    if utterance.contains(label) { break }
+                }
+                XCTAssertTrue(speech.last?.contains(label) == true, speech.joined(separator: "\n"))
+                let spoken = XCTAttachment(string: speech.joined(separator: "\n"))
+                spoken.name = "Wake Lio VoiceOver focus"
+                spoken.lifetime = .keepAlways
+                add(spoken)
+                activate.doubleTap()
+            } else {
+                let point = activate.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                point.tap()
+                XCTAssertTrue(activate.isEnabled, "A single VoiceOver tap selects the button")
+                XCTAssertFalse(composer.exists)
+                point.doubleTap()
+            }
+            XCTAssertTrue(composer.waitForExistence(timeout: 10))
+            XCTAssertTrue(voice.isEnabled, "The main screen must appear with system VoiceOver still enabled")
+            if !wasEnabled { try voice.disable() }
+        default:
+            XCTFail("Unexpected Wake test selection")
+        }
+        XCTAssertTrue(composer.waitForExistence(timeout: 10))
+    }
+
     func testLioSignInWithoutLegacyStarterData() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -138,15 +213,19 @@ import XCTest
             XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch.exists)
             try audit(app, "invite-malformed")
         } else {
+            if "__SIGNIN_WAKE_SCENARIO__" != "off" { try finishWakeCeremony(app) }
             let answer = app.staticTexts.matching(identifier: "lio.answer")
                 .matching(NSPredicate(format: "label == %@", "Existing Lio answer")).firstMatch
             XCTAssertTrue(answer.waitForExistence(timeout: 20))
             XCTAssertEqual(app.staticTexts["fixture.signin.state"].label, "signed-in")
+            XCTAssertFalse(app.buttons["lio.wake.leftEye"].exists)
+            XCTAssertFalse(app.buttons["lio.wake.activate"].exists)
             let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
             composer.tap(); composer.typeText("Unsent sign-in regression draft")
             XCTAssertEqual(composer.value as? String, "Unsent sign-in regression draft")
             app.terminate(); app.launch()
             XCTAssertTrue(answer.waitForExistence(timeout: 20))
+            XCTAssertFalse(app.buttons["lio.wake.leftEye"].exists, "A completed ceremony must not replay on restore")
             XCTAssertEqual(composer.value as? String, "Unsent sign-in regression draft")
             XCTAssertFalse(app.staticTexts["lio.opening"].exists)
         }
