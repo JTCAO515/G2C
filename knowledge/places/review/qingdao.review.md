@@ -274,7 +274,7 @@
 - 高德：名称一致（青岛市博物馆，梅岭东路51号(会展中心地铁站E口步行300米)，36.101532,120.473116）
 - 简介：地方文物和专题展可串成一段室内游览 / Local artifacts and changing exhibitions make an indoor stop
 - 开放时间：5–10月 09:00–17:00，16:30 停止入场；11月至次年4月 09:00–16:30，16:00 停止入场；周一闭馆，法定节假日除外。
-- 来源：https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml
+- 来源：https://www.qingdaomuseum.cn/service/free
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 

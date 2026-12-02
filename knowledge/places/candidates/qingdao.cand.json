@@ -10789,18 +10789,18 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": "https://www.qingdaomuseum.cn/visit",
+        "official_url": "https://www.qingdaomuseum.cn/service/free",
         "sources": [
-          "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml",
-          "https://www.qingdaomuseum.cn/visit",
+          "https://www.qingdaomuseum.cn/service/free",
+          "https://qingdaomuseum.cn/news/detail/8137",
           "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
         "hours_zh": "5–10月 09:00–17:00，16:30 停止入场；11月至次年4月 09:00–16:30，16:00 停止入场；周一闭馆，法定节假日除外。",
-        "hours_source": "https://www.qingdaomuseum.cn/visit",
+        "hours_source": "https://www.qingdaomuseum.cn/service/free",
         "ticket": {
           "booking": "none",
           "passport_required": null,
@@ -10808,13 +10808,13 @@
           "closed_weekdays": [
             1
           ],
-          "booking_channel_zh": null,
-          "booking_url": null
+          "booking_channel_zh": "团队提前3天电话预约：0532-88896286。",
+          "booking_url": "https://www.qingdaomuseum.cn/service/free"
         },
         "intro_short_zh": "地方文物和专题展可串成一段室内游览",
         "intro_short_en": "Local artifacts and changing exhibitions make an indoor stop",
-        "intro_long_zh": "地方文物和专题展可串成一段室内游览。馆内先选一组展厅，有特别展时查看当日入场安排。",
-        "intro_long_en": "Local artifacts and changing exhibitions make an indoor stop. Choose a group of galleries and check access for special exhibitions before arriving.",
+        "intro_long_zh": "可先看青岛地方文物与常设展。散客参观基本陈列免预约，团队须提前三天电话联系；收费特展与临时开放查馆方公告。",
+        "intro_long_en": "Start with the permanent galleries on Qingdao’s history. Individual visitors can enter those galleries without a reservation. Groups should call three days ahead, and special exhibitions may have separate admission.",
         "visit_minutes": null,
         "best_time_zh": null
       },
