@@ -1,8 +1,26 @@
-# guangzhou 收录审核（2026-11-28）
+# guangzhou 收录审核（2026-12-02）
 
-共 152 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+共 232 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
 
 ## 第 1 批
+
+### 广州柏悦酒店 · Park Hyatt Guangzhou  `pl_gz_park_hyatt_zhujiang_extra`
+- hotel/international_brand · main · 分数 53 · 天河区
+- 高德：未查询
+- 简介：花城广场一带，酒店注明英语等员工语言。 / Near Huacheng Square, with English among the staff languages.
+- 开放时间：—
+- 来源：https://www.hyatt.com/park-hyatt/en-US/guaph-park-hyatt-guangzhou
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州广交会威斯汀酒店 · The Westin Pazhou  `pl_gz_westin_pazhou_gz_extra`
+- hotel/international_brand · main · 分数 53 · 海珠区
+- 高德：未查询
+- 简介：在琶洲方向，部分房型可以看珠江。 / A Pazhou hotel with Pearl River views from selected rooms.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/CANWI
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州白云国际机场 · Guangzhou Baiyun International Airport  `pl_gz_can`
 - hub/airport · main · 分数 40 · 区未知
@@ -150,6 +168,80 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 广州番禺大石智选假日酒店 · Holiday Inn Express Guangzhou Panyu Dashi  `pl_gz_hiex_dashi_gz_extra`
+- hotel/international_brand · main · 分数 34 · 番禺区
+- 高德：未查询
+- 简介：近大石地铁站，可安排长隆方向。 / Near Dashi metro for a trip focused on Chimelong.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/guangzhou/cangg/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（广州琶洲地铁站店） · Home Inn neo Guangzhou Pazhou Metro  `pl_gz_homeinn_pazhou_extra`
+- hotel/hotel · main · 分数 34 · 海珠区
+- 高德：未查询
+- 简介：海珠区新港东路，靠琶洲地铁站。 / On Xingang East Road near Pazhou metro.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/020050
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（广州天河客运站店） · Home Inn neo Guangzhou Tianhe Coach Terminal  `pl_gz_homeinn_tianhe_terminal_extra`
+- hotel/hotel · main · 分数 34 · 天河区
+- 高德：未查询
+- 简介：天河客运站后侧，便于接续大巴和地铁。 / Near Tianhe Coach Terminal for an onward bus or metro ride.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/020045
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（广州珠江新城杨箕地铁站店） · Home Inn neo Guangzhou Yangji Metro  `pl_gz_homeinn_yangji_extra`
+- hotel/hotel · main · 分数 34 · 区未知
+- 高德：未查询
+- 简介：广州大道中，地铁可从杨箕方向接驳。 / A Guangzhou Avenue branch for connections around Yangji.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/wap/HotelInfo/020078?pt=info
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州越秀北京路美居酒店 · Mercure Guangzhou Yuexiu Beijing Road  `pl_gz_mercure_beijing_road_gz_extra`
+- hotel/international_brand · main · 分数 34 · 越秀区
+- 高德：未查询
+- 简介：就在北京路步行街，方便老城购物和小吃。 / A Beijing Road hotel for an old-city walk and food stops.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/C054/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 白天鹅宾馆 · White Swan Hotel Guangzhou  `pl_gz_whiteswan_shamian_extra`
+- hotel/international_brand · main · 分数 34 · 荔湾区
+- 高德：未查询
+- 简介：在沙面岛，沿江步行可看老建筑。 / A hotel on historic Shamian Island beside the Pearl River.
+- 开放时间：—
+- 来源：https://www.whiteswanhotel.com/en/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
+
+### 广州中心皇冠假日酒店 · Crowne Plaza Guangzhou City Centre  `pl_gz_crowne_huanshi_gz_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：环市东路市区酒店，官网有英文抵达资料。 / An IHG hotel on Huanshi East Road with English arrival details.
+- 开放时间：—
+- 来源：https://www.ihg.com/crowneplaza/hotels/gb/en/guangzhou/guhhr/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州白云机场诺富特酒店 · Novotel Guangzhou Baiyun Airport  `pl_gz_novotel_baiyun_term_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：白云机场旁，酒店列有 T2 和 T3 接驳信息。 / An airport hotel with transfer information for T2 and T3.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/B321/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 广州白鹅潭福朋喜来登酒店 · Four Points by Sheraton Guangzhou Bai’e Tan  `pl_gz_baietanfupeng`
 - hotel/hotel · main · 分数 31 · 荔湾区
 - 高德：未查询
@@ -213,8 +305,6 @@
 - 开放时间：—
 - 来源：https://www.fourseasons.com/zh/guangzhou/offers/room_rate/
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 广州正佳广场万豪酒店 · Guangzhou Marriott Hotel Tianhe  `pl_gz_tianhewanhao`
 - hotel/hotel · main · 分数 31 · 天河区
@@ -337,6 +427,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 长隆欢乐世界 · Chimelong Paradise  `pl_gz_changlong_huanle`
 - attraction/experience · main · 分数 28 · 番禺区
 - 高德：未查询
@@ -419,8 +511,6 @@
 - 来源：https://www.lw.gov.cn/ztzl/rdjyhzxtabl/content/post_10880549.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
 ### 陶陶居酒家（第十甫路总店） · Taotao Ju (Dishifu Road)  `pl_gz_taotaoju_dishifu`
 - food/local_cuisine · main · 分数 28 · 荔湾区
 - 高德：未查询
@@ -469,6 +559,30 @@
 - 简介：想尝老字号鸡蛋挞，可顺路到淘金分店喝茶。 / Try an old-school egg tart during a dim sum stop in Taojin.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州友谊商店（环市东店） · Guangzhou Friendship Store (Huanshi East Road)  `pl_gz_friendship_huanshi_extra`
+- shopping/time_honored_brand · main · 分数 26 · 越秀区
+- 高德：未查询
+- 简介：环市东路的广州老字号百货。 / A longstanding Guangzhou department store on Huanshi East Road.
+- 开放时间：—
+- 来源：https://gzw.gz.gov.cn/zt/gzgz/content/post_11034867.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州购书中心（天河路） · Guangzhou Book Center (Tianhe Road)  `pl_gz_guangzhou_book_tianhe_extra`
+- shopping/bookstore · main · 分数 26 · 天河区
+- 高德：未查询
+- 简介：天河路的图书和文创零售点。 / A large book and culture shopping stop on Tianhe Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/zlxz/content/post_10878688.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州地铁博物馆 · Guangzhou Metro Museum  `pl_gz_guangzhou_ditie`
+- attraction/experience · main · 分数 26 · 海珠区
+- 高德：未查询
+- 简介：用模型和互动展示理解轨道交通 / Models and interactive exhibits explain urban rail
+- 开放时间：周二至周五 10:00–16:00，15:30 停止派票；周六日 09:00–17:00，16:30 停止派票；周一闭馆，节假日以公告为准。
+- 来源：https://www.haizhu.gov.cn/hzdt/ztlm/ggqsy/wtsy/whfw/content/mpost_8727141.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 皇上皇腊味店（下九路） · Huangshanghuang, Xiajiu Road  `pl_gz_huangshanghuang_xiajiu_shop`
@@ -521,6 +635,16 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
+### 长隆飞鸟乐园 · Chimelong Birds Park  `pl_gz_changlong_feiniao`
+- attraction/experience · main · 分数 25 · 番禺区
+- 高德：未查询
+- 简介：园内湿地与多处鸟类观察区相连 / Wetland paths connect several bird-viewing areas
+- 开放时间：—
+- 来源：https://www.chimelong.com/gz/birdspark/
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 广东科学中心 · Guangdong Science Center  `pl_gz_guangdong_kexue`
 - attraction/museum · main · 分数 25 · 番禺区
 - 高德：未查询
@@ -548,6 +672,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 海幢寺 · Haichuang Temple  `pl_gz_haichuangsi`
+- attraction/history · main · 分数 25 · 海珠区
+- 高德：未查询
+- 简介：海珠城区的寺院以开敞院落见长 / Spacious courts are a feature of this temple in Haizhu
+- 开放时间：—
+- 来源：https://www.gz.gov.cn/zlgz/gzly/wzgz/zjcs/fj/content/post_7760652.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 广州市海珠湿地公园景区 · Haizhu Wetland Park Scenic Area  `pl_gz_haizhu_shidi`
 - attraction/park · main · 分数 25 · 海珠区
 - 高德：未查询
@@ -557,6 +689,22 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 白天鹅宾馆宏图府 · Hongtu Hall (White Swan Hotel)  `pl_gz_hongtu_whiteswan_extra`
+- food/local_cuisine · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：沙面南街的酒店内粤菜与点心。 / Cantonese cooking inside the White Swan Hotel.
+- 开放时间：—
+- 来源：https://www.whiteswanhotel.com/en/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 怀圣寺 · Huaisheng Mosque  `pl_gz_huaishengsi`
+- attraction/history · main · 分数 25 · 越秀区
+- 高德：未查询
+- 简介：老城寺院的光塔是一处醒目建筑 / A historic minaret marks this mosque in the old city
+- 开放时间：—
+- 来源：http://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665060.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 华南植物园 · South China Botanical Garden  `pl_gz_huanan_zhiwuyuan`
 - attraction/park · main · 分数 25 · 天河区
 - 高德：未查询
@@ -564,6 +712,38 @@
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 黄花岗公园 · Huanghuagang Memorial Park  `pl_gz_huanghuagang`
+- attraction/history · main · 分数 25 · 越秀区
+- 高德：未查询
+- 简介：市区纪念园沿石阶与松柏展开 / Steps and evergreens line a memorial park in the city
+- 开放时间：—
+- 来源：http://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 白天鹅宾馆玉堂春暖 · Jade River (White Swan Hotel)  `pl_gz_jade_river_whiteswan_extra`
+- food/local_cuisine · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：沙面岛粤菜餐厅，可和建筑漫步同游。 / Cantonese dining during a visit to Shamian Island.
+- 开放时间：—
+- 来源：https://www.whiteswanhotel.com/en/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州柏悦悦厅 · Living Room (Park Hyatt Guangzhou)  `pl_gz_living_room_park_gz_extra`
+- food/vegetarian · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：酒店公布双语菜单并注明餐饮可提供素食。 / Bilingual dining information and hotel-listed vegetarian options.
+- 开放时间：—
+- 来源：https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/guaph/documents/en_us/dining/living-room/Living-Room-All-Day-Menu.pdf
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 帽峰山森林公园 · Maofeng Mountain Forest Park  `pl_gz_maofengshan`
+- attraction/park · main · 分数 25 · 白云区
+- 高德：未查询
+- 简介：广州北部山林可安排短途郊游 / Wooded hills north of the city offer a day outing
+- 开放时间：—
+- 来源：https://www.haizhu.gov.cn/zwgk/zdlyxxgk/lysc/cyzl/content/post_10012359.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 珠江琶醍啤酒文化创意艺术区 · Zhujiang Party Pier Beer Culture and Art Zone  `pl_gz_pati`
@@ -582,6 +762,14 @@
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 丝路宴（新疆大厦店） · Silk Road Banquet (Xinjiang Building)  `pl_gz_silk_road_xinjiang_gz_extra`
+- food/local_cuisine · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：天河可尝新疆风味，也有传统点心。 / Xinjiang-style food and dim sum at Xinjiang Building.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 太古仓码头 · Taigucang Wharf  `pl_gz_taigucang`
@@ -629,6 +817,31 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 北京路步行街 · Beijing Road Pedestrian Street  `pl_gz_beijing_road_shops_gz_extra`
+- shopping/market · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：越秀老城步行街，聚集老字号和日常商铺。 / A central pedestrian street for old brands and everyday shops.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/tpxw/content/post_11031552.html
+- 提醒：possible duplicate of pl_gz_beijinglu (same Chinese name)
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州塔广场 · Canton Tower Plaza  `pl_gz_canton_tower_plaza_extra`
+- shopping/mall · main · 分数 24 · 海珠区
+- 高德：未查询
+- 简介：广州塔旁可集中选购和用餐。 / Shopping and dining beside Canton Tower.
+- 开放时间：—
+- 来源：https://gzw.gz.gov.cn/zt/gzgz/content/post_10104817.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州天汇广场 IGC · IGC Tianhui Plaza  `pl_gz_igc_tianhui_extra`
+- shopping/mall · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：珠江新城室内商场，适合逛品牌店和餐饮。 / An indoor shopping and dining stop in Zhujiang New Town.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10906282.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 北京路步行街 · Beijing Road Pedestrian Street  `pl_gz_beijinglu`
 - attraction/street · main · 分数 23 · 越秀区
 - 高德：未查询
@@ -638,7 +851,7 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 4 批
+## 第 5 批
 
 ### 广州酒家·粤宴西关 · Guangzhou Restaurant (Yueyan Xiguan)  `pl_gz_guangzhoujiujia_yueyanxiguan`
 - food/local_cuisine · main · 分数 23 · 荔湾区
@@ -710,6 +923,22 @@
 - 简介：走近北京路时，试一盅广东式炖汤。 / Try a small crock of Cantonese soup near Beijing Road.
 - 开放时间：—
 - 来源：https://www.eguangzhou.gov.cn/gzlatest/content/post_42599.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州宾馆得云宫 · Deyun Palace (Guangzhou Hotel)  `pl_gz_deyun_gong_qiyi_extra`
+- food/local_cuisine · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：起义路广州宾馆内的早茶餐厅。 / Dim sum at Guangzhou Hotel on Qiyi Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中国大酒店四季中国 · Four Seasons China (China Hotel)  `pl_gz_four_seasons_china_liuhua_extra`
+- food/local_cuisine · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：流花路上可安排一顿粤式早茶。 / Cantonese dim sum at China Hotel on Liuhua Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 和苑酒家（星寰店） · He Yuan Restaurant (Starry City)  `pl_gz_heyuan_xinghuan`
@@ -824,6 +1053,8 @@
 - 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 6 批
+
 ### 荣华楼 · Ronghua Teahouse  `pl_gz_ronghualou_longjin`
 - food/local_cuisine · main · 分数 21 · 荔湾区
 - 高德：未查询
@@ -840,7 +1071,13 @@
 - 来源：https://www.eguangzhou.gov.cn/gzlatest/content/post_42599.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 5 批
+### 广东胜利宾馆西关粤中餐厅 · Xiguan Yue Restaurant (Guangdong Victory Hotel)  `pl_gz_victory_xiguan_rest_extra`
+- food/local_cuisine · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：沙面北街的粤菜与点心。 / Cantonese cooking and dim sum on Shamian North Street.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
 
 ### 伍湛记（龙津路一带） · Wu Zhan Ji  `pl_gz_wuzhanji_longjin`
 - food/local_cuisine · main · 分数 21 · 荔湾区
@@ -856,6 +1093,14 @@
 - 简介：在老西关找一桌家常粤菜，可以考虑这里。 / An option for homestyle Cantonese cooking in Xiguan.
 - 开放时间：—
 - 来源：https://www.eguangzhou.gov.cn/gzlatest/content/post_42599.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 新大新百货（东山广场店） · Xindaxin Department Store (Dongshan Plaza)  `pl_gz_xindaxin_dongshan_extra`
+- shopping/time_honored_brand · main · 分数 21 · 越秀区
+- 高德：未查询
+- 简介：越秀区先烈中路的本地百货。 / A local department store on Xianlie Middle Road.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10906282.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 熊记鸡粥 · Xiongji Chicken Congee  `pl_gz_xiongji_tongfu`
@@ -890,6 +1135,30 @@
 - 来源：https://www.eguangzhou.gov.cn/gzlatest/content/post_42599.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 白云宾馆白云轩餐厅 · Baiyun Xuan (Baiyun Hotel)  `pl_gz_baiyunxuan_ring_gz_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：环市东路的粤式早茶餐厅。 / Cantonese dim sum on Huanshi East Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 宝华面店 · Bao Hua Noodle Shop  `pl_gz_bao_hua_noodle_extra`
+- food/local_cuisine · main · 分数 20 · 荔湾区
+- 高德：未查询
+- 简介：荔湾简餐，可尝广式面食。 / A Liwan noodle shop for a quick Cantonese meal.
+- 开放时间：—
+- 来源：https://www.lifeofguangzhou.com/content/202410/17/170602_54733229.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州康莱德韵轩 · Yun Xuan (Conrad Guangzhou)  `pl_gz_conrad_yunxuan_gz_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：珠江新城的粤式点心餐厅。 / Cantonese dim sum at the Conrad in Zhujiang New Town.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 大佛寺 · Dafo Temple  `pl_gz_dafosi`
 - attraction/history · main · 分数 20 · 越秀区
 - 高德：未查询
@@ -897,6 +1166,54 @@
 - 开放时间：—
 - 来源：http://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665070.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东山湖公园 · Dongshan Lake Park  `pl_gz_dongshanhu`
+- attraction/park · main · 分数 20 · 越秀区
+- 高德：未查询
+- 简介：城区水边有林荫步道与小桥 / Shaded paths and bridges cross a small city park
+- 开放时间：—
+- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州希尔顿逸林东园阁 · Dong Yuan Ge (DoubleTree Guangzhou)  `pl_gz_dongyuan_doubletree_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：东风中路三层，逛越秀时可吃早茶。 / Dim sum on the third floor of the DoubleTree on Dongfeng Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州市儿童公园 · Guangzhou Children's Park  `pl_gz_ertong_gongyuan`
+- attraction/experience · main · 分数 20 · 白云区
+- 高德：未查询
+- 简介：有适合家庭停留的公共户外空间 / Public outdoor spaces offer a family stop in Baiyun
+- 开放时间：—
+- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 芳记小食店 · Fangji Snacks  `pl_gz_fangji_gz_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：西关可停下来吃一份传统小食。 / A brief stop for local snacks in Liwan.
+- 开放时间：—
+- 来源：https://www.lifeofguangzhou.com/content/202410/17/170602_54733229.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州东圃福朋喜来登聚味轩 · Juweixuan (Four Points Guangzhou Dongpu)  `pl_gz_fourpoints_juweixuan_gz_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：天河东圃的粤式早茶餐厅。 / A Cantonese dim sum restaurant in Dongpu, Tianhe.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州君悦 G Restaurant · G Restaurant (Grand Hyatt Guangzhou)  `pl_gz_g_restaurant_hyatt_extra`
+- food/western · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：花城广场方向可安排西式正餐。 / A Western meal with views toward Huacheng Square.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/en-US/guagh-grand-hyatt-guangzhou/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 光孝寺 · Guangxiao Temple  `pl_gz_guangxiaosi`
@@ -908,6 +1225,48 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 禾味点（曙光路店） · Heweidian (Shuguang Road)  `pl_gz_heweidian_shuguang_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：花都新华街的粤式早茶选择。 / A Huadu dim sum stop on Shuguang Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 华林禅寺 · Hualin Temple  `pl_gz_hualinsi`
+- attraction/history · main · 分数 20 · 荔湾区
+- 高德：未查询
+- 简介：西关街巷中的寺院保存庭院格局 / Temple courts sit within the old streets of Xiguan
+- 开放时间：—
+- 来源：https://www.gz.gov.cn/zlgz/gzly/wzgz/zjcs/fj/content/mpost_7760647.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广东华侨博物馆 · Guangdong Overseas Chinese Museum  `pl_gz_huaqiao_bowuguan`
+- attraction/museum · main · 分数 20 · 越秀区
+- 高德：未查询
+- 简介：照片和实物呈现广东侨乡故事 / Photographs and objects trace the history of Guangdong's overseas communities
+- 开放时间：—
+- 来源：https://www.gz.gov.cn/zwgk/zdly/shgysyjs/ggwhty/ggwh/content/post_9864493.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州塔晖粤轩中餐厅 · Hui Yue Xuan (Canton Tower)  `pl_gz_huiyuexuan_canton_tower_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：广州塔内的粤式点心与正餐。 / Cantonese dining inside Canton Tower.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 7 批
+
+### 流花湖公园 · Liuhua Lake Park  `pl_gz_liuhuahu`
+- attraction/park · main · 分数 20 · 越秀区
+- 高德：未查询
+- 简介：湖湾、桥和树荫构成平缓步行线 / Lake bays and bridges provide a gentle, shaded walking route
+- 开放时间：—
+- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 六榕寺 · Temple of the Six Banyan Trees  `pl_gz_liurongsi`
 - attraction/history · main · 分数 20 · 越秀区
 - 高德：未查询
@@ -915,6 +1274,46 @@
 - 开放时间：—
 - 来源：http://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665056.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 麓湖公园 · Luhu Park  `pl_gz_luhu`
+- attraction/park · main · 分数 20 · 越秀区
+- 高德：未查询
+- 简介：白云山脚的湖边步道视野开阔 / Lakeside paths sit below the Baiyun hills
+- 开放时间：—
+- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州君悦 Market Café · Market Café (Grand Hyatt Guangzhou)  `pl_gz_market_cafe_grand_gz_extra`
+- food/western · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：兼顾西式与亚洲餐食的开放厨房餐厅。 / Western and Asian options from live cooking stations.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/en-US/guagh-grand-hyatt-guangzhou/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 南海渔村·空中一号 · Nanhai Fishing Village Sky No. 1  `pl_gz_nanhai_skyone_gz_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：华夏路的高层粤菜餐厅。 / Cantonese dining high above Huaxia Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 南汉二陵博物馆 · Museum of the Two Southern Han Mausoleums  `pl_gz_nanhannerling`
+- attraction/museum · main · 分数 20 · 番禺区
+- 高德：未查询
+- 简介：由遗址和器物了解南汉时期广州 / Archaeological remains and objects introduce Guangzhou under the Southern Han
+- 开放时间：—
+- 来源：http://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9829830.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州君悦 The Penthouse 中餐厅 · The Penthouse (Grand Hyatt Guangzhou)  `pl_gz_penthouse_grandhyatt_gz_extra`
+- food/vegetarian · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：珠江新城的中餐厅，官网列有素食选择。 / A Chinese restaurant with vegetarian options in Zhujiang New Town.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/en-US/guagh-grand-hyatt-guangzhou/dining/the-penthouse
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 圣心大教堂（石室） · Sacred Heart Cathedral (Shishi)  `pl_gz_shengxin`
@@ -926,12 +1325,85 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 神农草堂中医药博物馆 · Shennong Herbal Medicine Museum  `pl_gz_shennong_caotang`
+- attraction/experience · main · 分数 20 · 白云区
+- 高德：未查询
+- 简介：草本园地与展馆介绍常见药用植物 / A garden and museum introduce plants used in traditional medicine
+- 开放时间：—
+- 来源：https://www.gz.gov.cn/zwgk/zdly/lysc/cyzl/content/mpost_10495827.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州柏悦悦景轩 · Yue Jing Xuan (Park Hyatt Guangzhou)  `pl_gz_yuejingxuan_park_gz_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：华夏路馆内粤菜，设开放厨房。 / Cantonese cooking from an open kitchen on Huaxia Road.
+- 开放时间：—
+- 来源：https://www.hyatt.com/park-hyatt/en-US/guaph-park-hyatt-guangzhou/dining/yue-jing-xuan
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 粤剧艺术博物馆 · Cantonese Opera Art Museum  `pl_gz_yueju_bowuguan`
 - attraction/museum · main · 分数 20 · 荔湾区
 - 高德：未查询
 - 简介：在园林院落里认识粤剧的舞台和服饰 / Explore Cantonese opera costumes and stages in Xiguan.
 - 开放时间：—
 - 来源：http://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/post_9730490.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 珠江公园 · Zhujiang Park  `pl_gz_zhujiang_gongyuan`
+- attraction/park · main · 分数 20 · 天河区
+- 高德：未查询
+- 简介：珠江新城楼群间的园地有树荫与水景 / Trees and water soften the skyline of Zhujiang New Town
+- 开放时间：—
+- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 啤酒厂1985 · Beer Factory 1985  `pl_gz_beer1985_retail_extra`
+- shopping/market · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：江边旧厂房里的零售和创意店铺。 / Retail and independent brands in a riverside former brewery.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/tpxw/content/post_11031552.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东山口历史街区购物段 · Dongshankou Historic Shopping Area  `pl_gz_dongshankou_retail_extra`
+- shopping/market · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：东山口的独立零售和设计小店。 / Independent design shops among the Dongshankou lanes.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/swzx/gnmy/content/post_10944319.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 江南西特色步行街 · Jiangnanxi Shopping Street  `pl_gz_jiangnanxi_retail_extra`
+- shopping/market · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：海珠区可逛小店与社区街边零售。 / Local shops along a pedestrian retail area in Haizhu.
+- 开放时间：—
+- 来源：https://ghzyj.gz.gov.cn/zwgk/xxgkml3/gzdt/content/post_10975746.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 粤海天地 · Yuehai Tiandi  `pl_gz_yuehai_tiandi_extra`
+- shopping/mall · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：市商务局列有当期门店的综合购物点。 / A retail complex identified in Guangzhou’s current shop-opening program.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10954852.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 新河浦历史文化街区 · Xinhepu Historic District, Dongshankou  `pl_gz_dongshankou`
+- attraction/street · main · 分数 18 · 越秀区
+- 高德：未查询
+- 简介：东山老街的红砖住宅与院门适合步行看 / Red-brick homes and courtyard gates line the old streets of Dongshan
+- 开放时间：—
+- 来源：https://ghzyj.gz.gov.cn/sjb/zw/zcfg/content/post_10604962.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州市文化馆 · Guangzhou Cultural Center  `pl_gz_guangzhou_wenhuaguan`
+- attraction/experience · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：在广州文化馆看岭南园林式馆区 / Walk through garden-like courtyards at Guangzhou Cultural Center.
+- 开放时间：展区周二至周日09:00–17:30，活动时段09:00–21:00。周一通常闭馆，节假日及特殊活动看馆方公告。
+- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -945,6 +1417,30 @@
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 农民运动讲习所旧址纪念馆 · Peasant Movement Institute Site Memorial  `pl_gz_nongjiangsuo`
+- attraction/history · main · 分数 18 · 越秀区
+- 高德：未查询
+- 简介：红墙院落保存历史场所的旧空间 / Red-walled courtyards preserve the layout of a historic site
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/4a/content/post_8930899.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 琶洲塔 · Pazhou Pagoda  `pl_gz_pazhouta`
+- attraction/landmark · main · 分数 18 · 海珠区
+- 高德：未查询
+- 简介：珠江南岸古塔可从附近公开路段观察 / A historic pagoda is visible from public paths south of the Pearl River
+- 开放时间：—
+- 来源：https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/hsgy/content/post_9123009.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州融创乐园 · Guangzhou Sunac Land  `pl_gz_rongchuang`
+- attraction/experience · main · 分数 18 · 花都区
+- 高德：未查询
+- 简介：花都主题乐园可安排独立亲子日程 / A theme park in Huadu makes a separate family outing
+- 开放时间：—
+- 来源：https://www.huadu.gov.cn/hdzx/hdxw/content/mpost_10691055.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 广州十三行博物馆 · Guangzhou Thirteen Hongs Museum  `pl_gz_shisanhang`
 - attraction/museum · main · 分数 18 · 荔湾区
 - 高德：未查询
@@ -954,15 +1450,25 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 广州市文化馆 · Guangzhou Cultural Center  `pl_gz_guangzhou_wenhuaguan`
-- attraction/experience · main · 分数 17 · 区未知
+### 1978电影小镇 · 1978 Film Town  `pl_gz_zengcheng_dianying`
+- attraction/street · main · 分数 18 · 增城区
 - 高德：未查询
-- 简介：在广州文化馆看岭南园林式馆区 / Walk through garden-like courtyards at Guangzhou Cultural Center.
-- 开放时间：展区周二至周日09:00–17:30，活动时段09:00–21:00。周一通常闭馆，节假日及特殊活动看馆方公告。
+- 简介：增城旧厂房转作可步行的文化街区 / Former factory buildings now form a walkable cultural district in Zengcheng
+- 开放时间：—
+- 来源：https://www.zc.gov.cn/gl/cylx/yzzc/content/post_9191945.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 海心桥 · Haixin Bridge  `pl_gz_haixinqiao`
+- attraction/landmark · main · 分数 17 · 区未知
+- 高德：未查询
+- 简介：步行过海心桥看珠江两岸 / Cross Haixin Bridge for views on both banks of the Pearl River.
+- 开放时间：每日07:00–23:00；工作日免预约，周末及法定节假日按官方微信公众号分时预约，通行仍需安检。
 - 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- 提醒：official_url: Codex could not confirm it from an official page; check by hand
+- 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 铂斯土耳其餐厅（兴盛路） · Bosphorus Turkish Restaurant (Xingsheng Road)  `pl_gz_bosi_xingsheng`
 - food/international_brand · main · 分数 15 · 天河区
@@ -980,16 +1486,6 @@
 - 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 海心桥 · Haixin Bridge  `pl_gz_haixinqiao`
-- attraction/landmark · main · 分数 10 · 区未知
-- 高德：未查询
-- 简介：步行过海心桥看珠江两岸 / Cross Haixin Bridge for views on both banks of the Pearl River.
-- 开放时间：—
-- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海心沙 · Haixinsha Island  `pl_gz_haixinsha`
@@ -1050,6 +1546,51 @@
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 如家·neo（广州东站天平架地铁站店） · Home Inn neo Guangzhou Tianpingjia Metro  `pl_gz_homeinn_tianpingjia_extra`
+- hotel/hotel · backup · 分数 34 · 天河区
+- 高德：未查询
+- 简介：广州大道北，靠天平架地铁站。 / On Guangzhou Avenue North by Tianpingjia metro.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/020021
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州天河体育中心美居酒店 · Mercure Guangzhou Tianhe Sports Center  `pl_gz_mercure_tianhe_extra`
+- hotel/international_brand · backup · 分数 34 · 天河区
+- 高德：未查询
+- 简介：天河北路，适合天河及广州东站方向。 / A Tianhe North Road base for trips via Guangzhou East.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/C048/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州白云机场铂尔曼大酒店 · Pullman Guangzhou Baiyun Airport  `pl_gz_pullman_baiyun_airport_extra`
+- hotel/international_brand · backup · 分数 34 · 花都区
+- 高德：未查询
+- 简介：在白云机场枢纽内。 / A Pullman hotel within the Baiyun Airport hub.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/B2W3/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州圣丰索菲特大酒店 · Sofitel Guangzhou Sunrich  `pl_gz_sofitel_sunrich_extra`
+- hotel/international_brand · backup · 分数 34 · 天河区
+- 高德：未查询
+- 简介：广州大道中，适合从天河一带出发。 / A Tianhe hotel on Guangzhou Avenue Middle.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/6318/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州人和白云机场希尔顿欢朋酒店 · Hampton by Hilton Guangzhou Renhe Baiyun Airport  `pl_gz_hampton_renhe_airport_extra`
+- hotel/international_brand · backup · 分数 33 · 白云区
+- 高德：未查询
+- 简介：白云区人和方向的机场周边备用。 / A Renhe-area hotel option for travel via Baiyun Airport.
+- 开放时间：—
+- 来源：https://www.hilton.com/en/hotels/canfbhx-hampton-renhe-baiyun-airport/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 广州奥园喜来登酒店 · Sheraton Guangzhou Panyu  `pl_gz_panyuxilaideng`
 - hotel/hotel · backup · 分数 31 · 番禺区
 - 高德：未查询
@@ -1065,8 +1606,6 @@
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canyp-courtyard-guangzhou-pazhou/overview/
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 6 批
 
 ### 方所（广州太古汇店） · Fangsuo, Taikoo Hui Guangzhou  `pl_gz_f1925_taikoo`
 - shopping/boutique · backup · 分数 30 · 天河区
@@ -1148,6 +1687,8 @@
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 9 批
+
 ### 岭南印象园 · Lingnan Impression Park  `pl_gz_lingnan_yinxiang`
 - attraction/experience · backup · 分数 25 · 番禺区
 - 高德：未查询
@@ -1179,6 +1720,14 @@
 - 简介：在南沙天后宫看山海之间的庙宇 / Visit the Mazu temple between hills and sea in Nansha.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 白江湖森林公园 · Baijiang Lake Forest Park  `pl_gz_baijianghu`
+- attraction/park · backup · 分数 23 · 增城区
+- 高德：未查询
+- 简介：增城林间水景适合作近郊备选 / Woodland and water in Zengcheng make an outing outside the center
+- 开放时间：—
+- 来源：http://www.zc.gov.cn/gk/zdly/lyscjgzfxxgk/cyzl/content/post_9958188.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Bandidos墨西哥餐厅 · Bandidos  `pl_gz_bandidos_huaxun`
@@ -1269,7 +1818,21 @@
 - 来源：https://www.eguangzhou.gov.cn/gzlatest/content/post_42599.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 7 批
+### 白云湖公园 · Baiyun Lake Park  `pl_gz_baiyunhu`
+- attraction/park · backup · 分数 20 · 白云区
+- 高德：未查询
+- 简介：城区西北有开阔湖水与公共岸路 / Open water and public paths stretch across northwestern Guangzhou
+- 开放时间：—
+- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 迪士普音响博物馆 · DSPPA Audio Museum  `pl_gz_dishi_pu`
+- attraction/museum · backup · 分数 20 · 白云区
+- 高德：未查询
+- 简介：历代音响器材说明声音如何被录制和播放 / Historic audio equipment shows how sound was recorded and played
+- 开放时间：—
+- 来源：https://www.by.gov.cn/zwgk/zdlyxxgkzl/lyscjgzfxxgkzl/lyscjgzfxx/content/post_9067399.html
+- [ ] accept　[ ] reject　[ ] edit：
 
 ### 广东革命历史博物馆 · Guangdong Museum of Revolutionary History  `pl_gz_geming_lishi_bowuguan`
 - attraction/museum · backup · 分数 20 · 区未知
@@ -1285,4 +1848,102 @@
 - 简介：在广州兰圃找安静的花木小路 / Walk shaded garden paths at Guangzhou Orchid Garden.
 - 开放时间：—
 - 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 十八罗汉山森林公园 · Shibaluohan Mountain Forest Park  `pl_gz_shibaluohan`
+- attraction/park · backup · 分数 20 · 南沙区
+- 高德：未查询
+- 简介：南沙林地内可走长短不同的坡路 / Wooded slopes in Nansha offer walks of several lengths
+- 开放时间：—
+- 来源：http://www.gzns.gov.cn/zwgk/zdlyxxgk/lyscjgzfxx/cyzl/content/post_10886089.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 石门国家森林公园 · Shimen National Forest Park  `pl_gz_shimen`
+- attraction/park · backup · 分数 20 · 从化区
+- 高德：未查询
+- 简介：从化山地有林荫与高处观景环境 / Mountain woodland in Conghua offers shaded paths and higher views
+- 开放时间：—
+- 来源：https://www.gz.gov.cn/zwgk/zdly/lysc/cyzl/content/mpost_10495827.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 惠如楼 · Huirulou  `pl_gz_huirulou_gz_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：粤式点心候补，常态门店仍待确认。 / A Cantonese dim sum brand with its regular shop to verify.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/swzx/swyw/content/post_11008101.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 梁氏西关楼 · Liang’s Xiguan Restaurant (Panyu)  `pl_gz_liang_xiguan_panyu_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：番禺西关风味候补，当前菜单待核。 / A Xiguan-style dining lead in Panyu.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 番禺宾馆早茶 · Panyu Hotel Dim Sum  `pl_gz_panyu_binguan_rest_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：市桥早茶候补，具体餐厅入口仍待核。 / A Shiqiao dim sum lead with the dining room to verify.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 10 批
+
+### 清平饭店 · Qingping Restaurant  `pl_gz_qingping_liwan_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：荔湾粤菜候补，现行到店信息待核。 / A Liwan Cantonese dining lead with current access to verify.
+- 开放时间：—
+- 来源：https://www.lifeofguangzhou.com/content/202410/17/170602_54733229.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 盛港湾海鲜食府 · Sheng Gang Wan Seafood Restaurant  `pl_gz_shenggangwan_liwan_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：荔湾海鲜候补，现行营业和门牌需确认。 / A seafood restaurant lead in Liwan with branch details to confirm.
+- 开放时间：—
+- 来源：https://www.lifeofguangzhou.com/content/202410/17/170602_54733229.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广百鎏金集（白云机场 T3） · Grandbuy Gold Collection (Baiyun Airport T3)  `pl_gz_gold_t3_airport_extra`
+- shopping/specialty_store · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：机场珠宝零售候补，境内外动线待核。 / An airport jewelry shop with passenger access to check.
+- 开放时间：—
+- 来源：https://gzw.gz.gov.cn/zt/gzgz/content/post_11034867.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东方宝泰购物广场 · PoPark Shopping Plaza  `pl_gz_oriental_baotai_gz_extra`
+- shopping/mall · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：广州东站方向的室内购物候补。 / A shopping alternative around Guangzhou East Railway Station.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/swzx/gnmy/content/post_9286725.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 太古仓码头休闲零售区 · Taigucang Wharf Retail Area  `pl_gz_taigucang_retail_extra`
+- shopping/market · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：江边休闲零售候补，独立门店资料待补。 / A waterfront retail lead with current storefronts to verify.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/zlxz/content/post_10878688.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 广州塔广场文创纪念品店 · Canton Tower Plaza Gift Shop  `pl_gz_tower_gift_shop_extra`
+- shopping/specialty_store · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：塔广场文创店候补，位置和品牌待核。 / A souvenir-shop lead within Canton Tower Plaza.
+- 开放时间：—
+- 来源：https://mzj.gz.gov.cn/gzfcw/fcgy/content/post_10953425.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 一德路海味干货街 · Yide Road Dried Seafood Market Street  `pl_gz_yide_dried_seafood_extra`
+- shopping/market · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：老城海味零售候补，经营点变更需核。 / A dried-seafood shopping lead with current storefronts to check.
+- 开放时间：—
+- 来源：https://ghzyj.gz.gov.cn/attachment/7/7872/7872490/2745309.pdf
 - [ ] accept　[ ] reject　[ ] edit：
