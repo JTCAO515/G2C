@@ -673,8 +673,8 @@
         "Dìtán Gōngyuán",
         "Temple of the Earth"
       ],
-      "address_zh": "北京市东城区安定门外大街200号",
-      "address_en": null,
+      "address_zh": "北京市东城区安定门外大街地坛公园西门（近安定门地铁站）",
+      "address_en": "West Gate of Ditan Park, Andingmenwai Dajie, Dongcheng District, Beijing",
       "district_zh": "东城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -687,9 +687,11 @@
       "sources": [
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
-        "https://whlyj.beijing.gov.cn/zwgk/tzgg/202006/t20200624_1932269.html"
+        "https://whlyj.beijing.gov.cn/zwgk/tzgg/202006/t20200624_1932269.html",
+        "https://www.bjdch.gov.cn/zwgk/sjgk/sjxz/cydc/202302/t20230224_3028782.html",
+        "https://www.bjdch.gov.cn/ztzl/zlzw/202511/t20251127_4307836.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "park",
@@ -715,7 +717,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "北京市文旅局等级景区名录核对地坛地址和实体"
+        "note": "区景区名录与旧市级名单门牌不同。东城区出行指引确认西门靠近地铁安定门站，采用可核对的游客入口。"
       }
     },
     {
@@ -1864,19 +1866,22 @@
       "sources": [
         "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
         "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
-        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742747/546445/index.html"
+        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742747/546445/index.html",
+        "https://www.capitalmuseum.org.cn/visit"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "09:00–17:00，16:00停止入馆。周二闭馆。",
+      "hours_source": "https://www.capitalmuseum.org.cn/visit",
       "ticket": {
         "booking": null,
         "passport_required": null,
         "price_cny": null,
-        "closed_weekdays": null,
+        "closed_weekdays": [
+          2
+        ],
         "booking_channel_zh": null,
         "booking_url": null
       },
@@ -1892,7 +1897,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "北京市文物局核对复兴门外大街馆址及展馆，馆方网站可查当期展览"
+        "note": "2026年馆方主馆参观指南确认 09:00–17:00、16:00 停止入馆及周二闭馆。"
       }
     },
     {
