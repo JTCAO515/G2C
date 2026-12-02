@@ -218,6 +218,17 @@ def test_worker_restarting_counts_and_recovery_sends_recovered(tmp_path):
     assert run(360)==(0,0) and len(inbox.messages)==2
 
 
+def test_worker_heartbeat_unhealthy_counts_but_starting_and_no_healthcheck_do_not(tmp_path):
+    # #2196: the worker's heartbeat healthcheck. 'unhealthy' alerts like the api; 'starting' and no Health do not.
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.worker=dict(HEALTHY_WORKER,Health=dict(Status='starting'));run(0);assert run(120)==(0,0)
+    fleet.worker=dict(HEALTHY_WORKER,Health=dict(Status='healthy'));assert run(240)==(0,0)
+    fleet.worker=dict(HEALTHY_WORKER,Health=dict(Status='unhealthy'));run(360);assert run(480)==(1,0)
+    assert inbox.messages==['G2C api-beta ALERT: worker container unhealthy (health=unhealthy, 2 consecutive checks)']
+    fleet.worker=dict(HEALTHY_WORKER);assert run(600)==(0,0)
+    assert inbox.messages[-1]=='G2C api-beta RECOVERED: container:worker'
+
+
 def test_healthy_check_between_unhealthy_ones_resets_the_count(tmp_path):
     fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
     fleet.worker=dict(Running=False,Restarting=False)

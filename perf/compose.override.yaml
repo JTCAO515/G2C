@@ -135,6 +135,18 @@ services:
   caddy:
     profiles: [parked]
     depends_on: !reset {}
+  exporter:
+    image: g2c-perf:operator
+    profiles: [backup]
+    entrypoint: [python, -B, /perf/rig/online_export.py]
+    environment: {PYTHONPATH: "/app:/app/scripts", CJ_BACKUP_ONLINE: "${RIG_BACKUP_ONLINE:-1}", RIG_INFLATE_ROWS: "${RIG_INFLATE_ROWS:-0}"}
+    volumes:
+      - ./rig:/perf/rig:ro
+      - ./.rig:/rig:ro
+      - secrets:/run/secrets:ro
+      - pgsock:/run/g2c-pg
+      - control:/control
+    restart: "no"
   loadgen:
     image: *rig-image
     profiles: [load]

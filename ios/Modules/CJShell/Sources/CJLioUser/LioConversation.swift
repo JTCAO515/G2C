@@ -29,6 +29,8 @@ struct LioSource: Identifiable, Equatable, Sendable {
 
 enum LioActivity: Equatable, Sendable {
     case places, weather, directions, travelInformation
+    /// 58.2: the server said it is busy and the same message is waiting its turn to be sent again.
+    case queued
 }
 
 enum LioFailure: Equatable, Sendable {
@@ -37,6 +39,8 @@ enum LioFailure: Equatable, Sendable {
     /// The service rejected this question before accepting it.
     case invalidInput
     case dailyLimit
+    /// 58.2: the server stayed busy through every automatic try; the message was not sent and can be sent again as it is.
+    case busy
     case serviceLimit
     /// The service confirmed that this question finished without an answer.
     case unfinished
@@ -50,6 +54,8 @@ enum LioEvent: Sendable {
     case readFailed(LioRequestProblem)
     case sendFailed(LioRequestProblem)
     case activity(LioActivity)
+    /// 58.2: the send is waiting for the server (true), or is on its way again (false).
+    case queued(Bool)
     case text(String)
     case source(LioSource)
     case savedItinerary(LioItinerary)
@@ -213,7 +219,7 @@ final class LioConversation {
     func resend(_ id: Data) {
         guard !sessionSuspended, pending == nil,
               let index = turns.firstIndex(where: { $0.id == id }),
-              turns[index].status == .failed(.notSent) else { return }
+              turns[index].status == .failed(.notSent) || turns[index].status == .failed(.busy) else { return }
         turns[index].status = .thinking
         sendGeneration += 1
         var question = turns[index].question
@@ -256,6 +262,9 @@ final class LioConversation {
                 continue
             case .activity(let activity):
                 if turns[index].answer.isEmpty { turns[index].status = .working(activity) }
+            case .queued(let waiting):
+                if waiting { turns[index].status = .working(.queued) }
+                else if turns[index].status == .working(.queued) { turns[index].status = .thinking }
             case .text(let text):
                 turns[index].status = .answering
                 turns[index].answer += text

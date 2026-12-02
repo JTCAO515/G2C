@@ -53,6 +53,15 @@ services:
       - /srv/g2c-beta/common.env
     environment:
       CJ_M4_BUDGET_PRODUCER: hk-beta-47.83.147.176
+    # #2196: worker liveness from its own heartbeat (fresh and ready). Docker does not restart an unhealthy
+    # container; ops_alerts counts an 'unhealthy' worker like an unhealthy api and alerts after consecutive checks.
+    # restart: unless-stopped (above) already brings back a worker process that exits.
+    healthcheck:
+      test: [CMD, python, -B, -m, deploy.hk.healthcheck, worker]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     volumes:
       - /srv/g2c-beta/worker.env:/run/secrets/worker.env:ro
       - /srv/g2c-beta/supabase-ca.crt:/run/config/supabase-ca.crt:ro

@@ -227,12 +227,15 @@ extension LioService {
         case .notSent: .notSent
         case .dailyLimit: .dailyLimit
         case .rejected: .rejected
+        case .busy(let advice): .busy(retryAfter: advice.retryAfter)
         }
     }
 
     enum SendResult: Sendable {
         case accepted(conversationID: String)
         case notSent, dailyLimit, rejected, uncertain
+        /// 58.2: the server turned the send away as busy (nothing was done); send the same message again after this long.
+        case busy(retryAfter: Duration)
     }
 
     /// A scoped transport supplies definitive send outcomes and read-only pages.
@@ -285,11 +288,28 @@ extension LioService {
                 let task = Task {
                     defer { continuation.finish() }
                     do {
-                        switch try await session.submit(question) {
-                        case .dailyLimit: continuation.yield(.failed(.dailyLimit)); return
-                        case .notSent: continuation.yield(.failed(.notSent)); return
-                        case .rejected: continuation.yield(.failed(.invalidInput)); return
-                        case .accepted, .uncertain: break
+                        var attempt = 0
+                        var current = question
+                        sending: while true {
+                            switch try await session.submit(current) {
+                            case .dailyLimit: continuation.yield(.failed(.dailyLimit)); return
+                            case .notSent: continuation.yield(.failed(.notSent)); return
+                            case .rejected: continuation.yield(.failed(.invalidInput)); return
+                            case .accepted, .uncertain:
+                                if attempt > 0 { continuation.yield(.queued(false)) }
+                                break sending
+                            case .busy(let advised):
+                                // Turned away before anything was done: the same message ID goes out again after the wait.
+                                attempt += 1
+                                guard attempt <= LioBusyRetry.maxAttempts else {
+                                    continuation.yield(.queued(false))
+                                    continuation.yield(.failed(.busy))
+                                    return
+                                }
+                                continuation.yield(.queued(true))
+                                try await ContinuousClock().sleep(for: LioBusyRetry.wait(advised: advised, attempt: attempt))
+                                current.isResend = true
+                            }
                         }
                         for await update in session.observe(waiting: [question.id], interval: pollInterval,
                                                             window: observationWindow, adaptive: adaptive) {
@@ -388,7 +408,7 @@ private actor LioTimelineSession {
                 conversationID = id
                 firstOriginal = nil
                 if created { await didCreate(id) }
-            case .notSent: submissions[question.id] = .notSent(original)
+            case .notSent, .busy: submissions[question.id] = .notSent(original)
             case .dailyLimit, .rejected: firstOriginal = nil
             case .uncertain: break
             }
@@ -614,5 +634,27 @@ extension LioPollSchedule.Progress {
             case .finished, .failed: rank += 3
             }
         }
+    }
+}
+
+
+/// 58.2: how long a send that the server turned away as busy waits before it goes out again (same message ID).
+enum LioBusyRetry {
+    /// Tries after the first one; with the waits below that is about half a minute in the worst case.
+    static let maxAttempts = 5
+
+    /// The server's own advice for the first wait, then 1.5x longer each time up to 15 s, always ±20 % apart so people
+    /// who were turned away together do not come back together.
+    static func wait(advised: Duration, attempt: Int, jitter: Double = .random(in: 0.8...1.2)) -> Duration {
+        let base = advised.timeInterval
+        let grown = min(15, base * pow(1.5, Double(max(0, attempt - 1))))
+        return .seconds(max(0.001, grown * jitter))
+    }
+}
+
+private extension Duration {
+    var timeInterval: Double {
+        let parts = components
+        return Double(parts.seconds) + Double(parts.attoseconds) / 1e18
     }
 }
