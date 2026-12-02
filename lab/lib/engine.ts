@@ -3,9 +3,9 @@
 // rounds let a reflector model propose a better prompt for the production model, which then competes too.
 import type { ModelMessage } from 'ai';
 import { runChecks, ruleRate, type QuestionChecks } from './checks';
-import { TICK_BUDGET_MS, type Settings } from './config';
-import { getSettings, invariants, json, logEvent, newId, one, q, saveSettings } from './db';
-import { harnessStep, runTests } from './harness';
+import { RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
+import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
+import { runTests } from './harness';
 import { available, callModel, chinaDates, parseJsonObject, vendorOf } from './models';
 import { contestantSystem, DIMENSIONS, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser } from './prompts';
 
@@ -57,43 +57,18 @@ async function rotate(key: string, all: string[]): Promise<string> {
   return list[(n - 1) % list.length];
 }
 
-// ---------- lease: only one tick at a time ----------
-async function acquire(ms: number): Promise<boolean> {
-  await q(`insert into settings (key, value) values ('lease', to_jsonb(0::bigint)) on conflict do nothing`);
-  const row = await one(
-    `update settings set value = to_jsonb($1::bigint) where key = 'lease' and (value)::bigint < $2::bigint returning key`,
-    [Date.now() + ms, Date.now()],
-  );
-  return !!row;
-}
-async function release() {
-  await q(`update settings set value = to_jsonb(0::bigint) where key = 'lease'`);
-}
+export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[] };
 
-export type TickReport = { rounds: string[]; generated: number; evolved: string | null; harness?: string; skipped?: string; errors: string[] };
-
-/** harnessNow: write a harness report now (the button) and play no rounds in this call. */
-export async function tick(opts: { questionId?: string; force?: boolean; budgetMs?: number; harnessNow?: boolean } = {}): Promise<TickReport> {
+export async function tick(opts: { questionId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
   const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
   const settings = await getSettings();
   if (settings.paused && !opts.force) return { ...report, skipped: '已暂停' };
   const budget = opts.budgetMs ?? TICK_BUDGET_MS;
-  if (!(await acquire(budget + 60_000))) return { ...report, skipped: '上一轮还在跑' };
+  // The lease outlives the function limit, so a slow tick is never joined by the next cron call.
+  if (!(await acquire(RUN_LIMIT_MS + 30_000))) return { ...report, skipped: '上一轮还在跑' };
   const started = Date.now();
   try {
     const roundsSoFar = await counter('rounds');
-    // Harness reports take one or two long model calls; a tick that does that work plays no rounds.
-    let harnessBusy = false;
-    if (!opts.questionId) {
-      try {
-        report.harness = (await harnessStep(settings, roundsSoFar, { now: opts.harnessNow, deadline: started + budget * 0.4 })) ?? undefined;
-        harnessBusy = !!report.harness;
-      } catch (error) {
-        report.errors.push(`harness 报告失败：${String((error as Error).message ?? error)}`);
-        harnessBusy = true;
-      }
-    }
-    if (harnessBusy || opts.harnessNow) return report;
     const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
     if (!opts.questionId && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
       try {

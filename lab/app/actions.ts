@@ -202,9 +202,9 @@ export async function updateSettings(form: FormData) {
 // ---------- harness reports ----------
 export async function harnessNow() {
   await requireAuth();
-  // The request flag makes the next scheduled run start the report if this one finds another run in progress.
+  // The next run of /api/harness/run (cron, every 5 minutes, 800 s limit) picks the request up. A server action
+  // cannot hold a report: its function stops at 300 s, and analysis plus synthesis can take longer.
   await requestHarnessReport();
-  background(() => tick({ harnessNow: true, force: true }), 'harness 报告');
   await logEvent('manual', '手动要求生成 harness 报告');
   revalidatePath('/harness');
 }

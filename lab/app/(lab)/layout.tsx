@@ -5,7 +5,7 @@ import { keyStatus } from '@/lib/models';
 import { logout } from '../actions';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 300;
+export const maxDuration = 800; // the run buttons play rounds in the background of these requests
 
 export default async function LabLayout({ children }: { children: React.ReactNode }) {
   await requireAuth();

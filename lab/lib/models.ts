@@ -12,6 +12,7 @@ export type CallInput = {
   messages: ModelMessage[];
   thinking?: boolean; // undefined: the model's own default
   maxOutputTokens?: number;
+  timeoutMs?: number; // default 150 s; harness analysis gets longer, it runs in its own 800 s function
   purpose: Purpose;
   context?: unknown; // only read by the fake models
 };
@@ -87,7 +88,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         messages: input.messages,
         maxOutputTokens: input.maxOutputTokens ?? 4096,
         ...(chosen.reasoning ? { reasoning: chosen.reasoning } : {}),
-        abortSignal: AbortSignal.timeout(150_000),
+        abortSignal: AbortSignal.timeout(input.timeoutMs ?? 150_000),
       });
       result = {
         text: response.text,

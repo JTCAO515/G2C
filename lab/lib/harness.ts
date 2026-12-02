@@ -4,8 +4,8 @@
 // Markdown brief Claude turns into a change to the G2C repository. Nothing here edits the product.
 import map from '../data/harness-snapshot.json';
 import { CHECK_CATALOG } from './checks';
-import { PRODUCTION_MODEL, SCENARIOS, type Settings } from './config';
-import { getSettings, invariants, json, logEvent, newId, one, q } from './db';
+import { PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
+import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
 import { available, callModel, parseJsonObject, vendorOf } from './models';
 import { applyChange, isPromptChange, type Change } from './harness-change';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser, type HarnessMap } from './prompts';
@@ -208,6 +208,22 @@ function pickDistinct(models: string[], count: number, avoid: string[] = []): st
   return chosen;
 }
 
+// Each analysis or synthesis call may take this long: the analysts run in parallel, then the synthesizer, so a
+// report fits the 800 s harness function with room to spare.
+const MODEL_TIMEOUT_MS = 330_000;
+
+export type NumberedProposal = Proposal & { id: string };
+
+/** The analysts' proposals as A1, A2, B1…, so the synthesizer can cite them instead of copying their text. */
+export function numberDrafts(drafts: { model: string; text: string; error?: string }[]) {
+  return drafts.filter((d) => !d.error).map((d, i) => {
+    const letter = 'ABCDEFG'[i];
+    const parsed = parseJsonObject<{ findings?: string; proposals?: Proposal[] }>(d.text);
+    const proposals: NumberedProposal[] = (parsed.proposals ?? []).map((p, j) => ({ ...p, id: `${letter}${j + 1}` }));
+    return { letter, model: d.model, findings: parsed.findings ?? '', proposals };
+  });
+}
+
 /** Phase 1: evidence pack and analyst drafts. Leaves the report in 'synthesizing'. */
 export async function analyze(settings: Settings, trigger: string, roundMark: number): Promise<string> {
   const id = newId('hr');
@@ -222,7 +238,7 @@ export async function analyze(settings: Settings, trigger: string, roundMark: nu
     const drafts = await Promise.all(analysts.map(async (model) => {
       try {
         const reply = await callModel({
-          model, purpose: 'analyze', maxOutputTokens: 12000, context: { map: harnessMap },
+          model, purpose: 'analyze', maxOutputTokens: 8000, timeoutMs: MODEL_TIMEOUT_MS, context: { map: harnessMap },
           system: analystSystem(harnessMap), messages: [{ role: 'user', content: analystUser(evidence.markdown) }],
         });
         parseJsonObject(reply.text); // reject replies that are not JSON here, so the synthesizer only sees usable drafts
@@ -248,16 +264,27 @@ export async function synthesize(settings: Settings, id: string): Promise<number
   if (!report || report.status !== 'synthesizing') return 0;
   const drafts = (report.drafts ?? []).filter((d) => !d.error);
   try {
+    const numbered = numberDrafts(drafts);
+    const byId = new Map(numbered.flatMap((d) => d.proposals.map((p) => [p.id, { ...p, model: d.model }] as const)));
     const avoid = drafts.map((d) => vendorOf(d.model));
     const model = pickDistinct(settings.synthesizers, 1, avoid)[0] ?? pickDistinct(settings.synthesizers, 1)[0];
     if (!model) throw new Error('没有可用的汇总模型');
     const reply = await callModel({
-      model, purpose: 'synthesize', maxOutputTokens: 16000, context: { drafts },
-      system: synthesizerSystem(harnessMap), messages: [{ role: 'user', content: synthesizerUser(report.evidence_md ?? '', drafts) }],
+      model, purpose: 'synthesize', maxOutputTokens: 8000, timeoutMs: MODEL_TIMEOUT_MS, context: { numbered },
+      system: synthesizerSystem(harnessMap), messages: [{ role: 'user', content: synthesizerUser(report.evidence_md ?? '', numbered) }],
     });
-    const parsed = parseJsonObject<{ summary?: string; items?: Proposal[] }>(reply.text);
+    const parsed = parseJsonObject<{ summary?: string; items?: (Proposal & { sources?: string[] | string })[] }>(reply.text);
     const items = (parsed.items ?? []).filter((i) => i && typeof i.title === 'string' && i.title.trim()).slice(0, 12);
-    for (const [idx, item] of items.entries()) {
+    for (const [idx, raw] of items.entries()) {
+      // The synthesizer cites proposals by id; their change, target and authors come from the drafts as written.
+      const sources = (Array.isArray(raw.sources) ? raw.sources : raw.sources ? [raw.sources] : []).map(String).filter((s) => byId.has(s));
+      const first = sources.length ? byId.get(sources[0]) : undefined;
+      const item: Proposal = {
+        ...raw,
+        change: raw.change && (isPromptChange(raw.change) || raw.change.detail) ? raw.change : first?.change,
+        target: raw.target && (!Array.isArray(raw.target) || raw.target.length) ? raw.target : first?.target,
+        supported_by: [...new Set(sources.map((s) => byId.get(s)!.model))],
+      };
       const target = Array.isArray(item.target) ? item.target.map(String) : item.target ? [String(item.target)] : [];
       const testable = isPromptChange(item.change);
       await q(
@@ -333,32 +360,37 @@ export async function runTests(settings: Settings): Promise<string[]> {
   return notes;
 }
 
-/** What a tick should do for harness reports. Returns a note when it did model work (the tick then skips rounds). */
-export async function harnessStep(settings: Settings, roundsSoFar: number, opts: { now?: boolean; deadline: number }): Promise<string | null> {
-  await runTests(settings);
-  // A report stuck in 'analyzing' for over ten minutes was cut off; mark it failed so a new one can start.
-  await q(`update harness_reports set status = 'failed', error = '分析阶段被中断', finished_at = now()
-           where status = 'analyzing' and created_at < now() - interval '10 minutes'`);
-  const pending = await one<{ id: string }>(`select id from harness_reports where status = 'synthesizing' order by created_at limit 1`);
-  if (pending) {
-    const n = await synthesize(settings, pending.id);
-    return `汇总了 harness 报告 ${pending.id}（${n} 条）`;
-  }
-  if (await one(`select id from harness_reports where status = 'analyzing'`)) return null;
-  const requested = await one<{ value: boolean }>(`select value from settings where key = 'harness:requested'`);
-  const last = await one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' order by created_at desc limit 1`);
-  // After a failed report, wait an hour before trying again on schedule, so a broken model is not called every tick.
-  const failedRecently = await one(`select id from harness_reports where status = 'failed' and created_at > now() - interval '1 hour'`);
-  const due = roundsSoFar >= 20 && roundsSoFar - (last?.round_mark ?? 0) >= settings.harnessEvery && !failedRecently;
-  if (!opts.now && !requested?.value && !due) return null;
-  await q(`delete from settings where key = 'harness:requested'`);
-  const id = await analyze(settings, opts.now || requested?.value ? 'manual' : 'auto', roundsSoFar);
-  // Synthesize in the same call when the analysts were quick enough to leave room for one more model call.
-  if (Date.now() < opts.deadline) {
+/**
+ * One run of /api/harness/run (cron every 5 minutes, 800 s limit): bookkeeping for prompt tests, then the next
+ * report work if any is due: finish a report left in 'synthesizing', or write a new one when JT asked for it or
+ * enough rounds have passed. Runs apart from the tick, so rounds keep playing while a report is written.
+ */
+export async function harnessRun(settings: Settings): Promise<string | null> {
+  if (!(await acquire(RUN_LIMIT_MS + 30_000, 'harness-lease'))) return '上一次 harness 运行还没结束';
+  try {
+    await runTests(settings);
+    // A report stuck in 'analyzing' past the function limit was cut off; mark it failed so a new one can start.
+    await q(`update harness_reports set status = 'failed', error = '分析阶段被中断（超过函数时限）', finished_at = now()
+             where status = 'analyzing' and created_at < now() - interval '15 minutes'`);
+    const pending = await one<{ id: string }>(`select id from harness_reports where status = 'synthesizing' order by created_at limit 1`);
+    if (pending) {
+      const n = await synthesize(settings, pending.id);
+      return `汇总了 harness 报告 ${pending.id}（${n} 条）`;
+    }
+    const roundsSoFar = (await one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`))?.value ?? 0;
+    const requested = await one<{ value: boolean }>(`select value from settings where key = 'harness:requested'`);
+    const last = await one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' order by created_at desc limit 1`);
+    // After a failed report, wait an hour before trying again on schedule, so a broken model is not called every run.
+    const failedRecently = await one(`select id from harness_reports where status = 'failed' and created_at > now() - interval '1 hour'`);
+    const due = roundsSoFar >= 20 && roundsSoFar - (last?.round_mark ?? 0) >= settings.harnessEvery && !failedRecently;
+    if (!requested?.value && !due) return null;
+    await q(`delete from settings where key = 'harness:requested'`);
+    const id = await analyze(settings, requested?.value ? 'manual' : 'auto', roundsSoFar);
     const n = await synthesize(settings, id);
     return `写好了 harness 报告 ${id}（${n} 条）`;
+  } finally {
+    await release('harness-lease');
   }
-  return `harness 报告 ${id} 分析完，下一次运行时汇总`;
 }
 
 export async function requestHarnessReport() {

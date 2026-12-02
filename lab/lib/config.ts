@@ -94,3 +94,6 @@ export function envFlag(name: string): boolean {
 }
 
 export const TICK_BUDGET_MS = Number(process.env.LAB_TICK_BUDGET_MS || 240_000);
+// The Vercel limit of the tick and harness routes (maxDuration 800 there). A round that starts before the
+// budget runs out can take several model calls of up to 150 s each, so the function limit sits well above it.
+export const RUN_LIMIT_MS = 800_000;

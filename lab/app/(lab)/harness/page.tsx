@@ -40,8 +40,8 @@ export default async function HarnessPage() {
       <div className="actions" style={{ marginBottom: 12 }}>
         <form action={harnessNow}><button className="primary" type="submit">现在生成报告</button></form>
         <span className="small muted">
-          距上一份已过 {sinceLast} 轮，满 {settings.harnessEvery} 轮自动生成。{requested ? '已收到你的请求，正在排队。' : ''}
-          分析加汇总通常 2–5 分钟，生成时那一次运行不跑新题。提示词基线：仓库 {harnessMap.source_commit.slice(0, 8)}。
+          距上一份已过 {sinceLast} 轮，满 {settings.harnessEvery} 轮自动生成。{requested ? '已收到你的请求，5 分钟内开始。' : ''}
+          报告由每 5 分钟一次的后台任务生成，分析加汇总通常 3–10 分钟，期间照常跑题。提示词基线：仓库 {harnessMap.source_commit.slice(0, 8)}。
         </span>
       </div>
 

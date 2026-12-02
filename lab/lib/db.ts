@@ -189,5 +189,18 @@ export async function logEvent(kind: string, message: string, ref?: string) {
   await q(`insert into events (kind, message, ref) values ($1, $2, $3)`, [kind, message, ref ?? null]);
 }
 
+/** A lease in the settings table, so only one call of a kind (the tick, a harness run) works at a time. */
+export async function acquire(ms: number, key = 'lease'): Promise<boolean> {
+  await q(`insert into settings (key, value) values ($1, to_jsonb(0::bigint)) on conflict do nothing`, [key]);
+  const row = await one(
+    `update settings set value = to_jsonb($1::bigint) where key = $3 and (value)::bigint < $2::bigint returning key`,
+    [Date.now() + ms, Date.now(), key],
+  );
+  return !!row;
+}
+export async function release(key = 'lease') {
+  await q(`update settings set value = to_jsonb(0::bigint) where key = $1`, [key]);
+}
+
 export const invariants: string[] = snapshot.invariants;
 export const sourceCommit: string = snapshot.source_commit;

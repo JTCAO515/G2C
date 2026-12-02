@@ -69,16 +69,17 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
   }
   if (input.purpose === 'analyze') return JSON.stringify(analyze());
   if (input.purpose === 'synthesize') {
-    const proposals = (ctx.drafts ?? []).flatMap((d: { model: string; text: string }) =>
-      (JSON.parse(d.text).proposals ?? []).map((p: any) => ({ ...p, supported_by: [d.model] })));
+    // Like the real synthesizer: cite proposals by id and leave change and target to the drafts.
+    const proposals = (ctx.numbered ?? []).flatMap((d: { proposals: any[] }) => d.proposals);
     const merged = new Map<string, any>();
     for (const p of proposals) {
       const prev = merged.get(p.title);
-      merged.set(p.title, prev ? { ...prev, supported_by: [...prev.supported_by, ...p.supported_by] } : p);
+      const { change: _c, target: _t, id, ...rest } = p;
+      merged.set(p.title, prev ? { ...prev, sources: [...prev.sources, id] } : { ...rest, sources: [id] });
     }
     return JSON.stringify({
       summary: '（示意数据）现役和最强参照差 20 分左右，主要差在“具体可用”和“任务推进”：开头铺垫多、缺线路和时间。先改 OPENING 和回答结构，再看任务理解能不能补上缺的条件。',
-      items: [...merged.values()].sort((a, b) => b.supported_by.length - a.supported_by.length),
+      items: [...merged.values()].sort((a, b) => b.sources.length - a.sources.length),
     });
   }
   return JSON.stringify({

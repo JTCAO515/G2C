@@ -6,6 +6,10 @@
     {
       "path": "/api/tick",
       "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/harness/run",
+      "schedule": "*/5 * * * *"
     }
   ],
   "headers": [
