@@ -48582,6 +48582,708 @@
    }
   },
   {
+   "id": "pl_sz_exp_dafen_oil_painting",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "大芬油画村油画体验",
+   "name_en": "Oil Painting in Dafen Village",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://zjj.sz.gov.cn/csml/zfjsxxzx/xxgk/gzdt_365/content/post_12330920.html"
+    ]
+   },
+   "official_url": "https://zjj.sz.gov.cn/csml/zfjsxxzx/xxgk/gzdt_365/content/post_12330920.html",
+   "sources": [
+    "https://zjj.sz.gov.cn/csml/zfjsxxzx/xxgk/gzdt_365/content/post_12330920.html",
+    "https://shgzb.sz.gov.cn/szshgzb/xxgk/mswss/content/post_1972596.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "workshop",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在布吉的油画村拿起画笔。",
+   "intro_short_en": "Try painting with oils in Dafen’s art village.",
+   "intro_long_zh": "深圳市资料介绍当地画室可体验油画创作。先看提供材料的工作室，再决定要画多久。",
+   "intro_long_en": "Browse the village studios, then choose an oil painting session if you want time at an easel. Studios set their own session arrangements.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.609661,
+     "lng": 114.136236
+    },
+    "amap_id": "B02F37VM2F",
+    "amap_name": "大芬油画村",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_dapeng_sailing_glass_bottom",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "南澳「海上游大鹏」玻璃底船",
+   "name_en": "Glass-Bottom Boat at Nan’ao, Dapeng",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzly/content/post_12988743.html"
+    ]
+   },
+   "official_url": "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzly/content/post_12988743.html",
+   "sources": [
+    "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzly/content/post_12988743.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "boat_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "从透明船底观察近岸海水，航次待核。",
+   "intro_short_en": "Look through the boat floor into Dapeng’s coastal waters.",
+   "intro_long_zh": "深圳文旅记录项目上线，乘船受海况及运营安排影响。按港口公告查班次。",
+   "intro_long_en": "Check sailing conditions before making the trip to Nan’ao. The city lists a launch for the glass-bottom boat experience.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.510609,
+     "lng": 114.48298
+    },
+    "amap_id": "B0FFHS851C",
+    "amap_name": "深圳大鹏南澳海景别墅",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_deng_family_pastry",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "盐田邓家传文糕点工作室",
+   "name_en": "Deng Family Pastry Workshop in Yantian",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html"
+    ]
+   },
+   "official_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html",
+   "sources": [
+    "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "cooking_class",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "官方非遗路线中的糕点工作室线索。",
+   "intro_short_en": "A pastry-making workshop lead on Yantian’s heritage route.",
+   "intro_long_zh": "市政府路线确认工作室名称，公开制作课和散客报名条件还需核。",
+   "intro_long_en": "The district lists this pastry workshop on its heritage route. Verify whether visitors can book a making session.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.543053,
+     "lng": 113.920242
+    },
+    "amap_id": "B0G2A61YZB",
+    "amap_name": "邓家传文糕点店(南头店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_gankeng_hakka_mr",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "二十四史书院《客从盛唐来》",
+   "name_en": "Hakka Migration MR Experience at 24 Histories Academy",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://wtl.sz.gov.cn/ztzl_78228/tszl/sz_intangible/intangible_news/content/post_12763882.html"
+    ]
+   },
+   "official_url": "https://wtl.sz.gov.cn/ztzl_78228/tszl/sz_intangible/intangible_news/content/post_12763882.html",
+   "sources": [
+    "https://wtl.sz.gov.cn/ztzl_78228/tszl/sz_intangible/intangible_news/content/post_12763882.html",
+    "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12655025.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "immersive_show",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "戴设备体验客家迁徙故事。",
+   "intro_short_en": "Explore a Hakka migration story in mixed reality.",
+   "intro_long_zh": "书院在甘坑古镇。深圳文旅确认《客从盛唐来》有混合现实体验，外语内容和入口以现场为准。",
+   "intro_long_en": "This experience uses a headset to tell a story of migration south. Ask about the language and how to join at the academy.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.658984,
+     "lng": 114.099351
+    },
+    "amap_id": "BV09130254",
+    "amap_name": "二十四史书院(公交站)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_gankeng_time_tea",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "二十四史书院「时空茶境」",
+   "name_en": "Time and Space Tea Experience at 24 Histories Academy",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12416689.html"
+    ]
+   },
+   "official_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12416689.html",
+   "sources": [
+    "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12416689.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "tea",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "书院的沉浸茶文化活动线索。",
+   "intro_short_en": "A seasonal tea-culture experience in the Gankeng academy.",
+   "intro_long_zh": "甘坑曾推出「时空茶境」茶文化游园。另查本季是否开放及是否面向散客。",
+   "intro_long_en": "The academy has hosted a tea-themed programme. Look for current dates before setting aside a visit for it.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.661492,
+     "lng": 114.100146
+    },
+    "amap_id": "B0H2ZCA0EC",
+    "amap_name": "二十四史书院(暂停营业)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_minghua_the_deal",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "明华轮《交易人生》",
+   "name_en": "The Deal aboard Minghua Ship",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12417087.html"
+    ]
+   },
+   "official_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12417087.html",
+   "sources": [
+    "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12417087.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "immersive_show",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在停泊的明华轮内看沉浸式肢体戏剧。",
+   "intro_short_en": "See physical theatre inside the moored Minghua ship.",
+   "intro_long_zh": "深圳政府公布《交易人生》在明华轮长期驻演。船舱观演路线和当期购票按官方演出安排。",
+   "intro_long_en": "The show uses rooms in the former ship as its stage. Check how spectators move through the vessel before buying tickets.",
+   "booking": "required",
+   "booking_channel_zh": "海上世界明华轮演出方公开节目单与售票",
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.483471,
+     "lng": 113.916898
+    },
+    "amap_id": "B0MDZH6N5H",
+    "amap_name": "《交易人生》沉浸剧场",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_sea_world_design_activities",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "海上世界文化艺术中心互动设计活动",
+   "name_en": "Interactive Design at Sea World Culture and Arts Center",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html"
+    ]
+   },
+   "official_url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html",
+   "sources": [
+    "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "workshop",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在蛇口按展览安排选互动设计或美育活动。",
+   "intro_short_en": "Choose a design activity at Shekou’s waterfront arts centre.",
+   "intro_long_zh": "城市文化场馆介绍包含互动教育与创新设计项目。活动随展览变化，查看场馆档期后再报。",
+   "intro_long_en": "Start with what’s on at the arts centre. Its interactive activities change with the exhibitions.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.482264,
+     "lng": 113.917846
+    },
+    "amap_id": "B02F302560",
+    "amap_name": "海上世界",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_shatoujiao_fish_lantern_gallery",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "沙头角鱼灯舞民俗展厅",
+   "name_en": "Fish Lantern Dance Heritage Gallery in Shatoujiao",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html"
+    ]
+   },
+   "official_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html",
+   "sources": [
+    "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "cultural_walk",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在盐田看鱼灯道具，了解舞灯民俗。",
+   "intro_short_en": "See the fish-lantern tradition at a fixed gallery in Yantian.",
+   "intro_long_zh": "盐田官方非遗路线列出鱼灯舞民俗展厅。观看演出另查节庆和场馆安排。",
+   "intro_long_en": "Start with the objects that explain the dance. A live lantern performance depends on programming, so check it separately.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.54264,
+     "lng": 114.230879
+    },
+    "amap_id": "B0GRVSS01X",
+    "amap_name": "深圳沙头角鱼灯舞民俗博物馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_shekou_greater_bay_cruise",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "蛇口湾区海上观光",
+   "name_en": "Greater Bay Sightseeing Cruise from Shekou",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.cmskchp.com/hsy"
+    ]
+   },
+   "official_url": "https://www.cmskchp.com/hsy",
+   "sources": [
+    "https://www.cmskchp.com/hsy",
+    "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/ywzsk/gksy/content/post_12827687.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "boat_tour",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "从蛇口出发，按航线看深圳湾或港珠澳大桥。",
+   "intro_short_en": "Choose a Shenzhen Bay or bridge-view voyage from Shekou.",
+   "intro_long_zh": "招商邮轮母港将短线与长线分开列出，路线和用时不同。购票前核实所选航次与证件要求。",
+   "intro_long_en": "Book by route rather than just by boat name. The operator describes a coastal option and a longer voyage to view the Hong Kong–Zhuhai–Macao Bridge.",
+   "booking": "required",
+   "booking_channel_zh": "招商蛇口邮轮母港官方小程序或网站",
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.483904,
+     "lng": 113.916997
+    },
+    "amap_id": "B0FFIAPG6H",
+    "amap_name": "海上世界-鲨鱼公园",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_splendid_china_dragon_phoenix",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "锦绣中华《龙凤舞中华》",
+   "name_en": "Dragon and Phoenix Dance of China at Splendid China",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.szjxzh.com.cn/festival/yanyi/"
+    ]
+   },
+   "official_url": "https://www.szjxzh.com.cn/festival/yanyi/",
+   "sources": [
+    "https://www.szjxzh.com.cn/festival/yanyi/",
+    "https://www.szjxzh.com.cn/"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "show",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在主题园看综合舞台表演。",
+   "intro_short_en": "See Splendid China’s large-scale music and dance production.",
+   "intro_long_zh": "景区官网将此剧列在演艺节目。请按当天信息确认是否另购票和座位安排。",
+   "intro_long_en": "Use the park’s performance list to plan the show after visiting the grounds. Check whether your admission includes the seat you want.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.529329,
+     "lng": 113.985265
+    },
+    "amap_id": "B0FFGLXMAA",
+    "amap_name": "锦绣中华-黎寨",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_window_world_grand_show",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "深圳世界之窗《盛世纪》",
+   "name_en": "Grand Century Show at Window of the World",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市南山区深南大道9037号世界之窗",
+   "address_en": null,
+   "district_zh": "南山区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.ctgii.com/scenic/theme_park/62"
+    ]
+   },
+   "official_url": "https://www.ctgii.com/scenic/theme_park/62",
+   "sources": [
+    "https://www.ctgii.com/en/scenic/theme_park/62",
+    "https://www.ctgii.com/scenic/theme_park/62",
+    "https://www.szns.gov.cn/mlns/whns/lyjq/content/post_12590149.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "show",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "到世界之窗看广场演出，入园前核对当日节目单。",
+   "intro_short_en": "Check the park’s schedule for the main square show at Window of the World.",
+   "intro_long_zh": "运营方将《盛世纪》列在园区广场演艺中。演出安排可能随日期调整，到园区前查当日节目单，再决定入园时间。",
+   "intro_long_en": "The operator lists the show among its main-square performances. Use the current daily schedule to choose when to enter the park.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.534662,
+     "lng": 113.972981
+    },
+    "amap_id": "B02F37V2O5",
+    "amap_name": "深圳世界之窗",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_exp_yuxinqi_robot_lab",
+   "city": "shenzhen",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "龙华宇新奇机器人体验馆",
+   "name_en": "Yuxinqi Robot Experience Center",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "壹方天地B区L1",
+   "address_en": null,
+   "district_zh": "龙华区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.eyeshenzhen.com/content/2025-09/01/content_31679779.htm"
+    ]
+   },
+   "official_url": "https://www.eyeshenzhen.com/content/2025-09/01/content_31679779.htm",
+   "sources": [
+    "https://www.eyeshenzhen.com/content/2025-09/01/content_31679779.htm"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "interactive",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在壹方天地近距离看互动机器人。",
+   "intro_short_en": "Meet interactive robots at the Longhua experience centre.",
+   "intro_long_zh": "城市英文门户给出壹方天地B区一楼位置，面向公众和家庭。预约前确认当天有哪种演示。",
+   "intro_long_en": "Find the centre on Level 1 of Zone B in Uniworld. Check the current demonstrations if you are bringing children.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.520762,
+     "lng": 114.053038
+    },
+    "amap_id": "B0HDHHEG2V",
+    "amap_name": "泡泡玛特机器人商店(石厦时代广场店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_sz_fanhua_night_market",
    "city": "shenzhen",
    "category": "shopping",
@@ -52960,6 +53662,626 @@
    "intro_long_zh": "在华强北比较电子配件，购买前可先核对型号。按中文店名在华强北路1002号赛格广场定位。",
    "intro_long_en": "Compare electronics accessories in Huaqiangbei and check model compatibility. Use the full Chinese name when looking up this location.",
    "location": null,
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_03accb87f80b",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳大浪支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市龙华区大浪街道同胜社区华旺路同富裕工业园内第一栋A101",
+   "address_en": null,
+   "district_zh": "龙华区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.675178,
+     "lng": 113.996427
+    },
+    "amap_id": "B02F37WFKT",
+    "amap_name": "中国银行(大浪支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_31ac404927b2",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳中兴支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市南山区高新南四道13号中兴通讯科技研发大楼一层西侧",
+   "address_en": null,
+   "district_zh": "南山区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_2.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_2.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.535882,
+     "lng": 113.948892
+    },
+    "amap_id": "B0FFF4FSQC",
+    "amap_name": "中国银行(中兴支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_52bbaa9eeb0a",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳沙头角保税区支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市盐田区海山街道沙头角海山路壹海城二区152-154、225-226号商铺",
+   "address_en": null,
+   "district_zh": "盐田区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.553982,
+     "lng": 114.239688
+    },
+    "amap_id": "B0HAD7F0SA",
+    "amap_name": "中国银行(沙头角保税区支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_5316738c9070",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳东滨路支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市南山区东滨路与南山大道交汇华联城市山林花园B106、B107、B108商铺",
+   "address_en": null,
+   "district_zh": "南山区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.511564,
+     "lng": 113.914487
+    },
+    "amap_id": "B02F38JKEY",
+    "amap_name": "中国银行(东滨路支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_5bcd06968e75",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "深圳机场中国银行 ATM",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市宝安区宝安国际机场二层国内到达西侧",
+   "address_en": null,
+   "district_zh": "宝安区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": true,
+    "evidence": [
+     "https://www.szairport.com/szairport/xfzn/Shopping_Guide.shtml",
+     "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+    ]
+   },
+   "official_url": "https://www.szairport.com/szairport/xfzn/Shopping_Guide.shtml",
+   "sources": [
+    "https://www.szairport.com/szairport/xfzn/Shopping_Guide.shtml",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "bank_atm",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "持适用的境外银行卡在中国银行 ATM 支取人民币。",
+   "intro_short_en": "Withdraw RMB with an eligible overseas bank card.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "持适用的境外银行卡在中国银行 ATM 支取人民币。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.625,
+     "lng": 113.813587
+    },
+    "amap_id": "B0MRPKHEPD",
+    "amap_name": "中国银行24小时自助银行(深圳宝安国际机场T3航站楼支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_7e1b5cc13c17",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳文锦广场支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市罗湖区文锦北路文锦广场首层",
+   "address_en": null,
+   "district_zh": "罗湖区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_2.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_2.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.557835,
+     "lng": 114.125358
+    },
+    "amap_id": "B02F37VHPN",
+    "amap_name": "中国银行(文锦广场支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_86fff663afd2",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "通济隆深圳宝安机场到达店",
+   "name_en": "Travelex at Shenzhen Airport T3 International Arrivals",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市宝安区机场 T3 国际到达大厅 1A-01-01",
+   "address_en": null,
+   "district_zh": "宝安区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.safe.gov.cn/shenzhen/2026/0127/2310.html",
+   "sources": [
+    "https://www.safe.gov.cn/shenzhen/2026/0127/2310.html",
+    "https://ka.sz.gov.cn/gkmlpt/content/11/11324/post_11324557.html",
+    "https://www.travelex.com.cn/stores/",
+    "https://www.szairport.com/szairport/xfzn/Shopping_Guide.shtml"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "medium",
+   "notes": "经营方及外汇局资料列1A-01-01，机场当前消费指南列1H-01-01，两者也有不同开放时间。保留到达厅线索，等核同一柜台。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "宝安机场T3国际到达大厅1A-01-01可换现钞。",
+   "intro_short_en": "Use the Travelex counter at 1A-01-01 in Shenzhen T3 international arrivals.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "个人外币现钞兑换。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.624825,
+     "lng": 113.814325
+    },
+    "amap_id": "B0FFFCN44V",
+    "amap_name": "Travelex通济隆外币兑换(深圳宝安机场到达店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_96e3345ef954",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳前进支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市宝安区前进一路冠利达大厦诺铂广场一层",
+   "address_en": null,
+   "district_zh": "宝安区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.573565,
+     "lng": 113.898693
+    },
+    "amap_id": "B02F37VQ0A",
+    "amap_name": "中国银行(前进支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_dd670ade7c77",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳时代金融中心支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市福田区深南大道以南、益田路以西时代金融中心101、102、103",
+   "address_en": null,
+   "district_zh": "福田区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.538075,
+     "lng": 114.054825
+    },
+    "amap_id": "B0LK61MC3Y",
+    "amap_name": "中银公益驿站(中国银行深圳时代金融中心支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_e100eee115bc",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行深圳宝安支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市宝安区新安街道宝兴路西侧万骏经贸大厦1栋一楼101、102、103、104、105、106、107、108、109、111、118号及二楼201",
+   "address_en": null,
+   "district_zh": "宝安区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/681/index_124_3.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.549329,
+     "lng": 113.880495
+    },
+    "amap_id": "B0IATRWU1L",
+    "amap_name": "中国银行(宝安支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_sz_service_fc3a96192b3a",
+   "city": "shenzhen",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "通济隆深圳宝安机场出发店",
+   "name_en": "Travelex at Shenzhen Airport T3 Departures",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "深圳市宝安区机场 T3 出发厅禁区外 4D-16-02",
+   "address_en": null,
+   "district_zh": "宝安区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.safe.gov.cn/shenzhen/2026/0127/2310.html",
+   "sources": [
+    "https://www.safe.gov.cn/shenzhen/2026/0127/2310.html",
+    "https://ka.sz.gov.cn/gkmlpt/content/11/11324/post_11324557.html",
+    "https://www.travelex.com.cn/stores/",
+    "https://www.szairport.com/szairport/xfzn/Shopping_Guide.shtml"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "medium",
+   "notes": "机场与经营方列四楼东侧4R-03-09，原资料为4D-16-02，高德仅标B岛岛尾。保留两个地址待核，暂不推荐点位。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "宝安机场T3出发厅安检前4D-16-02可换现钞。",
+   "intro_short_en": "Find Travelex at 4D-16-02 in Shenzhen T3 departures, before security.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "个人外币现钞兑换。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.624825,
+     "lng": 113.814325
+    },
+    "amap_id": "B0LBOC2RVX",
+    "amap_name": "Travelex通济隆外币兑换(深圳宝安国际机场出发店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
