@@ -3447,7 +3447,7 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://english.shanghai.gov.cn/en-CulturalPerformances/20260115/6579c1ab3d9a47088c121015d87b6b2d.html"
+            "https://www.shcat.com.cn/en/programs"
           ]
         },
         "official_url": "https://www.shcat.com.cn/zh/programs",
@@ -3456,9 +3456,9 @@
           "https://www.shcat.com.cn/zh/about/contact",
           "https://www.shcat.com.cn/zh/news/63",
           "https://www.shcat.com.cn/zh/tickets",
-          "https://english.shanghai.gov.cn/en-CulturalPerformances/20260115/6579c1ab3d9a47088c121015d87b6b2d.html"
+          "https://www.shcat.com.cn/en/programs"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
@@ -13774,10 +13774,9 @@
         "sources": [
           "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
           "https://www.shanghai.gov.cn/nw17239/20250611/dffa0e0e0b414bd8baca4f923933d8f6.html",
-          "https://www.shanghai.gov.cn/nw4411/20260612/203b34bfedc54cc780502c269bd5cb04.html",
           "https://whlyj.sh.gov.cn/gqfc/20260223/89afcd3c4e3c410ab793679a9c788ae5.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
@@ -13787,7 +13786,7 @@
         "intro_short_en": "Find the tourist desk inside the Old House Art Center at 393A Wukang Road.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "游客咨询和资料领取；场馆内有自助寄存柜，取件时间看现场提示。",
+        "services_zh": "游客咨询、资料领取和自助行李寄存；官方指引请于17:00前取件。",
         "needs_passport": null,
         "english_support": null
       },
