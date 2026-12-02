@@ -159,8 +159,10 @@ export function describeError(error: unknown): string {
   if (APICallError.isInstance(error)) {
     let code = '';
     try {
-      const body = JSON.parse(error.responseBody ?? '') as { error?: { code?: string; type?: string } };
-      code = body.error?.code || body.error?.type || '';
+      // Google sends a numeric code with a status string ({code: 400, status: 'INVALID_ARGUMENT'}).
+      const body = JSON.parse(error.responseBody ?? '') as { error?: { code?: string | number; type?: string; status?: string } };
+      code = String(body.error?.code || body.error?.type || '');
+      if (body.error?.status) code = code ? `${code} ${body.error.status}` : body.error.status;
     } catch {
       // not JSON
     }
