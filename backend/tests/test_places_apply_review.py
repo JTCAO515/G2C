@@ -105,6 +105,20 @@ def test_offline_accept_does_not_admit_a_failed_live_lookup(tmp_path):
     assert not (tmp_path / 'lib' / 'beijing.v1.json').exists()
 
 
+@pytest.mark.parametrize('draft', [
+    {**C1, 'id': 'pl_xa_demo', 'city': 'xian', 'address_zh': '西安市示例路1号'},
+    {**C1, 'id': 'pl_bj_luggage_demo', 'category': 'service', 'subcategory': 'luggage', 'services_zh': '行李寄存'},
+])
+def test_offline_accept_preserves_the_location_requirement_for_expansion(tmp_path, draft):
+    city, ident = draft['city'], draft['id']
+    normalized, _ = importer.normalise(draft)
+    candidate = {'id': ident, 'status': 'pending', 'draft': normalized, 'location': None, 'amap': {'status': 'not-run'}}
+    answers = {ident: ('accept', None, '官方来源已核对')}
+    _, _, _, problems, _ = apply_review.apply(city, answers, {'candidates': [candidate]}, tmp_path / f'{city}.v1.json',
+                                               'codex-ai', TODAY, offline=True)
+    assert len(problems) == 1 and 'original six cities and categories' in problems[0]
+
+
 def test_edit_keeps_the_candidate_pending_and_a_blank_row_is_untouched(tmp_path, capsys):
     out, review = imported(tmp_path, [C1, second()])
     fill(review, {'pl_bj_gugong': ('edit', '', '英文简介太长')})

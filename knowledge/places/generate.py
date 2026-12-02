@@ -35,6 +35,11 @@ APP_KEYS = ('id', 'city', 'category', 'kind', 'tier', 'rank', 'name_zh', 'name_e
             'thumb')
 
 
+# The App has typed consumers for these categories. Experience and service stay in the full server
+# copy until the App supports those categories and their practical fields.
+APP_CATEGORIES = ('attraction', 'food', 'shopping', 'hotel', 'hub')
+
+
 def server_copy(layout, city):
     return layout.server_dir / f'places_{city}.v1.json'
 
@@ -60,9 +65,12 @@ def app_place(entry, thumb):
 def render_app(docs, thumbs=None):
     """The App copy for the given city documents; places are ordered city, category, rank (unranked last), id."""
     thumbs = thumbs or {}
-    cities, categories = list(placelib.CITIES), list(placelib.CATEGORIES)
-    places = [app_place(entry, thumbs.get(entry['id'])) for doc in docs for entry in doc['places']]
-    places.sort(key=lambda p: (cities.index(p['city']), categories.index(p['category']), p['rank'] is None, p['rank'] or 0, p['id']))
+    cities = list(placelib.CITIES)
+    places = [
+        app_place(entry, thumbs.get(entry['id']))
+        for doc in docs for entry in doc['places'] if entry['category'] in APP_CATEGORIES
+    ]
+    places.sort(key=lambda p: (cities.index(p['city']), APP_CATEGORIES.index(p['category']), p['rank'] is None, p['rank'] or 0, p['id']))
     return json.dumps({'version': placelib.APP_VERSION, 'places': places}, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 
@@ -117,11 +125,11 @@ def expected(layout=LAYOUT, thumbs=None):
         _require_canonical(path, raw, doc)
         docs.append(doc)
         out[server_copy(layout, doc['city'])] = raw
-    if docs:
+    if any(entry['category'] in APP_CATEGORIES for doc in docs for entry in doc['places']):
         out[layout.app_path] = render_app(docs, thumbs).encode('utf-8')
-        hubs = render_hubs(docs) if layout.hubs_path else None
-        if hubs is not None:
-            out[layout.hubs_path] = hubs.encode('utf-8')
+    hubs = render_hubs(docs) if layout.hubs_path else None
+    if hubs is not None:
+        out[layout.hubs_path] = hubs.encode('utf-8')
     return out
 
 

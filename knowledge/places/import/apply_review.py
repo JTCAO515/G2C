@@ -16,7 +16,7 @@ Both files are written through a temporary file and renamed, so a kill or a full
 
 All or nothing per city: if any accepted entry makes the city file invalid, nothing is written and every
 problem is listed. An `accept` records the reviewer name and date. With `--offline`, candidates whose
-Amap lookup was not run may enter with a null location.
+Amap lookup was not run may enter with a null location where the library allows offline admission.
 
 Usage (repository root):
   python3 -B knowledge/places/import/apply_review.py beijing --reviewer JT --on 2026-11-30
@@ -162,7 +162,7 @@ def main(argv=None):
     parser.add_argument('--candidates', default=str(import_drafts.DEFAULT_OUT))
     parser.add_argument('--library-dir', default=str(placelib.PLACES_DIR))
     parser.add_argument('--replace', action='store_true', help='let an accept overwrite an entry that is already in the library')
-    parser.add_argument('--offline', action='store_true', help='allow a null location only if Amap lookup was not run')
+    parser.add_argument('--offline', action='store_true', help='allow a null location for the original six cities and categories if Amap lookup was not run')
     args = parser.parse_args(argv)
     table = Path(args.table or import_drafts.DEFAULT_REVIEW / f'{args.city}.review.csv')
     cand_path = Path(args.candidates) / f'{args.city}.cand.json'

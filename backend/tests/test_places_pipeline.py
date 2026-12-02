@@ -503,3 +503,36 @@ def test_the_app_package_declares_the_copy_once_it_exists():
     if generate.LAYOUT.app_path.is_file():
         package = (ROOT / 'ios/Modules/CJShell/Package.swift').read_text(encoding='utf-8')
         assert 'Resources/LioPlaces.v1.json' in package, 'add .process("Resources/LioPlaces.v1.json") to the CJLioUser target'
+
+
+def test_new_categories_go_to_the_server_and_require_complete_visitor_information(tmp_path):
+    experience = library_entry({
+        'id': 'pl_bj_exp', 'city': 'beijing', 'category': 'experience', 'subcategory': 'craft',
+        **{k: C1[k] for k in (*placelib.INTRO, 'address_zh', 'sources', 'checked_on', 'confidence')},
+        'name_zh': '工艺体验', 'name_en': 'Craft Experience', 'booking': 'recommended',
+    })
+    service = library_entry({
+        **experience, 'id': 'pl_bj_locker', 'category': 'service', 'subcategory': 'luggage',
+        'name_zh': '行李柜台', 'name_en': 'Luggage Desk', 'services_zh': '人工寄存', 'needs_passport': False,
+        'intro_long_zh': None, 'intro_long_en': None,
+    })
+    with pytest.raises(placelib.Invalid, match='name_en'):
+        placelib.check_library_entry({**service, 'name_en': None}, 'beijing')
+    for key, value in [('services_zh', '长' * 81), ('needs_passport', 'false'), ('subcategory', 'medical')]:
+        with pytest.raises(placelib.Invalid, match=key):
+            placelib.check_library_entry({**service, key: value}, 'beijing')
+    with pytest.raises(placelib.Invalid, match='address_zh'):
+        placelib.check_library_entry({**experience, 'address_zh': None}, 'beijing')
+    lay = layout(tmp_path)
+    source = write_city(tmp_path, city_doc(experience, service))
+    outputs = generate.expected(lay)
+    assert outputs == {generate.server_copy(lay, 'beijing'): source.read_bytes()}
+    write_city(tmp_path, city_doc(experience, service, library_entry(C1)))
+    assert [p['id'] for p in json.loads(generate.expected(lay)[lay.app_path])['places']] == [C1['id']]
+
+
+def test_new_city_coordinate_validation_requires_its_generated_box(monkeypatch):
+    monkeypatch.delitem(placelib.CITY_BOXES, 'xian', raising=False)
+    spot = library_entry({**C1, 'city': 'xian', 'id': 'pl_xa_demo'})
+    with pytest.raises(placelib.Invalid, match='box for xian has not been generated'):
+        placelib.check_library_entry(spot, 'xian')
