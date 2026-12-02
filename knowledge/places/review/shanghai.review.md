@@ -81,9 +81,9 @@
 ### 上海博物馆人民广场馆 · Shanghai Museum (People's Square)  `pl_sh_shangbo_renmin`
 - attraction/museum · main · 分数 36 · 黄浦区
 - 高德：未查询
-- 简介：在人民广场馆安排一段文物参观 / Visit the Shanghai Museum on People's Square.
+- 简介：到人民广场馆看美洲古代文明展 / See ancient American civilizations at the People's Square museum.
 - 开放时间：日场09:00–17:00，15:00停止入场。通常周一闭馆，国定节假日除外。夜场以馆方当期公告为准。
-- 来源：https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html
+- 来源：https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -92,7 +92,7 @@
 - 高德：未查询
 - 简介：走进豫园看江南园林的移步换景 / Follow winding paths through Yu Garden.
 - 开放时间：日间09:00–16:30，16:00停止入园。通常周一闭园，国家法定节假日除外。
-- 来源：https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html
+- 来源：https://www.yugarden.com.cn/page/ArticleView/message.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
