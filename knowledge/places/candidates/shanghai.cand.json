@@ -2676,12 +2676,12 @@
         "sources": [
           "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "官方指引的费用标有可变化，先核现行版。",
         "subcategory": "craft",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "工坊10:00–20:30，动手体验班次另向工坊确认。",
+        "hours_source": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
         "intro_short_zh": "在七宝老街从选料、压制做起试制香。",
         "intro_short_en": "Shape your own incense at a Qibao Old Street workshop.",
         "intro_long_zh": "闵行资料把固定工坊列在竹行弄。可近看香材和器具，动手班次以工坊安排为准。",
@@ -2733,12 +2733,12 @@
         ]
       },
       "score": {
-        "total": 24,
+        "total": 26,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
-          "complete": 3,
+          "complete": 5,
           "amap": 4
         },
         "external_used": false
@@ -3163,12 +3163,12 @@
         "sources": [
           "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "旧政府页面同时列馆票与演出时段，演出票及档期入库前复核。",
         "subcategory": "show",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "展馆09:00–17:00；皮影通常周日13:30–15:00演出，临时调整看馆方公告。",
+        "hours_source": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
         "intro_short_zh": "在七宝北西街看幕上皮影。",
         "intro_short_en": "Watch shadow puppetry on Qibao’s Beixi Street.",
         "intro_long_zh": "区政府介绍馆内有展品、制作和现场演出。想看表演，需按当前馆方公布的场次安排。",
@@ -3220,12 +3220,12 @@
         ]
       },
       "score": {
-        "total": 32,
+        "total": 34,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
-          "complete": 3,
+          "complete": 5,
           "amap": 12
         },
         "external_used": false
@@ -3368,8 +3368,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "workshop",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "博物馆周二至周日09:00–17:00，16:30停止入场；周一闭馆（法定节假日除外），木作场次请另询。",
+        "hours_source": "https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html",
         "intro_short_zh": "在木文化博物馆看榫卯，向馆内教室询问木作活动",
         "intro_short_en": "See joinery at the Wood Culture Museum and ask about a workshop",
         "intro_long_zh": "在木文化博物馆看榫卯，向馆内匠作教室询问木作活动。家庭来访可先打馆方电话确认当期场次和年龄要求。",
@@ -3421,12 +3421,12 @@
         ]
       },
       "score": {
-        "total": 41,
+        "total": 42,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 7,
+          "complete": 8,
           "amap": 12
         },
         "external_used": false
@@ -12437,14 +12437,15 @@
         },
         "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+          "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "市文旅指引列08:00–20:00；如遇临时调整，以现场为准。",
+        "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
         "intro_short_zh": "在虹桥火车站B1到达层找东3出入口旁的咨询点。",
         "intro_short_en": "Take the arrivals level at B1 to East Entrance/Exit 3 for visitor information.",
         "intro_long_zh": null,
@@ -12486,12 +12487,12 @@
         ]
       },
       "score": {
-        "total": 34,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 5,
+          "sources": 10,
+          "complete": 7,
           "amap": 4
         },
         "external_used": false
@@ -12623,14 +12624,15 @@
         },
         "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+          "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "市文旅指引列09:00–21:00；如遇临时调整，以现场为准。",
+        "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
         "intro_short_zh": "浦东机场T1国内到达区6、7号门之间可问旅游信息。",
         "intro_short_en": "Ask for visitor information between doors 6 and 7 in Pudong T1 domestic arrivals.",
         "intro_long_zh": null,
@@ -12680,12 +12682,12 @@
         ]
       },
       "score": {
-        "total": 34,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 5,
+          "sources": 10,
+          "complete": 7,
           "amap": 4
         },
         "external_used": false
@@ -13012,14 +13014,15 @@
         },
         "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+          "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "市文旅指引列09:00–21:00；如遇临时调整，以现场为准。",
+        "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
         "intro_short_zh": "逛豫园片区前，可到旧校场路123号问游览信息。",
         "intro_short_en": "Ask about the Yuyuan area at the visitor centre on 123 Jiujiaochang Road.",
         "intro_long_zh": null,
@@ -13053,12 +13056,12 @@
         ]
       },
       "score": {
-        "total": 50,
+        "total": 57,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 5,
+          "sources": 10,
+          "complete": 7,
           "amap": 20
         },
         "external_used": false
@@ -13657,7 +13660,7 @@
         "name_en": "The Bund Tourist Comprehensive Service Center",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "上海市黄浦区新开河路16号",
+        "address_zh": "上海市黄浦区新开河路16号B1层",
         "address_en": null,
         "district_zh": "黄浦区",
         "nearest_metro": null,
@@ -13670,11 +13673,12 @@
         "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
         "sources": [
           "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
-          "https://www.meet-in-shanghai.net/cn/news/food--art-the-exclusive-huangpu-double-play-go-and-check-in-418569/"
+          "https://www.meet-in-shanghai.net/cn/news/food--art-the-exclusive-huangpu-double-play-go-and-check-in-418569/",
+          "https://www.meet-in-shanghai.net/cn/news/check-in-stamp-collection-win-big-super-new-years-day-shanghai-plays-like-this%E2%86%92-209620/"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
-        "notes": null,
+        "notes": "文旅局名录列新开河路16号B1层。高德可搜中山东二路520号的上海外滩旅游综合服务中心。",
         "subcategory": "visitor_center",
         "hours_zh": null,
         "hours_source": null,
@@ -13769,19 +13773,20 @@
         "sources": [
           "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
           "https://www.shanghai.gov.cn/nw17239/20250611/dffa0e0e0b414bd8baca4f923933d8f6.html",
-          "https://www.shanghai.gov.cn/nw4411/20260612/203b34bfedc54cc780502c269bd5cb04.html"
+          "https://www.shanghai.gov.cn/nw4411/20260612/203b34bfedc54cc780502c269bd5cb04.html",
+          "https://whlyj.sh.gov.cn/gqfc/20260223/89afcd3c4e3c410ab793679a9c788ae5.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周日至周五09:00–17:00，周六及法定节假日09:00–20:30。",
+        "hours_source": "https://whlyj.sh.gov.cn/gqfc/20260223/89afcd3c4e3c410ab793679a9c788ae5.html",
         "intro_short_zh": "到武康路393甲的老房子艺术中心找咨询台。",
         "intro_short_en": "Find the tourist desk inside the Old House Art Center at 393A Wukang Road.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "旅游信息咨询。",
+        "services_zh": "游客咨询和资料领取；场馆内有自助寄存柜，取件时间看现场提示。",
         "needs_passport": null,
         "english_support": null
       },
@@ -13826,12 +13831,12 @@
         ]
       },
       "score": {
-        "total": 55,
+        "total": 57,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 5,
+          "complete": 7,
           "amap": 20
         },
         "external_used": false

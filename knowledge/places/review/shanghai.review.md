@@ -1945,11 +1945,19 @@
 
 ### 第 11 批
 
+#### 上海旅游咨询服务中心（旧校场路店） · Yuyuan Tourist Service Center  `pl_sh_service_8a727715d4f9`
+- service/visitor_center · main · 分数 57 · 黄浦区
+- 高德：名称一致（上海旅游咨询服务中心(旧校场路店)，旧校场路123号(豫园地铁站7号口步行430米)，31.226092,121.490987）
+- 简介：逛豫园片区前，可到旧校场路123号问游览信息。 / Ask about the Yuyuan area at the visitor centre on 123 Jiujiaochang Road.
+- 开放时间：市文旅指引列09:00–21:00；如遇临时调整，以现场为准。
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 武康路393甲旅游服务中心 · Tourist Service Center on Wukang Road  `pl_sh_service_ff2cea1367b5`
-- service/visitor_center · main · 分数 55 · 徐汇区
+- service/visitor_center · main · 分数 57 · 徐汇区
 - 高德：名称一致（徐汇老房子艺术中心，武康路393甲，31.205875,121.439074）
 - 简介：到武康路393甲的老房子艺术中心找咨询台。 / Find the tourist desk inside the Old House Art Center at 393A Wukang Road.
-- 开放时间：—
+- 开放时间：周日至周五09:00–17:00，周六及法定节假日09:00–20:30。
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1967,14 +1975,6 @@
 - 简介：到上海马戏城看杂技、灯光与舞台表演 / See acrobatics and stage effects at Shanghai Circus World
 - 开放时间：—
 - 来源：https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 上海旅游咨询服务中心（旧校场路店） · Yuyuan Tourist Service Center  `pl_sh_service_8a727715d4f9`
-- service/visitor_center · main · 分数 50 · 黄浦区
-- 高德：名称一致（上海旅游咨询服务中心(旧校场路店)，旧校场路123号(豫园地铁站7号口步行430米)，31.226092,121.490987）
-- 简介：逛豫园片区前，可到旧校场路123号问游览信息。 / Ask about the Yuyuan area at the visitor centre on 123 Jiujiaochang Road.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 上海IFC商场（退税） · Shanghai IFC Mall Tax Refund Counter  `pl_sh_service_20944641d9cd`
@@ -2034,10 +2034,10 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 上海木文化博物馆木作工坊 · Woodworking at Shanghai Wood Culture Museum  `pl_sh_exp_shanghai_wood_museum_workshop`
-- experience/workshop · main · 分数 41 · 宝山区
+- experience/workshop · main · 分数 42 · 宝山区
 - 高德：名称相近（上海木文化博物馆，沪太路2751号，31.309879,121.412129）
 - 简介：在木文化博物馆看榫卯，向馆内教室询问木作活动 / See joinery at the Wood Culture Museum and ask about a workshop
-- 开放时间：—
+- 开放时间：博物馆周二至周日09:00–17:00，16:30停止入场；周一闭馆（法定节假日除外），木作场次请另询。
 - 来源：https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -2047,6 +2047,22 @@
 - 简介：在新天地马当路159号一楼办理商场内参与门店退税。 / Use the mall refund counter on level 1 at 159 Madang Road in Xintiandi.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 虹桥火车站上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Hongqiao Railway Station  `pl_sh_service_52e597a18b25`
+- service/visitor_center · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（上海旅游咨询服务中心(上海虹桥站)，虹桥路2550号虹桥综合交通枢纽B1层，31.193812,121.32278）
+- 简介：在虹桥火车站B1到达层找东3出入口旁的咨询点。 / Take the arrivals level at B1 to East Entrance/Exit 3 for visitor information.
+- 开放时间：市文旅指引列08:00–20:00；如遇临时调整，以现场为准。
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 浦东机场 T1 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Pudong Airport Terminal 1  `pl_sh_service_663f8ab4f99c`
+- service/visitor_center · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（上海旅游咨询服务，祝桥镇迎宾大道6000号上海浦东国际机场1号航站楼1楼7号门，31.149954,121.803589）
+- 简介：浦东机场T1国内到达区6、7号门之间可问旅游信息。 / Ask for visitor information between doors 6 and 7 in Pudong T1 domestic arrivals.
+- 开放时间：市文旅指引列09:00–21:00；如遇临时调整，以现场为准。
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 中国银行上海市上海交通大学徐汇校区支行 · —  `pl_sh_service_71907d2833f7`
@@ -2114,6 +2130,14 @@
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 七宝皮影艺术馆皮影戏 · Shadow Puppetry at Qibao Shadow Play Art Museum  `pl_sh_exp_qibao_shadow_show`
+- experience/show · main · 分数 34 · 闵行区
+- 高德：名称相近（七宝皮影艺术馆，七宝古镇北西街95号(近七宝老街)，31.152359,121.354092）
+- 简介：在七宝北西街看幕上皮影。 / Watch shadow puppetry on Qibao’s Beixi Street.
+- 开放时间：展馆09:00–17:00；皮影通常周日13:30–15:00演出，临时调整看馆方公告。
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 虹桥机场 T2 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Hongqiao Airport Terminal 2  `pl_sh_service_2a57cbdf84dd`
 - service/visitor_center · main · 分数 34 · 区未知
 - 高德：只是第一条结果，请核对（上海虹桥国际机场，虹桥路2550号，31.196029,121.339775）
@@ -2122,38 +2146,14 @@
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 小陆家嘴旅游服务中心 · Xiao Lujiazui Tourist Service Center  `pl_sh_service_3c7e52fdc687`
 - service/visitor_center · main · 分数 34 · 浦东新区
 - 高德：只是第一条结果，请核对（陆家嘴，浦东新区，31.237015,121.5025）
 - 简介：从东方明珠1号门进游客中心，可问小陆家嘴游览。 / Find visitor information inside the Oriental Pearl Tower visitor centre at Gate 1.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 虹桥火车站上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Hongqiao Railway Station  `pl_sh_service_52e597a18b25`
-- service/visitor_center · main · 分数 34 · 区未知
-- 高德：只是第一条结果，请核对（上海旅游咨询服务中心(上海虹桥站)，虹桥路2550号虹桥综合交通枢纽B1层，31.193812,121.32278）
-- 简介：在虹桥火车站B1到达层找东3出入口旁的咨询点。 / Take the arrivals level at B1 to East Entrance/Exit 3 for visitor information.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 浦东机场 T1 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Pudong Airport Terminal 1  `pl_sh_service_663f8ab4f99c`
-- service/visitor_center · main · 分数 34 · 区未知
-- 高德：只是第一条结果，请核对（上海旅游咨询服务，祝桥镇迎宾大道6000号上海浦东国际机场1号航站楼1楼7号门，31.149954,121.803589）
-- 简介：浦东机场T1国内到达区6、7号门之间可问旅游信息。 / Ask for visitor information between doors 6 and 7 in Pudong T1 domestic arrivals.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
-
-#### 七宝皮影艺术馆皮影戏 · Shadow Puppetry at Qibao Shadow Play Art Museum  `pl_sh_exp_qibao_shadow_show`
-- experience/show · main · 分数 32 · 闵行区
-- 高德：名称相近（七宝皮影艺术馆，七宝古镇北西街95号(近七宝老街)，31.152359,121.354092）
-- 简介：在七宝北西街看幕上皮影。 / Watch shadow puppetry on Qibao’s Beixi Street.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 苏州河夜间城市步行 · Suzhou Creek Night Walk  `pl_sh_exp_suzhou_creek_walk_at_night`
@@ -2181,6 +2181,14 @@
 - 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 七宝海上香事制香 · Incense Making at Haishang Xiangshi  `pl_sh_exp_haishang_incense_workshop`
+- experience/craft · main · 分数 26 · 闵行区
+- 高德：只是第一条结果，请核对（海上香事·非遗沉香香品制作技艺，七宝老街竹行弄3号，31.152365,121.355）
+- 简介：在七宝老街从选料、压制做起试制香。 / Shape your own incense at a Qibao Old Street workshop.
+- 开放时间：工坊10:00–20:30，动手体验班次另向工坊确认。
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 十六铺黄浦江夜游 · Huangpu River Night Cruise from Shiliupu  `pl_sh_exp_huangpu_shiliupu_night_boat`
 - experience/night_tour · main · 分数 26 · 区未知
 - 高德：只是第一条结果，请核对（黄浦江夜游(十六铺3号码头)，外马路十六铺3号码头内，31.225504,121.501386）
@@ -2194,14 +2202,6 @@
 - experience/craft · main · 分数 24 · 闵行区
 - 高德：只是第一条结果，请核对（沈氏布店(七宝镇步行街店)，七宝镇北大街63号，31.153425,121.353635）
 - 简介：动手扎布、浸染，展开看纹样。 / Tie and dip fabric, then unfold your own indigo pattern.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 七宝海上香事制香 · Incense Making at Haishang Xiangshi  `pl_sh_exp_haishang_incense_workshop`
-- experience/craft · main · 分数 24 · 闵行区
-- 高德：只是第一条结果，请核对（海上香事·非遗沉香香品制作技艺，七宝老街竹行弄3号，31.152365,121.355）
-- 简介：在七宝老街从选料、压制做起试制香。 / Shape your own incense at a Qibao Old Street workshop.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
 - [ ] accept　[ ] reject　[ ] edit：
