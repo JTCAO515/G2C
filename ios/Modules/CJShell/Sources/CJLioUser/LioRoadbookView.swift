@@ -83,6 +83,24 @@ private struct LioRoadbookCard: View {
     let kept: Bool
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+        Group {
+            if LioRedesignFlags.current[.placeImages], roadbook.source == .template, let city = roadbook.city {
+                VStack(alignment: .leading, spacing: 0) {
+                    LioRoadbookCover(city: city, language: language)
+                    details(showCity: false)
+                }
+                .clipShape(shape)
+            } else {
+                details(showCity: true)
+            }
+        }
+        .lioCard(shape)
+        .contentShape(shape)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func details(showCity: Bool) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "book.closed")
@@ -96,9 +114,11 @@ private struct LioRoadbookCard: View {
                     .foregroundStyle(LioTheme.inkSecondary)
                     .lineLimit(2)
             }
-            Text(roadbook.coverTitle(language))
-                .font(.headline)
-                .lineLimit(2)
+            if showCity {
+                Text(roadbook.coverTitle(language))
+                    .font(.headline)
+                    .lineLimit(2)
+            }
             Text(roadbook.itinerary.title)
                 .font(.subheadline)
                 .lineLimit(2)
@@ -118,9 +138,6 @@ private struct LioRoadbookCard: View {
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, minHeight: 132, alignment: .topLeading)
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .accessibilityElement(children: .combine)
     }
 }
 
