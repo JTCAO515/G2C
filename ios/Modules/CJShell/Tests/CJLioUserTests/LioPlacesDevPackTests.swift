@@ -67,6 +67,31 @@ import Testing
         let pack = try #require(LioDevPlacesPack.load(arguments: ["a", "--places-dev-pack", path], environment: [:]))
         #expect(pack.places.count > 100 && Set(pack.places.map(\.id)).count == pack.places.count)
         #expect(pack.places.allSatisfy { !$0.nameZH.isEmpty && !$0.nameEN.isEmpty })
+
+        struct CandidateFile: Decodable {
+            struct Candidate: Decodable {
+                struct Draft: Decodable {
+                    let category: String
+                    let nameZH: String
+                    let nameEN: String?
+                    enum CodingKeys: String, CodingKey {
+                        case category, nameZH = "name_zh", nameEN = "name_en"
+                    }
+                }
+                let id: String
+                let status: String
+                let draft: Draft
+            }
+            let candidates: [Candidate]
+        }
+        let candidatesURL = root.appendingPathComponent("knowledge/places/candidates/beijing.cand.json")
+        guard FileManager.default.fileExists(atPath: candidatesURL.path) else { return }
+        let candidates = try JSONDecoder().decode(CandidateFile.self, from: Data(contentsOf: candidatesURL))
+        for candidate in candidates.candidates
+        where candidate.status == "pending" && candidate.draft.category == "service" && candidate.draft.nameEN == nil {
+            let place = try #require(pack.place(id: candidate.id))
+            #expect(place.nameEN == candidate.draft.nameZH)
+        }
     }
 }
 #endif

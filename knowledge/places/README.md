@@ -101,6 +101,7 @@ python3 -B knowledge/places/images/check_images.py check --files ../codex-inbox/
 
 实体链接（对话线 D-1）、地点页（App 线 D-4）和行程画布开发需要待审数据，所以由 `candidates/` 里所有待审候选生成一份**开发用数据包** `dev/places-dev-pack.v1.json`：库的字段形态，但每条 `review.status` 都是 `unreviewed`，`rank` 为空，坐标等高德跑完才有（之前为 null）。**它不是库，也不是事实**。
 
+- 开发包需要两个可显示的名称。便利设施草稿缺英文名时，生成的开发包用中文名作为回退；候选原文、审核记录和正式库规则保持原样。
 - 生成与校验：`validate.py --write` 重新生成，`validate.py` 检查与候选一致；被 accept 的条目离开开发包（进了正式库），被 reject 的不在里面。校验拒绝任何看起来已审核的条目。
 - **生产不读**：不在 `backend/fact/cj_fact/` 里（不进服务端镜像），不是 App 的打包资源，也不在任何部署文件里；`test_places_devpack.py` 逐项守着。
 - 服务端：`cj_fact.places_dev`，**两个环境变量都设了才放行**：`CJ_PLACES_DEV_ENABLED=1` 和 `CJ_PLACES_DEV_PACK=<包的路径>`；否则一律 `FactFailure('places_dev_disabled')`。香港环境永远不设这两个变量（测试扫 deploy、.github、tooling 里的文件）。

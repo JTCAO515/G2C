@@ -2723,7 +2723,7 @@
     {
       "id": "pl_su_exp_su_taihuxue_crafts",
       "source_file": "C10/suzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_su_exp_su_taihuxue_crafts",
         "city": "suzhou",
@@ -2731,35 +2731,39 @@
         "tier": "main",
         "name_zh": "吴江太湖雪蚕桑文化园手作",
         "name_en": "Silk and Cocoon Crafts at Taihuxue Cultural Park",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "太湖雪蚕桑文化园"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "吴江区震泽镇三扇村太湖雪蚕桑文化园",
+        "address_en": "Taihuxue Silk and Mulberry Park, Sanshan Village, Zhenze, Wujiang District",
+        "district_zh": "吴江区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.suzhou.gov.cn/szsrmzf/qxkx/202604/35450fa0eec04889a5ee9a0613d3cccd.shtml"
+            "https://www.wujiang.gov.cn/zgwj/bmdt/202604/c519e92b91604023a693087663198835.shtml"
           ]
         },
-        "official_url": "https://www.suzhou.gov.cn/szsrmzf/qxkx/202604/35450fa0eec04889a5ee9a0613d3cccd.shtml",
+        "official_url": "https://www.wujiang.gov.cn/zgwj/bmdt/202604/c519e92b91604023a693087663198835.shtml",
         "sources": [
-          "https://www.suzhou.gov.cn/szsrmzf/qxkx/202604/35450fa0eec04889a5ee9a0613d3cccd.shtml",
-          "https://szql.suzhou.gov.cn/szsql/szshqwhjljd/202301/d4cff8a4fb2e4057b92a7208c7bfda47.shtml"
+          "https://www.wujiang.gov.cn/zgwj/bmdt/202604/c519e92b91604023a693087663198835.shtml",
+          "https://szql.suzhou.gov.cn/szsql/szshqwhjljd/202301/d4cff8a4fb2e4057b92a7208c7bfda47.shtml",
+          "https://www.wujiang.gov.cn/zgwj/whjj/202604/670898ee5b924717a2f9e1013f49b26f.shtml",
+          "https://www.wujiang.gov.cn/zgwj/tpxw/202511/25764e9b6e774c14b608fec2cfa5247d.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "workshop",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在吴江从蚕桑看起，试做蚕茧手作。",
-        "intro_short_en": "Try a cocoon craft in a Suzhou silk-producing area.",
-        "intro_long_zh": "吴江公布过缫丝和蚕桑课程。幼蚕观摩、桑叶采摘随季节，查当前场地安排。",
-        "intro_long_en": "Plan a family outing around the confirmed craft session. Live silkworms and leaves vary with the season.",
+        "intro_short_zh": "在震泽看蚕茧怎样变成丝，选一项蚕茧手作。",
+        "intro_short_en": "See how cocoons become silk in Zhenze and ask about hands-on crafts.",
+        "intro_long_zh": "先看蚕桑展陈和缫丝，再向园方询问当天是否可做蚕茧手作。活蚕、采桑果等户外项目随季节变化。",
+        "intro_long_en": "Start with the exhibits on silkworms and silk reeling, then ask which cocoon crafts are available. Live silkworms and mulberry picking depend on the season.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -2778,7 +2782,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "close",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFHQBG4S",
@@ -2791,19 +2795,17 @@
         ]
       },
       "score": {
-        "total": 36,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 12
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_su_exp_su_taohuawu_print",
@@ -7824,7 +7826,7 @@
     {
       "id": "pl_su_ouyuan",
       "source_file": "C1/suzhou.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_su_ouyuan",
         "city": "suzhou",
@@ -7834,9 +7836,9 @@
         "name_en": "Couple's Retreat Garden",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "姑苏区仓街小新桥巷6号",
+        "address_en": "6 Xiaoxinqiao Lane, Gusu District",
+        "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -7844,11 +7846,13 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml",
         "sources": [
-          "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml"
+          "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml",
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "history",
@@ -7862,10 +7866,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "住宅两侧布置园景的临水院落",
-        "intro_short_en": "Garden courts sit on either side of a historic waterside residence",
-        "intro_long_zh": "住宅两侧布置园景的临水院落。沿着巷子到入口，可以把院落和水边一起看。园子不大，东园的假山很醒目。",
-        "intro_long_en": "Garden courts sit on either side of a historic waterside residence. Approach through the lane so you can see both the courtyards and the water. The east garden has a prominent rockery.",
+        "intro_short_zh": "从小新桥巷进园，看老宅东西两侧的园景。",
+        "intro_short_en": "Enter from Xiaoxinqiao Lane and explore the gardens on either side of the old house.",
+        "intro_long_zh": "耦园的住宅夹在东园与西园之间。从小新桥巷进门，沿廊走到临河一侧，可把庭院与水巷连着看。",
+        "intro_long_en": "The old residence sits between two gardens. Enter from Xiaoxinqiao Lane and follow the covered walkways toward the canal to see how the house and courtyards sit beside the water.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -7910,12 +7914,12 @@
         ]
       },
       "score": {
-        "total": 38,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
+          "sources": 10,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false
@@ -10790,18 +10794,20 @@
     {
       "id": "pl_su_service_a96ed6915af9",
       "source_file": "C11/suzhou-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_su_service_a96ed6915af9",
         "city": "suzhou",
         "category": "service",
         "tier": "main",
         "name_zh": "苏州旅游咨询凤凰街中心站",
-        "name_en": null,
-        "aliases_zh": [],
+        "name_en": "Suzhou Visitor Information Center – Fenghuang Street",
+        "aliases_zh": [
+          "苏州市旅游咨询中心(凤凰街中心站)"
+        ],
         "aliases_en": [],
         "address_zh": "苏州市姑苏区凤凰街276号",
-        "address_en": null,
+        "address_en": "276 Fenghuang Street, Gusu District",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10812,19 +10818,20 @@
         },
         "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
         "sources": [
-          "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml"
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": "09:00–17:00",
-        "hours_source": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
-        "intro_short_zh": "文旅咨询、行程规划、预约引导和行李寄存。",
-        "intro_short_en": "Get tourist information and on-site assistance.",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在定慧寺巷口问古城路线，也可寄存行李。",
+        "intro_short_en": "Stop by the Dinghuisi Lane corner for old-town directions or luggage storage.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "文旅咨询、行程规划、预约引导和行李寄存。",
+        "services_zh": "旅行咨询、路线规划、预约指引、资料取阅、行李寄存",
         "needs_passport": null,
         "english_support": null
       },
@@ -10840,7 +10847,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B02001HDDU",
@@ -10869,35 +10876,35 @@
         ]
       },
       "score": {
-        "total": 36,
+        "total": 55,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 7,
-          "amap": 4
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no English name: supply a verified name or an editorial translation before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_su_service_bab167c20ba9",
       "source_file": "C11/suzhou-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_su_service_bab167c20ba9",
         "city": "suzhou",
         "category": "service",
         "tier": "main",
         "name_zh": "苏州旅游咨询东北街中心站",
-        "name_en": null,
-        "aliases_zh": [],
+        "name_en": "Suzhou Visitor Information Center – Dongbei Street",
+        "aliases_zh": [
+          "苏州市旅游咨询中心(东北街中心站)"
+        ],
         "aliases_en": [],
         "address_zh": "苏州市姑苏区东北街231号",
-        "address_en": null,
+        "address_en": "231 Dongbei Street, Gusu District",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10908,19 +10915,20 @@
         },
         "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
         "sources": [
-          "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml"
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": "08:30–20:30",
-        "hours_source": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
-        "intro_short_zh": "文旅咨询、行程规划、预约引导和行李寄存。",
-        "intro_short_en": "Get tourist information and on-site assistance.",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在东北街领地图，问园林预约，也可寄存行李。",
+        "intro_short_en": "Pick up a map, ask about garden reservations, or leave luggage on Dongbei Street.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "文旅咨询、行程规划、预约引导和行李寄存。",
+        "services_zh": "旅行咨询、路线规划、预约指引、资料取阅、行李寄存",
         "needs_passport": null,
         "english_support": null
       },
@@ -10936,7 +10944,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFFCOMKN",
@@ -10957,19 +10965,17 @@
         ]
       },
       "score": {
-        "total": 36,
+        "total": 55,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 7,
-          "amap": 4
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no English name: supply a verified name or an editorial translation before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_su_service_c6000e0a8ab8",
@@ -11054,41 +11060,47 @@
     {
       "id": "pl_su_service_ca00ecd540d5",
       "source_file": "C11/suzhou-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_su_service_ca00ecd540d5",
         "city": "suzhou",
         "category": "service",
         "tier": "main",
         "name_zh": "苏州旅游咨询十全街中心站",
-        "name_en": null,
-        "aliases_zh": [],
+        "name_en": "Suzhou Visitor Information Center – Shiquan Street",
+        "aliases_zh": [
+          "苏州市旅游咨询中心(十全街中心站)"
+        ],
         "aliases_en": [],
         "address_zh": "苏州市姑苏区阔家头巷26号",
-        "address_en": null,
+        "address_en": "26 Kuojiatou Lane, Gusu District",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "english_service": null,
           "foreign_cards": null,
-          "evidence": []
+          "evidence": [
+            "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+            "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
+          ]
         },
         "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
         "sources": [
-          "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml"
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": null,
         "subcategory": "visitor_center",
-        "hours_zh": "09:00–17:00",
-        "hours_source": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
-        "intro_short_zh": "多语种文旅咨询、行程规划、预约引导和行李寄存。",
-        "intro_short_en": "Get tourist information and on-site assistance.",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "到沈德潜故居的咨询站问路线、景点预约和寄存。",
+        "intro_short_en": "Ask about sights or store bags at Shen Deqian’s former residence.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "多语种文旅咨询、行程规划、预约引导和行李寄存。",
+        "services_zh": "多语种旅游咨询、路线规划、预约指引、资料取阅、行李寄存",
         "needs_passport": null,
         "english_support": null
       },
@@ -11104,7 +11116,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0KGOULIPY",
@@ -11133,19 +11145,17 @@
         ]
       },
       "score": {
-        "total": 36,
+        "total": 55,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 7,
-          "amap": 4
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no English name: supply a verified name or an editorial translation before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_su_service_cc9db5d04e02",
@@ -17423,7 +17433,7 @@
     {
       "id": "pl_su_yipu",
       "source_file": "C1/suzhou.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_su_yipu",
         "city": "suzhou",
@@ -17433,9 +17443,9 @@
         "name_en": "Garden of Cultivation",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "姑苏区文衙弄5号",
+        "address_en": "5 Wenya Lane, Gusu District",
+        "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -17443,11 +17453,13 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml",
         "sources": [
-          "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml"
+          "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml",
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+          "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "history",
@@ -17461,10 +17473,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "巷子深处的小园以池水和石岸见长",
-        "intro_short_en": "A small garden at the end of old lanes opens onto water and stone",
-        "intro_long_zh": "巷子深处的小园以池水和石岸见长。从狭窄巷道走进来，池塘很快把视野打开。可以在水边短暂停留。",
-        "intro_long_en": "A small garden at the end of old lanes opens onto water and stone. The approach is narrow, so the pond feels unexpectedly open when you reach it.",
+        "intro_short_zh": "从文衙弄进小园，在池边看明代乳鱼亭。",
+        "intro_short_en": "Step off Wenya Lane into a small garden with a Ming-era pond pavilion.",
+        "intro_long_zh": "穿过窄巷后，园内视线沿着池塘打开。东岸的乳鱼亭保留明代形制，池水、石岸和亭子在同一段园路上。",
+        "intro_long_en": "The narrow entrance lane opens onto a pond. Look for Ruyu Pavilion on the east bank, a surviving Ming-era structure beside the stone edge.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -17509,12 +17521,12 @@
         ]
       },
       "score": {
-        "total": 38,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
+          "sources": 10,
+          "complete": 6,
           "amap": 20
         },
         "external_used": false

@@ -86,6 +86,30 @@
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 苏州旅游咨询凤凰街中心站 · Suzhou Visitor Information Center – Fenghuang Street  `pl_su_service_a96ed6915af9`
+- service/visitor_center · main · 分数 55 · 姑苏区
+- 高德：名称一致（苏州市旅游咨询中心(凤凰街中心站)，凤凰街276号(定慧寺巷口)，31.306293,120.632326）
+- 简介：在定慧寺巷口问古城路线，也可寄存行李。 / Stop by the Dinghuisi Lane corner for old-town directions or luggage storage.
+- 开放时间：—
+- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 苏州旅游咨询东北街中心站 · Suzhou Visitor Information Center – Dongbei Street  `pl_su_service_bab167c20ba9`
+- service/visitor_center · main · 分数 55 · 姑苏区
+- 高德：名称一致（苏州市旅游咨询中心(东北街中心站)，东北街231号(拙政园苏博地铁站1号口步行160米)，31.322607,120.628313）
+- 简介：在东北街领地图，问园林预约，也可寄存行李。 / Pick up a map, ask about garden reservations, or leave luggage on Dongbei Street.
+- 开放时间：—
+- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 苏州旅游咨询十全街中心站 · Suzhou Visitor Information Center – Shiquan Street  `pl_su_service_ca00ecd540d5`
+- service/visitor_center · main · 分数 55 · 姑苏区
+- 高德：名称一致（苏州市旅游咨询中心(十全街中心站)，沈德潜故居内(南侧)，31.297701,120.63298）
+- 简介：到沈德潜故居的咨询站问路线、景点预约和寄存。 / Ask about sights or store bags at Shen Deqian’s former residence.
+- 开放时间：—
+- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 苏州姑苏雅高瑞享酒店 · Mövenpick by Accor Suzhou Gusu  `pl_su_movenpick_gusu_renmin`
 - hotel/international_brand · main · 分数 54 · 姑苏区
 - 高德：名称一致（苏州姑苏雅高瑞享酒店，人民路2899号盛博广场星世界(地铁2/6号线2号出口)，31.335996,120.614024）
@@ -192,6 +216,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 2 批
+
 ### 中国银行吴江七都支行 · —  `pl_su_service_6344a9462b47`
 - service/exchange · main · 分数 49 · 吴江区
 - 高德：名称一致（中国银行(吴江七都支行)，七都镇七都大道137号，30.94476,120.388382）
@@ -219,8 +245,6 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 2 批
-
 ### 虎丘山风景名胜区 · Tiger Hill Scenic Area  `pl_su_huqiu`
 - attraction/history · main · 分数 48 · 姑苏区
 - 高德：名称一致（虎丘山风景区，山塘街898号，31.334584,120.580016）
@@ -236,6 +260,15 @@
 - 简介：长廊穿过小院，再进入开阔水景 / Long corridors lead through small courts into an open waterside garden
 - 开放时间：3–10月 07:30–17:30，17:00 停止检票；11月至次年2月 07:30–17:00，16:30 停止检票；节假日另行公告。
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/b7c0f2058c75498c9ecbacf234e25b08.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 耦园 · Couple's Retreat Garden  `pl_su_ouyuan`
+- attraction/history · main · 分数 48 · 姑苏区
+- 高德：名称一致（耦园，仓街小新桥巷6号，31.31623,120.63835）
+- 简介：从小新桥巷进园，看老宅东西两侧的园景。 / Enter from Xiaoxinqiao Lane and explore the gardens on either side of the old house.
+- 开放时间：—
+- 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -271,6 +304,15 @@
 - 简介：西馆空间宽敞，可看不同主题的展厅 / The west branch offers large rooms for exhibitions on several themes
 - 开放时间：周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://www.szmuseum.com/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 艺圃 · Garden of Cultivation  `pl_su_yipu`
+- attraction/history · main · 分数 48 · 姑苏区
+- 高德：名称一致（艺圃，文衙弄5号，31.313026,120.609229）
+- 简介：从文衙弄进小园，在池边看明代乳鱼亭。 / Step off Wenya Lane into a small garden with a Ming-era pond pavilion.
+- 开放时间：—
+- 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -336,6 +378,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 吴江太湖雪蚕桑文化园手作 · Silk and Cocoon Crafts at Taihuxue Cultural Park  `pl_su_exp_su_taihuxue_crafts`
+- experience/workshop · main · 分数 45 · 吴江区
+- 高德：名称一致（太湖雪蚕桑文化园，震泽镇三扇村(苏州震泽丝绸之路农业科技发展有限公司内)，30.935922,120.500365）
+- 简介：在震泽看蚕茧怎样变成丝，选一项蚕茧手作。 / See how cocoons become silk in Zhenze and ask about hands-on crafts.
+- 开放时间：—
+- 来源：https://www.wujiang.gov.cn/zgwj/bmdt/202604/c519e92b91604023a693087663198835.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 金鸡湖景区 · Jinji Lake Scenic Area  `pl_su_jinjihu`
 - attraction/landmark · main · 分数 45 · 苏州工业园区
 - 高德：名称一致（金鸡湖景区，苏州工业园区，31.310263,120.704824）
@@ -389,6 +439,8 @@
 - 提醒：possible duplicate of pl_su_guanqianjie (same Chinese name)
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 吴江区全域旅游服务中心 · —  `pl_su_service_c6000e0a8ab8`
 - service/visitor_center · main · 分数 44 · 吴江区
 - 高德：名称相近（吴江区全域旅游服务中心(七都分中心)，南太湖大道5635号，30.956274,120.392539）
@@ -439,8 +491,6 @@
 - 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/3fdb8e8723cc4a8a88f3e912d0c48af4.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 3 批
 
 ### 网师园 · Master of the Nets Garden  `pl_su_wangshiyuan`
 - attraction/history · main · 分数 43 · 区未知
@@ -607,6 +657,8 @@
 - 来源：https://guozw.suzhou.gov.cn/gzw/szgz/202512/89c03451b84a401190b8113dc68409fa.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 葑门横街 · Fengmen Cross Street  `pl_su_fengmen_cross_street_market`
 - shopping/market · main · 分数 39 · 区未知
 - 高德：名称一致（葑门横街，葑门横街与莫邪路交叉口东北20米，31.298815,120.64544）
@@ -659,8 +711,6 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 4 批
-
 ### 宜必思尚品苏州园区金鸡湖店 · Ibis Styles Suzhou Industrial Park Jinji Lake  `pl_su_ibis_styles_jinjihu`
 - hotel/international_brand · main · 分数 38 · 区未知
 - 高德：只是第一条结果，请核对（宜必思尚品酒店(苏州金鸡湖东方之门地铁站店)，星港街158号湖滨新天地G01-G03，31.316073,120.682216）
@@ -668,15 +718,6 @@
 - 开放时间：—
 - 来源：https://all.accor.com/hotel/B6K4/index.en.shtml
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 耦园 · Couple's Retreat Garden  `pl_su_ouyuan`
-- attraction/history · main · 分数 38 · 区未知
-- 高德：名称一致（耦园，仓街小新桥巷6号，31.31623,120.63835）
-- 简介：住宅两侧布置园景的临水院落 / Garden courts sit on either side of a historic waterside residence
-- 开放时间：—
-- 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 如家·neo（苏州观前街人民路店） · Home Inn Neo Suzhou Guanqian Street and Renmin Road  `pl_su_rujia_neo_guanqian_renmin`
@@ -704,15 +745,6 @@
 - 开放时间：—
 - 来源：https://www.bthhotels.com/hotel/051281
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 艺圃 · Garden of Cultivation  `pl_su_yipu`
-- attraction/history · main · 分数 38 · 区未知
-- 高德：名称一致（艺圃，文衙弄5号，31.313026,120.609229）
-- 简介：巷子深处的小园以池水和石岸见长 / A small garden at the end of old lanes opens onto water and stone
-- 开放时间：—
-- 来源：https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏州观前街平江美居酒店 · Mercure Suzhou City Center  `pl_su_mercure_pingjiang`
@@ -751,15 +783,6 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 吴江太湖雪蚕桑文化园手作 · Silk and Cocoon Crafts at Taihuxue Cultural Park  `pl_su_exp_su_taihuxue_crafts`
-- experience/workshop · main · 分数 36 · 区未知
-- 高德：名称相近（太湖雪蚕桑文化园，震泽镇三扇村(苏州震泽丝绸之路农业科技发展有限公司内)，30.935922,120.500365）
-- 简介：在吴江从蚕桑看起，试做蚕茧手作。 / Try a cocoon craft in a Suzhou silk-producing area.
-- 开放时间：—
-- 来源：https://www.suzhou.gov.cn/szsrmzf/qxkx/202604/35450fa0eec04889a5ee9a0613d3cccd.shtml
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 龙湖苏州狮山天街 · Longfor Suzhou Shishan Paradise Walk  `pl_su_longfor_shishan_paradise`
 - shopping/mall · main · 分数 36 · 区未知
 - 高德：名称相近（龙湖苏州狮山天街·A馆，塔园路181号(狮山路地铁站出入口旁)，31.294404,120.556114）
@@ -772,33 +795,6 @@
 - service/visitor_center · main · 分数 36 · 姑苏区
 - 高德：只是第一条结果，请核对（苏州站，苏站路27号(苏州火车站地铁站1B口步行70米)，31.329683,120.61087）
 - 简介：文旅咨询、景点预约指引。 / Get tourist information and on-site assistance.
-- 开放时间：09:00–17:00
-- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 苏州旅游咨询凤凰街中心站 · —  `pl_su_service_a96ed6915af9`
-- service/visitor_center · main · 分数 36 · 姑苏区
-- 高德：只是第一条结果，请核对（苏州市旅游咨询中心(凤凰街中心站)，凤凰街276号(定慧寺巷口)，31.306293,120.632326）
-- 简介：文旅咨询、行程规划、预约引导和行李寄存。 / Get tourist information and on-site assistance.
-- 开放时间：09:00–17:00
-- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 苏州旅游咨询东北街中心站 · —  `pl_su_service_bab167c20ba9`
-- service/visitor_center · main · 分数 36 · 姑苏区
-- 高德：只是第一条结果，请核对（苏州市旅游咨询中心(东北街中心站)，东北街231号(拙政园苏博地铁站1号口步行160米)，31.322607,120.628313）
-- 简介：文旅咨询、行程规划、预约引导和行李寄存。 / Get tourist information and on-site assistance.
-- 开放时间：08:30–20:30
-- 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 苏州旅游咨询十全街中心站 · —  `pl_su_service_ca00ecd540d5`
-- service/visitor_center · main · 分数 36 · 姑苏区
-- 高德：只是第一条结果，请核对（苏州市旅游咨询中心(十全街中心站)，沈德潜故居内(南侧)，31.297701,120.63298）
-- 简介：多语种文旅咨询、行程规划、预约引导和行李寄存。 / Get tourist information and on-site assistance.
 - 开放时间：09:00–17:00
 - 来源：https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
