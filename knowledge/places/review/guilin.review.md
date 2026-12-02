@@ -173,6 +173,24 @@
 - 来源：https://www.banyantree.com/china/yangshuo/dining/bai-yun
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 独秀峰·王城景区 · Solitary Beauty Peak and Jingjiang Princes' City  `pl_gl_duxiufeng_wangcheng`
+- attraction/history · main · 分数 48 · 秀峰区
+- 高德：名称一致（独秀峰·王城景区，王城路1号，25.281648,110.299118）
+- 简介：从靖江王城的明代王府院落走到独秀峰山脚。 / Explore the Ming palace courtyards at the foot of Solitary Beauty Peak.
+- 开放时间：—
+- 来源：https://www.glwangcheng.com/jingqudaolan/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 伏波山景区 · Fubo Hill  `pl_gl_fuboshan`
+- attraction/history · main · 分数 48 · 区未知
+- 高德：名称一致（伏波山景区，滨江路27号，25.283391,110.303848）
+- 简介：走访漓江边的伏波山石刻和还珠洞。 / Visit rock inscriptions and Huanzhu Cave by the Li River.
+- 开放时间：—
+- 来源：https://www.glljsh.com/scenic/dcfb.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 七星景区 · Seven Star Scenic Area  `pl_gl_qixing`
 - attraction/park · main · 分数 48 · 七星区
 - 高德：名称一致（七星景区，漓江东岸七星路1号(近龙隐小学)，25.271824,110.313397）
@@ -200,6 +218,8 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 2 批
+
 ### 老东江米粉（施家园路店） · Lao Dongjiang Rice Noodles  `pl_gl_laodongjiang_mifen`
 - food/local_cuisine · main · 分数 46 · 七星区
 - 高德：名称一致（老东江米粉(施家园路店)，龙隐路3号，25.269869,110.305392）
@@ -215,8 +235,6 @@
 - 开放时间：—
 - 来源：https://www.mingguimifen.cn/about/
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 桂林万象城 · Guilin MixC  `pl_gl_mixc_guilin`
 - shopping/mall · main · 分数 46 · 秀峰区
@@ -414,6 +432,8 @@
 - 来源：https://m.guilinlife.com/article/5l6h9671696406119d9b.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 中国银行桂林市上海路支行 · —  `pl_gl_service_3db7ba18c8ab`
 - service/exchange · main · 分数 41 · 象山区
 - 高德：名称相近（中银公益驿站(中国银行桂林市上海路支行)，上海路7号港湾1号F1层，25.259525,110.295175）
@@ -432,8 +452,6 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
 ### 阿秀桂林米粉 · Axiu Guilin Rice Noodles  `pl_gl_axiu_mifen`
 - food/local_cuisine · main · 分数 40 · 区未知
 - 高德：名称一致（阿秀桂林米粉，夏翟鸟大厦北侧140米，25.322077,110.310588）
@@ -446,15 +464,6 @@
 - attraction/park · main · 分数 40 · 叠彩区
 - 高德：名称一致（叠彩山，叠彩街道龙珠路815号，25.289934,110.301332）
 - 简介：登石阶可从高处望向桂林城和漓江 / Stone stairs lead to views across the city and the Li River
-- 开放时间：—
-- 来源：https://www.glljsh.com/scenic/dcfb.html
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 伏波山 · Fubo Hill  `pl_gl_fuboshan`
-- attraction/history · main · 分数 40 · 秀峰区
-- 高德：名称一致（伏波山，叠彩区，25.283367,110.303866）
-- 简介：贴着漓江的岩山有洞口及石刻遗存 / A rock hill by the Li River holds caves and historic carvings
 - 开放时间：—
 - 来源：https://www.glljsh.com/scenic/dcfb.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
@@ -534,15 +543,6 @@
 - attraction/experience · main · 分数 38 · 灵川县
 - 高德：名称一致（东漓古村景区，大圩镇357国道旷心园南350米，25.184075,110.460476）
 - 简介：古村式场景中体验传统生活与工艺 / Village settings offer a look at traditional crafts and daily life
-- 开放时间：—
-- 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 独秀峰·王城景区 · Solitary Beauty Peak and Jingjiang Princes' City  `pl_gl_duxiufeng_wangcheng`
-- attraction/history · main · 分数 38 · 秀峰区
-- 高德：名称一致（独秀峰·王城景区，王城路1号，25.281648,110.299118）
-- 简介：王城院落与独秀峰集中在老城区 / Historic courts and a tall isolated peak share a city-center site
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
@@ -687,6 +687,14 @@
 - 简介：市区南部的商场，购物之余可吃本地米粉。 / A south-side mall where a noodle stop fits into the visit.
 - 开放时间：—
 - 来源：https://epaper.guilinlife.com/glrbpc/glrb/20250507/Articel03001NR.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 阳朔悦榕庄住客福利画扇体验 · Fuli Fan Painting for Banyan Tree Yangshuo Guests  `pl_gl_exp_gl_banyan_fuli_fan_painting`
+- experience/craft · main · 分数 33 · 阳朔县
+- 高德：只是第一条结果，请核对（阳朔悦榕庄酒店，福利镇镇东街168号，24.776057,110.562926）
+- 简介：悦榕庄住客可向前台预约，到福利镇手绘扇面。 / Hotel guests can book a guided fan-painting visit in Fuli at reception.
+- 开放时间：—
+- 来源：https://www.banyantree.com/cn/china/yangshuo/heritage-fan-painting
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 六合营养早餐店 · Liuhe Breakfast Shop  `pl_gl_liuhe_breakfast`
@@ -861,6 +869,8 @@
 - 来源：https://yangshuotaichi.com/
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 银子岩 · Silver Cave  `pl_gl_yinziyan`
 - attraction/park · main · 分数 30 · 荔浦市
 - 高德：名称相近（银子岩景区，马岭小青山，24.639974,110.435938）
@@ -869,8 +879,6 @@
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 5 批
 
 ### 大师傅啤酒鱼形象店 · Dashifu Beer Fish Signature Outlet  `pl_gl_dashifu_beer_fish`
 - food/local_cuisine · main · 分数 29 · 区未知
@@ -1024,15 +1032,6 @@
 - 开放时间：—
 - 来源：https://zhuanti.mct.gov.cn/xcsshfghlxj/jpxl/detail/9155.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 阳朔悦榕庄福利画扇体验 · Fuli Fan Painting at Banyan Tree Yangshuo  `pl_gl_exp_gl_banyan_fuli_fan_painting`
-- experience/craft · main · 分数 26 · 区未知
-- 高德：只是第一条结果，请核对（阳朔悦榕庄酒店，福利镇镇东街168号，24.776057,110.562926）
-- 简介：在固定酒店项目里画一面扇子。 / Paint a fan with a programme rooted in Fuli’s craft tradition.
-- 开放时间：—
-- 来源：https://www.banyantree.com/cn/china/yangshuo/heritage-fan-painting
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔遇龙河竹筏漂游 · Yulong River Bamboo Rafting  `pl_gl_exp_gl_yulong_bamboo_raft`

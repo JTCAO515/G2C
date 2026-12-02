@@ -63,6 +63,69 @@
       }
     },
     {
+      "id": "pl_gl_duxiufeng_wangcheng",
+      "city": "guilin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "独秀峰·王城景区",
+      "name_en": "Solitary Beauty Peak and Jingjiang Princes' City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "秀峰区王城路1号",
+      "address_en": "1 Wangcheng Road, Xiufeng District",
+      "district_zh": "秀峰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.glwangcheng.com/jingqudaolan/",
+      "sources": [
+        "https://www.glwangcheng.com/jingqudaolan/",
+        "https://www.glwangcheng.com/",
+        "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35018"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从靖江王城的明代王府院落走到独秀峰山脚。",
+      "intro_short_en": "Explore the Ming palace courtyards at the foot of Solitary Beauty Peak.",
+      "intro_long_zh": "先走王城里的明代王府院落，再到独秀峰脚下看摩崖题刻。若想登山，现场确认台阶开放和最后登山时间。",
+      "intro_long_en": "Start in the Ming palace courtyards, then look for rock inscriptions at the base of the hill. If you plan to climb, check whether the steps are open.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.281648,
+          "lng": 110.299118
+        },
+        "amap_id": "B0305097KU",
+        "amap_name": "独秀峰·王城景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。运营方景区导览和文旅部名录均指秀峰区的独秀峰与王城合区，高德 B0305097KU 同名、王城路1号并落王城内。侧门或停车场的点未使用。"
+      }
+    },
+    {
       "id": "pl_gl_east_west_lane_shops",
       "city": "guilin",
       "category": "shopping",
@@ -113,6 +176,66 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "自治区发改和文旅公开规划明确东西巷为旅游休闲街区。高德实际地图为同名街区。商铺时段各自公示。"
+      }
+    },
+    {
+      "id": "pl_gl_exp_gl_banyan_fuli_fan_painting",
+      "city": "guilin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "阳朔悦榕庄住客福利画扇体验",
+      "name_en": "Fuli Fan Painting for Banyan Tree Yangshuo Guests",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "阳朔县福利镇镇东街168号阳朔悦榕庄前台（集合点）",
+      "address_en": "Meet at Banyan Tree Yangshuo reception, 168 Zhengdong Street, Fuli",
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.banyantree.com/cn/china/yangshuo/heritage-fan-painting"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/cn/china/yangshuo/heritage-fan-painting",
+      "sources": [
+        "https://www.banyantree.com/cn/china/yangshuo/heritage-fan-painting",
+        "https://www.banyantree.com/cn/china/yangshuo/location",
+        "https://www.banyantree.com/cn/china/yangshuo"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "悦榕庄住客可向前台预约，到福利镇手绘扇面。",
+      "intro_short_en": "Hotel guests can book a guided fan-painting visit in Fuli at reception.",
+      "intro_long_zh": "住客在阳朔悦榕庄前台预约，按酒店安排乘车到福利古镇的画扇工坊。工坊提供扇骨，可在匠人指导下绘制扇面。",
+      "intro_long_en": "Banyan Tree guests book at reception and take the hotel’s transfer to a Fuli workshop. Choose a fan frame and paint the paper with an artisan’s guidance.",
+      "booking": "required",
+      "booking_channel_zh": "阳朔悦榕庄前台（限住客）",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.776057,
+          "lng": 110.562926
+        },
+        "amap_id": "B0FFF6WKA2",
+        "amap_name": "阳朔悦榕庄酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。悦榕庄体验说明只面向住客，明确在酒店前台预约，再由酒店送到福利古镇工坊。地图选酒店同门牌且面向住客的集合点，正文区分工坊与集合地，不公开猜测工坊门牌。"
       }
     },
     {
@@ -240,6 +363,69 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "宋城自营官网确认实际驻演景区和购票入口；以景区专名核实高德，排除同名餐馆，地址保留运营方公布的游客到访路名。 千古情常态演出实际场次随日期而变，出发前在宋城官方售票处按日期核对。"
+      }
+    },
+    {
+      "id": "pl_gl_fuboshan",
+      "city": "guilin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "伏波山景区",
+      "name_en": "Fubo Hill",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "滨江路27号",
+      "address_en": "27 Binjiang Road, Guilin",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.glljsh.com/scenic/dcfb.html",
+      "sources": [
+        "https://www.glljsh.com/scenic/dcfb.html",
+        "https://www.glljsh.com/page/youkezhongxin.html",
+        "https://www.glljsh.com/"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "走访漓江边的伏波山石刻和还珠洞。",
+      "intro_short_en": "Visit rock inscriptions and Huanzhu Cave by the Li River.",
+      "intro_long_zh": "从滨江路进入伏波山，可沿江边看摩崖石刻与还珠洞。部分路线要走台阶，到场后按开放区域和天气安排行程。",
+      "intro_long_en": "Enter from Binjiang Road for the riverside rock carvings and Huanzhu Cave. Some paths have steps. Check which sections are open when you arrive.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.283391,
+          "lng": 110.303848
+        },
+        "amap_id": "B030501FFB",
+        "amap_name": "伏波山景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。两江四湖运营方本页列伏波山及还珠洞，游客咨询点列滨江路27号，2026年10月有运营更新；高德 B030501FFB 为同名景区同门牌，非单列无门牌的山峰。"
       }
     },
     {
