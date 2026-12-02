@@ -1120,6 +1120,70 @@
       }
     },
     {
+      "id": "pl_gz_exp_guangdong_ich_workshops",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广东省非物质文化遗产馆工坊",
+      "name_en": "Hands-On Crafts at Guangdong’s Heritage Museum",
+      "aliases_zh": [
+        "广东省非物质文化遗产馆",
+        "广东省非遗馆手作工坊"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区白鹅潭南路19号之二广东省非物质文化遗产馆",
+      "address_en": "Guangdong Intangible Cultural Heritage Museum, 19-2 Bai’etan South Road, Liwan, Guangzhou",
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+      "sources": [
+        "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html",
+        "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+        "https://www.gdmoa.org/Media_Center/Notice/2025/202501/t20250122_17967.html",
+        "https://gjjy.gduf.edu.cn/info/1063/2194.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "workshop",
+      "hours_zh": "馆区周二至周日09:00–17:00，工坊按当期安排",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+      "intro_short_zh": "在白鹅潭省非遗馆看广东工艺，工坊活动按馆方排期。",
+      "intro_short_en": "Check the schedule for hands-on crafts at the Bai’etan heritage museum.",
+      "intro_long_zh": "在白鹅潭大湾区艺术中心找广东省非遗馆。馆里可看香云纱等广东工艺，想参加手作先查开放场次和语言。线上预约不便时，可向馆方询问少量现场名额。",
+      "intro_long_en": "Find the Guangdong heritage museum at the Bai’etan arts centre. See regional crafts such as gambiered silk, and confirm workshop times and language before visiting. Ask the museum about limited walk-up reservations if needed.",
+      "booking": "required",
+      "booking_channel_zh": "白鹅潭大湾区艺术中心预约小程序，不便线上预约可先询馆方",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.101403,
+          "lng": 113.239316
+        },
+        "amap_id": "B0I3FMQ7BJ",
+        "amap_name": "广东省非物质文化遗产馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅目录核对白鹅潭南路19号之二及馆时，官方预约须知列不能线上预约人士的少量现场名额。广东金融学院国际教育学院记录2026年11月外国学生在该馆参加工坊。高德同门牌省非遗馆，工艺活动按馆方公告。"
+      }
+    },
+    {
       "id": "pl_gz_exp_guangdong_puppet_stage",
       "city": "guangzhou",
       "category": "experience",
@@ -1239,6 +1303,131 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "荔湾区博物馆资料确认恩宁路127号的馆内广福台展演；高德 weak 同一粤剧艺术博物馆与门牌，具体安排见馆方。 荔湾区2026公共文化设施表列馆时，演出节目单按月更新，节庆场次会调整。仅指定博物馆入馆时段。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_guangzhou_city_ich_workshop",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广州市文化馆非遗展教活动",
+      "name_en": "Heritage Demonstrations at Guangzhou Cultural Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市海珠区新滘中路288号广州市文化馆新馆",
+      "address_en": "Guangzhou Cultural Centre, 288 Xinjiao Middle Road, Haizhu, Guangzhou",
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html",
+        "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10424870.html",
+        "https://wglj.gz.gov.cn/ggfw/whl/bywhhdpq/content/post_11127675.html",
+        "https://wglj.gz.gov.cn/gkmlpt/content/10/10366/post_10366135.html",
+        "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_10695302.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "workshop",
+      "hours_zh": "馆区周二至周日09:00–17:30，周一闭馆，活动按当期公告",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10424870.html",
+      "intro_short_zh": "到广州市文化馆中心阁看广州非遗展，再按当期节目选体验。",
+      "intro_short_en": "See local crafts in the main pavilion. Check the schedule for hands-on sessions.",
+      "intro_long_zh": "到新滘中路288号的广州市文化馆，在中心阁看《花城百花开》常设非遗展。专题展会配套讲座或工艺体验，先预约参观，再按当期活动说明报名。",
+      "intro_long_en": "Visit the main pavilion at 288 Xinjiao Middle Road for the permanent Guangzhou heritage exhibition. Reserve your visit first, then check whether a craft session needs a separate booking.",
+      "booking": "required",
+      "booking_channel_zh": "广州市文化馆微信公众号预约进馆，活动另看当期安排",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.075673,
+          "lng": 113.329381
+        },
+        "amap_id": "B0IR9AP58S",
+        "amap_name": "广州市文化馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "主管部门目录给海珠新滘中路288号与馆区时段，长期展位于中心阁，官方12月排期入口可查活动。市文旅说明护照可用于预约。高德同名同门牌新馆，排除先烈中路旧点。 已有景点条目负责场馆名称，体验条目保留展教名称，高德锚定同一场馆。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_haisi_fu_dinner_show",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "黄埔《海丝赋》主题餐秀",
+      "name_en": "Maritime Silk Road Dinner Show in Huangpu",
+      "aliases_zh": [
+        "海丝赋·餐秀"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市黄埔区长洲岛金洲北路175号之四，隆平院士港二期",
+      "address_en": "Longping Academician Port Phase II, 175-4 Jinzhou North Road, Changzhou Island, Huangpu, Guangzhou",
+      "district_zh": "黄埔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html"
+        ]
+      },
+      "official_url": "https://www.hpculturegroup.com/page/12.htm",
+      "sources": [
+        "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html",
+        "https://www.hpculturegroup.com/page/12.htm",
+        "https://www.hp.gov.cn/gzjg/qzfgwhgzbm/qwhgdlyj/xxgk/content/post_10887951.html",
+        "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10905394.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在长洲岛边用餐边看海上丝路故事，先查餐秀当期档期。",
+      "intro_short_en": "See a maritime Silk Road dinner show on Changzhou Island. Check current dates.",
+      "intro_long_zh": "到长洲岛隆平院士港二期看《海丝赋》。舞台和席间表演讲广州港与海上贸易，餐食随所订场次。先核票种、菜单和当期语言安排。",
+      "intro_long_en": "Watch Hai Si Fu on Changzhou Island. Staged scenes tell stories of Guangzhou’s port and maritime trade while dinner is served. Check the ticket, menu and language arrangements before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": 80,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.076454,
+          "lng": 113.430724
+        },
+        "amap_id": "B0MGDCR7WR",
+        "amap_name": "海丝赋·餐秀",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "黄埔文化集团介绍演出约80分钟，黄埔文旅行政许可列至2026年底、金洲北路175号之四，市商务局公示地点为隆平院士港二期。实测高德同名同门牌餐秀。12月当期票和以后档期需向经营方核对，未填不明时段。"
       }
     },
     {

@@ -4311,19 +4311,22 @@
     {
       "id": "pl_gz_exp_guangdong_ich_workshops",
       "source_file": "C10/guangzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_exp_guangdong_ich_workshops",
         "city": "guangzhou",
         "category": "experience",
         "tier": "main",
-        "name_zh": "广东省非遗馆手作工坊",
+        "name_zh": "广东省非物质文化遗产馆工坊",
         "name_en": "Hands-On Crafts at Guangdong’s Heritage Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "广东省非物质文化遗产馆",
+          "广东省非遗馆手作工坊"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "广州市荔湾区白鹅潭南路19号之二广东省非物质文化遗产馆",
+        "address_en": "Guangdong Intangible Cultural Heritage Museum, 19-2 Bai’etan South Road, Liwan, Guangzhou",
+        "district_zh": "荔湾区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -4333,22 +4336,25 @@
             "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html"
           ]
         },
-        "official_url": "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html",
+        "official_url": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
         "sources": [
-          "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html"
+          "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html",
+          "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+          "https://www.gdmoa.org/Media_Center/Notice/2025/202501/t20250122_17967.html",
+          "https://gjjy.gduf.edu.cn/info/1063/2194.htm"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "workshop",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "在馆内按排期选香云纱或通草画等活动。",
-        "intro_short_en": "Look for traditional dyeing or pith painting at the museum.",
-        "intro_long_zh": "市政府介绍馆内有互动工坊，例如香云纱扎染和通草画。具体可参加的项目和年龄要求看馆方。",
-        "intro_long_en": "Check the programme to see which material visitors can work with. The city guide names dyed silk and pith painting as examples.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "hours_zh": "馆区周二至周日09:00–17:00，工坊按当期安排",
+        "hours_source": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10276258.html",
+        "intro_short_zh": "在白鹅潭省非遗馆看广东工艺，工坊活动按馆方排期。",
+        "intro_short_en": "Check the schedule for hands-on crafts at the Bai’etan heritage museum.",
+        "intro_long_zh": "在白鹅潭大湾区艺术中心找广东省非遗馆。馆里可看香云纱等广东工艺，想参加手作先查开放场次和语言。线上预约不便时，可向馆方询问少量现场名额。",
+        "intro_long_en": "Find the Guangdong heritage museum at the Bai’etan arts centre. See regional crafts such as gambiered silk, and confirm workshop times and language before visiting. Ask the museum about limited walk-up reservations if needed.",
+        "booking": "required",
+        "booking_channel_zh": "白鹅潭大湾区艺术中心预约小程序，不便线上预约可先询馆方",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -4356,17 +4362,25 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 23.122291,
-          "lng": 113.266174
+          "lat": 23.101403,
+          "lng": 113.239316
         },
-        "amap_id": "B0M60KL8QU",
-        "amap_name": "九曜非遗手工作坊",
+        "amap_id": "B0I3FMQ7BJ",
+        "amap_name": "广东省非物质文化遗产馆",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
+          {
+            "id": "B0I3FMQ7BJ",
+            "name": "广东省非物质文化遗产馆",
+            "address": "白鹅潭南路19号之二",
+            "type": "政府机构及社会团体;政府机关;省直辖市级政府及事业单位|科教文化服务;展览馆;展览馆",
+            "lat": 23.101403,
+            "lng": 113.239316
+          },
           {
             "id": "B0M60KL8QU",
             "name": "九曜非遗手工作坊",
@@ -4382,31 +4396,21 @@
             "type": "体育休闲服务;休闲场所;休闲场所",
             "lat": 22.937186,
             "lng": 113.356756
-          },
-          {
-            "id": "B0L3O9Z069",
-            "name": "海丝工坊国际交流中心",
-            "address": "员村二横路2号(天河公园地铁站B口步行270米)",
-            "type": "科教文化服务;科研机构;科研机构",
-            "lat": 23.122525,
-            "lng": 113.362525
           }
         ]
       },
       "score": {
-        "total": 23,
+        "total": 50,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 8,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_gz_exp_guangdong_puppet_stage",
@@ -4713,7 +4717,7 @@
     {
       "id": "pl_gz_exp_guangzhou_city_ich_workshop",
       "source_file": "C10/guangzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_exp_guangzhou_city_ich_workshop",
         "city": "guangzhou",
@@ -4723,9 +4727,9 @@
         "name_en": "Heritage Demonstrations at Guangzhou Cultural Centre",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "广州市海珠区新滘中路288号广州市文化馆新馆",
+        "address_en": "Guangzhou Cultural Centre, 288 Xinjiao Middle Road, Haizhu, Guangzhou",
+        "district_zh": "海珠区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -4737,20 +4741,24 @@
         },
         "official_url": "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html",
         "sources": [
-          "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html"
+          "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html",
+          "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10424870.html",
+          "https://wglj.gz.gov.cn/ggfw/whl/bywhhdpq/content/post_11127675.html",
+          "https://wglj.gz.gov.cn/gkmlpt/content/10/10366/post_10366135.html",
+          "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_10695302.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "workshop",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "园林式文化馆里看工艺展和配套活动。",
-        "intro_short_en": "Pair a craft exhibition with a scheduled activity at the cultural centre.",
-        "intro_long_zh": "市文化馆的非遗展示馆有专题展配套演出、讲座与体验。查当期项目后再选适合的活动。",
-        "intro_long_en": "Use the cultural centre’s programme to choose a hands-on or demonstration session alongside the heritage exhibition.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "hours_zh": "馆区周二至周日09:00–17:30，周一闭馆，活动按当期公告",
+        "hours_source": "https://wglj.gz.gov.cn/ggfw/whl/whcgylb/content/post_10424870.html",
+        "intro_short_zh": "到广州市文化馆中心阁看广州非遗展，再按当期节目选体验。",
+        "intro_short_en": "See local crafts in the main pavilion. Check the schedule for hands-on sessions.",
+        "intro_long_zh": "到新滘中路288号的广州市文化馆，在中心阁看《花城百花开》常设非遗展。专题展会配套讲座或工艺体验，先预约参观，再按当期活动说明报名。",
+        "intro_long_en": "Visit the main pavilion at 288 Xinjiao Middle Road for the permanent Guangzhou heritage exhibition. Reserve your visit first, then check whether a craft session needs a separate booking.",
+        "booking": "required",
+        "booking_channel_zh": "广州市文化馆微信公众号预约进馆，活动另看当期安排",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -4796,19 +4804,17 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 34,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
+          "sources": 10,
+          "complete": 8,
           "amap": 4
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_gz_exp_guangzhou_gray_moulding",
@@ -4913,7 +4919,7 @@
     {
       "id": "pl_gz_exp_haisi_fu_dinner_show",
       "source_file": "C10/guangzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_exp_haisi_fu_dinner_show",
         "city": "guangzhou",
@@ -4921,10 +4927,12 @@
         "tier": "main",
         "name_zh": "黄埔《海丝赋》主题餐秀",
         "name_en": "Maritime Silk Road Dinner Show in Huangpu",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "海丝赋·餐秀"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "广州市黄埔区长洲岛金洲北路175号之四，隆平院士港二期",
+        "address_en": "Longping Academician Port Phase II, 175-4 Jinzhou North Road, Changzhou Island, Huangpu, Guangzhou",
         "district_zh": "黄埔区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4935,24 +4943,26 @@
             "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html"
           ]
         },
-        "official_url": "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html",
+        "official_url": "https://www.hpculturegroup.com/page/12.htm",
         "sources": [
-          "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html",
-          "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html"
+          "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html",
+          "https://www.hpculturegroup.com/page/12.htm",
+          "https://www.hp.gov.cn/gzjg/qzfgwhgzbm/qwhgdlyj/xxgk/content/post_10887951.html",
+          "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10905394.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在黄埔体验海丝故事、音乐和用餐。",
-        "intro_short_en": "A dinner show in Huangpu built around Maritime Silk Road stories.",
-        "intro_long_zh": "黄埔区公布餐秀，结合表演、互动与餐饮。先查当期票是否含餐及哪些环节依赖中文。",
-        "intro_long_en": "Make an evening of a performance and meal in Huangpu. Read the event details for participation format and meal inclusions.",
+        "intro_short_zh": "在长洲岛边用餐边看海上丝路故事，先查餐秀当期档期。",
+        "intro_short_en": "See a maritime Silk Road dinner show on Changzhou Island. Check current dates.",
+        "intro_long_zh": "到长洲岛隆平院士港二期看《海丝赋》。舞台和席间表演讲广州港与海上贸易，餐食随所订场次。先核票种、菜单和当期语言安排。",
+        "intro_long_en": "Watch Hai Si Fu on Changzhou Island. Staged scenes tell stories of Guangzhou’s port and maritime trade while dinner is served. Check the ticket, menu and language arrangements before booking.",
         "booking": null,
         "booking_channel_zh": null,
-        "duration_minutes": null,
+        "duration_minutes": 80,
         "language_support": null,
         "price_cny": null
       },
@@ -4968,7 +4978,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0MGDCR7WR",
@@ -4997,19 +5007,17 @@
         ]
       },
       "score": {
-        "total": 28,
+        "total": 47,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 4
+          "complete": 5,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_gz_exp_jixiangfang_nanyue",

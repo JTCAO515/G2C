@@ -1962,6 +1962,14 @@
 - 来源：https://www.gbiac.net/guide/lost_found?urlKey=lost-found
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 广东省非物质文化遗产馆工坊 · Hands-On Crafts at Guangdong’s Heritage Museum  `pl_gz_exp_guangdong_ich_workshops`
+- experience/workshop · main · 分数 50 · 荔湾区
+- 高德：名称一致（广东省非物质文化遗产馆，白鹅潭南路19号之二，23.101403,113.239316）
+- 简介：在白鹅潭省非遗馆看广东工艺，工坊活动按馆方排期。 / Check the schedule for hands-on crafts at the Bai’etan heritage museum.
+- 开放时间：馆区周二至周日09:00–17:00，工坊按当期安排
+- 来源：https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 中国银行广州东晓南路支行 · —  `pl_gz_service_4d1b5d148a94`
 - service/exchange · main · 分数 49 · 海珠区
 - 高德：名称一致（中国银行(广州东晓南路支行)，芳草轩南3门西70米(南洲地铁站D口步行240米)，23.067205,113.29803）
@@ -1995,6 +2003,14 @@
 - 简介：从广州塔旁走上海心桥，沿珠江到海心沙看夜景。 / Cross Haixin Bridge beside Canton Tower for an evening walk toward Haixinsha.
 - 开放时间：海心桥每日07:00–23:00，22:45停止上桥；临时管制看当日公告。
 - 来源：https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 黄埔《海丝赋》主题餐秀 · Maritime Silk Road Dinner Show in Huangpu  `pl_gz_exp_haisi_fu_dinner_show`
+- experience/show · main · 分数 47 · 黄埔区
+- 高德：名称一致（海丝赋·餐秀，金洲北路175号之四(长洲地铁站C口步行230米)，23.076454,113.430724）
+- 简介：在长洲岛边用餐边看海上丝路故事，先查餐秀当期档期。 / See a maritime Silk Road dinner show on Changzhou Island. Check current dates.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 广州塔东广场（咨询） · Canton Tower Tourist Information Center  `pl_gz_service_9fbc5433fb2c`
@@ -2060,6 +2076,14 @@
 - 简介：到同福西附近的剧场看岭南木偶戏 / See Guangdong puppetry at a theatre near Tongfuxi
 - 开放时间：—
 - 来源：https://www.haizhu.gov.cn/gzhzwglt/gkmlpt/content/10/10961/post_10961637.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州市文化馆非遗展教活动 · Heritage Demonstrations at Guangzhou Cultural Centre  `pl_gz_exp_guangzhou_city_ich_workshop`
+- experience/workshop · main · 分数 34 · 海珠区
+- 高德：只是第一条结果，请核对（广州市文化馆，新滘中路288号，23.075673,113.329381）
+- 简介：到广州市文化馆中心阁看广州非遗展，再按当期节目选体验。 / See local crafts in the main pavilion. Check the schedule for hands-on sessions.
+- 开放时间：馆区周二至周日09:00–17:30，周一闭馆，活动按当期公告
+- 来源：https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 白云机场 T2 联合货币出发厅网点 · United Money Currency Exchange at Baiyun Airport T2 Departures  `pl_gz_service_38b28c5d058f`
@@ -2138,21 +2162,14 @@
 - 来源：https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 花城广场旅游信息咨询中心 · Huacheng Square Tourist Information Center  `pl_gz_service_5d4b8f50eec2`
 - service/visitor_center · main · 分数 31 · 天河区
 - 高德：只是第一条结果，请核对（猎德现代化都市旅游区游客中心，花城汇南区(花城大道地铁站B口步行70米)，23.118085,113.324604）
 - 简介：在花城广场第二少年宫东侧找旅游咨询点。 / Find the visitor desk east of the Second Children’s Palace at Huacheng Square.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_10585686.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 黄埔《海丝赋》主题餐秀 · Maritime Silk Road Dinner Show in Huangpu  `pl_gz_exp_haisi_fu_dinner_show`
-- experience/show · main · 分数 28 · 黄埔区
-- 高德：只是第一条结果，请核对（海丝赋·餐秀，金洲北路175号之四(长洲地铁站C口步行230米)，23.076454,113.430724）
-- 简介：在黄埔体验海丝故事、音乐和用餐。 / A dinner show in Huangpu built around Maritime Silk Road stories.
-- 开放时间：—
-- 来源：https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 沙湾古镇广东音乐与飘色文化 · Guangdong Music and Piaose Heritage at Shawan  `pl_gz_exp_shawan_music_piaose_heritage`
@@ -2163,8 +2180,6 @@
 - 来源：https://sw.gz.gov.cn/xxgk/jyta/content/post_10443423.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 广州南站到达厅旅游信息咨询中心 · —  `pl_gz_service_28fff6afab72`
 - service/visitor_center · main · 分数 26 · 番禺区
@@ -2226,30 +2241,12 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 广东省非遗馆手作工坊 · Hands-On Crafts at Guangdong’s Heritage Museum  `pl_gz_exp_guangdong_ich_workshops`
-- experience/workshop · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（九曜非遗手工作坊，北京街道教育路九曜坊32号1层，23.122291,113.266174）
-- 简介：在馆内按排期选香云纱或通草画等活动。 / Look for traditional dyeing or pith painting at the museum.
-- 开放时间：—
-- 来源：https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 广辉广彩传承基地广彩体验 · Canton Porcelain Painting at Guanghui  `pl_gz_exp_guanghui_porcelain`
 - experience/craft · main · 分数 23 · 区未知
 - 高德：只是第一条结果，请核对（广辉彩瓷非遗广彩体验馆，恩宁路121号101房(粤剧艺术博物馆西南门旁)，23.114557,113.237921）
 - 简介：在固定工坊了解广彩瓷绘与烧制。 / Explore Canton porcelain painting at a dedicated workshop.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 广州市文化馆非遗展教活动 · Heritage Demonstrations at Guangzhou Cultural Centre  `pl_gz_exp_guangzhou_city_ich_workshop`
-- experience/workshop · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（广州市文化馆，新滘中路288号，23.075673,113.329381）
-- 简介：园林式文化馆里看工艺展和配套活动。 / Pair a craft exhibition with a scheduled activity at the cultural centre.
-- 开放时间：—
-- 来源：https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
