@@ -2287,16 +2287,13 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://epaper.guilinlife.com/glrbh5/glrb/20260311/Page03BC.htm"
-          ]
+          "evidence": []
         },
         "official_url": "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
         "sources": [
           "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
           "https://m.qlgl.gov.cn/article-3-66536-1.html",
-          "https://epaper.guilinlife.com/glrbh5/glrb/20260311/Page03BC.htm",
-          "https://epaper.guilinlife.com/glrbh5/glrb/20260826/Page07BC.htm"
+          "https://wlt.gxzf.gov.cn/zfxxgk/fdzdgknr/tzgg/P020220331392676067638.pdf"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -5692,15 +5689,14 @@
         "sources": [
           "https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml",
           "https://www.gxgllib.org.cn/fwzn/show-178.html",
-          "https://gx.people.com.cn/n2/2021/1004/c179435-34943415.html",
-          "https://epaper.guilinlife.com/glwbh5/glwb/20250826/Page08BC.htm"
+          "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/201705/t20170519_789965.htm"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
-        "hours_zh": "周二至周日09:00–17:00，16:30停止入馆。周一闭馆，国家法定节假日另看馆方公告。",
-        "hours_source": "https://gx.people.com.cn/n2/2021/1004/c179435-34943415.html",
+        "hours_zh": null,
+        "hours_source": null,
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -5757,12 +5753,12 @@
         ]
       },
       "score": {
-        "total": 46,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 4,
+          "complete": 3,
           "amap": 20
         },
         "external_used": false
@@ -5985,7 +5981,6 @@
         "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
         "sources": [
           "https://www.12306.cn/mormhweb//hyfw/yyzfwdh/",
-          "https://news.guilinlife.com/article/5lhcb535ce737aaf7e89.html",
           "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
           "https://www.liriver.com.cn/page/article/lyfw.jtcx",
           "https://www.12306.cn/en/faq.html?item=1"
@@ -6088,7 +6083,6 @@
         "sources": [
           "https://www.liriver.com.cn/page/article/lyfw.jtcx",
           "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
-          "https://news.guilinlife.com/article/5lhcb535ce737aaf7e89.html",
           "https://www.12306.cn/en/faq.html?item=1"
         ],
         "checked_on": "2026-12-02",
@@ -6187,9 +6181,7 @@
         "foreigner_signals": null,
         "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
         "sources": [
-          "https://www.thepaper.cn/newsDetail_forward_34385290",
           "https://www.liriver.com.cn/page/article/lyfw.jtcx",
-          "https://epaper.guilinlife.com/glrbh5/glrb/20260416/Articel04002NR.htm",
           "https://www.12306.cn/en/faq.html?item=1"
         ],
         "checked_on": "2026-12-02",
@@ -8647,7 +8639,7 @@
     {
       "id": "pl_gl_laodongjiang_mifen",
       "source_file": "C8/guilin-food.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_gl_laodongjiang_mifen",
         "city": "guilin",
@@ -10532,8 +10524,7 @@
         "official_url": "https://www.mingguimifen.cn/about/",
         "sources": [
           "https://www.mingguimifen.cn/about/",
-          "https://guangxi.chinatax.gov.cn/guilin/gzdt_15104/xjgzdt_15106/202603/t20260313_430359.html",
-          "https://epaper.guilinlife.com/glrbh5/glrb/20250204/Articel01001NR.htm"
+          "https://www.mingguimifen.cn/store/"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",

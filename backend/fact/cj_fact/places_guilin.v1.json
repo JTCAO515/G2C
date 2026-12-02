@@ -79,16 +79,13 @@
         "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
-        "evidence": [
-          "https://epaper.guilinlife.com/glrbh5/glrb/20260311/Page03BC.htm"
-        ]
+        "evidence": []
       },
       "official_url": "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
       "sources": [
         "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
         "https://m.qlgl.gov.cn/article-3-66536-1.html",
-        "https://epaper.guilinlife.com/glrbh5/glrb/20260311/Page03BC.htm",
-        "https://epaper.guilinlife.com/glrbh5/glrb/20260826/Page07BC.htm"
+        "https://wlt.gxzf.gov.cn/zfxxgk/fdzdgknr/tzgg/P020220331392676067638.pdf"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -115,7 +112,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "广西发改委列为旅游商业街，秀峰当地公开材料确认到访与商铺运营，地图 close 为东西巷本体及解放东路门牌。 街区内各店和展馆独立营业，未填写一个统一时段。"
+        "note": "自治区发改和文旅公开规划明确东西巷为旅游休闲街区。高德实际地图为同名街区。商铺时段各自公示。"
       }
     },
     {
@@ -329,15 +326,14 @@
       "sources": [
         "https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml",
         "https://www.gxgllib.org.cn/fwzn/show-178.html",
-        "https://gx.people.com.cn/n2/2021/1004/c179435-34943415.html",
-        "https://epaper.guilinlife.com/glwbh5/glwb/20250826/Page08BC.htm"
+        "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/201705/t20170519_789965.htm"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00–17:00，16:30停止入馆。周一闭馆，国家法定节假日另看馆方公告。",
-      "hours_source": "https://gx.people.com.cn/n2/2021/1004/c179435-34943415.html",
+      "hours_zh": null,
+      "hours_source": null,
       "ticket": {
         "booking": null,
         "passport_required": null,
@@ -367,7 +363,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市府文博名录列临桂区平桂西路一院两馆，图书馆来访指南支持同址。高德 exact 为博物馆主体，与停车处区分。 人民日报采访的临桂馆常规时段与桂林晚报和近期桂博活动通告一致，假期另看公告。"
+        "note": "文旅部载新馆，桂林市文博名录和广西桂林图书馆到访说明支持临桂区平桂西路一院两馆。高德为馆主体。馆方时段页未能以HTTPS读回，暂留时段空值。"
       }
     },
     {
@@ -387,7 +383,6 @@
       "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
       "sources": [
         "https://www.12306.cn/mormhweb//hyfw/yyzfwdh/",
-        "https://news.guilinlife.com/article/5lhcb535ce737aaf7e89.html",
         "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
         "https://www.liriver.com.cn/page/article/lyfw.jtcx",
         "https://www.12306.cn/en/faq.html?item=1"
@@ -429,7 +424,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+        "note": "漓江景区及桂林机场公开交通信息核桂林北站，铁路部门说明外宾可用证件。高德精确为叠彩区北辰路的桂林北站。"
       }
     },
     {
@@ -450,7 +445,6 @@
       "sources": [
         "https://www.liriver.com.cn/page/article/lyfw.jtcx",
         "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
-        "https://news.guilinlife.com/article/5lhcb535ce737aaf7e89.html",
         "https://www.12306.cn/en/faq.html?item=1"
       ],
       "checked_on": "2026-12-02",
@@ -490,7 +484,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+        "note": "漓江景区运营方和桂林机场均列桂林站接驳，12306解释外宾证件。高德定位中山南路39号同一铁路站。"
       }
     },
     {
@@ -509,9 +503,7 @@
       "foreigner_signals": null,
       "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
       "sources": [
-        "https://www.thepaper.cn/newsDetail_forward_34385290",
         "https://www.liriver.com.cn/page/article/lyfw.jtcx",
-        "https://epaper.guilinlife.com/glrbh5/glrb/20260416/Articel04002NR.htm",
         "https://www.12306.cn/en/faq.html?item=1"
       ],
       "checked_on": "2026-12-02",
@@ -551,7 +543,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+        "note": "漓江景区运营方公开交通信息列桂林西站，12306说明外宾证件。高德精确为灵川县定江镇西站东路同一铁路站。"
       }
     },
     {
@@ -688,68 +680,6 @@
       }
     },
     {
-      "id": "pl_gl_laodongjiang_mifen",
-      "city": "guilin",
-      "category": "food",
-      "tier": "main",
-      "name_zh": "老东江米粉（施家园路店）",
-      "name_en": "Lao Dongjiang Rice Noodles",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "七星区龙隐路3号",
-      "address_en": null,
-      "district_zh": "七星区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://epaper.guilinlife.com/glrbh5/glrb/20261005/Articel01004NR.htm"
-        ]
-      },
-      "official_url": "https://guangxi.chinatax.gov.cn/guilin/gzdt_15104/xjgzdt_15106/202603/t20260313_430359.html",
-      "sources": [
-        "https://guangxi.chinatax.gov.cn/guilin/gzdt_15104/xjgzdt_15106/202603/t20260313_430359.html",
-        "https://epaper.guilinlife.com/glwbh5/glwb/20240511/Page04BC.htm",
-        "https://epaper.guilinlife.com/glrbh5/glrb/20261005/Articel01004NR.htm",
-        "https://epaper.guilinlife.com/glwbh5/glwb/20240930/Articel03001NR.htm"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "medium",
-      "notes": null,
-      "subcategory": "local_cuisine",
-      "hours_zh": null,
-      "hours_source": null,
-      "intro_short_zh": "到施家园街区找老东江米粉店，点一碗卤菜粉。",
-      "intro_short_en": "Order Guilin rice noodles with braised toppings at the Shijiayuan branch.",
-      "intro_long_zh": "到龙隐路3号的施家园店，看菜单选卤菜粉。配料常有卤肉，忌口时先问店员。",
-      "intro_long_en": "Head to the Shijiayuan branch at 3 Longyin Road for a bowl of rice noodles. Ask about the braised toppings if you avoid any meats.",
-      "cuisine_zh": "桂林及广西风味",
-      "price_per_person_cny": null,
-      "english_menu": null,
-      "halal": null,
-      "vegetarian_friendly": null,
-      "reservation_needed": null,
-      "location": {
-        "gcj02": {
-          "lat": 25.269869,
-          "lng": 110.305392
-        },
-        "amap_id": "B0FFHU3EQB",
-        "amap_name": "老东江米粉(施家园路店)",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "税务部门2026年到访确认七星区同品牌在营，桂林日报定位施家园门店；高德复查指向龙隐路3号的同一分店，排除原匹配到的临桂同名店。"
-      }
-    },
-    {
       "id": "pl_gl_liangjiang_airport",
       "city": "guilin",
       "category": "hub",
@@ -840,8 +770,7 @@
       "official_url": "https://www.mingguimifen.cn/about/",
       "sources": [
         "https://www.mingguimifen.cn/about/",
-        "https://guangxi.chinatax.gov.cn/guilin/gzdt_15104/xjgzdt_15106/202603/t20260313_430359.html",
-        "https://epaper.guilinlife.com/glrbh5/glrb/20250204/Articel01001NR.htm"
+        "https://www.mingguimifen.cn/store/"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -874,7 +803,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "经营方确认三里店骖鸾路口为本品牌起点，2026税务走访及地方报道定位同一街口，真实高德命中骖鸾总店。"
+        "note": "品牌官网确认明桂米粉经营内容和门店入口，实测高德选骖鸾路金桂苑总店。游客可在同址核对店招和菜单，暂留时段空值。"
       }
     },
     {

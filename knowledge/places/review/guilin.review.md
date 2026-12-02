@@ -33,7 +33,7 @@
 - 高德：名称一致（桂林西站，定江镇西站东路，25.354791,110.267016）
 - 简介：— / —
 - 开放时间：—
-- 来源：https://www.thepaper.cn/newsDetail_forward_34385290
+- 来源：https://www.liriver.com.cn/page/article/lyfw.jtcx
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔站 · Yangshuo Railway Station  `pl_gl_yangshuo_railway`
@@ -179,6 +179,7 @@
 - 简介：到漓江东岸走七星景区，沿步道看花桥和骆驼山。 / Walk past Flower Bridge and Camel Hill in Seven Star Park on the Li River’s east bank.
 - 开放时间：3–11月06:00–19:30，12月至次年2月06:30–19:00。园内单独场馆看当期公告。
 - 来源：https://www.glqxjq.cn/page/about.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔 Breeze 烹饪课 · Yangshuo Breeze Cooking Class  `pl_gl_exp_gl_breeze_cooking_class`
@@ -188,14 +189,6 @@
 - 开放时间：—
 - 来源：https://hiyangshuo.com/travel/CookingCourses.html
 - 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 桂林博物馆 · Guilin Museum  `pl_gl_guilin_bowuguan`
-- attraction/museum · main · 分数 46 · 临桂区
-- 高德：名称一致（桂林博物馆，平桂西路，25.245323,110.164615）
-- 简介：到临桂区看桂林的器物和城市历史 / Explore Guilin’s history and objects at the Lingui museum
-- 开放时间：周二至周日09:00–17:00，16:30停止入馆。周一闭馆，国家法定节假日另看馆方公告。
-- 来源：https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林秀峰希尔顿欢朋酒店 · Hampton by Hilton Guilin Xiufeng  `pl_gl_hampton_xiufeng`
@@ -222,6 +215,8 @@
 - 开放时间：—
 - 来源：https://www.mingguimifen.cn/about/
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 桂林万象城 · Guilin MixC  `pl_gl_mixc_guilin`
 - shopping/mall · main · 分数 46 · 秀峰区
@@ -273,6 +268,15 @@
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/kwldp-four-points-guilin-central/overview/
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 桂林博物馆 · Guilin Museum  `pl_gl_guilin_bowuguan`
+- attraction/museum · main · 分数 45 · 临桂区
+- 高德：名称一致（桂林博物馆，平桂西路，25.245323,110.164615）
+- 简介：到临桂区看桂林的器物和城市历史 / Explore Guilin’s history and objects at the Lingui museum
+- 开放时间：—
+- 来源：https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林中心智选假日酒店 · Holiday Inn Express Guilin City Center  `pl_gl_hiex_city_center_gl`
@@ -364,6 +368,7 @@
 - 简介：灯光照亮大溶洞里的岩柱和石幔 / Lighting reveals columns and flowstone inside a broad limestone cave
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 日月双塔 · Sun and Moon Pagodas  `pl_gl_riyue_shuangta`
@@ -372,6 +377,7 @@
 - 简介：杉湖上的两座塔在夜间倒映水面 / Two towers cast evening reflections across Shan Lake
 - 开放时间：—
 - 来源：https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202211/t20221107_937279.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 兴坪古镇 · Xingping Ancient Town  `pl_gl_xingping`
@@ -380,6 +386,7 @@
 - 简介：老镇临着漓江曲流和峰林 / A historic town sits beside a bend in the Li River
 - 开放时间：—
 - 来源：https://www.mct.gov.cn/whzx/qgwhxxlb/gx/202303/t20230314_940509.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔西街 · West Street, Yangshuo  `pl_gl_yangshuo_xijie`
@@ -388,6 +395,7 @@
 - 简介：阳朔城区夜间适合散步的商业巷 / A central Yangshuo street fills with visitors in the evening
 - 开放时间：—
 - 来源：https://zwgk.mct.gov.cn/zfxxgkml/zykf/202303/t20230301_939439.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 姐妹酸店 · Jiemei Pickled Fruit Shop  `pl_gl_jiemei_pickles`
@@ -424,6 +432,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 阿秀桂林米粉 · Axiu Guilin Rice Noodles  `pl_gl_axiu_mifen`
 - food/local_cuisine · main · 分数 40 · 区未知
 - 高德：名称一致（阿秀桂林米粉，夏翟鸟大厦北侧140米，25.322077,110.310588）
@@ -438,6 +448,7 @@
 - 简介：登石阶可从高处望向桂林城和漓江 / Stone stairs lead to views across the city and the Li River
 - 开放时间：—
 - 来源：https://www.glljsh.com/scenic/dcfb.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 伏波山 · Fubo Hill  `pl_gl_fuboshan`
@@ -446,6 +457,7 @@
 - 简介：贴着漓江的岩山有洞口及石刻遗存 / A rock hill by the Li River holds caves and historic carvings
 - 开放时间：—
 - 来源：https://www.glljsh.com/scenic/dcfb.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂海碑林博物馆 · Guihai Forest of Steles Museum  `pl_gl_guihai_beilin`
@@ -454,6 +466,7 @@
 - 简介：在龙隐路看岩壁刻字和馆藏碑石 / See rock inscriptions and stone tablets on Longyin Road
 - 开放时间：—
 - 来源：https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林美术馆 · Guilin Art Museum  `pl_gl_guilin_meishuguan`
@@ -462,6 +475,7 @@
 - 简介：适合在山水游览中穿插的室内展馆 / An indoor gallery makes a change of pace between outdoor visits
 - 开放时间：—
 - 来源：https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 洪荒老桂林米粉 · Honghuang Old Guilin Rice Noodles  `pl_gl_huango_mifen`
@@ -486,6 +500,7 @@
 - 简介：江边岩洞像象鼻搭着水面 / An arch in the riverside hill resembles an elephant's trunk
 - 开放时间：景区官网公示07:00–21:00，各门通行和临时调整看当日公告。
 - 来源：https://www.glljsh.com/post/13772.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林千古情景区 · Guilin Romance Park  `pl_gl_yangshuo_qianguqing`
@@ -494,6 +509,7 @@
 - 简介：阳朔的主题街区可以搭配现场演出 / A themed district in Yangshuo offers staged performances
 - 开放时间：—
 - 来源：https://www.songcn.com/yc/park/8
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 穿山景区 · Chuan Hill Scenic Area  `pl_gl_chuanshan`
@@ -502,6 +518,7 @@
 - 简介：临水岩山与洞穴组成一处短郊游 / A hill by the water and its caves make a short outing
 - 开放时间：—
 - 来源：http://www.glxsqzf.gov.cn/ggfw/cycxfw/wtly/t26699110.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大圩古镇 · Daxu Ancient Town  `pl_gl_dawei_guzhen`
@@ -510,6 +527,7 @@
 - 简介：漓江岸边老镇由石板街串过民居 / Stone lanes pass old homes in a market town beside the Li River
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 东漓古村景区 · Dongli Historic Village  `pl_gl_dongli`
@@ -518,6 +536,7 @@
 - 简介：古村式场景中体验传统生活与工艺 / Village settings offer a look at traditional crafts and daily life
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 独秀峰·王城景区 · Solitary Beauty Peak and Jingjiang Princes' City  `pl_gl_duxiufeng_wangcheng`
@@ -526,6 +545,7 @@
 - 简介：王城院落与独秀峰集中在老城区 / Historic courts and a tall isolated peak share a city-center site
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林东西巷 · Guilin East–West Alley  `pl_gl_east_west_lane_shops`
@@ -542,6 +562,7 @@
 - 简介：以桂花产品和工艺为主题的体验园 / An experience park explores products and crafts associated with osmanthus
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔卡尤玛尼斯度假酒店 · Kayumanis Yangshuo Private Villa & Spa  `pl_gl_kayumanis_yangshuo`
@@ -568,6 +589,7 @@
 - 简介：古渠在兴安把水路与石构工程连起来 / An ancient canal in Xing'an preserves historic stone engineering
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 十里画廊 · Ten-Mile Gallery, Yangshuo  `pl_gl_shili_hualang`
@@ -576,6 +598,7 @@
 - 简介：阳朔郊道串起田野、岩峰和村落 / A route outside Yangshuo links villages, fields and karst peaks
 - 开放时间：—
 - 来源：https://zhuanti.mct.gov.cn/xcsshfghlxj/jpxl/detail/9155.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林尧山景区 · Yao Mountain Scenic Area  `pl_gl_yaoshan`
@@ -584,6 +607,7 @@
 - 简介：桂林东侧登高可望向成片峰林 / A hill east of the city overlooks a landscape of karst peaks
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 正阳步行街 · Zhengyang Pedestrian Street  `pl_gl_zhengyanglu`
@@ -592,6 +616,7 @@
 - 简介：桂林城区集中的步行店铺路段 / Shops and food stalls line a pedestrian street in central Guilin
 - 开放时间：—
 - 来源：https://www.gxzx.gov.cn/index.php?a=show&c=index&catid=61&id=29408&m=content
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔糖舍 · Aurua Yangshuo Sugar House, a Member of Design Hotels  `pl_gl_aurua_sugar_house`
@@ -618,6 +643,7 @@
 - 简介：喀斯特山峰沿着漓江水道层层展开 / Karst peaks rise in layers along the Li River
 - 开放时间：—
 - 来源：https://www.liriver.org.cn/page/article/zjlj.ljjj
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔胜地河畔餐厅 · Yangshuo Mountain Retreat Restaurant  `pl_gl_mountain_retreat_dining`
@@ -627,6 +653,8 @@
 - 开放时间：—
 - 来源：https://www.yangshuomountainretreat.com/dining.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
 
 ### 派柏·云酒店（桂林火车站万象城店） · Pebble Motel Guilin Railway Station MixC  `pl_gl_pebble_mixc`
 - hotel/hotel · main · 分数 37 · 区未知
@@ -804,6 +832,7 @@
 - 简介：从洞穴考古看桂林较早的定居生活 / Cave archaeology illustrates early settlement in Guilin
 - 开放时间：—
 - 来源：https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 两江四湖夜游船 · Two Rivers and Four Lakes Night Cruise  `pl_gl_exp_gl_two_rivers_four_lakes`
@@ -821,6 +850,7 @@
 - 简介：河边的榕树为低处游览提供树荫 / A large banyan provides shade near the river
 - 开放时间：—
 - 来源：https://zhuanti.mct.gov.cn/xcsshfghlxj/jpxl/detail/9155.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔传统太极学校体验课 · Tai Chi at Yangshuo Traditional Tai Chi School  `pl_gl_exp_gl_yangshuo_jima_taichi`
@@ -837,7 +867,10 @@
 - 简介：荔浦溶洞里可以近看石钟乳和岩层 / Stalactites and layered rock line a cave in Lipu
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 5 批
 
 ### 大师傅啤酒鱼形象店 · Dashifu Beer Fish Signature Outlet  `pl_gl_dashifu_beer_fish`
 - food/local_cuisine · main · 分数 29 · 区未知
@@ -853,6 +886,7 @@
 - 简介：从水面走过桂林城区的桥和湖岸夜景 / An evening boat trip passes bridges and illuminated lakeshores in Guilin
 - 开放时间：—
 - 来源：https://glljsh.com/page/aboutus.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 能仁山素食餐厅 · Nengren Shan Vegetarian Restaurant  `pl_gl_nengren_vegetarian`
@@ -954,6 +988,7 @@
 - 简介：旧机场环境与展陈讲述飞虎队历史 / A former airfield and its exhibitions tell the Flying Tigers story
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 江头村 · Jiangtou Historic Village  `pl_gl_jiangtou`
@@ -962,6 +997,7 @@
 - 简介：灵川老村里的青砖房屋与巷道 / Brick homes and narrow lanes form a historic village in Lingchuan
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 千草糖甜品 · Qiancaotang Desserts  `pl_gl_qian_cao_tang`
@@ -978,6 +1014,7 @@
 - 简介：漓江旁可从街上辨认的传统楼阁 / A traditional tower rises beside the city reach of the Li River
 - 开放时间：—
 - 来源：https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202610/t20261027_27565973.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔遇龙河竹筏 · Yulong River Bamboo Rafting  `pl_gl_yulonghe`
@@ -986,6 +1023,7 @@
 - 简介：从竹筏上看田野间的低缓河道 / A raft trip follows a gentle river among fields and karst hills
 - 开放时间：—
 - 来源：https://zhuanti.mct.gov.cn/xcsshfghlxj/jpxl/detail/9155.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔悦榕庄福利画扇体验 · Fuli Fan Painting at Banyan Tree Yangshuo  `pl_gl_exp_gl_banyan_fuli_fan_painting`
@@ -1047,6 +1085,8 @@
 - 来源：https://www.marriott.com/en-us/hotels/kwlfp-four-points-guilin-lingui/dining/
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 6 批
+
 ### 龙脊梯田农耕文化步行 · Longji Rice Terrace Farming Heritage Walk  `pl_gl_exp_gl_longji_agricultural_walk`
 - experience/cultural_walk · main · 分数 24 · 区未知
 - 高德：高德没找到
@@ -1078,6 +1118,7 @@
 - 简介：城内馆舍收藏李宗仁相关历史材料 / A city exhibition hall presents material about Li Zongren
 - 开放时间：—
 - 来源：https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔悦榕庄明月全日餐厅 · Ming Yue at Banyan Tree Yangshuo  `pl_gl_mingyue_yangshuo`
@@ -1176,6 +1217,7 @@
 - 简介：老城巷道和院落适合夜间步行 / Historic lanes and courtyard fronts make a short evening walk
 - 开放时间：—
 - 来源：https://www.gxzx.gov.cn/index.php?a=show&c=index&catid=61&id=29408&m=content
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 冠岩景区 · Crown Cave Scenic Area  `pl_gl_guanyan`
@@ -1184,6 +1226,7 @@
 - 简介：漓江边洞穴有水与岩层形成的空间 / A riverside cave contains chambers shaped by rock and water
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 古东瀑布景区 · Gudong Waterfalls  `pl_gl_gudong_pubu`
@@ -1192,6 +1235,7 @@
 - 简介：林地中有一层层落差不高的瀑布 / Water spills down a series of short drops in the forest
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 龙脊梯田 · Longji Rice Terraces  `pl_gl_longji_titian`
@@ -1200,6 +1244,7 @@
 - 简介：层层梯田沿龙胜山脊延展开来 / Terraces follow the contours of the Longsheng hills
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南溪山景区 · Nanxi Mountain Scenic Area  `pl_gl_nanxishan`
@@ -1208,6 +1253,7 @@
 - 简介：南城两峰下可沿水边与石路散步 / Water and stone paths run below two peaks in southern Guilin
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林世外桃源旅游区 · Shiwaitaoyuan Scenic Area  `pl_gl_shiwai_taoyuan`
@@ -1216,6 +1262,7 @@
 - 简介：村落与水系组合成可停留的游览区 / Village settings and waterways create a leisurely visitor stop
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 桂林西山景区 · Guilin West Hill Scenic Area  `pl_gl_xishan`
@@ -1224,6 +1271,7 @@
 - 简介：林间山路和山石遗存适合慢走 / Wooded slopes and historic rock features invite an easy walk
 - 开放时间：—
 - 来源：https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 印象·刘三姐山水实景演出 · Impression Liu Sanjie Outdoor Show  `pl_gl_yinxiang_liusanjie`
@@ -1232,6 +1280,7 @@
 - 简介：在漓江与田家河交汇处观看山水演出 / An outdoor show uses the Li River landscape as its backdrop
 - 开放时间：—
 - 来源：https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/gx/202401/t20240109_950733.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 月亮山 · Moon Hill  `pl_gl_yueliangshan`
@@ -1240,6 +1289,7 @@
 - 简介：岩山顶上的圆形洞口从远处就能看见 / A broad opening marks the top of this limestone hill
 - 开放时间：—
 - 来源：https://zhuanti.mct.gov.cn/xcsshfghlxj/jpxl/detail/9155.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 阳朔西街民俗夜间步行 · Yangshuo West Street Evening Walk  `pl_gl_exp_gl_west_street_evening_walk`
@@ -1250,6 +1300,8 @@
 - 来源：https://epaper.guilinlife.com/glwbh5/glwb/20261009/Page07BC.htm
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 7 批
 
 ### 桂林叠彩漓江希尔顿花园酒店 · Hilton Garden Inn Guilin Diecai Li River  `pl_gl_hgi_diecai_li_river`
 - hotel/international_brand · backup · 分数 56 · 叠彩区
@@ -1456,6 +1508,8 @@
 - 来源：https://news.guilinlife.com/article/5kxude438e95ed1baab9.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 东西巷「三姐有戏」油茶体验 · Oil Tea Experience at Sanjie Youxi  `pl_gl_exp_gl_sanjie_oil_tea_centre`
 - experience/tea · backup · 分数 15 · 区未知
