@@ -1306,6 +1306,67 @@
       }
     },
     {
+      "id": "pl_gz_exp_guanghui_porcelain",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "广辉彩瓷非遗广彩体验馆",
+      "name_en": "Guanghui Canton Porcelain Studio",
+      "aliases_zh": [
+        "广辉彩瓷工作室"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区恩宁路121号101房，粤剧艺术博物馆西南门旁",
+      "address_en": "Room 101, 121 Enning Road, beside the southwest entrance of the Cantonese Opera Art Museum, Liwan, Guangzhou",
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gzass.gd.cn/gzsky/contents/18/73777.html"
+        ]
+      },
+      "official_url": "https://www.gzass.gd.cn/gzsky/contents/18/73777.html",
+      "sources": [
+        "https://www.gzass.gd.cn/gzsky/contents/18/73777.html",
+        "https://wglj.gz.gov.cn/zlxz/content/post_10609532.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在永庆坊看广彩瓷杯上的荔枝纹样和描金。",
+      "intro_short_en": "See lychee patterns and gilt outlines on Canton porcelain at this studio.",
+      "intro_long_zh": "在恩宁路121号找广辉彩瓷工作室，看白瓷坯上怎样描线、填色。想动手画杯子，可先问工作室当天是否有可参加的体验。",
+      "intro_long_en": "Visit the Guanghui studio on Enning Road to see how a white porcelain blank is outlined and painted. Ask in advance whether a hands-on session is available.",
+      "booking": "recommended",
+      "booking_channel_zh": "动手体验可事先向广辉彩瓷工作室确认",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114557,
+          "lng": 113.237921
+        },
+        "amap_id": "B0G3RCC7XP",
+        "amap_name": "广辉彩瓷非遗广彩体验馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广州市社科院的原发记录确认2026年伦敦代表团到永庆坊这家工作室体验彩绘；市文旅局非遗名录确认传承人与技艺。高德精确同名，地址在恩宁路121号101房。未把交流活动的时段当成散客固定课。"
+      }
+    },
+    {
       "id": "pl_gz_exp_guangzhou_city_ich_workshop",
       "city": "guangzhou",
       "category": "experience",
@@ -1547,6 +1608,66 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "荔湾区水务局2026年11月现场记载画舫停靠永庆坊二期码头；高德命中同名码头，排除龙津西路及荔湾湖的其他码头。 市水务局近期资料确认永庆坊二期登船位置；未核得运营方公开的现行班表，固定时段留空。"
+      }
+    },
+    {
+      "id": "pl_gz_exp_tianzi_floating_yum_cha",
+      "city": "guangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "天字码头珠水百年水上茶居",
+      "name_en": "Floating Yum Cha from Tianzi Pier",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区沿江中路200号天字码头内",
+      "address_en": "Inside Tianzi Pier, 200 Yanjiang Middle Road, Yuexiu, Guangzhou",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html"
+        ]
+      },
+      "official_url": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
+      "sources": [
+        "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
+        "https://www.yuexiu.gov.cn/zjyx/lyzx/content/post_10032161.html",
+        "https://www.gzbus.com/ssjt/index.aspx"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从天字码头登船，在珠江上喝广式早茶。",
+      "intro_short_en": "Board at Tianzi Pier for Cantonese tea and dim sum on the Pearl River.",
+      "intro_long_zh": "在天字码头找「珠水百年·水上茶居」日游航次。船上提供广式茶点，出发码头和开船时间以当期票面为准。",
+      "intro_long_en": "Look for the daytime Floating Yum Cha sailing from Tianzi Pier. Cantonese dim sum is served on board. Check the pier and sailing time on your ticket.",
+      "booking": "required",
+      "booking_channel_zh": "向天字码头运营方确认并预订「珠水百年·水上茶居」日游航次",
+      "duration_minutes": 60,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114766,
+          "lng": 113.271198
+        },
+        "amap_id": "B0HG6CFO9B",
+        "amap_name": "广州好·水上茶居(天字码头店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广州公交集团水上交通页明确珠水百年产品名。越秀区确认从天字码头出发，2026市港务局记录该主题船在营，高德专属水上茶居返回沿江中路200号天字码头。两网页显示不同船名，删除原草稿把夜游船写成早茶船的描述；时刻按当天票面。"
       }
     },
     {
@@ -3509,6 +3630,65 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市文旅局11月18日续租成交公告确认阅江西路222号首层106B，服务名录确认在塔东。高德同门牌首层东广场为到访锚点，排除另一个广州塔旅游区咨询点。 市文旅局2026年续租成交公告确认场地和门牌，未公开咨询中心的营业时段。"
+      }
+    },
+    {
+      "id": "pl_gz_service_b21bd0e95743",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "会展中心码头旅游信息咨询中心",
+      "name_en": "Tourist Information at the Pazhou Exhibition Center Wharf",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市海珠区阅江中路382号会展中心码头",
+      "address_en": "Exhibition Center Wharf, 382 Yuejiang Middle Road, Haizhu, Guangzhou",
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+          "https://wglj.gz.gov.cn/attachment/7/7973/7973549/10683463.pdf"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+        "https://wglj.gz.gov.cn/mdjl/cjwt/ggfw/content/post_8030870.html",
+        "https://wglj.gz.gov.cn/attachment/7/7973/7973549/10683463.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在阅江中路382号会展中心码头找咨询台，问景点和游览路线。",
+      "intro_short_en": "Ask for visitor information at the Exhibition Center Wharf on Yuejiang Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "在码头的旅游咨询台询问景点、路线及本地文旅信息。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.104562,
+          "lng": 113.363287
+        },
+        "amap_id": "B0FFG7F041",
+        "amap_name": "会展中心码头",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "主管部门2022网点名录列阅江中路382号；其2024–2027服务文件明确设在会展中心码头、提供游客问询，2026部门预算列该网点。高德弱匹配正是同名会展中心码头、同一门牌。位置按实际码头咨询台，未写未确认时段或语言。"
       }
     },
     {

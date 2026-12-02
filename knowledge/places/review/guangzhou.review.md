@@ -1970,6 +1970,14 @@
 - 来源：https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 广辉彩瓷非遗广彩体验馆 · Guanghui Canton Porcelain Studio  `pl_gz_exp_guanghui_porcelain`
+- experience/craft · main · 分数 49 · 荔湾区
+- 高德：名称一致（广辉彩瓷非遗广彩体验馆，恩宁路121号101房(粤剧艺术博物馆西南门旁)，23.114557,113.237921）
+- 简介：在永庆坊看广彩瓷杯上的荔枝纹样和描金。 / See lychee patterns and gilt outlines on Canton porcelain at this studio.
+- 开放时间：—
+- 来源：https://www.gzass.gd.cn/gzsky/contents/18/73777.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 中国银行广州东晓南路支行 · —  `pl_gz_service_4d1b5d148a94`
 - service/exchange · main · 分数 49 · 海珠区
 - 高德：名称一致（中国银行(广州东晓南路支行)，芳草轩南3门西70米(南洲地铁站D口步行240米)，23.067205,113.29803）
@@ -2086,6 +2094,14 @@
 - 来源：https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 天字码头珠水百年水上茶居 · Floating Yum Cha from Tianzi Pier  `pl_gz_exp_tianzi_floating_yum_cha`
+- experience/tea · main · 分数 34 · 越秀区
+- 高德：只是第一条结果，请核对（广州好·水上茶居(天字码头店)，沿江中路200号天字码头内，23.114766,113.271198）
+- 简介：从天字码头登船，在珠江上喝广式早茶。 / Board at Tianzi Pier for Cantonese tea and dim sum on the Pearl River.
+- 开放时间：—
+- 来源：https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 白云机场 T2 联合货币出发厅网点 · United Money Currency Exchange at Baiyun Airport T2 Departures  `pl_gz_service_38b28c5d058f`
 - service/exchange · main · 分数 34 · 花都区
 - 高德：只是第一条结果，请核对（广州白云国际机场T2航站楼，机场大道东888号(机场北T2地铁站B口旁)，23.39667,113.305866）
@@ -2118,15 +2134,6 @@
 - 来源：https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10911009.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 天字码头「珠水信息」水上茶居 · Pearl River Floating Yum Cha from Tianzi Pier  `pl_gz_exp_tianzi_floating_yum_cha`
-- experience/tea · main · 分数 33 · 越秀区
-- 高德：只是第一条结果，请核对（珠江夜游(天字码头)，沿江中路200号省总工会对面(解放桥西侧100米处)，23.114704,113.271155）
-- 简介：边尝广式点心，边从船上看广州。 / Have Cantonese dim sum on a Pearl River tea cruise.
-- 开放时间：—
-- 来源：https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 中国银行广州员村支行 · —  `pl_gz_service_0bf6bd774286`
 - service/exchange · main · 分数 33 · 天河区
 - 高德：只是第一条结果，请核对（中国银行(员村支行)，员村二横路昌乐园10号(员村地铁站C口步行440米)，23.119838,113.363044）
@@ -2154,6 +2161,8 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 粤剧艺术博物馆广福台展演 · Cantonese Opera at Guangfu Stage  `pl_gz_exp_guangfutai_cantonese_opera`
 - experience/show · main · 分数 31 · 荔湾区
 - 高德：只是第一条结果，请核对（粤剧艺术博物馆，恩宁路127号，23.115423,113.238235）
@@ -2162,14 +2171,20 @@
 - 来源：https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 第 12 批
-
 #### 花城广场旅游信息咨询中心 · Huacheng Square Tourist Information Center  `pl_gz_service_5d4b8f50eec2`
 - service/visitor_center · main · 分数 31 · 天河区
 - 高德：只是第一条结果，请核对（猎德现代化都市旅游区游客中心，花城汇南区(花城大道地铁站B口步行70米)，23.118085,113.324604）
 - 简介：在花城广场第二少年宫东侧找旅游咨询点。 / Find the visitor desk east of the Second Children’s Palace at Huacheng Square.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_10585686.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 会展中心码头旅游信息咨询中心 · Tourist Information at the Pazhou Exhibition Center Wharf  `pl_gz_service_b21bd0e95743`
+- service/visitor_center · main · 分数 31 · 海珠区
+- 高德：只是第一条结果，请核对（会展中心码头，琶洲街道阅江中路382号，23.104562,113.363287）
+- 简介：在阅江中路382号会展中心码头找咨询台，问景点和游览路线。 / Ask for visitor information at the Exhibition Center Wharf on Yuejiang Road.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 沙湾古镇广东音乐与飘色文化 · Guangdong Music and Piaose Heritage at Shawan  `pl_gz_exp_shawan_music_piaose_heritage`
@@ -2196,15 +2211,6 @@
 - 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 会展中心码头旅游信息咨询中心 · —  `pl_gz_service_b21bd0e95743`
-- service/visitor_center · main · 分数 26 · 海珠区
-- 高德：只是第一条结果，请核对（会展中心码头，琶洲街道阅江中路382号，23.104562,113.363287）
-- 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
-- 开放时间：—
-- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 北京路旅游信息咨询中心 · Beijing Road Tourist Information Center  `pl_gz_service_b7e3257abb93`
@@ -2238,15 +2244,6 @@
 - 简介：在七溪地看香料植物、做香囊。 / Discover aromatic plants and make a sachet at Qixidi.
 - 开放时间：—
 - 来源：https://www.lw.gov.cn/ywdt/jddt/content/post_11014612.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 广辉广彩传承基地广彩体验 · Canton Porcelain Painting at Guanghui  `pl_gz_exp_guanghui_porcelain`
-- experience/craft · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（广辉彩瓷非遗广彩体验馆，恩宁路121号101房(粤剧艺术博物馆西南门旁)，23.114557,113.237921）
-- 简介：在固定工坊了解广彩瓷绘与烧制。 / Explore Canton porcelain painting at a dedicated workshop.
-- 开放时间：—
-- 来源：https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 

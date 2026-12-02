@@ -4617,44 +4617,47 @@
     {
       "id": "pl_gz_exp_guanghui_porcelain",
       "source_file": "C10/guangzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_exp_guanghui_porcelain",
         "city": "guangzhou",
         "category": "experience",
         "tier": "main",
-        "name_zh": "广辉广彩传承基地广彩体验",
-        "name_en": "Canton Porcelain Painting at Guanghui",
-        "aliases_zh": [],
+        "name_zh": "广辉彩瓷非遗广彩体验馆",
+        "name_en": "Guanghui Canton Porcelain Studio",
+        "aliases_zh": [
+          "广辉彩瓷工作室"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "广州市荔湾区恩宁路121号101房，粤剧艺术博物馆西南门旁",
+        "address_en": "Room 101, 121 Enning Road, beside the southwest entrance of the Cantonese Opera Art Museum, Liwan, Guangzhou",
+        "district_zh": "荔湾区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+            "https://www.gzass.gd.cn/gzsky/contents/18/73777.html"
           ]
         },
-        "official_url": "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html",
+        "official_url": "https://www.gzass.gd.cn/gzsky/contents/18/73777.html",
         "sources": [
-          "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+          "https://www.gzass.gd.cn/gzsky/contents/18/73777.html",
+          "https://wglj.gz.gov.cn/zlxz/content/post_10609532.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在固定工坊了解广彩瓷绘与烧制。",
-        "intro_short_en": "Explore Canton porcelain painting at a dedicated workshop.",
-        "intro_long_zh": "广州文旅资料确认基地有展厅和技艺体验。想自己动手时查当天项目及成品领取办法。",
-        "intro_long_en": "Visit the studio to see how painted decoration is applied and fired. Confirm the steps visitors can try in the current session.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "intro_short_zh": "在永庆坊看广彩瓷杯上的荔枝纹样和描金。",
+        "intro_short_en": "See lychee patterns and gilt outlines on Canton porcelain at this studio.",
+        "intro_long_zh": "在恩宁路121号找广辉彩瓷工作室，看白瓷坯上怎样描线、填色。想动手画杯子，可先问工作室当天是否有可参加的体验。",
+        "intro_long_en": "Visit the Guanghui studio on Enning Road to see how a white porcelain blank is outlined and painted. Ask in advance whether a hands-on session is available.",
+        "booking": "recommended",
+        "booking_channel_zh": "动手体验可事先向广辉彩瓷工作室确认",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -4671,7 +4674,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0G3RCC7XP",
@@ -4680,39 +4683,21 @@
             "type": "购物服务;家居建材市场;建材五金市场",
             "lat": 23.114557,
             "lng": 113.237921
-          },
-          {
-            "id": "B0KA5UF8F8",
-            "name": "承彩轩广彩陶艺文化传承基地",
-            "address": "安宁西街三达巷3号",
-            "type": "科教文化服务;科教文化场所;科教文化场所",
-            "lat": 22.90261,
-            "lng": 113.335711
-          },
-          {
-            "id": "B0G10CEK9M",
-            "name": "粤字壹彩广彩体验中心",
-            "address": "恩宁路99号永庆坊(东南角)",
-            "type": "医疗保健服务;医疗保健服务场所;医疗保健服务场所",
-            "lat": 23.114614,
-            "lng": 113.237806
           }
         ]
       },
       "score": {
-        "total": 23,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_gz_exp_guangzhou_city_ich_workshop",
@@ -5589,18 +5574,18 @@
     {
       "id": "pl_gz_exp_tianzi_floating_yum_cha",
       "source_file": "C10/guangzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_exp_tianzi_floating_yum_cha",
         "city": "guangzhou",
         "category": "experience",
         "tier": "main",
-        "name_zh": "天字码头「珠水信息」水上茶居",
-        "name_en": "Pearl River Floating Yum Cha from Tianzi Pier",
+        "name_zh": "天字码头珠水百年水上茶居",
+        "name_en": "Floating Yum Cha from Tianzi Pier",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "广州市越秀区沿江中路200号天字码头内",
+        "address_en": "Inside Tianzi Pier, 200 Yanjiang Middle Road, Yuexiu, Guangzhou",
         "district_zh": "越秀区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5608,26 +5593,27 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f"
+            "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html"
           ]
         },
-        "official_url": "https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f",
+        "official_url": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
         "sources": [
-          "https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f",
-          "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+          "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10957124.html",
+          "https://www.yuexiu.gov.cn/zjyx/lyzx/content/post_10032161.html",
+          "https://www.gzbus.com/ssjt/index.aspx"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "tea",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "边尝广式点心，边从船上看广州。",
-        "intro_short_en": "Have Cantonese dim sum on a Pearl River tea cruise.",
-        "intro_long_zh": "船票页将水上茶居列在天字码头去回的航线。同行者多时先核桌型、餐品和乘船要求。",
-        "intro_long_en": "Combine yum cha with a boat ride. Verify the pier, table arrangements and what the ticket includes before choosing a sailing.",
+        "intro_short_zh": "从天字码头登船，在珠江上喝广式早茶。",
+        "intro_short_en": "Board at Tianzi Pier for Cantonese tea and dim sum on the Pearl River.",
+        "intro_long_zh": "在天字码头找「珠水百年·水上茶居」日游航次。船上提供广式茶点，出发码头和开船时间以当期票面为准。",
+        "intro_long_en": "Look for the daytime Floating Yum Cha sailing from Tianzi Pier. Cantonese dim sum is served on board. Check the pier and sailing time on your ticket.",
         "booking": "required",
-        "booking_channel_zh": "珠江游船票页选择天字码头「珠水信息」",
+        "booking_channel_zh": "向天字码头运营方确认并预订「珠水百年·水上茶居」日游航次",
         "duration_minutes": 60,
         "language_support": null,
         "price_cny": null
@@ -5635,11 +5621,11 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 23.114704,
-          "lng": 113.271155
+          "lat": 23.114766,
+          "lng": 113.271198
         },
-        "amap_id": "B00141QXU2",
-        "amap_name": "珠江夜游(天字码头)",
+        "amap_id": "B0HG6CFO9B",
+        "amap_name": "广州好·水上茶居(天字码头店)",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
@@ -5647,37 +5633,35 @@
         "status": "weak",
         "alternatives": [
           {
+            "id": "B0HG6CFO9B",
+            "name": "广州好·水上茶居(天字码头店)",
+            "address": "沿江中路200号天字码头内",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 23.114766,
+            "lng": 113.271198
+          },
+          {
             "id": "B00141QXU2",
             "name": "珠江夜游(天字码头)",
             "address": "沿江中路200号省总工会对面(解放桥西侧100米处)",
             "type": "风景名胜;风景名胜相关;旅游景点",
             "lat": 23.114704,
             "lng": 113.271155
-          },
-          {
-            "id": "B0FFFGVS2M",
-            "name": "珠江夜游(大沙头码头)",
-            "address": "沿江东路466号大沙头游船码头内",
-            "type": "风景名胜;风景名胜;风景名胜|体育休闲服务;体育休闲服务场所;体育休闲服务场所",
-            "lat": 23.112517,
-            "lng": 113.284844
           }
         ]
       },
       "score": {
-        "total": 33,
+        "total": 34,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 7,
+          "complete": 8,
           "amap": 4
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_gz_exp_yongqing_arcades_craft_walk",
@@ -17331,41 +17315,46 @@
     {
       "id": "pl_gz_service_b21bd0e95743",
       "source_file": "C11/guangzhou-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_gz_service_b21bd0e95743",
         "city": "guangzhou",
         "category": "service",
         "tier": "main",
         "name_zh": "会展中心码头旅游信息咨询中心",
-        "name_en": null,
+        "name_en": "Tourist Information at the Pazhou Exhibition Center Wharf",
         "aliases_zh": [],
         "aliases_en": [],
         "address_zh": "广州市海珠区阅江中路382号会展中心码头",
-        "address_en": null,
+        "address_en": "Exhibition Center Wharf, 382 Yuejiang Middle Road, Haizhu, Guangzhou",
         "district_zh": "海珠区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "english_service": null,
           "foreign_cards": null,
-          "evidence": []
+          "evidence": [
+            "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+            "https://wglj.gz.gov.cn/attachment/7/7973/7973549/10683463.pdf"
+          ]
         },
-        "official_url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html",
+        "official_url": "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
         "sources": [
-          "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+          "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_9823721.html",
+          "https://wglj.gz.gov.cn/mdjl/cjwt/ggfw/content/post_8030870.html",
+          "https://wglj.gz.gov.cn/attachment/7/7973/7973549/10683463.pdf"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
         "subcategory": "visitor_center",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "现场旅游信息咨询。",
-        "intro_short_en": "Get tourist information and on-site assistance.",
+        "intro_short_zh": "在阅江中路382号会展中心码头找咨询台，问景点和游览路线。",
+        "intro_short_en": "Ask for visitor information at the Exhibition Center Wharf on Yuejiang Road.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "现场旅游信息咨询。",
+        "services_zh": "在码头的旅游咨询台询问景点、路线及本地文旅信息。",
         "needs_passport": null,
         "english_support": null
       },
@@ -17410,19 +17399,17 @@
         ]
       },
       "score": {
-        "total": 26,
+        "total": 31,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
+          "sources": 10,
           "complete": 5,
           "amap": 4
         },
         "external_used": false
       },
-      "flags": [
-        "no English name: supply a verified name or an editorial translation before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_gz_service_b7e3257abb93",
