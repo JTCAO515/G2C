@@ -12,6 +12,7 @@ struct LioRoadbookLibraryView: View {
     var savedPlans: LioSavedPlansModel? = nil
     /// #1997: given only with the trip canvas on; "Use as my trip" then makes and opens the canvas.
     var canvasUse: LioTemplateCanvasUse? = nil
+    var fromOfflineAndExport = false
     @State private var kept: [LioRoadbook] = []
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.lioRoadbookEnricher) private var injectedEnricher
@@ -66,7 +67,7 @@ struct LioRoadbookLibraryView: View {
         }
         .foregroundStyle(LioTheme.ink)
         .background(LioTheme.paper)
-        .navigationTitle(language.text("Roadbook", "路书"))
+        .navigationTitle((fromOfflineAndExport ? LioNaming.savedRoutes : .popularRoutes).text(language))
         .navigationBarTitleDisplayMode(.inline)
         .tint(LioTheme.vermilion)
         .onAppear(perform: reload)
@@ -522,7 +523,7 @@ struct LioRoadbookView: View {
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("lio.roadbook.template-saved")
                     if let canvasUse {
-                        Button(language.text("Open trip canvas", "打开行程画布")) { openCanvas(canvasUse) }
+                        Button(LioNaming.openCanvas.text(language)) { openCanvas(canvasUse) }
                             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                             .accessibilityIdentifier("lio.roadbook.template-open-canvas")
                     } else if let router {

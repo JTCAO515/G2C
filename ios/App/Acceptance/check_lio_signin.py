@@ -44,17 +44,25 @@ def main():
     parser.add_argument('--scenario', choices=('valid', 'malformed'), default='valid')
     parser.add_argument('--baseline-client', action='store_true')
     parser.add_argument('--new-signin', action='store_true', help='turn on G2CNewSignInScreenEnabled (#1891)')
+    parser.add_argument('--wake-scenario', choices=('off', 'eyes', 'skip', 'voiceover', 'voiceover-gesture'), default='off')
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument('--owned-simulator', help='UUID of a test-owned simulator; caller cleans it up')
+    target.add_argument('--build-only', action='store_true', help='Compile the generated fixture without creating a simulator')
     args = parser.parse_args()
+    if args.wake_scenario != 'off' and (args.scenario != 'valid' or not (args.owned_simulator or args.build_only)):
+        parser.error('Wake acceptance needs a valid sign-in and an explicitly owned simulator')
     output, build = args.output.resolve(), args.build_dir.resolve()
     if output.is_relative_to(ROOT) or build.is_relative_to(ROOT):
         parser.error('Keep generated projects and evidence outside the repository')
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     before = source_pin()
-    simulator = subprocess.check_output(['xcrun', 'simctl', 'create', 'G2C-A-SignIn-Local-' + output.name,
-        'com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro', 'com.apple.CoreSimulator.SimRuntime.iOS-17-5'], text=True).strip()
+    simulator = args.owned_simulator
+    if simulator is None and not args.build_only:
+        simulator = subprocess.check_output(['xcrun', 'simctl', 'create', 'G2C-A-SignIn-Local-' + output.name,
+            'com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro', 'com.apple.CoreSimulator.SimRuntime.iOS-17-5'], text=True).strip()
     report = dict(layer='local actual invite client/Root + synthetic HTTP only', simulator=simulator,
                   language=args.language, appearance=args.appearance, scenario=args.scenario, baseline_client=args.baseline_client,
-                  new_signin=args.new_signin,
+                  new_signin=args.new_signin, wake_scenario=args.wake_scenario, build_only=args.build_only,
                   source=before, real_service='UNRUN', requests=[])
     lock = threading.Lock()
 
@@ -151,6 +159,7 @@ def main():
         tests = (HERE / 'LioSignInUITests.swift').read_text().replace('__SIGNIN_ENDPOINT__', endpoint)
         tests = tests.replace('__SIGNIN_LANGUAGE__', args.language).replace('__SIGNIN_SCENARIO__', args.scenario)
         tests = tests.replace('__SIGNIN_APPEARANCE__', args.appearance)
+        tests = tests.replace('__SIGNIN_WAKE_SCENARIO__', args.wake_scenario)
         tests = tests.replace('__SIGNIN_NEW_SCREEN__', '1' if args.new_signin else '0')
         tests = tests.replace('__SIGNIN_OK__', '好' if args.language == 'zh-Hans' else 'OK')
         tests = tests.replace('__SIGNIN_SOON_TEXT__', '即将开放' if args.language == 'zh-Hans' else 'coming soon')
@@ -189,6 +198,7 @@ def main():
         info = output / 'SignIn.Info.plist'; values = plistlib.loads((ROOT / 'ios/App/Info.plist').read_bytes())
         values.update(G2CDemoBeta=True, G2CB691LocalFixture=True)
         if args.new_signin: values['G2CNewSignInScreenEnabled'] = 'YES'
+        if args.wake_scenario != 'off': values['G2CRDWakeEnabled'] = 'YES'
         info.write_bytes(plistlib.dumps(values))
         text = text.replace(json.dumps(str(ROOT / 'ios/App/Info.plist')), json.dumps(str(info)))
         entitlements = output / 'SignIn.entitlements'
@@ -198,15 +208,21 @@ def main():
         report['sources'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (combined, generated_client, generated_host, output / 'G2CControl.swift')}
         report['baseline_commit'] = subprocess.check_output(['git', 'rev-parse', BASELINE], text=True).strip() if args.baseline_client else None
         save()
-        cmd = ['xcodebuild', '-project', str(project), '-scheme', 'G2CControl', '-destination', 'platform=iOS Simulator,id=' + simulator,
+        destination = 'generic/platform=iOS Simulator' if args.build_only else 'platform=iOS Simulator,id=' + simulator
+        action = 'build-for-testing' if args.build_only else 'test'
+        cmd = ['xcodebuild', '-project', str(project), '-scheme', 'G2CControl', '-destination', destination,
                '-derivedDataPath', str(build), '-resultBundlePath', str(output / 'signin.xcresult'), '-onlyUsePackageVersionsFromResolvedFile',
-               '-parallel-testing-enabled', 'NO', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES', 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', 'test']
+               '-parallel-testing-enabled', 'NO', 'ARCHS=arm64', 'ONLY_ACTIVE_ARCH=YES', 'CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', action]
         env = {k: v for k, v in os.environ.items() if not k.startswith(('G2C_DEV_', 'SIMCTL_CHILD_'))}
         with (output / 'xcodebuild.log').open('w') as log:
             result = subprocess.run(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=900)
         report['xcodebuild_exit'] = result.returncode; save()
         report['source_unchanged'] = source_pin() == before; save()
-        assert report['source_unchanged'], 'Source changed during the test; preserve result without qualifying it'
+        assert report['source_unchanged'], 'Source changed during the run; preserve result without qualifying it'
+        if args.build_only:
+            if result.returncode:
+                raise SystemExit(result.returncode)
+            return
         summary = subprocess.check_output(['xcrun', 'xcresulttool', 'get', 'test-results', 'summary', '--path', str(output / 'signin.xcresult')])
         (output / 'summary.json').write_bytes(summary); value = json.loads(summary)
         # The largest-text case runs only with --new-signin and is skipped otherwise.
@@ -221,9 +237,10 @@ def main():
         if args.scenario == 'malformed': assert len(routes) == 1
     finally:
         server.shutdown(); server.server_close(); save()
-        subprocess.run(['xcrun', 'simctl', 'shutdown', simulator], capture_output=True)
-        # The simulator exists only for this run; delete it so they don't pile up on disk (JT 2026-11-26).
-        subprocess.run(['xcrun', 'simctl', 'delete', simulator], capture_output=True)
+        if simulator is not None and args.owned_simulator is None:
+            subprocess.run(['xcrun', 'simctl', 'shutdown', simulator], capture_output=True)
+            # The simulator exists only for this run; delete it so they don't pile up on disk (JT 2026-11-26).
+            subprocess.run(['xcrun', 'simctl', 'delete', simulator], capture_output=True)
 
 
 if __name__ == '__main__': main()

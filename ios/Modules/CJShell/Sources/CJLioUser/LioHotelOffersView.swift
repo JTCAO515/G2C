@@ -19,7 +19,7 @@ extension EnvironmentValues {
 /// "Show the driver" reuses the taxi driver card; "Book" leaves the app — nothing is booked here.
 struct LioHotelOffersView: View {
     private enum Phase {
-        case idle, searching, ready(LioHotelResults), failed(String)
+        case idle, searching, ready(LioHotelResults), failed(String, LioStateKind)
     }
 
     private struct Pending: Equatable {
@@ -162,6 +162,7 @@ struct LioHotelOffersView: View {
                     .foregroundStyle(LioTheme.vermilion)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("lio.hotel-search.problem")
+                    .lioStateNotice(.error, title: problem, identifier: "lio.hotel-search.problem")
             }
             Button(language.text("Search hotels", "搜索酒店")) { search() }
                 .buttonStyle(LioPrimaryButtonStyle())
@@ -208,14 +209,19 @@ struct LioHotelOffersView: View {
         case .searching:
             ProgressView(language.text("Finding hotels…", "正在查找酒店…"))
                 .frame(maxWidth: .infinity, minHeight: 80)
-        case .failed(let message):
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-                Text(message).accessibilityIdentifier("lio.hotel-search.failure")
-                Button(language.text("Try again", "重试")) { search() }
-                    .frame(minHeight: 44)
+        case let .failed(message, kind):
+            Group {
+                if LioStateKind.redesignEnabled {
+                    LioStateView(kind: kind, title: message, identifier: "lio.hotel-search.failure", action: retrySearch)
+                } else {
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                        Text(message).accessibilityIdentifier("lio.hotel-search.failure")
+                        retrySearch()
+                    }
+                    .padding(LioTheme.Spacing.md)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
-            .padding(LioTheme.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         case .ready(let found):
             if let notice = found.notice(language) {
@@ -226,10 +232,12 @@ struct LioHotelOffersView: View {
                     .accessibilityIdentifier("lio.hotel-search.unapplied")
             }
             if found.offers.isEmpty {
-                Text(language.text("No hotels found. Try another area or price.", "没有找到酒店，换个区域或价格试试。"))
+                let message = language.text("No hotels found. Try another area or price.", "没有找到酒店，换个区域或价格试试。")
+                Text(message)
                     .foregroundStyle(LioTheme.inkSecondary)
                     .frame(maxWidth: .infinity, minHeight: 80)
                     .accessibilityIdentifier("lio.hotel-search.empty")
+                    .lioStateNotice(.empty, title: message, identifier: "lio.hotel-search.empty")
             }
             if let bookingNotice {
                 Text(bookingNotice).font(.footnote).accessibilityIdentifier("lio.hotel-search.booking-notice")
@@ -241,6 +249,11 @@ struct LioHotelOffersView: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
         }
+    }
+
+    private func retrySearch() -> some View {
+        Button(language.text("Try again", "重试")) { search() }
+            .frame(minHeight: 44)
     }
 
     private func card(_ offer: LioHotelOffer) -> some View {
@@ -360,7 +373,7 @@ struct LioHotelOffersView: View {
             if pending == request { phase = .idle }
         } catch {
             guard pending == request else { return }
-            phase = .failed((error as? LioHotelFailure ?? .unavailable).message(language))
+            phase = .failed((error as? LioHotelFailure ?? .unavailable).message(language), .init(failure: error))
         }
         if pending == request { pending = nil }
     }

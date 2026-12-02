@@ -168,6 +168,8 @@ def _local_support_action(boundary,resolve_runs,token,cid,mid):
 
 
 def register_lio_exploration_routes(app,boundary,resolve_runs,trip_cards,profile_cards,*,prepare_scope,memory_cards=None):
+    from .lio_timeline_status import register_timeline_status
+    register_timeline_status(app,boundary,resolve_runs)
     @app.post('/v4/lio/messages')
     async def send(request:Request):
         token=_token(request)
