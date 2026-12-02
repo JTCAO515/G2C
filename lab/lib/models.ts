@@ -1,6 +1,6 @@
 // Every model call goes through here: the daily cap, the failure breaker and the usage counter apply to all
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
-import { APICallError, generateText, type ModelMessage } from 'ai';
+import { APICallError, generateText, streamText, type LanguageModelUsage, type ModelMessage } from 'ai';
 import { envFlag } from './config';
 import { languageModel, providerReady, providerStatus, type Depth } from './providers';
 import { getSettings, q } from './db';
@@ -19,7 +19,12 @@ export type CallInput = {
   context?: unknown; // only read by the fake models
 };
 
-export type CallResult = { text: string; inputTokens: number; outputTokens: number; latencyMs: number };
+export type CallResult = {
+  text: string; inputTokens: number; outputTokens: number; latencyMs: number;
+  firstTokenMs: number | null; // until the first answer text arrived; only measured for streamed calls (answers)
+  reasoningTokens: number; // part of outputTokens
+  cachedTokens: number; // part of inputTokens
+};
 
 export class ModelUnavailable extends Error {}
 
@@ -87,11 +92,17 @@ export async function callModel(input: CallInput): Promise<CallResult> {
     let result: CallResult;
     if (fakeMode()) {
       const text = await fakeReply(input);
-      result = { text, inputTokens: 0, outputTokens: 0, latencyMs: Date.now() - started };
+      const latencyMs = Date.now() - started;
+      result = {
+        // Rough token counts so cost and speed pages have something to show; not real usage.
+        text, inputTokens: Math.round((input.system.length + JSON.stringify(input.messages).length) / 3),
+        outputTokens: Math.round(text.length / 2), latencyMs, reasoningTokens: 0, cachedTokens: 0,
+        firstTokenMs: input.purpose === 'answer' ? Math.round(latencyMs * 0.3) : null,
+      };
     } else {
       const chosen = languageModel(input.model, input.thinking, input.depth);
       const maxOutputTokens = (input.maxOutputTokens ?? 4096) + chosen.reasoningHeadroom;
-      const response = await generateText({
+      const request = {
         model: chosen.model,
         system: input.system,
         messages: input.messages,
@@ -99,15 +110,36 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         ...(chosen.reasoning ? { reasoning: chosen.reasoning } : {}),
         ...(chosen.providerOptions ? { providerOptions: chosen.providerOptions } : {}),
         abortSignal: AbortSignal.timeout(input.timeoutMs ?? 150_000),
-      });
-      if (!response.text.trim()) {
-        throw new Error(`empty reply (finish: ${response.finishReason}, ${response.usage.outputTokens ?? '?'} of ${maxOutputTokens} output tokens)`);
+      };
+      let text: string, usage: LanguageModelUsage, finish: string, firstTokenMs: number | null = null;
+      if (input.purpose === 'answer') {
+        // Answers stream, as the App's do, so the time to the first character is measured, not only the total.
+        const stream = streamText({ ...request, onError: () => {} });
+        text = '';
+        for await (const part of stream.fullStream) {
+          if (part.type === 'text-delta') {
+            if (firstTokenMs === null && part.text.trim()) firstTokenMs = Date.now() - started;
+            text += part.text;
+          } else if (part.type === 'error') {
+            throw part.error;
+          }
+        }
+        [usage, finish] = await Promise.all([stream.usage, stream.finishReason]);
+      } else {
+        const response = await generateText(request);
+        text = response.text; usage = response.usage; finish = response.finishReason;
+      }
+      if (!text.trim()) {
+        throw new Error(`empty reply (finish: ${finish}, ${usage.outputTokens ?? '?'} of ${maxOutputTokens} output tokens)`);
       }
       result = {
-        text: response.text,
-        inputTokens: response.usage.inputTokens ?? 0,
-        outputTokens: response.usage.outputTokens ?? 0,
+        text,
+        inputTokens: usage.inputTokens ?? 0,
+        outputTokens: usage.outputTokens ?? 0,
         latencyMs: Date.now() - started,
+        firstTokenMs,
+        reasoningTokens: usage.outputTokenDetails?.reasoningTokens ?? 0,
+        cachedTokens: usage.inputTokenDetails?.cacheReadTokens ?? 0,
       };
     }
     if (!result.text.trim()) throw new Error('empty reply');

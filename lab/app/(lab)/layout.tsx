@@ -20,6 +20,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
     { href: '/questions', label: '题库', hint: '题目、出题与批量导入' },
     { href: '/contestants', label: '选手', hint: '选手配置与提示词版本' },
     { href: '/routing', label: '模型路由', hint: '各题型的模型表现' },
+    { href: '/speed', label: '速度与费用', hint: '各模型的首字、单轮耗时与单次费用' },
     { href: '/trials', label: '回答格式', hint: '格式与思考深度的配对实验' },
     { href: '/decision', label: '意图识别', hint: 'Jev 等意图模型评测' },
     { href: '/harness', label: 'Harness', hint: 'Harness 诊断报告' },

@@ -124,7 +124,9 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   const roll = Math.random();
   if (roll < 0.4) {
     // The weakest questions for the production baseline get replayed so changes show up where they matter.
-    return one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
+    // Until something has been played (a fresh database) there is nothing to replay: fall through to the least played.
+    const weak = await one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
+    if (weak) return weak;
   }
   if (roll < 0.55) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
     .then((x) => x ?? one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`));
@@ -168,7 +170,8 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   const { today, tomorrow } = chinaDates();
   const system = contestantSystem(question.locale === 'zh' ? prompt.text_zh : prompt.text_en, today, tomorrow);
   const transcript: { role: 'user' | 'assistant'; content: string }[] = [];
-  let latency = 0, inTok = 0, outTok = 0;
+  let latency = 0, inTok = 0, outTok = 0, reasoning = 0, cached = 0;
+  const firsts: number[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     const reply = await callModel({
@@ -178,8 +181,13 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
     });
     transcript.push({ role: 'assistant', content: reply.text });
     latency += reply.latencyMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
+    reasoning += reply.reasoningTokens; cached += reply.cachedTokens;
+    if (reply.firstTokenMs !== null) firsts.push(reply.firstTokenMs);
   }
-  return { transcript, latency, inTok, outTok };
+  // latency is the whole conversation; per turn is what one reply takes, comparable across one- and multi-turn questions.
+  const turns = question.turns.length;
+  const firstToken = firsts.length ? Math.round(firsts.reduce((a, b) => a + b, 0) / firsts.length) : null;
+  return { transcript, latency, inTok, outTok, reasoning, cached, turns, turnMs: Math.round(latency / Math.max(1, turns)), firstToken };
 }
 
 type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: string; fact_issue?: string } & Record<string, unknown>;
@@ -229,9 +237,11 @@ export async function runRound(question: Question, settings: Settings): Promise<
       const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText,
         promptForbids(question.locale === 'zh' ? prompt.text_zh : prompt.text_en));
       await q(
-        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate, format_stats)
-         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb)`,
-        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json(formatStats(finalText, question.locale))],
+        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate, format_stats,
+           turns, turn_ms, first_token_ms, reasoning_tokens, cached_tokens)
+         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18)`,
+        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json(formatStats(finalText, question.locale)),
+          r.turns, r.turnMs, r.firstToken, r.reasoning, r.cached],
       );
       return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true };
     } catch (error) {

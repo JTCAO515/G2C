@@ -91,6 +91,13 @@ const SCHEMA = [
   `alter table contestants add column if not exists trial text`,
   `alter table contestants add column if not exists baseline text`,
   `alter table answers add column if not exists format_stats jsonb`,
+  // Speed and cost per answer: turns, average time per reply, average time to the first character (streamed),
+  // reasoning tokens (part of output_tokens) and cached input tokens (part of input_tokens).
+  `alter table answers add column if not exists turns int`,
+  `alter table answers add column if not exists turn_ms int`,
+  `alter table answers add column if not exists first_token_ms int`,
+  `alter table answers add column if not exists reasoning_tokens int`,
+  `alter table answers add column if not exists cached_tokens int`,
 ];
 
 // Changes whenever SCHEMA changes, so a new deployment applies new statements once and every later cold start

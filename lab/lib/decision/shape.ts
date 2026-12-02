@@ -1,6 +1,7 @@
 // Pure parts of the decision classifiers: the request shapes, reply parsing and list prices. No network and no
 // database, so tests/decision.test.ts can load this file on its own.
 
+import { costCny } from '../pricing.ts';
 export const INTENTS = {
   plan: 'Plan or change a trip itinerary: names where to go, how many days, what to fit in, or answers/edits/confirms an itinerary Lio is building (e.g. "three days", "make it indoor", "go ahead")',
   practical: 'Practical how-to: payments, internet/SIM, visas and entry, getting around in general, money, etiquette',
@@ -19,19 +20,11 @@ export const GATE_CRITERIA = {
 
 export type Turn = { role: 'user' | 'assistant'; content: string };
 
-// Public list prices. Jev bills input tokens only; DashScope prices are CNY per million tokens.
-export const USD_CNY = 7.2; // rough, for one currency on the page
-const PRICES: Record<string, { input: number; output: number }> = {
-  'typesafe/jev': { input: 0.042 * USD_CNY, output: 0 },
-  'dashscope/tongyi-intent-detect-v3': { input: 0.4, output: 1 },
-  'dashscope/qwen4-max': { input: 10, output: 30 },
-  'dashscope/qwen3.8-flash': { input: 0.8, output: 2.7 },
-};
+// Prices live in ../pricing (one table for the whole lab). Unknown models cost 0 here, as before.
+export { USD_CNY } from '../pricing.ts';
 
 export function priceOf(model: string, inputTokens: number, outputTokens: number): number {
-  const key = model.startsWith('typesafe/') ? 'typesafe/jev' : model;
-  const p = PRICES[key];
-  return p ? (inputTokens * p.input + outputTokens * p.output) / 1_000_000 : 0;
+  return costCny(model, inputTokens, outputTokens) ?? 0;
 }
 
 function firstJsonObject(text: string): unknown {
