@@ -5,6 +5,7 @@ import { envFlag } from './config';
 import { languageModel, providerReady, providerStatus } from './providers';
 import { getSettings, q } from './db';
 import { fakeReply, type Purpose } from './fake';
+import { repairJson } from './json-repair';
 
 export type CallInput = {
   model: string;
@@ -113,8 +114,18 @@ export function parseJsonObject<T>(text: string): T {
   const body = fenced ? fenced[1] : text;
   const start = body.indexOf('{');
   const end = body.lastIndexOf('}');
-  if (start < 0 || end <= start) throw new Error('no JSON object in reply');
-  return JSON.parse(body.slice(start, end + 1)) as T;
+  if (start < 0) throw new Error('no JSON object in reply');
+  try {
+    if (end <= start) throw new Error('no closing brace in reply');
+    return JSON.parse(body.slice(start, end + 1)) as T;
+  } catch (error) {
+    // Unescaped quotes, raw line breaks, trailing commas or a cut-off reply: repair and try once more.
+    try {
+      return JSON.parse(repairJson(body.slice(start))) as T;
+    } catch {
+      throw error;
+    }
+  }
 }
 
 export function chinaDates() {

@@ -41,6 +41,12 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
       </p>
       {report.status === 'failed' && <div className="notice">报告失败：{report.error}</div>}
       {report.status !== 'ready' && report.status !== 'failed' && <div className="notice">{report.status === 'analyzing' ? '分析师正在写方案' : '分析完成，下一次运行时汇总'}，刷新页面看结果。</div>}
+      {(report.synth_errors ?? []).length > 0 && (
+        <div className="notice small">
+          汇总失败过 {report.synth_errors!.length} 次：{report.synth_errors!.map((e) => `${e.model}（${e.error}）`).join('；')}。
+          {report.status === 'synthesizing' && '下一次运行（5 分钟内）换一个模型再试；再失败就直接列出分析师的方案。'}
+        </div>
+      )}
 
       {report.summary && (
         <div className="card" style={{ fontSize: 15, lineHeight: 1.7 }}>{report.summary}</div>

@@ -69,6 +69,7 @@ const SCHEMA = [
     note text, decided_at timestamptz, test_status text not null default 'none', test_note text,
     contestant_id text, prompt_id text, test_result jsonb, created_at timestamptz not null default now())`,
   `alter table contestants add column if not exists harness_item text`,
+  `alter table harness_reports add column if not exists synth_errors jsonb`,
   // Indexes for the queries every page runs: recent rounds, answers by round and by contestant, the review queue.
   `create index if not exists rounds_created_idx on rounds (created_at desc)`,
   `create index if not exists rounds_question_idx on rounds (question_id, created_at desc)`,

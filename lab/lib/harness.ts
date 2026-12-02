@@ -21,7 +21,7 @@ export type Proposal = {
 export type HarnessReport = {
   id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence_md: string | null;
   drafts: { model: string; text: string; error?: string }[] | null; summary: string | null; synthesizer: string | null;
-  error: string | null; created_at: string; finished_at: string | null;
+  error: string | null; created_at: string; finished_at: string | null; synth_errors: { model: string; error: string }[] | null;
 };
 export type HarnessItem = {
   id: string; report_id: string; idx: number; area: string; title: string; problem: string | null; evidence: string | null;
@@ -258,23 +258,55 @@ export async function analyze(settings: Settings, trigger: string, roundMark: nu
   return id;
 }
 
+/** A synthesizer gets this many tries (each with a different model, one per harness run) before the report falls
+ * back to the analysts' own proposals. */
+const SYNTH_ATTEMPTS = 2;
+const PRIORITY_ORDER: Record<string, number> = { P0: 0, P1: 1, P2: 2 };
+
 /** Phase 2: merge the drafts into ranked items, queue lab tests for prompt-block items. */
-export async function synthesize(settings: Settings, id: string): Promise<number> {
+export async function synthesize(settings: Settings, id: string): Promise<string> {
   const report = await one<HarnessReport>(`select * from harness_reports where id = $1`, [id]);
-  if (!report || report.status !== 'synthesizing') return 0;
+  if (!report || report.status !== 'synthesizing') return `报告 ${id} 不在等待汇总`;
   const drafts = (report.drafts ?? []).filter((d) => !d.error);
+  const failures = report.synth_errors ?? [];
+  let model: string | undefined;
   try {
     const numbered = numberDrafts(drafts);
     const byId = new Map(numbered.flatMap((d) => d.proposals.map((p) => [p.id, { ...p, model: d.model }] as const)));
-    const avoid = drafts.map((d) => vendorOf(d.model));
-    const model = pickDistinct(settings.synthesizers, 1, avoid)[0] ?? pickDistinct(settings.synthesizers, 1)[0];
-    if (!model) throw new Error('没有可用的汇总模型');
-    const reply = await callModel({
-      model, purpose: 'synthesize', maxOutputTokens: 8000, timeoutMs: MODEL_TIMEOUT_MS, context: { numbered },
-      system: synthesizerSystem(harnessMap), messages: [{ role: 'user', content: synthesizerUser(report.evidence_md ?? '', numbered) }],
-    });
-    const parsed = parseJsonObject<{ summary?: string; items?: (Proposal & { sources?: string[] | string })[] }>(reply.text);
-    const items = (parsed.items ?? []).filter((i) => i && typeof i.title === 'string' && i.title.trim()).slice(0, 12);
+    let summary: string | null;
+    let raws: (Proposal & { sources?: string[] | string })[];
+    if (failures.length >= SYNTH_ATTEMPTS) {
+      // Every synthesizer failed: keep the analysts' work rather than losing the report.
+      // Every synthesizer failed: keep the analysts' work rather than losing the report. Identical proposals
+      // (same title and change) become one item with every author.
+      const merged = new Map<string, Proposal & { sources: string[] }>();
+      for (const p of byId.values()) {
+        const key = `${p.title}\u0000${JSON.stringify(p.change ?? null)}`;
+        const prev = merged.get(key);
+        if (prev) prev.sources.push(p.id);
+        else merged.set(key, { ...p, sources: [p.id] });
+      }
+      raws = [...merged.values()].sort((a, b) =>
+        (PRIORITY_ORDER[String(a.priority)] ?? 3) - (PRIORITY_ORDER[String(b.priority)] ?? 3) || b.sources.length - a.sources.length);
+      summary = `汇总模型 ${failures.map((f) => f.model).join('、')} 都没给出能用的结果，下面是 ${numbered.length} 位分析师的原始方案：`
+        + `按优先级排列，完全相同的合成一条，相近的没有合并。`;
+    } else {
+      const avoid = [...drafts.map((d) => vendorOf(d.model)), ...failures.map((f) => vendorOf(f.model))];
+      const tried = failures.map((f) => f.model);
+      model = pickDistinct(settings.synthesizers, 1, avoid)[0]
+        ?? pickDistinct(settings.synthesizers.filter((m) => !tried.includes(m)), 1)[0]
+        ?? pickDistinct(settings.synthesizers, 1)[0];
+      if (!model) throw new Error('没有可用的汇总模型');
+      const reply = await callModel({
+        model, purpose: 'synthesize', maxOutputTokens: 8000, timeoutMs: MODEL_TIMEOUT_MS, context: { numbered },
+        system: synthesizerSystem(harnessMap), messages: [{ role: 'user', content: synthesizerUser(report.evidence_md ?? '', numbered) }],
+      });
+      const parsed = parseJsonObject<{ summary?: string; items?: (Proposal & { sources?: string[] | string })[] }>(reply.text);
+      if (!Array.isArray(parsed.items)) throw new Error('汇总结果里没有 items 数组');
+      summary = parsed.summary ?? null;
+      raws = parsed.items;
+    }
+    const items = raws.filter((i) => i && typeof i.title === 'string' && i.title.trim()).slice(0, 12);
     for (const [idx, raw] of items.entries()) {
       // The synthesizer cites proposals by id; their change, target and authors come from the drafts as written.
       const sources = (Array.isArray(raw.sources) ? raw.sources : raw.sources ? [raw.sources] : []).map(String).filter((s) => byId.has(s));
@@ -299,12 +331,20 @@ export async function synthesize(settings: Settings, id: string): Promise<number
       );
     }
     await q(`update harness_reports set status = 'ready', summary = $2, synthesizer = $3, finished_at = now() where id = $1`,
-      [id, parsed.summary ?? null, model]);
-    await logEvent('harness', `harness 报告 ${id} 写好了：${items.length} 条建议，${model} 汇总`, id);
+      [id, summary, model ?? null]);
+    const note = model ? `${model} 汇总` : '汇总模型都失败，直接列出分析师的方案';
+    await logEvent('harness', `harness 报告 ${id} 写好了：${items.length} 条建议，${note}`, id);
     await runTests(settings);
-    return items.length;
+    return `写好了 harness 报告 ${id}（${items.length} 条，${note}）`;
   } catch (error) {
-    await q(`update harness_reports set status = 'failed', error = $2, finished_at = now() where id = $1`, [id, String((error as Error).message ?? error).slice(0, 500)]);
+    const message = String((error as Error).message ?? error).slice(0, 300);
+    if (model && failures.length + 1 <= SYNTH_ATTEMPTS) {
+      // Keep the analysts' drafts: the next harness run tries another synthesizer, or lists the proposals as they are.
+      await q(`update harness_reports set synth_errors = $2::jsonb where id = $1`, [id, json([...failures, { model, error: message }])]);
+      await logEvent('harness', `harness 报告 ${id}：汇总模型 ${model} 失败（${message.slice(0, 120)}），下次运行换一个模型`, id);
+      return `汇总失败，下次运行重试：${message}`;
+    }
+    await q(`update harness_reports set status = 'failed', error = $2, finished_at = now() where id = $1`, [id, message]);
     throw error;
   }
 }
@@ -373,10 +413,7 @@ export async function harnessRun(settings: Settings): Promise<string | null> {
     await q(`update harness_reports set status = 'failed', error = '分析阶段被中断（超过函数时限）', finished_at = now()
              where status = 'analyzing' and created_at < now() - interval '15 minutes'`);
     const pending = await one<{ id: string }>(`select id from harness_reports where status = 'synthesizing' order by created_at limit 1`);
-    if (pending) {
-      const n = await synthesize(settings, pending.id);
-      return `汇总了 harness 报告 ${pending.id}（${n} 条）`;
-    }
+    if (pending) return await synthesize(settings, pending.id);
     const roundsSoFar = (await one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`))?.value ?? 0;
     const requested = await one<{ value: boolean }>(`select value from settings where key = 'harness:requested'`);
     const last = await one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' order by created_at desc limit 1`);
@@ -386,8 +423,7 @@ export async function harnessRun(settings: Settings): Promise<string | null> {
     if (!requested?.value && !due) return null;
     await q(`delete from settings where key = 'harness:requested'`);
     const id = await analyze(settings, requested?.value ? 'manual' : 'auto', roundsSoFar);
-    const n = await synthesize(settings, id);
-    return `写好了 harness 报告 ${id}（${n} 条）`;
+    return await synthesize(settings, id);
   } finally {
     await release('harness-lease');
   }
