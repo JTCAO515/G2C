@@ -8,8 +8,8 @@
 - attraction/history · main · 分数 54 · 武侯区
 - 高德：未查询
 - 简介：走武侯祠的红墙小路与三国祠院 / Follow red walls and Three Kingdoms stories at Wuhou Shrine.
-- 开放时间：—
-- 来源：https://www.wuhouci.net.cn/
+- 开放时间：文物区09:00–18:00，17:00停止入馆；延时及活动时段以馆方公告为准。
+- 来源：https://www.wuhouci.net.cn/pwxx
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -118,7 +118,7 @@
 - attraction/museum · main · 分数 56 · 锦江区
 - 高德：名称一致（水井坊博物馆，水井坊街道水井街19-25号，30.645047,104.086085）
 - 简介：在水井坊看酿酒作坊与出土遗迹 / See distilling history and workshop remains at Shuijingfang.
-- 开放时间：—
+- 开放时间：09:00–17:30，17:00停止入馆和售票。
 - 来源：https://www.sjfmuseum.com/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -297,8 +297,8 @@
 - food/vegetarian · main · 分数 29 · 锦江区
 - 高德：未查询
 - 简介：走过大慈寺和太古里时，可安排一顿以植物食材为主的川味素食。 / Plan a plant-forward Sichuan meal near Daci Temple and Taikoo Li.
-- 开放时间：—
-- 来源：https://www.upperhouse.com/en/chengdu/restaurants-and-bars/mi-xun-teahouse/
+- 开放时间：午餐12:00–14:00，下午茶14:00–17:30，晚餐17:30–22:00。
+- 来源：https://www.upperhouse.com/sc/chengdu/restaurants-and-bars/mi-xun-teahouse/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青城山六善酒店 · Six Senses Qing Cheng Mountain  `pl_cd_qingchengshanliushan`
@@ -329,7 +329,7 @@
 - food/western · main · 分数 29 · 锦江区
 - 高德：未查询
 - 简介：太古里附近的意式正餐选择，可以点手工意面。 / Try house-made pasta at this Italian restaurant near Taikoo Li.
-- 开放时间：—
+- 开放时间：午餐11:30–14:30，晚餐17:30–22:00。
 - 来源：https://www.upperhouse.com/en/chengdu/restaurants-and-bars/tivano/
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -345,7 +345,7 @@
 - attraction/museum · main · 分数 56 · 成华区
 - 高德：名称一致（成都自然博物馆，成华大道十里店路88号(十里店地铁站B口步行110米)，30.67821,104.144295）
 - 简介：在成都自然博物馆看马门溪龙化石 / See a Mamenchisaurus fossil at Chengdu Natural History Museum.
-- 开放时间：—
+- 开放时间：周二至周日09:00–17:00，16:30停止入馆；周一闭馆（法定节假日除外）。
 - 来源：https://www.cdmnh.com/?id=aboutus&name=page
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -379,7 +379,7 @@
 - 高德：名称一致（锦里古街，武侯祠大街231号附1号，30.645994,104.049828）
 - 简介：沿锦里的窄巷看老式店面与灯笼 / Walk Jinli's narrow lanes past lanterns and shopfronts.
 - 开放时间：—
-- 来源：https://cdjinli.com/about/intro
+- 来源：https://www.cdjinli.com/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -621,8 +621,8 @@
 - food/local_restaurant · main · 分数 30 · 锦江区
 - 高德：只是第一条结果，请核对（东大333中餐厅(成都光环凯悦尚萃酒店)，通源街229号成都光环凯悦尚萃酒店7层，30.63536,104.11235）
 - 简介：东大路旁吃川菜，官方确认有素食选项。 / Sichuan cooking with vegetarian options confirmed by Hyatt.
-- 开放时间：—
-- 来源：https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining
+- 开放时间：午餐11:00–14:00，晚餐17:00–21:00。
+- 来源：https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 荣乐园（文殊院片区） · Rongleyuan (Wenshu Monastery Area)  `pl_cd_rongleyuan_wenshu`
@@ -1175,7 +1175,7 @@
 - 高德：名称一致（望江楼公园，望江路30号，30.629277,104.092217）
 - 简介：竹林与江边楼阁在城区相接 / Bamboo groves surround historic buildings beside the river
 - 开放时间：—
-- 来源：https://www.wangjianglou.com/
+- 来源：https://www.wangjianglou.com/wnotice/202512/391.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 小雅堂屋 · Xiao Ya Tang Wu  `pl_cd_xiao_ya_tang_wu`
@@ -1308,7 +1308,7 @@
 - 高德：名称一致（都江堰景区，公园路，31.003363,103.610529）
 - 简介：在都江堰看岷江如何被分流 / See how the Dujiangyan system divides the Min River.
 - 开放时间：—
-- 来源：https://lcj.sc.gov.cn/scslyt/c1055/2025/2/10/4a85d44202364f12a8ba7eb391f0bf40/files/%E3%80%8A%E9%9D%92%E5%9F%8E%E5%B1%B1%E2%80%94%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%99%AF%E5%8C%BA%E5%8F%8A%E9%9D%92%E5%9F%8E%E5%89%8D%E5%90%8E%E5%B1%B1%E7%89%87%E5%8C%BA%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%E3%80%8B.pdf
+- 来源：https://www.djy517.com/online.html?channelCode=mpyd
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1387,7 +1387,7 @@
 - attraction/museum · main · 分数 40 · 青羊区
 - 高德：名称一致（四川博物院，青华路5号，30.660792,104.034127）
 - 简介：在四川博物院比较巴蜀器物与地方艺术 / Compare regional artifacts and art at the Sichuan Museum.
-- 开放时间：—
+- 开放时间：周二至周日09:00–17:00；周一闭馆（法定节假日除外）。
 - 来源：https://www.scmuseum.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
@@ -1460,8 +1460,8 @@
 - attraction/street · main · 分数 38 · 成华区
 - 高德：名称一致（东郊记忆，跳蹬河街道建设南支路1号，30.668697,104.122906）
 - 简介：在东郊记忆看工业厂房变成文化街区 / Explore cultural spaces in the old factory grounds of Eastern Suburb Memory.
-- 开放时间：—
-- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- 开放时间：公共园区全天开放；展演场馆及商铺各有时段。
+- 来源：https://finance.sina.com.cn/jjxw/2025-04-11/doc-inestmam8791038.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：

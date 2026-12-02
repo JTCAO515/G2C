@@ -187,7 +187,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "文旅部门核对大邑安仁旅游古镇与开放街区，高德命中安仁古镇主体"
+      "review_note": "文旅部门核对大邑安仁旅游古镇与开放街区，高德命中安仁古镇主体。时段复核：文旅部门确认古镇范围；公馆和博物馆独立管理，未见整个古镇的统一时段"
     },
     {
       "id": "pl_cd_anrenfupeng",
@@ -399,7 +399,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市文化资料核对九眼桥附近安顺廊桥，高德位于同一滨江段，仅推荐从公共岸线观桥"
+      "review_note": "市文化资料核对九眼桥附近安顺廊桥，高德位于同一滨江段，仅推荐从公共岸线观桥。时段复核：规划资料对应公共桥廊，营业信息指桥上餐厅；未见桥廊本身常规关闭时间"
     },
     {
       "id": "pl_cd_baihetan",
@@ -853,7 +853,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "动物园官网核对昭觉寺南路234号及园区，高德同址精确"
+      "review_note": "动物园官网核对昭觉寺南路234号及园区，高德同址精确。时段复核：动物园官网列出两季开园时间及停止入园时间"
     },
     {
       "id": "pl_cd_cd_joy_city_shop",
@@ -1122,7 +1122,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "运营方游客页和馆内资料核对天回路1116号植物园主体，高德复查精确"
+      "review_note": "运营方游客页和馆内资料核对天回路1116号植物园主体，高德复查精确。时段复核：园方游园指南分六月至八月及其余月份，按季节查开放时间"
     },
     {
       "id": "pl_cd_century_city_sphere_cafe",
@@ -1525,7 +1525,7 @@
           "kind": "ticketing"
         }
       ],
-      "review_note": "馆方导览核对小河街1号及周五、周六延时开放，实名预约与仓库规则一致，高德精确"
+      "review_note": "馆方导览核对小河街1号及周五、周六延时开放，实名预约与仓库规则一致，高德精确。时段复核：馆方开放指引分周五、周六延长时段和其他开馆日，节假日另查"
     },
     {
       "id": "pl_cd_chengdu_global_center_cafe",
@@ -1730,7 +1730,7 @@
           "kind": "label"
         }
       ],
-      "review_note": "欢乐谷经营方核对成都金牛区乐园与动线，高德精确到西华大道16号"
+      "review_note": "欢乐谷经营方核对成都金牛区乐园与动线，高德精确到西华大道16号。时段复核：园方只公布分期时段，当前录值明确截止日期及后续查询方式"
     },
     {
       "id": "pl_cd_chengdu_museum_design_shop",
@@ -1831,8 +1831,8 @@
         "confidence": "high",
         "notes": "到馆前通过成都自然博物馆官方公众号确认当期票务。",
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日09:00–17:00，16:30停止入馆；周一闭馆（法定节假日除外）。",
+        "hours_source": "https://www.cdmnh.com/?id=aboutus&name=page",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -1932,7 +1932,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方确认十里店路88号和恐龙化石常展，高德精确命中自然博物馆"
+      "review_note": "馆方确认十里店路88号和恐龙化石常展，高德精确命中自然博物馆。时段复核：馆方参观须知核对常规开放、末次入馆及节假日例外，购票方式看当期公告"
     },
     {
       "id": "pl_cd_chengdudong",
@@ -2466,7 +2466,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "博物馆经营方核对荣华北巷8号川菜主题展馆，高德同址精确"
+      "review_note": "博物馆经营方核对荣华北巷8号川菜主题展馆，高德同址精确。时段复核：博物馆官网联络页核对本馆对外营业时段"
     },
     {
       "id": "pl_cd_chuanxi_zhuhai",
@@ -2676,7 +2676,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "成都官方外语文旅资料确认锦江春熙路公共商业街，高德精确"
+      "review_note": "成都官方外语文旅资料确认锦江春熙路公共商业街，高德精确。时段复核：市官方游览指南核对公共步行街与商圈，沿街商户各自营业"
     },
     {
       "id": "pl_cd_chunxilufupeng",
@@ -3142,7 +3142,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "锦江官方文化活动及街区资料确认大慈寺，高德命中太古里旁寺院"
+      "review_note": "锦江官方文化活动及街区资料确认大慈寺，高德命中太古里旁寺院。时段复核：四川统战部门确认寺院开放地理范围，未见寺院近期开闭门公告；早前时段限特殊恢复开放时期"
     },
     {
       "id": "pl_cd_daijiangcaotang_cd",
@@ -3591,7 +3591,7 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "熊猫基地中英文官方购票页核对实名票、季节时段和熊猫大道1375号，高德精确"
+      "review_note": "熊猫基地中英文官方购票页核对实名票、季节时段和熊猫大道1375号，高德精确。时段复核：基地官方开放时间明确分季处理入园截止和开始清园时间"
     },
     {
       "id": "pl_cd_dior_cafe_taiguli",
@@ -3754,6 +3754,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://finance.sina.com.cn/jjxw/2025-04-11/doc-inestmam8791038.shtml",
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
           "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202601/t20260106_15295872.html"
         ],
@@ -3761,8 +3762,8 @@
         "confidence": "low",
         "notes": "园内各展览、店铺和演出有自己的开放时段。",
         "subcategory": "street",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "公共园区全天开放；展演场馆及商铺各有时段。",
+        "hours_source": "https://finance.sina.com.cn/jjxw/2025-04-11/doc-inestmam8791038.shtml",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -3849,7 +3850,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "省文旅名录及官方旅游线路确认建设南支路的同一文创园，高德精确"
+      "review_note": "省文旅名录及官方旅游线路确认建设南支路的同一文创园，高德精确。时段复核：成都日报锦观新闻直接引述景区服务中心负责人说明实体园区全天开放，场馆查具体展讯"
     },
     {
       "id": "pl_cd_dongmen_shijing",
@@ -4224,7 +4225,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方交通指引核对青华路37号北门及开放时间，官方票务确认标准票价，高德精确"
+      "review_note": "馆方交通指引核对青华路37号北门及开放时间，官方票务确认标准票价，高德精确。时段复核：馆方公布常规开放及停售时段，延时与节假日依通告"
     },
     {
       "id": "pl_cd_dujiangyan",
@@ -4258,6 +4259,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.djy517.com/online.html?channelCode=mpyd",
           "https://lcj.sc.gov.cn/scslyt/c1055/2025/2/10/4a85d44202364f12a8ba7eb391f0bf40/files/%E3%80%8A%E9%9D%92%E5%9F%8E%E5%B1%B1%E2%80%94%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%99%AF%E5%8C%BA%E5%8F%8A%E9%9D%92%E5%9F%8E%E5%89%8D%E5%90%8E%E5%B1%B1%E7%89%87%E5%8C%BA%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%E3%80%8B.pdf",
           "https://www.cdairport.com/en/traffic3.aspx?t=169"
         ],
@@ -4366,7 +4368,7 @@
           "kind": "ticketing"
         }
       ],
-      "review_note": "四川林草部门规划核对离堆公园入景区步行路线，高德同名命中公园路，区分灌县古城"
+      "review_note": "四川林草部门规划核对离堆公园入景区步行路线，高德同名命中公园路，区分灌县古城。时段复核：景区官网票务页仍列不同于近期冬季公告的截止时刻；先保留开放时间空值，出发前查官方公众号当日公告"
     },
     {
       "id": "pl_cd_east_memory_north_lane",
@@ -5654,7 +5656,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "四川文旅部门及景区交通资料核对灌口古城街巷，高德精确，区分水利景区"
+      "review_note": "四川文旅部门及景区交通资料核对灌口古城街巷，高德精确，区分水利景区。时段复核：省文旅厅核对灌县古城范围；城门一带的公共街道与南桥周边商铺各有开放安排"
     },
     {
       "id": "pl_cd_gui_tian_yuanzi",
@@ -6104,7 +6106,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "成都官方外语导览核对人民公园鹤鸣茶社和时段，高德命中园内同名茶社"
+      "review_note": "成都官方外语导览核对人民公园鹤鸣茶社和时段，高德命中园内同名茶社。时段复核：成都官方英文游客指南单列本茶社，时段无须延伸至人民公园"
     },
     {
       "id": "pl_cd_hiex_dujiangyan_cd_extra",
@@ -6957,7 +6959,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "四川省公开景区资料核对双流区黄龙溪镇，高德命中古镇主体"
+      "review_note": "四川省公开景区资料核对双流区黄龙溪镇，高德命中古镇主体。时段复核：省文旅厅核对古镇和老街；涉水、演出和商户分别开放，未见古镇固定入场时刻"
     },
     {
       "id": "pl_cd_huangsan_shuangliu",
@@ -7127,7 +7129,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "国家林草局及官方文旅线路核对青羊浣花溪公园，高德命中杜甫草堂旁同一公园"
+      "review_note": "国家林草局及官方文旅线路核对青羊浣花溪公园，高德命中杜甫草堂旁同一公园。时段复核：林草部门核对公园性质及范围，未见当前管理方发布的常规开闭园时间"
     },
     {
       "id": "pl_cd_huaxi_kunchong",
@@ -7640,7 +7642,7 @@
           "kind": "wikipedia"
         }
       ],
-      "review_note": "运营方和四川省景区名录核对安仁镇建川博物馆聚落，高德匹配同一建筑群"
+      "review_note": "运营方和四川省景区名录核对安仁镇建川博物馆聚落，高德匹配同一建筑群。时段复核：建川博物馆官网票务页分别说明开馆、停售与最后入场"
     },
     {
       "id": "pl_cd_jiaozi_shuangta",
@@ -7900,13 +7902,13 @@
         },
         "official_url": "https://cdjinli.com/about/intro",
         "sources": [
+          "https://www.cdjinli.com/",
           "https://cdjinli.com/about/intro",
-          "https://wuhouci.net.cn/bwggg-detail/731693486306238464",
-          "https://www.cdjinli.com/"
+          "https://wuhouci.net.cn/bwggg-detail/731693486306238464"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
-        "notes": null,
+        "notes": "通常免费入街。运营方建议08:00–22:30游览；商家各有营业时间，大庙会等活动按当期公告。",
         "subcategory": "street",
         "hours_zh": null,
         "hours_source": null,
@@ -8009,7 +8011,7 @@
           "kind": "label"
         }
       ],
-      "review_note": "锦里经营方核对武侯祠大街231号附1号及街区，区分旁边武侯祠，高德精确"
+      "review_note": "锦里经营方核对武侯祠大街231号附1号及街区，区分旁边武侯祠，高德精确。时段复核：营运方列08:00–22:30为建议游览时段，并公布商户参照时段；未将建议时段当作街区固定开闭时间"
     },
     {
       "id": "pl_cd_jinsha_chunxi_gifts",
@@ -8654,7 +8656,7 @@
           "kind": "wikidata"
         }
       ],
-      "review_note": "成都官方外语资料核对青羊区宽巷子、窄巷子和井巷子，高德匹配整个步行街区"
+      "review_note": "成都官方外语资料核对青羊区宽巷子、窄巷子和井巷子，高德匹配整个步行街区。时段复核：成都官方英文指南核对宽巷子、窄巷子和井巷子；公共巷道与单个商户分别使用"
     },
     {
       "id": "pl_cd_kuanzhaifupeng",
@@ -10078,7 +10080,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "马旺子经营方确认东糠市街1号一楼及川菜，高德名称和门牌一致"
+      "review_note": "马旺子经营方确认东糠市街1号一楼及川菜，高德名称和门牌一致。时段复核：经营方官网确认太古里旁门店，未发布可核的该店常规餐时"
     },
     {
       "id": "pl_cd_mercure_shuawa_cd_extra",
@@ -10420,15 +10422,16 @@
         },
         "official_url": "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/mi-xun-teahouse/",
         "sources": [
+          "https://www.upperhouse.com/sc/chengdu/restaurants-and-bars/mi-xun-teahouse/",
           "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/mi-xun-teahouse/",
           "https://www.upperhouse.com/en/chengdu/special-offers/mxt-hot-pot-for-two/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。 居舍官网公开双人素食火锅套餐620元，折合每人310元。为套餐分摊参考，单点与其他餐段另计。",
         "subcategory": "vegetarian",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "午餐12:00–14:00，下午茶14:00–17:30，晚餐17:30–22:00。",
+        "hours_source": "https://www.upperhouse.com/sc/chengdu/restaurants-and-bars/mi-xun-teahouse/",
         "intro_short_zh": "走过大慈寺和太古里时，可安排一顿以植物食材为主的川味素食。",
         "intro_short_en": "Plan a plant-forward Sichuan meal near Daci Temple and Taikoo Li.",
         "intro_long_zh": "走过大慈寺和太古里时，可安排一顿以植物食材为主的川味素食。按中文店名在笔帖式街81号成都居舍内定位。",
@@ -10457,7 +10460,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "成都居舍官网核对谧寻茶室及植物食材餐点。时段复核：居舍官网核对每日三档餐段及订位联系方式"
     },
     {
       "id": "pl_cd_old_courtyard_37_wontons",
@@ -11269,7 +11273,7 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "省级公开资料确认成都青羊宫与道教文化陈列，地图精确命中同一宫观"
+      "review_note": "省级公开资料确认成都青羊宫与道教文化陈列，地图精确命中同一宫观。时段复核：省统战部门确认青羊宫主体和到访地点；未见经营方发布可核的当前常规时段"
     },
     {
       "id": "pl_cd_raffles_chengdu_retail",
@@ -11660,7 +11664,7 @@
           "kind": "wikipedia"
         }
       ],
-      "review_note": "官方街道资料确认少城路和小南街均在人民公园边界，高德匹配公园主体"
+      "review_note": "官方街道资料确认少城路和小南街均在人民公园边界，高德匹配公园主体。时段复核：近期区级文件确认公园位置，未列常规开闭园；鹤鸣茶社的营业时段仅用于茶社"
     },
     {
       "id": "pl_cd_resonance_lakeside_books",
@@ -11840,6 +11844,7 @@
         },
         "official_url": "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
         "sources": [
+          "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/dining",
           "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
           "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu",
           "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs"
@@ -11848,8 +11853,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "local_restaurant",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "午餐11:00–14:00，晚餐17:00–21:00。",
+        "hours_source": "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/dining",
         "intro_short_zh": "东大路旁吃川菜，官方确认有素食选项。",
         "intro_short_en": "Sichuan cooking with vegetarian options confirmed by Hyatt.",
         "intro_long_zh": "光环凯悦尚萃在餐厅页建议提前预订，并在常见问题页确认有素菜。对忌口有严格要求时，可请餐厅核对具体菜单。",
@@ -11905,7 +11910,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "凯悦经营方核对通源街229号七层餐厅与英文菜单，高德同址同店"
+      "review_note": "凯悦经营方核对通源街229号七层餐厅与英文菜单，高德同址同店。时段复核：凯悦中文页分别核对七层东大333的每日午晚餐"
     },
     {
       "id": "pl_cd_rongleyuan_wenshu",
@@ -12721,14 +12726,15 @@
         "sources": [
           "https://www.sjfmuseum.com/",
           "https://www.sjfmuseum.com/appointment",
-          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
+          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
+          "https://www.sjfmuseum.com/newscontent/id/309"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "09:00–17:30，17:00停止入馆和售票。",
+        "hours_source": "https://www.sjfmuseum.com/",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -12804,7 +12810,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "馆方确认水井街19–21号、遗址展览与官方预约页，高德命中同址馆区"
+      "review_note": "馆方确认水井街19–21号、遗址展览与官方预约页，高德命中同址馆区。时段复核：场馆官网核对开放、售票及最后入馆；官网列有恢复开放和参观预约入口"
     },
     {
       "id": "pl_cd_shujin",
@@ -12938,8 +12944,8 @@
         "confidence": "low",
         "notes": "通过四川博物院官网的参观须知确认预约和有效证件。",
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日09:00–17:00；周一闭馆（法定节假日除外）。",
+        "hours_source": "https://www.scmuseum.cn/",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -13025,7 +13031,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方核对青华路5号到访位置及参观预约入口，高德精确，区别旧稿园区另一地址"
+      "review_note": "馆方核对青华路5号到访位置及参观预约入口，高德精确，区别旧稿园区另一地址。时段复核：查馆方参观指南的常规开闭馆和预约入口；入馆截止与暑期延时以场馆当期公告"
     },
     {
       "id": "pl_cd_sichuan_hangkong",
@@ -14027,7 +14033,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "成都博物馆与省级园林公开资料核对天府广场是天府大道公共空间，高德精确"
+      "review_note": "成都博物馆与省级园林公开资料核对天府广场是天府大道公共空间，高德精确。时段复核：公共广场与周边博物馆、地下商铺分别管理；未用成都博物馆的时段套到广场"
     },
     {
       "id": "pl_cd_tianfu_huangcheng_mosque_hotpot",
@@ -14758,12 +14764,12 @@
           "https://www.upperhouse.com/tc/chengdu/restaurants-and-bars/tivano/",
           "https://www.upperhouse.com/en/chengdu/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "公开价是工作日午间套餐起价，不代表餐厅全时段人均。 营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "western",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "午餐11:30–14:30，晚餐17:30–22:00。",
+        "hours_source": "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/tivano/",
         "intro_short_zh": "太古里附近的意式正餐选择，可以点手工意面。",
         "intro_short_en": "Try house-made pasta at this Italian restaurant near Taikoo Li.",
         "intro_long_zh": "太古里附近的意式正餐选择，可以点手工意面。按中文店名在成都太古里一带定位。",
@@ -14792,7 +14798,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "成都居舍官方单店页确认太古里一带的意大利餐厅。时段复核：居舍官网核对本餐厅所在楼层、每日午晚餐及订位入口"
     },
     {
       "id": "pl_cd_wangcongci",
@@ -14952,6 +14959,7 @@
         },
         "official_url": "https://www.wangjianglou.com/",
         "sources": [
+          "https://www.wangjianglou.com/wnotice/202512/391.html",
           "https://www.wangjianglou.com/",
           "https://chengdubg.org.cn/show-116-336-1.html",
           "https://www.wangjianglou.com/contact.html"
@@ -15029,7 +15037,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "公园官网和园林部门访客资料核对望江路30号、竹园及楼阁，高德精确"
+      "review_note": "公园官网和园林部门访客资料核对望江路30号、竹园及楼阁，高德精确。时段复核：公园管理方的文物区参观须知和公园导览区分开放园路与独立文物区，现行分区时刻未充分核实"
     },
     {
       "id": "pl_cd_wangpingjie",
@@ -15404,7 +15412,7 @@
           "kind": "label"
         }
       ],
-      "review_note": "省级文化街区名录和成都文旅资料确认青羊文殊院，高德命中原寺"
+      "review_note": "省级文化街区名录和成都文旅资料确认青羊文殊院，高德命中原寺。时段复核：省政府及成都官方旅游资料确认寺院范围；旧恢复开放时段没有足够依据沿用到现在"
     },
     {
       "id": "pl_cd_wjiudian",
@@ -15591,23 +15599,24 @@
         },
         "official_url": "https://www.wuhouci.net.cn/",
         "sources": [
+          "https://www.wuhouci.net.cn/pwxx",
           "https://www.wuhouci.net.cn/",
           "https://www.wuhouci.net.cn/jjfw",
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
-        "notes": null,
+        "notes": "文物区实名预约。外籍访客可凭护照或外国人永久居留身份证预约，入馆核验证件及订单二维码。",
         "subcategory": "history",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "文物区09:00–18:00，17:00停止入馆；延时及活动时段以馆方公告为准。",
+        "hours_source": "https://www.wuhouci.net.cn/pwxx",
         "ticket": {
-          "booking": null,
+          "booking": "required",
           "passport_required": null,
-          "price_cny": null,
+          "price_cny": 50,
           "closed_weekdays": null,
-          "booking_channel_zh": null,
-          "booking_url": null
+          "booking_channel_zh": "武侯祠博物馆官网或官方微信公众号实名预约",
+          "booking_url": "https://www.wuhouci.net.cn/pwxx"
         },
         "intro_short_zh": "走武侯祠的红墙小路与三国祠院",
         "intro_short_en": "Follow red walls and Three Kingdoms stories at Wuhou Shrine.",
@@ -15677,7 +15686,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E6%AD%A6%E4%BE%AF%E7%A5%A0%E5%8D%9A%E7%89%A9%E9%A6%86?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "馆方官网、票务及导览核对武侯祠大街231号与三国祠院。时段复核：馆方现行票务页核对文物区时段、实名渠道与外籍访客凭护照或永居证预约"
     },
     {
       "id": "pl_cd_xianggelila",
