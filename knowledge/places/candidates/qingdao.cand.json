@@ -13035,14 +13035,15 @@
         },
         "official_url": "https://www.safe.gov.cn/qingdao/2025/1209/2835.html",
         "sources": [
-          "https://www.safe.gov.cn/qingdao/2025/1209/2835.html"
+          "https://www.safe.gov.cn/qingdao/2025/1209/2835.html",
+          "https://wap.exchangebank.cn/index.php?c=category&id=34"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "exchange",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "每日07:00–23:30",
+        "hours_source": "https://wap.exchangebank.cn/index.php?c=category&id=34",
         "intro_short_zh": "到胶东机场一楼国际到达区的宇鑫柜台兑换外币现钞",
         "intro_short_en": "Exchange foreign cash at the Yuxin counter in International Arrivals on Level 1",
         "intro_long_zh": null,
@@ -13076,12 +13077,12 @@
         ]
       },
       "score": {
-        "total": 50,
+        "total": 57,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 5,
+          "sources": 10,
+          "complete": 7,
           "amap": 20
         },
         "external_used": false
@@ -13210,8 +13211,8 @@
         "confidence": "high",
         "notes": "营业时段及币种以当天柜台为准。",
         "subcategory": "exchange",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "05:30–23:00",
+        "hours_source": "https://www.travelex.com.cn/stores/",
         "intro_short_zh": "到胶东机场交通中心负一层的通济隆办理现钞兑换。",
         "intro_short_en": "Exchange foreign cash at the Travelex desk on B1 of the airport transport centre.",
         "intro_long_zh": null,
@@ -13245,12 +13246,12 @@
         ]
       },
       "score": {
-        "total": 47,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 5,
+          "complete": 7,
           "amap": 12
         },
         "external_used": false

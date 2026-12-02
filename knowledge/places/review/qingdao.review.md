@@ -61,6 +61,14 @@
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202107/t20210716_3178527.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 宇鑫货币兑换（青岛胶东国际机场店） · Yuxin Currency Exchange, Qingdao Jiaodong Airport Arrivals  `pl_qd_service_34b1fcd50a7e`
+- service/exchange · main · 分数 57 · 胶州市
+- 高德：名称一致（宇鑫货币兑换(青岛胶东国际机场店)，胶东国际机场航站楼国际到达一层(1号门旁)，36.361187,120.094714）
+- 简介：到胶东机场一楼国际到达区的宇鑫柜台兑换外币现钞 / Exchange foreign cash at the Yuxin counter in International Arrivals on Level 1
+- 开放时间：每日07:00–23:30
+- 来源：https://www.safe.gov.cn/qingdao/2025/1209/2835.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 青岛市北新都心希尔顿欢朋酒店 · Hampton by Hilton Qingdao Shibei Xinduxin  `pl_qd_hampton_xinduxin_qd`
 - hotel/international_brand · main · 分数 56 · 市北区
 - 高德：名称一致（青岛市北新都心希尔顿欢朋酒店，洛阳路8号(闫家山地铁站F口步行490米)，36.138831,120.393215）
@@ -147,14 +155,6 @@
 - 来源：https://www.qingdao.gov.cn/ywdt/zwyw/202409/t20240902_8218814.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 宇鑫货币兑换（青岛胶东国际机场店） · Yuxin Currency Exchange, Qingdao Jiaodong Airport Arrivals  `pl_qd_service_34b1fcd50a7e`
-- service/exchange · main · 分数 50 · 胶州市
-- 高德：名称一致（宇鑫货币兑换(青岛胶东国际机场店)，胶东国际机场航站楼国际到达一层(1号门旁)，36.361187,120.094714）
-- 简介：到胶东机场一楼国际到达区的宇鑫柜台兑换外币现钞 / Exchange foreign cash at the Yuxin counter in International Arrivals on Level 1
-- 开放时间：—
-- 来源：https://www.safe.gov.cn/qingdao/2025/1209/2835.html
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 中国银行青岛五四广场支行 · Bank of China Qingdao May Fourth Square Branch  `pl_qd_service_0ee81e80c0e8`
 - service/exchange · main · 分数 49 · 市南区
 - 高德：名称一致（中国银行(青岛五四广场支行)，香港中路10号颐和国际A座1层104204，36.064343,120.382159）
@@ -179,6 +179,14 @@
 - 开放时间：—
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/608/610/index_124.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 通济隆外币兑换（青岛胶东机场店） · Travelex at Qingdao Airport Transport Centre  `pl_qd_service_3c5dd9333f1b`
+- service/exchange · main · 分数 49 · 区未知
+- 高德：名称相近（Travelex通济隆外币兑换(青岛胶东机场店)，胶东国际机场交通中心( GTC)B1层，36.360148,120.09418）
+- 简介：到胶东机场交通中心负一层的通济隆办理现钞兑换。 / Exchange foreign cash at the Travelex desk on B1 of the airport transport centre.
+- 开放时间：05:30–23:00
+- 来源：https://www.travelex.com.cn/stores/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国银行青岛世园支行 · —  `pl_qd_service_426acd62b0a2`
@@ -207,6 +215,8 @@
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/608/610/index_124.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 中国银行青岛城阳支行 · —  `pl_qd_service_abb4ceeda066`
 - service/exchange · main · 分数 49 · 城阳区
@@ -248,6 +258,7 @@
 - 简介：地方文物和专题展可串成一段室内游览 / Local artifacts and changing exhibitions make an indoor stop
 - 开放时间：5–10月 09:00–17:00，16:30 停止入场；11月至次年4月 09:00–16:30，16:00 停止入场；周一闭馆，法定节假日除外。
 - 来源：https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛啤酒博物馆 · Tsingtao Beer Museum  `pl_qd_qingdao_pijiu`
@@ -256,6 +267,7 @@
 - 简介：在旧厂房看酿造设备与城市工业史 / Old brewery buildings house equipment and displays on industrial history
 - 开放时间：1–4月、11–12月 08:30–17:30，16:30 停止入馆；5–6月、9–10月 08:00–18:30，17:30 停止入馆；7–8月 07:30–19:30，18:30 停止入馆。
 - 来源：https://www.tsingtaomuseum.com/articleTitleCus/1790371205849559041?viewName=newCanguanDetail
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛香格里拉 · Shangri-La Qingdao  `pl_qd_shangrila_qingdao`
@@ -267,20 +279,13 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 通济隆外币兑换（青岛胶东机场店） · Travelex at Qingdao Airport Transport Centre  `pl_qd_service_3c5dd9333f1b`
-- service/exchange · main · 分数 47 · 区未知
-- 高德：名称相近（Travelex通济隆外币兑换(青岛胶东机场店)，胶东国际机场交通中心( GTC)B1层，36.360148,120.09418）
-- 简介：到胶东机场交通中心负一层的通济隆办理现钞兑换。 / Exchange foreign cash at the Travelex desk on B1 of the airport transport centre.
-- 开放时间：—
-- 来源：https://www.travelex.com.cn/stores/
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 青岛奥林匹克帆船中心 · Qingdao Olympic Sailing Center  `pl_qd_aofan`
 - attraction/landmark · main · 分数 46 · 市南区
 - 高德：名称一致（青岛奥林匹克帆船中心，越秀路与增城路交叉口北20米，36.054584,120.398303）
 - 简介：沿奥帆中心的滨海步道看码头和浮山湾 / Walk the shoreline at the Olympic Sailing Center for marina and bay views
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202407/t20240730_8154070.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 八大关风景区 · Badaguan Scenic Area  `pl_qd_badaguan`
@@ -289,6 +294,7 @@
 - 简介：沿八大关的武胜关路和韶关路看近代别墅。 / Walk Badaguan’s leafy streets to see villas in different architectural styles.
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 鲍岛堂厨 · Baodao Tangchu  `pl_qd_baodao_tangchu`
@@ -313,6 +319,7 @@
 - 简介：沿海泊路走进青岛老城的里院与小巷 / Explore Qingdao’s old courtyard lanes from Haipo Road
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/ywdt/bmdt/202604/t20260402_10552167.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛德国总督楼旧址博物馆 · Former German Governor's Residence Museum  `pl_qd_diguo_zongdu`
@@ -321,6 +328,7 @@
 - 简介：在信号山脚看德国总督旧邸的室内陈设和建筑 / Explore the rooms and architecture of the former governor’s house below Signal Hill
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/jgxx/202112/t20211210_3982147.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海信探索中心 · Hisense Exploration Center  `pl_qd_haixin_tansuo`
@@ -329,6 +337,7 @@
 - 简介：在江西路的科学馆做互动实验，看家用技术怎样工作 / Try interactive exhibits about science and everyday technology on Jiangxi Road
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛涵碧楼酒店 · The Lalu Qingdao  `pl_qd_lalu_westcoast_qd`
@@ -346,6 +355,7 @@
 - 简介：红色海边雕塑面向新区天际线 / A red sculpture stands against the waterfront skyline
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202605/t20260526_10609084.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛栈桥 · Zhanqiao Pier  `pl_qd_zhanqiao`
@@ -354,6 +364,7 @@
 - 简介：沿栈桥开放的前段看海湾与回澜阁。 / Walk the open part of Zhanqiao Pier for bay and Huilan Pavilion views.
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728219.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛德国监狱旧址博物馆 · Former German Prison Museum, Qingdao  `pl_qd_deguo_jianyu`
@@ -362,6 +373,7 @@
 - 简介：旧址以建筑空间讲青岛近代史 / The former prison's spaces tell a chapter of Qingdao's history
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛青铁崂山逸衡酒店 · EVEN Hotel Qingdao Laoshan  `pl_qd_even_laoshan_qd`
@@ -379,6 +391,7 @@
 - 简介：港边展馆与大型舰船构成参观场地 / A waterfront museum combines indoor galleries and large vessels
 - 开放时间：—
 - 来源：https://hjbwg.mil.cn/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛方特梦幻王国 · Qingdao Fantawild Dreamland  `pl_qd_qingdao_fangte`
@@ -387,6 +400,7 @@
 - 简介：城阳的主题乐园有多类游乐项目 / A large theme park in Chengyang offers several types of rides
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛海底世界 · Qingdao Underwater World  `pl_qd_qingdao_haidishijie`
@@ -395,6 +409,7 @@
 - 简介：海滨场馆设有水族展和室内参观线 / Aquarium exhibits form an indoor route near the coast
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛邮电博物馆 · Qingdao Postal and Telecommunications Museum  `pl_qd_youdian_bowuguan`
@@ -403,6 +418,7 @@
 - 简介：旧楼内用器具讲通信与邮政的变化 / Historic equipment traces communications and postal services inside an old building
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛万象城 · Qingdao MixC  `pl_qd_mixc_qd`
@@ -421,12 +437,15 @@
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260109_10439939.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 浮山森林公园 · Fushan Forest Park  `pl_qd_fushan`
 - attraction/park · main · 分数 43 · 区未知
 - 高德：名称一致（浮山森林公园，银川西路，36.08929,120.433328）
 - 简介：城市里的高地有林间步道和观景处 / Wooded paths climb a hill within the city
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721472.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 鲁迅公园 · Lu Xun Park  `pl_qd_luxun_gongyuan`
@@ -435,6 +454,7 @@
 - 简介：红色海岸岩石与松树形成散步环境 / Red shore rocks and pines frame a coastal walk
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛贝林自然博物馆 · Qingdao Behring Natural History Museum  `pl_qd_qingdao_bailin`
@@ -443,6 +463,7 @@
 - 简介：从动物标本认识不同栖息环境 / Specimens introduce wildlife from different habitats
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛山炮台遗址 · Qingdao Hill Fort Site  `pl_qd_qingdao_shan_paotai`
@@ -451,6 +472,7 @@
 - 简介：山地炮台遗存可看旧防御地形 / Fort remains occupy a hillside above the old city
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 唐岛湾滨海公园 · Tangdao Bay Coastal Park  `pl_qd_tangdaowan`
@@ -459,6 +481,7 @@
 - 简介：西海岸湾边绿道适合短走 / A greenway follows the shore of Tangdao Bay
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/gaj/xxgkml_551/gzxx/202401/t20240124_7806645.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 小麦岛公园 · Xiaomai Island Park  `pl_qd_xiaomaidao`
@@ -467,6 +490,7 @@
 - 简介：草坡步道可从多面看海岸 / A grassy headland offers coastal views from several sides
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202603/t20260303_10522933.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 小青岛公园 · Little Qingdao Park  `pl_qd_xiaoqingdao`
@@ -475,6 +499,7 @@
 - 简介：海边小岛的白色灯塔醒目 / A white lighthouse stands on a small island by the harbor
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 信号山公园 · Signal Hill Park  `pl_qd_xinhaoshan`
@@ -483,6 +508,7 @@
 - 简介：低山视野朝向青岛老城红瓦与海湾 / A low hill looks over the old city's tiled roofs and the bay
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 燕儿岛山公园 · Yan'er Island Hill Park  `pl_qd_yanerdao`
@@ -491,6 +517,7 @@
 - 简介：靠海山坡与木栈道形成层次 / Hillside paths and boardwalks overlook the sea
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202603/t20260303_10522933.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛一战遗址博物馆 · Qingdao World War I Site Museum  `pl_qd_yizhan_yizhi`
@@ -499,6 +526,7 @@
 - 简介：通过展品和图示认识青岛的一战历史 / Exhibits and diagrams place Qingdao in a World War I context
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqbwzg/202009/t20200910_520369.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛云上海天 · Qingdao Haitian Center Viewing Deck  `pl_qd_yunshang_haitian`
@@ -507,6 +535,7 @@
 - 简介：从高层观景区俯看海滨城市 / A high viewing deck looks out over the coastal city
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国银行青岛夏庄支行 · —  `pl_qd_service_0e404763e265`
@@ -542,6 +571,7 @@
 - 简介：山脊和岩壁下能看见海岸线 / Rocky ridges rise above stretches of coastline
 - 开放时间：—
 - 来源：https://qdlaoshan.cn/News-info-nid-6565.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛海信广场 · Hisense Plaza Qingdao  `pl_qd_hisense_plaza_qd`
@@ -630,6 +660,8 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 宜必思酒店（青岛新都心凯德店） · ibis Qingdao Xinduxin CapitaMall  `pl_qd_ibis_xinduxin_qd`
 - hotel/international_brand · main · 分数 38 · 市北区
 - 高德：只是第一条结果，请核对（宜必思酒店(青岛凯德MALL大山地铁站店)，重庆南路176号，36.121378,120.384843）
@@ -645,6 +677,7 @@
 - 简介：可沿城门内街巷步行的古城片区 / Streets inside the gates form an easy walking route in Jimo
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202604/t20260407_10555280.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 台东步行街 · Taidong Pedestrian Street  `pl_qd_taidong`
@@ -653,6 +686,7 @@
 - 简介：热闹的步行街适合晚间看市井 / A busy pedestrian street offers an evening look at city life
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/ywdt/qsdt/202605/t20260507_10586389.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛中山公园 · Zhongshan Park, Qingdao  `pl_qd_zhongshan_gongyuan`
@@ -661,6 +695,7 @@
 - 简介：多条林荫园路从城区进入汇泉一带 / Tree-lined paths offer a large park walk near Huiquan Bay
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛西海岸万枫酒店 · Fairfield by Marriott Qingdao West Coast  `pl_qd_fairfield_westcoast_qd`
@@ -720,6 +755,7 @@
 - 简介：开阔沙滩面向崂山方向的海岸 / An open sandy beach looks along the coast toward Laoshan
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/csgl/ywfl/hygl/202607/t20260702_10650276.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 小鱼山公园 · Xiaoyu Hill Park  `pl_qd_xiaoyushan`
@@ -728,6 +764,7 @@
 - 简介：从短坡登高看老城通向海边 / A short climb gives views of the old city and the coast
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520364.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 携程货币青岛邮轮母港兑换点 · —  `pl_qd_service_1534ec4a6379`
@@ -798,6 +835,7 @@
 - 简介：室内外展区可看海洋动物与科普内容 / Indoor and outdoor spaces feature marine animals and displays
 - 开放时间：—
 - 来源：https://www.haichangoceanpark.com/qingdao/service-center
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杏一豆腐（银鱼巷） · Xingyi Almond Tofu (Yinyu Lane)  `pl_qd_xingyi_yinyu`
@@ -842,6 +880,8 @@
 - 来源：https://www.qingdao.gov.cn/ywdt/qsdt/202609/t20260901_10718368.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 上街里MALL容匯城 · Shangjieli Mall Ronghui City  `pl_qd_ronghuicheng_qd`
 - shopping/mall · main · 分数 31 · 市南区
 - 高德：名称相近（青岛上街里MALL容匯城，中山路44-60号(青岛站地铁站D口步行440米)，36.065875,120.318425）
@@ -856,6 +896,7 @@
 - 简介：弧形沙滩靠近老城区和汇泉湾 / An arc of sand faces Huiquan Bay near the old city
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/csgl/ywfl/hygl/202607/t20260702_10650276.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 黄岛金沙滩 · Golden Beach, Huangdao  `pl_qd_huangdao_jinshatan`
@@ -864,6 +905,7 @@
 - 简介：西海岸宽沙滩适合看海和走岸线 / A wide sandy beach stretches along the West Coast
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/csgl/ywfl/hygl/202607/t20260702_10650276.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 清真马家火锅（劲松七路店） · Ma’s Halal Hot Pot (Jinsong Seventh Road)  `pl_qd_majia_jinsong`
@@ -896,6 +938,7 @@
 - 简介：西海岸另一段可步行的海边沙地 / A separate stretch of sand offers a walk on the West Coast
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/csgl/ywfl/hygl/202607/t20260702_10650276.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛中山路历史文化街区 · Zhongshan Road Historic District  `pl_qd_zhongshanlu`
@@ -904,6 +947,7 @@
 - 简介：老城主街上能看不同年代的商用建筑 / Commercial buildings from different eras line the old main street
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyctsms/202009/t20200910_518466.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 1903面包坊（登州路店） · 1903 Bakery (Dengzhou Road)  `pl_qd_bakery_1903_dengzhou`
@@ -960,6 +1004,7 @@
 - 简介：老城小型展馆介绍老舍与文学作品 / A small museum in the old city explores Lao She and his writing
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 东方早茶（老城店） · Oriental Morning Tea (Old Town)  `pl_qd_oriental_morning_tea`
@@ -976,6 +1021,7 @@
 - 简介：天后宫院落内可看本地民俗展示 / Folk exhibits occupy the courtyards of Tianhou Temple
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/jsly/whty/ssml/202010/t20201019_500375.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 双合园海鲜水饺（中山路老城） · Shuangheyuan Seafood Dumplings (Old Town)  `pl_qd_shuangheyuan_oldcity`
@@ -1045,6 +1091,8 @@
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/ywdt/qsdt/202608/t20260805_10694644.shtml
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
 
 ### 中山路上街里 · Zhongshan Road and Shangjieli  `pl_qd_zhongshan_shangjieli_qd`
 - shopping/market · main · 分数 28 · 市南区
@@ -1247,6 +1295,8 @@
 - 来源：https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 7 批
+
 ### 大鲍岛即墨路老字号街 · Jimo Road Heritage Shops in Dabaodao  `pl_qd_dabaodao_jimo_shopping`
 - shopping/market · main · 分数 23 · 市北区
 - 高德：只是第一条结果，请核对（大鲍岛上街里，市场二路振业大厦东侧约30米，36.074594,120.321352）
@@ -1288,6 +1338,7 @@
 - 简介：双塔教堂位于老城有坡度的街道间 / Twin church towers rise above the sloping streets of the old city
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521996.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大学路与鱼山路街区 · Daxue Road and Yushan Road  `pl_qd_yushan_daxuelu`
@@ -1296,6 +1347,7 @@
 - 简介：红墙、转角和坡道是这一带的街景 / Red walls and sloping streets meet at a familiar old-city corner
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/ywdt/tpxw/202102/t20210215_2971592.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青岛香格里拉 Café Yum · Café Yum (Shangri-La Qingdao)  `pl_qd_cafe_yum_qd`
@@ -1453,6 +1505,8 @@
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/ywdt/bmdt/202602/t20260202_10498377.shtml
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 琅琊台风景区 · Langyatai Scenic Area  `pl_qd_langyatai`
 - attraction/history · backup · 分数 22 · 区未知
