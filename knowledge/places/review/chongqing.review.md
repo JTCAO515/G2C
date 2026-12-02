@@ -1985,3 +1985,351 @@
 - 开放时间：—
 - 来源：https://www.ichongqing.info/2026/10/21/why-young-people-in-chongqing-are-flocking-to-centuries-old-market-days/
 - [ ] accept　[ ] reject　[ ] edit：
+
+## F 线体验和便利设施补充审核
+
+共 40 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+
+### 第 11 批
+
+#### 中国银行重庆南岸支行 · Bank of China Chongqing Nan’an Branch  `pl_cq_service_124b3845bbe3`
+- service/exchange · main · 分数 57 · 南岸区
+- 高德：名称一致（中国银行(重庆南岸支行)，南坪镇南坪西路29号(工贸地铁站2号口步行380米)，29.527917,106.563336）
+- 简介：带护照到南坪西路29号中行柜台。 / Bring your passport to the branch counter at 29 Nanping West Road.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/737/746/index_124.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆上清寺支行 · Bank of China Chongqing Shangqingsi Branch  `pl_cq_service_133af9a72bc0`
+- service/exchange · main · 分数 57 · 渝中区
+- 高德：名称一致（中国银行(重庆上清寺支行)，中山三路182号格力上清寺旗舰店对面，29.559672,106.548154）
+- 简介：到中山三路182号附1号找中行柜台。 / Find the branch counter at 182-1 Zhongshan Third Road.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 重庆江北机场T3A通济隆 · Travelex at Chongqing Airport T3A International Arrivals  `pl_cq_service_48fb817877d9`
+- service/exchange · main · 分数 57 · 渝北区
+- 高德：名称一致（通济隆外币兑换(江北机场T3航站楼店)，江北国际机场T3A-国际到达G1TL01，29.709438,106.654972）
+- 简介：江北机场T3A一层国际到达区T3A-L1GT01可换现钞。 / Find the Travelex counter at T3A-L1GT01 in Chongqing airport’s international arrivals.
+- 开放时间：10:00–21:00
+- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 通济隆外币兑换重庆江北国际机场店 · Travelex at Chongqing Airport T3A Departures  `pl_cq_service_a688ee6ac8b8`
+- service/exchange · main · 分数 57 · 渝北区
+- 高德：名称一致（通济隆外币兑换(重庆江北国际机场店)，江北机场T3A航站楼国际出发4楼1号门旁，29.708277,106.656702）
+- 简介：江北机场T3A四层出发大厅T3A-L443有现钞兑换点。 / Change cash at the T3A-L443 counter on level 4 of Chongqing airport departures.
+- 开放时间：24小时
+- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国工商银行重庆解放碑支行即买即退集中退付点 · ICBC Jiefangbei Branch Tax Refund Counter  `pl_cq_service_d37ab8cd8598`
+- service/tax_refund · main · 分数 57 · 渝中区
+- 高德：名称一致（中国工商银行(重庆解放碑支行)，民族路177号(临江门地铁站出入口步行270米)，29.557566,106.577676）
+- 简介：到民族路177号工行柜台询问离境退税即买即退 / Ask about the instant departure tax refund at the ICBC counter at 177 Minzu Road
+- 开放时间：—
+- 来源：https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202608/t20260810_15910613.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 携程外币兑换观音桥店 · Ctrip Currency Exchange at Starlight 68 Guanyinqiao  `pl_cq_service_00890b0c9887`
+- service/exchange · main · 分数 55 · 江北区
+- 高德：名称一致（携程外币兑换观音桥店，洋河一路68号星光68广场2期B区L1层，29.579175,106.530925）
+- 简介：到观音桥星光68广场二期B区一楼总服务台附近兑换外币现钞。 / Exchange foreign cash by the main desk on Level 1, Zone B, at Starlight 68.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆九龙广场支行 · Bank of China, Jiulong Square Branch  `pl_cq_service_0a623faea199`
+- service/exchange · main · 分数 49 · 九龙坡区
+- 高德：名称一致（中国银行(重庆九龙广场支行)，杨家坪西郊路29号汇景苑一层，29.50131,106.51158）
+- 简介：在杨家坪西郊路29号附4号的中行柜台兑换外币现钞。 / Exchange foreign cash at the Bank of China counter on West Jiaochang Road.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/737/745/index_124.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行（重庆解放碑支行） · Bank of China, Jiefangbei Branch  `pl_cq_service_312418f5e0ed`
+- service/exchange · main · 分数 49 · 渝中区
+- 高德：名称一致（中国银行(重庆解放碑支行)，民族路104号(小什字地铁站6号口步行300米)，29.560691,106.580553）
+- 简介：在解放碑附近民族路104号的中行柜台用外币现钞兑换人民币。 / Exchange foreign cash at the Bank of China counter at 104 Minzu Road.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆华新街支行 · —  `pl_cq_service_be19e9f7563d`
+- service/exchange · main · 分数 49 · 两江新区
+- 高德：名称一致（中国银行(重庆华新街支行)，建新南路16号西普大厦B1层C，29.568544,106.536155）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/737/13078/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆南坪支行 · —  `pl_cq_service_c1f97a9868bd`
+- service/exchange · main · 分数 49 · 南岸区
+- 高德：名称一致（中国银行(重庆南坪支行)，南坪正街1-6号，29.529104,106.567883）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/737/746/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 戴家巷崖壁步道 · Daijiaxiang Cliffside Walk  `pl_cq_exp_daijiaxiang_cliff_walk`
+- experience/cultural_walk · main · 分数 45 · 渝中区
+- 高德：名称一致（戴家巷崖壁步道，嘉陵江临江路，29.561696,106.576617）
+- 简介：从洪崖洞旁入口走崖壁台阶，抬头看戴家巷和城墙。 / Start near Hongya Cave and climb cliffside steps toward Daijiaxiang Old Street.
+- 开放时间：—
+- 来源：https://zfcxjw.cq.gov.cn/zjzj/tszj/scbd/202211/t20221128_11339975.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 联合货币重庆谢家湾兑换点 · United Money Currency Exchange at Xiejiawan  `pl_cq_service_7846affc4a8e`
+- service/exchange · main · 分数 39 · 九龙坡区
+- 高德：只是第一条结果，请核对（汇元通Geoswift货币兑换(重庆金港国际店)，滨港路105号货币兑换，29.715308,106.633733）
+- 简介：沿谢家湾正街49号找CAL1-会员001兑换点。 / Look for unit CAL1-会员001 at 49 Xiejiawan Main Street for currency exchange.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 通济隆重庆解放碑兑换点 · Travelex Currency Exchange at Jiefangbei  `pl_cq_service_a82b56a503c3`
+- service/exchange · main · 分数 39 · 渝中区
+- 高德：只是第一条结果，请核对（Travelex通济隆外币兑换(重庆解放碑大都会店)，解放碑大都会东方广场G层中央广场，29.557175,106.578675）
+- 简介：解放碑八一路99号LG层LG03B设有现钞兑换点。 / Find the exchange at LG03B on the lower ground level of 99 Bayi Road, Jiefangbei.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 通济隆重庆朝天门兑换点 · Travelex Currency Exchange at Chaotianmen  `pl_cq_service_bb033049d591`
+- service/exchange · main · 分数 39 · 渝中区
+- 高德：只是第一条结果，请核对（重庆朝天门广场，朝千路1号，29.56688,106.587866）
+- 简介：在朝天门接圣街8号二层64号铺找货币兑换。 / Look for the cash exchange at shop 64 on level 2 of 8 Jiesheng Street.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 重庆江北机场国际到达问讯柜台 · —  `pl_cq_service_41b0368f21a2`
+- service/visitor_center · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（重庆江北国际机场，两路街道机场路，29.722563,106.657653）
+- 简介：国际抵达旅客可获问询与引导。 / Get tourist information and on-site assistance.
+- 开放时间：单个航班到达前30分钟至相应旅客抵达完毕
+- 来源：https://www.cqa.cn/ykzn/27/23.shtml
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 荣昌安陶小镇陶艺拉坯 · Pottery at Rongchang’s Antao Town  `pl_cq_exp_rongchang_antao_pottery`
+- experience/craft · main · 分数 34 · 荣昌区
+- 高德：只是第一条结果，请核对（安陶小镇，S108与陶都东路交叉口西，29.361391,105.477014）
+- 简介：到荣昌安陶小镇找开放的陶艺工坊，试着拉坯。 / Ask for an open pottery studio in Rongchang’s Antao Town and try the wheel.
+- 开放时间：景区09:00–18:00，拉坯按工坊排期
+- 来源：https://www.rongchang.gov.cn/zjrc/rcly/jqdq/202606/t20260608_15735421.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 荣昌夏布小镇夏布织造体验 · Ramie Cloth Weaving at Rongchang Grass Cloth Town  `pl_cq_exp_rongchang_grass_cloth`
+- experience/craft · main · 分数 34 · 荣昌区
+- 高德：只是第一条结果，请核对（中国夏布小镇，重庆市昌州街道宝城东路155号梅斗桥，29.419298,105.597027）
+- 简介：到荣昌夏布小镇看苎麻布怎样在织机上成形 / See how ramie becomes cloth on a loom in Rongchang
+- 开放时间：景区09:00–18:00，织造体验向工坊确认
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202503/t20250325_14438161_wap.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 重庆川剧艺术中心《醉人的川剧》 · Sichuan Opera at Chongqing Sichuan Opera Arts Centre  `pl_cq_exp_zuiren_sichuan_opera`
+- experience/show · main · 分数 34 · 两江新区
+- 高德：只是第一条结果，请核对（重庆川剧院-川剧艺术中心，金山大道2号重庆川剧博物馆，29.625122,106.525323）
+- 简介：到川剧艺术中心小剧场，看一小时左右的川剧选段。 / See an hour of Sichuan opera excerpts in the arts centre’s small theatre.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zjwl/yzq_486357/zyycyg/202608/t20260803_15884802.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 重庆1949大剧院《重庆·1949》 · Chongqing 1949 at Chongqing 1949 Grand Theatre  `pl_cq_exp_cq_1949_theatre`
+- experience/show · main · 分数 33 · 沙坪坝区
+- 高德：只是第一条结果，请核对（重庆1949大剧院，金碧正街999号，29.581272,106.446764）
+- 简介：在磁器口旁的剧院看旋转舞台重现旧城。 / See a rotating stage recreate the old city at this theatre by Ciqikou.
+- 开放时间：—
+- 来源：https://www.cqspb.gov.cn/bm/qwhlyw_64124/zwgk_64128/fdzdgknr_64130/xzxk_64138/xzxk/bljg/202606/t20260610_15743714.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 重庆国际马戏城杂技剧《长江》 · Yangtze River Acrobatics at Chongqing International Circus City  `pl_cq_exp_yangtze_acrobatics`
+- experience/show · main · 分数 33 · 南岸区
+- 高德：只是第一条结果，请核对（重庆国际马戏城，紧邻大佛寺和美心洋人街，29.605033,106.591649）
+- 简介：到重庆国际马戏城看《长江》，用杂技讲巴渝的江河故事。 / See The Yangtze at Chongqing International Circus City, a show told through acrobatics.
+- 开放时间：—
+- 来源：https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆井口支行 · —  `pl_cq_service_29c654cb798d`
+- service/exchange · main · 分数 33 · 沙坪坝区
+- 高德：只是第一条结果，请核对（中国银行(井口分理处)地面停车场，212国道与井口正街交叉口西北160米，29.637429,106.443354）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/737/744/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆西湖路支行 · —  `pl_cq_service_4a5d293ff306`
+- service/exchange · main · 分数 33 · 两江新区
+- 高德：只是第一条结果，请核对（中国银行(西湖路支行)，西湖路8、10、12号(动步公园地铁站1号口步行300米)，29.607097,106.504828）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/737/13078/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆九龙园区支行 · —  `pl_cq_service_b0559cb50a3a`
+- service/exchange · main · 分数 33 · 九龙坡区
+- 高德：只是第一条结果，请核对（中国银行(九龙园区支行)，华龙大道1号附5、6号(华龙地铁站2A口步行150米)，29.496983,106.451319）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/737/745/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆五里店支行 · —  `pl_cq_service_c07bc7a54e0b`
+- service/exchange · main · 分数 33 · 两江新区
+- 高德：只是第一条结果，请核对（中国银行(五里店支行)，建新东路292号附4号、附5号，29.579666,106.558227）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/737/13078/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行重庆上桥新街支行 · —  `pl_cq_service_d9c66db4e222`
+- service/exchange · main · 分数 33 · 沙坪坝区
+- 高德：只是第一条结果，请核对（中国银行(上桥新街支行)，上桥新街39号附15号附近(上桥地铁站3号口步行380米)，29.515211,106.44111）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/737/744/index_124.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 第 12 批
+
+#### 朝天门两江夜游 · Two Rivers Night Cruise from Chaotianmen  `pl_cq_exp_two_rivers_cruise_cq`
+- experience/night_tour · main · 分数 31 · 区未知
+- 高德：只是第一条结果，请核对（重庆两江夜游-朝天系列，朝天门街道朝东路1号，29.566549,106.588806）
+- 简介：游船上看长江、嘉陵江与渝中天际线。 / See the Yangtze and Jialing skylines on one outing.
+- 开放时间：—
+- 来源：https://www.cq.gov.cn/ywdt/jrcq/202604/t20260405_15591125.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 两江国际影视城影视街景体验 · Film-Set Street Experience at Liangjiang Film City  `pl_cq_exp_liangjiang_film_costume_walk`
+- experience/cultural_walk · main · 分数 29 · 渝北区
+- 高德：只是第一条结果，请核对（两江国际影视城，龙兴镇金御大道268号，29.682451,106.822367）
+- 简介：在龙兴的两江国际影视城步行看民国街景和旧式建筑。 / Walk through the period streets and film sets at Liangjiang International Film City.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zjwl/yzq/
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 龙门浩老街至下浩里夜间步行 · Longmenhao to Xiahaoli Evening Walk  `pl_cq_exp_longmenhao_xiahao_night`
+- experience/night_tour · main · 分数 29 · 南岸区
+- 高德：只是第一条结果，请核对（龙门浩老街，南滨路105号，29.555993,106.594746）
+- 简介：从龙门浩沿南滨路走到下浩里，看对岸江灯。 / Walk from Longmenhao to Xiahaoli for views of the lights across the Yangtze.
+- 开放时间：—
+- 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202311/t20231117_12574108.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 江北机场 T3 出发层行李寄存 · —  `pl_cq_service_97c1e3160b71`
+- service/luggage · main · 分数 26 · 区未知
+- 高德：只是第一条结果，请核对（重庆江北国际机场T3航站楼T3要客服务(西区)，渝航大道重庆江北国际机场T3A航站楼3F层，29.708152,106.651937）
+- 简介：机场出发层过夜休息区附近提供行李寄存。 / Store luggage at this location.
+- 开放时间：—
+- 来源：https://www.cq.gov.cn/ywdt/bmts/202312/t20231220_12727261.html
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 十八梯与山城巷夜间步行 · Shibati and Shancheng Alley After Dark  `pl_cq_exp_shibati_shancheng_night`
+- experience/night_tour · main · 分数 24 · 区未知
+- 高德：高德没找到
+- 简介：沿上下半城的坡巷看夜色。 / Follow Chongqing’s stepped lanes after dark.
+- 开放时间：—
+- 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202311/t20231117_12574108.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 朝天门·城里大器茶馆茶体验 · Tea at Daqi Teahouse, Chaotianmen Chengli  `pl_cq_exp_cq_daqi_chaotianmen_tea`
+- experience/tea · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（1941茶馆·戏院，八一路177号雨田商务大厦8层01室，29.556457,106.577977）
+- 简介：逛朝天门时在茶馆坐下来喝一泡。 / Make time for tea in Chaotianmen Chengli.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/2026/05/06/old-chongqing-new-vibes-a-cultural-journey-through-chaotianmen%c2%b7chengli/
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 江津江记酒庄传统酿造 · Traditional Distilling at Jiangji Distillery  `pl_cq_exp_jiangji_distillery_tradition`
+- experience/craft · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（江记酒庄(银桦路店)，龙山街道银桦路39号附18号太阳园1幢，29.594129,106.495872）
+- 简介：在固定酒庄看驴溪烧酒工艺。 / Learn about traditional spirits at Jiangji Distillery.
+- 开放时间：—
+- 来源：https://www.cqnews.net/web/content_1565841279242833920.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 大渡口金鳌山非遗小院植物染 · Plant Dyeing at Jin’ao Mountain Heritage Courtyard  `pl_cq_exp_jinaoshan_plant_dye`
+- experience/craft · main · 分数 23 · 大渡口区
+- 高德：只是第一条结果，请核对（山城非遗书院，南区路与中兴路交叉口西北80米，29.550175,106.567875）
+- 简介：在大渡口非遗小院认识植物染。 / Try plant dyeing at a heritage courtyard in Dadukou.
+- 开放时间：—
+- 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202506/t20250620_14731904.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 山城曲艺场《映像山城》 · Images of the Mountain City at Shancheng Quyi Theatre  `pl_cq_exp_yingxiang_shancheng`
+- experience/show · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（1960·山城剧院(解放碑店)，邹容路151号邹容广场A座2层，29.55849,106.573494）
+- 简介：一台节目看川剧、民乐及民间表演。 / Hear folk music and see local performing arts in one show.
+- 开放时间：—
+- 来源：https://www.cqnews.net/web/content_1566099186804609024.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 曾家农贸市场赶场体验 · Traditional Market Day at Zengjia Farmers’ Market  `pl_cq_exp_zengjia_market_experience`
+- experience/market · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（曾家菜市场，曾家镇大学城，29.554798,106.302243）
+- 简介：在有固定场地的农贸市场看赶场。 / See a traditional market day at a permanent farmers’ market.
+- 开放时间：—
+- 来源：https://www.ichongqing.info/2026/10/21/why-young-people-in-chongqing-are-flocking-to-centuries-old-market-days/
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 湖广会馆齐安公所 · Zui Bayu at Qi’an Hall, Huguang Guild Hall  `pl_cq_exp_huguang_opera_stage`
+- experience/show · backup · 分数 41 · 渝中区
+- 高德：名称一致（湖广会馆-齐安公所，长滨路芭蕉园1号重庆湖广会馆内，29.557665,106.586797）
+- 简介：进湖广会馆，在齐安公所戏台看《醉巴渝》非遗演出。 / See the Zui Bayu heritage show at Qi’an Hall inside Huguang Guild Hall.
+- 开放时间：—
+- 来源：https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202602/t20260212_15439288.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 磁器口古镇川剧变脸 · Face-Changing Performance in Ciqikou  `pl_cq_exp_ciqikou_face_changing`
+- experience/show · backup · 分数 20 · 区未知
+- 高德：只是第一条结果，请核对（巴渝锦绣梨园剧场·变脸·盖碗茶(磁器口店)，磁器口正街80号2楼，29.580477,106.451664）
+- 简介：古镇非遗路线中的川剧变脸，剧场待核。 / Look for a confirmed face-changing show in Ciqikou.
+- 开放时间：—
+- 来源：https://www.cqnews.net/web/content_1565841279242833920.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 江北「渝味360碗」美食街体验 · Yuwei 360 Food Heritage Street Experience  `pl_cq_exp_cq_360_food_street_immersive`
+- experience/market · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（陶然居·渝味360碗国潮美食街(鸿恩寺店)-地下停车场，陶然居渝味360碗国潮美食街区，29.57424,106.511234）
+- 简介：在江北固定美食街区查食物演示与市集。 / Explore a Chongqing food heritage street in Jiangbei.
+- 开放时间：—
+- 来源：https://wap.cq.gov.cn/ywdt/zwhd/bmdt/202501/t20250127_14244570.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 重庆国乐故事馆现场活动 · Traditional Music at Guoyue Story House  `pl_cq_exp_cq_national_music_story`
+- experience/show · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（埠口精酿餐酒吧(长嘉汇江景店)，南滨路长嘉汇L6观景台，29.578576,106.586188）
+- 简介：市文旅认定的固定演艺空间，场期待查。 / A fixed Chongqing venue for traditional music programmes.
+- 开放时间：—
+- 来源：https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202503/t20250319_14419857.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 朝天星河轮《渝仙传》江上剧场 · River Theatre on Changhang Chaotian Xinghe  `pl_cq_exp_cq_river_ashore_play`
+- experience/show · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（朝天星河·两江游轮餐厅，长江滨江路116号，29.553795,106.585488）
+- 简介：曾在两江游轮上演出的主题航班。 / A theatre-on-the-river lead for a themed Chongqing sailing.
+- 开放时间：—
+- 来源：https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202602/t20260209_15400224.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
