@@ -39,6 +39,9 @@ struct LioMeView<Menu: View>: View {
                 }
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
+                if LioRedesignFlags.current[.share], LioRedesignFlags.current[.passport] {
+                    inviteSection
+                }
                 Section {
                     // The memory page owns its NavigationStack (it was a tab root), so it is presented on its
                     // own instead of being pushed into this stack: no stack inside a stack (#1458 review).
@@ -106,6 +109,9 @@ struct LioMeView<Menu: View>: View {
                     menu
                 }
                 .lioRow()
+                if LioRedesignFlags.current[.share], !LioRedesignFlags.current[.passport] {
+                    inviteSection
+                }
                 Section(language.text("Help and feedback", "帮助与反馈")) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(language.text("Report a problem", "反馈问题")).font(.body)
@@ -129,6 +135,11 @@ struct LioMeView<Menu: View>: View {
             showingMemory = true
             router.memoryRequest = nil
         }
+    }
+
+    private var inviteSection: some View {
+        Section { LioArrivalInviteEntry(language: language) }
+            .lioRow()
     }
 
     /// The memory page keeps its own NavigationStack and puts Done in its own navigation bar (via
