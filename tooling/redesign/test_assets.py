@@ -9,6 +9,13 @@ import unittest
 from tooling.redesign.check_assets import CATALOG, FIXTURE_ID, RESOURCES, dominant, read_json, validate
 
 
+class HowToTests(unittest.TestCase):
+    def test_bundled_how_to_cards(self):
+        from tooling.redesign.check_howto import validate_howto
+
+        self.assertEqual(validate_howto(), (12, 41))
+
+
 class RedesignAssetTests(unittest.TestCase):
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
@@ -35,10 +42,32 @@ class RedesignAssetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing fields alt_en"):
             validate(self.resources)
 
+    def test_invalid_json_cannot_hide_behind_an_ignored_or_duplicate_field(self):
+        valid = json.dumps(self.row)
+        cases = (
+            ('[{"asset": "RDMissingArtwork", ' + valid[1:] + ']', "duplicate artwork JSON key"),
+            ('[{"unused": NaN, ' + valid[1:] + ']', "non-finite artwork JSON number"),
+            (json.dumps([{**self.row, "prompt": "\ud800"}]), "invalid artwork JSON scalar"),
+            ('[{"unused": 1e999, ' + valid[1:] + ']', "invalid artwork JSON scalar"),
+        )
+        for manifest, error in cases:
+            with self.subTest(error=error):
+                self.manifest.write_text(manifest)
+                with self.assertRaisesRegex(ValueError, error):
+                    validate(self.resources)
+
     def test_missing_resource(self):
         self.image.unlink()
         with self.assertRaisesRegex(ValueError, "missing image file"):
             validate(self.resources)
+
+    def test_asset_groups_keep_flat_lookup_names(self):
+        group_metadata = self.imageset.parent / "Contents.json"
+        for flag in (True, 1):
+            with self.subTest(flag=flag):
+                group_metadata.write_text(json.dumps({"properties": {"provides-namespace": flag}}))
+                with self.assertRaisesRegex(ValueError, "namespaced asset catalog group"):
+                    validate(self.resources)
 
     def test_unregistered_resource(self):
         shutil.copytree(self.imageset, self.imageset.with_name("RDOrphan.imageset"))
@@ -55,12 +84,20 @@ class RedesignAssetTests(unittest.TestCase):
         fonts = self.resources / "Fonts"
         fonts.mkdir()
         stray = png
-        for path in (png, self.resources / "unregistered", self.resources / "unregistered.bin", fonts / "OFL.txt"):
+        for path in (png, self.resources / "unregistered", self.resources / "unregistered.bin",
+                     fonts / "OFL.txt", self.resources / "NOTICE.md"):
             with self.subTest(path=path.name):
                 stray.rename(path)
                 stray = path
                 with self.assertRaisesRegex(ValueError, "unregistered resource files"):
                     validate(self.resources)
+
+    def test_binary_data_cannot_be_marked_as_documentation(self):
+        notice = self.resources / "NOTICE.md"
+        # OpenEXR is understood by ImageIO; a Pillow-only probe misses its binary signature.
+        notice.write_bytes(bytes.fromhex("762f310102000000"))
+        with self.assertRaisesRegex(ValueError, "unregistered resource files: NOTICE.md"):
+            validate(self.resources)
 
     def test_expected_support_resources_can_ship_alongside_images(self):
         (self.resources / "NOTICE.md").write_text("# Artwork sources")

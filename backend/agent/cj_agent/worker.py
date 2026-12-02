@@ -10,8 +10,10 @@ owner or scope from request data. Recovery rules (ADR-0003):
 """
 from dataclasses import dataclass, replace
 from contextlib import contextmanager, ExitStack, nullcontext
+import hashlib
 import json
 import logging
+import os
 import time
 
 # The worker must be ready (or fail startup) before accepting any work (#176).
@@ -32,7 +34,37 @@ from .run_timing import RunTiming
 from .provider import CompleteUnsettledAnswer, FakeProvider, MeteredDashScopeProvider, ProviderFailed, ProviderUnknown
 
 FLUSH_CHARS = 24
+# Latency switch (off by default): with CJ_LIO_PERF_STREAM=1 a streamed answer is written to the RUN at most once per
+# PERF_FLUSH_SECONDS (and at least FLUSH_CHARS characters), and the 'is the RUN still running' read happens at most once per
+# PERF_CHECK_SECONDS instead of twice per provider chunk. Every durable event still validates the RUN state itself, so a stop
+# is noticed at the next event or check; the committed text is the same bytes in the same order.
+PERF_FLUSH_SECONDS = 0.5
+PERF_CHECK_SECONDS = 0.25
 _END = object()
+
+
+def perf_stream_enabled(scope=None):
+    """CJ_LIO_PERF_STREAM=1 turns the stream latency switch on. CJ_LIO_PERF_STREAM_SUBJECTS_JSON (a JSON list of subject names)
+    narrows it to those accounts; with the list present an account that is not named, or any unreadable list, means off."""
+    value = os.environ.get('CJ_LIO_PERF_STREAM', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit stream latency switch value required')
+    if value == '0':
+        return False
+    raw = os.environ.get('CJ_LIO_PERF_STREAM_SUBJECTS_JSON')
+    if raw is None:
+        return True
+    try:
+        subjects = json.loads(raw)
+        if type(subjects) is not list or any(type(subject) is not str or not subject for subject in subjects):
+            raise ValueError
+    except (ValueError, RecursionError):  # a very deeply nested value raises RecursionError, not ValueError: still off
+        logging.getLogger('cj_usage.audit').warning('LIO_PERF_STREAM_SUBJECTS_UNREADABLE')
+        return False
+    if scope is None:
+        return False
+    from cj_api.local_app import ISSUER, scope_for
+    return scope in {scope_for(ISSUER, subject) for subject in subjects}
 
 
 class _MemoryProvider(FakeProvider):
@@ -334,15 +366,26 @@ class RunWorker:
             nonlocal stream
             stream=source()
             return next(stream, _END)
+        throttle = perf_stream_enabled(binding.scope)
+        checked = None
+
+        def running():
+            nonlocal checked
+            if throttle:
+                at = time.monotonic()
+                if checked is not None and at - checked < PERF_CHECK_SECONDS:
+                    return
+                checked = at
+            self._running(binding)
         try:
             _, chunk = self._step(binding, start, draft=draft)
             while chunk is not _END:
                 if isinstance(chunk,GuardedWireWrite):
                     self._step(binding,chunk.write,draft=draft)
                 elif chunk is not UNLOCKED_WIRE_START:
-                    self._running(binding)
+                    running()
                     yield chunk
-                self._running(binding)
+                running()
                 chunk = next(stream, _END)
         finally:
             if stream is not None:
@@ -415,6 +458,13 @@ class RunWorker:
         except (DraftRejected, ProviderFailed, ProviderUnknown) as error:
             outcome = ('validation_failed' if isinstance(error, DraftRejected) else
                        'provider_failed' if isinstance(error, ProviderFailed) else 'provider_unknown')
+            # Which check refused the draft, without its message (it may quote a value): class names and a 12-hex digest of
+            # the message, matched against code literals offline. Hong Kong v3 plan3 2026-12-02 06:55 had no trace of it.
+            inner = error.__cause__ or error.__context__
+            logging.getLogger('cj_usage.audit').warning(
+                'LIO_DRAFT_OUTCOME run_id=%s outcome=%s error=%s inner=%s reason=%s', binding.run_id, outcome,
+                type(error).__name__, type(inner).__name__ if inner is not None else '-',
+                hashlib.sha256(str(error).encode('utf-8', 'surrogatepass')).hexdigest()[:12])
             state = self._event(binding, self.runs.snapshot(binding), 'draft_outcome', outcome)
             return state, None
         return state, draft.proposal_id
@@ -590,6 +640,8 @@ class RunWorker:
             safety_lines = locale is not None and safety_lines_enabled()
             phase='answer_stream'
             answered = ''
+            perf = perf_stream_enabled(binding.scope)
+            last_flush = None  # the first write is never delayed
             split_layout = False
             destinations = []
             hint_missing = None
@@ -606,8 +658,9 @@ class RunWorker:
                     continue
                 buffer += chunk
                 answered += chunk
-                if len(buffer) >= FLUSH_CHARS:
+                if len(buffer) >= FLUSH_CHARS and (not perf or last_flush is None or time.monotonic() - last_flush >= PERF_FLUSH_SECONDS):
                     state, buffer = self._event(binding, state, 'text_delta', buffer), ''
+                    last_flush = time.monotonic()
             if buffer:
                 state = self._event(binding, state, 'text_delta', buffer)
             if safety_lines:

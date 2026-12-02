@@ -10,6 +10,9 @@ public final class LioTimelineHTTP {
     public enum Acceptance: Sendable {
         case accepted(conversationID: String)
         case notSent, dailyLimit, rejected
+        /// 503 "busy" (`X-G2C-Busy`): the server turned the request away before it did anything. The same message ID may be
+        /// sent again as it was; it is never a failed send and never the daily limit (which is 429 / `quota`).
+        case busy(LioBusyAdvice)
     }
 
     public struct SavedChat: Sendable, Equatable {
@@ -24,6 +27,8 @@ public final class LioTimelineHTTP {
     private let connectivity: LioConnectivity?
     private let firstChatRecovery: MessageRecovery?
     private var firstChatInFlight = false
+    /// First messages the server turned away as busy in this process: the only ones that may be sent again without a lookup.
+    private var busyTurnedAway: Set<Data> = []
     private var defaultCalendarConversationID: String?
     private var richDeclaration = LioAnswerRichDeclaration()
 
@@ -218,12 +223,22 @@ public final class LioTimelineHTTP {
                              recovery: MessageRecovery) async throws -> Acceptance {
         guard !firstChatInFlight else { throw RecoveryError.queryOnly }
         let previous = try recordedFirstActions(in: recovery)
-        guard !previous.contains(where: { $0.record.phase != .accepted && $0.record.phase != .notAccepted }) else {
+        let key = Data(original.messageID.utf8)
+        let turnedAway = busyTurnedAway.contains(key)
+        guard !previous.contains(where: {
+            $0.record.phase != .accepted && $0.record.phase != .notAccepted
+                && !(turnedAway && $0.record.phase == .queryRequired && Data($0.record.messageID.utf8) == key)
+        }) else {
             throw RecoveryError.queryOnly
         }
         firstChatInFlight = true
         defer { firstChatInFlight = false }
         try recovery.stage(messageID: original.messageID, originalUTF8: original.originalUTF8, lease: lease)
+        if turnedAway {
+            // A busy rejection never reached the application: the exact original goes out again under its own ID.
+            busyTurnedAway.remove(key)
+            try recovery.authorizeOriginalResubmission(messageID: original.messageID, lease: lease)
+        }
         let submission = try recovery.beginSubmission(messageID: original.messageID, lease: lease)
         let outcome: SendOutcome
         do {
@@ -243,6 +258,11 @@ public final class LioTimelineHTTP {
                                         inputSHA256: record.inputSHA256, receipt: receipt)
         case .rejected(let status, let proof):
             try recovery.observeSubmissionRejection(submission.operation, httpStatus: status, responseUTF8: proof)
+        case .busy:
+            // Nothing was done on the server. The record stays "query required" (so a restart looks it up, as for any
+            // send without an answer); this process may send the same original again at once.
+            try recovery.observeUnknown(submission.operation)
+            busyTurnedAway.insert(key)
         }
         return outcome.acceptance
     }
@@ -263,11 +283,13 @@ public final class LioTimelineHTTP {
     private enum SendOutcome {
         case accepted(String, Data)
         case rejected(Int, Data)
+        case busy(LioBusyAdvice)
 
         var acceptance: Acceptance {
             switch self {
             case .accepted(let id, _): .accepted(conversationID: id)
             case .rejected(let status, _): status == 429 ? .dailyLimit : .rejected
+            case .busy(let advice): .busy(advice)
             }
         }
     }
@@ -277,8 +299,15 @@ public final class LioTimelineHTTP {
             if !Task.isCancelled { observe(.send, response) }
         })
         observe(.send, response)
-        let bytes = try await json(response, body, limit: 65_536)
         let status = response.status.code
+        if status == 503, let marked = LioBusyAdvice.scope(of: response) {
+            // The header is enough; the body (when it is JSON) only has to agree and is otherwise ignored.
+            return .busy(LioBusyAdvice(response: response, scope: marked))
+        }
+        let bytes = try await json(response, body, limit: 65_536)
+        if status == 503, LioBusyAdvice.bodyIsBusy(bytes) {
+            return .busy(LioBusyAdvice(response: response, scope: .server))
+        }
         // The v2 route uses 400 for invalid input before acceptance. Access
         // failures can also come from reconciling an earlier uncertain commit.
         if status == 429 || (status == 400 && original.startsNewChat) {
@@ -337,6 +366,24 @@ public final class LioTimelineHTTP {
             throw MessageHTTPFailure.invalidResponse
         }
         return page
+    }
+
+    /// LIO-timeline-status.1: one cheap read that says whether the full timeline changed. Same bearer and session checks
+    /// as `timeline`. Nothing is recorded in `lastObservation` and nothing is logged: a probe never stands in for the
+    /// request a person's problem note is about. 404 and 429 are told apart (`LioTimelineStatusFailure`), as is a
+    /// lost sign-in; any other answer that is not the contract's 200 is `invalidResponse`.
+    public func timelineStatus(conversationID: String? = nil) async throws -> LioTimelineStatusWire.Status {
+        let token = try await bearer()
+        let (response, body) = try await transport.readLioTimelineStatus(conversationID: conversationID, bearer: token)
+        switch response.status.code {
+        case 200:
+            let bytes = try await json(response, body, limit: LioTimelineStatusWire.maximumBytes)
+            return try LioTimelineStatusWire.decode(bytes, for: conversationID)
+        case 404: throw LioTimelineStatusFailure.unavailable
+        case 429: throw LioTimelineStatusFailure.rateLimited
+        case 401, 403: throw LioTimelineStatusFailure.sessionInvalid
+        default: throw MessageHTTPFailure.invalidResponse
+        }
     }
 
     /// Explicit native4 read, preserving its typed presentation instead of using the legacy page decoder.

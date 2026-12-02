@@ -6,10 +6,14 @@ from pathlib import Path
 import re
 import sys
 
-from PIL import Image, ImageStat, UnidentifiedImageError
+from PIL import Image, ImageStat
 from pillow_heif import register_heif_opener
 
 ROOT = Path(__file__).resolve().parents[2]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from backend.strict_json.cj_strict_json import compact, reject_duplicates
+
 RESOURCES = ROOT / "ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign"
 CATALOG = "RedesignAssets.xcassets"
 SUPPORT_FILES = {"assets.v1.json", "LioHowTo.v1.json", "NOTICE.md"}
@@ -28,7 +32,19 @@ register_heif_opener()
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    def reject_constant(_):
+        raise ValueError("non-finite artwork JSON number")
+
+    value = json.loads(
+        path.read_text(encoding="utf-8"),
+        object_pairs_hook=reject_duplicates(ValueError, "duplicate artwork JSON key"),
+        parse_constant=reject_constant,
+    )
+    try:
+        compact(value)
+    except ValueError as error:
+        raise ValueError("invalid artwork JSON scalar") from error
+    return value
 
 
 def dimensions_for(row):
@@ -116,12 +132,22 @@ def is_support_file(path, resources):
     if not expected:
         return False
 
-    # SwiftPM processes the entire directory. A renamed bitmap can masquerade as support data.
     try:
-        with Image.open(path):
-            return False
-    except UnidentifiedImageError:
-        return True
+        if relative.suffix == ".json":
+            value = read_json(path)
+        elif relative.suffix == ".otf":
+            with path.open("rb") as font:
+                return font.read(4) == b"OTTO"
+        else:
+            return "\0" not in path.read_text(encoding="utf-8")
+    except ValueError:
+        return False
+
+    if relative.parts[0] == CATALOG and isinstance(value, dict):
+        properties = value.get("properties", {})
+        if isinstance(properties, dict) and properties.get("provides-namespace", False) is not False:
+            raise ValueError(f"namespaced asset catalog group: {relative.parent}")
+    return isinstance(value, (dict, list))
 
 
 def validate(resources=RESOURCES, *, budget=BUDGET):
@@ -146,7 +172,7 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
         if (imageset := assets.pop(row["asset"], None)) is None:
             raise ValueError(f"{row['id']}: missing or duplicate catalog asset {row['asset']}")
         image_path, size_bytes = validate_image(imageset, row)
-        registered.add(image_path)
+        registered.update((image_path, imageset / "Contents.json"))
         total += size_bytes
     if assets:
         raise ValueError(f"unregistered catalog assets: {', '.join(sorted(assets))}")

@@ -152,27 +152,43 @@ struct LioReturnHotelView: View {
     }
 
     private var emptyState: some View {
-        VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Image(systemName: "bed.double").font(.largeTitle).foregroundStyle(LioTheme.vermilion)
-                .accessibilityHidden(true)
-            Text(language.text("Where are you staying?", "你住在哪家酒店？")).font(LioTheme.display(.title2).weight(.bold))
-            Text(language.text("Set your hotel once. Then one tap gets a taxi back or shows the driver where to go.",
-                               "设置一次，之后一键打车回酒店，或把地址给司机看。"))
-                .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
-            Button {
-                sheet = .choose
-            } label: {
-                Label(language.text("Set my hotel", "设置我的酒店"), systemImage: "plus")
+        let title = language.text("Where are you staying?", "你住在哪家酒店？")
+        let message = language.text("Set your hotel once. Then one tap gets a taxi back or shows the driver where to go.",
+                                    "设置一次，之后一键打车回酒店，或把地址给司机看。")
+        let tip = language.text("You can also tap “Set as my hotel” on a hotel search result.",
+                                "也可以在酒店搜索结果里点「设为我的酒店」。")
+        return Group {
+            if LioStateKind.redesignEnabled {
+                LioStateView(kind: .empty, title: title, identifier: "lio.return-hotel.empty") {
+                    Text(message)
+                    Text(tip).font(.footnote)
+                } action: {
+                    setHotelButton()
+                }
+            } else {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                    Image(systemName: "bed.double").font(.largeTitle).foregroundStyle(LioTheme.vermilion)
+                        .accessibilityHidden(true)
+                    Text(title).font(LioTheme.display(.title2).weight(.bold))
+                    Text(message).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                    setHotelButton()
+                    Text(tip).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                }
+                .padding(LioTheme.Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .buttonStyle(LioPrimaryButtonStyle())
-            .accessibilityIdentifier("lio.return-hotel.set")
-            Text(language.text("You can also tap “Set as my hotel” on a hotel search result.",
-                               "也可以在酒店搜索结果里点「设为我的酒店」。"))
-                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
         }
-        .padding(LioTheme.Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+    }
+
+    private func setHotelButton() -> some View {
+        Button {
+            sheet = .choose
+        } label: {
+            Label(language.text("Set my hotel", "设置我的酒店"), systemImage: "plus")
+        }
+        .buttonStyle(LioPrimaryButtonStyle())
+        .accessibilityIdentifier("lio.return-hotel.set")
     }
 
     private func save(_ new: LioStayHotel, keepTypedRoom: Bool = false) {

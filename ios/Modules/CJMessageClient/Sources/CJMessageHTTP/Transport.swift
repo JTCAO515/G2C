@@ -253,6 +253,17 @@ public final class NoRedirectTransport: ClientTransport, Sendable {
                                  operation: "readLioTimelineV\(version.rawValue)", bearer: bearer, observedResponse: observedResponse)
     }
 
+    /// `GET /v4/lio/timeline/status` (LIO-timeline-status.1): the only parameter is the optional conversation id.
+    func readLioTimelineStatus(conversationID: String?, bearer: String) async throws -> (HTTPResponse, HTTPBody?) {
+        var query: [URLQueryItem] = []
+        if let conversationID {
+            guard LioTimelineWire.validConversationID(conversationID) else { throw MessageHTTPFailure.invalidConfiguration }
+            query.append(URLQueryItem(name: "conversation_id", value: conversationID))
+        }
+        return try await lioRead(path: "/v4/lio/timeline/status", query: query,
+                                 operation: "readLioTimelineStatusV4", bearer: bearer)
+    }
+
     func readLioFirstReceipt(_ original: LioTimelineWire.Send, inputSHA256: String,
                              bearer: String, observedResponse: (@MainActor @Sendable (HTTPResponse) -> Void)? = nil) async throws -> (HTTPResponse, HTTPBody?) {
         let version = original.version == .v1 ? 2 : original.version.rawValue
