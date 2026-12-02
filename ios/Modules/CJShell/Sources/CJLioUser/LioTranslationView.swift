@@ -115,6 +115,13 @@ struct LioTextTranslationView: View {
         .background(LioTheme.paper)
         .navigationTitle(translationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if result != nil, !editingText {
+                let original = spokenText ?? (imageLines.isEmpty ? input : imageLines.map(\.original).joined(separator: "\n"))
+                LioAskLioBar(context: language.text("About this translation: ", "这句翻译：") + original,
+                             language: language)
+            }
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) { inputBar }
         .toolbar {
             ToolbarItem(placement: .principal) { toolbarTitle(translationTitle) }
