@@ -30,6 +30,8 @@ def entry_from_candidate(candidate):
     draft = candidate['draft']
     keys = placelib.fields_for(draft['category'], library=True)
     entry = {key: draft.get(key) for key in keys}
+    if draft['category'] == 'service' and entry['name_en'] is None:
+        entry['name_en'] = entry['name_zh']
     entry['location'] = candidate['location']
     entry['rank'] = None
     entry['review'] = dict(UNREVIEWED)
@@ -56,6 +58,7 @@ def check_entry(entry, where):
     placelib._require(set(entry) == set(keys), f'{where}: keys must be exactly the {entry["category"]} library fields')
     placelib._check_identity(entry, where)
     placelib._check_fields(entry, entry['category'], where)
+    placelib._require(entry['name_en'] is not None, f'{where}.name_en: required for development readers')
     if entry['location'] is not None:
         placelib.location(entry['location'], f'{where}.location', entry['city'])
     placelib._require(entry['rank'] is None, f'{where}.rank: a development entry has no rank')
