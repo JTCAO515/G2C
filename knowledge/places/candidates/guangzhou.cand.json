@@ -3951,14 +3951,15 @@
         "sources": [
           "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
           "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_11009341.html",
-          "https://lyylj.gz.gov.cn/zhzx/zwyw/content/post_3028053.html"
+          "https://lyylj.gz.gov.cn/zhzx/zwyw/content/post_3028053.html",
+          "https://apply.planning.org.cn/line.htm"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "night_tour",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "海心桥每日07:00–23:00，22:45停止上桥；临时管制看当日公告。",
+        "hours_source": "https://apply.planning.org.cn/line.htm",
         "intro_short_zh": "从广州塔旁走上海心桥，沿珠江到海心沙看夜景。",
         "intro_short_en": "Cross Haixin Bridge beside Canton Tower for an evening walk toward Haixinsha.",
         "intro_long_zh": "从广州塔旁的南端上桥，过江到二沙岛东端，再沿滨水步道与连桥往海心沙走。沿途能回望广州塔和看珠江新城的灯光。",
@@ -4010,12 +4011,12 @@
         ]
       },
       "score": {
-        "total": 45,
+        "total": 47,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
+          "complete": 5,
           "amap": 20
         },
         "external_used": false
@@ -4150,8 +4151,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "官网列常规19:30开演、17:00开园；购票和入场以所选日期及场次为准。",
+        "hours_source": "https://www.chimelong.com/gz/circus/",
         "intro_short_zh": "在番禺长隆看马戏杂技，按选定场次进场。",
         "intro_short_en": "See acrobatics at the Chimelong circus in Panyu. Check the day’s showtime.",
         "intro_long_zh": "演出在广州番禺长隆的大马戏场馆。先在长隆官网选场次，再看当天的入场安排；从汉溪长隆地铁站出发可查询度假区接驳。",
@@ -4203,12 +4204,12 @@
         ]
       },
       "score": {
-        "total": 41,
+        "total": 42,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 7,
+          "complete": 8,
           "amap": 12
         },
         "external_used": false
@@ -4537,14 +4538,15 @@
         "sources": [
           "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html",
           "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
-          "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+          "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html",
+          "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10858082.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "博物馆周二至周日09:00–21:00，20:30停止入馆（周一闭馆，法定节假日除外）；演出看当日公告。",
+        "hours_source": "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10858082.html",
         "intro_short_zh": "到粤剧艺术博物馆的水上戏台听粤剧粤曲。",
         "intro_short_en": "Listen to Cantonese opera at the museum’s stage by the water.",
         "intro_long_zh": "恩宁路的粤剧艺术博物馆在园林水边设有广福台，定期安排粤剧粤曲。到馆后看当天公告，留些时间在园中找戏台。",
@@ -4596,12 +4598,12 @@
         ]
       },
       "score": {
-        "total": 29,
+        "total": 31,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
+          "complete": 5,
           "amap": 4
         },
         "external_used": false
@@ -16477,7 +16479,8 @@
           "https://guangdong.chinatax.gov.cn/gdsw/gzsw_jcdt/2026-07/06/content_fcd90aca04614736a3f0ffcaf958471f.shtml",
           "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10906282.html",
           "https://guangdong.chinatax.gov.cn/gdsw/gzsw_swxw/2026-07/10/content_e88a29a2bf214e24abd6780e95912b2d.shtml",
-          "https://taxfree.mofcom.gov.cn/taxfreeCnPc/"
+          "https://taxfree.mofcom.gov.cn/taxfreeCnPc/",
+          "https://sw.gz.gov.cn/swzx/gnmy/content/post_11050788.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",

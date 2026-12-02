@@ -1022,14 +1022,15 @@
       "sources": [
         "https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html",
         "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_11009341.html",
-        "https://lyylj.gz.gov.cn/zhzx/zwyw/content/post_3028053.html"
+        "https://lyylj.gz.gov.cn/zhzx/zwyw/content/post_3028053.html",
+        "https://apply.planning.org.cn/line.htm"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "night_tour",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "海心桥每日07:00–23:00，22:45停止上桥；临时管制看当日公告。",
+      "hours_source": "https://apply.planning.org.cn/line.htm",
       "intro_short_zh": "从广州塔旁走上海心桥，沿珠江到海心沙看夜景。",
       "intro_short_en": "Cross Haixin Bridge beside Canton Tower for an evening walk toward Haixinsha.",
       "intro_long_zh": "从广州塔旁的南端上桥，过江到二沙岛东端，再沿滨水步道与连桥往海心沙走。沿途能回望广州塔和看珠江新城的灯光。",
@@ -1054,7 +1055,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "广州市规划资源局、市文旅与林业园林资料确认海心桥、二沙岛至海心沙岸上步行，坐标采用桥的高德点位。"
+        "note": "广州市规划资源局、市文旅与林业园林资料确认海心桥、二沙岛至海心沙岸上步行，坐标采用桥的高德点位。 规划学会广州东段调研资料列海心桥通行时段及最晚登桥时间，仅用于海心桥。"
       }
     },
     {
@@ -1089,8 +1090,8 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "官网列常规19:30开演、17:00开园；购票和入场以所选日期及场次为准。",
+      "hours_source": "https://www.chimelong.com/gz/circus/",
       "intro_short_zh": "在番禺长隆看马戏杂技，按选定场次进场。",
       "intro_short_en": "See acrobatics at the Chimelong circus in Panyu. Check the day’s showtime.",
       "intro_long_zh": "演出在广州番禺长隆的大马戏场馆。先在长隆官网选场次，再看当天的入场安排；从汉溪长隆地铁站出发可查询度假区接驳。",
@@ -1115,7 +1116,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "长隆自营演出页与高德 close 同指汉溪大道299号长隆国际大马戏；简介提示按官方排期。"
+        "note": "长隆自营演出页与高德 close 同指汉溪大道299号长隆国际大马戏；简介提示按官方排期。 长隆产品页区分常规时间和加场，复核10月最新活动亦有加开16:30，仍请按所选场次。"
       }
     },
     {
@@ -1176,7 +1177,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "海珠区公开的木偶剧演出许可与高德 close 均为洪德路43–51号，运营方官网确认剧团与木偶戏。"
+        "note": "海珠区公开的木偶剧演出许可与高德 close 均为洪德路43–51号，运营方官网确认剧团与木偶戏。 排期依剧目和售票日期变化；官网联系地址和公演许可的观众到访门牌不同，用许可洪德路43–51号，固定时段留空。"
       }
     },
     {
@@ -1204,14 +1205,15 @@
       "sources": [
         "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html",
         "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
-        "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+        "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html",
+        "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10858082.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "博物馆周二至周日09:00–21:00，20:30停止入馆（周一闭馆，法定节假日除外）；演出看当日公告。",
+      "hours_source": "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10858082.html",
       "intro_short_zh": "到粤剧艺术博物馆的水上戏台听粤剧粤曲。",
       "intro_short_en": "Listen to Cantonese opera at the museum’s stage by the water.",
       "intro_long_zh": "恩宁路的粤剧艺术博物馆在园林水边设有广福台，定期安排粤剧粤曲。到馆后看当天公告，留些时间在园中找戏台。",
@@ -1236,7 +1238,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "荔湾区博物馆资料确认恩宁路127号的馆内广福台展演；高德 weak 同一粤剧艺术博物馆与门牌，具体安排见馆方。"
+        "note": "荔湾区博物馆资料确认恩宁路127号的馆内广福台展演；高德 weak 同一粤剧艺术博物馆与门牌，具体安排见馆方。 荔湾区2026公共文化设施表列馆时，演出节目单按月更新，节庆场次会调整。仅指定博物馆入馆时段。"
       }
     },
     {
@@ -1296,7 +1298,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市港务确认该船在广州塔码头启航，市文旅资料核到5号登船口，自营票页有演艺航班；高德命中广州塔东北珠江岸边同名码头。"
+        "note": "市港务确认该船在广州塔码头启航，市文旅资料核到5号登船口，自营票页有演艺航班；高德命中广州塔东北珠江岸边同名码头。 港务局资料确认营运，广州文旅资料确认5号登船口；每班售票时间随日期调整，未填固定开航时段。"
       }
     },
     {
@@ -1355,7 +1357,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "荔湾区水务局2026年11月现场记载画舫停靠永庆坊二期码头；高德命中同名码头，排除龙津西路及荔湾湖的其他码头。"
+        "note": "荔湾区水务局2026年11月现场记载画舫停靠永庆坊二期码头；高德命中同名码头，排除龙津西路及荔湾湖的其他码头。 市水务局近期资料确认永庆坊二期登船位置；未核得运营方公开的现行班表，固定时段留空。"
       }
     },
     {
@@ -1415,7 +1417,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "广东省侨办及近期广州大学实地记录确认永庆坊的活字体验，新华社访谈与高德对应同一字活门店。"
+        "note": "广东省侨办及近期广州大学实地记录确认永庆坊的活字体验，新华社访谈与高德对应同一字活门店。 场馆官方来源支持固定地址以及印刷体验，未公开当期营业时段或统一上课时间。"
       }
     },
     {
@@ -3164,7 +3166,8 @@
         "https://guangdong.chinatax.gov.cn/gdsw/gzsw_jcdt/2026-07/06/content_fcd90aca04614736a3f0ffcaf958471f.shtml",
         "https://sw.gz.gov.cn/xxgk/tzgg/ywgs/content/post_10906282.html",
         "https://guangdong.chinatax.gov.cn/gdsw/gzsw_swxw/2026-07/10/content_e88a29a2bf214e24abd6780e95912b2d.shtml",
-        "https://taxfree.mofcom.gov.cn/taxfreeCnPc/"
+        "https://taxfree.mofcom.gov.cn/taxfreeCnPc/",
+        "https://sw.gz.gov.cn/swzx/gnmy/content/post_11050788.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "high",
@@ -3194,7 +3197,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "天河区税务局证实百脑汇一楼集中退付点，商务局和高德 weak 同指天河路598号百脑汇。"
+        "note": "天河区税务局证实百脑汇一楼集中退付点，商务局和高德 weak 同指天河路598号百脑汇。 近期市商务局案例确认百脑汇退付点仍运营；公开资料未列柜台营业时间，未以商场时间代填。"
       }
     },
     {
@@ -3255,7 +3258,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "机场官网明确T3四层D区后方失物招领处旁有行李寄存，设施页亦列寄存服务。高德取机场大道东888号的T3航站楼主体，柜台位置按官方楼层指引。"
+        "note": "机场官网明确T3四层D区后方失物招领处旁有行李寄存，设施页亦列寄存服务。高德取机场大道东888号的T3航站楼主体，柜台位置按官方楼层指引。 机场设施页确认行李寄存位置及楼层，未发布T3这个柜台的运行时间。"
       }
     },
     {
@@ -3316,7 +3319,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅局11月18日续租成交公告确认阅江西路222号首层106B，服务名录确认在塔东。高德同门牌首层东广场为到访锚点，排除另一个广州塔旅游区咨询点。"
+        "note": "市文旅局11月18日续租成交公告确认阅江西路222号首层106B，服务名录确认在塔东。高德同门牌首层东广场为到访锚点，排除另一个广州塔旅游区咨询点。 市文旅局2026年续租成交公告确认场地和门牌，未公开咨询中心的营业时段。"
       }
     },
     {

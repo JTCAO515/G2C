@@ -1989,20 +1989,20 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 海心桥 · Canton Tower and Haixinsha Waterfront at Night  `pl_gz_exp_canton_tower_river_evening`
+- experience/night_tour · main · 分数 47 · 海珠区
+- 高德：名称一致（海心桥，滨江东路(地铁3号线APM线广州塔站A口步行430米)，23.107118,113.31951）
+- 简介：从广州塔旁走上海心桥，沿珠江到海心沙看夜景。 / Cross Haixin Bridge beside Canton Tower for an evening walk toward Haixinsha.
+- 开放时间：海心桥每日07:00–23:00，22:45停止上桥；临时管制看当日公告。
+- 来源：https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 广州塔东广场（咨询） · Canton Tower Tourist Information Center  `pl_gz_service_9fbc5433fb2c`
 - service/visitor_center · main · 分数 47 · 海珠区
 - 高德：名称一致（广州塔-东广场，阅江西路222号广州塔首层，23.106236,113.325324）
 - 简介：从广州塔东广场到首层106B，向旅游信息咨询中心问本地线路。 / Ask for local travel information at unit 106B, ground floor by Canton Tower East Plaza.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_11107832.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 海心桥 · Canton Tower and Haixinsha Waterfront at Night  `pl_gz_exp_canton_tower_river_evening`
-- experience/night_tour · main · 分数 45 · 海珠区
-- 高德：名称一致（海心桥，滨江东路(地铁3号线APM线广州塔站A口步行430米)，23.107118,113.31951）
-- 简介：从广州塔旁走上海心桥，沿珠江到海心沙看夜景。 / Cross Haixin Bridge beside Canton Tower for an evening walk toward Haixinsha.
-- 开放时间：—
-- 来源：https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 荔枝湾游船（永庆坊码头） · Xiguan Canal Boat on Lizhiwan  `pl_gz_exp_lizhiwan_canal_boat`
@@ -2030,10 +2030,10 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 广州长隆国际大马戏 · Chimelong International Circus in Guangzhou  `pl_gz_exp_chimelong_circus`
-- experience/show · main · 分数 41 · 番禺区
+- experience/show · main · 分数 42 · 番禺区
 - 高德：名称相近（长隆国际大马戏，汉溪大道299号长隆国际大马戏，23.00342,113.331398）
 - 简介：在番禺长隆看马戏杂技，按选定场次进场。 / See acrobatics at the Chimelong circus in Panyu. Check the day’s showtime.
-- 开放时间：—
+- 开放时间：官网列常规19:30开演、17:00开园；购票和入场以所选日期及场次为准。
 - 来源：https://www.chimelong.com/gz/circus/
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -2130,20 +2130,20 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 粤剧艺术博物馆广福台展演 · Cantonese Opera at Guangfu Stage  `pl_gz_exp_guangfutai_cantonese_opera`
+- experience/show · main · 分数 31 · 荔湾区
+- 高德：只是第一条结果，请核对（粤剧艺术博物馆，恩宁路127号，23.115423,113.238235）
+- 简介：到粤剧艺术博物馆的水上戏台听粤剧粤曲。 / Listen to Cantonese opera at the museum’s stage by the water.
+- 开放时间：博物馆周二至周日09:00–21:00，20:30停止入馆（周一闭馆，法定节假日除外）；演出看当日公告。
+- 来源：https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 花城广场旅游信息咨询中心 · Huacheng Square Tourist Information Center  `pl_gz_service_5d4b8f50eec2`
 - service/visitor_center · main · 分数 31 · 天河区
 - 高德：只是第一条结果，请核对（猎德现代化都市旅游区游客中心，花城汇南区(花城大道地铁站B口步行70米)，23.118085,113.324604）
 - 简介：在花城广场第二少年宫东侧找旅游咨询点。 / Find the visitor desk east of the Second Children’s Palace at Huacheng Square.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_10585686.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 粤剧艺术博物馆广福台展演 · Cantonese Opera at Guangfu Stage  `pl_gz_exp_guangfutai_cantonese_opera`
-- experience/show · main · 分数 29 · 荔湾区
-- 高德：只是第一条结果，请核对（粤剧艺术博物馆，恩宁路127号，23.115423,113.238235）
-- 简介：到粤剧艺术博物馆的水上戏台听粤剧粤曲。 / Listen to Cantonese opera at the museum’s stage by the water.
-- 开放时间：—
-- 来源：https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 黄埔《海丝赋》主题餐秀 · Maritime Silk Road Dinner Show in Huangpu  `pl_gz_exp_haisi_fu_dinner_show`
