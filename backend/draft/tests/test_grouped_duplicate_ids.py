@@ -113,3 +113,24 @@ def test_on_rows_with_the_same_id_and_text_but_another_time_are_both_kept():
     value['days'][0][1].append(row)
     items = build(value, repair=True)
     assert len(items) == 10 and [item['text'] for item in items].count(row[1]) == 2
+
+
+def test_on_a_copy_of_an_already_renamed_stop_is_kept_once():
+    # Opus review of #2250 (P3-4): the third row copies the renamed second one exactly.
+    value = reply(4, 'zh', ordinal=True)
+    original = value['days'][0][1][0][0]
+    second = list(value['days'][1][1][0])
+    second[0] = original
+    value['days'][1][1][0] = second
+    value['days'][1][1].append(list(second))
+    items = build(value, repair=True)
+    assert len(items) == 9 and original + '-3' not in [item['id'] for item in items]
+
+
+def test_on_a_dated_expand_with_the_repair_does_not_break_on_its_window():
+    # Opus review of #2250 (P3-1): no name shadows the dated source window.
+    value = reply(4, 'zh')
+    value['days'][1][1][0][0] = value['days'][0][1][0][0]
+    _, capture = publisher(4, 'zh')
+    _, items, _ = expand(packed(value), capture, retained=False, ordinal=False, repair_duplicates=True)
+    assert len({item['id'] for item in items}) == len(items) == 8

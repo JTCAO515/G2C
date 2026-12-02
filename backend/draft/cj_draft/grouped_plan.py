@@ -154,9 +154,10 @@ def expand(raw, capture, *, retained, ordinal, repair_duplicates=False):
                     # model repeated a new stop ID). An identical repeated row is the same stop and is dropped;
                     # a different one gets a deterministic new ID. Retained, fixed and participant IDs still
                     # stop the draft here or in the final publisher.
-                    first = next(item for item in items if item['id'] == item_id)
-                    if (first['text'], first['start_time'], first['end_time'],
-                            first.get('day_index', first.get('date')), subjects[item_id]) == (name, start, end, day, party):
+                    # The same stop again (also a copy of a stop already renamed): kept once.
+                    if any((earlier['text'], earlier['start_time'], earlier['end_time'],
+                            earlier.get('day_index', earlier.get('date')), subjects[earlier['id']]) == (name, start, end, day, party)
+                           for earlier in items):
                         continue
                     validate_subjects(party)
                     suffix = 2
