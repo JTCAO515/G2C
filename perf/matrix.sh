@@ -5,7 +5,7 @@
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$HERE/.." && pwd)"
 label="$1"; users="$2"; shift 2
-dur=120; warm=20
+dur=${RIG_DUR:-120}; warm=${RIG_WARM:-20}
 cd "$ROOT"
 . scripts/env.sh
 extra=""; for kv in $RIG_EXTRA; do extra="$extra --extra-env $kv"; done

@@ -24,6 +24,7 @@ from .local_lio_planning import ITINERARY_PREVIEW_VERSION,read_itinerary_preview
 from .lio_weather import CITY_EFFECT,reference as city_weather_reference
 from .history_routes import _query
 from .message_routes import BodyError, _read_body, _token, message_failure
+from cj_message.auth_boundary import UserBusy
 
 
 TIMELINE_VERSION = 'LIO-timeline.1'
@@ -36,6 +37,15 @@ RECEIPT_EFFECT = 'lio_trip_receipt:'   # written by the trip side (T-1); this mo
 
 def _json(value, status=200):
     return JSONResponse(value, status_code=status, headers={'Cache-Control': 'no-store'})
+
+
+def _busy_user(retry_after=5):
+    """#2196 per-traveler limit: same 'busy' contract as the API admission limit (deploy/hk/admission.py)."""
+    response = _json({'failure': 'busy', 'retry_after': retry_after, 'busy': 'user'}, 503)
+    response.headers['Retry-After'] = str(retry_after)
+    response.headers['X-G2C-Busy'] = 'user'
+    response.headers['Cache-Control'] = 'no-store'
+    return response
 
 
 def _failure(status):
@@ -249,9 +259,24 @@ def _receipt(reader, context, binding, state):
         return None
 
 
+def _leased_read(read, *args):
+    """Run one synchronous Lio read inside the account-retirement read lease when the host opted this request in.
+
+    Without the host's permission (the default, and every composition other than the HK app with CJ_LIO_READ_LEASE=1)
+    this is a plain call. With it, every admission check of this read still SELECTs the current retirement state, but
+    through one leased connection instead of a new connection per check (local_account_admission_v2).
+    """
+    from .local_account_admission_v2 import retirement_read_operation
+    with retirement_read_operation(purpose='lio_read'):
+        return read(*args)
+
+
 def _timeline(boundary, resolve_runs, trip_cards, memory_cards, token, conversation_id, before, multiple=False,calendar=False,declared=False,receipt_reader=None):
     def compose(context, page, bindings, snapshots):
         messages = []
+        page_reader = getattr(memory_cards, 'present', None)
+        present = (page_reader(context, token) if page_reader is not None and page.messages
+                   and any(state is not None and state.status == 'completed' for state, _ in snapshots) else None)
         if page.messages:
             for item, binding, (state, expired) in zip(page.messages, bindings, snapshots, strict=True):
                 trip = None
@@ -266,7 +291,8 @@ def _timeline(boundary, resolve_runs, trip_cards, memory_cards, token, conversat
                     elif BOUND_EFFECT in state.effects:
                         trip = trip_cards.read(token, binding)
                 memory = (memory_cards.project(context, token, item.message_id, binding.run_id)
-                          if memory_cards is not None and state is not None and state.status == 'completed' else None)
+                          if memory_cards is not None and state is not None and state.status == 'completed'
+                          and (present is None or item.message_id in present) else None)
                 messages.append(_message(item, state, expired=expired, trip=trip, memory=memory, declared=declared,
                                          receipt=_receipt(receipt_reader, context, binding, state) if declared == 'rich' else None,
                                          prompt_open=_prompt_open(memory_cards, context) if declared == 'rich' else None,
@@ -340,6 +366,8 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
                                               version=version)
         except BodyError as exc:
             return _failure(exc.status)
+        except UserBusy:
+            return _busy_user()
         except Exception as exc:
             return _failure(message_failure(request, exc, True).status_code)
         accepted(receipt.message_id)
@@ -363,7 +391,7 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
         except (ValueError, UnicodeError):
             return _failure(400)
         try:
-            return await run_in_threadpool(_timeline, calendar_boundary if calendar else boundary, resolve_runs,
+            return await run_in_threadpool(_leased_read, _timeline, calendar_boundary if calendar else boundary, resolve_runs,
                                            calendar_cards if calendar else trip_cards, memory_cards, token,
                                            conversation, before, multiple,calendar,
                                            ('plan-memory' if calendar else 'rich') if params.get('accepts') == RICH_VERSION else 'accepts' in params,
@@ -410,7 +438,7 @@ def register_lio_dialogue_routes(app, boundary, resolve_runs, trip_cards, *, pre
             return _failure(400)
         try:
             selected = calendar_boundary if calendar else boundary
-            receipt = await run_in_threadpool(selected.query_lio, token, original_id)
+            receipt = await run_in_threadpool(_leased_read, selected.query_lio, token, original_id)
         except Exception as exc:
             return _failure(message_failure(request, exc, False).status_code)
         value = None
