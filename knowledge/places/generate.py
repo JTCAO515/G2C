@@ -22,6 +22,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import placeimages  # noqa: E402
 import placelib  # noqa: E402
 
+# LioHubPack accepts only these cities. One unsupported city would invalidate the whole pack.
+APP_HUB_CITIES = frozenset(('beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing'))
+
 Layout = namedtuple('Layout', 'places_dir server_dir app_path images_path hubs_path required_hub_cities',
                     defaults=(None, None, frozenset()))
 LAYOUT = Layout(
@@ -30,7 +33,7 @@ LAYOUT = Layout(
     placelib.ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json',
     placelib.PLACES_DIR / 'images/manifest.v1.json',
     placelib.ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioTransportHubs.v1.json',
-    frozenset(placelib.CITIES) - placelib.NEW_CITY_ADCODES.keys(),
+    APP_HUB_CITIES,
 )
 APP_KEYS = ('id', 'city', 'category', 'kind', 'tier', 'rank', 'name_zh', 'name_en', 'aliases_zh', 'aliases_en',
             'lat', 'lng', 'amap_id', 'price_band', 'star', 'accepts_foreigners', 'intro_short_zh', 'intro_short_en',
@@ -97,7 +100,8 @@ def hub_place(entry):
 def render_hubs(docs, required_cities=frozenset()):
     """The approved hubs copy once every required city has an approved hub."""
     cities, kinds = list(placelib.CITIES), ('airport', 'rail')
-    hubs = [e for doc in docs for e in doc['places'] if e['category'] == 'hub' and e['review']['status'] == 'approved']
+    hubs = [entry for doc in docs if doc['city'] in APP_HUB_CITIES for entry in doc['places']
+            if entry['category'] == 'hub' and entry['review']['status'] == 'approved']
     if not hubs or required_cities - {hub['city'] for hub in hubs}:
         return None
     hubs.sort(key=lambda e: (cities.index(e['city']), kinds.index(e['hub_type']), e['rank'] is None, e['rank'] or 0, e['id']))
