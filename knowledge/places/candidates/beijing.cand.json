@@ -4008,7 +4008,7 @@
     {
       "id": "pl_bj_exp_hutong_public_cooking",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_hutong_public_cooking",
         "city": "beijing",
@@ -4033,9 +4033,10 @@
         "official_url": "https://thehutong.com/beijing-cooking-classes-2/",
         "sources": [
           "https://thehutong.com/beijing-cooking-classes-2/",
-          "https://thehutong.com/upcoming-events/"
+          "https://thehutong.com/calendar/December.html",
+          "https://thehutong.com/the-full-menu/"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "非会员公开课程标价；特定课程以班次页为准。",
         "subcategory": "cooking_class",
@@ -4459,7 +4460,7 @@
     {
       "id": "pl_bj_exp_liangma_cruise_evening",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_bj_exp_liangma_cruise_evening",
         "city": "beijing",
@@ -4478,17 +4479,17 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html"
+            "https://english.beijing.gov.cn/consuminginbeijing/news/202603/t20260304_4549109.html"
           ]
         },
-        "official_url": "https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html",
+        "official_url": "https://english.beijing.gov.cn/consuminginbeijing/news/202603/t20260304_4549109.html",
         "sources": [
-          "https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html",
-          "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html"
+          "https://english.beijing.gov.cn/consuminginbeijing/news/202603/t20260304_4549109.html",
+          "https://weibo.com/2/detail/5353219043886671"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "low",
-        "notes": "以当期码头与班次为准，冬季开放待复核。",
+        "notes": "营运方公告本季于11月中旬停航，高德蓝港码头标记暂停开放。等下一季开航再复核。",
         "subcategory": "boat_tour",
         "hours_zh": null,
         "hours_source": null,
@@ -4555,48 +4556,53 @@
       },
       "flags": [
         "no address: verify the point of arrival before accepting"
-      ]
+      ],
+      "review_note": "运营方公告本季于11月中旬停航，真实高德蓝港码头标记暂停开放。等下季公告再复核。"
     },
     {
       "id": "pl_bj_exp_liangma_waterfront_night_walk",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_liangma_waterfront_night_walk",
         "city": "beijing",
         "category": "experience",
         "tier": "main",
-        "name_zh": "亮马河国际风情水岸夜间步行",
+        "name_zh": "亮马河国际风情水岸",
         "name_en": "Liangma River Waterfront Evening Walk",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "亮马河国际风情水岸夜间步行"
+        ],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "朝阳区朝阳公园路6号蓝色港湾亮马河步道",
         "address_en": null,
-        "district_zh": null,
+        "district_zh": "朝阳区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html"
+            "https://english.beijing.gov.cn/travellinginbeijing/events/202606/t20260622_4709442.html"
           ]
         },
-        "official_url": "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html",
+        "official_url": "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html",
         "sources": [
-          "https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html",
-          "https://english.beijing.gov.cn/travellinginbeijing/citytours/202407/t20240701_3733735.html"
+          "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html",
+          "https://english.beijing.gov.cn/travellinginbeijing/events/202606/t20260622_4709442.html",
+          "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202601/t20260130_4477184.html",
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260724_4783066.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "night_tour",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "沿亮马河步行看桥和水面夜景。",
-        "intro_short_en": "Take an evening walk along the Liangma River waterfront.",
-        "intro_long_zh": "可沿水岸安排一段晚间散步，河道和桥梁适合边走边看。此条为岸上步行，水上项目查看运营方安排。",
-        "intro_long_en": "Take the riverside path to see the bridges and waterfront after dark. You can shorten the walk to fit the rest of your evening.",
+        "intro_short_zh": "沿亮马河从蓝色港湾走到燕莎桥，傍晚可看两岸灯光。",
+        "intro_short_en": "Follow the Liangma River path from Solana to Yansha Bridge for an evening walk.",
+        "intro_long_zh": "从枣营站出发到蓝色港湾，沿河步道往燕莎桥方向走约两公里。步道可从桥下穿过东三环，再从亮马桥站乘地铁离开。",
+        "intro_long_en": "Start from Solana near Zaoying station and follow the riverside for about two kilometres. The path goes under the Third Ring Road at Yansha Bridge, close to Liangmaqiao subway station.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -4604,25 +4610,57 @@
         "price_cny": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.949254,
+          "lng": 116.4788
+        },
+        "amap_id": "B0HDZD0BPT",
+        "amap_name": "亮马河国际风情水岸",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "none",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0HDZD0BPT",
+            "name": "亮马河国际风情水岸",
+            "address": "朝阳公园路6号蓝色港湾",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 39.949254,
+            "lng": 116.4788
+          },
+          {
+            "id": "B0L3VPG5WA",
+            "name": "亮马河国际风情水岸",
+            "address": "北京市朝阳区朝阳公园南路1号",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 39.927414,
+            "lng": 116.492046
+          },
+          {
+            "id": "BZDCPW02MH",
+            "name": "亮马河国际风情水岸绿道",
+            "address": "东城区",
+            "type": "地名地址信息;交通地名;道路名",
+            "lat": 39.944987,
+            "lng": 116.447083
+          }
+        ]
       },
       "score": {
-        "total": 24,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 0
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_bj_exp_lingshixiu_mountain_tea",

@@ -2019,6 +2019,14 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 亮马河国际风情水岸 · Liangma River Waterfront Evening Walk  `pl_bj_exp_liangma_waterfront_night_walk`
+- experience/night_tour · main · 分数 45 · 朝阳区
+- 高德：名称一致（亮马河国际风情水岸，朝阳公园路6号蓝色港湾，39.949254,116.4788）
+- 简介：沿亮马河从蓝色港湾走到燕莎桥，傍晚可看两岸灯光。 / Follow the Liangma River path from Solana to Yansha Bridge for an evening walk.
+- 开放时间：—
+- 来源：https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### The Hutong 中式烹饪课 · Public Chinese Cooking Classes at The Hutong  `pl_bj_exp_hutong_public_cooking`
 - experience/cooking_class · main · 分数 42 · 东城区
 - 高德：名称相近（The Hutong，九道湾中巷1号(北新桥地铁站C东南口步行260米)，39.939509,116.419543）
@@ -2163,6 +2171,8 @@
 - 来源：https://www.laoshechaguan.cn/list/101457.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 老舍茶馆亲子皮影戏 · Family Shadow Puppetry at Lao She Teahouse  `pl_bj_exp_laoshe_shadow_puppet`
 - experience/show · main · 分数 33 · 西城区
 - 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
@@ -2170,8 +2180,6 @@
 - 开放时间：—
 - 来源：https://www.laoshechaguan.cn/list/306323524.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 国家大剧院建筑参观 · Architecture Visit at the National Centre for the Performing Arts  `pl_bj_exp_ncpa_architecture_visit`
 - experience/architecture_tour · main · 分数 33 · 西城区
@@ -2203,15 +2211,6 @@
 - 简介：在琉璃厂看木版和水色怎样叠印。 / Explore woodblock water printing on Liulichang Street.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 亮马河国际风情水岸夜间步行 · Liangma River Waterfront Evening Walk  `pl_bj_exp_liangma_waterfront_night_walk`
-- experience/night_tour · main · 分数 24 · 区未知
-- 高德：高德没找到
-- 简介：沿亮马河步行看桥和水面夜景。 / Take an evening walk along the Liangma River waterfront.
-- 开放时间：—
-- 来源：https://english.beijing.gov.cn/travellinginbeijing/attractions/202603/t20260323_4563863.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -2283,7 +2282,7 @@
 - 高德：只是第一条结果，请核对（亮马河国际风情水岸，朝阳公园路6号蓝色港湾，39.949254,116.4788）
 - 简介：从水面看亮马河，冬季船期需核实。 / See the Liangma River by boat when sailings are running.
 - 开放时间：—
-- 来源：https://english.beijing.gov.cn/latest/news/202603/t20260304_4549109.html
+- 来源：https://english.beijing.gov.cn/consuminginbeijing/news/202603/t20260304_4549109.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 

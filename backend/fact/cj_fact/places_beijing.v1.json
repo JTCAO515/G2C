@@ -896,6 +896,66 @@
       }
     },
     {
+      "id": "pl_bj_exp_hutong_public_cooking",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "The Hutong 中式烹饪课",
+      "name_en": "Public Chinese Cooking Classes at The Hutong",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区北新桥九道湾中巷1号",
+      "address_en": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://thehutong.com/beijing-cooking-classes-2/"
+        ]
+      },
+      "official_url": "https://thehutong.com/beijing-cooking-classes-2/",
+      "sources": [
+        "https://thehutong.com/beijing-cooking-classes-2/",
+        "https://thehutong.com/calendar/December.html",
+        "https://thehutong.com/the-full-menu/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "非会员公开课程标价；特定课程以班次页为准。",
+      "subcategory": "cooking_class",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在北新桥胡同里学做三道菜，再与同组用餐。",
+      "intro_short_en": "Learn three dishes at the Beixinqiao venue and sit down to eat with the class.",
+      "intro_long_zh": "查看英文日历选择合适的菜系和日期。公开课可一个人报名，亲手做完菜后同桌用餐。",
+      "intro_long_en": "Choose a cuisine from the English-language calendar. Solo travellers can join a public session, then try the dishes they made with the group.",
+      "booking": "required",
+      "booking_channel_zh": "The Hutong 英文官网课程日历",
+      "duration_minutes": 150,
+      "language_support": null,
+      "price_cny": 350,
+      "location": {
+        "gcj02": {
+          "lat": 39.939509,
+          "lng": 116.419543
+        },
+        "amap_id": "B0FFHWJSQR",
+        "amap_name": "The Hutong",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营者官网列公开课可单人英文预约，12月当期日历有排课；官方地址与高德 The Hutong 点位同为北新桥九道湾中巷1号。"
+      }
+    },
+    {
       "id": "pl_bj_exp_jixiang_jingju",
       "city": "beijing",
       "category": "experience",
@@ -1073,6 +1133,69 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "茶馆本周公开售票。高德 weak 的前门店与市府名录的正阳市场3号楼同址；同场馆的独立亲子节目。"
+      }
+    },
+    {
+      "id": "pl_bj_exp_liangma_waterfront_night_walk",
+      "city": "beijing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "亮马河国际风情水岸",
+      "name_en": "Liangma River Waterfront Evening Walk",
+      "aliases_zh": [
+        "亮马河国际风情水岸夜间步行"
+      ],
+      "aliases_en": [],
+      "address_zh": "朝阳区朝阳公园路6号蓝色港湾亮马河步道",
+      "address_en": null,
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.beijing.gov.cn/travellinginbeijing/events/202606/t20260622_4709442.html"
+        ]
+      },
+      "official_url": "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html",
+      "sources": [
+        "https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html",
+        "https://english.beijing.gov.cn/travellinginbeijing/events/202606/t20260622_4709442.html",
+        "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202601/t20260130_4477184.html",
+        "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260724_4783066.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沿亮马河从蓝色港湾走到燕莎桥，傍晚可看两岸灯光。",
+      "intro_short_en": "Follow the Liangma River path from Solana to Yansha Bridge for an evening walk.",
+      "intro_long_zh": "从枣营站出发到蓝色港湾，沿河步道往燕莎桥方向走约两公里。步道可从桥下穿过东三环，再从亮马桥站乘地铁离开。",
+      "intro_long_en": "Start from Solana near Zaoying station and follow the riverside for about two kilometres. The path goes under the Third Ring Road at Yansha Bridge, close to Liangmaqiao subway station.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.949254,
+          "lng": 116.4788
+        },
+        "amap_id": "B0HDZD0BPT",
+        "amap_name": "亮马河国际风情水岸",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "北京市水务局确认燕莎至蓝港约两公里的滨水步道贯通；市府中英文资料确认可步行及冬季到访。选蓝色港湾岸上入口，高德点位和位置核实。"
       }
     },
     {
