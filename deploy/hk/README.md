@@ -307,6 +307,7 @@ API和worker都使用独立cj_m1_runtime登录，每次连接校验前后身份�
 原ACCOUNT-ADMISSION@2在API和worker前台启用，不能重建退休账号。
 
 `CJ_BETA_DB_POOL_SIZE=4` 可在香港合成环境启用每进程有界的运行角色连接池，允许 1–8 条。
+`CJ_BETA_DB_POOL_LARGE=1`（默认关）把上限放到 32：一次 Lio run 峰值约占 7 条连接，池 ≤8 时 `CJ_WORKER_SCOPE_CONCURRENCY` 的有效值永远是 1，池 28 才能同时跑 4 个账号；api 与 worker 各自一个池，合计要小于 PG 的 `max_connections`（默认 100）。
 省略时逐次新建连接。每次借用仍在 5432 session 模式核实际 TLS 与身份，执行 DISCARD ALL，
 并确认 scope 已清空。事务入口重新绑定 LOCAL scope，原签名 release 与撤权查询每次重新核对。
 跨事务持有的 worker advisory lock 使用独立物理连接。operator、cleanup 及备份角色不入运行连接池。
@@ -332,6 +333,8 @@ OSS固定香港内部HTTPS端点、私有/AES256、backups/前缀，SDK自动重
 每个文件先持久INTENT，回执丢失后只HEAD核原对象。缺失/不一致保持UNKNOWN，不重发PUT。
 每日阶段持久化，未完成的原检查点先查原制品和数据库identity，不再导出第二份冒充恢复成功。
 桶30天生命周期需按已授权能力核实，实际到期删除需经过30天，不以配置截图冒充实际删除。
+
+在线日备（#2245，开关默认关）：`common.env` 里有确切的一行 `CJ_BACKUP_ONLINE=1` 时，日备不停 api 和 worker。导出轮询取得会话级排他 release 屏障，取得后先确认没有 `status='running'` 的 run（有就放开，2 秒后重试），然后才建目录、开启快照、COPY、核对、`pg_dump`、轮换；`latest.json` 和 `release.json` 写完才放开屏障。开关打开时，部署门禁也在共享屏障下比对 release。300 秒内等不到空闲时，什么都不改，`backup.py` 以 75 退出并告警 `beta_backup_online_timeout`，脚本告警 `beta_backup_online_timeout_fallback_offline` 后改走原停服导出（停服导出一律带 `-e CJ_BACKUP_ONLINE=0`）。其他失败照旧做 release 读回、不停服。主机侧的 `daily-backup.sh` 要随这次改动同步（#2243）。启用前先在香港手动触发一次，核对屏障持有时间（日志 `online_backup_release_barrier`）、release 回读、OSS 上传和 manifest；另查是否有长期不收尾的 running 记录，否则会每天都退回停服。
 
 B 单独更新日备实现时，使用通过同一精确 CI 和 R 审查的 amd64 operator 镜像。暂停 timer，等原 backup service 退出，再安装已审 `daily_backup_image.py`、`daily-backup.sh` 和 `compose.backup-image.yaml`，最后原子安装 `/srv/g2c-beta/backup.image`（root:0600）。文件一行，依次为 `g2c-beta-operator:<40位source>`、空格和 `sha256:<64位image ID>`。脚本在停 writer 前核文件归属、写权限、image ID、架构和 source。选中独立镜像时，停止 writer 前先读回备份专用 Compose 的实际镜像 ID 和禁止拉取策略。原日备与签名 release 回读均以该 image ID 和 `pull_policy: never` 启动。保留原 `compose.env`、PostgreSQL 容器和账本。恢复原 timer 后按下一次原日备核签名状态。需要回退时，同样等当前任务结束后恢复原文件。无该文件时沿用默认 operator 选择器。
 

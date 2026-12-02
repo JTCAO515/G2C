@@ -30,6 +30,32 @@ class IdentityChanged(Exception):
         self.commit_possible = stage == 'return'
 
 
+class UserBusy(Exception):
+    """This traveler already has the maximum number of unanswered Lio messages; nothing was accepted."""
+
+
+def user_pending_limit():
+    """CJ_LIO_USER_MAX_PENDING=N (1-20); unset = no limit (the default, unchanged behaviour)."""
+    import os
+    import re
+    raw = os.environ.get('CJ_LIO_USER_MAX_PENDING')
+    if raw is None:
+        return None
+    if re.fullmatch(r'[1-9][0-9]?', raw) is None or int(raw) > 20:
+        raise ValueError('bounded CJ_LIO_USER_MAX_PENDING 1-20 required')
+    return int(raw)
+
+
+def _original_message_id(raw):
+    import json
+    try:
+        value = json.loads(raw)
+        mid = value.get('message_id') if isinstance(value, dict) else None
+    except (ValueError, UnicodeError):
+        mid = None
+    return mid if isinstance(mid, str) else ''
+
+
 class HistoryReadContext:
     """Server-only, callback-lifetime context; never constructed from a request/token payload.
 
@@ -151,6 +177,14 @@ class HistoryReadContext:
             self._admission_guard('lio_projection_page')
             result = read_exploration_in_transaction(self._lio_projection_tx, conversation_id, before)
             self._admission_guard('lio_projection_page_return')
+        self._check()
+        return result
+
+    def lio_exploration_latest(self, conversation_id, limit=3):
+        """Newest message ids, runs and sequences of a conversation (at most `limit`); no text, nothing projected (status probe)."""
+        from .lio_timeline import read_exploration_latest
+        self._check()
+        result = read_exploration_latest(self._service, conversation_id, limit)
         self._check()
         return result
 
@@ -406,7 +440,17 @@ class Boundary:
 
     def receive_lio(self, token, raw, *, prepare_scope, version):
         from .demo_dialogue import receive_lio
-        return receive_lio(self._service(token), raw, prepare_scope=prepare_scope, version=version)
+        service = self._service(token)
+        limit = user_pending_limit()
+        if limit is not None:
+            # #2196: one traveler cannot queue more than `limit` unanswered Lio messages (a replay of an already
+            # accepted original is never refused, so the App's reconcile-and-retry keeps working).
+            mid = _original_message_id(raw)
+            with service.repository.transaction() as tx:
+                pending, known = tx.pending_and_known(mid)
+            if pending >= limit and not known:
+                raise UserBusy(pending)
+        return receive_lio(service, raw, prepare_scope=prepare_scope, version=version)
 
     def query_dialogue(self, token, message_id):
         from .demo_dialogue import query

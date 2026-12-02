@@ -482,25 +482,43 @@ class RealTools:
                 self.services.require_scope(operation.binding.scope)
                 return guard()
             def invoke():
+                from . import external_guard
                 self.services.require_scope(operation.binding.scope)
+                # #2196 #4: conservative cache (a hit is still registered and finished below) and the shared AMap guard,
+                # both before the INTENT so a refusal is never metered. Both are no-ops while their switches are off.
+                cached=external_guard.CITY_CATALOG.get('catalog') if external_guard.cache_enabled() else None
+                if cached is None:
+                    try:external_guard.acquire('amap')
+                    except external_guard.GuardRefused:raise ProviderFailed('AMap guard refused before any request') from None
                 budget.begin(operation.command.attempt_id,'place',raw)
                 try:
                     if admitted() is not True:raise BudgetUnknown('original city lookup authority unavailable')
-                    def receive(send_under_fence):
-                        return catalog_response(self.services.amap_key,admitted,send_under_fence=send_under_fence)
                     yield ''
-                    with closing(_response_stream(receive)) as exchange:
-                        source=next(exchange)
-                        if isinstance(source,GuardedWireWrite):
-                            yield source
-                            source=next(exchange)
+                    if cached is not None:
+                        source=cached
+                    else:
+                        def receive(send_under_fence):
+                            return catalog_response(self.services.amap_key,admitted,send_under_fence=send_under_fence)
+                        try:
+                            with closing(_response_stream(receive)) as exchange:
+                                source=next(exchange)
+                                if isinstance(source,GuardedWireWrite):
+                                    yield source
+                                    source=next(exchange)
+                        except BaseException:
+                            external_guard.record('amap',False)
+                            raise
+                        external_guard.record('amap',True)
                     if self.services.amap_key in json.dumps(json.loads(source),ensure_ascii=False):
                         raise BudgetUnknown('administrative source secret echo rejected')
                     result=resolve(source,frozen['name'],frozen['province'],frozen['normalized_name'])
                     result['source']['observed_at']=datetime.now(timezone.utc).isoformat()
                     encoded=canonical(result)
                     metadata.update(endpoint=ENDPOINT,region='China',raw_response_sha256=hashlib.sha256(source).hexdigest(),
-                                    response_sha256=hashlib.sha256(encoded).hexdigest(),result_status=result['status'],actual_cost_cny='UNKNOWN')
+                                    response_sha256=hashlib.sha256(encoded).hexdigest(),result_status=result['status'],actual_cost_cny='UNKNOWN',
+                                    **({'cache':'hit'} if cached is not None else {}))
+                    if cached is None and external_guard.cache_enabled():
+                        external_guard.CITY_CATALOG.put('catalog',bytes(source))
                     budget.finish(operation.command.attempt_id,metadata)
                     if self.tool_evidence is not None:
                         if admitted() is not True:raise BudgetUnknown('city source authority changed')
@@ -829,7 +847,13 @@ class RealTools:
                 self.services.require_scope(operation.binding.scope)
                 return valid
             def invoke():
+                from . import external_guard
                 self.services.require_scope(operation.binding.scope)
+                guarded=name in ('place','weather')   # AMap hosts; the NIA fact page is not AMap
+                if guarded:
+                    # #2196 #4: shared AMap bucket/breaker before the INTENT; a refusal is never metered.
+                    try:external_guard.acquire('amap')
+                    except external_guard.GuardRefused:raise ProviderFailed('AMap guard refused before any request') from None
                 budget.begin(operation.command.attempt_id,kind,original);budget.check_date()
                 try:
                     with _external_timing(kind,operation,admitted) as checked:
@@ -851,11 +875,16 @@ class RealTools:
                         # Original accounting admission has committed. Resolve
                         # and connect outside the first RUN/MESSAGE fence.
                         yield ''
-                        with closing(_response_stream(receive)) as exchange:
-                            result=next(exchange)
-                            if isinstance(result,GuardedWireWrite):
-                                yield result
+                        try:
+                            with closing(_response_stream(receive)) as exchange:
                                 result=next(exchange)
+                                if isinstance(result,GuardedWireWrite):
+                                    yield result
+                                    result=next(exchange)
+                        except BaseException:
+                            if guarded:external_guard.record('amap',False)
+                            raise
+                        if guarded:external_guard.record('amap',name!='place' or result.state=='received')
                         if name=='place':
                             if result.state!='received':raise BudgetUnknown('original live PLACE outcome unknown')
                             parsed=parse_response(config,request,result.response,now=datetime.now(timezone.utc),basic=True,coordinate_only=coordinate_route)

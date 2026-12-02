@@ -137,6 +137,58 @@ public enum LioTheme {
         /// Seconds the old conversation takes to fade out when a new chat starts.
         public static let chatFadeOut: Double = 0.15
 
+        public enum Press {
+            public static let duration = 0.46
+            public static let impactFraction = 0.55
+            public static let reboundFraction = 0.78
+            public static let startScale: CGFloat = 1.8
+            public static let impactScale: CGFloat = 0.93
+            public static let reboundScale: CGFloat = 1.04
+            public static let startRotation = -16.0
+            public static let endRotation = -5.0
+            public static let hostDuration = 0.3
+            public static let hostDelay = 0.22
+            public static let hostScale: CGFloat = 0.982
+            public static let successDelay = 0.08
+            static let impactTime = duration * impactFraction
+            static let reboundTime = duration * reboundFraction
+        }
+
+        public enum Wake {
+            public static let duration = 1.1
+            public static let closedScale: CGFloat = 0.08
+            public static let avatarScale: CGFloat = 0.8
+            public static let avatarDuration = 0.4
+            public static let avatarBounce = 0.2
+            static let blinkPhase = 0.12
+            static let rest = (duration - 4 * blinkPhase) / 2
+        }
+
+        public enum Unroll {
+            public static let stopInterval = Duration.milliseconds(300)
+            public static let dayGap = Duration.milliseconds(120)
+            public static let maximumLineDuration = 1.5
+            public static let stopOffset: CGFloat = -9
+            public static let stopResponse = 0.34
+            public static let stopDamping = 0.7
+            static let stopSpring = Animation.spring(response: stopResponse, dampingFraction: stopDamping)
+
+            public static func lineDuration(total: Int) -> Double {
+                min(Double(total) * 0.3, maximumLineDuration)
+            }
+        }
+
+        public enum Flip {
+            public static let response = 0.5
+            public static let damping = 0.72
+            public static let perspective: CGFloat = 0.5
+            public static let midpoint = 90.0
+            public static let endAngle = 180.0
+            public static let fadeDuration = 0.2
+            static let spring = Animation.spring(response: response, dampingFraction: damping)
+            static let fade = Animation.easeInOut(duration: fadeDuration)
+        }
+
         /// No animation when Reduce Motion is on.
         public static func animation(_ animation: Animation, reduceMotion: Bool) -> Animation? {
             reduceMotion ? nil : animation
