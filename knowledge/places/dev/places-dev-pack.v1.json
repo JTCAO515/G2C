@@ -7148,60 +7148,6 @@
    }
   },
   {
-   "id": "pl_bj_service_8ed72ec30f05",
-   "city": "beijing",
-   "category": "service",
-   "tier": "main",
-   "name_zh": "北京西站南1进站口行李寄存柜",
-   "name_en": "Beijing West Railway Station South Entrance 1 Lockers",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "北京西站南广场南1进站口大厅左侧",
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "english_service": null,
-    "foreign_cards": null,
-    "evidence": []
-   },
-   "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
-   "sources": [
-    "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
-   ],
-   "checked_on": "2026-12-02",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "luggage",
-   "hours_zh": "08:00–22:00",
-   "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
-   "intro_short_zh": "从南广场进南1口，在大厅左侧找寄存柜。",
-   "intro_short_en": "Find the lockers to the left inside South Entrance 1 from the south square.",
-   "intro_long_zh": null,
-   "intro_long_en": null,
-   "services_zh": "南1进站口大厅左侧自助寄存。",
-   "needs_passport": null,
-   "english_support": null,
-   "location": {
-    "gcj02": {
-     "lat": 39.893525,
-     "lng": 116.321185
-    },
-    "amap_id": "B0FFHGJRT2",
-    "amap_name": "北京西站(南进站口)",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_bj_service_9e8d87102a13",
    "city": "beijing",
    "category": "service",

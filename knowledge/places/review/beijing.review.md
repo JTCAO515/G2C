@@ -2066,6 +2066,14 @@
 - 来源：https://www.10086.cn/support/service/crossregion/buka/indexc.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 北京西站南1进站口行李寄存柜 · Beijing West Railway Station South Entrance 1 Lockers  `pl_bj_service_8ed72ec30f05`
+- service/luggage · main · 分数 41 · 丰台区
+- 高德：只是第一条结果，请核对（北京西站(南进站口)，莲花池东路118号北京西站F1层，39.893525,116.321185）
+- 简介：北京西站南广场一层，进南1口后往大厅左侧找寄存柜。 / Enter South Entrance 1 on the ground floor and look for the lockers on the left.
+- 开放时间：08:00–22:00
+- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 首都机场 T2 行李寄存 · Beijing Capital Airport Terminal 2 Luggage Storage  `pl_bj_service_f527030d3b76`
 - service/luggage · main · 分数 41 · 区未知
 - 高德：只是第一条结果，请核对（北京首都国际机场T2航站楼-行李寄存，首都机场路11北京首都国际机场2号航站楼2F层，40.079743,116.593542）
@@ -2119,14 +2127,6 @@
 - 高德：只是第一条结果，请核对（行李寄存，王府井大街99号世纪大厦A座B3层，39.918821,116.410265）
 - 简介：到大兴机场P1停车场M层找全天寄存柜。 / Find 24-hour lockers on level M of Daxing Airport parking garage P1.
 - 开放时间：24小时
-- 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 北京西站南1进站口行李寄存柜 · Beijing West Railway Station South Entrance 1 Lockers  `pl_bj_service_8ed72ec30f05`
-- service/luggage · main · 分数 36 · 区未知
-- 高德：只是第一条结果，请核对（北京西站(南进站口)，莲花池东路118号北京西站F1层，39.893525,116.321185）
-- 简介：从南广场进南1口，在大厅左侧找寄存柜。 / Find the lockers to the left inside South Entrance 1 from the south square.
-- 开放时间：08:00–22:00
 - 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
 - [ ] accept　[ ] reject　[ ] edit：
 

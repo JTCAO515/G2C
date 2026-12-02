@@ -14117,7 +14117,7 @@
     {
       "id": "pl_bj_service_8ed72ec30f05",
       "source_file": "C11/beijing-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_service_8ed72ec30f05",
         "city": "beijing",
@@ -14127,9 +14127,9 @@
         "name_en": "Beijing West Railway Station South Entrance 1 Lockers",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "北京西站南广场南1进站口大厅左侧",
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "北京市丰台区莲花池东路118号，北京西站南广场一层南1进站口大厅左侧",
+        "address_en": "Left side of South Entrance 1 hall, ground floor, south square, Beijing West Railway Station, 118 Lianhuachi East Road, Fengtai, Beijing",
+        "district_zh": "丰台区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -14139,7 +14139,8 @@
         },
         "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
         "sources": [
-          "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html"
+          "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+          "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260311_4554596.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
@@ -14147,11 +14148,11 @@
         "subcategory": "luggage",
         "hours_zh": "08:00–22:00",
         "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
-        "intro_short_zh": "从南广场进南1口，在大厅左侧找寄存柜。",
-        "intro_short_en": "Find the lockers to the left inside South Entrance 1 from the south square.",
+        "intro_short_zh": "北京西站南广场一层，进南1口后往大厅左侧找寄存柜。",
+        "intro_short_en": "Enter South Entrance 1 on the ground floor and look for the lockers on the left.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "南1进站口大厅左侧自助寄存。",
+        "services_zh": "南1进站口自助寄存。高德导航到南进站口，进门后向左。",
         "needs_passport": null,
         "english_support": null
       },
@@ -14196,11 +14197,11 @@
         ]
       },
       "score": {
-        "total": 36,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
+          "sources": 10,
           "complete": 7,
           "amap": 4
         },
