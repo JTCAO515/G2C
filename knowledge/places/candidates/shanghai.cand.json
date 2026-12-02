@@ -2553,16 +2553,16 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html",
-            "https://whlyj.sh.gov.cn/yshd/20260212/7fec104b26a143bab927f9693c1ecb42.html"
+            "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
+            "https://www.era-shanghai.com/era/en/"
           ]
         },
-        "official_url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20251004/5b822b3aaf3841a6a0fa1d88a00ceb95.html",
+        "official_url": "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
         "sources": [
+          "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
           "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html",
-          "https://whlyj.sh.gov.cn/yshd/20260212/7fec104b26a143bab927f9693c1ecb42.html",
           "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
-          "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20251004/5b822b3aaf3841a6a0fa1d88a00ceb95.html"
+          "https://www.era-shanghai.com/era/en/"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -2955,15 +2955,13 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250815/6ff634b100c642ccaefed811cf08d659.html"
-          ]
+          "evidence": []
         },
-        "official_url": "https://www.yuyuantm.com.cn/brand/business.html",
+        "official_url": "https://www.yuyuantm.com.cn/news/detail-281.html",
         "sources": [
-          "https://www.yuyuantm.com.cn/brand/business.html",
           "https://www.yuyuantm.com.cn/news/detail-281.html",
-          "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250815/6ff634b100c642ccaefed811cf08d659.html"
+          "https://www.yuyuantm.com.cn/brand/business.html",
+          "https://www.yuyuantm.com.cn/uploads/20260821092314/f.pdf"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",

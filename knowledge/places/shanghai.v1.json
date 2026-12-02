@@ -82,16 +82,16 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html",
-          "https://whlyj.sh.gov.cn/yshd/20260212/7fec104b26a143bab927f9693c1ecb42.html"
+          "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
+          "https://www.era-shanghai.com/era/en/"
         ]
       },
-      "official_url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20251004/5b822b3aaf3841a6a0fa1d88a00ceb95.html",
+      "official_url": "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
       "sources": [
+        "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
         "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html",
-        "https://whlyj.sh.gov.cn/yshd/20260212/7fec104b26a143bab927f9693c1ecb42.html",
         "https://whlyj.sh.gov.cn/zxta/20251110/e470773f26ab4e2393d43a146999f87a.html",
-        "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20251004/5b822b3aaf3841a6a0fa1d88a00ceb95.html"
+        "https://www.era-shanghai.com/era/en/"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -123,7 +123,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅确认驻场《时空之旅2》及中英标识，剧院名录与高德同为共和新路2266号，地图返回演出场馆。"
+        "note": "静安区2026年演出许可列上海时空之旅文化发展有限公司及《时空之旅2》。市文旅局剧场名录与高德均指共和新路2266号，市文旅局政协答复明确中英双语标识。演出方英文入口仅作查场次，固定时段未填。"
       }
     },
     {
@@ -266,15 +266,13 @@
         "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
-        "evidence": [
-          "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250815/6ff634b100c642ccaefed811cf08d659.html"
-        ]
+        "evidence": []
       },
-      "official_url": "https://www.yuyuantm.com.cn/brand/business.html",
+      "official_url": "https://www.yuyuantm.com.cn/news/detail-281.html",
       "sources": [
-        "https://www.yuyuantm.com.cn/brand/business.html",
         "https://www.yuyuantm.com.cn/news/detail-281.html",
-        "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250815/6ff634b100c642ccaefed811cf08d659.html"
+        "https://www.yuyuantm.com.cn/brand/business.html",
+        "https://www.yuyuantm.com.cn/uploads/20260821092314/f.pdf"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -306,7 +304,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "豫园运营方标明商城荷花池内九曲桥中心，并公布茶楼原址复开；高德 close 返回该桥上茶艺馆。与 E 豫园园林游客入口是两个地点。"
+        "note": "豫园股份原发公告确认茶楼原址复开，品牌页与2026年半年度报告确认九曲桥茶楼及后续经营。高德 close 返回桥上茶艺馆；该点位于豫园商城，不涉及豫园园林入口。未写未经现行来源核实的茶楼时段或演出承诺。"
       }
     },
     {

@@ -1974,7 +1974,7 @@
 - 高德：只是第一条结果，请核对（上海马戏城，共和新路2266号(上海马戏城地铁站3号口步行90米)，31.277829,121.451111）
 - 简介：到上海马戏城看杂技、灯光与舞台表演 / See acrobatics and stage effects at Shanghai Circus World
 - 开放时间：—
-- 来源：https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html
+- 来源：https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 十六铺旅游码头2号码头 · Huangpu River Night Cruise from Shiliupu Pier 2  `pl_sh_exp_huangpu_shiliupu_night_boat`
@@ -2135,7 +2135,7 @@
 - 高德：名称相近（豫园-湖心亭，豫园老街257号(豫园地铁站7号口步行490米)，31.22665,121.491824）
 - 简介：走上豫园商城的九曲桥，在湖心亭茶楼歇脚喝茶。 / Cross the Zigzag Bridge in Yuyuan Bazaar to take tea in the pavilion.
 - 开放时间：—
-- 来源：https://www.yuyuantm.com.cn/brand/business.html
+- 来源：https://www.yuyuantm.com.cn/news/detail-281.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 浦东机场 T1 到达层行李寄存 · Pudong Airport T1 Arrivals Luggage Storage  `pl_sh_service_82e1b2c018b5`
