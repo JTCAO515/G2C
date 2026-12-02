@@ -693,6 +693,13 @@ def group_lio_timeline_status():
 GROUPS.update(lio_timeline_status=group_lio_timeline_status)
 
 
+def group_lio_place_check():
+    return script('backend/cj_api/tests/lio_place_check_pg.py')
+
+
+GROUPS.update(lio_place_check=group_lio_place_check)
+
+
 def group_lio_origin_compat():
     pg=Path(os.environ.get('CJ_PG17_BINDIR',bindir()))
     return script('backend/cj_api/tests/lio_origin_compat_pg.py',
