@@ -1,6 +1,6 @@
-# chengdu 收录审核（2026-11-28）
+# chengdu 收录审核（2026-12-02）
 
-共 154 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+共 233 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
 
 ## 第 1 批
 
@@ -96,6 +96,24 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 如家·neo（成都宽窄巷子抚琴夜市店） · Home Inn neo Chengdu Fuqin Night Market  `pl_cd_homeinn_fuqin_night_extra`
+- hotel/hotel · main · 分数 34 · 金牛区
+- 高德：未查询
+- 简介：靠抚琴地铁站，可安排夜市和市西行程。 / Near Fuqin for the market and western Chengdu outings.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/wap/HotelInfo/028004?pt=info
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（成都正府街文殊院店） · Home Inn neo Chengdu Wenshu Monastery  `pl_cd_homeinn_wenshu_zhengfu_extra`
+- hotel/hotel · main · 分数 34 · 青羊区
+- 高德：未查询
+- 简介：青羊区照壁巷，可安排文殊院行程。 / A Zhaobi Lane stay for a visit to Wenshu Monastery.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/028001
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 成都水井坊博物馆 · Shuijingfang Museum  `pl_cd_shuijingfang`
 - attraction/museum · main · 分数 34 · 锦江区
 - 高德：未查询
@@ -103,6 +121,78 @@
 - 开放时间：—
 - 来源：https://www.sjfmuseum.com/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都君悦酒店 · Grand Hyatt Chengdu  `pl_cd_grand_hyatt_cd_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：在春熙路，可衔接太古里和中心区步行。 / On historic Chunxi Road for a visit to Taikoo Li.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/en-US/ctugh
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 都江堰融创文旅城智选假日酒店 · Holiday Inn Express Dujiangyan CTC  `pl_cd_hiex_dujiangyan_cd_extra`
+- hotel/international_brand · main · 分数 33 · 都江堰市
+- 高德：未查询
+- 简介：在都江堰文旅城，靠都江堰站方向。 / A Dujiangyan stay for trips via its railway station.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/dujiangyan/ctudt/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都武侯智选假日酒店 · Holiday Inn Express Chengdu Wuhou  `pl_cd_hiex_wuhou_cd_extra`
+- hotel/international_brand · main · 分数 33 · 武侯区
+- 高德：未查询
+- 简介：武侯区住宿，可安排南城方向。 / An IHG hotel for a stay focused on Wuhou.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/chengdu/ctuwh/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都成华希尔顿酒店 · Hilton Chengdu Chenghua  `pl_cd_hilton_chenghua_cd_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：成华区可安排熊猫基地和城区。 / A Chenghua base for an outing to the panda research base.
+- 开放时间：—
+- 来源：https://www.hilton.com/en/hotels/ctucuhi-hilton-chengdu-chenghua/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（成都春熙路太古里书院街店） · Home Inn neo Chengdu Shuyuan Street  `pl_cd_homeinn_chunxi_shuyuan_extra`
+- hotel/hotel · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：书院街附近，可安排春熙路购物。 / A Shuyuan Street stay for shopping around Chunxi Road.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/028014
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都世纪城天堂洲际大饭店 · InterContinental Century City Chengdu  `pl_cd_intercon_centurycity_cd_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：世纪城大道，可安排成都南部出游。 / On Century City Boulevard for a south Chengdu itinerary.
+- 开放时间：—
+- 来源：https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuha/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都春熙太古里美居酒店 · Mercure Chengdu Chunxi Taikoo Li  `pl_cd_mercure_shuawa_cd_extra`
+- hotel/international_brand · main · 分数 33 · 锦江区
+- 高德：未查询
+- 简介：暑袜北街，方便安排春熙路与太古里。 / A Shuawa Road hotel for Chunxi Road and Taikoo Li.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/B1Y3/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都天府丽都喜来登饭店 · Sheraton Chengdu Lido Hotel  `pl_cd_sheraton_lido_cd_extra`
+- hotel/international_brand · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：成都中心区，可排天府广场与春熙路。 / A central hotel for Tianfu Square and Chunxi Road.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都高新万豪万枫酒店 · Fairfield by Marriott Chengdu Hi-Tech Zone  `pl_cd_gaoxinwanfeng`
@@ -128,6 +218,8 @@
 - 开放时间：09:30–21:30
 - 来源：https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 成都领地希尔顿嘉悦里酒店 · Canopy by Hilton Chengdu City Centre  `pl_cd_lingdijiayueli`
 - hotel/hotel · main · 分数 31 · 青羊区
@@ -208,8 +300,6 @@
 - 开放时间：—
 - 来源：https://www.upperhouse.com/en/chengdu/restaurants-and-bars/mi-xun-teahouse/
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 青城山六善酒店 · Six Senses Qing Cheng Mountain  `pl_cd_qingchengshanliushan`
 - hotel/hotel · main · 分数 29 · 都江堰市
@@ -335,6 +425,8 @@
 - 来源：https://www.cdairport.com/en/businesss.aspx?cid=10&k=&t=175&ter=0
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 王记肥肠粉（双流机场T2店） · Wang Ji Pork Intestine Noodles (Shuangliu T2)  `pl_cd_wangji_shuangliu`
 - food/local_cuisine · main · 分数 28 · 双流区
 - 高德：未查询
@@ -421,8 +513,6 @@
 - 来源：https://www.chaimencanyin.com/store-information.aspx?t=12
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
 ### 成都站 · Chengdu Railway Station  `pl_cd_chengduzhan`
 - hub/rail · main · 分数 26 · 区未知
 - 高德：未查询
@@ -461,6 +551,14 @@
 - 简介：想吃清真川味火锅，可以选牛肉和牛杂。 / Try Sichuan-style halal beef hotpot near Tianfu Square.
 - 开放时间：—
 - 来源：https://www.cdich.cn/index.php/cms/dbxxm/3229.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 鹃城牌郫县豆瓣德源门店 · Juancheng Douban Shop (Deyuan)  `pl_cd_juancheng_deyuan_douban`
+- shopping/old_brand · main · 分数 26 · 郫都区
+- 高德：未查询
+- 简介：郫都德源的鹃城牌豆瓣直营店。 / A Juancheng shop for Pixian broad bean paste in Deyuan.
+- 开放时间：—
+- 来源：https://www.pxdb.com/companynews/1154.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 赖汤圆（总府路店） · Lai Tangyuan (Zongfu Road)  `pl_cd_laitangyuan_zongfu`
@@ -511,12 +609,38 @@
 - 来源：https://scjgj.sc.gov.cn/scsjgj/c104536/2025/9/26/bba021463f6444b2949cc4a51e5a2755/files/%E5%90%88%E6%A0%BC-2025%E5%B9%B4%E7%AC%AC16%E5%8F%B7%E9%A3%9F%E5%93%81%E6%8A%BD%E6%A3%80%E4%BF%A1%E6%81%AF.pdf
 - [ ] accept　[ ] reject　[ ] edit：
 
+### Cafe 249 · Cafe 249 at Hyatt Centric The Ring Chengdu  `pl_cd_ring_cafe_249`
+- food/western · main · 分数 26 · 锦江区
+- 高德：未查询
+- 简介：光环凯悦尚萃的餐厅，提供素食选项。 / A hotel café with vegetarian options listed by Hyatt.
+- 开放时间：—
+- 来源：https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东大333中餐厅 · Dongda 333  `pl_cd_ring_dongda_333`
+- food/local_restaurant · main · 分数 26 · 锦江区
+- 高德：未查询
+- 简介：东大路旁吃川菜，官方确认有素食选项。 / Sichuan cooking with vegetarian options confirmed by Hyatt.
+- 开放时间：—
+- 来源：https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 荣乐园（文殊院片区） · Rongleyuan (Wenshu Monastery Area)  `pl_cd_rongleyuan_wenshu`
 - food/local_cuisine · main · 分数 26 · 青羊区
 - 高德：未查询
 - 简介：走完文殊院街区，可以安排老字号川菜正餐。 / A long-established Sichuan restaurant in the Wenshu Monastery area.
 - 开放时间：—
 - 来源：https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/bd7e69f0ffff4fd586431e2b1792a59c
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
+
+### 四川大学博物馆 · Sichuan University Museum  `pl_cd_sichuandaxue_bowuguan`
+- attraction/museum · main · 分数 26 · 区未知
+- 高德：未查询
+- 简介：器物展和地方考古可按主题参观 / Artifacts and regional archaeology fill several museum galleries
+- 开放时间：周二至周日 09:00–17:00，16:30 停止入馆；周一闭馆，法定节假日除外。
+- 来源：https://sum.scu.edu.cn/cgdl.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西西弗书店（水厂1946店） · Sisyphe Bookstore, Waterworks 1946  `pl_cd_sisyphe_waterworks_1946`
@@ -625,14 +749,53 @@
 - 来源：https://www.yintancy.cn/4
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 4 批
-
 ### 钟水饺（总店） · Zhong Shuijiao (Flagship)  `pl_cd_zhongshuijiao_zongdian`
 - food/local_cuisine · main · 分数 25 · 青羊区
 - 高德：未查询
 - 简介：一份钟水饺适合当小吃，可先尝红油的甜辣味。 / Try Chengdu dumplings with sweet, spicy red chili oil.
 - 开放时间：—
 - 来源：https://www.sccdysgs.com/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都博物馆文创商店 · Chengdu Museum Design Shop  `pl_cd_chengdu_museum_design_shop`
+- shopping/specialty_store · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：买以成都馆藏为灵感的小件礼物。 / Shop for gifts based on the Chengdu Museum collection.
+- 开放时间：—
+- 来源：https://www.cdmuseum.com/xinwen/202509/4117.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 浮响书店 · Resonance Bookstore  `pl_cd_resonance_lakeside_books`
+- shopping/specialty_store · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：湖边书店，有专门的成都主题选书。 / A lakeside bookshop with a section about Chengdu.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2026/0803/6a7081b04465eb1b3549be1d.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都光环购物公园 · The Ring Chengdu  `pl_cd_the_ring_chengdu_mall`
+- shopping/mall · main · 分数 24 · 锦江区
+- 高德：未查询
+- 简介：锦江区带空中花园的购物中心。 / A Jinjiang mall with gardens and raised walkways.
+- 开放时间：—
+- 来源：https://5b3.cscec.com/5b3/xwzx/zyxw/202407/3805699.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 铁像寺水街 · Tiexiang Temple Water Street  `pl_cd_tiexsi_water_street_retail`
+- shopping/market · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：在水街找设计小店和本地伴手礼。 / Independent shops along Tiexiang Temple Water Street.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes
+- 提醒：possible duplicate of pl_cd_tiexiangsi_shuijie (same Chinese name)
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 文殊坊街区商铺 · Wenshufang Shopping Lanes  `pl_cd_wenshufang_market_lanes`
+- shopping/market · main · 分数 24 · 区未知
+- 高德：未查询
+- 简介：逛文殊院周边的文创与小店。 / Local shops in the lanes by Wenshu Monastery.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都SKP · Chengdu SKP  `pl_cd_skp_chengdu_shop`
@@ -651,6 +814,22 @@
 - 来源：https://news.chengdu.cn/2026/0515/6a06e5bccfd50212c367b18d.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 成都动物园 · Chengdu Zoo  `pl_cd_cd_dongwuyuan`
+- attraction/experience · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：城市北部的动物园有多个展区 / Animal habitats offer a family outing in northern Chengdu
+- 开放时间：3–10月 08:00–17:30，11月至次年2月 08:30–17:30；16:30 停止入园。
+- 来源：https://www.cdzoo.com.cn/travel/guide/97
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都市植物园 · Chengdu Botanical Garden  `pl_cd_cd_zhiwuyuan`
+- attraction/park · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：成片树木与专题植物园区适合慢走 / Trees and themed plant collections make for an easy outdoor visit
+- 开放时间：6月1日至8月31日 06:30–20:00；9月1日至次年5月31日 07:00–19:00。
+- 来源：https://chengdubg.org.cn/list-74-1.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### CAFÉ DIOR BY ANNE-SOPHIE PIC（成都太古里） · Café Dior by Anne-Sophie Pic  `pl_cd_dior_cafe_taiguli`
 - food/western · main · 分数 21 · 锦江区
 - 高德：未查询
@@ -659,12 +838,38 @@
 - 来源：https://www.swireproperties.com/zh-cn/media/press-releases/2025/20250415_tklchengdu/
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 费大厨辣椒炒肉（成都万象城店） · Fei Da Chu (Chengdu MixC)  `pl_cd_feidachu_wanxiang`
 - food/international_brand · main · 分数 21 · 成华区
 - 高德：未查询
 - 简介：在万象城想换口味，可点湘式辣椒炒肉。 / Try Hunan-style stir-fried pork with chilies at the MixC.
 - 开放时间：—
 - 来源：https://news.chengdu.cn/2026/0215/6991bca7bda5fc6bcf80f2c5.shtml?phone=yes
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都群光君悦凯菲厅 · Grand Café at Grand Hyatt Chengdu  `pl_cd_grand_hyatt_grand_cafe`
+- food/western · main · 分数 21 · 锦江区
+- 高德：未查询
+- 简介：开放厨房供应川味和国际菜。 / An open kitchen serving Sichuan and international dishes.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都群光君悦 8号火锅餐厅 · Restaurant 8 at Grand Hyatt Chengdu  `pl_cd_grand_hyatt_hotpot_eight`
+- food/hotpot · main · 分数 21 · 锦江区
+- 高德：未查询
+- 简介：春熙南路吃川式火锅。 / Sichuan hot pot at Grand Hyatt on Chunxi South Road.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都群光君悦沙龙大堂吧 · Salon at Grand Hyatt Chengdu  `pl_cd_grand_hyatt_salon_tea`
+- food/cafe · main · 分数 21 · 锦江区
+- 高德：未查询
+- 简介：春熙南路逛街后喝茶配法式点心。 / Tea and French pastries near Chunxi Road shopping.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海底捞（成都银石广场店） · Haidilao (Chengdu Yinshi Plaza)  `pl_cd_haidilao_yinshi`
@@ -747,6 +952,54 @@
 - 来源：https://www.hilton.com.cn/CTUWAWA
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 洞子口张老二凉粉（文殊院街） · Zhang Liangfen (Wenshuyuan Street)  `pl_cd_zhang_liangfen_wenshu`
+- food/local_snack · main · 分数 21 · 青羊区
+- 高德：未查询
+- 简介：文殊院街的甜水面和黄凉粉。 / Sweet-water noodles and liangfen on Wenshuyuan Street.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2024/0731/2435099.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 白鹤滩国家湿地公园 · Baihetan National Wetland Park  `pl_cd_baihetan`
+- attraction/park · main · 分数 20 · 新津区
+- 高德：未查询
+- 简介：新津的湿地步道可看浅水与植物 / Wetland paths overlook shallow water and vegetation in Xinjin
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 半天特色面 · Ban Tian Te Se Mian  `pl_cd_ban_tian_mian`
+- food/local_snack · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：成都风味面馆，适合安排一顿简餐。 / Sichuan-style noodles for an informal meal.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都世纪城假日酒店西楼 Sphere Café · Sphere Café at Holiday Inn Century City West Tower  `pl_cd_century_city_sphere_cafe`
+- food/western · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：世纪城西楼可一起吃西餐和中餐。 / Western, Chinese and Asian dishes at Century City's West Tower.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都世纪城假日酒店西楼 Hot Thai · Hot Thai at Holiday Inn Century City West Tower  `pl_cd_century_city_thai_hotpot`
+- food/hotpot · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：泰式火锅，有冬阴功和椰香汤底。 / Thai hot pot with tom yum or coconut-milk broth.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都环球中心洲际天堂岛咖啡厅 · Paradise Island Café at InterContinental Chengdu Global Center  `pl_cd_chengdu_global_center_cafe`
+- food/western · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：在环球中心吃国际自助或单点。 / International buffet and à la carte at Global Center.
+- 开放时间：—
+- 来源：https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 成都欢乐谷 · Chengdu Happy Valley  `pl_cd_chengdu_huanlegu`
 - attraction/experience · main · 分数 20 · 金牛区
 - 高德：未查询
@@ -767,6 +1020,56 @@
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 打牙祭 · Da Ya Ji  `pl_cd_da_ya_ji_sichuan`
+- food/local_restaurant · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：主打川味菜，适合几个人一起点。 / Share Sichuan dishes at Da Ya Ji.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 丹景台旅游景区 · Danjingtai Scenic Area  `pl_cd_danjingtai`
+- attraction/landmark · main · 分数 20 · 东部新区
+- 高德：未查询
+- 简介：东部新区山地观景点可看开阔地形 / A hilltop viewpoint looks over eastern Chengdu
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 青白江凤凰湖 · Fenghuang Lake, Qingbaijiang  `pl_cd_fenghuanghu`
+- attraction/park · main · 分数 20 · 青白江区
+- 高德：未查询
+- 简介：湖岸与成片园地形成近郊步行空间 / Lakeside paths and gardens make a walk outside the city center
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
+
+### 福蓉川 · Fu Rong Chuan  `pl_cd_fu_rong_chuan_restaurant`
+- food/local_restaurant · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：以川菜为主的餐桌。 / A restaurant focused on Sichuan food.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都环球中心洲际拿破仑饼屋 · Napoleon House at InterContinental Chengdu Global Center  `pl_cd_global_center_napoleon`
+- food/bakery · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：环球中心大堂里的法式酥点和面包。 / Napoleon pastries and breads in the Global Center lobby.
+- 开放时间：—
+- 来源：https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 归田院子 · Gui Tian Yuan Zi  `pl_cd_gui_tian_yuanzi`
+- food/local_restaurant · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：适合找一桌本地川味的旅客。 / A sit-down meal built around Sichuan cooking.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 成都海昌极地海洋世界 · Chengdu Haichang Polar Ocean Park  `pl_cd_haichang_haiyang`
 - attraction/experience · main · 分数 20 · 双流区
 - 高德：未查询
@@ -775,6 +1078,14 @@
 - 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都华希昆虫博物馆 · Chengdu Huaxi Insect Museum  `pl_cd_huaxi_kunchong`
+- attraction/museum · main · 分数 20 · 都江堰市
+- 高德：未查询
+- 简介：昆虫标本适合按外形和栖息地观察 / Insect specimens reveal differences in form and habitat
+- 开放时间：—
+- 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 建川博物馆聚落 · Jianchuan Museum Cluster  `pl_cd_jianchuan`
@@ -787,6 +1098,30 @@
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 李劼人故居纪念馆 · Li Jieren Former Residence Museum  `pl_cd_lijieren`
+- attraction/museum · main · 分数 20 · 锦江区
+- 高德：未查询
+- 简介：旧住宅用于介绍成都作家的生平 / A former home presents the life of a Chengdu writer
+- 开放时间：—
+- 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都博物馆 M-LOOP 咖啡厅 · M-LOOP Café at Chengdu Museum  `pl_cd_m_loop_museum_cafe`
+- food/cafe · main · 分数 20 · 青羊区
+- 高德：未查询
+- 简介：逛完成博可试青花椒美式。 / Try a Sichuan pepper Americano at Chengdu Museum.
+- 开放时间：—
+- 来源：https://www.cdmuseum.com/xinwen/202602/4266.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 茅屋大酒店餐厅 · Mao Wu Da Jiu Dian Restaurant  `pl_cd_mao_wu_canteen`
+- food/local_restaurant · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：地道川菜，适合分着吃。 / Sichuan cooking to share with your group.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 明婷饭店 · Mingting Restaurant  `pl_cd_mingting_fandian`
 - food/local_cuisine · main · 分数 20 · 金牛区
 - 高德：未查询
@@ -795,12 +1130,143 @@
 - 来源：https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 37号老院坝抄手 · No. 37 Lao Yuan Ba Chao Shou  `pl_cd_old_courtyard_37_wontons`
+- food/local_snack · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：以川式抄手为招牌。 / Try chao shou, Sichuan-style wontons.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 人仁水饺 · Ren Ren Shui Jiao  `pl_cd_ren_ren_jiaozi`
+- food/local_snack · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：用一餐水饺认识当地小吃。 / A quick Sichuan dumpling meal.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 三圣花乡 · Sansheng Flower Village  `pl_cd_sansheng_huaxiang`
+- attraction/street · main · 分数 20 · 锦江区
+- 高德：未查询
+- 简介：成都东南的花木产区可以在公共路短逛 / Public lanes pass flower-growing areas southeast of central Chengdu
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 四川航空科技馆 · Sichuan Aviation Science Museum  `pl_cd_sichuan_hangkong`
+- attraction/experience · main · 分数 20 · 彭州市
+- 高德：未查询
+- 简介：航空主题展项适合作为独立家庭行程 / Aviation exhibits make a separate outing for families
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 望丛祠 · Wangcong Memorial Temple  `pl_cd_wangcongci`
+- attraction/history · main · 分数 20 · 郫都区
+- 高德：未查询
+- 简介：郫都纪念祠园以水边院落为特色 / A memorial temple in Pidu includes courts by the water
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 望江楼公园 · Wangjianglou Park  `pl_cd_wangjianglou`
+- attraction/history · main · 分数 20 · 武侯区
+- 高德：未查询
+- 简介：竹林与江边楼阁在城区相接 / Bamboo groves surround historic buildings beside the river
+- 开放时间：—
+- 来源：https://www.wangjianglou.com/contact.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 小雅堂屋 · Xiao Ya Tang Wu  `pl_cd_xiao_ya_tang_wu`
+- food/local_restaurant · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：想吃川菜时可安排的一站。 / A Sichuan restaurant for a longer meal break.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 晓友烧麦（青羊店） · Xiao You Shao Mai (Qingyang)  `pl_cd_xiaoyou_shaomai_qingyang`
+- food/local_snack · main · 分数 20 · 青羊区
+- 高德：未查询
+- 简介：青羊区吃乐山烧麦和豆腐脑。 / Leshan-style shaomai and tofu pudding in Qingyang.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/food/4829
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 新场古镇 · Xinchang Ancient Town  `pl_cd_xinchang`
+- attraction/history · main · 分数 20 · 大邑县
+- 高德：未查询
+- 简介：大邑老镇以临水街巷和传统店面见长 / Historic shopfronts and canals shape this old town in Dayi
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都许燎源现代设计艺术博物馆 · Xu Liaoyuan Museum of Modern Design Art  `pl_cd_xu_liaoyuan`
+- attraction/museum · main · 分数 20 · 锦江区
+- 高德：未查询
+- 简介：设计类展品为城东南补充室内去处 / Design exhibitions offer an indoor stop southeast of the center
+- 开放时间：—
+- 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 雨田饭店 · Yutian Restaurant  `pl_cd_yutian_fandian`
 - food/local_cuisine · main · 分数 20 · 锦江区
 - 高德：未查询
 - 简介：适合想体验成都家常川菜的一餐。 / A sit-down option for Chengdu home cooking.
 - 开放时间：—
 - 来源：https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 战旗村景区 · Zhanqi Village  `pl_cd_zhanqicun`
+- attraction/street · main · 分数 20 · 郫都区
+- 高德：未查询
+- 简介：郫都乡村的公开街巷可作近郊步行 / Public village lanes in Pidu offer an outing from the city
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都群光广场 · Chicony Plaza Chengdu  `pl_cd_chicony_chunxi_retail`
+- shopping/mall · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：春熙路商圈里的多层百货。 / A department-store stop in the Chunxi Road area.
+- 开放时间：—
+- 来源：https://cdcn.stchicony.com/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东门市井 · Dongmen Shijing  `pl_cd_dongmen_shijing_market`
+- shopping/market · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：在复刻的老成都街巷找特色小店。 / Browse shops on recreated old Chengdu streets.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml
+- 提醒：possible duplicate of pl_cd_dongmen_shijing (same Chinese name)
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 金沙文创春熙店 · Jinsha Cultural and Creative Chunxi Store  `pl_cd_jinsha_chunxi_gifts`
+- shopping/specialty_store · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：春熙路选金沙遗址主题纪念品。 / Jinsha archaeology gifts on Chunxi Road.
+- 开放时间：—
+- 来源：https://www.gochengdu.cn/en/article/column_167323354598747/4646
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 7 批
+
+### 龙湖成都西宸天街 · Longfor Xichen Paradise Walk  `pl_cd_xichen_paradise_walk`
+- shopping/mall · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：成都西边的室内购物备选。 / An indoor shopping stop in western Chengdu.
+- 开放时间：—
+- 来源：https://www.longfor.com/space/operations.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 安顺廊桥 · Anshun Covered Bridge  `pl_cd_anshun_langqiao`
+- attraction/landmark · main · 分数 18 · 锦江区
+- 高德：未查询
+- 简介：跨锦江的廊桥入夜可从岸边观看 / A covered bridge is visible from the banks of the Jinjiang River
+- 开放时间：—
+- 来源：https://www.cdmedi.com/contents/36/471.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 春熙路 · Chunxi Road  `pl_cd_chunxilu`
@@ -821,6 +1287,22 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 东安湖体育公园 · Dong'an Lake Sports Park  `pl_cd_dong_anhu`
+- attraction/park · main · 分数 18 · 龙泉驿区
+- 高德：未查询
+- 简介：龙泉驿湖岸能看场馆和公共空间 / Sports venues and public spaces line a lake in Longquanyi
+- 开放时间：—
+- 来源：https://www.sport.gov.cn/n20001280/n20001265/n20067533/c25945464/content.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东门市井 · Dongmen Shijing District  `pl_cd_dongmen_shijing`
+- attraction/street · main · 分数 18 · 锦江区
+- 高德：未查询
+- 简介：街巷与院落承载成都旧城主题体验 / Lanes and courtyard spaces draw on old Chengdu streets
+- 开放时间：—
+- 来源：https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/articledeail/991
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 都江堰景区 · Dujiangyan Irrigation System  `pl_cd_dujiangyan`
 - attraction/history · main · 分数 18 · 都江堰市
 - 高德：未查询
@@ -838,8 +1320,6 @@
 - 来源：https://www.forestry.gov.cn/c/www/lcpd/610164.jhtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 5 批
 
 ### 成都金融城双子塔 · Chengdu Financial City Twin Towers  `pl_cd_jiaozi_shuangta`
 - attraction/landmark · main · 分数 18 · 区未知
@@ -866,6 +1346,14 @@
 - 开放时间：—
 - 来源：https://lcj.sc.gov.cn/scslyt/c1055/2025/8/28/f7bef53fa5fc48a4b92d9bdc85b4eed2/files/%E9%9D%92%E5%9F%8E%E5%B1%B1%E2%80%94%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E4%B8%AD%E9%83%A8%E7%89%87%E5%8C%BA%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%E8%A7%84%E5%88%92%E6%96%87%E6%9C%AC.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 青龙湖湿地公园 · Qinglong Lake Wetland Park  `pl_cd_qinglonghu`
+- attraction/park · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：城东湿地有开阔水面和公共步道 / Open water and public paths spread across a wetland east of the center
+- 开放时间：—
+- 来源：https://www.tianfugreenroad.com/project-view.aspx?id=18&t=6
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青羊宫 · Qingyang Palace  `pl_cd_qingyanggong`
@@ -921,6 +1409,14 @@
 - 开放时间：—
 - 来源：https://www.cdamuseum.com/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 望平街 · Wangping Street  `pl_cd_wangpingjie`
+- attraction/street · main · 分数 18 · 成华区
+- 高德：未查询
+- 简介：锦江旁街角有小店和公开步道 / Small shops meet public riverside paths near the Jinjiang
+- 开放时间：—
+- 来源：https://www.cq.gov.cn/ywdt/jrcq/202512/t20251205_15213291.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 文殊院 · Wenshu Monastery  `pl_cd_wenshuyuan`
@@ -979,6 +1475,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 成都市双流区黄龙溪旅游区 · Huanglongxi Tourist Area  `pl_cd_huanglongxi`
 - attraction/history · main · 分数 12 · 双流区
@@ -1060,12 +1558,57 @@
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 如家·neo（成都新南门地铁站店） · Home Inn neo Chengdu Xinnanmen Metro  `pl_cd_homeinn_xinnanmen_cd_extra`
+- hotel/hotel · backup · 分数 34 · 武侯区
+- 高德：未查询
+- 简介：新南门方向的地铁和巴士接驳备选。 / A Xinnanmen branch for metro and coach connections.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/028005
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 成都金沙遗址博物馆 · Jinsha Ruins Museum  `pl_cd_jinsha_yizhi`
 - attraction/museum · backup · 分数 34 · 青羊区
 - 高德：未查询
 - 简介：从金沙遗址地层看到古蜀出土器物 / Connect ancient Shu finds with their excavation site at Jinsha.
 - 开放时间：闭馆改造期间暂停开放。
 - 来源：https://www.jinshasitemuseum.com/info/4707
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都春熙路天府广场美居酒店 · Mercure Chengdu Chunxi Road Tianfu Square  `pl_cd_mercure_tianfu_square_cd_extra`
+- hotel/international_brand · backup · 分数 34 · 锦江区
+- 高德：未查询
+- 简介：人民东路，靠天府广场地铁换乘。 / Near Tianfu Square metro on Renmin East Road.
+- 开放时间：—
+- 来源：https://all.accor.com/hotel/C2I5/index.en.shtml
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（成都宽窄巷子花牌坊店） · Home Inn neo Chengdu Huapaifang Metro  `pl_cd_homeinn_huapaifang_cd_extra`
+- hotel/hotel · backup · 分数 33 · 区未知
+- 高德：未查询
+- 简介：花牌坊地铁方向的经济型备选。 / An economy branch near Huapaifang metro in Chengdu.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/028030
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都光环凯悦尚萃酒店 · Hyatt Centric The Ring Chengdu  `pl_cd_hyatt_centric_ring_cd_extra`
+- hotel/international_brand · backup · 分数 33 · 区未知
+- 高德：未查询
+- 简介：靠东大路地铁站，也可去成都东站。 / Near Dongdalu metro for an onward train from Chengdu East.
+- 开放时间：—
+- 来源：https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/faqs
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 成都环球中心天堂洲际大饭店 · InterContinental Chengdu Global Center  `pl_cd_intercon_globalcenter_cd_extra`
+- hotel/international_brand · backup · 分数 33 · 区未知
+- 高德：未查询
+- 简介：环球中心内，方便安排购物与室内活动。 / A hotel inside the Global Center for indoor shopping and leisure.
+- 开放时间：—
+- 来源：https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuic/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都宽窄巷子福朋喜来登酒店 · Four Points by Sheraton Chengdu Kuanzhai Alley  `pl_cd_kuanzhaifupeng`
@@ -1075,8 +1618,6 @@
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ctukm-four-points-chengdu-kuanzhai-alley/overview/
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 6 批
 
 ### 成都春熙路福朋喜来登酒店 · Four Points by Sheraton Chengdu, Chunxi Road  `pl_cd_chunxilufupeng`
 - hotel/hotel · backup · 分数 29 · 锦江区
@@ -1159,6 +1700,8 @@
 - 来源：https://news.chengdu.cn/2026/0930/6abcc39c44deea573f294130.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 9 批
+
 ### PappaKOPI马来茶餐室（骡马市店） · PappaKOPI (Luomashi)  `pl_cd_pappakopi_luomashi`
 - food/international_brand · backup · 分数 21 · 青羊区
 - 高德：未查询
@@ -1191,12 +1734,28 @@
 - 来源：https://lapsang.cn/Customer.Asp
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 都江堰茶溪谷 · Chaxi Valley, Dujiangyan  `pl_cd_chaxi_gu`
+- attraction/park · backup · 分数 20 · 都江堰市
+- 高德：未查询
+- 简介：谷地和茶田适合安排近郊短走 / Tea fields and valley paths offer a short excursion
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 双流老妈兔头（总店） · Shuangliu Laoma Rabbit Head (Flagship)  `pl_cd_laomatoutou_shuangliu`
 - food/local_cuisine · backup · 分数 20 · 双流区
 - 高德：未查询
 - 简介：对四川麻辣兔头有兴趣时，可以把总店列入行程。 / Try Sichuan's spicy rabbit head at the Shuangliu flagship.
 - 开放时间：—
 - 来源：https://swt.sc.gov.cn/sccom/tzgg/2022/9/23/e5fd9c9526a44c969ac7fb104ecd4520/files/%E5%9B%9B%E5%B7%9D%E7%9C%81%E4%B9%A1%E6%9D%91%E5%90%8D%E8%8F%9C%E5%8F%8A%E4%BD%93%E9%AA%8C%E5%BA%97%E5%90%8D%E5%8D%95.pdf
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 彭家珍大将军专祠纪念馆 · Peng Jiazhen Memorial Museum  `pl_cd_pengjiazhen`
+- attraction/museum · backup · 分数 20 · 青白江区
+- 高德：未查询
+- 简介：青白江小型纪念场所结合老建筑展示 / A memorial in Qingbaijiang occupies historic buildings
+- 开放时间：—
+- 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都三和老爷车博物馆 · Sanhe Classic Car Museum  `pl_cd_sanhe_laoyeche`
@@ -1207,6 +1766,38 @@
 - 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 寿安花木编艺公园 · Shou'an Plant Weaving Park  `pl_cd_shouan_huamu`
+- attraction/experience · backup · 分数 20 · 温江区
+- 高德：未查询
+- 简介：温江的花木园以整形与编艺为主题 / A garden in Wenjiang features shaped and woven plants
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 四川易园园林艺术博物馆 · Sichuan Yiyuan Garden Art Museum  `pl_cd_sichuan_yiyuan`
+- attraction/museum · backup · 分数 20 · 金牛区
+- 高德：未查询
+- 简介：园林场景可观察石材与院落的组合 / Garden settings illustrate how stone and courtyards work together
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 元通古镇 · Yuantong Ancient Town  `pl_cd_yuantong`
+- attraction/street · backup · 分数 20 · 崇州市
+- 高德：未查询
+- 简介：崇州老镇可从公共路看街屋与水岸 / Old streets in Chongzhou pass houses and riverbanks
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 鹃城牌郫县豆瓣文化体验店（宽巷子） · Juancheng Douban Store (Wide Alley)  `pl_cd_juancheng_kuanzhai_douban`
+- shopping/old_brand · backup · 分数 18 · 青羊区
+- 高德：未查询
+- 简介：宽巷子豆瓣文化体验门店线索。 / A Pixian douban shop formerly announced in Wide Alley.
+- 开放时间：—
+- 来源：https://m.thepaper.cn/newsDetail_forward_16386108
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 诗婢家（宽窄巷子） · Shibijia, Kuanzhai Alley  `pl_cd_shibijia_kuanzhai_shop`
@@ -1241,12 +1832,52 @@
 - 来源：https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8f6b58ce9e57494ea1039872d43fee8c
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 清真·天府皇城坝百年牛肉火锅（皇城清真寺旁） · Tianfu Huangchengba Beef Hot Pot (Mosque Branch)  `pl_cd_tianfu_huangcheng_mosque_hotpot`
+- food/hotpot · backup · 分数 17 · 青羊区
+- 高德：未查询
+- 简介：清真牛肉火锅线索，行前复核门店。 / Beef hot pot by Huangcheng Mosque. Verify the branch before visiting.
+- 开放时间：—
+- 来源：https://www.cdich.cn/index.php/cms/dbxxm/3229.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 许家菜 · Xu's Cuisine  `pl_cd_xujiacai_chengdu`
 - food/local_cuisine · backup · 分数 17 · 区未知
 - 高德：未查询
 - 简介：想分食几道川菜时，可把许家菜纳入候选。 / A sit-down option for sharing Sichuan dishes.
 - 开放时间：—
 - 来源：https://jyc.mypt.edu.cn/index/index/employdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eNyKqLKvsoizpsp5u9GGrZ6ujs6WZMKGcdKLoJDStXqn1ZDPqaE
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 天府艺术公园商业水街 · Tianfu Art Park Shopping Waterfront  `pl_cd_tianfu_arts_shopping_waterfront`
+- shopping/market · backup · 分数 16 · 区未知
+- 高德：未查询
+- 简介：艺术公园的文创小店和水边商铺。 / Gallery shops and waterfront retail in Tianfu Art Park.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2024/0829/2440173.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 释玥·邀玥餐厅 · Yaoyue Restaurant at Shiyue  `pl_cd_shiyue_yaoyue_taiping`
+- food/local_restaurant · backup · 分数 13 · 天府新区
+- 高德：未查询
+- 简介：太平街道竹林旁的川味与融合菜。 / A Taiping dining lead mixing Sichuan and other cooking styles.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2024/0731/2435099.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 田园印象（华阳店） · Tianyuan Yinxiang (Huayang)  `pl_cd_tianyuan_yinxiang_huayang`
+- food/local_restaurant · backup · 分数 13 · 天府新区
+- 高德：未查询
+- 简介：华阳滨河路旁的成都民俗餐饮。 / Chengdu home-style cooking on Huayang’s riverside road.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2024/0731/2435099.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 听香汤宴馆 · Tingxiang Tangyan Restaurant  `pl_cd_tingxiang_jiangside`
+- food/local_restaurant · backup · 分数 13 · 成华区
+- 高德：未查询
+- 简介：猛追湾锦江边的庭院餐厅线索。 / A courtyard restaurant lead by the Jinjiang at Mengzhuiwan.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2024/0731/2435099.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 白鹿音乐小镇 · Bailu Music Town  `pl_cd_bailu_yinyue`
@@ -1276,6 +1907,8 @@
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 10 批
+
 ### 国际非物质文化遗产博览园 · International Intangible Cultural Heritage Expo Park  `pl_cd_feiyi_bolanyuan`
 - attraction/experience · backup · 分数 12 · 青羊区
 - 高德：未查询
@@ -1284,8 +1917,6 @@
 - 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 7 批
 
 ### 铁像寺水街 · Tiexiang Temple Water Street  `pl_cd_tiexiangsi_shuijie`
 - attraction/street · backup · 分数 12 · 高新区
@@ -1312,6 +1943,30 @@
 - 开放时间：—
 - 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 麓坊中心 · Lufang Centre  `pl_cd_lufang_centre_retail`
+- shopping/mall · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：麓湖社区商铺，有地方农产市集记录。 / A Luhu shopping centre that has hosted regional produce markets.
+- 开放时间：—
+- 来源：https://abazhou.gov.cn/abazhou/c101955/202611/877c9745c92d414cae326c9d5409d72f.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 天府艺术公园湖畔艺术集 · Tianfu Art Park Lakeside Design Market  `pl_cd_tianfu_art_park_lakeside_design_market`
+- shopping/market · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：湖边插画、手作市集，下一期时间待核。 / A lakeside market for illustration and crafts when programmed.
+- 开放时间：—
+- 来源：https://news.chengdu.cn/2026/0330/69c9c1f83a56c94052c69643.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 文殊坊天府曲苑非遗展售 · Heritage Craft Retail at Tianfu Quyuan  `pl_cd_wenshufang_tianfu_craft_retail`
+- shopping/specialty_store · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：非遗展售线索，有蜀锦和竹编记录。 / A heritage craft market lead for brocade and bamboo work.
+- 开放时间：—
+- 来源：https://www.cdich.cn/index.php/cms/zixundongtai/321.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 彭州丹景山 · Danjing Mountain  `pl_cd_danjingshan`
