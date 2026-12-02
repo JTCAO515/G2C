@@ -62,10 +62,15 @@ class LioCalendar:
 
         if pace is not None:
             from cj_draft.rich_first import LioRichFirstCalendarPublisher
-            return LioRichFirstCalendarPublisher(self.context_publisher,self.confirmation,original_needs,
+            publisher=LioRichFirstCalendarPublisher(self.context_publisher,self.confirmation,original_needs,
                 check_original,source,LioDateEvidence(),pace=pace)
-        return LioGroupedCalendarPublisher(self.context_publisher, self.confirmation, original_needs,
-                                          check_original, source, LioDateEvidence())
+        else:
+            publisher=LioGroupedCalendarPublisher(self.context_publisher, self.confirmation, original_needs,
+                                                  check_original, source, LioDateEvidence())
+        # CJ_LIO_FIXED_PARTIAL_SAVE accounts: a new plan's repeated stop ID is repaired, not refused (Hong Kong v3 plan3).
+        from .lio_fixed_partial import partial_save_enabled
+        publisher.repair_duplicate_ids=partial_save_enabled(getattr(binding,'scope',None))
+        return publisher
 
     def plan(self, worker, binding, state, details, locale, *, day_count, start_date):
         original = worker.messages.query(binding.message_id)

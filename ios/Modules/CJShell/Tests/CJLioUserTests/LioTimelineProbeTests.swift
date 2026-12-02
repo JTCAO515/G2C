@@ -45,7 +45,7 @@ struct LioTimelineProbeTests {
         #expect(!project.contains("G2C_TIMELINE_PROBE_ENABLED"), "off unless the release script passes it")
     }
 
-    @Test func flagIsListedButNotOnInTheRelease() throws {
+    @Test func flagIsListedAndOnInTheRelease() throws {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -55,8 +55,9 @@ struct LioTimelineProbeTests {
         #expect(flags.contains(["setting": "G2C_TIMELINE_PROBE_ENABLED", "plist": "G2CTimelineProbeEnabled"]))
         let release = try #require(manifest["release"] as? [String: Any])
         let on = try #require(release["on"] as? [String])
-        #expect(!on.contains("G2C_TIMELINE_PROBE_ENABLED"))
-        #expect(!on.contains("G2C_ADAPTIVE_POLLING_ENABLED"))
+        // 58.2 (build 60): both are on in the release. The probe only works with adaptive polling, so the two go together.
+        #expect(on.contains("G2C_TIMELINE_PROBE_ENABLED"))
+        #expect(on.contains("G2C_ADAPTIVE_POLLING_ENABLED"))
     }
 
     // MARK: the observer, with a fake probe and a fake server

@@ -147,8 +147,8 @@
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
-    "build": 59,
-    "previous": 58,
+    "build": 60,
+    "previous": 59,
     "marketing_version": "0.1.0",
     "on": [
       "G2C_TAXI_ENABLED",
@@ -171,7 +171,9 @@
       "G2C_ANSWER_LAYOUT_ENABLED",
       "G2C_ANSWER_RICH_ENABLED",
       "G2C_CHAT_TRIP_PLACES_ENABLED",
-      "G2C_TRIP_CANVAS_ENABLED"
+      "G2C_TRIP_CANVAS_ENABLED",
+      "G2C_ADAPTIVE_POLLING_ENABLED",
+      "G2C_TIMELINE_PROBE_ENABLED"
     ]
   }
 }
