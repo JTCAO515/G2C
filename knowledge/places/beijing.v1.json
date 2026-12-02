@@ -860,20 +860,21 @@
         "https://wwj.beijing.gov.cn/bjww/362771/362773/743762949/index.html",
         "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html",
         "https://www.beijing.gov.cn/fwcj/calendar/bwgzl/6a1d4b2fdaec8455186ed69c.html",
-        "https://s.visitbeijing.com.cn/appointment/97"
+        "https://s.visitbeijing.com.cn/appointment/97",
+        "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202510/t20251027_4240700.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "馆区09:00–16:30；掐丝、点蓝体验请向馆方核当天场次。",
+      "hours_source": "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html",
       "intro_short_zh": "在珐琅厂看铜丝勾出花纹，再细看釉色。",
       "intro_short_en": "Look at the copper outlines and coloured enamel on pieces at the factory museum.",
       "intro_long_zh": "景泰蓝艺术博物馆在北京市珐琅厂里。先看掐丝怎样勾出纹样，再对照成品的色块；想体验点蓝可先问馆方。",
       "intro_long_en": "Compare the wire outlines with the coloured areas on finished pieces at the factory museum. Ask before visiting if you want to try filling in the enamel.",
-      "booking": null,
-      "booking_channel_zh": null,
+      "booking": "recommended",
+      "booking_channel_zh": "按市文旅局公布的体验预约电话010-67211677确认",
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
@@ -892,7 +893,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文物局名录与市府当月展览核对珐琅厂的景泰蓝艺术博物馆。高德 weak 是同一珐琅厂，安乐林路10号相符。"
+        "note": "市文物局名录与市府当月展览核对珐琅厂的景泰蓝艺术博物馆。高德 weak 是同一珐琅厂，安乐林路10号相符。 市文物局明确安乐林路10号的展馆开放09:00–16:30。市文旅局非遗周资料另给手工接待和预约方式，因此常规馆时与工坊场次分别说明。"
       }
     },
     {
@@ -922,14 +923,15 @@
         "https://www.gmfyg.org.cn/service/navDetail?key=visitInfo",
         "https://english.beijing.gov.cn/12345hotline/faqs/all/202611/t20261125_4957897.html",
         "https://en.gmfyg.org.cn/visit.html",
-        "https://gmfyg.org.cn/"
+        "https://gmfyg.org.cn/",
+        "https://www.gmfyg.org.cn/service/nav"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": "市政府英文问答明确非遗活动和导览仅中文，中英文标识用于展览。",
       "subcategory": "workshop",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "馆区09:00–17:00（16:00停止入馆），周一例行闭馆，节假日按公告；工坊按预约场次。",
+      "hours_source": "https://www.gmfyg.org.cn/service/nav",
       "intro_short_zh": "在中国非遗馆活动中心选一堂传统手工课。",
       "intro_short_en": "Choose a traditional craft workshop at the China Traditional Culture Museum.",
       "intro_long_zh": "馆方活动中心发布竹编、制香等手工课，需按当期课程扫码报名。馆内有中英标识，手工课用中文授课。",
@@ -954,7 +956,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "馆方列在营手工艺中心、预约及湖景东路16号入馆地址，英文入馆指南确认外宾预约方式，市府英文FAQ确认课程目前仅中文。高德为同门牌非遗馆。"
+        "note": "馆方列在营手工艺中心、预约及湖景东路16号入馆地址，英文入馆指南确认外宾预约方式，市府英文FAQ确认课程目前仅中文。高德为同门牌非遗馆。 馆方参观须知核入馆时段、最后入馆时间、闭馆安排及外籍预约。手工活动另查当期。"
       }
     },
     {
@@ -1470,14 +1472,15 @@
         "https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html",
         "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
         "https://www.beijing.gov.cn/fwcj/calendar/bwgzl/6623ee0c81e5641581784f27.html",
-        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/hxqbaqzckfbwg75/325822194/index.html"
+        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/hxqbaqzckfbwg75/325822194/index.html",
+        "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "馆区09:00–17:00（16:30停止入馆）；动手体验按馆方活动安排。",
+      "hours_source": "https://wwj.beijing.gov.cn/bjww/362679/362680/642963/543393002/index.html",
       "intro_short_zh": "看京作硬木家具的榫卯接合，动手活动另看馆方安排。",
       "intro_short_en": "Look for interlocking joints in traditional hardwood furniture.",
       "intro_long_zh": "永外大街馆址的常设展陈列京作硬木家具。参观时可以比较不同家具的榫卯，想试玩鲁班锁请向馆方确认。",
@@ -1502,7 +1505,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文物局核到永外大街64号的常设家具展。高德 weak 为同址龙顺成京作非遗博物馆；不承诺动手时段。"
+        "note": "市文物局核到永外大街64号的常设家具展。高德 weak 为同址龙顺成京作非遗博物馆；不承诺动手时段。 市政府常设展日历与市文物局馆介均确认馆区09:00–17:00，后者明确16:30停止入馆。网页页脚通州地址为文物局机关，正文和名录均标东城区永外大街64号。"
       }
     },
     {

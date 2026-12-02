@@ -1994,10 +1994,10 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 中国非遗馆手工艺体验 · Hands-On Heritage Activities at CTCM  `pl_bj_exp_ctcm_heritage_workshop`
-- experience/workshop · main · 分数 53 · 朝阳区
+- experience/workshop · main · 分数 54 · 朝阳区
 - 高德：只是第一条结果，请核对（中国工艺美术馆(中国非物质文化遗产馆)，湖景东路16号(奥林匹克公园地铁站G东北口步行430米)，40.003726,116.39758）
 - 简介：在中国非遗馆活动中心选一堂传统手工课。 / Choose a traditional craft workshop at the China Traditional Culture Museum.
-- 开放时间：—
+- 开放时间：馆区09:00–17:00（16:00停止入馆），周一例行闭馆，节假日按公告；工坊按预约场次。
 - 来源：https://gmfyg.org.cn/service/volunteer/detail/742
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -2180,6 +2180,14 @@
 - 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 北京市珐琅厂景泰蓝体验 · Cloisonné at the Beijing Enamel Factory  `pl_bj_exp_cloisonne_enamel_factory`
+- experience/craft · main · 分数 34 · 东城区
+- 高德：只是第一条结果，请核对（北京珐琅厂，北京市东城区安乐林路10号(景泰地铁站B东北口步行340米)，39.864055,116.413373）
+- 简介：在珐琅厂看铜丝勾出花纹，再细看釉色。 / Look at the copper outlines and coloured enamel on pieces at the factory museum.
+- 开放时间：馆区09:00–16:30；掐丝、点蓝体验请向馆方核当天场次。
+- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 国家大剧院建筑参观 · Architecture Visit at the National Centre for the Performing Arts  `pl_bj_exp_ncpa_architecture_visit`
 - experience/architecture_tour · main · 分数 34 · 西城区
 - 高德：只是第一条结果，请核对（国家大剧院，西长安街2号(天安门西地铁站出入口旁)，39.904909,116.389814）
@@ -2212,12 +2220,12 @@
 - 来源：https://www.laoshechaguan.cn/list/306323524.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 北京市珐琅厂景泰蓝体验 · Cloisonné at the Beijing Enamel Factory  `pl_bj_exp_cloisonne_enamel_factory`
-- experience/craft · main · 分数 29 · 东城区
-- 高德：只是第一条结果，请核对（北京珐琅厂，北京市东城区安乐林路10号(景泰地铁站B东北口步行340米)，39.864055,116.413373）
-- 简介：在珐琅厂看铜丝勾出花纹，再细看釉色。 / Look at the copper outlines and coloured enamel on pieces at the factory museum.
-- 开放时间：—
-- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+#### 龙顺成京作榫卯体验 · Beijing Joinery at Longshuncheng  `pl_bj_exp_longsun_joint_making`
+- experience/craft · main · 分数 31 · 东城区
+- 高德：只是第一条结果，请核对（北京龙顺成京作非遗博物馆，永外大街64号(永定门外地铁站C东南口步行400米)，39.86835,116.401255）
+- 简介：看京作硬木家具的榫卯接合，动手活动另看馆方安排。 / Look for interlocking joints in traditional hardwood furniture.
+- 开放时间：馆区09:00–17:00（16:30停止入馆）；动手体验按馆方活动安排。
+- 来源：https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 和平菓局 · Old Beijing Street Scenes at Heping Guoju  `pl_bj_exp_hepingguoju_memory_lanes`
@@ -2226,14 +2234,6 @@
 - 简介：在王府井百货楼下走一圈，看旧北京胡同和街景。 / Walk through recreated old Beijing lanes below Wangfujing Department Store.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202609/t20260915_4864677.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 龙顺成京作榫卯体验 · Beijing Joinery at Longshuncheng  `pl_bj_exp_longsun_joint_making`
-- experience/craft · main · 分数 29 · 东城区
-- 高德：只是第一条结果，请核对（北京龙顺成京作非遗博物馆，永外大街64号(永定门外地铁站C东南口步行400米)，39.86835,116.401255）
-- 简介：看京作硬木家具的榫卯接合，动手活动另看馆方安排。 / Look for interlocking joints in traditional hardwood furniture.
-- 开放时间：—
-- 来源：https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 马连道茶文化探访 · Maliandao Tea District Tasting Visit  `pl_bj_exp_maliandao_tea_routes`
