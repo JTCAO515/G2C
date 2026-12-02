@@ -558,8 +558,8 @@
 - attraction/museum · main · 分数 46 · 涪陵区
 - 高德：名称一致（白鹤梁水下博物馆，白鹤梁大道388号，29.712169,107.392403）
 - 简介：在白鹤梁水下博物馆认识古代水位记录 / Learn about historic river levels at Baiheliang Underwater Museum.
-- 开放时间：周二至周日09:00–17:00；周一闭馆，节假日按馆方公告。
-- 来源：https://www.cq.gov.cn/ywdt/bmts/202302/t20230217_11621868.html
+- 开放时间：常规09:00–17:00，周一闭馆；节假日按馆方公告。
+- 来源：https://www.3gmuseum.cn/web/article/1480535899476484096/web/content_1480535899476484096.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1269,8 +1269,8 @@
 - attraction/park · main · 分数 38 · 两江新区
 - 高德：名称一致（重庆园博园，鸳鸯街道龙景路1号，29.680232,106.552207）
 - 简介：在重庆园博园沿湖比较不同园景 / Compare different garden styles beside the lake at Chongqing Garden Expo Park.
-- 开放时间：常规游园09:00–17:00；专题活动及锻炼开放以管理处公告为准。
-- 来源：https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202110/t20211005_9781265.html
+- 开放时间：—
+- 来源：https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1288,7 +1288,7 @@
 - 高德：名称一致（重庆大剧院，江北城文华街东路2号(大剧院地铁站3-1号口步行260米)，29.569832,106.581333）
 - 简介：江北嘴滨江有外形醒目的剧院建筑 / An angular theatre stands by the river in Jiangbeizui
 - 开放时间：—
-- 来源：https://wap.cq.gov.cn/ywdt/jrcq/202501/t20250130_14247556.html
+- 来源：https://www.cqciig.com/content/1332309517703413760/web/content_1332309517703413760.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆国际马戏城 · Chongqing International Circus City  `pl_cq_cq_guoji_maxi`
@@ -1511,7 +1511,7 @@
 - 高德：名称一致（鸿恩寺森林公园，鸿恩路，29.568621,106.507674）
 - 简介：沿鸿恩寺公园的坡道找城市远景 / Find city views from hillside paths at Hong'en Temple Park.
 - 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://cgj.cq.gov.cn/zwgk_173/hygq/202502/t20250208_14281017.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：

@@ -243,7 +243,7 @@
           "White Crane Ridge Underwater Museum",
           "Baiheliang Museum"
         ],
-        "address_zh": "重庆市涪陵区白鹤梁大道388号",
+        "address_zh": "重庆市涪陵区白鹤梁大道二段388号",
         "address_en": null,
         "district_zh": "涪陵区",
         "nearest_metro": null,
@@ -255,17 +255,17 @@
         },
         "official_url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
         "sources": [
-          "https://www.cq.gov.cn/ywdt/bmts/202302/t20230217_11621868.html",
+          "https://www.3gmuseum.cn/web/article/1480535899476484096/web/content_1480535899476484096.html",
+          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
           "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
-          "https://www.cq.gov.cn/zjcq/cycq/jplyxl/zby/cf/202608/t20260826_15982734.html",
-          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+          "https://whlyw.cq.gov.cn/zjwl/yzq/"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": "普通开放日按馆方公告购票并带有效证件。节假日限流和票务另查馆方。",
+        "notes": "馆方新公告列东侧门接待中心在白鹤梁大道二段388号。普通参观按馆方公告购票，携带有效证件。",
         "subcategory": "museum",
-        "hours_zh": "周二至周日09:00–17:00；周一闭馆，节假日按馆方公告。",
-        "hours_source": "https://www.cq.gov.cn/ywdt/bmts/202302/t20230217_11621868.html",
+        "hours_zh": "常规09:00–17:00，周一闭馆；节假日按馆方公告。",
+        "hours_source": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
         "ticket": {
           "booking": "none",
           "passport_required": null,
@@ -367,7 +367,7 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "运营方公告确认票制与常态免预约，市文旅资料核对白鹤梁大道388号，高德精确。时段复核：市政府指南确认常规开放；三峡博物馆2025年取消预约公告仍是最新找到的入馆方式，游客带有效证件"
+      "review_note": "市文旅博物馆目录核对常规时段，馆方公告核对免预约及东侧门388号，沿用高德同一博物馆点位"
     },
     {
       "id": "pl_cq_baishiyi_preserved_duck_first",
@@ -2465,7 +2465,6 @@
         },
         "official_url": "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
         "sources": [
-          "https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202110/t20211005_9781265.html",
           "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202110/t20211012_9796147.html",
@@ -2475,8 +2474,8 @@
         "confidence": "low",
         "notes": "免费游园。晨练入口、专题活动开放和临时调整以管理处公告为准。",
         "subcategory": "park",
-        "hours_zh": "常规游园09:00–17:00；专题活动及锻炼开放以管理处公告为准。",
-        "hours_source": "https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202110/t20211005_9781265.html",
+        "hours_zh": null,
+        "hours_source": null,
         "ticket": {
           "booking": "none",
           "passport_required": null,
@@ -2554,7 +2553,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "市城管局园博园资料和高德同为龙景路1号，区分深圳等同名园区。时段复核：市城管公开免费游园的时段；晨练安排和灯会时段独立，均不计入常规游园"
+      "review_note": "市园博园管理处官方资料核对公园和免费开放。未找到可用的现行统一时段原文，晨练与灯会公告仅适用特定活动，开放时间留空"
     },
     {
       "id": "pl_cq_chongqing_ziran",
@@ -3534,10 +3533,10 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.cqciig.com/content/1332309517703413760/web/content_1332309517703413760.html",
         "sources": [
-          "https://wap.cq.gov.cn/ywdt/jrcq/202501/t20250130_14247556.html",
-          "https://www.cq.gov.cn/ywdt/bmts/202405/t20240504_13175835.html"
+          "https://www.cqciig.com/content/1332309517703413760/web/content_1332309517703413760.html",
+          "https://www.ccqctg.com/www.ccqctg.com/column/1332309517703413760/web/content_1332309517703413760.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -3612,7 +3611,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市人民政府游客资料核对江北区文华街东路2号重庆大剧院，高德精确。时段复核：市政府与剧院演出指引分别描述广场与演出；外部观景区和按票场次管理的内场无共用时段"
+      "review_note": "剧院管理方及主管集团核对江北嘴剧院和演出用途。外部观景区域与按场次对外的内场没有统一营业时段"
     },
     {
       "id": "pl_cq_cq_guoji_maxi",
@@ -6718,6 +6717,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://cgj.cq.gov.cn/zwgk_173/hygq/202502/t20250208_14281017.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
         ],
         "checked_on": "2026-12-02",
@@ -6806,7 +6806,7 @@
           "kind": "label"
         }
       ],
-      "review_note": "市文旅名录确认江北鸿恩寺公园，高德同名命中鸿恩路森林公园主体。时段复核：市与区公开信息确认公园游览点与交通；灯光或单项设施开放安排不能推广至整个公园"
+      "review_note": "重庆市城管部门明确鸿恩寺公园和桃花岛片区，高德名称及到访位置一致。整座公园开放时刻未确认"
     },
     {
       "id": "pl_cq_hongyadong",
@@ -7737,19 +7737,12 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
-            "https://www.niccolohotels.com/en/niccolo-chongqing/contact-us",
-            "https://www.fornet.com.cn/cq"
-          ]
+          "evidence": []
         },
         "official_url": "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
         "sources": [
           "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
-          "https://www.wharfholdings.com/storage/fm/PresentationAndOther/2018-08/post-demerger-wharf-presentation.pdf",
-          "https://www.niccolohotels.com/en/niccolo-chongqing/contact-us",
-          "https://www.fornet.com.cn/cq",
-          "https://www.niccolohotels.com/en/niccolo-chongqing"
+          "https://www.wharfholdings.com/storage/fm/PresentationAndOther/2018-08/post-demerger-wharf-presentation.pdf"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -7814,7 +7807,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "九龙仓官方资料核对江北嘴IFS的购物餐饮用途，高德为庆云路1号同一综合体"
+      "review_note": "九龙仓自有投资物业及项目资料确认独立商场和营业主体，高德商场点位核对通过。单独酒店资料及未证实外语服务移除"
     },
     {
       "id": "pl_cq_jiahe_xiabu_store",
@@ -13291,20 +13284,15 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
-            "https://www.fornet.com.cn/cq"
-          ]
+          "evidence": []
         },
         "official_url": "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
         "sources": [
           "https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html",
-          "https://www.fornet.com.cn/cq",
           "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202101/t20210104_8808495.html",
-          "https://www.capitaland.com/en/development/our-portfolio/residential/raffles-city-chongqing.html",
           "https://www.capitaland.com/sg/en/lease/businesspark-industrial-logistics/campaign/global-property-listing/retail/raffles-city-chongqing.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -13332,7 +13320,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "凯德商场项目页和重庆市建设公示核对朝天门来福士商业主体及到访点；外语服务未确认"
     },
     {
       "id": "pl_cq_renmin_dalitang",
@@ -14921,17 +14910,12 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
-            "https://www.cqnews.net/app/content_1570011573897498624.html",
-            "https://www.lecreuset.com.cn/stores.html"
-          ]
+          "evidence": []
         },
         "official_url": "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
         "sources": [
           "https://ljxq.gov.cn/zwgk/zfxxgkml/zcwj/qtwj/202603/t20260313_15529829.html",
           "https://www.ljxq.gov.cn/bm/qsww/zwxx/dt/202607/t20260707_15803613.html",
-          "https://www.cqnews.net/app/content_1570011573897498624.html",
           "https://www.lecreuset.com.cn/stores.html",
           "https://www.ljxq.gov.cn/zwxx/ljyw/202608/t20260805_15895057.html"
         ],
@@ -14998,7 +14982,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "两江新区商业规划确认新光里购物综合体，高德精确到红锦大道89号"
+      "review_note": "两江新区商务主管部门和商圈公示核对商场本体，门店自有地址与高德红锦大道89号一致；外语服务留空"
     },
     {
       "id": "pl_cq_small_yutuo_rice",
@@ -15384,17 +15368,13 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
-            "https://www.ichongqing.info/2026/08/31/chongqings-green-heart-commercial-complex-attracts-niche-brands-and-shoppers/"
-          ]
+          "evidence": []
         },
         "official_url": "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
         "sources": [
           "https://www.cq.gov.cn/ywdt/jrcq/202608/t20260803_15884283.html",
           "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgfw/tcsfbz/202104/t20210428_9226913_wap.html",
           "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
-          "https://www.ichongqing.info/2026/08/31/chongqings-green-heart-commercial-complex-attracts-niche-brands-and-shoppers/",
           "https://scjgj.cq.gov.cn/zz/ljxq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/sp/202607/t20260707_15804899.html",
           "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf",
           "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202401/t20240124_12859925.html",
@@ -15463,7 +15443,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市政府核对光环购物公园的沐光森林与地址，区分光环花园城，高德精确"
+      "review_note": "香港置地自有资料、重庆市政府及市监部门核对光环购物公园、湖彩路门牌和沐光森林；外语服务留空"
     },
     {
       "id": "pl_cq_tiangui_douhua_fuling",
@@ -15628,15 +15608,11 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://www.longfor.com/space/operations.html",
-            "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447005&imageType=0&type=2"
-          ]
+          "evidence": []
         },
         "official_url": "https://www.longfor.com/space/operations.html",
         "sources": [
           "https://www.longfor.com/space/operations.html",
-          "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447005&imageType=0&type=2",
           "https://zfcxjw.cq.gov.cn/zwxx_166/gsgg/202201/P020220126659119065139.pdf"
         ],
         "checked_on": "2026-12-02",
@@ -15702,7 +15678,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "龙湖自营商业资料与行业协会地址核对长江二路174号时代天街，高德精确"
+      "review_note": "龙湖商业运营方及住建部门核对大坪时代天街和到访地址；保留高德同名商场，外语服务留空"
     },
     {
       "id": "pl_cq_tongliang_bowuguan",
