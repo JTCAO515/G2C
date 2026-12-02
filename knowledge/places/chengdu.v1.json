@@ -1,0 +1,539 @@
+{
+  "version": "g2c-places.1",
+  "city": "chengdu",
+  "places": [
+    {
+      "id": "pl_cd_exp_cd_shu_dinner_stage",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "成都蜀宴赋主题餐秀",
+      "name_en": "Shuyanfu Sichuan-Themed Dinner Show",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "建设南支路4号东郊记忆南门27栋",
+      "address_en": null,
+      "district_zh": "成华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
+          "https://www.weibo.com/1857743674/N9O4cp4yB"
+        ]
+      },
+      "official_url": "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
+      "sources": [
+        "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf",
+        "https://www.weibo.com/1857743674/N9O4cp4yB",
+        "https://news.chengdu.cn/2026/0608/6a2672d4cfd50212c36c2b58.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在东郊记忆南门边一边吃川菜，一边看礼乐表演",
+      "intro_short_en": "Have a Sichuan dinner with music and dance at Eastern Suburb Memory",
+      "intro_long_zh": "在东郊记忆南门边一边吃川菜，一边看礼乐表演。开席时段按餐秀场次走，选定日期前可向场馆询问菜单和饮食需求。",
+      "intro_long_en": "Have a Sichuan dinner with music and dance at Eastern Suburb Memory. The meal follows the show schedule. Ask about the menu and dietary needs before choosing a date.",
+      "booking": "recommended",
+      "booking_channel_zh": "蜀宴赋场馆",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.667574,
+          "lng": 104.123075
+        },
+        "amap_id": "B0IUL5RY71",
+        "amap_name": "蜀宴赋 · 成都",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中国驻槟城总领馆所载入境消费指南推荐蜀宴赋；园区运营账号确认南门27号楼，高德 weak 是同名餐秀餐厅。 现有官方材料确认餐秀，午晚餐和夜场信息来自第三方且结束时间有差异，随日期向场馆查场次。"
+      }
+    },
+    {
+      "id": "pl_cd_exp_cd_sichuan_cuisine_cook",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "成都川菜博物馆「玩川菜」",
+      "name_en": "Hands-On Cooking at the Chengdu Sichuan Cuisine Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市郫都区古城镇荣华北巷8号",
+      "address_en": null,
+      "district_zh": "郫都区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cmuseum.com/changzhan.html"
+        ]
+      },
+      "official_url": "https://www.cmuseum.com/service.html?article_id=78",
+      "sources": [
+        "https://www.cmuseum.com/service.html?article_id=78",
+        "https://www.cmuseum.com/online-reservation.html",
+        "https://www.cmuseum.com/changzhan.html",
+        "https://www.cmuseum.com/about.html",
+        "https://news.chengdu.cn/2026/0710/6a50646c2e768511f6aebb20.shtml",
+        "https://www.cmuseum.com/about.html?article_id=4&menu_id=5"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官网基本预约说明使用身份证；外籍游客购票路径与可保证的体验语言待查。",
+      "subcategory": "cooking_class",
+      "hours_zh": "博物馆09:00–18:00，烹饪班次需向馆方确认",
+      "hours_source": "https://www.cmuseum.com/about.html?article_id=4&menu_id=5",
+      "intro_short_zh": "在川菜博物馆看原料和厨具，再跟着老师做三道川菜。",
+      "intro_short_en": "At the Sichuan Cuisine Museum, see local ingredients and cook three dishes.",
+      "intro_long_zh": "博物馆的项目把参观和下厨放在一起。你可以先了解川菜原料和烹饪工具，再跟着指导做菜。散客场次请先向馆方确认。",
+      "intro_long_en": "Start by looking at Sichuan ingredients and traditional kitchen tools, then cook with guidance. Contact the museum to ask about sessions for individual visitors.",
+      "booking": "recommended",
+      "booking_channel_zh": "成都川菜博物馆官网预约，先与馆方确认烹饪班次。",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.895112,
+          "lng": 103.930192
+        },
+        "amap_id": "B001C7U21B",
+        "amap_name": "成都川菜博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "川菜博物馆自营项目页列烹饪体验及荣华北巷8号馆址；高德 weak 为同名川菜博物馆、同门牌。 馆方同时公示馆区09:00–18:00与烹饪项目，未公布散客下厨固定场次。"
+      }
+    },
+    {
+      "id": "pl_cd_exp_daoming_bamboo_village",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "崇州道明竹艺村竹编体验",
+      "name_en": "Bamboo Weaving in Daoming Village",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "崇州市道明镇重庆路竹艺村",
+      "address_en": null,
+      "district_zh": "崇州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html",
+          "https://youth.swjtu.edu.cn/info/1231/179591.htm"
+        ]
+      },
+      "official_url": "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html",
+      "sources": [
+        "https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html",
+        "https://youth.swjtu.edu.cn/info/1231/179591.htm",
+        "https://www.scsw.edu.cn/lyx/info/1016/6091.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在崇州道明的竹艺村看竹编，问工坊有没有体验课",
+      "intro_short_en": "See bamboo weaving in Daoming and ask a workshop about lessons",
+      "intro_long_zh": "在崇州道明的竹艺村看竹编。沿村路走访竹艺馆和工坊，可以询问当天是否有适合初学者的体验课。",
+      "intro_long_en": "See bamboo weaving in Daoming. Visit the craft museum and workshops along the village lanes, then ask whether a beginner class is available.",
+      "booking": "recommended",
+      "booking_channel_zh": "竹艺村内开设体验的工坊",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.653493,
+          "lng": 103.585117
+        },
+        "amap_id": "B0FFKZYH80",
+        "amap_name": "道明竹艺村",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "文旅部旅游路线收录竹艺村；2026年实地活动确认同村博物馆、竹编工坊仍在运行。高德 weak 名称及道明镇同址。 文旅部线路和工坊教学材料核实竹艺村体验，手作营业随具体工坊，未查到统一时段。"
+      }
+    },
+    {
+      "id": "pl_cd_exp_hetang_fuxing_teahouse",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "黄龙溪复兴老茶馆",
+      "name_en": "Fuxing Old Teahouse in Huanglongxi",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "双流区黄龙溪古镇复兴街52号",
+      "address_en": null,
+      "district_zh": "双流区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+        ]
+      },
+      "official_url": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+      "sources": [
+        "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": "08:00–18:00",
+      "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+      "intro_short_zh": "在黄龙溪复兴街的老茶馆坐竹椅、喝盖碗茶。",
+      "intro_short_en": "Pause for tea in a bamboo chair on Huanglongxi’s Fuxing Street.",
+      "intro_long_zh": "在黄龙溪古镇沿复兴街找复兴老茶馆。坐在竹椅上喝茶时，可以看看茶馆的老水灶和木桌。",
+      "intro_long_en": "Look for Fuxing Old Teahouse on Fuxing Street in the old town. Order tea and have a look at the water-boiling stove and wooden tables.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.315227,
+          "lng": 103.972167
+        },
+        "amap_id": "B0FFKW00QJ",
+        "amap_name": "复兴老茶馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "成都官方城市英文站确认是黄龙溪古镇复兴街上的复兴老茶馆；高德 close 命中同名 52 号门店，排除 2 号的福兴号。 成都国际传播平台2026年9月列复兴街52号门店开放08:00–18:00。"
+      }
+    },
+    {
+      "id": "pl_cd_exp_jinjiang_dongmen_night_cruise",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "东门码头夜游锦江",
+      "name_en": "Jinjiang River Night Cruise from Dongmen Pier",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市锦江区天仙桥滨河路东门码头",
+      "address_en": null,
+      "district_zh": "锦江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gochengdu.cn/en/article/column_167083285087556/4790"
+        ]
+      },
+      "official_url": "https://www.gochengdu.cn/en/article/column_167083285087556/4790",
+      "sources": [
+        "https://www.gochengdu.cn/en/article/column_167083285087556/4790",
+        "https://sichuan.scol.com.cn/ggxw/202611/83355738.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从东门码头坐船，看安顺廊桥的灯光。",
+      "intro_short_en": "Board at Dongmen Wharf for river views of the lit Anshun Covered Bridge.",
+      "intro_long_zh": "从东门码头登船，通常经过合江亭、安顺廊桥一带。订票时看清所选航线的上下船码头。",
+      "intro_long_en": "Board at Dongmen Wharf to see riverside landmarks such as Hejiang Pavilion. Confirm the departure and return wharves when booking.",
+      "booking": "recommended",
+      "booking_channel_zh": "夜游锦江官方微信小程序或东门码头现场窗口",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.649944,
+          "lng": 104.086761
+        },
+        "amap_id": "B0FFMHC88N",
+        "amap_name": "夜游锦江(东门码头)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "成都面向外宾的英文旅游资料列东门码头及合江亭、安顺廊桥等航线地点。高德 weak 指向天仙桥滨河路东门码头夜游锦江售票处。 8月新主题船的滚动班次是一个特定产品。现有内容为东门码头常规夜游，保留小程序按航线日期核票，未填通用时间。"
+      }
+    },
+    {
+      "id": "pl_cd_exp_shu_brocade_loom_museum",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "成都蜀锦织绣博物馆织机观摩",
+      "name_en": "Shu Brocade Loom Demonstration Visit",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青羊区草堂东路18号锦绣工场古玩城3号楼",
+      "address_en": null,
+      "district_zh": "青羊区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gochengdu.cn/en/article/column_167084631172793/4690"
+        ]
+      },
+      "official_url": "https://www.gochengdu.cn/en/article/column_167084631172793/4690",
+      "sources": [
+        "https://www.gochengdu.cn/en/article/column_167084631172793/4690"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "馆区每日09:30–18:30，18:00停止入馆，织机演示以现场为准",
+      "hours_source": "https://www.gochengdu.cn/en/article/column_167084631172793/4690",
+      "intro_short_zh": "在草堂东路看蜀锦的织机、成品和织造过程。",
+      "intro_short_en": "See how traditional looms make Shu brocade at the museum on Caotang East Road.",
+      "intro_long_zh": "从草堂东路进入锦绣工场古玩城，去3号楼的织绣博物馆。看完织机再看陈列的锦缎，找找经纬线如何组成花纹。",
+      "intro_long_en": "Find the brocade museum in Building 3 of the market. Look at the looms first, then see how the silk threads make the patterns on the finished pieces.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.657296,
+          "lng": 104.037045
+        },
+        "amap_id": "B001C80EYV",
+        "amap_name": "成都蜀锦织绣博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "成都官方城市英文站确认草堂东路18号3号楼、现场扫码免费入馆及近距离看传统手工织造；高德 close 的博物馆门牌一致。没有承诺固定演示场次或手作。 成都国际传播平台在同门牌条目列开放时段、停入馆时间及现场扫码，未给织机表演另列固定时刻。"
+      }
+    },
+    {
+      "id": "pl_cd_service_04f48d2d816f",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "携程外币兑换天府机场到达店",
+      "name_en": "Ctrip Currency Exchange at Tianfu Airport T1 Arrivals",
+      "aliases_zh": [
+        "携程外币兑换（成都天府机场T1到达店）",
+        "携程货币成都天府机场 T1 到达大厅网点"
+      ],
+      "aliases_en": [],
+      "address_zh": "成都市东部新区天府国际机场 T1 到达大厅 E2506T1",
+      "address_en": null,
+      "district_zh": "东部新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+      "sources": [
+        "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+        "https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在天府机场T1到达大厅E2506T1找现钞兑换。",
+      "intro_short_en": "Look for the cash exchange at E2506T1 in Chengdu Tianfu T1 arrivals.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.312419,
+          "lng": 104.442994
+        },
+        "amap_id": "B0MRVAB3PC",
+        "amap_name": "携程外币兑换(成都天府机场T1到达店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "外汇局11月名录核天府T1到达厅E2506T1。按运营商到达分点名称重查 exact，定位到T1二楼国际到达口。 四川外汇管理局公示到达大厅E2506T1，未逐柜公示当前营业时段。机场综合服务的全天候说明不用于本柜台。"
+      }
+    },
+    {
+      "id": "pl_cd_service_5a53ced0ce45",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行成都人民南路支行",
+      "name_en": "Bank of China Chengdu Renmin South Road Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市锦江区新光华街7号航天科技大厦",
+      "address_en": null,
+      "district_zh": "锦江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到新光华街7号航天科技大厦找中行柜台。",
+      "intro_short_en": "Find the branch counter in the Aerospace Technology Building at 7 Xinguanghua Street.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换；出发前可向网点确认受理币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.652887,
+          "lng": 104.067192
+        },
+        "amap_id": "B001C8O7WF",
+        "amap_name": "中国银行(成都人民南路支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行当前营业网点名录和高德 exact 同指新光华街7号航天科技大厦，该行现钞兑换说明列明境外旅客可持护照到营业网点办理。可受理币种请先向网点确认。 中国银行网点清单与业务页说明地址及业务类型，未查到本柜台的现行营业时段。"
+      }
+    },
+    {
+      "id": "pl_cd_service_7b1cbf62fcd5",
+      "city": "chengdu",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "携程货币成都天府机场 T1 出发大厅网点",
+      "name_en": "Ctrip Currency Exchange at Tianfu Airport T1 Departures",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市东部新区天府国际机场 T1 四楼出发大厅",
+      "address_en": null,
+      "district_zh": "东部新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+      "sources": [
+        "https://www.safe.gov.cn/sichuan/2026/0121/3106.html",
+        "https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到天府机场T1四楼出发大厅找携程货币兑换。",
+      "intro_short_en": "Find the Ctrip exchange in the departures hall on level 4 of Tianfu T1.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.311882,
+          "lng": 104.441446
+        },
+        "amap_id": "B0JDHX74LQ",
+        "amap_name": "携程外币兑换(成都天府国际机场T1出发店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "外汇局11月名录核天府机场T1四楼出发分点。高德 weak 业态、名称、航站楼和出发层均相符。 四川外汇管理局公示出发大厅柜台地址，未逐柜公示当前营业时段。机场综合服务的全天候说明不用于本柜台。"
+      }
+    }
+  ]
+}
