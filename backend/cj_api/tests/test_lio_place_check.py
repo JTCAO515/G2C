@@ -83,6 +83,19 @@ class Matching(unittest.TestCase):
         self.assertIsNone(pc.matched(dict(PALACE, address='  '), AT)['address'])       # a blank address is no address
 
 
+class Generic(unittest.TestCase):
+    def test_generic_labels_are_not_places(self):
+        for label in ('早餐', '午餐', '晚餐', '早饭', '午饭', '晚饭', '用餐', '自由活动', '休息', '返回酒店', '回酒店', '酒店休息',
+                      '入住', '退房', '出发', '抵达', '到达', 'breakfast', 'Lunch', 'DINNER', 'meal', 'Free time', 'rest',
+                      'Back to hotel', 'hotel', 'check in', 'Check-in', 'check out', 'check-out', 'Departure', 'arrival',
+                      # a colon or spaces with nothing after them, full-width forms, the PG fixture's bilingual shape
+                      '午餐：', '午餐: ', 'Lunch ', 'Lunch:', 'Ｌｕｎｃｈ', 'Lunch（午餐）', 'Dinner（晚餐）', 'Breakfast (早餐)', '  晚餐  '):
+            self.assertTrue(pc.generic(label), label)
+        for label in ('午餐：鼎泰丰', 'Lunch: Din Tai Fung', '晚餐 全聚德', '故宫博物院', 'People Park（人民公园）', 'Lunch（鼎泰丰）',
+                      'Hotel Jen', '酒店', 'Restaurant', '', '  ', '（）', None, 7):
+            self.assertFalse(pc.generic(label), label)
+
+
 class Check(unittest.TestCase):
     def test_matched_unverified_and_every_failure_degrade_without_raising(self):
         calls = []
@@ -119,17 +132,68 @@ class Check(unittest.TestCase):
         clock = Clock()
         given = []
 
-        def slow(name, timeout):
+        def fast_then_slow(name, timeout):
             given.append(round(timeout, 2))
-            clock.now += 0.5                                             # every search takes half a second
+            clock.now += 0.25 if not given[1:] else 0.5                  # the first search takes 0.25 s, the next 0.5 s
             return [PALACE] if name == '故宫博物院' else []
-        results, counts = pc.check(['故宫博物院', 'b', 'c', 'd', 'e'], slow, clock=clock, now=NOW)
-        self.assertEqual(given, [1.2, 0.7])                              # the third would start with 0.2 s left: not started
+        results, counts = pc.check(['故宫博物院', 'b', 'c', 'd', 'e'], fast_then_slow, clock=clock, now=NOW)
+        self.assertEqual(given, [1.2, 0.95])                             # the third would start with 0.45 s left: not started
         self.assertEqual(counts['timeout'], 3)
         self.assertEqual(results['故宫博物院']['state'], 'matched')
         self.assertTrue(all(results[n] == pc.unverified(AT) for n in 'bcde'))
-        self.assertEqual(counts['elapsed_ms'], 1000)
-        self.assertEqual(counts['call_ms'], [500, 500])
+        self.assertEqual(counts['elapsed_ms'], 750)
+        self.assertEqual(counts['call_ms'], [250, 500])
+
+    def test_no_request_is_started_with_less_than_the_minimum_and_every_request_gets_at_least_it(self):
+        # Opus review of #2244 P1: 0.79 s left starts nothing; 0.8 s left starts a request whose timeout is 0.8 s.
+        self.assertEqual(pc.MIN_REQUEST_SECONDS, 0.8)
+        for spent, expected in ((0.21, []), (0.2, [0.8])):
+            with self.subTest(left=round(1.0 - spent, 2)):
+                clock, given = Clock(), []
+
+                def first(name, timeout):
+                    if name == 'warm-up':
+                        clock.now += spent
+                        return []
+                    given.append(timeout)
+                    return []
+                results, counts = pc.check(['warm-up', 'next'], first, budget=1.0, clock=clock, now=NOW)
+                self.assertEqual(given, expected)
+                self.assertTrue(all(timeout >= pc.MIN_REQUEST_SECONDS for timeout in given))
+                self.assertEqual(counts['timeout'], 0 if expected else 1)
+
+    def test_an_unknown_place_outcome_is_counted_and_stops_further_lookups(self):
+        calls = []
+
+        def lookup(name, timeout):
+            calls.append(name)
+            if name == 'b':
+                raise pc.PlaceOutcomeUnknown('original place check outcome unknown')
+            return [PALACE] if name == '故宫博物院' else []
+        results, counts = pc.check(['故宫博物院', 'b', 'c', 'd'], lookup, clock=Clock(), now=NOW)
+        self.assertEqual(calls, ['故宫博物院', 'b'])                       # never retried, nothing after it is started
+        self.assertEqual((counts['matched'], counts['unknown'], counts['error']), (1, 3, 0))
+        self.assertTrue(all(results[n] == pc.unverified(AT) for n in 'bcd'))
+        self.assertEqual(len(counts['call_ms']), 2)
+        with self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            pc.audit('run-1', counts)
+        self.assertIn('error=0 unknown=3', '\n'.join(logs.output))
+
+    def test_what_the_worker_never_swallows_is_raised(self):
+        from cj_agent.worker import _NEVER_SWALLOWED, _Stopped
+        from cj_needs.revision_lease import LeaseUnavailable
+        from cj_run.core import Denied
+        from cj_usage.metered_exit import BudgetUnknown
+        for error in (BudgetUnknown('original budget outcome unavailable'), BudgetUnknown('M4 original receipt unavailable'),
+                      _Stopped(None), Denied('context invalid'), LeaseUnavailable('lease')):
+            with self.subTest(error=type(error).__name__):
+                self.assertIsInstance(error, _NEVER_SWALLOWED)
+
+                def lookup(name, timeout):
+                    raise error
+                with self.assertRaises(type(error)):
+                    pc.check(['故宫博物院', 'b'], lookup, clock=Clock(), now=NOW)
+        self.assertTrue(issubclass(pc.PlaceOutcomeUnknown, BudgetUnknown))
 
     def test_a_lookup_that_overruns_its_timeout_stops_further_lookups(self):
         # The caller must use the timeout; if one call overruns anyway, nothing more is started.
@@ -147,7 +211,7 @@ class Check(unittest.TestCase):
             pc.audit('run-1', counts)
         line = '\n'.join(logs.output)
         self.assertIn('LIO_PLACE_CHECK run_id=run-1 matched=1 unverified=0', line)
-        self.assertIn('call_ms=0', line)
+        self.assertIn('call_ms=0 skipped_generic=0', line)
         self.assertNotIn('故宫', line)
 
 
