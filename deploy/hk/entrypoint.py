@@ -25,7 +25,7 @@ from .configuration import (
     ASSEMBLY_PROBE_MESSAGE, MODEL_STREAM_SUBJECT, Runtime,
     authorization, decoded, load_secret_environment, local_database_target,
 )
-from . import checkpoint,demo_quota,local_postgres
+from . import checkpoint,demo_quota,hot_switches,local_postgres
 
 
 def control():return Path(os.environ['CJ_DEPLOY_CONTROL'])
@@ -127,6 +127,7 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
     install_admission(app)
     app.add_middleware(AccessLog,sink=Sink())
     import uvicorn
+    notify_ready()
     try:
         if sock is None:uvicorn.run(app,host='0.0.0.0',port=8765,access_log=False)
         else:uvicorn.Server(uvicorn.Config(app,access_log=False)).run(sockets=[sock])
@@ -279,6 +280,7 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         path=heartbeat();temporary=path.with_suffix('.tmp')
         temporary.write_text(json.dumps(dict(at=time.time(),component=component,status=status)));temporary.replace(path)
         pause=idle_sleep(pause,bool(outcomes),idle_cap) if status=='ready' else 1
+        if _WORKER_REEXEC.is_set():_worker_reexec_if_valid()
         time.sleep(pause)
 
 
@@ -316,22 +318,32 @@ def api_processes():
     return int(value)
 
 
-def prefork(count,child,*,terminate_after=10):
+def prefork(count,child,*,terminate_after=10,reload=None,ready_timeout=120,drain_timeout=30):
     """Run ``child(index)`` in ``count`` forked processes and supervise them: when any exits, stop the rest.
 
     The container restart policy then restarts the whole API, as it does for the single process. SIGTERM/SIGINT
     reach the children, so ``docker stop`` drains them. Returns the exit status for the parent.
+
+    ``reload`` (CJ_HOT_SWITCHES=1 only): on SIGHUP the parent calls it (it updates os.environ), then replaces the
+    children one at a time. Each replacement signals over a pipe once it is about to serve; only then is one old
+    child asked to stop (SIGTERM, uvicorn drains it). A replacement that does not get there in ``ready_timeout``
+    is stopped and the remaining old children keep serving. Without ``reload`` nothing here changed.
     """
     import signal
     children={}
-    for index in range(count):
+    def spawn(index,ready=None):
         pid=os.fork()
         if pid==0:
+            global _READY_FD
             signal.signal(signal.SIGTERM,signal.SIG_DFL);signal.signal(signal.SIGINT,signal.SIG_DFL)
+            if reload is not None:signal.signal(signal.SIGHUP,signal.SIG_IGN)
+            if ready is not None:os.close(ready[0]);_READY_FD=ready[1]
             try:child(index);os._exit(0)
             except SystemExit as exit_request:os._exit(exit_request.code if isinstance(exit_request.code,int) else 1)
             except BaseException:os._exit(1)
-        children[pid]=index
+        return pid
+    for index in range(count):
+        children[spawn(index)]=index
     stopping=[]
     def forward(signum,frame):
         stopping.append(signum)
@@ -340,16 +352,73 @@ def prefork(count,child,*,terminate_after=10):
             except ProcessLookupError:pass
     signal.signal(signal.SIGTERM,forward);signal.signal(signal.SIGINT,forward)
     status=0
+    if reload is None:
+        while children:
+            try:pid,raw=os.wait()
+            except InterruptedError:continue
+            except ChildProcessError:break
+            children.pop(pid,None)
+            code=os.waitstatus_to_exitcode(raw)
+            if not stopping:
+                status=code or 1   # an unrequested exit is a failure even when the child said 0
+                forward(signal.SIGTERM,None)
+        return 0 if stopping and status==0 else status
+    import select
+    requested=[]
+    signal.signal(signal.SIGHUP,lambda signum,frame:requested.append(signum))
+    def stop(pid,timeout):
+        try:os.kill(pid,signal.SIGTERM)
+        except ProcessLookupError:pass
+        deadline=time.monotonic()+timeout
+        while time.monotonic()<deadline:
+            if os.waitpid(pid,os.WNOHANG)[0]==pid:return
+            time.sleep(0.05)
+        try:os.kill(pid,signal.SIGKILL)
+        except ProcessLookupError:pass
+        os.waitpid(pid,0)
+    def roll(generation):
+        try:values=reload()
+        except (OSError,ValueError):
+            print('ALERT beta_api_hot_switches_refused',file=sys.stderr,flush=True);return
+        for old,index in list(children.items()):
+            if stopping:return
+            read_end,write_end=os.pipe()
+            new=spawn(f'{index}g{generation}',(read_end,write_end));os.close(write_end)
+            ready=False;deadline=time.monotonic()+ready_timeout
+            while not stopping and time.monotonic()<deadline and not ready:
+                if os.waitpid(new,os.WNOHANG)[0]==new:new=None;break
+                ready=bool(select.select([read_end],[],[],0.2)[0]) and os.read(read_end,1)==b'1'
+            os.close(read_end)
+            if not ready:
+                if new is not None:stop(new,terminate_after)
+                print('ALERT beta_api_hot_switches_child_unready',file=sys.stderr,flush=True);return
+            children[new]=children.pop(old);stop(old,drain_timeout)
+        print('API_HOT_SWITCHES '+values,file=sys.stderr,flush=True)
+    generation=0
     while children:
-        try:pid,raw=os.wait()
-        except InterruptedError:continue
+        if requested and not stopping:
+            requested.clear();generation+=1;roll(generation);continue
+        try:pid,raw=os.waitpid(-1,os.WNOHANG)
         except ChildProcessError:break
+        if pid==0:time.sleep(0.2);continue
+        if pid not in children:continue
         children.pop(pid,None)
         code=os.waitstatus_to_exitcode(raw)
         if not stopping:
-            status=code or 1   # an unrequested exit is a failure even when the child said 0
+            status=code or 1
             forward(signal.SIGTERM,None)
     return 0 if stopping and status==0 else status
+
+
+_READY_FD=None
+
+
+def notify_ready():
+    """Tell a reloading parent that this API child is about to serve (no-op outside a hot-switch reload)."""
+    global _READY_FD
+    if _READY_FD is not None:
+        try:os.write(_READY_FD,b'1')
+        finally:os.close(_READY_FD);_READY_FD=None
 
 
 def main():
@@ -376,20 +445,46 @@ def main():
         parser.error('App smoke capture is an exclusive worker composition')
     if args.app_smoke_api_manifest is not None and args.command!='api':
         parser.error('App HTTP capture is available only on the API')
+    boot=dict(os.environ)
     try:
         load_secret_environment(args.command)
-        slot=None
+        hot=args.command in ('api','worker') and hot_switches.enabled()
+        if hot:
+            print(args.command.upper()+'_HOT_SWITCHES '+hot_switches.summary(hot_switches.apply(args.command)),file=sys.stderr,flush=True)
         if args.command=='api' and api_processes()>1:
             import socket
             sock=socket.create_server(('0.0.0.0',8765),backlog=2048);sock.set_inheritable(True)
             def child(index):
                 global _API_SOCKET
                 _API_SOCKET=sock;_run(args,slot=index)
-            raise SystemExit(prefork(api_processes(),child))
+            reload=(lambda:hot_switches.summary(hot_switches.apply('api'))) if hot else None
+            raise SystemExit(prefork(api_processes(),child,reload=reload))
+        if hot:
+            import signal
+            if args.command=='worker':signal.signal(signal.SIGHUP,lambda signum,frame:_WORKER_REEXEC.set())
+            else:signal.signal(signal.SIGHUP,lambda signum,frame:print('ALERT beta_api_hot_switches_need_two_processes',file=sys.stderr,flush=True))
         _run(args)
+    except WorkerReexec:
+        os.execve(sys.executable,[sys.executable,'-B','-m','deploy.hk.entrypoint',*sys.argv[1:]],boot)
     except (OSError,ValueError,KeyError,CompositionUnavailable,psycopg.Error):
         print('ALERT beta_startup_configuration_or_database_unavailable',file=sys.stderr)
         raise SystemExit(1) from None
+
+
+class WorkerReexec(Exception):
+    """Raised between worker passes after SIGHUP: unwinds every worker context, then main() re-executes."""
+
+
+_WORKER_REEXEC=threading.Event()
+
+
+def _worker_reexec_if_valid():
+    """Re-execute only when the new process would start: a refused file keeps this worker as it is."""
+    _WORKER_REEXEC.clear()
+    try:hot_switches.check('worker')
+    except (OSError,ValueError):
+        print('ALERT beta_worker_hot_switches_refused',file=sys.stderr,flush=True);return
+    raise WorkerReexec
 
 
 _API_SOCKET=None
