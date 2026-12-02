@@ -337,21 +337,15 @@
         "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
-        "evidence": [
-          "https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
-          "https://www.swireproperties.com/zh-cn/contact-us/",
-          "https://www.cabep.com.cn/4/11116/2239486"
-        ]
+        "evidence": []
       },
       "official_url": "https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
       "sources": [
         "https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
-        "https://www.swireproperties.com/zh-cn/contact-us/",
-        "https://www.cabep.com.cn/4/11116/2239486",
         "https://www.swireproperties.com/en/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
         "https://www.swireproperties.com/-/media/images/swireproperties/media/media-library/factsheets/taikoo-li-chengdu/taikoo-li-chengdu-factsheet_202510.ashx?sc_lang=en"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
       "subcategory": "mall",
@@ -367,7 +361,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "太古地产证明开放式商街、大慈寺与春熙路位置"
+        "note": "太古地产官方双语项目页及项目资料核对中纱帽街8号、街巷式商场和到访点，高德点名地址相符"
       }
     },
     {
@@ -657,13 +651,10 @@
       "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
       "sources": [
         "https://www.cdairport.com/traffic3.aspx?t=35",
-        "https://admin.canedu.org.cn/upload/file/20241009/1728437548915149.pdf",
         "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
         "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-02",
       "confidence": "high",
       "notes": null,
       "hub_type": "rail",
@@ -689,7 +680,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "机场铁路指引确认成都东站的国铁与地铁接驳。护照提示已按旅客用语修订"
+        "note": "双流机场自有铁路指南确认成都东站与地铁换乘；护照实名购票提示采用中国铁路12306和交通运输部铁路规定，移除会议材料"
       }
     },
     {
@@ -896,10 +887,9 @@
         "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
         "https://www.cdairport.com/traffic3.aspx?t=35",
         "https://www.cdairport.com/index.aspx/terminal.aspx",
-        "https://www.cdairport.com/en/traffic3.aspx?t=168",
-        "https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20ATMAS%20TF-5/ATMAS%20TF-5/2-General%20Information/Attachment-D-Meeting-Bulletin240409_v4.pdf"
+        "https://www.cdairport.com/en/traffic3.aspx?t=168"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-02",
       "confidence": "high",
       "notes": null,
       "hub_type": "airport",
@@ -932,7 +922,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "双流机场官方地铁页与互通指南核对航站楼及 10、19 号线"
+        "note": "双流机场官网的地铁、铁路和航站楼指南核对T1/T2、10号线及T2东侧19号线接驳，移除会议交通素材"
       }
     },
     {
@@ -1103,16 +1093,15 @@
       },
       "official_url": null,
       "sources": [
-        "https://finance.sina.com.cn/jjxw/2025-04-11/doc-inestmam8791038.shtml",
         "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
-        "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202601/t20260106_15295872.html"
+        "https://www.cmgchengdu.com/content.php?cid=38&id=1403"
       ],
       "checked_on": "2026-12-02",
       "confidence": "low",
       "notes": "园内各展览、店铺和演出有自己的开放时段。",
       "subcategory": "street",
-      "hours_zh": "公共园区全天开放；展演场馆及商铺各有时段。",
-      "hours_source": "https://finance.sina.com.cn/jjxw/2025-04-11/doc-inestmam8791038.shtml",
+      "hours_zh": null,
+      "hours_source": null,
       "ticket": {
         "booking": null,
         "passport_required": null,
@@ -1142,7 +1131,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "省文旅名录及官方旅游线路确认建设南支路的同一文创园，高德精确。时段复核：成都日报锦观新闻直接引述景区服务中心负责人说明实体园区全天开放，场馆查具体展讯"
+        "note": "四川省文旅厅及园区业主成都传媒集团确认同一旧厂文创园，高德精确。只找到新闻转载的园区全天时段，待园区官方访客告示确认；商户与展演各有时段"
       }
     },
     {
@@ -1575,23 +1564,16 @@
         "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
-        "evidence": [
-          "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
-          "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf"
-        ]
+        "evidence": []
       },
-      "official_url": "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
+      "official_url": null,
       "sources": [
         "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
-        "https://www.chinacoop.gov.cn/HTML/2009/09/29/34661.html",
-        "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
-        "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf",
-        "https://news.chengdu.cn/2025/0917/68ca1a700c3a9c5be1c4ca42.shtml?phone=yes",
-        "https://news.chengdu.cn/2025/1024/68fabf8f580a8a6634f9ce1a.shtml"
+        "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
-      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "notes": "人民公园店的日常营业时段采用成都市官方英文文旅指南。",
       "subcategory": "local_cuisine",
       "hours_zh": "09:30–21:30",
       "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
@@ -1620,7 +1602,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "成都官方外语导览核对人民公园鹤鸣茶社和时段，高德命中园内同名茶社。时段复核：成都官方英文游客指南单列本茶社，时段无须延伸至人民公园"
+        "note": "成都官方英文文旅站明确人民公园内鹤鸣茶社和09:30–21:30营业，高德同址。茶社经营方官网未确认，移除一般性新闻引用"
       }
     },
     {
@@ -1970,19 +1952,15 @@
         "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
-        "evidence": [
-          "https://www.mawangzi.cn/",
-          "https://sichuan.scol.com.cn/amsc/202609/83315752.html"
-        ]
+        "evidence": []
       },
       "official_url": "https://www.mawangzi.cn/",
       "sources": [
-        "https://www.mawangzi.cn/",
-        "https://sichuan.scol.com.cn/amsc/202609/83315752.html"
+        "https://www.mawangzi.cn/"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
-      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "notes": "经营方门店资料列成都市锦江区东糠市街1号。",
       "subcategory": "local_cuisine",
       "hours_zh": null,
       "hours_source": null,
@@ -2011,7 +1989,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "马旺子经营方确认东糠市街1号一楼及川菜，高德名称和门牌一致。时段复核：经营方官网确认太古里旁门店，未发布可核的该店常规餐时"
+        "note": "马旺子经营方官网列明东糠市街1号及川菜店，高德门牌一致。官网未见固定营业时间或外语服务，相关字段留空"
       }
     },
     {
@@ -2031,19 +2009,13 @@
         "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
-        "evidence": [
-          "https://www.itotravel.com/zh-hk/pages/store-locations",
-          "https://hefang.net/zh/pages/%E7%BA%BF%E4%B8%8B%E9%97%A8%E5%BA%97",
-          "https://www.cabep.com.cn/4/11116/2239486"
-        ]
+        "evidence": []
       },
-      "official_url": "https://www.itotravel.com/zh-hk/pages/store-locations",
+      "official_url": null,
       "sources": [
-        "https://ipr.mofcom.gov.cn/article/gnxw/sf/zz/zzsb/202103/1960178.html",
+        "https://prepsite.crc.com.cn/site_39/upload/2020/06-23/11-46-160033-518820569.pdf",
         "https://www.itotravel.com/zh-hk/pages/store-locations",
-        "https://hefang.net/zh/pages/%E7%BA%BF%E4%B8%8B%E9%97%A8%E5%BA%97",
-        "https://www.cabep.com.cn/4/11116/2239486",
-        "https://www.gochengdu.cn/en/article/city_services/711"
+        "https://hefang.net/zh/pages/%E7%BA%BF%E4%B8%8B%E9%97%A8%E5%BA%97"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -2070,7 +2042,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "商务主管部门确认华润成都万象城，官方商户目录和高德同为双庆路8号"
+        "note": "华润置地自有资料第8页确认购物中心，店铺自有门牌与高德核对双庆路到访点。商场当前官网及具体外语服务未确认"
       }
     },
     {

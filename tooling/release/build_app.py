@@ -41,6 +41,9 @@ REPO = 'JTCAO515/G2C'
 TEAM = 'NLD68762GG'
 BUNDLE_ID = 'space.go2china.app'
 BETA_API = b'https://api-beta.go2china.space'
+# RS-1 (#2161): Info.plist's UILaunchScreen reads its image from this build setting. A build that turns
+# the launch flag on also names the seal, so the system launch screen and the first SwiftUI frame match.
+LAUNCH_FLAG, LAUNCH_SETTING, LAUNCH_IMAGE = 'G2C_RD_LAUNCH_ENABLED', 'G2C_RD_LAUNCH_IMAGE', 'LaunchSeal'
 
 
 class ReleaseError(Exception):
@@ -91,6 +94,11 @@ def check_flags(info, expected):
     return {key: info.get(key) for key in expected}
 
 
+def launch_image(manifest):
+    """The system launch screen image for this release: the seal only when the launch flag is on."""
+    return LAUNCH_IMAGE if LAUNCH_FLAG in manifest['release']['on'] else ''
+
+
 def check_notes(book, build, previous):
     require(book.get('currentBuild') == build, f"release notes currentBuild is {book.get('currentBuild')}, not {build}")
     # The App decodes exactly two releases (this build and the previous one), as build 57 checked.
@@ -106,7 +114,7 @@ def archive_command(manifest, archive, derived, packages):
             '-archivePath', str(archive), f"CURRENT_PROJECT_VERSION={release['build']}",
             f"MARKETING_VERSION={release['marketing_version']}", f'DEVELOPMENT_TEAM={TEAM}',
             'CODE_SIGN_STYLE=Automatic', 'CODE_SIGN_IDENTITY=Apple Development',
-            *flag_build_settings(manifest)]
+            *flag_build_settings(manifest), f'{LAUNCH_SETTING}={launch_image(manifest)}']
 
 
 def export_options(destination):
@@ -159,7 +167,7 @@ def archive(sha, record, work, rehearsal):
     require(not out('git', 'status', '--porcelain', cwd=source), f'{source} has local changes')
     cmd = archive_command(manifest, archive_path, work / 'Derived', work / 'SourcePackages')
     state = {'sha': sha, 'work': str(work), 'archive': str(archive_path), 'rehearsal': rehearsal,
-             'release': manifest['release'], 'flags': expected_flags(manifest)}
+             'release': manifest['release'], 'flags': expected_flags(manifest), 'launch_image': launch_image(manifest)}
     record.save('archive-command.json', cmd)
     record.save('state.json', state)
     with (record.path / 'archive.log').open('w') as log:
@@ -200,6 +208,9 @@ def verify(kind, record):
                           capture_output=True, text=True)
     require(sign.returncode == 0, sign.stderr)
     info, r = inspect_app(app, state['flags'])
+    r['launch_image'] = (info.get('UILaunchScreen') or {}).get('UIImageName', '')
+    require(r['launch_image'] == state.get('launch_image', ''),
+            f"launch screen image is {r['launch_image']!r}, not {state.get('launch_image', '')!r}")
     ent = plistlib.loads(subprocess.run(['codesign', '-d', '--entitlements', ':-', str(app)],
                                         capture_output=True, check=True).stdout)
     exe = app / info['CFBundleExecutable']

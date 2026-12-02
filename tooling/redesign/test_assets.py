@@ -119,6 +119,35 @@ class RedesignAssetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exceeds 30000 bytes"):
             validate(self.resources)
 
+    def test_ra4_budget_exception_is_bound_to_the_approved_original(self):
+        row = next(row for row in read_json(RESOURCES / self.manifest.name) if row["id"] == "lio.eyes.closed")
+        source = RESOURCES / CATALOG / "Lio/RDLioEyesClosed.imageset"
+        imageset = self.resources / CATALOG / "Lio" / source.name
+        shutil.copytree(source, imageset)
+        original = imageset / "RDLioEyesClosed.png"
+        original_size = original.stat().st_size
+        normal_size = self.image.stat().st_size
+
+        self.manifest.write_text(json.dumps([self.row, row]))
+        self.assertEqual(validate(self.resources, budget=normal_size), (2, normal_size + original_size))
+        with self.assertRaisesRegex(ValueError, "bitmap budget exceeded"):
+            validate(self.resources, budget=normal_size - 1)
+
+        for replacement, message in (
+            ({"id": "unapproved.sticker"}, "exceeds 90000 bytes"),
+            ({"approved_by": "JT 2026-12-03"}, "expected RA-4 approval"),
+        ):
+            with self.subTest(replacement=replacement):
+                self.manifest.write_text(json.dumps([self.row, {**row, **replacement}]))
+                with self.assertRaisesRegex(ValueError, message):
+                    validate(self.resources)
+
+        self.manifest.write_text(json.dumps([self.row, row]))
+        with original.open("ab") as handle:
+            handle.write(b"\0")
+        with self.assertRaisesRegex(ValueError, "bytes do not match the approved RA-4 original"):
+            validate(self.resources)
+
     def test_total_limit(self):
         with self.assertRaisesRegex(ValueError, "bitmap budget exceeded"):
             validate(self.resources, budget=self.image.stat().st_size - 1)
