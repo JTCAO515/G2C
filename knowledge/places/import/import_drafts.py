@@ -245,10 +245,20 @@ def process(inbox, today, fetch=None, use_external=False, library_dir=placelib.P
     entries, followup_flags, alias_evidence = apply_followups(entries, inbox, notes)
     names = {}
     for source, entry in entries:
-        if isinstance(entry, dict):
-            if city is not None and entry.get('city') != city:
+        if city is not None or categories:
+            folder, filename = source.split('/', 1)
+            file_city, _, suffix = Path(filename).stem.partition('-')
+            file_category = {'C1': 'attraction', 'C7': 'hub'}.get(folder, suffix.partition('-')[0])
+            fields = entry if isinstance(entry, dict) else {}
+            entry_city, entry_category = fields.get('city'), fields.get('category')
+            # A source can establish the review scope for a malformed row. It cannot fix the row.
+            if not isinstance(entry_city, str) or entry_city not in placelib.CITIES:
+                entry_city = None if folder == 'C7' else file_city
+            if entry_category not in placelib.CATEGORIES:
+                entry_category = file_category
+            if city is not None and entry_city not in (None, city):
                 continue
-            if categories and entry.get('category') not in categories:
+            if categories and entry_category not in categories:
                 continue
         errors, warnings = placelib.check_draft(entry, source)
         ident = entry.get('id') if isinstance(entry, dict) else None

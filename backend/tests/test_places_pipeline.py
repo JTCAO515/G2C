@@ -409,6 +409,27 @@ def test_the_hubs_copy_has_the_shape_the_transport_page_reads_and_orders_airport
     assert generate.stale(lay) == []
 
 
+def test_expansion_city_hubs_leave_the_transport_copy_readable(tmp_path, monkeypatch):
+    lay = _hub_layout(tmp_path)
+    old_hub = library_entry(C7)
+    write_city(tmp_path, city_doc(old_hub))
+    generate.write(lay)
+    old_pack = lay.hubs_path.read_bytes()
+
+    monkeypatch.setitem(placelib.CITY_BOXES, 'xian', (34.1, 34.5, 108.7, 109.3))
+    xian_location = {**old_hub['location'], 'gcj02': {'lat': 34.3, 'lng': 108.95}}
+    xian = _rail(id='pl_xa_rail_fixture', city='xian', name_zh='西安测试站', name_en="Xi'an Test Station",
+                 location=xian_location)
+    source = write_city(tmp_path, city_doc(xian, city='xian'))
+
+    generate.write(lay)
+
+    assert lay.hubs_path.read_bytes() == old_pack
+    assert generate.server_copy(lay, 'xian').read_bytes() == source.read_bytes()
+    assert [entry['id'] for entry in json.loads(lay.app_path.read_bytes())['places']] == [old_hub['id'], xian['id']]
+    assert generate.stale(lay) == []
+
+
 def test_no_approved_hub_means_no_hubs_copy_and_the_transport_lines_draft_is_left_alone(tmp_path):
     lay = _hub_layout(tmp_path)
     lay.hubs_path.parent.mkdir(parents=True)

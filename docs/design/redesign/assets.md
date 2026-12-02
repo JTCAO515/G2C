@@ -125,6 +125,8 @@ The same character as the reference images: a plush southern lion-dance head mas
 
 确认办法：素材线把 16 张拼成一张对照图贴在票上，JT 逐张回复「用 / 不用」。只把回复「用」的入库，并在 `assets.v1.json` 的 `approved_by` 写 `JT <日期>`。
 
+JT 于 2026-12-02 批准 #2170 的 16 张原始 PNG 原样随包。预算例外限定素材 ID、批准记录和原图 SHA-256，详见 [RA-4 行为记录](notes/RA-4.md)。
+
 ## 6. 图解卡（12 套，约 42 格）
 
 画幅 1:1，768×768，风格 B。每套 3–4 格，文字说明在 `LioHowTo.v1.json` 里，不画在图上。资源名 `RDHowTo<Set><n>`。
