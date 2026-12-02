@@ -60,7 +60,9 @@ public struct LioHome<MenuContent: View>: View {
     @State private var questionDrafts: [Data: LioQuestionDraft] = [:]
     @State private var profileEdit: ProfileEdit?
     /// #1453: the open day-by-day plan, plans saved on this device, and what the composer gets after the plan closes.
+    @Environment(\.lioChatTripFlags) private var redesignTripFlags
     @State private var planSheet: LioPlanSummary?
+    @State private var planZoomSource: Data?
     @State private var savedPlans: LioSavedPlansModel
     @State private var planFollowUp: String?
     @State private var menuOpen = false
@@ -566,8 +568,12 @@ public struct LioHome<MenuContent: View>: View {
                 sendFeedback(.details, turnID: details.id, messageID: details.messageID, details: text)
             }
         }
-        .sheet(item: $planSheet, onDismiss: continuePlanInChat) { plan in
+        .sheet(item: $planSheet, onDismiss: {
+            planZoomSource = nil
+            continuePlanInChat()
+        }) { plan in
             LioPlanSheet(plan: plan, language: language, actions: planActions(plan))
+                .lioChatPlanZoomDestination(planZoomSource, in: tripZoomNamespace, reduceMotion: reduceMotion)
         }
         .task(id: savedPlansStore?.id) {
             // Each host session (another account, or the same account after returning) brings its own store.
@@ -1377,7 +1383,12 @@ public struct LioHome<MenuContent: View>: View {
                 explorationReply(turn, display: display, scroll: scroll)
                 if let trip = display.trip {
                     let plan = LioPlanSummary(trip)
-                    LioPlanCard(plan: plan, language: language) { planSheet = plan }
+                    let zoomID = redesignTripFlags[.unroll] ? turn.id : nil
+                    LioPlanCard(plan: plan, language: language) {
+                        planZoomSource = zoomID
+                        planSheet = plan
+                    }
+                    .lioChatPlanZoomSource(zoomID, in: tripZoomNamespace, reduceMotion: reduceMotion)
                 }
             } else if !turn.answer.isEmpty {
                 let answerKey = LioEntranceKey(turn: turn.id, part: .answer)
@@ -1424,12 +1435,11 @@ public struct LioHome<MenuContent: View>: View {
                                        ask: { chip in _ = sendQuestion(chip.label, chipTicket: chip.ticket) })
                 }
             }
-            // #1994: the receipt of the automatic save, also under an answer that failed after the save committed.
-            if let receipt = turn.tripReceipt {
-                LioTripReceiptBlock(receipt: receipt, language: language,
-                                    showsNotice: turn.id == autosaveNoticeTurnID && autosaveNotice?.shows(for: receipt) == true,
-                                    gotIt: { autosaveNotice?.acknowledge() },
-                                    undo: autosaveUndo, startUndo: startAutosaveUndo)
+            // #1994: receipt under the answer or inside the redesigned saved itinerary card.
+            if let receipt = turn.tripReceipt, !redesignTripFlags[.seal] || receipt.tripID == nil
+                || receipt.tripID != turn.itinerary?.id
+                || (entering.contains(LioEntranceKey(turn: turn.id, part: .card)) && !cardBodyReady(turn)) {
+                tripReceiptBlock(receipt, turnID: turn.id)
             }
             messageStatus(turn)
             if answerShown(turn) {
@@ -1473,7 +1483,7 @@ public struct LioHome<MenuContent: View>: View {
                             if followsAnswer, conversation.turns.last?.id == turn.id { scroll.scrollTo("lio.bottom", anchor: .bottom) }
                         }
                     }) { celebrate in
-                        LioItineraryCard(itinerary: current ?? itinerary, language: language, celebrate: celebrate) {
+                        let existingCard = LioItineraryCard(itinerary: current ?? itinerary, language: language, celebrate: celebrate) {
                             if tripLibrary != nil { tripPath = [LioTripRoute(id: itinerary.id, visit: UUID())] }
                             showsAllTrips = true
                             tab = .trips
@@ -1499,10 +1509,25 @@ public struct LioHome<MenuContent: View>: View {
                                 }
                             }
                         }
+                        LioChatTripCard(title: itinerary.title, days: itinerary.days.count,
+                                        dates: itinerary.days.compactMap(\.date), language: language,
+                                        receipt: turn.tripReceipt.flatMap {
+                                            $0.tripID == itinerary.id ? tripReceiptBlock($0, turnID: turn.id) : nil
+                                        },
+                                        animateSeal: fresh && celebrate) {
+                            existingCard
+                        }
                     }
                 }
             }
         }
+    }
+
+    private func tripReceiptBlock(_ receipt: LioTimelineWire.TripReceipt, turnID: Data) -> LioTripReceiptBlock {
+        LioTripReceiptBlock(receipt: receipt, language: language,
+                            showsNotice: turnID == autosaveNoticeTurnID && autosaveNotice?.shows(for: receipt) == true,
+                            gotIt: { autosaveNotice?.acknowledge() },
+                            undo: autosaveUndo, startUndo: startAutosaveUndo)
     }
 
     @ViewBuilder

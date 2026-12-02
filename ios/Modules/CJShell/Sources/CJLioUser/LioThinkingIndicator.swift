@@ -81,6 +81,7 @@ struct LioThinkingIndicator: View {
     var redesignCategory: LioThinkingCategory = .none
     var presentationDate: Date? = nil
 
+    @Environment(\.lioChatTripFlags) private var redesignTripFlags
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
     @State private var onScreen = false
@@ -101,7 +102,8 @@ struct LioThinkingIndicator: View {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                 row(phase, copy: copy)
                 if let planningDays, phase != .hidden {
-                    LioItinerarySkeleton(days: planningDays, since: since, animating: animating)
+                    LioItinerarySkeleton(days: planningDays, since: since,
+                                         animating: animating && !redesignTripFlags[.unroll])
                         .transition(.opacity)
                 }
             }

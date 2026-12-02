@@ -3336,6 +3336,87 @@ import CryptoKit
     func testPlanCardOpensTheDayByDayPageChinese() throws { try exercisePlanCard(chinese: true) }
     func testPlanCardOpensTheDayByDayPageEnglish() throws { try exercisePlanCard(chinese: false) }
 
+    func testRedesignTripCardCoverAndZoomRoute() {
+        for language in ["en", "zh-Hans"] {
+            let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+            for appearance in ["light", "dark"] {
+                for redesigned in [false, true] {
+                    app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-plan-acceptance",
+                                           "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance]
+                        + (redesigned ? ["--lio-home-plan-redesign"] : [])
+                    app.launch()
+                    let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+                    XCTAssertTrue(composer.waitForExistence(timeout: 12))
+                    composer.tap()
+                    composer.typeText(language == "en" ? "Plan three days in Beijing" : "帮我规划三天北京自由行")
+                    app.buttons["lio.send"].tap()
+                    let open = app.buttons["lio.plan.open"]
+                    XCTAssertTrue(open.waitForExistence(timeout: 15))
+                    let cover = app.descendants(matching: .any).matching(identifier: "lio.redesign.trip.cover").firstMatch
+                    XCTAssertEqual(cover.exists, redesigned)
+                    let target = redesigned ? cover : open
+                    for _ in 0..<8 where !target.isHittable { app.swipeUp() }
+                    XCTAssertTrue(target.isHittable)
+                    let shot = XCTAttachment(screenshot: app.screenshot())
+                    shot.name = "RC-4-\(language)-\(appearance)-\(redesigned ? "on" : "off")"
+                    shot.lifetime = .keepAlways
+                    add(shot)
+                    for _ in 0..<8 where !open.isHittable { app.swipeUp() }
+                    XCTAssertTrue(open.isHittable)
+                    open.tap()
+                    XCTAssertTrue(app.buttons["lio.plan.done"].waitForExistence(timeout: 5))
+                    app.buttons["lio.plan.done"].tap()
+                    XCTAssertTrue(app.buttons["lio.plan.done"].waitForNonExistence(timeout: 5))
+                    app.terminate()
+                }
+            }
+        }
+    }
+
+    func testRedesignTripSealUsesReceiptAndWaitsForRealDayData() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(true)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-seal-acceptance",
+                               "--lio-home-seal-redesign", "--lio-home-plan-redesign",
+                               "-cj.ui.language.v1", "zh-Hans"]
+        app.launch()
+        let pending = app.staticTexts["尚未确认保存"]
+        XCTAssertTrue(pending.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["已保存"].exists)
+        let day = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.1").firstMatch
+        XCTAssertFalse(day.exists)
+        app.buttons["fixture.trip.confirm"].tap()
+        XCTAssertTrue(app.staticTexts["已保存"].waitForExistence(timeout: 3))
+        XCTAssertFalse(pending.exists)
+        XCTAssertFalse(day.exists)
+        app.buttons["fixture.trip.day"].tap()
+        XCTAssertTrue(day.waitForExistence(timeout: 3))
+    }
+
+    func testRedesignTripUnrollWaitsForEachReceivedDay() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(false)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-seal-acceptance",
+                               "--lio-home-plan-redesign", "-cj.ui.language.v1", "en"]
+        app.launch()
+        let receive = app.buttons["fixture.trip.day"]
+        XCTAssertTrue(receive.waitForExistence(timeout: 10))
+        let first = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.1").firstMatch
+        let second = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.2").firstMatch
+        XCTAssertFalse(first.exists)
+        XCTAssertFalse(second.exists)
+        XCTAssertFalse(app.staticTexts["Save not confirmed"].exists)
+        receive.tap()
+        XCTAssertTrue(first.waitForExistence(timeout: 4))
+        XCTAssertFalse(second.exists)
+        receive.tap()
+        XCTAssertTrue(second.waitForExistence(timeout: 4))
+    }
+
     private func exercisePlanCard(chinese: Bool) throws {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
