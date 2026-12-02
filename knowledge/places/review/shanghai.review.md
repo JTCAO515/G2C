@@ -15,7 +15,7 @@
 
 ### 上海浦东国际机场 · Shanghai Pudong International Airport  `pl_sh_pvg`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海浦东国际机场，迎宾大道6000号，31.142267,121.808682）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.shairport.com/gdjt/index.html
@@ -23,7 +23,7 @@
 
 ### 上海虹桥国际机场 · Shanghai Hongqiao International Airport  `pl_sh_sha`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海虹桥国际机场，虹桥路2550号，31.196029,121.339775）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.shairport.com/gdjt/index.html
@@ -31,7 +31,7 @@
 
 ### 上海虹桥站 · Shanghai Hongqiao Railway Station  `pl_sh_hongqiaozhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海虹桥站，新虹街道申贵路1500号，31.193964,121.320081）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html
@@ -39,7 +39,7 @@
 
 ### 上海南站 · Shanghai South Railway Station  `pl_sh_shanghainan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海南站，沪闵路9001号，31.153127,121.429462）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html
@@ -47,7 +47,7 @@
 
 ### 上海西站 · Shanghai West Railway Station  `pl_sh_shanghaixi`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海西站，桃浦路22号，31.262802,121.402379）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html
@@ -55,7 +55,7 @@
 
 ### 上海站 · Shanghai Railway Station  `pl_sh_shanghaizhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海站，秣陵路303号，31.24965,121.455768）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html
@@ -63,7 +63,7 @@
 
 ### 上海松江站 · Shanghai Songjiang Railway Station  `pl_sh_songjiang`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海松江站，松贤路100号(上海松江站地铁站1号口旁)，30.985097,121.228778）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Transportation/20250126/484b92f86eeb49d7b26086d25010d782.html
@@ -80,7 +80,7 @@
 
 ### 上海博物馆人民广场馆 · Shanghai Museum (People's Square)  `pl_sh_shangbo_renmin`
 - attraction/museum · main · 分数 36 · 黄浦区
-- 高德：未查询
+- 高德：名称一致（上海博物馆(人民广场馆)，人民大道201号，31.228231,121.47548）
 - 简介：到人民广场馆看美洲古代文明展 / See ancient American civilizations at the People's Square museum.
 - 开放时间：日场09:00–17:00，15:00停止入场。通常周一闭馆，国定节假日除外。夜场以馆方当期公告为准。
 - 来源：https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west
@@ -89,7 +89,7 @@
 
 ### 上海豫园 · Yu Garden  `pl_sh_yuyuan`
 - attraction/history · main · 分数 36 · 黄浦区
-- 高德：未查询
+- 高德：名称一致（上海豫园，福佑路168号，31.227714,121.492497）
 - 简介：走进豫园看江南园林的移步换景 / Follow winding paths through Yu Garden.
 - 开放时间：日间09:00–16:30，16:00停止入园。通常周一闭园，国家法定节假日除外。
 - 来源：https://www.yugarden.com.cn/page/ArticleView/message.html
@@ -134,7 +134,7 @@
 
 ### 上海博物馆东馆 · Shanghai Museum East  `pl_sh_shangbo_dongguan`
 - attraction/museum · main · 分数 34 · 浦东新区
-- 高德：未查询
+- 高德：名称一致（上海博物馆(东馆)，世纪大道1952号(上海科技馆地铁站8号口步行480米)，31.219913,121.538745）
 - 简介：在上博东馆近看青铜器等馆藏 / See bronzes and other collections at Shanghai Museum East.
 - 开放时间：—
 - 来源：https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html
@@ -152,7 +152,7 @@
 
 ### 上海乐高乐园 · LEGOLAND Shanghai Resort  `pl_sh_legaoleyuan`
 - attraction/experience · main · 分数 33 · 金山区
-- 高德：未查询
+- 高德：名称相近（上海乐高乐园度假区，乐缤路999号，30.884809,121.096085）
 - 简介：在上海乐高乐园看积木场景与亲子项目 / See brick-built scenes and rides at LEGOLAND Shanghai.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Latest-WhatsNew/20250707/2d867b704a814c1f8f162a5599eeb7c0.html
@@ -203,7 +203,7 @@
 
 ### 兰心餐厅（进贤路） · Lyceum Restaurant (Jinxian Road)  `pl_sh_lanxin_jinxian`
 - food/local_cuisine · main · 分数 31 · 黄浦区
-- 高德：未查询
+- 高德：名称相近（兰心餐厅(进贤路店)，进贤路130号(淮海中路地铁站3号口步行490米)，31.221665,121.459901）
 - 简介：想尝本帮家常菜，可以点红烧肉，春天有机会吃到腌笃鲜。 / Try home-style braised pork and look for bamboo shoot soup in spring.
 - 开放时间：11:00–14:00，17:00–21:00
 - 来源：https://english.shanghai.gov.cn/en-GlobalTasteinShanghai2026-LocalFlavors/20260509/3cb184e834064f4cbb1af26cfc34dc1e.html
@@ -221,7 +221,7 @@
 
 ### 上海普陀Moxy酒店 · Moxy Shanghai Putuo  `pl_sh_putuomoxy`
 - hotel/hotel · main · 分数 31 · 普陀区
-- 高德：未查询
+- 高德：名称一致（上海普陀Moxy酒店，澳门路409号(江宁路地铁站4号口步行410米)，31.24628,121.441068）
 - 简介：澳门路上的普陀门店，去上海站可先查酒店交通页。 / A Putuo hotel on Aomen Road, with English on the language list.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/shaxx-moxy-shanghai-putuo/overview/
@@ -229,7 +229,7 @@
 
 ### 上海浦西万怡酒店 · Courtyard by Marriott Shanghai Central  `pl_sh_puxiwanyi`
 - hotel/hotel · main · 分数 31 · 区未知
-- 高德：未查询
+- 高德：名称一致（上海浦西万怡酒店，恒丰路338号，31.242966,121.45526）
 - 简介：靠上海站及汉中路换乘，适合火车到上海的游客。 / A rail-friendly base between Shanghai Railway Station and Hanzhong Road.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/shapx-courtyard-shanghai-central/overview/
@@ -253,7 +253,7 @@
 
 ### 上海环球港 · Shanghai Global Harbor  `pl_sh_global_harbor_shop`
 - shopping/mall · main · 分数 30 · 普陀区
-- 高德：未查询
+- 高德：名称一致（上海月星环球港，中山北路3300号(金沙江路地铁站2号口步行50米)，31.233244,121.412625）
 - 简介：大型室内商场，适合雨天逛街与安排一顿饭。 / A large indoor mall for a rainy-day shopping trip and a meal.
 - 开放时间：—
 - 来源：https://www.shanghai.gov.cn/nw17239/20261109/dfa297c5611c4a22a83dbd713244d914.html
@@ -261,7 +261,7 @@
 
 ### 港汇恒隆广场 · Grand Gateway 66  `pl_sh_grand_gateway_retail`
 - shopping/mall · main · 分数 30 · 徐汇区
-- 高德：未查询
+- 高德：名称相近（上海港汇恒隆广场，虹桥路1号(地铁1号线12号出口)，31.194628,121.437217）
 - 简介：徐家汇一站式看时装、化妆品和生活用品。 / A Xujiahui stop for fashion, beauty products and everyday shopping.
 - 开放时间：—
 - 来源：https://www.hanglung.com/zh-cn/properties/mainland-properties/shanghai/grand-gateway-66/
@@ -269,7 +269,7 @@
 
 ### 兴业太古汇 · HKRI Taikoo Hui  `pl_sh_hkri_taikoo_hui`
 - shopping/mall · main · 分数 30 · 静安区
-- 高德：未查询
+- 高德：名称相近（兴业太古汇，石门一路288号，31.228926,121.463104）
 - 简介：逛南京西路时，可在这里集中看时装与生活品牌。 / Fashion and lifestyle stores in one stop on West Nanjing Road.
 - 开放时间：—
 - 来源：https://www.shanghai.gov.cn/nw17239/20260806/d59b6ca73d874620abaf66e537e405f0.html
@@ -277,7 +277,7 @@
 
 ### 上海国金中心商场 · Shanghai ifc mall  `pl_sh_shanghai_ifc_retail`
 - shopping/mall · main · 分数 30 · 浦东新区
-- 高德：未查询
+- 高德：名称一致（上海ifc商场，世纪大道8号(陆家嘴地铁站7号口旁)，31.236165,121.502326）
 - 简介：游览陆家嘴时，可顺路看国际服装和配饰。 / Browse international fashion and accessories while visiting Lujiazui.
 - 开放时间：—
 - 来源：https://www.shkp.com/zh-CN/our-business/mainland-and-other-properties/shanghai-ifc
@@ -285,7 +285,7 @@
 
 ### 正大广场 · Super Brand Mall  `pl_sh_super_brand_mall_pd`
 - shopping/mall · main · 分数 30 · 浦东新区
-- 高德：未查询
+- 高德：名称一致（正大广场，中国(上海)自由贸易试验区陆家嘴西路168号，31.236752,121.49917）
 - 简介：从陆家嘴江岸步行可达，集合日常零售和家庭休闲。 / Shops and family activities within walking distance of the Lujiazui riverfront.
 - 开放时间：—
 - 来源：https://www.shanghai.gov.cn/nw17239/20260813/283e5f83f3654b088130e465229f991b.html

@@ -6,7 +6,7 @@
 
 ### 成都武侯祠博物馆 · Wuhou Shrine Museum  `pl_cd_wuhouci`
 - attraction/history · main · 分数 54 · 武侯区
-- 高德：未查询
+- 高德：名称一致（成都武侯祠博物馆，武侯祠大街231号，30.646168,104.047992）
 - 简介：走武侯祠的红墙小路与三国祠院 / Follow red walls and Three Kingdoms stories at Wuhou Shrine.
 - 开放时间：文物区09:00–18:00，17:00停止入馆；延时及活动时段以馆方公告为准。
 - 来源：https://www.wuhouci.net.cn/pwxx
@@ -15,7 +15,7 @@
 
 ### 成都双流国际机场 · Chengdu Shuangliu International Airport  `pl_cd_ctu`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都双流国际机场，机场北二路，30.559807,103.951229）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=36
@@ -23,7 +23,7 @@
 
 ### 成都天府国际机场 · Chengdu Tianfu International Airport  `pl_cd_tfu`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都天府国际机场，芦葭镇空港大道，30.308016,104.446518）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60
@@ -31,7 +31,7 @@
 
 ### 成都东站 · Chengdu East Railway Station  `pl_cd_chengdudong`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都东站，邛崃山路333号，30.628779,104.140947）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=35
@@ -39,7 +39,7 @@
 
 ### 成都南站 · Chengdu South Railway Station  `pl_cd_chengdunan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都南站，天仁横街，30.60613,104.068469）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=35
@@ -55,7 +55,7 @@
 
 ### 双流机场站 · Shuangliu Airport Railway Station  `pl_cd_shuangliujichangzhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（双流机场站，成都双流国际机场T2航站楼B1-B2层，30.569214,103.956527）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=35
@@ -197,7 +197,7 @@
 
 ### 成都高新万豪万枫酒店 · Fairfield by Marriott Chengdu Hi-Tech Zone  `pl_cd_gaoxinwanfeng`
 - hotel/hotel · main · 分数 31 · 高新区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（成都高新万豪万枫酒店(世纪城新会展店)，吉龙路888号，30.540683,104.08718）
 - 简介：吉龙路的万枫，陆肖站可换乘地铁6号线。 / A southern Chengdu hotel with Luxiao on Line 6 listed for transport.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/overview/
@@ -231,7 +231,7 @@
 
 ### 成都太古里 · Taikoo Li Chengdu  `pl_cd_cd_taikoo_li_retail`
 - shopping/mall · main · 分数 30 · 锦江区
-- 高德：未查询
+- 高德：名称一致（成都太古里，中纱帽街8号，30.653358,104.083809）
 - 简介：可把街区逛店、喝咖啡和附近的大慈寺安排在半天。 / Open-air shopping lanes with a coffee stop and Daci Temple nearby.
 - 开放时间：—
 - 来源：https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/
@@ -255,7 +255,7 @@
 
 ### 成都东站福朋喜来登酒店 · Four Points by Sheraton Chengdu East Station  `pl_cd_dongzhanfupeng`
 - hotel/hotel · main · 分数 29 · 锦江区
-- 高德：未查询
+- 高德：名称一致（成都东站福朋喜来登酒店，百日红西路318号，30.603884,104.143065）
 - 简介：百日红西路门店，官网列海桐街地铁站与成都东站。 / An eastern Chengdu option with Haitong Street listed for metro access.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/
@@ -327,7 +327,7 @@
 
 ### TIVANO意大利餐厅 · TIVANO  `pl_cd_tivano_taiguli`
 - food/western · main · 分数 29 · 锦江区
-- 高德：未查询
+- 高德：名称一致（Tivano意大利餐厅，笔帖式街81号成都居舍酒店负一楼(春熙路太古里内)，30.651814,104.084844）
 - 简介：太古里附近的意式正餐选择，可以点手工意面。 / Try house-made pasta at this Italian restaurant near Taikoo Li.
 - 开放时间：午餐11:30–14:30，晚餐17:30–22:00。
 - 来源：https://www.upperhouse.com/en/chengdu/restaurants-and-bars/tivano/

@@ -355,7 +355,16 @@
       "intro_short_en": "Open-air shopping lanes with a coffee stop and Daci Temple nearby.",
       "intro_long_zh": "可把街区逛店、喝咖啡和附近的大慈寺安排在半天。按中文店名在大慈寺与春熙路之间定位。",
       "intro_long_en": "Open-air shopping lanes with a coffee stop and Daci Temple nearby. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.653358,
+          "lng": 104.083809
+        },
+        "amap_id": "B0FFF6X49V",
+        "amap_name": "成都太古里",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -674,7 +683,16 @@
         "Subway signs say 成都东客站. Railway tickets use 成都东 for the same rail hub.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.628779,
+          "lng": 104.140947
+        },
+        "amap_id": "B001C80DL2",
+        "amap_name": "成都东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -726,7 +744,16 @@
         "Before heading to the airport, check if your next leg is on the metro or a mainline train. Follow the signs for that service.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.60613,
+          "lng": 104.068469
+        },
+        "amap_id": "B001C8WIJI",
+        "amap_name": "成都南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -916,7 +943,16 @@
       "foreigner_tips_en": [
         "CTU means Shuangliu Airport. If switching airports, enter the full name of your next airport when getting directions."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.559807,
+          "lng": 103.951229
+        },
+        "amap_id": "B001C06GIA",
+        "amap_name": "成都双流国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1184,7 +1220,16 @@
           "https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.603884,
+          "lng": 104.143065
+        },
+        "amap_id": "B0M6DS6BGC",
+        "amap_name": "成都东站福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1394,7 +1439,16 @@
           "https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.540683,
+          "lng": 104.08718
+        },
+        "amap_id": "B0KG2STZW1",
+        "amap_name": "成都高新万豪万枫酒店(世纪城新会展店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2402,7 +2456,16 @@
         "Mainline trains and the terminal metro use separate entrances. Check which service is shown above the entrance.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.569214,
+          "lng": 103.956527
+        },
+        "amap_id": "B0FFFDQ5Y6",
+        "amap_name": "双流机场站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2590,7 +2653,16 @@
       "foreigner_tips_en": [
         "TFU means Tianfu Airport. Compare the airport codes on your tickets and allow extra travel time if they differ."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.308016,
+          "lng": 104.446518
+        },
+        "amap_id": "B0FFH0JJ8F",
+        "amap_name": "成都天府国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2839,7 +2911,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.651814,
+          "lng": 104.084844
+        },
+        "amap_id": "B0FFG7C7U4",
+        "amap_name": "Tivano意大利餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3036,7 +3117,16 @@
       "intro_long_en": "Follow red walls and Three Kingdoms stories at Wuhou Shrine. Learn who Liu Bei and Zhuge Liang were, then look for their stories in the buildings and inscriptions.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.646168,
+          "lng": 104.047992
+        },
+        "amap_id": "B001C07VJ2",
+        "amap_name": "成都武侯祠博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",

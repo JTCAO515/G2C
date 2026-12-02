@@ -4792,10 +4792,44 @@
         "intro_long_en": "A large indoor mall for a rainy-day shopping trip and a meal. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.233244,
+          "lng": 121.412625
+        },
+        "amap_id": "B0FFF00NQV",
+        "amap_name": "上海月星环球港",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFF00NQV",
+            "name": "上海月星环球港",
+            "address": "中山北路3300号(金沙江路地铁站2号口步行50米)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 31.233244,
+            "lng": 121.412625
+          },
+          {
+            "id": "B0FFICKYRL",
+            "name": "月星环球港",
+            "address": "凯旋北路与白兰路交叉口西80米",
+            "type": "商务住宅;商务住宅相关;商务住宅相关",
+            "lat": 31.235993,
+            "lng": 121.413869
+          },
+          {
+            "id": "B0FFG8F22Z",
+            "name": "月星环球购物广场(上海月星环球港店)",
+            "address": "中山北路3300号上海月星环球港B1层",
+            "type": "购物服务;商场;商场",
+            "lat": 31.231589,
+            "lng": 121.411664
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -4949,10 +4983,44 @@
         "intro_long_en": "A Xujiahui stop for fashion, beauty products and everyday shopping. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.194628,
+          "lng": 121.437217
+        },
+        "amap_id": "B00155QPSL",
+        "amap_name": "上海港汇恒隆广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B00155QPSL",
+            "name": "上海港汇恒隆广场",
+            "address": "虹桥路1号(地铁1号线12号出口)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 31.194628,
+            "lng": 121.437217
+          },
+          {
+            "id": "B0JAL9GB9P",
+            "name": "港汇恒隆广场南座",
+            "address": "华山路与虹桥路交叉口西北120米",
+            "type": "购物服务;商场;普通商场|购物服务;商场;购物中心",
+            "lat": 31.19457,
+            "lng": 121.43759
+          },
+          {
+            "id": "B0JRXMTB8K",
+            "name": "港汇恒隆广场北座",
+            "address": "虹桥路一号",
+            "type": "购物服务;商场;普通商场|购物服务;商场;购物中心",
+            "lat": 31.195053,
+            "lng": 121.436572
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -5613,10 +5681,44 @@
         "intro_long_en": "Fashion and lifestyle stores in one stop on West Nanjing Road. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.228926,
+          "lng": 121.463104
+        },
+        "amap_id": "B0FFG8S5RN",
+        "amap_name": "兴业太古汇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0FFG8S5RN",
+            "name": "兴业太古汇",
+            "address": "石门一路288号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 31.228926,
+            "lng": 121.463104
+          },
+          {
+            "id": "B00155IVGK",
+            "name": "上海恒隆广场",
+            "address": "南京西路1266号",
+            "type": "购物服务;商场;普通商场",
+            "lat": 31.227845,
+            "lng": 121.453484
+          },
+          {
+            "id": "B00155QIPB",
+            "name": "张园",
+            "address": "茂名北路258号(南京西路地铁站13号口步行50米)",
+            "type": "购物服务;商场;商场",
+            "lat": 31.227971,
+            "lng": 121.460064
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -6335,10 +6437,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.193964,
+          "lng": 121.320081
+        },
+        "amap_id": "B00155MPRL",
+        "amap_name": "上海虹桥站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155MPRL",
+            "name": "上海虹桥站",
+            "address": "新虹街道申贵路1500号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 31.193964,
+            "lng": 121.320081
+          },
+          {
+            "id": "B0FFG8S5RX",
+            "name": "上海虹桥站(北进站口)",
+            "address": "虹桥火车站地铁站北入口北100米",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 31.194597,
+            "lng": 121.320694
+          },
+          {
+            "id": "BV10039905",
+            "name": "虹桥火车站(地铁站)",
+            "address": "10号线;17号线;2号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 31.193987,
+            "lng": 121.31891
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -8041,10 +8177,28 @@
         "reservation_needed": false
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.221665,
+          "lng": 121.459901
+        },
+        "amap_id": "B00154YTJR",
+        "amap_name": "兰心餐厅(进贤路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B00154YTJR",
+            "name": "兰心餐厅(进贤路店)",
+            "address": "进贤路130号(淮海中路地铁站3号口步行490米)",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 31.221665,
+            "lng": 121.459901
+          }
+        ]
       },
       "score": {
         "total": 31,
@@ -8621,10 +8775,44 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.884809,
+          "lng": 121.096085
+        },
+        "amap_id": "B0JBLMU234",
+        "amap_name": "上海乐高乐园度假区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0JBLMU234",
+            "name": "上海乐高乐园度假区",
+            "address": "乐缤路999号",
+            "type": "体育休闲服务;休闲场所;游乐场",
+            "lat": 30.884809,
+            "lng": 121.096085
+          },
+          {
+            "id": "B0FFHOCF5U",
+            "name": "上海乐高探索中心",
+            "address": "大渡河路196号2层(长风公园地铁站3号口步行210米)",
+            "type": "体育休闲服务;休闲场所;游乐场|科教文化服务;培训机构;培训机构|体育休闲服务;娱乐场所;娱乐场所",
+            "lat": 31.223033,
+            "lng": 121.395777
+          },
+          {
+            "id": "B0LBL7PJTH",
+            "name": "上海乐高乐园酒店",
+            "address": "乐纷路188号",
+            "type": "住宿服务;住宿服务相关;住宿服务相关",
+            "lat": 30.883889,
+            "lng": 121.096905
+          }
+        ]
       },
       "score": {
         "total": 33,
@@ -11295,10 +11483,36 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.24628,
+          "lng": 121.441068
+        },
+        "amap_id": "B0L6L1GXV6",
+        "amap_name": "上海普陀Moxy酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0L6L1GXV6",
+            "name": "上海普陀Moxy酒店",
+            "address": "澳门路409号(江宁路地铁站4号口步行410米)",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 31.24628,
+            "lng": 121.441068
+          },
+          {
+            "id": "B0LUL15GA7",
+            "name": "MOXY·Cafe&Bistr",
+            "address": "澳门路与江宁路交叉口西南20米",
+            "type": "餐饮服务;咖啡厅;咖啡厅",
+            "lat": 31.246543,
+            "lng": 121.440901
+          }
+        ]
       },
       "score": {
         "total": 31,
@@ -11374,10 +11588,44 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.242966,
+          "lng": 121.45526
+        },
+        "amap_id": "B00155QBPQ",
+        "amap_name": "上海浦西万怡酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155QBPQ",
+            "name": "上海浦西万怡酒店",
+            "address": "恒丰路338号",
+            "type": "住宿服务;宾馆酒店;四星级宾馆",
+            "lat": 31.242966,
+            "lng": 121.45526
+          },
+          {
+            "id": "B0FFITJWKU",
+            "name": "上海浦西万怡酒店餐厅",
+            "address": "北站街道恒丰路338号上海浦西万怡酒店2楼",
+            "type": "餐饮服务;外国餐厅;外国餐厅",
+            "lat": 31.243045,
+            "lng": 121.455137
+          },
+          {
+            "id": "B0H12HAAVB",
+            "name": "上海浦西万怡酒店停车场(入口)",
+            "address": "上海浦西万怡酒店停车场(汉中路地铁站1号口步行360米)",
+            "type": "交通设施服务;停车场;停车场入口",
+            "lat": 31.243425,
+            "lng": 121.455217
+          }
+        ]
       },
       "score": {
         "total": 31,
@@ -11449,10 +11697,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.142267,
+          "lng": 121.808682
+        },
+        "amap_id": "B00151CD61",
+        "amap_name": "上海浦东国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00151CD61",
+            "name": "上海浦东国际机场",
+            "address": "迎宾大道6000号",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 31.142267,
+            "lng": 121.808682
+          },
+          {
+            "id": "B00156YM58",
+            "name": "上海浦东国际机场2号航站楼",
+            "address": "机场镇纬一路100号",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 31.151164,
+            "lng": 121.809373
+          },
+          {
+            "id": "B00156TJ8O",
+            "name": "上海浦东国际机场1号航站楼",
+            "address": "机场镇纬一路100号",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 31.149217,
+            "lng": 121.802352
+          }
+        ]
       },
       "score": {
         "total": 40,
@@ -14014,10 +14296,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.196029,
+          "lng": 121.339775
+        },
+        "amap_id": "B001559TVX",
+        "amap_name": "上海虹桥国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001559TVX",
+            "name": "上海虹桥国际机场",
+            "address": "虹桥路2550号",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 31.196029,
+            "lng": 121.339775
+          },
+          {
+            "id": "B00156OFI3",
+            "name": "上海虹桥国际机场1号航站楼",
+            "address": "虹桥路2550号(虹桥1号航站楼地铁站3号口步行200米)",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 31.195412,
+            "lng": 121.34726
+          },
+          {
+            "id": "B00156YASY",
+            "name": "上海虹桥国际机场2号航站楼",
+            "address": "申达一路1号",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 31.19418,
+            "lng": 121.328711
+          }
+        ]
       },
       "score": {
         "total": 40,
@@ -14088,10 +14404,44 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.219913,
+          "lng": 121.538745
+        },
+        "amap_id": "B0FFIFP90V",
+        "amap_name": "上海博物馆(东馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFIFP90V",
+            "name": "上海博物馆(东馆)",
+            "address": "世纪大道1952号(上海科技馆地铁站8号口步行480米)",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 31.219913,
+            "lng": 121.538745
+          },
+          {
+            "id": "B0M3LA27GO",
+            "name": "上海博物馆东馆青铜馆",
+            "address": "世纪大道1862号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 31.220025,
+            "lng": 121.538375
+          },
+          {
+            "id": "BV09301495",
+            "name": "上海博物馆东馆(公交站)",
+            "address": "上海博物馆人民广场-上海博物馆东馆便民定制公交",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 31.21946,
+            "lng": 121.539847
+          }
+        ]
       },
       "score": {
         "total": 34,
@@ -14171,10 +14521,44 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.228231,
+          "lng": 121.47548
+        },
+        "amap_id": "B001535BBC",
+        "amap_name": "上海博物馆(人民广场馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001535BBC",
+            "name": "上海博物馆(人民广场馆)",
+            "address": "人民大道201号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 31.228231,
+            "lng": 121.47548
+          },
+          {
+            "id": "BV09301496",
+            "name": "上海博物馆人民广场馆(公交站)",
+            "address": "上海博物馆人民广场-上海博物馆东馆便民定制公交",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 31.227499,
+            "lng": 121.476013
+          },
+          {
+            "id": "B00157917M",
+            "name": "上海人民广场",
+            "address": "人民大道185号",
+            "type": "风景名胜;公园广场;城市广场",
+            "lat": 31.228827,
+            "lng": 121.475213
+          }
+        ]
       },
       "score": {
         "total": 36,
@@ -14315,10 +14699,44 @@
         "intro_long_en": "Browse international fashion and accessories while visiting Lujiazui. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.236165,
+          "lng": 121.502326
+        },
+        "amap_id": "B00155LGJZ",
+        "amap_name": "上海ifc商场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155LGJZ",
+            "name": "上海ifc商场",
+            "address": "世纪大道8号(陆家嘴地铁站7号口旁)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 31.236165,
+            "lng": 121.502326
+          },
+          {
+            "id": "B0FFF5ATKC",
+            "name": "Birkenstock上海国金商场(上海ifc商场店)",
+            "address": "世纪大道8号上海国金中心D座LG1层LG1-6商铺",
+            "type": "购物服务;服装鞋帽皮具店;品牌服装店",
+            "lat": 31.235604,
+            "lng": 121.503375
+          },
+          {
+            "id": "B0MAMO72CS",
+            "name": "滨州IFC购物中心店",
+            "address": "铜仁路258号九安广场银座(静安寺地铁站6号口步行500米)",
+            "type": "购物服务;购物相关场所;购物相关场所",
+            "lat": 31.226625,
+            "lng": 121.450425
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -14746,10 +15164,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.153127,
+          "lng": 121.429462
+        },
+        "amap_id": "B00155DNI5",
+        "amap_name": "上海南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155DNI5",
+            "name": "上海南站",
+            "address": "沪闵路9001号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 31.153127,
+            "lng": 121.429462
+          },
+          {
+            "id": "B0FFH6SYBW",
+            "name": "上海南站(南进站口)",
+            "address": "上海南站地铁站2号口步行150米",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 31.152256,
+            "lng": 121.429771
+          },
+          {
+            "id": "B00154DPW4",
+            "name": "上海长途客运南站",
+            "address": "石龙路666号(上海南站地铁站2号口步行390米)",
+            "type": "交通设施服务;长途汽车站;长途汽车站",
+            "lat": 31.152591,
+            "lng": 121.433298
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -14813,10 +15265,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.262802,
+          "lng": 121.402379
+        },
+        "amap_id": "B00155KAZY",
+        "amap_name": "上海西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155KAZY",
+            "name": "上海西站",
+            "address": "桃浦路22号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 31.262802,
+            "lng": 121.402379
+          },
+          {
+            "id": "BV10024610",
+            "name": "上海西站(地铁站)",
+            "address": "(在建)20号线一期西段;11号线;15号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 31.262976,
+            "lng": 121.401407
+          },
+          {
+            "id": "B0FFGCEW3Y",
+            "name": "上海西站地下停车场",
+            "address": "桃浦路与兰溪路交叉口东北220米",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 31.262031,
+            "lng": 121.400315
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -14880,10 +15366,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.24965,
+          "lng": 121.455768
+        },
+        "amap_id": "B00155KSDE",
+        "amap_name": "上海站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155KSDE",
+            "name": "上海站",
+            "address": "秣陵路303号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 31.24965,
+            "lng": 121.455768
+          },
+          {
+            "id": "BV10024601",
+            "name": "上海火车站(地铁站)",
+            "address": "1号线;3号线;4号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 31.249632,
+            "lng": 121.457939
+          },
+          {
+            "id": "B00155KIZ1",
+            "name": "上海站南广场地下停车场",
+            "address": "秣陵路303号上海火车站",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 31.247677,
+            "lng": 121.454177
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -16025,10 +16545,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.985097,
+          "lng": 121.228778
+        },
+        "amap_id": "B0KD9R7XRY",
+        "amap_name": "上海松江站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0KD9R7XRY",
+            "name": "上海松江站",
+            "address": "松贤路100号(上海松江站地铁站1号口旁)",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.985097,
+            "lng": 121.228778
+          },
+          {
+            "id": "B0KKRS00IK",
+            "name": "上海松江站P1停车场",
+            "address": "上海松江站服务中心B1、B2层",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.983937,
+            "lng": 121.229491
+          },
+          {
+            "id": "B0KK75GW37",
+            "name": "上海松江站(北区西进站口)",
+            "address": "盐仓路(上海松江站地铁站2号口步行50米)",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 30.986059,
+            "lng": 121.227461
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -16333,10 +16887,44 @@
         "intro_long_en": "Shops and family activities within walking distance of the Lujiazui riverfront. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.236752,
+          "lng": 121.49917
+        },
+        "amap_id": "B00155L44U",
+        "amap_name": "正大广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155L44U",
+            "name": "正大广场",
+            "address": "中国(上海)自由贸易试验区陆家嘴西路168号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 31.236752,
+            "lng": 121.49917
+          },
+          {
+            "id": "B0MUV9XK55",
+            "name": "正大广场西区",
+            "address": "陆家嘴西路与陆家嘴环路交叉口西南120米",
+            "type": "商务住宅;住宅区;住宅小区",
+            "lat": 31.23705,
+            "lng": 121.49905
+          },
+          {
+            "id": "B0MD648JUT",
+            "name": "正大广场东区",
+            "address": "名商路与陆家嘴环路交叉口西北60米",
+            "type": "商务住宅;住宅区;住宅小区",
+            "lat": 31.236875,
+            "lng": 121.500075
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -19856,10 +20444,44 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.227714,
+          "lng": 121.492497
+        },
+        "amap_id": "B00155MF55",
+        "amap_name": "上海豫园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00155MF55",
+            "name": "上海豫园",
+            "address": "福佑路168号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 31.227714,
+            "lng": 121.492497
+          },
+          {
+            "id": "BV10030419",
+            "name": "豫园(地铁站)",
+            "address": "10号线;14号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 31.228005,
+            "lng": 121.487426
+          },
+          {
+            "id": "B0FFHMPOC1",
+            "name": "豫园检票处",
+            "address": "福佑路168号上海豫园(豫园地铁站7号口步行450米)",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 31.227089,
+            "lng": 121.491803
+          }
+        ]
       },
       "score": {
         "total": 36,

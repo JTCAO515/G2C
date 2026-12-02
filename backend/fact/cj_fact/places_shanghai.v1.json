@@ -777,7 +777,16 @@
       "intro_short_en": "A large indoor mall for a rainy-day shopping trip and a meal.",
       "intro_long_zh": "大型室内商场，适合雨天逛街与安排一顿饭。按中文店名在中山北路3300号定位。",
       "intro_long_en": "A large indoor mall for a rainy-day shopping trip and a meal. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.233244,
+          "lng": 121.412625
+        },
+        "amap_id": "B0FFF00NQV",
+        "amap_name": "上海月星环球港",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -828,7 +837,16 @@
       "intro_short_en": "A Xujiahui stop for fashion, beauty products and everyday shopping.",
       "intro_long_zh": "徐家汇一站式看时装、化妆品和生活用品。按中文店名在虹桥路1号定位。",
       "intro_long_en": "A Xujiahui stop for fashion, beauty products and everyday shopping. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.194628,
+          "lng": 121.437217
+        },
+        "amap_id": "B00155QPSL",
+        "amap_name": "上海港汇恒隆广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -882,7 +900,16 @@
       "intro_short_en": "Fashion and lifestyle stores in one stop on West Nanjing Road.",
       "intro_long_zh": "逛南京西路时，可在这里集中看时装与生活品牌。按中文店名在南京西路789号定位。",
       "intro_long_en": "Fashion and lifestyle stores in one stop on West Nanjing Road. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.228926,
+          "lng": 121.463104
+        },
+        "amap_id": "B0FFG8S5RN",
+        "amap_name": "兴业太古汇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -933,7 +960,16 @@
         "From Hongqiao Airport, look for signs to Hongqiao Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.193964,
+          "lng": 121.320081
+        },
+        "amap_id": "B00155MPRL",
+        "amap_name": "上海虹桥站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -985,7 +1021,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": false,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.221665,
+          "lng": 121.459901
+        },
+        "amap_id": "B00154YTJR",
+        "amap_name": "兰心餐厅(进贤路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1042,7 +1087,16 @@
       "intro_long_en": "See brick-built scenes and rides at LEGOLAND Shanghai. Group model displays and rides into separate stops so children have time to explore both.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.884809,
+          "lng": 121.096085
+        },
+        "amap_id": "B0JBLMU234",
+        "amap_name": "上海乐高乐园度假区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1106,7 +1160,16 @@
           "https://www.marriott.com/en-us/hotels/shaxx-moxy-shanghai-putuo/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.24628,
+          "lng": 121.441068
+        },
+        "amap_id": "B0L6L1GXV6",
+        "amap_name": "上海普陀Moxy酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1170,7 +1233,16 @@
           "https://www.marriott.com/en-us/hotels/shapx-courtyard-shanghai-central/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.242966,
+          "lng": 121.45526
+        },
+        "amap_id": "B00155QBPQ",
+        "amap_name": "上海浦西万怡酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1230,7 +1302,16 @@
       "foreigner_tips_en": [
         "For a transfer between airports, check the PVG and SHA codes on your tickets and leave time to reach the next terminal and clear security again."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.142267,
+          "lng": 121.808682
+        },
+        "amap_id": "B00151CD61",
+        "amap_name": "上海浦东国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2105,7 +2186,16 @@
       "foreigner_tips_en": [
         "Hongqiao's railway station and airport are separate stops in the same hub. Tell your driver which airport terminal you need."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.196029,
+          "lng": 121.339775
+        },
+        "amap_id": "B001559TVX",
+        "amap_name": "上海虹桥国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2164,7 +2254,16 @@
       "intro_long_en": "See bronzes and other collections at Shanghai Museum East. Choose a few collections by material or period to keep a visit to this large museum manageable.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.219913,
+          "lng": 121.538745
+        },
+        "amap_id": "B0FFIFP90V",
+        "amap_name": "上海博物馆(东馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2223,7 +2322,16 @@
       "intro_long_en": "Through November 14, 2027, the People's Square site hosts only its exhibition on ancient American civilizations. For the permanent collections and other special exhibitions, visit Shanghai Museum East in Pudong.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.228231,
+          "lng": 121.47548
+        },
+        "amap_id": "B001535BBC",
+        "amap_name": "上海博物馆(人民广场馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2276,7 +2384,16 @@
       "intro_short_en": "Browse international fashion and accessories while visiting Lujiazui.",
       "intro_long_zh": "游览陆家嘴时，可顺路看国际服装和配饰。按中文店名在世纪大道8号定位。",
       "intro_long_en": "Browse international fashion and accessories while visiting Lujiazui. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.236165,
+          "lng": 121.502326
+        },
+        "amap_id": "B00155LGJZ",
+        "amap_name": "上海ifc商场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2327,7 +2444,16 @@
         "Show your driver the Chinese station name on your ticket. Saying “Shanghai station” alone can be confusing.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.153127,
+          "lng": 121.429462
+        },
+        "amap_id": "B00155DNI5",
+        "amap_name": "上海南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2378,7 +2504,16 @@
         "Changing stations in Shanghai? Check whether your next ticket says Shanghai West Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.262802,
+          "lng": 121.402379
+        },
+        "amap_id": "B00155KAZY",
+        "amap_name": "上海西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2429,7 +2564,16 @@
         "A ticket marked 上海 usually means Shanghai Railway Station. Confirm against your booking.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.24965,
+          "lng": 121.455768
+        },
+        "amap_id": "B00155KSDE",
+        "amap_name": "上海站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2480,7 +2624,16 @@
         "Select 上海松江站 when getting directions and leave enough time for the trip from central Shanghai.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.985097,
+          "lng": 121.228778
+        },
+        "amap_id": "B0KD9R7XRY",
+        "amap_name": "上海松江站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2530,7 +2683,16 @@
       "intro_short_en": "Shops and family activities within walking distance of the Lujiazui riverfront.",
       "intro_long_zh": "从陆家嘴江岸步行可达，集合日常零售和家庭休闲。按中文店名在陆家嘴西路168号定位。",
       "intro_long_en": "Shops and family activities within walking distance of the Lujiazui riverfront. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.236752,
+          "lng": 121.49917
+        },
+        "amap_id": "B00155L44U",
+        "amap_name": "正大广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2596,7 +2758,16 @@
       "intro_long_en": "Follow winding paths through Yu Garden. Look through a patterned window at rockwork or a pond, then walk around to see how the view changes.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.227714,
+          "lng": 121.492497
+        },
+        "amap_id": "B00155MF55",
+        "amap_name": "上海豫园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
