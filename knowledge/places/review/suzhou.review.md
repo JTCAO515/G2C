@@ -221,14 +221,6 @@
 
 ## 第 2 批
 
-### 回香楼清真餐厅 · Huixianglou Halal Restaurant  `pl_su_huixianglou_beiju`
-- food/halal · main · 分数 48 · 姑苏区
-- 高德：名称一致（回香楼清真餐厅，北局2弄20号，31.309343,120.624264）
-- 简介：在观前商圈的北局二弄吃清真羊肉菜。 / Find halal lamb dishes in the lane off the Guanqian shopping area.
-- 开放时间：—
-- 来源：https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 虎丘山风景名胜区 · Tiger Hill Scenic Area  `pl_su_huqiu`
 - attraction/history · main · 分数 48 · 姑苏区
 - 高德：名称一致（虎丘山风景区，山塘街898号，31.334584,120.580016）
@@ -429,6 +421,14 @@
 - 简介：在金鸡湖片区，可以把商场购物和用餐排在一起。 / An indoor shopping and dining break near Jinji Lake.
 - 开放时间：—
 - 来源：https://www.capitaland.com/sg/en/lease/businesspark-industrial-logistics2/campaign/global-property-listing/integrateddevelopment-urbandevelopment/suzhou-center-mall--suzhou-center-office.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 回香楼清真餐厅 · Huixianglou Halal Restaurant  `pl_su_huixianglou_beiju`
+- food/halal · main · 分数 43 · 姑苏区
+- 高德：名称一致（回香楼清真餐厅，北局2弄20号，31.309343,120.624264）
+- 简介：在观前商圈北局二弄找这家清真餐厅。 / Find this halal restaurant on Beiju Lane 2 near Guanqian.
+- 开放时间：—
+- 来源：https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 退思园 · Retreat and Reflection Garden  `pl_su_tuisiyuan`

@@ -4708,24 +4708,23 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.chinabound.cn/s/202605/07/WS6a02895b498e36855033c81a/a-foodies-map-of-suzhou-top-picks-for-traditional-halal-and-vegetarian-dining.html"
+            "https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml"
           ]
         },
         "official_url": "https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml",
         "sources": [
-          "https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml",
-          "https://www.chinabound.cn/s/202605/07/WS6a02895b498e36855033c81a/a-foodies-map-of-suzhou-top-picks-for-traditional-halal-and-vegetarian-dining.html"
+          "https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": "市级共建入境旅游平台明确列为清真餐厅，并公开人均参考区间 40–80 元。",
+        "notes": "苏州市民族宗教事务局按观前商圈的清真餐厅介绍该实体。",
         "subcategory": "halal",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在观前商圈的北局二弄吃清真羊肉菜。",
-        "intro_short_en": "Find halal lamb dishes in the lane off the Guanqian shopping area.",
-        "intro_long_zh": "从观前商圈往北局二弄20号找回香楼。看店内菜单挑烤羊肉或鱼菜，口味和配料可先询问店员。",
-        "intro_long_en": "Head to 20 Beiju Lane 2 near Guanqian. Look for grilled lamb or fish dishes, and ask staff about seasoning or ingredients if needed.",
+        "intro_short_zh": "在观前商圈北局二弄找这家清真餐厅。",
+        "intro_short_en": "Find this halal restaurant on Beiju Lane 2 near Guanqian.",
+        "intro_long_zh": "从观前商圈走到北局二弄20号，按清真招牌找回香楼。可以先请店员确认菜单和配料。",
+        "intro_long_en": "Walk to 20 Beiju Lane 2 near Guanqian and look for the restaurant’s halal sign. Ask staff about the menu and ingredients.",
         "cuisine_zh": "清真菜、苏式鱼菜",
         "price_per_person_cny": null,
         "english_menu": null,
@@ -4758,11 +4757,11 @@
         ]
       },
       "score": {
-        "total": 48,
+        "total": 43,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 10,
+          "sources": 5,
           "complete": 6,
           "amap": 20
         },
@@ -12236,14 +12235,14 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.chinabound.cn/suzhou/shuangta-market"
+            "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml"
           ]
         },
         "official_url": "https://www.gusu.gov.cn/gsq/fhgs/202604/a0e9605d52a849ee8163697e721823fb.shtml",
         "sources": [
           "https://www.gusu.gov.cn/gsq/fhgs/202604/a0e9605d52a849ee8163697e721823fb.shtml",
           "https://www.suzhou.gov.cn/gsbdbwlyjc/ygou/202008/94234b8d2109402b9d17222712494b7a.shtml",
-          "https://www.chinabound.cn/suzhou/shuangta-market",
+          "https://zfcjj.suzhou.gov.cn/szszjj/gzdt/202309/de4fa992b3fe4bdb97cf6ddfb4a614f2.shtml",
           "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml"
         ],
         "checked_on": "2026-12-02",
