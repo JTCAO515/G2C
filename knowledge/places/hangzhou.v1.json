@@ -1,0 +1,1430 @@
+{
+  "version": "g2c-places.1",
+  "city": "hangzhou",
+  "places": [
+    {
+      "id": "pl_hz_caizhizhai_yanan",
+      "city": "hangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "采芝斋（延安路）",
+      "name_en": "Caizhizhai, Yan’an Road",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上城区延安路217号",
+      "address_en": null,
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/843d9c9bbc13478492323e81d95bafec"
+        ]
+      },
+      "official_url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/843d9c9bbc13478492323e81d95bafec",
+      "sources": [
+        "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/843d9c9bbc13478492323e81d95bafec",
+        "https://www.hzarchives.org.cn/info/6876"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "time_honored_brand",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在延安路的杭州老字号找藕粉、麻酥糖和糕点",
+      "intro_short_en": "Find lotus-root starch and traditional sweets at Caizhizhai on Yan’an Road",
+      "intro_long_zh": "在延安路的杭州老字号找藕粉、麻酥糖和糕点。买手信时可先看包装上的配料和保存方式。",
+      "intro_long_en": "Find lotus-root starch and traditional sweets at Caizhizhai on Yan’an Road. If buying a gift, check the ingredients and storage instructions on the packet.",
+      "location": {
+        "gcj02": {
+          "lat": 30.252668,
+          "lng": 120.164015
+        },
+        "amap_id": "B023B084LY",
+        "amap_name": "采芝斋(延安路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务部老字号馆列延安路店和糕点，市档案馆列延安路217号，高德 exact 指该专营店。"
+      }
+    },
+    {
+      "id": "pl_hz_chaye_bowuguan",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中国茶叶博物馆双峰馆区",
+      "name_en": "China National Tea Museum, Shuangfeng Site",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州市西湖区龙井路88号",
+      "address_en": null,
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.teamuseum.cn/mobile/basicIntroduction.htm",
+      "sources": [
+        "https://www.teamuseum.cn/mobile/basicIntroduction.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "09:00–16:30；周二闭馆，节假日照常开放。",
+      "hours_source": "https://www.teamuseum.cn/mobile/basicIntroduction.htm",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          2
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在茶园旁看制茶工具和饮茶习惯",
+      "intro_short_en": "Tea fields surround a museum of utensils and brewing traditions",
+      "intro_long_zh": "在茶园旁看制茶工具和饮茶习惯。逛馆时可从不同茶类的制作对比入手，再看茶桌与器具。附近茶田适合顺路散步。",
+      "intro_long_en": "Tea fields surround a museum of utensils and brewing traditions. Compare how different teas are made, then look at the utensils and ways of serving them. The nearby fields extend the visit outdoors.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.232381,
+          "lng": 120.120532
+        },
+        "amap_id": "B023B13PFT",
+        "amap_name": "中国茶叶博物馆(双峰馆区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方参观指南和高德 exact 均为双峰馆区龙井路88号，已与龙井馆区分。"
+      }
+    },
+    {
+      "id": "pl_hz_deshougong",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南宋德寿宫遗址博物馆",
+      "name_en": "Southern Song Deshou Palace Ruins Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上城区望江路228–264号",
+      "address_en": null,
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm",
+      "sources": [
+        "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm",
+        "https://ql.hangzhou.gov.cn/col/col1229597834/art/2026/art_d14f8d4bf3c7488489e8868877ae5ec0.html",
+        "https://hznews.hangzhou.com.cn/wenti/content/2026-09/23/content_9314134.htm",
+        "https://www.hzsc.com.cn/content/content_9923410.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:30–17:00，16:30停止入馆；周一闭馆，法定节假日另行公告。",
+      "hours_source": "https://www.hzsc.com.cn/content/content_9923410.html",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从玻璃步道俯看南宋宫殿的地基和排水遗迹",
+      "intro_short_en": "Look down through glass at the foundations of a Southern Song palace",
+      "intro_long_zh": "从玻璃步道俯看南宋宫殿的地基和排水遗迹。先到重华宫遗址展区看发掘面，再看展馆如何用器物解释当时的宫廷生活。 个人可持护照现场登记；团体需先预约。",
+      "intro_long_en": "Look down through glass at the foundations of a Southern Song palace. Start with the excavated Chonghua Hall area, then see objects that explain life at court. Individual visitors can register on arrival with a passport. Groups book in advance.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.238678,
+          "lng": 120.173273
+        },
+        "amap_id": "B0HGNGK3FG",
+        "amap_name": "南宋德寿宫遗址博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府英文发布、侨联实地记录及2026场馆介绍确认遗址和望江路228–264号。高德 exact 选博物馆主体。 采用上城区融媒体中心刊载的馆方2026年8月公告。个人免预约，护照持有人可现场登记；团体仍需预约。"
+      }
+    },
+    {
+      "id": "pl_hz_exp_hangzhou_cuisine_museum_tasting",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国杭帮菜博物馆饮食体验",
+      "name_en": "Hangzhou Cuisine Culture at the Cuisine Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上城区虎玉路9号中国杭帮菜博物馆",
+      "address_en": null,
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ehangzhou.gov.cn/2018-08/15/c_271654.htm",
+          "https://ywhz.hangzhou.com.cn/scms/content/content_6218751.htm"
+        ]
+      },
+      "official_url": "https://www.ehangzhou.gov.cn/2018-08/15/c_271654.htm",
+      "sources": [
+        "https://www.ehangzhou.gov.cn/2018-08/15/c_271654.htm",
+        "https://ywhz.hangzhou.com.cn/scms/content/content_6218751.htm",
+        "https://ehangzhou.gov.cn/2019-12/03/c_269389_2.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "food_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "先看杭州菜的展陈，再到虎玉路同址餐厅按菜单点菜",
+      "intro_short_en": "Pair a museum visit with a Hangzhou meal at the same site",
+      "intro_long_zh": "在虎玉路的展馆看杭帮菜的食材和摆盘，再到同址餐厅点当日供应的菜。餐食另点，出发前可以先问餐厅营业安排。",
+      "intro_long_en": "See how Hangzhou dishes are presented in the museum, then order from the menu at the restaurant on the same site. Check meal service before you go.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.207933,
+          "lng": 120.142503
+        },
+        "amap_id": "B0FFGAQZD8",
+        "amap_name": "中国杭帮菜博物馆(虎玉路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "政府英文馆介及公共文旅资料确认博物馆与餐饮体验，虎玉路9号。高德选择同址餐厅，记录适用对象为另点餐食的体验。"
+      }
+    },
+    {
+      "id": "pl_hz_exp_hz_songcheng_stage",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "杭州宋城《宋城千古情》",
+      "name_en": "The Romance of the Song Dynasty at Hangzhou Songcheng",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市西湖区之江路148号杭州宋城",
+      "address_en": null,
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.songcn.com/park/1"
+        ]
+      },
+      "official_url": "https://www.songcn.com/show",
+      "sources": [
+        "https://www.songcn.com/park/1",
+        "https://www.songcn.com/show",
+        "https://www.songcn.com/contact"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在宋城剧场用舞台故事看杭州传说。",
+      "intro_short_en": "See Hangzhou legends staged at Songcheng.",
+      "intro_long_zh": "宋城把良渚、梁祝、白蛇等题材编入舞台表演。购票时核对剧场、场次和景区入场套票。",
+      "intro_long_en": "This stage show draws on several local stories, including the Legend of the White Snake. Confirm the seat and park access before booking.",
+      "booking": "required",
+      "booking_channel_zh": "宋城景区官网官方票务",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.169685,
+          "lng": 120.097153
+        },
+        "amap_id": "B0I1310PMW",
+        "amap_name": "宋城-千古情",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营方确认千古情演出及之江路148号。高德 weak 对应同址剧场，出发前可核当日场次。"
+      }
+    },
+    {
+      "id": "pl_hz_exp_hz_tea_museum_learning",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国茶叶博物馆双峰茶学堂",
+      "name_en": "China National Tea Museum Learning Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西湖区龙井路88号中国茶叶博物馆双峰馆区",
+      "address_en": null,
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.teamuseum.cn/news/learning.htm"
+        ]
+      },
+      "official_url": "https://www.teamuseum.cn/news/learning.htm",
+      "sources": [
+        "https://www.teamuseum.cn/news/learning.htm",
+        "https://www.teamuseum.cn/mobile/basicIntroduction.htm",
+        "https://www.teamuseum.cn/message/detail.htm?id=8469",
+        "https://www.teamuseum.cn/activity_detail.htm?id=8432"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": "双峰馆区09:00–16:30，周二闭馆（法定节假日除外）；茶学堂按报名场次。",
+      "hours_source": "https://www.teamuseum.cn/mobile/basicIntroduction.htm",
+      "intro_short_zh": "在中茶博双峰馆区找茶学堂，了解茶类和冲泡。",
+      "intro_short_en": "Explore brewing and tea varieties at the museum’s Shuangfeng learning centre.",
+      "intro_long_zh": "去龙井路88号的双峰馆区，按馆方当期安排选择品饮或冲泡课。若需要英文讲解，请在报名时向馆方询问。",
+      "intro_long_en": "Go to the Shuangfeng campus at 88 Longjing Road. Ask about current tasting or brewing sessions and whether English guidance is available.",
+      "booking": null,
+      "booking_channel_zh": "中国茶叶博物馆学茶中心",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.232381,
+          "lng": 120.120532
+        },
+        "amap_id": "B023B13PFT",
+        "amap_name": "中国茶叶博物馆(双峰馆区)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "官网列茶学堂体验项目，近期国际代表团在同一双峰馆区参加茶礼活动；高德双峰馆与官方龙井路88号吻合，排除翁家山龙井馆。 馆方公开双峰馆址及馆区开放时段，茶学堂课程按活动报名时间，未把展馆时间写成课堂时间。"
+      }
+    },
+    {
+      "id": "pl_hz_greentea_xihu_flagship",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "绿茶餐厅（三潭印月·西湖总店）",
+      "name_en": "Green Tea Restaurant, West Lake Flagship",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西湖街道圣塘景区2号-1",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.china-greentea.com.cn/store-layout"
+        ]
+      },
+      "official_url": "https://www.china-greentea.com.cn/store-layout",
+      "sources": [
+        "https://www.china-greentea.com.cn/store-layout",
+        "https://www.china-greentea.com.cn/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在西湖六公园附近找绿茶西湖总店，适合几人分着点菜。",
+      "intro_short_en": "Find the Green Tea flagship near West Lake Park No. 6 and share a few dishes.",
+      "intro_long_zh": "从湖边六公园往圣塘景区走，这家在2号-1。绿茶在杭州有多家门店，前往时核对西湖总店和圣塘门牌。",
+      "intro_long_en": "Look for the Shengtang address by West Lake Park No. 6. Green Tea has several Hangzhou branches, so check the address when navigating.",
+      "cuisine_zh": "新浙菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.257779,
+          "lng": 120.157824
+        },
+        "amap_id": "B0LAORMGUE",
+        "amap_name": "绿茶餐厅(三潭印月·西湖总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营方门店名录和高德 exact 均列三潭印月西湖总店及圣塘景区2号-1。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhou_bowuguan",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "杭州博物馆",
+      "name_en": "Hangzhou Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "粮道山18号",
+      "address_en": null,
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ehangzhou.gov.cn/2020-08/12/c_271704.htm",
+        "https://www.ccgp.gov.cn/cggg/dfgg/zbgg/202607/t20260708_26893498.htm",
+        "https://edu.hangzhou.com.cn/2024rdzt/zdagzyjd/content/content_8763527.html?k=0",
+        "https://www.sina.cn/news/detail/5319920808102412.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "09:00–16:30，16:00停止入馆；周二闭馆，法定节假日以馆方公告为准。",
+      "hours_source": "https://edu.hangzhou.com.cn/2024rdzt/zdagzyjd/content/content_8763527.html?k=0",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在吴山边看杭州出土的陶器、钱币和玉器",
+      "intro_short_en": "See pottery, coins and jade at this museum near Wushan",
+      "intro_long_zh": "在吴山边看杭州出土的陶器、钱币和玉器。展柜里的老物件讲了杭州如何发展成一座城市，逛完可以步行去清河坊。",
+      "intro_long_en": "See pottery, coins and jade at this museum near Wushan. The collections trace how Hangzhou grew over time. Afterward, walk to nearby Hefang Street.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.239091,
+          "lng": 120.166525
+        },
+        "amap_id": "B0FFFWQGI8",
+        "amap_name": "杭州博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "政府采购公告确认杭州博物馆粮道山18号，市府外语馆介列常设收藏，高德 exact 指杭州博物馆。 杭州网场馆指引及馆方2026年7月恢复开放通知均列周二闭馆，通常09:00–16:30，16:00停止入馆。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhoudong",
+      "city": "hangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "杭州东站",
+      "name_en": "Hangzhou East Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区天城路杭州东站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.ehangzhou.gov.cn/2018-06/15/c_274611.htm",
+      "sources": [
+        "https://www.ehangzhou.gov.cn/2018-06/15/c_274611.htm",
+        "https://www.hzzx.gov.cn/cshz/content/2026-08/25/content_9288884.htm",
+        "https://www.ehangzhou.gov.cn/2022-09/22/c_281784_2.htm",
+        "https://www.ehangzhou.gov.cn/2024-04/11/c_289288.htm",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "铁路站可换乘地铁1号线或4号线。",
+        "搭19号线需按标识前往火车东站（东广场），可去机场或杭州西站。"
+      ],
+      "to_city_en": [
+        "Follow the metro signs for Lines 1 and 4 from the railway station.",
+        "For Line 19 to the airport or Hangzhou West, follow signs for the East Square metro stop."
+      ],
+      "foreigner_tips_zh": [
+        "订车时给司机看「杭州东站」，并对照车票与站口指引。",
+        "乘车带好购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Show 杭州东站 when arranging a ride and check which entrance serves your train.",
+        "Bring the passport you used to book your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 30.290846,
+          "lng": 120.212605
+        },
+        "amap_id": "B023B08WDR",
+        "amap_name": "杭州东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅与高德 exact 同指上城区天城路杭州东站。道路门牌有不同写法，保留站名和街道。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhounan",
+      "city": "hangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "杭州南站",
+      "name_en": "Hangzhou South Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市萧山区站前路杭州南站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.hzzx.gov.cn/cshz/content/2020-07/10/content_7771707_2.htm",
+      "sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2020-07/10/content_7771707_2.htm",
+        "https://www.ehangzhou.gov.cn/2018-06/15/c_274611.htm",
+        "https://www.sheto.gov.hk/filemanager/content/pdf/sc/SHETO-Hangzhou-Guide.pdf",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "按站内标识换乘地铁5号线火车南站站。"
+      ],
+      "to_city_en": [
+        "Follow the signs to Metro Line 5 at South Railway Station."
+      ],
+      "foreigner_tips_zh": [
+        "杭州南站在萧山，出发前核对票面是否标「杭州南」。",
+        "进站请备好购票用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Hangzhou South is in Xiaoshan. Check your ticket for 杭州南 before setting out.",
+        "Have the original passport you used to book ready at the entrance."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 30.17264,
+          "lng": 120.295589
+        },
+        "amap_id": "B0FFFYUWRA",
+        "amap_name": "杭州南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅、铁路确认萧山站前路杭州南站与地铁5号线。高德 exact 为同站。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhouxi",
+      "city": "hangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "杭州西站",
+      "name_en": "Hangzhou West Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市余杭区仓前街道杭州西站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.hzzx.gov.cn/cshz/content/2026-08/25/content_9288884.htm",
+      "sources": [
+        "https://www.hzzx.gov.cn/cshz/content/2026-08/25/content_9288884.htm",
+        "https://www.ehangzhou.gov.cn/2022-09/22/c_281784_2.htm",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "从火车西站地铁站可搭3号线或19号线。",
+        "机场方向可搭19号线。去西溪湿地时，按计划游览的入口选择站。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 3 or 19 from West Railway Station.",
+        "Take Line 19 for the airport. For Xixi Wetland, pick a metro stop based on the entrance you plan to use."
+      ],
+      "foreigner_tips_zh": [
+        "票面为「杭州西」时，用「杭州西站」确认出发地点。",
+        "请携带购买车票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "If your ticket says 杭州西, check that your map or taxi is taking you to Hangzhou West Railway Station.",
+        "Keep the original passport you bought the ticket with ready for entry."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 30.297932,
+          "lng": 119.986781
+        },
+        "amap_id": "B0FFKDI9UX",
+        "amap_name": "杭州西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅与枢纽管委会确认余杭仓前杭州西站；高德 exact 同址，保留现行3、19号线。"
+      }
+    },
+    {
+      "id": "pl_hz_hangzhouzhan",
+      "city": "hangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "杭州站",
+      "name_en": "Hangzhou Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区环城东路1号杭州站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://kyfw.12306.cn/mormhweb/czyd/zj/hz/201001/t20100112_1581.html",
+      "sources": [
+        "https://kyfw.12306.cn/mormhweb/czyd/zj/hz/201001/t20100112_1581.html",
+        "https://www.mtr.com.hk/archive/corporate/en/consultancy/HZMTR%20route%20map.pdf",
+        "https://www.ehangzhou.gov.cn/2018-06/15/c_274611.htm",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁可按「城站」找1号线。"
+      ],
+      "to_city_en": [
+        "For Metro Line 1, follow signs for Chengzhan."
+      ],
+      "foreigner_tips_zh": [
+        "车票如果只写「杭州」，定位请用「杭州站」或「城站」。",
+        "请携带购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "If the ticket just says 杭州, look for 杭州站 or 城站 in your map app.",
+        "Carry the original passport you used for booking."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 30.243482,
+          "lng": 120.18286
+        },
+        "amap_id": "B023B07ERI",
+        "amap_name": "杭州站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路12306、市文旅和高德 exact 均指环城东路1号杭州站（城站）。"
+      }
+    },
+    {
+      "id": "pl_hz_hgh",
+      "city": "hangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "杭州萧山国际机场",
+      "name_en": "Hangzhou Xiaoshan International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市萧山区杭州萧山国际机场",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.hzairport.com/en/guide/metro.html",
+      "sources": [
+        "https://www.hzairport.com/en/guide/metro.html",
+        "https://www.hzairport.com/shopping/index/poscate/restaurant.html",
+        "https://www.ehangzhou.gov.cn/2025-07/04/c_294179.htm",
+        "https://www.ehangzhou.gov.cn/2022-09/22/c_281784_2.htm",
+        "https://www.hzairport.com/mobile/notice/detail/id/129.html",
+        "https://www.hzairport.com/mobile/guide/subway.html",
+        "https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_45b445b4847b41ebb5dd7130e25ed7d5.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "HGH",
+      "terminals": [
+        {
+          "name": "T3",
+          "note_zh": "仍有部分国内航班，按航空公司和车票航站楼标识办理。",
+          "note_en": "Some domestic flights still use T3. Confirm your terminal before departure."
+        },
+        {
+          "name": "T4",
+          "note_zh": "国际到达可找入境服务中心；12月1日起，东航、上航、中联航国内航班改用T4南区。",
+          "note_en": "International arrivals have a service center. From Dec 1, 2026, domestic flights of China Eastern, Shanghai Airlines and China United Airlines use T4 South."
+        }
+      ],
+      "to_city_zh": [
+        "机场接杭州地铁1号线、7号线和19号线。",
+        "19号线连接杭州东站、杭州西站和机场。"
+      ],
+      "to_city_en": [
+        "You can take Hangzhou Metro Lines 1, 7 or 19 from the airport.",
+        "Line 19 links the airport with Hangzhou East and Hangzhou West railway stations."
+      ],
+      "foreigner_tips_zh": [
+        "T4国际到达出口设国际服务中心，可办理货币兑换、手机卡和移动支付相关服务。",
+        "到机场前请核对航站楼。订车时可同时出示 HGH 和航站楼。",
+        "东航、上航和中联航的国内出发航班，可在T4出发层Q岛或交通中心B2层R岛办理值机。"
+      ],
+      "foreigner_tips_en": [
+        "The International Service Center by T4 international arrivals can help with currency exchange, SIM cards and mobile payments.",
+        "Check your terminal before you leave and show your driver the terminal number along with HGH.",
+        "For domestic departures on MU, FM or KN, use check-in island Q in T4 or island R on B2 of the Transport Center."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 30.234708,
+          "lng": 120.432413
+        },
+        "amap_id": "B023B09GXZ",
+        "amap_name": "杭州萧山国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场最新公告确认2026年12月1日T4南区启用；高德 exact 同名萧山机场，说明同步新航站楼安排。"
+      }
+    },
+    {
+      "id": "pl_hz_joycity_gongshu",
+      "city": "hangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "杭州大悦城",
+      "name_en": "Hangzhou Joy City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "拱墅区莫干山路813号",
+      "address_en": null,
+      "district_zh": "拱墅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.grandjoy.com/detail/337.html"
+        ]
+      },
+      "official_url": "https://www.grandjoy.com/detail/337.html",
+      "sources": [
+        "https://www.grandjoy.com/detail/337.html",
+        "https://www.hzzx.gov.cn/cshz/content/2026-08/31/content_9294440.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在拱墅区的杭州大悦城逛书店、服饰店和餐饮楼层",
+      "intro_short_en": "Find books, clothing and dining floors at Hangzhou Joy City in Gongshu",
+      "intro_long_zh": "在拱墅区的杭州大悦城逛书店、服饰店和餐饮楼层。到莫干山路一侧后按商场入口标识找店铺和餐饮区。",
+      "intro_long_en": "Find books, clothing and dining floors at Hangzhou Joy City in Gongshu. Enter the mall from the Moganshan Road side and use the directory to pick a floor.",
+      "location": {
+        "gcj02": {
+          "lat": 30.301061,
+          "lng": 120.130065
+        },
+        "amap_id": "B0HG0SX6BO",
+        "amap_name": "杭州大悦城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营商在营业项目页列杭州大悦城的书店、服饰和餐饮，市政协商圈资料和高德指拱墅店。"
+      }
+    },
+    {
+      "id": "pl_hz_kuiyuanguan_jiefang",
+      "city": "hangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "奎元馆（解放路店）",
+      "name_en": "Kui Yuan Restaurant, Jiefang Road",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上城区解放路154号",
+      "address_en": "154 Jiefang Road, Hangzhou",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ehangzhou.gov.cn/2021-06/01/c_277278.htm"
+        ]
+      },
+      "official_url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/02eb2bfe216b45babcce0c63fd341f7b",
+      "sources": [
+        "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/02eb2bfe216b45babcce0c63fd341f7b",
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf",
+        "https://www.ehangzhou.gov.cn/2021-06/01/c_277278.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到解放路的奎元馆吃一碗片儿川。",
+      "intro_short_en": "Try Hangzhou-style pian’erchuan noodles at Kui Yuan on Jiefang Road.",
+      "intro_long_zh": "到解放路154号，沿街找奎元馆招牌。店内有片儿川和虾爆鳝面，吃不了虾或鳝鱼时请先问配料。",
+      "intro_long_en": "Look for the Kui Yuan sign at 154 Jiefang Road. Try pian’erchuan or its shrimp-and-eel noodles, and ask about ingredients if needed.",
+      "cuisine_zh": "宁式大面、虾爆鳝面",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.250933,
+          "lng": 120.170208
+        },
+        "amap_id": "B023B08YIW",
+        "amap_name": "奎元馆(解放路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务部老字号资料和杭州文旅册共同核实解放路门店及面食，高德 exact 为上城区154号。"
+      }
+    },
+    {
+      "id": "pl_hz_leifengta",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "雷峰塔",
+      "name_en": "Leifeng Pagoda",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南山路15号",
+      "address_en": null,
+      "district_zh": "西湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ehangzhou.gov.cn/2026-09/28/c_299204.htm",
+        "https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web149/site/attach/0/d8337cd8ff9745e8b666c74469072eff.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "登夕照山上的雷峰塔，俯瞰西湖南岸",
+      "intro_short_en": "Look over West Lake from the pagoda on its southern shore",
+      "intro_long_zh": "登夕照山上的雷峰塔，俯瞰西湖南岸。先看塔底的旧塔遗迹，再上楼找苏堤和湖中的小岛。",
+      "intro_long_en": "Look over West Lake from the pagoda on its southern shore. Look for the remains of the old tower before heading upstairs. From above, pick out the line of Su Causeway and the small islands on the lake.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.230934,
+          "lng": 120.148849
+        },
+        "amap_id": "B023B09LKR",
+        "amap_name": "雷峰塔景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "杭州官方外语旅讯确认夕照山上的雷峰塔，文旅景区名录确认南山路15号，高德 close 同址选中景区。 运营方时段页面未能通过受信 HTTPS 读回；可读官方资料核到景区，确切开闭塔时段暂留空。"
+      }
+    },
+    {
+      "id": "pl_hz_liangzhu_bowuyuan",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "良渚博物院",
+      "name_en": "Liangzhu Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州市余杭区美丽洲路1号",
+      "address_en": null,
+      "district_zh": "余杭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.lzmuseum.cn/",
+      "sources": [
+        "https://www.ehangzhou.gov.cn/2020-04/22/c_271578.htm",
+        "https://www.liangzhusite.com/Web/Visit/59",
+        "https://www.lzmuseum.cn/LiangBoXinWen/2025374773379.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "英文访客页预约说明带有旧措辞，预约执行方式待人工复核。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.liangzhusite.com/Web/Visit/59",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": "https://www.liangzhusite.com/Web/Visit/59"
+      },
+      "intro_short_zh": "玉器和考古展把良渚人的生活串起来",
+      "intro_short_en": "Jade objects and archaeology introduce daily life in ancient Liangzhu",
+      "intro_long_zh": "玉器和考古展把良渚人的生活串起来。在展厅里先看地图和模型，再看玉器细部，会比较容易理解古城的规模与社会分工。",
+      "intro_long_en": "Jade objects and archaeology introduce daily life in ancient Liangzhu. Start with the plans and models before looking closely at the jades. The layout helps put the objects in the context of the ancient settlement.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.377474,
+          "lng": 120.028083
+        },
+        "amap_id": "B023B0A45Y",
+        "amap_name": "良渚博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "院方现行展讯和馆址在美丽洲路1号，高德 exact 同址。"
+      }
+    },
+    {
+      "id": "pl_hz_liangzhu_yizhi",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "良渚古城遗址公园",
+      "name_en": "Archaeological Ruins of Liangzhu City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "杭州市余杭区瓶窑镇",
+      "address_en": null,
+      "district_zh": "余杭区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.liangzhusite.com/Web/Visit/59",
+      "sources": [
+        "https://www.liangzhusite.com/Web/Visit/59",
+        "https://zfgb.hangzhou.gov.cn/10/107220263/t110220263074/530579.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "09:00–17:00，16:00 停止入园。",
+      "hours_source": "https://www.liangzhusite.com/Web/Visit/59",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 60,
+        "closed_weekdays": null,
+        "booking_channel_zh": "官网访客指南中的官方预约入口",
+        "booking_url": "https://www.liangzhusite.com/Web/Visit/59"
+      },
+      "intro_short_zh": "在开阔的遗址公园读懂史前城市",
+      "intro_short_en": "An open archaeological park traces the layout of a prehistoric city",
+      "intro_long_zh": "在开阔的遗址公园读懂史前城市。城址主要以地形和考古说明呈现，先看导览再选步行段。对玉器更感兴趣时可另去良渚博物院。",
+      "intro_long_en": "An open archaeological park traces the layout of a prehistoric city. The ancient city is largely visible through the terrain and its interpretation panels. For the objects excavated there, set aside time for the separate museum.",
+      "visit_minutes": 180,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.389549,
+          "lng": 119.991005
+        },
+        "amap_id": "B023B14O96",
+        "amap_name": "良渚古城遗址公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "遗址公园英文参观页和高德 exact 为余杭瓶窑镇良渚古城遗址公园，区分博物院。"
+      }
+    },
+    {
+      "id": "pl_hz_midtown_shangrila",
+      "city": "hangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "杭州城中香格里拉",
+      "name_en": "Midtown Shangri-La, Hangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "拱墅区长寿路6号杭州嘉里中心",
+      "address_en": null,
+      "district_zh": "拱墅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shangri-la.com/hangzhou/midtownshangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/hangzhou/midtownshangrila/",
+      "sources": [
+        "https://www.shangri-la.com/hangzhou/midtownshangrila/",
+        "https://www.shangri-la.com/cn/hangzhou/midtownshangrila/about/local-guide/explore-hangzhou/overview/",
+        "https://www.shangri-la.com/cn/offer-detail/hotel/hangzhou/midtownshangrila/rooms-suites/bed-and-breakfast-offer/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 核对含早餐方案，官网参考起价人民币1166元每晚。单笔价格按入住日期、房型和优惠资格变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住杭州嘉里中心，步行到西湖东岸，也可从凤起路坐地铁。",
+      "intro_short_en": "Stay at Kerry Centre for a walk to West Lake or a metro ride from Fengqi Road.",
+      "intro_long_zh": "酒店入口在长寿路6号。安排一天从西湖东岸出发，返程可用凤起路站。",
+      "intro_long_en": "The entrance is at 6 Changshou Road. Start a day on the east shore of West Lake and use Fengqi Road station to get back.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La",
+        "evidence_zh": "Shangri-La 在官方英文物业页提供到店及直订。",
+        "evidence": [
+          "https://www.shangri-la.com/hangzhou/midtownshangrila/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 30.259983,
+          "lng": 120.161767
+        },
+        "amap_id": "B0FFGJJO9P",
+        "amap_name": "杭州城中香格里拉大酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "酒店官方到店页与高德 close 的酒店本体门牌一致；同一物业有英文入住指导和官网直订。含早餐方案参考起价人民币1166元每晚。"
+      }
+    },
+    {
+      "id": "pl_hz_qiandaohuzhan",
+      "city": "hangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "千岛湖站",
+      "name_en": "Qiandaohu Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市淳安县文昌镇文昌村北侧千岛湖站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.qdhnews.com.cn/content/content_9921246.html",
+      "sources": [
+        "https://www.qdhnews.com.cn/content/content_9921246.html",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "从千岛湖站可乘公交去主城区沿湖一带，也可经汽车客运总站换乘。",
+        "出站可乘出租车或网约车前往住宿点。"
+      ],
+      "to_city_en": [
+        "From Qiandaohu Station, take a bus toward the lakeside town area or change buses at the main coach terminal.",
+        "Taxis and app-based rides are available after arrival."
+      ],
+      "foreigner_tips_zh": [
+        "千岛湖景点和酒店分布较广，问路时出示酒店名和目的地区域。",
+        "带好购票用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Keep your hotel’s Chinese name and area handy when asking for directions.",
+        "Bring the original passport used to buy the ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 29.735485,
+          "lng": 119.191992
+        },
+        "amap_id": "B0FFG45UZI",
+        "amap_name": "千岛湖站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "国家级度假区的接驳指南确认千岛湖站。高德 exact 在淳安县文昌镇同名铁路站。"
+      }
+    },
+    {
+      "id": "pl_hz_service_69ed01dc6a85",
+      "city": "hangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行杭州东站支行",
+      "name_en": "Bank of China Hangzhou East Railway Station Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市上城区新风路619号汇和城一层1013室及二层2019-2021室",
+      "address_en": null,
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/556/557/index_124_3.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/556/557/index_124_3.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到新风路619号汇和城一楼找柜台。",
+      "intro_short_en": "Find the branch counter on the ground floor of Huihe City at 619 Xinfeng Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换，可先问网点当天受理币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.293983,
+          "lng": 120.204441
+        },
+        "amap_id": "B0FFG9TL87",
+        "amap_name": "中国银行(杭州东站支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行当前营业网点与高德 exact 同指新风路619号汇和城一楼。持护照可办理个人现钞兑换，可先向网点确认币种。"
+      }
+    },
+    {
+      "id": "pl_hz_sichou_bowuguan",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中国丝绸博物馆",
+      "name_en": "China National Silk Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市西湖区玉皇山路73-1号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chinasilkmuseum.com/cgjyy/info_6.aspx?itemid=31404",
+      "sources": [
+        "https://www.chinasilkmuseum.com/cgjyy/info_6.aspx?itemid=31404",
+        "https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm",
+        "https://www.chinasilkmuseum.com/cgjyy/info_6.aspx?itemid=31249",
+        "https://www.chinasilkmuseum.com/xwdtIR/info_9.aspx?itemid=31656"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "个人可凭证件或实名登记入馆，团体和讲解另有安排。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00，16:30停止入馆；周一闭馆，法定节假日开放。",
+      "hours_source": "https://www.chinasilkmuseum.com/cgjyy/info_6.aspx?itemid=31249",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从织造技术看到丝绸服装如何变化",
+      "intro_short_en": "Silk weaving and clothing tell a story of changing design",
+      "intro_long_zh": "从织造技术看到丝绸服装如何变化。按展厅顺序看织机、织物和服装，能从材料一路看到成品。安排半天以内也有清晰的主题可看。",
+      "intro_long_en": "Silk weaving and clothing tell a story of changing design. Follow the displays from looms and fabric to finished clothing. There is enough to see along that thread even on a short museum visit.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.22287,
+          "lng": 120.151292
+        },
+        "amap_id": "B023B09JLL",
+        "amap_name": "中国丝绸博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方参观页和馆址公告确认玉皇山路73-1号，高德 exact 同址。 馆方参观说明列全馆常规时段。2025年公告确认丝路馆基本陈列已完成升级并开放。"
+      }
+    },
+    {
+      "id": "pl_hz_xixi",
+      "city": "hangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西溪国家湿地公园",
+      "name_en": "Xixi National Wetland Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浙江省杭州市西湖区天目山路518号西溪国家湿地公园周家村入口",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_203b8c507e7941918e7ae0d2de550989.html",
+      "sources": [
+        "https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_203b8c507e7941918e7ae0d2de550989.html",
+        "https://www.eco.gov.cn/news_info/40310.html",
+        "https://www.zjsjw.gov.cn/ljdt/hzp/202610/t20261027_7785519.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "苇荡、池塘和水道交织的杭州湿地",
+      "intro_short_en": "Reed beds, ponds and narrow waterways define this Hangzhou wetland",
+      "intro_long_zh": "苇荡、池塘和水道交织的杭州湿地。可以走岸边步道，也可以选游船看水巷。进园前确认想去的区域和船线，避免把不同入口当成同一处。",
+      "intro_long_en": "Reed beds, ponds and narrow waterways define this Hangzhou wetland. Follow a bank path or take a boat through the smaller channels. Check which gate and route serve the part of the park you want.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.255079,
+          "lng": 120.061159
+        },
+        "amap_id": "B023B06P06",
+        "amap_name": "西溪国家湿地公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "杭州市府参观资料和政府地址资料确认周家村入口及天目山路518号，高德 exact 同址。 公开时段资料所指分区或线路不同；另有可核的周家村电瓶船路线，未核到可适用于整个公园的统一时段。"
+      }
+    }
+  ]
+}
