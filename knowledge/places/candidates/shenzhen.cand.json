@@ -804,8 +804,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "06:00–23:00。",
+        "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775283.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -873,7 +873,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市城管局核对梅岗路26号笔架山公园与登山路径，高德同址精确"
+      "review_note": "市城管局核对梅岗路26号笔架山公园与登山路径，高德同址精确。时段复核：城管公园目录确认笔架山公园开放时段"
     },
     {
       "id": "pl_sz_binhai_yishu",
@@ -1532,6 +1532,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12264255.html",
           "https://www.sz.gov.cn/attachment/1/1297/1297529/10591712.pdf",
           "https://www.sz.gov.cn/zfgb/2024/gb1349/content/post_11702444.html",
           "https://www.sz.gov.cn/attachment/1/1544/1544562/12044087.pdf"
@@ -1641,7 +1642,7 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "市政府地名及历史风貌资料核对布吉大芬社区和公开村巷，高德精确"
+      "review_note": "市政府地名及历史风貌资料核对布吉大芬社区和公开村巷，高德精确。时段复核：市政府资料确认油画村街巷及工作室，未见街区统一营业时间；画廊和工作室各自营运"
     },
     {
       "id": "pl_sz_dafulan_jichang",
@@ -1849,7 +1850,7 @@
           "kind": "ticketing"
         }
       ],
-      "review_note": "城管局核对盐梅路公园入口和公众运营时段，高德同一海滨公园"
+      "review_note": "城管局核对盐梅路公园入口和公众运营时段，高德同一海滨公园。时段复核：城管园方信息确认公园开放及22:00清场，涉水开放随当日条件"
     },
     {
       "id": "pl_sz_dangdai_yishu_guihua",
@@ -1880,6 +1881,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.szft.gov.cn/es/news/activity/content/post_12997515.html",
           "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
           "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/",
           "https://www.sz.gov.cn/en_szgov/life/cultural/galleries/index.html",
@@ -1889,8 +1891,8 @@
         "confidence": "medium",
         "notes": "展览、票务和开放时段以场馆当前公告为准。",
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日10:00–18:00，周一闭馆；特展按当期公告。",
+        "hours_source": "https://www.szft.gov.cn/es/news/activity/content/post_12997515.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -1972,7 +1974,7 @@
           "kind": "label"
         }
       ],
-      "review_note": "市地名志、文旅和场馆目录核对福中路184号，两类展览与馆舍同址，高德精确"
+      "review_note": "市地名志、文旅和场馆目录核对福中路184号，两类展览与馆舍同址，高德精确。时段复核：福田官方参观公告核对当代艺术与规划馆常规时段；特展和改革开放展览馆按本身公告"
     },
     {
       "id": "pl_sz_dapeng_dizhi",
@@ -2088,6 +2090,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.dpxq.gov.cn/ztzl/pyxsj/wzdp/zjd/content/post_11551556.html",
           "https://www.dpxq.gov.cn/ztzl/ly/cydp/dply/rwzl/content/post_11145004.html",
           "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11570771.html"
         ],
@@ -2095,8 +2098,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "history",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "古城公共街巷全天开放；馆舍按各自公告。",
+        "hours_source": "https://www.dpxq.gov.cn/ztzl/pyxsj/wzdp/zjd/content/post_11551556.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -2184,7 +2187,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "大鹏新区官方访客页确认鹏城村、城门与旧聚落，高德命中同一景区"
+      "review_note": "大鹏新区官方访客页确认鹏城村、城门与旧聚落，高德命中同一景区。时段复核：大鹏新区确认古城全天开放，馆舍的时段和预约另查"
     },
     {
       "id": "pl_sz_dashahe",
@@ -2910,7 +2913,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "市城市更新局2026资料核对罗湖东门步行街、骑楼和巷道，高德精确"
+      "review_note": "市城市更新局2026资料核对罗湖东门步行街、骑楼和巷道，高德精确。时段复核：市住建局确认老街街区范围；步行街、商场和商铺没有统一营业时段"
     },
     {
       "id": "pl_sz_dongwan_shenye",
@@ -2949,8 +2952,8 @@
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "工作日午餐11:00–14:30，周末午餐10:30–14:30；晚餐17:30–21:30。",
+        "hours_source": "https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei",
         "intro_short_zh": "在福田安排精致粤菜的一处选择。",
         "intro_short_en": "An option for refined Cantonese food in Futian.",
         "intro_long_zh": "在文华东方酒店一楼吃东湾。午餐可以点粤式点心，正餐菜单融合潮汕和岭南做法。",
@@ -3006,7 +3009,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "文华东方单店核对东湾一楼、粤式点心与潮汕菜，高德匹配酒店内同店"
+      "review_note": "文华东方单店核对东湾一楼、粤式点心与潮汕菜，高德匹配酒店内同店。时段复核：文华东方官网核对工作日与周末午餐、每日晚餐和订位入口"
     },
     {
       "id": "pl_sz_enriquetomas_jichang",
@@ -3103,6 +3106,7 @@
         },
         "official_url": "https://www.ensue-sz.com/?new=menu",
         "sources": [
+          "https://www.ensue-sz.com/?page_id=22",
           "https://www.ensue-sz.com/?new=menu",
           "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
           "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
@@ -3112,8 +3116,8 @@
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "western",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周六18:00–23:00。",
+        "hours_source": "https://www.ensue-sz.com/?page_id=22",
         "intro_short_zh": "在福田香格里拉40层尝岭南风味菜单。",
         "intro_short_en": "Try a Lingnan tasting menu on the 40th floor of Futian Shangri-La.",
         "intro_long_zh": "餐厅在福田香格里拉40层，菜单取材于广东山海。菜式随季节调整，可先查餐厅菜单。",
@@ -3169,7 +3173,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "餐厅官网列福田香格里拉40层及岭南主题菜单，高德核对名称和益田路门牌"
+      "review_note": "餐厅官网列福田香格里拉40层及岭南主题菜单，高德核对名称和益田路门牌。时段复核：餐厅官网联络页列出餐厅营业和订位渠道；同址酒吧另有时段"
     },
     {
       "id": "pl_sz_ertong_leyuan",
@@ -3586,16 +3590,17 @@
         },
         "official_url": "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/?_s_icmp=far_restaurant_learnmore",
         "sources": [
+          "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/",
           "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/?_s_icmp=far_restaurant_learnmore",
           "https://www.fourseasons.com/zh/shenzhen/dining/",
           "https://www.fourseasons.com/shenzhen/getting-here/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "international_brand",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "每日早餐06:30–10:30；周五至周三午间自助12:00–14:30，晚间自助17:30–21:30。",
+        "hours_source": "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/",
         "intro_short_zh": "福田一处国际风味自助餐厅，可安排一顿较完整的正餐。",
         "intro_short_en": "An international buffet in Futian for a sit-down meal.",
         "intro_long_zh": "福田一处国际风味自助餐厅，可安排一顿较完整的正餐。按中文店名在福田区定位。",
@@ -3624,7 +3629,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "四季经营方英文单店核对福田门店和自助餐。时段复核：四季酒店确认六楼餐厅早餐和自助餐时段，接待非住客"
     },
     {
       "id": "pl_sz_four_seasons_fuhua_extra",
@@ -4227,7 +4233,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市文旅专项名录核对甘李路18号与甘坑客家古镇，高德精确"
+      "review_note": "市文旅专项名录核对甘李路18号与甘坑客家古镇，高德精确。时段复核：市文旅局确认古镇文化旅游区，未见全区现行时刻；书院、博物馆和活动分开查询"
     },
     {
       "id": "pl_sz_gankeng_retail_extra",
@@ -4932,7 +4938,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "城管与龙华区核对裕新路古村及版画基地，高德同址，保留游客常用简称「观澜版画村」"
+      "review_note": "城管与龙华区核对裕新路古村及版画基地，高德同址，保留游客常用简称「观澜版画村」。时段复核：市城管资料确认观澜版画村户外街区；未见全区常规时段，中国版画博物馆独立营运"
     },
     {
       "id": "pl_sz_guanlan_guxu",
@@ -5106,6 +5112,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzzl/content/post_11473398.html",
           "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Events/Whatshappening/content/post_12364031.html",
           "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11127115.html"
         ],
@@ -5113,8 +5120,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日09:00–17:00，16:30停止入馆，周一闭馆；延时展览见公告。",
+        "hours_source": "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzzl/content/post_11473398.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -5196,7 +5203,7 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "深圳官方外语展讯确认关山月美术馆和红荔路6026号，高德精确"
+      "review_note": "深圳官方外语展讯确认关山月美术馆和红荔路6026号，高德精确。时段复核：市文旅局公告确认美术馆常规白天开放和免预约，夜间延时是活动安排"
     },
     {
       "id": "pl_sz_guiyan_night_market",
@@ -5384,7 +5391,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市政府中英文访客页核对明华轮广场、望海路1128号，高德同址"
+      "review_note": "市政府中英文访客页核对明华轮广场、望海路1128号，高德同址。时段复核：市政府介绍核对明华轮周围公共活动区；船内、商户和邻近文化艺术中心各有时段"
     },
     {
       "id": "pl_sz_haishang_wenhua",
@@ -5421,8 +5428,8 @@
         "confidence": "medium",
         "notes": "馆内不同展览或活动使用各自的开放时段和票务安排。",
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "中心每日10:00–22:00；展馆周一至周五10:00–19:00，周末10:00–21:00，闭馆前30分钟停止入场。",
+        "hours_source": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -5504,7 +5511,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "市政府场馆页核对望海路1187号艺术中心整体，高德精确，和海上世界广场区分"
+      "review_note": "市政府场馆页核对望海路1187号艺术中心整体，高德精确，和海上世界广场区分。时段复核：市文体设施页分别确认中心和展馆的时间；特展票务按各场公告"
     },
     {
       "id": "pl_sz_hampton_huaqiangbei_extra",
@@ -5616,8 +5623,8 @@
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "western",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "早餐06:30–10:30；工作日午餐和周末早午餐12:00–14:30；晚餐18:00–21:30。",
+        "hours_source": "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining",
         "intro_short_zh": "想安排一顿西式正餐，可先查看英文单点菜单。",
         "intro_short_en": "Check the English à la carte menu for a Western dinner.",
         "intro_long_zh": "从深圳柏悦上到47层的玻璃穹顶餐厅。可以看英文菜单，按当日安排选择午餐或晚餐。",
@@ -5673,7 +5680,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "凯悦中英文餐厅页核对益田路5023号柏悦47层、玻璃穹顶和菜单，高德同名同址"
+      "review_note": "凯悦中英文餐厅页核对益田路5023号柏悦47层、玻璃穹顶和菜单，高德同名同址。时段复核：凯悦官网核对皓堂三类餐段及订位入口"
     },
     {
       "id": "pl_sz_hechenghao_baoan_store",
@@ -5761,6 +5768,7 @@
         },
         "official_url": "https://hxnart.org.cn/cn",
         "sources": [
+          "https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588362.html",
           "https://hxnart.org.cn/cn",
           "https://www.sz.gov.cn/zfgb/2024/gb1349/content/post_11702444.html",
           "https://wtl.sz.gov.cn/ggfw/whl/msgylb/index.html"
@@ -5769,8 +5777,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日09:30–17:00，16:30停止入馆；周一闭馆（节假日除外）。",
+        "hours_source": "https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588362.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -5838,7 +5846,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "馆方当期展讯和城市保护名录核对深南大道9013号美术馆，高德精确"
+      "review_note": "馆方当期展讯和城市保护名录核对深南大道9013号美术馆，高德精确。时段复核：南山区转载馆方参观规则，确认末次入馆时间；20人及以上团体需预约"
     },
     {
       "id": "pl_sz_hiex_dongmen_sz_extra",
@@ -6866,7 +6874,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市交通局和场所资料核对滨海大道2008号滨水商业街区，高德同址同主体"
+      "review_note": "市交通局和场所资料核对滨海大道2008号滨水商业街区，高德同址同主体。时段复核：交通部门核对曲水湾片区；滨水步行、商场和单独售票设施未见同一时刻表"
     },
     {
       "id": "pl_sz_huanlegangwan",
@@ -6898,6 +6906,7 @@
         },
         "official_url": "https://www.octohbay.net/home/index/notice.html",
         "sources": [
+          "https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841306.html",
           "https://www.octohbay.net/home/index/notice.html",
           "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
@@ -6906,8 +6915,8 @@
         "confidence": "medium",
         "notes": "室外滨水空间与观景轮的开放和票务分别查询。",
         "subcategory": "landmark",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "滨水文化公园06:00–23:00；摩天轮及商业空间各有时段。",
+        "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841306.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -6995,7 +7004,7 @@
           "kind": "ticketing"
         }
       ],
-      "review_note": "运营方公共滨水公园指引与市交通局确认宝安欢乐港湾，高德命中项目主体"
+      "review_note": "运营方公共滨水公园指引与市交通局确认宝安欢乐港湾，高德命中项目主体。时段复核：城管公园目录核对开放时间，仅用于滨水文化公园"
     },
     {
       "id": "pl_sz_huanlegu",
@@ -7027,6 +7036,7 @@
         },
         "official_url": "https://sz.happyvalley.cn/",
         "sources": [
+          "https://sz.happyvalley.cn/frmparkmap.aspx",
           "https://sz.happyvalley.cn/",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
@@ -7124,7 +7134,7 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "欢乐谷运营方和深圳文旅名录核对南山侨城区域乐园，高德精确到侨城西街18号"
+      "review_note": "欢乐谷运营方和深圳文旅名录核对南山侨城区域乐园，高德精确到侨城西街18号。时段复核：园方官网标示当日开闭园而无可确认的固定时刻；夜场和项目按当天公告"
     },
     {
       "id": "pl_sz_huaqiang_electronics_world",
@@ -7330,7 +7340,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市文旅名录确认华强北步行街，复查精确命中步行街而非中心公园"
+      "review_note": "市文旅名录确认华强北步行街，复查精确命中步行街而非中心公园。时段复核：政府资料确认电子市场步行街；各电子卖场和商户自行营业，未见全街统一时刻"
     },
     {
       "id": "pl_sz_huaqiangbei_bowuguan",
@@ -9316,7 +9326,7 @@
           "https://www.szmc.net/szmc_en/Time_Table/Line4/202003/75566.html",
           "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10776567.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "park",
@@ -9386,7 +9396,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E8%93%AE%E8%8A%B1%E5%B1%B1_(%E6%B7%B1%E5%9C%B3)?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "深圳市公园主管部门核对莲花山地址和开放时间。时段复核：市城管局确认公园06:00–23:00开放，22:30停止入园"
     },
     {
       "id": "pl_sz_lisi",
@@ -10876,6 +10887,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.nantoucity.com/newsCompany/115.html",
           "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12494469.html",
           "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_10984289.html"
         ],
@@ -10883,8 +10895,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "history",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "公共街巷全天开放；展馆和服务中心各有时段。",
+        "hours_source": "https://www.nantoucity.com/newsCompany/115.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -10972,7 +10984,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市英文访客指南确认深南大道与南山大道交汇处的南头古城，高德命中同地古城"
+      "review_note": "市英文访客指南确认深南大道与南山大道交汇处的南头古城，高德命中同地古城。时段复核：古城运营方确认街区全天开放；官网另列服务中心及展览时段"
     },
     {
       "id": "pl_sz_nantou_shopping_extra",
@@ -11315,6 +11327,7 @@
         },
         "official_url": "https://w000007.tabccc.com/",
         "sources": [
+          "https://w000007.tabccc.com/home.html",
           "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
           "https://tzb.sz.gov.cn/xwzx/gzdt/content/post_1985381.html",
           "https://w000007.tabccc.com/about-cn.html?id=6014",
@@ -11325,8 +11338,8 @@
         "confidence": "high",
         "notes": null,
         "subcategory": "landmark",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周一至周四10:00–20:00；周五至周日闭馆时间请向运营方核对。",
+        "hours_source": "https://w000007.tabccc.com/home.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -11408,7 +11421,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "深圳官方地名录和近期访客报道确认平安金融中心游客观景层，高德命中同址B1层入口"
+      "review_note": "深圳官方地名录和近期访客报道确认平安金融中心游客观景层，高德命中同址B1层入口。时段复核：观光层官网首页称周五至周日21:00闭馆但页脚统一写20:00；保留一致的周一至周四时段，周末与末次入场向运营方核对"
     },
     {
       "id": "pl_sz_pinghu",
@@ -12508,7 +12521,7 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "南山区公园名录及市府访客指引核对科苑南路3329号和深圳湾环湖路径，高德精确"
+      "review_note": "南山区公园名录及市府访客指引核对科苑南路3329号和深圳湾环湖路径，高德精确。时段复核：南山区公园目录核对深圳人才公园06:00–23:00"
     },
     {
       "id": "pl_sz_romas_seaworld_extra",
@@ -13412,6 +13425,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://mobile.shenzhenmuseum.com/newsDetail?clazzName=CmsInformation&from=1&resId=8070ff15620a423ba14961a28684acdc&type=2",
           "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/",
           "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11450978.html",
           "https://wtl.sz.gov.cn/ztzl_78228/zdly/ssbwg/gk_81824/content/post_12589991.html"
@@ -13420,8 +13434,8 @@
         "confidence": "medium",
         "notes": "金田路馆位于市民中心A区。具体开放时段和个别展览安排以馆方当日公告为准。",
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日10:00–18:00，17:30停止入馆；周一闭馆，节假日见公告。",
+        "hours_source": "https://mobile.shenzhenmuseum.com/newsDetail?clazzName=CmsInformation&from=1&resId=8070ff15620a423ba14961a28684acdc&type=2",
         "ticket": {
           "booking": "none",
           "passport_required": null,
@@ -13483,7 +13497,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市文旅馆址资料和免预约公告核对金田路历史民俗馆，市民中心A区与高德同址"
+      "review_note": "市文旅馆址资料和免预约公告核对金田路历史民俗馆，市民中心A区与高德同址。时段复核：馆方十月公告核对金田路馆常规时段及末次入馆；保留个人普通参观免预约"
     },
     {
       "id": "pl_sz_shenzhen_joy_city_baoan",
@@ -13998,8 +14012,8 @@
         "confidence": "medium",
         "notes": "按南山区滨海休闲带这一段收录。多个入口，导航入口待审。",
         "subcategory": "park",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "滨海休闲带06:00–23:00。",
+        "hours_source": "https://www.szns.gov.cn/mlns/stns/kh/bhgy/content/post_12595646.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -14075,7 +14089,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "南山区公园主管资料确认滨海大道岸线和开放步道，高德精确"
+      "review_note": "南山区公园主管资料确认滨海大道岸线和开放步道，高德精确。时段复核：南山区公园目录核对滨海休闲带，限本条收录的公园范围"
     },
     {
       "id": "pl_sz_shenzhenwanwanyi",
@@ -14400,6 +14414,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.ctgii.com/scenic/theme_park/62",
           "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
           "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzly/content/post_12876437.html",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
@@ -14408,8 +14423,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "experience",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "常规09:00–21:30；夜场入园和演出按园方当日公告。",
+        "hours_source": "https://www.ctgii.com/scenic/theme_park/62",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -14503,7 +14518,7 @@
           "kind": "label"
         }
       ],
-      "review_note": "市地名志核对深南大道9037号，市文旅新公告确认景区运营，高德精确"
+      "review_note": "市地名志核对深南大道9037号，市文旅新公告确认景区运营，高德精确。时段复核：中旅国际核实常规开闭园、前广场售票及官方微信购票；政府当期报道显示夜间演艺随活动调整，未确认固定夜场开始时间"
     },
     {
       "id": "pl_sz_shimin_zhongxin",
@@ -14617,7 +14632,7 @@
           "kind": "manual"
         }
       ],
-      "review_note": "城管和市府确认公共市民广场及福中三路，高德复查以广场名称命中"
+      "review_note": "城管和市府确认公共市民广场及福中三路，高德复查以广场名称命中。时段复核：政府公园指引核对广场全天开放；灯光秀指定区另有时段与预约"
     },
     {
       "id": "pl_sz_shizuka_shenzhen",
@@ -15102,6 +15117,7 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.szgm.gov.cn/english/news/latestnews/content/post_12957625.html",
           "https://szjgdj.sz.gov.cn/home/ztzl/mxq/jmlb/content/post_1735653.html",
           "https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_12328610.html"
         ],
@@ -15109,8 +15125,8 @@
         "confidence": "medium",
         "notes": "可从地铁光明站连廊步行到馆，参观请先确认官方小程序的票务。",
         "subcategory": "experience",
-        "hours_zh": "周二至周五 10:00–17:00，周六至周日 09:30–17:00。",
-        "hours_source": "https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_12328610.html",
+        "hours_zh": "周二至周五10:00–17:00，周末及节假日09:30–18:00；周一闭馆（节假日除外）。",
+        "hours_source": "https://www.szgm.gov.cn/english/news/latestnews/content/post_12957625.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -15180,7 +15196,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市科协与馆方答复核对光辉大道8号、地铁连廊与购票，高德精确"
+      "review_note": "市科协与馆方答复核对光辉大道8号、地铁连廊与购票，高德精确。时段复核：光明区八月公告确认周末和节假日延至18:00；购票及最后入馆按馆方当日公告"
     },
     {
       "id": "pl_sz_sz_tianwentai",
@@ -16174,8 +16190,8 @@
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周末早餐09:00–11:00；午餐11:00–14:30，晚餐17:30–21:30。",
+        "hours_source": "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/",
         "intro_short_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。",
         "intro_short_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station.",
         "intro_long_zh": "到深圳站旁的罗湖香格里拉二楼吃粤菜。先看当日菜单，再选点心或几道合菜。",
@@ -16231,7 +16247,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "香格里拉罗湖单店和高德均明确建设路1002号酒店二层，同福田香宫区分"
+      "review_note": "香格里拉罗湖单店和高德均明确建设路1002号酒店二层，同福田香宫区分。时段复核：香格里拉官方订位页确认罗湖所在门店和三档餐时"
     },
     {
       "id": "pl_sz_xiangmi_gongyuan",
@@ -16332,6 +16348,7 @@
         },
         "official_url": "https://www.szbg.org/cn/page_nodecode-105009003.html",
         "sources": [
+          "https://www.szbg.org/english/visitor_open.html",
           "https://www.szbg.org/cn/page_nodecode-105009003.html",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
         ],
@@ -16339,8 +16356,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "08:00–18:00收费，18:00–21:30免费；早间时段请查园方当期公告。",
+        "hours_source": "https://www.szbg.org/english/visitor_open.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -16440,7 +16457,7 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "植物园运营方票务页确认仙湖路160号，高德精确，区分园区内独立场馆"
+      "review_note": "植物园运营方票务页确认仙湖路160号，高德精确，区分园区内独立场馆。时段复核：园方核实白天和晚间的票务；市城管与园方资料的清晨开园时间不一致，待园方明确"
     },
     {
       "id": "pl_sz_xiaomeisha",
@@ -17393,8 +17410,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "06:00–23:00。",
+        "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774656.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -17500,7 +17517,7 @@
           "kind": "label"
         }
       ],
-      "review_note": "原稿误写北京园博园。深圳城管确认为竹子林的深圳国际园林花卉博览园，高德精确"
+      "review_note": "原稿误写北京园博园。深圳城管确认为竹子林的深圳国际园林花卉博览园，高德精确。时段复核：市城管公园目录核对深圳园博园06:00–23:00"
     },
     {
       "id": "pl_sz_yubainian_jichang",
@@ -18310,6 +18327,7 @@
         },
         "official_url": "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/",
         "sources": [
+          "https://www.fourseasons.com/zh/shenzhen/dining/restaurants/zhuo_yue_xuan/",
           "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/",
           "https://www.fourseasons.com/zh/shenzhen/dining/",
           "https://www.fourseasons.com/shenzhen/dining/menus/zhuo-yue-xuan-a-la-carte/",
@@ -18319,8 +18337,8 @@
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "工作日午餐11:30–14:30，周末午餐10:30–14:30；晚餐17:30–22:30。",
+        "hours_source": "https://www.fourseasons.com/zh/shenzhen/dining/restaurants/zhuo_yue_xuan/",
         "intro_short_zh": "在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。",
         "intro_short_en": "Try Cantonese roast meats or seafood using the English menu.",
         "intro_long_zh": "在福田四季酒店试卓粤轩的手工点心。想吃正餐，可以从粤菜菜单选几道一起分享。",
@@ -18368,7 +18386,7 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "四季英文单店核对粤式手作点心、福华三路138号，高德同址同店"
+      "review_note": "四季英文单店核对粤式手作点心、福华三路138号，高德同址同店。时段复核：四季酒店中文官网核对工作日与周末午餐、晚餐及订位"
     },
     {
       "id": "pl_sz_zhuxilou_yuefu",
