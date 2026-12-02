@@ -2326,16 +2326,7 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 22.53821,
-          "lng": 114.091518
-        },
-        "amap_id": "B02F37TXRC",
-        "amap_name": "DEWAN-E-KHASS帝王娜餐厅",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "weak",
         "alternatives": [
@@ -3768,16 +3759,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 22.535859,
-          "lng": 114.062065
-        },
-        "amap_id": "B02F309RJ2",
-        "amap_name": "深圳大中华喜来登酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -6654,16 +6636,7 @@
         "intro_long_en": "Compare components and tools between different vendor counters. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 22.543493,
-          "lng": 114.086179
-        },
-        "amap_id": "B0MBF56Y3F",
-        "amap_name": "华强电子世界",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -9011,16 +8984,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 22.682454,
-          "lng": 114.12808
-        },
-        "amap_id": "B0LRHD7NC7",
-        "amap_name": "深圳亚钢1号万豪万枫酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -10158,16 +10122,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 22.537214,
-          "lng": 113.975841
-        },
-        "amap_id": "B02F37W378",
-        "amap_name": "深圳益田威斯汀酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [

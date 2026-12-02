@@ -47,7 +47,7 @@
 
 ### 成都西站 · Chengdu West Railway Station  `pl_cd_chengduxi`
 - hub/rail · main · 分数 58 · 区未知
-- 高德：名称一致（成都西站，西站一路，30.685329,103.979102）
+- 高德：名称一致
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.12306.cn/mormhweb/zxdt_news/202609/t20260913_46323.html
@@ -188,7 +188,7 @@
 
 ### 成都天府丽都喜来登饭店 · Sheraton Chengdu Lido Hotel  `pl_cd_sheraton_lido_cd_extra`
 - hotel/international_brand · main · 分数 45 · 区未知
-- 高德：名称相近（天府丽都喜来登饭店，人民中一段15号，30.664946,104.066434）
+- 高德：名称相近
 - 简介：成都中心区，可排天府广场与春熙路。 / A central hotel for Tianfu Square and Chunxi Road.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/
@@ -279,7 +279,7 @@
 
 ### 成都富力丽思卡尔顿酒店 · The Ritz-Carlton, Chengdu  `pl_cd_lisi`
 - hotel/hotel · main · 分数 49 · 青羊区
-- 高德：名称一致（成都富力丽思卡尔顿酒店，顺城大街269号，30.66405,104.070095）
+- 高德：名称一致
 - 简介：品牌列有英语服务，到成都东站可先查接驳。 / A central Chengdu hotel with English listed and an indoor pool.
 - 开放时间：—
 - 来源：https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/
@@ -352,7 +352,7 @@
 
 ### 抚琴夜市 · Fuqin Night Market  `pl_cd_fuqin_night_market`
 - shopping/market · main · 分数 48 · 金牛区
-- 高德：名称一致（抚琴夜市，抚琴东巷4号(抚琴地铁站B1口步行160米)，30.677227,104.041565）
+- 高德：名称一致
 - 简介：夜间可看成都社区摊档，顺手试几样小吃。 / Browse a neighborhood evening market for small bites and local stalls.
 - 开放时间：—
 - 来源：https://dzswgf.mofcom.gov.cn/news/123/2025/12/1764558462549.html
@@ -410,7 +410,7 @@
 
 ### 四川科技馆 · Sichuan Science and Technology Museum  `pl_cd_sichuan_kejiguan`
 - attraction/museum · main · 分数 48 · 青羊区
-- 高德：名称一致（四川科技馆，人民中路一段16号，30.660257,104.06568）
+- 高德：名称一致
 - 简介：在四川科技馆安排亲子互动展览 / Choose hands-on exhibits at the Sichuan Science and Technology Museum.
 - 开放时间：—
 - 来源：https://www.scstm.com/
@@ -507,7 +507,7 @@
 
 ### 柴门荟（中海店） · Chaimen Hui  `pl_cd_chaimenhui_chengdu`
 - food/local_cuisine · main · 分数 30 · 武侯区
-- 高德：只是第一条结果，请核对（柴门荟(中海环宇荟店)，交子大道287号、233号附201、281-221，30.581761,104.05587）
+- 高德：只是第一条结果，请核对
 - 简介：想在成都尝精致川菜，可考虑这家。 / Consider this restaurant for a more elaborate Sichuan meal.
 - 开放时间：—
 - 来源：https://www.chaimencanyin.com/store-information.aspx?t=12
@@ -595,7 +595,7 @@
 
 ### 盘飧市 · Pansunshi  `pl_cd_pansunshi_zongdian`
 - food/local_cuisine · main · 分数 46 · 锦江区
-- 高德：名称一致（盘飧市，华兴正街62号，30.659712,104.079623）
+- 高德：名称一致
 - 简介：对成都传统卤味感兴趣，可以安排这里。 / Try Chengdu-style braised meats at this long-running eatery.
 - 开放时间：—
 - 来源：https://www.sccdysgs.com/
@@ -611,7 +611,7 @@
 
 ### Cafe 249 · Cafe 249 at Hyatt Centric The Ring Chengdu  `pl_cd_ring_cafe_249`
 - food/western · main · 分数 30 · 锦江区
-- 高德：只是第一条结果，请核对（Cafe249全日制餐厅(成都光环凯悦尚萃酒店)，东大街东大路段333号成都光环购物公园B馆L7层，30.635442,104.112373）
+- 高德：只是第一条结果，请核对
 - 简介：光环凯悦尚萃的餐厅，提供素食选项。 / A hotel café with vegetarian options listed by Hyatt.
 - 开放时间：—
 - 来源：https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining

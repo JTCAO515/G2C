@@ -1160,16 +1160,7 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.581761,
-          "lng": 104.05587
-        },
-        "amap_id": "B0FFLC4VQL",
-        "amap_name": "柴门荟(中海环宇荟店)",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "weak",
         "alternatives": [
@@ -1948,16 +1939,7 @@
         ]
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.685329,
-          "lng": 103.979102
-        },
-        "amap_id": "B001C953EF",
-        "amap_name": "成都西站",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -4551,16 +4533,7 @@
         "intro_long_en": "Browse a neighborhood evening market for small bites and local stalls. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.677227,
-          "lng": 104.041565
-        },
-        "amap_id": "B0IGLU3TUB",
-        "amap_name": "抚琴夜市",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -8664,16 +8637,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.66405,
-          "lng": 104.070095
-        },
-        "amap_id": "B001C8UAQ2",
-        "amap_name": "成都富力丽思卡尔顿酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -10013,16 +9977,7 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.659712,
-          "lng": 104.079623
-        },
-        "amap_id": "B0FFFALD4F",
-        "amap_name": "盘飧市",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -11118,16 +11073,7 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.635442,
-          "lng": 104.112373
-        },
-        "amap_id": "B0L02UOFWN",
-        "amap_name": "Cafe249全日制餐厅(成都光环凯悦尚萃酒店)",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "weak",
         "alternatives": [
@@ -11655,16 +11601,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.664946,
-          "lng": 104.066434
-        },
-        "amap_id": "B001C05WLJ",
-        "amap_name": "天府丽都喜来登饭店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "close",
         "alternatives": [
@@ -12476,16 +12413,7 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.660257,
-          "lng": 104.06568
-        },
-        "amap_id": "B001C7USC2",
-        "amap_name": "四川科技馆",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
