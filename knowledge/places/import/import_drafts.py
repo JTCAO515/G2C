@@ -1,6 +1,7 @@
 """Import Codex drafts into place candidates and write the review table (#1986, F-4).
 
 Reads C1 (attractions), C7 (hubs), C8 (food, shopping, hotels), C10 (experiences) and C11 (services).
+C1 and C8 also accept `-extra` drafts for the original six cities.
 Every file is a JSON list of draft entries in the formats of `coord/codex/`. Drafts are
 never trusted: an entry that fails `placelib.check_draft` goes to the rejected list, not the candidates.
 
@@ -43,9 +44,9 @@ DEFAULT_REVIEW = placelib.PLACES_DIR / 'review'
 # Select only place arrays, excluding side files such as C8/intro-rewrite-sources.json.
 CITY_PATTERN = '|'.join(placelib.CITIES)
 SOURCES = (
-    ('C1', rf'(?:{CITY_PATTERN})\.json'),
+    ('C1', rf'(?:{CITY_PATTERN})(?:-extra)?\.json'),
     ('C7', r'hubs(?:-new)?\.json'),
-    ('C8', rf'(?:{CITY_PATTERN})-(?:food|shopping|hotel)\.json'),
+    ('C8', rf'(?:{CITY_PATTERN})-(?:food|shopping|hotel)(?:-extra)?\.json'),
     ('C10', rf'(?:{CITY_PATTERN})-experience\.json'),
     ('C11', rf'(?:{CITY_PATTERN})-service\.json'),
 )
@@ -69,10 +70,13 @@ def normalise(entry):
 
 def read_inbox(inbox):
     """([(source name, entry)], [file problems]) for every draft file found."""
-    entries, problems = [], []
+    entries, supplements, problems = [], [], []
     for folder, pattern in SOURCES:
         for path in sorted((Path(inbox) / folder).glob('*.json')):
             if re.fullmatch(pattern, path.name) is None:
+                continue
+            is_extra = path.stem.endswith('-extra')
+            if is_extra and path.stem.split('-', 1)[0] in placelib.NEW_CITY_ADCODES:
                 continue
             name = f'{folder}/{path.name}'
             try:
@@ -83,14 +87,16 @@ def read_inbox(inbox):
             if type(doc) is not list:
                 problems.append({'file': name, 'id': None, 'errors': ['the file must be a JSON list of entries']})
                 continue
+            destination = supplements if is_extra else entries
             for entry in doc:
                 # C7's new-city lists sometimes provide only terminal names.
                 if name == 'C7/hubs-new.json' and type(entry) is dict and type(entry.get('terminals')) is list:
                     entry['terminals'] = [
                         {'name': item, 'note_zh': None} if type(item) is str else item for item in entry['terminals']
                     ]
-                entries.append((name, entry))
-    return entries, problems
+                destination.append((name, entry))
+    # A duplicate in a supplement is reported against the base draft.
+    return entries + supplements, problems
 
 
 def _read_side(inbox, name):

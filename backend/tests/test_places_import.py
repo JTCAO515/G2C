@@ -430,6 +430,25 @@ def test_side_files_in_the_draft_folders_are_not_drafts(tmp_path):
     assert rejected == [] and [c['id'] for c in by_city['beijing']] == ['pl_bj_gugong']
 
 
+def test_extra_drafts_are_imported_and_do_not_override_base_drafts(tmp_path):
+    food = second(id='pl_bj_food', category='food', subcategory='local')
+    shopping = second(id='pl_bj_shop', category='shopping', subcategory='market')
+    hotel = {**C8_HOTEL, 'id': 'pl_bj_hotel_extra'}
+    box = inbox(tmp_path, C1__beijing=[C1], C1__beijing_extra=[second(), {**C1, 'name_zh': '重复草稿'}],
+                C8__beijing_food_extra=[food], C8__beijing_shopping_extra=[shopping], C8__beijing_hotel_extra=[hotel],
+                C1__xian_extra=[second()], C8__beijing_misc_extra=[hotel])
+    by_city, rejected, _ = importer.process(box, TODAY, library_dir=tmp_path / 'none')
+    candidates = {item['id']: item for item in by_city['beijing']}
+    assert {ident: c['source_file'] for ident, c in candidates.items()} == {
+        C1['id']: 'C1/beijing.json', second()['id']: 'C1/beijing-extra.json',
+        food['id']: 'C8/beijing-food-extra.json', shopping['id']: 'C8/beijing-shopping-extra.json',
+        hotel['id']: 'C8/beijing-hotel-extra.json',
+    }
+    assert candidates[C1['id']]['draft']['name_zh'] == C1['name_zh']
+    assert rejected == [{'file': 'C1/beijing-extra.json', 'id': C1['id'],
+                         'errors': [f"{C1['id']}: duplicate id (also in C1/beijing.json)"]}]
+
+
 def test_a_clean_rerun_removes_the_old_rejected_report(tmp_path):
     out, review = tmp_path / 'out', tmp_path / 'review'
     bad = importer.process(inbox(tmp_path, C1__beijing=[C1, second(lat=3)]), TODAY, library_dir=tmp_path / 'none')

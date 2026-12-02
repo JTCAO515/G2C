@@ -71,7 +71,7 @@ python3 -B knowledge/places/import/import_drafts.py --inbox ../codex-inbox --tod
 CJ_AMAP_WEB_KEY=… python3 -B knowledge/places/import/import_drafts.py --inbox ../codex-inbox --today 2026-11-29 --live
 ```
 
-- 读 `C1/<城市>.json`、`C7/hubs.json` 和 `C7/hubs-new.json`、`C8/<城市>-{food,shopping,hotel}.json`、`C10/<城市>-experience.json`、`C11/<城市>-service.json`。可用 `--city` 更新单城，附重复的 `--category` 保留该城其他品类候选。**校验不过的条目进 `candidates/rejected-<日期>.json`，不导入**；已在库里的 id 跳过；同城同中文名只警告。
+- 读 `C1/<城市>.json`、`C7/hubs.json` 和 `C7/hubs-new.json`、`C8/<城市>-{food,shopping,hotel}.json`、`C10/<城市>-experience.json`、`C11/<城市>-service.json`。老六城 C1、C8 的 `-extra` 文件随后读入，重复 ID 以基础草稿为准。可用 `--city` 更新单城，附重复的 `--category` 保留该城其他品类候选。**校验不过的条目进 `candidates/rejected-<日期>.json`，不导入**；已在库里的 id 跳过；同城同中文名只警告。
 - 高德匹配分四档：`exact`（名称或别名一致）、`close`（互相包含且长度占 60% 以上）、`weak`（只是第一条结果，审核人必须核对）、`none`；POI 没找到再用地址地理编码（`address-only`，没有 amap_id）。结果不在该城范围框内的丢弃，防止匹配到外地同名地点。高德临时错误只标这一条，key 无效或额度用完则整次中止。
 - 打分只用来排审核顺序（主档在前，再按分数），不决定收不收；构成见 `score.py`。**外部评分和排名默认不计分**，要等统筹按 Codex G3 的条款结论决定后才加 `--use-external-signals`。
 - 审核表：`review/<城市>.review.csv`（Excel 可直接打开，批次 25 条，空的 `decision` 列填 accept / reject / edit，另有 `rank`、`note` 列）和 `.md`（逐条卡片）。表里以 `= + - @` 开头的单元格会加引号前缀，避免草稿里的公式在表格软件里执行。
