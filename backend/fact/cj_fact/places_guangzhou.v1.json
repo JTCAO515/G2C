@@ -146,8 +146,8 @@
         "Guangdong Province Museum",
         "Guangdong sheng bowuguan"
       ],
-      "address_zh": "天河区珠江东路2号",
-      "address_en": null,
+      "address_zh": "广州市天河区珠江东路2号（散客走西门）",
+      "address_en": "2 Zhujiang East Road, Tianhe District, Guangzhou (individual visitors use the West Gate)",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -156,26 +156,28 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": null,
+      "official_url": "https://www.gdmuseum.org.cn/col843/",
       "sources": [
+        "https://www.gdmuseum.org.cn/col843/",
+        "https://www.gdmuseum.org.cn/cn/col48/17898",
         "https://www.gz.gov.cn/zt/hcwl/ycdy/rwjd/content/post_11020989.html",
         "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
       ],
       "checked_on": "2026-11-27",
       "confidence": "high",
-      "notes": null,
+      "notes": "持外国护照的游客可在官方微信小程序实名预约，按预约时段从西门散客通道入馆。",
       "subcategory": "museum",
       "hours_zh": "周二至周日09:00–17:00，周一闭馆。",
-      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "hours_source": "https://www.gdmuseum.org.cn/col843/",
       "ticket": {
-        "booking": null,
+        "booking": "required",
         "passport_required": null,
         "price_cny": null,
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "广东省博物馆官方微信小程序，可选护照",
+        "booking_url": "https://www.gdmuseum.org.cn/col843/"
       },
       "intro_short_zh": "在粤博把地方历史与工艺串起来看",
       "intro_short_en": "Explore Guangdong's history and crafts at the provincial museum.",
@@ -189,7 +191,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "广州市文化设施名录核对珠江东路2号主馆"
+        "note": "馆方核对珠江东路2号馆区、西门散客通道和护照实名预约"
       }
     },
     {
@@ -211,19 +213,20 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.gdmoa.org/",
+      "official_url": "https://www.gdmoa.org/visitor_guide/",
       "sources": [
+        "https://www.gdmoa.org/visitor_guide/",
         "https://www.gdmoa.org/",
         "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
       ],
       "checked_on": "2026-11-27",
       "confidence": "high",
-      "notes": null,
+      "notes": "个人参观经安检即可入馆，团队预约请查馆方指南。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00–17:00，周一闭馆。",
-      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "hours_zh": "周二至周日09:00–17:00，16:30停止入场。通常周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.gdmoa.org/visitor_guide/",
       "ticket": {
-        "booking": null,
+        "booking": "none",
         "passport_required": null,
         "price_cny": null,
         "closed_weekdays": [
@@ -244,7 +247,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅局目录核对白鹅潭美术馆地址及通常周一闭馆"
+        "note": "馆方现行指南核对白鹅潭南路19号、个人免预约和16:30停止入场"
       }
     },
     {
