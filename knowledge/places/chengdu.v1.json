@@ -1821,6 +1821,64 @@
       }
     },
     {
+      "id": "pl_cd_exp_shufeng_yayun_sichuan_revue",
+      "city": "chengdu",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "蜀风雅韵川剧综艺",
+      "name_en": "Shufeng Yayun Sichuan Opera Revue",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市青羊区琴台路73号文化公园东门内蜀风雅韵剧场",
+      "address_en": "Shufeng Yayun Theatre, inside the east gate of Culture Park, 73 Qintai Road, Qingyang, Chengdu",
+      "district_zh": "青羊区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cdsfyy.com/",
+      "sources": [
+        "https://cdsfyy.com/",
+        "https://1016948mlv26.sjdzp.cn/Desktop/Index/aboutus.html",
+        "https://1016948mlv26.sjdzp.cn/Desktop/Index/buy.html?goods_id=3292691"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "进琴台路文化公园东门，到蜀风雅韵看川剧变脸。",
+      "intro_short_en": "Enter Culture Park from Qintai Road to watch face-changing Sichuan opera.",
+      "intro_long_zh": "蜀风雅韵剧场在文化公园内。节目有川剧变脸和手影表演。演出与取票地点请分别看所选场次的票面指引。",
+      "intro_long_en": "Shufeng Yayun is inside Culture Park. The stage show features Sichuan opera face-changing and hand-shadow performances. Follow the directions on your ticket for the performance and ticket collection.",
+      "booking": "recommended",
+      "booking_channel_zh": "蜀风雅韵自营票务或剧场客服电话",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.660299,
+          "lng": 104.045767
+        },
+        "amap_id": "B001C7WA8H",
+        "amap_name": "蜀风雅韵",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03复核：蜀风雅韵运营方官网明确琴台路文化公园内，咨询电话028-87764530与高德同名剧场B001C7WA8H一致；高德给琴台路73号东门。近期自营票务和公司页正常提供演出票；草稿136号与剧场落点不同，取票依所订票种。未填未经核实的固定场次。"
+      }
+    },
+    {
       "id": "pl_cd_exp_yuelai_sichuan_operateahouse",
       "city": "chengdu",
       "category": "experience",

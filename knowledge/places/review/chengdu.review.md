@@ -2212,9 +2212,9 @@
 #### 蜀风雅韵川剧综艺 · Shufeng Yayun Sichuan Opera Revue  `pl_cd_exp_shufeng_yayun_sichuan_revue`
 - experience/show · main · 分数 33 · 青羊区
 - 高德：只是第一条结果，请核对（蜀风雅韵，琴台路73号文化公园东门(通惠门地铁站E口步行400米)，30.660299,104.045767）
-- 简介：到琴台路茶馆式剧场看川剧变脸等节目。 / See Sichuan opera and face-changing at the theatre on Qintai Road.
+- 简介：进琴台路文化公园东门，到蜀风雅韵看川剧变脸。 / Enter Culture Park from Qintai Road to watch face-changing Sichuan opera.
 - 开放时间：—
-- 来源：https://1016948mlv26.sjdzp.cn/Desktop/Index/buy.html?goods_id=3292691
+- 来源：https://cdsfyy.com/
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 都江堰非遗传承体验中心手作 · Hands-On Crafts at Dujiangyan Heritage Centre  `pl_cd_exp_dujiangyan_crafts_center`
