@@ -91,12 +91,23 @@ class CommandTests(unittest.TestCase):
 
     def test_archive_sets_every_flag_explicitly(self):
         cmd = build_app.archive_command(self.manifest, Path('a'), Path('d'), Path('p'))
-        settings = {arg.split('=')[0]: arg.split('=')[1] for arg in cmd if arg.startswith('G2C_')}
+        settings = {arg.split('=')[0]: arg.split('=')[1] for arg in cmd
+                    if arg.startswith('G2C_') and arg.split('=')[0].endswith('_ENABLED')}
         self.assertEqual(set(settings), {f['setting'] for f in self.manifest['flags']})
         self.assertEqual([k for k, v in settings.items() if v == 'YES'], self.manifest['release']['on'])
         self.assertIn('-configuration', cmd)
         self.assertEqual(cmd[cmd.index('-configuration') + 1], 'Beta')
         self.assertIn(f"CURRENT_PROJECT_VERSION={self.manifest['release']['build']}", cmd)
+
+    def test_archive_names_the_launch_seal_only_with_the_launch_flag(self):
+        # RS-1 (#2161): UILaunchScreen reads $(G2C_RD_LAUNCH_IMAGE); the seal goes with the launch flag.
+        self.manifest['release']['on'] = [build_app.LAUNCH_FLAG]
+        cmd = build_app.archive_command(self.manifest, Path('a'), Path('d'), Path('p'))
+        self.assertIn('G2C_RD_LAUNCH_IMAGE=LaunchSeal', cmd)
+        self.manifest['release']['on'] = []
+        cmd = build_app.archive_command(self.manifest, Path('a'), Path('d'), Path('p'))
+        self.assertIn('G2C_RD_LAUNCH_IMAGE=', cmd)
+        self.assertNotIn('G2C_RD_LAUNCH_IMAGE=LaunchSeal', cmd)
 
     def test_all_flags_turns_every_flag_on(self):
         args = build_app.flag_build_settings(self.manifest, all_flags=True)

@@ -11,9 +11,12 @@ struct LioBuildUpdatesTests {
         let previous = try book.release(for: 59)
         #expect(current.previousBuild == 59)
         #expect(current.sections.map(\.id) == [.changes, .comparison, .testing, .known, .service])
-        // The first line of the TestFlight notes (typed in App Store Connect) is "58.2（速度与稳定性）" so the build is not taken for another release (JT 2026-11-28).
-        #expect(current.whatToTest(.chinese).contains("58.2（速度与稳定性）"))
-        #expect(current.whatToTest(.english).contains("58.2 (speed and stability)"))
+        // The first line of the TestFlight notes (typed in App Store Connect) is "58.2（速度与稳定性）+ 新界面" so the build is not taken for another release (JT 2026-11-28).
+        // Build 60 also turns on the R1 redesign flags (#2136; JT 2026-12-02 chose every R1 flag on for this internal build).
+        #expect(current.whatToTest(.chinese).contains("58.2（速度与稳定性）+ 新界面"))
+        #expect(current.whatToTest(.english).contains("58.2 (speed and stability) + new look"))
+        #expect(current.whatToTest(.chinese).contains("亮给对方看"))
+        #expect(current.whatToTest(.english).contains("Reduce Motion"))
         #expect(current.whatToTest(.chinese).contains("回答出现得更快"))
         #expect(current.whatToTest(.english).contains("Answers show up sooner"))
         #expect(current.whatToTest(.chinese).contains("人有点多，正在排队"))

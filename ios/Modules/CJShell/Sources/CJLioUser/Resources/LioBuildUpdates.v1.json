@@ -14,14 +14,22 @@
           },
           "items": {
             "zh": [
-              "58.2（速度与稳定性）：这一版只改速度和稳定性，没有新增页面，58.1 的功能照旧。",
-              "回答出现得更快：你发出消息后，App 更及时地向服务端要回答的进展，文字一出现就更快显示在屏幕上；刚发出时还会先快速确认服务端有没有开始处理。",
-              "服务器很忙时：消息不会丢，也不算发送失败。会显示「人有点多，正在排队」，并自动再发同一条消息；一直很忙时，消息旁会出现感叹号，点一下可以再发。"
+              "58.2（速度与稳定性）+ 新界面：带上 58.2 的提速，并第一次打开整套新界面；功能和数据照旧。",
+              "回答出现得更快；服务器很忙时显示「人有点多，正在排队」并自动重发，一直忙时点感叹号再发。",
+              "开屏：朱红印落下，归位到聊天顶栏；第一次登录后点 Lio 的两只眼睛把它点醒。",
+              "聊天：等待时 Lio 睁眼并显示当前状态；新对话有问候、城市灵感卡和快捷按钮；探索题一页一题横滑；行程卡带封面，保存后盖印；长按回答可做成分享卡。",
+              "行程：首页是城市大字和头图，落地当天打招呼；现在卡突出下一站和此刻用得上的工具；画布站点带字印和中英名，可让 Lio 改、到了盖章；热门路线带封面；落地后打开直接进行程页。",
+              "工具：按出行、住宿、吃饭、沟通、钱、应急分组；出示卡可翻面亮给对方看，白底大字并调亮屏幕；多处有「问 Lio」；空、出错、断网提示统一。",
+              "我的与分享：护照和集章；路书海报、今天的一页、旅行回顾和入境卡样式的邀请图，都可以分享。"
             ],
             "en": [
-              "58.2 (speed and stability): this build only changes speed and stability. There are no new screens, and everything from 58.1 stays as it was.",
-              "Answers show up sooner: after you send a message the app asks the server for progress more often, so text appears on screen as soon as it is ready; right after sending it also quickly checks that the server has started on your message.",
-              "When the server is very busy: your message is not lost and is not treated as failed. You will see \"It’s busy right now. You’re in the queue.\" and the app sends the same message again by itself; if it stays busy, an exclamation mark appears next to the message and a tap sends it again."
+              "58.2 (speed and stability) + new look: the 58.2 speed-ups, plus the whole new interface turned on for the first time; features and data are unchanged.",
+              "Answers show up sooner. When the server is very busy you see \"It’s busy right now. You’re in the queue.\" and the message is resent by itself; if it stays busy, tap the exclamation mark.",
+              "Launch: a red seal drops and settles into the chat header; after your first sign-in, tap Lio’s two eyes to wake it.",
+              "Chat: Lio’s eyes and a status line while you wait; a new chat opens with a greeting, city inspiration cards and shortcuts; explore questions swipe one per page; trip cards get a cover and a seal once saved; long-press an answer to make a share card.",
+              "Trips: the city name in large type over a cover, with an arrival-day greeting; the Now card leads with the next stop and useful tools; canvas stops show a type seal and both names, let you ask Lio to change them and stamp them on arrival; popular routes have covers; after landing the app opens on Trips.",
+              "Tools: grouped by need; the show card flips to a large white Chinese side and brightens the screen; Ask Lio appears in several places; empty, error and offline states share one look.",
+              "Me and sharing: a passport with city stamps; roadbook posters, a page of your day, a trip recap and an arrival-card invite, all shareable."
             ]
           }
         },
@@ -33,10 +41,10 @@
           },
           "items": {
             "zh": [
-              "构建 60（58.2）接续构建 59：只有回答出现得更快、服务器忙时自动排队这两处改动，其余与构建 59 相同。"
+              "构建 60 接续构建 59：回答更快、忙时排队，加上整套新界面；功能、数据和在线服务不变。"
             ],
             "en": [
-              "Build 60 (58.2) follows build 59: the only changes are answers appearing sooner and automatic queuing when the server is busy; everything else is as in build 59."
+              "Build 60 follows build 59: sooner answers, queuing when busy, and the new interface; features, data and online services are unchanged."
             ]
           }
         },
@@ -48,16 +56,16 @@
           },
           "items": {
             "zh": [
-              "速度：发几条长短不同的问题，留意 Lio 的回答是不是比构建 59 出现得更早、更连贯；觉得变慢或卡住，请记下时间。",
-              "排队：只有服务器很忙时才会出现。如果看到「人有点多，正在排队」，请等一会儿，消息应该自己发出；一直很忙时看看是否出现感叹号，点一下能否再发。",
-              "来回切换：发出消息后切到别的 App 再回来，确认回答继续出现，同一条消息没有被发两次。",
-              "遇到问题，请在内部测试群发截图、问题记录和发生时间。"
+              "新界面：开屏、聊天、行程、工具、我的各走一遍，浅色深色、中英文、大字号都看看；动效太多可以打开系统的「减弱动态效果」。",
+              "分享：生成海报或回答卡片，看文字和二维码是否清楚、能否发到其他应用。",
+              "出示卡：亮卡时屏幕变亮，翻回或离开后恢复。",
+              "觉得变慢、卡住或消息发了两次，请记下时间，连同截图发到内部测试群。"
             ],
             "en": [
-              "Speed: send a few questions of different lengths and see whether Lio’s answer shows up earlier and more smoothly than in build 59; if anything feels slower or stuck, note the time.",
-              "Queue: this only appears when the server is very busy. If you see \"It’s busy right now. You’re in the queue.\", wait a moment and the message should go out by itself; if it stays busy, check whether an exclamation mark appears and whether a tap sends it again.",
-              "Switching away: send a message, go to another app and come back; check the answer keeps coming and the same message was not sent twice.",
-              "Share a screenshot, the issue record and the time in the internal testing group."
+              "New look: walk through launch, chat, trips, tools and Me in light and dark, Chinese and English, and large text; if motion is too much, turn on Reduce Motion.",
+              "Sharing: make a poster or answer card; check the text and QR code are clear and it shares to other apps.",
+              "Show card: the screen brightens while shown and returns to normal when you flip back or leave.",
+              "If anything feels slow or stuck, or a message is sent twice, note the time and share it with a screenshot in the internal testing group."
             ]
           }
         },
@@ -69,16 +77,16 @@
           },
           "items": {
             "zh": [
-              "排队提示平时看不到，只在服务器很忙时才出现，不用专门去测。",
-              "「出现得更快」要看服务器当时的忙闲，感觉没有变化也请告诉我们，并附上时间。",
-              "58.1 里已列出的内容照旧：航班号的服务暂时关着；回答下面的地点、工具卡、追问按钮、记忆询问、自动保存到行程及其撤销、第一次保存提示，服务端还没对内测账号开启，本版看不到。",
-              "机场和火车站信息是草稿；成都的地铁官方链接暂时没有。"
+              "新界面第一次给内测看，真机上的字体、触感、亮度和动效还没走查，别扭的地方请直接说。",
+              "城市图目前只有北京、上海、广州，其他城市用文字代替；插画是示意，不是实景。",
+              "回答下面的地点图卡要等服务端对内测账号开启；自动保存没开，行程卡上的印通常显示待确认。",
+              "58.1 已列的照旧：航班号服务关着，机场和火车站信息是草稿，成都地铁暂无官方链接。"
             ],
             "en": [
-              "The queue message normally never shows; it appears only when the server is very busy, so there is no need to look for it.",
-              "How much sooner answers show up depends on how busy the server is at that moment; if you feel no change, tell us too, with the time.",
-              "What 58.1 listed is unchanged: the flight number service is switched off; places, tool cards, follow-up buttons, the memory prompt, auto-saving chats to trips with undo, and the first-save notice are built in but the server has not turned them on for test accounts.",
-              "Airport and station information is a draft; Chengdu has no official metro link for now."
+              "This is the first internal look at the new interface; type, haptics, brightness and motion are not yet checked on real devices, so tell us what feels off.",
+              "City images exist only for Beijing, Shanghai and Guangzhou; other cities show text. Illustrations are drawings, not photos.",
+              "Place image cards under answers wait for the server to enable them for test accounts; auto-save is off, so trip card seals usually show as pending.",
+              "Unchanged from 58.1: flight numbers are off, airport and station info is a draft, and Chengdu has no official metro link."
             ]
           }
         },
@@ -90,10 +98,10 @@
           },
           "items": {
             "zh": [
-              "本版没有新增必须联网才能用的功能；为了让回答出现得更快，App 会比以前更频繁地向服务端要回答的进展，邀请码登录和已有的联网功能不变。"
+              "没有新增必须联网的功能。新界面的图和字体随 App 安装；分享图在手机上生成，不上传；集章只存在本机，注销账号时删除；邀请码只用来出图，不保存。"
             ],
             "en": [
-              "This build adds no feature that requires internet access to work; to show answers sooner the app asks the server for progress more often than before; invitation code sign-in and the existing online features are unchanged."
+              "No new feature requires a connection. Images and fonts ship with the app; share images are made on the phone and not uploaded; stamps stay on this device and are deleted with your account; invite codes are only drawn, not saved."
             ]
           }
         }
