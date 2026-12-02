@@ -498,6 +498,14 @@
       "sha256": "25691f6acc5a1790e11c7eab0c5e715385d4f581ecb8eb9705659239dcf88fa8",
       "down": "backend/migrations/down/0062_demo_invitation_extension.down.sql",
       "down_sha256": "cd9b9d42d90072693c110b02888c26275cd83d96cf0814df2870fdabce8bee67"
+    },
+    {
+      "version": 63,
+      "name": "message_delivery_notify",
+      "file": "backend/migrations/0063_message_delivery_notify.sql",
+      "sha256": "84ab3395e102391d5cb4c0089c029e815b88d5dd2bca797a40db151378568c5b",
+      "down": "backend/migrations/down/0063_message_delivery_notify.down.sql",
+      "down_sha256": "0f11b91060644846cd46b1946e62b9d21f5b8a9dbcdfd47b722d3f4a3bcca1fe"
     }
   ]
 }
