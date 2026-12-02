@@ -87,7 +87,9 @@ PERF_SWITCHES_WORKER=frozenset({
     # #2196 later perf switches (#2222 #2226 and this change): names only, still optional and off by default.
     'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
-    'CJ_GUARD_AMAP_OPEN_SECONDS'})
+    'CJ_GUARD_AMAP_OPEN_SECONDS',
+    # #2239: LISTEN wake-up for the idle worker (needs migration 0063).
+    'CJ_WORKER_DELIVERY_NOTIFY'})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):

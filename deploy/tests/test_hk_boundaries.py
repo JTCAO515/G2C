@@ -232,7 +232,7 @@ def test_perf_switches_are_registered_per_reading_role_without_breaking_common_e
                     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
                     'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
                     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
-                    'CJ_GUARD_AMAP_OPEN_SECONDS'}
+                    'CJ_GUARD_AMAP_OPEN_SECONDS','CJ_WORKER_DELIVERY_NOTIFY'}
     for role,mine,other in (('api',api,worker-api),('worker',worker,api-worker)):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')
