@@ -11434,108 +11434,6 @@
    }
   },
   {
-   "id": "pl_cd_chengdudong",
-   "city": "chengdu",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "成都东站",
-   "name_en": "Chengdu East Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
-   "sources": [
-    "https://www.cdairport.com/traffic3.aspx?t=35",
-    "https://admin.canedu.org.cn/upload/file/20241009/1728437548915149.pdf",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "可在成都东客站搭地铁2号线。"
-   ],
-   "to_city_en": [
-    "Take Metro Line 2 at Chengdu East Railway Station."
-   ],
-   "foreigner_tips_zh": [
-    "地铁导向常写「成都东客站」，铁路车票写「成都东」。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "Subway signs say 成都东客站. Railway tickets use 成都东 for the same rail hub.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_chengdunan",
-   "city": "chengdu",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "成都南站",
-   "name_en": "Chengdu South Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
-   "sources": [
-    "https://www.cdairport.com/traffic3.aspx?t=35",
-    "https://cdcz.chengdu.gov.cn/cdsczj/c116719/2025-03/18/d94a11576b1747efbf502f478e1eeb86/files/4716c4a326ce41a2abb408b4f0eae73b.pdf",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "在地铁火车南站可换乘，包括18号线。"
-   ],
-   "to_city_en": [
-    "Follow the signs to South Railway Station for the metro, including Line 18."
-   ],
-   "foreigner_tips_zh": [
-    "去机场前核对下一程是地铁还是国铁，站内按各自导向走。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "Before heading to the airport, check if your next leg is on the metro or a mainline train. Follow the signs for that service.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_chengduxi",
    "city": "chengdu",
    "category": "hub",
@@ -18200,58 +18098,6 @@
    "intro_long_en": "A garden in Wenjiang features shaped and woven plants. Start on public paths and check whether any hands-on activities are running.",
    "visit_minutes": null,
    "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_shuangliujichangzhan",
-   "city": "chengdu",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "双流机场站",
-   "name_en": "Shuangliu Airport Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
-   "sources": [
-    "https://www.cdairport.com/traffic3.aspx?t=35",
-    "https://www.cdairport.com/traffic3.aspx?t=36",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://www.cdairport.com/en/traffic3.aspx?t=167",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "双流机场综合交通内可换乘机场地铁。"
-   ],
-   "to_city_en": [
-    "Use the transport center at Shuangliu Airport to transfer to the metro."
-   ],
-   "foreigner_tips_zh": [
-    "国铁双流机场站与地铁航站楼站使用不同入口，请看门头的铁路或地铁标识。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "Mainline trains and the terminal metro use separate entrances. Check which service is shown above the entrance.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
    "location": null,
    "rank": null,
    "review": {
@@ -55482,61 +55328,6 @@
    }
   },
   {
-   "id": "pl_sz_futian",
-   "city": "shenzhen",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "福田站",
-   "name_en": "Futian Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-   "sources": [
-    "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
-    "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-    "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "地铁接驳：2号线、3号线、11号线。"
-   ],
-   "to_city_en": [
-    "Take Shenzhen Metro Line 2, 3 or 11."
-   ],
-   "foreigner_tips_zh": [
-    "去香港西九龙时，确认票面进站点是国铁福田站。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "For Hong Kong West Kowloon, confirm your train departs from Futian Railway Station.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_futian_hongshulin",
    "city": "shenzhen",
    "category": "attraction",
@@ -56120,61 +55911,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_guangmingcheng",
-   "city": "shenzhen",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "光明城站",
-   "name_en": "Guangmingcheng Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-   "sources": [
-    "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
-    "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-    "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "地铁接驳：13号线光明城站。"
-   ],
-   "to_city_en": [
-    "Take Shenzhen Metro Line 13 from Guangmingcheng Station."
-   ],
-   "foreigner_tips_zh": [
-    "从地铁站跟随铁路进站导向，核对票面「光明城」。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "From the metro, follow signs to the railway entrance and check that your ticket says 光明城.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
    "location": null,
    "rank": null,
    "review": {
@@ -61869,61 +61605,6 @@
    }
   },
   {
-   "id": "pl_sz_shenzhenbei",
-   "city": "shenzhen",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "深圳北站",
-   "name_en": "Shenzhen North Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-   "sources": [
-    "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
-    "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-    "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "地铁接驳：4号线、5号线、6号线。"
-   ],
-   "to_city_en": [
-    "Take Shenzhen Metro Line 4, 5 or 6."
-   ],
-   "foreigner_tips_zh": [
-    "换乘高铁时核对票面是深圳北还是福田。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "Check your high-speed train ticket to see whether your transfer is at Shenzhen North or Futian.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_shenzhenbeimoxy",
    "city": "shenzhen",
    "category": "hotel",
@@ -61980,61 +61661,6 @@
      "https://www.marriott.com/en-us/hotels/szxns-moxy-shenzhen-north-station/overview/"
     ]
    },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_shenzhendong",
-   "city": "shenzhen",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "深圳东站",
-   "name_en": "Shenzhen East Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-   "sources": [
-    "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
-    "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-    "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "地铁接驳：3号线、5号线，均在布吉站换乘。"
-   ],
-   "to_city_en": [
-    "At Buji, take Shenzhen Metro Line 3 or 5."
-   ],
-   "foreigner_tips_zh": [
-    "地铁抵达布吉后，按导向步行到深圳东站。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "Get off the metro at Buji and follow the signs on foot to Shenzhen East Railway Station.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
    "location": null,
    "rank": null,
    "review": {
@@ -62203,61 +61829,6 @@
      "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/"
     ]
    },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_shenzhenzhan",
-   "city": "shenzhen",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "深圳站",
-   "name_en": "Shenzhen Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-   "sources": [
-    "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
-    "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-    "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "地铁接驳：1号线罗湖站。"
-   ],
-   "to_city_en": [
-    "Take Shenzhen Metro Line 1 from nearby Luohu."
-   ],
-   "foreigner_tips_zh": [
-    "票面「深圳」对应罗湖的深圳站。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "A ticket marked 深圳 refers to Shenzhen Railway Station in Luohu.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
    "location": null,
    "rank": null,
    "review": {
