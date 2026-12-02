@@ -1,0 +1,1186 @@
+{
+  "version": "g2c-places.1",
+  "city": "xiamen",
+  "places": [
+    {
+      "id": "pl_xm_exp_conrad_minnan_cooking",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "厦门康莱德闽南烹饪体验",
+      "name_en": "Minnan Cooking Experience at Conrad Xiamen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福建省厦门市思明区演武西路186号厦门康莱德酒店",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en-gb/hotels/xmncici-conrad-xiamen/experiences/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en-gb/hotels/xmncici-conrad-xiamen/experiences/",
+      "sources": [
+        "https://www.hilton.com/en-gb/hotels/xmncici-conrad-xiamen/experiences/",
+        "https://stories.hilton.com/apac/releases/conrad-curates-debuts-in-china-at-conrad-xiamen",
+        "https://www.hilton.com/en/hotels/xmncici-conrad-xiamen/hotel-location/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cooking_class",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在演武西路酒店内跟厨师学一道闽南风味。",
+      "intro_short_en": "Try making a Minnan dish with the hotel’s culinary team.",
+      "intro_long_zh": "康莱德酒店的礼宾体验在馆内进行，由厨师介绍闽南料理的食材和做法。想参加请先问酒店可订时段和条件。",
+      "intro_long_en": "The session takes place at Conrad Xiamen. Its culinary team introduces southern Fujian ingredients and methods. Ask the hotel about dates and eligibility.",
+      "booking": "required",
+      "booking_channel_zh": "厦门康莱德礼宾部，通过希尔顿官方体验页",
+      "duration_minutes": 60,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.435187,
+          "lng": 118.089323
+        },
+        "amap_id": "B0FFH2U8I7",
+        "amap_name": "厦门康莱德酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "酒店英文活动页确认馆内一小时烹饪和礼宾预约。官方门牌与高德 weak 的康莱德酒店演武西路186号一致。"
+      }
+    },
+    {
+      "id": "pl_xm_exp_xm_gulangyu_organ_live",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "鼓浪屿管风琴艺术中心演奏",
+      "name_en": "Organ Music at Kulangsu Organ Art Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "鼓浪屿三明路4号",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.glyylq.cn/article.php?id=1010"
+        ]
+      },
+      "official_url": "https://www.glyylq.cn/article.php?id=1010",
+      "sources": [
+        "https://www.glyylq.cn/article.php?id=1010",
+        "https://8gtower.glyylq.cn/article.php?id=1304"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "艺术中心10月至次年5月08:30–17:30，6–9月08:30–18:00。演奏以当日场次为准。",
+      "hours_source": "https://www.glyylq.cn/article.php?id=1010",
+      "intro_short_zh": "在鼓浪屿三明路的艺术中心听百年管风琴",
+      "intro_short_en": "Hear a century-old pipe organ at the art centre on Sanming Road",
+      "intro_long_zh": "在鼓浪屿三明路的艺术中心听百年管风琴。日常讲解演奏约20至25分钟，进场前在中心的演出信息页看当天安排。",
+      "intro_long_en": "Hear a century-old pipe organ at the art centre on Sanming Road. A regular demonstration lasts about 20 to 25 minutes. Check the centre’s schedule for the day of your visit.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.448408,
+          "lng": 118.068862
+        },
+        "amap_id": "B0FFJD93NA",
+        "amap_name": "鼓浪屿管风琴艺术中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "场馆官网列三明路4号与日常讲解演奏，文旅中心项目列同址三明路1–4号。高德 close 定位艺术中心，排除八卦楼博物馆。 鼓浪屿文旅中心公布三明路4号艺术中心季节开放时段和演奏安排，区别展场开放与演出。"
+      }
+    },
+    {
+      "id": "pl_xm_exp_xm_hongyanzhuang_puppet",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "弘晏庄木偶艺术馆木偶观摩",
+      "name_en": "Puppetry at Hongyanzhuang Puppet Art Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区中山路217号人民剧场二楼",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm",
+          "https://news.xmnn.cn/xmxw/202510/t20251030_373830.html"
+        ]
+      },
+      "official_url": "https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm",
+      "sources": [
+        "https://wlt.fujian.gov.cn/zfxxgkzl/zfxxgkml/30qtyzdgkdzfxx/04fwzwhyc/202102/t20210225_5539032.htm",
+        "https://news.xmnn.cn/xmxw/202510/t20251030_373830.html",
+        "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到中山路二楼展馆看闽南布袋木偶和皮影",
+      "intro_short_en": "See Minnan glove puppets and shadow figures in a Zhongshan Road gallery",
+      "intro_long_zh": "到中山路二楼展馆看闽南布袋木偶和皮影。展陈可近看服饰和造型，有演示时再按艺术馆公布的场次前往。",
+      "intro_long_en": "Look closely at the costumes and shapes of Minnan glove puppets and shadow figures. Ask the second-floor art centre about demonstrations when planning your visit.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.45419,
+          "lng": 118.082092
+        },
+        "amap_id": "B0L0THB0HG",
+        "amap_name": "弘晏庄木偶艺术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "省文旅确认传习单位，市文旅活动报道确认人民剧场二楼及木偶皮影展陈。2026旅讯在用，高德 close 同中山路217号。 馆内木偶观摩按馆方安排，未找到常态场次公告。"
+      }
+    },
+    {
+      "id": "pl_xm_exp_xm_huihe_shadow_carving",
+      "city": "xiamen",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "惠和石文化园影雕手作",
+      "name_en": "Shadow Stone Carving at Huihe Stone Cultural Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福建省厦门市湖里区吕岭路忠仑社148号惠和石文化园",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlt.fujian.gov.cn/wldt/btdt/202610/t20261025_7240102.htm"
+        ]
+      },
+      "official_url": "https://wlt.fujian.gov.cn/wldt/btdt/202610/t20261025_7240102.htm",
+      "sources": [
+        "https://wlt.fujian.gov.cn/wldt/btdt/202610/t20261025_7240102.htm",
+        "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202604/t20260430_7133086.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "近看匠人用针在石上凿出明暗层次。",
+      "intro_short_en": "See how tiny marks on stone build a shaded image.",
+      "intro_long_zh": "省文旅记录固定场地的现场教学与实操。可先问体验针具、适龄和散客安排。",
+      "intro_long_en": "Watch how the artist builds a picture with small marks. Ask about beginner access and materials before visiting.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.487245,
+          "lng": 118.151343
+        },
+        "amap_id": "B025004995",
+        "amap_name": "惠和石文化园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "省文旅常态化体验目录和2026年园内活动确认影雕体验，高德 close 为同一惠和石文化园。 福建省文旅报道确认影雕工坊及实体，现场课程另排，未核得适用于手作的常态时段。"
+      }
+    },
+    {
+      "id": "pl_xm_gaoqi_airport",
+      "city": "xiamen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "厦门高崎国际机场",
+      "name_en": "Xiamen Gaoqi International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "湖里区翔云一路121号厦门高崎国际机场",
+      "address_en": null,
+      "district_zh": "湖里区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.xiamenairport.com.cn/jcjt/jcjt.aspx",
+      "sources": [
+        "https://www.xiamenairport.com.cn/jcjt/jcjt.aspx",
+        "https://www.xiamenairport.com.cn/hbxx/hbxx-hkgs.aspx",
+        "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202611/t20261120_7253084.htm",
+        "https://www.xiamenairport.com.cn/index.aspx",
+        "https://static.cninfo.com.cn/finalpage/2026-10-01/1225592034.PDF"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "XMN",
+      "terminals": [
+        {
+          "name": "T3",
+          "note_zh": null
+        },
+        {
+          "name": "T4",
+          "note_zh": null
+        }
+      ],
+      "to_city_zh": [
+        "从T4可跟快速公交（BRT）标识前往市区。",
+        "T3和T4有机场巴士，按所到航站楼确认乘车点。"
+      ],
+      "to_city_en": [
+        "From T4, follow the BRT signs for buses into town.",
+        "Airport buses serve T3 and T4. Check the stop at the terminal you arrive at."
+      ],
+      "foreigner_tips_zh": [
+        "厦门计划转场至翔安机场。出发前向航司确认实际起降机场和航站楼，按电子机票上的机场名称导航。"
+      ],
+      "foreigner_tips_en": [
+        "Xiamen plans to switch to Xiang’an Airport. Confirm your airport and terminal with your airline and follow the airport name on your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 24.539495,
+          "lng": 118.13709
+        },
+        "amap_id": "B025003Y0P",
+        "amap_name": "厦门高崎国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营方当前列T3、T4航司和机场交通，高德 exact 对应高崎机场主体。福建交通厅11月公布翔安准备工作，旅客以航司机票核定机场和航站楼。 12月2日读到运营方当日航班页及高崎T3、T4航司指引。运营方公告只给转场计划，未见已生效切换通知，旅客按机票和航司确认。"
+      }
+    },
+    {
+      "id": "pl_xm_gulangyu",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鼓浪屿",
+      "name_en": "Kulangsu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区鼓浪屿，可从三丘田或内厝澳码头登岛",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zjt.fujian.gov.cn/xxgk/gzdt/bmdt/202511/t20251121_7036599.htm",
+      "sources": [
+        "https://zjt.fujian.gov.cn/xxgk/gzdt/bmdt/202511/t20251121_7036599.htm",
+        "https://m.xmferry.com/xwdt/wshlk/xchgpp/",
+        "https://m.xmferry.com/xwzx/32771.htm",
+        "https://www.fj.gov.cn/english/cultureandtravel/attractions/202501/t20250107_6619424.htm",
+        "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
+        "https://www.xmferry.com/xwzx/zxgg/30544.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "轮渡班次和票价按所选航线公示。岛上各收费场馆独立管理。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "乘轮渡到鼓浪屿，沿步行街巷看老建筑和海边。",
+      "intro_short_en": "Take a ferry to Gulangyu for pedestrian lanes, historic buildings and sea views.",
+      "intro_long_zh": "白天可从东渡客运码头乘游客线，票面会标登岛码头。携带护照，按轮渡当日公告核对去程和返程班次，上岛后步行游览。",
+      "intro_long_en": "For a daytime crossing, check tourist sailings from Dongdu Passenger Terminal. Bring your passport, check the pier and return sailings, and explore the island on foot.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.446214,
+          "lng": 118.066102
+        },
+        "amap_id": "B0FFGIJ31G",
+        "amap_name": "鼓浪屿",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "福建住建厅核世界遗产街区，厦门轮渡官方旅客说明及本月班次公告确认轮渡入口。高德精确为鼓浪屿岛本身。 岛上开放空间、单个预约场馆和客渡各自运营，不采用单一全岛时段。"
+      }
+    },
+    {
+      "id": "pl_xm_huangzehe_zhongshan",
+      "city": "xiamen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "黄则和花生汤（中山路总店）",
+      "name_en": "Huang Zehe Peanut Soup (Zhongshan Road)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区中山路22号",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+        ]
+      },
+      "official_url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/a634f3024bde409cbfcbcee9cda674a6",
+      "sources": [
+        "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/a634f3024bde409cbfcbcee9cda674a6",
+        "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html",
+        "https://www.xiamenairport.com.cn/lkzn/xmlyzn-xmms.aspx"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中山路的老店，招牌是甜花生汤。",
+      "intro_short_en": "Try warm peanut soup at this Zhongshan Road classic.",
+      "intro_long_zh": "逛中山路时可停下来尝一碗厦门甜花生汤。对花生过敏的游客宜直接跳过这家。",
+      "intro_long_en": "Make this a short breakfast or dessert stop on Zhongshan Road. Peanuts are the main ingredient.",
+      "cuisine_zh": "闽南小吃",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.453358,
+          "lng": 118.076185
+        },
+        "amap_id": "B025003Z7S",
+        "amap_name": "黄则和花生汤(中山路总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务部中华老字号数字博物馆列原店门牌中山路22号，2026地方报道及高德 exact 保持同一门店，22–24号含原门牌。"
+      }
+    },
+    {
+      "id": "pl_xm_huaqiao_bowuyuan",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "华侨博物院",
+      "name_en": "Overseas Chinese Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区思明南路493号",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.fujian.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777612.htm",
+      "sources": [
+        "https://www.fujian.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777612.htm",
+        "https://www.cnto.com.sg/%E5%8D%9A%E7%89%A9%E9%A6%86%E8%AF%B4%EF%BD%9C%E5%8E%A6%E9%97%A8%E5%8D%8E%E4%BE%A8%E5%8D%9A%E7%89%A9%E9%99%A2%EF%BC%9A%E4%BB%8E%E4%B8%80%E7%BA%B8%E8%88%B9%E7%A5%A8%E8%AF%BB%E6%87%82%E4%B8%80%E4%BB%A3/",
+        "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777612.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "09:00–18:00，17:30停止入馆。周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777612.htm",
+      "ticket": {
+        "booking": null,
+        "passport_required": true,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从老船票、侨批和生活物件了解华侨迁徙史。",
+      "intro_short_en": "Explore overseas Chinese history through old tickets, letters and household objects.",
+      "intro_long_zh": "到思明南路493号入馆，先看海外迁徙，再看侨批和华侨捐资办学的展陈。基本陈列免费，开馆安排看馆方公告。",
+      "intro_long_en": "Visit the museum at 493 Siming South Road for exhibits on migration, letters and support for schools back home. Check the museum’s opening notices.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.442084,
+          "lng": 118.09003
+        },
+        "amap_id": "B02500183D",
+        "amap_name": "华侨博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "福建省府英文导览和中国驻新加坡旅游办2026年馆讯均确认思明南路493号及基本陈列，真实高德为同一馆。 福建省面向外宾的参观页明确思明南路493号开放时间、闭馆日和持护照入场。"
+      }
+    },
+    {
+      "id": "pl_xm_hulishan",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "胡里山炮台",
+      "name_en": "Hulishan Fortress",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区曾厝垵路2号",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zfgb.fujian.gov.cn/117",
+      "sources": [
+        "https://zfgb.fujian.gov.cn/117",
+        "https://cif.mofcom.gov.cn/newsite/html/xiamen/html/24468935/2026/6/25/1782372232552.html",
+        "https://zfgb.fj.gov.cn/10110",
+        "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
+        "https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf",
+        "https://weibo.com/2/detail/5352072477671482"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "冬令时10月8日至次年5月31日，日间08:00–17:30，17:15停售及停止入园。夜游按公告另购票。",
+      "hours_source": "https://weibo.com/2/detail/5352072477671482",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "走上胡里山的海边旧址，从石墙边看厦门海岸。",
+      "intro_short_en": "Walk the coastal heritage site for views of the Xiamen waterfront.",
+      "intro_long_zh": "从曾厝垵路2号进景区，沿石墙与展陈了解厦门港口的历史。临海路段可接环岛路步行行程。",
+      "intro_long_en": "Enter at 2 Zengcuoan Road to see the old walls and exhibits about Xiamen’s harbour. Pair the visit with a walk along the coast.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.429475,
+          "lng": 118.106383
+        },
+        "amap_id": "B025000BC5",
+        "amap_name": "胡里山炮台",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "福建省府保护资料确认实际旧址和曾厝垵路2号，商务部公开厦门2026年景区到访活动，高德精确为同址景区。 景区官方账号发布冬令时日游时段与停售截止，夜游套票不使用该日游时段。"
+      }
+    },
+    {
+      "id": "pl_xm_k11_select_xm",
+      "city": "xiamen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "厦门 K11 Select",
+      "name_en": "Xiamen K11 Select",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "湖里区顶石路6号K11 Select购物艺术中心",
+      "address_en": null,
+      "district_zh": "湖里区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm"
+        ]
+      },
+      "official_url": "https://dzswgf.mofcom.gov.cn/news/43/2026/11/1796018973421.html",
+      "sources": [
+        "https://dzswgf.mofcom.gov.cn/news/43/2026/11/1796018973421.html",
+        "https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm",
+        "https://subsites.chinadaily.com.cn/swjen/2026-09/30/c_1216859.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在五缘湾湿地公园一带逛设有艺术空间的商场",
+      "intro_short_en": "Browse shops and art spaces at K11 Select near Wuyuan Bay Wetland Park",
+      "intro_long_zh": "在五缘湾湿地公园一带逛设有艺术空间的商场。逛街时可看导览上的当期展览，再给附近的湿地散步留时间。",
+      "intro_long_en": "Browse shops and art spaces at K11 Select near Wuyuan Bay Wetland Park. Check the mall directory for current exhibitions before heading out to the wetland.",
+      "location": {
+        "gcj02": {
+          "lat": 24.517697,
+          "lng": 118.182818
+        },
+        "amap_id": "B0I1NUA4ZX",
+        "amap_name": "厦门(K11 Select)购物艺术中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务部公开报道2026年11月确认湖里K11已营业，省商务厅及英文商务报道同项目；高德对应顶石路6号购物艺术中心。 公开经核资料确认在五缘湾运营，未核到可引用的运营方常态时段。"
+      }
+    },
+    {
+      "id": "pl_xm_lujiang_seaview",
+      "city": "xiamen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "鹭江宾馆观海餐厅",
+      "name_en": "Lujiang Harbourview Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "鹭江道54号鹭江宾馆7层",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+        ]
+      },
+      "official_url": "https://www.lujiang-hotel.com/page-159544.html",
+      "sources": [
+        "https://www.lujiang-hotel.com/page-159544.html",
+        "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在鹭江宾馆七楼吃闽菜，看对岸的鼓浪屿",
+      "intro_short_en": "Fujian cooking and views of Gulangyu from the seventh floor",
+      "intro_long_zh": "在鹭江宾馆七楼吃闽菜，看对岸的鼓浪屿。沿鹭江道走过来，进宾馆后上七楼即可到餐厅。",
+      "intro_long_en": "Take the lift to the seventh floor of Lujiang Hotel for a Fujian meal with a view across the water to Gulangyu.",
+      "cuisine_zh": "闽南菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.453533,
+          "lng": 118.074674
+        },
+        "amap_id": "B0FFF67SE7",
+        "amap_name": "鹭江宾馆·观海餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "宾馆官网确认鹭江道54号及七楼餐厅，高德同址同楼层，定位到餐厅。 确认观海餐厅在七楼，经营方同页含其他餐饮区域，未核得可单独用于观海厅的常态营业时间。"
+      }
+    },
+    {
+      "id": "pl_xm_sea_world_dongdu",
+      "city": "xiamen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "厦门海上世界购物中心",
+      "name_en": "Xiamen Sea World",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "湖里区远航路77号，东渡邮轮母港片区",
+      "address_en": null,
+      "district_zh": "湖里区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.ftz.xm.gov.cn/2023-10/16/c_930760.htm"
+        ]
+      },
+      "official_url": "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/zmsyq/zmzhc_tpxw/202607/t20260706_7172587.htm",
+      "sources": [
+        "https://swt.fujian.gov.cn/xxgk/jgzn/jgcs/zmsyq/zmzhc_tpxw/202607/t20260706_7172587.htm",
+        "https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm",
+        "https://etp.dfmc.com.cn/jyxx/004002/004002003/20260323/49b0ccaf-fd94-4860-919d-3eadefec6ba7.html",
+        "https://en.ftz.xm.gov.cn/2023-10/16/c_930760.htm",
+        "https://en.ftz.xm.gov.cn/2026-08/26/c_1208444.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到东渡邮轮母港边的海上世界购物中心逛店。",
+      "intro_short_en": "Browse the waterfront shopping centre by Xiamen’s Dongdu cruise port.",
+      "intro_long_zh": "用远航路77号和商场全名导航。这里可安排吃饭或购物，想进娱乐设施先查各场馆的票和时间。",
+      "intro_long_en": "Navigate to the shopping centre at 77 Yuanhang Road. Stop for food or shopping, and check tickets and times separately for entertainment inside.",
+      "location": {
+        "gcj02": {
+          "lat": 24.489995,
+          "lng": 118.076041
+        },
+        "amap_id": "B0FFKBCHUM",
+        "amap_name": "厦门海上世界购物中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "省商务厅两篇近期资料确认对外购物中心在营，经营项目资料及高德商场入口为远航路77号，排除港务大厦办公室。 省商务厅资料及高德确认商场主体。商务服务港与各商铺营业时间各不相同。"
+      }
+    },
+    {
+      "id": "pl_xm_service_66490c02d28e",
+      "city": "xiamen",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行厦门公园支行",
+      "name_en": "Bank of China Xiamen Gongyuan Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "厦门市思明区公园西路2号",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/586/588/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/586/588/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "带护照到公园西路2号中行柜台。",
+      "intro_short_en": "Bring your passport to the branch counter at 2 Gongyuan West Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "办理个人外币现钞柜台兑换，可先向网点确认币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.456822,
+          "lng": 118.087366
+        },
+        "amap_id": "B025003AHV",
+        "amap_name": "中国银行(厦门公园支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行现行网点、同一支行历史地址与高德 exact 都包含公园西路2号。该行官方现钞指南确认可持护照办理。"
+      }
+    },
+    {
+      "id": "pl_xm_shangrila_guanyinshan",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门香格里拉",
+      "name_en": "Shangri-La Xiamen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区台东路168号观音山国际商务中心",
+      "address_en": "168 Taidong Road, Siming District, Xiamen",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shangri-la.com/xiamen/shangrila/",
+          "https://www.shangri-la.com/cn/corporate/terms-conditions/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/xiamen/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/xiamen/shangrila/",
+        "https://www.shangri-la.com/cn/offer-detail/hotel/xiamen/shangrila/rooms-suites/best-available-rate-with-breakfast/",
+        "https://www.shangri-la.com/cn/corporate/terms-conditions/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 核对酒店直订含早餐参考起价每晚人民币1250元，实际按日期和房型变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住在厦门东岸观音山，沿海边可步行到沙滩",
+      "intro_short_en": "Stay on Xiamen’s east coast near Guanyinshan Beach",
+      "intro_long_zh": "住在厦门东岸观音山，沿海边可步行到沙滩。客房有朝海和朝城的选择，订房时可按景观挑选。",
+      "intro_long_en": "Stay on Xiamen’s east coast near Guanyinshan Beach. Compare sea-facing and city-facing rooms when booking.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La",
+        "evidence_zh": "酒店官网提供英文直订。集团入住条款列护照为可接受证件。",
+        "evidence": [
+          "https://www.shangri-la.com/xiamen/shangrila/",
+          "https://www.shangri-la.com/cn/corporate/terms-conditions/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 24.490884,
+          "lng": 118.195729
+        },
+        "amap_id": "B0FFGZZIYJ",
+        "amap_name": "厦门香格里拉酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "酒店英文直订、集团护照可用于入住。台东路168号和高德同一物业。自营含早报价每晚1250元起。"
+      }
+    },
+    {
+      "id": "pl_xm_waldorf_lianhua",
+      "city": "xiamen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "厦门华尔道夫酒店",
+      "name_en": "Waldorf Astoria Xiamen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "思明区莲花北路1号磐基莲花里",
+      "address_en": "1 Lianhua North Road, Siming District, Xiamen",
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/",
+        "https://www.hilton.com.cn/zh-cn/hotels/xmnwawa-waldorf-astoria-xiamen",
+        "https://www.hilton.com/en-gb/locations/china/xiamen/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币1372元，价格按入住日期变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住莲花公园旁，可给城市公园和街区散步留一段。",
+      "intro_short_en": "A Siming stay next to Lianhua Park.",
+      "intro_long_zh": "华尔道夫的英文物业页将酒店定位在莲花北路，紧邻莲花公园。礼宾可协助安排市内交通。",
+      "intro_long_en": "Use the Lianhua North Road address for a stay near the park. The property lists concierge help with local transportation.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 24.484301,
+          "lng": 118.127929
+        },
+        "amap_id": "B0GDJZ5LHN",
+        "amap_name": "厦门华尔道夫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "品牌中英文页证实莲花北路1号、磐基莲花里，与高德同名物业相同。同一物业的英文直订及入住说明是接待外宾的依据。自营房源页会员参考起价人民币1372元。"
+      }
+    },
+    {
+      "id": "pl_xm_xiamen_bowuguan",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "厦门市博物馆",
+      "name_en": "Xiamen Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "厦门市思明区体育路95号文化艺术中心",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "09:00–17:30，17:00 停止入馆。",
+      "hours_source": "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从海港、古物和地方展读厦门历史",
+      "intro_short_en": "Artifacts and local exhibitions trace the city's maritime story",
+      "intro_long_zh": "从海港、古物和地方展读厦门历史。场馆位于文化艺术中心一带，可提前选展览主题，再决定同日是否去附近场馆。",
+      "intro_long_en": "Artifacts and local exhibitions trace the city's maritime story. Choose an exhibition in the Culture and Arts Center and leave time before adding another nearby venue.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.49097,
+          "lng": 118.109209
+        },
+        "amap_id": "B025004043",
+        "amap_name": "厦门市博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "福建省府英文游客资料给出文化艺术中心博物馆，高德 exact 同名同体育路95号。"
+      }
+    },
+    {
+      "id": "pl_xm_xiamen_north_railway",
+      "city": "xiamen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "厦门北站",
+      "name_en": "Xiamen North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福建省厦门市集美区珩圣路厦门北站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.fujian.gov.cn/xwdt/fjyw/202601/t20260120_7082197.htm",
+      "sources": [
+        "https://www.fujian.gov.cn/xwdt/fjyw/202601/t20260120_7082197.htm",
+        "https://jtyst.fujian.gov.cn/zwgk/jtyw/mtsy/202405/t20240508_6445500.htm",
+        "https://zfgb.fujian.gov.cn/10866",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "按指示进入厦门地铁 1 号线，可过海去岛内。",
+        "也可跟指示前往站区 BRT 枢纽，按到站信息选车。"
+      ],
+      "to_city_en": [
+        "Follow signs for Xiamen Metro Line 1 for the ride across to Xiamen Island.",
+        "There’s also a BRT hub at the station. Check the stop list before boarding."
+      ],
+      "foreigner_tips_zh": [
+        "厦门北站在集美。订票和打车时请确认名称带「北」。",
+        "遇到票务或接驳问题时，可找站内 12306 服务台。"
+      ],
+      "foreigner_tips_en": [
+        "Xiamen North is in Jimei. Make sure the name includes ‘North’ when you book or get a taxi.",
+        "Look for the 12306 service desk if you need help with tickets or onward travel."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 24.636977,
+          "lng": 118.073909
+        },
+        "amap_id": "B025004DVF",
+        "amap_name": "厦门北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "福建省府铁路客运资料确认集美厦门北站，高德 exact 为珩圣路铁路枢纽。"
+      }
+    },
+    {
+      "id": "pl_xm_xiamen_railway",
+      "city": "xiamen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "厦门站",
+      "name_en": "Xiamen Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福建省厦门市思明区厦禾路900号厦门站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://kyfw.12306.cn/mormhweb/czyd_2143/fj/xm/201001/t20100122_1624.html",
+      "sources": [
+        "https://kyfw.12306.cn/mormhweb/czyd_2143/fj/xm/201001/t20100122_1624.html",
+        "https://www.investxiamen.org.cn/detail/1173.html",
+        "https://kyfw.12306.cn/otn/gonggao/railwayServiceMobile.html",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站转厦门地铁 3 号线，跟随地铁和铁路之间的指引。",
+        "也可前往火车站 BRT 站，搭乘往第一码头方向的车辆。"
+      ],
+      "to_city_en": [
+        "Follow signs from the railway station to Xiamen Metro Line 3.",
+        "For the old waterfront, follow the BRT signs and take a bus toward First Pier (Diyi Matou)."
+      ],
+      "foreigner_tips_zh": [
+        "厦门站在岛内，车票写「厦门北」则去集美的厦门北站。",
+        "请带上买票时使用的护照，以便进站验票。"
+      ],
+      "foreigner_tips_en": [
+        "This station is on Xiamen Island. If your ticket says Xiamen North, go to the station in Jimei instead.",
+        "Bring the passport you used to book so staff can check your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 24.467462,
+          "lng": 118.115895
+        },
+        "amap_id": "B0250043J1",
+        "amap_name": "厦门站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路12306的厦门站及既有交通指引与高德 exact 同名铁路站一致，定位厦禾路900号而非集美北站。"
+      }
+    },
+    {
+      "id": "pl_xm_xiamen_zhiwu",
+      "city": "xiamen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "厦门园林植物园",
+      "name_en": "Xiamen Botanical Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福建省厦门市思明区虎园路25号厦门园林植物园西门",
+      "address_en": null,
+      "district_zh": "思明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xiamenbg.cn/Home/yyzn2",
+      "sources": [
+        "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
+        "https://www.xiamenbg.cn/Home/yyzn2",
+        "https://www.xiamenbg.cn/Home/yyzn3",
+        "https://www.xiamenbg.cn/Dp/jtzn"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "运营方明确全票可现场闸机购票，优惠票通过指定窗口或票务小程序。",
+      "subcategory": "park",
+      "hours_zh": "5月1日至10月7日 06:30–18:00；10月8日至次年4月30日 06:30–17:30。",
+      "hours_source": "https://www.xiamenbg.cn/Home/yyzn2",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": "https://book.xiamenbg.cn/"
+      },
+      "intro_short_zh": "山地园路串联雨林、岩石与植物专类区",
+      "intro_short_en": "Hillside paths link rainforest plants, rock gardens and other collections",
+      "intro_long_zh": "山地园路串联雨林、岩石与植物专类区。挑一两个感兴趣的专类区游览，入口不同会影响步行坡度和距离。",
+      "intro_long_en": "Hillside paths link rainforest plants, rock gardens and other collections. Choose one or two plant collections and check which gate gives the best route for your group.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.447728,
+          "lng": 118.109277
+        },
+        "amap_id": "B025003OPX",
+        "amap_name": "厦门园林植物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园方游园及交通指南都明确推荐虎园路25号西门，高德 exact 同植物园同地址。"
+      }
+    }
+  ]
+}
