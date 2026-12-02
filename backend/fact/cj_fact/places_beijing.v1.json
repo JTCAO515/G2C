@@ -1273,7 +1273,7 @@
       "aliases_zh": [],
       "aliases_en": [],
       "address_zh": "北京市西城区前门西大街正阳市场3号楼",
-      "address_en": null,
+      "address_en": "Third-floor performance hall, Lao She Teahouse, Building 3, Zhengyang Market, Qianmen West Street, Beijing",
       "district_zh": "西城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1281,13 +1281,13 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.laoshechaguan.cn/list/101457.html"
+          "https://www.laosheteahouse.com/product/203.html"
         ]
       },
-      "official_url": "https://www.laoshechaguan.cn/list/101457.html",
+      "official_url": "https://www.laosheteahouse.com/product/203.html",
       "sources": [
-        "https://www.laoshechaguan.cn/list/101457.html",
-        "https://www.laoshechaguan.cn/schedule/",
+        "https://www.laosheteahouse.com/product/203.html",
+        "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html",
         "https://map.beijing.gov.cn/place?categoryId=lyzxz&placeId=60cb3ca9bd15ba1c65342e83"
       ],
       "checked_on": "2026-12-02",
@@ -1298,10 +1298,10 @@
       "hours_source": null,
       "intro_short_zh": "在前门茶馆看曲艺、戏曲和茶艺等节目。",
       "intro_short_en": "Watch opera, folk performance and tea arts in a Qianmen teahouse.",
-      "intro_long_zh": "茶馆的综艺场把不同表演排在同一台节目里。先看官方排期，当晚演出的节目组合和顺序会调整。",
-      "intro_long_en": "The teahouse brings different short performances together in one show. Use the venue calendar to book and check the lineup on the day.",
+      "intro_long_zh": "在前门老舍茶馆三楼看一场以北京四季生活为主题的演出。节目可包括京剧、鼓曲和杂技，开演时间以当期排期为准。",
+      "intro_long_en": "The third-floor show takes its theme from Beijing through the four seasons, with acts such as opera and acrobatics. Check the current schedule for the start time.",
       "booking": "recommended",
-      "booking_channel_zh": "老舍茶馆官网演出页购票",
+      "booking_channel_zh": "从老舍茶馆官网进入「在线订票」查询当期场次",
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
@@ -1320,7 +1320,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "茶馆官网当季排期和自营售票均有该节目。高德 weak 的前门店和官方门牌前门西大街正阳市场3号楼一致。"
+        "note": "北京老舍茶馆有限公司官网演出大厅确认节目、形式及三楼。北京市文旅局当周商业演出清单同名确认在演，馆页与当周开演时刻有差异，保留当期查询。高德为相同门牌老舍茶馆。"
       }
     },
     {
@@ -1333,21 +1333,19 @@
       "aliases_zh": [],
       "aliases_en": [],
       "address_zh": "北京市西城区前门西大街正阳市场3号楼",
-      "address_en": null,
+      "address_en": "Second-floor heritage activity center, Lao She Teahouse, Building 3, Zhengyang Market, Qianmen West Street, Beijing",
       "district_zh": "西城区",
       "nearest_metro": null,
       "foreigner_signals": {
         "english_signage": null,
         "foreign_cards": null,
         "english_service": null,
-        "evidence": [
-          "https://www.laoshechaguan.cn/list/306323524.html"
-        ]
+        "evidence": []
       },
-      "official_url": "https://www.laoshechaguan.cn/list/306323524.html",
+      "official_url": "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html",
       "sources": [
-        "https://www.laoshechaguan.cn/list/306323524.html",
-        "https://www.laoshechaguan.cn/schedule/",
+        "https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html",
+        "https://www.laosheteahouse.com/",
         "https://map.beijing.gov.cn/place?categoryId=lyzxz&placeId=60cb3ca9bd15ba1c65342e83"
       ],
       "checked_on": "2026-12-02",
@@ -1358,10 +1356,10 @@
       "hours_source": null,
       "intro_short_zh": "带孩子看皮影人物在灯幕上演传统故事。",
       "intro_short_en": "Watch shadow puppets act out traditional stories with the kids.",
-      "intro_long_zh": "亲子场有单独的购票入口。不同场次可能演不同故事，购票后按茶馆指引取票。",
-      "intro_long_en": "Book the dedicated family show. The story varies by session, so check the listing and follow the venue’s instructions for collecting tickets.",
+      "intro_long_zh": "在前门老舍茶馆二楼非遗体验中心看亲子皮影戏。演出场次随日期变化，出发前向场馆确认当天安排。",
+      "intro_long_en": "The family shadow puppet show takes place in the teahouse’s second-floor heritage activity center. Check the session with the venue before going.",
       "booking": "recommended",
-      "booking_channel_zh": "老舍茶馆官网亲子皮影戏购票页",
+      "booking_channel_zh": "向老舍茶馆官方入口查询亲子皮影戏当期场次",
       "duration_minutes": null,
       "language_support": null,
       "price_cny": null,
@@ -1380,7 +1378,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "茶馆本周公开售票。高德 weak 的前门店与市府名录的正阳市场3号楼同址；同场馆的独立亲子节目。"
+        "note": "北京市文旅局2026-11-30至12-06商业演出信息明确老舍茶馆出品亲子皮影戏体验、本周场次及二楼非遗体验中心。茶馆经营方官网及北京市旅游咨询地图核实前门总店，实际高德同门牌。"
       }
     },
     {

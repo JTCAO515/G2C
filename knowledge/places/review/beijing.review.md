@@ -2209,7 +2209,7 @@
 - 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
 - 简介：在前门茶馆看曲艺、戏曲和茶艺等节目。 / Watch opera, folk performance and tea arts in a Qianmen teahouse.
 - 开放时间：—
-- 来源：https://www.laoshechaguan.cn/list/101457.html
+- 来源：https://www.laosheteahouse.com/product/203.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 老舍茶馆亲子皮影戏 · Family Shadow Puppetry at Lao She Teahouse  `pl_bj_exp_laoshe_shadow_puppet`
@@ -2217,7 +2217,7 @@
 - 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
 - 简介：带孩子看皮影人物在灯幕上演传统故事。 / Watch shadow puppets act out traditional stories with the kids.
 - 开放时间：—
-- 来源：https://www.laoshechaguan.cn/list/306323524.html
+- 来源：https://whlyj.beijing.gov.cn/spxx/content/202305/t20230519_3108207.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 龙顺成京作榫卯体验 · Beijing Joinery at Longshuncheng  `pl_bj_exp_longsun_joint_making`
