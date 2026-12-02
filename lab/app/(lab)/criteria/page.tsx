@@ -5,9 +5,11 @@ import { addRule, toggleRule } from '../../actions';
 import { when } from '../../ui';
 
 export default async function Criteria() {
-  const settings = await getSettings();
-  const rules = await q<{ id: string; text: string; source: string; status: string; created_at: string; round_id: string | null }>(
-    `select * from rules order by status = 'active' desc, created_at desc`);
+  const [settings, rules] = await Promise.all([
+    getSettings(),
+    q<{ id: string; text: string; source: string; status: string; created_at: string; round_id: string | null }>(
+    `select * from rules order by status = 'active' desc, created_at desc`),
+  ]);
   return (
     <>
       <h1>评分标准</h1>

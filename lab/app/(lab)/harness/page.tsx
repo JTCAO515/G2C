@@ -12,20 +12,22 @@ const STATUS: Record<string, [string, string]> = {
 };
 
 export default async function HarnessPage() {
-  const settings = await getSettings();
-  const reports = await q<{ id: string; status: string; trigger: string; window_rounds: number; summary: string | null; error: string | null; created_at: string; synthesizer: string | null; items: number; adopted: number; rejected: number; pending: number }>(
+  const [settings, reports, tests, rounds, requested, lastMark] = await Promise.all([
+    getSettings(),
+    q<{ id: string; status: string; trigger: string; window_rounds: number; summary: string | null; error: string | null; created_at: string; synthesizer: string | null; items: number; adopted: number; rejected: number; pending: number }>(
     `select r.id, r.status, r.trigger, r.window_rounds, r.summary, r.error, r.created_at, r.synthesizer,
        count(i.id)::int as items, count(i.id) filter (where i.decision = 'adopt')::int as adopted,
        count(i.id) filter (where i.decision = 'reject')::int as rejected,
        count(i.id) filter (where i.decision = 'pending')::int as pending
-     from harness_reports r left join harness_items i on i.report_id = r.id group by r.id order by r.created_at desc limit 50`);
-  const tests = await q<{ id: string; report_id: string; title: string; test_status: string; test_result: PairedResult | null; contestant_id: string | null }>(
+     from harness_reports r left join harness_items i on i.report_id = r.id group by r.id order by r.created_at desc limit 50`),
+    q<{ id: string; report_id: string; title: string; test_status: string; test_result: PairedResult | null; contestant_id: string | null }>(
     `select id, report_id, title, test_status, test_result, contestant_id from harness_items where test_status in ('running', 'queued')
-     order by test_status desc, created_at`);
-  const rounds = await one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`);
-  const last = reports.find((r) => r.status !== 'failed');
-  const requested = await one(`select key from settings where key = 'harness:requested'`);
-  const sinceLast = (rounds?.value ?? 0) - (last ? (await one<{ round_mark: number }>(`select round_mark from harness_reports where id = $1`, [last.id]))?.round_mark ?? 0 : 0);
+     order by test_status desc, created_at`),
+    one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`),
+    one(`select key from settings where key = 'harness:requested'`),
+    one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' order by created_at desc limit 1`),
+  ]);
+  const sinceLast = (rounds?.value ?? 0) - (lastMark?.round_mark ?? 0);
 
   return (
     <>

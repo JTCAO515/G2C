@@ -6,25 +6,28 @@ import { evolveNow, runNow, setPaused } from '../actions';
 import { fmt, ScoreTag, when } from '../ui';
 
 export default async function Overview() {
-  const settings = await getSettings();
-  const today = await one<{ rounds: number; answers: number }>(
-    `select (select count(*)::int from rounds where created_at > now() - interval '24 hours') as rounds,
-            (select count(*)::int from answers where created_at > now() - interval '24 hours') as answers`);
-  const questions = await one<{ total: number; generated: number; manual: number }>(
-    `select count(*)::int as total, count(*) filter (where source = 'generated')::int as generated,
-            count(*) filter (where source = 'manual')::int as manual from questions where status = 'active'`);
-  const queue = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
-  const board = await leaderboard();
+  // All independent, so they run at once: one database round trip of wall time instead of seven.
+  const [settings, today, questions, queue, board, recent, events] = await Promise.all([
+    getSettings(),
+    one<{ rounds: number; answers: number }>(
+      `select (select count(*)::int from rounds where created_at > now() - interval '24 hours') as rounds,
+              (select count(*)::int from answers where created_at > now() - interval '24 hours') as answers`),
+    one<{ total: number; generated: number; manual: number }>(
+      `select count(*)::int as total, count(*) filter (where source = 'generated')::int as generated,
+              count(*) filter (where source = 'manual')::int as manual from questions where status = 'active'`),
+    one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`),
+    leaderboard(),
+    q<{ id: string; created_at: string; turns: string[]; best: number | null; base: number | null; review_reason: string | null }>(
+      `select r.id, r.created_at, qn.turns, r.review_reason,
+         (select max(composite) from answers a where a.round_id = r.id) as best,
+         (select composite from answers a where a.round_id = r.id and a.contestant_id = 'lio-flash') as base
+       from rounds r join questions qn on qn.id = r.question_id order by r.created_at desc limit 12`),
+    q<{ at: string; kind: string; message: string; ref: string | null }>(`select * from events order by id desc limit 15`),
+  ]);
   const prod = board.filter((c) => c.grp === 'prod');
   const ref = board.filter((c) => c.grp === 'ref');
   const baseline = board.find((c) => c.id === 'lio-flash');
   const bestRef = ref.filter((c) => c.composite !== null).sort((a, b) => (b.composite ?? 0) - (a.composite ?? 0))[0];
-  const recent = await q<{ id: string; created_at: string; turns: string[]; best: number | null; base: number | null; review_reason: string | null }>(
-    `select r.id, r.created_at, qn.turns, r.review_reason,
-       (select max(composite) from answers a where a.round_id = r.id) as best,
-       (select composite from answers a where a.round_id = r.id and a.contestant_id = 'lio-flash') as base
-     from rounds r join questions qn on qn.id = r.question_id order by r.created_at desc limit 12`);
-  const events = await q<{ at: string; kind: string; message: string; ref: string | null }>(`select * from events order by id desc limit 15`);
 
   const Table = ({ rows }: { rows: typeof board }) => (
     <table>

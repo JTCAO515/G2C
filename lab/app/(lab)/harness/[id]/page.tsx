@@ -12,12 +12,15 @@ const DECISIONS: [string, string, string][] = [['adopt', '采纳', 'good'], ['la
 
 export default async function HarnessReportPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const report = await one<HarnessReport>(`select * from harness_reports where id = $1`, [id]);
+  const [report, settings, items, exportText] = await Promise.all([
+    one<HarnessReport>(`select * from harness_reports where id = $1`, [id]),
+    getSettings(),
+    q<HarnessItem>(`select * from harness_items where report_id = $1 order by idx`, [id]),
+    exportMarkdown(id),
+  ]);
   if (!report) notFound();
-  const settings = await getSettings();
-  const items = await q<HarnessItem>(`select * from harness_items where report_id = $1 order by idx`, [id]);
   const adopted = items.filter((i) => i.decision === 'adopt').length;
-  const exported = adopted ? await exportMarkdown(id) : null;
+  const exported = adopted ? exportText : null;
   const findings = (report.drafts ?? []).map((d) => {
     if (d.error) return { model: d.model, text: `失败：${d.error}`, count: 0 };
     try {

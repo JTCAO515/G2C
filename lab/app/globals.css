@@ -79,3 +79,9 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
 .turn { font-size: 13px; padding: 6px 8px; border-radius: 6px; background: var(--bg); white-space: pre-wrap; }
 .pick { display: flex; gap: 6px; align-items: center; font-size: 14px; }
 .event { font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+
+/* Loading skeleton (app/(lab)/loading.tsx) */
+.loading { display: grid; gap: 12px; padding-top: 4px; }
+.skeleton { border-radius: var(--radius); background: linear-gradient(90deg, var(--line) 25%, var(--bg) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

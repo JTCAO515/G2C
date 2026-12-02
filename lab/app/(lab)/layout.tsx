@@ -9,9 +9,11 @@ export const maxDuration = 300;
 
 export default async function LabLayout({ children }: { children: React.ReactNode }) {
   await requireAuth();
-  const settings = await getSettings();
+  const [settings, queue] = await Promise.all([
+    getSettings(),
+    one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`),
+  ]);
   const keys = keyStatus();
-  const queue = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
   return (
     <>
       <header className="top">

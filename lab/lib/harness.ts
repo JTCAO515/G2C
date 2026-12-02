@@ -381,10 +381,13 @@ export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | '
 }
 
 export async function exportMarkdown(id: string, opts: { all?: boolean; origin?: string } = {}): Promise<string | null> {
-  const report = await one<HarnessReport>(`select * from harness_reports where id = $1`, [id]);
+  const [report, items, settings] = await Promise.all([
+    one<HarnessReport>(`select * from harness_reports where id = $1`, [id]),
+    q<HarnessItem>(`select * from harness_items where report_id = $1 order by idx`, [id]),
+    getSettings(),
+  ]);
   if (!report) return null;
-  const items = await q<HarnessItem>(`select * from harness_items where report_id = $1 order by idx`, [id]);
-  const testRounds = (await getSettings()).harnessTestRounds;
+  const testRounds = settings.harnessTestRounds;
   const chosen = items.filter((i) => (opts.all ? i.decision !== 'reject' : i.decision === 'adopt'));
   const rejected = items.filter((i) => i.decision === 'reject');
   const date = new Date(report.created_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });

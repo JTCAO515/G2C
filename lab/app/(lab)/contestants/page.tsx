@@ -6,9 +6,11 @@ import { ScoreTag, when } from '../../ui';
 
 export default async function Contestants({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
-  const board = await leaderboard();
-  const prompts = await q<{ id: string; parent_id: string | null; author: string; rationale: string | null; changes: string[] | null; created_at: string }>(
-    `select id, parent_id, author, rationale, changes, created_at from prompts order by created_at desc`);
+  const [board, prompts] = await Promise.all([
+    leaderboard(),
+    q<{ id: string; parent_id: string | null; author: string; rationale: string | null; changes: string[] | null; created_at: string }>(
+    `select id, parent_id, author, rationale, changes, created_at from prompts order by created_at desc`),
+  ]);
   return (
     <>
       <h1>选手与提示词</h1>

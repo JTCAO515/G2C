@@ -13,18 +13,21 @@ type AnswerRow = {
 type ScoreRow = { answer_id: string; judge_model: string; dims: Record<string, number>; verdict: string | null; reason: string | null; quote: string | null; fact_issue: string | null; overall: number };
 
 export async function RoundView({ roundId, reveal, reviewMode, basePath }: { roundId: string; reveal: boolean; reviewMode?: boolean; basePath: string }) {
-  const round = await one<{ id: string; question_id: string; created_at: string; disagreement: number | null; review_reason: string | null; reviewed: boolean; status: string; error: string | null }>(
-    `select * from rounds where id = $1`, [roundId]);
+  // Every query keys on the round id, so they all run at once; the question comes along through the round.
+  const [round, question, answers, scores, judgeErrors, reviews] = await Promise.all([
+    one<{ id: string; question_id: string; created_at: string; disagreement: number | null; review_reason: string | null; reviewed: boolean; status: string; error: string | null }>(
+      `select * from rounds where id = $1`, [roundId]),
+    one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; why: string | null; reference_answer: string | null }>(
+      `select qn.* from questions qn join rounds r on r.question_id = qn.id where r.id = $1`, [roundId]),
+    q<AnswerRow>(
+      `select a.*, c.label, c.model, c.thinking, c.grp from answers a join contestants c on c.id = a.contestant_id
+       where a.round_id = $1 order by a.blind_label`, [roundId]),
+    q<ScoreRow>(`select s.* from answer_scores s join answers a on a.id = s.answer_id where a.round_id = $1`, [roundId]),
+    q<{ judge_model: string; error: string }>(`select judge_model, error from judgments where round_id = $1 and error is not null`, [roundId]),
+    q<{ pick_answer_id: string | null; tie: boolean; rewrite: string | null; note: string | null; created_at: string }>(
+      `select * from reviews where round_id = $1 order by created_at`, [roundId]),
+  ]);
   if (!round) return <p className="muted">找不到这一轮。</p>;
-  const question = await one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; why: string | null; reference_answer: string | null }>(
-    `select * from questions where id = $1`, [round.question_id]);
-  const answers = await q<AnswerRow>(
-    `select a.*, c.label, c.model, c.thinking, c.grp from answers a join contestants c on c.id = a.contestant_id
-     where a.round_id = $1 order by a.blind_label`, [roundId]);
-  const scores = await q<ScoreRow>(`select s.* from answer_scores s join answers a on a.id = s.answer_id where a.round_id = $1`, [roundId]);
-  const judgeErrors = await q<{ judge_model: string; error: string }>(`select judge_model, error from judgments where round_id = $1 and error is not null`, [roundId]);
-  const reviews = await q<{ pick_answer_id: string | null; tie: boolean; rewrite: string | null; note: string | null; created_at: string }>(
-    `select * from reviews where round_id = $1 order by created_at`, [roundId]);
   const name = (a: AnswerRow) => (reveal ? `${a.label} · ${a.model}${a.thinking ? ' · 思考' : ''}` : `回答 ${a.blind_label}`);
 
   return (

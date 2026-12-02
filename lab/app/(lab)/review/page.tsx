@@ -5,11 +5,13 @@ import { when } from '../../ui';
 
 export default async function Review({ searchParams }: { searchParams: Promise<{ round?: string; reveal?: string }> }) {
   const { round, reveal } = await searchParams;
-  const queue = await q<{ id: string; created_at: string; review_reason: string | null; turns: string[] }>(
+  const [queue, done] = await Promise.all([
+    q<{ id: string; created_at: string; review_reason: string | null; turns: string[] }>(
     `select r.id, r.created_at, r.review_reason, qn.turns from rounds r join questions qn on qn.id = r.question_id
-     where r.needs_review and not r.reviewed order by (qn.source = 'manual') desc, r.disagreement desc nulls last, r.created_at desc limit 30`);
+     where r.needs_review and not r.reviewed order by (qn.source = 'manual') desc, r.disagreement desc nulls last, r.created_at desc limit 30`),
+    one<{ n: number }>(`select count(*)::int as n from reviews where created_at > now() - interval '24 hours'`),
+  ]);
   const current = round ?? queue[0]?.id;
-  const done = await one<{ n: number }>(`select count(*)::int as n from reviews where created_at > now() - interval '24 hours'`);
   return (
     <>
       <h1>抽查</h1>

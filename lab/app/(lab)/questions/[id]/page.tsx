@@ -7,14 +7,16 @@ import { ScoreTag, Scenario, SOURCE, Turns, when } from '../../../ui';
 
 export default async function QuestionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const question = await one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
-    `select * from questions where id = $1`, [id]);
-  if (!question) notFound();
-  const rounds = await q<{ id: string; created_at: string; status: string; review_reason: string | null }>(
-    `select id, created_at, status, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]);
-  const scores = await q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
+  const [question, rounds, scores] = await Promise.all([
+  one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
+    `select * from questions where id = $1`, [id]),
+  q<{ id: string; created_at: string; status: string; review_reason: string | null }>(
+    `select id, created_at, status, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]),
+  q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
     `select a.round_id, c.label, a.composite, a.error from answers a join contestants c on c.id = a.contestant_id
-     join rounds r on r.id = a.round_id where r.question_id = $1 order by c.grp desc, c.created_at`, [id]);
+     join rounds r on r.id = a.round_id where r.question_id = $1 order by c.grp desc, c.created_at`, [id]),
+  ]);
+  if (!question) notFound();
   const checks = question.checks ?? {};
   const describe: string[] = [];
   if (checks.min_units) describe.push(`至少 ${checks.min_units} ${question.locale === 'zh' ? '字' : '词'}`);

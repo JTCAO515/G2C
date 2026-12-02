@@ -4,13 +4,15 @@ import { updateSettings } from '../../actions';
 import { when } from '../../ui';
 
 export default async function SettingsPage() {
-  const settings = await getSettings();
   const keys = keyStatus();
-  const usage = await q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
+  const [settings, usage, health] = await Promise.all([
+    getSettings(),
+    q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
     `select model, calls, failures, input_tokens, output_tokens from usage
-     where day = (now() at time zone 'Asia/Shanghai')::date order by calls desc`);
-  const health = await q<{ model: string; consecutive_failures: number; disabled_until: string | null; last_error: string | null }>(
-    `select * from model_health where consecutive_failures > 0 order by consecutive_failures desc`);
+     where day = (now() at time zone 'Asia/Shanghai')::date order by calls desc`),
+    q<{ model: string; consecutive_failures: number; disabled_until: string | null; last_error: string | null }>(
+    `select * from model_health where consecutive_failures > 0 order by consecutive_failures desc`),
+  ]);
   return (
     <>
       <h1>设置</h1>

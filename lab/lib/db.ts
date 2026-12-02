@@ -1,6 +1,6 @@
 // One SQL entry for both places the lab runs: Neon Postgres on Vercel (DATABASE_URL) and an embedded
 // PGlite database on a laptop (lab/.data/pglite). Values that are objects go in as JSON text with ::jsonb.
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import snapshot from '../data/repo-snapshot.json';
@@ -69,7 +69,21 @@ const SCHEMA = [
     note text, decided_at timestamptz, test_status text not null default 'none', test_note text,
     contestant_id text, prompt_id text, test_result jsonb, created_at timestamptz not null default now())`,
   `alter table contestants add column if not exists harness_item text`,
+  // Indexes for the queries every page runs: recent rounds, answers by round and by contestant, the review queue.
+  `create index if not exists rounds_created_idx on rounds (created_at desc)`,
+  `create index if not exists rounds_question_idx on rounds (question_id, created_at desc)`,
+  `create index if not exists rounds_review_idx on rounds (created_at) where needs_review and not reviewed`,
+  `create index if not exists answers_round_idx on answers (round_id)`,
+  `create index if not exists answers_contestant_idx on answers (contestant_id, created_at desc)`,
+  `create index if not exists judgments_round_idx on judgments (round_id)`,
+  `create index if not exists reviews_round_idx on reviews (round_id)`,
+  `create index if not exists questions_status_idx on questions (status, runs)`,
+  `create index if not exists harness_items_report_idx on harness_items (report_id, idx)`,
 ];
+
+// Changes whenever SCHEMA changes, so a new deployment applies new statements once and every later cold start
+// costs one query instead of one round trip per statement.
+const SCHEMA_VERSION = createHash('sha1').update(SCHEMA.join('\n')).digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
 
@@ -116,8 +130,12 @@ export function json(value: unknown): string {
 
 function ready(): Promise<void> {
   g.__labReady ??= (async () => {
+    const current = await raw(`select value from settings where key = 'schema'`).catch(() => []);
+    if (current[0]?.value === SCHEMA_VERSION) return;
     for (const statement of SCHEMA) await raw(statement);
     await seed();
+    await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
+               on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
     g.__labReady = undefined;
     throw error;
