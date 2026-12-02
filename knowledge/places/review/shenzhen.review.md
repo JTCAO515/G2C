@@ -213,7 +213,7 @@
 
 ### 深圳大中华喜来登酒店 · Sheraton Shenzhen Futian Hotel  `pl_sz_futianxilaideng`
 - hotel/hotel · main · 分数 51 · 福田区
-- 高德：名称一致（深圳大中华喜来登酒店，福田街道福安社区福华一路1号深圳大中华国际交易广场GF-045，22.535859,114.062065）
+- 高德：名称一致
 - 简介：往返福田高铁站时可考虑，门店列出英、韩语。 / A Futian option with English and Korean in the property language list.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxsf-sheraton-shenzhen-futian-hotel/overview/
@@ -239,7 +239,7 @@
 
 ### 深圳益田威斯汀酒店 · The Westin Shenzhen Nanshan  `pl_sz_nanshanweisiting`
 - hotel/hotel · main · 分数 51 · 南山区
-- 高德：名称一致（深圳益田威斯汀酒店，深南大道9028-2号，22.537214,113.975841）
+- 高德：名称一致
 - 简介：世界之窗对面，可把华侨城一带景点集中游览。 / Across from Window of the World, near OCT's themed attractions.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxwi-the-westin-shenzhen-nanshan/overview/
@@ -279,7 +279,7 @@
 
 ### 华强电子世界 · Huaqiang Electronic World  `pl_sz_huaqiang_electronics_world`
 - shopping/market · main · 分数 50 · 福田区
-- 高德：名称一致（华强电子世界，华强北步行街与振中路交叉口西北80米，22.543493,114.086179）
+- 高德：名称一致
 - 简介：想找电子零件或工具，可对比这里不同柜台的货品。 / Compare components and tools between different vendor counters.
 - 开放时间：—
 - 来源：https://www.eyeshenzhen.com/content/2024-05/10/content_30929915.htm
@@ -399,7 +399,7 @@
 
 ### 深圳亚钢1号万豪万枫酒店 · Fairfield by Marriott Shenzhen Longgang  `pl_sz_longgangwanfeng`
 - hotel/hotel · main · 分数 49 · 龙岗区
-- 高德：名称一致（深圳亚钢1号万豪万枫酒店，平湖街道富安大道18号亚钢1号1栋6F，22.682454,114.12808）
+- 高德：名称一致
 - 简介：龙岗福安大道的万枫，可用英文查看到店信息。 / A Longgang base with English on the hotel's language list.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxfl-fairfield-shenzhen-longgang/overview/
@@ -513,7 +513,7 @@
 
 ### 帝王娜印度巴基斯坦餐厅 · Dewan-e-Khass  `pl_sz_diwangna_futian`
 - food/halal · main · 分数 32 · 福田区
-- 高德：只是第一条结果，请核对（DEWAN-E-KHASS帝王娜餐厅，南园路98号DEWAN-E-KHASS帝王娜餐厅，22.53821,114.091518）
+- 高德：只是第一条结果，请核对
 - 简介：福田的清真选择，可以点香米饭、烤饼和炖牛肉。 / Try biryani, naan or slow-cooked beef at this halal restaurant.
 - 开放时间：—
 - 来源：https://dewan-e-khass.com/
