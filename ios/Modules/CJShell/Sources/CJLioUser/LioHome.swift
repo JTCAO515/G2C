@@ -66,6 +66,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var menuOpen = false
     @State private var followsAnswer = true
     @State private var opening = Opening.beforeNext
+    @Environment(\.lioChatHomeEnabled) private var redesignChatHome
     /// The selected tab and the Tools tab's open pages (#1724); the tab container shows them.
     @State private var router: LioRouter
     /// #1753: the AI line under finished answers (`G2CAIDisclosureEnabled`, off unless the build says YES).
@@ -670,6 +671,11 @@ public struct LioHome<MenuContent: View>: View {
         if tab == .chat { typing = true } else { tab = .chat }
     }
 
+    private var showsRedesignedChatHome: Bool {
+        redesignChatHome && opening == .beforeNext && conversation.turns.isEmpty
+            && conversation.timelineFailure == nil && conversation.hasLoadedTimeline
+    }
+
     @ViewBuilder
     private func chatMessages(_ scroll: ScrollViewProxy) -> some View {
         let pending = conversation.pending
@@ -692,8 +698,22 @@ public struct LioHome<MenuContent: View>: View {
         }
         if conversation.turns.isEmpty && conversation.timelineFailure == nil {
             if conversation.hasLoadedTimeline {
-                if opening == .beforeNext { openingMessage }
-                examples
+                if showsRedesignedChatHome {
+                    LioChatHomeView(language: language, tripStore: tripHomeStore, plans: savedPlans.plans,
+                                    messageDirectory: messageDirectory, sessionIsCurrent: toolsSessionIsCurrent,
+                                    openTrip: {
+                                        showsAllTrips = false
+                                        tab = .trips
+                                    },
+                                    useDraft: {
+                                        setDraft($0)
+                                        typing = true
+                                    })
+                        .id(tripHomeStore?.id)
+                } else {
+                    if opening == .beforeNext { openingMessage }
+                    examples
+                }
             } else if conversation.timelineUnavailable {
                 Text(language.text("Couldn’t show earlier messages. Try again.", "暂时看不到更早的消息，请再试一次。"))
                 Button { refreshRequest += 1 } label: {
@@ -736,7 +756,7 @@ public struct LioHome<MenuContent: View>: View {
                         VStack(alignment: .leading, spacing: 22) { chatMessages(scroll) }
                         .frame(maxWidth: 680)
                         .padding(.horizontal, 18)
-                        .padding(.top, 12)
+                        .padding(.top, showsRedesignedChatHome ? LioTheme.Spacing.xs : 12)
                         .padding(.bottom, 12)
                         .frame(maxWidth: .infinity)
                         .opacity(chatFading ? 0 : 1)
