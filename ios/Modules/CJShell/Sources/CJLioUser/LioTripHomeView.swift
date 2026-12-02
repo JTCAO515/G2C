@@ -96,7 +96,8 @@ struct LioTripHome: View {
                         if plansUnreadable { newerPlansNotice }
                         if LioRedesignFlags.current[.tripHome] {
                             LioTripHeroPresentation(language: language, list: list, model: model,
-                                                    phaseSymbol: phaseSymbol(list.phase), isHomeVisible: path.isEmpty) {
+                                                    phaseSymbol: phaseSymbol(list.phase),
+                                                    isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
                                 header(list)
                             } nowCard: {
                                 if let now = list.now { nowCard(now, list) }
