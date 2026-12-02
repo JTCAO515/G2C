@@ -2,12 +2,11 @@
 
 Two shapes live here:
 
-* the **draft** shape: what Codex writes into `codex-inbox/C1|C7|C8/*.json` (field names and types are
-  exactly `coord/codex/C1-attractions.md`, `C7-hubs-and-trains.md`, `C8-food-shop-hotel.md`). A draft is
+* the **draft** shape: what Codex writes into `codex-inbox/C1|C7|C8|C10|C11/*.json`. A draft is
   never trusted: `check_draft` reports problems, and the importer (`import/`, #1986) only carries the
   clean entries into a candidate file.
 * the **library** shape: `knowledge/places/<city>.v1.json`, every field present, written only after a
-  human review. It is the draft shape minus `external_signals` (internal scores never leave the
+  recorded review. It is the draft shape minus `external_signals` (internal scores never leave the
   candidate files) plus `location` (GCJ-02 + amap_id from the importer), `rank` and `review`.
 
 Nothing here reads a clock or the network: calendar-day expiry is `scripts/fact_expiry.py`'s job.
@@ -23,12 +22,18 @@ PLACES_DIR = ROOT / 'knowledge/places'
 VERSION = 'g2c-places.1'
 APP_VERSION = 'g2c-places-app.1'
 
-# City -> id abbreviation, and a generous GCJ-02 box (suburbs and day trips included) to catch a
-# geocoder that answered with a namesake in another city. (south, north, west, east)
+# City -> id abbreviation. The GCJ-02 boxes below catch out-of-city namesakes.
+# Existing boxes are unchanged; the expansion uses Amap's administrative outlines.
 CITIES = {
     'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq',
+    'xian': 'xa', 'hangzhou': 'hz', 'suzhou': 'su', 'nanjing': 'nj', 'xiamen': 'xm', 'guilin': 'gl',
+    'kunming': 'km', 'qingdao': 'qd',
 }
-CITY_BOXES = {
+NEW_CITY_ADCODES = {
+    'xian': '610100', 'hangzhou': '330100', 'suzhou': '320500', 'nanjing': '320100', 'xiamen': '350200',
+    'guilin': '450300', 'kunming': '530100', 'qingdao': '370200',
+}
+CITY_BOXES = {  # south, north, west, east
     'beijing': (39.40, 41.10, 115.40, 117.60),
     'shanghai': (30.60, 31.90, 120.80, 122.20),
     'guangzhou': (22.40, 24.00, 112.90, 114.20),
@@ -36,8 +41,18 @@ CITY_BOXES = {
     'chengdu': (30.00, 31.50, 102.90, 104.95),
     'chongqing': (28.10, 32.25, 105.20, 110.25),
 }
-CATEGORIES = ('attraction', 'food', 'shopping', 'hotel', 'hub')
-ATTRACTION_SUBCATEGORIES = frozenset({'history', 'museum', 'park', 'street', 'landmark', 'experience'})
+CITY_BOXES_PATH = PLACES_DIR / 'city-boxes.amap.json'
+
+CATEGORIES = ('attraction', 'food', 'shopping', 'hotel', 'hub', 'experience', 'service')
+SUBCATEGORIES = {
+    'attraction': frozenset({'history', 'museum', 'park', 'street', 'landmark', 'experience'}),
+    'experience': frozenset({
+        'architecture_tour', 'boat_tour', 'cooking_class', 'craft', 'cultural_walk', 'cycling', 'factory_tour',
+        'food_tour', 'immersive_show', 'interactive', 'market', 'martial_arts', 'night_tour', 'seasonal',
+        'show', 'tea', 'workshop',
+    }),
+    'service': frozenset({'bank_atm', 'exchange', 'luggage', 'sim', 'tax_refund', 'visitor_center'}),
+}
 HUB_TYPES = frozenset({'airport', 'rail'})
 PRICE_BANDS = frozenset({'<500', '500-1000', '1000-2000', '>2000'})
 HOTEL_CLASSES = frozenset({'economy', 'midscale', 'upscale', 'luxury'})  # the brand tier Codex files a hotel under (C8)
@@ -76,6 +91,9 @@ CATEGORY_FIELDS = {
     'shopping': ('subcategory', 'hours_zh', 'hours_source', *INTRO),
     'hotel': ('subcategory', *INTRO, 'star', 'price_band', 'hotel_class', 'accepts_foreigners', 'foreign_service'),
     'hub': ('hub_type', 'code', 'terminals', 'to_city_zh', 'to_city_en', 'foreigner_tips_zh', 'foreigner_tips_en'),
+    'experience': ('subcategory', 'hours_zh', 'hours_source', *INTRO, 'booking', 'booking_channel_zh',
+                   'duration_minutes', 'language_support', 'price_cny'),
+    'service': ('subcategory', 'hours_zh', 'hours_source', *INTRO, 'services_zh', 'needs_passport', 'english_support'),
 }
 # A draft must carry at least these (the rest default to null); the library carries everything.
 DRAFT_REQUIRED = frozenset({'id', 'city', 'category', 'name_zh', 'name_en', 'sources', 'checked_on', 'confidence'})
@@ -86,6 +104,8 @@ LIBRARY_NONNULL = {
     'shopping': ('subcategory', 'address_zh', *INTRO),
     'hotel': ('subcategory', 'address_zh', 'price_band', 'accepts_foreigners', *INTRO),
     'hub': ('hub_type',),
+    'experience': ('subcategory', 'address_zh', *INTRO),
+    'service': ('subcategory', 'address_zh', 'services_zh', 'intro_short_zh', 'intro_short_en'),
 }
 
 
@@ -96,6 +116,21 @@ class Invalid(ValueError):
 def _require(condition, message):
     if not condition:
         raise Invalid(message)
+
+
+def read_amap_boxes(path):
+    boxes = json.loads(path.read_text(encoding='utf-8'))
+    _require(type(boxes) is dict and set(boxes) == set(NEW_CITY_ADCODES), 'Amap boxes must cover exactly the eight new cities')
+    for city, box in boxes.items():
+        _require(type(box) is list and len(box) == 4 and all(type(v) in (int, float) for v in box),
+                 f'{city}: expected [south, north, west, east]')
+        south, north, west, east = box
+        _require(-90 <= south < north <= 90 and -180 <= west < east <= 180, f'{city}: invalid Amap city box')
+    return boxes
+
+
+if CITY_BOXES_PATH.is_file():
+    CITY_BOXES.update(read_amap_boxes(CITY_BOXES_PATH))
 
 
 def fields_for(category, library):
@@ -246,6 +281,7 @@ def location(value, where, city):
     _object(point, ('lat', 'lng'), f'{where}.gcj02')
     for key in ('lat', 'lng'):
         _require(type(point[key]) in (int, float) and not isinstance(point[key], bool), f'{where}.gcj02.{key}: a number')
+    _require(city in CITY_BOXES, f'{where}: Amap administrative box for {city} has not been generated')
     south, north, west, east = CITY_BOXES[city]
     _require(south <= point['lat'] <= north and west <= point['lng'] <= east,
              f'{where}.gcj02: ({point["lat"]}, {point["lng"]}) is outside the {city} box; the geocoder probably matched another place')
@@ -293,10 +329,14 @@ def _check_fields(entry, category, where):
              'cuisine_zh', 'notes', 'subcategory', 'code')
     for key in names:
         if key in entry:
-            text(entry[key], f'{where}.{key}', nullable=key not in ('name_zh', 'name_en'))
+            name_required = key == 'name_zh' or (key == 'name_en' and category != 'service')
+            text(entry[key], f'{where}.{key}', nullable=not name_required)
     for key, limit in LIMITS.items():
         if key in entry:
             text(entry[key], f'{where}.{key}', limit=limit, nullable=True)
+    for key in ('booking_channel_zh', 'services_zh'):
+        if key in entry:
+            text(entry[key], f'{where}.{key}', limit=80, nullable=True)
     for key in ('aliases_zh', 'aliases_en'):
         if key in entry:
             text_list(entry[key], f'{where}.{key}', nullable=True)
@@ -319,13 +359,18 @@ def _check_fields(entry, category, where):
     for key in ('to_city_zh', 'to_city_en', 'foreigner_tips_zh', 'foreigner_tips_en'):
         if key in entry:
             text_list(entry[key], f'{where}.{key}', nullable=True)
-    if 'visit_minutes' in entry:
-        integer(entry['visit_minutes'], f'{where}.visit_minutes', 1, 1440)
-    if 'price_per_person_cny' in entry:
-        integer(entry['price_per_person_cny'], f'{where}.price_per_person_cny', 0, 100000)
+    for key in ('visit_minutes', 'duration_minutes'):
+        if key in entry:
+            integer(entry[key], f'{where}.{key}', 1, 1440)
+    for key in ('price_per_person_cny', 'price_cny'):
+        if key in entry:
+            integer(entry[key], f'{where}.{key}', 0, 100000)
+    if 'booking' in entry:
+        _require(entry['booking'] is None or entry['booking'] in BOOKING, f'{where}.booking: one of {sorted(BOOKING)}')
     if 'star' in entry:
         integer(entry['star'], f'{where}.star', 1, 5)
-    for key in ('english_menu', 'halal', 'vegetarian_friendly', 'reservation_needed', 'accepts_foreigners'):
+    for key in ('english_menu', 'halal', 'vegetarian_friendly', 'reservation_needed', 'accepts_foreigners',
+                'language_support', 'needs_passport', 'english_support'):
         if key in entry:
             boolean(entry[key], f'{where}.{key}')
     if 'price_band' in entry:
@@ -334,8 +379,9 @@ def _check_fields(entry, category, where):
         _require(entry['hotel_class'] is None or entry['hotel_class'] in HOTEL_CLASSES, f'{where}.hotel_class: one of {sorted(HOTEL_CLASSES)}')
     if 'hub_type' in entry:
         _require(entry['hub_type'] is None or entry['hub_type'] in HUB_TYPES, f'{where}.hub_type')
-    if 'subcategory' in entry and category == 'attraction' and entry['subcategory'] is not None:
-        _require(entry['subcategory'] in ATTRACTION_SUBCATEGORIES, f'{where}.subcategory: one of {sorted(ATTRACTION_SUBCATEGORIES)}')
+    if category in SUBCATEGORIES and entry.get('subcategory') is not None:
+        allowed = SUBCATEGORIES[category]
+        _require(entry['subcategory'] in allowed, f'{where}.subcategory: one of {sorted(allowed)}')
     if 'subcategory' in entry and category in ('food', 'shopping', 'hotel') and entry['subcategory'] is not None:
         _require(re.fullmatch(r'[a-z][a-z0-9_]{1,31}', entry['subcategory']) is not None, f'{where}.subcategory: a lowercase slug')
     if 'tier' in entry:
@@ -357,12 +403,15 @@ def _check_identity(entry, where):
 
 
 def check_draft(entry, where='entry'):
-    """Problems of one draft entry (C1/C7/C8 shape): (errors, warnings). An entry with errors is not imported."""
+    """Problems of one draft entry: (errors, warnings). An entry with errors is not imported."""
     errors, warnings = [], []
     try:
         _require(type(entry) is dict, f'{where}: an object')
         where = entry['id'] if type(entry.get('id')) is str else where
-        missing = sorted(DRAFT_REQUIRED - set(entry))
+        required = DRAFT_REQUIRED
+        if entry.get('category') == 'service':
+            required = (required - {'name_en'}) | {'address_zh', 'services_zh'}
+        missing = sorted(required - set(entry))
         _require(not missing, f'{where}: missing {missing}')
         _check_identity(entry, where)
         category = entry['category']
@@ -379,6 +428,9 @@ def check_draft(entry, where='entry'):
             _require(entry.get('hub_type') == 'rail' or entry.get('code'), f'{where}: an airport needs its code')
         else:
             _require(entry.get('subcategory'), f'{where}: subcategory is required')
+        if category == 'service':
+            for key in ('address_zh', 'services_zh'):
+                _require(entry[key] is not None, f'{where}.{key}: required in the draft')
         if category == 'hotel':
             _require(entry.get('accepts_foreigners') is True, f'{where}: a hotel must accept foreign guests (accepts_foreigners: true)')
             signals = entry.get('foreigner_signals') or {}
@@ -404,7 +456,7 @@ def check_library_entry(entry, city, where='entry'):
     _check_fields(entry, category, where)
     if category == 'hub':
         _require(entry['hub_type'] == 'rail' or entry['code'] is not None, f'{where}: an airport needs its code')
-    for key in LIBRARY_NONNULL[category]:
+    for key in ('name_en', *LIBRARY_NONNULL[category]):
         _require(entry[key] is not None, f'{where}.{key}: required in the library')
     _require(entry['aliases_zh'] is not None and entry['aliases_en'] is not None, f'{where}: aliases_* must be lists (empty when none)')
     location(entry['location'], f'{where}.location', city)
