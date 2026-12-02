@@ -18,6 +18,10 @@ The 12 option illustrations and 41 individual how-to panels were generated on 20
 
 Output: universal @3x HEIC, sRGB, quality 80. `LioHowTo.v1.json` contains the separate bilingual text based on the specification. The wording for taking the printed slip is noted in the RA-3 record.
 
+## RA-4 Lio eyes and stickers
+
+The 16 transparent 1024 × 1024 PNGs were created with ChatGPT's built-in image generation on 2026-12-01. The prompts and names are specified in [#2138 §5](https://github.com/JTCAO515/G2C/issues/2138). The bundled files match [the original attachments](https://github.com/JTCAO515/G2C/issues/2170#issuecomment-7311223201) byte for byte. [JT approved 01–16](https://github.com/JTCAO515/G2C/issues/2170#issuecomment-7338770010) on 2026-12-02 and authorized the bundle budget exception for those exact originals. The checker pins the approval and each PNG's SHA-256.
+
 ## R1 素材声明
 
 ### 字体
