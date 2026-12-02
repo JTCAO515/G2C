@@ -1938,3 +1938,335 @@
 - 开放时间：—
 - 来源：https://www.shanghai.gov.cn/nw4411/20260212/626a54a71b604aea8d6998d61b20c178.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## F 线体验和便利设施补充审核
+
+共 40 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+
+### 第 11 批
+
+#### Yin Studio Cooking class · Soup Dumpling Workshop at Yin Studio  `pl_sh_exp_yin_soup_dumpling`
+- experience/cooking_class · main · 分数 70 · 徐汇区
+- 高德：名称一致（Yin Studio Cooking class，广元路190弄17号2楼，31.199425,121.438225）
+- 简介：在徐汇做一笼小笼包，从和面到捏褶、蒸制。 / Learn to mix the dough, fold and steam soup dumplings in Xuhui.
+- 开放时间：—
+- 来源：https://www.yinstudioshanghai.com/classes
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 东方明珠广播电视塔游客服务中心 · Xiao Lujiazui Tourist Service Center  `pl_sh_service_3c7e52fdc687`
+- service/visitor_center · main · 分数 57 · 浦东新区
+- 高德：名称一致（东方明珠广播电视塔-游客服务中心，世纪大道1号东方明珠广播电视塔(东南角)，31.239046,121.500699）
+- 简介：到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。 / Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.
+- 开放时间：09:00–18:30（1号门旅游咨询台）
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海旅游咨询服务中心（旧校场路店） · Yuyuan Tourist Service Center  `pl_sh_service_8a727715d4f9`
+- service/visitor_center · main · 分数 57 · 黄浦区
+- 高德：名称一致（上海旅游咨询服务中心(旧校场路店)，旧校场路123号(豫园地铁站7号口步行430米)，31.226092,121.490987）
+- 简介：逛豫园片区前，可到旧校场路123号问游览信息。 / Ask about the Yuyuan area at the visitor centre on 123 Jiujiaochang Road.
+- 开放时间：市文旅指引列09:00–21:00；如遇临时调整，以现场为准。
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 武康路393甲旅游服务中心 · Tourist Service Center on Wukang Road  `pl_sh_service_ff2cea1367b5`
+- service/visitor_center · main · 分数 57 · 徐汇区
+- 高德：名称一致（徐汇老房子艺术中心，武康路393甲，31.205875,121.439074）
+- 简介：到武康路393甲的老房子艺术中心找咨询台。 / Find the tourist desk inside the Old House Art Center at 393A Wukang Road.
+- 开放时间：周日至周五09:00–17:00，周六及法定节假日09:00–20:30。
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 十六铺旅游码头2号码头 · Huangpu River Night Cruise from Shiliupu Pier 2  `pl_sh_exp_huangpu_shiliupu_night_boat`
+- experience/night_tour · main · 分数 50 · 黄浦区
+- 高德：名称一致（十六铺游船码头二区，中山东二路551号，31.227,121.499109）
+- 简介：按夜航船票到十六铺2号码头，从船上看外滩和陆家嘴。 / Board at Shiliupu Pier 2 for nighttime views of the Bund and Lujiazui.
+- 开放时间：2号码头17:00–22:00开放，夜航班次依票面
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海IFC商场（退税） · Shanghai IFC Mall Tax Refund Counter  `pl_sh_service_20944641d9cd`
+- service/tax_refund · main · 分数 49 · 浦东新区
+- 高德：名称相近（上海ifc商场，世纪大道8号(陆家嘴地铁站7号口旁)，31.236165,121.502326）
+- 简介：到世纪大道8号IFC商场，向服务台问场内购物的即买即退办理处。 / Ask where to claim a shopping tax refund inside IFC Mall, 8 Century Avenue.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### BFC外滩金融中心2号楼（退税） · BFC Tax Refund Counter, Building 2  `pl_sh_service_3b59c4a6e913`
+- service/tax_refund · main · 分数 49 · 黄浦区
+- 高德：名称相近（BFC外滩金融中心，中山东二路600号，31.226451,121.497808）
+- 简介：到中山东二路600号外滩金融中心2号楼五层找退付点。 / For the shopping tax refund, go to level 5 of Building 2 at Bund Finance Center.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海恒隆广场（退税） · Plaza 66 Tax Refund Counter  `pl_sh_service_5bc0d1660304`
+- service/tax_refund · main · 分数 49 · 静安区
+- 高德：名称相近（上海恒隆广场，南京西路1266号，31.227845,121.453484）
+- 简介：到南京西路1266号恒隆广场地下二层，找HANDSFREE退税柜台。 / Look for the HANDSFREE tax refund desk on B2 of Plaza 66.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行（交通大学徐汇支行） · Bank of China, Shanghai Jiao Tong University Xuhui Branch  `pl_sh_service_71907d2833f7`
+- service/exchange · main · 分数 49 · 徐汇区
+- 高德：名称一致（中国银行(交通大学徐汇支行)，广元西路45号交大慧谷科技商城F1层，31.197774,121.435704）
+- 简介：在广元西路45号一楼中行柜台用外币现钞兑换人民币。 / Exchange foreign cash for yuan at the Bank of China branch at 45 West Guangyuan Road.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 前滩太古里（退税） · Taikoo Li Qiantan Tax Refund Counter  `pl_sh_service_79dbd7f375c2`
+- service/tax_refund · main · 分数 49 · 浦东新区
+- 高德：名称相近（前滩太古里，东育路500弄1-9号，31.152823,121.481489）
+- 简介：到东育路500弄前滩太古里后，问商场客服即买即退办理处。 / Ask mall staff where to claim a tax refund at Taikoo Li Qiantan, Lane 500 Dongyu Road.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 港汇恒隆广场北座（退税） · Grand Gateway 66 North Wing Tax Refund Counter  `pl_sh_service_ba3aa2379d96`
+- service/tax_refund · main · 分数 49 · 徐汇区
+- 高德：名称相近（港汇恒隆广场北座，虹桥路一号，31.195053,121.436572）
+- 简介：到徐家汇港汇恒隆广场北座一楼游客服务中心找退税柜台。 / Go to the visitor center on level 1 of the North Wing at Grand Gateway 66.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 外滩旅游综合服务中心 · The Bund Tourist Comprehensive Service Center  `pl_sh_service_e81df52f52c7`
+- service/visitor_center · main · 分数 47 · 黄浦区
+- 高德：名称相近（上海外滩旅游综合服务中心，中山东二路520号，31.229209,121.495228）
+- 简介：到外滩十六铺的旅游服务中心询问周边景点和到访路线。 / Ask for directions and visitor information at the Shiliupu service centre on the Bund.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 愚园路严家花园 · Yuyuan Road Cinema Walk from Yan’s Garden  `pl_sh_exp_changning_cinema_walk`
+- experience/cultural_walk · main · 分数 45 · 长宁区
+- 高德：名称一致（严家花园，愚园路699号(江苏路地铁站3号口步行300米)，31.22071,121.43603）
+- 简介：从严家花园外沿愚园路走，认认老洋房和电影取景。 / Start outside Yan’s Garden and follow Yuyuan Road past historic filming locations.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海儿童艺术剧场 · Family Performances at Shanghai Children’s Art Theatre  `pl_sh_exp_shcat_family_show`
+- experience/show · main · 分数 45 · 黄浦区
+- 高德：名称一致（荣威·上海儿童艺术剧场，苗江路800号，31.19636,121.494585）
+- 简介：在苗江路的儿童剧场挑适合孩子年龄和语言的演出。 / Choose a show at the Miaojiang Road theatre for your child’s age and language.
+- 开放时间：—
+- 来源：https://www.shcat.com.cn/zh/programs
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 江南第一茶楼 · Jiangnan First Teahouse in Zhujiajiao  `pl_sh_exp_zhujiajiao_tea_ping_tan`
+- experience/tea · main · 分数 45 · 青浦区
+- 高德：名称一致（江南第一茶楼，朱家角古镇北大街208-212号，31.111142,121.055526）
+- 简介：在朱家角北大街的老茶楼点一壶茶，看漕港河。 / Order a pot of tea at a historic Zhujiajiao teahouse overlooking the Caogang River.
+- 开放时间：—
+- 来源：https://www.shqp.gov.cn/japanese/news/20261014/1397287.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海木文化博物馆木作工坊 · Woodworking at Shanghai Wood Culture Museum  `pl_sh_exp_shanghai_wood_museum_workshop`
+- experience/workshop · main · 分数 42 · 宝山区
+- 高德：名称相近（上海木文化博物馆，沪太路2751号，31.309879,121.412129）
+- 简介：在木文化博物馆看榫卯，向馆内教室询问木作活动 / See joinery at the Wood Culture Museum and ask about a workshop
+- 开放时间：博物馆周二至周日09:00–17:00，16:30停止入场；周一闭馆（法定节假日除外），木作场次请另询。
+- 来源：https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海新天地即买即退点 · Shanghai Xintiandi refund counter  `pl_sh_service_12837be3ddf0`
+- service/tax_refund · main · 分数 41 · 黄浦区
+- 高德：只是第一条结果，请核对（上海新天地，太仓路181弄6-15号，31.220351,121.474491）
+- 简介：在新天地马当路159号一楼办理商场内参与门店退税。 / Use the mall refund counter on level 1 at 159 Madang Road in Xintiandi.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 虹桥火车站上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Hongqiao Railway Station  `pl_sh_service_52e597a18b25`
+- service/visitor_center · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（上海旅游咨询服务中心(上海虹桥站)，虹桥路2550号虹桥综合交通枢纽B1层，31.193812,121.32278）
+- 简介：在虹桥火车站B1到达层找东3出入口旁的咨询点。 / Take the arrivals level at B1 to East Entrance/Exit 3 for visitor information.
+- 开放时间：市文旅指引列08:00–20:00；如遇临时调整，以现场为准。
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 浦东机场 T1 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Pudong Airport Terminal 1  `pl_sh_service_663f8ab4f99c`
+- service/visitor_center · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（上海旅游咨询服务，祝桥镇迎宾大道6000号上海浦东国际机场1号航站楼1楼7号门，31.149954,121.803589）
+- 简介：浦东机场T1国内到达区6、7号门之间可问旅游信息。 / Ask for visitor information between doors 6 and 7 in Pudong T1 domestic arrivals.
+- 开放时间：市文旅指引列09:00–21:00；如遇临时调整，以现场为准。
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海兴业太古汇（退税） · HKRI Taikoo Hui Tax Refund Counter  `pl_sh_service_a52c04bb7c59`
+- service/tax_refund · main · 分数 41 · 静安区
+- 高德：只是第一条结果，请核对（兴业太古汇，石门一路288号，31.228926,121.463104）
+- 简介：到南京西路789号兴业太古汇，问场内即买即退服务。 / Ask about eligible shopping tax refunds inside HKRI Taikoo Hui, 789 West Nanjing Road.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 浦东机场T2出发行李寄存处 · Pudong Airport T2 Departures Luggage Storage  `pl_sh_service_b2250a7de98e`
+- service/luggage · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（上海浦东国际机场2号航站楼(国内出发)，机场镇纬一路100号，31.151526,121.808118）
+- 简介：浦东T2三楼出发大厅A岛附近可全天寄存。 / Use 24-hour luggage storage near check-in island A on level 3 of Pudong T2.
+- 开放时间：24小时
+- 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 浦东机场 T2 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Pudong Airport Terminal 2  `pl_sh_service_d46a96a0f6c7`
+- service/visitor_center · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（上海旅游咨询服务，T2国际港澳台到达，31.151125,121.808625）
+- 简介：浦东机场T2到达厅中间步行通道的扶梯旁有咨询点。 / Head to the escalator by the central walkway in Pudong T2 arrivals for visitor help.
+- 开放时间：09:00–21:00
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 豫园湖心亭茶体验 · Tea at Huxinting Teahouse  `pl_sh_exp_huxinting_tea_room`
+- experience/tea · main · 分数 37 · 黄浦区
+- 高德：名称相近（豫园-湖心亭，豫园老街257号(豫园地铁站7号口步行490米)，31.22665,121.491824）
+- 简介：走上豫园商城的九曲桥，在湖心亭茶楼歇脚喝茶。 / Cross the Zigzag Bridge in Yuyuan Bazaar to take tea in the pavilion.
+- 开放时间：—
+- 来源：https://www.yuyuantm.com.cn/news/detail-281.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 浦东机场 T1 到达层行李寄存 · Pudong Airport T1 Arrivals Luggage Storage  `pl_sh_service_82e1b2c018b5`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（行李寄存·寄存包裹，南京东路300号B1层1号(南京东路地铁站5号口旁)，31.238135,121.483999）
+- 简介：浦东T1到达大厅一楼7号门对面有寄存点。 / Find luggage storage across from door 7 on the arrivals level in Pudong T1.
+- 开放时间：06:00–24:00
+- 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 浦东机场 T1 出发层行李寄存 · Pudong Airport T1 Departures Luggage Storage  `pl_sh_service_a8370cb306da`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（星巴克臻选(浦东机场T1出发区店)，浦东机场T1出发公众区店，31.149257,121.803799）
+- 简介：浦东T1三楼出发大厅4、5号门之间可寄存。 / Leave bags between doors 4 and 5 in the level 3 departures hall of Pudong T1.
+- 开放时间：06:00–24:00
+- 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 第 12 批
+
+#### 浦东机场 T2 到达层行李寄存 · Pudong Airport T2 Arrivals Luggage Storage  `pl_sh_service_c37ff9cc9b29`
+- service/luggage · main · 分数 36 · 区未知
+- 高德：只是第一条结果，请核对（上海浦东国际机场2号航站楼P2停车楼，机场镇纬一路100号上海浦东国际机场2号航站楼，31.148851,121.808372）
+- 简介：浦东T2在国际到达2A出口旁寄存，午夜结束服务。 / Find luggage storage by International Arrivals Exit 2A in T2, open until midnight.
+- 开放时间：06:00–24:00
+- 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 七宝皮影艺术馆皮影戏 · Shadow Puppetry at Qibao Shadow Play Art Museum  `pl_sh_exp_qibao_shadow_show`
+- experience/show · main · 分数 34 · 闵行区
+- 高德：名称相近（七宝皮影艺术馆，七宝古镇北西街95号(近七宝老街)，31.152359,121.354092）
+- 简介：在七宝北西街看幕上皮影。 / Watch shadow puppetry on Qibao’s Beixi Street.
+- 开放时间：展馆09:00–17:00；皮影通常周日13:30–15:00演出，临时调整看馆方公告。
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 虹桥机场 T2 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Hongqiao Airport Terminal 2  `pl_sh_service_2a57cbdf84dd`
+- service/visitor_center · main · 分数 34 · 区未知
+- 高德：只是第一条结果，请核对（上海虹桥国际机场，虹桥路2550号，31.196029,121.339775）
+- 简介：虹桥机场T2一层到达出口对面有旅游咨询。 / For visitor information, cross from the arrivals exit on level 1 of Hongqiao T2.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海马戏城《时空之旅2》 · ERA2 at Shanghai Circus World  `pl_sh_exp_era_circus_shanghai`
+- experience/show · main · 分数 33 · 静安区
+- 高德：只是第一条结果，请核对（上海马戏城，共和新路2266号(上海马戏城地铁站3号口步行90米)，31.277829,121.451111）
+- 简介：到上海马戏城看杂技、灯光与舞台表演 / See acrobatics and stage effects at Shanghai Circus World
+- 开放时间：—
+- 来源：https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 光二仓库滨河步行 · Suzhou Creek Walk from Guang’er Warehouse  `pl_sh_exp_suzhou_creek_walk_at_night`
+- experience/night_tour · main · 分数 29 · 静安区
+- 高德：只是第一条结果，请核对（百空间光二仓库，光复路195(新闸路地铁站1号口步行280米)，31.240166,121.468649）
+- 简介：从光二仓库外沿苏州河步行，看老仓库和河岸夜景。 / Follow Suzhou Creek from Guang’er Warehouse for industrial buildings and evening views.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 上海影视乐园《新世界·黄金年代》 · New World: Golden Age at Shanghai Film Park  `pl_sh_exp_shanghai_film_park_new_world`
+- experience/immersive_show · main · 分数 28 · 区未知
+- 高德：只是第一条结果，请核对（上海影视乐园，车亭公路211号，31.010209,121.311644）
+- 简介：在车墩布景里体验上世纪九十年代黄河路。 / Enter a recreated 1990s Huanghe Road at Shanghai Film Park.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20260814/e0e77c938f24410cad2a738a11892b0d.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 颛桥阿小弟桶蒸糕制作 · Zhuanqiao Bucket-Steamed Cakes at A Xiao Di  `pl_sh_exp_zhuanqiao_bucket_cake`
+- experience/cooking_class · main · 分数 28 · 闵行区
+- 高德：只是第一条结果，请核对（阿小弟桶蒸糕(北桥青年商业广场店)，北桥镇鹤翔路40号(北桥地铁站2号口步行430米)，31.046892,121.407902）
+- 简介：看米粉和红糖如何在木桶里蒸成糕。 / Make a Shanghai rice cake using a wooden steamer.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 七宝海上香事制香 · Incense Making at Haishang Xiangshi  `pl_sh_exp_haishang_incense_workshop`
+- experience/craft · main · 分数 26 · 闵行区
+- 高德：只是第一条结果，请核对（海上香事·非遗沉香香品制作技艺，七宝老街竹行弄3号，31.152365,121.355）
+- 简介：在七宝老街从选料、压制做起试制香。 / Shape your own incense at a Qibao Old Street workshop.
+- 开放时间：工坊10:00–20:30，动手体验班次另向工坊确认。
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 七宝布店蓝染工坊 · Indigo Tie-Dye at Bu Dian Studio  `pl_sh_exp_budian_indigo_tiedye`
+- experience/craft · main · 分数 24 · 闵行区
+- 高德：只是第一条结果，请核对（沈氏布店(七宝镇步行街店)，七宝镇北大街63号，31.153425,121.353635）
+- 简介：动手扎布、浸染，展开看纹样。 / Tie and dip fabric, then unfold your own indigo pattern.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 马桥豆腐干家庭工坊观摩 · Maqiao Dried Tofu Workshop Visit  `pl_sh_exp_maqiao_dried_tofu_workshop`
+- experience/food_tour · main · 分数 24 · 闵行区
+- 高德：只是第一条结果，请核对（马桥豆腐干(NO.003直营店)，长桥街道嘉陵路508号嘉陵菜场内19号，31.142158,121.433662）
+- 简介：到江川路看马桥豆腐干的传统做法。 / See how Maqiao dried tofu is made on Jiangchuan Road.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 汇东村葫芦刻画 · Gourd Carving and Painting in Huidong Village  `pl_sh_exp_huidong_gourd_carving`
+- experience/craft · backup · 分数 20 · 闵行区
+- 高德：只是第一条结果，请核对（汇东村(公交站)，浦江19路，31.01957,121.573602）
+- 简介：在固定园区看葫芦生长并刻画。 / See gourds growing, then try carving or painting one.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 世博文化公园申园夜游 · Shenyuan Garden Seasonal Evening Visit  `pl_sh_exp_shenyuan_seasonal_night`
+- experience/night_tour · backup · 分数 16 · 区未知
+- 高德：只是第一条结果，请核对（申园，世博大道世博文化公园内(西侧)，31.182313,121.474285）
+- 简介：历史园林夏季夜游，下一期需核。 / A seasonal garden evening at Shanghai Expo Culture Park.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-FestivalsCelebrations/20260714/255382a711bd4ba291fbd4c97bf5fb04.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 智慧湾非遗创意市集 · Wisdom Bay Heritage and Craft Market  `pl_sh_exp_wisdom_bay_heritage_market`
+- experience/market · backup · 分数 16 · 宝山区
+- 高德：只是第一条结果，请核对（智慧湾科创园，上海市宝山区顾村镇蕰川路6号，31.344243,121.433505）
+- 简介：在宝山固定园区逛手作市集与茶聚。 / Browse craft stalls and tea gatherings at Wisdom Bay.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-CultureHeritage/20261127/ddd8dd7d94f54bae832ed18f9ceb4762.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 豫园园林夜游 · Yuyuan Garden Night Visit  `pl_sh_exp_yuyuan_garden_night_project`
+- experience/night_tour · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（上海豫园，福佑路168号，31.227714,121.492497）
+- 简介：豫园园林内夜游，现行场次待核。 / A seasonal evening visit inside Yuyuan Garden.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20250729/25cfb8bce97d4e798f99ac62986255ff.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 朱家角江南第一茶楼水上茶点 · Canal Afternoon Tea from Jiangnan No. 1 Teahouse  `pl_sh_exp_zhujiajiao_tea_boat`
+- experience/boat_tour · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（江南第一茶楼，朱家角古镇北大街208-212号，31.111142,121.055526）
+- 简介：上船吃茶点看水巷，当前船期需核。 / A canal boat and tea experience in Zhujiajiao, when available.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
