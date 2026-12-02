@@ -1,0 +1,1253 @@
+{
+  "version": "g2c-places.1",
+  "city": "guilin",
+  "places": [
+    {
+      "id": "pl_gl_baiyun_yangshuo",
+      "city": "guilin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "阳朔悦榕庄白云中餐厅",
+      "name_en": "Bai Yun at Banyan Tree Yangshuo",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "阳朔县福利镇正东街168号阳朔悦榕庄内",
+      "address_en": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.banyantree.com/china/yangshuo/dining/bai-yun"
+        ]
+      },
+      "official_url": "https://www.banyantree.com/china/yangshuo/dining/bai-yun",
+      "sources": [
+        "https://www.banyantree.com/china/yangshuo/dining/bai-yun",
+        "https://www.banyantree.com/cn/contact-us"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": "午餐11:30–14:00，晚餐17:30–21:00。",
+      "hours_source": "https://www.banyantree.com/china/yangshuo/dining/bai-yun",
+      "intro_short_zh": "到福利镇悦榕庄的白云餐厅点广西菜或粤菜",
+      "intro_short_en": "Try Guangxi or Cantonese dishes at Bai Yun in Banyan Tree Yangshuo",
+      "intro_long_zh": "到福利镇悦榕庄的白云餐厅点广西菜或粤菜。餐厅在度假村内，出发前可向餐厅确认当日座位和菜单。",
+      "intro_long_en": "Try Guangxi or Cantonese dishes at Bai Yun in the Banyan Tree resort. Confirm tables and the menu before making the trip to Fuli.",
+      "cuisine_zh": "桂林及广西风味",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.776025,
+          "lng": 110.563925
+        },
+        "amap_id": "B0FFGL1QDZ",
+        "amap_name": "阳朔悦榕庄·白云中餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营方英文餐饮页确认白云餐厅与广西粤式菜，品牌地址福利镇正东街168号。高德同址餐厅点，未用酒店主体。 悦榕庄的白云餐厅独立页面和餐饮列表同列午、晚餐营业时间。"
+      }
+    },
+    {
+      "id": "pl_gl_east_west_lane_shops",
+      "city": "guilin",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "桂林东西巷",
+      "name_en": "Guilin East–West Alley",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "秀峰区解放东路18号",
+      "address_en": null,
+      "district_zh": "秀峰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://epaper.guilinlife.com/glrbh5/glrb/20260311/Page03BC.htm"
+        ]
+      },
+      "official_url": "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
+      "sources": [
+        "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
+        "https://m.qlgl.gov.cn/article-3-66536-1.html",
+        "https://epaper.guilinlife.com/glrbh5/glrb/20260311/Page03BC.htm",
+        "https://epaper.guilinlife.com/glrbh5/glrb/20260826/Page07BC.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "market",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在解放东路的东西巷逛青石街巷里的小店。",
+      "intro_short_en": "Browse small shops in the pedestrian lanes off Jiefang East Road.",
+      "intro_long_zh": "从解放东路18号附近进入东西巷，沿街巷看小吃铺和旅拍店。可把它安排在靖江王城附近的步行行程里。",
+      "intro_long_en": "Enter East–West Alley near 18 Jiefang East Road for snack and photo shops. It can fit into a walk around the Jingjiang Princes’ City.",
+      "location": {
+        "gcj02": {
+          "lat": 25.278717,
+          "lng": 110.299731
+        },
+        "amap_id": "B0FFFV91CN",
+        "amap_name": "东西巷",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广西发改委列为旅游商业街，秀峰当地公开材料确认到访与商铺运营，地图 close 为东西巷本体及解放东路门牌。 街区内各店和展馆独立营业，未填写一个统一时段。"
+      }
+    },
+    {
+      "id": "pl_gl_exp_gl_li_river_main_cruise",
+      "city": "guilin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "磨盘山码头",
+      "name_en": "Li River Scenic Cruise from Guilin to Yangshuo",
+      "aliases_zh": [
+        "漓江三星游船（磨盘山客运港）",
+        "桂林至阳朔漓江精华游船"
+      ],
+      "aliases_en": [],
+      "address_zh": "广西壮族自治区桂林市灵川县大圩镇桂磨路尽头磨盘山客运港",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.liriver.com.cn/page/article/zxlj.jqdt/126"
+        ]
+      },
+      "official_url": "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+      "sources": [
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/126",
+        "https://wx.liriver.com.cn/web/tourist",
+        "https://www.liriver.com.cn/page/article/zxlj.jqdt/130",
+        "https://wx.liriver.com.cn/h5/Tourist",
+        "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/279"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "磨盘山客运港三星游船按漓江售票处所选日期开航。遇活动或天气调整，请核对票面及当日公告。",
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从磨盘山码头坐三星游船去阳朔。",
+      "intro_short_en": "Board at Mopanshan for the one-way Li River cruise to Yangshuo.",
+      "intro_long_zh": "从磨盘山登船，沿江看峰林，在阳朔下船。订票时确认船型和码头，提前安排去码头及下船后的交通。",
+      "intro_long_en": "Board at Mopanshan for views of the karst peaks on the way to Yangshuo. Check the pier on your ticket and plan your onward transport.",
+      "booking": "required",
+      "booking_channel_zh": "桂林漓江景区官网链接的官方售票页",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.146957,
+          "lng": 110.432884
+        },
+        "amap_id": "B0FFJC9B7U",
+        "amap_name": "漓江三星游船(磨盘山客运港)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "漓江景区官方当前线路和码头公告确认磨盘山客运港的三星游船单程到阳朔。按实际码头名重查真实高德。 12月2日票务页面仍独立列磨盘山客运港。12月12日徒步大会临时改班，未写入常态时段。"
+      }
+    },
+    {
+      "id": "pl_gl_exp_gl_songcheng_guilin",
+      "city": "guilin",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "阳朔《桂林千古情》",
+      "name_en": "Romance of Guilin in Yangshuo",
+      "aliases_zh": [
+        "桂林千古情景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "阳朔县千古情大道桂林千古情景区",
+      "address_en": null,
+      "district_zh": "阳朔县",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.songcn.com/show/8"
+        ]
+      },
+      "official_url": "https://www.songcn.com/show/8",
+      "sources": [
+        "https://www.songcn.com/show/8",
+        "https://m.songcn.com/index.html",
+        "https://www.songcn.com/yc/park/8"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到阳朔千古情景区看歌舞演出《桂林千古情》。",
+      "intro_short_en": "See the stage show Romance of Guilin at the venue in Yangshuo.",
+      "intro_long_zh": "到千古情大道的桂林千古情景区，买票时核对演出场次及证件要求。演出以歌舞和舞台布景呈现桂林与阳朔的故事。",
+      "intro_long_en": "Head to the Romance of Guilin scenic area and check showtimes and ID requirements when you book. The performance uses dance, music and sets to tell stories about the region.",
+      "booking": "required",
+      "booking_channel_zh": "宋城演艺官方售票或景区窗口",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.770761,
+          "lng": 110.468197
+        },
+        "amap_id": "B0FFJCRA6U",
+        "amap_name": "桂林千古情景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "宋城自营官网确认实际驻演景区和购票入口；以景区专名核实高德，排除同名餐馆，地址保留运营方公布的游客到访路名。 千古情常态演出实际场次随日期而变，出发前在宋城官方售票处按日期核对。"
+      }
+    },
+    {
+      "id": "pl_gl_guihai_beilin",
+      "city": "guilin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "桂海碑林博物馆",
+      "name_en": "Guihai Forest of Steles Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "七星区龙隐路1号",
+      "address_en": null,
+      "district_zh": "七星区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在龙隐路看岩壁刻字和馆藏碑石",
+      "intro_short_en": "See rock inscriptions and stone tablets on Longyin Road",
+      "intro_long_zh": "在龙隐路看岩壁刻字和馆藏碑石。洞里的题刻顺着石壁分布，再到展厅看立起的石碑。",
+      "intro_long_en": "See rock inscriptions and stone tablets on Longyin Road. Follow the writing along the cave walls, then look for upright tablets in the galleries.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.270972,
+          "lng": 110.305448
+        },
+        "amap_id": "B030507UR6",
+        "amap_name": "桂海碑林博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府文博名录与高德 exact 均为龙隐路1号桂海碑林博物馆，位置对应专馆。 分区开放时间不能直接沿用七星公园。市府名录支持龙隐路1号，未核到可用的当前馆时。"
+      }
+    },
+    {
+      "id": "pl_gl_guilin_bowuguan",
+      "city": "guilin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "桂林博物馆",
+      "name_en": "Guilin Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "临桂区平桂西路一院两馆",
+      "address_en": null,
+      "district_zh": "临桂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml",
+        "https://www.gxgllib.org.cn/fwzn/show-178.html",
+        "https://gx.people.com.cn/n2/2021/1004/c179435-34943415.html",
+        "https://epaper.guilinlife.com/glwbh5/glwb/20250826/Page08BC.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00，16:30停止入馆。周一闭馆，国家法定节假日另看馆方公告。",
+      "hours_source": "https://gx.people.com.cn/n2/2021/1004/c179435-34943415.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到临桂区看桂林的器物和城市历史",
+      "intro_short_en": "Explore Guilin’s history and objects at the Lingui museum",
+      "intro_long_zh": "到临桂区看桂林的器物和城市历史。场馆在平桂西路，挨着桂林图书馆和大剧院，留出从老城区过去的时间。",
+      "intro_long_en": "Explore Guilin’s history and objects at the Lingui museum. It is on Pinggui West Road near the library and theatre. Allow travel time from the old town.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.245323,
+          "lng": 110.164615
+        },
+        "amap_id": "B0FFHNK1MQ",
+        "amap_name": "桂林博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府文博名录列临桂区平桂西路一院两馆，图书馆来访指南支持同址。高德 exact 为博物馆主体，与停车处区分。 人民日报采访的临桂馆常规时段与桂林晚报和近期桂博活动通告一致，假期另看公告。"
+      }
+    },
+    {
+      "id": "pl_gl_guilin_north_railway",
+      "city": "guilin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "桂林北站",
+      "name_en": "Guilin North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广西壮族自治区桂林市叠彩区北辰路桂林北站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+      "sources": [
+        "https://www.12306.cn/mormhweb//hyfw/yyzfwdh/",
+        "https://news.guilinlife.com/article/5lhcb535ce737aaf7e89.html",
+        "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
+        "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站看公交指引，往十字街方向可查询当日市区车。",
+        "转机场大巴时，按机场官网指引从出站口连廊购票并前往公交停车场。"
+      ],
+      "to_city_en": [
+        "Follow the bus signs after exiting. Check the day’s services toward the Shizijie area.",
+        "For the airport bus, the airport guide points to the exit concourse ticket desk and the bus parking area."
+      ],
+      "foreigner_tips_zh": [
+        "来接人或赶车时请用完整站名「桂林北站」。",
+        "转车先核对票面是否同站，并备好订票时使用的护照。"
+      ],
+      "foreigner_tips_en": [
+        "Use the full name Guilin North Railway Station for a pickup or drop-off.",
+        "Check whether your next train leaves from the same station. Keep your booking passport handy."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 25.329019,
+          "lng": 110.301731
+        },
+        "amap_id": "B030501C8B",
+        "amap_name": "桂林北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+      }
+    },
+    {
+      "id": "pl_gl_guilin_railway",
+      "city": "guilin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "桂林站",
+      "name_en": "Guilin Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广西壮族自治区桂林市象山区中山南路39号桂林站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+      "sources": [
+        "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+        "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
+        "https://news.guilinlife.com/article/5lhcb535ce737aaf7e89.html",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "去市区可从站前接驳。要转机场大巴，可看运营方列出的桂林站广场售票和乘车指引。",
+        "若需去桂林北站，可查询桂林公交公布的两站间试运营快线是否当日服务。"
+      ],
+      "to_city_en": [
+        "Use the connections in front of the station. For the airport bus, check the operator’s pickup guide for the station square.",
+        "For Guilin North, check whether the bus operator’s trial shuttle between the two stations is running that day."
+      ],
+      "foreigner_tips_zh": [
+        "票面写「桂林」请去桂林站，带「北」或「西」须另找对应车站。",
+        "验票时备好买票使用的护照。"
+      ],
+      "foreigner_tips_en": [
+        "A ticket that says Guilin means this station. Guilin North and Guilin West are separate.",
+        "Have the passport you used for booking ready for the ticket check."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 25.26139,
+          "lng": 110.282221
+        },
+        "amap_id": "B030506KOK",
+        "amap_name": "桂林站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+      }
+    },
+    {
+      "id": "pl_gl_guilin_west_railway",
+      "city": "guilin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "桂林西站",
+      "name_en": "Guilin West Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广西壮族自治区桂林市灵川县定江镇西站东路桂林西站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+      "sources": [
+        "https://www.thepaper.cn/newsDetail_forward_34385290",
+        "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+        "https://epaper.guilinlife.com/glrbh5/glrb/20260416/Articel04002NR.htm",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站在灵川县定江镇。去桂林市区时先按站前标识查看到市区的接驳。",
+        "市交通部门曾在节日期间安排西站至北站摆渡。如需转车，请看当日公告。"
+      ],
+      "to_city_en": [
+        "The station is in Dingjiang, Lingchuan County. Check the signs outside for onward transport to central Guilin.",
+        "The city has run holiday shuttles to Guilin North. Check the day’s notice if you need that transfer."
+      ],
+      "foreigner_tips_zh": [
+        "桂林西、桂林北和桂林是三个不同车站。出发前核对车票上的站名。",
+        "准备买票时用的护照，以便进站核验。"
+      ],
+      "foreigner_tips_en": [
+        "Guilin West, Guilin North and Guilin are three different stations. Check your ticket before setting off.",
+        "Bring the passport you used to buy the ticket for the station check."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 25.354791,
+          "lng": 110.267016
+        },
+        "amap_id": "B0FFGBGWOQ",
+        "amap_name": "桂林西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+      }
+    },
+    {
+      "id": "pl_gl_hampton_lingui",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "桂林临桂希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Guilin Lingui",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "临桂区西城南路5号花样年麓湖国际社区",
+      "address_en": "No. 7 Xicheng South Road, Lingui District, Guilin",
+      "district_zh": "临桂区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/",
+        "https://www.hilton.com.cn/zh-cn/hotels/kwlhxhx-hampton-by-hilton-guilin-lingui",
+        "https://www.hilton.com/en/locations/china/guilin/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 核对希尔顿自营桂林房源页近30天会员参考起价人民币296元，价格按日期变化。到访定位采用品牌中国官网所列麓湖国际社区。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住在临桂麓湖边，可安排新区和临桂博物馆片区行程",
+      "intro_short_en": "A Lingui base near Luhu for sights in the newer district",
+      "intro_long_zh": "这家酒店在临桂的花样年麓湖国际社区。要逛临桂片区和桂林博物馆，可以从这里出发；去老城时另留交通时间。",
+      "intro_long_en": "This hotel is in the Luhu International complex in Lingui. It is a base for sights such as Guilin Museum. Allow a separate journey to reach the old town.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "酒店官网提供英文直订。官方英文页列出同一门店的入住信息。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 25.218561,
+          "lng": 110.169766
+        },
+        "amap_id": "B0FFHXA642",
+        "amap_name": "桂林临桂希尔顿欢朋酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "酒店中英直订；希尔顿中国门店页列麓湖国际西城南路5号，高德 exact 为同名酒店5号而非住宅点。自营会员参考起价296元。"
+      }
+    },
+    {
+      "id": "pl_gl_hgi_diecai_li_river",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "桂林叠彩漓江希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Guilin Diecai Li River",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "叠彩区中山北路95号",
+      "address_en": null,
+      "district_zh": "叠彩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/",
+        "https://www.hilton.com/en/locations/china/guilin/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币353元，价格按入住日期变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "邻漓江和木龙湖，适合安排叠彩区行程。",
+      "intro_short_en": "Use this hotel for the Li River and Mulong Lake in Diecai.",
+      "intro_long_zh": "希尔顿官网把虞山公园和叠彩山列为附近景点。想在市区北部游湖和上山，可从这处酒店出发。",
+      "intro_long_en": "Build a day around Yushan Park or Diecai Hill, then return to a hotel close to the river. Hilton lists both places on its property page.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 25.301721,
+          "lng": 110.29962
+        },
+        "amap_id": "B0MBT5CI68",
+        "amap_name": "桂林叠彩漓江希尔顿花园酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "品牌官网与高德的中山北路95号一致。同一物业的英文直订及入住说明是接待外宾的依据。自营房源页会员参考起价人民币353元。"
+      }
+    },
+    {
+      "id": "pl_gl_laodongjiang_mifen",
+      "city": "guilin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "老东江米粉（施家园路店）",
+      "name_en": "Lao Dongjiang Rice Noodles",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "七星区龙隐路3号",
+      "address_en": null,
+      "district_zh": "七星区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://epaper.guilinlife.com/glrbh5/glrb/20261005/Articel01004NR.htm"
+        ]
+      },
+      "official_url": "https://guangxi.chinatax.gov.cn/guilin/gzdt_15104/xjgzdt_15106/202603/t20260313_430359.html",
+      "sources": [
+        "https://guangxi.chinatax.gov.cn/guilin/gzdt_15104/xjgzdt_15106/202603/t20260313_430359.html",
+        "https://epaper.guilinlife.com/glwbh5/glwb/20240511/Page04BC.htm",
+        "https://epaper.guilinlife.com/glrbh5/glrb/20261005/Articel01004NR.htm",
+        "https://epaper.guilinlife.com/glwbh5/glwb/20240930/Articel03001NR.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到施家园街区找老东江米粉店，点一碗卤菜粉。",
+      "intro_short_en": "Order Guilin rice noodles with braised toppings at the Shijiayuan branch.",
+      "intro_long_zh": "到龙隐路3号的施家园店，看菜单选卤菜粉。配料常有卤肉，忌口时先问店员。",
+      "intro_long_en": "Head to the Shijiayuan branch at 3 Longyin Road for a bowl of rice noodles. Ask about the braised toppings if you avoid any meats.",
+      "cuisine_zh": "桂林及广西风味",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.269869,
+          "lng": 110.305392
+        },
+        "amap_id": "B0FFHU3EQB",
+        "amap_name": "老东江米粉(施家园路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "税务部门2026年到访确认七星区同品牌在营，桂林日报定位施家园门店；高德复查指向龙隐路3号的同一分店，排除原匹配到的临桂同名店。"
+      }
+    },
+    {
+      "id": "pl_gl_liangjiang_airport",
+      "city": "guilin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "桂林两江国际机场",
+      "name_en": "Guilin Liangjiang International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广西壮族自治区桂林市临桂区两江镇桂林两江国际机场",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://gl.airport.gx.cn/",
+      "sources": [
+        "https://gl.airport.gx.cn/",
+        "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
+        "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/chengjidaba/",
+        "https://gl.airport.gx.cn/html/chengjizhinan/daoda/daodazhinan/6.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "KWL",
+      "terminals": [
+        {
+          "name": "T2",
+          "note_zh": null,
+          "note_en": null
+        }
+      ],
+      "to_city_zh": [
+        "从 T2 到达厅按机场巴士指示购票。市区线有万象城、桂林站周边等站点，按运营方当日线路选择。",
+        "直接去阳朔时，可看机场公布的阳朔直达客运班线。"
+      ],
+      "to_city_en": [
+        "Follow the airport bus signs in T2 arrivals. Check the day’s list for stops near MixC or Guilin Railway Station.",
+        "If you’re heading straight to Yangshuo, check the airport’s direct coach service."
+      ],
+      "foreigner_tips_zh": [
+        "国际到达时跟随入境和行李提取指示，注意自己的航班和行李转盘。",
+        "桂林站和桂林北站有不同的机场接驳方案。换火车前请对照票面站名。"
+      ],
+      "foreigner_tips_en": [
+        "Follow the international arrivals signs and check the baggage belt for your flight.",
+        "Check your rail ticket before taking an airport bus. Guilin and Guilin North are different stations."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 25.216995,
+          "lng": 110.047569
+        },
+        "amap_id": "B030502105",
+        "amap_name": "桂林两江国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场自营交通服务和高德 exact 对应临桂两江镇机场，换乘巴士按T2到达厅标识。"
+      }
+    },
+    {
+      "id": "pl_gl_minggui_canluan",
+      "city": "guilin",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "明桂米粉（骖鸾总店）",
+      "name_en": "Minggui Rice Noodles (Canluan Road)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "七星区三里店骖鸾路2号金桂苑",
+      "address_en": null,
+      "district_zh": "七星区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.mingguimifen.cn/about/"
+        ]
+      },
+      "official_url": "https://www.mingguimifen.cn/about/",
+      "sources": [
+        "https://www.mingguimifen.cn/about/",
+        "https://guangxi.chinatax.gov.cn/guilin/gzdt_15104/xjgzdt_15106/202603/t20260313_430359.html",
+        "https://epaper.guilinlife.com/glrbh5/glrb/20250204/Articel01001NR.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在骖鸾路口吃带卤汁的桂林米粉。",
+      "intro_short_en": "Try Guilin rice noodles with braising sauce near the Canluan Road junction.",
+      "intro_long_zh": "从漓江路转到骖鸾路，找明桂米粉的骖鸾总店。可以先拌卤汁和配料，再按口味加辣。",
+      "intro_long_en": "Look for the Canluan branch near the junction with Lijiang Road. Mix the sauce and toppings into the noodles, then add chilli if you like.",
+      "cuisine_zh": "桂林及广西风味",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.259738,
+          "lng": 110.316995
+        },
+        "amap_id": "B030506OAS",
+        "amap_name": "明桂米粉(骖鸾总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营方确认三里店骖鸾路口为本品牌起点，2026税务走访及地方报道定位同一街口，真实高德命中骖鸾总店。"
+      }
+    },
+    {
+      "id": "pl_gl_mixc_guilin",
+      "city": "guilin",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "桂林万象城",
+      "name_en": "Guilin MixC",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "秀峰区红岭路1号桂林万象城购物商场",
+      "address_en": null,
+      "district_zh": "秀峰区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=446992&type=2"
+        ]
+      },
+      "official_url": "https://www.ccagm.org.cn/bg-yj/10032.html",
+      "sources": [
+        "https://www.ccagm.org.cn/bg-yj/10032.html",
+        "https://www.alittle-tea.com/storelocations/1/26/283/?index_m3_blink=283&page=105"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在红岭路的万象城逛店或找一处室内用餐",
+      "intro_short_en": "Shop or stop for a meal at Guilin MixC on Hongling Road",
+      "intro_long_zh": "在红岭路的万象城逛店或找一处室内用餐。到琴潭片区时跟商场标识找零售或餐饮楼层。",
+      "intro_long_en": "Shop or stop for a meal at Guilin MixC on Hongling Road. In the Qintan area, follow the mall signs to the shops or dining floors.",
+      "location": {
+        "gcj02": {
+          "lat": 25.262813,
+          "lng": 110.269287
+        },
+        "amap_id": "B0FFGQ2TDY",
+        "amap_name": "桂林万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "百货行业协会据商务部零售案例确认红岭路与机场路交界的万象城，商场内茶饮运营方门店名录确认红岭路1号。高德 exact 为商场主体。 购物中心整体营业时间未核到当前经营方指引，单店资料不能用作全场时段。"
+      }
+    },
+    {
+      "id": "pl_gl_qixing",
+      "city": "guilin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "七星景区",
+      "name_en": "Seven Star Scenic Area",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "七星区七星路1号",
+      "address_en": null,
+      "district_zh": "七星区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.glqxjq.cn/page/about.html",
+      "sources": [
+        "https://www.glqxjq.cn/page/about.html",
+        "https://www.glqxjq.cn/",
+        "https://zjt.gxzf.gov.cn/zfxxgk/fdzdgknr/yjzj1/P020230719410114428615.pdf",
+        "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+        "https://glqxjq.cn/page/kb.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "3–11月06:00–19:30，12月至次年2月06:30–19:00。园内单独场馆看当期公告。",
+      "hours_source": "https://glqxjq.cn/page/kb.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到漓江东岸走七星景区，沿步道看花桥和骆驼山。",
+      "intro_short_en": "Walk past Flower Bridge and Camel Hill in Seven Star Park on the Li River’s east bank.",
+      "intro_long_zh": "从七星路1号进入，先走花桥附近的步道，再往骆驼山。若想进七星岩，另看景区当日开放和购票安排。",
+      "intro_long_en": "Use the entrance at 1 Qixing Road. Start near Flower Bridge and walk toward Camel Hill. Check the day’s access and tickets if you want to visit the cave.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.271824,
+          "lng": 110.313397
+        },
+        "amap_id": "B030505166",
+        "amap_name": "七星景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "景区自营官网及广西公园名录确认七星路1号，实际高德精确匹配景区，溶洞场次另看馆方。 运营方开闭园页分别列公园旺季和冬季时段，未当作园内溶洞、碑林馆等独立设施的营业时间。"
+      }
+    },
+    {
+      "id": "pl_gl_service_boc_main_counter",
+      "city": "guilin",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行桂林分行营业部",
+      "name_en": "Bank of China Guilin Branch Banking Department",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "桂林市象山区中山中路2号",
+      "address_en": null,
+      "district_zh": "象山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/700/703/index_124.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/700/703/index_124.htm",
+        "https://www.boc.cn/aboutboc/ab6/200902/t20090205_568753_76.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "中国银行营业部地址与当前官方分行名录相符。临柜携带本人护照等有效身份证件，现钞及营业时间以网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到中山中路2号中行营业部柜台，带护照。",
+      "intro_short_en": "Bring your passport to the Bank of China counter at 2 Zhongshan Middle Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "办理个人外币现钞兑换，可向柜台确认当天受理的币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.269016,
+          "lng": 110.289372
+        },
+        "amap_id": "B030507XDE",
+        "amap_name": "中国银行(桂林分行营业部)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "银行自营桂林网点与高德 exact 对应中山中路2号，中行现钞指南列外宾可用护照办理。"
+      }
+    },
+    {
+      "id": "pl_gl_shangri_la_gl",
+      "city": "guilin",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "桂林香格里拉",
+      "name_en": "Shangri-La Guilin",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "叠彩区环城北二路111号",
+      "address_en": "111 Huan Cheng Bei Er Lu, Guilin",
+      "district_zh": "叠彩区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shangri-la.com/guilin/shangrila/",
+          "https://www.shangri-la.com/cn/corporate/terms-conditions/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/guilin/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/guilin/shangrila/",
+        "https://www.shangri-la.com/cn/guilin/shangrila/",
+        "https://www.shangri-la.com/cn/corporate/terms-conditions/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 核对酒店自营豪华房住两晚含早总价人民币1298元，约649元每晚，实际按日期和房型变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住在漓江东岸，客房可选江景或花园景",
+      "intro_short_en": "Choose a Li River or garden view from this east-bank hotel",
+      "intro_long_zh": "住在漓江东岸，客房可选江景或花园景。酒店在环城北二路，逛完市区可回到江边散步。",
+      "intro_long_en": "Choose a Li River or garden view from this east-bank hotel on North Ring Road. The riverfront setting is a change of pace after visiting the city centre.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La Circle",
+        "evidence_zh": "酒店官网提供英文直订。集团入住条款列护照为可接受证件。",
+        "evidence": [
+          "https://www.shangri-la.com/guilin/shangrila/",
+          "https://www.shangri-la.com/cn/corporate/terms-conditions/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 25.295386,
+          "lng": 110.30733
+        },
+        "amap_id": "B030507QH3",
+        "amap_name": "桂林香格里拉",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "酒店英文直订、集团护照可用于入住。环城北二路111号及物业与高德 exact 一致，官方两晚含早价约649元每晚。"
+      }
+    },
+    {
+      "id": "pl_gl_xiangbishan",
+      "city": "guilin",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "象鼻山",
+      "name_en": "Elephant Trunk Hill",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广西壮族自治区桂林市象山区民主路1号象鼻山景区",
+      "address_en": null,
+      "district_zh": "象山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.glljsh.com/post/13772.html",
+      "sources": [
+        "https://www.glljsh.com/post/13772.html",
+        "https://wglj.guilin.gov.cn/ggfw/xyml/qy/t26927016.shtml",
+        "https://www.highspeed.mtr.com.hk/res/pdf/itinerary-guilin-sc.pdf",
+        "https://zjt.gxzf.gov.cn/zfxxgk/fdzdgknr/yjzj1/P020230719410114428615.pdf",
+        "https://m.glljsh.com/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "象鼻山门票免费。运营方列有与夜游组成的收费套票；单独入园预约方式待核。",
+      "subcategory": "landmark",
+      "hours_zh": "景区官网公示07:00–21:00，各门通行和临时调整看当日公告。",
+      "hours_source": "https://m.glljsh.com/",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "江边岩洞像象鼻搭着水面",
+      "intro_short_en": "An arch in the riverside hill resembles an elephant's trunk",
+      "intro_long_zh": "江边岩洞像象鼻搭着水面。从对岸或开阔处看轮廓更容易认出，再沿开放步道近看岩面。",
+      "intro_long_en": "An arch in the riverside hill resembles an elephant's trunk. Look for the silhouette from a clear stretch of the bank before walking closer to the rock.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.267579,
+          "lng": 110.296573
+        },
+        "amap_id": "B030506W0W",
+        "amap_name": "象鼻山景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "景区自营入口、广西公园名录及港铁到访资料对应象鼻山；高德 exact 均在民主路1号。 运营方12月2日首页象山专栏明确公示07:00–21:00。旧公告另列各门通行，未将旧时段用于全部入口。"
+      }
+    },
+    {
+      "id": "pl_gl_yangshuo_railway",
+      "city": "guilin",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "阳朔站",
+      "name_en": "Yangshuo Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广西壮族自治区桂林市阳朔县兴坪镇阳朔站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+      "sources": [
+        "https://www.liriver.com.cn/page/article/lyfw.jtcx",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "车站位于兴坪一带。去兴坪码头可查漓江景区公布的接驳专线。",
+        "目的地若是阳朔西街，需另安排从兴坪方向去阳朔县城的接驳。"
+      ],
+      "to_city_en": [
+        "The station is near Xingping. For the pier, check the Li River Scenic Area’s shuttle listing.",
+        "If you’re heading to West Street, plan a separate transfer onward to Yangshuo town."
+      ],
+      "foreigner_tips_zh": [
+        "铁路车票上的「阳朔」指阳朔站。订县城接站时请给司机看完整站名。",
+        "坐动车时身边带好购票使用的护照。"
+      ],
+      "foreigner_tips_en": [
+        "‘Yangshuo’ on a rail ticket is the station near Xingping. Show the full station name when arranging a pickup.",
+        "Keep the passport you booked with handy when you take the train."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 24.960139,
+          "lng": 110.568081
+        },
+        "amap_id": "B0FFFFY2I3",
+        "amap_name": "阳朔站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "漓江景区官方交通页列同名铁路客运站，高德 exact 为同一铁路站。"
+      }
+    }
+  ]
+}
