@@ -14,7 +14,7 @@ iPhone 18 Pro · iOS 27.2 · 本地 Debug · 17 个 R1 开关全部开启。所�
 | 7.7 | 地点图卡与图解卡 | 未合并 | #2148 | — | — | — | — | 素材已随包，回答内的横滑卡、图解分页和占位淡入待源票。 |
 | 7.8 | 行程首页头部与落地问候 | 未合并 | #2150 | [图](07-08-existing-trips--en-light.png) | [图](07-08-existing-trips--en-dark.png) | [图](07-08-existing-trips--zh-Hans-light.png) | [图](07-08-existing-trips--zh-Hans-dark.png) | 附现有 Trips 页。满宽头图和每趟首次落地问候待源票。 |
 | 7.9 | 现在卡与此刻用得上 | 未合并（工具建议行已合入） | #2151、#2157 | [图](07-11-tools--en-light.png) | [图](07-11-tools--en-dark.png) | [图](07-11-tools--zh-Hans-light.png) | [图](07-11-tools--zh-Hans-dark.png) | 工具页的建议行由 RU-2 提供，见此截图。行程首页的新版现在卡和首页建议行未合并。 |
-| 7.10 | 行程画布 | 已合入 | #2152 | [图](07-10-canvas--en-light.png) | [图](07-10-canvas--en-dark.png) | [图](07-10-canvas--zh-Hans-light.png) | [图](07-10-canvas--zh-Hans-dark.png) | 真实画布渲染样例时间线。同名景点才显示缩略图。地图联动留原后续范围。 |
+| 7.10 | 行程画布 | 已合入 | #2152 | [图](07-10-canvas--en-light.png) | [图](07-10-canvas--en-dark.png) | [图](07-10-canvas--zh-Hans-light.png) | [图](07-10-canvas--zh-Hans-dark.png) | 图中可见时间线与故宫缩略图。英文样例只传英文站名，且样例未传站点类型。类型字印、已知双语站名、修改前缀和地图占位见 [RT-3 原验收](https://github.com/JTCAO515/G2C/pull/2208)。 |
 | 7.11 | 工具页分组 | 已合入 | #2156、#2157 | [图](07-11-tools--en-light.png) | [图](07-11-tools--en-dark.png) | [图](07-11-tools--zh-Hans-light.png) | [图](07-11-tools--zh-Hans-dark.png) | 工具页顶部呈现建议行和已启用工具的分组。按固定的出发前样例查验列表。 |
 | 7.12 | 出示卡亮卡 | 已合入 | #2158 | [图](07-12-bright--en-light.png) | [图](07-12-bright--en-dark.png) | [图](07-12-bright--zh-Hans-light.png) | [图](07-12-bright--zh-Hans-dark.png) | 药房样例保留中文主句，亮面白底，浅深模式一致。点击亮面回正面，真机亮度恢复留 L3。药房主句重复问候 [#2256](https://github.com/JTCAO515/G2C/issues/2256)，深色状态栏在白底不可读 [#2257](https://github.com/JTCAO515/G2C/issues/2257)。 |
 | 7.13 | 全局问 Lio 胶囊 | 未合并 | #2159 | — | — | — | — | 全局胶囊、页面上下文前缀及聚焦输入框待源票。 |
