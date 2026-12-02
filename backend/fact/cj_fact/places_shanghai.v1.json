@@ -123,6 +123,71 @@
       }
     },
     {
+      "id": "pl_sh_exp_huangpu_shiliupu_night_boat",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "十六铺旅游码头2号码头",
+      "name_en": "Huangpu River Night Cruise from Shiliupu Pier 2",
+      "aliases_zh": [
+        "十六铺旅游码头-2号码头",
+        "十六铺游船码头-二区",
+        "黄浦江游览(十六铺2号码头)",
+        "十六铺2号码头黄浦江夜游"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市黄浦区中山东二路551号十六铺旅游码头2号码头",
+      "address_en": "Shiliupu Pier 2, 551 Zhongshan East Second Road, Huangpu, Shanghai",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
+        "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/",
+        "https://www.shyp.gov.cn/shypq/myyp/20250526/481339.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": "2号码头17:00–22:00开放，夜航班次依票面",
+      "hours_source": "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/",
+      "intro_short_zh": "按夜航船票到十六铺2号码头，从船上看外滩和陆家嘴。",
+      "intro_short_en": "Board at Shiliupu Pier 2 for nighttime views of the Bund and Lujiazui.",
+      "intro_long_zh": "2号码头在中山东二路551号。选定班次后按票面核对出发码头和时间，夜船沿黄浦江经过外滩历史建筑和陆家嘴高楼。",
+      "intro_long_en": "Pier 2 is at 551 Zhongshan East Second Road. Check the departure pier and time on your ticket. The cruise passes the Bund waterfront and the lit towers of Lujiazui.",
+      "booking": "required",
+      "booking_channel_zh": "浦江游览官方小程序或十六铺窗口",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.227,
+          "lng": 121.499109
+        },
+        "amap_id": "B0FFF00L1V",
+        "amap_name": "十六铺游船码头二区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府英文夜航指南列1、2号码头，上海文旅确认2号在中山东二路551号与码头开放时间。选择高德同址2号码头锚点，具体航次依票面。"
+      }
+    },
+    {
       "id": "pl_sh_exp_huxinting_tea_room",
       "city": "shanghai",
       "category": "experience",
@@ -1452,6 +1517,63 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市税务局列虹桥路1号，徐汇区政府确认北座1楼集中退付。高德取同门牌北座，按楼层找柜台。"
+      }
+    },
+    {
+      "id": "pl_sh_service_d46a96a0f6c7",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "浦东机场 T2 上海旅游咨询服务中心",
+      "name_en": "Shanghai Tourist Information & Service Center at Pudong Airport Terminal 2",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海浦东国际机场 T2 到达厅中间步行通道自动扶梯旁",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+        "https://whlyj.sh.gov.cn/zxta/20241028/68b21363b08a4701b20652206ae74ab1.html",
+        "https://www.avinex.com/jyta/info_itemid_41979.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "市文旅列到达厅中间通道扶梯旁，高德只标国际港澳台到达，且同层另有外籍人员综合服务中心。请补核是否同一柜台再接受。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "浦东机场T2到达厅中间步行通道的扶梯旁有咨询点。",
+      "intro_short_en": "Head to the escalator by the central walkway in Pudong T2 arrivals for visitor help.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.151125,
+          "lng": 121.808625
+        },
+        "amap_id": "B0IAF1CP6L",
+        "amap_name": "上海旅游咨询服务",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府英文地址核到T2到达厅中间步行通道扶梯旁，市文旅说明浦东机场旅游咨询支持英语。高德同名柜台位于T2国际港澳台到达，排除T1同名点。当前柜台时段未核实。"
       }
     },
     {

@@ -1977,6 +1977,14 @@
 - 来源：https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 十六铺旅游码头2号码头 · Huangpu River Night Cruise from Shiliupu Pier 2  `pl_sh_exp_huangpu_shiliupu_night_boat`
+- experience/night_tour · main · 分数 50 · 黄浦区
+- 高德：名称一致（十六铺游船码头二区，中山东二路551号，31.227,121.499109）
+- 简介：按夜航船票到十六铺2号码头，从船上看外滩和陆家嘴。 / Board at Shiliupu Pier 2 for nighttime views of the Bund and Lujiazui.
+- 开放时间：2号码头17:00–22:00开放，夜航班次依票面
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 上海IFC商场（退税） · Shanghai IFC Mall Tax Refund Counter  `pl_sh_service_20944641d9cd`
 - service/tax_refund · main · 分数 49 · 浦东新区
 - 高德：名称相近（上海ifc商场，世纪大道8号(陆家嘴地铁站7号口旁)，31.236165,121.502326）
@@ -2082,6 +2090,14 @@
 - 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 浦东机场T2出发行李寄存处 · Pudong Airport T2 Departures Luggage Storage  `pl_sh_service_b2250a7de98e`
+- service/luggage · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（上海浦东国际机场2号航站楼(国内出发)，机场镇纬一路100号，31.151526,121.808118）
+- 简介：浦东T2三楼出发大厅A岛附近可全天寄存。 / Use 24-hour luggage storage near check-in island A on level 3 of Pudong T2.
+- 开放时间：24小时
+- 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 浦东机场 T2 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Pudong Airport Terminal 2  `pl_sh_service_d46a96a0f6c7`
 - service/visitor_center · main · 分数 39 · 区未知
 - 高德：只是第一条结果，请核对（上海旅游咨询服务，T2国际港澳台到达，31.151125,121.808625）
@@ -2114,14 +2130,6 @@
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 浦东机场 T2 出发层行李寄存 · Pudong Airport T2 Departures Luggage Storage  `pl_sh_service_b2250a7de98e`
-- service/luggage · main · 分数 36 · 区未知
-- 高德：只是第一条结果，请核对（上海浦东国际机场2号航站楼(国内出发)，机场镇纬一路100号，31.151526,121.808118）
-- 简介：浦东T2三楼出发大厅A岛附近可全天寄存。 / Use 24-hour luggage storage near check-in island A on level 3 of Pudong T2.
-- 开放时间：24小时
-- 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 浦东机场 T2 到达层行李寄存 · Pudong Airport T2 Arrivals Luggage Storage  `pl_sh_service_c37ff9cc9b29`
 - service/luggage · main · 分数 36 · 区未知
 - 高德：只是第一条结果，请核对（上海浦东国际机场2号航站楼P2停车楼，机场镇纬一路100号上海浦东国际机场2号航站楼，31.148851,121.808372）
@@ -2138,6 +2146,8 @@
 - 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 虹桥机场 T2 上海旅游咨询服务中心 · Shanghai Tourist Information & Service Center at Hongqiao Airport Terminal 2  `pl_sh_service_2a57cbdf84dd`
 - service/visitor_center · main · 分数 34 · 区未知
 - 高德：只是第一条结果，请核对（上海虹桥国际机场，虹桥路2550号，31.196029,121.339775）
@@ -2145,8 +2155,6 @@
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 小陆家嘴旅游服务中心 · Xiao Lujiazui Tourist Service Center  `pl_sh_service_3c7e52fdc687`
 - service/visitor_center · main · 分数 34 · 浦东新区
@@ -2187,15 +2195,6 @@
 - 简介：在七宝老街从选料、压制做起试制香。 / Shape your own incense at a Qibao Old Street workshop.
 - 开放时间：工坊10:00–20:30，动手体验班次另向工坊确认。
 - 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 十六铺黄浦江夜游 · Huangpu River Night Cruise from Shiliupu  `pl_sh_exp_huangpu_shiliupu_night_boat`
-- experience/night_tour · main · 分数 26 · 区未知
-- 高德：只是第一条结果，请核对（黄浦江夜游(十六铺3号码头)，外马路十六铺3号码头内，31.225504,121.501386）
-- 简介：登船同时看外滩历史建筑和陆家嘴。 / See the Bund and Lujiazui from the same night cruise.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 七宝布店蓝染工坊 · Indigo Tie-Dye at Bu Dian Studio  `pl_sh_exp_budian_indigo_tiedye`

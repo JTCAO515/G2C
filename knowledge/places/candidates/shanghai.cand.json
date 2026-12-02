@@ -2748,19 +2748,24 @@
     {
       "id": "pl_sh_exp_huangpu_shiliupu_night_boat",
       "source_file": "C10/shanghai-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_exp_huangpu_shiliupu_night_boat",
         "city": "shanghai",
         "category": "experience",
         "tier": "main",
-        "name_zh": "十六铺黄浦江夜游",
-        "name_en": "Huangpu River Night Cruise from Shiliupu",
-        "aliases_zh": [],
+        "name_zh": "十六铺旅游码头2号码头",
+        "name_en": "Huangpu River Night Cruise from Shiliupu Pier 2",
+        "aliases_zh": [
+          "十六铺旅游码头-2号码头",
+          "十六铺游船码头-二区",
+          "黄浦江游览(十六铺2号码头)",
+          "十六铺2号码头黄浦江夜游"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "上海市黄浦区中山东二路551号十六铺旅游码头2号码头",
+        "address_en": "Shiliupu Pier 2, 551 Zhongshan East Second Road, Huangpu, Shanghai",
+        "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -2772,18 +2777,20 @@
         },
         "official_url": "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
+          "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/",
+          "https://www.shyp.gov.cn/shypq/myyp/20250526/481339.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "night_tour",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "登船同时看外滩历史建筑和陆家嘴。",
-        "intro_short_en": "See the Bund and Lujiazui from the same night cruise.",
-        "intro_long_zh": "上海市交通资料列出从十六铺码头出发的夜间观光。上船前核对票面的具体码头。",
-        "intro_long_en": "See Shanghai’s two riverbanks from the water after dark. Check the pier number on the ticket before you set off.",
+        "hours_zh": "2号码头17:00–22:00开放，夜航班次依票面",
+        "hours_source": "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/",
+        "intro_short_zh": "按夜航船票到十六铺2号码头，从船上看外滩和陆家嘴。",
+        "intro_short_en": "Board at Shiliupu Pier 2 for nighttime views of the Bund and Lujiazui.",
+        "intro_long_zh": "2号码头在中山东二路551号。选定班次后按票面核对出发码头和时间，夜船沿黄浦江经过外滩历史建筑和陆家嘴高楼。",
+        "intro_long_en": "Pier 2 is at 551 Zhongshan East Second Road. Check the departure pier and time on your ticket. The cruise passes the Bund waterfront and the lit towers of Lujiazui.",
         "booking": "required",
         "booking_channel_zh": "浦江游览官方小程序或十六铺窗口",
         "duration_minutes": null,
@@ -2793,57 +2800,55 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 31.225504,
-          "lng": 121.501386
+          "lat": 31.227,
+          "lng": 121.499109
         },
-        "amap_id": "B0LUC4UVB7",
-        "amap_name": "黄浦江夜游(十六铺3号码头)",
+        "amap_id": "B0FFF00L1V",
+        "amap_name": "十六铺游船码头二区",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
-            "id": "B0LUC4UVB7",
-            "name": "黄浦江夜游(十六铺3号码头)",
-            "address": "外马路十六铺3号码头内",
-            "type": "体育休闲服务;体育休闲服务场所;体育休闲服务场所",
-            "lat": 31.225504,
-            "lng": 121.501386
+            "id": "B0I64ZVV1F",
+            "name": "十六铺-2号游船码头",
+            "address": "中山东一路49号外滩(东南角)",
+            "type": "交通设施服务;港口码头;港口码头",
+            "lat": 31.227995,
+            "lng": 121.498262
           },
           {
-            "id": "B0FFF8PRMI",
-            "name": "浦江清江夜游",
-            "address": "中山东二路十六铺旅游码头一区B1层8号窗口",
-            "type": "体育休闲服务;休闲场所;水上活动中心",
-            "lat": 31.228711,
-            "lng": 121.497046
+            "id": "B00155QH2S",
+            "name": "十六铺旅游码头",
+            "address": "中山东二路531号",
+            "type": "购物服务;特色商业街;特色商业街",
+            "lat": 31.227999,
+            "lng": 121.498235
           },
           {
-            "id": "B0G0ZSX6EI",
-            "name": "黄浦江",
-            "address": "浦东新区",
-            "type": "地名地址信息;自然地名;河流",
-            "lat": 31.242602,
-            "lng": 121.495593
+            "id": "B0FFF00L1V",
+            "name": "十六铺游船码头二区",
+            "address": "中山东二路551号",
+            "type": "餐饮服务;中餐厅;上海菜|交通设施服务;港口码头;港口码头",
+            "lat": 31.227,
+            "lng": 121.499109
           }
         ]
       },
       "score": {
-        "total": 26,
+        "total": 50,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 5,
-          "amap": 4
+          "sources": 10,
+          "complete": 8,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_sh_exp_huidong_gourd_carving",
@@ -13272,9 +13277,11 @@
         "city": "shanghai",
         "category": "service",
         "tier": "main",
-        "name_zh": "浦东机场 T2 出发层行李寄存",
+        "name_zh": "浦东机场T2出发行李寄存处",
         "name_en": "Pudong Airport T2 Departures Luggage Storage",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "浦东机场 T2 出发层行李寄存"
+        ],
         "aliases_en": [],
         "address_zh": "上海浦东国际机场 T2 三楼出发大厅 A 岛附近",
         "address_en": null,
@@ -13286,16 +13293,17 @@
           "foreign_cards": null,
           "evidence": []
         },
-        "official_url": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+        "official_url": "https://www.shairport.com/pudong/fuwusheshi/index_lcid_151.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html"
+          "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+          "https://www.shairport.com/pudong/fuwusheshi/index_lcid_151.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "luggage",
         "hours_zh": "24小时",
-        "hours_source": "https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html",
+        "hours_source": "https://www.shairport.com/pudong/fuwusheshi/index_lcid_151.html",
         "intro_short_zh": "浦东T2三楼出发大厅A岛附近可全天寄存。",
         "intro_short_en": "Use 24-hour luggage storage near check-in island A on level 3 of Pudong T2.",
         "intro_long_zh": null,
@@ -13335,21 +13343,21 @@
             "lng": 121.807969
           },
           {
-            "id": "B00156YM58",
-            "name": "上海浦东国际机场2号航站楼",
-            "address": "机场镇纬一路100号",
-            "type": "交通设施服务;机场相关;飞机场",
-            "lat": 31.151164,
-            "lng": 121.809373
+            "id": "B0MGK7KBR6",
+            "name": "苏州城市航站楼(浦东T2服务中心)",
+            "address": "上海浦东国际机场2层国际到达2A出口处",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 31.150885,
+            "lng": 121.809135
           }
         ]
       },
       "score": {
-        "total": 36,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
+          "sources": 10,
           "complete": 7,
           "amap": 4
         },
@@ -13555,7 +13563,7 @@
     {
       "id": "pl_sh_service_d46a96a0f6c7",
       "source_file": "C11/shanghai-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_service_d46a96a0f6c7",
         "city": "shanghai",
@@ -13578,7 +13586,9 @@
         "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
         "sources": [
           "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
-          "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
+          "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+          "https://whlyj.sh.gov.cn/zxta/20241028/68b21363b08a4701b20652206ae74ab1.html",
+          "https://www.avinex.com/jyta/info_itemid_41979.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
