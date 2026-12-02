@@ -389,6 +389,7 @@ public struct LioHome<MenuContent: View>: View {
         // The latest check, not the one from when this screen was first made: the app going to the background and
         // coming back builds a new session for the same account without rebuilding this screen.
         .environment(\.lioConsentSessionIsCurrent, toolsSessionIsCurrent)
+        .environment(\.lioTripSuggestionTools, tripSuggestionTools)
         .environment(\.lioNearbyService, nearbyService)
         .environment(\.lioMetroNearby, metroNearby)
         .environment(\.lioHotelFinder, hotelRelay.map { .internalBeta(relay: $0) })
@@ -1674,6 +1675,11 @@ public struct LioHome<MenuContent: View>: View {
     private var toolsPlaceAdder: (@MainActor (LioPlace) -> Bool)? {
         LioPlaceTripAdd.toolAdder(canvasOn: LioTripCanvasFeature.enabledInBuild, store: LioTripCanvasStore(tripHome: tripHomeStore),
                                   plans: savedPlans.plans)
+    }
+
+    private var tripSuggestionTools: (@MainActor () -> Set<LioTool>)? {
+        guard LioRedesignFlags.current[.tripHome] else { return nil }
+        return { chatRoutableTools }
     }
 
     /// The tools a card or a button can open from the chat: the router must show the Tools tab, and this build must show

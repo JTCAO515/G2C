@@ -90,12 +90,22 @@ struct LioShowCardBrightFace: View {
         .onTapGesture(perform: flipBack)
     }
 
+    private var mainSentence: String {
+        let repeatedGreeting = "您好，"
+        guard content.presentation == .general,
+              content.mainZH.hasPrefix(repeatedGreeting),
+              content.mainZH.count > repeatedGreeting.count else {
+            return content.mainZH
+        }
+        return String(content.mainZH.dropFirst(repeatedGreeting.count))
+    }
+
     @ViewBuilder private func mainText(compact: Bool) -> some View {
         if compact {
-            Text(content.mainZH).font(LioTheme.ShowCard.compactMain)
+            Text(mainSentence).font(LioTheme.ShowCard.compactMain)
                 .lineSpacing(LioTheme.ShowCard.compactLineSpacing)
         } else {
-            Text(content.mainZH).lioTypeface(.showCardZH)
+            Text(mainSentence).lioTypeface(.showCardZH)
         }
     }
 }
