@@ -405,7 +405,7 @@
 - 高德：名称一致（成都万象城，双庆路8号，30.64849,104.11539）
 - 简介：在成华一带给购物、喝咖啡和吃饭留半天。 / Set aside part of the day for shopping, coffee and a meal in Chenghua.
 - 开放时间：—
-- 来源：https://ipr.mofcom.gov.cn/article/gnxw/sf/zz/zzsb/202103/1960178.html
+- 来源：https://prepsite.crc.com.cn/site_39/upload/2020/06-23/11-46-160033-518820569.pdf
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 四川科技馆 · Sichuan Science and Technology Museum  `pl_cd_sichuan_kejiguan`
@@ -1460,8 +1460,8 @@
 - attraction/street · main · 分数 38 · 成华区
 - 高德：名称一致（东郊记忆，跳蹬河街道建设南支路1号，30.668697,104.122906）
 - 简介：在东郊记忆看工业厂房变成文化街区 / Explore cultural spaces in the old factory grounds of Eastern Suburb Memory.
-- 开放时间：公共园区全天开放；展演场馆及商铺各有时段。
-- 来源：https://finance.sina.com.cn/jjxw/2025-04-11/doc-inestmam8791038.shtml
+- 开放时间：—
+- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
