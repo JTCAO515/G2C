@@ -594,7 +594,16 @@
         "Check whether your ticket or directions point to North Square or South Square, and allow time to walk.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.609378,
+          "lng": 106.550953
+        },
+        "amap_id": "B001781ZYX",
+        "amap_name": "重庆北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -648,7 +657,16 @@
         "Show your driver 重庆东 on your ticket and leave time to reach the railway entrance.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.484365,
+          "lng": 106.673014
+        },
+        "amap_id": "B0FFI60WX5",
+        "amap_name": "重庆东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -701,7 +719,16 @@
         "For a transfer across town, double-check whether your ticket says 重庆西 or 重庆北 and leave time to enter the next station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.500386,
+          "lng": 106.437901
+        },
+        "amap_id": "B0FFG05MUM",
+        "amap_name": "重庆西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -832,7 +859,16 @@
       "foreigner_tips_en": [
         "T2 and T3 are in different parts of Chongqing Jiangbei Airport. Show your driver the terminal and flight number before leaving."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.722563,
+          "lng": 106.657653
+        },
+        "amap_id": "B00170133B",
+        "amap_name": "重庆江北国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1229,6 +1265,551 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "渝中公园规划和民政资料确认鹅岭凭栏观景和鹅岭正街176号，高德精确。时段复核：区规划列开放型公园；鹅岭栈桥有单独开门和每周一维保，时段不能用于整个公园"
+      }
+    },
+    {
+      "id": "pl_cq_exp_cq_1949_theatre",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "重庆1949大剧院《重庆·1949》",
+      "name_en": "Chongqing 1949 at Chongqing 1949 Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市沙坪坝区磁器口街道金碧正街999号",
+      "address_en": null,
+      "district_zh": "沙坪坝区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cqspb.gov.cn/bm/qwhlyw_64124/zwgk_64128/fdzdgknr_64130/xzxk_64138/xzxk/bljg/202606/t20260610_15743714.html",
+      "sources": [
+        "https://www.cqspb.gov.cn/bm/qwhlyw_64124/zwgk_64128/fdzdgknr_64130/xzxk_64138/xzxk/bljg/202606/t20260610_15743714.html",
+        "https://www.cq1949.net/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在磁器口旁的剧院看旋转舞台重现旧城。",
+      "intro_short_en": "See a rotating stage recreate the old city at this theatre by Ciqikou.",
+      "intro_long_zh": "《重庆·1949》在随剧情转动的舞台重现旧重庆街巷。逛磁器口后可另留观演时间，提前核演出和入场时刻。",
+      "intro_long_en": "The stage rotates through scenes of historic Chongqing. Allow separate time after a visit to Ciqikou, and check the performance and admission times.",
+      "booking": "recommended",
+      "booking_channel_zh": "重庆1949大剧院官网预订购票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.581272,
+          "lng": 106.446764
+        },
+        "amap_id": "B0HA1SE56R",
+        "amap_name": "重庆1949大剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "沙坪坝区文旅演出许可及场馆官方介绍核对磁器口金碧正街999号、《重庆·1949》剧目和转动舞台。高德弱匹配为同名、同门牌大剧院，具体开演依场馆官方预订场次。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_daijiaxiang_cliff_walk",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "戴家巷崖壁步道",
+      "name_en": "Daijiaxiang Cliffside Walk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区嘉陵江滨江路洪崖洞车库入口附近的戴家巷步道滨江入口",
+      "address_en": null,
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/ywdt/jrcq/202609/t20260906_16037836.html"
+        ]
+      },
+      "official_url": "https://zfcxjw.cq.gov.cn/zjzj/tszj/scbd/202211/t20221128_11339975.html",
+      "sources": [
+        "https://zfcxjw.cq.gov.cn/zjzj/tszj/scbd/202211/t20221128_11339975.html",
+        "https://rmfkb.cq.gov.cn/sy_246/bmdt/zqrfdt/202210/t20221017_11193557_wap.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202101/t20210130_8862569.html",
+        "https://ghzrzyj.cq.gov.cn/zz/yzq/zwgk/fdzdgknr/yjgl_373167/yjya/202605/t20260515_15679487.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202609/t20260906_16037836.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从洪崖洞旁入口走崖壁台阶，抬头看戴家巷和城墙。",
+      "intro_short_en": "Start near Hongya Cave and climb cliffside steps toward Daijiaxiang Old Street.",
+      "intro_long_zh": "步道沿嘉陵江崖壁连接滨江路与戴家巷老街，沿途有城墙和观景平台。路线有坡和台阶；雨天留意现场通行信息。",
+      "intro_long_en": "This trail links the Jialing riverside with the old lanes above, passing the historic wall and viewpoints. Expect steps and check signs in wet weather.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.561696,
+          "lng": 106.576617
+        },
+        "amap_id": "B0HBKZPN7C",
+        "amap_name": "戴家巷崖壁步道",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆文旅及渝中区资料核到戴家巷步道滨江入口，高德 exact；地址提示从洪崖洞车库一侧辨认起点。 市住建公开资料核实公共步道及两端入口，未列统一时段。现场遇步道交通安排按现场指引。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_huguang_opera_stage",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "backup",
+      "name_zh": "湖广会馆齐安公所",
+      "name_en": "Zui Bayu at Qi’an Hall, Huguang Guild Hall",
+      "aliases_zh": [
+        "湖广会馆《醉巴渝》",
+        "醉巴渝非遗演出"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区长滨路芭蕉园1号湖广会馆内齐安公所",
+      "address_en": "Qi’an Hall inside Huguang Guild Hall, 1 Bajiaoyuan, Changbin Road, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202602/t20260212_15439288.html",
+      "sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202602/t20260212_15439288.html",
+        "https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202503/t20250319_14419857.html",
+        "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510896.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "low",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "进湖广会馆，在齐安公所戏台看《醉巴渝》非遗演出。",
+      "intro_short_en": "See the Zui Bayu heritage show at Qi’an Hall inside Huguang Guild Hall.",
+      "intro_long_zh": "齐安公所是湖广会馆的一座古建筑。从芭蕉园1号进入会馆后，可按园内指引找戏台；演出场次及是否另购票，请向会馆确认。",
+      "intro_long_en": "Qi’an Hall is part of the historic guild hall complex. Enter at 1 Bajiaoyuan and follow the signs to the stage. Check the showtimes and ticket requirements with the venue.",
+      "booking": "recommended",
+      "booking_channel_zh": "湖广会馆售票处及当期演出公告",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.557665,
+          "lng": 106.586797
+        },
+        "amap_id": "B0FFKHTP90",
+        "amap_name": "湖广会馆-齐安公所",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。渝中区2026公告明确《醉巴渝》在湖广会馆齐安公所；市文旅演艺空间名录确认同一场所和运营方，地方志确认会馆入口芭蕉园1号。高德 B0FFKHTP90 是院内同地址齐安公所，未用停车或商户锚点。只录演艺体验，具体日期时段不从旧公告外推。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_liangjiang_film_costume_walk",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "两江国际影视城影视街景体验",
+      "name_en": "Film-Set Street Experience at Liangjiang Film City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "渝北区龙兴镇两江国际影视城",
+      "address_en": null,
+      "district_zh": "渝北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://whlyw.cq.gov.cn/zjwl/yzq/"
+        ]
+      },
+      "official_url": "https://whlyw.cq.gov.cn/zjwl/yzq/",
+      "sources": [
+        "https://whlyw.cq.gov.cn/zjwl/yzq/",
+        "https://czj.cq.gov.cn/zwxx_268/czdt/cjsd/202507/t20250707_14791806_wap.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202203/t20220312_10497194.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在龙兴的两江国际影视城步行看民国街景和旧式建筑。",
+      "intro_short_en": "Walk through the period streets and film sets at Liangjiang International Film City.",
+      "intro_long_zh": "到龙兴镇的影视城后，沿民国街看重现的老店招牌和街景。按景区当天安排购买门票及选择其他体验。",
+      "intro_long_en": "Head to the film city in Longxing and walk along the replica streets to see old storefronts and sets. Check the venue’s information before booking extra activities.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.682451,
+          "lng": 106.822367
+        },
+        "amap_id": "B001790Z9L",
+        "amap_name": "两江国际影视城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆文旅景区名录和交巡警到访路线均指向龙兴民国街，高德当前同名景区，与官方行政区和地址一致；未承诺装扮或演出。 市文旅列景区与园中单独展馆，官方公开材料未核到全园当前时段，未按园中展馆时段填写。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_longmenhao_xiahao_night",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "龙门浩老街至下浩里夜间步行",
+      "name_en": "Longmenhao to Xiahaoli Evening Walk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市南岸区南滨路龙门浩老街入口（步行起点）",
+      "address_en": null,
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202311/t20231117_12574108.html"
+        ]
+      },
+      "official_url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202311/t20231117_12574108.html",
+      "sources": [
+        "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202311/t20231117_12574108.html",
+        "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202605/t20260519_15687392.html",
+        "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202607/t20260710_15813337.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202605/t20260501_15650549_wap.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从龙门浩沿南滨路走到下浩里，看对岸江灯。",
+      "intro_short_en": "Walk from Longmenhao to Xiahaoli for views of the lights across the Yangtze.",
+      "intro_long_zh": "从南滨路龙门浩老街入口起步，逛到下浩里的坡巷，再走回江边看渝中夜景。想少爬台阶，可沿滨江步道走。",
+      "intro_long_en": "Start at Longmenhao Old Street on Nanbin Road and continue to the lanes of Xiahaoli. Stay on the riverside path if you prefer fewer stairs.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.555993,
+          "lng": 106.594746
+        },
+        "amap_id": "B0FFJ0756U",
+        "amap_name": "龙门浩老街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆市府给出龙门浩与下浩里相连的南滨夜游路线和滨江步道。高德 weak 指向同名龙门浩老街、南滨路起点。 官方材料指向两处相连的公共步行街区，店铺和展馆按各自时间，未填全线营业时段。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_rongchang_antao_pottery",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "荣昌安陶小镇陶艺拉坯",
+      "name_en": "Pottery at Rongchang’s Antao Town",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市荣昌区安富街道A108与陶都东路交叉口西侧安陶小镇",
+      "address_en": null,
+      "district_zh": "荣昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/ywdt/jrcq/202602/t20260202_15370949_wap.html"
+        ]
+      },
+      "official_url": "https://www.rongchang.gov.cn/zjrc/rcly/jqdq/202606/t20260608_15735421.html",
+      "sources": [
+        "https://www.rongchang.gov.cn/zjrc/rcly/jqdq/202606/t20260608_15735421.html",
+        "https://www.rongchang.gov.cn/bm/qwhlyw/bmdt/202507/t20250701_14764159.html",
+        "https://cq.gov.cn/ywdt/bmts/202604/t20260423_15632628.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202602/t20260202_15370949_wap.html",
+        "https://www.rongchang.gov.cn/bm/qwhlyw/zwgk_70831/zfxxgkml_160173/jczwgk_158289/lvylyjczwgk/ggfw/ggwljgml/202509/t20250908_14982163.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "景区09:00–18:00，拉坯按工坊排期",
+      "hours_source": "https://www.rongchang.gov.cn/bm/qwhlyw/zwgk_70831/zfxxgkml_160173/jczwgk_158289/lvylyjczwgk/ggfw/ggwljgml/202509/t20250908_14982163.html",
+      "intro_short_zh": "到荣昌安陶小镇找开放的陶艺工坊，试着拉坯。",
+      "intro_short_en": "Ask for an open pottery studio in Rongchang’s Antao Town and try the wheel.",
+      "intro_long_zh": "从区政府名录的安陶小镇入口到访，可在陶宝古街找陶艺工作室。拉坯是当地工坊的体验项目，先确认当天可接待散客的工坊和体验费用。",
+      "intro_long_en": "Enter Antao Town at its listed visitor entrance and look for studios around Taobao Old Street. Some studios offer wheel throwing. Ask which can take walk-ins that day and what they charge.",
+      "booking": "recommended",
+      "booking_channel_zh": "安陶小镇小程序，向工坊确认拉坯时段",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.361391,
+          "lng": 105.477014
+        },
+        "amap_id": "B0FFIYTHFT",
+        "amap_name": "安陶小镇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "荣昌区文旅目录及市区项目资料核到陶都东路交叉口西侧和陶宝古街拉坯，高德为同名小镇、同交叉口。景区09:00–18:00及官方预约小程序取自主管部门，拉坯按各工坊排期。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_rongchang_grass_cloth",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "荣昌夏布小镇夏布织造体验",
+      "name_en": "Ramie Cloth Weaving at Rongchang Grass Cloth Town",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "昌州街道宝城东路155号夏布小镇",
+      "address_en": null,
+      "district_zh": "荣昌区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202503/t20250325_14438161_wap.html",
+          "https://cq.gov.cn/ywdt/jrcq/202604/t20260403_15587852.html"
+        ]
+      },
+      "official_url": "https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202503/t20250325_14438161_wap.html",
+      "sources": [
+        "https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202503/t20250325_14438161_wap.html",
+        "https://cq.gov.cn/ywdt/jrcq/202604/t20260403_15587852.html",
+        "https://www.rongchang.gov.cn/zjrc/tsrc/202606/t20260608_15735482.html",
+        "https://www.rongchang.gov.cn/bm/qwhlyw/zwgk_70831/zfxxgkml_160173/jczwgk_158289/lvylyjczwgk/ggfw/ggwljgml/202509/t20250908_14982163.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": "景区09:00–18:00，织造体验向工坊确认",
+      "hours_source": "https://www.rongchang.gov.cn/bm/qwhlyw/zwgk_70831/zfxxgkml_160173/jczwgk_158289/lvylyjczwgk/ggfw/ggwljgml/202509/t20250908_14982163.html",
+      "intro_short_zh": "到荣昌夏布小镇看苎麻布怎样在织机上成形",
+      "intro_short_en": "See how ramie becomes cloth on a loom in Rongchang",
+      "intro_long_zh": "到荣昌夏布小镇看苎麻布怎样在织机上成形。可以先看夏布博物馆，再到小镇工坊询问织造体验场次。",
+      "intro_long_en": "See how ramie becomes cloth on a loom in Rongchang. Visit the museum, then ask a workshop in the town about available weaving sessions.",
+      "booking": "recommended",
+      "booking_channel_zh": "夏布小镇工坊",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.419298,
+          "lng": 105.597027
+        },
+        "amap_id": "B0FFIFQCJD",
+        "amap_name": "中国夏布小镇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆市官方非遗地图及2026年旅游报道均确认游客可体验夏布织造，区府确认景区，高德 weak 锚定同一夏布小镇。 荣昌文旅目录列夏布小镇09:00–18:00，街区时段与具体织造活动不同。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_yangtze_acrobatics",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "重庆国际马戏城杂技剧《长江》",
+      "name_en": "Yangtze River Acrobatics at Chongqing International Circus City",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南岸区南滨东路4号重庆国际马戏城",
+      "address_en": null,
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html"
+        ]
+      },
+      "official_url": "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html",
+      "sources": [
+        "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html",
+        "https://whlyw.cq.gov.cn/zjwl/yzq_486357/zyycyg/202607/t20260701_15791205.html",
+        "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/zfxxgkml/jczwgkwlw/ly/ggfw_407286/wmlyxc/202410/t20241031_13759278.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到重庆国际马戏城看《长江》，用杂技讲巴渝的江河故事。",
+      "intro_short_en": "See The Yangtze at Chongqing International Circus City, a show told through acrobatics.",
+      "intro_long_zh": "演出在南滨东路4号重庆国际马戏城。先向场馆确认当期场次，观演时留意杂技和长江沿岸景物的舞台布置。",
+      "intro_long_en": "The venue is at 4 Nanbin East Road. Check the latest sessions with the theatre, then look for riverside landmarks recreated onstage.",
+      "booking": "required",
+      "booking_channel_zh": "「重庆国际马戏城」官方微信公众号",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.605033,
+          "lng": 106.591649
+        },
+        "amap_id": "B001790F0F",
+        "amap_name": "重庆国际马戏城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南岸区文旅许可核到南滨东路4号及年内驻演，市文旅发布重庆国际马戏城官方售票渠道。高德为大佛寺旁同名场馆。7月公示时段只能代表该月，12月具体日期与时间查当期票务。"
+      }
+    },
+    {
+      "id": "pl_cq_exp_zuiren_sichuan_opera",
+      "city": "chongqing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "重庆川剧艺术中心《醉人的川剧》",
+      "name_en": "Sichuan Opera at Chongqing Sichuan Opera Arts Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "两江新区金山大道2号重庆川剧艺术中心小剧场",
+      "address_en": null,
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/wh/ychdyg/202512/t20251231_15284701.html"
+        ]
+      },
+      "official_url": "https://whlyw.cq.gov.cn/zjwl/yzq_486357/zyycyg/202608/t20260803_15884802.html",
+      "sources": [
+        "https://whlyw.cq.gov.cn/zjwl/yzq_486357/zyycyg/202608/t20260803_15884802.html",
+        "https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/jgzn/xsjg/202408/t20240815_13503967.html",
+        "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/wh/ychdyg/202512/t20251231_15284701.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到川剧艺术中心小剧场，看一小时左右的川剧选段。",
+      "intro_short_en": "See an hour of Sichuan opera excerpts in the arts centre’s small theatre.",
+      "intro_long_zh": "在金山大道2号找川剧艺术中心小剧场。先核对当期场次，入座后可以留意演员身段、道具和锣鼓的配合。",
+      "intro_long_en": "Look for the small theatre at 2 Jinshan Avenue. Confirm the session before you travel, then follow how the performers time their gestures to the percussion.",
+      "booking": "required",
+      "booking_channel_zh": "「重庆市川剧院票务」小程序",
+      "duration_minutes": 60,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.625122,
+          "lng": 106.525323
+        },
+        "amap_id": "B0M6AHYZ3B",
+        "amap_name": "重庆川剧院-川剧艺术中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅排期确认川剧艺术中心小剧场驻演，同院售票页列2026-12-03至12-26场次；市文旅川剧院到访门牌和高德 weak 命中均为金山大道2号。 文旅月度时刻表随日期有不同下午开演时间，走剧院票务确认所选日期。"
       }
     },
     {
@@ -2083,7 +2664,16 @@
           "https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.530004,
+          "lng": 106.566665
+        },
+        "amap_id": "B0M61SFUM9",
+        "amap_name": "重庆南岸万豪万枫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2255,7 +2845,16 @@
       "intro_short_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront.",
       "intro_long_zh": "游完朝天门两江江岸，可进商场逛店和用餐。按中文店名在接圣街8号定位。",
       "intro_long_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.564813,
+          "lng": 106.587247
+        },
+        "amap_id": "B0FFFQLXRT",
+        "amap_name": "重庆来福士",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2444,13 +3043,495 @@
       "intro_long_en": "Explore Yangtze and Chongqing history at the Three Gorges Museum. Pick a collection on the river or the city and follow it with a look at the buildings around the square.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.562014,
+          "lng": 106.550513
+        },
+        "amap_id": "B001709RVF",
+        "amap_name": "重庆中国三峡博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放。时段复核：市政府最新指南与馆方英文须知核对主馆时段；按馆方取消预约公告凭有效证件入馆"
+      }
+    },
+    {
+      "id": "pl_cq_service_00890b0c9887",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "携程外币兑换观音桥店",
+      "name_en": "Ctrip Currency Exchange at Starlight 68 Guanyinqiao",
+      "aliases_zh": [
+        "携程货币重庆观音桥兑换点"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市江北区观音桥洋河一路星光68广场二期B区L1层总服务台区域",
+      "address_en": "Main service desk area, Level 1, Zone B, Phase 2, Starlight 68, Guanyinqiao, Chongqing",
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+      "sources": [
+        "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+        "https://www.safe.gov.cn/chongqing/file/file/20261008/c77a12926ced4111becf57ffa4a392d5.xlsx",
+        "https://cqspb.gov.cn/bm/qsww_63873/sy_63874/bmdt_63876/202606/t20260615_15752221.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到观音桥星光68广场二期B区一楼总服务台附近兑换外币现钞。",
+      "intro_short_en": "Exchange foreign cash by the main desk on Level 1, Zone B, at Starlight 68.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.579175,
+          "lng": 106.530925
+        },
+        "amap_id": "B0M6VLKSSX",
+        "amap_name": "携程外币兑换观音桥店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆外汇局9月30日名录附件列观音桥星光68 B区L1总服务台，6月区府资料确认可供入境旅客换现钞。真实高德 B0M6VLKSSX 同名且同商场二期B区L1。沿街门牌分别为66号和68号，旅客地址使用双方一致的商场、分区、楼层和服务台。"
+      }
+    },
+    {
+      "id": "pl_cq_service_0a623faea199",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行重庆九龙广场支行",
+      "name_en": "Bank of China, Jiulong Square Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市九龙坡区杨家坪西郊路29号附4号",
+      "address_en": "Unit 4, 29 West Jiaochang Road, Yangjiaping, Jiulongpo, Chongqing",
+      "district_zh": "九龙坡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/737/745/index_124.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/737/745/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在杨家坪西郊路29号附4号的中行柜台兑换外币现钞。",
+      "intro_short_en": "Exchange foreign cash at the Bank of China counter on West Jiaochang Road.",
+      "intro_long_zh": "带有效护照或其他适用身份证件到柜台，提前向网点确认币种与办理时间。",
+      "intro_long_en": "Bring a valid passport or other accepted ID. Ask the branch which currencies it handles and when the counter is open.",
+      "services_zh": "柜台外币现钞兑换人民币。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.50131,
+          "lng": 106.51158
+        },
+        "amap_id": "B00170AO7Y",
+        "amap_name": "中国银行(重庆九龙广场支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。中行名录列杨家坪西郊路29号附4号和正常营业；高德 B00170AO7Y 同名支行、同门牌、电话 023-68781742 与官网相符。中行官方外币现钞兑换说明覆盖柜台，部分币种需事前向网点核对。"
+      }
+    },
+    {
+      "id": "pl_cq_service_124b3845bbe3",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行重庆南岸支行",
+      "name_en": "Bank of China Chongqing Nan’an Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市南岸区南坪西路29号",
+      "address_en": null,
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/737/746/index_124.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/737/746/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.bankofchina.com/sourcedb/operations2021/406/737/746/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "带护照到南坪西路29号中行柜台。",
+      "intro_short_en": "Bring your passport to the branch counter at 29 Nanping West Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换；出发前可向网点确认受理币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.527917,
+          "lng": 106.563336
+        },
+        "amap_id": "B00170AO9N",
+        "amap_name": "中国银行(重庆南岸支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行当前营业网点名录和高德 exact 同指南坪西路29号，该行现钞兑换说明列明境外旅客可持护照到营业网点办理。可受理币种请先向网点确认。 中行同址网点及兑换业务已核，当前柜台营业时间未从中行资料确认。"
+      }
+    },
+    {
+      "id": "pl_cq_service_133af9a72bc0",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行重庆上清寺支行",
+      "name_en": "Bank of China Chongqing Shangqingsi Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区中山三路182号附1号",
+      "address_en": null,
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.bankofchina.com/sourcedb/operations2021/406/737/741/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到中山三路182号附1号找中行柜台。",
+      "intro_short_en": "Find the branch counter at 182-1 Zhongshan Third Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换；出发前可向网点确认受理币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.559672,
+          "lng": 106.548154
+        },
+        "amap_id": "B00170AO9T",
+        "amap_name": "中国银行(重庆上清寺支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行当前营业网点名录和高德 exact 同指中山三路182号，该行现钞兑换说明列明境外旅客可持护照到营业网点办理。可受理币种请先向网点确认。 中行同址网点及兑换业务已核，当前柜台营业时间未从中行资料确认。"
+      }
+    },
+    {
+      "id": "pl_cq_service_312418f5e0ed",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行（重庆解放碑支行）",
+      "name_en": "Bank of China, Jiefangbei Branch",
+      "aliases_zh": [
+        "中国银行重庆自由贸易试验区解放碑支行"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区民族路104号",
+      "address_en": "104 Minzu Road, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在解放碑附近民族路104号的中行柜台用外币现钞兑换人民币。",
+      "intro_short_en": "Exchange foreign cash at the Bank of China counter at 104 Minzu Road.",
+      "intro_long_zh": "带有效护照或其他适用身份证件到柜台，提前向网点确认币种与办理时间。",
+      "intro_long_en": "Bring a valid passport or other accepted ID. Ask the branch which currencies it handles and when the counter is open.",
+      "services_zh": "柜台外币现钞兑换人民币。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.560691,
+          "lng": 106.580553
+        },
+        "amap_id": "B00170CU3V",
+        "amap_name": "中国银行(重庆解放碑支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。中行名录列渝中区民族路104号和正常营业；高德 B00170CU3V 同名支行、同门牌、电话 023-63849391 与官网相符。中行官方外币现钞兑换说明覆盖柜台，部分币种需事前向网点核对。"
+      }
+    },
+    {
+      "id": "pl_cq_service_48fb817877d9",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "重庆江北机场T3A通济隆",
+      "name_en": "Travelex at Chongqing Airport T3A International Arrivals",
+      "aliases_zh": [
+        "通济隆外币兑换（江北机场T3航站楼店）",
+        "通济隆重庆机场国际到达兑换点"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市渝北区江北国际机场 T3A 1层国际到达区 T3A-L1GT01",
+      "address_en": null,
+      "district_zh": "渝北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+      "sources": [
+        "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+        "https://www.safe.gov.cn/chongqing/file/file/20261008/c77a12926ced4111becf57ffa4a392d5.xlsx",
+        "https://www.travelex.com.cn/stores/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "exchange",
+      "hours_zh": "10:00–21:00",
+      "hours_source": "https://www.travelex.com.cn/stores/",
+      "intro_short_zh": "江北机场T3A一层国际到达区T3A-L1GT01可换现钞。",
+      "intro_short_en": "Find the Travelex counter at T3A-L1GT01 in Chongqing airport’s international arrivals.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.709438,
+          "lng": 106.654972
+        },
+        "amap_id": "B0MA2HR2IW",
+        "amap_name": "通济隆外币兑换(江北机场T3航站楼店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "外汇局名录核江北T3A一层国际到达分点。以航站楼和品牌重查为 exact，已区分高德国际到达的同名分点与四楼出发分点。 通济隆在中国的官方网点表复核T3A一楼国际到达9号门旁，时段10:00–21:00。"
+      }
+    },
+    {
+      "id": "pl_cq_service_a688ee6ac8b8",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "通济隆外币兑换重庆江北国际机场店",
+      "name_en": "Travelex at Chongqing Airport T3A Departures",
+      "aliases_zh": [
+        "通济隆重庆机场出发兑换点"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市渝北区江北国际机场 T3A 4层出发大厅 T3A-L443",
+      "address_en": null,
+      "district_zh": "渝北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+      "sources": [
+        "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+        "https://www.safe.gov.cn/chongqing/file/file/20261008/c77a12926ced4111becf57ffa4a392d5.xlsx",
+        "https://www.travelex.com.cn/stores/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "exchange",
+      "hours_zh": "24小时",
+      "hours_source": "https://www.travelex.com.cn/stores/",
+      "intro_short_zh": "江北机场T3A四层出发大厅T3A-L443有现钞兑换点。",
+      "intro_short_en": "Change cash at the T3A-L443 counter on level 4 of Chongqing airport departures.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.708277,
+          "lng": 106.656702
+        },
+        "amap_id": "B0L1RSAY8M",
+        "amap_name": "通济隆外币兑换(重庆江北国际机场店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "外汇局名录核江北T3A四层出发大厅T3A-L443，按出发店地图分点名重查 exact，定位四楼国际出发1号门旁。 通济隆在中国的官方网点表复核T3A四楼国际出发1号门旁，全天营业。"
+      }
+    },
+    {
+      "id": "pl_cq_service_d37ab8cd8598",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国工商银行重庆解放碑支行即买即退集中退付点",
+      "name_en": "ICBC Jiefangbei Branch Tax Refund Counter",
+      "aliases_zh": [
+        "中国工商银行重庆解放碑支行"
+      ],
+      "aliases_en": [],
+      "address_zh": "渝中区民族路177号中国工商银行重庆解放碑支行",
+      "address_en": null,
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202608/t20260810_15910613.html",
+      "sources": [
+        "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202608/t20260810_15910613.html",
+        "https://v.icbc.com.cn/userfiles/resources/icbc/haiwai/asia/download/CN/2024/chongqing_branches_cn.pdf",
+        "https://rlsbj.cq.gov.cn/bmfw/ywml/202506/t20250618_14722273.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到民族路177号工行柜台询问离境退税即买即退",
+      "intro_short_en": "Ask about the instant departure tax refund at the ICBC counter at 177 Minzu Road",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理符合条件的即买即退申请。购物时先向商店确认适用凭证，离境时仍需完成验核。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.557566,
+          "lng": 106.577676
+        },
+        "amap_id": "B00170L5H4",
+        "amap_name": "中国工商银行(重庆解放碑支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆市府报道实际外宾退付，工行与市人社名录均列民族路177号。按工行全称复查高德取正确网点，排除民族路123号重庆银行。 工行同地址财富管理中心时间没有覆盖一楼退税柜台，官方退付资料未列本柜台的固定时段。"
       }
     },
     {
@@ -2563,7 +3644,16 @@
         "Follow the railway entrance signs to the ticket gates. The subway and shops have separate entrances nearby.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.554118,
+          "lng": 106.460662
+        },
+        "amap_id": "B0FFFGQ5M8",
+        "amap_name": "沙坪坝站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",

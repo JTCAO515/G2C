@@ -6,7 +6,7 @@
 
 ### 国贸商城 · China World Mall  `pl_bj_china_world_mall`
 - shopping/mall · main · 分数 60 · 朝阳区
-- 高德：未查询
+- 高德：名称一致（国贸商城，建国门外大街1号(国贸地铁站出入口旁)，39.910882,116.459288）
 - 简介：逛服装和生活品牌时，可用商场的双语导购屏定位。 / Browse clothes and lifestyle shops using the mall's bilingual directories.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260515_4651758.html
@@ -14,7 +14,7 @@
 
 ### 故宫博物院 · The Palace Museum  `pl_bj_gugong`
 - attraction/museum · main · 分数 57 · 东城区
-- 高德：未查询
+- 高德：名称一致（故宫博物院，景山前街4号，39.917839,116.397029）
 - 简介：沿紫禁城中轴看宫殿与红墙 / Walk the Forbidden City's axis past red walls and palace halls.
 - 开放时间：4月1日–10月31日 08:30–17:00，16:00停止入馆。11月1日–次年3月31日 08:30–16:30，15:30停止入馆。通常周一闭馆，法定节假日除外。
 - 来源：https://english.beijing.gov.cn/travellinginbeijing/mustvisitsites/202306/t20230608_3127526.html
@@ -32,7 +32,7 @@
 
 ### 北京首都国际机场 · Beijing Capital International Airport  `pl_bj_pek`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京首都国际机场，首都机场路11号，40.080213,116.602545）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.bcia.com.cn/wljc.html
@@ -40,7 +40,7 @@
 
 ### 北京大兴国际机场 · Beijing Daxing International Airport  `pl_bj_pkx`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京大兴国际机场，大安路，39.510561,116.429172）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/travellinginbeijing/transportation/airport/202005/t20200516_1899220.html
@@ -48,7 +48,7 @@
 
 ### 北京北站 · Beijing North Railway Station  `pl_bj_beijingbei`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京北站，西直门北大街北滨河路1号，39.944699,116.353464）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html
@@ -56,7 +56,7 @@
 
 ### 北京朝阳站 · Beijing Chaoyang Railway Station  `pl_bj_beijingchaoyang`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京朝阳站，姚家园北路(朝阳站地铁站出入口步行320米)，39.944819,116.50841）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html
@@ -64,7 +64,7 @@
 
 ### 北京丰台站 · Beijing Fengtai Railway Station  `pl_bj_beijingfengtai`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京丰台站，正阳大街4号(丰台站地铁站C2东南口步行170米)，39.850889,116.301463）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html
@@ -72,7 +72,7 @@
 
 ### 北京南站 · Beijing South Railway Station  `pl_bj_beijingnan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京南站，永外大街车站路12号，39.865246,116.378517）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html
@@ -80,7 +80,7 @@
 
 ### 北京通州站 · Beijing Tongzhou Railway Station  `pl_bj_beijingtongzhou`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京通州站，通运街道通州站前街3号院，39.907451,116.705056）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/railway/202512/t20251231_4381067.html
@@ -88,7 +88,7 @@
 
 ### 北京西站 · Beijing West Railway Station  `pl_bj_beijingxi`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京西站，莲花池东路118号，39.894912,116.322033）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html
@@ -96,7 +96,7 @@
 
 ### 北京站 · Beijing Railway Station  `pl_bj_beijingzhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（北京站，毛家湾胡同甲13号，39.90283,116.427354）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html
@@ -104,7 +104,7 @@
 
 ### 清河站 · Qinghe Railway Station  `pl_bj_qinghe`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（清河站，安宁庄西路，40.041059,116.314619）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/livinginbeijing/transportation/beijingsubway/202412/t20241216_3966828.html
@@ -112,7 +112,7 @@
 
 ### 中国国家博物馆 · National Museum of China  `pl_bj_guojia_bowuguan`
 - attraction/museum · main · 分数 34 · 东城区
-- 高德：未查询
+- 高德：名称一致（中国国家博物馆，东长安街16号天安门广场东侧，39.905374,116.401304）
 - 简介：用文物梳理中国历史的长时段 / Trace long stretches of Chinese history through objects.
 - 开放时间：09:00–17:00，16:00停止入馆。6月1日–10月31日延长至17:30，16:30停止入馆。通常周一闭馆，法定节假日除外。
 - 来源：https://wwj.beijing.gov.cn/bjww/362771/hxqbaqzckfbwg/dcq/index.html
@@ -157,7 +157,7 @@
 
 ### 慕田峪长城 · Mutianyu Great Wall  `pl_bj_mutianyu`
 - attraction/history · main · 分数 34 · 怀柔区
-- 高德：未查询
+- 高德：名称一致（慕田峪长城，渤海镇慕田峪村，40.431668,116.565052）
 - 简介：走上山脊城墙，串看敌楼与林海 / Follow the Great Wall along wooded ridges at Mutianyu.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -166,7 +166,7 @@
 
 ### 八达岭长城 · Badaling Great Wall  `pl_bj_badaling`
 - attraction/history · main · 分数 33 · 延庆区
-- 高德：未查询
+- 高德：名称一致（八达岭长城，西残路97号，40.356188,116.016802）
 - 简介：沿八达岭城墙登高看关口地形 / Climb the Badaling Great Wall for a view over the pass.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -210,7 +210,7 @@
 
 ### 北京海淀雅乐轩酒店 · Aloft Beijing, Haidian  `pl_bj_haidianyalexuan`
 - hotel/hotel · main · 分数 31 · 海淀区
-- 高德：未查询
+- 高德：名称一致（北京海淀雅乐轩酒店，远大路25号2座(蓝靛厂地铁站D口步行370米)，39.958046,116.279131）
 - 简介：兰靛厂站接地铁12号线，酒店列有中英文服务。 / An English-listed, Line 12 option in western Beijing.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/bjsal-aloft-beijing-haidian/overview/
@@ -220,7 +220,7 @@
 
 ### 北京首都机场万枫酒店 · Fairfield by Marriott Beijing Capital Airport  `pl_bj_shoudujichangwanfeng`
 - hotel/hotel · main · 分数 31 · 顺义区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（北京首都机场万豪万枫酒店(新国展店)，天竺府前一街17号，40.061884,116.578449）
 - 简介：首都机场T2和T3有免费接驳，适合早晚班航班。 / A PEK stopover with a complimentary shuttle for terminals 2 and 3.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/bjspe-fairfield-beijing-capital-airport/overview/
@@ -228,7 +228,7 @@
 
 ### 红桥市场 · Hongqiao Market  `pl_bj_hongqiao_market_bj`
 - shopping/market · main · 分数 30 · 东城区
-- 高德：未查询
+- 高德：名称相近（红桥市场，天坛路9号，39.886248,116.420577）
 - 简介：走完天坛后，能顺路逛珍珠饰品和手工艺品。 / Browse pearl jewelry and crafts after a visit to the Temple of Heaven.
 - 开放时间：—
 - 来源：https://www.bjdch.gov.cn/ztzl/wzdcdn/202609/t20260907_4853548.html
@@ -236,7 +236,7 @@
 
 ### 蓝色港湾 · SOLANA  `pl_bj_solana_liangma`
 - shopping/mall · main · 分数 30 · 朝阳区
-- 高德：未查询
+- 高德：名称一致（SOLANA蓝色港湾，朝阳公园路6号，39.949336,116.475944）
 - 简介：在亮马河边散步后，可去商场买衣服和生活用品。 / Shop for clothes and everyday items after a stroll by the Liangma River.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/travellinginbeijing/commercialareas/202603/t20260325_4566094.html
@@ -252,7 +252,7 @@
 
 ### 张一元茶庄（大栅栏总店） · Zhang Yiyuan Tea Shop, Dashilan Flagship  `pl_bj_zhangyiyuan_dashilan_shop`
 - shopping/time_honored_brand · main · 分数 30 · 西城区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（张一元茶庄(总店)，大栅栏街22号(前门地铁站I西南口步行490米)，39.895792,116.396298）
 - 简介：在大栅栏挑花茶时，可先问小包装和茶叶浓淡。 / Ask about small packs and flavor strength at this Dashilan tea shop.
 - 开放时间：—
 - 来源：https://www.visitbeijing.com.cn/article/4NbmoDGmdRG
@@ -268,7 +268,7 @@
 
 ### 城市大道红炉披萨烘焙坊 · CityWalk Red Oven Pizza Bakery  `pl_bj_honglupisa_citywalk`
 - food/western · main · 分数 29 · 通州区
-- 高德：未查询
+- 高德：名称一致（城市大道红炉披萨烘焙坊，北京环球度假区，39.850901,116.67678）
 - 简介：逛环球城市大道时可吃那不勒斯式披萨。 / Try Neapolitan-style pizza without entering the theme park.
 - 开放时间：—
 - 来源：https://www.universalbeijingresort.com/zh_CN/map?content_type=restaurant&type=list
@@ -276,7 +276,7 @@
 
 ### 北京华尔道夫酒店 · Waldorf Astoria Beijing  `pl_bj_huaerdaofu`
 - hotel/hotel · main · 分数 29 · 东城区
-- 高德：未查询
+- 高德：名称一致（北京华尔道夫酒店，金鱼胡同5-15号(金鱼胡同地铁站B东口步行210米)，39.915951,116.413998）
 - 简介：住金鱼胡同，逛王府井后可在室内泳池歇一歇。 / A Jinyu Hutong stay near the Forbidden City and pedestrian shops.
 - 开放时间：—
 - 来源：https://www.hilton.com.cn/zh-cn/hotels/bjswawa-waldorf-astoria-beijing
@@ -292,7 +292,7 @@
 
 ### 酷巧巧克力商店和美味盛宴厨房 · The Toothsome Chocolate Emporium & Savory Feast Kitchen  `pl_bj_kuqiao_citywalk`
 - food/western · main · 分数 29 · 通州区
-- 高德：未查询
+- 高德：名称一致（酷巧-巧克力商店和美味盛宴厨房，北京环球度假区(环球度假区地铁站A北入口步行390米)，39.851881,116.677454）
 - 简介：看完电影或逛完街，可以点巧克力奶昔，再配一份咸食。 / Stop for a chocolate milkshake and a savory dish at CityWalk.
 - 开放时间：—
 - 来源：https://www.universalbeijingresort.com/zh_CN/map?content_type=restaurant&type=list
@@ -406,7 +406,7 @@
 
 ### 白魁老号饭庄（交道口店） · Baikuilaohao Restaurant (Jiaodaokou)  `pl_bj_baikuilaohao_jiaodaokou`
 - food/halal · main · 分数 28 · 东城区
-- 高德：未查询
+- 高德：名称一致（白魁老号饭庄(交道口店)，交道口南大街158号(南锣鼓巷地铁站F东北口步行340米)，39.933689,116.408979）
 - 简介：交道口的清真老字号，可以尝烧羊肉。 / Try roast mutton at a long-standing halal restaurant in Jiaodaokou.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html
@@ -414,7 +414,7 @@
 
 ### 便宜坊烤鸭（鲜鱼口店） · Bianyifang Roast Duck (Xianyukou)  `pl_bj_bianyifang_xianyukou`
 - food/local_cuisine · main · 分数 28 · 东城区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（便宜坊烤鸭(鲜鱼口老字号美食街店)，北京城区鲜鱼口街65-77号(前门地铁站G东南口步行350米)，39.89644,116.400768）
 - 简介：想比较北京烤鸭做法，可以在这里尝焖炉烤鸭。 / Try closed-oven duck for a different take on Beijing roast duck.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/specials/beijingmagazine/list/202603/P020260330589619504298.pdf
@@ -432,7 +432,7 @@
 
 ### 都一处烧麦（前门店） · Duyichu Shaomai (Qianmen)  `pl_bj_duyichu_qianmen`
 - food/local_cuisine · main · 分数 28 · 东城区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（都一处烧卖馆(前门店)，北京城区前门大街38号(大栅栏东口)，39.896168,116.398284）
 - 简介：前门老店，适合点几款烧麦搭着尝。 / Try different fillings at this Qianmen shaomai shop.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html
@@ -440,7 +440,7 @@
 
 ### 护国寺小吃（护国寺街店） · Huguosi Snacks (Huguosi Street)  `pl_bj_huguosi_huguosijie`
 - food/halal · main · 分数 28 · 西城区
-- 高德：未查询
+- 高德：名称一致（护国寺小吃(护国寺西巷店)，护国寺大街93号(平安里地铁站B东北口步行250米)，39.93509,116.37487）
 - 简介：小份点心适合拼着尝，豆汁可以先试一小口。 / Sample small Beijing snacks and take a first sip of douzhi.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/gate/big5/www.beijing.gov.cn/renwen/rwzyd/xltj/202602/t20260222_4532496.html
@@ -448,7 +448,7 @@
 
 ### 京兆尹（雍和宫店） · King's Joy  `pl_bj_jingzhaoyin_yonghegong`
 - food/vegetarian · main · 分数 28 · 东城区
-- 高德：未查询
+- 高德：名称一致（京兆尹(雍和宫店)，北京城区五道营胡同2号(雍和宫地铁站G西南口步行130米)，39.948033,116.416253）
 - 简介：参观雍和宫后，可以安排一顿以时令植物食材为主的正餐。 / Plan a seasonal vegetarian meal near Yonghegong.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/ywdt/gqrd/202611/t20261102_4928933.html
@@ -464,7 +464,7 @@
 
 ### 全聚德（前门店） · Quanjude (Qianmen)  `pl_bj_quanjude_qianmen`
 - food/local_cuisine · main · 分数 28 · 东城区
-- 高德：未查询
+- 高德：名称一致（全聚德(前门店)，前门大街30号，39.89663,116.398244）
 - 简介：逛前门时顺路体验北京挂炉烤鸭。 / Plan a roast-duck meal while walking along Qianmen Street.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
@@ -488,7 +488,7 @@
 
 ### 秀水街市场 · Silk Street Market  `pl_bj_silk_street_market`
 - shopping/market · main · 分数 28 · 朝阳区
-- 高德：未查询
+- 高德：名称一致（秀水街大厦，秀水东街8号(永安里地铁站A1北口步行250米)，39.909476,116.449683）
 - 简介：室内市场，适合找中国丝绸、服饰和小件礼物。 / An indoor market for silk, clothing and small gifts.
 - 开放时间：—
 - 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202605/t20260515_4651758.html
@@ -504,7 +504,7 @@
 
 ### 三里屯太古里 · Taikoo Li Sanlitun  `pl_bj_taikoo_li_sanlitun_shops`
 - shopping/mall · main · 分数 28 · 朝阳区
-- 高德：未查询
+- 高德：名称一致（三里屯太古里，三里屯路11、19号院(工人体育场地铁站D口步行240米)，39.934871,116.45399）
 - 简介：开敞式店街，适合把时装、设计店和咖啡安排在一起。 / Open-air lanes with fashion, design shops and coffee stops.
 - 开放时间：—
 - 来源：https://www.swireproperties.com/zh-hk/portfolio/current-developments/taikoo-li-sanlitun/
@@ -556,7 +556,7 @@
 
 ### 中国科学技术馆 · China Science and Technology Museum  `pl_bj_cstm`
 - attraction/experience · main · 分数 26 · 朝阳区
-- 高德：未查询
+- 高德：名称一致（中国科学技术馆，北辰东路5号，40.006023,116.398595）
 - 简介：科学展和互动装置可安排亲子半日 / Science exhibits and interactive displays make a family stop
 - 开放时间：周二至周日 09:30–17:00；周一闭馆（法定节假日除外），除夕至正月初二闭馆。
 - 来源：https://cstm.org.cn/ykfw/yygp/index.html
@@ -663,7 +663,7 @@
 
 ### 地坛公园 · Ditan Park  `pl_bj_ditan`
 - attraction/park · main · 分数 25 · 东城区
-- 高德：未查询
+- 高德：名称相近（地坛公园西门售票处，安定门外大街地坛公园西门，39.953624,116.412441）
 - 简介：在地坛看古柏围合的祭地空间 / Walk under cypresses at the Temple of Earth's park.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -672,7 +672,7 @@
 
 ### 北京动物园景区 · Beijing Zoo  `pl_bj_dongwuyuan`
 - attraction/experience · main · 分数 25 · 西城区
-- 高德：未查询
+- 高德：名称一致（北京动物园，西直门外大街137号，39.942105,116.336701）
 - 简介：在北京动物园走一段亲子参观路线 / Plan a family route through Beijing Zoo.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -689,7 +689,7 @@
 
 ### 恭王府博物馆 · Prince Kung's Palace Museum  `pl_bj_gongwangfu`
 - attraction/history · main · 分数 25 · 西城区
-- 高德：未查询
+- 高德：名称一致（恭王府博物馆，前海西街17号，39.937222,116.386315）
 - 简介：在恭王府看宅邸与后花园的反差 / Compare a princely residence with its private garden.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -741,7 +741,7 @@
 
 ### 景山公园 · Jingshan Park  `pl_bj_jingshan`
 - attraction/park · main · 分数 25 · 西城区
-- 高德：未查询
+- 高德：名称一致（景山公园，景山西街44号，39.925875,116.396551）
 - 简介：登景山俯瞰紫禁城的屋顶中轴 / Look down the Forbidden City's roofline from Jingshan.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -759,7 +759,7 @@
 
 ### 老舍茶馆 · Lao She Teahouse  `pl_bj_laoshe_chaguan`
 - attraction/experience · main · 分数 25 · 西城区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
 - 简介：用一段茶馆时间体验京味表演 / Pair a cup of tea with a performance at Lao She Teahouse.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -810,7 +810,7 @@
 
 ### 首都博物馆 · Capital Museum  `pl_bj_shoudu_bowuguan`
 - attraction/museum · main · 分数 25 · 西城区
-- 高德：未查询
+- 高德：名称一致（首都博物馆，复兴门外大街16号，39.906412,116.342067）
 - 简介：用展品了解北京城与地方生活 / Connect Beijing's city history with everyday life.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -828,7 +828,7 @@
 
 ### 北京天文馆 · Beijing Planetarium  `pl_bj_tianwenguan`
 - attraction/museum · main · 分数 25 · 西城区
-- 高德：未查询
+- 高德：名称一致（北京天文馆，西直门外大街138号，39.937306,116.336833）
 - 简介：在北京天文馆用展项认识星空 / Explore space at the Beijing Planetarium.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html
@@ -837,7 +837,7 @@
 
 ### 香山公园 · Fragrant Hills Park  `pl_bj_xiangshan`
 - attraction/park · main · 分数 25 · 海淀区
-- 高德：未查询
+- 高德：名称一致（香山公园，香山买卖街40号，39.990107,116.188746）
 - 简介：在香山沿山路找近郊视野 / Follow wooded slopes up Fragrant Hills.
 - 开放时间：—
 - 来源：https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html

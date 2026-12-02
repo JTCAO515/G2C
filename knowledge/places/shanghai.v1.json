@@ -3,6 +3,739 @@
   "city": "shanghai",
   "places": [
     {
+      "id": "pl_sh_exp_changning_cinema_walk",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "愚园路严家花园",
+      "name_en": "Yuyuan Road Cinema Walk from Yan’s Garden",
+      "aliases_zh": [
+        "长宁愚园路电影取景步行",
+        "严家花园"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市长宁区愚园路699号严家花园外的公共人行道（步行起点）",
+      "address_en": "Public sidewalk by Yan’s Garden, 699 Yuyuan Road, Changning, Shanghai",
+      "district_zh": "长宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-CityTour/20260617/f591d5176a6c4ca19127833695db9ece.html",
+        "https://www.meet-in-shanghai.net/cn/news/this-23km-wutong-road-hides-a-movie-easter-egg-at-every-step-273038/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从严家花园外沿愚园路走，认认老洋房和电影取景。",
+      "intro_short_en": "Start outside Yan’s Garden and follow Yuyuan Road past historic filming locations.",
+      "intro_long_zh": "从愚园路699号外的人行道开始。严家花园曾出现在《最后的贵族》，沿愚园路走到749弄口能看到《色·戒》和《黄金时代》取景的街巷。沿公共道路看外景，请勿进入住宅院落。",
+      "intro_long_en": "Start on the sidewalk at No. 699, where Yan’s Garden appeared in The Last Aristocrats. Continue to the entrance of Lane 749, a location in Lust, Caution and The Golden Era. View the street from public sidewalks and respect private entrances.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.22071,
+          "lng": 121.43603
+        },
+        "amap_id": "B0015746QO",
+        "amap_name": "严家花园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "上海市府英文页与市文旅路线发布说明均列愚园路699号严家花园和749弄的取景。实际高德定位同名同门牌严家花园。只收公共道路上的步行体验，房屋和住宅院落不列为可进景点。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_era_circus_shanghai",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "上海马戏城《时空之旅2》",
+      "name_en": "ERA2 at Shanghai Circus World",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "共和新路2266号",
+      "address_en": null,
+      "district_zh": "静安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://en.caeg.cn/202603/16/article_1983358154874095984_13580.html",
+          "https://www.era-shanghai.com/era/en/"
+        ]
+      },
+      "official_url": "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
+      "sources": [
+        "https://www.jingan.gov.cn/govxxgk/JB7/2026-08-20/800bdd62-e5c3-4171-b73a-e50a52b7aefb.html?type=2",
+        "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html",
+        "https://www.era-shanghai.com/era/en/",
+        "https://en.caeg.cn/202603/16/article_1983358154874095984_13580.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到上海马戏城看杂技、灯光与舞台表演",
+      "intro_short_en": "See acrobatics and stage effects at Shanghai Circus World",
+      "intro_long_zh": "到上海马戏城看杂技、舞蹈和灯光舞台表演。剧情多由动作和画面展开，所选日期的场次可向剧场票房查询。",
+      "intro_long_en": "See acrobatics, dance and lighting effects at Shanghai Circus World. Movement and visuals carry much of the story. Ask the box office about shows on your chosen date.",
+      "booking": "recommended",
+      "booking_channel_zh": "上海马戏城票房",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.277829,
+          "lng": 121.451111
+        },
+        "amap_id": "B00154A0BE",
+        "amap_name": "上海马戏城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "静安区2026年演出许可核对《时空之旅2》，市文旅剧场名录、高德与项目投资方均指共和新路2266号。投资方列主要舞台形式和演出方票务；场次随日期查票房。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_haishang_incense_workshop",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "七宝海上香事制香",
+      "name_en": "Incense Making at Haishang Xiangshi",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "七宝老街竹行弄3号",
+      "address_en": null,
+      "district_zh": "闵行区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官方指引的费用标有可变化，先核现行版。",
+      "subcategory": "craft",
+      "hours_zh": "工坊10:00–20:30，动手体验班次另向工坊确认。",
+      "hours_source": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
+      "intro_short_zh": "在七宝老街从选料、压制做起试制香。",
+      "intro_short_en": "Shape your own incense at a Qibao Old Street workshop.",
+      "intro_long_zh": "闵行资料把固定工坊列在竹行弄。可近看香材和器具，动手班次以工坊安排为准。",
+      "intro_long_en": "Visit the Zhuhang Lane workshop to learn how ingredients are chosen and pressed into incense. Verify when the making sessions run.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.152365,
+          "lng": 121.355
+        },
+        "amap_id": "B0KK37X53I",
+        "amap_name": "海上香事·非遗沉香香品制作技艺",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府英文资料说明选材、制香体验和竹行弄3号工坊。高德 weak 同工坊名称且门牌一致。 市外文服务页列竹行弄3号工坊开放时间10:00至20:30，手作班次以工坊安排为准。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_huangpu_shiliupu_night_boat",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "十六铺旅游码头2号码头",
+      "name_en": "Huangpu River Night Cruise from Shiliupu Pier 2",
+      "aliases_zh": [
+        "十六铺旅游码头-2号码头",
+        "十六铺游船码头-二区",
+        "黄浦江游览(十六铺2号码头)",
+        "十六铺2号码头黄浦江夜游"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市黄浦区中山东二路551号十六铺旅游码头2号码头",
+      "address_en": "Shiliupu Pier 2, 551 Zhongshan East Second Road, Huangpu, Shanghai",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
+        "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/",
+        "https://www.shyp.gov.cn/shypq/myyp/20250526/481339.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": "2号码头17:00–22:00开放，夜航班次依票面",
+      "hours_source": "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/",
+      "intro_short_zh": "按夜航船票到十六铺2号码头，从船上看外滩和陆家嘴。",
+      "intro_short_en": "Board at Shiliupu Pier 2 for nighttime views of the Bund and Lujiazui.",
+      "intro_long_zh": "2号码头在中山东二路551号。选定班次后按票面核对出发码头和时间，夜船沿黄浦江经过外滩历史建筑和陆家嘴高楼。",
+      "intro_long_en": "Pier 2 is at 551 Zhongshan East Second Road. Check the departure pier and time on your ticket. The cruise passes the Bund waterfront and the lit towers of Lujiazui.",
+      "booking": "required",
+      "booking_channel_zh": "浦江游览官方小程序或十六铺窗口",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.227,
+          "lng": 121.499109
+        },
+        "amap_id": "B0FFF00L1V",
+        "amap_name": "十六铺游船码头二区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府英文夜航指南列1、2号码头，上海文旅确认2号在中山东二路551号与码头开放时间。选择高德同址2号码头锚点，具体航次依票面。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_huxinting_tea_room",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "豫园湖心亭茶体验",
+      "name_en": "Tea at Huxinting Teahouse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海市黄浦区豫园商城九曲桥中心",
+      "address_en": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.yuyuantm.com.cn/news/detail-281.html",
+      "sources": [
+        "https://www.yuyuantm.com.cn/news/detail-281.html",
+        "https://www.yuyuantm.com.cn/brand/business.html",
+        "https://www.yuyuantm.com.cn/uploads/20260821092314/f.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "走上豫园商城的九曲桥，在湖心亭茶楼歇脚喝茶。",
+      "intro_short_en": "Cross the Zigzag Bridge in Yuyuan Bazaar to take tea in the pavilion.",
+      "intro_long_zh": "湖心亭茶楼坐在商城荷花池中央。逛老城厢时可去一楼喝茶，想找二楼座位或体验茶艺可先问店员。",
+      "intro_long_en": "The teahouse sits in the middle of the lotus pond in Yuyuan Bazaar. Stop for tea on the ground floor or ask the staff about upstairs seating and tea service.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.22665,
+          "lng": 121.491824
+        },
+        "amap_id": "B00156YL3L",
+        "amap_name": "豫园-湖心亭",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "豫园股份原发公告确认茶楼原址复开，品牌页与2026年半年度报告确认九曲桥茶楼及后续经营。高德 close 返回桥上茶艺馆；该点位于豫园商城，不涉及豫园园林入口。未写未经现行来源核实的茶楼时段或演出承诺。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_qibao_shadow_show",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "七宝皮影艺术馆皮影戏",
+      "name_en": "Shadow Puppetry at Qibao Shadow Play Art Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "七宝镇北西街95号",
+      "address_en": null,
+      "district_zh": "闵行区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "旧政府页面同时列馆票与演出时段，演出票及档期入库前复核。",
+      "subcategory": "show",
+      "hours_zh": "展馆09:00–17:00；皮影通常周日13:30–15:00演出，临时调整看馆方公告。",
+      "hours_source": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
+      "intro_short_zh": "在七宝北西街看幕上皮影。",
+      "intro_short_en": "Watch shadow puppetry on Qibao’s Beixi Street.",
+      "intro_long_zh": "区政府介绍馆内有展品、制作和现场演出。想看表演，需按当前馆方公布的场次安排。",
+      "intro_long_en": "See the figures in the museum, then plan around a live performance to watch them move on the screen.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.152359,
+          "lng": 121.354092
+        },
+        "amap_id": "B00157BN4P",
+        "amap_name": "七宝皮影艺术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府英文资料列常设皮影展和定期演出，北西街95号与高德 close 相符，简介提示重新确认场次。 市外文服务页独立列北西街95号展馆营业时段与每周日皮影场次，区分展馆和实演。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_shanghai_wood_museum_workshop",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "上海木文化博物馆木作工坊",
+      "name_en": "Woodworking at Shanghai Wood Culture Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "宝山区沪太路2751号尊木汇园区内",
+      "address_en": null,
+      "district_zh": "宝山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html",
+          "https://english.shanghai.gov.cn/en-CityTour/20260818/469ded4906aa4affa39e2bb63bb1fe5d.html"
+        ]
+      },
+      "official_url": "https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html",
+      "sources": [
+        "https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html",
+        "https://english.shanghai.gov.cn/en-CityTour/20260818/469ded4906aa4affa39e2bb63bb1fe5d.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "workshop",
+      "hours_zh": "博物馆周二至周日09:00–17:00，16:30停止入场；周一闭馆（法定节假日除外），木作场次请另询。",
+      "hours_source": "https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html",
+      "intro_short_zh": "在木文化博物馆看榫卯，向馆内教室询问木作活动",
+      "intro_short_en": "See joinery at the Wood Culture Museum and ask about a workshop",
+      "intro_long_zh": "在木文化博物馆看榫卯，向馆内匠作教室询问木作活动。家庭来访可先打馆方电话确认当期场次和年龄要求。",
+      "intro_long_en": "See how wooden joints fit together and ask about hands-on sessions. Families can call the museum to check which dates and ages the workshop can accommodate.",
+      "booking": "recommended",
+      "booking_channel_zh": "上海木文化博物馆 021-56652661",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.309879,
+          "lng": 121.412129
+        },
+        "amap_id": "B0FFFV3AB5",
+        "amap_name": "上海木文化博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "宝山区发布沪太路2751号馆址、木艺教室及馆方电话；市府英文旅游路线同址。高德 close 取博物馆主体。 宝山区2026年公开指引确认馆址、博物馆入馆时段与馆内匠作教室，未用馆时替代木作班次。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_shcat_family_show",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "上海儿童艺术剧场",
+      "name_en": "Family Performances at Shanghai Children’s Art Theatre",
+      "aliases_zh": [
+        "荣威·上海儿童艺术剧场",
+        "上海儿童艺术剧场家庭演出"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市黄浦区苗江路800号上海儿童艺术剧场",
+      "address_en": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shcat.com.cn/en/programs"
+        ]
+      },
+      "official_url": "https://www.shcat.com.cn/zh/programs",
+      "sources": [
+        "https://www.shcat.com.cn/zh/programs",
+        "https://www.shcat.com.cn/zh/about/contact",
+        "https://www.shcat.com.cn/zh/news/63",
+        "https://www.shcat.com.cn/zh/tickets",
+        "https://www.shcat.com.cn/en/programs"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在苗江路的儿童剧场挑适合孩子年龄和语言的演出。",
+      "intro_short_en": "Choose a show at the Miaojiang Road theatre for your child’s age and language.",
+      "intro_long_zh": "剧场为不同年龄的孩子安排戏剧、舞蹈和音乐演出。节目单逐场给出建议年龄，部分还标明语言；同行有幼儿时可在购票前一起核对。",
+      "intro_long_en": "The theatre stages plays, dance and music for different age groups. Check the recommended age and any language notes for your chosen show before booking.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.19636,
+          "lng": 121.494585
+        },
+        "amap_id": "B00156EX81",
+        "amap_name": "荣威·上海儿童艺术剧场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "剧场官网的分龄节目和地址页均可核。用剧场名重查为 exact，苗江路800号门牌一致，已排除停车场。 剧场版权页、年度原创官宣和官方英文节目入口均已读回。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_suzhou_creek_walk_at_night",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "光二仓库滨河步行",
+      "name_en": "Suzhou Creek Walk from Guang’er Warehouse",
+      "aliases_zh": [
+        "苏州河夜间城市步行"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市静安区光复路195号光二仓库外的苏州河步道（起点）",
+      "address_en": "Waterfront path outside Guang’er Warehouse, 195 Guangfu Road, Jing’an, Shanghai",
+      "district_zh": "静安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
+        "https://www.jingan.gov.cn/govxxgk/JA0/2026-05-27/8f9114d4-aeb2-4abc-b958-0865ca409474.html",
+        "https://www.shanghai.gov.cn/nw17239/20260803/4c25cab1c69d491e8eea748b29d6be23.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从光二仓库外沿苏州河步行，看老仓库和河岸夜景。",
+      "intro_short_en": "Follow Suzhou Creek from Guang’er Warehouse for industrial buildings and evening views.",
+      "intro_long_zh": "在光复路195号光二仓库外找河边公共步道。沿水往光三仓库和苏河湾万象天地走，沿途可看老仓库外观。各展馆和店铺有各自时段。",
+      "intro_long_en": "Start on the public path outside Guang’er Warehouse at 195 Guangfu Road. Follow the water past Guangsan Warehouse toward Suhewan MixC World. Galleries and shops keep their own hours.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.240166,
+          "lng": 121.468649
+        },
+        "amap_id": "B00155E48M",
+        "amap_name": "百空间光二仓库",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "静安区供稿的上海市英文路线从光二仓库沿苏河步行至光三仓库、苏河湾万象天地；区政府答复及展览指南分别确认公共滨水步道和195号起点地标。高德 B00155E48M 的仓库同门牌，游客路线从楼外开始。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_yin_soup_dumpling",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "Yin Studio Cooking class",
+      "name_en": "Soup Dumpling Workshop at Yin Studio",
+      "aliases_zh": [
+        "Yin Studio 小笼包制作课"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市徐汇区广元路190弄17号2楼",
+      "address_en": "2F, No. 17, Lane 190, Guangyuan Road, Xuhui District, Shanghai",
+      "district_zh": "徐汇区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.yinstudioshanghai.com/classes",
+          "https://www.yinstudioshanghai.com/contact"
+        ]
+      },
+      "official_url": "https://www.yinstudioshanghai.com/classes",
+      "sources": [
+        "https://www.yinstudioshanghai.com/classes",
+        "https://www.yinstudioshanghai.com/contact"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cooking_class",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在徐汇做一笼小笼包，从和面到捏褶、蒸制。",
+      "intro_short_en": "Learn to mix the dough, fold and steam soup dumplings in Xuhui.",
+      "intro_long_zh": "到广元路190弄二楼跟着老师和面、包馅，最后蒸熟品尝。课程约两小时半，可用中文、英语或日语上课，提前通过工作室官网预约。",
+      "intro_long_en": "At the upstairs studio on Guangyuan Road, make dough and fill, fold and steam your soup dumplings. Allow about two and a half hours and book ahead for instruction in English, Japanese or Chinese.",
+      "booking": "required",
+      "booking_channel_zh": "Yin Studio 官网联系预约",
+      "duration_minutes": 150,
+      "language_support": true,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.199425,
+          "lng": 121.438225
+        },
+        "amap_id": "B0KUO5XVJN",
+        "amap_name": "Yin Studio Cooking class",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。运营方课程与预约页确认在徐汇广元路190弄二层、约150分钟及三种授课语言；高德 Yin Studio Cooking class B0KUO5XVJN 同街弄同楼层，联系方式与工作室官网逐位一致，地图补全17号。仅记录可预约的小笼包课。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_zhuanqiao_bucket_cake",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "颛桥阿小弟桶蒸糕制作",
+      "name_en": "Zhuanqiao Bucket-Steamed Cakes at A Xiao Di",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "鹤翔路40号",
+      "address_en": null,
+      "district_zh": "闵行区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cooking_class",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "看米粉和红糖如何在木桶里蒸成糕。",
+      "intro_short_en": "Make a Shanghai rice cake using a wooden steamer.",
+      "intro_long_zh": "闵行区列明鹤翔路40号和需提前预约的制作体验。适合想了解上海郊区传统点心的旅客。",
+      "intro_long_en": "Make a sweet rice cake in a cedar bucket at the Hexiang Road shop. The district’s guide says to arrange a making session in advance.",
+      "booking": "required",
+      "booking_channel_zh": "联系区政府文旅介绍所列阿小弟店预约",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.046892,
+          "lng": 121.407902
+        },
+        "amap_id": "B0HK75MR9N",
+        "amap_name": "阿小弟桶蒸糕(北桥青年商业广场店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府英文资料列鹤翔路40号及预约制作。高德 weak 为同店阿小弟桶蒸糕，鹤翔路40号一致。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_zhujiajiao_tea_ping_tan",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "江南第一茶楼",
+      "name_en": "Jiangnan First Teahouse in Zhujiajiao",
+      "aliases_zh": [
+        "朱家角江南第一茶楼",
+        "朱家角俱乐部茶楼"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市青浦区朱家角镇北大街208、210、212号",
+      "address_en": "208, 210 and 212 North Street, Zhujiajiao, Qingpu, Shanghai",
+      "district_zh": "青浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html"
+        ]
+      },
+      "official_url": "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html",
+      "sources": [
+        "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html",
+        "https://www.shqp.gov.cn/tv/wwgj/20211013/893773.html",
+        "https://www.shanghai.gov.cn/nw17239/20260604/74cd25f4674c414c922b5c69ff882fcb.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在朱家角北大街的老茶楼点一壶茶，看漕港河。",
+      "intro_short_en": "Order a pot of tea at a historic Zhujiajiao teahouse overlooking the Caogang River.",
+      "intro_long_zh": "在北大街找带红砖拱门的江南第一茶楼。青浦区文物名录载这座二层茶楼始建于清末，临河窗边可以望见漕港河。",
+      "intro_long_en": "Look for the brick arches on North Street. Qingpu’s heritage register dates this two-storey teahouse to the late Qing dynasty. Ask for a riverside table for views of the Caogang River.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.111142,
+          "lng": 121.055526
+        },
+        "amap_id": "B0FFG80J3F",
+        "amap_name": "江南第一茶楼",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青浦区2026年10月面向旅客的日文路线明确可到江南第一茶楼点茶，区文旅名录核北大街三个门牌与建筑，青浦区今年的市府稿确认靠窗漕港河。高德 B0FFG80J3F 同名同门牌。评弹和水上体验没有当前一手排期，体验只录现场喝茶。"
+      }
+    },
+    {
       "id": "pl_sh_global_harbor_shop",
       "city": "shanghai",
       "category": "shopping",
@@ -44,7 +777,16 @@
       "intro_short_en": "A large indoor mall for a rainy-day shopping trip and a meal.",
       "intro_long_zh": "大型室内商场，适合雨天逛街与安排一顿饭。按中文店名在中山北路3300号定位。",
       "intro_long_en": "A large indoor mall for a rainy-day shopping trip and a meal. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.233244,
+          "lng": 121.412625
+        },
+        "amap_id": "B0FFF00NQV",
+        "amap_name": "上海月星环球港",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -95,7 +837,16 @@
       "intro_short_en": "A Xujiahui stop for fashion, beauty products and everyday shopping.",
       "intro_long_zh": "徐家汇一站式看时装、化妆品和生活用品。按中文店名在虹桥路1号定位。",
       "intro_long_en": "A Xujiahui stop for fashion, beauty products and everyday shopping. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.194628,
+          "lng": 121.437217
+        },
+        "amap_id": "B00155QPSL",
+        "amap_name": "上海港汇恒隆广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -149,7 +900,16 @@
       "intro_short_en": "Fashion and lifestyle stores in one stop on West Nanjing Road.",
       "intro_long_zh": "逛南京西路时，可在这里集中看时装与生活品牌。按中文店名在南京西路789号定位。",
       "intro_long_en": "Fashion and lifestyle stores in one stop on West Nanjing Road. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.228926,
+          "lng": 121.463104
+        },
+        "amap_id": "B0FFG8S5RN",
+        "amap_name": "兴业太古汇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -200,7 +960,16 @@
         "From Hongqiao Airport, look for signs to Hongqiao Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.193964,
+          "lng": 121.320081
+        },
+        "amap_id": "B00155MPRL",
+        "amap_name": "上海虹桥站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -252,7 +1021,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": false,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.221665,
+          "lng": 121.459901
+        },
+        "amap_id": "B00154YTJR",
+        "amap_name": "兰心餐厅(进贤路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -309,7 +1087,16 @@
       "intro_long_en": "See brick-built scenes and rides at LEGOLAND Shanghai. Group model displays and rides into separate stops so children have time to explore both.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.884809,
+          "lng": 121.096085
+        },
+        "amap_id": "B0JBLMU234",
+        "amap_name": "上海乐高乐园度假区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -373,7 +1160,16 @@
           "https://www.marriott.com/en-us/hotels/shaxx-moxy-shanghai-putuo/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.24628,
+          "lng": 121.441068
+        },
+        "amap_id": "B0L6L1GXV6",
+        "amap_name": "上海普陀Moxy酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -437,7 +1233,16 @@
           "https://www.marriott.com/en-us/hotels/shapx-courtyard-shanghai-central/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.242966,
+          "lng": 121.45526
+        },
+        "amap_id": "B00155QBPQ",
+        "amap_name": "上海浦西万怡酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -497,13 +1302,781 @@
       "foreigner_tips_en": [
         "For a transfer between airports, check the PVG and SHA codes on your tickets and leave time to reach the next terminal and clear security again."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.142267,
+          "lng": 121.808682
+        },
+        "amap_id": "B00151CD61",
+        "amap_name": "上海浦东国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "机场集团交通页核对浦东机场 T1、T2、地铁与机场联络线"
+      }
+    },
+    {
+      "id": "pl_sh_service_20944641d9cd",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "上海IFC商场（退税）",
+      "name_en": "Shanghai IFC Mall Tax Refund Counter",
+      "aliases_zh": [
+        "国金中心商场即买即退点"
+      ],
+      "aliases_en": [],
+      "address_zh": "浦东新区世纪大道8号上海国金中心商场",
+      "address_en": null,
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "https://www.shanghai.gov.cn/gwk/search/content/60214d7260b048c7883a91471ddbf5bf"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+        "https://www.shanghai.gov.cn/gwk/search/content/60214d7260b048c7883a91471ddbf5bf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到世纪大道8号IFC商场，向服务台问场内购物的即买即退办理处。",
+      "intro_short_en": "Ask where to claim a shopping tax refund inside IFC Mall, 8 Century Avenue.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理本商场参加即买即退门店的符合条件交易。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.236165,
+          "lng": 121.502326
+        },
+        "amap_id": "B00155LGJZ",
+        "amap_name": "上海ifc商场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "税务局现行清单及增设通知均列世纪大道8号。高德同址商业主体，入商场后向服务台询问，楼层待现场确认。"
+      }
+    },
+    {
+      "id": "pl_sh_service_3b59c4a6e913",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "BFC外滩金融中心2号楼（退税）",
+      "name_en": "BFC Tax Refund Counter, Building 2",
+      "aliases_zh": [
+        "BFC外滩金融中心即买即退点"
+      ],
+      "aliases_en": [],
+      "address_zh": "黄浦区中山东二路600号BFC外滩金融中心2号楼5层",
+      "address_en": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "https://fgw.sh.gov.cn/ys-hp/20250806/6d64492796cd4f75a8fb0f537299a94a.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+        "https://fgw.sh.gov.cn/ys-hp/20250806/6d64492796cd4f75a8fb0f537299a94a.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到中山东二路600号外滩金融中心2号楼五层找退付点。",
+      "intro_short_en": "For the shopping tax refund, go to level 5 of Building 2 at Bund Finance Center.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理本商场参加即买即退门店的符合条件交易。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.226451,
+          "lng": 121.497808
+        },
+        "amap_id": "B0015746XU",
+        "amap_name": "BFC外滩金融中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市税务局列门牌、2号楼和5层，市发改委确认该服务点。高德锚定同门牌的BFC，按楼座和楼层找柜台。"
+      }
+    },
+    {
+      "id": "pl_sh_service_3c7e52fdc687",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "东方明珠广播电视塔游客服务中心",
+      "name_en": "Xiao Lujiazui Tourist Service Center",
+      "aliases_zh": [
+        "小陆家嘴旅游服务中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市浦东新区世纪大道1号东方明珠塔1号门游客中心内",
+      "address_en": "Tourist Center at Gate 1, Oriental Pearl Tower, 1 Century Avenue, Pudong, Shanghai",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": "09:00–18:30（1号门旅游咨询台）",
+      "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+      "intro_short_zh": "到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。",
+      "intro_short_en": "Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.239046,
+          "lng": 121.500699
+        },
+        "amap_id": "B0FFK6VE71",
+        "amap_name": "东方明珠广播电视塔-游客服务中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府英文名录列世纪大道1号东方明珠1号门游客中心。高德 B0FFK6VE71 为同一游客服务中心。市文旅旅游服务指引公布该咨询台09:00–18:30，适用小陆家嘴咨询点。"
+      }
+    },
+    {
+      "id": "pl_sh_service_52e597a18b25",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "虹桥火车站上海旅游咨询服务中心",
+      "name_en": "Shanghai Tourist Information & Service Center at Hongqiao Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海虹桥火车站 B1 到达层东 3 出入口",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": "市文旅指引列08:00–20:00；如遇临时调整，以现场为准。",
+      "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+      "intro_short_zh": "在虹桥火车站B1到达层找东3出入口旁的咨询点。",
+      "intro_short_en": "Take the arrivals level at B1 to East Entrance/Exit 3 for visitor information.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.193812,
+          "lng": 121.32278
+        },
+        "amap_id": "B0FFHB4EFL",
+        "amap_name": "上海旅游咨询服务中心(上海虹桥站)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府设施名录给出虹桥火车站B1到达层东3口。高德 weak 为虹桥站同名咨询中心、同一B1层。 官方运营指引列08:00–20:00，2026年8月市文旅网点名录确认仍在虹桥火车站B1到达层东3口。"
+      }
+    },
+    {
+      "id": "pl_sh_service_5bc0d1660304",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "上海恒隆广场（退税）",
+      "name_en": "Plaza 66 Tax Refund Counter",
+      "aliases_zh": [
+        "上海恒隆广场即买即退点"
+      ],
+      "aliases_en": [],
+      "address_zh": "静安区南京西路1266号上海恒隆广场B2层HANDSFREE服务柜台",
+      "address_en": null,
+      "district_zh": "静安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "https://www.jingan.gov.cn/rmtzx/003008/003008004/20240705/7ddc8124-6b65-432a-b86e-9ad0390dffa5.html?type=2"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+        "https://www.jingan.gov.cn/rmtzx/003008/003008004/20240705/7ddc8124-6b65-432a-b86e-9ad0390dffa5.html?type=2"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到南京西路1266号恒隆广场地下二层，找HANDSFREE退税柜台。",
+      "intro_short_en": "Look for the HANDSFREE tax refund desk on B2 of Plaza 66.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理本商场参加即买即退门店的符合条件交易。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.227845,
+          "lng": 121.453484
+        },
+        "amap_id": "B00155IVGK",
+        "amap_name": "上海恒隆广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "税务局现行清单核到门牌，静安区注明B2层HANDSFREE柜台。高德同址恒隆广场，不取徐家汇的港汇恒隆。"
+      }
+    },
+    {
+      "id": "pl_sh_service_663f8ab4f99c",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "浦东机场 T1 上海旅游咨询服务中心",
+      "name_en": "Shanghai Tourist Information & Service Center at Pudong Airport Terminal 1",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海浦东国际机场 T1 国内到达区 6、7 号门之间",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": "市文旅指引列09:00–21:00；如遇临时调整，以现场为准。",
+      "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+      "intro_short_zh": "浦东机场T1国内到达区6、7号门之间可问旅游信息。",
+      "intro_short_en": "Ask for visitor information between doors 6 and 7 in Pudong T1 domestic arrivals.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.149954,
+          "lng": 121.803589
+        },
+        "amap_id": "B0FFH15RID",
+        "amap_name": "上海旅游咨询服务",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府设施名录给出浦东T1国内到达6至7号门之间。高德 weak 为T1一楼7号门同类同名咨询点。 官方运营指引列09:00–21:00，2026年8月名录仍列T1国内到达6号与7号门之间的同一柜台。"
+      }
+    },
+    {
+      "id": "pl_sh_service_71907d2833f7",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行（交通大学徐汇支行）",
+      "name_en": "Bank of China, Shanghai Jiao Tong University Xuhui Branch",
+      "aliases_zh": [
+        "中国银行上海市上海交通大学徐汇校区支行"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市徐汇区广元西路45号188部位",
+      "address_en": "Unit 188, 45 West Guangyuan Road, Xuhui District, Shanghai",
+      "district_zh": "徐汇区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/assets/Download/A%20guide%20to%20cross-border%20private%20financial%20services%20for%20short-term%20international%20visitors%20to%20Shanghai.pdf"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm",
+        "https://english.shanghai.gov.cn/assets/Download/A%20guide%20to%20cross-border%20private%20financial%20services%20for%20short-term%20international%20visitors%20to%20Shanghai.pdf",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在广元西路45号一楼中行柜台用外币现钞兑换人民币。",
+      "intro_short_en": "Exchange foreign cash for yuan at the Bank of China branch at 45 West Guangyuan Road.",
+      "intro_long_zh": "柜台在交大徐汇校区附近的广元西路45号一楼。带有效护照或其他适用身份证件，到店前可向网点确认可收币种和办理时段。",
+      "intro_long_en": "The counter is on the ground floor at 45 West Guangyuan Road, near the university’s Xuhui campus. Bring a valid passport or other accepted ID and ask the branch about currencies and hours.",
+      "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.197774,
+          "lng": 121.435704
+        },
+        "amap_id": "B0FFG0ZGCG",
+        "amap_name": "中国银行(交通大学徐汇支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。中行官网网点清单列广元西路45号188部位、正常营业；高德 B0FFG0ZGCG 同一支行、同门牌且电话逐位一致，定位一楼。上海政府发布的中行短期来华人士手册明确上海中行任一网点可受理指定币种现钞兑人民币。此条只收柜台兑换。"
+      }
+    },
+    {
+      "id": "pl_sh_service_79dbd7f375c2",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "前滩太古里（退税）",
+      "name_en": "Taikoo Li Qiantan Tax Refund Counter",
+      "aliases_zh": [
+        "前滩太古里即买即退点"
+      ],
+      "aliases_en": [],
+      "address_zh": "浦东新区东育路500弄1—9号前滩太古里",
+      "address_en": null,
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "https://shanghai.chinatax.gov.cn/jatax/ztzl/yshj/ldjj/202401/P020240130577191318796.pdf"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+        "https://shanghai.chinatax.gov.cn/jatax/ztzl/yshj/ldjj/202401/P020240130577191318796.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到东育路500弄前滩太古里后，问商场客服即买即退办理处。",
+      "intro_short_en": "Ask mall staff where to claim a tax refund at Taikoo Li Qiantan, Lane 500 Dongyu Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理本商场参加即买即退门店的符合条件交易。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.152823,
+          "lng": 121.481489
+        },
+        "amap_id": "B0FFIRXH9Z",
+        "amap_name": "前滩太古里",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "税务局现行清单和增设文件均确认东育路500弄1—9号。高德取同址商场主体；未确认具体楼层，文案引导询问。"
+      }
+    },
+    {
+      "id": "pl_sh_service_8a727715d4f9",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "上海旅游咨询服务中心（旧校场路店）",
+      "name_en": "Yuyuan Tourist Service Center",
+      "aliases_zh": [
+        "豫园旅游服务中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市黄浦区旧校场路123号",
+      "address_en": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": "市文旅指引列09:00–21:00；如遇临时调整，以现场为准。",
+      "hours_source": "https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=df87615fc72b4729b7e63fa4abb522cc",
+      "intro_short_zh": "逛豫园片区前，可到旧校场路123号问游览信息。",
+      "intro_short_en": "Ask about the Yuyuan area at the visitor centre on 123 Jiujiaochang Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.226092,
+          "lng": 121.490987
+        },
+        "amap_id": "B00154DB9E",
+        "amap_name": "上海旅游咨询服务中心(旧校场路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府设施名录列旧校场路123号。用门牌查回同名咨询分点后为 exact，已排除中山东二路的同城近似结果。 官方运营指引和2026年8月名录核对为豫园旧校场路123号同一分点。"
+      }
+    },
+    {
+      "id": "pl_sh_service_a52c04bb7c59",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "上海兴业太古汇（退税）",
+      "name_en": "HKRI Taikoo Hui Tax Refund Counter",
+      "aliases_zh": [
+        "兴业太古汇即买即退点"
+      ],
+      "aliases_en": [],
+      "address_zh": "静安区南京西路789号兴业太古汇，石门一路288号亦可到达",
+      "address_en": null,
+      "district_zh": "静安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/jckss/202407/t472732.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+        "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/jckss/202407/t472732.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到南京西路789号兴业太古汇，问场内即买即退服务。",
+      "intro_short_en": "Ask about eligible shopping tax refunds inside HKRI Taikoo Hui, 789 West Nanjing Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理本商场参加即买即退门店的符合条件交易。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.228926,
+          "lng": 121.463104
+        },
+        "amap_id": "B0FFG8S5RN",
+        "amap_name": "兴业太古汇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "现行税务清单列南京西路789号，增设公告列石门一路288号同一商场，和高德落点一致。抵达后询问柜台位置。"
+      }
+    },
+    {
+      "id": "pl_sh_service_ba3aa2379d96",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "港汇恒隆广场北座（退税）",
+      "name_en": "Grand Gateway 66 North Wing Tax Refund Counter",
+      "aliases_zh": [
+        "港汇恒隆广场即买即退点"
+      ],
+      "aliases_en": [],
+      "address_zh": "徐汇区虹桥路1号港汇恒隆广场北座1楼游客服务中心",
+      "address_en": null,
+      "district_zh": "徐汇区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+          "https://www.shanghai.gov.cn/nw17239/20250616/87890abfb88342e1b731dc1e0b525fe1.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html",
+        "https://www.shanghai.gov.cn/nw17239/20250616/87890abfb88342e1b731dc1e0b525fe1.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到徐家汇港汇恒隆广场北座一楼游客服务中心找退税柜台。",
+      "intro_short_en": "Go to the visitor center on level 1 of the North Wing at Grand Gateway 66.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "受理本商场参加即买即退门店的符合条件交易。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.195053,
+          "lng": 121.436572
+        },
+        "amap_id": "B0JRXMTB8K",
+        "amap_name": "港汇恒隆广场北座",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市税务局列虹桥路1号，徐汇区政府确认北座1楼集中退付。高德取同门牌北座，按楼层找柜台。"
+      }
+    },
+    {
+      "id": "pl_sh_service_e81df52f52c7",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "外滩旅游综合服务中心",
+      "name_en": "The Bund Tourist Comprehensive Service Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "上海市黄浦区新开河路16号B1层",
+      "address_en": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://www.meet-in-shanghai.net/cn/news/food--art-the-exclusive-huangpu-double-play-go-and-check-in-418569/",
+        "https://www.meet-in-shanghai.net/cn/news/check-in-stamp-collection-win-big-super-new-years-day-shanghai-plays-like-this%E2%86%92-209620/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "文旅局名录列新开河路16号B1层。高德可搜中山东二路520号的上海外滩旅游综合服务中心。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到外滩十六铺的旅游服务中心询问周边景点和到访路线。",
+      "intro_short_en": "Ask for directions and visitor information at the Shiliupu service centre on the Bund.",
+      "intro_long_zh": "市文旅名录地址为新开河路16号。高德可搜中山东二路520号的上海外滩旅游综合服务中心。",
+      "intro_long_en": "The city lists it at 16 Xinkaihe Road. On Amap, look for the same centre at 520 Zhongshan East 2nd Road.",
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.229209,
+          "lng": 121.495228
+        },
+        "amap_id": "B0FFF5OPFV",
+        "amap_name": "上海外滩旅游综合服务中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "上海市文旅最新英文名录列新开河路16号。市文旅推广网给出同一服务中心在中山东二路520号的另一地址，与高德 close 命中一致。 市文旅推广网核到新开河路16号B1层，与中山东二路241号金陵东路点区分。该中心未核得官方常态时段，保留为空。"
+      }
+    },
+    {
+      "id": "pl_sh_service_ff2cea1367b5",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "武康路393甲旅游服务中心",
+      "name_en": "Tourist Service Center on Wukang Road",
+      "aliases_zh": [
+        "武康路旅游服务中心",
+        "徐汇老房子艺术中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市徐汇区武康路393甲",
+      "address_en": null,
+      "district_zh": "徐汇区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+        "https://www.shanghai.gov.cn/nw17239/20250611/dffa0e0e0b414bd8baca4f923933d8f6.html",
+        "https://whlyj.sh.gov.cn/gqfc/20260223/89afcd3c4e3c410ab793679a9c788ae5.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": "周日至周五09:00–17:00，周六及法定节假日09:00–20:30。",
+      "hours_source": "https://whlyj.sh.gov.cn/gqfc/20260223/89afcd3c4e3c410ab793679a9c788ae5.html",
+      "intro_short_zh": "到武康路393甲的老房子艺术中心找咨询台。",
+      "intro_short_en": "Find the tourist desk inside the Old House Art Center at 393A Wukang Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "游客咨询、资料领取和自助行李寄存；官方指引请于17:00前取件。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.205875,
+          "lng": 121.439074
+        },
+        "amap_id": "B00155QIET",
+        "amap_name": "徐汇老房子艺术中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "上海市中英文名录分别核到武康路393甲游客中心、其与上海老房子艺术中心合址。高德按完整门牌重查为 exact，同门牌艺术中心；已排除宋庆龄故居。 市文旅局2026年公开改造资料确认武康路393甲的服务、开放及行李寄存，活动和寄存按各自提示。 徐汇原发开放资料另明确寄存柜请于17:00前取件。"
       }
     },
     {
@@ -557,7 +2130,16 @@
       "foreigner_tips_en": [
         "Hongqiao's railway station and airport are separate stops in the same hub. Tell your driver which airport terminal you need."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.196029,
+          "lng": 121.339775
+        },
+        "amap_id": "B001559TVX",
+        "amap_name": "上海虹桥国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -616,7 +2198,16 @@
       "intro_long_en": "See bronzes and other collections at Shanghai Museum East. Choose a few collections by material or period to keep a visit to this large museum manageable.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.219913,
+          "lng": 121.538745
+        },
+        "amap_id": "B0FFIFP90V",
+        "amap_name": "上海博物馆(东馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -675,7 +2266,16 @@
       "intro_long_en": "Through November 14, 2027, the People's Square site hosts only its exhibition on ancient American civilizations. For the permanent collections and other special exhibitions, visit Shanghai Museum East in Pudong.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.228231,
+          "lng": 121.47548
+        },
+        "amap_id": "B001535BBC",
+        "amap_name": "上海博物馆(人民广场馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -728,7 +2328,16 @@
       "intro_short_en": "Browse international fashion and accessories while visiting Lujiazui.",
       "intro_long_zh": "游览陆家嘴时，可顺路看国际服装和配饰。按中文店名在世纪大道8号定位。",
       "intro_long_en": "Browse international fashion and accessories while visiting Lujiazui. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.236165,
+          "lng": 121.502326
+        },
+        "amap_id": "B00155LGJZ",
+        "amap_name": "上海ifc商场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -779,7 +2388,16 @@
         "Show your driver the Chinese station name on your ticket. Saying “Shanghai station” alone can be confusing.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.153127,
+          "lng": 121.429462
+        },
+        "amap_id": "B00155DNI5",
+        "amap_name": "上海南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -830,7 +2448,16 @@
         "Changing stations in Shanghai? Check whether your next ticket says Shanghai West Railway Station.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.262802,
+          "lng": 121.402379
+        },
+        "amap_id": "B00155KAZY",
+        "amap_name": "上海西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -881,7 +2508,16 @@
         "A ticket marked 上海 usually means Shanghai Railway Station. Confirm against your booking.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.24965,
+          "lng": 121.455768
+        },
+        "amap_id": "B00155KSDE",
+        "amap_name": "上海站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -932,7 +2568,16 @@
         "Select 上海松江站 when getting directions and leave enough time for the trip from central Shanghai.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.985097,
+          "lng": 121.228778
+        },
+        "amap_id": "B0KD9R7XRY",
+        "amap_name": "上海松江站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -982,7 +2627,16 @@
       "intro_short_en": "Shops and family activities within walking distance of the Lujiazui riverfront.",
       "intro_long_zh": "从陆家嘴江岸步行可达，集合日常零售和家庭休闲。按中文店名在陆家嘴西路168号定位。",
       "intro_long_en": "Shops and family activities within walking distance of the Lujiazui riverfront. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.236752,
+          "lng": 121.49917
+        },
+        "amap_id": "B00155L44U",
+        "amap_name": "正大广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1048,7 +2702,16 @@
       "intro_long_en": "Follow winding paths through Yu Garden. Look through a patterned window at rockwork or a pond, then walk around to see how the view changes.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.227714,
+          "lng": 121.492497
+        },
+        "amap_id": "B00155MF55",
+        "amap_name": "上海豫园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
