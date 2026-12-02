@@ -235,7 +235,7 @@ struct LioPlaceMentionHost<Content: View>: View {
     var repository: LioPlaceRepository = .bundled
     /// Puts a place on the traveller's trip; nil hides "Add to trip".
     var addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?
-    private let content: Content
+    private let content: (@escaping (String) -> Void) -> Content
 
     init(spans: [LioPlaceSpan], language: LioLanguage, repository: LioPlaceRepository = .bundled,
          addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? = nil, @ViewBuilder content: () -> Content) {
@@ -243,7 +243,19 @@ struct LioPlaceMentionHost<Content: View>: View {
         self.language = language
         self.repository = repository
         self.addToTrip = addToTrip
-        self.content = content()
+        let original = content()
+        self.content = { _ in original }
+    }
+
+    /// Image-card buttons use the same place actions as inline mentions.
+    init(language: LioLanguage, repository: LioPlaceRepository,
+         addToTrip: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)?,
+         @ViewBuilder cardButtons: @escaping (@escaping (String) -> Void) -> Content) {
+        self.spans = []
+        self.language = language
+        self.repository = repository
+        self.addToTrip = addToTrip
+        self.content = cardButtons
     }
 
     private struct Selection: Identifiable {
@@ -265,7 +277,7 @@ struct LioPlaceMentionHost<Content: View>: View {
     @State private var mapsUnavailable = false
 
     var body: some View {
-        content
+        content(choose)
             .environment(\.openURL, OpenURLAction { url in
                 guard !spans.isEmpty else { return .systemAction }
                 if let id = LioPlaceLinkMarker.placeID(in: url) {
