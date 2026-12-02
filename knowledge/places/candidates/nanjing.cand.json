@@ -10442,9 +10442,11 @@
         "official_url": "https://www.njmuseum.org.cn/zh/visitIndex",
         "sources": [
           "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
-          "https://www.njmuseum.org.cn/zh/visitIndex"
+          "https://www.njmuseum.org.cn/zh/visitIndex",
+          "https://www.njmuseum.org.cn/es/visitIndex",
+          "https://www.njmuseum.org.cn/en/newsDetails?id=381205"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": "常设基本陈列免费，部分临展、演出另收费。",
         "subcategory": "museum",
@@ -10457,13 +10459,13 @@
           "closed_weekdays": [
             1
           ],
-          "booking_channel_zh": "南京博物院官方预约渠道",
-          "booking_url": "https://ticket.njmuseum.com.cn/reservation/home.jsp"
+          "booking_channel_zh": "南京博物院官方微信小程序；持外籍护照预约后到正门东侧服务窗口核验。",
+          "booking_url": "https://www.njmuseum.org.cn/es/visitIndex"
         },
         "intro_short_zh": "展厅横跨考古、工艺与地方生活",
         "intro_short_en": "Galleries cover archaeology, craftsmanship and regional life",
-        "intro_long_zh": "展厅横跨考古、工艺与地方生活。展区多，可以选少量馆舍慢慢看，预约时认准南京博物院。",
-        "intro_long_en": "Galleries cover archaeology, craftsmanship and regional life. Pick a few galleries and allow time to see them carefully. Check the venue name when booking.",
+        "intro_long_zh": "展厅横跨考古、工艺和地方生活。持外籍护照可在官方小程序实名预约，到场带护照原件和预约凭证，走正门东侧绿色通道服务窗口。",
+        "intro_long_en": "Visit galleries on archaeology and regional life. If booking with a foreign passport, reserve in the museum’s official WeChat mini-program and bring your original passport and confirmation to the service window east of the main gate.",
         "visit_minutes": null,
         "best_time_zh": null
       },
