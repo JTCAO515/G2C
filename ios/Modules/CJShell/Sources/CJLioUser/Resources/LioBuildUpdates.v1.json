@@ -101,7 +101,7 @@
               "没有新增必须联网的功能。新界面的图和字体随 App 安装；分享图在手机上生成，不上传；集章只存在本机，注销账号时删除；邀请码只用来出图，不保存。"
             ],
             "en": [
-              "No new feature needs a connection. Images and fonts ship with the app; share images are made on the phone and not uploaded; stamps stay on this device and are deleted with your account; invite codes are only drawn, not saved."
+              "No new feature requires a connection. Images and fonts ship with the app; share images are made on the phone and not uploaded; stamps stay on this device and are deleted with your account; invite codes are only drawn, not saved."
             ]
           }
         }
