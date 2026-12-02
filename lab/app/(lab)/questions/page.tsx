@@ -1,16 +1,24 @@
 import Link from 'next/link';
 import { SCENARIOS } from '@/lib/config';
 import { q } from '@/lib/db';
-import { addQuestion, generateNow } from '../../actions';
+import { BUILTIN_BATCHES } from '@/lib/question-import';
+import { addQuestion, generateNow, importQuestions } from '../../actions';
 import { ScoreTag, Scenario, SOURCE, when } from '../../ui';
 
 const FILTERS = [['', '全部'], ['manual', '我出的'], ['generated', '模型出题'], ['repo', '题库']] as const;
 
-export default async function Questions({ searchParams }: { searchParams: Promise<{ source?: string; error?: string; sort?: string }> }) {
-  const { source = '', error, sort } = await searchParams;
+type Search = { source?: string; error?: string; sort?: string; batch?: string; imported?: string; skipped?: string; import_error?: string };
+
+export default async function Questions({ searchParams }: { searchParams: Promise<Search> }) {
+  const { source = '', error, sort, batch = '', imported, skipped, import_error } = await searchParams;
   const order = sort === 'weak' ? 'avg_score asc nulls last' : 'created_at desc';
-  const rows = await q<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; runs: number; avg_score: number | null; status: string; created_at: string; why: string | null; reference_answer: string | null }>(
-    `select * from questions where ($1 = '' or source = $1) order by status = 'active' desc, ${order} limit 300`, [source]);
+  const [rows, batches] = await Promise.all([
+    q<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; runs: number; avg_score: number | null; status: string; created_at: string; why: string | null; reference_answer: string | null; tags: string[] | null; batch: string | null }>(
+      `select * from questions where ($1 = '' or source = $1) and ($2 = '' or batch = $2) order by status = 'active' desc, ${order} limit 300`, [source, batch]),
+    q<{ batch: string; n: number; played: number }>(
+      `select batch, count(*)::int as n, count(*) filter (where runs > 0)::int as played from questions where batch is not null group by batch`),
+  ]);
+  const imported_ = new Map(batches.map((b) => [b.batch, b]));
   return (
     <>
       <h1>题库与出题</h1>
@@ -54,7 +62,45 @@ export default async function Questions({ searchParams }: { searchParams: Promis
         </div>
       </form>
 
+      <div className="card grid" style={{ gap: 10, marginTop: 16 }}>
+        <b>批量导入题目</b>
+        <span className="small muted">
+          导入的题和你亲手出的题一样：排在最前面先跑，每道题第一次作答会进“人工抽查”队列。同一道题（同 id 或同样的话）只导入一次。
+        </span>
+        {imported !== undefined && <span className="tag good">已导入 {imported} 道{Number(skipped) ? `，${skipped} 道已存在跳过` : ''}</span>}
+        {import_error && <span className="small" style={{ color: 'var(--bad)' }}>导入失败，一道都没写入：{import_error}</span>}
+        {BUILTIN_BATCHES.map((b) => {
+          const done = imported_.get(b.batch);
+          return (
+            <form key={b.batch} action={importQuestions} className="row" style={{ alignItems: 'center', gap: 10 }}>
+              <input type="hidden" name="builtin" value={b.batch} />
+              <div style={{ flex: 1 }}>
+                <b>{b.batch}</b>（{b.questions.length} 道，出题人 {b.author ?? '—'}）
+                {b.note && <div className="small muted">{b.note}</div>}
+                {done && <div className="small">已导入 {done.n} 道，已作答 {done.played} 道 · <Link href={`/questions?batch=${encodeURIComponent(b.batch)}`}>只看这批</Link></div>}
+              </div>
+              <button className={done ? undefined : 'primary'} type="submit">{done ? '补导入缺的题' : '导入这批题'}</button>
+            </form>
+          );
+        })}
+        <details>
+          <summary className="small">粘贴 JSON 导入</summary>
+          <form action={importQuestions} className="grid" style={{ gap: 8, marginTop: 8 }}>
+            <span className="small muted">
+              格式：{'{"batch":"名称","questions":[{"id":"可选","locale":"zh","scenario":"practical","turns":["游客的话"],"checks":{"require":[["要点","同义词"]],"max_units":400},"why":"想测什么","tags":["靠谱"]}]}'}。
+              scenario 可选 {Object.keys(SCENARIOS).join(' / ')}；checks 可用 require、forbid、first_sentence、min_units、max_units、days、steps、han_terms。
+            </span>
+            <textarea name="json" style={{ minHeight: 140, fontFamily: 'monospace', fontSize: 12 }} />
+            <div className="row">
+              <label className="field">出题人<input type="text" name="author" placeholder="JT" /></label>
+              <button className="primary" type="submit">检查并导入</button>
+            </div>
+          </form>
+        </details>
+      </div>
+
       <div className="actions" style={{ marginTop: 20 }}>
+        {batch && <Link href="/questions" className="button" style={{ borderColor: 'var(--text)' }}>题集：{batch} ✕</Link>}
         {FILTERS.map(([k, v]) => (
           <Link key={k} href={`/questions?source=${k}${sort ? `&sort=${sort}` : ''}`} className="button" style={source === k ? { borderColor: 'var(--text)' } : undefined}>{v}</Link>
         ))}
@@ -70,6 +116,9 @@ export default async function Questions({ searchParams }: { searchParams: Promis
               <td>
                 <Link href={`/questions/${r.id}`}>{r.turns.join(' → ').slice(0, 90)}</Link>
                 {r.why && <div className="small muted">{r.why}</div>}
+                {(r.batch || (r.tags ?? []).length > 0) && (
+                  <div className="tags">{r.batch && <span className="tag">{r.batch}</span>}{(r.tags ?? []).map((t) => <span key={t} className="tag">{t}</span>)}</div>
+                )}
               </td>
               <td className="small">{SOURCE[r.source] ?? r.source}{r.source === 'generated' && <div className="muted">{r.author}</div>}{r.reference_answer && <div className="tag good">有标准答案</div>}</td>
               <td><Scenario id={r.scenario} /> <span className="tag">{r.locale === 'zh' ? '中' : '英'}</span></td>

@@ -44,7 +44,8 @@ export default async function SettingsPage() {
         <div className="row">
           <label className="field">每轮几位裁判<input type="number" name="judgesPerRound" defaultValue={settings.judgesPerRound} /></label>
           <label className="field">每轮几个参照组选手<input type="number" name="refPerRound" defaultValue={settings.refPerRound} /></label>
-          <label className="field">每个模型每天最多调用<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
+          <label className="field">每轮几个格式/思考实验选手（会带上各自的基线）<input type="number" name="trialPerRound" defaultValue={settings.trialPerRound} /></label>
+          <label className="field">每个模型每天最多调用（实验选手最多用其中 70%）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
           <label className="field">每几轮提一版新提示词<input type="number" name="evolveEvery" defaultValue={settings.evolveEvery} /></label>
           <label className="field">每几轮出一批新题<input type="number" name="generateEvery" defaultValue={settings.generateEvery} /></label>
           <label className="field">模型出题保有量<input type="number" name="generatedPoolTarget" defaultValue={settings.generatedPoolTarget} /></label>

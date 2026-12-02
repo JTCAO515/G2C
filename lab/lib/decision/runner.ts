@@ -12,7 +12,7 @@ import cases from '../../data/decision-cases.json';
 import { runChecks, ruleRate, type QuestionChecks } from '../checks';
 import { acquire, getSettings, json, logEvent, newId, one, q, release } from '../db';
 import { available, callModel, chinaDates, fakeMode, parseJsonObject, vendorOf } from '../models';
-import { contestantSystem, DIMENSIONS, judgeSystem, judgeUser } from '../prompts';
+import { contestantSystem, judgeSystem, judgeUser, scoreDims } from '../prompts';
 import { CLASSIFIERS, classifier, DEFAULT_DECISION_SETTINGS, type DecisionSettings, type Intent, priceOf, type Turn } from './classifiers';
 
 export type DecisionCase = { id: string; text: string; label: 'planning' | 'consult'; locale: string; sources: string[]; rule_skip: boolean | null };
@@ -230,8 +230,9 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
       for (const item of parsed.answers ?? []) {
         const answerId = ids.get(item.label);
         if (!answerId || !answered.some((a) => a.label === item.label)) continue;
-        const dims = Object.fromEntries(DIMENSIONS.map((d) => [d.key, Math.max(1, Math.min(4, Number(item[d.key]) || 1))]));
-        const overall = ((Object.values(dims).reduce((s, v) => s + v, 0) / DIMENSIONS.length - 1) / 3) * 100;
+        const scored = scoreDims(item);
+        if (!scored) continue;
+        const { dims, overall } = scored;
         await q(`insert into decision_scores (answer_id, judge, overall, dims, verdict, reason) values ($1,$2,$3,$4::jsonb,$5,$6) on conflict do nothing`,
           [answerId, judge, overall, json(dims), item.verdict ?? null, item.reason ?? null]);
         scores.set(answerId, [...(scores.get(answerId) ?? []), overall]);

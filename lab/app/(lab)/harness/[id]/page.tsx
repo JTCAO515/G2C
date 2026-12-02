@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getSettings, one, q } from '@/lib/db';
 import { exportMarkdown, harnessMap, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
 import { HARNESS_AREAS } from '@/lib/prompts';
+import { SCENARIOS } from '@/lib/config';
 import { parseJsonObject } from '@/lib/models';
 import { decideHarnessItem } from '../../../actions';
 import { CopyBox } from '../../../copy-box';
@@ -80,14 +81,37 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
                 <span className="small muted">提出：{(item.supported_by ?? []).join('、') || '—'}</span>
               </div>
               {item.problem && <div><span className="muted small">问题　</span>{item.problem}</div>}
+              {item.details?.scope && <div className="small"><span className="muted">影响面　</span>{item.details.scope}</div>}
               {item.evidence && <div className="small"><span className="muted">证据　</span>{item.evidence}</div>}
+              {item.details?.metric?.name && (
+                <div className="small"><span className="muted">验收　</span>{item.details.metric.name}：现在 <b>{String(item.details.metric.now ?? '—')}</b> → 目标 <b>{String(item.details.metric.target ?? '—')}</b>
+                  {item.details.metric.rounds ? <span className="muted">（至少 {String(item.details.metric.rounds)} 轮配对后判断）</span> : null}</div>
+              )}
+              {(item.details?.examples ?? []).length > 0 && (
+                <details>
+                  <summary className="small">实例 {item.details!.examples!.filter((e) => e.found).length} 个{item.details!.examples!.some((e) => !e.found) ? <span className="tag bad" style={{ marginLeft: 6 }}>有编号查无此轮</span> : null}</summary>
+                  <div className="grid" style={{ gap: 8, marginTop: 6 }}>
+                    {item.details!.examples!.map((e) => !e.found ? (
+                      <div key={e.round} className="small"><span className="tag bad">查无此轮</span> {e.round}：分析师写的编号不在数据里，这条证据不可靠。</div>
+                    ) : (
+                      <div key={e.round} className="small" style={{ borderLeft: '3px solid var(--line)', paddingLeft: 8 }}>
+                        <div><Link href={`/rounds/${e.round}`}>{e.round}</Link>　{SCENARIOS[e.scenario ?? ''] ?? e.scenario}/{e.locale}{e.note ? `　${e.note}` : ''}</div>
+                        <div><span className="muted">游客　</span>{(e.turns ?? []).join(' → ')}</div>
+                        {e.live && <div><span className="muted">现役 {e.live.composite === null ? '—' : Math.round(e.live.composite)} 分{e.live.failed.length ? `（没过：${e.live.failed.join('、')}）` : ''}　</span><span style={{ whiteSpace: 'pre-wrap' }}>{e.live.text}</span></div>}
+                        {e.best && <div><span className="muted">同题最高 {e.best.label} {Math.round(e.best.composite)} 分　</span><span style={{ whiteSpace: 'pre-wrap' }}>{e.best.text}</span></div>}
+                        {(e.judges ?? []).length > 0 && <div><span className="muted">评审　</span>{e.judges!.map((j) => `${j.model}：${j.reason}${j.fact ? `（事实存疑：${j.fact}）` : ''}`).join('；')}</div>}
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              )}
               {item.change && (
                 isPromptChange(item.change) ? (
                   <div className="grid" style={{ gap: 4 }}>
                     <div className="small muted">改动：{item.change.kind === 'prompt_replace' ? '替换' : '追加到'}提示词块 <code>{item.change.block}</code>{block && !block.in_lab_zh && !block.in_lab_en ? `（这个块只在“${block.when}”时出现）` : ''}</div>
                     <pre className="prompt">{item.change.new_text}</pre>
-                    {block && item.change.kind === 'prompt_replace' && (
-                      <details><summary>现在的文字</summary><pre className="prompt">{block.text}</pre></details>
+                    {block && (
+                      <details><summary>{item.change.kind === 'prompt_replace' ? '现在的文字（改前）' : '追加位置之前的现有文字'}</summary><pre className="prompt">{block.text}</pre></details>
                     )}
                   </div>
                 ) : (
@@ -95,6 +119,11 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
                 )
               )}
               <div className="small"><span className="muted">目标文件　</span>{(item.target ?? []).map((t) => <code key={t} style={{ marginRight: 8 }}>{t}</code>)}</div>
+              {(item.details?.steps ?? []).length > 0 && (
+                <div className="small"><span className="muted">实施步骤</span>
+                  <ol style={{ margin: '4px 0 0', paddingLeft: 22 }}>{item.details!.steps!.map((st, k) => <li key={k}>{st.replace(/^第\s*\d+\s*步[：:]\s*/, '')}</li>)}</ol>
+                </div>
+              )}
               {item.expected && <div className="small"><span className="muted">预期　</span>{item.expected}</div>}
               {item.risk && <div className="small"><span className="muted">风险　</span>{item.risk}</div>}
               {item.test && <div className="small"><span className="muted">验证　</span>{item.test}</div>}

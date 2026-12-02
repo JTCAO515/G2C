@@ -14,10 +14,21 @@ export const harnessMap = map as HarnessMap;
 const BASE = 'lio-flash';
 export { isPromptChange, type Change };
 
+export type Metric = { name?: string; now?: string | number; target?: string | number; rounds?: string | number };
 export type Proposal = {
   area: string; title: string; problem?: string; evidence?: string; change?: Change; target?: string[] | string;
   expected?: string; risk?: string; priority?: string; confidence?: number; test?: string; supported_by?: string[];
+  scope?: string; examples?: { round?: string; note?: string }[]; steps?: string[] | string; metric?: Metric;
 };
+/** One real round behind an item, looked up by the program from the round id the analyst cited. */
+export type ItemExample = {
+  round: string; note: string; found: boolean; scenario?: string; locale?: string; turns?: string[];
+  live?: { composite: number | null; text: string; failed: string[] };
+  best?: { label: string; composite: number; text: string } | null;
+  judges?: { model: string; reason: string; fact?: string }[];
+};
+/** What makes an item concrete: where it applies, real examples, how to build it, how to accept it. */
+export type ItemDetails = { scope?: string; examples?: ItemExample[]; steps?: string[]; metric?: Metric; before?: string | null };
 export type HarnessReport = {
   id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence_md: string | null;
   drafts: { model: string; text: string; error?: string }[] | null; summary: string | null; synthesizer: string | null;
@@ -28,7 +39,7 @@ export type HarnessItem = {
   change: Change | null; target: string[] | null; expected: string | null; risk: string | null; priority: string | null;
   confidence: number | null; test: string | null; supported_by: string[] | null; decision: string; note: string | null;
   test_status: string; test_note: string | null; contestant_id: string | null; prompt_id: string | null;
-  test_result: PairedResult | null;
+  test_result: PairedResult | null; details: ItemDetails | null;
 };
 export type PairedResult = { n: number; delta: number | null; jury_delta: number | null; composite: number | null; base: number | null; latency_delta: number | null };
 
@@ -101,8 +112,48 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   const baseDims = dims.filter((d) => d.id === BASE);
   const refDims = dims.filter((d) => refIds.has(d.id));
   const bestDims = dims.filter((d) => d.id === bestRef?.id);
-  md.push(`## 3. 五个评审维度（1–4 分）\n\n| 维度 | 现役 | 参照组平均 | 最强参照（${bestRef?.label ?? '—'}） |\n|---|---|---|---|\n` +
+  md.push(`## 3. ${DIMENSIONS.length} 个评审维度（1–4 分）\n\n| 维度 | 现役 | 参照组平均 | 最强参照（${bestRef?.label ?? '—'}） |\n|---|---|---|---|\n` +
     DIMENSIONS.map((d) => `| ${d.name}（${d.key}） | ${r1(dimRow(baseDims, d.key))} | ${r1(dimRow(refDims, d.key))} | ${r1(dimRow(bestDims, d.key))} |`).join('\n'));
+
+  // Where in each question type the live Lio loses: dimension gaps against the best reference, per scenario.
+  if (bestRef) {
+    const scen = await q<Record<string, any>>(
+      `select qn.scenario, a.contestant_id as id, count(distinct a.id)::int as n, ${dimSql}
+       from answer_scores s join answers a on a.id = s.answer_id join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
+       where a.round_id in ${recent} and a.contestant_id in ($1, $2) group by 1, 2`, [BASE, bestRef.id]);
+    const rows = [...new Set(scen.map((r) => r.scenario as string))].map((sc) => {
+      const b = scen.find((r) => r.scenario === sc && r.id === BASE), t = scen.find((r) => r.scenario === sc && r.id === bestRef.id);
+      if (!b || !t) return null;
+      const cellsTxt = DIMENSIONS.map((d) => {
+        const gap = Number(b[d.key]) - Number(t[d.key]);
+        return Number.isNaN(gap) ? '—' : `${r1(Number(b[d.key]))}（${gap >= 0 ? '+' : ''}${(Math.round(gap * 100) / 100).toFixed(2)}）`;
+      });
+      return `| ${SCENARIOS[sc] ?? sc} | ${b.n} | ${cellsTxt.join(' | ')} |`;
+    }).filter(Boolean);
+    md.push(`## 3.1 按题型的维度差（现役均分，括号里是减去 ${bestRef.label} 的差，负数表示现役落后）\n\n| 题型 | 现役回答数 | ${DIMENSIONS.map((d) => d.name).join(' | ')} |\n|${'---|'.repeat(DIMENSIONS.length + 2)}\n${rows.join('\n') || '暂无数据'}`);
+
+    // Length and layout: how long the answers are and which structures they use, per question type.
+    const fmtRows = await q<{ scenario: string; locale: string; id: string; n: number; units: number; first: number; lists: number; headings: number; messages: number; links: number; bold: number }>(
+      `select qn.scenario, qn.locale, a.contestant_id as id, count(*)::int as n, avg((a.format_stats->>'units')::float) as units,
+         avg((a.format_stats->>'first_units')::float) as first, avg((a.format_stats->>'list_items')::float) as lists,
+         avg((a.format_stats->>'headings')::float) as headings, avg((a.format_stats->>'messages')::float) as messages,
+         avg((a.format_stats->>'links')::float) as links, avg((a.format_stats->>'bold')::float) as bold
+       from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
+       where a.round_id in ${recent} and a.format_stats is not null and a.contestant_id in ($1, $2) group by 1, 2, 3`, [BASE, bestRef.id]);
+    const keys = [...new Set(fmtRows.map((r) => `${r.scenario}/${r.locale}`))];
+    const show = (r: (typeof fmtRows)[number] | undefined) => r
+      ? `${Math.round(Number(r.units))} / ${Math.round(Number(r.first))} / ${r1(Number(r.lists))} / ${r1(Number(r.headings))} / ${r1(Number(r.bold))} / ${r1(Number(r.messages))} / ${r1(Number(r.links))}`
+      : '—';
+    md.push('## 3.2 长度和版式（平均：全文字数或词数 / 第一句 / 列表项 / 标题 / 加粗 / 消息条数 / 链接）\n\n'
+      + (keys.length
+        ? `| 题型/语言 | 现役 | ${bestRef.label} |\n|---|---|---|\n` + keys.map((k) => {
+          const [sc, lo] = k.split('/');
+          const b = fmtRows.find((r) => r.scenario === sc && r.locale === lo && r.id === BASE);
+          const t = fmtRows.find((r) => r.scenario === sc && r.locale === lo && r.id === bestRef.id);
+          return `| ${SCENARIOS[sc] ?? sc}/${lo} | ${show(b)}${b ? `（${b.n}）` : ''} | ${show(t)}${t ? `（${t.n}）` : ''} |`;
+        }).join('\n')
+        : '窗口内还没有版式统计（新统计从这次部署后的回答开始记录）。'));
+  }
 
   // Code checks: failure rates for the live Lio and the reference group.
   // Grouped by check kind: key points are element_1, element_2… per question, counted together as one row.
@@ -214,6 +265,72 @@ const MODEL_TIMEOUT_MS = 330_000;
 
 export type NumberedProposal = Proposal & { id: string };
 
+const listOf = (v: unknown): string[] => (Array.isArray(v) ? v.map(String).filter((x) => x.trim()) : typeof v === 'string' && v.trim() ? [v] : []);
+
+/** Look up the rounds an item cites, so JT sees the real question, the live answer, the best answer and what the
+ * judges said, instead of the analyst's paraphrase. A round id that does not exist is kept and marked. */
+export async function lookupExamples(cited: { round?: string; note?: string }[], max = 3): Promise<ItemExample[]> {
+  const seen = new Set<string>();
+  const out: ItemExample[] = [];
+  for (const c of cited) {
+    const round = String(c?.round ?? '').trim().match(/r-[\w-]+/)?.[0];
+    if (!round || seen.has(round)) continue;
+    seen.add(round);
+    const qn = await one<{ scenario: string; locale: string; turns: string[] }>(
+      `select qn.scenario, qn.locale, qn.turns from rounds r join questions qn on qn.id = r.question_id where r.id = $1`, [round]);
+    if (!qn) { out.push({ round, note: String(c.note ?? ''), found: false }); continue; }
+    const live = await one<{ id: string; final_text: string | null; composite: number | null; rule_checks: { label: string; passed: boolean }[] | null }>(
+      `select id, final_text, composite, rule_checks from answers where round_id = $1 and contestant_id = $2`, [round, BASE]);
+    const best = await one<{ label: string; final_text: string; composite: number }>(
+      `select c.label, a.final_text, a.composite from answers a join contestants c on c.id = a.contestant_id
+       where a.round_id = $1 and a.composite is not null and a.contestant_id <> $2 and c.harness_item is null order by a.composite desc limit 1`, [round, BASE]);
+    const judges = live ? await q<{ judge_model: string; reason: string | null; fact_issue: string | null }>(
+      `select judge_model, reason, fact_issue from answer_scores where answer_id = $1`, [live.id]) : [];
+    out.push({
+      round, note: String(c.note ?? ''), found: true, scenario: qn.scenario, locale: qn.locale, turns: qn.turns,
+      live: live ? { composite: n0(live.composite), text: cut(live.final_text, 600), failed: (live.rule_checks ?? []).filter((x) => !x.passed).map((x) => x.label) } : undefined,
+      best: best ? { label: best.label, composite: Number(best.composite), text: cut(best.final_text, 600) } : null,
+      judges: judges.map((j) => ({ model: j.judge_model.split('/')[0], reason: cut(j.reason, 240), fact: j.fact_issue ? cut(j.fact_issue, 160) : undefined })),
+    });
+    if (out.filter((e) => e.found).length >= max) break;
+  }
+  return out;
+}
+
+/** The concrete part of an item: scope, steps, acceptance metric, looked-up examples, and the current text of the
+ * prompt block it changes (so the export shows before and after for appends as well as replacements). */
+export async function itemDetails(item: Proposal): Promise<ItemDetails> {
+  const block = isPromptChange(item.change) ? harnessMap.prompt_blocks.find((b) => b.name === item.change!.block) : undefined;
+  const metric = item.metric && typeof item.metric === 'object' && item.metric.name ? item.metric : undefined;
+  return {
+    scope: item.scope ? String(item.scope) : undefined,
+    steps: listOf(item.steps),
+    metric,
+    examples: await lookupExamples(Array.isArray(item.examples) ? item.examples : []),
+    before: block?.text ?? null,
+  };
+}
+
+/** The details as Markdown, shared by the export and anything else that needs it in text. */
+export function detailsMarkdown(d: ItemDetails | null): string[] {
+  if (!d) return [];
+  const out: string[] = [];
+  if (d.scope) out.push(`- 影响面：${d.scope}`);
+  if (d.metric?.name) out.push(`- 验收指标：${d.metric.name}，现在 ${d.metric.now ?? '—'} → 目标 ${d.metric.target ?? '—'}${d.metric.rounds ? `（至少 ${d.metric.rounds} 轮配对后判断）` : ''}`);
+  if (d.steps?.length) out.push(`- 实施步骤：\n${d.steps.map((s, i) => `  ${i + 1}. ${s.replace(/^第\s*\d+\s*步[：:]\s*/, '')}`).join('\n')}`);
+  for (const e of d.examples ?? []) {
+    if (!e.found) { out.push(`- 实例 ${e.round}：查无此轮（分析师写的编号不在数据里，这条证据不可靠）`); continue; }
+    out.push([
+      `- 实例 ${e.round}（${SCENARIOS[e.scenario ?? ''] ?? e.scenario}/${e.locale}）${e.note ? `：${e.note}` : ''}`,
+      `  - 游客：${(e.turns ?? []).join(' → ')}`,
+      e.live ? `  - 现役（${r1(e.live.composite)} 分${e.live.failed.length ? `，没过：${e.live.failed.join('、')}` : ''}）：${e.live.text.replace(/\n+/g, ' ⏎ ')}` : '  - 现役：这一轮没有现役回答',
+      e.best ? `  - 同题最高（${e.best.label}，${r1(e.best.composite)} 分）：${e.best.text.replace(/\n+/g, ' ⏎ ')}` : '',
+      e.judges?.length ? `  - 评审：${e.judges.map((j) => `${j.model}：${j.reason}${j.fact ? `（事实存疑：${j.fact}）` : ''}`).join('；')}` : '',
+    ].filter(Boolean).join('\n'));
+  }
+  return out;
+}
+
 /** The analysts' proposals as A1, A2, B1…, so the synthesizer can cite them instead of copying their text. */
 export function numberDrafts(drafts: { model: string; text: string; error?: string }[]) {
   return drafts.filter((d) => !d.error).map((d, i) => {
@@ -311,23 +428,30 @@ export async function synthesize(settings: Settings, id: string): Promise<string
       // The synthesizer cites proposals by id; their change, target and authors come from the drafts as written.
       const sources = (Array.isArray(raw.sources) ? raw.sources : raw.sources ? [raw.sources] : []).map(String).filter((s) => byId.has(s));
       const first = sources.length ? byId.get(sources[0]) : undefined;
+      const fromSources = sources.map((s) => byId.get(s)!);
       const item: Proposal = {
         ...raw,
         change: raw.change && (isPromptChange(raw.change) || raw.change.detail) ? raw.change : first?.change,
         target: raw.target && (!Array.isArray(raw.target) || raw.target.length) ? raw.target : first?.target,
         supported_by: [...new Set(sources.map((s) => byId.get(s)!.model))],
+        scope: raw.scope || first?.scope,
+        steps: listOf(raw.steps).length ? raw.steps : first?.steps,
+        metric: raw.metric?.name ? raw.metric : first?.metric,
+        // Examples from the synthesizer first, then every source's, one per round.
+        examples: [...(raw.examples ?? []), ...fromSources.flatMap((p) => p.examples ?? [])],
       };
+      const details = await itemDetails(item);
       const target = Array.isArray(item.target) ? item.target.map(String) : item.target ? [String(item.target)] : [];
       const testable = isPromptChange(item.change);
       await q(
         `insert into harness_items (id, report_id, idx, area, title, problem, evidence, change, target, expected, risk, priority,
-           confidence, test, supported_by, test_status)
-         values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13,$14,$15::jsonb,$16)`,
+           confidence, test, supported_by, test_status, details)
+         values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13,$14,$15::jsonb,$16,$17::jsonb)`,
         [newId('hi'), id, idx + 1, HARNESS_AREAS[item.area] ? item.area : 'prompt', item.title.slice(0, 300), item.problem ?? null,
           item.evidence ?? null, json(item.change ?? null), json(target), item.expected ?? null, item.risk ?? null,
           ['P0', 'P1', 'P2'].includes(String(item.priority)) ? item.priority : 'P2',
           Number.isFinite(Number(item.confidence)) ? Math.max(0, Math.min(1, Number(item.confidence))) : null,
-          item.test ?? null, json(item.supported_by ?? []), testable ? 'queued' : 'none'],
+          item.test ?? null, json(item.supported_by ?? []), testable ? 'queued' : 'none', json(details)],
       );
     }
     await q(`update harness_reports set status = 'ready', summary = $2, synthesizer = $3, finished_at = now() where id = $1`,
@@ -480,19 +604,22 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
       : isPromptChange(change)
         ? `${change.kind === 'prompt_replace' ? '替换' : '追加到'}提示词块 \`${change.block}\`${change.kind === 'prompt_replace' ? '，新文字' : '之后'}：\n\n\`\`\`text\n${change.new_text}\n\`\`\`${change.kind === 'prompt_replace' ? `\n\n现在的文字（仓库 ${harnessMap.source_commit.slice(0, 8)}）：\n\n\`\`\`text\n${harnessMap.prompt_blocks.find((b) => b.name === change.block)?.text ?? '（快照里没有这个块）'}\n\`\`\`` : ''}`
         : `${change.kind}：${change.detail ?? ''}`;
+    const appendBefore = change && isPromptChange(change) && change.kind === 'prompt_append' && item.details?.before
+      ? `\n\n追加位置之前的现有文字（仓库 ${harnessMap.source_commit.slice(0, 8)}）：\n\n\`\`\`text\n${item.details.before}\n\`\`\`` : '';
     out.push([
       `### ${n + 1}. [${item.priority ?? 'P2'}][${HARNESS_AREAS[item.area] ?? item.area}] ${item.title}`,
       `- 决定：${DECISION[item.decision] ?? item.decision}${item.note ? `；JT 备注：${item.note}` : ''}`,
       `- 问题：${item.problem ?? ''}`,
       `- 证据：${item.evidence ?? ''}`,
       `- 目标文件：${(item.target ?? []).map((t) => `\`${t}\``).join('、') || '—'}`,
+      ...detailsMarkdown(item.details),
       `- 预期效果：${item.expected ?? ''}`,
       `- 风险：${item.risk ?? ''}`,
       `- 验证方法：${item.test ?? ''}`,
       `- 工作台实测：${testLine(item, testRounds)}`,
       `- 提出者：${(item.supported_by ?? []).join('、') || '—'}；把握 ${item.confidence === null ? '—' : Math.round(item.confidence * 100) + '%'}`,
       '',
-      `改动：${changeText}`,
+      `改动：${changeText}${appendBefore}`,
     ].join('\n'));
   }
   if (rejected.length) {

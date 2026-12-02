@@ -85,3 +85,18 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
 .skeleton { border-radius: var(--radius); background: linear-gradient(90deg, var(--line) 25%, var(--bg) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* A Lio reply as the iOS App shows it (app/app-reply.tsx): system body size, two heading sizes, chat bubbles. */
+.app-phone { display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+.app-bubble { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 10px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 16px; line-height: 1.45;
+  word-break: break-word; }
+.app-bubble p { margin: 0 0 10px; }
+.app-bubble p:last-child, .app-bubble .app-list:last-child { margin-bottom: 0; }
+.app-title2 { font-size: 21px; font-weight: 600; margin: 4px 0 8px; }
+.app-title3 { font-size: 19px; font-weight: 600; margin: 4px 0 6px; }
+.app-list { margin: 0 0 10px; display: flex; flex-direction: column; gap: 2px; }
+.app-marker { display: inline-block; min-width: 1.4em; color: var(--muted); }
+.app-bubble a { color: #0a84ff; text-decoration: none; }
+.app-nolink { border-bottom: 1px dashed var(--warn, #c80); }
+.app-raw { margin: 0 0 10px; white-space: pre-wrap; font-size: 14px; }

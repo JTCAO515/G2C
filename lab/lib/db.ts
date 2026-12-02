@@ -5,6 +5,7 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import snapshot from '../data/repo-snapshot.json';
 import { DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, type Settings } from './config';
+import { formatVariants, trialSeeds } from './trials';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -70,6 +71,8 @@ const SCHEMA = [
     contestant_id text, prompt_id text, test_result jsonb, created_at timestamptz not null default now())`,
   `alter table contestants add column if not exists harness_item text`,
   `alter table harness_reports add column if not exists synth_errors jsonb`,
+  // What makes an item concrete: scope, steps, acceptance metric, looked-up example rounds, the block's current text.
+  `alter table harness_items add column if not exists details jsonb`,
   // Indexes for the queries every page runs: recent rounds, answers by round and by contestant, the review queue.
   `create index if not exists rounds_created_idx on rounds (created_at desc)`,
   `create index if not exists rounds_question_idx on rounds (question_id, created_at desc)`,
@@ -80,6 +83,14 @@ const SCHEMA = [
   `create index if not exists reviews_round_idx on reviews (round_id)`,
   `create index if not exists questions_status_idx on questions (status, runs)`,
   `create index if not exists harness_items_report_idx on harness_items (report_id, idx)`,
+  // Format and thinking-depth trials (lib/trials.ts), question tags for imported batches, and per-answer format
+  // measurements (length, lists, headings, links, messages) for relating format to score.
+  `alter table questions add column if not exists tags jsonb not null default '[]'::jsonb`,
+  `alter table questions add column if not exists batch text`,
+  `alter table contestants add column if not exists depth text`,
+  `alter table contestants add column if not exists trial text`,
+  `alter table contestants add column if not exists baseline text`,
+  `alter table answers add column if not exists format_stats jsonb`,
 ];
 
 // Changes whenever SCHEMA changes, so a new deployment applies new statements once and every later cold start
@@ -135,6 +146,7 @@ function ready(): Promise<void> {
     if (current[0]?.value === SCHEMA_VERSION) return;
     for (const statement of SCHEMA) await raw(statement);
     await seed();
+    await seedTrials();
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
                on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
@@ -172,6 +184,23 @@ async function seed() {
   await raw(`insert into events (kind, message) values ('seed', $1)`, [
     `初始化：${snapshot.questions.length} 道题库题、${DEFAULT_CONTESTANTS.length} 个选手、现役提示词 ${snapshot.source_commit.slice(0, 8)}`,
   ]);
+}
+
+/** Adds the trial prompts and contestants that are missing; never changes ones already there (JT may disable them). */
+async function seedTrials() {
+  const added: string[] = [];
+  for (const f of formatVariants()) {
+    await raw(`insert into prompts (id, text_zh, text_en, author, rationale) values ($1,$2,$3,'trial',$4) on conflict (id) do nothing`,
+      [f.promptId, f.zh, f.en, `格式实验：${f.label}。${f.note}`]);
+  }
+  for (const t of trialSeeds()) {
+    const rows = await raw(
+      `insert into contestants (id, label, model, thinking, prompt_id, grp, depth, trial, baseline)
+       values ($1,$2,$3,$4,$5,'trial',$6,$7,$8) on conflict (id) do nothing returning id`,
+      [t.id, t.label, t.model, t.thinking, t.promptId, t.depth, t.trial, t.baseline]);
+    if (rows.length) added.push(t.label);
+  }
+  if (added.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [`新增实验选手 ${added.length} 个：${added.join('、')}`]);
 }
 
 export async function getSettings(): Promise<Settings> {

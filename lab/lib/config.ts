@@ -46,6 +46,8 @@ export const DEFAULT_SETTINGS = {
   judgesPerRound: 3,
   // Reference contestants per round (the production group always plays); the ones that played least go first.
   refPerRound: 6,
+  // Format and thinking-depth trials (lib/trials.ts) per round, least-played first; each brings its baseline along.
+  trialPerRound: 2,
   // Who writes new questions and who proposes prompt changes; each call takes the next one in turn.
   generators: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'zhipu/glm-5.3', 'dashscope/qwen4-max', 'volcengine/doubao-seed-2-1-pro'],
   reflectors: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'dashscope/qwen4-max'],

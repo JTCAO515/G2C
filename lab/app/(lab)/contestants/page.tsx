@@ -20,7 +20,7 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
         <tbody>
           {board.map((c) => (
             <tr key={c.id} style={{ opacity: c.enabled ? 1 : 0.5 }}>
-              <td>{c.label} <span className="tag">{c.grp === 'prod' ? '上线组' : '参照组'}</span>{c.recommended && <span className="tag good">推荐进产品</span>}</td>
+              <td>{c.label} <span className="tag">{c.grp === 'prod' ? '上线组' : c.grp === 'trial' ? '实验组' : '参照组'}</span>{c.recommended && <span className="tag good">推荐进产品</span>}</td>
               <td className="small muted">{c.model}{c.thinking ? ' · 思考' : ''}</td>
               <td className="small"><Link href={`/prompts/${c.prompt_id}`}>{c.prompt_id}</Link>{c.generation > 0 && <span className="muted"> · 第 {c.generation} 代</span>}</td>
               <td className="num">{c.n} 轮{c.errors ? ` · ${c.errors} 错` : ''}</td>

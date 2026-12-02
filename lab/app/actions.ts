@@ -9,6 +9,7 @@ import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { evolve, generateQuestions, tick } from '@/lib/engine';
 import { requestHarnessReport } from '@/lib/harness';
+import { BUILTIN_BATCHES, validateBatch } from '@/lib/question-import';
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim();
 const lines = (value: string) => value.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -84,6 +85,46 @@ export async function addQuestion(form: FormData) {
   await logEvent('question', `你出了一道题：${turns[0].slice(0, 60)}`, id);
   if (form.get('run_now')) background(() => tick({ questionId: id, force: true }), '作答');
   redirect(`/questions/${id}`);
+}
+
+/** Imports a batch of hand-written questions (built-in file or pasted JSON). They count as JT's own questions:
+ * high priority, played first, and each one's first round goes to the review queue for a spot check. */
+export async function importQuestions(form: FormData) {
+  await requireAuth();
+  const builtin = text(form, 'builtin');
+  let raw: unknown;
+  if (builtin) {
+    raw = BUILTIN_BATCHES.find((b) => b.batch === builtin);
+    if (!raw) redirect('/questions?import_error=' + encodeURIComponent('找不到这个内置题集'));
+  } else {
+    try {
+      raw = JSON.parse(text(form, 'json'));
+    } catch (error) {
+      redirect('/questions?import_error=' + encodeURIComponent(`不是合法的 JSON：${String((error as Error).message).slice(0, 120)}`));
+    }
+  }
+  const { name, author, questions, errors } = validateBatch(raw);
+  if (errors.length || !questions.length) {
+    redirect('/questions?import_error=' + encodeURIComponent((errors.length ? errors : ['没有题目']).slice(0, 8).join('；')));
+  }
+  const batch = name || `import-${new Date().toISOString().slice(0, 10)}`;
+  const by = text(form, 'author') || author || 'JT';
+  let added = 0, skipped = 0;
+  for (const item of questions) {
+    // Same id, or the same words in the same order, is the same question: imported once.
+    const dup = await one(`select id from questions where id = $1 or turns = $2::jsonb limit 1`, [item.id ?? '', json(item.turns)]);
+    if (dup) { skipped++; continue; }
+    await q(
+      `insert into questions (id, source, author, locale, scenario, turns, checks, why, reference_answer, priority, tags, batch, origin)
+       values ($1,'manual',$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,10,$9::jsonb,$10,$11)`,
+      [item.id ?? newId('q'), by, item.locale, item.scenario, json(item.turns), json(item.checks), item.why, item.reference,
+        json(item.tags), batch, `import:${batch}`],
+    );
+    added++;
+  }
+  await logEvent('question', `导入题集 ${batch}：新增 ${added} 道${skipped ? `，${skipped} 道已存在跳过` : ''}（出题人 ${by}）`);
+  revalidatePath('/questions');
+  redirect(`/questions?source=manual&imported=${added}&skipped=${skipped}&batch=${encodeURIComponent(batch)}`);
 }
 
 export async function runQuestion(form: FormData) {
@@ -187,6 +228,7 @@ export async function updateSettings(form: FormData) {
     maxProdVariants: num('maxProdVariants', 1, 10, current.maxProdVariants),
     judgesPerRound: num('judgesPerRound', 1, 7, current.judgesPerRound),
     refPerRound: num('refPerRound', 0, 12, current.refPerRound),
+    trialPerRound: num('trialPerRound', 0, 6, current.trialPerRound),
     analysts: models('analysts').length ? models('analysts') : current.analysts,
     synthesizers: models('synthesizers').length ? models('synthesizers') : current.synthesizers,
     analystsPerReport: num('analystsPerReport', 1, 6, current.analystsPerReport),

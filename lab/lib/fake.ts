@@ -32,7 +32,7 @@ function judge(labels: string[]): string {
     const dim = () => Math.max(1, Math.min(4, base + Math.round(Math.random() * 2 - 1)));
     return {
       label,
-      task: dim(), concrete: dim(), accuracy: dim(), followup: dim(), expression: dim(),
+      task: dim(), concrete: dim(), accuracy: dim(), format: dim(), reading: dim(), followup: dim(),
       verdict: base >= 3 ? 'useful' : base === 2 ? 'needs_work' : 'inadequate',
       reason: pick(['先给了结论，步骤清楚。', '开头寒暄，结论藏在后面。', '缺少具体线路和时间。', '追问很贴合，但价格写得太死。']),
       quote: '（示意数据）',
@@ -67,7 +67,7 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
       }),
     });
   }
-  if (input.purpose === 'analyze') return JSON.stringify(analyze());
+  if (input.purpose === 'analyze') return JSON.stringify(analyze(JSON.stringify(input.messages)));
   if (input.purpose === 'synthesize') {
     // Like the real synthesizer: cite proposals by id and leave change and target to the drafts.
     const proposals = (ctx.numbered ?? []).flatMap((d: { proposals: any[] }) => d.proposals);
@@ -90,7 +90,16 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
   });
 }
 
-function analyze() {
+function analyze(evidence: string) {
+  // Cite real rounds from the evidence pack, plus one made-up id, so the report shows looked-up examples and a
+  // "no such round" warning the way real analysts' mistakes would.
+  const rounds = [...new Set(evidence.match(/r-[0-9a-f]{8}/g) ?? [])];
+  const concrete = () => ({
+    scope: `（示意）实用/zh ${Math.min(rounds.length, 9)}/60 轮，约占现役失分的三成`,
+    examples: [...rounds.sort(() => Math.random() - 0.5).slice(0, 2).map((round) => ({ round, note: '（示意）开头铺垫，结论在第二段' })), { round: 'r-00000000', note: '（示意）写错的编号' }],
+    steps: ['第 1 步：在 lio_prompt.py 的 OPENING 常量后追加一句', '第 2 步：在 backend/message/tests/test_lio_prompt.py 断言新句子在 zh/en 两版都出现'],
+    metric: { name: '“不以寒暄开头”检查失败率（现役）', now: '30%', target: '≤10%', rounds: 20 },
+  });
   const all = [
     { area: 'prompt', title: '开头直接给结论', problem: '（示意）现役常以铺垫开头，结论在第二段。', evidence: '（示意）不以寒暄开头检查失败率 30%。',
       change: { kind: 'prompt_append', block: 'OPENING', new_text: 'The first sentence must answer the question or give the first action.' },
@@ -105,5 +114,5 @@ function analyze() {
       change: { kind: 'prompt_replace', block: 'FACTS', new_text: 'Be accurate.' }, target: ['backend/message/cj_message/lio_prompt.py'],
       expected: '', risk: '', priority: 'P2', confidence: 0.2, test: '' },
   ];
-  return { findings: '（示意）开头铺垫多，约束回应不足。', proposals: all.filter(() => Math.random() < 0.8) };
+  return { findings: '（示意）开头铺垫多，约束回应不足。', proposals: all.filter(() => Math.random() < 0.8).map((p) => ({ ...p, ...concrete() })) };
 }

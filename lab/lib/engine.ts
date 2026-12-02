@@ -2,21 +2,27 @@
 // (every enabled contestant answers one question, code checks run, the jury scores blind), and every few
 // rounds let a reflector model propose a better prompt for the production model, which then competes too.
 import type { ModelMessage } from 'ai';
-import { runChecks, ruleRate, type QuestionChecks } from './checks';
+import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
+import type { Depth } from './providers';
 import { RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { runTests } from './harness';
-import { available, callModel, chinaDates, parseJsonObject, vendorOf } from './models';
-import { contestantSystem, DIMENSIONS, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser } from './prompts';
+import { available, callModel, callsToday, chinaDates, parseJsonObject, vendorOf } from './models';
+import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
 export type Question = {
   id: string; source: string; locale: string; scenario: string; turns: string[]; checks: QuestionChecks;
   reference_answer: string | null; priority: number; runs: number;
 };
-type Contestant = { id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean };
+type Contestant = {
+  id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean;
+  depth: Depth | null; trial: string | null; baseline: string | null; enabled: boolean;
+};
 type Prompt = { id: string; text_zh: string; text_en: string };
 
 const LABELS = 'ABCDEFGHIJKLMNOP'.split('');
+/** Share of a model's daily call limit that format and depth trials may use. */
+const TRIAL_SHARE = 0.7;
 
 /** judgesPerRound judges from different vendors, drawn at random from the pool each round. */
 export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
@@ -166,7 +172,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     const reply = await callModel({
-      model: contestant.model, thinking: contestant.thinking, purpose: 'answer', maxOutputTokens: 2048,
+      model: contestant.model, thinking: contestant.thinking, depth: contestant.depth, purpose: 'answer', maxOutputTokens: 2048,
       system, messages: transcript as ModelMessage[],
       context: { ...question, turnIndex: i, model: contestant.model },
     });
@@ -184,9 +190,28 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => available(c.model));
   const ref = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
-     where c.enabled and c.grp <> 'prod' group by c.id order by count(a.id) asc, random()`,
+     where c.enabled and c.grp = 'ref' group by c.id order by count(a.id) asc, random()`,
   )).filter((c) => available(c.model)).slice(0, settings.refPerRound);
-  const contestants = [...prod, ...ref].slice(0, LABELS.length);
+  // Trials (format / thinking depth) take turns the same way; each brings its baseline into the round, so every
+  // trial answer has a same-question, same-jury baseline answer to be compared with. Trials share each model's
+  // daily call limit with the live Lio and the references (qwen3.8-flash is the live model), so they sit out once
+  // their model or their baseline's model has used TRIAL_SHARE of it: the rest of the day is kept for those.
+  const used = await callsToday();
+  const underTrialShare = (model: string) => (used.get(model) ?? 0) < settings.dailyCallLimit * TRIAL_SHARE;
+  const trials = (await q<Contestant>(
+    `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
+     where c.enabled and c.grp = 'trial' group by c.id order by count(a.id) asc, random()`,
+  )).filter((c) => available(c.model) && underTrialShare(c.model)).slice(0, settings.trialPerRound ?? 0);
+  const playing = [...prod, ...ref];
+  for (const t of trials) {
+    if (t.baseline && !playing.some((c) => c.id === t.baseline)) {
+      const base = await one<Contestant>(`select * from contestants where id = $1 and enabled`, [t.baseline]);
+      if (!base || !available(base.model) || !underTrialShare(base.model)) continue; // no baseline to compare with: the trial sits this round out
+      playing.push(base);
+    }
+    playing.push(t);
+  }
+  const contestants = playing.slice(0, LABELS.length);
   if (!contestants.length) throw new Error('没有启用的选手');
   const judges = pickJudges(settings);
   const roundId = newId('r');
@@ -201,11 +226,12 @@ export async function runRound(question: Question, settings: Settings): Promise<
       if (!prompt) throw new Error(`缺少提示词 ${c.prompt_id}`);
       const r = await playOne(c, prompt, question);
       const finalText = r.transcript[r.transcript.length - 1].content;
-      const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText);
+      const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText,
+        promptForbids(question.locale === 'zh' ? prompt.text_zh : prompt.text_en));
       await q(
-        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate)
-         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12)`,
-        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks)],
+        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate, format_stats)
+         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb)`,
+        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json(formatStats(finalText, question.locale))],
       );
       return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true };
     } catch (error) {
@@ -242,9 +268,9 @@ export async function runRound(question: Question, settings: Settings): Promise<
       for (const item of parsed.answers ?? []) {
         const target = visible.find((v) => v.label === item.label);
         if (!target) continue;
-        const dims = Object.fromEntries(DIMENSIONS.map((d) => [d.key, Math.max(1, Math.min(4, Number(item[d.key]) || 1))]));
-        const mean = Object.values(dims).reduce((s, v) => s + v, 0) / DIMENSIONS.length;
-        const overall = ((mean - 1) / 3) * 100;
+        const scored = scoreDims(item);
+        if (!scored) continue;
+        const { dims, overall } = scored;
         await q(
           `insert into answer_scores (answer_id, judge_model, dims, verdict, reason, quote, fact_issue, overall) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8)
            on conflict (answer_id, judge_model) do nothing`,

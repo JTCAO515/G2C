@@ -16,13 +16,25 @@ type Provider = {
   console: string;
   // How "thinking on / off" is written in this provider's request body; undefined leaves the model default.
   thinkingBody?: (thinking: boolean) => Record<string, unknown>;
+  // How a thinking depth is written, for providers that can cap the reasoning length. Without it, any depth other
+  // than "off" is plain "thinking on".
+  depthBody?: (depth: Depth) => Record<string, unknown>;
 };
+
+/** Thinking depth for the depth trial: off, or a capped / uncapped amount of reasoning before the answer. */
+export type Depth = 'off' | 'low' | 'medium' | 'high';
+export const DEPTHS: Record<Depth, string> = { off: '不思考', low: '浅思考', medium: '中等思考', high: '深思考' };
+// DashScope thinking_budget per depth (tokens of reasoning before it must answer). "high" sends no cap. The values
+// are the lab's choice: the official page names the parameter but gives no range (read 2026-12-02).
+export const DASHSCOPE_BUDGET: Record<Exclude<Depth, 'off' | 'high'>, number> = { low: 1024, medium: 4096 };
 
 export const PROVIDERS: Record<ProviderId, Provider> = {
   dashscope: {
     id: 'dashscope', name: '阿里云百炼（千问）', keyEnv: 'DASHSCOPE_API_KEY', baseEnv: 'DASHSCOPE_BASE_URL',
     defaultBase: 'https://dashscope.aliyuncs.com/compatible-mode/v1', console: 'https://bailian.console.aliyun.com/',
     thinkingBody: (thinking) => ({ enable_thinking: thinking }),
+    depthBody: (depth) => depth === 'off' ? { enable_thinking: false }
+      : depth === 'high' ? { enable_thinking: true } : { enable_thinking: true, thinking_budget: DASHSCOPE_BUDGET[depth] },
   },
   deepseek: {
     id: 'deepseek', name: 'DeepSeek', keyEnv: 'DEEPSEEK_API_KEY', baseEnv: 'DEEPSEEK_BASE_URL',
@@ -82,11 +94,11 @@ export function providerStatus() {
   return Object.values(PROVIDERS).map((p) => ({ ...p, ready: !!key(p), base: process.env[p.baseEnv] || p.defaultBase }));
 }
 
-type Reasoning = 'provider-default' | 'low' | 'high';
+type Reasoning = 'provider-default' | 'low' | 'medium' | 'high';
 
 /** The model object for one call, the shared reasoning option for providers that understand it, and how many extra
  * output tokens to allow for reasoning (OpenAI counts reasoning tokens against max_output_tokens). */
-export function languageModel(model: string, thinking: boolean | undefined): {
+export function languageModel(model: string, thinking: boolean | undefined, depth?: Depth | null): {
   model: LanguageModel; reasoning?: Reasoning; reasoningHeadroom: number; providerOptions?: Record<string, Record<string, null>>;
 } {
   const { provider, id } = splitModel(model);
@@ -98,7 +110,9 @@ export function languageModel(model: string, thinking: boolean | undefined): {
     // GPT-6.x always reasons (its lowest effort is "low"), and the reasoning tokens come out of the same output
     // budget: with a 2,048-token answer budget the reasoning used it all and the reply came back empty. "Thinking
     // off" is the lowest effort, and every call gets room for the reasoning on top of the answer.
-    const reasoning: Reasoning = thinking === true ? 'high' : thinking === false ? 'low' : 'provider-default';
+    // A depth wins over the on/off switch. GPT cannot switch reasoning off, so "off" is its lowest effort.
+    const reasoning: Reasoning = depth ? (depth === 'off' ? 'low' : depth)
+      : thinking === true ? 'high' : thinking === false ? 'low' : 'provider-default';
     // With an effort set, the SDK also asks for "detailed" reasoning summaries, which OpenAI only gives verified
     // organizations; the lab never shows them, so ask for none.
     return {
@@ -107,17 +121,23 @@ export function languageModel(model: string, thinking: boolean | undefined): {
     };
   }
   if (provider.id === 'google') {
-    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default', reasoningHeadroom: 0 };
+    const reasoning: Reasoning = depth ? (depth === 'off' ? 'provider-default' : depth) : thinking ? 'high' : 'provider-default';
+    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning, reasoningHeadroom: 0 };
   }
   const compatible = createOpenAICompatible({
     name: provider.id,
     baseURL,
     apiKey,
     includeUsage: true,
-    transformRequestBody: (body) => (thinking === undefined || !provider.thinkingBody ? body : { ...body, ...provider.thinkingBody(thinking) }),
+    transformRequestBody: (body) => {
+      if (depth && provider.depthBody) return { ...body, ...provider.depthBody(depth) };
+      const on = depth ? depth !== 'off' : thinking;
+      return on === undefined || !provider.thinkingBody ? body : { ...body, ...provider.thinkingBody(on) };
+    },
   });
   const sent = provider.id === 'volcengine' ? arkEndpoints()[id] ?? id : id;
   // GLM always thinks and some DeepSeek models do too; their reasoning also counts against max_tokens (a 2,048-token
   // answer budget came back empty with finish "length"), so give every call room for it. Unused room costs nothing.
-  return { model: compatible.chatModel(sent), reasoningHeadroom: thinking === true ? 12_000 : 6_000 };
+  const headroom = depth ? { off: 6_000, low: 8_000, medium: 12_000, high: 24_000 }[depth] : thinking === true ? 12_000 : 6_000;
+  return { model: compatible.chatModel(sent), reasoningHeadroom: headroom };
 }

@@ -2,7 +2,7 @@
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
 import { APICallError, generateText, type ModelMessage } from 'ai';
 import { envFlag } from './config';
-import { languageModel, providerReady, providerStatus } from './providers';
+import { languageModel, providerReady, providerStatus, type Depth } from './providers';
 import { getSettings, q } from './db';
 import { fakeReply, type Purpose } from './fake';
 import { repairJson } from './json-repair';
@@ -12,6 +12,7 @@ export type CallInput = {
   system: string;
   messages: ModelMessage[];
   thinking?: boolean; // undefined: the model's own default
+  depth?: Depth | null; // thinking depth trial; wins over `thinking` when set
   maxOutputTokens?: number;
   timeoutMs?: number; // default 150 s; harness analysis gets longer, it runs in its own 800 s function
   purpose: Purpose;
@@ -40,6 +41,12 @@ export function keyStatus() {
 
 function today(): string {
   return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+}
+
+/** Calls each model has made today (Asia/Shanghai), for callers that want to stay under the daily limit. */
+export async function callsToday(): Promise<Map<string, number>> {
+  const rows = await q<{ model: string; calls: number }>(`select model, calls from usage where day = $1`, [today()]);
+  return new Map(rows.map((r) => [r.model, Number(r.calls)]));
 }
 
 async function admit(model: string) {
@@ -82,7 +89,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
       const text = await fakeReply(input);
       result = { text, inputTokens: 0, outputTokens: 0, latencyMs: Date.now() - started };
     } else {
-      const chosen = languageModel(input.model, input.thinking);
+      const chosen = languageModel(input.model, input.thinking, input.depth);
       const maxOutputTokens = (input.maxOutputTokens ?? 4096) + chosen.reasoningHeadroom;
       const response = await generateText({
         model: chosen.model,
