@@ -584,7 +584,92 @@ def exercise(root,conninfo):
             assert original is not None and json.loads(bytes(original[0]))['date_source']['reference']['message_id']=='calendar-ack-date'
         assert read(ack_cid)==observed and len(wire)==models+1
         print('PASS native date ACK loss retains UNKNOWN RUN and the same conversion action; readback proves one version without replay',flush=True)
+        place_check_plan(send,read,run_effects,api,headers,scope,conninfo,journal,'Plan three days in Chengdu',calendar=True)
+        fixture_start,fixture_pace='2026-12-01','relaxed'   # the v2 (LIO-message.2) plan_and_save path plans dated days
+        place_check_plan(send,read,run_effects,api,headers,scope,conninfo,journal,
+                         'Plan three days in Chengdu at a relaxed pace, starting 2026-12-01.',calendar=False)
+        fixture_start,fixture_pace=None,None
     assert all(row['state']=='RECEIVED' for row in journal.inspect())
+
+
+def place_check_plan(send,read,run_effects,api,headers,scope,conninfo,journal,text,*,calendar):
+    """CJ_LIO_PLACE_CHECK on the actual v3 calendar.plan / v2 plan_and_save with the actual registered AMap lookup (HTTP
+    fixture): the same plan with the switch off and on saves byte-identical content; on adds one `lio_place_check.1` effect
+    before `completed` and one RECEIVED place call per distinct name."""
+    from cj_agent.draft import trip_scope_for
+    from cj_api import lio_place_check as pc
+    from cj_place.gaode import Response
+    from cj_place.https_transport import TransportResult
+    sys.path.insert(0,str(ROOT/'contracts/message'))
+    import check_lio_place_check as place_contract
+    sent=[]
+    async def place_search(config,request,credentials,*,before_send=None,basic=False,send_under_fence=None,**kwargs):
+        assert before_send() is True and basic and request.path=='/v3/place/text'
+        params=dict(request.params)
+        sent.append((params['keywords'],params['city'],params['citylimit'],config.timeout_seconds,
+                     [row['state'] for row in journal.inspect()][-1]))
+        # The provider names the place exactly as asked, except the first one, for which it finds a station only.
+        name=params['keywords']+('(地铁站)' if not sent[:-1] else '')
+        pois=[dict(id='B0FIXTURE'+str(len(sent)),name=name,address='Fixture Road '+str(len(sent)),location='104.059,30.658')]
+        body=json.dumps(dict(status='1',info='OK',infocode='10000',count='1',pois=pois)).encode()
+        return TransportResult('received','ok',Response(request.binding_digest,request.origin,request.path,200,body,datetime.now(timezone.utc)))
+    path='v3' if calendar else 'v2'
+    def saved(mid):
+        _,effects=run_effects(mid)
+        trip=read(conversations[mid],calendar=calendar)['current']
+        with psycopg.connect(**conninfo) as connection:
+            version,content=connection.execute('SELECT version,content FROM cj_trip_record WHERE scope=%s AND trip_id=%s',
+                                               (trip_scope_for(scope),trip['trip_id'])).fetchone()
+        return dict(trip,stored_version=version),bytes(content),effects
+    conversations={}
+    place_env={'CJ_LIO_PLACE_CHECK':'1','CJ_LIO_PLACE_CHECK_SUBJECTS_JSON':json.dumps([SUBJECT])}
+    def places():
+        # Keyword searches only (the city resolution is also a `place` call, against the district endpoint).
+        return [(row['kind'],row['state']) for row in journal.inspect() if row['kind']=='place'
+                and (row['receipt'] is None or row['receipt'].get('endpoint')=='https://restapi.amap.com/v3/place/text')]
+    before=places()
+    off_mid,on_mid='place-check-'+path+'-off','place-check-'+path+'-on'
+    with patch('cj_api.real_services.fetch_candidate',place_search):
+        conversations[off_mid],_=send(off_mid,text,calendar=calendar)
+        assert sent==[] and places()==before
+        with patch.dict(os.environ,place_env):
+            conversations[on_mid],_=send(on_mid,text,calendar=calendar)
+    off_trip,off_content,off_effects=saved(off_mid)
+    on_trip,on_content,on_effects=saved(on_mid)
+    assert on_content==off_content
+    assert json.loads(on_content)['content_version']==('structured.3' if calendar else 'structured.2')
+    assert {k:v for k,v in on_trip.items() if k!='trip_id'}=={k:v for k,v in off_trip.items() if k!='trip_id'}
+    def kinds(effects):   # the effects of two runs differ in ids and times; their kinds and order must not
+        return [e.split(':',1)[0] for e in effects]
+    assert not any(e.startswith(pc.EFFECT) for e in off_effects)
+    assert kinds(on_effects)==kinds(off_effects)+['lio_place_check.1'],(kinds(on_effects),kinds(off_effects))
+    stored=on_effects[-1]
+    payload=place_contract.check_effect(stored)
+    assert (payload['trip_id'],payload['trip_version'])==(on_trip['trip_id'],on_trip['stored_version']),payload
+    every={item['id']:item['text'] for item in json.loads(on_content)['items']}
+    # the rich fixture's meal rows ('Lunch（午餐）', 'Dinner（晚餐）') are generic labels: neither looked up nor listed
+    items={k:v for k,v in every.items() if not pc.generic(v)}
+    assert len(items)<len(every) and all(v.startswith(('Lunch','Dinner')) for k,v in every.items() if k not in items),every
+    assert [row['item_id'] for row in payload['checks']]==list(items)
+    names=list(dict.fromkeys(items.values()))
+    # one metered call per distinct name, in item order, limited to the destination city, with the remaining time of the
+    # real 1.2 s budget (names it did not reach are unverified)
+    asked=[s[0] for s in sent]
+    assert len(asked)>=1 and asked==names[:len(asked)] and all(s[1:3]==('510100','true') for s in sent),sent
+    assert all(0.8<=s[3]<=1.2 and s[4]=='INTENT' for s in sent),sent   # no request with less than 0.8 s
+    assert places()==before+[('place','RECEIVED')]*len(asked),places()
+    for row in payload['checks']:
+        place,name=row['place_check'],items[row['item_id']]
+        if name==names[0] or name not in asked:
+            assert place['state']=='unverified',row        # a station is not the place; no time left is unverified
+        else:
+            assert place['state']=='matched' and place['name']==name and place['amap_id']=='B0FIXTURE'+str(asked.index(name)+1),row
+    print('place check %s: %d of %d distinct names looked up within the budget'%(path,len(asked),len(names)),flush=True)
+    timelines=[api.get('/v3/lio/timeline' if calendar else '/v2/lio/timeline',params={'conversation_id':conversations[m]},
+                       headers=headers).json()['messages'][-1] for m in (off_mid,on_mid)]
+    assert all(row['status']=='completed' and 'place_check' not in json.dumps(row) for row in timelines),timelines
+    assert timelines[0]['answer']==timelines[1]['answer']
+    print('PASS CJ_LIO_PLACE_CHECK '+path+': same saved bytes off/on, one effect before completed, one metered call per name',flush=True)
 
 
 def main():

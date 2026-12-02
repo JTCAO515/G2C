@@ -19,6 +19,7 @@ from cj_message.lio_plan_needs import BOUND_EFFECT, attach, original_needs
 from cj_message.needs_binding import needs_scope_for
 from cj_needs.domain import InvalidInput, decode, exact
 from cj_needs.preview import encode, preview
+from . import lio_place_check
 from .lio_plan_pace import PlanPace,saved_summary
 from cj_run.postgres import CommitUnknown
 
@@ -588,6 +589,8 @@ class LioPlanSave:
                     details.pace,dated=True,retained=head is not None,
                     rich_applied=rich_first and publisher.generation_used in RICH_GENERATION_PROFILES)
             state = worker._event(binding, state, 'text_delta', answer+details.followup)
+            # CJ_LIO_PLACE_CHECK (off by default): one effect after the commit; never stops the save or `completed`.
+            state = lio_place_check.after_save(worker, binding, state, publisher)
         else:
             state=unsaved_plan_answer(worker,binding,state,locale,retained=head is not None)
         return worker._event(binding, state, 'completed')
