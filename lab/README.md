@@ -54,6 +54,14 @@ LAB_FAKE_MODELS=1 npm run dev
 4. 部署。`vercel.json` 里的 Cron 每 5 分钟调一次 `/api/tick`（需要 Pro 套餐）；`lab/` 没变的提交跳过构建。
 5. 绑一个自己的域名：默认的 vercel.app 域名在中国大陆经常打不开。
 
+## 意图决策（Jev）页
+
+独立的一个 tab（`/decision`），回答一个问题：在 Lio 前面放一个只做判断的模型（TypeSafe Jev、百炼 `tongyi-intent-detect-v3`），能不能替掉每条消息都要跑的千问 intake，又不让回答变差。只用真模型，假模型模式下不运行；定时任务 `/api/decision/tick` 每 10 分钟一次，和主循环分开，有自己的暂停开关和每日上限。
+
+- **门卫测试**：各分类器（Jev、通义意图模型、千问 4 Max / 3.8 Flash 当分类器）判断同一批首条消息“要不要进规划流程”，和仓库现有规则（`CJ_LIO_SKIP_INTAKE`）比规划误跳、咨询跳过率、耗时、费用。题集 `data/decision-cases.json` 由 `python3 -B lab/scripts/sync_decision.py --root <main 检出>` 从 `eval/lio_intake_skip_eval.py` 生成，页面上也能加题。
+- **接入环节测试**：同一道 Lab 题、同一个回答模型，分别“直接回答”和“先由某个模型判意图、再带对应路线要求回答”，同一套三家盲评打分，看接入决策模型后分数、耗时、费用怎么变。
+- 代码在 `lib/decision/`，页面 `app/(lab)/decision/`。Jev 需要 `TYPESAFE_API_KEY`（JT 2026-12-02 会话中要求接入 Lab 测试；只发 Lab 的合成题，不接产品）。
+
 ## 费用和保护
 
 - 每个模型每天调用上限（默认 600 次，设置页可改），到了就跳过。
