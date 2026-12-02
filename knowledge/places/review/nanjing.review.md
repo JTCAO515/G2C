@@ -174,6 +174,24 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 六朝博物馆 · Six Dynasties Museum  `pl_nj_liuchao`
+- attraction/museum · main · 分数 49 · 玄武区
+- 高德：名称一致（六朝博物馆，长江路302号，32.04284,118.799124）
+- 简介：在长江路先看建康城遗址，再看六朝器物。 / See remains of ancient Jiankang and objects from the Six Dynasties.
+- 开放时间：09:00–17:30（17:00停止售票），周一闭馆，法定节假日除外。
+- 来源：https://njmuseumadmin.com/Stadium/index/id/6
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 南京古生物博物馆 · Nanjing Museum of Paleontology  `pl_nj_nanjing_gushengwu`
+- attraction/museum · main · 分数 49 · 玄武区
+- 高德：名称一致（南京古生物博物馆，北京东路39号(鸡鸣寺地铁站5号口步行320米)，32.059611,118.795172）
+- 简介：在鸡鸣寺旁从化石看海洋生物与鸟类起源。 / See fossils of early sea life and birds near Jiming Temple.
+- 开放时间：周三至周日09:00–17:00（16:00停止入馆）；节假日查当期公告。
+- 来源：https://www.nmp.ac.cn/bwggk/cgzn/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 中国银行南京鼓楼支行 · Bank of China Nanjing Gulou Branch  `pl_nj_service_51612ee59c95`
 - service/exchange · main · 分数 49 · 鼓楼区
 - 高德：名称一致（中国银行(南京鼓楼支行)，北京西路34号(云南路地铁站1号口步行400米)，32.059988,118.769573）
@@ -198,6 +216,8 @@
 - 开放时间：—
 - 来源：https://www.csair.com/hk/zh/tourguide/airport_service/airports_info/domestic/18h96jr3m68us.shtml
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 中国银行南京东麒路支行 · —  `pl_nj_service_b77eb3a68844`
 - service/exchange · main · 分数 49 · 江宁区
@@ -234,12 +254,22 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 玄武湖景区 · Xuanwu Lake  `pl_nj_xuanwuhu`
+- attraction/park · main · 分数 49 · 玄武区
+- 高德：名称一致（玄武湖景区，玄武巷1号，32.069455,118.812688）
+- 简介：从玄武门沿湖走，再经堤桥上五洲。 / Walk from Xuanwu Gate to the islands across the lake’s causeways.
+- 开放时间：环湖区域全天；五洲和情侣园4–10月 06:00–22:00，11月至次年3月 06:00–21:00。
+- 来源：https://www.xuanwuhu.net/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 江宁织造博物馆 · Jiangning Imperial Silk Museum  `pl_nj_jiangning_zhizao`
 - attraction/museum · main · 分数 48 · 玄武区
 - 高德：名称一致（江宁织造博物馆，长江路123号，32.042136,118.794071）
 - 简介：到长江路看清代织造工艺和南京文学里的江宁织造 / Explore Qing-era silk production and its links to Nanjing literature
 - 开放时间：周二至周日09:00–17:30，17:00停止售票。周一闭馆，法定节假日正常开放。
 - 来源：https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/MuseumsGalleries/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京博物院 · Nanjing Museum  `pl_nj_nanjing_bowuyuan`
@@ -248,6 +278,16 @@
 - 简介：展厅横跨考古、工艺与地方生活 / Galleries cover archaeology, craftsmanship and regional life
 - 开放时间：09:00–17:00，16:00 停止检票；周一闭馆，节假日和寒暑假以公告为准。
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 牛首山文化旅游区 · Niushoushan Cultural Tourism Zone  `pl_nj_niushoushan`
+- attraction/landmark · main · 分数 48 · 江宁区
+- 高德：名称一致（南京牛首山文化旅游区，宁丹大道18号，31.903309,118.74415）
+- 简介：在牛首山步行或乘区间车参观佛顶宫。 / Walk or take the shuttle up Niushou Mountain to visit Usnisa Palace.
+- 开放时间：—
+- 来源：https://www.niushoushan.net/TicketInfomation.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京香格里拉 · Shangri-La Nanjing  `pl_nj_shangrila_gulou`
@@ -258,20 +298,13 @@
 - 来源：https://www.shangri-la.com/nanjing/shangrila/
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 玄武湖景区 · Xuanwu Lake  `pl_nj_xuanwuhu`
-- attraction/park · main · 分数 48 · 玄武区
-- 高德：名称一致（玄武湖景区，玄武巷1号，32.069455,118.812688）
-- 简介：湖中多片小洲由桥堤相连 / Bridges and causeways link the small islands of Xuanwu Lake
-- 开放时间：环湖区域全天；五洲和情侣园4–10月 06:00–22:00，11月至次年3月 06:00–21:00。
-- 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 南京城墙博物馆 · Nanjing City Wall Museum  `pl_nj_chengqiang_bowuguan`
 - attraction/museum · main · 分数 46 · 秦淮区
 - 高德：名称一致（南京城墙博物馆，新民坊路边营1号，32.012551,118.783016）
 - 简介：在中华门旁看城砖铭文和南京城墙的营造模型 / Discover how Nanjing built its city wall through bricks and models
 - 开放时间：—
 - 来源：https://jw.nanjing.gov.cn/jzlj/zdxl/202611/t20261106_6034078.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大报恩寺遗址公园 · Grand Bao'en Temple Heritage Park  `pl_nj_dabaoensi`
@@ -280,6 +313,7 @@
 - 简介：在雨花路看大报恩寺遗址、琉璃构件和塔的展示 / Explore the remains and glazed-tile displays at Grand Bao’en Temple
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 灵谷景区 · Linggu Scenic Area  `pl_nj_linggu`
@@ -288,6 +322,7 @@
 - 简介：山林里的石砖建筑和灵谷塔 / Masonry halls and Linggu Pagoda stand amid wooded slopes
 - 开放时间：售票时间为2–11月 06:30–18:30，12月至次年1月 07:00–17:30。
 - 来源：https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 美龄宫 · Meiling Palace  `pl_nj_meilinggong`
@@ -296,6 +331,7 @@
 - 简介：林木围绕的近代宅邸有蓝绿色屋顶 / A woodland residence has a distinctive blue-green roof
 - 开放时间：07:30–18:00，17:30 停止入园。
 - 来源：https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 金陵饭店·梅苑 · Jinling Hotel Meiyuan  `pl_nj_meiyuan_jinling_hotel`
@@ -306,12 +342,20 @@
 - 来源：https://english.nanjing.gov.cn/IWantto/Travel/NanjingCuisine/RestaurantRecommendations/202405/t20240509_4662037.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 南京古生物博物馆 · Nanjing Museum of Paleontology  `pl_nj_nanjing_gushengwu`
-- attraction/museum · main · 分数 46 · 区未知
-- 高德：名称一致（南京古生物博物馆，北京东路39号(鸡鸣寺地铁站5号口步行320米)，32.059611,118.795172）
-- 简介：从化石出发看地球生命变化 / Fossils show how life has changed over time
-- 开放时间：周三至周日 09:00–17:00，16:00 停止入馆。
-- 来源：https://www.nmp.ac.cn/bwggk/cgzn/
+### 高淳南京市现代陶瓷博物馆陶艺 · Pottery at the Nanjing Modern Ceramics Museum  `pl_nj_exp_nj_gaochun_pottery_wheel`
+- experience/craft · main · 分数 45 · 高淳区
+- 高德：名称一致（国瓷小镇(高淳陶瓷博物馆)，汶溪路387号，31.334492,118.940719）
+- 简介：在高淳陶艺工坊试拉坯或给瓷坯上色。 / Try throwing clay or painting unfired porcelain in Gaochun.
+- 开放时间：—
+- 来源：https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 溧水无想水镇唐风街区体验 · Tang-Style Street Experience at Wuxiang Water Town  `pl_nj_exp_nj_wuxiang_culture_walk`
+- experience/cultural_walk · main · 分数 45 · 溧水区
+- 高德：名称一致（无想水镇景区，金井路66号，31.622696,119.037959）
+- 简介：沿无想水镇的水边走唐风街巷。 / Walk the Tang-inspired lanes and waterways at Wuxiang Water Town.
+- 开放时间：—
+- 来源：https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京夫子庙 · Confucius Temple, Nanjing  `pl_nj_fuzimiao`
@@ -320,6 +364,7 @@
 - 简介：秦淮河边的庙学建筑是老城地标 / A temple compound by the Qinhuai River anchors the old city
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 红山森林动物园 · Hongshan Forest Zoo  `pl_nj_hongshan_dongwuyuan`
@@ -328,6 +373,7 @@
 - 简介：依山布置的动物展区和林间坡道 / Animal habitats follow wooded slopes across the zoo
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京绿地洲际酒店 · InterContinental Nanjing  `pl_nj_intercontinental_gulou`
@@ -345,6 +391,7 @@
 - 简介：市中心可看轮换艺术展的一站 / Changing exhibitions make for a central indoor stop
 - 开放时间：—
 - 来源：https://www.jssmsg.cn/Home/about
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 元通里夜市 · Yuantongli Night Market  `pl_nj_yuantongli_night_market`
@@ -361,14 +408,7 @@
 - 简介：黄墙殿宇沿着靠湖的山坡展开 / Yellow-walled halls climb a hillside near the lake
 - 开放时间：—
 - 来源：https://mzzjj.nanjing.gov.cn/mzzj/njzjgk/njfj/201809/t20180927_1198623.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 六朝博物馆 · Six Dynasties Museum  `pl_nj_liuchao`
-- attraction/museum · main · 分数 43 · 区未知
-- 高德：名称一致（六朝博物馆，长江路302号，32.04284,118.799124）
-- 简介：展示六朝遗存及南京早期都城生活 / Excavated remains and objects illuminate an early capital
-- 开放时间：—
-- 来源：https://wlj.nanjing.gov.cn/whcg/bwg/lcbwg/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 瞻园 · Zhanyuan Garden  `pl_nj_zhanyuan`
@@ -377,6 +417,7 @@
 - 简介：旧宅园林用石峰和水池组织庭院 / Rock formations and pools frame the courtyards of a historic garden
 - 开放时间：—
 - 来源：https://dfz.nanjing.gov.cn/gzdt/202609/t20260907_5906311.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 先锋书店（五台山总店） · Librairie Avant-Garde, Wutaishan  `pl_nj_avantgarde_wutaishan`
@@ -396,12 +437,15 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 南京市博物馆（朝天宫） · Nanjing Municipal Museum at Chaotian Palace  `pl_nj_chaotiangong`
 - attraction/museum · main · 分数 40 · 秦淮区
 - 高德：名称相近（南京市博物馆，朝天宫4号，32.034552,118.77545）
 - 简介：走进朝天宫的院落，在古建筑里看南京城史和出土文物 / Explore Nanjing’s history inside the courtyards of Chaotian Palace
 - 开放时间：周二至周日09:00–18:00，17:00停止售票。周一闭馆，法定节假日正常开放。
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 侵华日军南京大屠杀遇难同胞纪念馆 · Memorial Hall of the Victims in Nanjing Massacre  `pl_nj_datusha_jinianguan`
@@ -410,6 +454,7 @@
 - 简介：以遗址、档案和纪念空间讲述历史 / A memorial uses historical records and preserved sites to remember the victims
 - 开放时间：08:30–17:30，16:30 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 富贵山下·日茶夜酒 · Fuguishanxia Tea and Bar  `pl_nj_fuguishanxia_tea`
@@ -426,6 +471,7 @@
 - 简介：走进高淳城镇看看传统街屋 / Traditional shop houses line a historic street in Gaochun
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 明孝陵 · Ming Xiaoling Mausoleum  `pl_nj_mingxiaoling`
@@ -434,6 +480,7 @@
 - 简介：沿石象路步行到紫金山下的明代陵园 / An avenue of stone figures leads toward a Ming imperial mausoleum
 - 开放时间：售票时间为2–11月 06:30–18:30，12月至次年1月 07:00–17:30。
 - 来源：https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 莫愁湖公园 · Mochou Lake Park  `pl_nj_mochouhu`
@@ -442,6 +489,7 @@
 - 简介：水面与园林构成一段城市散步 / Garden paths and open water make for an easy city walk
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京欢乐谷 · Nanjing Happy Valley  `pl_nj_nanjing_huanlegu`
@@ -450,6 +498,7 @@
 - 简介：有分区游乐项目的大型主题乐园 / A large theme park offers rides in several different areas
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京ifc商场（河西） · Nanjing ifc Mall  `pl_nj_nanjing_ifc_mall`
@@ -466,14 +515,7 @@
 - 简介：在雨花台区安排一段室内科学体验 / A science center offers an indoor family stop in Yuhuatai
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 牛首山文化旅游区 · Niushoushan Cultural Tourism Zone  `pl_nj_niushoushan`
-- attraction/landmark · main · 分数 40 · 江宁区
-- 高德：名称相近（南京牛首山文化旅游区，宁丹大道18号，31.903309,118.74415）
-- 简介：佛顶宫的穹顶坐落在山间 / The domed Usnisa Palace sits on a wooded hill
-- 开放时间：08:30–17:30，开放区域以运营方公告为准。
-- 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 品宁府（南京丽思卡尔顿酒店） · Pin Ning Fu, The Ritz-Carlton Nanjing  `pl_nj_pin_ning_fu_ritz`
@@ -524,6 +566,7 @@
 - 简介：江边高地上的楼阁便于远望 / A tower on a riverside hill looks out toward the Yangtze
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 华采天地 · Huacai Tiandi  `pl_nj_huacai_tiandi_hexin`
@@ -583,6 +626,7 @@
 - 简介：双塔步行桥跨过江边水道 / Two towers mark a pedestrian bridge over a riverside channel
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 四川酒家（太平南路） · Sichuan Restaurant, Taiping South Road  `pl_nj_sichuan_restaurant_taiping`
@@ -608,7 +652,10 @@
 - 简介：林荫道路两侧保留近代住宅 / Tree-lined streets pass historic residential buildings
 - 开放时间：—
 - 来源：https://www.nanjing.gov.cn/zzb/ywdt/njxx/202503/t20250326_5103755.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
 
 ### 雨花台风景区 · Yuhuatai Scenic Area  `pl_nj_yuhuatai`
 - attraction/park · main · 分数 38 · 雨花台区
@@ -616,6 +663,7 @@
 - 简介：林地、石阶和纪念空间相连 / Wooded grounds and steps connect several memorial spaces
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京鱼嘴湿地公园 · Yuzui Wetland Park  `pl_nj_yuzui`
@@ -624,6 +672,7 @@
 - 简介：湿地绿道延伸到河西的临江尖角 / A waterfront path reaches the tip of a wetland in Hexi
 - 开放时间：—
 - 来源：https://www.nanjing.gov.cn/zt/njcxtjcsgxdzyjrxzhcs/gxzs/202606/t20260602_5850439.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中山陵 · Dr. Sun Yat-sen's Mausoleum  `pl_nj_zhongshanling`
@@ -632,6 +681,7 @@
 - 简介：从牌坊沿长阶登上紫金山南坡的陵寝 / A long stone staircase climbs the southern slope of Purple Mountain
 - 开放时间：08:30–17:00；周一维护关闭，法定节假日及相关纪念日除外。
 - 来源：https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京江宁万怡酒店 · Courtyard by Marriott Nanjing Jiangning  `pl_nj_courtyard_jiangning`
@@ -666,6 +716,7 @@
 - 简介：浦口山脚的泉池和林荫步道 / Spring pools and shaded paths make a hillside outing in Pukou
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 河西金鹰世界 · Golden Eagle World, Hexi  `pl_nj_golden_eagle_world_hexin`
@@ -699,6 +750,7 @@
 - 简介：贡院一带的展馆讲清古代考试制度 / A museum at the former examination compound explores imperial exams
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202506/t20250619_5589508.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 德基艺术博物馆《金陵图》互动体验 · An Era in Jinling at Deji Art Museum  `pl_nj_exp_nj_deji_digital_jinling`
@@ -818,6 +870,8 @@
 - 来源：https://www.ihg.com/intercontinental/hotels/us/en/nanjing/nkgha/hoteldetail/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 江南灶（南京香格里拉） · Jiangnan Wok, Shangri-La Nanjing  `pl_nj_jiangnan_wok_shangrila_nj`
 - food/local_cuisine · main · 分数 32 · 区未知
 - 高德：只是第一条结果，请核对（南京香格里拉江南灶中餐厅(中央路店)，中央路329号南京香格里拉1层，32.07841,118.782898）
@@ -896,6 +950,7 @@
 - 简介：沿江看山壁与宽阔的水面 / Riverside paths run between hills and broad views over the Yangtze
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Nanjing Kitchen（南京景枫万豪酒店） · Nanjing Kitchen, Marriott Nanjing South  `pl_nj_nanjing_kitchen_marriott_south`
@@ -920,6 +975,7 @@
 - 简介：沿城西石壁感受旧防御地形 / Cliffs on the west side hint at the city's former defenses
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Summit 中餐厅（南京绿地洲际酒店） · Summit Chinese Restaurant, InterContinental Nanjing  `pl_nj_summit_chinese_intercon_nj`
@@ -952,6 +1008,7 @@
 - 简介：院落和花园串起南京一段近代史 / Courtyards and gardens trace a chapter of modern Chinese history
 - 开放时间：3月1日至10月14日 08:30–18:00，17:00 停止入馆；10月15日至次年2月底 08:30–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京云锦博物馆新馆织造体验 · Brocade Weaving at the New Nanjing Yunjin Museum  `pl_nj_exp_nj_new_yunjin_loom`
@@ -993,6 +1050,7 @@
 - 简介：城南步行巷子有砖墙、门楼和小院 / Brick walls and courtyards shape these lanes in southern Nanjing
 - 开放时间：—
 - 来源：https://dfz.nanjing.gov.cn/gzdt/202411/t20241101_4998828.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 莲湖糕团店 · Lianhu Rice Cake Shop  `pl_nj_lianhu_gaotuan_gongyuan`
@@ -1018,6 +1076,8 @@
 - 开放时间：—
 - 来源：https://www.njgrandgroup.com/goods/show-124.aspx
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
 
 ### 马祥兴菜馆 · Ma Xiangxing Halal Restaurant  `pl_nj_maxiangxing_yunnan_north`
 - food/halal · main · 分数 30 · 鼓楼区
@@ -1049,6 +1109,7 @@
 - 简介：核心商圈可逛夜间街景和商场 / This central shopping district has busy streets and evening lights
 - 开放时间：—
 - 来源：https://swj.nanjing.gov.cn/njsswj/202604/P020260430518845477563.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中山陵音乐台 · Open-Air Music Hall  `pl_nj_yinyuetai`
@@ -1057,6 +1118,7 @@
 - 简介：弧形台阶环抱紫金山里的露天舞台 / Curved seating wraps around an open-air stage on Purple Mountain
 - 开放时间：售票时间为2–11月 06:30–18:30，12月至次年1月 07:00–17:30。
 - 来源：https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 永和园酒楼 · Yongheyuan Restaurant  `pl_nj_yongheyuan_jiankang`
@@ -1081,6 +1143,7 @@
 - 简介：南京东北的山林和古寺适合慢走 / Wooded slopes and temple grounds lie northeast of central Nanjing
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大报恩寺遗址「大明点灯人」 · Ming Lighting Ritual at the Grand Bao’en Temple Site  `pl_nj_exp_nj_deep_baotower_lighting`
@@ -1110,15 +1173,6 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 高淳南京市现代陶瓷博物馆陶艺 · Pottery at the Nanjing Modern Ceramics Museum  `pl_nj_exp_nj_gaochun_pottery_wheel`
-- experience/craft · main · 分数 28 · 区未知
-- 高德：只是第一条结果，请核对（国瓷小镇(高淳陶瓷博物馆)，汶溪路387号，31.334492,118.940719）
-- 简介：在高淳用陶轮拉坯或给瓷坯上色。 / Try wheel throwing or painting ceramic blanks in Gaochun.
-- 开放时间：—
-- 来源：https://www.nanjing.gov.cn/zgnjsjb/jrtt/202611/t20261110_6036152.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 江宁织造博物馆《大梦·红楼》 · Dream of the Red Chamber at Jiangning Textile Museum  `pl_nj_exp_nj_jiangning_textile_red_chamber`
 - experience/immersive_show · main · 分数 28 · 区未知
 - 高德：只是第一条结果，请核对（邮局咖啡(大梦红楼店)，中山东路与太平北路交叉口西北60米，32.04155,118.794244）
@@ -1132,15 +1186,6 @@
 - experience/craft · main · 分数 28 · 区未知
 - 高德：只是第一条结果，请核对（拾柴手作(南京新街口金鹰店)(暂停营业)，汉中路89号金鹰国际购物中心B座B1层，32.041446,118.779689）
 - 简介：在江宁了解打制金箔并试贴金。 / Explore how gold leaf is beaten thin, then try applying it.
-- 开放时间：—
-- 来源：https://www.nanjing.gov.cn/zgnjsjb/jrtt/202611/t20261110_6036152.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 溧水无想水镇唐风街区体验 · Tang-Style Street Experience at Wuxiang Water Town  `pl_nj_exp_nj_wuxiang_culture_walk`
-- experience/cultural_walk · main · 分数 28 · 区未知
-- 高德：只是第一条结果，请核对（无想水镇景区，金井路66号，31.622696,119.037959）
-- 简介：在固定水镇看唐风街景，有主题活动时可参与。 / Explore Tang-inspired streets at a fixed venue in Lishui.
 - 开放时间：—
 - 来源：https://www.nanjing.gov.cn/zgnjsjb/jrtt/202611/t20261110_6036152.html
 - 提醒：no address: verify the point of arrival before accepting
@@ -1177,6 +1222,7 @@
 - 简介：从水上看桥洞、河岸与夜间灯影 / A riverboat provides water-level views of bridges and evening lights
 - 开放时间：—
 - 来源：https://www.njqh.gov.cn/dmqh/yzqh/qhhssylx/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 绿柳居绿时尚食品部（太平南路） · Lvliuju Green Food Shop, Taiping South Road  `pl_nj_lvliuju_green_food_shop`
@@ -1234,6 +1280,7 @@
 - 简介：依古船厂遗存讲南京的航海历史 / A former shipyard site links Nanjing with maritime history
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中央商场（南京新街口店） · Central Emporium, Nanjing Xinjiekou  `pl_nj_central_emporium_xinjiekou`
@@ -1243,6 +1290,8 @@
 - 开放时间：—
 - 来源：https://www.njzysc.com/store_center.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 7 批
 
 ### 小西湖顾业亮工坊秦淮灯彩 · Qinhuai Lantern Making at Gu Yeliang Workshop  `pl_nj_exp_nj_gu_yeliang_lanterns`
 - experience/craft · main · 分数 23 · 区未知
@@ -1276,6 +1325,7 @@
 - 简介：多道城门共用一套城防院落 / Several gateways form a system of walled defensive courts
 - 开放时间：—
 - 来源：https://wlj.nanjing.gov.cn/ztzl/mcq/njmcqdcd/201710/t20171026_794957.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南京园博园悦榕庄 · Banyan Tree Nanjing Garden Expo  `pl_nj_banyan_garden_expo`
@@ -1450,6 +1500,8 @@
 - 开放时间：—
 - 来源：https://english.nanjing.gov.cn/IWantto/Travel/NanjingCuisine/SpecialSnackbars/202405/t20240509_4662043.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 鸡鸣汤包（南京总店线索） · Jiming Steamed Dumplings, Nanjing Flagship Lead  `pl_nj_jiming_tangbao_flagship`
 - food/local_cuisine · backup · 分数 21 · 区未知

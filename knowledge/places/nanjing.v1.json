@@ -364,6 +364,68 @@
       }
     },
     {
+      "id": "pl_nj_exp_nj_gaochun_pottery_wheel",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "高淳南京市现代陶瓷博物馆陶艺",
+      "name_en": "Pottery at the Nanjing Modern Ceramics Museum",
+      "aliases_zh": [
+        "国瓷小镇(高淳陶瓷博物馆)"
+      ],
+      "aliases_en": [],
+      "address_zh": "高淳区汶溪路387号国瓷小镇",
+      "address_en": "387 Wenxi Road, Gaochun Ceramics Town, Gaochun District",
+      "district_zh": "高淳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html"
+        ]
+      },
+      "official_url": "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html",
+      "sources": [
+        "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html",
+        "https://njstm.org.cn/html/cglm/lmcy/",
+        "https://www.nanjing.gov.cn/zgnjsjb/jrtt/202603/t20260331_5815299.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在高淳陶艺工坊试拉坯或给瓷坯上色。",
+      "intro_short_en": "Try throwing clay or painting unfired porcelain in Gaochun.",
+      "intro_long_zh": "先在高淳陶瓷博物馆了解制瓷，再向工坊询问有无散客拉坯或彩绘课。想带走作品，可以先问清烧制与取件时间。",
+      "intro_long_en": "See how porcelain is made at the museum, then ask the workshop about wheel throwing or painting. If you want to take home your work, ask about firing and pickup.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.334492,
+          "lng": 118.940719
+        },
+        "amap_id": "B0FFJCKI7V",
+        "amap_name": "国瓷小镇(高淳陶瓷博物馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。南京市2026年11月公布的研学项目与3月农业农村局路线均列高淳陶瓷博物馆拉坯与彩绘，南京科技馆名录列同一陶瓷基地地址；高德 B0FFJCKI7V 同场馆、同门牌。没有假定每日散客班或英语教学。"
+      }
+    },
+    {
       "id": "pl_nj_exp_nj_qinhuai_painted_boat",
       "city": "nanjing",
       "category": "experience",
@@ -487,6 +549,67 @@
       }
     },
     {
+      "id": "pl_nj_exp_nj_wuxiang_culture_walk",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "溧水无想水镇唐风街区体验",
+      "name_en": "Tang-Style Street Experience at Wuxiang Water Town",
+      "aliases_zh": [
+        "无想水镇景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "溧水区永阳街道金井路66号",
+      "address_en": "66 Jinjing Road, Yongyang, Lishui District",
+      "district_zh": "溧水区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html"
+        ]
+      },
+      "official_url": "https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html",
+      "sources": [
+        "https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html",
+        "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沿无想水镇的水边走唐风街巷。",
+      "intro_short_en": "Walk the Tang-inspired lanes and waterways at Wuxiang Water Town.",
+      "intro_long_zh": "从金井路进无想水镇，沿水边看街巷和桥。庙区活动与街区不同，需要参加礼仪或看表演时先查景区当天安排。",
+      "intro_long_en": "Enter from Jinjing Road and follow the lanes and bridges by the water. Check the day’s schedule if you want to visit a ceremony or performance in the temple area.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.622696,
+          "lng": 119.037959
+        },
+        "amap_id": "B0HGPASVX6",
+        "amap_name": "无想水镇景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。南京市文旅局2026年9月直接列溧水金井路66号与景区活动，市政府2026年11月仍列具体到访项目。高德 B0HGPASVX6 同名同门牌。仅收常设街区体验，演出查当天。"
+      }
+    },
+    {
       "id": "pl_nj_jiangning_zhizao",
       "city": "nanjing",
       "category": "attraction",
@@ -606,6 +729,68 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "12306客运站表列东屏徐溪村的宁杭高铁站，区府资料确认东屏设站，高德 exact 同址。"
+      }
+    },
+    {
+      "id": "pl_nj_liuchao",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "六朝博物馆",
+      "name_en": "Six Dynasties Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区长江路302号",
+      "address_en": "302 Changjiang Road, Xuanwu District",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://njmuseumadmin.com/Stadium/index/id/6",
+      "sources": [
+        "https://njmuseumadmin.com/Stadium/index/id/6",
+        "https://wlj.nanjing.gov.cn/whcg/bwg/lcbwg/"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "2026 年市发改委价格手册列普通门票最高 30 元，实际售价待核。",
+      "subcategory": "museum",
+      "hours_zh": "09:00–17:30（17:00停止售票），周一闭馆，法定节假日除外。",
+      "hours_source": "https://njmuseumadmin.com/Stadium/index/id/6",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在长江路先看建康城遗址，再看六朝器物。",
+      "intro_short_en": "See remains of ancient Jiankang and objects from the Six Dynasties.",
+      "intro_long_zh": "博物馆建在六朝建康城遗址的一部分上。从地下一层的城址展览看当时的城墙，再上楼看六朝人物与器物。",
+      "intro_long_en": "The museum stands on part of ancient Jiankang. Start downstairs with the city remains, then go upstairs for exhibits on the people and objects of the Six Dynasties.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.04284,
+          "lng": 118.799124
+        },
+        "amap_id": "B0019135C5",
+        "amap_name": "六朝博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。南京市博物总馆与文旅局均列长江路302号及固定展览，运营方列公众开放时段；高德 B0019135C5 同名同门牌。"
       }
     },
     {
@@ -798,6 +983,72 @@
       }
     },
     {
+      "id": "pl_nj_nanjing_gushengwu",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南京古生物博物馆",
+      "name_en": "Nanjing Museum of Paleontology",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区北京东路39号",
+      "address_en": "39 Beijing East Road, Xuanwu District",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nmp.ac.cn/bwggk/cgzn/",
+      "sources": [
+        "https://www.nmp.ac.cn/bwggk/cgzn/",
+        "https://www.nmp.ac.cn/",
+        "https://nmp.ac.cn/xwzx/gnkx/202605/t20260505_836088.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周三至周日09:00–17:00（16:00停止入馆）；节假日查当期公告。",
+      "hours_source": "https://www.nmp.ac.cn/bwggk/cgzn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1,
+          2
+        ],
+        "booking_channel_zh": "南京古生物博物馆官方微信公众号",
+        "booking_url": null
+      },
+      "intro_short_zh": "在鸡鸣寺旁从化石看海洋生物与鸟类起源。",
+      "intro_short_en": "See fossils of early sea life and birds near Jiming Temple.",
+      "intro_long_zh": "展馆以化石串起生命演化，可看澄江动物群与中华龙鸟。入馆需实名预约，持护照可先拨打馆方咨询电话确认预约方式。",
+      "intro_long_en": "Look for Chengjiang fossils and the feathered dinosaur Sinosauropteryx. Reservations are required. If you use a passport, call the museum to confirm how to book.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.059611,
+          "lng": 118.795172
+        },
+        "amap_id": "B001906KX9",
+        "amap_name": "南京古生物博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。馆方官网明确北京东路39号、改造后2026年正式复开和预约渠道；高德 B001906KX9 同名同门牌。馆方未公布护照在线流程，提示出发前联系。"
+      }
+    },
+    {
       "id": "pl_nj_nanjing_ifc_mall",
       "city": "nanjing",
       "category": "shopping",
@@ -971,6 +1222,73 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市交通局区分南京站与南京南站，高德 exact 为龙蟠路南京站客运站。"
+      }
+    },
+    {
+      "id": "pl_nj_niushoushan",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "牛首山文化旅游区",
+      "name_en": "Niushoushan Cultural Tourism Zone",
+      "aliases_zh": [
+        "南京牛首山文化旅游区"
+      ],
+      "aliases_en": [],
+      "address_zh": "江宁区宁丹大道18号",
+      "address_en": "18 Ningdan Avenue, Jiangning District",
+      "district_zh": "江宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.niushoushan.net/Notify/2690.html"
+        ]
+      },
+      "official_url": "https://www.niushoushan.net/TicketInfomation.html",
+      "sources": [
+        "https://www.niushoushan.net/TicketInfomation.html",
+        "https://tchinese.niushoushan.net/Notify/3172.html",
+        "https://www.niushoushan.net/Notify/2690.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "运营方购票须知称佛顶寺暂停开放，恢复时间待公告。 2026 年市发改委价格手册列普通门票最高 160 元，实际售价待核。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": "https://www.niushoushan.net/TicketInfomation.html"
+      },
+      "intro_short_zh": "在牛首山步行或乘区间车参观佛顶宫。",
+      "intro_short_en": "Walk or take the shuttle up Niushou Mountain to visit Usnisa Palace.",
+      "intro_long_zh": "景区各建筑分布在山上。可以先到佛顶宫，再按体力决定是否步行参观其他建筑。持护照的游客可先向东游客中心确认实名票务。",
+      "intro_long_en": "Start with Usnisa Palace and allow time for the hills between sites. Passport holders can check ticketing with the east visitor center before heading uphill.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.903309,
+          "lng": 118.74415
+        },
+        "amap_id": "B001908F04",
+        "amap_name": "南京牛首山文化旅游区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。牛首山运营方的介绍列宁丹大道18号，票务官网与实名入园通知证实开放参观及境外证件窗口路径。高德 B001908F04 同景区、同门牌。逐日安排以票务公告为准。"
       }
     },
     {
@@ -1645,6 +1963,68 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "酒店官方到店页与高德 close 的酒店本体门牌一致；同一物业有英文入住指导和官网直订。品牌官网城市房源参考起价人民币770元每晚。"
+      }
+    },
+    {
+      "id": "pl_nj_xuanwuhu",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "玄武湖景区",
+      "name_en": "Xuanwu Lake",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区玄武门路1号（玄武门）",
+      "address_en": "1 Xuanwumen Road, Xuanwu District",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xuanwuhu.net/",
+      "sources": [
+        "https://www.xuanwuhu.net/",
+        "https://www.xuanwuhu.net/UploadFile/20260921023237.pdf"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "环湖区域全天；五洲和情侣园4–10月 06:00–22:00，11月至次年3月 06:00–21:00。",
+      "hours_source": "https://www.xuanwuhu.net/",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从玄武门沿湖走，再经堤桥上五洲。",
+      "intro_short_en": "Walk from Xuanwu Gate to the islands across the lake’s causeways.",
+      "intro_long_zh": "从玄武门沿堤往环洲走，可以继续串起几座湖中小洲。环湖路与五洲分开管理，傍晚进五洲前先查当天关门时间。",
+      "intro_long_en": "Start at Xuanwu Gate and follow the causeway to Huanzhou, then cross to neighboring islands. Before an evening walk, check when the island paths close.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.069455,
+          "lng": 118.812688
+        },
+        "amap_id": "B00190BBCZ",
+        "amap_name": "玄武湖景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。2026年景区导游图采用玄武门路1号，景区官网确认免费公共开放、五洲开放与环湖路分开；高德 B00190BBCZ 同景区，沿用玄武巷1号旧式写法。"
       }
     },
     {
