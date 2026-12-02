@@ -94,8 +94,18 @@ struct LioTripHome: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                         if plansUnreadable { newerPlansNotice }
-                        header(list)
-                        if let now = list.now { nowCard(now, list) }
+                        if LioRedesignFlags.current[.tripHome] {
+                            LioTripHeroPresentation(language: language, list: list, model: model,
+                                                    phaseSymbol: phaseSymbol(list.phase),
+                                                    isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
+                                header(list)
+                            } nowCard: {
+                                if let now = list.now { nowCard(now, list) }
+                            }
+                        } else {
+                            header(list)
+                            if let now = list.now { nowCard(now, list) }
+                        }
                         // JT 2026-11-25: in China, today's plan sits right under "Now".
                         if list.showsScheduleFirst { schedule(list) }
                         ForEach(LioTripStage.allCases.filter { $0 >= list.phase.stage }, id: \.self) { stage in

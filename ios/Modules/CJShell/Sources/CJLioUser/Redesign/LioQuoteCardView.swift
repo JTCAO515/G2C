@@ -1,0 +1,35 @@
+#if os(iOS)
+import SwiftUI
+
+public struct LioQuoteCardView: View {
+    public static let pixels: CGSize = LioTheme.Share.card
+
+    let text: String
+    let language: LioLanguage
+
+    public init(text: String, language: LioLanguage) {
+        self.text = text
+        self.language = language
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Share.gap) {
+            Text(verbatim: LioShareCopy.quoteExcerpt(text))
+                .font(LioTheme.Share.Role.quote.font)
+                .lineSpacing(LioTheme.Share.quoteLeading)
+                .frame(maxHeight: .infinity, alignment: .center)
+            HStack {
+                LioShareSignature(language: language, caption: LioShareCopy.quoteSignature)
+                Spacer()
+                LioSeal("印", style: .outline, size: .small, accessibilityLabel: LioShareCopy.quoteSeal.text(language))
+                    .scaleEffect(2)
+                    .accessibilityHidden(true)
+            }
+        }
+        .padding(LioTheme.Share.inset)
+        .frame(width: Self.pixels.width, height: Self.pixels.height, alignment: .leading)
+        .foregroundStyle(LioTheme.ink)
+        .background(LioTheme.paper)
+    }
+}
+#endif
