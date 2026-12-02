@@ -205,8 +205,19 @@ async def chat(request: Request):
                         instance['duration_days'] = days
                         instance['field_sources'] = [dict(source_index=instance['current_source_index'], quote=word, field='duration_days')]
             body = json.dumps(instance, ensure_ascii=False)
-        elif 'MEMORY' in system.upper() and 'EXTRACT' in system.upper():
-            body = json.dumps(dict(version='MEMORY-EXTRACT@2', entries=[]))
+        elif 'MEMORY' in system.upper() and 'EXTRACT' in system.upper() or system.startswith('Extract independent memo'):
+            entries = []
+            try:
+                data = json.loads(user)
+                first = data['messages'][0]
+                if 'quieter' in first.get('text', ''):
+                    # one long-term preference candidate, quoting the traveler verbatim (exercises the memory tags path)
+                    entries = [dict(subject='self', slot='quiet.entrance', kind='preference', text=first['text'],
+                                    extent='long_term', occurred_at='date unknown',
+                                    evidence=[dict(ref=first['ref'], quote=first['text'])])]
+            except (ValueError, KeyError, IndexError, TypeError):
+                pass
+            body = json.dumps(dict(version='MEMORY-EXTRACT@2', entries=entries), ensure_ascii=False)
         else:
             body = json.dumps(dict(answer='Here is a relaxed three-day outline: day one history, day two gardens, day three the Great Wall. Hours are not yet verified.'), ensure_ascii=False)
     else:

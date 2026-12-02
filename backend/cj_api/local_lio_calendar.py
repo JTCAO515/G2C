@@ -16,6 +16,7 @@ from cj_trip.postgres import Repository
 from cj_usage.local_provider_exit import BudgetExceeded
 
 from .local_lio_calendar_source import LioCalendarSource, LioDateEvidence
+from . import lio_place_check
 from .local_lio_edit import _bind_current
 from .lio_plan_pace import saved_summary
 from .local_lio_planning import unsaved_plan_answer
@@ -61,10 +62,15 @@ class LioCalendar:
 
         if pace is not None:
             from cj_draft.rich_first import LioRichFirstCalendarPublisher
-            return LioRichFirstCalendarPublisher(self.context_publisher,self.confirmation,original_needs,
+            publisher=LioRichFirstCalendarPublisher(self.context_publisher,self.confirmation,original_needs,
                 check_original,source,LioDateEvidence(),pace=pace)
-        return LioGroupedCalendarPublisher(self.context_publisher, self.confirmation, original_needs,
-                                          check_original, source, LioDateEvidence())
+        else:
+            publisher=LioGroupedCalendarPublisher(self.context_publisher, self.confirmation, original_needs,
+                                                  check_original, source, LioDateEvidence())
+        # CJ_LIO_FIXED_PARTIAL_SAVE accounts: a new plan's repeated stop ID is repaired, not refused (Hong Kong v3 plan3).
+        from .lio_fixed_partial import partial_save_enabled
+        publisher.repair_duplicate_ids=partial_save_enabled(getattr(binding,'scope',None))
+        return publisher
 
     def plan(self, worker, binding, state, details, locale, *, day_count, start_date):
         original = worker.messages.query(binding.message_id)
@@ -88,7 +94,9 @@ class LioCalendar:
         if committed is not None:
             state = worker._event(binding,state,'text_delta',saved_summary(locale,day_count,
                 details.pace,dated=start_date is not None,retained=context is not None,
-                rich_applied=rich_first and publisher.generation_used in RICH_GENERATION_PROFILES))
+                rich_applied=rich_first and publisher.generation_used in RICH_GENERATION_PROFILES)+details.followup)
+            # CJ_LIO_PLACE_CHECK (off by default): one effect after the commit; never stops the save or `completed`.
+            state = lio_place_check.after_save(worker, binding, state, publisher)
         else:
             state=unsaved_plan_answer(worker,binding,state,locale,retained=context is not None)
         return worker._event(binding, state, 'completed')

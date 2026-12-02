@@ -28,7 +28,7 @@ def rich_system_for(*, ordinal, pace, guidance=''):
     )
 
 
-def normalize(raw, capture, *, ordinal, pace):
+def normalize(raw, capture, *, ordinal, pace, repair_duplicates=False):
     """Validate the model boundary, then reuse original grouped/source guards."""
     if type(raw) is not bytes or not 0 < len(raw) <= 1_000_000:
         raise FieldRejected('plan', 'bounded rich model bytes required')
@@ -54,7 +54,7 @@ def normalize(raw, capture, *, ordinal, pace):
         groups.append([day, sights + meals])
     normalized = dict(version=ORDINAL_FIRST if ordinal else DATED_FIRST,
                       title=value['title'], days=groups)
-    expand(packed(normalized), capture, retained=False, ordinal=ordinal)
+    expand(packed(normalized), capture, retained=False, ordinal=ordinal, repair_duplicates=repair_duplicates)
     if ordinal:
         expected = set(range(1, capture.basis.day_count + 1))
     else:
@@ -116,5 +116,5 @@ class LioRichFirstCalendarPublisher(_RichFirst, LioGroupedCalendarPublisher):
 
     def build_plan(self, raw, capture):
         if self._rich_first(capture):
-            raw = normalize(raw, capture, ordinal=True, pace=self.pace)
+            raw = normalize(raw, capture, ordinal=True, pace=self.pace, repair_duplicates=self.repair_duplicate_ids)
         return super().build_plan(raw, capture)

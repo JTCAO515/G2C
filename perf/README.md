@@ -36,17 +36,20 @@
 docker build --platform=linux/arm64 -f deploy/Dockerfile -t g2c-perf-base:local .
 docker build --platform=linux/arm64 -f perf/Dockerfile.rig --build-arg BASE=g2c-perf-base:local -t g2c-perf:rig perf/.rig/ca
 
-# 2. 一轮：重置栈、灌 256 个 Demo 账号、采样、压测（约 4 分钟）
+# 2. 之后改了代码想复测：用任意检出重建镜像（同一个 deploy/Dockerfile）
+sh perf/build.sh /path/to/checkout
+
+# 3. 一轮：重置栈、灌 256 个 Demo 账号、采样、压测（约 4 分钟）
 sh perf/matrix.sh u50 50                       # 50 个用户，默认混合
 RIG_POOL=8 RIG_WORKERS=4 sh perf/matrix.sh u50-tuned 50
 RIG_EXTRA="CJ_SOME_SWITCH=1" sh perf/matrix.sh u50-fix 50
 
-# 3. 看结果
+# 4. 看结果
 python3 perf/report.py
 sh perf/run.sh down                            # 用完删栈和卷
 ```
 
-可调旋钮：`RIG_POOL`（`CJ_BETA_DB_POOL_SIZE`）、`RIG_WORKERS`（`CJ_WORKER_SCOPE_CONCURRENCY`）、`RIG_EXTRA`（候选修复的开关）、
+可调旋钮：`RIG_DUR` / `RIG_WARM`（压测秒数，默认 120/20）、`RIG_BUDGET_RO=:ro`（故障注入：worker 的账本目录只读，所有 run 抛 OSError）、`RIG_POOL`（`CJ_BETA_DB_POOL_SIZE`）、`RIG_WORKERS`（`CJ_WORKER_SCOPE_CONCURRENCY`）、`RIG_EXTRA`（候选修复的开关）、
 `RIG_API_CPUS` / `RIG_WORKER_CPUS` / `RIG_API_MEM` / `RIG_WORKER_MEM`；
 假服务延迟和错误率运行时可调：`--fakes-config '{"model":{"first_ms":1500,"error":0.05},"amap":{"ms":400}}'`（`matrix.sh` 的额外参数会传给 loadgen）。
 
@@ -55,3 +58,11 @@ sh perf/run.sh down                            # 用完删栈和卷
 虚拟用户闭环：发一条消息 → 每 2 秒轮询 `/v1/lio/timeline`（App 的 `LioTimelineService` 同样 2 秒）→ 完成后「想」一会儿再发下一条，
 并读一次 timeline（打开 App 的读路径）；另有每秒一次 `/health/ready`。默认混合：普通问答 50%、行程规划 20%、地点工具 20%、天气工具 10%。
 每个场景记录提交延迟、首个可见文字、完成时间、错误原因；采样器记录容器 CPU/内存、PG 会话数、待处理 run 数、锁等待。
+
+压测 CA 有效期 60 天，过期后删掉 `perf/.rig/ca` 重新 `gen_ca.py` 并重建镜像。
+
+## 2026-12-02 新增
+- `RIG_HK2CPU=1`：把 api、worker、PG 绑到同 2 个 CPU（模拟香港 2 vCPU 整机，不给单容器设 CPU 配额），假服务和压测客户端放在别的核上。
+- `RIG_PG_MAXCONN`：压测 PG 的 `max_connections`（默认 100）。
+- `perf/rig/site/sitecustomize.py` 的 what-if 开关（只在压测镜像里）：`RIG_WHATIF_CACHE_VERSIONS`、`RIG_WHATIF_PEAK`、`RIG_WHATIF_POOL`、`RIG_WHATIF_MAX_CONC`，用来在写代码前估算一个修法的收益。
+- 假模型：用户说「prefer quieter …」时，记忆提取会返回一条长期偏好候选，用来测试带记忆标签的时间线。`perf/rig/timeline_equiv.py` 用于比较开关开、关两种情况下时间线 JSON 是否逐字相同。

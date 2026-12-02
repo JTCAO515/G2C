@@ -2345,6 +2345,36 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(self.budget.inspect(),before)
         self.assertEqual(self.sent,[])
 
+    def test_poi2_district_and_transit_receipts_are_priced_only_when_received_and_hashed(self):
+        from cj_usage.authorization_budget import CNY_SCALE,M1_ESTIMATED,authorization_usage
+        v5='https://restapi.amap.com/v5/place/'
+        transit='https://restapi.amap.com/v3/direction/transit/integrated'
+        rows=(('poi2-text','place',dict(endpoint=v5+'text',response_sha256='1'*64)),
+              ('poi2-around','place',dict(endpoint=v5+'around',response_sha256='2'*64)),
+              ('poi2-detail','place',dict(endpoint=v5+'detail',response_sha256='3'*64)),
+              ('transit','route',dict(endpoint=transit,response_sha256='4'*64)),
+              ('district','place',dict(endpoint='https://restapi.amap.com/v3/config/district',response_sha256='8'*64)),
+              ('poi2-no-hash','place',dict(endpoint=v5+'text')),
+              ('poi2-bad-hash','place',dict(endpoint=v5+'text',response_sha256='Z'*64)),
+              ('poi2-other-path','place',dict(endpoint=v5+'polygon',response_sha256='5'*64)),
+              ('poi2-wrong-kind','route',dict(endpoint=v5+'text',response_sha256='6'*64)),
+              ('transit-wrong-kind','place',dict(endpoint=transit,response_sha256='7'*64)),
+              ('poi2-intent','place',None))
+        for attempt,kind,_ in rows:
+            self.budget.begin(attempt,kind,b'synthetic POI2 and transit receipts')
+        for attempt,_,receipt in rows:
+            if receipt is not None:self.budget.finish(attempt,receipt)
+        before=self.budget.inspect()
+        with self.budget.connect() as db:
+            counts,estimates,holds=authorization_usage(db)
+        self.assertEqual(counts,dict(model=0,place=9,route=2,weather=0,fact=0))
+        # Three v5 place receipts, one district receipt and one transit receipt price at 0.003 CNY each.
+        self.assertEqual(estimates,dict(model=M1_ESTIMATED,place=4*30_000,route=30_000,weather=0,fact=0))
+        # No hash, a bad hash, an unlisted path, a path of another kind and the INTENT keep 1 CNY each.
+        self.assertEqual(holds,dict(model=5*CNY_SCALE,place=5*CNY_SCALE,route=CNY_SCALE,weather=0,fact=0))
+        self.assertEqual(self.budget.inspect(),before)
+        self.assertEqual(self.sent,[])
+
     @patch('cj_usage.authorization_budget.TOOL_TOTAL_CNY',2)
     def test_estimated_total_still_reserves_full_next_send(self):
         for attempt in ('first','second'):
