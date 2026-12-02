@@ -1,7 +1,7 @@
 """Import Codex drafts into place candidates and write the review table (#1986, F-4).
 
-Reads `<inbox>/C1/*.json` (attractions), `<inbox>/C7/hubs.json` (hubs) and `<inbox>/C8/*.json` (food,
-shopping, hotels). Every file is a JSON list of draft entries in the formats of `coord/codex/`. Drafts are
+Reads six cities’ base and `-extra` drafts from `<inbox>/C1` (attractions) and `<inbox>/C8` (food,
+shopping, hotels), plus `<inbox>/C7/hubs.json`. Draft files are JSON lists in the formats of `coord/codex/`. Drafts are
 never trusted: an entry that fails `placelib.check_draft` goes to the rejected list, not the candidates.
 
 For each clean entry the importer
@@ -40,10 +40,9 @@ import score as scoring  # noqa: E402
 VERSION = 'g2c-places-candidates.1'
 DEFAULT_OUT = placelib.PLACES_DIR / 'candidates'
 DEFAULT_REVIEW = placelib.PLACES_DIR / 'review'
-# Draft files by folder: C1 `<city>.json`, C7 `hubs.json`, C8 `<city>-food|shopping|hotel.json`. Anything else in
-# those folders (a manifest, Codex's `intro-rewrite-sources.json` side file) is not a list of places.
-SOURCES = (('C1', r'(beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing)\.json'), ('C7', r'hubs\.json'),
-           ('C8', r'(beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing)-(food|shopping|hotel)\.json'))
+# C1 and C8 have base and optional `-extra` drafts. Side files such as `intro-rewrite-sources.json` are not drafts.
+SOURCES = (('C1', r'(beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing)(?:-extra)?\.json'), ('C7', r'hubs\.json'),
+           ('C8', r'(beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing)-(food|shopping|hotel)(?:-extra)?\.json'))
 SKIP = {'manifest.json'}
 AMAP_LABEL = {'exact': '名称一致', 'close': '名称相近', 'weak': '只是第一条结果，请核对', 'address-only': '只按地址定位',
               'none': '高德没找到', 'not-run': '未查询', 'error': '查询出错'}
@@ -65,7 +64,7 @@ def normalise(entry):
 
 def read_inbox(inbox):
     """([(source name, entry)], [file problems]) for every draft file found."""
-    entries, problems = [], []
+    entries, supplements, problems = [], [], []
     for folder, pattern in SOURCES:
         for path in sorted((Path(inbox) / folder).glob('*.json')):
             if path.name in SKIP or path.name.startswith('.') or re.fullmatch(pattern, path.name) is None:
@@ -79,8 +78,10 @@ def read_inbox(inbox):
             if type(doc) is not list:
                 problems.append({'file': name, 'id': None, 'errors': ['the file must be a JSON list of entries']})
                 continue
-            entries += [(name, entry) for entry in doc]
-    return entries, problems
+            destination = supplements if path.stem.endswith('-extra') else entries
+            destination.extend((name, entry) for entry in doc)
+    # A duplicate in a supplement is reported against the base draft.
+    return entries + supplements, problems
 
 
 def _read_side(inbox, name):
