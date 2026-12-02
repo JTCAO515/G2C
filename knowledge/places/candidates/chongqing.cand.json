@@ -10123,18 +10123,20 @@
     {
       "id": "pl_cq_service_00890b0c9887",
       "source_file": "C11/chongqing-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_service_00890b0c9887",
         "city": "chongqing",
         "category": "service",
         "tier": "main",
-        "name_zh": "携程货币重庆观音桥兑换点",
+        "name_zh": "携程外币兑换观音桥店",
         "name_en": "Ctrip Currency Exchange at Starlight 68 Guanyinqiao",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "携程货币重庆观音桥兑换点"
+        ],
         "aliases_en": [],
-        "address_zh": "重庆市江北区观音桥街道洋河一路66号星光68广场 B 区 L1 总服务台区域内",
-        "address_en": null,
+        "address_zh": "重庆市江北区观音桥洋河一路星光68广场二期B区L1层总服务台区域",
+        "address_en": "Main service desk area, Level 1, Zone B, Phase 2, Starlight 68, Guanyinqiao, Chongqing",
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10146,7 +10148,8 @@
         "official_url": "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
         "sources": [
           "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
-          "https://www.safe.gov.cn/chongqing/file/file/20261008/c77a12926ced4111becf57ffa4a392d5.xlsx"
+          "https://www.safe.gov.cn/chongqing/file/file/20261008/c77a12926ced4111becf57ffa4a392d5.xlsx",
+          "https://cqspb.gov.cn/bm/qsww_63873/sy_63874/bmdt_63876/202606/t20260615_15752221.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "high",
@@ -10154,8 +10157,8 @@
         "subcategory": "exchange",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在观音桥星光68广场B区一楼总服务台区域找兑换点。",
-        "intro_short_en": "Find the cash exchange by the main service desk on level 1 of Starlight 68, Zone B.",
+        "intro_short_zh": "到观音桥星光68广场二期B区一楼总服务台附近兑换外币现钞。",
+        "intro_short_en": "Exchange foreign cash by the main desk on Level 1, Zone B, at Starlight 68.",
         "intro_long_zh": null,
         "intro_long_en": null,
         "services_zh": "个人外币现钞兑换。",
@@ -10174,7 +10177,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0M6VLKSSX",
@@ -10183,33 +10186,17 @@
             "type": "金融保险服务;金融保险服务机构;金融保险机构",
             "lat": 29.579175,
             "lng": 106.530925
-          },
-          {
-            "id": "B0LG1C1BM4",
-            "name": "携程旅游重庆旗舰店",
-            "address": "两江新区观音桥启元光里商场内b区LG层B-LG-CD04",
-            "type": "生活服务;生活服务场所;生活服务场所",
-            "lat": 29.572051,
-            "lng": 106.528226
-          },
-          {
-            "id": "B0L6C5JSBE",
-            "name": "携程外币兑换(重庆江北国际机场店)(暂停营业)",
-            "address": "重庆江北国际机场T3A航站楼2层长途汽车站售票大厅8号窗口",
-            "type": "金融保险服务;金融保险服务机构;金融保险机构",
-            "lat": 29.709774,
-            "lng": 106.655976
           }
         ]
       },
       "score": {
-        "total": 39,
+        "total": 55,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 5,
-          "amap": 4
+          "amap": 20
         },
         "external_used": false
       },

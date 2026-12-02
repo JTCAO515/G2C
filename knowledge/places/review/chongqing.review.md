@@ -1374,6 +1374,14 @@
 - 来源：https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202608/t20260810_15910613.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 携程外币兑换观音桥店 · Ctrip Currency Exchange at Starlight 68 Guanyinqiao  `pl_cq_service_00890b0c9887`
+- service/exchange · main · 分数 55 · 江北区
+- 高德：名称一致（携程外币兑换观音桥店，洋河一路68号星光68广场2期B区L1层，29.579175,106.530925）
+- 简介：到观音桥星光68广场二期B区一楼总服务台附近兑换外币现钞。 / Exchange foreign cash by the main desk on Level 1, Zone B, at Starlight 68.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 中国银行重庆九龙广场支行 · —  `pl_cq_service_0a623faea199`
 - service/exchange · main · 分数 49 · 九龙坡区
 - 高德：名称一致（中国银行(重庆九龙广场支行)，杨家坪西郊路29号汇景苑一层，29.50131,106.51158）
@@ -1407,14 +1415,6 @@
 - 简介：从洪崖洞旁入口走崖壁台阶，抬头看戴家巷和城墙。 / Start near Hongya Cave and climb cliffside steps toward Daijiaxiang Old Street.
 - 开放时间：—
 - 来源：https://zfcxjw.cq.gov.cn/zjzj/tszj/scbd/202211/t20221128_11339975.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 携程货币重庆观音桥兑换点 · Ctrip Currency Exchange at Starlight 68 Guanyinqiao  `pl_cq_service_00890b0c9887`
-- service/exchange · main · 分数 39 · 江北区
-- 高德：只是第一条结果，请核对（携程外币兑换观音桥店，洋河一路68号星光68广场2期B区L1层，29.579175,106.530925）
-- 简介：在观音桥星光68广场B区一楼总服务台区域找兑换点。 / Find the cash exchange by the main service desk on level 1 of Starlight 68, Zone B.
-- 开放时间：—
-- 来源：https://www.safe.gov.cn/chongqing/2026/1008/3629.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 联合货币重庆谢家湾兑换点 · United Money Currency Exchange at Xiejiawan  `pl_cq_service_7846affc4a8e`

@@ -25267,61 +25267,6 @@
    }
   },
   {
-   "id": "pl_cq_service_00890b0c9887",
-   "city": "chongqing",
-   "category": "service",
-   "tier": "main",
-   "name_zh": "携程货币重庆观音桥兑换点",
-   "name_en": "Ctrip Currency Exchange at Starlight 68 Guanyinqiao",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "重庆市江北区观音桥街道洋河一路66号星光68广场 B 区 L1 总服务台区域内",
-   "address_en": null,
-   "district_zh": "江北区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "english_service": null,
-    "foreign_cards": null,
-    "evidence": []
-   },
-   "official_url": "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
-   "sources": [
-    "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
-    "https://www.safe.gov.cn/chongqing/file/file/20261008/c77a12926ced4111becf57ffa4a392d5.xlsx"
-   ],
-   "checked_on": "2026-12-02",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "exchange",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在观音桥星光68广场B区一楼总服务台区域找兑换点。",
-   "intro_short_en": "Find the cash exchange by the main service desk on level 1 of Starlight 68, Zone B.",
-   "intro_long_zh": null,
-   "intro_long_en": null,
-   "services_zh": "个人外币现钞兑换。",
-   "needs_passport": null,
-   "english_support": null,
-   "location": {
-    "gcj02": {
-     "lat": 29.579175,
-     "lng": 106.530925
-    },
-    "amap_id": "B0M6VLKSSX",
-    "amap_name": "携程外币兑换观音桥店",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cq_service_0a623faea199",
    "city": "chongqing",
    "category": "service",

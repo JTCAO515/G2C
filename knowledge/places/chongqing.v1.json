@@ -487,6 +487,64 @@
       }
     },
     {
+      "id": "pl_cq_service_00890b0c9887",
+      "city": "chongqing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "携程外币兑换观音桥店",
+      "name_en": "Ctrip Currency Exchange at Starlight 68 Guanyinqiao",
+      "aliases_zh": [
+        "携程货币重庆观音桥兑换点"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市江北区观音桥洋河一路星光68广场二期B区L1层总服务台区域",
+      "address_en": "Main service desk area, Level 1, Zone B, Phase 2, Starlight 68, Guanyinqiao, Chongqing",
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+      "sources": [
+        "https://www.safe.gov.cn/chongqing/2026/1008/3629.html",
+        "https://www.safe.gov.cn/chongqing/file/file/20261008/c77a12926ced4111becf57ffa4a392d5.xlsx",
+        "https://cqspb.gov.cn/bm/qsww_63873/sy_63874/bmdt_63876/202606/t20260615_15752221.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到观音桥星光68广场二期B区一楼总服务台附近兑换外币现钞。",
+      "intro_short_en": "Exchange foreign cash by the main desk on Level 1, Zone B, at Starlight 68.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.579175,
+          "lng": 106.530925
+        },
+        "amap_id": "B0M6VLKSSX",
+        "amap_name": "携程外币兑换观音桥店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "重庆外汇局9月30日名录附件列观音桥星光68 B区L1总服务台，6月区府资料确认可供入境旅客换现钞。真实高德 B0M6VLKSSX 同名且同商场二期B区L1。沿街门牌分别为66号和68号，旅客地址使用双方一致的商场、分区、楼层和服务台。"
+      }
+    },
+    {
       "id": "pl_cq_service_124b3845bbe3",
       "city": "chongqing",
       "category": "service",
