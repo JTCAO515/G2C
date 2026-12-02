@@ -16646,14 +16646,15 @@
         "official_url": "https://www.ynmuseum.org/",
         "sources": [
           "https://www.ynmuseum.org/",
-          "https://www.yn12377.cn/c/2025-07-29/673726.shtml"
+          "https://www.yn12377.cn/c/2025-07-29/673726.shtml",
+          "https://www.ynmuseum.org/newslist/service.htm"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
-        "hours_zh": "09:00–17:00，16:30 停止入馆；周一闭馆。",
-        "hours_source": "https://www.ynmuseum.org/",
+        "hours_zh": "周二至周日09:00–17:00（16:30停止入馆），周一闭馆；节假日看馆方公告。",
+        "hours_source": "https://www.ynmuseum.org/newslist/service.htm",
         "ticket": {
           "booking": "required",
           "passport_required": null,
@@ -16661,13 +16662,13 @@
           "closed_weekdays": [
             1
           ],
-          "booking_channel_zh": "支付宝云南省博物馆或微信数字云博小程序",
-          "booking_url": null
+          "booking_channel_zh": "个人：云南省博物馆微信公众号回复「预约」；团队：馆方电话0871-67286223。",
+          "booking_url": "https://www.ynmuseum.org/newslist/service.htm"
         },
         "intro_short_zh": "通过古滇器物和展览认识云南历史",
         "intro_short_en": "Artifacts from ancient Dian and other galleries introduce Yunnan history",
-        "intro_long_zh": "通过古滇器物和展览认识云南历史。展厅面积大，可优先安排自己想看的时代或地方专题。",
-        "intro_long_en": "Artifacts from ancient Dian and other galleries introduce Yunnan history. Choose an era or a regional theme first to make the large galleries easier to explore.",
+        "intro_long_zh": "可从古滇青铜器看起，再选感兴趣的地域专题。个人参观先在云南省博物馆微信公众号查询预约，团队联系馆方。",
+        "intro_long_en": "Start with bronzes from the ancient Dian kingdom, then choose a regional gallery. Use the museum’s official WeChat account for individual reservations. Groups should contact the museum.",
         "visit_minutes": null,
         "best_time_zh": null
       },

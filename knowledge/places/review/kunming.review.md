@@ -215,7 +215,7 @@
 - attraction/museum · main · 分数 48 · 官渡区
 - 高德：名称一致（云南省博物馆，广福路6393号，24.949455,102.753517）
 - 简介：通过古滇器物和展览认识云南历史 / Artifacts from ancient Dian and other galleries introduce Yunnan history
-- 开放时间：09:00–17:00，16:30 停止入馆；周一闭馆。
+- 开放时间：周二至周日09:00–17:00（16:30停止入馆），周一闭馆；节假日看馆方公告。
 - 来源：https://www.ynmuseum.org/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
