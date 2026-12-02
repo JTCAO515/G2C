@@ -193,32 +193,38 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
 type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: string; fact_issue?: string } & Record<string, unknown>;
 
 export async function runRound(question: Question, settings: Settings): Promise<string> {
-  // The production group plays every round; reference models take turns, least-played first.
-  // Contestants whose provider key is not set sit out instead of failing.
-  const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => available(c.model));
+  // The production group plays every round; reference models take turns, least-played first. Contestants whose
+  // provider key is not set, or whose model has used its daily call limit, sit out instead of failing.
+  const used = await callsToday();
+  const underLimit = (model: string) => (used.get(model) ?? 0) < settings.dailyCallLimit;
+  const playable = (model: string) => available(model) && underLimit(model);
+  const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => playable(c.model));
   const ref = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
      where c.enabled and c.grp = 'ref' group by c.id order by count(a.id) asc, random()`,
-  )).filter((c) => available(c.model)).slice(0, settings.refPerRound);
+  )).filter((c) => playable(c.model)).slice(0, settings.refPerRound);
   // Trials (format / thinking depth) take turns the same way; each brings its baseline into the round, so every
   // trial answer has a same-question, same-jury baseline answer to be compared with. Trials share each model's
   // daily call limit with the live Lio and the references (qwen3.8-flash is the live model), so they sit out once
   // their model or their baseline's model has used TRIAL_SHARE of it: the rest of the day is kept for those.
-  const used = await callsToday();
   const underTrialShare = (model: string) => (used.get(model) ?? 0) < settings.dailyCallLimit * TRIAL_SHARE;
   const trials = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
      where c.enabled and c.grp = 'trial' group by c.id order by count(a.id) asc, random()`,
   )).filter((c) => available(c.model) && underTrialShare(c.model)).slice(0, settings.trialPerRound ?? 0);
-  const playing = [...prod, ...ref];
+  // Seats: production first, then each trial with its baseline, then references fill what is left. With many
+  // production prompt variants the references alone used to fill all 16 seats and the trials never played.
+  const playing = [...prod];
+  const seat = (c: Contestant) => { if (!playing.some((p) => p.id === c.id)) playing.push(c); };
   for (const t of trials) {
-    if (t.baseline && !playing.some((c) => c.id === t.baseline)) {
-      const base = await one<Contestant>(`select * from contestants where id = $1 and enabled`, [t.baseline]);
-      if (!base || !available(base.model) || !underTrialShare(base.model)) continue; // no baseline to compare with: the trial sits this round out
-      playing.push(base);
-    }
-    playing.push(t);
+    const base = playing.find((c) => c.id === t.baseline) ?? ref.find((c) => c.id === t.baseline)
+      ?? (t.baseline ? await one<Contestant>(`select * from contestants where id = $1 and enabled`, [t.baseline]) : undefined);
+    if (!base || !available(base.model) || !underTrialShare(base.model)) continue; // no baseline to compare with: the trial sits this round out
+    const needed = (playing.some((c) => c.id === base.id) ? 0 : 1) + 1;
+    if (playing.length + needed > LABELS.length) break;
+    seat(base); seat(t);
   }
+  for (const r of ref) if (playing.length < LABELS.length) seat(r);
   const contestants = playing.slice(0, LABELS.length);
   if (!contestants.length) throw new Error('没有启用的选手');
   const judges = pickJudges(settings);
