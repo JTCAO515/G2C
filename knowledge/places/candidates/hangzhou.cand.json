@@ -1940,43 +1940,49 @@
     {
       "id": "pl_hz_exp_hubin_music_fountain",
       "source_file": "C10/hangzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_hz_exp_hubin_music_fountain",
         "city": "hangzhou",
         "category": "experience",
         "tier": "main",
         "name_zh": "西湖湖滨音乐喷泉",
-        "name_en": "West Lake Musical Fountain at Hubin",
-        "aliases_zh": [],
-        "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "name_en": "West Lake Musical Fountain",
+        "aliases_zh": [
+          "杭州西湖风景名胜区-音乐喷泉",
+          "西湖音乐喷泉"
+        ],
+        "aliases_en": [
+          "West Lake Musical Fountain at Hubin"
+        ],
+        "address_zh": "上城区西湖湖滨三公园",
+        "address_en": "Hubin No. 3 Park, Shangcheng District",
+        "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://hznews.hangzhou.com.cn/chengshi/content/2026-08/28/content_9292490.htm"
+            "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm"
           ]
         },
-        "official_url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-08/28/content_9292490.htm",
+        "official_url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm",
         "sources": [
-          "https://hznews.hangzhou.com.cn/chengshi/content/2026-08/28/content_9292490.htm",
-          "https://hznews.hangzhou.com.cn/chengshi/content/2026-09/14/content_9306443.htm"
+          "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm",
+          "https://eng.hangzhou.gov.cn/art/2025/4/22/art_811217_58876518.html",
+          "https://hznews.hangzhou.com.cn/chengshi/content/2026-10/09/content_9330469.htm"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在湖滨看水柱和音乐配合。",
-        "intro_short_en": "Watch the musical fountain from the Hubin shore.",
-        "intro_long_zh": "景区确认喷泉恢复常规喷放。日期、场次会受天气和管理安排影响，可和湖滨散步一起规划。",
-        "intro_long_en": "Combine the fountain with an evening by the lake. Check the day’s operation rather than relying on a fixed showtime.",
+        "intro_short_zh": "在西湖东岸看水柱随音乐起落。",
+        "intro_short_en": "Watch jets of water move to music on West Lake’s eastern shore.",
+        "intro_long_zh": "沿湖滨步道走到三公园，看湖面上的水柱随音乐起落。喷放可能因天气调整，出发前查当日公告。",
+        "intro_long_en": "Walk the Hubin promenade to No. 3 Park, where the fountain plays just offshore. Check the day’s notice because weather can change the schedule.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -1995,7 +2001,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFG977HY",
@@ -2024,19 +2030,17 @@
         ]
       },
       "score": {
-        "total": 28,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 4
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_hz_exp_hz_silk_sericulture_gallery",
@@ -3013,43 +3017,48 @@
     {
       "id": "pl_hz_exp_qiaoxi_living_crafts",
       "source_file": "C10/hangzhou-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_hz_exp_qiaoxi_living_crafts",
         "city": "hangzhou",
         "category": "experience",
         "tier": "main",
         "name_zh": "桥西手工艺活态展示体验",
-        "name_en": "Living Craft Visit in the Qiaoxi Canal District",
-        "aliases_zh": [],
-        "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "name_en": "Hangzhou Living Crafts Museum",
+        "aliases_zh": [
+          "手工艺活态馆",
+          "杭州手工艺活态馆"
+        ],
+        "aliases_en": [
+          "Living Craft Visit in the Qiaoxi Canal District"
+        ],
+        "address_zh": "拱墅区桥弄街10号（拱宸桥西岸）",
+        "address_en": "10 Qiaonong Street, Gongshu District",
+        "district_zh": "拱墅区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219624.htm"
+            "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html"
           ]
         },
-        "official_url": "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219624.htm",
+        "official_url": "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
         "sources": [
-          "https://ywhz.hangzhou.com.cn/gmwy/content/content_6219624.htm",
-          "https://www.gongshu.gov.cn/col/col1229602407/art/2026/art_485cf2af008c490780daadcb310703ce.html"
+          "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
+          "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "从拱宸桥西岸旧厂区认识杭州工艺。",
-        "intro_short_en": "Discover Hangzhou craft in former factories beside the canal.",
-        "intro_long_zh": "馆群介绍把手工艺活态展示馆单列。请核具体建筑与活动，避免把几个馆的票和课程看成通用。",
-        "intro_long_en": "Pair a canal walk with a craft visit across the bridge. Check which venue offers the activity you want.",
+        "intro_short_zh": "到拱宸桥西岸的旧纱厂试做杭州手艺。",
+        "intro_short_en": "Try a Hangzhou craft in a former cotton mill west of Gongchen Bridge.",
+        "intro_long_zh": "馆在拱宸桥西岸，由通益公纱厂的厂房改建。可看手艺人示范竹编和油纸伞制作，想动手可先向馆方确认当天课程。",
+        "intro_long_en": "Across Gongchen Bridge, the former cotton mill houses craft demonstrations such as bamboo weaving and oil-paper umbrella making. Ask the venue which workshops are running that day.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -3068,7 +3077,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFH0RBSJ",
@@ -3097,19 +3106,17 @@
         ]
       },
       "score": {
-        "total": 28,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 4
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_hz_exp_wangxingji_fan_painting",

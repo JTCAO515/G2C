@@ -139,7 +139,13 @@ struct LioPlaceCatalogTests {
         #expect(!hotels.isEmpty)
         #expect(hotels.allSatisfy { $0.isDevelopment && $0.extras.acceptsForeigners == true })
         #expect(LioStayFilter(band: .under500).apply(to: catalog).allSatisfy { $0.extras.priceBand == .under500 })
-        #expect(Set(hotels.compactMap(\.place.city)).isSubset(of: Set(LioStayFilter.cities.map(\.id))))
+        #expect(hotels.allSatisfy { $0.place.city?.isEmpty == false })
+        // The development catalog can grow independently of the available city chips.
+        for city in Set(hotels.compactMap(\.place.city)) {
+            let expected = Set(hotels.filter { $0.place.city == city }.map(\.id))
+            let filtered = Set(LioStayFilter(city: city).apply(to: catalog).map(\.id))
+            #expect(filtered == expected, "Hotels for \(city) must be filterable by city ID.")
+        }
     }
 
     @Test func aPackWithAReviewedEntryIsNotUsed() throws {

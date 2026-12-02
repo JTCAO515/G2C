@@ -245,6 +245,71 @@
       }
     },
     {
+      "id": "pl_hz_exp_hubin_music_fountain",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "西湖湖滨音乐喷泉",
+      "name_en": "West Lake Musical Fountain",
+      "aliases_zh": [
+        "杭州西湖风景名胜区-音乐喷泉",
+        "西湖音乐喷泉"
+      ],
+      "aliases_en": [
+        "West Lake Musical Fountain at Hubin"
+      ],
+      "address_zh": "上城区西湖湖滨三公园",
+      "address_en": "Hubin No. 3 Park, Shangcheng District",
+      "district_zh": "上城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm"
+        ]
+      },
+      "official_url": "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm",
+      "sources": [
+        "https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm",
+        "https://eng.hangzhou.gov.cn/art/2025/4/22/art_811217_58876518.html",
+        "https://hznews.hangzhou.com.cn/chengshi/content/2026-10/09/content_9330469.htm"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在西湖东岸看水柱随音乐起落。",
+      "intro_short_en": "Watch jets of water move to music on West Lake’s eastern shore.",
+      "intro_long_zh": "沿湖滨步道走到三公园，看湖面上的水柱随音乐起落。喷放可能因天气调整，出发前查当日公告。",
+      "intro_long_en": "Walk the Hubin promenade to No. 3 Park, where the fountain plays just offshore. Check the day’s notice because weather can change the schedule.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.253911,
+          "lng": 120.161115
+        },
+        "amap_id": "B0FFG977HY",
+        "amap_name": "杭州西湖风景名胜区-音乐喷泉",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。西湖水域管理处2026年度项目确认湖滨三公园点位，杭州市英文官网确认演出名称与形式，2026年10月发布的秋冬安排确认常规运营。高德 B0FFG977HY 为西湖景区内该音乐喷泉，位置在龙翔桥地铁站西侧湖滨，同一对象。"
+      }
+    },
+    {
       "id": "pl_hz_exp_hz_songcheng_stage",
       "city": "hangzhou",
       "category": "experience",
@@ -363,6 +428,70 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "官网列茶学堂体验项目，近期国际代表团在同一双峰馆区参加茶礼活动；高德双峰馆与官方龙井路88号吻合，排除翁家山龙井馆。 馆方公开双峰馆址及馆区开放时段，茶学堂课程按活动报名时间，未把展馆时间写成课堂时间。"
+      }
+    },
+    {
+      "id": "pl_hz_exp_qiaoxi_living_crafts",
+      "city": "hangzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "桥西手工艺活态展示体验",
+      "name_en": "Hangzhou Living Crafts Museum",
+      "aliases_zh": [
+        "手工艺活态馆",
+        "杭州手工艺活态馆"
+      ],
+      "aliases_en": [
+        "Living Craft Visit in the Qiaoxi Canal District"
+      ],
+      "address_zh": "拱墅区桥弄街10号（拱宸桥西岸）",
+      "address_en": "10 Qiaonong Street, Gongshu District",
+      "district_zh": "拱墅区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html"
+        ]
+      },
+      "official_url": "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
+      "sources": [
+        "https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html",
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到拱宸桥西岸的旧纱厂试做杭州手艺。",
+      "intro_short_en": "Try a Hangzhou craft in a former cotton mill west of Gongchen Bridge.",
+      "intro_long_zh": "馆在拱宸桥西岸，由通益公纱厂的厂房改建。可看手艺人示范竹编和油纸伞制作，想动手可先向馆方确认当天课程。",
+      "intro_long_en": "Across Gongchen Bridge, the former cotton mill houses craft demonstrations such as bamboo weaving and oil-paper umbrella making. Ask the venue which workshops are running that day.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.318722,
+          "lng": 120.138618
+        },
+        "amap_id": "B0FFH0RBSJ",
+        "amap_name": "手工艺活态馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。杭州市文旅官方手册列桥弄街10号，拱墅区2026年8月文旅发布确认桥西原通益公纱厂2号与3号厂房及手作体验。高德 B0FFH0RBSJ 同一场馆、门牌10-1号。预约、语言和价格随活动保留未确认。"
       }
     },
     {

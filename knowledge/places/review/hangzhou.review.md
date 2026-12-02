@@ -377,6 +377,22 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 西湖湖滨音乐喷泉 · West Lake Musical Fountain  `pl_hz_exp_hubin_music_fountain`
+- experience/show · main · 分数 45 · 上城区
+- 高德：名称一致（杭州西湖风景名胜区-音乐喷泉，杭州西湖风景名胜区内(龙翔桥地铁站出入口步行260米)，30.253911,120.161115）
+- 简介：在西湖东岸看水柱随音乐起落。 / Watch jets of water move to music on West Lake’s eastern shore.
+- 开放时间：—
+- 来源：https://www.ccgp.gov.cn/cggg/dfgg/gkzb/202607/t20260730_27039599.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 桥西手工艺活态展示体验 · Hangzhou Living Crafts Museum  `pl_hz_exp_qiaoxi_living_crafts`
+- experience/craft · main · 分数 45 · 拱墅区
+- 高德：名称一致（手工艺活态馆，桥弄街10-1号，30.318722,120.138618）
+- 简介：到拱宸桥西岸的旧纱厂试做杭州手艺。 / Try a Hangzhou craft in a former cotton mill west of Gongchen Bridge.
+- 开放时间：—
+- 来源：https://www.gongshu.gov.cn/col/col1228925/art/2026/art_dd30040c23db49b1a90657433908882e.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 杭州钱江新城万豪酒店 · Hangzhou Marriott Hotel Qianjiang  `pl_hz_marriott_qianjiang`
 - hotel/international_brand · main · 分数 45 · 区未知
 - 高德：名称相近（杭州钱江新城万豪酒店大堂吧，剧院路399号钱江新城万豪酒店2层距地铁4号线江锦路站D口850M，30.245744,120.217562）
@@ -421,6 +437,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 吴山夜市 · Wushan Night Market  `pl_hz_wushan_night_market_shop`
 - shopping/market · main · 分数 41 · 上城区
 - 高德：名称一致（吴山夜市，仁和路(龙翔桥地铁站D口步行490米)，30.252874,120.168345）
@@ -437,8 +455,6 @@
 - 来源：https://www.zjam.org.cn/Site/news/intro/notice.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 3 批
 
 ### 杭州法云安缦 · Amanfayun  `pl_hz_amanfayun_lingyin`
 - hotel/international_brand · main · 分数 40 · 区未知
@@ -644,6 +660,8 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 湖滨银泰in77 · Hubin Intime in77  `pl_hz_hubin_intime_in77`
 - shopping/mall · main · 分数 36 · 上城区
 - 高德：名称相近（杭州湖滨银泰in77，延安路258号(龙翔桥地铁站C口步行200米)，30.25283,120.163749）
@@ -659,8 +677,6 @@
 - 开放时间：—
 - 来源：https://www.capitaland.com/cn/zh/shop/malls-listing/rafflescityhangzhou-copy.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 4 批
 
 ### 百年渔场嵊泗海鲜面（杭州萧山机场T4店） · Bainian Yuchang Shengsi Seafood Noodles, Hangzhou Airport T4  `pl_hz_bainian_yuchang_hgh_t4`
 - food/local_cuisine · main · 分数 35 · 萧山区
@@ -855,6 +871,8 @@
 - 来源：https://www.hzairport.com/media/detail/id/6115.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### 中国银行杭州九堡支行 · —  `pl_hz_service_380571f83db7`
 - service/exchange · main · 分数 33 · 上城区
 - 高德：只是第一条结果，请核对（中国银行(九堡支行)，九盛路9号，30.309699,120.260112）
@@ -872,8 +890,6 @@
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/556/557/index_124_2.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 5 批
 
 ### 杭州萧山机场 T4 行李寄存 · Hangzhou Xiaoshan Airport Terminal 4 Luggage Storage  `pl_hz_service_827cbe009b23`
 - service/luggage · main · 分数 33 · 萧山区
@@ -1063,6 +1079,8 @@
 - 来源：https://www.ehangzhou.gov.cn/2025-11/19/c_295872.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 6 批
+
 ### 太子湾公园 · Taiziwan Park  `pl_hz_taiziwan`
 - attraction/park · main · 分数 30 · 区未知
 - 高德：名称相近（太子湾公园-九曜山，虎跑路(近太子湾公园)，30.2203,120.14184）
@@ -1079,8 +1097,6 @@
 - 开放时间：—
 - 来源：https://www.hzytfd.com/
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 6 批
 
 ### 岳王庙 · Yue Fei Temple  `pl_hz_yuewangmiao`
 - attraction/history · main · 分数 30 · 区未知
@@ -1107,30 +1123,12 @@
 - 来源：https://www.96225.com/service/merchant_searchMerInfo.action?ishit=1&mer.mermerchantid=00000000596e67480159d3a1af670119
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 西湖湖滨音乐喷泉 · West Lake Musical Fountain at Hubin  `pl_hz_exp_hubin_music_fountain`
-- experience/show · main · 分数 28 · 区未知
-- 高德：只是第一条结果，请核对（杭州西湖风景名胜区-音乐喷泉，杭州西湖风景名胜区内(龙翔桥地铁站出入口步行260米)，30.253911,120.161115）
-- 简介：在湖滨看水柱和音乐配合。 / Watch the musical fountain from the Hubin shore.
-- 开放时间：—
-- 来源：https://hznews.hangzhou.com.cn/chengshi/content/2026-08/28/content_9292490.htm
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 中国丝绸博物馆蚕桑织造工艺体验 · Silk Weaving and Sericulture at China National Silk Museum  `pl_hz_exp_hz_silk_sericulture_gallery`
 - experience/craft · main · 分数 28 · 区未知
 - 高德：只是第一条结果，请核对（中国丝绸博物馆，玉皇山路73-1号(近南山路)，30.22287,120.151292）
 - 简介：在常设展看蚕茧如何变成丝织物。 / Trace silk from cocoon to loom in the permanent gallery.
 - 开放时间：—
 - 来源：https://www.chinasilkmuseum.com/zz/info_17.aspx?itemid=31423
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 桥西手工艺活态展示体验 · Living Craft Visit in the Qiaoxi Canal District  `pl_hz_exp_qiaoxi_living_crafts`
-- experience/craft · main · 分数 28 · 区未知
-- 高德：只是第一条结果，请核对（手工艺活态馆，桥弄街10-1号，30.318722,120.138618）
-- 简介：从拱宸桥西岸旧厂区认识杭州工艺。 / Discover Hangzhou craft in former factories beside the canal.
-- 开放时间：—
-- 来源：https://ywhz.hangzhou.com.cn/gmwy/content/content_6219624.htm
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
