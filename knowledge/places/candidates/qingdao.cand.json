@@ -422,8 +422,7 @@
         },
         "official_url": "https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml",
         "sources": [
-          "https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml",
-          "https://qingdao.sdnews.com.cn/xwzx/202509/t20250920_4580389.htm"
+          "https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -467,11 +466,11 @@
         ]
       },
       "score": {
-        "total": 46,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 10,
+          "sources": 5,
           "complete": 4,
           "amap": 20
         },

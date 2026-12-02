@@ -297,14 +297,6 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 鲍岛堂厨 · Baodao Tangchu  `pl_qd_baodao_tangchu`
-- food/local_cuisine · main · 分数 46 · 市北区
-- 高德：名称一致（鲍岛堂厨，李村路芝罘路交叉口(中山路地铁站A口步行210米)，36.073025,120.321425）
-- 简介：在大鲍岛芝罘路的里院餐厅分尝青岛菜 / Share Qingdao dishes in a courtyard restaurant on Zhifu Road
-- 开放时间：—
-- 来源：https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 春和楼（中山路总店） · Chunhe Lou (Zhongshan Road Flagship)  `pl_qd_chunhe_lou_zhongshan`
 - food/local_cuisine · main · 分数 46 · 市南区
 - 高德：名称一致（春和楼(中山路总店)，中山路146号(中山路地铁站D口步行270米)，36.070815,120.318405）
@@ -437,8 +429,6 @@
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260109_10439939.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
 ### 浮山森林公园 · Fushan Forest Park  `pl_qd_fushan`
 - attraction/park · main · 分数 43 · 区未知
 - 高德：名称一致（浮山森林公园，银川西路，36.08929,120.433328）
@@ -447,6 +437,8 @@
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260903_10721472.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 3 批
 
 ### 鲁迅公园 · Lu Xun Park  `pl_qd_luxun_gongyuan`
 - attraction/park · main · 分数 43 · 区未知
@@ -536,6 +528,14 @@
 - 开放时间：—
 - 来源：https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 鲍岛堂厨 · Baodao Tangchu  `pl_qd_baodao_tangchu`
+- food/local_cuisine · main · 分数 41 · 市北区
+- 高德：名称一致（鲍岛堂厨，李村路芝罘路交叉口(中山路地铁站A口步行210米)，36.073025,120.321425）
+- 简介：在大鲍岛芝罘路的里院餐厅分尝青岛菜 / Share Qingdao dishes in a courtyard restaurant on Zhifu Road
+- 开放时间：—
+- 来源：https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国银行青岛夏庄支行 · —  `pl_qd_service_0e404763e265`
