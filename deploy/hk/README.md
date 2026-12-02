@@ -307,6 +307,7 @@ API和worker都使用独立cj_m1_runtime登录，每次连接校验前后身份�
 原ACCOUNT-ADMISSION@2在API和worker前台启用，不能重建退休账号。
 
 `CJ_BETA_DB_POOL_SIZE=4` 可在香港合成环境启用每进程有界的运行角色连接池，允许 1–8 条。
+`CJ_BETA_DB_POOL_LARGE=1`（默认关）把上限放到 32：一次 Lio run 峰值约占 7 条连接，池 ≤8 时 `CJ_WORKER_SCOPE_CONCURRENCY` 的有效值永远是 1，池 28 才能同时跑 4 个账号；api 与 worker 各自一个池，合计要小于 PG 的 `max_connections`（默认 100）。
 省略时逐次新建连接。每次借用仍在 5432 session 模式核实际 TLS 与身份，执行 DISCARD ALL，
 并确认 scope 已清空。事务入口重新绑定 LOCAL scope，原签名 release 与撤权查询每次重新核对。
 跨事务持有的 worker advisory lock 使用独立物理连接。operator、cleanup 及备份角色不入运行连接池。
@@ -332,6 +333,8 @@ OSS固定香港内部HTTPS端点、私有/AES256、backups/前缀，SDK自动重
 每个文件先持久INTENT，回执丢失后只HEAD核原对象。缺失/不一致保持UNKNOWN，不重发PUT。
 每日阶段持久化，未完成的原检查点先查原制品和数据库identity，不再导出第二份冒充恢复成功。
 桶30天生命周期需按已授权能力核实，实际到期删除需经过30天，不以配置截图冒充实际删除。
+
+在线日备（#2245，开关默认关）：`common.env` 里有确切的一行 `CJ_BACKUP_ONLINE=1` 时，日备不停 api 和 worker。导出轮询取得会话级排他 release 屏障，取得后先确认没有 `status='running'` 的 run（有就放开，2 秒后重试），然后才建目录、开启快照、COPY、核对、`pg_dump`、轮换；`latest.json` 和 `release.json` 写完才放开屏障。开关打开时，部署门禁也在共享屏障下比对 release。300 秒内等不到空闲时，什么都不改，`backup.py` 以 75 退出并告警 `beta_backup_online_timeout`，脚本告警 `beta_backup_online_timeout_fallback_offline` 后改走原停服导出（停服导出一律带 `-e CJ_BACKUP_ONLINE=0`）。其他失败照旧做 release 读回、不停服。主机侧的 `daily-backup.sh` 要随这次改动同步（#2243）。启用前先在香港手动触发一次，核对屏障持有时间（日志 `online_backup_release_barrier`）、release 回读、OSS 上传和 manifest；另查是否有长期不收尾的 running 记录，否则会每天都退回停服。
 
 B 单独更新日备实现时，使用通过同一精确 CI 和 R 审查的 amd64 operator 镜像。暂停 timer，等原 backup service 退出，再安装已审 `daily_backup_image.py`、`daily-backup.sh` 和 `compose.backup-image.yaml`，最后原子安装 `/srv/g2c-beta/backup.image`（root:0600）。文件一行，依次为 `g2c-beta-operator:<40位source>`、空格和 `sha256:<64位image ID>`。脚本在停 writer 前核文件归属、写权限、image ID、架构和 source。选中独立镜像时，停止 writer 前先读回备份专用 Compose 的实际镜像 ID 和禁止拉取策略。原日备与签名 release 回读均以该 image ID 和 `pull_policy: never` 启动。保留原 `compose.env`、PostgreSQL 容器和账本。恢复原 timer 后按下一次原日备核签名状态。需要回退时，同样等当前任务结束后恢复原文件。无该文件时沿用默认 operator 选择器。
 
@@ -715,6 +718,13 @@ docker compose --env-file /srv/g2c-beta/compose.env -f /srv/g2c-beta/deploy/hk/c
 - 中断：用同一镜像运行 `--resume-schemaN`，只对同一个 intent 对账。
 - 回滚 N → N-1：先用新镜像跑只读核对 `python -B -m deploy.hk.demo_schema --check-rollback N`。它解析迁移 N 的 down 脚本，逐表统计其中 `DROP TABLE` 各表的行数，有任何一行就报错退出。以下几种情况也报错：文件里 `DROP TABLE` 出现的次数（不分大小写、不管空白和换行、包括 DO 块和注释）不等于单行 `DROP TABLE [public.]名字;` 的条数；出现 `DROP SCHEMA`、`DROP OWNED`、`DROP DATABASE`、`TRUNCATE` 或 `DELETE FROM`。报错时停下来找统筹转 JT，不能执行 down，因为这会删除香港真实用户数据。down 脚本删掉的列由各迁移自己的 down 守卫保护，这个核对不管列。核对通过后，执行 `migrate.down` 到 N-1，再换回 N-1 的镜像。和 59 那一节一样，要把 `demo-schemaN` 的 anchor 和备份目录改名归档（不删除），并恢复 N-1 的 release 和备份基准，否则以后再升到 N 会被拒绝。
 - 本地演练：`scripts/hk_demo_local_check.py` 在 main 还没有 0060 时，用一个只含一张表的合成 0060 演练。覆盖前置条件拒绝（包括 59 缺 `from_version`）、各处中断续跑、二次应用拒绝、NOLOGIN、回滚核对拒绝，以及 down 到 59。main 有了真 0060 以后，自动改用真的 0060。
+
+#### schema62：Demo 延期期（草稿，日期待 JT 定）
+
+- 0062 放宽 `cj_demo_invitation_shape` 的上界；同一步（`--target 62` 与 `--resume-schema62`）在事务里给**已在 Demo 名单、且已有第一期账本的账号**补延期期的账本（`deploy/hk/demo_period_extension.py`）；名单外账号、名单里从未 bootstrap 的账号不建，已有账本限额不同就拒绝，不重置。第一期账本已通过 native4 资格的账号，延期期账本同样建成 format 2 并写资格行；没有资格的保持 format 1，之后由 native4 的 qualify 一并处理。
+- 账本键含 `period_end`：第一期永远到 `hk_demo_first_period_end`（2027-01-01），只有延期期到 `hk_demo`。每个账号延期期拿一份新的同额配额（等 JT 确认）。
+- **跨过 2027-01-01 00:00+08 要重启 api 和 worker**：运行时只在启动时按当时的时间选当期（`Runtime.load`），不重启则仍拿第一期，`period_closed`。仓库里唯一的自动重启是 03:00+08 的日备（先停 api/worker，结束后无论成败都拉起），所以不手动重启的话 00:00–03:00 Demo 不可用，03:00 之后随日备恢复；当天 `oss_backup` 已到期，备份可能失败，不要依赖它。
+- 回滚预检 `--check-rollback 62` 只认 `DROP TABLE`，对 0062 不会提示；0062 的 down 在有邀请期晚于 2027-01-01 时拒绝，先确认再回滚。延期期账本在 down 后保留为无人引用的数据，再次执行本步是幂等的。
 
 ### Native4 accounting schema55
 

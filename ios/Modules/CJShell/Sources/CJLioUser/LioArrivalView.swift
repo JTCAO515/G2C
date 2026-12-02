@@ -38,7 +38,7 @@ struct LioArrivalView: View {
             .padding(.vertical, 18)
         }
         .background(LioTheme.paper)
-        .navigationTitle(language.text("Arrival Mode", "落地模式"))
+        .navigationTitle(LioNaming.arrivalDay.text(language))
         .navigationBarTitleDisplayMode(.inline)
     }
 

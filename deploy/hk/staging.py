@@ -145,20 +145,35 @@ def state(connection,tables):
     return result
 
 
-def dump(source,tables,destination,schema_root):
-    """Source is the caller's checked session and repeatable-read transaction."""
+def apply_files(config,schema_root,*files):
+    command=[str(PG17/'psql'),'--no-psqlrc','--single-transaction','--set=ON_ERROR_STOP=1']
+    for file in files:command+=['--file='+str(Path(schema_root)/file)]
+    subprocess.run(command,env=environment(config),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=120)
+
+
+def prepare(config,schema_root):
+    """Empty roles and pre-data schema on a fresh cluster; reads nothing from any source."""
+    apply_files(config,schema_root,'roles.sql','pre-data.sql')
+
+
+def dump(source,tables,destination,schema_root,*,prepared=None):
+    """Source is the caller's checked session and repeatable-read transaction.
+
+    ``prepared`` (online backup only): a fresh cluster() the caller already ran prepare() on, so that
+    initdb, start-up and the empty pre-data schema happen before the caller takes the release barrier.
+    """
     schema_root=Path(schema_root);profile=schema.load(schema_root)
     if tables!=profile['tables']:raise ValueError('exact_staging_application_inventory_required')
     expected=state(source,tables)
     names=sequence_names(source)
     if names!=profile['sequences']:raise ValueError('exact_staging_sequence_inventory_required')
     sequences=sequence_state(source,names)
-    with cluster() as config:
-        def apply(*files):
-            command=[str(PG17/'psql'),'--no-psqlrc','--single-transaction','--set=ON_ERROR_STOP=1']
-            for file in files:command+=['--file='+str(schema_root/file)]
-            subprocess.run(command,env=environment(config),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=120)
-        apply('roles.sql','pre-data.sql')
+    with cluster() if prepared is None else nullcontext(prepared) as config:
+        def apply(*files):apply_files(config,schema_root,*files)
+        if prepared is None:apply('roles.sql','pre-data.sql')
+        else:
+            registered=ACTIVE_CLUSTERS.get(config['host'])
+            if registered is None or registered[2]:raise ValueError('current_process_owned_fresh_PG17_cluster_required')
         with psycopg.connect(**config) as target:
             target.execute("SET TIME ZONE 'UTC'")
             for table in business_tables(tables):
