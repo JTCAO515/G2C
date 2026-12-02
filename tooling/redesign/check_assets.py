@@ -1,6 +1,7 @@
 """Validate the R1 image registry and measure a bundled image's average sRGB color."""
 
 import argparse
+from hashlib import file_digest
 import json
 from pathlib import Path
 import re
@@ -23,6 +24,26 @@ LIMITS = {"cover": 220_000, "idea": 70_000, "option": 30_000, "howto": 45_000,
           "sticker": 90_000, "launch": 90_000}
 SIZE = {"idea": (1024, 768), "option": (512, 512), "howto": (768, 768),
         "sticker": (1024, 1024)}
+# JT approved extra bundle space for these exact original PNGs in #2170.
+RA4_APPROVAL = "JT 2026-12-02"
+RA4_ORIGINALS = {
+    "lio.eyes.closed": "ee1af0e8e6f93cf3ed6f329bf758d7dc780ed6c6d289b17cbee3f4a22fcced53",
+    "lio.eyes.half": "7f49da7a998ccb6d7e6c079068e449cd0c837142137535a02f7cdcad2edd258e",
+    "lio.eyes.open": "15574854c04e5e3880b7d5498e5e00d02aa97abf946afcce0bae654308000e85",
+    "lio.eyes.smile": "4986c66274b769caeb33526c1491c13545fc3786d9e005e98f8a5ad50eaa4e77",
+    "lio.sticker.hello": "078378de54dd4d1a50eb7d9c4c1b6201be1ab37f5a0d45c1ad29d4c84ca630e4",
+    "lio.sticker.think": "2037b4d89c23a355b43016e88419c1b3a3226e98259061e0f3c2037ac460c3df",
+    "lio.sticker.found": "219bbff4c1b48c925ac59a45d614a1d12d475b8cb57863dac2d91c89ad044d5f",
+    "lio.sticker.stamp": "94af5497482ee8a4941cd43cc6468d0a06ceaf725be280493185ee7f369b135f",
+    "lio.sticker.oops": "31becfa3ec6554b0b4daff4e5f492a4bc97ed9f87555134b94fb0486904cb6af",
+    "lio.sticker.sleep": "1a6f319cbc31522dc8b3b5d736b3fee08f6987f5e63fd1418b7c66e186dbe642",
+    "lio.sticker.eat": "58d72e1f3b38cef2974028088cec13bd37bc67ce63459b3d97da5717bbf77fa6",
+    "lio.sticker.walk": "8a3b889c9a179d7ae3a32d5a413848ca7a1ff77d9ef6d04827da398938bca528",
+    "lio.sticker.photo": "9fe490b6268d04108c0d425a713ec653536eb216c701f42bfb643eff3106575d",
+    "lio.sticker.cheer": "e46a182456a0dee637b8dc28e1225a1998531f89fc16515c069ea159d8820768",
+    "lio.sticker.night": "8af5efa7db21e2de7309c53f7047876dfbcf33533091dc767ec312d00e86d708",
+    "lio.sticker.rain": "86386f3c7696b98eb3a56d0eb335ac17ce88d26d9581c6563e680ab6dec19b5d",
+}
 FIXTURE_ID = "fixture.ra1.placeholder"
 REQUIRED_FIELDS = {"id", "kind", "city", "asset", "width", "height", "dominant",
                    "alt_zh", "alt_en", "hook_zh", "hook_en", "prompt", "tool",
@@ -105,7 +126,14 @@ def validate_image(imageset, row):
     if {path.name for path in imageset.iterdir()} != {"Contents.json", filename}:
         raise ValueError(f"{asset_id}: unregistered resource in {imageset.name}")
     size_bytes = image_path.stat().st_size
-    if size_bytes > LIMITS[row["kind"]]:
+    original_digest = RA4_ORIGINALS.get(asset_id)
+    if original_digest is not None:
+        if row["kind"] != "sticker" or row["approved_by"] != RA4_APPROVAL:
+            raise ValueError(f"{asset_id}: expected RA-4 approval and sticker kind")
+        with image_path.open("rb") as handle:
+            if file_digest(handle, "sha256").hexdigest() != original_digest:
+                raise ValueError(f"{asset_id}: bytes do not match the approved RA-4 original")
+    elif size_bytes > LIMITS[row["kind"]]:
         raise ValueError(f"{asset_id}: exceeds {LIMITS[row['kind']]} bytes ({size_bytes})")
 
     is_png = row["kind"] in {"sticker", "launch"}
@@ -164,6 +192,7 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
     ids = set()
     registered = set()
     total = 0
+    approved_originals_size = 0
     for row in rows:
         validate_entry(row)
         if row["id"] in ids:
@@ -174,6 +203,8 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
         image_path, size_bytes = validate_image(imageset, row)
         registered.update((image_path, imageset / "Contents.json"))
         total += size_bytes
+        if row["id"] in RA4_ORIGINALS:
+            approved_originals_size += size_bytes
     if assets:
         raise ValueError(f"unregistered catalog assets: {', '.join(sorted(assets))}")
     unregistered = sorted(
@@ -182,8 +213,9 @@ def validate(resources=RESOURCES, *, budget=BUDGET):
     )
     if unregistered:
         raise ValueError(f"unregistered resource files: {', '.join(unregistered)}")
-    if total > budget:
-        raise ValueError(f"bitmap budget exceeded: {total} > {budget} bytes")
+    standard_size = total - approved_originals_size
+    if standard_size > budget:
+        raise ValueError(f"bitmap budget exceeded: {standard_size} > {budget} bytes")
     return len(rows), total
 
 
@@ -202,7 +234,7 @@ def main():
             print(dominant(args.dominant))
         else:
             count, size = validate()
-            print(f"PASS: {count} assets, {size:,}/{BUDGET:,} bytes")
+            print(f"PASS: {count} assets, {size:,} bytes ({BUDGET:,}-byte budget plus approved RA-4 originals)")
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1

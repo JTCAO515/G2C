@@ -108,6 +108,9 @@ struct LioTripHome: View {
                             header(list)
                             if let now = list.now { nowCard(now, list, nowDate: nowDate) }
                         }
+                        if LioRedesignFlags.current[.share] {
+                            LioTodaysPageEntry(language: language, checklist: list, now: nowDate, timeZone: timeZone)
+                        }
                         // JT 2026-11-25: in China, today's plan sits right under "Now".
                         if list.showsScheduleFirst { schedule(list) }
                         ForEach(LioTripStage.allCases.filter { $0 >= list.phase.stage }, id: \.self) { stage in
@@ -338,7 +341,12 @@ struct LioTripHome: View {
             case .ended(let days):
                 nowText(language.text("Your trip has ended", "这趟旅行结束了"),
                         days.map { language.text("\($0) days in China. Start a new trip when you plan the next one.", "在中国的 \($0) 天结束了。下次出发前再开始新的旅行。") })
-                primary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                if LioRedesignFlags.current[.recap] {
+                    LioTripRecapEntry(language: language, checklist: list, timeZone: timeZone, ticks: model.ticks)
+                    secondary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                } else {
+                    primary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                }
             }
         }
         .padding(LioTheme.Spacing.md)

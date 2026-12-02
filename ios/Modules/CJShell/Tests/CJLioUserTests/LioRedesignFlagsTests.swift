@@ -16,7 +16,7 @@ struct LioRedesignFlagsTests {
         }
     }
 
-    @Test func releaseManifestKeepsAllRedesignFlagsOff() throws {
+    @Test func releaseManifestNamesOnlyKnownRedesignFlags() throws {
         let root = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -40,6 +40,10 @@ struct LioRedesignFlagsTests {
         let redesign = manifest.flags.filter { $0.setting.hasPrefix("G2C_RD_") }
         #expect(redesign.count == 17)
         #expect(Set(redesign.map(\.plist)) == Set(LioRedesignFlags.Flag.allCases.map(\.rawValue)))
-        #expect(manifest.release.on.isDisjoint(with: redesign.map(\.setting)))
+        // Which flags a TestFlight build turns on is JT's call per build: JT 2026-12-02 turned every R1 flag on
+        // for internal build 60 (#2136). The flags still default off everywhere else
+        // (everyFlagDefaultsOffAndAcceptsOnlyUppercaseYES); release.on may only name flags that exist.
+        let releasedRedesign = manifest.release.on.filter { $0.hasPrefix("G2C_RD_") }
+        #expect(releasedRedesign.isSubset(of: Set(redesign.map(\.setting))))
     }
 }
