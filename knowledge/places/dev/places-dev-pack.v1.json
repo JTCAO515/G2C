@@ -10438,65 +10438,6 @@
    }
   },
   {
-   "id": "pl_cd_anrenfupeng",
-   "city": "chengdu",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "成都安仁福朋喜来登酒店",
-   "name_en": "Four Points by Sheraton Chengdu, Anren",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "成都市安仁镇迎宾路198号",
-   "address_en": "198 Ying Bin Road, Anren, Chengdu, China 611331",
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/",
-    "https://www.marriott.com/en-us/destinations/china/chengdu.mi?pg=2",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/ctuaf-four-points-chengdu-anren/overview/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Fri, Dec 25 - Sat, Dec 26。 官网样本为每房每晚人民币 ¥350。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
-   "subcategory": "hotel",
-   "intro_short_zh": "安仁镇迎宾路的门店，适合给古镇单独留一晚。",
-   "intro_short_en": "An overnight option on Yingbin Road in Anren.",
-   "intro_long_zh": "如果不想把安仁只排成当天往返，可住迎宾路198号。万豪交通页列安仁客运站，酒店另有室内泳池。",
-   "intro_long_en": "Plan a separate overnight stop in Anren. The operator lists the town's bus station and has an indoor pool for time between outings.",
-   "star": null,
-   "price_band": "<500",
-   "hotel_class": "midscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "成都安仁福朋喜来登酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/"
-    ]
-   },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_anshun_langqiao",
    "city": "chengdu",
    "category": "attraction",
@@ -10859,52 +10800,6 @@
    }
   },
   {
-   "id": "pl_cd_cd_joy_city_shop",
-   "city": "chengdu",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "成都大悦城",
-   "name_en": "Chengdu Joy City",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "大悦路518号",
-   "address_en": null,
-   "district_zh": "武侯区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.grandjoy.com/detail/340.html",
-     "https://img.grandjoy.com/Uploads/Zlzd/File/2023/03/17/u6413e00325185.pdf"
-    ]
-   },
-   "official_url": "https://www.grandjoy.com/detail/340.html",
-   "sources": [
-    "https://www.grandjoy.com/detail/340.html",
-    "https://img.grandjoy.com/Uploads/Zlzd/File/2023/03/17/u6413e00325185.pdf"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "mall",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "城西南的综合商场，适合把逛店和亲子休闲放在一起。",
-   "intro_short_en": "A southwest Chengdu mall for shopping and time with children.",
-   "intro_long_zh": "城西南的综合商场，适合把逛店和亲子休闲放在一起。按中文店名在大悦路518号定位。",
-   "intro_long_en": "A southwest Chengdu mall for shopping and time with children. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_cd_zhiwuyuan",
    "city": "chengdu",
    "category": "attraction",
@@ -11099,7 +10994,16 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 30.581761,
+     "lng": 104.05587
+    },
+    "amap_id": "B0FFLC4VQL",
+    "amap_name": "柴门荟(中海环宇荟店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -11151,65 +11055,6 @@
    "intro_long_en": "Tea fields and valley paths offer a short excursion. Check access and return transport, and choose a shorter walk in rain.",
    "visit_minutes": null,
    "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_chengdu_bowuguan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都博物馆",
-   "name_en": "Chengdu Museum",
-   "aliases_zh": [
-    "成博",
-    "成都市博物馆",
-    "成都博物館"
-   ],
-   "aliases_en": [],
-   "address_zh": "成都市青羊区小河街1号",
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.cdmuseum.com/zhinan/",
-   "sources": [
-    "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
-    "https://www.cdmuseum.com/zhinan/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "museum",
-   "hours_zh": "周二至周四及周日09:00–17:00，16:30停止入馆。周五、周六09:00–20:30，20:00停止入馆。通常周一闭馆，法定节假日除外。",
-   "hours_source": "https://www.cdmuseum.com/zhinan/",
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": [
-     1
-    ],
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "用成博的展品串起成都城与市井生活",
-   "intro_short_en": "Explore Chengdu's city history and everyday life at Chengdu Museum.",
-   "intro_long_zh": "用成博的展品串起成都城与市井生活。先挑地方历史或民俗主题，参观后可接天府广场步行。",
-   "intro_long_en": "Explore Chengdu's city history and everyday life at Chengdu Museum. Pick a history or folk-culture gallery and follow it with a walk around Tianfu Square.",
-   "visit_minutes": null,
-   "best_time_zh": "尽量避开10:00–12:00和14:00–16:00的观展高峰。",
    "location": null,
    "rank": null,
    "review": {
@@ -11375,65 +11220,6 @@
    }
   },
   {
-   "id": "pl_cd_chengdu_ziran",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都自然博物馆",
-   "name_en": "Chengdu Natural History Museum",
-   "aliases_zh": [
-    "成都理工大学博物馆"
-   ],
-   "aliases_en": [
-    "The Museum of Chengdu University of Technology",
-    "Museum of Chengdu University of Technology",
-    "Chengdu Museum of Natural History",
-    "Chengdu University of Technology Museum"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "成华区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.cdmnh.com/?id=aboutus&name=page",
-   "sources": [
-    "https://www.cdmnh.com/?id=aboutus&name=page"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "museum",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "从化石和骨架接触四川自然史",
-   "intro_short_en": "See fossils and skeletons at the Chengdu Natural History Museum.",
-   "intro_long_zh": "从化石和骨架接触四川自然史。亲子可先选恐龙等感兴趣的展厅，再留时间看地质主题。",
-   "intro_long_en": "See fossils and skeletons at the Chengdu Natural History Museum. Start with a favorite subject such as dinosaurs, then leave time for the exhibits about rocks and landscapes.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_chengduxi",
    "city": "chengdu",
    "category": "hub",
@@ -11475,7 +11261,16 @@
     "For a conventional train, check that your ticket says Chengdu West and confirm the travel date.",
     "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
    ],
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 30.685329,
+     "lng": 103.979102
+    },
+    "amap_id": "B001C953EF",
+    "amap_name": "成都西站",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -12220,71 +12015,6 @@
    }
   },
   {
-   "id": "pl_cd_daxiongmao_jidi",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都大熊猫繁育研究基地",
-   "name_en": "Chengdu Research Base of Giant Panda Breeding",
-   "aliases_zh": [
-    "成都熊猫基地",
-    "熊猫基地",
-    "成都大熊猫繁殖基地",
-    "成都大熊貓繁育研究基地"
-   ],
-   "aliases_en": [
-    "Chengdu Panda Base",
-    "Chengdu Giant Panda Breeding Research Base",
-    "Chengdu Panda Research Base",
-    "Chengdu Giant Panda Base",
-    "Chengdu Giant Panda Breeding and Research Base"
-   ],
-   "address_zh": "成都市成华区熊猫大道1375号",
-   "address_en": null,
-   "district_zh": "成华区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.panda.org.cn/yd/about/",
-   "sources": [
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
-    "https://www.panda.org.cn/cn/service/ticket/",
-    "https://www.panda.org.cn/yd/about/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": "价格为普通成人票。官方列护照为可用证件之一，证件核验按官方票务页执行。",
-   "subcategory": "experience",
-   "hours_zh": "11月–次年2月08:00–16:30可入园，17:30开始清园。3–10月07:30–17:00可入园，18:00开始清园。",
-   "hours_source": "https://www.panda.org.cn/cn/service/ticket/",
-   "ticket": {
-    "booking": "required",
-    "passport_required": null,
-    "price_cny": 55,
-    "closed_weekdays": null,
-    "booking_channel_zh": "按熊猫基地票务页的官方渠道实名分时购票",
-    "booking_url": "https://www.panda.org.cn/cn/service/ticket/"
-   },
-   "intro_short_zh": "沿林间步道观察大熊猫",
-   "intro_short_en": "Watch giant pandas from paths through a landscaped reserve.",
-   "intro_long_zh": "沿林间步道观察大熊猫。可先选几个想看的展区，给基地内的步行与转场留时间。",
-   "intro_long_en": "Watch giant pandas from paths through a landscaped reserve. Choose a few viewing areas in advance and allow time to walk between the different parts of the base.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_dior_cafe_taiguli",
    "city": "chengdu",
    "category": "food",
@@ -12529,71 +12259,6 @@
    "intro_short_en": "Browse shops on recreated old Chengdu streets.",
    "intro_long_zh": "成都文旅把这里列入市井漫步路线。适合喜欢边走边逛的人，也可和成华区其他行程串联。",
    "intro_long_en": "The city’s walking guide highlights this slice of recreated Chengdu street life. Allow time to browse, not just walk through.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_dufu_caotang",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都杜甫草堂博物馆",
-   "name_en": "Du Fu Thatched Cottage",
-   "aliases_zh": [
-    "杜甫草堂",
-    "杜甫草堂博物馆",
-    "成都杜甫草堂",
-    "成都杜甫草堂博物館"
-   ],
-   "aliases_en": [
-    "Du Fu Thatched Cottage in Chengdu",
-    "Thatched Cottage of Du Fu",
-    "Chengdu Du Fu Thatched Cottage Museum",
-    "Du Fu Caotang",
-    "Thatched Hut of Du Fu"
-   ],
-   "address_zh": "成都市青华路37号",
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.cddfct.cn/",
-   "sources": [
-    "https://www.cddfct.cn/",
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
-    "https://www.cddfct.cn/go-a2336.htm"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在杜甫草堂从竹径走到诗人纪念院落",
-   "intro_short_en": "Walk bamboo-lined paths through Du Fu Thatched Cottage.",
-   "intro_long_zh": "在杜甫草堂从竹径走到诗人纪念院落。沿水和林间小路换几个视角，再到展陈里找杜甫的成都经历。",
-   "intro_long_en": "Walk bamboo-lined paths through Du Fu Thatched Cottage. Pair the garden paths and courtyards with exhibits on the poet's time in Chengdu.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -13068,7 +12733,16 @@
    "intro_short_en": "Browse a neighborhood evening market for small bites and local stalls.",
    "intro_long_zh": "夜间可看成都社区摊档，顺手试几样小吃。按中文店名在抚琴街道定位。",
    "intro_long_en": "Browse a neighborhood evening market for small bites and local stalls. Use the full Chinese name when looking up this location.",
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 30.677227,
+     "lng": 104.041565
+    },
+    "amap_id": "B0IGLU3TUB",
+    "amap_name": "抚琴夜市",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -13121,71 +12795,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_gaoxinwanhao",
-   "city": "chengdu",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "成都首座万豪酒店",
-   "name_en": "Chengdu Marriott Hotel Financial Centre",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "成都市高新区天府大道北段999号",
-   "address_en": "999 Tianfu Avenue North, High-Tech Zone, Chengdu, China 610041",
-   "district_zh": "高新区",
-   "nearest_metro": {
-    "station_zh": "金融城",
-    "station_en": "Financial City",
-    "line": "1号线",
-    "exit": null
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
-    "https://www.marriott.com/en-us/destinations/china/chengdu.mi",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
-    "https://www.csrc.gov.cn/sichuan/c104894/c7619301/content.shtml"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥529。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
-   "subcategory": "hotel",
-   "intro_short_zh": "天府大道北段的万豪，可从金融城站或高新站到店。",
-   "intro_short_en": "A south Chengdu hotel with several metro approaches in the Financial City area.",
-   "intro_long_zh": "酒店在天府大道北段999号。官网同时列出金融城、高新和金融城北站。若行程集中在成都南部，可按当天路线选择地铁。",
-   "intro_long_en": "Choose among the Financial City, Hi-Tech Zone and Financial City North metro stops listed by Marriott. Chengdu South is one of its rail arrival references.",
-   "star": null,
-   "price_band": "500-1000",
-   "hotel_class": "upscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "成都首座万豪酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/"
-    ]
-   },
    "location": null,
    "rank": null,
    "review": {
@@ -13755,66 +13364,6 @@
    "intro_long_zh": "喜欢吃鸭，可以把成都老字号的鸭菜排在一餐里。到访时按中文门店名辨认。",
    "intro_long_en": "Try a duck dish from a traditional Chengdu brand. Use the full Chinese name when looking up this location.",
    "cuisine_zh": "川式鸭菜",
-   "price_per_person_cny": null,
-   "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_heming_renmin",
-   "city": "chengdu",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "鹤鸣茶社（人民公园）",
-   "name_en": "Heming Teahouse (People's Park)",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "少城路12号人民公园内",
-   "address_en": "People’s Park, Qingyang District, Chengdu",
-   "district_zh": "青羊区",
-   "nearest_metro": {
-    "station_zh": "人民公园",
-    "station_en": "People’s Park",
-    "line": "2、17号线",
-    "exit": null
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
-     "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf"
-    ]
-   },
-   "official_url": "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
-   "sources": [
-    "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
-    "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf",
-    "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
-    "https://news.chengdu.cn/2025/0917/68ca1a700c3a9c5be1c4ca42.shtml?phone=yes",
-    "https://news.chengdu.cn/2025/1024/68fabf8f580a8a6634f9ce1a.shtml"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "local_cuisine",
-   "hours_zh": "09:30–21:30",
-   "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
-   "intro_short_zh": "在人民公园坐下来喝盖碗茶，感受成都茶馆日常。",
-   "intro_short_en": "Take a seat for covered-bowl tea in People's Park.",
-   "intro_long_zh": "在人民公园坐下来喝盖碗茶，感受成都茶馆日常。按中文店名在少城路12号人民公园内定位。",
-   "intro_long_en": "Take a seat for covered-bowl tea in People's Park. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "成都盖碗茶",
    "price_per_person_cny": null,
    "english_menu": null,
    "halal": null,
@@ -14666,55 +14215,6 @@
    }
   },
   {
-   "id": "pl_cd_ifs_chengdu_retail",
-   "city": "chengdu",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "成都IFS购物中心",
-   "name_en": "Chengdu IFS",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "红星路三段1号",
-   "address_en": "1 Section 3, Hongxing Road, Jinjiang District, Chengdu",
-   "district_zh": "锦江区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.wharfholdings.com/file/140114%20CDIFS%20Opening%20Eng%20P%20FW.pdf",
-     "https://www.itotravel.com/zh-hk/pages/store-locations",
-     "https://www.cabep.com.cn/4/11116/2239486"
-    ]
-   },
-   "official_url": "https://www.wharfholdings.com/file/140114%20CDIFS%20Opening%20Eng%20P%20FW.pdf",
-   "sources": [
-    "https://www.wharfholdings.com/file/140114%20CDIFS%20Opening%20Eng%20P%20FW.pdf",
-    "https://www.itotravel.com/zh-hk/pages/store-locations",
-    "https://www.cabep.com.cn/4/11116/2239486",
-    "https://www.gochengdu.cn/en/article/city_services/711"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "mall",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在春熙片区集中看时装与生活品牌，天气不好也可室内逛。",
-   "intro_short_en": "An indoor stop for fashion and lifestyle shops near Chunxi Road.",
-   "intro_long_zh": "在春熙片区集中看时装与生活品牌，天气不好也可室内逛。按中文店名在红星路三段1号定位。",
-   "intro_long_en": "An indoor stop for fashion and lifestyle shops near Chunxi Road. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_intercon_centurycity_cd_extra",
    "city": "chengdu",
    "category": "hotel",
@@ -15030,65 +14530,6 @@
    "intro_short_en": "Compare styles at several fashion stalls in Hehuachi.",
    "intro_long_zh": "喜欢逛衣服档口，可在荷花池的金荷花多对比几家。按中文店名在荷花池片区定位。",
    "intro_long_en": "Compare styles at several fashion stalls in Hehuachi. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_jinli",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "锦里",
-   "name_en": "Jinli Ancient Street",
-   "aliases_zh": [
-    "锦里古街",
-    "锦里一条街",
-    "錦里"
-   ],
-   "aliases_en": [
-    "Jinli",
-    "Jinli Gujie"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "武侯区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.cdjinli.com/",
-   "sources": [
-    "https://www.cdjinli.com/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "street",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "沿锦里的窄巷看老式店面与灯笼",
-   "intro_short_en": "Walk Jinli's narrow lanes past lanterns and shopfronts.",
-   "intro_long_zh": "沿锦里的窄巷看老式店面与灯笼。适合与武侯祠分开留时间，随意从主路拐进茶铺和小院周边。",
-   "intro_long_en": "Walk Jinli's narrow lanes past lanterns and shopfronts. Allow separate time from the shrine and explore the smaller passages off the busy central lane.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -15948,7 +15389,16 @@
      "https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/"
     ]
    },
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 30.66405,
+     "lng": 104.070095
+    },
+    "amap_id": "B001C8UAQ2",
+    "amap_name": "成都富力丽思卡尔顿酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -16476,58 +15926,6 @@
    }
   },
   {
-   "id": "pl_cd_mawangzi_jinjiang",
-   "city": "chengdu",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "马旺子（锦江店）",
-   "name_en": "Ma Wang Zi (Jinjiang)",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "成都市锦江区东糠市街1号",
-   "address_en": null,
-   "district_zh": "锦江区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.mawangzi.cn/",
-     "https://sichuan.scol.com.cn/amsc/202609/83315752.html"
-    ]
-   },
-   "official_url": "https://www.mawangzi.cn/",
-   "sources": [
-    "https://www.mawangzi.cn/",
-    "https://sichuan.scol.com.cn/amsc/202609/83315752.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "local_cuisine",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在锦江可安排一顿更完整的川菜正餐。",
-   "intro_short_en": "A sit-down Sichuan meal in Jinjiang.",
-   "intro_long_zh": "在锦江可安排一顿更完整的川菜正餐。按中文店名在锦江区定位。",
-   "intro_long_en": "A sit-down Sichuan meal in Jinjiang. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "川菜",
-   "price_per_person_cny": null,
-   "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_mercure_shuawa_cd_extra",
    "city": "chengdu",
    "category": "hotel",
@@ -16692,55 +16090,6 @@
    }
   },
   {
-   "id": "pl_cd_mixc_chengdu_shop",
-   "city": "chengdu",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "成都万象城",
-   "name_en": "The MixC Chengdu",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "双庆路8号",
-   "address_en": "8 Shuangqing Road, Chenghua District, Chengdu",
-   "district_zh": "成华区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.itotravel.com/zh-hk/pages/store-locations",
-     "https://hefang.net/zh/pages/%E7%BA%BF%E4%B8%8B%E9%97%A8%E5%BA%97",
-     "https://www.cabep.com.cn/4/11116/2239486"
-    ]
-   },
-   "official_url": "https://www.itotravel.com/zh-hk/pages/store-locations",
-   "sources": [
-    "https://www.itotravel.com/zh-hk/pages/store-locations",
-    "https://hefang.net/zh/pages/%E7%BA%BF%E4%B8%8B%E9%97%A8%E5%BA%97",
-    "https://www.cabep.com.cn/4/11116/2239486",
-    "https://www.gochengdu.cn/en/article/city_services/711"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "mall",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在成华一带给购物、喝咖啡和吃饭留半天。",
-   "intro_short_en": "Set aside part of the day for shopping, coffee and a meal in Chenghua.",
-   "intro_long_zh": "在成华一带给购物、喝咖啡和吃饭留半天。按中文店名在双庆路8号定位。",
-   "intro_long_en": "Set aside part of the day for shopping, coffee and a meal in Chenghua. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_old_courtyard_37_wontons",
    "city": "chengdu",
    "category": "food",
@@ -16837,7 +16186,16 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 30.659712,
+     "lng": 104.079623
+    },
+    "amap_id": "B0FFFALD4F",
+    "amap_name": "盘飧市",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -17273,58 +16631,6 @@
    }
   },
   {
-   "id": "pl_cd_raffles_chengdu_retail",
-   "city": "chengdu",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "成都来福士广场",
-   "name_en": "Raffles City Chengdu",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "人民南路四段3号",
-   "address_en": "3 South Renmin Road Fourth Section, Wuhou District, Chengdu, Sichuan, China",
-   "district_zh": "武侯区",
-   "nearest_metro": {
-    "station_zh": "省体育馆",
-    "station_en": "Sichuan Provincial Gymnasium",
-    "line": "1、3号线",
-    "exit": null
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.capitaland.com/en/find-a-property/global-property-listing/retail/raffles-city-chengdu.html"
-    ]
-   },
-   "official_url": "https://www.capitaland.com/en/find-a-property/global-property-listing/retail/raffles-city-chengdu.html",
-   "sources": [
-    "https://www.capitaland.com/en/find-a-property/global-property-listing/retail/raffles-city-chengdu.html",
-    "https://www.capitaland.com/content/dam/capitaland-sites/international/about-capitaland/sustainability/sustainability-reports/capitaland-global-sustainability-report-2013.pdf",
-    "https://www.csrc.gov.cn/sichuan/c104894/c7463304/content.shtml",
-    "https://www.gochengdu.cn/en/article/city_services_/824"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "mall",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在人民南路可一站看零售、书店或找个室内歇脚点。",
-   "intro_short_en": "An indoor shopping break on Renmin South Road.",
-   "intro_long_zh": "在人民南路可一站看零售、书店或找个室内歇脚点。按中文店名在人民南路四段3号定位。",
-   "intro_long_en": "An indoor shopping break on Renmin South Road. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_ralph_taiguli",
    "city": "chengdu",
    "category": "food",
@@ -17580,58 +16886,16 @@
    "halal": null,
    "vegetarian_friendly": true,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_ring_dongda_333",
-   "city": "chengdu",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "东大333中餐厅",
-   "name_en": "Dongda 333",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "通源街229号7层",
-   "address_en": null,
-   "district_zh": "锦江区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining"
-    ]
+   "location": {
+    "gcj02": {
+     "lat": 30.635442,
+     "lng": 104.112373
+    },
+    "amap_id": "B0L02UOFWN",
+    "amap_name": "Cafe249全日制餐厅(成都光环凯悦尚萃酒店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
    },
-   "official_url": "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
-   "sources": [
-    "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
-    "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "local_restaurant",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "东大路旁吃川菜，官方确认有素食选项。",
-   "intro_short_en": "Sichuan cooking with vegetarian options confirmed by Hyatt.",
-   "intro_long_zh": "光环凯悦尚萃在餐厅页建议提前预订，并在常见问题页确认有素菜。对忌口有严格要求时，可请餐厅核对具体菜单。",
-   "intro_long_en": "Hyatt confirms vegetarian options and recommends reserving this terrace-side Sichuan restaurant. Ask about your exact dietary requirements before you order.",
-   "cuisine_zh": "川菜与融合菜",
-   "price_per_person_cny": null,
-   "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": true,
-   "reservation_needed": null,
-   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -17948,7 +17212,16 @@
      "https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/"
     ]
    },
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 30.664946,
+     "lng": 104.066434
+    },
+    "amap_id": "B001C05WLJ",
+    "amap_name": "天府丽都喜来登饭店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -18152,61 +17425,6 @@
    "intro_short_en": "See Sichuan opera techniques in a theater setting.",
    "intro_long_zh": "看一场演出认识川剧舞台技巧。可先看当天节目单，留意声腔、服装和变脸等表演如何衔接。",
    "intro_long_en": "See Sichuan opera techniques in a theater setting. Check the program and watch how singing, costumes and stage effects fit together in the performance.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_shuijingfang",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都水井坊博物馆",
-   "name_en": "Shuijingfang Museum",
-   "aliases_zh": [
-    "水井坊博物馆"
-   ],
-   "aliases_en": [],
-   "address_zh": "四川省成都市锦江区水井街19号",
-   "address_en": null,
-   "district_zh": "锦江区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.sjfmuseum.com/",
-   "sources": [
-    "https://www.sjfmuseum.com/",
-    "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "museum",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在水井坊看酿酒作坊与出土遗迹",
-   "intro_short_en": "See distilling history and workshop remains at Shuijingfang.",
-   "intro_long_zh": "在水井坊看酿酒作坊与出土遗迹。从地面遗迹和展厅材料理解作坊布局，重点可以放在工艺。",
-   "intro_long_en": "See distilling history and workshop remains at Shuijingfang. Use the remains and exhibition material to trace how work moved through the old site.",
    "visit_minutes": null,
    "best_time_zh": null,
    "location": null,
@@ -18428,7 +17646,16 @@
    "intro_long_en": "Choose hands-on exhibits at the Sichuan Science and Technology Museum. Pick the themes children are most interested in and allow time to try interactive stations.",
    "visit_minutes": null,
    "best_time_zh": null,
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 30.660257,
+     "lng": 104.06568
+    },
+    "amap_id": "B001C7USC2",
+    "amap_name": "四川科技馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -19136,117 +18363,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_tianfuguangchangwanfeng",
-   "city": "chengdu",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "成都天府广场万豪万枫酒店",
-   "name_en": "Fairfield by Marriott Chengdu Tianfu Square",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "成都市武侯区人民南路三段1号",
-   "address_en": "1 Section 3 Renmin South Road, Wuhou District, Chengdu, China 610000",
-   "district_zh": "武侯区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/",
-    "https://www.marriott.com/en-us/destinations/china/chengdu.mi",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥351。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
-   "subcategory": "hotel",
-   "intro_short_zh": "人民南路三段的万枫，可从华西坝或新南门规划抵达。",
-   "intro_short_en": "A Renmin South Road stay with two metro stops in the hotel guide.",
-   "intro_long_zh": "出行前看万豪的到店信息，选择华西坝或新南门。门店还列成都南站和成都东站，可按所乘火车选路线。",
-   "intro_long_en": "Check whether Huaxiba or Xinnanmen works better for your arrival. The hotel also lists both Chengdu East and South railway stations and includes English among its spoken languages.",
-   "star": null,
-   "price_band": "<500",
-   "hotel_class": "midscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "成都天府广场万豪万枫酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/"
-    ]
-   },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_tianfujichangzhan",
-   "city": "chengdu",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "天府机场站",
-   "name_en": "Tianfu Airport Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://www.sctyzx.gov.cn/scyw/202312/54301809.html",
-   "sources": [
-    "https://www.sctyzx.gov.cn/scyw/202312/54301809.html",
-    "https://www.cdairport.com/traffic3.aspx?t=36",
-    "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "可从机场综合交通中心换乘地铁18号线或19号线。"
-   ],
-   "to_city_en": [
-    "Use the airport's ground transport center to reach Metro Line 18 or 19."
-   ],
-   "foreigner_tips_zh": [
-    "有国铁车票时按「天府机场站」和高铁导向找进站口。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "With a mainline train ticket, look for 天府机场站 and follow the signs for high-speed rail.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
    "location": null,
    "rank": null,
    "review": {

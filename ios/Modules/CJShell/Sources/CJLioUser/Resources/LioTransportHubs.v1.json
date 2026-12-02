@@ -1001,6 +1001,31 @@
    "checked_on": "2026-11-27"
   },
   {
+   "id": "pl_cd_tianfujichangzhan",
+   "city": "chengdu",
+   "hub_type": "rail",
+   "name_zh": "天府机场站",
+   "name_en": "Tianfu Airport Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可从机场综合交通中心换乘地铁18号线或19号线。"
+   ],
+   "to_city_en": [
+    "Use the airport's ground transport center to reach Metro Line 18 or 19."
+   ],
+   "foreigner_tips_zh": [
+    "国铁车票看「天府机场站」，走综合交通中心的高铁导向。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "With a mainline train ticket, look for 天府机场站 and follow the signs for high-speed rail.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://www.sctyzx.gov.cn/scyw/202312/54301809.html",
+   "checked_on": "2026-12-02"
+  },
+  {
    "id": "pl_cq_ckg",
    "city": "chongqing",
    "hub_type": "airport",

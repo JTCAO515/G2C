@@ -46,8 +46,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都西站 · Chengdu West Railway Station  `pl_cd_chengduxi`
-- hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- hub/rail · main · 分数 58 · 区未知
+- 高德：名称一致（成都西站，西站一路，30.685329,103.979102）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.12306.cn/mormhweb/zxdt_news/202609/t20260913_46323.html
@@ -62,36 +62,36 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 天府机场站 · Tianfu Airport Railway Station  `pl_cd_tianfujichangzhan`
-- hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- hub/rail · main · 分数 58 · 区未知
+- 高德：名称一致（天府机场站，天府国际机场综合交通换乘中心B2层，30.311816,104.444435）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.sctyzx.gov.cn/scyw/202312/54301809.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都博物馆 · Chengdu Museum  `pl_cd_chengdu_bowuguan`
-- attraction/museum · main · 分数 36 · 青羊区
-- 高德：未查询
+- attraction/museum · main · 分数 56 · 青羊区
+- 高德：名称一致（成都博物馆，小河街1号，30.657297,104.063749）
 - 简介：用成博的展品串起成都城与市井生活 / Explore Chengdu's city history and everyday life at Chengdu Museum.
 - 开放时间：周二至周四及周日09:00–17:00，16:30停止入馆。周五、周六09:00–20:30，20:00停止入馆。通常周一闭馆，法定节假日除外。
-- 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
+- 来源：https://www.cdmuseum.com/zhinan/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都大熊猫繁育研究基地 · Chengdu Research Base of Giant Panda Breeding  `pl_cd_daxiongmao_jidi`
-- attraction/experience · main · 分数 36 · 成华区
-- 高德：未查询
+- attraction/experience · main · 分数 56 · 成华区
+- 高德：名称一致（成都大熊猫繁育研究基地，熊猫大道1375号，30.740573,104.138176）
 - 简介：沿林间步道观察大熊猫 / Watch giant pandas from paths through a landscaped reserve.
 - 开放时间：11月–次年2月08:00–16:30可入园，17:30开始清园。3–10月07:30–17:00可入园，18:00开始清园。
-- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- 来源：https://www.panda.org.cn/yd/service/ticket/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都杜甫草堂博物馆 · Du Fu Thatched Cottage  `pl_cd_dufu_caotang`
-- attraction/history · main · 分数 34 · 青羊区
-- 高德：未查询
+- attraction/history · main · 分数 57 · 青羊区
+- 高德：名称一致（成都杜甫草堂博物馆，青华路37号，30.660153,104.028514）
 - 简介：在杜甫草堂从竹径走到诗人纪念院落 / Walk bamboo-lined paths through Du Fu Thatched Cottage.
-- 开放时间：—
+- 开放时间：常规09:00–18:00，17:00停止售票。节假日调整见馆方公告。
 - 来源：https://www.cddfct.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -115,8 +115,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都水井坊博物馆 · Shuijingfang Museum  `pl_cd_shuijingfang`
-- attraction/museum · main · 分数 34 · 锦江区
-- 高德：未查询
+- attraction/museum · main · 分数 56 · 锦江区
+- 高德：名称一致（水井坊博物馆，水井坊街道水井街19-25号，30.645047,104.086085）
 - 简介：在水井坊看酿酒作坊与出土遗迹 / See distilling history and workshop remains at Shuijingfang.
 - 开放时间：—
 - 来源：https://www.sjfmuseum.com/
@@ -187,8 +187,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都天府丽都喜来登饭店 · Sheraton Chengdu Lido Hotel  `pl_cd_sheraton_lido_cd_extra`
-- hotel/international_brand · main · 分数 33 · 区未知
-- 高德：未查询
+- hotel/international_brand · main · 分数 45 · 区未知
+- 高德：名称相近（天府丽都喜来登饭店，人民中一段15号，30.664946,104.066434）
 - 简介：成都中心区，可排天府广场与春熙路。 / A central hotel for Tianfu Square and Chunxi Road.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/
@@ -204,19 +204,19 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都首座万豪酒店 · Chengdu Marriott Hotel Financial Centre  `pl_cd_gaoxinwanhao`
-- hotel/hotel · main · 分数 31 · 高新区
-- 高德：未查询
+- hotel/hotel · main · 分数 51 · 高新区
+- 高德：名称一致（成都首座万豪酒店，天府大道北段999号(金融城北地铁站B口步行220米)，30.58667,104.06969）
 - 简介：天府大道北段的万豪，可从金融城站或高新站到店。 / A south Chengdu hotel with several metro approaches in the Financial City area.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/chengdu.mi
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 鹤鸣茶社（人民公园） · Heming Teahouse (People's Park)  `pl_cd_heming_renmin`
-- food/local_cuisine · main · 分数 31 · 青羊区
-- 高德：未查询
+- food/local_cuisine · main · 分数 35 · 青羊区
+- 高德：只是第一条结果，请核对（鹤鸣茶社，祠堂街9号人民公园内(人民公园地铁站B口步行330米)，30.656882,104.058603）
 - 简介：在人民公园坐下来喝盖碗茶，感受成都茶馆日常。 / Take a seat for covered-bowl tea in People's Park.
 - 开放时间：09:30–21:30
-- 来源：https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml
+- 来源：https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866
 - [ ] accept　[ ] reject　[ ] edit：
 
 ## 第 2 批
@@ -238,19 +238,19 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都来福士广场 · Raffles City Chengdu  `pl_cd_raffles_chengdu_retail`
-- shopping/mall · main · 分数 30 · 武侯区
-- 高德：未查询
+- shopping/mall · main · 分数 50 · 武侯区
+- 高德：名称一致（成都来福士广场，人民南路四段3号，30.631597,104.067784）
 - 简介：在人民南路可一站看零售、书店或找个室内歇脚点。 / An indoor shopping break on Renmin South Road.
 - 开放时间：—
 - 来源：https://www.capitaland.com/en/find-a-property/global-property-listing/retail/raffles-city-chengdu.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都安仁福朋喜来登酒店 · Four Points by Sheraton Chengdu, Anren  `pl_cd_anrenfupeng`
-- hotel/hotel · main · 分数 29 · 区未知
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 区未知
+- 高德：名称一致（成都安仁福朋喜来登酒店，安仁镇迎宾路198号，30.506221,103.616668）
 - 简介：安仁镇迎宾路的门店，适合给古镇单独留一晚。 / An overnight option on Yingbin Road in Anren.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/chengdu.mi?pg=2
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都东站福朋喜来登酒店 · Four Points by Sheraton Chengdu East Station  `pl_cd_dongzhanfupeng`
@@ -278,8 +278,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都富力丽思卡尔顿酒店 · The Ritz-Carlton, Chengdu  `pl_cd_lisi`
-- hotel/hotel · main · 分数 29 · 青羊区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 青羊区
+- 高德：名称一致（成都富力丽思卡尔顿酒店，顺城大街269号，30.66405,104.070095）
 - 简介：品牌列有英语服务，到成都东站可先查接驳。 / A central Chengdu hotel with English listed and an indoor pool.
 - 开放时间：—
 - 来源：https://www.ritzcarlton.com/en/hotels/cturz-the-ritz-carlton-chengdu/overview/
@@ -318,11 +318,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都天府广场万豪万枫酒店 · Fairfield by Marriott Chengdu Tianfu Square  `pl_cd_tianfuguangchangwanfeng`
-- hotel/hotel · main · 分数 29 · 武侯区
-- 高德：未查询
+- hotel/hotel · main · 分数 41 · 武侯区
+- 高德：名称相近（成都天府广场万豪万枫酒店(春熙路店)，人民南路三段一号1栋(华西坝地铁站C口步行340米)，30.645897,104.066628）
 - 简介：人民南路三段的万枫，可从华西坝或新南门规划抵达。 / A Renmin South Road stay with two metro stops in the hotel guide.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/chengdu.mi
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### TIVANO意大利餐厅 · TIVANO  `pl_cd_tivano_taiguli`
@@ -342,17 +342,17 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都自然博物馆 · Chengdu Natural History Museum  `pl_cd_chengdu_ziran`
-- attraction/museum · main · 分数 28 · 成华区
-- 高德：未查询
-- 简介：从化石和骨架接触四川自然史 / See fossils and skeletons at the Chengdu Natural History Museum.
+- attraction/museum · main · 分数 56 · 成华区
+- 高德：名称一致（成都自然博物馆，成华大道十里店路88号(十里店地铁站B口步行110米)，30.67821,104.144295）
+- 简介：在成都自然博物馆看马门溪龙化石 / See a Mamenchisaurus fossil at Chengdu Natural History Museum.
 - 开放时间：—
 - 来源：https://www.cdmnh.com/?id=aboutus&name=page
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 抚琴夜市 · Fuqin Night Market  `pl_cd_fuqin_night_market`
-- shopping/market · main · 分数 28 · 金牛区
-- 高德：未查询
+- shopping/market · main · 分数 48 · 金牛区
+- 高德：名称一致（抚琴夜市，抚琴东巷4号(抚琴地铁站B1口步行160米)，30.677227,104.041565）
 - 简介：夜间可看成都社区摊档，顺手试几样小吃。 / Browse a neighborhood evening market for small bites and local stalls.
 - 开放时间：—
 - 来源：https://dzswgf.mofcom.gov.cn/news/123/2025/12/1764558462549.html
@@ -367,19 +367,19 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都IFS购物中心 · Chengdu IFS  `pl_cd_ifs_chengdu_retail`
-- shopping/mall · main · 分数 28 · 锦江区
-- 高德：未查询
+- shopping/mall · main · 分数 32 · 锦江区
+- 高德：只是第一条结果，请核对（成都国际金融中心，红星路三段1号楼国际金融中心(DVF L356)，30.654764,104.081503）
 - 简介：在春熙片区集中看时装与生活品牌，天气不好也可室内逛。 / An indoor stop for fashion and lifestyle shops near Chunxi Road.
 - 开放时间：—
 - 来源：https://www.wharfholdings.com/file/140114%20CDIFS%20Opening%20Eng%20P%20FW.pdf
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 锦里 · Jinli Ancient Street  `pl_cd_jinli`
-- attraction/street · main · 分数 28 · 武侯区
-- 高德：未查询
+- attraction/street · main · 分数 56 · 武侯区
+- 高德：名称一致（锦里古街，武侯祠大街231号附1号，30.645994,104.049828）
 - 简介：沿锦里的窄巷看老式店面与灯笼 / Walk Jinli's narrow lanes past lanterns and shopfronts.
 - 开放时间：—
-- 来源：https://www.cdjinli.com/
+- 来源：https://cdjinli.com/about/intro
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -401,16 +401,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都万象城 · The MixC Chengdu  `pl_cd_mixc_chengdu_shop`
-- shopping/mall · main · 分数 28 · 成华区
-- 高德：未查询
+- shopping/mall · main · 分数 48 · 成华区
+- 高德：名称一致（成都万象城，双庆路8号，30.64849,104.11539）
 - 简介：在成华一带给购物、喝咖啡和吃饭留半天。 / Set aside part of the day for shopping, coffee and a meal in Chenghua.
 - 开放时间：—
-- 来源：https://www.itotravel.com/zh-hk/pages/store-locations
+- 来源：https://ipr.mofcom.gov.cn/article/gnxw/sf/zz/zzsb/202103/1960178.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 四川科技馆 · Sichuan Science and Technology Museum  `pl_cd_sichuan_kejiguan`
-- attraction/museum · main · 分数 28 · 青羊区
-- 高德：未查询
+- attraction/museum · main · 分数 48 · 青羊区
+- 高德：名称一致（四川科技馆，人民中路一段16号，30.660257,104.06568）
 - 简介：在四川科技馆安排亲子互动展览 / Choose hands-on exhibits at the Sichuan Science and Technology Museum.
 - 开放时间：—
 - 来源：https://www.scstm.com/
@@ -498,16 +498,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都大悦城 · Chengdu Joy City  `pl_cd_cd_joy_city_shop`
-- shopping/mall · main · 分数 26 · 武侯区
-- 高德：未查询
+- shopping/mall · main · 分数 46 · 武侯区
+- 高德：名称一致（成都大悦城，大悦路518号，30.626041,104.011166）
 - 简介：城西南的综合商场，适合把逛店和亲子休闲放在一起。 / A southwest Chengdu mall for shopping and time with children.
 - 开放时间：—
 - 来源：https://www.grandjoy.com/detail/340.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 柴门荟（中海店） · Chaimen Hui  `pl_cd_chaimenhui_chengdu`
-- food/local_cuisine · main · 分数 26 · 武侯区
-- 高德：未查询
+- food/local_cuisine · main · 分数 30 · 武侯区
+- 高德：只是第一条结果，请核对（柴门荟(中海环宇荟店)，交子大道287号、233号附201、281-221，30.581761,104.05587）
 - 简介：想在成都尝精致川菜，可考虑这家。 / Consider this restaurant for a more elaborate Sichuan meal.
 - 开放时间：—
 - 来源：https://www.chaimencanyin.com/store-information.aspx?t=12
@@ -586,16 +586,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 马旺子（锦江店） · Ma Wang Zi (Jinjiang)  `pl_cd_mawangzi_jinjiang`
-- food/local_cuisine · main · 分数 26 · 锦江区
-- 高德：未查询
+- food/local_cuisine · main · 分数 30 · 锦江区
+- 高德：只是第一条结果，请核对（马旺子·川小馆(成都太古里店)，东糠市街1号(春熙路地铁站B口步行430米)，30.651319,104.083972）
 - 简介：在锦江可安排一顿更完整的川菜正餐。 / A sit-down Sichuan meal in Jinjiang.
 - 开放时间：—
 - 来源：https://www.mawangzi.cn/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 盘飧市 · Pansunshi  `pl_cd_pansunshi_zongdian`
-- food/local_cuisine · main · 分数 26 · 锦江区
-- 高德：未查询
+- food/local_cuisine · main · 分数 46 · 锦江区
+- 高德：名称一致（盘飧市，华兴正街62号，30.659712,104.079623）
 - 简介：对成都传统卤味感兴趣，可以安排这里。 / Try Chengdu-style braised meats at this long-running eatery.
 - 开放时间：—
 - 来源：https://www.sccdysgs.com/
@@ -610,16 +610,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Cafe 249 · Cafe 249 at Hyatt Centric The Ring Chengdu  `pl_cd_ring_cafe_249`
-- food/western · main · 分数 26 · 锦江区
-- 高德：未查询
+- food/western · main · 分数 30 · 锦江区
+- 高德：只是第一条结果，请核对（Cafe249全日制餐厅(成都光环凯悦尚萃酒店)，东大街东大路段333号成都光环购物公园B馆L7层，30.635442,104.112373）
 - 简介：光环凯悦尚萃的餐厅，提供素食选项。 / A hotel café with vegetarian options listed by Hyatt.
 - 开放时间：—
 - 来源：https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 东大333中餐厅 · Dongda 333  `pl_cd_ring_dongda_333`
-- food/local_restaurant · main · 分数 26 · 锦江区
-- 高德：未查询
+- food/local_restaurant · main · 分数 30 · 锦江区
+- 高德：只是第一条结果，请核对（东大333中餐厅(成都光环凯悦尚萃酒店)，通源街229号成都光环凯悦尚萃酒店7层，30.63536,104.11235）
 - 简介：东大路旁吃川菜，官方确认有素食选项。 / Sichuan cooking with vegetarian options confirmed by Hyatt.
 - 开放时间：—
 - 来源：https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining

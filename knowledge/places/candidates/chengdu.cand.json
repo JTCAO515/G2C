@@ -157,7 +157,7 @@
     {
       "id": "pl_cd_anrenfupeng",
       "source_file": "C8/chengdu-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_anrenfupeng",
         "city": "chengdu",
@@ -181,12 +181,12 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/",
           "https://www.marriott.com/en-us/destinations/china/chengdu.mi?pg=2",
+          "https://www.marriott.com/en-us/hotels/ctuaf-four-points-chengdu-anren/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/ctuaf-four-points-chengdu-anren/overview/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Fri, Dec 25 - Sat, Dec 26。 官网样本为每房每晚人民币 ¥350。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
         "subcategory": "hotel",
@@ -210,23 +210,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.506221,
+          "lng": 103.616668
+        },
+        "amap_id": "B0FFG6LM4B",
+        "amap_name": "成都安仁福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFG6LM4B",
+            "name": "成都安仁福朋喜来登酒店",
+            "address": "安仁镇迎宾路198号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 30.506221,
+            "lng": 103.616668
+          },
+          {
+            "id": "B0H37ZBP4X",
+            "name": "成都安仁福朋喜来登酒店停车场",
+            "address": "大新路与迎宾路二段交叉口西南140米",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.507243,
+            "lng": 103.615831
+          },
+          {
+            "id": "B0JA5AKEDN",
+            "name": "成都安仁福朋喜来登酒店大堂",
+            "address": "安仁镇迎宾路198号成都安仁福朋喜来登酒店",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 30.506523,
+            "lng": 103.616521
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪单店核对安仁迎宾路198号、外宾依据与官方房价档，高德精确"
     },
     {
       "id": "pl_cd_anshun_langqiao",
@@ -716,7 +751,7 @@
     {
       "id": "pl_cd_cd_joy_city_shop",
       "source_file": "C8/chengdu-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_cd_joy_city_shop",
         "city": "chengdu",
@@ -744,7 +779,7 @@
           "https://www.grandjoy.com/detail/340.html",
           "https://img.grandjoy.com/Uploads/Zlzd/File/2023/03/17/u6413e00325185.pdf"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -752,27 +787,62 @@
         "hours_source": null,
         "intro_short_zh": "城西南的综合商场，适合把逛店和亲子休闲放在一起。",
         "intro_short_en": "A southwest Chengdu mall for shopping and time with children.",
-        "intro_long_zh": "城西南的综合商场，适合把逛店和亲子休闲放在一起。按中文店名在大悦路518号定位。",
-        "intro_long_en": "A southwest Chengdu mall for shopping and time with children. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "成都大悦城把商场和几处户外广场连在一起。可以在室内逛店吃饭，也可走到露天区透气。",
+        "intro_long_en": "Chengdu Joy City combines indoor shops and restaurants with outdoor plazas. Step outside between shopping or dining stops."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.626041,
+          "lng": 104.011166
+        },
+        "amap_id": "B0FFFACY1X",
+        "amap_name": "成都大悦城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFACY1X",
+            "name": "成都大悦城",
+            "address": "大悦路518号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 30.626041,
+            "lng": 104.011166
+          },
+          {
+            "id": "B0L2C5HK2Y",
+            "name": "成都大悦城(大悦路店)-goco",
+            "address": "大悦路518号成都大悦城B1层",
+            "type": "购物服务;专卖店;专营店",
+            "lat": 30.626546,
+            "lng": 104.009918
+          },
+          {
+            "id": "B0FFKGSNRZ",
+            "name": "成都天府大悦城",
+            "address": "天府新区中央商务区兴康三街505号(夔州大道与兴康三街交界处东侧)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 30.433317,
+            "lng": 104.088968
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "经营方确认成都大悦城、户外广场与购物餐饮，高德精确到大悦路518号"
     },
     {
       "id": "pl_cd_cd_taikoo_li_retail",
@@ -1090,19 +1160,37 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.581761,
+          "lng": 104.05587
+        },
+        "amap_id": "B0FFLC4VQL",
+        "amap_name": "柴门荟(中海环宇荟店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFLC4VQL",
+            "name": "柴门荟(中海环宇荟店)",
+            "address": "交子大道287号、233号附201、281-221",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 30.581761,
+            "lng": 104.05587
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
@@ -1178,7 +1266,7 @@
     {
       "id": "pl_cd_chengdu_bowuguan",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_chengdu_bowuguan",
         "city": "chengdu",
@@ -1204,24 +1292,25 @@
         },
         "official_url": "https://www.cdmuseum.com/zhinan/",
         "sources": [
-          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
-          "https://www.cdmuseum.com/zhinan/"
+          "https://www.cdmuseum.com/zhinan/",
+          "https://cdmuseum.com/bixuan/201901/87.html",
+          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "museum",
         "hours_zh": "周二至周四及周日09:00–17:00，16:30停止入馆。周五、周六09:00–20:30，20:00停止入馆。通常周一闭馆，法定节假日除外。",
         "hours_source": "https://www.cdmuseum.com/zhinan/",
         "ticket": {
-          "booking": null,
+          "booking": "required",
           "passport_required": null,
           "price_cny": null,
           "closed_weekdays": [
             1
           ],
-          "booking_channel_zh": null,
-          "booking_url": null
+          "booking_channel_zh": "成都博物馆官网网上预约或官方公众号",
+          "booking_url": "https://www.cdmuseum.com/zhinan/"
         },
         "intro_short_zh": "用成博的展品串起成都城与市井生活",
         "intro_short_en": "Explore Chengdu's city history and everyday life at Chengdu Museum.",
@@ -1231,19 +1320,53 @@
         "best_time_zh": "尽量避开10:00–12:00和14:00–16:00的观展高峰。"
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.657297,
+          "lng": 104.063749
+        },
+        "amap_id": "B001C8SBG2",
+        "amap_name": "成都博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8SBG2",
+            "name": "成都博物馆",
+            "address": "小河街1号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.657297,
+            "lng": 104.063749
+          },
+          {
+            "id": "B001C7Y7I2",
+            "name": "四川博物院",
+            "address": "青华路5号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.660792,
+            "lng": 104.034127
+          },
+          {
+            "id": "B001C07VJ2",
+            "name": "成都武侯祠博物馆",
+            "address": "武侯祠大街231号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.646168,
+            "lng": 104.047992
+          }
+        ]
       },
       "score": {
-        "total": 36,
+        "total": 56,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -1267,7 +1390,8 @@
           "url": "https://tw.trip.com/travel-guide/attraction/chengdu/chengdu-museum-30752363",
           "kind": "ticketing"
         }
-      ]
+      ],
+      "review_note": "馆方导览核对小河街1号及周五、周六延时开放，实名预约与仓库规则一致，高德精确"
     },
     {
       "id": "pl_cd_chengdu_global_center_cafe",
@@ -1501,7 +1625,7 @@
     {
       "id": "pl_cd_chengdu_ziran",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_chengdu_ziran",
         "city": "chengdu",
@@ -1518,8 +1642,8 @@
           "Chengdu Museum of Natural History",
           "Chengdu University of Technology Museum"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市成华区成华大道十里店路88号",
+        "address_en": "88 Shilidian Road, Chenghua Avenue, Chenghua District, Chengdu",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1530,11 +1654,12 @@
         },
         "official_url": "https://www.cdmnh.com/?id=aboutus&name=page",
         "sources": [
-          "https://www.cdmnh.com/?id=aboutus&name=page"
+          "https://www.cdmnh.com/?id=aboutus&name=page",
+          "https://www.cdmnh.com/?colid=12&name=museum&pagename=subcontent&scolid=83"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
-        "notes": null,
+        "notes": "到馆前通过成都自然博物馆官方公众号确认当期票务。",
         "subcategory": "museum",
         "hours_zh": null,
         "hours_source": null,
@@ -1546,27 +1671,61 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "从化石和骨架接触四川自然史",
-        "intro_short_en": "See fossils and skeletons at the Chengdu Natural History Museum.",
-        "intro_long_zh": "从化石和骨架接触四川自然史。亲子可先选恐龙等感兴趣的展厅，再留时间看地质主题。",
-        "intro_long_en": "See fossils and skeletons at the Chengdu Natural History Museum. Start with a favorite subject such as dinosaurs, then leave time for the exhibits about rocks and landscapes.",
+        "intro_short_zh": "在成都自然博物馆看马门溪龙化石",
+        "intro_short_en": "See a Mamenchisaurus fossil at Chengdu Natural History Museum.",
+        "intro_long_zh": "先看成都自然博物馆的马门溪龙化石，再逛地质或生物多样性展厅。",
+        "intro_long_en": "Start with the Mamenchisaurus fossil, then explore the geology or biodiversity galleries.",
         "visit_minutes": null,
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.67821,
+          "lng": 104.144295
+        },
+        "amap_id": "B0FFLA0FTW",
+        "amap_name": "成都自然博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFLA0FTW",
+            "name": "成都自然博物馆",
+            "address": "成华大道十里店路88号(十里店地铁站B口步行110米)",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.67821,
+            "lng": 104.144295
+          },
+          {
+            "id": "B0HGNMKJZO",
+            "name": "成都自然博物馆展示厅",
+            "address": "成都自然博物馆西门东北70米",
+            "type": "科教文化服务;科教文化场所;科教文化场所",
+            "lat": 30.678199,
+            "lng": 104.143366
+          },
+          {
+            "id": "B0MRTZWH4C",
+            "name": "成都自然博物馆地下停车场",
+            "address": "成华大道十里店路88号成都自然博物馆",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.677375,
+            "lng": 104.143525
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 56,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 3,
-          "amap": 0
+          "sources": 10,
+          "complete": 6,
+          "amap": 20
         },
         "external_used": false
       },
@@ -1602,7 +1761,8 @@
           "url": "https://en.wikipedia.org/wiki/Chengdu_University_of_Technology_Museum?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "馆方确认十里店路88号和恐龙化石常展，高德精确命中自然博物馆"
     },
     {
       "id": "pl_cd_chengdudong",
@@ -1788,19 +1948,53 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.685329,
+          "lng": 103.979102
+        },
+        "amap_id": "B001C953EF",
+        "amap_name": "成都西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C953EF",
+            "name": "成都西站",
+            "address": "西站一路",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.685329,
+            "lng": 103.979102
+          },
+          {
+            "id": "BV11315884",
+            "name": "成都西站(地铁站)",
+            "address": "4号线;9号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.683429,
+            "lng": 103.976595
+          },
+          {
+            "id": "B0FFL07Z9J",
+            "name": "成都西站(进站口1)",
+            "address": "成都西站地铁站出入口步行60米",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 30.6852,
+            "lng": 103.97894
+          }
+        ]
       },
       "score": {
-        "total": 38,
+        "total": 58,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -2959,7 +3153,7 @@
     {
       "id": "pl_cd_daxiongmao_jidi",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_daxiongmao_jidi",
         "city": "chengdu",
@@ -2992,23 +3186,26 @@
         },
         "official_url": "https://www.panda.org.cn/yd/about/",
         "sources": [
+          "https://www.panda.org.cn/yd/service/ticket/",
+          "https://m.panda.org.cn/cn/service/opentime/",
+          "https://www.panda.org.cn/en/service/ticket/",
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
           "https://www.panda.org.cn/cn/service/ticket/",
           "https://www.panda.org.cn/yd/about/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
-        "notes": "价格为普通成人票。官方列护照为可用证件之一，证件核验按官方票务页执行。",
+        "notes": "按所购上午或下午场次入园，并携带购票时所用的有效证件原件。",
         "subcategory": "experience",
         "hours_zh": "11月–次年2月08:00–16:30可入园，17:30开始清园。3–10月07:30–17:00可入园，18:00开始清园。",
-        "hours_source": "https://www.panda.org.cn/cn/service/ticket/",
+        "hours_source": "https://m.panda.org.cn/cn/service/opentime/",
         "ticket": {
           "booking": "required",
           "passport_required": null,
           "price_cny": 55,
           "closed_weekdays": null,
           "booking_channel_zh": "按熊猫基地票务页的官方渠道实名分时购票",
-          "booking_url": "https://www.panda.org.cn/cn/service/ticket/"
+          "booking_url": "https://www.panda.org.cn/yd/service/ticket/"
         },
         "intro_short_zh": "沿林间步道观察大熊猫",
         "intro_short_en": "Watch giant pandas from paths through a landscaped reserve.",
@@ -3018,19 +3215,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.740573,
+          "lng": 104.138176
+        },
+        "amap_id": "B001C7WE5S",
+        "amap_name": "成都大熊猫繁育研究基地",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7WE5S",
+            "name": "成都大熊猫繁育研究基地",
+            "address": "熊猫大道1375号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.740573,
+            "lng": 104.138176
+          },
+          {
+            "id": "B0FFFGYG5N",
+            "name": "成都大熊猫繁育研究基地游客中心",
+            "address": "白莲池街道熊猫大道1375号成都大熊猫繁育研究基地东南角",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.732175,
+            "lng": 104.145575
+          },
+          {
+            "id": "B0JK27W89M",
+            "name": "成都大熊猫繁育研究基地-熊猫塔",
+            "address": "熊猫大道1375号成都大熊猫繁育研究基地内(西侧)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 30.740536,
+            "lng": 104.133737
+          }
+        ]
       },
       "score": {
-        "total": 36,
+        "total": 56,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -3091,7 +3322,7 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "已核熊猫大道1375号地址，入园时间及预约需对照基地最新通知"
+      "review_note": "熊猫基地中英文官方购票页核对实名票、季节时段和熊猫大道1375号，高德精确"
     },
     {
       "id": "pl_cd_dior_cafe_taiguli",
@@ -3520,7 +3751,7 @@
     {
       "id": "pl_cd_dufu_caotang",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_dufu_caotang",
         "city": "chengdu",
@@ -3541,8 +3772,8 @@
           "Du Fu Caotang",
           "Thatched Hut of Du Fu"
         ],
-        "address_zh": "成都市青华路37号",
-        "address_en": null,
+        "address_zh": "成都市青羊区青华路37号（杜甫草堂北门）",
+        "address_en": "Du Fu Thatched Cottage North Gate, 37 Qinghua Road, Qingyang, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3554,22 +3785,24 @@
         "official_url": "https://www.cddfct.cn/",
         "sources": [
           "https://www.cddfct.cn/",
+          "https://www.cddfct.cn/go-c21.htm",
+          "https://www.cddfct.cn/go-c20.htm",
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
           "https://www.cddfct.cn/go-a2336.htm"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "history",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "常规09:00–18:00，17:00停止售票。节假日调整见馆方公告。",
+        "hours_source": "https://www.cddfct.cn/",
         "ticket": {
           "booking": null,
           "passport_required": null,
-          "price_cny": null,
+          "price_cny": 50,
           "closed_weekdays": null,
-          "booking_channel_zh": null,
-          "booking_url": null
+          "booking_channel_zh": "杜甫草堂博物馆微信公众号或现场售票服务",
+          "booking_url": "https://www.cddfct.cn/go-c20.htm"
         },
         "intro_short_zh": "在杜甫草堂从竹径走到诗人纪念院落",
         "intro_short_en": "Walk bamboo-lined paths through Du Fu Thatched Cottage.",
@@ -3579,19 +3812,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.660153,
+          "lng": 104.028514
+        },
+        "amap_id": "B001C06EMZ",
+        "amap_name": "成都杜甫草堂博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C06EMZ",
+            "name": "成都杜甫草堂博物馆",
+            "address": "青华路37号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.660153,
+            "lng": 104.028514
+          },
+          {
+            "id": "B0FFFVD1OM",
+            "name": "成都杜甫草堂博物馆正门售票处",
+            "address": "草堂路28号",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.659487,
+            "lng": 104.026607
+          },
+          {
+            "id": "B0FFF2N7K4",
+            "name": "成都杜甫草堂博物馆南门售票处",
+            "address": "青华路37号成都杜甫草堂博物馆",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.658525,
+            "lng": 104.029074
+          }
+        ]
       },
       "score": {
-        "total": 34,
+        "total": 57,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 4,
-          "amap": 0
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
@@ -3651,7 +3918,8 @@
           "url": "https://en.wikipedia.org/wiki/Thatched_Hut_of_Du_Fu?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "馆方交通指引核对青华路37号北门及开放时间，官方票务确认标准票价，高德精确"
     },
     {
       "id": "pl_cd_dujiangyan",
@@ -4283,19 +4551,53 @@
         "intro_long_en": "Browse a neighborhood evening market for small bites and local stalls. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.677227,
+          "lng": 104.041565
+        },
+        "amap_id": "B0IGLU3TUB",
+        "amap_name": "抚琴夜市",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0IGLU3TUB",
+            "name": "抚琴夜市",
+            "address": "抚琴东巷4号(抚琴地铁站B1口步行160米)",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 30.677227,
+            "lng": 104.041565
+          },
+          {
+            "id": "B0MALH700D",
+            "name": "抚琴夜市主题文创店",
+            "address": "抚琴街道抚琴北一巷6号(抚琴地铁站B1口步行140米)",
+            "type": "购物服务;购物相关场所;购物相关场所",
+            "lat": 30.677175,
+            "lng": 104.041775
+          },
+          {
+            "id": "B0MRH5DH54",
+            "name": "抚琴夜市小吃站(甜品·炸串·特色小吃)",
+            "address": "抚琴街南三巷1号院(抚琴地铁站A口步行280米)",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 30.679318,
+            "lng": 104.040537
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -4451,7 +4753,7 @@
     {
       "id": "pl_cd_gaoxinwanhao",
       "source_file": "C8/chengdu-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_gaoxinwanhao",
         "city": "chengdu",
@@ -4480,13 +4782,13 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
           "https://www.marriott.com/en-us/destinations/china/chengdu.mi",
+          "https://www.marriott.com/en-us/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/ctumc-chengdu-marriott-hotel-financial-centre/overview/",
           "https://www.csrc.gov.cn/sichuan/c104894/c7619301/content.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥529。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
         "subcategory": "hotel",
@@ -4510,23 +4812,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.58667,
+          "lng": 104.06969
+        },
+        "amap_id": "B0FFGCS07N",
+        "amap_name": "成都首座万豪酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFGCS07N",
+            "name": "成都首座万豪酒店",
+            "address": "天府大道北段999号(金融城北地铁站B口步行220米)",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 30.58667,
+            "lng": 104.06969
+          },
+          {
+            "id": "B0FFHJSTBC",
+            "name": "首座万豪酒店·大堂吧",
+            "address": "天府大道北段999号万豪酒店1楼",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 30.586965,
+            "lng": 104.069413
+          },
+          {
+            "id": "B0H0UZKAZZ",
+            "name": "成都首座万豪酒店停车场",
+            "address": "天府大道北段999号成都首座万豪酒店",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.587215,
+            "lng": 104.069659
+          }
+        ]
       },
       "score": {
-        "total": 31,
+        "total": 51,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 9,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪单店核对天府大道北段999号和外宾住宿，自营报价支持档位，高德精确"
     },
     {
       "id": "pl_cd_global_center_napoleon",
@@ -5302,7 +5639,7 @@
     {
       "id": "pl_cd_heming_renmin",
       "source_file": "C8/chengdu-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_heming_renmin",
         "city": "chengdu",
@@ -5312,8 +5649,8 @@
         "name_en": "Heming Teahouse (People's Park)",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "少城路12号人民公园内",
-        "address_en": "People’s Park, Qingyang District, Chengdu",
+        "address_zh": "成都市青羊区人民公园内鹤鸣茶社",
+        "address_en": "Heming Teahouse, inside People's Park, Qingyang District, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": {
           "station_zh": "人民公园",
@@ -5332,13 +5669,14 @@
         },
         "official_url": "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
         "sources": [
+          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
+          "https://www.chinacoop.gov.cn/HTML/2009/09/29/34661.html",
           "https://news.chengdu.cn/2026/0703/6a4701022e768511f6ad74a8.shtml",
           "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf",
-          "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
           "https://news.chengdu.cn/2025/0917/68ca1a700c3a9c5be1c4ca42.shtml?phone=yes",
           "https://news.chengdu.cn/2025/1024/68fabf8f580a8a6634f9ce1a.shtml"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
@@ -5346,8 +5684,8 @@
         "hours_source": "https://www.gochengdu.cn/en/article/happy_life_in_chengdu/4866",
         "intro_short_zh": "在人民公园坐下来喝盖碗茶，感受成都茶馆日常。",
         "intro_short_en": "Take a seat for covered-bowl tea in People's Park.",
-        "intro_long_zh": "在人民公园坐下来喝盖碗茶，感受成都茶馆日常。按中文店名在少城路12号人民公园内定位。",
-        "intro_long_en": "Take a seat for covered-bowl tea in People's Park. Use the full Chinese name when looking up this location.",
+        "intro_long_zh": "在人民公园的鹤鸣茶社点一杯盖碗茶，坐在园里歇一会儿，再沿公园步道走走。",
+        "intro_long_en": "Order tea in a covered bowl at Heming Teahouse in People's Park, then continue along the park paths.",
         "cuisine_zh": "成都盖碗茶",
         "price_per_person_cny": null,
         "english_menu": null,
@@ -5356,23 +5694,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.656882,
+          "lng": 104.058603
+        },
+        "amap_id": "B0FFH4YYGC",
+        "amap_name": "鹤鸣茶社",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFH4YYGC",
+            "name": "鹤鸣茶社",
+            "address": "祠堂街9号人民公园内(人民公园地铁站B口步行330米)",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.656882,
+            "lng": 104.058603
+          },
+          {
+            "id": "B0HK1RBH0P",
+            "name": "人民公园-相亲角",
+            "address": "祠堂街9号人民公园(人民公园地铁站H口步行250米)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.657573,
+            "lng": 104.056645
+          }
+        ]
       },
       "score": {
-        "total": 31,
+        "total": 35,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 9,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "成都官方外语导览核对人民公园鹤鸣茶社和时段，高德命中园内同名茶社"
     },
     {
       "id": "pl_cd_hiex_dujiangyan_cd_extra",
@@ -6469,7 +6834,7 @@
     {
       "id": "pl_cd_ifs_chengdu_retail",
       "source_file": "C8/chengdu-shopping.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cd_ifs_chengdu_retail",
         "city": "chengdu",
@@ -6512,23 +6877,58 @@
         "intro_long_en": "An indoor stop for fashion and lifestyle shops near Chunxi Road. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.654764,
+          "lng": 104.081503
+        },
+        "amap_id": "B0L2RCN7OZ",
+        "amap_name": "成都国际金融中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L2RCN7OZ",
+            "name": "成都国际金融中心",
+            "address": "红星路三段1号楼国际金融中心(DVF L356)",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 30.654764,
+            "lng": 104.081503
+          },
+          {
+            "id": "B0K1AUUAKN",
+            "name": "Chоpard(IFS国金中心店)",
+            "address": "IFS国金中心",
+            "type": "购物服务;服装鞋帽皮具店;品牌服装店",
+            "lat": 30.655811,
+            "lng": 104.081611
+          },
+          {
+            "id": "B0FFLP88PX",
+            "name": "锦官驿街道成都国金中心(IFS国际金融中心店)",
+            "address": "IFS国际金融中心西北门旁",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.654794,
+            "lng": 104.080671
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "两次高德结果指向带DVF店铺号的点，未核到IFS购物中心的公共到访点"
     },
     {
       "id": "pl_cd_intercon_centurycity_cd_extra",
@@ -6995,7 +7395,7 @@
     {
       "id": "pl_cd_jinli",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_jinli",
         "city": "chengdu",
@@ -7012,8 +7412,8 @@
           "Jinli",
           "Jinli Gujie"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市武侯区武侯祠大街231号附1号",
+        "address_en": "231-1 Wuhou Shrine Street, Wuhou District, Chengdu",
         "district_zh": "武侯区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7022,11 +7422,13 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": "https://www.cdjinli.com/",
+        "official_url": "https://cdjinli.com/about/intro",
         "sources": [
+          "https://cdjinli.com/about/intro",
+          "https://wuhouci.net.cn/bwggg-detail/731693486306238464",
           "https://www.cdjinli.com/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "street",
@@ -7048,19 +7450,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.645994,
+          "lng": 104.049828
+        },
+        "amap_id": "B0FFFD3P2C",
+        "amap_name": "锦里古街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFD3P2C",
+            "name": "锦里古街",
+            "address": "武侯祠大街231号附1号",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 30.645994,
+            "lng": 104.049828
+          },
+          {
+            "id": "B0L0JMFXP3",
+            "name": "锦里",
+            "address": "武侯祠大街231号附1号",
+            "type": "风景名胜;风景名胜;国家级景点|餐饮服务;快餐厅;快餐厅",
+            "lat": 30.644979,
+            "lng": 104.049785
+          },
+          {
+            "id": "B001C8OXSS",
+            "name": "锦里小吃街",
+            "address": "武侯祠大街231号附1号锦里内",
+            "type": "购物服务;特色商业街;步行街",
+            "lat": 30.646875,
+            "lng": 104.049895
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 56,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 3,
-          "amap": 0
+          "sources": 10,
+          "complete": 6,
+          "amap": 20
         },
         "external_used": false
       },
@@ -7096,7 +7532,8 @@
           "url": "https://en.wikipedia.org/wiki/Jinli",
           "kind": "label"
         }
-      ]
+      ],
+      "review_note": "锦里经营方核对武侯祠大街231号附1号及街区，区分旁边武侯祠，高德精确"
     },
     {
       "id": "pl_cd_jinsha_chunxi_gifts",
@@ -8227,19 +8664,53 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.66405,
+          "lng": 104.070095
+        },
+        "amap_id": "B001C8UAQ2",
+        "amap_name": "成都富力丽思卡尔顿酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8UAQ2",
+            "name": "成都富力丽思卡尔顿酒店",
+            "address": "顺城大街269号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 30.66405,
+            "lng": 104.070095
+          },
+          {
+            "id": "B001C95GQS",
+            "name": "富力丽思卡尔顿酒店·香荟全日制餐厅",
+            "address": "顺城大街269号富力丽思卡尔顿酒店25层",
+            "type": "餐饮服务;外国餐厅;外国餐厅",
+            "lat": 30.66382,
+            "lng": 104.07013
+          },
+          {
+            "id": "B0JGVZ75Q0",
+            "name": "成都富力丽思卡尔顿酒店·宴会厅",
+            "address": "顺城大街269号成都富力丽思卡尔顿酒店",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 30.664037,
+            "lng": 104.070063
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -8954,7 +9425,7 @@
     {
       "id": "pl_cd_mawangzi_jinjiang",
       "source_file": "C8/chengdu-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_mawangzi_jinjiang",
         "city": "chengdu",
@@ -8982,7 +9453,7 @@
           "https://www.mawangzi.cn/",
           "https://sichuan.scol.com.cn/amsc/202609/83315752.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
@@ -8990,8 +9461,8 @@
         "hours_source": null,
         "intro_short_zh": "在锦江可安排一顿更完整的川菜正餐。",
         "intro_short_en": "A sit-down Sichuan meal in Jinjiang.",
-        "intro_long_zh": "在锦江可安排一顿更完整的川菜正餐。按中文店名在锦江区定位。",
-        "intro_long_en": "A sit-down Sichuan meal in Jinjiang. Use the full Chinese name when looking up this location.",
+        "intro_long_zh": "在东糠市街一楼的马旺子点川菜。两三人可以选几样热菜和小吃分着尝。",
+        "intro_long_en": "Order Sichuan dishes at the ground-floor Mawangzi on Dongkangshi Street. A small group can share several dishes and snacks.",
         "cuisine_zh": "川菜",
         "price_per_person_cny": null,
         "english_menu": null,
@@ -9000,23 +9471,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.651319,
+          "lng": 104.083972
+        },
+        "amap_id": "B0FFGPRKKM",
+        "amap_name": "马旺子·川小馆(成都太古里店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFGPRKKM",
+            "name": "马旺子·川小馆(成都太古里店)",
+            "address": "东糠市街1号(春熙路地铁站B口步行430米)",
+            "type": "餐饮服务;中餐厅;四川菜(川菜)",
+            "lat": 30.651319,
+            "lng": 104.083972
+          },
+          {
+            "id": "B0GUYZ3O6L",
+            "name": "lover Juice vintage古着店",
+            "address": "东糠市街3号院6号库房(马旺子川菜旁边进来)",
+            "type": "购物服务;服装鞋帽皮具店;服装鞋帽皮具店",
+            "lat": 30.651063,
+            "lng": 104.08343
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "马旺子经营方确认东糠市街1号一楼及川菜，高德名称和门牌一致"
     },
     {
       "id": "pl_cd_mercure_shuawa_cd_extra",
@@ -9234,7 +9732,7 @@
     {
       "id": "pl_cd_mixc_chengdu_shop",
       "source_file": "C8/chengdu-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_mixc_chengdu_shop",
         "city": "chengdu",
@@ -9260,12 +9758,13 @@
         },
         "official_url": "https://www.itotravel.com/zh-hk/pages/store-locations",
         "sources": [
+          "https://ipr.mofcom.gov.cn/article/gnxw/sf/zz/zzsb/202103/1960178.html",
           "https://www.itotravel.com/zh-hk/pages/store-locations",
           "https://hefang.net/zh/pages/%E7%BA%BF%E4%B8%8B%E9%97%A8%E5%BA%97",
           "https://www.cabep.com.cn/4/11116/2239486",
           "https://www.gochengdu.cn/en/article/city_services/711"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -9273,27 +9772,62 @@
         "hours_source": null,
         "intro_short_zh": "在成华一带给购物、喝咖啡和吃饭留半天。",
         "intro_short_en": "Set aside part of the day for shopping, coffee and a meal in Chenghua.",
-        "intro_long_zh": "在成华一带给购物、喝咖啡和吃饭留半天。按中文店名在双庆路8号定位。",
-        "intro_long_en": "Set aside part of the day for shopping, coffee and a meal in Chenghua. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "在成华区的成都万象城逛零售店。可把购物和一顿饭安排在同一座商场。",
+        "intro_long_en": "Browse shops at Chengdu MixC in Chenghua, then stop for a meal within the same mall."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.64849,
+          "lng": 104.11539
+        },
+        "amap_id": "B001C8O6UD",
+        "amap_name": "成都万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8O6UD",
+            "name": "成都万象城",
+            "address": "双庆路8号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 30.64849,
+            "lng": 104.11539
+          },
+          {
+            "id": "B001C8R6BW",
+            "name": "Apple 成都万象城",
+            "address": "双林路8号万象城1层(双桥路地铁站D口步行280米)",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 30.649766,
+            "lng": 104.114661
+          },
+          {
+            "id": "B0LA9ZZ5Y7",
+            "name": "成都万象城地下停车场",
+            "address": "双庆路8号成都万象城",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.649789,
+            "lng": 104.116051
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "商务主管部门确认华润成都万象城，官方商户目录和高德同为双庆路8号"
     },
     {
       "id": "pl_cd_mixun_chashi",
@@ -9479,19 +10013,45 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.659712,
+          "lng": 104.079623
+        },
+        "amap_id": "B0FFFALD4F",
+        "amap_name": "盘飧市",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFHNZN8J",
+            "name": "盘飧市(八里小区店)",
+            "address": "双建路151号附1号",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关|购物服务;购物相关场所;购物相关场所",
+            "lat": 30.681665,
+            "lng": 104.113758
+          },
+          {
+            "id": "B0FFFALD4F",
+            "name": "盘飧市",
+            "address": "华兴正街62号",
+            "type": "餐饮服务;中餐厅;四川菜(川菜)",
+            "lat": 30.659712,
+            "lng": 104.079623
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -10099,7 +10659,7 @@
     {
       "id": "pl_cd_raffles_chengdu_retail",
       "source_file": "C8/chengdu-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_raffles_chengdu_retail",
         "city": "chengdu",
@@ -10133,7 +10693,7 @@
           "https://www.csrc.gov.cn/sichuan/c104894/c7463304/content.shtml",
           "https://www.gochengdu.cn/en/article/city_services_/824"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -10141,27 +10701,62 @@
         "hours_source": null,
         "intro_short_zh": "在人民南路可一站看零售、书店或找个室内歇脚点。",
         "intro_short_en": "An indoor shopping break on Renmin South Road.",
-        "intro_long_zh": "在人民南路可一站看零售、书店或找个室内歇脚点。按中文店名在人民南路四段3号定位。",
-        "intro_long_en": "An indoor shopping break on Renmin South Road. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "人民南路的来福士可在室内逛店和用餐，适合在武侯区行程中留一段逛街时间。",
+        "intro_long_en": "Browse the shops and stop for a meal indoors at Raffles City on Renmin South Road."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.631597,
+          "lng": 104.067784
+        },
+        "amap_id": "B0FFF05CKL",
+        "amap_name": "成都来福士广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFF05CKL",
+            "name": "成都来福士广场",
+            "address": "人民南路四段3号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 30.631597,
+            "lng": 104.067784
+          },
+          {
+            "id": "B0L1PD605O",
+            "name": "成都来福士广场办公楼",
+            "address": "人民南路四段3号成都来福士广场",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 30.631575,
+            "lng": 104.067825
+          },
+          {
+            "id": "B0GKKCXM6V",
+            "name": "成都来福士广场地下停车场",
+            "address": "人民南路四段3号来福士广场",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.632538,
+            "lng": 104.067261
+          }
+        ]
       },
       "score": {
-        "total": 30,
+        "total": 50,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "凯德自营物业页核对人民南路四段3号的来福士购物中心，高德精确"
     },
     {
       "id": "pl_cd_ralph_taiguli",
@@ -10523,19 +11118,53 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.635442,
+          "lng": 104.112373
+        },
+        "amap_id": "B0L02UOFWN",
+        "amap_name": "Cafe249全日制餐厅(成都光环凯悦尚萃酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L02UOFWN",
+            "name": "Cafe249全日制餐厅(成都光环凯悦尚萃酒店)",
+            "address": "东大街东大路段333号成都光环购物公园B馆L7层",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 30.635442,
+            "lng": 104.112373
+          },
+          {
+            "id": "B0FFKTBRX3",
+            "name": "瑞幸咖啡(润邦国际酒店店)",
+            "address": "蜀汉路249号润邦国际酒店底商",
+            "type": "餐饮服务;咖啡厅;咖啡厅",
+            "lat": 30.686352,
+            "lng": 104.02427
+          },
+          {
+            "id": "B0JU3R4EMS",
+            "name": "库迪咖啡(华西天府医院店)",
+            "address": "煎茶街道古福四街249号",
+            "type": "餐饮服务;咖啡厅;咖啡厅",
+            "lat": 30.391609,
+            "lng": 104.068131
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
@@ -10544,7 +11173,7 @@
     {
       "id": "pl_cd_ring_dongda_333",
       "source_file": "C8/chengdu-food-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_ring_dongda_333",
         "city": "chengdu",
@@ -10569,9 +11198,10 @@
         "official_url": "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
         "sources": [
           "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
+          "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu",
           "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "local_restaurant",
@@ -10589,23 +11219,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.63536,
+          "lng": 104.11235
+        },
+        "amap_id": "B0L02CO28H",
+        "amap_name": "东大333中餐厅(成都光环凯悦尚萃酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L02CO28H",
+            "name": "东大333中餐厅(成都光环凯悦尚萃酒店)",
+            "address": "通源街229号成都光环凯悦尚萃酒店7层",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 30.63536,
+            "lng": 104.11235
+          },
+          {
+            "id": "B0JK7CIEWB",
+            "name": "四海小馆·新中式餐厅(光环购物公园B馆)",
+            "address": "东大街东大路段333号成都光环购物公园B馆L5层L5-02",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 30.635421,
+            "lng": 104.111891
+          }
+        ]
       },
       "score": {
-        "total": 26,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "凯悦经营方核对通源街229号七层餐厅与英文菜单，高德同址同店"
     },
     {
       "id": "pl_cd_rongleyuan_wenshu",
@@ -10998,19 +11655,53 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.664946,
+          "lng": 104.066434
+        },
+        "amap_id": "B001C05WLJ",
+        "amap_name": "天府丽都喜来登饭店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B001C05WLJ",
+            "name": "天府丽都喜来登饭店",
+            "address": "人民中一段15号",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 30.664946,
+            "lng": 104.066434
+          },
+          {
+            "id": "B0L14O2B9L",
+            "name": "成都天府丽都喜来登饭店-大堂",
+            "address": "人民中路一段与东御河沿街交叉口东南60米",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 30.665002,
+            "lng": 104.065942
+          },
+          {
+            "id": "B0FFH500H1",
+            "name": "成都天府丽都喜来登饭店客房部",
+            "address": "人民中路一段15号(骡马市地铁站D口步行230米)",
+            "type": "住宿服务;住宿服务相关;住宿服务相关",
+            "lat": 30.664875,
+            "lng": 104.066275
+          }
+        ]
       },
       "score": {
-        "total": 33,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 3,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
@@ -11370,7 +12061,7 @@
     {
       "id": "pl_cd_shuijingfang",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_shuijingfang",
         "city": "chengdu",
@@ -11382,8 +12073,8 @@
           "水井坊博物馆"
         ],
         "aliases_en": [],
-        "address_zh": "四川省成都市锦江区水井街19号",
-        "address_en": null,
+        "address_zh": "成都市锦江区水井街19–21号",
+        "address_en": "19–21 Shuijing Street, Jinjiang District, Chengdu",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11395,9 +12086,10 @@
         "official_url": "https://www.sjfmuseum.com/",
         "sources": [
           "https://www.sjfmuseum.com/",
+          "https://www.sjfmuseum.com/appointment",
           "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "museum",
@@ -11408,8 +12100,8 @@
           "passport_required": null,
           "price_cny": null,
           "closed_weekdays": null,
-          "booking_channel_zh": null,
-          "booking_url": null
+          "booking_channel_zh": "水井坊博物馆官网参观预约",
+          "booking_url": "https://www.sjfmuseum.com/appointment"
         },
         "intro_short_zh": "在水井坊看酿酒作坊与出土遗迹",
         "intro_short_en": "See distilling history and workshop remains at Shuijingfang.",
@@ -11419,19 +12111,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.645047,
+          "lng": 104.086085
+        },
+        "amap_id": "B001C929NV",
+        "amap_name": "水井坊博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C929NV",
+            "name": "水井坊博物馆",
+            "address": "水井坊街道水井街19-25号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.645047,
+            "lng": 104.086085
+          },
+          {
+            "id": "B0HKTS3I7K",
+            "name": "水井坊博物馆地下停车场",
+            "address": "水井坊街道水井街19-25号水井坊博物馆",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.644645,
+            "lng": 104.086051
+          },
+          {
+            "id": "B0HKTS3AZC",
+            "name": "水井坊博物馆地下停车场(出入口)",
+            "address": "水井坊博物馆地下停车场",
+            "type": "交通设施服务;停车场;停车场出入口",
+            "lat": 30.644645,
+            "lng": 104.086051
+          }
+        ]
       },
       "score": {
-        "total": 34,
+        "total": 56,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 4,
-          "amap": 0
+          "complete": 6,
+          "amap": 20
         },
         "external_used": false
       },
@@ -11443,7 +12169,8 @@
           "url": "https://www.sjfmuseum.com/",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "馆方确认水井街19–21号、遗址展览与官方预约页，高德命中同址馆区"
     },
     {
       "id": "pl_cd_shujin",
@@ -11749,19 +12476,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.660257,
+          "lng": 104.06568
+        },
+        "amap_id": "B001C7USC2",
+        "amap_name": "四川科技馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7USC2",
+            "name": "四川科技馆",
+            "address": "人民中路一段16号",
+            "type": "科教文化服务;科技馆;科技馆",
+            "lat": 30.660257,
+            "lng": 104.06568
+          },
+          {
+            "id": "B001C91XRJ",
+            "name": "四川科技馆停车场",
+            "address": "人民中路一段16号四川科技馆",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.661024,
+            "lng": 104.065773
+          },
+          {
+            "id": "B0FFH8UQNG",
+            "name": "四川社会科学馆",
+            "address": "剑南大道南段1528号",
+            "type": "科教文化服务;科技馆;科技馆",
+            "lat": 30.516524,
+            "lng": 104.040218
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 5,
           "complete": 3,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -12784,7 +13545,7 @@
     {
       "id": "pl_cd_tianfuguangchangwanfeng",
       "source_file": "C8/chengdu-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_tianfuguangchangwanfeng",
         "city": "chengdu",
@@ -12808,12 +13569,12 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/",
           "https://www.marriott.com/en-us/destinations/china/chengdu.mi",
+          "https://www.marriott.com/en-us/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/ctutf-fairfield-chengdu-tianfu-square/overview/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥351。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
         "subcategory": "hotel",
@@ -12837,28 +13598,63 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.645897,
+          "lng": 104.066628
+        },
+        "amap_id": "B0LR79IRN9",
+        "amap_name": "成都天府广场万豪万枫酒店(春熙路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0LR79IRN9",
+            "name": "成都天府广场万豪万枫酒店(春熙路店)",
+            "address": "人民南路三段一号1栋(华西坝地铁站C口步行340米)",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 30.645897,
+            "lng": 104.066628
+          },
+          {
+            "id": "B0KG2STZW1",
+            "name": "成都高新万豪万枫酒店(世纪城新会展店)",
+            "address": "吉龙路888号",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 30.540683,
+            "lng": 104.08718
+          },
+          {
+            "id": "B0LR9ZPTIU",
+            "name": "成都天府广场万豪万枫酒店停车场",
+            "address": "人民南路三段3号(华西坝地铁站D口步行280米)",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.645434,
+            "lng": 104.066589
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪自营单店核对人民南路三段1号、外宾住宿及房价档，高德匹配同址"
     },
     {
       "id": "pl_cd_tianfujichangzhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_tianfujichangzhan",
         "city": "chengdu",
@@ -12868,21 +13664,23 @@
         "name_en": "Tianfu Airport Railway Station",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都天府国际机场综合交通换乘中心（国铁高铁站台在B2层）",
+        "address_en": "Tianfu International Airport Ground Transportation Center (rail platforms on B2)",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
         "official_url": "https://www.sctyzx.gov.cn/scyw/202312/54301809.html",
         "sources": [
           "https://www.sctyzx.gov.cn/scyw/202312/54301809.html",
+          "https://tjxzf.gov.cn/xwzx/bmxx/13248491.html",
+          "https://www.sctyzx.gov.cn/scyw/202603/54320639.html",
           "https://www.cdairport.com/traffic3.aspx?t=36",
           "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "hub_type": "rail",
@@ -12895,8 +13693,8 @@
           "Use the airport's ground transport center to reach Metro Line 18 or 19."
         ],
         "foreigner_tips_zh": [
-          "有国铁车票时按「天府机场站」和高铁导向找进站口。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "国铁车票看「天府机场站」，走综合交通中心的高铁导向。",
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "With a mainline train ticket, look for 天府机场站 and follow the signs for high-speed rail.",
@@ -12904,23 +13702,58 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.311816,
+          "lng": 104.444435
+        },
+        "amap_id": "B0JK2STAHP",
+        "amap_name": "天府机场站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0JK2STAHP",
+            "name": "天府机场站",
+            "address": "天府国际机场综合交通换乘中心B2层",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.311816,
+            "lng": 104.444435
+          },
+          {
+            "id": "B0FFH0JJ8F",
+            "name": "成都天府国际机场",
+            "address": "芦葭镇空港大道",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.308016,
+            "lng": 104.446518
+          },
+          {
+            "id": "BV11423958",
+            "name": "天府机场北(地铁站)",
+            "address": "(在建)18号线临江段;18号线;19号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.33441,
+            "lng": 104.455045
+          }
+        ]
       },
       "score": {
-        "total": 38,
+        "total": 58,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "官方资料确认国铁天府机场站、航站楼间GTC和B2层高铁站台，高德精确"
     },
     {
       "id": "pl_cd_tianyuan_yinxiang_huayang",
