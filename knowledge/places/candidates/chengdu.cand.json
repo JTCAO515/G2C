@@ -71,7 +71,7 @@
     {
       "id": "pl_cd_anren",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_anren",
         "city": "chengdu",
@@ -85,8 +85,8 @@
         "aliases_en": [
           "Anren Ancient Town"
         ],
-        "address_zh": "成都市大邑县安仁镇金桂街15号",
-        "address_en": null,
+        "address_zh": "成都市大邑县安仁镇安仁古镇",
+        "address_en": "Anren Ancient Town, Anren, Dayi County, Chengdu",
         "district_zh": "大邑县",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -100,9 +100,9 @@
           "https://lyfw.mct.gov.cn/site/special/province?pkey=sichuan",
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": null,
+        "notes": "在公共街巷步行。镇内展馆使用各自的开放和票务安排。",
         "subcategory": "history",
         "hours_zh": null,
         "hours_source": null,
@@ -122,19 +122,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.505134,
+          "lng": 103.62403
+        },
+        "amap_id": "B0FFF09PVK",
+        "amap_name": "安仁古镇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFF09PVK",
+            "name": "安仁古镇",
+            "address": "安仁镇",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.505134,
+            "lng": 103.62403
+          },
+          {
+            "id": "B0HBNDWC2J",
+            "name": "安仁古镇景区游客中心",
+            "address": "安仁镇迎宾路一段金光小区南侧约160米",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 30.513191,
+            "lng": 103.605593
+          },
+          {
+            "id": "BV09147181",
+            "name": "安仁古镇(公交站)",
+            "address": "安仁古镇假日旅游专线",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 30.513514,
+            "lng": 103.605746
+          }
+        ]
       },
       "score": {
-        "total": 25,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -152,7 +186,8 @@
           "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=sichuan",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "文旅部门核对大邑安仁旅游古镇与开放街区，高德命中安仁古镇主体"
     },
     {
       "id": "pl_cd_anrenfupeng",
@@ -266,7 +301,7 @@
     {
       "id": "pl_cd_anshun_langqiao",
       "source_file": "C1/chengdu-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_anshun_langqiao",
         "city": "chengdu",
@@ -276,8 +311,8 @@
         "name_en": "Anshun Covered Bridge",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市锦江区滨江东路安顺廊桥",
+        "address_en": "Anshun Bridge, Binjiang East Road, Jinjiang, Chengdu",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -288,9 +323,10 @@
         },
         "official_url": null,
         "sources": [
-          "https://www.cdmedi.com/contents/36/471.html"
+          "https://www.cdmedi.com/contents/36/471.html",
+          "https://file.gochengdu.cn/file/20230418/72d8a7cf129f5d5027a132a6c7af3d93.pdf"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
@@ -306,29 +342,64 @@
         },
         "intro_short_zh": "跨锦江的廊桥入夜可从岸边观看",
         "intro_short_en": "A covered bridge is visible from the banks of the Jinjiang River",
-        "intro_long_zh": "跨锦江的廊桥入夜可从岸边观看。从公共步道看连续屋顶和桥的倒影，适合与夜间散步搭配。",
-        "intro_long_en": "A covered bridge is visible from the banks of the Jinjiang River. View the roofs and reflections from a public path during an evening walk.",
+        "intro_long_zh": "在九眼桥附近的锦江岸边看安顺廊桥。沿河走一段，对比廊桥和两岸街景。",
+        "intro_long_en": "View Anshun Bridge from the riverside near Jiuyan Bridge, then follow the bank for a different angle.",
         "visit_minutes": null,
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.641325,
+          "lng": 104.085716
+        },
+        "amap_id": "B0FFLFG5K5",
+        "amap_name": "安顺廊桥",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFLFG5K5",
+            "name": "安顺廊桥",
+            "address": "滨江东路66号(九眼桥地铁站A口步行320米)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 30.641325,
+            "lng": 104.085716
+          },
+          {
+            "id": "B0FFG1ZORD",
+            "name": "后街廊桥",
+            "address": "竹韵大道与毗河路交叉口西南120米",
+            "type": "商务住宅;住宅区;住宅区",
+            "lat": 30.814734,
+            "lng": 104.069524
+          },
+          {
+            "id": "B0FFIXHQ9O",
+            "name": "廊桥茶坊",
+            "address": "毗河路与复兴街交叉口西60米",
+            "type": "餐饮服务;茶艺馆;茶艺馆",
+            "lat": 30.816247,
+            "lng": 104.060926
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市文化资料核对九眼桥附近安顺廊桥，高德位于同一滨江段，仅推荐从公共岸线观桥"
     },
     {
       "id": "pl_cd_baihetan",
@@ -684,7 +755,7 @@
     {
       "id": "pl_cd_cd_dongwuyuan",
       "source_file": "C1/chengdu-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_cd_dongwuyuan",
         "city": "chengdu",
@@ -694,8 +765,8 @@
         "name_en": "Chengdu Zoo",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市成华区昭觉寺南路234号",
+        "address_en": "234 Zhaojuesi South Road, Chenghua, Chengdu",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -706,9 +777,10 @@
         },
         "official_url": "https://www.cdzoo.com.cn/travel/guide/97",
         "sources": [
+          "https://www.cdzoo.com.cn/about_us/contact",
           "https://www.cdzoo.com.cn/travel/guide/97"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "experience",
@@ -730,23 +802,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.710131,
+          "lng": 104.106009
+        },
+        "amap_id": "B001C8MXRO",
+        "amap_name": "成都动物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8MXRO",
+            "name": "成都动物园",
+            "address": "昭觉寺南路234号(动物园地铁站A口步行460米)",
+            "type": "风景名胜;公园广场;动物园",
+            "lat": 30.710131,
+            "lng": 104.106009
+          },
+          {
+            "id": "B0FFKV3124",
+            "name": "成都动物园售票处",
+            "address": "昭觉寺南路234号成都动物园北大门",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.70995,
+            "lng": 104.109072
+          },
+          {
+            "id": "B0FFFDTNF4",
+            "name": "成都动物园北门售票处",
+            "address": "昭觉寺南路234号成都动物园内(西北角)",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.711577,
+            "lng": 104.104542
+          }
+        ]
       },
       "score": {
-        "total": 21,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 4,
-          "amap": 0
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "动物园官网核对昭觉寺南路234号及园区，高德同址精确"
     },
     {
       "id": "pl_cd_cd_joy_city_shop",
@@ -917,7 +1024,7 @@
     {
       "id": "pl_cd_cd_zhiwuyuan",
       "source_file": "C1/chengdu-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_cd_zhiwuyuan",
         "city": "chengdu",
@@ -927,8 +1034,8 @@
         "name_en": "Chengdu Botanical Garden",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市金牛区蓉都大道天回路1116号",
+        "address_en": "1116 Tianhui Road, Rongdu Avenue, Jinniu, Chengdu",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -939,9 +1046,10 @@
         },
         "official_url": "https://chengdubg.org.cn/list-74-1.html",
         "sources": [
-          "https://chengdubg.org.cn/list-74-1.html"
+          "https://chengdubg.org.cn/list-74-1.html",
+          "https://chengdubg.org.cn/show-105-84-1.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "上列为园区时间，沙生植物馆等室内设施另有开放时段。",
         "subcategory": "park",
@@ -963,23 +1071,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.763468,
+          "lng": 104.128542
+        },
+        "amap_id": "B001C05SU4",
+        "amap_name": "成都植物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C05SU4",
+            "name": "成都植物园",
+            "address": "蓉都大道天回路1116号",
+            "type": "风景名胜;公园广场;植物园",
+            "lat": 30.763468,
+            "lng": 104.128542
+          },
+          {
+            "id": "B001C8SB82",
+            "name": "珍稀植物园",
+            "address": "蓉都大道(植物园地铁站B口步行400米)",
+            "type": "风景名胜;公园广场;植物园",
+            "lat": 30.764215,
+            "lng": 104.1241
+          },
+          {
+            "id": "BV10781532",
+            "name": "植物园(地铁站)",
+            "address": "3号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.763356,
+            "lng": 104.1213
+          }
+        ]
       },
       "score": {
-        "total": 21,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 4,
-          "amap": 0
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "运营方游客页和馆内资料核对天回路1116号植物园主体，高德复查精确"
     },
     {
       "id": "pl_cd_century_city_sphere_cafe",
@@ -1452,7 +1595,7 @@
     {
       "id": "pl_cd_chengdu_huanlegu",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_chengdu_huanlegu",
         "city": "chengdu",
@@ -1480,11 +1623,12 @@
         },
         "official_url": "https://cd.happyvalley.cn/",
         "sources": [
+          "https://cd.happyvalley.cn/",
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
           "https://cd.happyvalley.cn/operation.aspx?t=26",
           "https://cd.happyvalley.cn/index.aspx"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "experience",
@@ -1506,19 +1650,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.719292,
+          "lng": 104.032415
+        },
+        "amap_id": "B001C80821",
+        "amap_name": "成都欢乐谷",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C80821",
+            "name": "成都欢乐谷",
+            "address": "西华街道西华大道16号",
+            "type": "体育休闲服务;休闲场所;游乐场",
+            "lat": 30.719292,
+            "lng": 104.032415
+          },
+          {
+            "id": "B0FFFS4QI4",
+            "name": "成都欢乐谷检票口",
+            "address": "西华大道16号成都欢乐谷",
+            "type": "生活服务;摄影冲印店;摄影冲印",
+            "lat": 30.720376,
+            "lng": 104.034675
+          },
+          {
+            "id": "B0FFFGYISD",
+            "name": "成都欢乐谷售票处",
+            "address": "西华大道16号成都欢乐谷",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.719904,
+            "lng": 104.035341
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 40,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -1551,7 +1729,8 @@
           "url": "https://www.wikidata.org/wiki/Q3127198",
           "kind": "label"
         }
-      ]
+      ],
+      "review_note": "欢乐谷经营方核对成都金牛区乐园与动线，高德精确到西华大道16号"
     },
     {
       "id": "pl_cd_chengdu_museum_design_shop",
@@ -2175,7 +2354,7 @@
     {
       "id": "pl_cd_chuancai_bowuguan",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_chuancai_bowuguan",
         "city": "chengdu",
@@ -2199,10 +2378,11 @@
         },
         "official_url": "https://www.cmuseum.com/",
         "sources": [
+          "https://www.cmuseum.com/",
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
           "https://www.cmuseum.com/contact.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "experience",
@@ -2224,19 +2404,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.895112,
+          "lng": 103.930192
+        },
+        "amap_id": "B001C7U21B",
+        "amap_name": "成都川菜博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7U21B",
+            "name": "成都川菜博物馆",
+            "address": "荣华北巷8号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.895112,
+            "lng": 103.930192
+          },
+          {
+            "id": "B0HD5ZGKLN",
+            "name": "成都川菜博物馆停车场",
+            "address": "荣华北巷8号成都川菜博物馆",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.894925,
+            "lng": 103.930679
+          },
+          {
+            "id": "B0L2R5M9FN",
+            "name": "成都川菜博物馆景区成都办事处",
+            "address": "通锦桥社区青龙街51号倍特·康派",
+            "type": "科教文化服务;科教文化场所;科教文化场所",
+            "lat": 30.670625,
+            "lng": 104.063325
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 40,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -2251,7 +2465,8 @@
           "url": "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "博物馆经营方核对荣华北巷8号川菜主题展馆，高德同址精确"
     },
     {
       "id": "pl_cd_chuanxi_zhuhai",
@@ -2338,7 +2553,7 @@
     {
       "id": "pl_cd_chunxilu",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_chunxilu",
         "city": "chengdu",
@@ -2353,8 +2568,8 @@
           "Chunxi Lu",
           "Chunxilu"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市锦江区春熙路步行街",
+        "address_en": "Chunxi Road Pedestrian Street, Jinjiang, Chengdu",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2365,9 +2580,10 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.gochengdu.cn/en/article/column_164618479376578/579",
           "https://www.cdairport.com/en/traffic3.aspx?t=169"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "street",
@@ -2389,19 +2605,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.656609,
+          "lng": 104.078021
+        },
+        "amap_id": "B0KUN7L690",
+        "amap_name": "春熙路",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8RQLM",
+            "name": "春熙路步行街",
+            "address": "春熙路街道",
+            "type": "购物服务;特色商业街;特色商业街",
+            "lat": 30.655544,
+            "lng": 104.077774
+          },
+          {
+            "id": "BV10069531",
+            "name": "春熙路(地铁站)",
+            "address": "2号线;3号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.653389,
+            "lng": 104.080019
+          },
+          {
+            "id": "B0KUN7L690",
+            "name": "春熙路",
+            "address": "锦江区",
+            "type": "地名地址信息;热点地名;热点地名",
+            "lat": 30.656609,
+            "lng": 104.078021
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -2425,7 +2675,8 @@
           "url": "https://en.wikipedia.org/wiki/Chunxilu?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "成都官方外语文旅资料确认锦江春熙路公共商业街，高德精确"
     },
     {
       "id": "pl_cd_chunxilufupeng",
@@ -2769,7 +3020,7 @@
     {
       "id": "pl_cd_dacisi",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_dacisi",
         "city": "chengdu",
@@ -2783,8 +3034,8 @@
           "太子寺"
         ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市锦江区大慈寺路大慈寺",
+        "address_en": "Daci Temple, Dacisi Road, Jinjiang, Chengdu",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2795,11 +3046,12 @@
         },
         "official_url": null,
         "sources": [
-          "https://www.sctyzx.gov.cn/cd/202409/54308756.html"
+          "https://www.sctyzx.gov.cn/cd/202409/54308756.html",
+          "https://www.gochengdu.cn/en/article/column_164618479376578/1155"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": null,
+        "notes": "入内参观按寺院当日开放安排。",
         "subcategory": "history",
         "hours_zh": null,
         "hours_source": null,
@@ -2819,19 +3071,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.654243,
+          "lng": 104.083791
+        },
+        "amap_id": "B001C00869",
+        "amap_name": "大慈寺",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C00869",
+            "name": "大慈寺",
+            "address": "大慈寺路21-23号(春熙路地铁站C口步行360米)",
+            "type": "风景名胜;风景名胜;寺庙道观",
+            "lat": 30.654243,
+            "lng": 104.083791
+          },
+          {
+            "id": "B0FFFDRVXC",
+            "name": "大慈寺",
+            "address": "锦江区",
+            "type": "地名地址信息;热点地名;热点地名",
+            "lat": 30.654807,
+            "lng": 104.085151
+          },
+          {
+            "id": "BZA8N50314",
+            "name": "大慈寺路",
+            "address": "锦江区",
+            "type": "地名地址信息;交通地名;道路名",
+            "lat": 30.654882,
+            "lng": 104.085259
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -2855,7 +3141,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%AD%90%E5%AF%BA?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "锦江官方文化活动及街区资料确认大慈寺，高德命中太古里旁寺院"
     },
     {
       "id": "pl_cd_daijiangcaotang_cd",
@@ -3441,7 +3728,7 @@
     {
       "id": "pl_cd_dongjiao_jiyi",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_dongjiao_jiyi",
         "city": "chengdu",
@@ -3455,8 +3742,8 @@
         "aliases_en": [
           "Dongjiao Memory"
         ],
-        "address_zh": "成都市成华区建设南支路4号",
-        "address_en": null,
+        "address_zh": "成都市成华区建设南支路东郊记忆园区",
+        "address_en": "Eastern Suburb Memory, Jianshe South Branch Road, Chenghua, Chengdu",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3467,11 +3754,12 @@
         },
         "official_url": null,
         "sources": [
-          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202601/t20260106_15295872.html"
         ],
-        "checked_on": "2026-11-18",
+        "checked_on": "2026-12-02",
         "confidence": "low",
-        "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+        "notes": "园内各展览、店铺和演出有自己的开放时段。",
         "subcategory": "street",
         "hours_zh": null,
         "hours_source": null,
@@ -3491,19 +3779,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.668697,
+          "lng": 104.122906
+        },
+        "amap_id": "B001C8NUD2",
+        "amap_name": "东郊记忆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8NUD2",
+            "name": "东郊记忆",
+            "address": "跳蹬河街道建设南支路1号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.668697,
+            "lng": 104.122906
+          },
+          {
+            "id": "BV10856182",
+            "name": "东郊记忆(地铁站)",
+            "address": "8号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.668561,
+            "lng": 104.129064
+          },
+          {
+            "id": "B0J17AGHQ1",
+            "name": "东郊记忆成都墙",
+            "address": "建设南支路4号-46号楼",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 30.669697,
+            "lng": 104.123288
+          }
+        ]
       },
       "score": {
-        "total": 12,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
-          "sources": 5,
-          "complete": 3,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -3526,7 +3848,8 @@
           "url": "https://en.wikipedia.org/wiki/Dongjiao_Memory",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "省文旅名录及官方旅游线路确认建设南支路的同一文创园，高德精确"
     },
     {
       "id": "pl_cd_dongmen_shijing",
@@ -3906,7 +4229,7 @@
     {
       "id": "pl_cd_dujiangyan",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_dujiangyan",
         "city": "chengdu",
@@ -3923,8 +4246,8 @@
           "Dujiang Weir",
           "Dujiangyan Scenic Area"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市都江堰市公园路（离堆公园游客入口）",
+        "address_en": "Lidui Park visitor entrance, Gongyuan Road, Dujiangyan, Chengdu",
         "district_zh": "都江堰市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3935,11 +4258,12 @@
         },
         "official_url": null,
         "sources": [
+          "https://lcj.sc.gov.cn/scslyt/c1055/2025/2/10/4a85d44202364f12a8ba7eb391f0bf40/files/%E3%80%8A%E9%9D%92%E5%9F%8E%E5%B1%B1%E2%80%94%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%99%AF%E5%8C%BA%E5%8F%8A%E9%9D%92%E5%9F%8E%E5%89%8D%E5%90%8E%E5%B1%B1%E7%89%87%E5%8C%BA%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%E3%80%8B.pdf",
           "https://www.cdairport.com/en/traffic3.aspx?t=169"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": "单列都江堰水利工程游览区，与青城前山分别规划。",
+        "notes": "出发前通过景区官方公众号检查实名票务和游客入口。",
         "subcategory": "history",
         "hours_zh": null,
         "hours_source": null,
@@ -3959,19 +4283,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.003363,
+          "lng": 103.610529
+        },
+        "amap_id": "B001C06PA9",
+        "amap_name": "都江堰景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C06PA9",
+            "name": "都江堰景区",
+            "address": "公园路",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 31.003363,
+            "lng": 103.610529
+          },
+          {
+            "id": "B001C8NTKM",
+            "name": "都江堰景区游客中心",
+            "address": "复兴街4号",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 30.99606,
+            "lng": 103.615502
+          },
+          {
+            "id": "B0FFGXJRL0",
+            "name": "都江堰水利工程景区",
+            "address": "公园路都江堰景区",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 31.003595,
+            "lng": 103.609018
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -4007,7 +4365,8 @@
           "url": "https://tw.trip.com/travel-guide/attraction/dujiangyan/dujiangyan-scenic-area-76447",
           "kind": "ticketing"
         }
-      ]
+      ],
+      "review_note": "四川林草部门规划核对离堆公园入景区步行路线，高德同名命中公园路，区分灌县古城"
     },
     {
       "id": "pl_cd_east_memory_north_lane",
@@ -5175,7 +5534,7 @@
     {
       "id": "pl_cd_guanxian",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_guanxian",
         "city": "chengdu",
@@ -5189,8 +5548,8 @@
         "aliases_en": [
           "Ancient Town of Guan County"
         ],
-        "address_zh": "成都都江堰市灌口街道",
-        "address_en": null,
+        "address_zh": "成都市都江堰市灌口街道灌县古城",
+        "address_en": "Guanxian Ancient Town, Guankou, Dujiangyan, Chengdu",
         "district_zh": "都江堰市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5203,7 +5562,7 @@
         "sources": [
           "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
         ],
-        "checked_on": "2026-11-18",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "street",
@@ -5225,19 +5584,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.998567,
+          "lng": 103.620012
+        },
+        "amap_id": "B0FFGQ1S50",
+        "amap_name": "灌县古城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFGQ1S50",
+            "name": "灌县古城",
+            "address": "灌口街道陈家巷",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.998567,
+            "lng": 103.620012
+          },
+          {
+            "id": "B0FFI13N02",
+            "name": "灌县古城游客中心",
+            "address": "陈家巷16号",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 30.996024,
+            "lng": 103.622783
+          },
+          {
+            "id": "B0MAJX3YV9",
+            "name": "灌县古城文旅特色商业街区",
+            "address": "灌口街道陈家巷灌县古城(东南角)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.995975,
+            "lng": 103.622325
+          }
+        ]
       },
       "score": {
-        "total": 12,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 5,
-          "complete": 3,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -5260,7 +5653,8 @@
           "url": "https://you.ctrip.com/sight/dujiangyan911/1700523.html",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "四川文旅部门及景区交通资料核对灌口古城街巷，高德精确，区分水利景区"
     },
     {
       "id": "pl_cd_gui_tian_yuanzi",
@@ -6450,7 +6844,7 @@
     {
       "id": "pl_cd_huanglongxi",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_huanglongxi",
         "city": "chengdu",
@@ -6474,9 +6868,10 @@
         },
         "official_url": null,
         "sources": [
-          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
+          "https://nynct.sc.gov.cn/nynct/c100664/2022/1/26/d9b0697dd04143ea946895073e46b12a/files/%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%85%BB%E6%AE%96%E6%B0%B4%E5%9F%9F%E6%BB%A9%E6%B6%82%E8%A7%84%E5%88%92%EF%BC%882019-2030%E5%B9%B4%EF%BC%89.pdf"
         ],
-        "checked_on": "2026-11-18",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "history",
@@ -6498,19 +6893,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.317805,
+          "lng": 103.970525
+        },
+        "amap_id": "B001C8MSP5",
+        "amap_name": "黄龙溪古镇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8MSP5",
+            "name": "黄龙溪古镇",
+            "address": "黄龙溪镇黄金路70号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.317805,
+            "lng": 103.970525
+          },
+          {
+            "id": "B001C8OJC0",
+            "name": "黄龙溪旅游客运中心",
+            "address": "双黄路",
+            "type": "交通设施服务;长途汽车站;长途汽车站",
+            "lat": 30.323678,
+            "lng": 103.960887
+          },
+          {
+            "id": "B0FFFVNDF7",
+            "name": "黄龙溪-龙岛",
+            "address": "黄龙溪古镇景区",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.313079,
+            "lng": 103.969513
+          }
+        ]
       },
       "score": {
-        "total": 12,
+        "total": 37,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
-          "sources": 5,
+          "sources": 10,
           "complete": 3,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -6527,7 +6956,8 @@
           "url": "https://topvote.chengdu.cn/acts/2022_hxdnscd_zjhd/detail.php?tid=35464894",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "四川省公开景区资料核对双流区黄龙溪镇，高德命中古镇主体"
     },
     {
       "id": "pl_cd_huangsan_shuangliu",
@@ -6598,7 +7028,7 @@
     {
       "id": "pl_cd_huanhua_xi",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_huanhua_xi",
         "city": "chengdu",
@@ -6608,8 +7038,8 @@
         "name_en": "Huanhuaxi Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市青羊区青华路浣花溪公园",
+        "address_en": "Huanhuaxi Park, Qinghua Road, Qingyang, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6620,9 +7050,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.forestry.gov.cn/c/www/sd/610641.jhtml",
+          "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202601/t20260106_15295872.html",
           "https://www.forestry.gov.cn/c/www/lcpd/610164.jhtml"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -6644,23 +7076,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.657467,
+          "lng": 104.029022
+        },
+        "amap_id": "B001C7UM1C",
+        "amap_name": "浣花溪公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7UM1C",
+            "name": "浣花溪公园",
+            "address": "草堂街道青华路9号(近杜甫草堂)",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 30.657467,
+            "lng": 104.029022
+          },
+          {
+            "id": "B001C09ZV1",
+            "name": "浣花溪公园-万竹广场",
+            "address": "浣锦滨河路392号",
+            "type": "风景名胜;公园广场;城市广场",
+            "lat": 30.654719,
+            "lng": 104.028427
+          },
+          {
+            "id": "B0LAUU7AND",
+            "name": "浣花溪公园-观景平台",
+            "address": "草堂街道青华路9号浣花溪公园(东北角)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.66112,
+            "lng": 104.030994
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "国家林草局及官方文旅线路核对青羊浣花溪公园，高德命中杜甫草堂旁同一公园"
     },
     {
       "id": "pl_cd_huaxi_kunchong",
@@ -7054,7 +7521,7 @@
     {
       "id": "pl_cd_jianchuan",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_jianchuan",
         "city": "chengdu",
@@ -7079,11 +7546,12 @@
         },
         "official_url": "https://www.jc-museum.cn/",
         "sources": [
+          "https://www.jc-museum.cn/",
+          "https://nynct.sc.gov.cn/nynct/c100664/2022/1/26/d9b0697dd04143ea946895073e46b12a/files/%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%85%BB%E6%AE%96%E6%B0%B4%E5%9F%9F%E6%BB%A9%E6%B6%82%E8%A7%84%E5%88%92%EF%BC%882019-2030%E5%B9%B4%EF%BC%89.pdf",
           "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
-          "https://www.jc-museum.cn/ticket",
-          "https://www.jc-museum.cn/"
+          "https://www.jc-museum.cn/ticket"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "museum",
@@ -7105,19 +7573,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.500369,
+          "lng": 103.619753
+        },
+        "amap_id": "B001C80TG4",
+        "amap_name": "四川建川博物馆聚落",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B001C80TG4",
+            "name": "四川建川博物馆聚落",
+            "address": "安仁古镇(西南角)",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.500369,
+            "lng": 103.619753
+          },
+          {
+            "id": "B0FFGIQHUM",
+            "name": "四川建川博物馆聚落大门东停车场",
+            "address": "四川建川博物馆聚落",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.500868,
+            "lng": 103.622994
+          },
+          {
+            "id": "B0FFG2DY5Y",
+            "name": "四川建川博物馆聚落售票处",
+            "address": "古镇迎宾路80号(近金桂公馆酒店)建川博物馆聚落内",
+            "type": "生活服务;售票处;售票处",
+            "lat": 30.500488,
+            "lng": 103.622048
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
@@ -7137,7 +7639,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E5%B7%9D%E5%8D%9A%E7%89%A9%E9%A6%86",
           "kind": "wikipedia"
         }
-      ]
+      ],
+      "review_note": "运营方和四川省景区名录核对安仁镇建川博物馆聚落，高德匹配同一建筑群"
     },
     {
       "id": "pl_cd_jiaozi_shuangta",
@@ -7570,7 +8073,7 @@
     {
       "id": "pl_cd_jinsha_yizhi",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cd_jinsha_yizhi",
         "city": "chengdu",
@@ -7628,19 +8131,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.681709,
+          "lng": 104.012634
+        },
+        "amap_id": "B001C7UBX5",
+        "amap_name": "金沙遗址博物馆(暂停开放)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B001C7UBX5",
+            "name": "金沙遗址博物馆(暂停开放)",
+            "address": "金沙遗址路2号(金沙博物馆地铁站C口步行200米)",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.681709,
+            "lng": 104.012634
+          },
+          {
+            "id": "B0FFGCBDFH",
+            "name": "金沙遗址博物馆南门停车场",
+            "address": "金沙遗址路2号附2号",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.679935,
+            "lng": 104.010547
+          },
+          {
+            "id": "B0I295I4VO",
+            "name": "金沙遗址博物馆北门售票处",
+            "address": "金博路2号",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.6836,
+            "lng": 104.014746
+          }
+        ]
       },
       "score": {
-        "total": 34,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
@@ -7676,7 +8213,8 @@
           "url": "https://www.wikidata.org/wiki/Q10564008",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "馆方确认2025-12-05至2027-04-30全馆闭馆提升，高德亦标暂停开放，恢复后重审"
     },
     {
       "id": "pl_cd_juancheng_deyuan_douban",
@@ -8000,7 +8538,7 @@
     {
       "id": "pl_cd_kuanzhai_xiangzi",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_kuanzhai_xiangzi",
         "city": "chengdu",
@@ -8013,8 +8551,8 @@
           "Kuanzhai Xiangzi",
           "Wide and Narrow Alleys"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市青羊区宽巷子、窄巷子和井巷子",
+        "address_en": "Kuan, Zhai and Jing alleys, Qingyang District, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8025,9 +8563,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.gochengdu.cn/en/article/column_164618479376578/980",
+          "https://www.gochengdu.cn/en/article/column_164618479376578/579",
           "https://www.cdairport.com/en/traffic3.aspx?t=169"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "street",
@@ -8049,19 +8589,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.663869,
+          "lng": 104.053307
+        },
+        "amap_id": "B001C7YCM4",
+        "amap_name": "宽窄巷子景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B001C7YCM4",
+            "name": "宽窄巷子景区",
+            "address": "少城街道金河路口宽窄巷子",
+            "type": "购物服务;特色商业街;特色商业街|风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.663869,
+            "lng": 104.053307
+          },
+          {
+            "id": "BV10536811",
+            "name": "宽窄巷子(地铁站)",
+            "address": "4号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.665381,
+            "lng": 104.050679
+          },
+          {
+            "id": "B0FFHHHXGE",
+            "name": "宽窄巷子步行街",
+            "address": "金河路口宽窄巷子景区(宽窄巷子地铁站B口步行320米)",
+            "type": "购物服务;特色商业街;步行街|地名地址信息;交通地名;道路名",
+            "lat": 30.663448,
+            "lng": 104.053517
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 12
         },
         "external_used": false
       },
@@ -8079,7 +8653,8 @@
           "url": "https://www.wikidata.org/wiki/Q10951691",
           "kind": "wikidata"
         }
-      ]
+      ],
+      "review_note": "成都官方外语资料核对青羊区宽巷子、窄巷子和井巷子，高德匹配整个步行街区"
     },
     {
       "id": "pl_cd_kuanzhaifupeng",
@@ -9227,17 +9802,42 @@
       "external_signals": [],
       "location": null,
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8P5T0",
+            "name": "洛带古镇",
+            "address": "三峨街999号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.636189,
+            "lng": 104.328377
+          },
+          {
+            "id": "B0FFG7IY2K",
+            "name": "洛带古镇景区地面停车场",
+            "address": "成环路与老街上街交汇处西南100米",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.636614,
+            "lng": 104.332484
+          },
+          {
+            "id": "B0FFKF2KMK",
+            "name": "洛带古镇2号停车场",
+            "address": "花街洛带古镇景区",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.638647,
+            "lng": 104.322317
+          }
+        ]
       },
       "score": {
-        "total": 12,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 5,
           "complete": 3,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -10286,17 +10886,42 @@
       "external_signals": [],
       "location": null,
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFI8X2TF",
+            "name": "青城山景区前山售票处",
+            "address": "青城山镇",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 30.895651,
+            "lng": 103.574547
+          },
+          {
+            "id": "B001C8SBIF",
+            "name": "青城山青城前山",
+            "address": "青城山内",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.897272,
+            "lng": 103.57292
+          },
+          {
+            "id": "B001C06ESL",
+            "name": "青城山景区",
+            "address": "青城山镇青城山路168号",
+            "type": "风景名胜;风景名胜;世界遗产",
+            "lat": 30.9044,
+            "lng": 103.563817
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 22,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
           "complete": 1,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
@@ -10515,7 +11140,7 @@
     {
       "id": "pl_cd_qingyanggong",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_qingyanggong",
         "city": "chengdu",
@@ -10531,8 +11156,8 @@
           "Azure Ram Temple",
           "Qingyang Gong"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市青羊区一环路西二段青羊宫",
+        "address_en": "Qingyang Palace, First Ring Road West Section 2, Qingyang, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10545,9 +11170,9 @@
         "sources": [
           "https://www.sctyzx.gov.cn/tzyw/202509/54318826.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": null,
+        "notes": "开放时间及室内参观以宫观现场安排为准。",
         "subcategory": "history",
         "hours_zh": null,
         "hours_source": null,
@@ -10567,19 +11192,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.661542,
+          "lng": 104.042609
+        },
+        "amap_id": "B001C04CFE",
+        "amap_name": "青羊宫",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C04CFE",
+            "name": "青羊宫",
+            "address": "一环路西二段9号(青羊宫地铁站C口向后步行90米)",
+            "type": "风景名胜;风景名胜;寺庙道观",
+            "lat": 30.661542,
+            "lng": 104.042609
+          },
+          {
+            "id": "BV10707810",
+            "name": "青羊宫(地铁站)",
+            "address": "13号线;5号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.660007,
+            "lng": 104.040773
+          },
+          {
+            "id": "B0KUN7L6NW",
+            "name": "青羊宫",
+            "address": "青羊区",
+            "type": "地名地址信息;热点地名;热点地名",
+            "lat": 30.660941,
+            "lng": 104.041311
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -10609,7 +11268,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E7%BE%8A%E5%AE%AE?redirect=no",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "省级公开资料确认成都青羊宫与道教文化陈列，地图精确命中同一宫观"
     },
     {
       "id": "pl_cd_raffles_chengdu_retail",
@@ -10855,7 +11515,7 @@
     {
       "id": "pl_cd_renmin_gongyuan",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_renmin_gongyuan",
         "city": "chengdu",
@@ -10873,8 +11533,8 @@
           "Shaocheng Park",
           "People's Park (Chengdu)"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市青羊区少城路与小南街一带人民公园",
+        "address_en": "People's Park, around Shaocheng Road and Xiaonan Street, Qingyang, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10885,9 +11545,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://cdsqyq.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=3d1c73d293724f5baeaec4e7f8d19c28.pdf",
+          "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202601/t20260106_15295872.html",
           "https://www.sctyzx.gov.cn/cd/202610/54322726.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -10909,19 +11571,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.65699,
+          "lng": 104.057641
+        },
+        "amap_id": "B001C7X8QA",
+        "amap_name": "人民公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B001C7X8QA",
+            "name": "人民公园",
+            "address": "小南街8号(人民公园地铁站B口步行250米)",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 30.65699,
+            "lng": 104.057641
+          },
+          {
+            "id": "BV10061045",
+            "name": "人民公园(地铁站)",
+            "address": "(在建)10号线三期;(规划)10号线四期;17号线;2号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.659324,
+            "lng": 104.056779
+          },
+          {
+            "id": "BV09061305",
+            "name": "人民公园(小南街)(公交站)",
+            "address": "53路;70路;70路区间",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 30.658775,
+            "lng": 104.055694
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 12
         },
         "external_used": false
       },
@@ -10963,7 +11659,8 @@
           "url": "https://en.wikipedia.org/wiki/People%27s_Park_(Chengdu)",
           "kind": "wikipedia"
         }
-      ]
+      ],
+      "review_note": "官方街道资料确认少城路和小南街均在人民公园边界，高德匹配公园主体"
     },
     {
       "id": "pl_cd_resonance_lakeside_books",
@@ -12209,7 +12906,7 @@
     {
       "id": "pl_cd_sichuan_bowuyuan",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_sichuan_bowuyuan",
         "city": "chengdu",
@@ -12222,8 +12919,8 @@
           "四川省博物院"
         ],
         "aliases_en": [],
-        "address_zh": "四川省成都市浣花南路251号",
-        "address_en": null,
+        "address_zh": "成都市青羊区青华路5号",
+        "address_en": "5 Qinghua Road, Qingyang, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12234,12 +12931,12 @@
         },
         "official_url": "https://www.scmuseum.cn/",
         "sources": [
-          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
-          "https://www.scmuseum.cn/"
+          "https://www.scmuseum.cn/",
+          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
-        "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+        "notes": "通过四川博物院官网的参观须知确认预约和有效证件。",
         "subcategory": "museum",
         "hours_zh": null,
         "hours_source": null,
@@ -12248,8 +12945,8 @@
           "passport_required": null,
           "price_cny": null,
           "closed_weekdays": null,
-          "booking_channel_zh": null,
-          "booking_url": null
+          "booking_channel_zh": "四川博物院官网参观预约",
+          "booking_url": "https://www.scmuseum.cn/"
         },
         "intro_short_zh": "在四川博物院比较巴蜀器物与地方艺术",
         "intro_short_en": "Compare regional artifacts and art at the Sichuan Museum.",
@@ -12259,19 +12956,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.660792,
+          "lng": 104.034127
+        },
+        "amap_id": "B001C7Y7I2",
+        "amap_name": "四川博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7Y7I2",
+            "name": "四川博物院",
+            "address": "青华路5号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.660792,
+            "lng": 104.034127
+          },
+          {
+            "id": "B0FFHJ45XR",
+            "name": "四川大学博物馆",
+            "address": "望江路19号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.636303,
+            "lng": 104.090711
+          },
+          {
+            "id": "B001C8SBG2",
+            "name": "成都博物馆",
+            "address": "小河街1号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.657297,
+            "lng": 104.063749
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 40,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
-          "complete": 4,
-          "amap": 0
+          "complete": 6,
+          "amap": 20
         },
         "external_used": false
       },
@@ -12293,7 +13024,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%8D%9A%E7%89%A9%E9%99%A2?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "馆方核对青华路5号到访位置及参观预约入口，高德精确，区别旧稿园区另一地址"
     },
     {
       "id": "pl_cd_sichuan_hangkong",
@@ -13187,7 +13919,7 @@
     {
       "id": "pl_cd_tianfu_guangchang",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_tianfu_guangchang",
         "city": "chengdu",
@@ -13199,8 +13931,8 @@
         "aliases_en": [
           "Tianfu Square, Chengdu"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市青羊区天府广场",
+        "address_en": "Tianfu Square, Qingyang District, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13211,9 +13943,10 @@
         },
         "official_url": null,
         "sources": [
-          "https://www.cdmuseum.com/zhinan/"
+          "https://www.cdmuseum.com/zhinan/",
+          "https://chengdubg.org.cn/show-116-336-1.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
@@ -13235,19 +13968,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.657401,
+          "lng": 104.065861
+        },
+        "amap_id": "B001C7WEYU",
+        "amap_name": "天府广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7WEYU",
+            "name": "天府广场",
+            "address": "人民南路一段86号(天府广场地铁站出入口步行50米)",
+            "type": "风景名胜;公园广场;城市广场",
+            "lat": 30.657401,
+            "lng": 104.065861
+          },
+          {
+            "id": "B0KUN7FS5U",
+            "name": "天府广场",
+            "address": "青羊区",
+            "type": "地名地址信息;热点地名;热点地名",
+            "lat": 30.660116,
+            "lng": 104.065464
+          },
+          {
+            "id": "BV10069526",
+            "name": "天府广场(地铁站)",
+            "address": "1号线;2号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.657141,
+            "lng": 104.065891
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -13259,7 +14026,8 @@
           "url": "https://www.travelchinaguide.com/attraction/sichuan/chengdu/tianfu-square.htm",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "成都博物馆与省级园林公开资料核对天府广场是天府大道公共空间，高德精确"
     },
     {
       "id": "pl_cd_tianfu_huangcheng_mosque_hotpot",
@@ -14162,7 +14930,7 @@
     {
       "id": "pl_cd_wangjianglou",
       "source_file": "C1/chengdu-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_wangjianglou",
         "city": "chengdu",
@@ -14172,8 +14940,8 @@
         "name_en": "Wangjianglou Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市武侯区望江路30号",
+        "address_en": "30 Wangjiang Road, Wuhou, Chengdu",
         "district_zh": "武侯区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14184,11 +14952,13 @@
         },
         "official_url": "https://www.wangjianglou.com/",
         "sources": [
+          "https://www.wangjianglou.com/",
+          "https://chengdubg.org.cn/show-116-336-1.html",
           "https://www.wangjianglou.com/contact.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": "文物区参观须知链接本次返回404，两区开放与文物区成人票价待核。",
+        "notes": "公共公园与文物游览区可能使用不同开放和票务安排。",
         "subcategory": "history",
         "hours_zh": null,
         "hours_source": null,
@@ -14208,23 +14978,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.629277,
+          "lng": 104.092217
+        },
+        "amap_id": "B001C06R0O",
+        "amap_name": "望江楼公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C06R0O",
+            "name": "望江楼公园",
+            "address": "望江路30号",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 30.629277,
+            "lng": 104.092217
+          },
+          {
+            "id": "B0FFGLQN7K",
+            "name": "望江楼公园-碧鸡坊",
+            "address": "望江路40号望江楼公园南门",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 30.629063,
+            "lng": 104.092224
+          },
+          {
+            "id": "B0IAL707CX",
+            "name": "望江楼公园-游客中心",
+            "address": "望江路50号",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 30.627475,
+            "lng": 104.090425
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 3,
-          "amap": 0
+          "sources": 10,
+          "complete": 6,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "公园官网和园林部门访客资料核对望江路30号、竹园及楼阁，高德精确"
     },
     {
       "id": "pl_cd_wangpingjie",
@@ -14476,7 +15281,7 @@
     {
       "id": "pl_cd_wenshuyuan",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_wenshuyuan",
         "city": "chengdu",
@@ -14490,8 +15295,8 @@
           "Wenshu Temple (Chengdu)",
           "Wenshu Yuan"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "成都市青羊区文殊院街文殊院",
+        "address_en": "Wenshu Monastery, Wenshuyuan Street, Qingyang, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14502,11 +15307,13 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.sc.gov.cn/10462/zfwjts/2020/12/24/6661d21b0870434fa465e4c71d1bfeed/files/1903379998ca481684a40112f3f529a4.pdf",
+          "https://www.gochengdu.cn/en/article/column_164618479376578/1155",
           "https://www.cdairport.com/en/traffic3.aspx?t=169"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": null,
+        "notes": "室内参观时间以寺院现场开放安排为准。",
         "subcategory": "history",
         "hours_zh": null,
         "hours_source": null,
@@ -14526,19 +15333,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.675418,
+          "lng": 104.072527
+        },
+        "amap_id": "B001C7WPBD",
+        "amap_name": "文殊院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C7WPBD",
+            "name": "文殊院",
+            "address": "文殊院街66号(文殊院地铁站K口步行400米)",
+            "type": "风景名胜;风景名胜;寺庙道观",
+            "lat": 30.675418,
+            "lng": 104.072527
+          },
+          {
+            "id": "BV10064198",
+            "name": "文殊院(地铁站)",
+            "address": "(规划)12号线;1号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.672535,
+            "lng": 104.068036
+          },
+          {
+            "id": "B0FFHNHU4L",
+            "name": "文殊坊文殊院历史文化保护区",
+            "address": "草市街街道文殊院大街66号文殊坊(东南角)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.672857,
+            "lng": 104.074178
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -14562,7 +15403,8 @@
           "url": "https://en.wikipedia.org/wiki/Wenshu_Temple_(Chengdu)",
           "kind": "label"
         }
-      ]
+      ],
+      "review_note": "省级文化街区名录和成都文旅资料确认青羊文殊院，高德命中原寺"
     },
     {
       "id": "pl_cd_wjiudian",
@@ -15505,17 +16347,42 @@
       "external_signals": [],
       "location": null,
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0FFF06JQQ",
+            "name": "都江堰熊猫谷",
+            "address": "鑫玉大道426号",
+            "type": "风景名胜;公园广场;动物园",
+            "lat": 30.962326,
+            "lng": 103.587278
+          },
+          {
+            "id": "B0HBXHP2LD",
+            "name": "熊猫谷游客中心",
+            "address": "鑫玉大道426号都江堰熊猫谷内(东侧)",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 30.961813,
+            "lng": 103.589912
+          },
+          {
+            "id": "B0MAPUWU7T",
+            "name": "熊猫谷游客中心停车场",
+            "address": "熊猫谷东北侧450米",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.964138,
+            "lng": 103.591567
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
           "complete": 1,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },

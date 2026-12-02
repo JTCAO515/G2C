@@ -10381,115 +10381,6 @@
    }
   },
   {
-   "id": "pl_cd_anren",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "安仁古镇景区",
-   "name_en": "Anren Ancient Town Scenic Area",
-   "aliases_zh": [
-    "安仁古镇"
-   ],
-   "aliases_en": [
-    "Anren Ancient Town"
-   ],
-   "address_zh": "成都市大邑县安仁镇金桂街15号",
-   "address_en": null,
-   "district_zh": "大邑县",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://lyfw.mct.gov.cn/site/special/province?pkey=sichuan",
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在安仁看川西老街和公馆建筑",
-   "intro_short_en": "Walk old streets past mansion compounds in Anren.",
-   "intro_long_zh": "在安仁看川西老街和公馆建筑。可把街巷步行与穿院参观分开留时间，留意建筑入口和院墙。",
-   "intro_long_en": "Walk old streets past mansion compounds in Anren. Allow time for both the street and any courtyards you visit, and compare the gates and boundary walls.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_anshun_langqiao",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "安顺廊桥",
-   "name_en": "Anshun Covered Bridge",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "锦江区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.cdmedi.com/contents/36/471.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "landmark",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "跨锦江的廊桥入夜可从岸边观看",
-   "intro_short_en": "A covered bridge is visible from the banks of the Jinjiang River",
-   "intro_long_zh": "跨锦江的廊桥入夜可从岸边观看。从公共步道看连续屋顶和桥的倒影，适合与夜间散步搭配。",
-   "intro_long_en": "A covered bridge is visible from the banks of the Jinjiang River. View the roofs and reflections from a public path during an evening walk.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_baihetan",
    "city": "chengdu",
    "category": "attraction",
@@ -10738,110 +10629,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_cd_dongwuyuan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都动物园",
-   "name_en": "Chengdu Zoo",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.cdzoo.com.cn/travel/guide/97",
-   "sources": [
-    "https://www.cdzoo.com.cn/travel/guide/97"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "experience",
-   "hours_zh": "3–10月 08:00–17:30，11月至次年2月 08:30–17:30；16:30 停止入园。",
-   "hours_source": "https://www.cdzoo.com.cn/travel/guide/97",
-   "ticket": {
-    "booking": "none",
-    "passport_required": null,
-    "price_cny": 20,
-    "closed_weekdays": null,
-    "booking_channel_zh": "成都动物园微信公众号、小程序或现场购票",
-    "booking_url": null
-   },
-   "intro_short_zh": "城市北部的动物园有多个展区",
-   "intro_short_en": "Animal habitats offer a family outing in northern Chengdu",
-   "intro_long_zh": "城市北部的动物园有多个展区。根据路线先选几个展区，预留步行和休息时间。",
-   "intro_long_en": "Animal habitats offer a family outing in northern Chengdu. Choose a few habitats and allow time for walking between them.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_cd_zhiwuyuan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都市植物园",
-   "name_en": "Chengdu Botanical Garden",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://chengdubg.org.cn/list-74-1.html",
-   "sources": [
-    "https://chengdubg.org.cn/list-74-1.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "上列为园区时间，沙生植物馆等室内设施另有开放时段。",
-   "subcategory": "park",
-   "hours_zh": "6月1日至8月31日 06:30–20:00；9月1日至次年5月31日 07:00–19:00。",
-   "hours_source": "https://chengdubg.org.cn/list-74-1.html",
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": 10,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "成片树木与专题植物园区适合慢走",
-   "intro_short_en": "Trees and themed plant collections make for an easy outdoor visit",
-   "intro_long_zh": "成片树木与专题植物园区适合慢走。按季节和开放公告挑展区，选择能轻松折返的步道。",
-   "intro_long_en": "Trees and themed plant collections make for an easy outdoor visit. Pick a collection based on the season and choose a path with an easy return.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -11106,66 +10893,6 @@
    }
   },
   {
-   "id": "pl_cd_chengdu_huanlegu",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都欢乐谷",
-   "name_en": "Chengdu Happy Valley",
-   "aliases_zh": [
-    "成都歡樂谷",
-    "歡樂谷（成都）"
-   ],
-   "aliases_en": [
-    "Happy Valley Chengdu",
-    "Happy Valley, Chengdu"
-   ],
-   "address_zh": "成都市金牛区西华大道16号",
-   "address_en": null,
-   "district_zh": "金牛区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://cd.happyvalley.cn/",
-   "sources": [
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
-    "https://cd.happyvalley.cn/operation.aspx?t=26",
-    "https://cd.happyvalley.cn/index.aspx"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "low",
-   "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
-   "subcategory": "experience",
-   "hours_zh": "2026年11月16日–12月23日10:00–18:00，游乐设施和后续日期看官网当日公告。",
-   "hours_source": "https://cd.happyvalley.cn/operation.aspx?t=26",
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在成都欢乐谷为不同年龄选游乐项目",
-   "intro_short_en": "Plan rides for different ages at Chengdu Happy Valley.",
-   "intro_long_zh": "在成都欢乐谷为不同年龄选游乐项目。把合家项目与强度较高的设施分开计划，行前查看当天开放情况。",
-   "intro_long_en": "Plan rides for different ages at Chengdu Happy Valley. Group family rides and more intense attractions separately and see what is running that day.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_chengdu_museum_design_shop",
    "city": "chengdu",
    "category": "shopping",
@@ -11360,61 +11087,6 @@
    }
   },
   {
-   "id": "pl_cd_chuancai_bowuguan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都川菜博物馆",
-   "name_en": "Sichuan Cuisine Museum",
-   "aliases_zh": [
-    "成都市川菜博物馆"
-   ],
-   "aliases_en": [],
-   "address_zh": "成都市郫都区古城镇荣华北巷8号",
-   "address_en": null,
-   "district_zh": "郫都区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.cmuseum.com/",
-   "sources": [
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
-    "https://www.cmuseum.com/contact.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "low",
-   "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
-   "subcategory": "experience",
-   "hours_zh": "09:00–18:00。",
-   "hours_source": "https://www.cmuseum.com/contact.html",
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "从厨具和食材认识川菜的做法",
-   "intro_short_en": "Explore the tools and flavors behind Sichuan cooking.",
-   "intro_long_zh": "从厨具和食材认识川菜的做法。适合对照展示的调味材料和工具，想动手时查看当日体验。",
-   "intro_long_en": "Explore the tools and flavors behind Sichuan cooking. Compare utensils and ingredients in the displays, and check the program for any cooking activity.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_chuanxi_zhuhai",
    "city": "chengdu",
    "category": "attraction",
@@ -11457,63 +11129,6 @@
    "intro_short_en": "Walk bamboo-lined routes above a gorge at Western Sichuan Bamboo Sea.",
    "intro_long_zh": "在川西竹海沿竹林步道看峡谷。可按坡度和天气选路线，在林间和视野较开阔处体验不同景观。",
    "intro_long_en": "Walk bamboo-lined routes above a gorge at Western Sichuan Bamboo Sea. Choose a route for the weather and compare the enclosed grove with the more open viewpoints.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_chunxilu",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "春熙路",
-   "name_en": "Chunxi Road",
-   "aliases_zh": [
-    "春熙路 (成都)"
-   ],
-   "aliases_en": [
-    "Chunxi Lu",
-    "Chunxilu"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "锦江区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.cdairport.com/en/traffic3.aspx?t=169"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "street",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "沿春熙路走进成都中心商圈",
-   "intro_short_en": "Walk Chunxi Road through central Chengdu's shopping district.",
-   "intro_long_zh": "沿春熙路走进成都中心商圈。把街头步行和附近的不同商圈串起来，留意新楼与老街的交接。",
-   "intro_long_en": "Walk Chunxi Road through central Chengdu's shopping district. Link the pedestrian streets with nearby blocks and notice where the newer buildings meet the older street grid.",
    "visit_minutes": null,
    "best_time_zh": null,
    "location": null,
@@ -11721,62 +11336,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_dacisi",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "大慈寺",
-   "name_en": "Daci Temple",
-   "aliases_zh": [
-    "大慈寺 (成都)",
-    "大圣慈寺",
-    "太子寺"
-   ],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "锦江区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.sctyzx.gov.cn/cd/202409/54308756.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在大慈寺看老寺院与新商圈相接",
-   "intro_short_en": "Find Daci Temple within a busy modern shopping district.",
-   "intro_long_zh": "在大慈寺看老寺院与新商圈相接。从街区转入院门即可感受空间变化，留意院内的参拜动线。",
-   "intro_long_en": "Find Daci Temple within a busy modern shopping district. Step into the courtyard to see how quickly the setting changes and give people using the temple room.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -12099,62 +11658,6 @@
    }
   },
   {
-   "id": "pl_cd_dongjiao_jiyi",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "东郊记忆",
-   "name_en": "Eastern Suburb Memory",
-   "aliases_zh": [
-    "东郊记忆·成都国际时尚产业园"
-   ],
-   "aliases_en": [
-    "Dongjiao Memory"
-   ],
-   "address_zh": "成都市成华区建设南支路4号",
-   "address_en": null,
-   "district_zh": "成华区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
-   ],
-   "checked_on": "2026-11-18",
-   "confidence": "low",
-   "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
-   "subcategory": "street",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在东郊记忆看工业厂房变成文化街区",
-   "intro_short_en": "Explore cultural spaces in the old factory grounds of Eastern Suburb Memory.",
-   "intro_long_zh": "在东郊记忆看工业厂房变成文化街区。留意机器、厂房和新活动空间怎样并排使用，可按展讯加一站。",
-   "intro_long_en": "Explore cultural spaces in the old factory grounds of Eastern Suburb Memory. Look for surviving industrial features among the newer venues and check the program if you want an exhibition.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_dongmen_shijing",
    "city": "chengdu",
    "category": "attraction",
@@ -12241,65 +11744,6 @@
    "intro_short_en": "Browse shops on recreated old Chengdu streets.",
    "intro_long_zh": "成都文旅把这里列入市井漫步路线。适合喜欢边走边逛的人，也可和成华区其他行程串联。",
    "intro_long_en": "The city’s walking guide highlights this slice of recreated Chengdu street life. Allow time to browse, not just walk through.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_dujiangyan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "都江堰景区",
-   "name_en": "Dujiangyan Irrigation System",
-   "aliases_zh": [
-    "都江堰",
-    "都江堰景區"
-   ],
-   "aliases_en": [
-    "Dujiangyan",
-    "Dujiang Weir",
-    "Dujiangyan Scenic Area"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "都江堰市",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.cdairport.com/en/traffic3.aspx?t=169"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "单列都江堰水利工程游览区，与青城前山分别规划。",
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在都江堰看岷江如何被分流",
-   "intro_short_en": "See how the Dujiangyan system divides the Min River.",
-   "intro_long_zh": "在都江堰看岷江如何被分流。带着找鱼嘴、飞沙堰、宝瓶口的目标步行，比单看某座建筑更容易看懂水工。",
-   "intro_long_en": "See how the Dujiangyan system divides the Min River. Look for the diversion works, spillway and intake as parts of one water system.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -13025,62 +12469,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_guanxian",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "灌县古城",
-   "name_en": "Guanxian Ancient City",
-   "aliases_zh": [
-    "都江堰灌县古城"
-   ],
-   "aliases_en": [
-    "Ancient Town of Guan County"
-   ],
-   "address_zh": "成都都江堰市灌口街道",
-   "address_en": null,
-   "district_zh": "都江堰市",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
-   ],
-   "checked_on": "2026-11-18",
-   "confidence": "low",
-   "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
-   "subcategory": "street",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在灌县古城沿老街走到南桥一带",
-   "intro_short_en": "Walk Guanxian's old streets toward the riverside bridge.",
-   "intro_long_zh": "在灌县古城沿老街走到南桥一带。看街巷、河岸和桥的关系，可与白天的都江堰参观分开留时间。",
-   "intro_long_en": "Walk Guanxian's old streets toward the riverside bridge. Explore the lanes and riverbanks as a separate stop from the Dujiangyan irrigation works.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -13921,60 +13309,6 @@
    }
   },
   {
-   "id": "pl_cd_huanglongxi",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都市双流区黄龙溪旅游区",
-   "name_en": "Huanglongxi Tourist Area",
-   "aliases_zh": [
-    "黄龙溪古镇"
-   ],
-   "aliases_en": [],
-   "address_zh": "成都市双流区黄龙溪镇",
-   "address_en": null,
-   "district_zh": "双流区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
-   ],
-   "checked_on": "2026-11-18",
-   "confidence": "low",
-   "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "沿黄龙溪古镇看河道、窄巷和老屋",
-   "intro_short_en": "Explore the waterside lanes of Huanglongxi Ancient Town.",
-   "intro_long_zh": "沿黄龙溪古镇看河道、窄巷和老屋。绕到临水一侧可看街房怎样顺着河与支巷铺开。",
-   "intro_long_en": "Explore the waterside lanes of Huanglongxi Ancient Town. See how houses and lanes follow the water as you move away from the main pedestrian route.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_huangsan_shuangliu",
    "city": "chengdu",
    "category": "food",
@@ -14016,58 +13350,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_huanhua_xi",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "浣花溪公园",
-   "name_en": "Huanhuaxi Park",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.forestry.gov.cn/c/www/lcpd/610164.jhtml"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "park",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "沿浣花溪用步行串起水岸与林地",
-   "intro_short_en": "Slow down on the paths of Huanhuaxi Park.",
-   "intro_long_zh": "沿浣花溪用步行串起水岸与林地。可把公园作为草堂附近一段较慢的路线，沿小路看溪水和树影。",
-   "intro_long_en": "Slow down on the paths of Huanhuaxi Park. Link a walk by the stream with a stop at the nearby Thatched Cottage if you want two contrasting experiences.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -14302,63 +13584,6 @@
    }
   },
   {
-   "id": "pl_cd_jianchuan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "建川博物馆聚落",
-   "name_en": "Jianchuan Museum Cluster",
-   "aliases_zh": [
-    "四川省建川博物馆",
-    "建川博物馆"
-   ],
-   "aliases_en": [],
-   "address_zh": "四川省成都市大邑县安仁镇迎宾路二段550号",
-   "address_en": null,
-   "district_zh": "大邑县",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.jc-museum.cn/",
-   "sources": [
-    "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
-    "https://www.jc-museum.cn/ticket",
-    "https://www.jc-museum.cn/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "low",
-   "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
-   "subcategory": "museum",
-   "hours_zh": "09:00–17:30，16:30停售，17:00停止入馆。",
-   "hours_source": "https://www.jc-museum.cn/ticket",
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": 60,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在建川博物馆聚落挑专题馆参观",
-   "intro_short_en": "Choose a few themed halls at the Jianchuan Museum Cluster.",
-   "intro_long_zh": "在建川博物馆聚落挑专题馆参观。各馆主题不同，适合先确定想了解的时代，再按相邻馆舍安排动线。",
-   "intro_long_en": "Choose a few themed halls at the Jianchuan Museum Cluster. Pick a period or subject before building a route through the neighboring museum buildings.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_jiaozi_shuangta",
    "city": "chengdu",
    "category": "attraction",
@@ -14547,70 +13772,6 @@
    "intro_short_en": "Jinsha archaeology gifts on Chunxi Road.",
    "intro_long_zh": "店里的礼品借用古蜀遗物造型，例如面具杯和金箔蛙纹样饰物。适合想选小件成都礼物的人。",
    "intro_long_en": "Browse cups inspired by ancient masks, frog-pattern ornaments and music boxes drawn from Jinsha artefacts.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_jinsha_yizhi",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "backup",
-   "name_zh": "成都金沙遗址博物馆",
-   "name_en": "Jinsha Ruins Museum",
-   "aliases_zh": [
-    "金沙遗址博物馆",
-    "金沙遗址公园",
-    "金沙遺址博物館"
-   ],
-   "aliases_en": [
-    "Jinsha Site Museum",
-    "Jinsha Museum"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.jinshasitemuseum.com/",
-   "sources": [
-    "https://www.jinshasitemuseum.com/info/4707",
-    "https://www.jinshasitemuseum.com/info/4879",
-    "https://www.jinshasitemuseum.com/info/4708",
-    "https://www.jinshasitemuseum.com/node/179",
-    "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml",
-    "https://www.jinshasitemuseum.com/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": "闭馆改造，作候补处理；以馆方恢复开放公告为准。",
-   "subcategory": "museum",
-   "hours_zh": "闭馆改造期间暂停开放。",
-   "hours_source": "https://www.jinshasitemuseum.com/node/179",
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "从金沙遗址地层看到古蜀出土器物",
-   "intro_short_en": "Connect ancient Shu finds with their excavation site at Jinsha.",
-   "intro_long_zh": "从金沙遗址地层看到古蜀出土器物。把发掘现场与陈列馆搭配，了解展品原来在什么环境里。",
-   "intro_long_en": "Connect ancient Shu finds with their excavation site at Jinsha. Pair the on-site remains with the museum displays to understand the context of the objects.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -14853,61 +14014,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_kuanzhai_xiangzi",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "宽窄巷子",
-   "name_en": "Kuanzhai Alley",
-   "aliases_zh": [],
-   "aliases_en": [
-    "Kuanzhai Xiangzi",
-    "Wide and Narrow Alleys"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.cdairport.com/en/traffic3.aspx?t=169"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "street",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "用宽窄巷子认识成都老城的院门和街巷",
-   "intro_short_en": "Explore old lanes and courtyard entrances in Kuanzhai Alley.",
-   "intro_long_zh": "用宽窄巷子认识成都老城的院门和街巷。可在不同巷道之间切换，看看临街门脸和院落入口怎么排列。",
-   "intro_long_en": "Explore old lanes and courtyard entrances in Kuanzhai Alley. Switch between the parallel lanes and compare how the entrances and shopfronts meet the street.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -16528,64 +15634,6 @@
    }
   },
   {
-   "id": "pl_cd_qingyanggong",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "青羊宫",
-   "name_en": "Qingyang Palace",
-   "aliases_zh": [
-    "青羊肆",
-    "青羊宮"
-   ],
-   "aliases_en": [
-    "Azure Ram Temple",
-    "Qingyang Gong"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.sctyzx.gov.cn/tzyw/202509/54318826.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在青羊宫用庭院和殿宇认识道教场所",
-   "intro_short_en": "Explore Taoist temple architecture at Qingyang Palace.",
-   "intro_long_zh": "在青羊宫用庭院和殿宇认识道教场所。沿开放的院落走，留意八卦亭等建筑的平面和屋檐。",
-   "intro_long_en": "Explore Taoist temple architecture at Qingyang Palace. Walk through the open courtyards and look at the shape and roof of the Eight Trigrams Pavilion.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_ralph_taiguli",
    "city": "chengdu",
    "category": "food",
@@ -16685,66 +15733,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_renmin_gongyuan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "成都市人民公园",
-   "name_en": "Chengdu People's Park",
-   "aliases_zh": [
-    "人民公园（成都）",
-    "少城公园",
-    "人民公园 (成都)",
-    "成都人民公园"
-   ],
-   "aliases_en": [
-    "Shaocheng Park",
-    "People's Park (Chengdu)"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.sctyzx.gov.cn/cd/202610/54322726.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "park",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在人民公园沿湖看茶馆与日常生活",
-   "intro_short_en": "Walk past lakefront teahouses in Chengdu People's Park.",
-   "intro_long_zh": "在人民公园沿湖看茶馆与日常生活。可绕湖慢走，也可留一段时间坐下来喝茶，观察公园里的日常活动。",
-   "intro_long_en": "Walk past lakefront teahouses in Chengdu People's Park. Circle the water at an easy pace or sit down for tea and watch how locals use the park.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
@@ -17431,62 +16419,6 @@
    }
   },
   {
-   "id": "pl_cd_sichuan_bowuyuan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "四川博物院",
-   "name_en": "Sichuan Museum",
-   "aliases_zh": [
-    "四川省博物馆",
-    "四川省博物院"
-   ],
-   "aliases_en": [],
-   "address_zh": "四川省成都市浣花南路251号",
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.scmuseum.cn/",
-   "sources": [
-    "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
-    "https://www.scmuseum.cn/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "low",
-   "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
-   "subcategory": "museum",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在四川博物院比较巴蜀器物与地方艺术",
-   "intro_short_en": "Compare regional artifacts and art at the Sichuan Museum.",
-   "intro_long_zh": "在四川博物院比较巴蜀器物与地方艺术。可按材质或时代挑展厅，把展品和此行其他遗址参观连起来。",
-   "intro_long_en": "Compare regional artifacts and art at the Sichuan Museum. Choose a gallery by material or period and relate the pieces to other historic sites you visit.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_sichuan_hangkong",
    "city": "chengdu",
    "category": "attraction",
@@ -18091,60 +17023,6 @@
    }
   },
   {
-   "id": "pl_cd_tianfu_guangchang",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "天府广场",
-   "name_en": "Tianfu Square",
-   "aliases_zh": [],
-   "aliases_en": [
-    "Tianfu Square, Chengdu"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.cdmuseum.com/zhinan/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "landmark",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "从天府广场看成都中心区的尺度",
-   "intro_short_en": "Get oriented in central Chengdu at Tianfu Square.",
-   "intro_long_zh": "从天府广场看成都中心区的尺度。穿过广场时可辨认博物馆等周边建筑，适合作为城区步行的起点。",
-   "intro_long_en": "Get oriented in central Chengdu at Tianfu Square. Use the square to locate nearby public buildings before setting off on a museum or neighborhood walk.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_tianfu_huangcheng_mosque_hotpot",
    "city": "chengdu",
    "category": "food",
@@ -18603,58 +17481,6 @@
    }
   },
   {
-   "id": "pl_cd_wangjianglou",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "望江楼公园",
-   "name_en": "Wangjianglou Park",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "武侯区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://www.wangjianglou.com/",
-   "sources": [
-    "https://www.wangjianglou.com/contact.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "文物区参观须知链接本次返回404，两区开放与文物区成人票价待核。",
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "竹林与江边楼阁在城区相接",
-   "intro_short_en": "Bamboo groves surround historic buildings beside the river",
-   "intro_long_zh": "竹林与江边楼阁在城区相接。开放的园路和文物区可能分开管理，先确认自己要走的区域。",
-   "intro_long_en": "Bamboo groves surround historic buildings beside the river. Check access to the route you want, since the grounds and historic buildings can have separate rules.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_cd_wangpingjie",
    "city": "chengdu",
    "category": "attraction",
@@ -18832,62 +17658,6 @@
    "intro_short_en": "A heritage craft market lead for brocade and bamboo work.",
    "intro_long_zh": "成都非遗中心记载曲苑曾展售蜀锦、银花丝和竹编等。固定展售安排和入口仍待复核。",
    "intro_long_en": "The city’s heritage centre documented brocade, silver filigree and bamboo work here. Check whether the crafts are currently on sale.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_cd_wenshuyuan",
-   "city": "chengdu",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "文殊院",
-   "name_en": "Wenshu Monastery",
-   "aliases_zh": [],
-   "aliases_en": [
-    "Xinxiang Monastery",
-    "Wenshu Temple (Chengdu)",
-    "Wenshu Yuan"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "青羊区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.cdairport.com/en/traffic3.aspx?t=169"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "history",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "从文殊院街巷走进佛寺院落",
-   "intro_short_en": "Explore the Buddhist courtyards of Wenshu Monastery.",
-   "intro_long_zh": "从文殊院街巷走进佛寺院落。门外街区和院内殿堂节奏不同，参观时给参拜人群留空间。",
-   "intro_long_en": "Explore the Buddhist courtyards of Wenshu Monastery. See how the lively surrounding streets give way to the halls, and leave space for worshippers inside.",
-   "visit_minutes": null,
-   "best_time_zh": null,
    "location": null,
    "rank": null,
    "review": {
