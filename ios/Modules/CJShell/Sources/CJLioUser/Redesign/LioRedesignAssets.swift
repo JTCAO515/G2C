@@ -1,3 +1,4 @@
+import CJStrictJSON
 import Foundation
 import OSLog
 import SwiftUI
@@ -43,12 +44,18 @@ public enum LioRedesignAssets {
             return []
         }
         do {
-            return try JSONDecoder().decode([Asset].self, from: Data(contentsOf: url))
+            return try decodeManifest(Data(contentsOf: url))
         } catch {
             logger.error("R1 artwork manifest could not be decoded")
             return []
         }
     }()
+
+    static func decodeManifest(_ data: Data) throws -> [Asset] {
+        var reader = StrictJSONReader<ArtworkManifestJSONPolicy>(bytes: Array(data))
+        try reader.check()
+        return try JSONDecoder().decode([Asset].self, from: data)
+    }
 
     public static func asset(id: String) -> Asset? {
         catalog.first { $0.id == id }
@@ -67,4 +74,9 @@ public enum LioRedesignAssets {
         return Bundle.module.image(forResource: NSImage.Name(entry.asset)).map(Image.init(nsImage:))
         #endif
     }
+}
+
+private enum ArtworkManifestJSONPolicy: StrictJSONPolicy {
+    enum Failure: Error { case invalidJSON }
+    static let failure = Failure.invalidJSON
 }

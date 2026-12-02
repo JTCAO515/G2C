@@ -1,0 +1,291 @@
+[
+  {
+    "id": "metro",
+    "title_zh": "怎么坐地铁",
+    "title_en": "Taking the metro",
+    "steps": [
+      {
+        "asset": "RDHowToMetro1",
+        "text_zh": "进站先过安检",
+        "text_en": "Bags go through security first"
+      },
+      {
+        "asset": "RDHowToMetro2",
+        "text_zh": "刷乘车码或银行卡进闸",
+        "text_en": "Scan your ride code or tap a card"
+      },
+      {
+        "asset": "RDHowToMetro3",
+        "text_zh": "看方向的终点站名",
+        "text_en": "Check the terminus for your direction"
+      },
+      {
+        "asset": "RDHowToMetro4",
+        "text_zh": "出站再刷一次",
+        "text_en": "Scan again to exit"
+      }
+    ]
+  },
+  {
+    "id": "scan-to-pay",
+    "title_zh": "扫码付款",
+    "title_en": "Paying by QR code",
+    "steps": [
+      {
+        "asset": "RDHowToScanToPay1",
+        "text_zh": "找到店家的收款码",
+        "text_en": "Find the shop's code"
+      },
+      {
+        "asset": "RDHowToScanToPay2",
+        "text_zh": "用支付应用扫它",
+        "text_en": "Scan it with your payment app"
+      },
+      {
+        "asset": "RDHowToScanToPay3",
+        "text_zh": "输入金额并确认",
+        "text_en": "Enter the amount and confirm"
+      },
+      {
+        "asset": "RDHowToScanToPay4",
+        "text_zh": "给店员看一下成功页",
+        "text_en": "Show the success screen"
+      }
+    ]
+  },
+  {
+    "id": "show-to-pay",
+    "title_zh": "出示付款码",
+    "title_en": "Showing your code",
+    "steps": [
+      {
+        "asset": "RDHowToShowToPay1",
+        "text_zh": "打开自己的付款码",
+        "text_en": "Open your own pay code"
+      },
+      {
+        "asset": "RDHowToShowToPay2",
+        "text_zh": "让店员扫",
+        "text_en": "Let the cashier scan it"
+      },
+      {
+        "asset": "RDHowToShowToPay3",
+        "text_zh": "拿小票",
+        "text_en": "Take the printed slip"
+      }
+    ]
+  },
+  {
+    "id": "taxi",
+    "title_zh": "怎么打车",
+    "title_en": "Getting a taxi",
+    "steps": [
+      {
+        "asset": "RDHowToTaxi1",
+        "text_zh": "在上车点等",
+        "text_en": "Wait at the pick-up point"
+      },
+      {
+        "asset": "RDHowToTaxi2",
+        "text_zh": "把中文地址给司机看",
+        "text_en": "Show the address in Chinese"
+      },
+      {
+        "asset": "RDHowToTaxi3",
+        "text_zh": "后座也系安全带",
+        "text_en": "Buckle up in the back"
+      },
+      {
+        "asset": "RDHowToTaxi4",
+        "text_zh": "下车前付款",
+        "text_en": "Pay before you get out"
+      }
+    ]
+  },
+  {
+    "id": "rail",
+    "title_zh": "坐高铁",
+    "title_en": "High-speed rail",
+    "steps": [
+      {
+        "asset": "RDHowToRail1",
+        "text_zh": "用护照过闸，不用纸质票",
+        "text_en": "Your passport is your ticket"
+      },
+      {
+        "asset": "RDHowToRail2",
+        "text_zh": "看大屏找检票口",
+        "text_en": "Find your gate on the board"
+      },
+      {
+        "asset": "RDHowToRail3",
+        "text_zh": "按地面的车厢号排队",
+        "text_en": "Queue at your coach number"
+      }
+    ]
+  },
+  {
+    "id": "hotel",
+    "title_zh": "酒店入住",
+    "title_en": "Checking in",
+    "steps": [
+      {
+        "asset": "RDHowToHotel1",
+        "text_zh": "入住要登记护照",
+        "text_en": "Passports are registered at check-in"
+      },
+      {
+        "asset": "RDHowToHotel2",
+        "text_zh": "可能要拍照和交押金",
+        "text_en": "A photo and a deposit are normal"
+      },
+      {
+        "asset": "RDHowToHotel3",
+        "text_zh": "收好房卡",
+        "text_en": "Keep your key card"
+      }
+    ]
+  },
+  {
+    "id": "order",
+    "title_zh": "扫码点菜",
+    "title_en": "Ordering at a restaurant",
+    "steps": [
+      {
+        "asset": "RDHowToOrder1",
+        "text_zh": "扫桌上的码",
+        "text_en": "Scan the code on the table"
+      },
+      {
+        "asset": "RDHowToOrder2",
+        "text_zh": "在手机上选菜下单",
+        "text_en": "Choose and order on your phone"
+      },
+      {
+        "asset": "RDHowToOrder3",
+        "text_zh": "吃完在手机上或前台付",
+        "text_en": "Pay on the phone or at the counter"
+      }
+    ]
+  },
+  {
+    "id": "esim",
+    "title_zh": "上网",
+    "title_en": "Getting online",
+    "steps": [
+      {
+        "asset": "RDHowToEsim1",
+        "text_zh": "出发前装好 eSIM 最省事",
+        "text_en": "An eSIM set up before you fly is easiest"
+      },
+      {
+        "asset": "RDHowToEsim2",
+        "text_zh": "也可以在机场买卡",
+        "text_en": "Or buy a SIM at the airport"
+      },
+      {
+        "asset": "RDHowToEsim3",
+        "text_zh": "落地打开数据漫游",
+        "text_en": "Turn data on when you land"
+      }
+    ]
+  },
+  {
+    "id": "arrival",
+    "title_zh": "入境",
+    "title_en": "Arriving",
+    "steps": [
+      {
+        "asset": "RDHowToArrival1",
+        "text_zh": "落地前或落地后填入境卡",
+        "text_en": "Fill in the arrival card"
+      },
+      {
+        "asset": "RDHowToArrival2",
+        "text_zh": "边检会采集指纹",
+        "text_en": "Fingerprints are taken at immigration"
+      },
+      {
+        "asset": "RDHowToArrival3",
+        "text_zh": "按航班号找行李转盘",
+        "text_en": "Find your belt by flight number"
+      },
+      {
+        "asset": "RDHowToArrival4",
+        "text_zh": "没有要申报的走绿色通道",
+        "text_en": "Nothing to declare, go green"
+      }
+    ]
+  },
+  {
+    "id": "clinic",
+    "title_zh": "看病",
+    "title_en": "Seeing a doctor",
+    "steps": [
+      {
+        "asset": "RDHowToClinic1",
+        "text_zh": "先挂号",
+        "text_en": "Register first"
+      },
+      {
+        "asset": "RDHowToClinic2",
+        "text_zh": "等叫号",
+        "text_en": "Wait for your number"
+      },
+      {
+        "asset": "RDHowToClinic3",
+        "text_zh": "先缴费再检查或取药",
+        "text_en": "Pay before tests or medicine"
+      },
+      {
+        "asset": "RDHowToClinic4",
+        "text_zh": "到药房取药",
+        "text_en": "Collect at the pharmacy"
+      }
+    ]
+  },
+  {
+    "id": "cash",
+    "title_zh": "取现和换钱",
+    "title_en": "Cash and exchange",
+    "steps": [
+      {
+        "asset": "RDHowToCash1",
+        "text_zh": "认准有外卡标志的 ATM",
+        "text_en": "Use ATMs that take foreign cards"
+      },
+      {
+        "asset": "RDHowToCash2",
+        "text_zh": "银行换钱要护照",
+        "text_en": "Banks need your passport"
+      },
+      {
+        "asset": "RDHowToCash3",
+        "text_zh": "留一点零钱备用",
+        "text_en": "Keep some small notes"
+      }
+    ]
+  },
+  {
+    "id": "luggage",
+    "title_zh": "寄存行李",
+    "title_en": "Leaving your bags",
+    "steps": [
+      {
+        "asset": "RDHowToLuggage1",
+        "text_zh": "车站有寄存柜",
+        "text_en": "Stations have lockers"
+      },
+      {
+        "asset": "RDHowToLuggage2",
+        "text_zh": "退房后酒店可以寄存",
+        "text_en": "Hotels hold bags after check-out"
+      },
+      {
+        "asset": "RDHowToLuggage3",
+        "text_zh": "收好取件凭证",
+        "text_en": "Keep the claim tag"
+      }
+    ]
+  }
+]
