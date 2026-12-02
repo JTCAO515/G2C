@@ -717,8 +717,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 安仁古镇景区 · Anren Ancient Town Scenic Area  `pl_cd_anren`
-- attraction/history · main · 分数 25 · 大邑县
-- 高德：未查询
+- attraction/history · main · 分数 46 · 大邑县
+- 高德：名称一致（安仁古镇，安仁镇，30.505134,103.62403）
 - 简介：在安仁看川西老街和公馆建筑 / Walk old streets past mansion compounds in Anren.
 - 开放时间：—
 - 来源：https://lyfw.mct.gov.cn/site/special/province?pkey=sichuan
@@ -815,16 +815,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都动物园 · Chengdu Zoo  `pl_cd_cd_dongwuyuan`
-- attraction/experience · main · 分数 21 · 区未知
-- 高德：未查询
+- attraction/experience · main · 分数 49 · 区未知
+- 高德：名称一致（成都动物园，昭觉寺南路234号(动物园地铁站A口步行460米)，30.710131,104.106009）
 - 简介：城市北部的动物园有多个展区 / Animal habitats offer a family outing in northern Chengdu
 - 开放时间：3–10月 08:00–17:30，11月至次年2月 08:30–17:30；16:30 停止入园。
-- 来源：https://www.cdzoo.com.cn/travel/guide/97
+- 来源：https://www.cdzoo.com.cn/about_us/contact
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都市植物园 · Chengdu Botanical Garden  `pl_cd_cd_zhiwuyuan`
-- attraction/park · main · 分数 21 · 区未知
-- 高德：未查询
+- attraction/park · main · 分数 49 · 区未知
+- 高德：名称一致（成都植物园，蓉都大道天回路1116号，30.763468,104.128542）
 - 简介：成片树木与专题植物园区适合慢走 / Trees and themed plant collections make for an easy outdoor visit
 - 开放时间：6月1日至8月31日 06:30–20:00；9月1日至次年5月31日 07:00–19:00。
 - 来源：https://chengdubg.org.cn/list-74-1.html
@@ -1001,21 +1001,21 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都欢乐谷 · Chengdu Happy Valley  `pl_cd_chengdu_huanlegu`
-- attraction/experience · main · 分数 20 · 金牛区
-- 高德：未查询
+- attraction/experience · main · 分数 40 · 金牛区
+- 高德：名称一致（成都欢乐谷，西华街道西华大道16号，30.719292,104.032415）
 - 简介：在成都欢乐谷为不同年龄选游乐项目 / Plan rides for different ages at Chengdu Happy Valley.
 - 开放时间：2026年11月16日–12月23日10:00–18:00，游乐设施和后续日期看官网当日公告。
-- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- 来源：https://cd.happyvalley.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都川菜博物馆 · Sichuan Cuisine Museum  `pl_cd_chuancai_bowuguan`
-- attraction/experience · main · 分数 20 · 郫都区
-- 高德：未查询
+- attraction/experience · main · 分数 40 · 郫都区
+- 高德：名称一致（成都川菜博物馆，荣华北巷8号，30.895112,103.930192）
 - 简介：从厨具和食材认识川菜的做法 / Explore the tools and flavors behind Sichuan cooking.
 - 开放时间：09:00–18:00。
-- 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
+- 来源：https://www.cmuseum.com/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1089,11 +1089,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 建川博物馆聚落 · Jianchuan Museum Cluster  `pl_cd_jianchuan`
-- attraction/museum · main · 分数 20 · 大邑县
-- 高德：未查询
+- attraction/museum · main · 分数 32 · 大邑县
+- 高德：名称相近（四川建川博物馆聚落，安仁古镇(西南角)，30.500369,103.619753）
 - 简介：在建川博物馆聚落挑专题馆参观 / Choose a few themed halls at the Jianchuan Museum Cluster.
 - 开放时间：09:00–17:30，16:30停售，17:00停止入馆。
-- 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
+- 来源：https://www.jc-museum.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1171,11 +1171,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 望江楼公园 · Wangjianglou Park  `pl_cd_wangjianglou`
-- attraction/history · main · 分数 20 · 武侯区
-- 高德：未查询
+- attraction/history · main · 分数 48 · 武侯区
+- 高德：名称一致（望江楼公园，望江路30号，30.629277,104.092217）
 - 简介：竹林与江边楼阁在城区相接 / Bamboo groves surround historic buildings beside the river
 - 开放时间：—
-- 来源：https://www.wangjianglou.com/contact.html
+- 来源：https://www.wangjianglou.com/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 小雅堂屋 · Xiao Ya Tang Wu  `pl_cd_xiao_ya_tang_wu`
@@ -1262,25 +1262,25 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 安顺廊桥 · Anshun Covered Bridge  `pl_cd_anshun_langqiao`
-- attraction/landmark · main · 分数 18 · 锦江区
-- 高德：未查询
+- attraction/landmark · main · 分数 46 · 锦江区
+- 高德：名称一致（安顺廊桥，滨江东路66号(九眼桥地铁站A口步行320米)，30.641325,104.085716）
 - 简介：跨锦江的廊桥入夜可从岸边观看 / A covered bridge is visible from the banks of the Jinjiang River
 - 开放时间：—
 - 来源：https://www.cdmedi.com/contents/36/471.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 春熙路 · Chunxi Road  `pl_cd_chunxilu`
-- attraction/street · main · 分数 18 · 锦江区
-- 高德：未查询
+- attraction/street · main · 分数 46 · 锦江区
+- 高德：名称一致（春熙路，锦江区，30.656609,104.078021）
 - 简介：沿春熙路走进成都中心商圈 / Walk Chunxi Road through central Chengdu's shopping district.
 - 开放时间：—
-- 来源：https://www.cdairport.com/en/traffic3.aspx?t=169
+- 来源：https://www.gochengdu.cn/en/article/column_164618479376578/579
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大慈寺 · Daci Temple  `pl_cd_dacisi`
-- attraction/history · main · 分数 18 · 锦江区
-- 高德：未查询
+- attraction/history · main · 分数 46 · 锦江区
+- 高德：名称一致（大慈寺，大慈寺路21-23号(春熙路地铁站C口步行360米)，30.654243,104.083791）
 - 简介：在大慈寺看老寺院与新商圈相接 / Find Daci Temple within a busy modern shopping district.
 - 开放时间：—
 - 来源：https://www.sctyzx.gov.cn/cd/202409/54308756.html
@@ -1304,20 +1304,20 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 都江堰景区 · Dujiangyan Irrigation System  `pl_cd_dujiangyan`
-- attraction/history · main · 分数 18 · 都江堰市
-- 高德：未查询
+- attraction/history · main · 分数 46 · 都江堰市
+- 高德：名称一致（都江堰景区，公园路，31.003363,103.610529）
 - 简介：在都江堰看岷江如何被分流 / See how the Dujiangyan system divides the Min River.
 - 开放时间：—
-- 来源：https://www.cdairport.com/en/traffic3.aspx?t=169
+- 来源：https://lcj.sc.gov.cn/scslyt/c1055/2025/2/10/4a85d44202364f12a8ba7eb391f0bf40/files/%E3%80%8A%E9%9D%92%E5%9F%8E%E5%B1%B1%E2%80%94%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E9%83%BD%E6%B1%9F%E5%A0%B0%E6%99%AF%E5%8C%BA%E5%8F%8A%E9%9D%92%E5%9F%8E%E5%89%8D%E5%90%8E%E5%B1%B1%E7%89%87%E5%8C%BA%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%E3%80%8B.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 浣花溪公园 · Huanhuaxi Park  `pl_cd_huanhua_xi`
-- attraction/park · main · 分数 18 · 青羊区
-- 高德：未查询
+- attraction/park · main · 分数 46 · 青羊区
+- 高德：名称一致（浣花溪公园，草堂街道青华路9号(近杜甫草堂)，30.657467,104.029022）
 - 简介：沿浣花溪用步行串起水岸与林地 / Slow down on the paths of Huanhuaxi Park.
 - 开放时间：—
-- 来源：https://www.forestry.gov.cn/c/www/lcpd/610164.jhtml
+- 来源：https://www.forestry.gov.cn/c/www/sd/610641.jhtml
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1331,17 +1331,17 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宽窄巷子 · Kuanzhai Alley  `pl_cd_kuanzhai_xiangzi`
-- attraction/street · main · 分数 18 · 青羊区
-- 高德：未查询
+- attraction/street · main · 分数 38 · 青羊区
+- 高德：名称相近（宽窄巷子景区，少城街道金河路口宽窄巷子，30.663869,104.053307）
 - 简介：用宽窄巷子认识成都老城的院门和街巷 / Explore old lanes and courtyard entrances in Kuanzhai Alley.
 - 开放时间：—
-- 来源：https://www.cdairport.com/en/traffic3.aspx?t=169
+- 来源：https://www.gochengdu.cn/en/article/column_164618479376578/980
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青城山前山 · Mount Qingcheng (Front Mountain)  `pl_cd_qingchengshan`
-- attraction/park · main · 分数 18 · 都江堰市
-- 高德：未查询
+- attraction/park · main · 分数 22 · 都江堰市
+- 高德：只是第一条结果，请核对
 - 简介：在青城前山沿林间台阶走道观 / Climb wooded paths and see Taoist temples on Mount Qingcheng.
 - 开放时间：—
 - 来源：https://lcj.sc.gov.cn/scslyt/c1055/2025/8/28/f7bef53fa5fc48a4b92d9bdc85b4eed2/files/%E9%9D%92%E5%9F%8E%E5%B1%B1%E2%80%94%E9%83%BD%E6%B1%9F%E5%A0%B0%E9%A3%8E%E6%99%AF%E5%90%8D%E8%83%9C%E5%8C%BA%E4%B8%AD%E9%83%A8%E7%89%87%E5%8C%BA%E8%AF%A6%E7%BB%86%E8%A7%84%E5%88%92%E8%A7%84%E5%88%92%E6%96%87%E6%9C%AC.pdf
@@ -1357,8 +1357,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 青羊宫 · Qingyang Palace  `pl_cd_qingyanggong`
-- attraction/history · main · 分数 18 · 青羊区
-- 高德：未查询
+- attraction/history · main · 分数 41 · 青羊区
+- 高德：名称一致（青羊宫，一环路西二段9号(青羊宫地铁站C口向后步行90米)，30.661542,104.042609）
 - 简介：在青羊宫用庭院和殿宇认识道教场所 / Explore Taoist temple architecture at Qingyang Palace.
 - 开放时间：—
 - 来源：https://www.sctyzx.gov.cn/tzyw/202509/54318826.html
@@ -1366,11 +1366,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都市人民公园 · Chengdu People's Park  `pl_cd_renmin_gongyuan`
-- attraction/park · main · 分数 18 · 青羊区
-- 高德：未查询
+- attraction/park · main · 分数 38 · 青羊区
+- 高德：名称相近（人民公园，小南街8号(人民公园地铁站B口步行250米)，30.65699,104.057641）
 - 简介：在人民公园沿湖看茶馆与日常生活 / Walk past lakefront teahouses in Chengdu People's Park.
 - 开放时间：—
-- 来源：https://www.sctyzx.gov.cn/cd/202610/54322726.html
+- 来源：https://cdsqyq.sczwfw.gov.cn/module/download/downfile.jsp?classid=0&filename=3d1c73d293724f5baeaec4e7f8d19c28.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1384,18 +1384,18 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 四川博物院 · Sichuan Museum  `pl_cd_sichuan_bowuyuan`
-- attraction/museum · main · 分数 18 · 青羊区
-- 高德：未查询
+- attraction/museum · main · 分数 40 · 青羊区
+- 高德：名称一致（四川博物院，青华路5号，30.660792,104.034127）
 - 简介：在四川博物院比较巴蜀器物与地方艺术 / Compare regional artifacts and art at the Sichuan Museum.
 - 开放时间：—
-- 来源：https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml
+- 来源：https://www.scmuseum.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 天府广场 · Tianfu Square  `pl_cd_tianfu_guangchang`
-- attraction/landmark · main · 分数 18 · 青羊区
-- 高德：未查询
+- attraction/landmark · main · 分数 46 · 青羊区
+- 高德：名称一致（天府广场，人民南路一段86号(天府广场地铁站出入口步行50米)，30.657401,104.065861）
 - 简介：从天府广场看成都中心区的尺度 / Get oriented in central Chengdu at Tianfu Square.
 - 开放时间：—
 - 来源：https://www.cdmuseum.com/zhinan/
@@ -1420,11 +1420,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 文殊院 · Wenshu Monastery  `pl_cd_wenshuyuan`
-- attraction/history · main · 分数 18 · 青羊区
-- 高德：未查询
+- attraction/history · main · 分数 46 · 青羊区
+- 高德：名称一致（文殊院，文殊院街66号(文殊院地铁站K口步行400米)，30.675418,104.072527）
 - 简介：从文殊院街巷走进佛寺院落 / Explore the Buddhist courtyards of Wenshu Monastery.
 - 开放时间：—
-- 来源：https://www.cdairport.com/en/traffic3.aspx?t=169
+- 来源：https://www.sc.gov.cn/10462/zfwjts/2020/12/24/6661d21b0870434fa465e4c71d1bfeed/files/1903379998ca481684a40112f3f529a4.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1439,8 +1439,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 熊猫谷 · Panda Valley  `pl_cd_xiongmaogu`
-- attraction/experience · main · 分数 18 · 都江堰市
-- 高德：未查询
+- attraction/experience · main · 分数 30 · 都江堰市
+- 高德：名称相近
 - 简介：在都江堰的熊猫谷沿坡地看熊猫 / Observe pandas on hillside paths at Panda Valley.
 - 开放时间：—
 - 来源：https://www.panda.org.cn/yd/about/
@@ -1457,8 +1457,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 东郊记忆 · Eastern Suburb Memory  `pl_cd_dongjiao_jiyi`
-- attraction/street · main · 分数 12 · 成华区
-- 高德：未查询
+- attraction/street · main · 分数 38 · 成华区
+- 高德：名称一致（东郊记忆，跳蹬河街道建设南支路1号，30.668697,104.122906）
 - 简介：在东郊记忆看工业厂房变成文化街区 / Explore cultural spaces in the old factory grounds of Eastern Suburb Memory.
 - 开放时间：—
 - 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
@@ -1467,8 +1467,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 灌县古城 · Guanxian Ancient City  `pl_cd_guanxian`
-- attraction/street · main · 分数 12 · 都江堰市
-- 高德：未查询
+- attraction/street · main · 分数 33 · 都江堰市
+- 高德：名称一致（灌县古城，灌口街道陈家巷，30.998567,103.620012）
 - 简介：在灌县古城沿老街走到南桥一带 / Walk Guanxian's old streets toward the riverside bridge.
 - 开放时间：—
 - 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
@@ -1479,8 +1479,8 @@
 ## 第 8 批
 
 ### 成都市双流区黄龙溪旅游区 · Huanglongxi Tourist Area  `pl_cd_huanglongxi`
-- attraction/history · main · 分数 12 · 双流区
-- 高德：未查询
+- attraction/history · main · 分数 37 · 双流区
+- 高德：名称一致（黄龙溪古镇，黄龙溪镇黄金路70号，30.317805,103.970525）
 - 简介：沿黄龙溪古镇看河道、窄巷和老屋 / Explore the waterside lanes of Huanglongxi Ancient Town.
 - 开放时间：—
 - 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
@@ -1509,8 +1509,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 洛带古镇 · Luodai Ancient Town  `pl_cd_luodai`
-- attraction/history · main · 分数 12 · 龙泉驿区
-- 高德：未查询
+- attraction/history · main · 分数 32 · 龙泉驿区
+- 高德：名称一致
 - 简介：在洛带古镇用会馆了解客家文化 / Explore Hakka assembly halls in Luodai Ancient Town.
 - 开放时间：—
 - 来源：https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml
@@ -1568,8 +1568,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 成都金沙遗址博物馆 · Jinsha Ruins Museum  `pl_cd_jinsha_yizhi`
-- attraction/museum · backup · 分数 34 · 青羊区
-- 高德：未查询
+- attraction/museum · backup · 分数 46 · 青羊区
+- 高德：名称相近（金沙遗址博物馆(暂停开放)，金沙遗址路2号(金沙博物馆地铁站C口步行200米)，30.681709,104.012634）
 - 简介：从金沙遗址地层看到古蜀出土器物 / Connect ancient Shu finds with their excavation site at Jinsha.
 - 开放时间：闭馆改造期间暂停开放。
 - 来源：https://www.jinshasitemuseum.com/info/4707
