@@ -681,6 +681,74 @@
    ],
    "official_url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html",
    "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cd_ctu",
+   "city": "chengdu",
+   "hub_type": "airport",
+   "name_zh": "成都双流国际机场",
+   "name_en": "Chengdu Shuangliu International Airport",
+   "code": "CTU",
+   "terminals": [
+    {
+     "name": "T1",
+     "note_zh": "出发前查航班页的值机航站楼。",
+     "note_en": null
+    },
+    {
+     "name": "T2",
+     "note_zh": "可在 T2 附近乘地铁，按线路看清地铁站名。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "地铁10号线可向太平园方向进城。19号线在双流机场2航站楼东站接驳。"
+   ],
+   "to_city_en": [
+    "Metro Line 10 runs toward Taipingyuan. For Line 19, follow signs to East of Terminal 2 of Shuangliu International Airport."
+   ],
+   "foreigner_tips_zh": [
+    "CTU 是双流机场。需要换机场时，在地图里输入另一座机场全名。"
+   ],
+   "foreigner_tips_en": [
+    "CTU means Shuangliu Airport. If switching airports, enter the full name of your next airport when getting directions."
+   ],
+   "official_url": "https://www.cdairport.com/traffic3.aspx?t=36",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cd_tfu",
+   "city": "chengdu",
+   "hub_type": "airport",
+   "name_zh": "成都天府国际机场",
+   "name_en": "Chengdu Tianfu International Airport",
+   "code": "TFU",
+   "terminals": [
+    {
+     "name": "T1",
+     "note_zh": "设有国际航班值机区。",
+     "note_en": null
+    },
+    {
+     "name": "T2",
+     "note_zh": "设有国内航班值机区。",
+     "note_en": null
+    }
+   ],
+   "to_city_zh": [
+    "可乘地铁18号线进城。地铁19号线可接驳双流机场。"
+   ],
+   "to_city_en": [
+    "Take Metro Line 18 toward central Chengdu. For Shuangliu International Airport, use Line 19."
+   ],
+   "foreigner_tips_zh": [
+    "TFU 是天府机场。在成都转机时核对两张机票的机场代码，跨机场应预留交通时间。"
+   ],
+   "foreigner_tips_en": [
+    "TFU means Tianfu Airport. Compare the airport codes on your tickets and allow extra travel time if they differ."
+   ],
+   "official_url": "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
+   "checked_on": "2026-11-27"
   }
  ]
 }

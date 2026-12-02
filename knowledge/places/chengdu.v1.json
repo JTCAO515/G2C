@@ -1,0 +1,470 @@
+{
+  "version": "g2c-places.1",
+  "city": "chengdu",
+  "places": [
+    {
+      "id": "pl_cd_cd_taikoo_li_retail",
+      "city": "chengdu",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "成都太古里",
+      "name_en": "Taikoo Li Chengdu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "大慈寺与春熙路之间",
+      "address_en": "8 Middle Shamao Street, Jinjiang District, Chengdu",
+      "district_zh": "锦江区",
+      "nearest_metro": {
+        "station_zh": "春熙路",
+        "station_en": "Chunxi Road",
+        "line": "2、3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
+          "https://www.swireproperties.com/zh-cn/contact-us/",
+          "https://www.cabep.com.cn/4/11116/2239486"
+        ]
+      },
+      "official_url": "https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
+      "sources": [
+        "https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
+        "https://www.swireproperties.com/zh-cn/contact-us/",
+        "https://www.cabep.com.cn/4/11116/2239486",
+        "https://www.swireproperties.com/en/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/",
+        "https://www.swireproperties.com/-/media/images/swireproperties/media/media-library/factsheets/taikoo-li-chengdu/taikoo-li-chengdu-factsheet_202510.ashx?sc_lang=en"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可把街区逛店、喝咖啡和附近的大慈寺安排在半天。",
+      "intro_short_en": "Open-air shopping lanes with a coffee stop and Daci Temple nearby.",
+      "intro_long_zh": "可把街区逛店、喝咖啡和附近的大慈寺安排在半天。按中文店名在大慈寺与春熙路之间定位。",
+      "intro_long_en": "Open-air shopping lanes with a coffee stop and Daci Temple nearby. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "太古地产证明开放式商街、大慈寺与春熙路位置"
+      }
+    },
+    {
+      "id": "pl_cd_ctu",
+      "city": "chengdu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "成都双流国际机场",
+      "name_en": "Chengdu Shuangliu International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.cdairport.com/traffic3.aspx?t=36",
+      "sources": [
+        "https://www.cdairport.com/traffic3.aspx?t=36",
+        "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
+        "https://www.cdairport.com/traffic3.aspx?t=35",
+        "https://www.cdairport.com/index.aspx/terminal.aspx",
+        "https://www.cdairport.com/en/traffic3.aspx?t=168",
+        "https://www.icao.int/sites/default/files/APAC/Meetings/2024/2024%20ATMAS%20TF-5/ATMAS%20TF-5/2-General%20Information/Attachment-D-Meeting-Bulletin240409_v4.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "CTU",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "出发前查航班页的值机航站楼。"
+        },
+        {
+          "name": "T2",
+          "note_zh": "可在 T2 附近乘地铁，按线路看清地铁站名。"
+        }
+      ],
+      "to_city_zh": [
+        "地铁10号线可向太平园方向进城。19号线在双流机场2航站楼东站接驳。"
+      ],
+      "to_city_en": [
+        "Metro Line 10 runs toward Taipingyuan. For Line 19, follow signs to East of Terminal 2 of Shuangliu International Airport."
+      ],
+      "foreigner_tips_zh": [
+        "CTU 是双流机场。需要换机场时，在地图里输入另一座机场全名。"
+      ],
+      "foreigner_tips_en": [
+        "CTU means Shuangliu Airport. If switching airports, enter the full name of your next airport when getting directions."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "双流机场官方地铁页与互通指南核对航站楼及 10、19 号线"
+      }
+    },
+    {
+      "id": "pl_cd_dongzhanfupeng",
+      "city": "chengdu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "成都东站福朋喜来登酒店",
+      "name_en": "Four Points by Sheraton Chengdu East Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市锦江区百日红西路318号",
+      "address_en": "318 Bairihong West Road, Jinjiang District, Chengdu, China 610066",
+      "district_zh": "锦江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/",
+        "https://www.marriott.com/en-us/destinations/china/chengdu.mi",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/ctuep-four-points-chengdu-east-station/overview/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥381。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "百日红西路门店，官网列海桐街地铁站与成都东站。",
+      "intro_short_en": "An eastern Chengdu option with Haitong Street listed for metro access.",
+      "intro_long_zh": "如果从成都东站进出城市，可先用门店位置页规划接驳。酒店位于锦江区百日红西路，地铁可查海桐街站。",
+      "intro_long_en": "This Four Points is on Bairihong West Road. The arrival page lists Chengdu East Railway Station for intercity trains and Haitong Street for the metro.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "成都东站福朋喜来登酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪酒店英文单店及自营目录核对东站门店与价格档"
+      }
+    },
+    {
+      "id": "pl_cd_gaoxinwanfeng",
+      "city": "chengdu",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "成都高新万豪万枫酒店",
+      "name_en": "Fairfield by Marriott Chengdu Hi-Tech Zone",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都市高新区吉龙路888号",
+      "address_en": "888 Jilong Road, High-Tech Zone, Chengdu, China 610096",
+      "district_zh": "高新区",
+      "nearest_metro": {
+        "station_zh": "陆肖",
+        "station_en": "Luxiao",
+        "line": "6号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/overview/",
+        "https://www.marriott.com/en-us/destinations/china/chengdu.mi",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/ctufh-fairfield-chengdu-hi-tech-zone/photos/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥256。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "吉龙路的万枫，陆肖站可换乘地铁6号线。",
+      "intro_short_en": "A southern Chengdu hotel with Luxiao on Line 6 listed for transport.",
+      "intro_long_zh": "门店位于吉龙路888号。想在高新区多住一晚，可按万豪到店指南使用陆肖站。酒店明确列出中英文服务语言。",
+      "intro_long_en": "Use Luxiao station when planning subway trips from the Hi-Tech Zone. Marriott lists English among the languages spoken at this property.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "成都高新万豪万枫酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪酒店英文单店和自营目录核对吉龙路地址、外宾依据和价格档"
+      }
+    },
+    {
+      "id": "pl_cd_mixun_chashi",
+      "city": "chengdu",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "谧寻茶室",
+      "name_en": "Mi Xun Teahouse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "笔帖式街81号成都居舍内",
+      "address_en": "Upper House Chengdu, 81 Bitieshi Street, Jinjiang District, Chengdu, China 610021",
+      "district_zh": "锦江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/mi-xun-teahouse/"
+        ]
+      },
+      "official_url": "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/mi-xun-teahouse/",
+      "sources": [
+        "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/mi-xun-teahouse/",
+        "https://www.upperhouse.com/en/chengdu/special-offers/mxt-hot-pot-for-two/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。 居舍官网公开双人素食火锅套餐620元，折合每人310元。为套餐分摊参考，单点与其他餐段另计。",
+      "subcategory": "vegetarian",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "走过大慈寺和太古里时，可安排一顿以植物食材为主的川味素食。",
+      "intro_short_en": "Plan a plant-forward Sichuan meal near Daci Temple and Taikoo Li.",
+      "intro_long_zh": "走过大慈寺和太古里时，可安排一顿以植物食材为主的川味素食。按中文店名在笔帖式街81号成都居舍内定位。",
+      "intro_long_en": "Plan a plant-forward Sichuan meal near Daci Temple and Taikoo Li. Use the full Chinese name when looking up this location.",
+      "cuisine_zh": "川味素食",
+      "price_per_person_cny": 310,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": true,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "成都居舍官网核对谧寻茶室及植物食材餐点"
+      }
+    },
+    {
+      "id": "pl_cd_tfu",
+      "city": "chengdu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "成都天府国际机场",
+      "name_en": "Chengdu Tianfu International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
+      "sources": [
+        "https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60",
+        "https://www.cdairport.com/traffic3.aspx?t=36",
+        "https://serviceapp.sichuanair.com/views/staticinfo/staticb5e894183a2440bfba0a370adb36b92a.html",
+        "https://cdcz.chengdu.gov.cn/cdsczj/c116719/2025-03/18/d94a11576b1747efbf502f478e1eeb86/files/4716c4a326ce41a2abb408b4f0eae73b.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "TFU",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "设有国际航班值机区。"
+        },
+        {
+          "name": "T2",
+          "note_zh": "设有国内航班值机区。"
+        }
+      ],
+      "to_city_zh": [
+        "可乘地铁18号线进城。地铁19号线可接驳双流机场。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 18 toward central Chengdu. For Shuangliu International Airport, use Line 19."
+      ],
+      "foreigner_tips_zh": [
+        "TFU 是天府机场。在成都转机时核对两张机票的机场代码，跨机场应预留交通时间。"
+      ],
+      "foreigner_tips_en": [
+        "TFU means Tianfu Airport. Compare the airport codes on your tickets and allow extra travel time if they differ."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "双流机场发布的官方互通指南核对天府机场到城内、到双流的轨道连接"
+      }
+    },
+    {
+      "id": "pl_cd_tivano_taiguli",
+      "city": "chengdu",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "TIVANO意大利餐厅",
+      "name_en": "TIVANO",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "成都太古里一带",
+      "address_en": "Basement Level 1, Upper House Chengdu, 81 Bitieshi Street, Jinjiang District, Chengdu, China 610021",
+      "district_zh": "锦江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/tivano/",
+          "https://www.upperhouse.com/tc/chengdu/special-offers/tivano-lunch-set/"
+        ]
+      },
+      "official_url": "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/tivano/",
+      "sources": [
+        "https://www.upperhouse.com/en/chengdu/restaurants-and-bars/tivano/",
+        "https://www.upperhouse.com/tc/chengdu/special-offers/tivano-lunch-set/",
+        "https://www.upperhouse.com/tc/chengdu/restaurants-and-bars/tivano/",
+        "https://www.upperhouse.com/en/chengdu/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "公开价是工作日午间套餐起价，不代表餐厅全时段人均。 营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "western",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "太古里附近的意式正餐选择，可以点手工意面。",
+      "intro_short_en": "Try house-made pasta at this Italian restaurant near Taikoo Li.",
+      "intro_long_zh": "太古里附近的意式正餐选择，可以点手工意面。按中文店名在成都太古里一带定位。",
+      "intro_long_en": "Try house-made pasta at this Italian restaurant near Taikoo Li. Use the full Chinese name when looking up this location.",
+      "cuisine_zh": "意大利菜",
+      "price_per_person_cny": 178,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "成都居舍官方单店页确认太古里一带的意大利餐厅"
+      }
+    },
+    {
+      "id": "pl_cd_wuhouci",
+      "city": "chengdu",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "成都武侯祠博物馆",
+      "name_en": "Wuhou Shrine Museum",
+      "aliases_zh": [
+        "武侯祠",
+        "成都武侯祠",
+        "武侯祠博物馆"
+      ],
+      "aliases_en": [
+        "Chengdu Wuhou Shrine Museum",
+        "Wuhou Shrine",
+        "Wuhou Temple",
+        "Wuhouci"
+      ],
+      "address_zh": "成都市武侯祠大街231号",
+      "address_en": null,
+      "district_zh": "武侯区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": true,
+        "evidence": [
+          "https://www.wuhouci.net.cn/jjfw"
+        ]
+      },
+      "official_url": "https://www.wuhouci.net.cn/",
+      "sources": [
+        "https://www.wuhouci.net.cn/",
+        "https://www.wuhouci.net.cn/jjfw",
+        "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "走武侯祠的红墙小路与三国祠院",
+      "intro_short_en": "Follow red walls and Three Kingdoms stories at Wuhou Shrine.",
+      "intro_long_zh": "走武侯祠的红墙小路与三国祠院。可先了解刘备和诸葛亮，再把人物故事和殿宇、碑刻对照。",
+      "intro_long_en": "Follow red walls and Three Kingdoms stories at Wuhou Shrine. Learn who Liu Bei and Zhuge Liang were, then look for their stories in the buildings and inscriptions.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方官网、票务及导览核对武侯祠大街231号与三国祠院"
+      }
+    }
+  ]
+}

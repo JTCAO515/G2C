@@ -777,7 +777,7 @@
     {
       "id": "pl_cd_cd_taikoo_li_retail",
       "source_file": "C8/chengdu-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_cd_taikoo_li_retail",
         "city": "chengdu",
@@ -1805,7 +1805,7 @@
     {
       "id": "pl_cd_chengduzhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cd_chengduzhan",
         "city": "chengdu",
@@ -1861,7 +1861,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "火车北站扩能工程仍在建，未恢复铁路客运，当前不能用作出发站"
     },
     {
       "id": "pl_cd_chenmapo_zongdian",
@@ -2323,7 +2324,7 @@
     {
       "id": "pl_cd_ctu",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_ctu",
         "city": "chengdu",
@@ -3085,7 +3086,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E6%88%90%E9%83%BD%E5%A4%A7%E7%86%8A%E8%B2%93%E7%B9%81%E8%82%B2%E7%A0%94%E7%A9%B6%E5%9F%BA%E5%9C%B0?redirect=no",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "已核熊猫大道1375号地址，入园时间及预约需对照基地最新通知"
     },
     {
       "id": "pl_cd_dior_cafe_taiguli",
@@ -3440,7 +3442,7 @@
     {
       "id": "pl_cd_dongzhanfupeng",
       "source_file": "C8/chengdu-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_dongzhanfupeng",
         "city": "chengdu",
@@ -4366,7 +4368,7 @@
     {
       "id": "pl_cd_gaoxinwanfeng",
       "source_file": "C8/chengdu-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_gaoxinwanfeng",
         "city": "chengdu",
@@ -9292,7 +9294,7 @@
     {
       "id": "pl_cd_mixun_chashi",
       "source_file": "C8/chengdu-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_mixun_chashi",
         "city": "chengdu",
@@ -12170,7 +12172,7 @@
     {
       "id": "pl_cd_tfu",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_tfu",
         "city": "chengdu",
@@ -13191,7 +13193,7 @@
     {
       "id": "pl_cd_tivano_taiguli",
       "source_file": "C8/chengdu-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_tivano_taiguli",
         "city": "chengdu",
@@ -13947,7 +13949,7 @@
     {
       "id": "pl_cd_wuhouci",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_wuhouci",
         "city": "chengdu",
