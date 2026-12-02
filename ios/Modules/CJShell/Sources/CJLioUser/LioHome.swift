@@ -1451,10 +1451,13 @@ public struct LioHome<MenuContent: View>: View {
                         scroll.scrollTo("lio.bottom", anchor: .bottom)
                     })
                 }
+                let quote = answerShown(turn) ? turn.answer : nil
                 lioReply { placeHosted(spans.head) { answerText(parts.head, spans.head, "lio.answer", parts.tail == nil, answerKey) } }
+                    .lioQuoteCardMenu(quote, language: language)
                     .lioEntrance(.fade, active: entering.contains(answerKey)) { entering.remove(answerKey) }
                 if let tail = parts.tail {
                     lioReply(byline: false) { placeHosted(spans.tail) { answerText(tail, spans.tail, "lio.answer.2", true, tailKey) } }
+                        .lioQuoteCardMenu(quote, language: language)
                         .lioEntrance(.fade, active: entering.contains(tailKey)) { entering.remove(tailKey) }
                 }
                 if answerRichOn, LioRedesignFlags.current[.placeImages] {
@@ -1584,7 +1587,8 @@ public struct LioHome<MenuContent: View>: View {
                 if conversation === owner { questionDrafts[turn.id] = value }
             }
             LioExplorationReplyView(presentation: presentation, questions: questions, language: language,
-                                    canSend: canRespond(to: turn.id, in: owner), editProfile: { entry in
+                                    canSend: canRespond(to: turn.id, in: owner), offersQuoteCard: answerShown(turn),
+                                    editProfile: { entry in
                 guard canRespond(to: turn.id, in: owner) else { return }
                 profileEdit = ProfileEdit(owner: owner, turnID: turn.id, entry: entry)
             }) { text in

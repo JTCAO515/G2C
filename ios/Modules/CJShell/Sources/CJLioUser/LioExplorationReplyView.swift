@@ -9,6 +9,7 @@ struct LioExplorationReplyView: View {
     let language: LioLanguage
     let canSend: Bool
     var redesignFlags: LioRedesignFlags = .current
+    var offersQuoteCard = false
     var editProfile: ((LioExplorationPresentation.ProfileEntry) -> Void)? = nil
     let onSend: (String) -> Void
     @State private var exitsConsumed = false
@@ -21,6 +22,7 @@ struct LioExplorationReplyView: View {
     }
 
     var body: some View {
+        let quote = offersQuoteCard ? LioQuoteCopy.answer(presentation, questionCount: questions.questions.count) : nil
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             HStack(spacing: LioTheme.Spacing.xs) {
                 LioPortrait(size: 22)
@@ -30,9 +32,11 @@ struct LioExplorationReplyView: View {
             if !presentation.profile.isEmpty { profile }
             ForEach(presentation.segments.indices, id: \.self) { index in
                 bubble(presentation.segments[index].text, identifier: "lio.segment.\(index)")
+                    .lioQuoteCardMenu(quote, language: language)
             }
             if let answer = presentation.plainAnswer(questionCount: questions.questions.count) {
                 bubble(answer, identifier: "lio.answer")
+                    .lioQuoteCardMenu(quote, language: language)
             }
             if usesQuestionPager {
                 LioQuestionPager(draft: $questions, language: language, canSend: canSend, onSend: onSend) {
