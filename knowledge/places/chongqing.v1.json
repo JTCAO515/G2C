@@ -3,6 +3,76 @@
   "city": "chongqing",
   "places": [
     {
+      "id": "pl_cq_baiheliang",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "白鹤梁水下博物馆",
+      "name_en": "Baiheliang Underwater Museum",
+      "aliases_zh": [
+        "重庆白鹤梁水下博物馆景区",
+        "重庆白鹤梁水下博物馆",
+        "白鶴梁水下博物館"
+      ],
+      "aliases_en": [
+        "White Crane Ridge Underwater Museum",
+        "Baiheliang Museum"
+      ],
+      "address_zh": "重庆市涪陵区白鹤梁大道388号",
+      "address_en": null,
+      "district_zh": "涪陵区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
+      "sources": [
+        "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/zby/cf/202608/t20260826_15982734.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "普通开放日按馆方公告购票并带有效证件。节假日限流和票务另查馆方。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": "重庆中国三峡博物馆官方渠道",
+        "booking_url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html"
+      },
+      "intro_short_zh": "在白鹤梁水下博物馆认识古代水位记录",
+      "intro_short_en": "Learn about historic river levels at Baiheliang Underwater Museum.",
+      "intro_long_zh": "在白鹤梁水下博物馆认识古代水位记录。把题刻内容和它在江中的位置对照，理解水文信息如何留下。",
+      "intro_long_en": "Learn about historic river levels at Baiheliang Underwater Museum. Connect the inscriptions with their location under the river to see how the records were made.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.712169,
+          "lng": 107.392403
+        },
+        "amap_id": "B001786LW8",
+        "amap_name": "白鹤梁水下博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营方公告确认票制与常态免预约，市文旅资料核对白鹤梁大道388号，高德精确"
+      }
+    },
+    {
       "id": "pl_cq_beizhanfupeng",
       "city": "chongqing",
       "category": "hotel",
@@ -69,6 +139,412 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "万豪自营页核对香锦路28号、外宾依据和价格档，高德匹配同店"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_dongwuyuan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆动物园",
+      "name_en": "Chongqing Zoo",
+      "aliases_zh": [
+        "重慶動物園"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市九龙坡区杨家坪西郊一村一号",
+      "address_en": null,
+      "district_zh": "九龙坡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cgj.cq.gov.cn/zwgk_173/fdzdgknr/jgzn/xsdw/202602/t20260225_15454557.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://cqjlp.gov.cn/bmjz/qzfbm_97119/qwhlyw_97727/zwgk_97124/gkml/jczwgk/ggwhfwly/ggfw/ggwljgml/202608/t20260807_15904141.html",
+        "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/elgy/202506/t20250617_14719846.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "experience",
+      "hours_zh": "08:00–17:30，16:30停止检票。",
+      "hours_source": "https://cqjlp.gov.cn/bmjz/qzfbm_97119/qwhlyw_97727/zwgk_97124/gkml/jczwgk/ggwhfwly/ggfw/ggwljgml/202608/t20260807_15904141.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在重庆动物园按动物主题做亲子路线",
+      "intro_short_en": "Plan a family visit around favorite animals at Chongqing Zoo.",
+      "intro_long_zh": "在重庆动物园按动物主题做亲子路线。可先选大熊猫等最想看的展区，再连走邻近区域。",
+      "intro_long_en": "Plan a family visit around favorite animals at Chongqing Zoo. Pick a priority such as giant pandas, then add nearby enclosures to keep the walk manageable.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.504023,
+          "lng": 106.505799
+        },
+        "amap_id": "B001701F98",
+        "amap_name": "重庆动物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市城管局核对西郊一村1号动物园，市文旅名录确认对客景区，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_huanlegu",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆欢乐谷",
+      "name_en": "Chongqing Happy Valley",
+      "aliases_zh": [
+        "重庆欢乐谷景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市两江新区金渝大道29号",
+      "address_en": null,
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cq.gov.cn/zjcq/cycq/zmjd/zqajjq/",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://www.ljxq.gov.cn/jz/ljjd_504288/zwgk/zfxxgkml/jczwgk/ggwhfwly/ggfw/ggwlmulu/202603/t20260304_15491947.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "experience",
+      "hours_zh": "街道公示参考日场10:00–18:30，节假日或暑期夜场与实际开闭园看公园当日公告。",
+      "hours_source": "https://www.ljxq.gov.cn/jz/ljjd_504288/zwgk/zfxxgkml/jczwgk/ggwhfwly/ggfw/ggwlmulu/202603/t20260304_15491947.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在重庆欢乐谷按设施强度安排游玩",
+      "intro_short_en": "Choose a mix of rides and shows at Chongqing Happy Valley.",
+      "intro_long_zh": "在重庆欢乐谷按设施强度安排游玩。先挑全家可玩的项目，把高强度设施与演出留作独立时段。",
+      "intro_long_en": "Choose a mix of rides and shows at Chongqing Happy Valley. Plan family rides first, then give more intense attractions or shows their own time slots.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.668184,
+          "lng": 106.517099
+        },
+        "amap_id": "B0FFHN5PG7",
+        "amap_name": "重庆欢乐谷",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府游客名录核对礼嘉金渝大道29号、高德精确，按园方公告确认日夜场"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_kejiguan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆科技馆",
+      "name_en": "Chongqing Science and Technology Museum",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Chongqing Science & Technology Museum"
+      ],
+      "address_zh": "江北区江北城文星门街7号",
+      "address_en": null,
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cqkjg.cn/",
+      "sources": [
+        "https://www.cqkjg.cn/web/article/1435492770967257088/web/content_1435492770967257088.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://www.cqkjg.cn/",
+        "https://www.cqkjg.cn/web/article/1372789352271437824/web/content_1372789352271437824.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "凭有效证件按馆方通告入场，临时活动开放时间请看馆方。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:30–17:00。周一闭馆，法定节假日及特殊情况看馆方通告。",
+      "hours_source": "https://www.cqkjg.cn/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在重庆科技馆找适合孩子的动手展项",
+      "intro_short_en": "Try hands-on family exhibits at Chongqing Science and Technology Museum.",
+      "intro_long_zh": "在重庆科技馆找适合孩子的动手展项。先选一两个主题，从允许操作的展项入手，给互动留时间。",
+      "intro_long_en": "Try hands-on family exhibits at Chongqing Science and Technology Museum. Choose a couple of themes and let children spend time at the exhibits they can operate.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.570973,
+          "lng": 106.577789
+        },
+        "amap_id": "B00178TXGC",
+        "amap_name": "重庆科技馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方取消预约公告、市文旅馆址资料和高德一致，文星门街7号"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_meishuguan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆美术馆",
+      "name_en": "Chongqing Art Museum",
+      "aliases_zh": [
+        "重庆市美术馆"
+      ],
+      "aliases_en": [
+        "Chongqing Art Gallery",
+        "Chongqing Museum of Art"
+      ],
+      "address_zh": "渝中区临江路1号",
+      "address_en": null,
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cqartmuseum.cn/",
+      "sources": [
+        "https://www.cqartmuseum.cn/",
+        "https://www.cqartmuseum.cn/html/col1822951.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
+        "https://www.cqkz.gov.cn/kz/fzhggwyh_80934/zwgk_72016/zfxxgkml/jczwgk/ggwhfwlyjczwgk/ggfw/ggwljgml/202603/t20260304_15493778.html",
+        "https://www.cqartmuseum.cn/html/1232269654423306240/web/content_1232269654423306240.html",
+        "https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202601/t20260115_15320690.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日10:00–18:00，17:30停止入馆。周一通常闭馆，法定节假日正常开放。",
+      "hours_source": "https://www.cqartmuseum.cn/html/1232269654423306240/web/content_1232269654423306240.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在解放碑附近看重庆美术馆展览",
+      "intro_short_en": "See the interlocking red forms of Chongqing Art Museum.",
+      "intro_long_zh": "在解放碑附近看重庆美术馆展览。先看看建筑的交错外形，再按当日展讯选展厅。",
+      "intro_long_en": "See the interlocking red forms of Chongqing Art Museum. Look at the building on your way to an exhibition chosen from the current program.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.560017,
+          "lng": 106.576909
+        },
+        "amap_id": "B0FFFYS1T2",
+        "amap_name": "重庆美术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方资料与高德核对临江路1号的重庆美术馆，按当期展览安排参观"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_yuanboyuan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆园博园",
+      "name_en": "Yuanbo Garden",
+      "aliases_zh": [
+        "重庆市园博园"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市两江新区龙景路1号",
+      "address_en": null,
+      "district_zh": "两江新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
+      "sources": [
+        "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202110/t20211012_9796147.html",
+        "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240826_13556566.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在重庆园博园沿湖比较不同园景",
+      "intro_short_en": "Compare different garden styles beside the lake at Chongqing Garden Expo Park.",
+      "intro_long_zh": "在重庆园博园沿湖比较不同园景。园区较大，可挑相邻展园，用桥、岸与庭院连出一段路线。",
+      "intro_long_en": "Compare different garden styles beside the lake at Chongqing Garden Expo Park. The grounds are extensive, so group nearby gardens and connect them with shoreline paths or bridges.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.680232,
+          "lng": 106.552207
+        },
+        "amap_id": "B00178UQEE",
+        "amap_name": "重庆园博园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市城管局园博园资料和高德同为龙景路1号，区分深圳等同名园区"
+      }
+    },
+    {
+      "id": "pl_cq_chongqing_ziran",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆自然博物馆",
+      "name_en": "Chongqing Natural History Museum",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Chongqing Museum of Natural History"
+      ],
+      "address_zh": "重庆市北碚区金华路398号",
+      "address_en": null,
+      "district_zh": "北碚区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cmnh.org.cn/",
+      "sources": [
+        "https://www.cmnh.org.cn/",
+        "https://www.cmnh.org.cn/web/column/col5005098.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://wap.cq.gov.cn/zjcq/bywh/whss/bwg/202606/t20260604_15728865.html",
+        "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/wh/zxdt/202408/t20240826_13556560.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00，16:30停止入馆。通常周一闭馆，法定节假日看馆方公告。",
+      "hours_source": "https://www.cmnh.org.cn/",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在北碚从化石展品探索自然史",
+      "intro_short_en": "Explore fossils and natural history at the Beibei museum.",
+      "intro_long_zh": "在北碚从化石展品探索自然史。亲子可以挑骨骼或动物主题，沿展柜观察结构差异。",
+      "intro_long_en": "Explore fossils and natural history at the Beibei museum. Choose one group of specimens and compare their structures before exploring another gallery.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.818862,
+          "lng": 106.407804
+        },
+        "amap_id": "B0FFFCIS0F",
+        "amap_name": "重庆自然博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "自然博物馆官网核对北碚金华路398号及当前16:30停止入馆，高德精确"
       }
     },
     {
@@ -232,6 +708,74 @@
       }
     },
     {
+      "id": "pl_cq_ciqikou",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆磁器口古镇",
+      "name_en": "Ciqikou Ancient Town",
+      "aliases_zh": [
+        "磁器口古镇",
+        "磁器口古鎮"
+      ],
+      "aliases_en": [
+        "Ciqikou Town",
+        "Ciqikou Old Town"
+      ],
+      "address_zh": "重庆市沙坪坝区磁南街1号磁器口古镇",
+      "address_en": null,
+      "district_zh": "沙坪坝区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿磁器口老街看江边山地聚落",
+      "intro_short_en": "Explore Ciqikou's old lanes and hillside steps.",
+      "intro_long_zh": "沿磁器口老街看江边山地聚落。从人流多的主街绕入小巷，也可留意台阶怎样连接不同高度。",
+      "intro_long_en": "Explore Ciqikou's old lanes and hillside steps. Leave the busy main street for smaller lanes and see how the stairs connect streets at different levels.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.581184,
+          "lng": 106.449705
+        },
+        "amap_id": "B00170IFE4",
+        "amap_name": "磁器口古镇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅景区名录确认沙坪坝磁器口古镇与公众游览，高德精确命中磁南街1号"
+      }
+    },
+    {
       "id": "pl_cq_ckg",
       "city": "chongqing",
       "category": "hub",
@@ -291,6 +835,68 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "机场公布的航站楼信息与市政府近期出行公告核对 T2、T3A、T3B。T2 提示已改为值机指引"
+      }
+    },
+    {
+      "id": "pl_cq_cq_dajuyuan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆大剧院",
+      "name_en": "Chongqing Grand Theatre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市江北区文华街东路2号",
+      "address_en": "2 Wenhuajie East Road, Jiangbei, Chongqing",
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wap.cq.gov.cn/ywdt/jrcq/202501/t20250130_14247556.html",
+        "https://www.cq.gov.cn/ywdt/bmts/202405/t20240504_13175835.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "剧场演出需另查剧院排期和票务。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "江北嘴滨江有外形醒目的剧院建筑",
+      "intro_short_en": "An angular theatre stands by the river in Jiangbeizui",
+      "intro_long_zh": "江北嘴滨江有外形醒目的剧院建筑。从公开步道可看建筑外形，演出入场按节目票。",
+      "intro_long_en": "An angular theatre stands by the river in Jiangbeizui. Use the public waterfront for exterior views and check tickets if seeing a show.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.569832,
+          "lng": 106.581333
+        },
+        "amap_id": "B0017876A0",
+        "amap_name": "重庆大剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市人民政府游客资料核对江北区文华街东路2号重庆大剧院，高德精确"
       }
     },
     {
@@ -357,6 +963,459 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "馆方和文旅委确认莲花池38号及免费开放，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_cq_zhongyang_gongyuan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆中央公园",
+      "name_en": "Chongqing Central Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市同茂大道重庆中央公园",
+      "address_en": "Chongqing Central Park, Tongmao Avenue, Chongqing",
+      "district_zh": "渝北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202301/t20230112_11493965.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "渝北大型草地和步道方便分段游览",
+      "intro_short_en": "Large lawns and walking paths offer short loops in Yubei",
+      "intro_long_zh": "渝北大型草地和步道方便分段游览。先选出入口，时间有限可只走一段开阔草地旁的路径。",
+      "intro_long_en": "Large lawns and walking paths offer short loops in Yubei. Choose a gate and a short stretch beside the lawns if time is limited.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.716529,
+          "lng": 106.583839
+        },
+        "amap_id": "B001790SIC",
+        "amap_name": "重庆中央公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市城管资料确认中央公园公共场地，高德精确命中同茂大道段"
+      }
+    },
+    {
+      "id": "pl_cq_danzishi",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "弹子石老街",
+      "name_en": "Danzishi Old Street",
+      "aliases_zh": [
+        "长嘉汇弹子石老街"
+      ],
+      "aliases_en": [
+        "Landmark Riverside Danzishi Old Street"
+      ],
+      "address_zh": "重庆市南岸区南滨路弹子石老街",
+      "address_en": null,
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cqna.gov.cn/zjna/nbl/",
+        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/zfxxgkml/jczwgkwlw/ly/ggfw_407286/gglyjgml/202601/t20260130_15368257.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "street",
+      "hours_zh": "10:00–22:00。",
+      "hours_source": "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/zfxxgkml/jczwgkwlw/ly/ggfw_407286/gglyjgml/202601/t20260130_15368257.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿弹子石老街在台阶与江景之间漫步",
+      "intro_short_en": "Walk between riverside paths and stepped lanes at Danzishi.",
+      "intro_long_zh": "沿弹子石老街在台阶与江景之间漫步。先从滨江一侧看江面，再转入起伏的街区找不同高度的视野。",
+      "intro_long_en": "Walk between riverside paths and stepped lanes at Danzishi. Start low by the river, then go into the neighborhood to see how the views open at different levels.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.579709,
+          "lng": 106.588015
+        },
+        "amap_id": "B0FFHCL1T9",
+        "amap_name": "长嘉汇弹子石老街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南岸区滨江资料与市文旅名录区分弹子石老街，高德精确命中长嘉汇的老街主体"
+      }
+    },
+    {
+      "id": "pl_cq_eling_erchang",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鹅岭贰厂",
+      "name_en": "Testbed 2 Arts Center",
+      "aliases_zh": [
+        "鹅岭贰厂文创公园",
+        "鹅岭二厂"
+      ],
+      "aliases_en": [
+        "Testbed 2"
+      ],
+      "address_zh": "重庆市渝中区鹅岭正街1号",
+      "address_en": "1 Eling Main Street, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html",
+        "https://www.cqyz.gov.cn/bm_229/dcygwh/zwxx_97154/dt/202105/t20210506_9245989.html",
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在鹅岭贰厂看印刷旧厂与新店共处",
+      "intro_short_en": "Explore shops and studios in the former Eling printing works.",
+      "intro_long_zh": "在鹅岭贰厂看印刷旧厂与新店共处。可从墙面和楼梯找工业建筑的痕迹，再看当期艺术空间的安排。",
+      "intro_long_en": "Explore shops and studios in the former Eling printing works. Look for industrial details in the walls and stairs, and check current exhibitions if you want an indoor stop.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.551101,
+          "lng": 106.540183
+        },
+        "amap_id": "B0FFFWE477",
+        "amap_name": "TESTBED2贰厂文创公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "民政局核对鹅岭正街1号贰厂文创公园，原高德返回同址园区主体"
+      }
+    },
+    {
+      "id": "pl_cq_eling_gongyuan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鹅岭公园",
+      "name_en": "Eling Park",
+      "aliases_zh": [
+        "鵝嶺公園"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区鹅岭正街176号",
+      "address_en": "176 Eling Main Street, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
+        "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在鹅岭公园找渝中半岛的高处视野",
+      "intro_short_en": "Find views from high on the Yuzhong Peninsula at Eling Park.",
+      "intro_long_zh": "在鹅岭公园找渝中半岛的高处视野。沿园路走到开阔位置，可把江岸和两侧城区放在同一个视野中。",
+      "intro_long_en": "Find views from high on the Yuzhong Peninsula at Eling Park. Follow the park paths to open viewpoints over the riverbanks and city.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.549688,
+          "lng": 106.536235
+        },
+        "amap_id": "B001701EF7",
+        "amap_name": "鹅岭公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "渝中公园规划和民政资料确认鹅岭凭栏观景和鹅岭正街176号，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_fotuguan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "佛图关公园",
+      "name_en": "Fotuguan Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区长江一路鹅颈巷佛图关公园",
+      "address_en": "Fotuguan Park, Ejing Lane off Changjiang 1st Road, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
+        "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_app.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "半岛山坡上的园路连接多个高度",
+      "intro_short_en": "Hillside paths connect several levels above the peninsula",
+      "intro_long_zh": "半岛山坡上的园路连接多个高度。可选坡度较小的一段，临近铁路处留在公开步道。",
+      "intro_long_en": "Hillside paths connect several levels above the peninsula. Choose a gentler segment and stay on public paths near the railway.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.547599,
+          "lng": 106.526914
+        },
+        "amap_id": "B00170L3IH",
+        "amap_name": "佛图关公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_guanyinqiao",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "观音桥商圈",
+      "name_en": "Guanyinqiao Shopping District",
+      "aliases_zh": [
+        "重庆观音桥商圈"
+      ],
+      "aliases_en": [
+        "Guanyinqiao Pedestrian Street"
+      ],
+      "address_zh": "重庆市江北区观音桥步行街",
+      "address_en": "Guanyinqiao Pedestrian Street, Jiangbei, Chongqing",
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cq.gov.cn/zwgk/zfxxgkml/szfwj/qtgw/202602/W020260214728052989210.pdf",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在观音桥走一段江北商圈步行街",
+      "intro_short_en": "Explore the Guanyinqiao shopping district on foot.",
+      "intro_long_zh": "在观音桥走一段江北商圈步行街。可把公共广场、店面和附近小街串起来，感受城市夜间人流。",
+      "intro_long_en": "Explore the Guanyinqiao shopping district on foot. Link the square and shopping streets with smaller nearby lanes for an evening in Jiangbei.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.574602,
+          "lng": 106.532427
+        },
+        "amap_id": "B0M69CCYZZ",
+        "amap_name": "观音桥步行街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府商圈资料核对观音桥公共步行区，高德复查命中步行街主体"
+      }
+    },
+    {
+      "id": "pl_cq_hongensi",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鸿恩寺公园",
+      "name_en": "Hong'en Temple Park",
+      "aliases_zh": [
+        "鸿恩寺森林公园"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市江北区鸿恩路鸿恩寺公园",
+      "address_en": null,
+      "district_zh": "江北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿鸿恩寺公园的坡道找城市远景",
+      "intro_short_en": "Find city views from hillside paths at Hong'en Temple Park.",
+      "intro_long_zh": "沿鸿恩寺公园的坡道找城市远景。可把山上楼阁当成认路标记，沿林路在开阔处停留。",
+      "intro_long_en": "Find city views from hillside paths at Hong'en Temple Park. Use the pavilion to orient yourself and pause where the trees open up.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.568621,
+          "lng": 106.507674
+        },
+        "amap_id": "B001786RF6",
+        "amap_name": "鸿恩寺森林公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅名录确认江北鸿恩寺公园，高德同名命中鸿恩路森林公园主体"
       }
     },
     {
@@ -429,6 +1488,75 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "渝中区现行景区表核对嘉滨路88号和开放时间，市文旅委确认免预约，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_huguang_huiguan",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆湖广会馆",
+      "name_en": "Huguang Guild Hall",
+      "aliases_zh": [
+        "湖广会馆",
+        "重慶湖廣會館"
+      ],
+      "aliases_en": [
+        "Huguang Huiguan",
+        "Huguang Guild Hall, Chongqing"
+      ],
+      "address_zh": "渝中区芭蕉园1号",
+      "address_en": null,
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510896.html",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "history",
+      "hours_zh": "09:00–18:00，17:00停售。",
+      "hours_source": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在湖广会馆看会馆院落与戏台",
+      "intro_short_en": "Explore courtyards and stages at Huguang Guild Hall.",
+      "intro_long_zh": "在湖广会馆看会馆院落与戏台。把雕刻、戏台和展陈中的移民故事结合起来看。",
+      "intro_long_en": "Explore courtyards and stages at Huguang Guild Hall. Use the stage, carvings and exhibits to connect the buildings with stories of migration to the region.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.557921,
+          "lng": 106.586915
+        },
+        "amap_id": "B0017822LZ",
+        "amap_name": "湖广会馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市地方志与文旅景区名录核对芭蕉园1号湖广会馆，高德精确"
       }
     },
     {
@@ -632,6 +1760,197 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "万豪官网核对新华路222号、英语服务和自营房价档，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_liziba",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "李子坝轨道穿楼观景平台",
+      "name_en": "Liziba Monorail Viewing Platform",
+      "aliases_zh": [
+        "李子坝轻轨穿楼观景平台"
+      ],
+      "aliases_en": [
+        "Liziba Monorail Through-Building Viewpoint"
+      ],
+      "address_zh": "重庆市渝中区李子坝正街观景平台",
+      "address_en": "Liziba train viewing platform, Liziba Main Street, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html",
+        "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
+        "https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到李子坝看单轨列车穿过楼体",
+      "intro_short_en": "Watch the monorail pass through a building at Liziba.",
+      "intro_long_zh": "到李子坝看单轨列车穿过楼体。在官方观景平台等一趟列车，可从街面理解站台与建筑的高差。",
+      "intro_long_en": "Watch the monorail pass through a building at Liziba. Use the public viewing platform to see how the track and station sit above the street.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.553629,
+          "lng": 106.537916
+        },
+        "amap_id": "B0FFLH5QFT",
+        "amap_name": "李子坝单轨穿楼观景平台",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "渝中区和市府确认正街有对外观景平台，高德复查精确命中单轨穿楼观景台"
+      }
+    },
+    {
+      "id": "pl_cq_longmenhao",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龙门浩老街",
+      "name_en": "Longmenhao Old Street",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市南岸区南滨路东水门长江大桥南侧龙门浩老街",
+      "address_en": "Longmenhao Old Street, south of Dongshuimen Bridge on Nanbin Road, Nan’an, Chongqing",
+      "district_zh": "南岸区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cqna.gov.cn/zjna/nbl/zbnb/nbzjxm/202210/t20221018_11197006.html",
+        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+        "https://www.cqna.gov.cn/bm/qcgj/sy/dt_59966/202503/t20250317_14411210.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从龙门浩老街的坡道回望渝中半岛",
+      "intro_short_en": "Climb Longmenhao's old lanes for views toward central Chongqing.",
+      "intro_long_zh": "从龙门浩老街的坡道回望渝中半岛。沿台阶和平台换高度，能看老街建筑与对岸高楼的对照。",
+      "intro_long_en": "Climb Longmenhao's old lanes for views toward central Chongqing. Change levels between steps and terraces to see the older buildings against the towers across the river.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.555993,
+          "lng": 106.594746
+        },
+        "amap_id": "B0FFJ0756U",
+        "amap_name": "龙门浩老街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南岸区确认南滨路东水门大桥南侧的龙门浩老街，高德精确指向同一街区"
+      }
+    },
+    {
+      "id": "pl_cq_luohansi",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆罗汉寺",
+      "name_en": "Luohan Temple, Chongqing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区罗汉寺街罗汉寺",
+      "address_en": "Luohan Temple, Luohansi Street, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/zdww/202608/t20260827_15987819.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "室内参观安排以寺院现场公告为准。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "高楼街区中保留一组寺院院落",
+      "intro_short_en": "Temple courtyards stand amid modern towers",
+      "intro_long_zh": "高楼街区中保留一组寺院院落。沿开放院落安静参观，寺方活动和开放范围以现场指引为准。",
+      "intro_long_en": "Temple courtyards stand amid modern towers. Walk through open courtyards quietly and follow local visitor guidance.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.559756,
+          "lng": 106.581619
+        },
+        "amap_id": "B001702CBC",
+        "amap_name": "罗汉寺",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅文物资料核对渝中罗汉寺，高德指向同名寺院和罗汉寺街"
       }
     },
     {
@@ -951,6 +2270,72 @@
       }
     },
     {
+      "id": "pl_cq_renmin_dalitang",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "重庆人民大礼堂及人民广场",
+      "name_en": "Chongqing People's Auditorium and People's Square",
+      "aliases_zh": [
+        "重庆市人民大礼堂"
+      ],
+      "aliases_en": [],
+      "address_zh": "重庆市渝中区人民路173号",
+      "address_en": "173 Renmin Road, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cqdlt.cn/",
+      "sources": [
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html",
+        "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
+        "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+        "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "大礼堂参观和公共广场的开放安排不同，进礼堂前请查看场馆当日公告。",
+      "subcategory": "landmark",
+      "hours_zh": "礼堂参观08:00–18:00，17:30停止入场。",
+      "hours_source": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在人民广场看大礼堂的层叠圆顶",
+      "intro_short_en": "See the tiered roof of Chongqing People's Auditorium.",
+      "intro_long_zh": "在人民广场看大礼堂的层叠圆顶。走到广场中线较容易看清屋顶层次与两侧展开的建筑。",
+      "intro_long_en": "See the tiered roof of Chongqing People's Auditorium. Step onto the square's central axis for a clear view of the round roof and the wings to either side.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.561674,
+          "lng": 106.553277
+        },
+        "amap_id": "B00170BPJJ",
+        "amap_name": "重庆市人民大礼堂",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府确认人民路173号的大礼堂和广场，复查高德精确命中大礼堂主体"
+      }
+    },
+    {
       "id": "pl_cq_robins_grill_cq",
       "city": "chongqing",
       "category": "food",
@@ -1067,6 +2452,72 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放"
+      }
+    },
+    {
+      "id": "pl_cq_shancheng_xiang",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "山城巷",
+      "name_en": "Mountain City Alley",
+      "aliases_zh": [
+        "山城步道山城巷线"
+      ],
+      "aliases_en": [
+        "Shancheng Lane",
+        "Shancheng Alley"
+      ],
+      "address_zh": "重庆市渝中区山城巷（金汤街一带）",
+      "address_en": "Shancheng Alley, around Jintang Street, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164462.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿山城巷看贴着坡地的街屋",
+      "intro_short_en": "Explore hillside lanes and river views in Mountain City Alley.",
+      "intro_long_zh": "沿山城巷看贴着坡地的街屋。可从几处较开阔的平台回望江岸，给上下台阶留出时间。",
+      "intro_long_en": "Explore hillside lanes and river views in Mountain City Alley. Pause where the lanes open toward the river and allow time for the changes in elevation.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.551978,
+          "lng": 106.565949
+        },
+        "amap_id": "B0KATUPO2L",
+        "amap_name": "山城巷",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "渝中区街区资料核对山城巷坡路及金汤街一带，高德精确命中街巷"
       }
     },
     {
@@ -1187,6 +2638,73 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "万豪单店与自营目录核对南滨路78号、外宾依据和价格档，高德精确"
+      }
+    },
+    {
+      "id": "pl_cq_shibati",
+      "city": "chongqing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "十八梯传统风貌区",
+      "name_en": "Shibati",
+      "aliases_zh": [
+        "十八梯"
+      ],
+      "aliases_en": [
+        "Eighteen Steps"
+      ],
+      "address_zh": "重庆市渝中区中兴路十八梯传统风貌区",
+      "address_en": "Shibati Historic District, Zhongxing Road, Yuzhong, Chongqing",
+      "district_zh": "渝中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+        "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
+        "https://sww.cq.gov.cn/zwgk_247/zfxxgkml/qtfdxx/tzgg/202511/t20251124_15183087.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿十八梯在坡地街道间换高度",
+      "intro_short_en": "Move between levels on the stone steps of Shibati.",
+      "intro_long_zh": "沿十八梯在坡地街道间换高度。走台阶时留意不同层之间的小店和平台，按体力选择上下方向。",
+      "intro_long_en": "Move between levels on the stone steps of Shibati. Notice the small storefronts and landings between levels and pick a direction that suits your group.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.551015,
+          "lng": 106.573042
+        },
+        "amap_id": "B0G1XDI8P4",
+        "amap_name": "重庆十八梯传统风貌区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅街区图和渝中规划确认中兴路一带十八梯，高德匹配同街区入口"
       }
     },
     {

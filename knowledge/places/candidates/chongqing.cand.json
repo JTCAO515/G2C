@@ -226,7 +226,7 @@
     {
       "id": "pl_cq_baiheliang",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_baiheliang",
         "city": "chongqing",
@@ -243,7 +243,7 @@
           "White Crane Ridge Underwater Museum",
           "Baiheliang Museum"
         ],
-        "address_zh": "重庆市涪陵白鹤梁大道388号",
+        "address_zh": "重庆市涪陵区白鹤梁大道388号",
         "address_en": null,
         "district_zh": "涪陵区",
         "nearest_metro": null,
@@ -253,14 +253,15 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
         "sources": [
-          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
-          "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html"
+          "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
+          "https://www.cq.gov.cn/zjcq/cycq/jplyxl/zby/cf/202608/t20260826_15982734.html",
+          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": "馆方取消入馆预约，仍需购票并出示有效证件。",
+        "notes": "普通开放日按馆方公告购票并带有效证件。节假日限流和票务另查馆方。",
         "subcategory": "museum",
         "hours_zh": null,
         "hours_source": null,
@@ -269,8 +270,8 @@
           "passport_required": null,
           "price_cny": null,
           "closed_weekdays": null,
-          "booking_channel_zh": null,
-          "booking_url": null
+          "booking_channel_zh": "重庆中国三峡博物馆官方渠道",
+          "booking_url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html"
         },
         "intro_short_zh": "在白鹤梁水下博物馆认识古代水位记录",
         "intro_short_en": "Learn about historic river levels at Baiheliang Underwater Museum.",
@@ -280,19 +281,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.712169,
+          "lng": 107.392403
+        },
+        "amap_id": "B001786LW8",
+        "amap_name": "白鹤梁水下博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001786LW8",
+            "name": "白鹤梁水下博物馆",
+            "address": "白鹤梁大道388号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 29.712169,
+            "lng": 107.392403
+          },
+          {
+            "id": "B0FFKCCZIM",
+            "name": "白鹤梁水下博物馆售票处",
+            "address": "滨江大道二段185号重庆白鹤梁水下博物馆内(西侧)",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 29.712164,
+            "lng": 107.392107
+          },
+          {
+            "id": "B0JKTLBLIB",
+            "name": "重庆江鑫鹤酒店(涪陵白鹤梁水下博物馆店)",
+            "address": "滨江大道二段48号附15号(滨江国际花园北门旁)",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 29.711387,
+            "lng": 107.392807
+          }
+        ]
       },
       "score": {
-        "total": 25,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 3,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -328,7 +363,8 @@
           "url": "https://www.wikidata.org/wiki/Q18110081",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "运营方公告确认票制与常态免预约，市文旅资料核对白鹤梁大道388号，高德精确"
     },
     {
       "id": "pl_cq_baishiyi_preserved_duck_first",
@@ -1209,17 +1245,42 @@
       "external_signals": [],
       "location": null,
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B00170L11G",
+            "name": "重庆朝天门广场",
+            "address": "朝千路1号",
+            "type": "风景名胜;公园广场;城市广场",
+            "lat": 29.56688,
+            "lng": 106.587866
+          },
+          {
+            "id": "B0FFKH3JIA",
+            "name": "朝天门2码头",
+            "address": "朝天门广场",
+            "type": "交通设施服务;港口码头;港口码头",
+            "lat": 29.567956,
+            "lng": 106.587866
+          },
+          {
+            "id": "B0L0RZ4KLB",
+            "name": "重庆朝天门广场招商中心",
+            "address": "朝千路1号重庆朝天门广场(西南角)",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 29.566375,
+            "lng": 106.587225
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
           "complete": 1,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
@@ -1629,7 +1690,7 @@
     {
       "id": "pl_cq_chongqing_dongwuyuan",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqing_dongwuyuan",
         "city": "chongqing",
@@ -1651,13 +1712,14 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/elgy/202506/t20250617_14719846.html",
+        "official_url": null,
         "sources": [
+          "https://cgj.cq.gov.cn/zwgk_173/fdzdgknr/jgzn/xsdw/202602/t20260225_15454557.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://cqjlp.gov.cn/bmjz/qzfbm_97119/qwhlyw_97727/zwgk_97124/gkml/jczwgk/ggwhfwly/ggfw/ggwljgml/202608/t20260807_15904141.html",
           "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/elgy/202506/t20250617_14719846.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "experience",
@@ -1679,19 +1741,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.504023,
+          "lng": 106.505799
+        },
+        "amap_id": "B001701F98",
+        "amap_name": "重庆动物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001701F98",
+            "name": "重庆动物园",
+            "address": "西郊一村1号",
+            "type": "风景名胜;公园广场;动物园",
+            "lat": 29.504023,
+            "lng": 106.505799
+          },
+          {
+            "id": "B0FFHNGNJT",
+            "name": "重庆动物园-虎山",
+            "address": "西郊路25号重庆动物园内(西侧)",
+            "type": "风景名胜;公园广场;动物园",
+            "lat": 29.504958,
+            "lng": 106.503391
+          },
+          {
+            "id": "B0FFF9TG42",
+            "name": "重庆动物园游客中心",
+            "address": "西郊一村1号重庆动物园(动物园地铁站1号口步行250米)",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 29.500853,
+            "lng": 106.5098
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
-          "complete": 6,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -1706,12 +1802,13 @@
           "url": "https://zh.wikipedia.org/wiki/%E9%87%8D%E6%85%B6%E5%8B%95%E7%89%A9%E5%9C%92?redirect=no",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "市城管局核对西郊一村1号动物园，市文旅名录确认对客景区，高德精确"
     },
     {
       "id": "pl_cq_chongqing_huanlegu",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqing_huanlegu",
         "city": "chongqing",
@@ -1735,10 +1832,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://cq.gov.cn/zjcq/cycq/zmjd/zqajjq/",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://www.ljxq.gov.cn/jz/ljjd_504288/zwgk/zfxxgkml/jczwgk/ggwhfwly/ggfw/ggwlmulu/202603/t20260304_15491947.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "experience",
@@ -1760,19 +1858,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.668184,
+          "lng": 106.517099
+        },
+        "amap_id": "B0FFHN5PG7",
+        "amap_name": "重庆欢乐谷",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFHN5PG7",
+            "name": "重庆欢乐谷",
+            "address": "礼嘉国际商务旅游城金渝大道29号",
+            "type": "体育休闲服务;休闲场所;游乐场",
+            "lat": 29.668184,
+            "lng": 106.517099
+          },
+          {
+            "id": "B0FFL99QXQ",
+            "name": "重庆欢乐谷游客中心",
+            "address": "礼嘉国际商务旅游城金渝大道29号重庆欢乐谷",
+            "type": "生活服务;信息咨询中心;服务中心|生活服务;售票处;售票处",
+            "lat": 29.666756,
+            "lng": 106.513263
+          },
+          {
+            "id": "BV10426731",
+            "name": "欢乐谷(地铁站)",
+            "address": "15号线;国博线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 29.669116,
+            "lng": 106.508855
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -1788,12 +1920,13 @@
           "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "市政府游客名录核对礼嘉金渝大道29号、高德精确，按园方公告确认日夜场"
     },
     {
       "id": "pl_cq_chongqing_kejiguan",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqing_kejiguan",
         "city": "chongqing",
@@ -1817,14 +1950,15 @@
         },
         "official_url": "https://www.cqkjg.cn/",
         "sources": [
+          "https://www.cqkjg.cn/web/article/1435492770967257088/web/content_1435492770967257088.html",
+          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://www.cqkjg.cn/",
-          "https://www.cqkjg.cn/web/article/1372789352271437824/web/content_1372789352271437824.html",
-          "https://www.cqkjg.cn/web/article/1435492770967257088/web/content_1435492770967257088.html"
+          "https://www.cqkjg.cn/web/article/1372789352271437824/web/content_1372789352271437824.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
-        "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+        "notes": "凭有效证件按馆方通告入场，临时活动开放时间请看馆方。",
         "subcategory": "museum",
         "hours_zh": "周二至周日09:30–17:00。周一闭馆，法定节假日及特殊情况看馆方通告。",
         "hours_source": "https://www.cqkjg.cn/",
@@ -1832,7 +1966,9 @@
           "booking": "none",
           "passport_required": null,
           "price_cny": 0,
-          "closed_weekdays": null,
+          "closed_weekdays": [
+            1
+          ],
           "booking_channel_zh": null,
           "booking_url": null
         },
@@ -1844,19 +1980,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.570973,
+          "lng": 106.577789
+        },
+        "amap_id": "B00178TXGC",
+        "amap_name": "重庆科技馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00178TXGC",
+            "name": "重庆科技馆",
+            "address": "文星门街7号",
+            "type": "科教文化服务;展览馆;展览馆",
+            "lat": 29.570973,
+            "lng": 106.577789
+          },
+          {
+            "id": "B0FFG65EH5",
+            "name": "重庆科技馆停车场",
+            "address": "文星门街7号重庆科技馆(大剧院地铁站3号口步行350米)",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 29.571994,
+            "lng": 106.578364
+          },
+          {
+            "id": "B0FFFOLF1H",
+            "name": "重庆科技馆A区",
+            "address": "江北城西大街7号(大剧院地铁站3号口步行140米)",
+            "type": "科教文化服务;科技馆;科技馆",
+            "lat": 29.570583,
+            "lng": 106.577586
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 40,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -1868,12 +2038,13 @@
           "url": "https://en.wikipedia.org/wiki/Chongqing_Science_%26_Technology_Museum?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "馆方取消预约公告、市文旅馆址资料和高德一致，文星门街7号"
     },
     {
       "id": "pl_cq_chongqing_meishuguan",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqing_meishuguan",
         "city": "chongqing",
@@ -1900,13 +2071,14 @@
         },
         "official_url": "https://www.cqartmuseum.cn/",
         "sources": [
+          "https://www.cqartmuseum.cn/",
+          "https://www.cqartmuseum.cn/html/col1822951.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html",
           "https://www.cqkz.gov.cn/kz/fzhggwyh_80934/zwgk_72016/zfxxgkml/jczwgk/ggwhfwlyjczwgk/ggfw/ggwljgml/202603/t20260304_15493778.html",
           "https://www.cqartmuseum.cn/html/1232269654423306240/web/content_1232269654423306240.html",
-          "https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202601/t20260115_15320690.html",
-          "https://www.cqartmuseum.cn/"
+          "https://whlyw.cq.gov.cn/zwxx_221/bmdt/tzgg/202601/t20260115_15320690.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "museum",
@@ -1928,19 +2100,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.560017,
+          "lng": 106.576909
+        },
+        "amap_id": "B0FFFYS1T2",
+        "amap_name": "重庆美术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFYS1T2",
+            "name": "重庆美术馆",
+            "address": "临江路1号解放碑国泰艺术中心5层",
+            "type": "科教文化服务;美术馆;美术馆",
+            "lat": 29.560017,
+            "lng": 106.576909
+          },
+          {
+            "id": "B0FFLA3J7F",
+            "name": "重庆当代美术馆",
+            "address": "黄桷坪正街108号(四川美术学院地铁站1号口步行290米)",
+            "type": "科教文化服务;美术馆;美术馆",
+            "lat": 29.48684,
+            "lng": 106.541575
+          },
+          {
+            "id": "B0KKUMUUF4",
+            "name": "重庆美术馆无障碍通道",
+            "address": "解放碑重庆美术馆正门口(无障碍坡道无障碍电梯)",
+            "type": "科教文化服务;科教文化场所;科教文化场所",
+            "lat": 29.557978,
+            "lng": 106.575961
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 40,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -1966,7 +2172,8 @@
           "url": "https://en.wikipedia.org/wiki/Chongqing_Museum_of_Art?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "馆方资料与高德核对临江路1号的重庆美术馆，按当期展览安排参观"
     },
     {
       "id": "pl_cq_chongqing_radisson_river_cafe",
@@ -2231,7 +2438,7 @@
     {
       "id": "pl_cq_chongqing_yuanboyuan",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqing_yuanboyuan",
         "city": "chongqing",
@@ -2255,12 +2462,12 @@
         },
         "official_url": "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
         "sources": [
+          "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202110/t20211012_9796147.html",
-          "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240826_13556566.html",
-          "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html"
+          "https://cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240826_13556566.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "park",
@@ -2282,19 +2489,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.680232,
+          "lng": 106.552207
+        },
+        "amap_id": "B00178UQEE",
+        "amap_name": "重庆园博园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00178UQEE",
+            "name": "重庆园博园",
+            "address": "鸳鸯街道龙景路1号",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.680232,
+            "lng": 106.552207
+          },
+          {
+            "id": "B0LAMCCVL6",
+            "name": "重庆园博园D区",
+            "address": "鸳鸯街道龙景路1号重庆园博园(东南角)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.675446,
+            "lng": 106.554345
+          },
+          {
+            "id": "BV10046751",
+            "name": "园博园(地铁站)",
+            "address": "3号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 29.674628,
+            "lng": 106.563771
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -2308,12 +2549,13 @@
           "url": "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "市城管局园博园资料和高德同为龙景路1号，区分深圳等同名园区"
     },
     {
       "id": "pl_cq_chongqing_ziran",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqing_ziran",
         "city": "chongqing",
@@ -2337,22 +2579,25 @@
         },
         "official_url": "https://www.cmnh.org.cn/",
         "sources": [
+          "https://www.cmnh.org.cn/",
+          "https://www.cmnh.org.cn/web/column/col5005098.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://wap.cq.gov.cn/zjcq/bywh/whss/bwg/202606/t20260604_15728865.html",
-          "https://www.cmnh.org.cn/web/column/col5005098.html",
           "https://admin.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/wh/zxdt/202408/t20240826_13556560.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "museum",
-        "hours_zh": "主馆09:00–17:00，16:00停止入馆；周一闭馆，法定节假日除外。",
-        "hours_source": "https://wap.cq.gov.cn/zjcq/bywh/whss/bwg/202606/t20260604_15728865.html",
+        "hours_zh": "周二至周日09:00–17:00，16:30停止入馆。通常周一闭馆，法定节假日看馆方公告。",
+        "hours_source": "https://www.cmnh.org.cn/",
         "ticket": {
           "booking": "none",
           "passport_required": null,
           "price_cny": 0,
-          "closed_weekdays": null,
+          "closed_weekdays": [
+            1
+          ],
           "booking_channel_zh": null,
           "booking_url": null
         },
@@ -2364,19 +2609,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.818862,
+          "lng": 106.407804
+        },
+        "amap_id": "B0FFFCIS0F",
+        "amap_name": "重庆自然博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFCIS0F",
+            "name": "重庆自然博物馆",
+            "address": "金华路398号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 29.818862,
+            "lng": 106.407804
+          },
+          {
+            "id": "B0FFHD3DJL",
+            "name": "重庆自然博物馆停车场",
+            "address": "云怀路37号东北方向30米",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 29.818694,
+            "lng": 106.406141
+          },
+          {
+            "id": "B0FFHCRD94",
+            "name": "重庆自然博物馆停车场(出入口)",
+            "address": "云怀路37号东北方向30米重庆自然博物馆停车场",
+            "type": "交通设施服务;停车场;停车场出入口",
+            "lat": 29.818446,
+            "lng": 106.405914
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 40,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -2388,7 +2667,8 @@
           "url": "https://en.wikipedia.org/wiki/Chongqing_Museum_of_Natural_History?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "自然博物馆官网核对北碚金华路398号及当前16:30停止入馆，高德精确"
     },
     {
       "id": "pl_cq_chongqingbei",
@@ -2665,7 +2945,7 @@
     {
       "id": "pl_cq_ciqikou",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_ciqikou",
         "city": "chongqing",
@@ -2681,7 +2961,7 @@
           "Ciqikou Town",
           "Ciqikou Old Town"
         ],
-        "address_zh": "沙坪坝区磁器口南街1号",
+        "address_zh": "重庆市沙坪坝区磁南街1号磁器口古镇",
         "address_en": null,
         "district_zh": "沙坪坝区",
         "nearest_metro": null,
@@ -2693,9 +2973,10 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+          "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
         ],
-        "checked_on": "2026-11-18",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "history",
@@ -2717,19 +2998,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.581184,
+          "lng": 106.449705
+        },
+        "amap_id": "B00170IFE4",
+        "amap_name": "磁器口古镇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00170IFE4",
+            "name": "磁器口古镇",
+            "address": "磁南街1号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 29.581184,
+            "lng": 106.449705
+          },
+          {
+            "id": "B0K6R5EFHL",
+            "name": "磁器口古镇-游客中心",
+            "address": "磁南街1号磁器口古镇(磁器口地铁站1号口步行360米)",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 29.576868,
+            "lng": 106.448547
+          },
+          {
+            "id": "B0FFIKBBPR",
+            "name": "磁器口古镇后街",
+            "address": "磁兴街1号磁器口古镇(磁器口地铁站1号口步行650米)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.578694,
+            "lng": 106.447571
+          }
+        ]
       },
       "score": {
-        "total": 12,
+        "total": 37,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
-          "sources": 5,
+          "sources": 10,
           "complete": 3,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -2764,7 +3079,8 @@
           "url": "https://zouzou.app/en/cities/chongqing",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "市文旅景区名录确认沙坪坝磁器口古镇与公众游览，高德精确命中磁南街1号"
     },
     {
       "id": "pl_cq_ciqikou_heritage_retail_lanes",
@@ -3193,7 +3509,7 @@
     {
       "id": "pl_cq_cq_dajuyuan",
       "source_file": "C1/chongqing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_cq_dajuyuan",
         "city": "chongqing",
@@ -3203,8 +3519,8 @@
         "name_en": "Chongqing Grand Theatre",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市江北区文华街东路2号",
+        "address_en": "2 Wenhuajie East Road, Jiangbei, Chongqing",
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3215,11 +3531,12 @@
         },
         "official_url": null,
         "sources": [
+          "https://wap.cq.gov.cn/ywdt/jrcq/202501/t20250130_14247556.html",
           "https://www.cq.gov.cn/ywdt/bmts/202405/t20240504_13175835.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": null,
+        "notes": "剧场演出需另查剧院排期和票务。",
         "subcategory": "landmark",
         "hours_zh": null,
         "hours_source": null,
@@ -3239,23 +3556,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.569832,
+          "lng": 106.581333
+        },
+        "amap_id": "B0017876A0",
+        "amap_name": "重庆大剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0017876A0",
+            "name": "重庆大剧院",
+            "address": "江北城文华街东路2号(大剧院地铁站3-1号口步行260米)",
+            "type": "体育休闲服务;影剧院;剧场",
+            "lat": 29.569832,
+            "lng": 106.581333
+          },
+          {
+            "id": "B0HKN7QZ6S",
+            "name": "重庆大剧院地面停车场",
+            "address": "江北城文华街东路2号重庆大剧院",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 29.568961,
+            "lng": 106.580808
+          },
+          {
+            "id": "B0GRM50PWK",
+            "name": "重庆大剧院广场",
+            "address": "江北城文华街东路2号重庆大剧院",
+            "type": "风景名胜;公园广场;城市广场",
+            "lat": 29.570132,
+            "lng": 106.58236
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市人民政府游客资料核对江北区文华街东路2号重庆大剧院，高德精确"
     },
     {
       "id": "pl_cq_cq_guoji_maxi",
@@ -3579,7 +3931,7 @@
     {
       "id": "pl_cq_cq_zhongyang_gongyuan",
       "source_file": "C1/chongqing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_cq_zhongyang_gongyuan",
         "city": "chongqing",
@@ -3589,8 +3941,8 @@
         "name_en": "Chongqing Central Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市同茂大道重庆中央公园",
+        "address_en": "Chongqing Central Park, Tongmao Avenue, Chongqing",
         "district_zh": "渝北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3603,7 +3955,7 @@
         "sources": [
           "https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202301/t20230112_11493965.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -3625,23 +3977,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.716529,
+          "lng": 106.583839
+        },
+        "amap_id": "B001790SIC",
+        "amap_name": "重庆中央公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001790SIC",
+            "name": "重庆中央公园",
+            "address": "同茂大道",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 29.716529,
+            "lng": 106.583839
+          },
+          {
+            "id": "B0FFGAQJ3V",
+            "name": "重庆中央公园海棠园",
+            "address": "公园南路16号重庆中央公园内(北侧)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.721028,
+            "lng": 106.582459
+          },
+          {
+            "id": "B0FFGAQFIS",
+            "name": "重庆中央公园南风园",
+            "address": "公园西路(重庆中央公园)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.705484,
+            "lng": 106.583159
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市城管资料确认中央公园公共场地，高德精确命中同茂大道段"
     },
     {
       "id": "pl_cq_crowne_poly_cq_extra",
@@ -3840,7 +4227,7 @@
     {
       "id": "pl_cq_danzishi",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_danzishi",
         "city": "chongqing",
@@ -3866,10 +4253,12 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.cqna.gov.cn/zjna/nbl/",
+          "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/zfxxgkml/jczwgkwlw/ly/ggfw_407286/gglyjgml/202601/t20260130_15368257.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "street",
@@ -3891,19 +4280,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.579709,
+          "lng": 106.588015
+        },
+        "amap_id": "B0FFHCL1T9",
+        "amap_name": "长嘉汇弹子石老街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFHCL1T9",
+            "name": "长嘉汇弹子石老街",
+            "address": "泰昌路69号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 29.579709,
+            "lng": 106.588015
+          },
+          {
+            "id": "B0KRG5DO33",
+            "name": "弹子石老街夜市",
+            "address": "泰昌路69号长嘉汇弹子石老街内(西侧)",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 29.579602,
+            "lng": 106.587402
+          },
+          {
+            "id": "B0FFKUS9BL",
+            "name": "黄桷垭老街",
+            "address": "崇文路12号",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.537306,
+            "lng": 106.602521
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -3924,7 +4347,8 @@
           "url": "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/zfxxgkml/jczwgkwlw/ly/ggfw_407286/gglyjgml/202601/t20260130_15368257.html",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "南岸区滨江资料与市文旅名录区分弹子石老街，高德精确命中长嘉汇的老街主体"
     },
     {
       "id": "pl_cq_dazu_shike",
@@ -4334,7 +4758,7 @@
     {
       "id": "pl_cq_eling_erchang",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_eling_erchang",
         "city": "chongqing",
@@ -4349,8 +4773,8 @@
         "aliases_en": [
           "Testbed 2"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区鹅岭正街1号",
+        "address_en": "1 Eling Main Street, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4361,9 +4785,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html",
+          "https://www.cqyz.gov.cn/bm_229/dcygwh/zwxx_97154/dt/202105/t20210506_9245989.html",
           "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221011_11179145.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "street",
@@ -4385,19 +4811,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.551101,
+          "lng": 106.540183
+        },
+        "amap_id": "B0FFFWE477",
+        "amap_name": "TESTBED2贰厂文创公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFFWE477",
+            "name": "TESTBED2贰厂文创公园",
+            "address": "鹅岭正街1号",
+            "type": "体育休闲服务;体育休闲服务场所;体育休闲服务场所",
+            "lat": 29.551101,
+            "lng": 106.540183
+          },
+          {
+            "id": "B0GUOA3DHX",
+            "name": "贰厂三拖幺火锅(健康新居店)",
+            "address": "健康路65号附15号(李子坝地铁站2号口步行450米)",
+            "type": "餐饮服务;中餐厅;火锅店",
+            "lat": 29.552282,
+            "lng": 106.540936
+          },
+          {
+            "id": "B0FFG8S9Y5",
+            "name": "万科鹅岭峰",
+            "address": "鹅岭正街58-59号",
+            "type": "商务住宅;住宅区;住宅小区",
+            "lat": 29.549127,
+            "lng": 106.539511
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 4
         },
         "external_used": false
       },
@@ -4421,12 +4881,13 @@
           "url": "https://www.ichongqing.info/attraction/testbed-2-arts-center/",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "民政局核对鹅岭正街1号贰厂文创公园，原高德返回同址园区主体"
     },
     {
       "id": "pl_cq_eling_gongyuan",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_eling_gongyuan",
         "city": "chongqing",
@@ -4438,8 +4899,8 @@
           "鵝嶺公園"
         ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区鹅岭正街176号",
+        "address_en": "176 Eling Main Street, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4450,9 +4911,10 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
           "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -4474,19 +4936,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.549688,
+          "lng": 106.536235
+        },
+        "amap_id": "B001701EF7",
+        "amap_name": "鹅岭公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001701EF7",
+            "name": "鹅岭公园",
+            "address": "鹅岭正街176号(鹅岭地铁站2A口步行360米)",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 29.549688,
+            "lng": 106.536235
+          },
+          {
+            "id": "B0FFKC536A",
+            "name": "鹅岭公园-莲池",
+            "address": "鹅岭正街176号",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.549172,
+            "lng": 106.53619
+          },
+          {
+            "id": "B0FFL9FGQJ",
+            "name": "鹅岭公园-游客中心",
+            "address": "鹅岭正街与健康路交叉口西南80米",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 29.550089,
+            "lng": 106.537876
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -4498,7 +4994,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E9%B5%9D%E5%B6%BA%E5%85%AC%E5%9C%92?redirect=no",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "渝中公园规划和民政资料确认鹅岭凭栏观景和鹅岭正街176号，高德精确"
     },
     {
       "id": "pl_cq_erchang_design_retail",
@@ -4791,7 +5288,7 @@
     {
       "id": "pl_cq_fotuguan",
       "source_file": "C1/chongqing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_fotuguan",
         "city": "chongqing",
@@ -4801,8 +5298,8 @@
         "name_en": "Fotuguan Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区长江一路鹅颈巷佛图关公园",
+        "address_en": "Fotuguan Park, Ejing Lane off Changjiang 1st Road, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4813,9 +5310,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
+          "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
           "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_app.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "park",
@@ -4837,23 +5336,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.547599,
+          "lng": 106.526914
+        },
+        "amap_id": "B00170L3IH",
+        "amap_name": "佛图关公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00170L3IH",
+            "name": "佛图关公园",
+            "address": "长江一路鹅颈巷8号",
+            "type": "风景名胜;公园广场;公园",
+            "lat": 29.547599,
+            "lng": 106.526914
+          },
+          {
+            "id": "BV10345960",
+            "name": "佛图关公园(公交站)",
+            "address": "3201路;829路",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 29.550742,
+            "lng": 106.538656
+          },
+          {
+            "id": "B0FFGAG5CX",
+            "name": "鹅岭公园-佛图关康护院",
+            "address": "嘉陵新路55号(佛图关地铁站1号口步行110米)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.549763,
+            "lng": 106.532742
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确"
     },
     {
       "id": "pl_cq_ganpopo_laoxao",
@@ -5206,7 +5740,7 @@
     {
       "id": "pl_cq_guanyinqiao",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_guanyinqiao",
         "city": "chongqing",
@@ -5220,8 +5754,8 @@
         "aliases_en": [
           "Guanyinqiao Pedestrian Street"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市江北区观音桥步行街",
+        "address_en": "Guanyinqiao Pedestrian Street, Jiangbei, Chongqing",
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5232,9 +5766,10 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.cq.gov.cn/zwgk/zfxxgkml/szfwj/qtgw/202602/W020260214728052989210.pdf",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
         ],
-        "checked_on": "2026-11-18",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "street",
@@ -5256,19 +5791,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.574602,
+          "lng": 106.532427
+        },
+        "amap_id": "B0M69CCYZZ",
+        "amap_name": "观音桥步行街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0M69CCYZZ",
+            "name": "观音桥步行街",
+            "address": "建新东路73号",
+            "type": "购物服务;特色商业街;步行街",
+            "lat": 29.574602,
+            "lng": 106.532427
+          },
+          {
+            "id": "B0MRJ56O1V",
+            "name": "观音桥步行街",
+            "address": "两江新区",
+            "type": "地名地址信息;交通地名;道路名",
+            "lat": 29.574105,
+            "lng": 106.532539
+          },
+          {
+            "id": "B0L0DCOFUS",
+            "name": "观音桥步行街中心广场",
+            "address": "观音桥地铁站5号口旁",
+            "type": "风景名胜;公园广场;城市广场",
+            "lat": 29.574384,
+            "lng": 106.531915
+          }
+        ]
       },
       "score": {
-        "total": 10,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -5291,7 +5860,8 @@
           "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "市政府商圈资料核对观音桥公共步行区，高德复查命中步行街主体"
     },
     {
       "id": "pl_cq_hanhai_haiyang",
@@ -6117,7 +6687,7 @@
     {
       "id": "pl_cq_hongensi",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_hongensi",
         "city": "chongqing",
@@ -6129,7 +6699,7 @@
           "鸿恩寺森林公园"
         ],
         "aliases_en": [],
-        "address_zh": "重庆市江北区大石坝七村200号",
+        "address_zh": "重庆市江北区鸿恩路鸿恩寺公园",
         "address_en": null,
         "district_zh": "江北区",
         "nearest_metro": null,
@@ -6143,7 +6713,7 @@
         "sources": [
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
         ],
-        "checked_on": "2026-11-18",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "park",
@@ -6165,19 +6735,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.568621,
+          "lng": 106.507674
+        },
+        "amap_id": "B001786RF6",
+        "amap_name": "鸿恩寺森林公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001786RF6",
+            "name": "鸿恩寺森林公园",
+            "address": "鸿恩路",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.568621,
+            "lng": 106.507674
+          },
+          {
+            "id": "BV10046695",
+            "name": "鸿恩寺公园(公交站)",
+            "address": "601路;631路;847路",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 29.573186,
+            "lng": 106.509414
+          },
+          {
+            "id": "B0FFHX4V9M",
+            "name": "鸿恩寺公园人工湖",
+            "address": "月桂路鸿恩寺森林公园(西北角)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.5702,
+            "lng": 106.50609
+          }
+        ]
       },
       "score": {
-        "total": 12,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 5,
           "complete": 3,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -6194,7 +6798,8 @@
           "url": "https://www.wikidata.org/wiki/Q97621239",
           "kind": "label"
         }
-      ]
+      ],
+      "review_note": "市文旅名录确认江北鸿恩寺公园，高德同名命中鸿恩路森林公园主体"
     },
     {
       "id": "pl_cq_hongyadong",
@@ -6967,7 +7572,7 @@
     {
       "id": "pl_cq_huguang_huiguan",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_huguang_huiguan",
         "city": "chongqing",
@@ -6995,10 +7600,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510896.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "history",
@@ -7020,19 +7626,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.557921,
+          "lng": 106.586915
+        },
+        "amap_id": "B0017822LZ",
+        "amap_name": "湖广会馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0017822LZ",
+            "name": "湖广会馆",
+            "address": "长江滨江路芭蕉园1号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 29.557921,
+            "lng": 106.586915
+          },
+          {
+            "id": "B0FFFAJE5X",
+            "name": "湖广会馆售票处",
+            "address": "小什字地铁站8号口步行380米",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 29.55807,
+            "lng": 106.587323
+          },
+          {
+            "id": "BV10574052",
+            "name": "湖广会馆(公交站)",
+            "address": "(停运)414路;(停运)T001路;(停运)T002路;440路;480路;553路定时班车",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 29.558919,
+            "lng": 106.587408
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 38,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
           "complete": 4,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -7066,7 +7706,8 @@
           "url": "https://en.wikipedia.org/wiki/Huguang_Guild_Hall%2C_Chongqing?redirect=no",
           "kind": "redirect"
         }
-      ]
+      ],
+      "review_note": "市地方志与文旅景区名录核对芭蕉园1号湖广会馆，高德精确"
     },
     {
       "id": "pl_cq_ifs_chongqing_retail",
@@ -9624,7 +10265,7 @@
     {
       "id": "pl_cq_liziba",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_liziba",
         "city": "chongqing",
@@ -9638,8 +10279,8 @@
         "aliases_en": [
           "Liziba Monorail Through-Building Viewpoint"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区李子坝正街观景平台",
+        "address_en": "Liziba train viewing platform, Liziba Main Street, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9650,9 +10291,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://www.cqyz.gov.cn/zjyz/lyyz/rmdkd/202210/t20221005_11164443.html",
+          "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
           "https://www.cq.gov.cn/ywdt/bmts/201808/t20180822_8655009.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
@@ -9674,19 +10317,37 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.553629,
+          "lng": 106.537916
+        },
+        "amap_id": "B0FFLH5QFT",
+        "amap_name": "李子坝单轨穿楼观景平台",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFLH5QFT",
+            "name": "李子坝单轨穿楼观景平台",
+            "address": "李子坝正街62号(李子坝地铁站1号口步行110米)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.553629,
+            "lng": 106.537916
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -9704,12 +10365,13 @@
           "url": "https://chinapathbook.com/attractions/",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "渝中区和市府确认正街有对外观景平台，高德复查精确命中单轨穿楼观景台"
     },
     {
       "id": "pl_cq_longmenhao",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_longmenhao",
         "city": "chongqing",
@@ -9719,8 +10381,8 @@
         "name_en": "Longmenhao Old Street",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市南岸区南滨路东水门长江大桥南侧龙门浩老街",
+        "address_en": "Longmenhao Old Street, south of Dongshuimen Bridge on Nanbin Road, Nan’an, Chongqing",
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9731,10 +10393,11 @@
         },
         "official_url": null,
         "sources": [
-          "https://www.cqna.gov.cn/bm/qcgj/sy/dt_59966/202503/t20250317_14411210.html",
-          "https://www.cqna.gov.cn/zjna/nbl/zbnb/nbzjxm/202210/t20221018_11197006.html"
+          "https://www.cqna.gov.cn/zjna/nbl/zbnb/nbzjxm/202210/t20221018_11197006.html",
+          "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+          "https://www.cqna.gov.cn/bm/qcgj/sy/dt_59966/202503/t20250317_14411210.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "street",
@@ -9756,23 +10419,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.555993,
+          "lng": 106.594746
+        },
+        "amap_id": "B0FFJ0756U",
+        "amap_name": "龙门浩老街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFJ0756U",
+            "name": "龙门浩老街",
+            "address": "南滨路105号",
+            "type": "风景名胜;风景名胜;国家级景点",
+            "lat": 29.555993,
+            "lng": 106.594746
+          },
+          {
+            "id": "B0I1XMNT6F",
+            "name": "龙门浩老街-福门",
+            "address": "南滨路105号龙门浩老街(上新街地铁站2号口步行450米)",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.555958,
+            "lng": 106.593979
+          },
+          {
+            "id": "BV11080261",
+            "name": "龙门浩老街(公交站)",
+            "address": "(停运)T072路醉南岸观光巴士A线",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 29.557166,
+            "lng": 106.594301
+          }
+        ]
       },
       "score": {
-        "total": 23,
+        "total": 46,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 1,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "南岸区确认南滨路东水门大桥南侧的龙门浩老街，高德精确指向同一街区"
     },
     {
       "id": "pl_cq_longmenhao_retail_lanes",
@@ -10091,7 +10789,7 @@
     {
       "id": "pl_cq_luohansi",
       "source_file": "C1/chongqing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_luohansi",
         "city": "chongqing",
@@ -10101,8 +10799,8 @@
         "name_en": "Luohan Temple, Chongqing",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区罗汉寺街罗汉寺",
+        "address_en": "Luohan Temple, Luohansi Street, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10115,9 +10813,9 @@
         "sources": [
           "https://whlyw.cq.gov.cn/zwfwww/lyly/wwzy/zdww/202608/t20260827_15987819.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": null,
+        "notes": "室内参观安排以寺院现场公告为准。",
         "subcategory": "history",
         "hours_zh": null,
         "hours_source": null,
@@ -10137,23 +10835,58 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.559756,
+          "lng": 106.581619
+        },
+        "amap_id": "B001702CBC",
+        "amap_name": "罗汉寺",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B001702CBC",
+            "name": "罗汉寺",
+            "address": "解放碑街道罗汉寺街7号",
+            "type": "风景名胜;风景名胜;寺庙道观",
+            "lat": 29.559756,
+            "lng": 106.581619
+          },
+          {
+            "id": "B0FFH279M9",
+            "name": "罗汉寺售票处",
+            "address": "民族路与江北城南大街交叉路口东北侧(罗汉寺)",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 29.56023,
+            "lng": 106.582082
+          },
+          {
+            "id": "B0FFGQ6YA3",
+            "name": "罗汉寺街",
+            "address": "渝中区",
+            "type": "地名地址信息;交通地名;道路名",
+            "lat": 29.56031,
+            "lng": 106.582363
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "complete": 4,
+          "amap": 12
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市文旅文物资料核对渝中罗汉寺，高德指向同名寺院和罗汉寺街"
     },
     {
       "id": "pl_cq_luzumiao_independent_retail",
@@ -11070,17 +11803,42 @@
       "external_signals": [],
       "location": null,
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0M0H1FS41",
+            "name": "南滨路滨江步道",
+            "address": "南岸区",
+            "type": "地名地址信息;交通地名;道路名",
+            "lat": 29.544262,
+            "lng": 106.584875
+          },
+          {
+            "id": "B0M0H1FLA4",
+            "name": "南滨路滨江步道",
+            "address": "巴南区",
+            "type": "地名地址信息;交通地名;道路名",
+            "lat": 29.466204,
+            "lng": 106.502822
+          },
+          {
+            "id": "B0M0H1FS40",
+            "name": "南滨路滨江步道",
+            "address": "巴南区",
+            "type": "地名地址信息;交通地名;道路名",
+            "lat": 29.466205,
+            "lng": 106.502821
+          }
+        ]
       },
       "score": {
-        "total": 23,
+        "total": 43,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 1,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -12571,7 +13329,7 @@
     {
       "id": "pl_cq_renmin_dalitang",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_renmin_dalitang",
         "city": "chongqing",
@@ -12583,8 +13341,8 @@
           "重庆市人民大礼堂"
         ],
         "aliases_en": [],
-        "address_zh": "渝中区人民路173号",
-        "address_en": null,
+        "address_zh": "重庆市渝中区人民路173号",
+        "address_en": "173 Renmin Road, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12595,13 +13353,14 @@
         },
         "official_url": "https://www.cqdlt.cn/",
         "sources": [
-          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html",
+          "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
+          "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
           "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "low",
-        "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+        "notes": "大礼堂参观和公共广场的开放安排不同，进礼堂前请查看场馆当日公告。",
         "subcategory": "landmark",
         "hours_zh": "礼堂参观08:00–18:00，17:30停止入场。",
         "hours_source": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html",
@@ -12621,19 +13380,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.561674,
+          "lng": 106.553277
+        },
+        "amap_id": "B00170BPJJ",
+        "amap_name": "重庆市人民大礼堂",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00170BPJJ",
+            "name": "重庆市人民大礼堂",
+            "address": "人民路173号(曾家岩地铁站3号口步行240米)",
+            "type": "科教文化服务;会展中心;会展中心",
+            "lat": 29.561674,
+            "lng": 106.553277
+          },
+          {
+            "id": "B0HRTZ5387",
+            "name": "重庆市人民大礼堂游客中心",
+            "address": "人民路173号重庆市人民大礼堂",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 29.561449,
+            "lng": 106.553681
+          },
+          {
+            "id": "B0FFG9WQUU",
+            "name": "重庆市人民大礼堂-南楼",
+            "address": "人民路173号重庆市人民大礼堂",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.56111,
+            "lng": 106.553361
+          }
+        ]
       },
       "score": {
-        "total": 20,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
           "sources": 10,
-          "complete": 6,
-          "amap": 0
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
@@ -12648,7 +13441,8 @@
           "url": "https://www.cqdlt.cn/",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "市政府确认人民路173号的大礼堂和广场，复查高德精确命中大礼堂主体"
     },
     {
       "id": "pl_cq_robins_grill_cq",
@@ -13305,7 +14099,7 @@
     {
       "id": "pl_cq_shancheng_xiang",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_shancheng_xiang",
         "city": "chongqing",
@@ -13320,8 +14114,8 @@
           "Shancheng Lane",
           "Shancheng Alley"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区山城巷（金汤街一带）",
+        "address_en": "Shancheng Alley, around Jintang Street, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13334,7 +14128,7 @@
         "sources": [
           "https://www.cqyz.gov.cn/zjyz/lyyz/ctjq/202210/t20221005_11164462.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "street",
@@ -13356,19 +14150,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.551978,
+          "lng": 106.565949
+        },
+        "amap_id": "B0KATUPO2L",
+        "amap_name": "山城巷",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFK7WOXJ",
+            "name": "山城巷传统风貌区",
+            "address": "七星岗街道南区路与中兴路交叉口东北50米",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 29.550114,
+            "lng": 106.568822
+          },
+          {
+            "id": "B0KATUPO2L",
+            "name": "山城巷",
+            "address": "领事巷与金汤街交叉口西南140米",
+            "type": "购物服务;特色商业街;特色商业街",
+            "lat": 29.551978,
+            "lng": 106.565949
+          },
+          {
+            "id": "B0GUJYQFE1",
+            "name": "山城印巷(山城巷店)",
+            "address": "中兴路山城巷传统风貌区20号",
+            "type": "商务住宅;商务住宅相关;商务住宅相关",
+            "lat": 29.549898,
+            "lng": 106.568014
+          }
+        ]
       },
       "score": {
-        "total": 18,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "complete": 4,
+          "amap": 20
         },
         "external_used": false
       },
@@ -13392,7 +14220,8 @@
           "url": "https://zouzou.app/en/cities/chongqing",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "渝中区街区资料核对山城巷坡路及金汤街一带，高德精确命中街巷"
     },
     {
       "id": "pl_cq_shapingba",
@@ -13705,7 +14534,7 @@
     {
       "id": "pl_cq_shibati",
       "source_file": "C1/chongqing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_shibati",
         "city": "chongqing",
@@ -13719,8 +14548,8 @@
         "aliases_en": [
           "Eighteen Steps"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "重庆市渝中区中兴路十八梯传统风貌区",
+        "address_en": "Shibati Historic District, Zhongxing Road, Yuzhong, Chongqing",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13731,9 +14560,11 @@
         },
         "official_url": null,
         "sources": [
+          "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
+          "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
           "https://sww.cq.gov.cn/zwgk_247/zfxxgkml/qtfdxx/tzgg/202511/t20251124_15183087.html"
         ],
-        "checked_on": "2026-11-18",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
         "subcategory": "street",
@@ -13755,19 +14586,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.551015,
+          "lng": 106.573042
+        },
+        "amap_id": "B0G1XDI8P4",
+        "amap_name": "重庆十八梯传统风貌区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0G1XDI8P4",
+            "name": "重庆十八梯传统风貌区",
+            "address": "中兴路1号(较场口地铁站出入口旁)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.551015,
+            "lng": 106.573042
+          },
+          {
+            "id": "B0K3MZSS2C",
+            "name": "重庆十八梯传统风貌区D区",
+            "address": "潘家沟70号",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.549888,
+            "lng": 106.572114
+          },
+          {
+            "id": "B0K3YA8SBT",
+            "name": "重庆十八梯传统风貌区A区",
+            "address": "中兴路1号重庆十八梯传统风貌区内(北侧)",
+            "type": "风景名胜;风景名胜;风景名胜",
+            "lat": 29.551912,
+            "lng": 106.572965
+          }
+        ]
       },
       "score": {
-        "total": 10,
+        "total": 30,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
-          "sources": 5,
-          "complete": 1,
-          "amap": 0
+          "sources": 10,
+          "complete": 4,
+          "amap": 12
         },
         "external_used": false
       },
@@ -13790,7 +14655,8 @@
           "url": "https://zouzou.app/en/cities/chongqing",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "市文旅街区图和渝中规划确认中兴路一带十八梯，高德匹配同街区入口"
     },
     {
       "id": "pl_cq_shibati_retail_lanes",
