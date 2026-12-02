@@ -35,7 +35,7 @@ public struct LioGlyphBadge: View {
 
     public var body: some View {
         Text(verbatim: String(glyph))
-            .lioTypeface(.glyph(diameter: size.diameter))
+            .lioTypeface(.glyph(diameter: size.diameter), text: String(glyph))
             .fixedSize()
             .foregroundStyle(filled ? LioTheme.onVermilion : tint.color)
             .frame(width: size.diameter, height: size.diameter)
