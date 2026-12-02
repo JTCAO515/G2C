@@ -1593,15 +1593,16 @@
       "sources": [
         "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
         "https://whlyj.beijing.gov.cn/zwgk/tzgg/202603/t20260313_4556609.html",
-        "https://www.cbbr.com.cn/contents/533/78655.html",
-        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742753/674354/index.html"
+        "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742753/674354/index.html",
+        "https://s.visitbeijing.com.cn/appointment/86",
+        "https://lyzz.visitbeijing.com.cn/news/detail?id=24897"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "经营场所09:00–17:30，工艺演示和体验按场次",
+      "hours_source": "https://s.visitbeijing.com.cn/appointment/86",
       "intro_short_zh": "在琉璃厂看木版和水色怎样叠印。",
       "intro_short_en": "Explore woodblock water printing on Liulichang Street.",
       "intro_long_zh": "市文旅路线将荣宝斋工艺坊列为可观摩、可体验的点位。课程、讲解和材料按工坊当期公布。",
@@ -1626,7 +1627,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅线路将工艺坊列为到访点，工艺坊发布的展讯标明西街19-4号。高德工艺坊标19之3-4，核对同组门牌。观摩或制作随工坊排期，未套用美术馆时间。"
+        "note": "市文旅列木版水印工艺坊为对外开放场所，市文旅宣传中心地址说明给琉璃厂西街19-4号，高德标同组19之3-4。经营场所09:00–17:30，工艺演示和体验场次提前确认。"
       }
     },
     {

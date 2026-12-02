@@ -2026,20 +2026,20 @@
 - 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 荣宝斋木版水印体验 · Woodblock Water Printing at Rongbaozhai  `pl_bj_exp_rongbaozhai_woodblock`
+- experience/craft · main · 分数 47 · 西城区
+- 高德：名称一致（荣宝斋木版水印工艺坊，玻璃厂西街19之3-4，39.895564,116.3828）
+- 简介：在琉璃厂看木版和水色怎样叠印。 / Explore woodblock water printing on Liulichang Street.
+- 开放时间：经营场所09:00–17:30，工艺演示和体验按场次
+- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 亮马河国际风情水岸 · Liangma River Waterfront Evening Walk  `pl_bj_exp_liangma_waterfront_night_walk`
 - experience/night_tour · main · 分数 45 · 朝阳区
 - 高德：名称一致（亮马河国际风情水岸，朝阳公园路6号蓝色港湾，39.949254,116.4788）
 - 简介：沿亮马河从蓝色港湾走到燕莎桥，傍晚可看两岸灯光。 / Follow the Liangma River path from Solana to Yansha Bridge for an evening walk.
 - 开放时间：—
 - 来源：https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 荣宝斋木版水印体验 · Woodblock Water Printing at Rongbaozhai  `pl_bj_exp_rongbaozhai_woodblock`
-- experience/craft · main · 分数 45 · 西城区
-- 高德：名称一致（荣宝斋木版水印工艺坊，玻璃厂西街19之3-4，39.895564,116.3828）
-- 简介：在琉璃厂看木版和水色怎样叠印。 / Explore woodblock water printing on Liulichang Street.
-- 开放时间：—
-- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### The Hutong 中式烹饪课 · Public Chinese Cooking Classes at The Hutong  `pl_bj_exp_hutong_public_cooking`
