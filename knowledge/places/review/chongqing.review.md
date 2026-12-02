@@ -1466,14 +1466,6 @@
 - 来源：https://ghzrzyj.cq.gov.cn/bsfw_186/dtfw/mzyt/202503/t20250325_14438161_wap.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 重庆国际马戏城杂技剧《长江》 · Yangtze River Acrobatics at Chongqing International Circus City  `pl_cq_exp_yangtze_acrobatics`
-- experience/show · main · 分数 34 · 南岸区
-- 高德：只是第一条结果，请核对（重庆国际马戏城，紧邻大佛寺和美心洋人街，29.605033,106.591649）
-- 简介：到重庆国际马戏城看《长江》，用杂技讲巴渝的江河故事。 / See The Yangtze at Chongqing International Circus City, a show told through acrobatics.
-- 开放时间：常规场19:30，具体演出日查重庆国际马戏城当期票务
-- 来源：https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 重庆川剧艺术中心《醉人的川剧》 · Sichuan Opera at Chongqing Sichuan Opera Arts Centre  `pl_cq_exp_zuiren_sichuan_opera`
 - experience/show · main · 分数 34 · 两江新区
 - 高德：只是第一条结果，请核对（重庆川剧院-川剧艺术中心，金山大道2号重庆川剧博物馆，29.625122,106.525323）
@@ -1488,6 +1480,14 @@
 - 简介：在磁器口旁的剧院看旋转舞台重现旧城。 / See a rotating stage recreate the old city at this theatre by Ciqikou.
 - 开放时间：—
 - 来源：https://www.cqspb.gov.cn/bm/qwhlyw_64124/zwgk_64128/fdzdgknr_64130/xzxk_64138/xzxk/bljg/202606/t20260610_15743714.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 重庆国际马戏城杂技剧《长江》 · Yangtze River Acrobatics at Chongqing International Circus City  `pl_cq_exp_yangtze_acrobatics`
+- experience/show · main · 分数 33 · 南岸区
+- 高德：只是第一条结果，请核对（重庆国际马戏城，紧邻大佛寺和美心洋人街，29.605033,106.591649）
+- 简介：到重庆国际马戏城看《长江》，用杂技讲巴渝的江河故事。 / See The Yangtze at Chongqing International Circus City, a show told through acrobatics.
+- 开放时间：—
+- 来源：https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 中国银行重庆井口支行 · —  `pl_cq_service_29c654cb798d`

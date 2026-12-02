@@ -3041,16 +3041,11 @@
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
-          "evidence": [
-            "https://www.cqnews.net/web/content_1566099186804609024.html"
-          ]
+          "evidence": []
         },
         "official_url": "https://www.cqspb.gov.cn/bm/qwhlyw_64124/zwgk_64128/fdzdgknr_64130/xzxk_64138/xzxk/bljg/202606/t20260610_15743714.html",
         "sources": [
           "https://www.cqspb.gov.cn/bm/qwhlyw_64124/zwgk_64128/fdzdgknr_64130/xzxk_64138/xzxk/bljg/202606/t20260610_15743714.html",
-          "https://www.cqnews.net/web/content_1567865543527256064.html",
-          "https://www.cqnews.net/web/content_1566099186804609024.html",
-          "https://www.ichongqing.info/2026/11/26/exlusive-uncover-the-story-behind-chongqing%C2%B71949-sensation/",
           "https://www.cq1949.net/"
         ],
         "checked_on": "2026-12-02",
@@ -4108,7 +4103,6 @@
           "https://www.rongchang.gov.cn/bm/qwhlyw/bmdt/202507/t20250701_14764159.html",
           "https://cq.gov.cn/ywdt/bmts/202604/t20260423_15632628.html",
           "https://www.cq.gov.cn/ywdt/jrcq/202602/t20260202_15370949_wap.html",
-          "https://www.cqnews.net/web/content_1565841279242833920.html",
           "https://www.rongchang.gov.cn/bm/qwhlyw/zwgk_70831/zfxxgkml_160173/jczwgk_158289/lvylyjczwgk/ggfw/ggwljgml/202509/t20250908_14982163.html"
         ],
         "checked_on": "2026-12-02",
@@ -4479,15 +4473,14 @@
         "sources": [
           "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html",
           "https://whlyw.cq.gov.cn/zjwl/yzq_486357/zyycyg/202607/t20260701_15791205.html",
-          "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/zfxxgkml/jczwgkwlw/ly/ggfw_407286/wmlyxc/202410/t20241031_13759278.html",
-          "https://cqrb.cn/contry/dy7/2026-10-30/2808702_pc.html"
+          "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/zfxxgkml/jczwgkwlw/ly/ggfw_407286/wmlyxc/202410/t20241031_13759278.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
-        "hours_zh": "常规场19:30，具体演出日查重庆国际马戏城当期票务",
-        "hours_source": "https://cqrb.cn/contry/dy7/2026-10-30/2808702_pc.html",
+        "hours_zh": null,
+        "hours_source": null,
         "intro_short_zh": "到重庆国际马戏城看《长江》，用杂技讲巴渝的江河故事。",
         "intro_short_en": "See The Yangtze at Chongqing International Circus City, a show told through acrobatics.",
         "intro_long_zh": "演出在南滨东路4号重庆国际马戏城。先向场馆确认当期场次，观演时留意杂技和长江沿岸景物的舞台布置。",
@@ -4523,12 +4516,12 @@
         ]
       },
       "score": {
-        "total": 34,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 8,
+          "complete": 7,
           "amap": 4
         },
         "external_used": false
