@@ -41,7 +41,7 @@
 
 ### 重庆江北国际机场 · Chongqing Jiangbei International Airport  `pl_cq_ckg`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆江北国际机场，两路街道机场路，29.722563,106.657653）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/ywdt/jrcq/202512/t20251223_15262778.html
@@ -57,7 +57,7 @@
 
 ### 重庆北站 · Chongqing North Railway Station  `pl_cq_chongqingbei`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆北站，昆仑大道51号附8号，29.609378,106.550953）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtj.cq.gov.cn/sy_240/bmdt/202101/t20210120_8788761.html
@@ -65,7 +65,7 @@
 
 ### 重庆东站 · Chongqing East Railway Station  `pl_cq_chongqingdong`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆东站，长生桥镇开城大道518号，29.484365,106.673014）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtysw.cq.gov.cn/sy_240/jdtp/202506/t20250627_14753977.html
@@ -73,7 +73,7 @@
 
 ### 重庆西站 · Chongqing West Railway Station  `pl_cq_chongqingxi`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（重庆西站，新桥街道凤中路168号(重庆西站地铁站2号口步行440米)，29.500386,106.437901）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202607/t20260701_15791713.html
@@ -81,7 +81,7 @@
 
 ### 沙坪坝站 · Shapingba Railway Station  `pl_cq_shapingba`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（沙坪坝站，北站东路200号(沙坪坝地铁站7号口步行150米)，29.554118,106.460662）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202501/t20250113_14133075.html
@@ -150,7 +150,7 @@
 
 ### 重庆中国三峡博物馆 · China Three Gorges Museum  `pl_cq_sanxia_bowuguan`
 - attraction/museum · main · 分数 34 · 渝中区
-- 高德：未查询
+- 高德：名称一致（重庆中国三峡博物馆，人民路236号，29.562014,106.550513）
 - 简介：用三峡博物馆展陈认识长江与重庆 / Explore Yangtze and Chongqing history at the Three Gorges Museum.
 - 开放时间：周二至周日09:00–17:00，16:00停止入场，16:45开始清场；周一闭馆（法定节假日除外）。
 - 来源：https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html
@@ -247,7 +247,7 @@
 
 ### 重庆南岸万豪万枫酒店 · Fairfield by Marriott Chongqing Nan’an District  `pl_cq_nananwanfeng`
 - hotel/hotel · main · 分数 31 · 南岸区
-- 高德：未查询
+- 高德：名称一致（重庆南岸万豪万枫酒店，江南大道9号(工贸地铁站1号口步行420米)，29.530004,106.566665）
 - 简介：南岸江南大道的万枫，官网列出工贸地铁站。 / A south-bank Fairfield with Gongmao station listed for metro trips.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ckgfn-fairfield-chongqing-nanan-district/overview/
@@ -255,7 +255,7 @@
 
 ### 重庆来福士购物中心 · Raffles City Chongqing  `pl_cq_raffles_chongqing_shops`
 - shopping/mall · main · 分数 30 · 渝中区
-- 高德：未查询
+- 高德：名称一致（重庆来福士，朝天门街道接圣街8号，29.564813,106.587247）
 - 简介：游完朝天门两江江岸，可进商场逛店和用餐。 / Browse shops and take a meal break after visiting the Chaotianmen waterfront.
 - 开放时间：—
 - 来源：https://www.capitaland.com/cn/zh/find-a-property/global-property-listing/retail/raffles-city-chongqi.html

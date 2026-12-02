@@ -2723,10 +2723,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.609378,
+          "lng": 106.550953
+        },
+        "amap_id": "B001781ZYX",
+        "amap_name": "重庆北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001781ZYX",
+            "name": "重庆北站",
+            "address": "昆仑大道51号附8号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 29.609378,
+            "lng": 106.550953
+          },
+          {
+            "id": "B0FFGFW2I6",
+            "name": "重庆北站(北进站口)",
+            "address": "昆仑大道51号(重庆北站北广场地铁站3号口步行90米)",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 29.61119,
+            "lng": 106.551254
+          },
+          {
+            "id": "B0FFG8EY7X",
+            "name": "重庆北站(北出站口)",
+            "address": "昆仑大道51号附8号重庆北站B1层",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 29.611162,
+            "lng": 106.551948
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -2793,10 +2827,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.484365,
+          "lng": 106.673014
+        },
+        "amap_id": "B0FFI60WX5",
+        "amap_name": "重庆东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "BV11452569",
+            "name": "重庆东站(地铁站)",
+            "address": "(在建)24号线;(在建)27号线;6号线东站段",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 29.484415,
+            "lng": 106.672696
+          },
+          {
+            "id": "B0FFI60WX5",
+            "name": "重庆东站",
+            "address": "长生桥镇开城大道518号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 29.484365,
+            "lng": 106.673014
+          },
+          {
+            "id": "BV09417185",
+            "name": "重庆东站(公交站)",
+            "address": "(停运)D535路;(停运)D620线;100路;102路;345路",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 29.481967,
+            "lng": 106.671291
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -2862,10 +2930,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.500386,
+          "lng": 106.437901
+        },
+        "amap_id": "B0FFG05MUM",
+        "amap_name": "重庆西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFG05MUM",
+            "name": "重庆西站",
+            "address": "新桥街道凤中路168号(重庆西站地铁站2号口步行440米)",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 29.500386,
+            "lng": 106.437901
+          },
+          {
+            "id": "B0FFIRUG9B",
+            "name": "重庆西站(南进站口)",
+            "address": "凤中路168号重庆西站2层南侧",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 29.499695,
+            "lng": 106.435811
+          },
+          {
+            "id": "B00179455D",
+            "name": "重庆西站地下停车场",
+            "address": "重庆西站地铁站2号口步行490米",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 29.497236,
+            "lng": 106.438752
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -3356,10 +3458,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.722563,
+          "lng": 106.657653
+        },
+        "amap_id": "B00170133B",
+        "amap_name": "重庆江北国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B00170133B",
+            "name": "重庆江北国际机场",
+            "address": "两路街道机场路",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 29.722563,
+            "lng": 106.657653
+          },
+          {
+            "id": "B0FFKW1Y1G",
+            "name": "重庆江北国际机场T3航站楼",
+            "address": "江北机场T3航站楼地铁站4号口步行120米",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 29.710724,
+            "lng": 106.656296
+          },
+          {
+            "id": "B0FFLNQOAR",
+            "name": "重庆江北国际机场飞航楼",
+            "address": "江北国际机场东路17号",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 29.705083,
+            "lng": 106.649413
+          }
+        ]
       },
       "score": {
         "total": 40,
@@ -11733,10 +11869,28 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.530004,
+          "lng": 106.566665
+        },
+        "amap_id": "B0M61SFUM9",
+        "amap_name": "重庆南岸万豪万枫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0M61SFUM9",
+            "name": "重庆南岸万豪万枫酒店",
+            "address": "江南大道9号(工贸地铁站1号口步行420米)",
+            "type": "住宿服务;住宿服务相关;住宿服务相关",
+            "lat": 29.530004,
+            "lng": 106.566665
+          }
+        ]
       },
       "score": {
         "total": 31,
@@ -13304,10 +13458,44 @@
         "intro_long_en": "Browse shops and take a meal break after visiting the Chaotianmen waterfront. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.564813,
+          "lng": 106.587247
+        },
+        "amap_id": "B0FFFQLXRT",
+        "amap_name": "重庆来福士",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFHRO467",
+            "name": "重庆来福士公寓",
+            "address": "接圣街8号(朝天门地铁站1号口步行120米)",
+            "type": "商务住宅;楼宇;商住两用楼宇",
+            "lat": 29.564826,
+            "lng": 106.587237
+          },
+          {
+            "id": "B0FFFQLXRT",
+            "name": "重庆来福士",
+            "address": "朝天门街道接圣街8号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 29.564813,
+            "lng": 106.587247
+          },
+          {
+            "id": "B0HU6O4KCR",
+            "name": "重庆来福士洲际酒店",
+            "address": "长江滨江路2号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 29.565907,
+            "lng": 106.587626
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -13811,10 +13999,44 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.562014,
+          "lng": 106.550513
+        },
+        "amap_id": "B001709RVF",
+        "amap_name": "重庆中国三峡博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001709RVF",
+            "name": "重庆中国三峡博物馆",
+            "address": "人民路236号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 29.562014,
+            "lng": 106.550513
+          },
+          {
+            "id": "B0HGDU8V04",
+            "name": "重庆中国三峡博物馆游客中心",
+            "address": "人民路236号(曾家岩地铁站3号口步行120米)",
+            "type": "生活服务;信息咨询中心;服务中心",
+            "lat": 29.561998,
+            "lng": 106.550513
+          },
+          {
+            "id": "B0IRK7VR53",
+            "name": "重庆中国三峡博物馆P3停车场",
+            "address": "人民路236号重庆中国三峡博物馆(曾家岩地铁站3号口旁)",
+            "type": "交通设施服务;停车场;专用停车场",
+            "lat": 29.562691,
+            "lng": 106.551099
+          }
+        ]
       },
       "score": {
         "total": 34,
@@ -14275,10 +14497,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 29.554118,
+          "lng": 106.460662
+        },
+        "amap_id": "B0FFFGQ5M8",
+        "amap_name": "沙坪坝站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFGQ5M8",
+            "name": "沙坪坝站",
+            "address": "北站东路200号(沙坪坝地铁站7号口步行150米)",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 29.554118,
+            "lng": 106.460662
+          },
+          {
+            "id": "B0FFIR6WOD",
+            "name": "沙坪坝站(进站口)",
+            "address": "沙坪坝站1层(沙坪坝地铁站7号口步行160米)",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 29.554303,
+            "lng": 106.460134
+          },
+          {
+            "id": "B0FFIR6YJT",
+            "name": "沙坪坝站(出站口)",
+            "address": "沙坪坝站-4层(沙坪坝地铁站7号口旁)",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 29.554182,
+            "lng": 106.46013
+          }
+        ]
       },
       "score": {
         "total": 38,

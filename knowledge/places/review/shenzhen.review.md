@@ -24,7 +24,7 @@
 
 ### 深圳宝安国际机场 · Shenzhen Bao'an International Airport  `pl_sz_szx`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳宝安国际机场，机场南路，22.636116,113.808156）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html
@@ -32,7 +32,7 @@
 
 ### 福田站 · Futian Railway Station  `pl_sz_futian`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（福田站，福田街道深南大道与益田路交汇处，22.538136,114.057201）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -40,7 +40,7 @@
 
 ### 光明城站 · Guangmingcheng Railway Station  `pl_sz_guangmingcheng`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（光明城站，凤凰街道凤凰社区三十八号路8号，22.732419,113.954945）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -56,7 +56,7 @@
 
 ### 深圳北站 · Shenzhen North Railway Station  `pl_sz_shenzhenbei`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳北站，民治街道北站社区致远中路28号，22.609878,114.029506）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -64,7 +64,7 @@
 
 ### 深圳东站 · Shenzhen East Railway Station  `pl_sz_shenzhendong`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳东站，布吉街道南三社区吉华路94号，22.601897,114.11986）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -80,7 +80,7 @@
 
 ### 深圳站 · Shenzhen Railway Station  `pl_sz_shenzhenzhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（深圳站，南湖街道罗湖桥社区建设路1001号，22.531951,114.117716）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
@@ -97,7 +97,7 @@
 
 ### 莲花山公园 · Lianhua Mountain Park  `pl_sz_lianhuashan`
 - attraction/park · main · 分数 36 · 福田区
-- 高德：未查询
+- 高德：名称一致（莲花山公园，红荔路6030号，22.553594,114.058673）
 - 简介：从莲花山顶辨认深圳中心区天际线 / Look over central Shenzhen from Lianhua Mountain Park.
 - 开放时间：06:00–23:00，22:30停止入园。
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/twf/dgwy/content/post_10841225.html
@@ -231,7 +231,7 @@
 
 ### 深圳瑞吉酒店 · The St. Regis Shenzhen  `pl_sz_luohuruiji`
 - hotel/hotel · main · 分数 31 · 罗湖区
-- 高德：未查询
+- 高德：名称一致（深圳瑞吉酒店，深南东路5016号，22.542925,114.106666）
 - 简介：罗湖深南东路的瑞吉，酒店列有英语服务。 / A Luohu stay with English listed and a high-floor pool.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/
@@ -263,7 +263,7 @@
 
 ### 海岸城购物中心 · Coastal City Mall  `pl_sz_coastal_city_nanshan`
 - shopping/mall · main · 分数 30 · 南山区
-- 高德：未查询
+- 高德：名称相近（南山海岸城购物中心，粤海街道海珠社区文心五路33号，22.516961,113.935647）
 - 简介：在后海有一处可以购物、看电影和歇脚的室内商场。 / An indoor Houhai mall for shopping, a movie or a break.
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
@@ -271,7 +271,7 @@
 
 ### 福田星河COCO Park · COCO Park, Futian  `pl_sz_coco_park_futian`
 - shopping/mall · main · 分数 30 · 福田区
-- 高德：未查询
+- 高德：名称一致（星河COCO Park(福田店)，福田街道福安社区福华三路268-269号，22.532539,114.054083）
 - 简介：福田中心区可顺路逛服装、数码和休闲餐饮。 / Browse fashion and electronics or stop for a meal in central Futian.
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
@@ -295,7 +295,7 @@
 
 ### K11 ECOAST海滨文化艺术区 · K11 ECOAST  `pl_sz_k11_ecoast_shekou`
 - shopping/mall · main · 分数 30 · 南山区
-- 高德：未查询
+- 高德：名称一致（K11 ECOAST，招商街道太子湾社区太子湾路56号(太子湾地铁站B口可抵商场北馆)，22.471771,113.914368）
 - 简介：到太子湾逛海边商铺，也可把展览放进同一次行程。 / Pair waterfront shopping with an exhibition in Prince Bay.
 - 开放时间：—
 - 来源：https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html
@@ -303,7 +303,7 @@
 
 ### 深圳万象城（罗湖） · The MixC, Luohu  `pl_sz_luohu_mixc_shop`
 - shopping/mall · main · 分数 30 · 罗湖区
-- 高德：未查询
+- 高德：名称一致（深圳万象城，桂园街道人民桥社区宝安南路1881号，22.53923,114.11068）
 - 简介：在罗湖可集中逛时装、配饰与生活门店。 / A Luohu stop for fashion, accessories and lifestyle stores.
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13000497.html
@@ -327,7 +327,7 @@
 
 ### 前海壹方城 · Uniwalk, Qianhai  `pl_sz_qianhai_uniwalk`
 - shopping/mall · main · 分数 30 · 宝安区
-- 高德：未查询
+- 高德：名称相近（深圳前海壹方城，新安街道海旺社区新湖路99、101号，22.552141,113.887684）
 - 简介：可在宝安中心地带把家庭休闲、购物和吃饭放在一起。 / Combine family activities, shopping and dining in central Bao'an.
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12822082.html
@@ -335,7 +335,7 @@
 
 ### 深圳湾万象城 · Shenzhen Bay MixC  `pl_sz_shenzhen_bay_mixc`
 - shopping/mall · main · 分数 30 · 南山区
-- 高德：未查询
+- 高德：名称一致（深圳湾万象城，科苑南路2888号(后海地铁站L口步行310米)，22.515475,113.9444）
 - 简介：逛过人才公园后，可步行去看时装与生活品牌。 / Walk over from Shenzhen Talent Park for fashion and lifestyle shops.
 - 开放时间：—
 - 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
@@ -537,7 +537,7 @@
 
 ### 馥餐厅 · FOO  `pl_sz_foo_futian`
 - food/international_brand · main · 分数 28 · 福田区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（深圳四季酒店·馥自助餐厅，福华路138号四季酒店六楼，22.532954,114.058354）
 - 简介：福田一处国际风味自助餐厅，可安排一顿较完整的正餐。 / An international buffet in Futian for a sit-down meal.
 - 开放时间：每日早餐06:30–10:30；周五至周三午间自助12:00–14:30，晚间自助17:30–21:30。
 - 来源：https://www.fourseasons.com/shenzhen/dining/restaurants/foo/
