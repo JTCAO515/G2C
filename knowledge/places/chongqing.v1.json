@@ -30,6 +30,7 @@
       },
       "official_url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
       "sources": [
+        "https://www.cq.gov.cn/ywdt/bmts/202302/t20230217_11621868.html",
         "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
         "https://www.cq.gov.cn/zjcq/cycq/jplyxl/zby/cf/202608/t20260826_15982734.html",
         "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
@@ -38,13 +39,15 @@
       "confidence": "medium",
       "notes": "普通开放日按馆方公告购票并带有效证件。节假日限流和票务另查馆方。",
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周二至周日09:00–17:00；周一闭馆，节假日按馆方公告。",
+      "hours_source": "https://www.cq.gov.cn/ywdt/bmts/202302/t20230217_11621868.html",
       "ticket": {
         "booking": "none",
         "passport_required": null,
         "price_cny": null,
-        "closed_weekdays": null,
+        "closed_weekdays": [
+          1
+        ],
         "booking_channel_zh": "重庆中国三峡博物馆官方渠道",
         "booking_url": "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html"
       },
@@ -69,7 +72,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "运营方公告确认票制与常态免预约，市文旅资料核对白鹤梁大道388号，高德精确"
+        "note": "运营方公告确认票制与常态免预约，市文旅资料核对白鹤梁大道388号，高德精确。时段复核：市政府指南确认常规开放；三峡博物馆2025年取消预约公告仍是最新找到的入馆方式，游客带有效证件"
       }
     },
     {
@@ -204,7 +207,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市城管局核对西郊一村1号动物园，市文旅名录确认对客景区，高德精确"
+        "note": "市城管局核对西郊一村1号动物园，市文旅名录确认对客景区，高德精确。时段复核：九龙坡区现行公共文化服务目录核对08:00–17:30和16:30停止检票"
       }
     },
     {
@@ -269,7 +272,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市政府游客名录核对礼嘉金渝大道29号、高德精确，按园方公告确认日夜场"
+        "note": "市政府游客名录核对礼嘉金渝大道29号、高德精确，按园方公告确认日夜场。时段复核：两江街道公示明确常态日场口径；记录明确要求夜场及当日安排查园方"
       }
     },
     {
@@ -338,7 +341,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "馆方取消预约公告、市文旅馆址资料和高德一致，文星门街7号"
+        "note": "馆方取消预约公告、市文旅馆址资料和高德一致，文星门街7号。时段复核：运营方官网核对常规开馆和闭馆日，馆方现行公告确认普通参观免预约"
       }
     },
     {
@@ -409,7 +412,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "馆方资料与高德核对临江路1号的重庆美术馆，按当期展览安排参观"
+        "note": "馆方资料与高德核对临江路1号的重庆美术馆，按当期展览安排参观。时段复核：美术馆官网现行参观须知核对开放与末次入场"
       }
     },
     {
@@ -435,6 +438,7 @@
       },
       "official_url": "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
       "sources": [
+        "https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202110/t20211005_9781265.html",
         "https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html",
         "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
         "https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202110/t20211012_9796147.html",
@@ -442,10 +446,10 @@
       ],
       "checked_on": "2026-12-02",
       "confidence": "low",
-      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "notes": "免费游园。晨练入口、专题活动开放和临时调整以管理处公告为准。",
       "subcategory": "park",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "常规游园09:00–17:00；专题活动及锻炼开放以管理处公告为准。",
+      "hours_source": "https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202110/t20211005_9781265.html",
       "ticket": {
         "booking": "none",
         "passport_required": null,
@@ -475,7 +479,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市城管局园博园资料和高德同为龙景路1号，区分深圳等同名园区"
+        "note": "市城管局园博园资料和高德同为龙景路1号，区分深圳等同名园区。时段复核：市城管公开免费游园的时段；晨练安排和灯会时段独立，均不计入常规游园"
       }
     },
     {
@@ -544,7 +548,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "自然博物馆官网核对北碚金华路398号及当前16:30停止入馆，高德精确"
+        "note": "自然博物馆官网核对北碚金华路398号及当前16:30停止入馆，高德精确。时段复核：场馆官网确认常规开放及停止入馆，节假日另查"
       }
     },
     {
@@ -734,6 +738,7 @@
       },
       "official_url": null,
       "sources": [
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982326.html",
         "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
         "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
       ],
@@ -772,7 +777,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅景区名录确认沙坪坝磁器口古镇与公众游览，高德精确命中磁南街1号"
+        "note": "市文旅景区名录确认沙坪坝磁器口古镇与公众游览，高德精确命中磁南街1号。时段复核：市政府只为磁器口后街明确全天开放；本条收录整个古镇，店铺、后街和剧院各有时段"
       }
     },
     {
@@ -896,7 +901,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市人民政府游客资料核对江北区文华街东路2号重庆大剧院，高德精确"
+        "note": "市人民政府游客资料核对江北区文华街东路2号重庆大剧院，高德精确。时段复核：市政府与剧院演出指引分别描述广场与演出；外部观景区和按票场次管理的内场无共用时段"
       }
     },
     {
@@ -962,7 +967,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "馆方和文旅委确认莲花池38号及免费开放，高德精确"
+        "note": "馆方和文旅委确认莲花池38号及免费开放，高德精确。时段复核：市文化旅游委博物馆开放目录核对陈列馆常规时段，假日另查"
       }
     },
     {
@@ -1023,7 +1028,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市城管资料确认中央公园公共场地，高德精确命中同茂大道段"
+        "note": "市城管资料确认中央公园公共场地，高德精确命中同茂大道段。时段复核：市城管公告核对公园绿地范围；未见适用整个公园的现行限时公告"
       }
     },
     {
@@ -1091,7 +1096,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "南岸区滨江资料与市文旅名录区分弹子石老街，高德精确命中长嘉汇的老街主体"
+        "note": "南岸区滨江资料与市文旅名录区分弹子石老街，高德精确命中长嘉汇的老街主体。时段复核：南岸区文旅公共目录直接列老街常规营业，单独商铺另问"
       }
     },
     {
@@ -1159,7 +1164,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "民政局核对鹅岭正街1号贰厂文创公园，原高德返回同址园区主体"
+        "note": "民政局核对鹅岭正街1号贰厂文创公园，原高德返回同址园区主体。时段复核：市民政部门确认文创园主体；天台和商户独立安排，未找到园区通用开闭时刻"
       }
     },
     {
@@ -1185,6 +1190,7 @@
       },
       "official_url": null,
       "sources": [
+        "https://admin.cq.gov.cn/ywdt/bmts/202512/t20251229_15276983.html",
         "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
         "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html"
       ],
@@ -1223,7 +1229,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "渝中公园规划和民政资料确认鹅岭凭栏观景和鹅岭正街176号，高德精确"
+        "note": "渝中公园规划和民政资料确认鹅岭凭栏观景和鹅岭正街176号，高德精确。时段复核：区规划列开放型公园；鹅岭栈桥有单独开门和每周一维保，时段不能用于整个公园"
       }
     },
     {
@@ -1247,6 +1253,7 @@
       },
       "official_url": null,
       "sources": [
+        "https://zfcxjw.cq.gov.cn/zwxx_166/zwyw/202511/t20251112_15158397.html",
         "https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf",
         "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_wap.html",
         "https://www.cq.gov.cn/ywdt/jrcq/202604/t20260429_15643142_app.html"
@@ -1286,7 +1293,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确"
+        "note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确。时段复核：区规划列开放型公园；公园南门旁的鹅岭栈桥9:00–18:00只属于栈桥，不能覆盖公园"
       }
     },
     {
@@ -1352,7 +1359,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市政府商圈资料核对观音桥公共步行区，高德复查命中步行街主体"
+        "note": "市政府商圈资料核对观音桥公共步行区，高德复查命中步行街主体。时段复核：市政府文件核对该商圈；公共街道和各商场、市场分别开放"
       }
     },
     {
@@ -1415,7 +1422,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅名录确认江北鸿恩寺公园，高德同名命中鸿恩路森林公园主体"
+        "note": "市文旅名录确认江北鸿恩寺公园，高德同名命中鸿恩路森林公园主体。时段复核：市与区公开信息确认公园游览点与交通；灯光或单项设施开放安排不能推广至整个公园"
       }
     },
     {
@@ -1487,7 +1494,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "渝中区现行景区表核对嘉滨路88号和开放时间，市文旅委确认免预约，高德精确"
+        "note": "渝中区现行景区表核对嘉滨路88号和开放时间，市文旅委确认免预约，高德精确。时段复核：渝中区文旅场馆公示核对民俗风貌区营业时间；楼内商户和夜间亮灯另查"
       }
     },
     {
@@ -1556,7 +1563,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市地方志与文旅景区名录核对芭蕉园1号湖广会馆，高德精确"
+        "note": "市地方志与文旅景区名录核对芭蕉园1号湖广会馆，高德精确。时段复核：渝中区公共服务条目核对会馆开放、停售；活动按经营方当期公告"
       }
     },
     {
@@ -1691,7 +1698,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市政府和地方志认定解放碑是人民解放纪念碑，高德匹配步行街交叉口的实体"
+        "note": "市政府和地方志认定解放碑是人民解放纪念碑，高德匹配步行街交叉口的实体。时段复核：市政府资料表明地标设在公共步行区；各商户及节庆管制时段分开"
       }
     },
     {
@@ -1826,7 +1833,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "渝中区和市府确认正街有对外观景平台，高德复查精确命中单轨穿楼观景台"
+        "note": "渝中区和市府确认正街有对外观景平台，高德复查精确命中单轨穿楼观景台。时段复核：渝中区确认是临江室外观景平台；列车和周边游客服务时间均非平台开放时间"
       }
     },
     {
@@ -1889,7 +1896,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "南岸区确认南滨路东水门大桥南侧的龙门浩老街，高德精确指向同一街区"
+        "note": "南岸区确认南滨路东水门大桥南侧的龙门浩老街，高德精确指向同一街区。时段复核：南岸区核对老街步行范围；所见商户、节庆及灯饰时段无从用于整个街区"
       }
     },
     {
@@ -1950,7 +1957,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅文物资料核对渝中罗汉寺，高德指向同名寺院和罗汉寺街"
+        "note": "市文旅文物资料核对渝中罗汉寺，高德指向同名寺院和罗汉寺街。时段复核：市文旅核对寺院主体；没有找到寺院官网可核的现行分季时段，保留空值"
       }
     },
     {
@@ -2190,7 +2197,7 @@
         "https://www.niccolohotels.com/getmedia/676601cc-47d2-4a96-a5d3-338a0e7d15ae/niccolo-kitchen.pdf",
         "https://www.niccolohotels.com/en/niccolo-chongqing/faqs"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": "官网 FAQ 列约 ¥270 午餐人均、¥380 晚餐人均，数值字段采用午餐口径。官网菜单有英文与素食标示，餐厅页明列外卡。 营业依据为当前经营方点位或近期主管部门的具名记录。",
       "subcategory": "western",
@@ -2212,7 +2219,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "经营方单店核对托斯卡纳菜单、午晚餐时段、外卡及位置"
+        "note": "经营方单店核对托斯卡纳菜单、午晚餐时段、外卡及位置。时段复核：重庆尼依格罗官网核对欣厨午餐和晚餐，时段属于单店"
       }
     },
     {
@@ -2332,7 +2339,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市政府确认人民路173号的大礼堂和广场，复查高德精确命中大礼堂主体"
+        "note": "市政府确认人民路173号的大礼堂和广场，复查高德精确命中大礼堂主体。时段复核：市政府明确礼堂参观及最后入场；没有把礼堂时间用于外侧公共广场"
       }
     },
     {
@@ -2393,7 +2400,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "丽晶直接餐厅页与高德核对金沙门路66号酒店二楼牛排与铁板烧餐厅"
+        "note": "丽晶直接餐厅页与高德核对金沙门路66号酒店二楼牛排与铁板烧餐厅。时段复核：洲际酒店集团餐饮页核对本门店各餐段及最后点单"
       }
     },
     {
@@ -2421,21 +2428,25 @@
       },
       "official_url": "https://www.3gmuseum.cn/",
       "sources": [
+        "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html",
         "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
         "https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html",
-        "https://www.3gmuseum.cn/"
+        "https://www.3gmuseum.cn/",
+        "https://www.3gmuseum.cn/web/article/1430008791799242752/web/content_1430008791799242752.html"
       ],
-      "checked_on": "2026-11-27",
+      "checked_on": "2026-12-02",
       "confidence": "high",
       "notes": "馆方取消预约，入馆仍需出示有效证件。",
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周二至周日09:00–17:00，16:00停止入场，16:45开始清场；周一闭馆（法定节假日除外）。",
+      "hours_source": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html",
       "ticket": {
         "booking": "none",
         "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
         "booking_channel_zh": null,
         "booking_url": null
       },
@@ -2451,7 +2462,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放"
+        "note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放。时段复核：市政府最新指南与馆方英文须知核对主馆时段；按馆方取消预约公告凭有效证件入馆"
       }
     },
     {
@@ -2517,7 +2528,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "渝中区街区资料核对山城巷坡路及金汤街一带，高德精确命中街巷"
+        "note": "渝中区街区资料核对山城巷坡路及金汤街一带，高德精确命中街巷。时段复核：区政府核对山城巷公共街巷；历史建筑内部、商铺和活动分别安排"
       }
     },
     {
@@ -2704,7 +2715,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅街区图和渝中规划确认中兴路一带十八梯，高德匹配同街区入口"
+        "note": "市文旅街区图和渝中规划确认中兴路一带十八梯，高德匹配同街区入口。时段复核：市政府与文旅部门核对开放区域；找到的亮灯或节庆特定时段不代表整个街区固定开闭"
       }
     },
     {

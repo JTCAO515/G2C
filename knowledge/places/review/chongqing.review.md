@@ -152,8 +152,8 @@
 - attraction/museum · main · 分数 34 · 渝中区
 - 高德：未查询
 - 简介：用三峡博物馆展陈认识长江与重庆 / Explore Yangtze and Chongqing history at the Three Gorges Museum.
-- 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 开放时间：周二至周日09:00–17:00，16:00停止入场，16:45开始清场；周一闭馆（法定节假日除外）。
+- 来源：https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -558,8 +558,8 @@
 - attraction/museum · main · 分数 46 · 涪陵区
 - 高德：名称一致（白鹤梁水下博物馆，白鹤梁大道388号，29.712169,107.392403）
 - 简介：在白鹤梁水下博物馆认识古代水位记录 / Learn about historic river levels at Baiheliang Underwater Museum.
-- 开放时间：—
-- 来源：https://www.3gmuseum.cn/web/article/1430010139317059584/web/content_1430010139317059584.html
+- 开放时间：周二至周日09:00–17:00；周一闭馆，节假日按馆方公告。
+- 来源：https://www.cq.gov.cn/ywdt/bmts/202302/t20230217_11621868.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1269,8 +1269,8 @@
 - attraction/park · main · 分数 38 · 两江新区
 - 高德：名称一致（重庆园博园，鸳鸯街道龙景路1号，29.680232,106.552207）
 - 简介：在重庆园博园沿湖比较不同园景 / Compare different garden styles beside the lake at Chongqing Garden Expo Park.
-- 开放时间：—
-- 来源：https://cgj.cq.gov.cn/cgyw/zqgy/sssdgyjs/ppsgy/202506/t20250617_14719799.html
+- 开放时间：常规游园09:00–17:00；专题活动及锻炼开放以管理处公告为准。
+- 来源：https://cgj.cq.gov.cn/zwxx_173/bmdt/mtkd/202110/t20211005_9781265.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1340,7 +1340,7 @@
 - 高德：名称一致（鹅岭公园，鹅岭正街176号(鹅岭地铁站2A口步行360米)，29.549688,106.536235）
 - 简介：在鹅岭公园找渝中半岛的高处视野 / Find views from high on the Yuzhong Peninsula at Eling Park.
 - 开放时间：—
-- 来源：https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf
+- 来源：https://admin.cq.gov.cn/ywdt/bmts/202512/t20251229_15276983.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1349,7 +1349,7 @@
 - 高德：名称一致（佛图关公园，长江一路鹅颈巷8号，29.547599,106.526914）
 - 简介：半岛山坡上的园路连接多个高度 / Hillside paths connect several levels above the peninsula
 - 开放时间：—
-- 来源：https://www.cqyz.gov.cn/zwxx_229/gggs/202501/P020250124353352402531.pdf
+- 来源：https://zfcxjw.cq.gov.cn/zwxx_166/zwyw/202511/t20251112_15158397.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 重庆工业文化博览园 · Chongqing Industrial Museum Park  `pl_cq_gongye_bolanyuan`
@@ -1491,7 +1491,7 @@
 - 高德：名称一致（磁器口古镇，磁南街1号，29.581184,106.449705）
 - 简介：沿磁器口老街看江边山地聚落 / Explore Ciqikou's old lanes and hillside steps.
 - 开放时间：—
-- 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
+- 来源：https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982326.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
