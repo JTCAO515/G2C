@@ -14,8 +14,12 @@ from cj_strict_json import reject_duplicates
 from .policy import FactFailure
 
 VERSION = 'g2c-places.1'
-CITIES = {'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq'}
-CATEGORIES = frozenset({'attraction', 'food', 'shopping', 'hotel', 'hub'})
+CITIES = {
+    'beijing': 'bj', 'shanghai': 'sh', 'guangzhou': 'gz', 'shenzhen': 'sz', 'chengdu': 'cd', 'chongqing': 'cq',
+    'xian': 'xa', 'hangzhou': 'hz', 'suzhou': 'su', 'nanjing': 'nj', 'xiamen': 'xm', 'guilin': 'gl',
+    'kunming': 'km', 'qingdao': 'qd',
+}
+CATEGORIES = frozenset({'attraction', 'food', 'shopping', 'hotel', 'hub', 'experience', 'service'})
 MAX_BYTES = 8 * 1024 * 1024
 
 

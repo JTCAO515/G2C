@@ -438,3 +438,59 @@ def test_a_clean_rerun_removes_the_old_rejected_report(tmp_path):
     good = importer.process(inbox(tmp_path, C1__beijing=[C1, second()]), TODAY, library_dir=tmp_path / 'none')
     importer.write_outputs(*good, TODAY, out, review, 25)
     assert not (out / f'rejected-{TODAY}.json').exists()
+
+
+def test_new_city_drafts_and_both_new_categories_are_read_and_scoped(tmp_path):
+    xian = {'city': 'xian', 'id': 'pl_xa_demo'}
+    service = {
+        'id': 'pl_bj_demo_luggage', 'city': 'beijing', 'category': 'service', 'subcategory': 'luggage',
+        'name_zh': '行李寄存柜', 'address_zh': '北京市某站', 'services_zh': '自助寄存',
+        'intro_short_zh': '自助寄存行李。', 'intro_short_en': 'Store bags in self-service lockers.',
+        'checked_on': TODAY, 'confidence': 'high', 'sources': ['https://www.beijing.gov.cn/example/'],
+    }
+    experience = {
+        **service, 'id': 'pl_bj_demo_cooking', 'category': 'experience', 'subcategory': 'cooking_class',
+        'name_zh': '烹饪课堂', 'name_en': 'Cooking Class', 'booking': 'required', 'duration_minutes': 90,
+        'booking_channel_zh': '主办方官网', 'language_support': False, 'price_cny': 0,
+    }
+    del experience['services_zh']
+    box = inbox(
+        tmp_path, C1__xian=[{**C1, **xian}], C7__hubs_new=[{**C7, **xian, 'id': 'pl_xa_xiy', 'code': 'XIY', 'terminals': ['T5']}],
+        C8__xian_hotel=[{**C8_HOTEL, **xian, 'id': 'pl_xa_hotel'}],
+        C10__beijing_experience=[experience], C11__beijing_service=[service], C1__beijing=[C1],
+    )
+    _side(tmp_path, 'aliases-new.json', [{'id': 'pl_xa_demo', 'aliases_zh': ['新增别名']}])
+    found, rejected, _ = importer.process(box, TODAY, library_dir=tmp_path / 'none')
+    assert rejected == []
+    new = {c['draft']['category']: c for c in found['xian']}
+    assert set(new) == {'attraction', 'hub', 'hotel'}
+    assert new['attraction']['draft']['aliases_zh'][-1] == '新增别名'
+    assert new['hub']['draft']['terminals'] == [{'name': 'T5', 'note_zh': None}]
+    old = next(c for c in found['beijing'] if c['id'] == C1['id'])
+    old['location'] = library_entry(C1)['location']
+    existing = {c['id']: c for group in found.values() for c in group}
+    calls = []
+    scoped, rejected, _ = importer.process(box, TODAY, fake_fetch(calls=calls), library_dir=tmp_path / 'none',
+                                           existing=existing, city='beijing', categories=['experience', 'service'])
+    assert rejected == [] and set(scoped) == {'beijing'}
+    assert old in scoped['beijing']
+    assert {params['keywords'] for path, params in calls if path == '/v3/place/text'} == {'行李寄存柜', '烹饪课堂'}
+    rows = importer.review_rows(scoped['beijing'], 25)
+    assert '行李寄存柜 · —' in importer.render_preview('beijing', rows, tmp_path, TODAY)
+
+
+def test_review_table_uses_the_address_of_the_matching_poi(tmp_path):
+    candidates, _, _ = importer.process(
+        inbox(tmp_path, C1__beijing=[C1]), TODAY, library_dir=tmp_path / 'none',
+        fetch=fake_fetch([poi('其他地方', ident='OTHER1', address='错地址'), poi('故宫博物院', address='正确地址')]),
+    )
+    row, = importer.review_rows(candidates['beijing'], 25)
+    assert row['amap_name'] == '故宫博物院' and row['amap_address'] == '正确地址'
+
+
+def test_new_city_lookup_without_a_box_stops_before_request(monkeypatch):
+    monkeypatch.delitem(placelib.CITY_BOXES, 'xian', raising=False)
+    calls = []
+    with pytest.raises(amap.AmapError, match='administrative box'):
+        amap.locate(fake_fetch(calls=calls), {'city': 'xian', 'name_zh': '西安钟楼'}, TODAY)
+    assert calls == []
