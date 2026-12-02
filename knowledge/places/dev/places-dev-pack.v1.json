@@ -28385,6 +28385,697 @@
    }
   },
   {
+   "id": "pl_gz_exp_chen_clan_craft_session",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "陈家祠非遗手作课",
+   "name_en": "Hands-On Heritage at Chen Clan Ancestral Hall",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html"
+    ]
+   },
+   "official_url": "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "从祠堂装饰延伸到广彩或广绣手作。",
+   "intro_short_en": "Look for scheduled craft sessions after visiting the ancestral hall.",
+   "intro_long_zh": "官方路线提到假期有广彩、广绣等手作，常规班次和报名入口仍待核。",
+   "intro_long_en": "The city described holiday workshops in porcelain painting and embroidery. Check the next programme before promising a class.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.114498,
+     "lng": 113.237969
+    },
+    "amap_id": "B0G064JPV1",
+    "amap_name": "赵家狮非遗生活馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_fuxu_night_water_screen",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "扶胥古运河《扶胥夜画》",
+   "name_en": "Fuxu Night Picture on the Old Canal",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hp.gov.cn/xwzx/zwyw/tpyw/content/post_11032140.html"
+    ]
+   },
+   "official_url": "https://www.hp.gov.cn/xwzx/zwyw/tpyw/content/post_11032140.html",
+   "sources": [
+    "https://www.hp.gov.cn/xwzx/zwyw/tpyw/content/post_11032140.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "show",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "黄埔古运河的水幕与实景演艺线索。",
+   "intro_short_en": "A canal-side water-screen performance lead in Huangpu.",
+   "intro_long_zh": "黄埔区确认国庆特别版已演出。普通版是否常态运行、售票和候场点待核。",
+   "intro_long_en": "The district documented a holiday production combining water screens and live performance. Verify the regular run before making a trip.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.084089,
+     "lng": 113.557101
+    },
+    "amap_id": "B0MDXCYUBV",
+    "amap_name": "扶胥古运河遗址(广州市黄埔区)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_guangdong_ich_workshops",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "广东省非遗馆手作工坊",
+   "name_en": "Hands-On Crafts at Guangdong’s Heritage Museum",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html"
+    ]
+   },
+   "official_url": "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html",
+   "sources": [
+    "https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "workshop",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在馆内按排期选香云纱或通草画等活动。",
+   "intro_short_en": "Look for traditional dyeing or pith painting at the museum.",
+   "intro_long_zh": "市政府介绍馆内有互动工坊，例如香云纱扎染和通草画。具体可参加的项目和年龄要求看馆方。",
+   "intro_long_en": "Check the programme to see which material visitors can work with. The city guide names dyed silk and pith painting as examples.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.122291,
+     "lng": 113.266174
+    },
+    "amap_id": "B0M60KL8QU",
+    "amap_name": "九曜非遗手工作坊",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_guanghui_porcelain",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "广辉广彩传承基地广彩体验",
+   "name_en": "Canton Porcelain Painting at Guanghui",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+    ]
+   },
+   "official_url": "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在固定工坊了解广彩瓷绘与烧制。",
+   "intro_short_en": "Explore Canton porcelain painting at a dedicated workshop.",
+   "intro_long_zh": "广州文旅资料确认基地有展厅和技艺体验。想自己动手时查当天项目及成品领取办法。",
+   "intro_long_en": "Visit the studio to see how painted decoration is applied and fired. Confirm the steps visitors can try in the current session.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.114557,
+     "lng": 113.237921
+    },
+    "amap_id": "B0G3RCC7XP",
+    "amap_name": "广辉彩瓷非遗广彩体验馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_guangzhou_city_ich_workshop",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "广州市文化馆非遗展教活动",
+   "name_en": "Heritage Demonstrations at Guangzhou Cultural Centre",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html"
+    ]
+   },
+   "official_url": "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "workshop",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "园林式文化馆里看工艺展和配套活动。",
+   "intro_short_en": "Pair a craft exhibition with a scheduled activity at the cultural centre.",
+   "intro_long_zh": "市文化馆的非遗展示馆有专题展配套演出、讲座与体验。查当期项目后再选适合的活动。",
+   "intro_long_en": "Use the cultural centre’s programme to choose a hands-on or demonstration session alongside the heritage exhibition.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.075673,
+     "lng": 113.329381
+    },
+    "amap_id": "B0IR9AP58S",
+    "amap_name": "广州市文化馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_guangzhou_gray_moulding",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "广州灰塑展示中心技艺体验",
+   "name_en": "Grey Plaster Sculpture at the Guangzhou Display Centre",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+    ]
+   },
+   "official_url": "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "从岭南屋脊装饰认识灰塑。",
+   "intro_short_en": "See how Lingnan roof decorations are made in grey plaster.",
+   "intro_long_zh": "市文旅资料确认固定展示中心有不定期体验。是否能动手按场地活动安排。",
+   "intro_long_en": "Visit to see a craft used in historic buildings. Since making sessions are occasional, verify the programme first.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.120095,
+     "lng": 113.322146
+    },
+    "amap_id": "B0L2A721ZP",
+    "amap_name": "美泰广州体验中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_haisi_fu_dinner_show",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "黄埔《海丝赋》主题餐秀",
+   "name_en": "Maritime Silk Road Dinner Show in Huangpu",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": "黄埔区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html"
+    ]
+   },
+   "official_url": "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html",
+   "sources": [
+    "https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html",
+    "https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "show",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在黄埔体验海丝故事、音乐和用餐。",
+   "intro_short_en": "A dinner show in Huangpu built around Maritime Silk Road stories.",
+   "intro_long_zh": "黄埔区公布餐秀，结合表演、互动与餐饮。先查当期票是否含餐及哪些环节依赖中文。",
+   "intro_long_en": "Make an evening of a performance and meal in Huangpu. Read the event details for participation format and meal inclusions.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.076454,
+     "lng": 113.430724
+    },
+    "amap_id": "B0MGDCR7WR",
+    "amap_name": "海丝赋·餐秀",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_qixidi_incense_craft",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "花都七溪地制香体验",
+   "name_en": "Traditional Incense Making at Qixidi",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": "花都区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.lw.gov.cn/ywdt/jddt/content/post_11014612.html"
+    ]
+   },
+   "official_url": "https://www.lw.gov.cn/ywdt/jddt/content/post_11014612.html",
+   "sources": [
+    "https://www.lw.gov.cn/ywdt/jddt/content/post_11014612.html",
+    "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_10970560.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "craft",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在七溪地看香料植物、做香囊。",
+   "intro_short_en": "Discover aromatic plants and make a sachet at Qixidi.",
+   "intro_long_zh": "区政府活动记录介绍制香、香囊等环节。七溪地在花都，若想动手应核景区小程序的当日项目。",
+   "intro_long_en": "Explore incense materials at this Huadu site. Check which hands-on options the venue is offering on the day you go.",
+   "booking": null,
+   "booking_channel_zh": "七溪地景区官方小程序",
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": null,
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_shawan_music_piaose_heritage",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "沙湾古镇广东音乐与飘色文化",
+   "name_en": "Guangdong Music and Piaose Heritage at Shawan",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": "番禺区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://sw.gz.gov.cn/xxgk/jyta/content/post_10443423.html"
+    ]
+   },
+   "official_url": "https://sw.gz.gov.cn/xxgk/jyta/content/post_10443423.html",
+   "sources": [
+    "https://sw.gz.gov.cn/xxgk/jyta/content/post_10443423.html",
+    "https://huacheng.gz-cmc.com/pages/2026/04/19/eec8741c9d2e4365b0614f310db0c667.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "cultural_walk",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在沙湾老街认识广东音乐和飘色巡游。",
+   "intro_short_en": "Learn about Guangdong music and parade tableaux in Shawan.",
+   "intro_long_zh": "市政府有古镇常年音乐、飘色体验产品的记录。平日可看民俗展示，想参与需查排期。",
+   "intro_long_en": "Explore the heritage behind Shawan’s music and raised parade tableaux. Check the local programme if you want a performance or a costume session.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.900653,
+     "lng": 113.334288
+    },
+    "amap_id": "B0FFF06EOH",
+    "amap_name": "沙湾古镇",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_taigucang_dim_sum_diy",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "太古仓广州点心季手作课",
+   "name_en": "Dim Sum Workshops at Taigucang",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://huacheng.gz-cmc.com/pages/2026/09/13/398d539a6dce430a9b62ab19c9e5631b.html"
+    ]
+   },
+   "official_url": "https://huacheng.gz-cmc.com/pages/2026/09/13/398d539a6dce430a9b62ab19c9e5631b.html",
+   "sources": [
+    "https://huacheng.gz-cmc.com/pages/2026/09/13/398d539a6dce430a9b62ab19c9e5631b.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": null,
+   "subcategory": "cooking_class",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "广式虾饺、烧卖等节庆手作线索。",
+   "intro_short_en": "A seasonal opportunity to try making Cantonese dim sum.",
+   "intro_long_zh": "当届活动在太古仓码头东广场，由老字号餐饮参与。只有下一期公布后再推荐具体课程。",
+   "intro_long_en": "A previous season brought dim sum makers to the wharf. Wait for a new programme before planning around a class.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.088813,
+     "lng": 113.252802
+    },
+    "amap_id": "B0JK1RES0B",
+    "amap_name": "MAO Livehouse广州(太古仓店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_tianzi_carnival_market",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "backup",
+   "name_zh": "天字码头滨水市集",
+   "name_en": "Tianzi Pier Waterfront Market",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": null,
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://gwj.gz.gov.cn/ghzt/saggly/content/post_11092106.html"
+    ]
+   },
+   "official_url": "https://gwj.gz.gov.cn/ghzt/saggly/content/post_11092106.html",
+   "sources": [
+    "https://gwj.gz.gov.cn/ghzt/saggly/content/post_11092106.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "low",
+   "notes": "本届活动至2026-12-15，核对摊位及散客环节，过期移出推荐。",
+   "subcategory": "market",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "游船嘉年华档期内的码头市集。",
+   "intro_short_en": "Browse a temporary market at Tianzi Pier during the cruise carnival.",
+   "intro_long_zh": "港务局把码头列为滨水市集点位。嘉年华至12月15日，各日演出和摊位仍以活动公布为准。",
+   "intro_long_en": "Check the port authority’s listings for the market day you plan to visit. This cruise carnival edition runs to December 15, 2026.",
+   "booking": null,
+   "booking_channel_zh": null,
+   "duration_minutes": null,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.114806,
+     "lng": 113.271148
+    },
+    "amap_id": "B0I2PB0UEK",
+    "amap_name": "天字码头",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_exp_tianzi_floating_yum_cha",
+   "city": "guangzhou",
+   "category": "experience",
+   "tier": "main",
+   "name_zh": "天字码头「珠水信息」水上茶居",
+   "name_en": "Pearl River Floating Yum Cha from Tianzi Pier",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": null,
+   "address_en": null,
+   "district_zh": "越秀区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f"
+    ]
+   },
+   "official_url": "https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f",
+   "sources": [
+    "https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f",
+    "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "tea",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "边尝广式点心，边从船上看广州。",
+   "intro_short_en": "Have Cantonese dim sum on a Pearl River tea cruise.",
+   "intro_long_zh": "船票页将水上茶居列在天字码头去回的航线。同行者多时先核桌型、餐品和乘船要求。",
+   "intro_long_en": "Combine yum cha with a boat ride. Verify the pier, table arrangements and what the ticket includes before choosing a sailing.",
+   "booking": "required",
+   "booking_channel_zh": "珠江游船票页选择天字码头「珠水信息」",
+   "duration_minutes": 60,
+   "language_support": null,
+   "price_cny": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.114704,
+     "lng": 113.271155
+    },
+    "amap_id": "B00141QXU2",
+    "amap_name": "珠江夜游(天字码头)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_gz_f1925_taikoo",
    "city": "guangzhou",
    "category": "shopping",
@@ -33695,6 +34386,939 @@
    "intro_long_zh": "逛西关时可在这家店挑明信片，再盖一枚特色邮戳。按中文店名在恩宁路永庆坊片区定位。",
    "intro_long_en": "Pick a postcard and add a stamp at this shop in Xiguan. Use the full Chinese name when looking up this location.",
    "location": null,
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_0bf6bd774286",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行广州员村支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市员村二横路昌乐园10号地下",
+   "address_en": null,
+   "district_zh": "天河区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.119838,
+     "lng": 113.363044
+    },
+    "amap_id": "B00140AT27",
+    "amap_name": "中国银行(员村支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_28fff6afab72",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "广州南站到达厅旅游信息咨询中心",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市番禺区石壁街广州南站首层15号到达口附近",
+   "address_en": null,
+   "district_zh": "番禺区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "现场旅游信息咨询。",
+   "intro_short_en": "Get tourist information and on-site assistance.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "现场旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.15057,
+     "lng": 113.324278
+    },
+    "amap_id": "B0FFIA21YL",
+    "amap_name": "广州旅游信息咨询中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_38b28c5d058f",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "白云机场 T2 联合货币出发厅网点",
+   "name_en": "United Money Currency Exchange at Baiyun Airport T2 Departures",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市花都区白云机场 T2 出发厅三层 T23R39",
+   "address_en": null,
+   "district_zh": "花都区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf",
+   "sources": [
+    "https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "到白云机场T2三层出发厅T23R39换外币现钞。",
+   "intro_short_en": "Find the cash-exchange counter at unit T23R39 in Baiyun T2 departures.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "航站楼出发厅外币现钞兑换。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.39667,
+     "lng": 113.305866
+    },
+    "amap_id": "B0FFIMEFPA",
+    "amap_name": "广州白云国际机场T2航站楼",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_4d1b5d148a94",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行广州东晓南路支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市海珠区盈翠路1号101、3号101、5号101、7号101、9号101、11号之二101和11号之三101",
+   "address_en": null,
+   "district_zh": "海珠区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.067205,
+     "lng": 113.29803
+    },
+    "amap_id": "B0FFF3UVZX",
+    "amap_name": "中国银行(广州东晓南路支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_56750cb53835",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行广州南岸路支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市荔湾区南岸路45号101号房自编A040商铺",
+   "address_en": null,
+   "district_zh": "荔湾区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.132251,
+     "lng": 113.229699
+    },
+    "amap_id": "B0HGXSYYXZ",
+    "amap_name": "中国银行(广州南岸路支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_5d4b8f50eec2",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "花城广场旅游信息咨询中心",
+   "name_en": "Huacheng Square Tourist Information Center",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市天河区花城广场，广州市第二少年宫东面",
+   "address_en": null,
+   "district_zh": "天河区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_10585686.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_10585686.html",
+    "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "medium",
+   "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在花城广场第二少年宫东侧找旅游咨询点。",
+   "intro_short_en": "Find the visitor desk east of the Second Children’s Palace at Huacheng Square.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "旅游资讯和交通指引。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.118085,
+     "lng": 113.324604
+    },
+    "amap_id": "B0L12CUX2F",
+    "amap_name": "猎德现代化都市旅游区游客中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_5e7b26182ef7",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行广州云苑支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市白云区大金钟路金钟横路118、122号首层",
+   "address_en": null,
+   "district_zh": "白云区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.17032,
+     "lng": 113.270591
+    },
+    "amap_id": "B00140W7YK",
+    "amap_name": "中国银行(广州云苑支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_609579935475",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行广州国贸大厦支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市天河区林和西路1号首层",
+   "address_en": null,
+   "district_zh": "天河区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.141552,
+     "lng": 113.323181
+    },
+    "amap_id": "B00141J6R4",
+    "amap_name": "中国银行(国贸支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_87a9fe1ceaec",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "广州南站东广场旅游信息咨询中心",
+   "name_en": "Guangzhou South Railway Station East Plaza Tourist Information Center",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市番禺区石壁街广州南站东出口5号门",
+   "address_en": null,
+   "district_zh": "番禺区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "现场旅游信息咨询。",
+   "intro_short_en": "Get tourist information and on-site assistance.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "现场旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.15057,
+     "lng": 113.324278
+    },
+    "amap_id": "B0FFIA21YL",
+    "amap_name": "广州旅游信息咨询中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_9bc89f048495",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "白云机场 T2 广东方汇一层网点",
+   "name_en": "Fanghui Currency Exchange at Baiyun Airport T2 Level 1",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市花都区白云机场 T2 主楼一层 T21R12a",
+   "address_en": null,
+   "district_zh": "花都区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf",
+   "sources": [
+    "https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "白云机场T2主楼一层T21R12a设有现钞兑换柜台。",
+   "intro_short_en": "Use the currency exchange at unit T21R12a on level 1 of Baiyun T2.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "航站楼一层外币现钞兑换。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.39667,
+     "lng": 113.305866
+    },
+    "amap_id": "B0FFIMEFPA",
+    "amap_name": "广州白云国际机场T2航站楼",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_b21bd0e95743",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "会展中心码头旅游信息咨询中心",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市海珠区阅江中路382号会展中心码头",
+   "address_en": null,
+   "district_zh": "海珠区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "现场旅游信息咨询。",
+   "intro_short_en": "Get tourist information and on-site assistance.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "现场旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.104562,
+     "lng": 113.363287
+    },
+    "amap_id": "B0FFG7F041",
+    "amap_name": "会展中心码头",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_b7e3257abb93",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "北京路旅游信息咨询中心",
+   "name_en": "Beijing Road Tourist Information Center",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市越秀区北京路名盛广场西门前广场南侧",
+   "address_en": null,
+   "district_zh": "越秀区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "现场旅游信息咨询。",
+   "intro_short_en": "Get tourist information and on-site assistance.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "现场旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.122975,
+     "lng": 113.269175
+    },
+    "amap_id": "B0FFGJOU2I",
+    "amap_name": "广州旅游信息咨询中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_c7e7caa2da18",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行广州华南碧桂园支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市番禺区南村镇番禺大道北399号会所103号、105号",
+   "address_en": null,
+   "district_zh": "番禺区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_3.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_3.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.997866,
+     "lng": 113.358144
+    },
+    "amap_id": "B0MBA7AD8H",
+    "amap_name": "中银公益驿站(中国银行广州华南碧桂园支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_c9719e1ad951",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "白云机场 T2 广东方汇国际中转网点",
+   "name_en": "Fanghui Currency Exchange in the Baiyun Airport T2 Transit Hall",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市花都区白云机场 T2 国际转国际二层中转厅 T22R97A",
+   "address_en": null,
+   "district_zh": "花都区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf",
+   "sources": [
+    "https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "high",
+   "notes": null,
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "国际转国际时，在T2二层中转厅T22R97A可换现钞。",
+   "intro_short_en": "Find unit T22R97A on level 2 of Baiyun T2 for international-to-international transfers.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "国际转国际中转厅外币现钞兑换。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.397332,
+     "lng": 113.306099
+    },
+    "amap_id": "B0FFJ27TMO",
+    "amap_name": "广州白云国际机场T2航站楼乘坐中国民航飞机临时身份证明办理窗口",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_e0a5b307410a",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "广州火车东站旅游信息咨询中心",
+   "name_en": "Guangzhou East Railway Station Tourist Information Center",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市天河区广州东站到达层2号门附近",
+   "address_en": null,
+   "district_zh": "天河区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "现场旅游信息咨询。",
+   "intro_short_en": "Get tourist information and on-site assistance.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "现场旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.15057,
+     "lng": 113.324278
+    },
+    "amap_id": "B0FFIA21YL",
+    "amap_name": "广州旅游信息咨询中心",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_ed33d46cf3fa",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "南沙湿地景区问询中心",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市南沙区万顷沙镇南沙湿地景区正门",
+   "address_en": null,
+   "district_zh": "南沙区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html",
+   "sources": [
+    "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "位置见文旅局公开名录。名录未列现行营业时间。",
+   "subcategory": "visitor_center",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "现场旅游信息咨询。",
+   "intro_short_en": "Get tourist information and on-site assistance.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "现场旅游信息咨询。",
+   "needs_passport": null,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.801435,
+     "lng": 113.525178
+    },
+    "amap_id": "B0HDLCX6CY",
+    "amap_name": "南沙区",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gz_service_f1a559dc5596",
+   "city": "guangzhou",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行广州二沙岛支行",
+   "name_en": null,
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "广州市越秀区渔唱街5号101房",
+   "address_en": null,
+   "district_zh": "越秀区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_2.htm",
+   "sources": [
+    "https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_2.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-11-28",
+   "confidence": "medium",
+   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "intro_short_en": "Exchange foreign cash for RMB.",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 23.107569,
+     "lng": 113.3086
+    },
+    "amap_id": "B0GRKU5E5L",
+    "amap_name": "中国银行股份有限公司广州二沙岛支行",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",

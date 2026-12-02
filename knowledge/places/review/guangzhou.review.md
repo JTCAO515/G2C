@@ -1947,3 +1947,353 @@
 - 开放时间：—
 - 来源：https://ghzyj.gz.gov.cn/attachment/7/7872/7872490/2745309.pdf
 - [ ] accept　[ ] reject　[ ] edit：
+
+## F 线体验和便利设施补充审核
+
+共 40 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+
+### 第 11 批
+
+#### 广州白云国际机场T3航站楼出发大厅（便民寄存） · Baiyun Airport Terminal 3 Luggage Storage  `pl_gz_service_8ab91cc70925`
+- service/luggage · main · 分数 55 · 区未知
+- 高德：名称一致（广州白云国际机场T3航站楼，机场大道东888号广州白云国际机场，23.368651,113.321681）
+- 简介：到白云机场T3四层出发大厅D区后方，在失物招领柜台旁寄存行李。 / Find luggage storage next to lost and found behind Area D, T3 departures, level 4.
+- 开放时间：—
+- 来源：https://www.gbiac.net/guide/lost_found?urlKey=lost-found
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行广州东晓南路支行 · —  `pl_gz_service_4d1b5d148a94`
+- service/exchange · main · 分数 49 · 海珠区
+- 高德：名称一致（中国银行(广州东晓南路支行)，芳草轩南3门西70米(南洲地铁站D口步行240米)，23.067205,113.29803）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行广州南岸路支行 · —  `pl_gz_service_56750cb53835`
+- service/exchange · main · 分数 49 · 荔湾区
+- 高德：名称一致（中国银行(广州南岸路支行)，南岸路45号101房，23.132251,113.229699）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行广州云苑支行 · —  `pl_gz_service_5e7b26182ef7`
+- service/exchange · main · 分数 49 · 白云区
+- 高德：名称一致（中国银行(广州云苑支行)，大金钟路金钟横路118-122号，23.17032,113.270591）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州塔东广场（咨询） · Canton Tower Tourist Information Center  `pl_gz_service_9fbc5433fb2c`
+- service/visitor_center · main · 分数 47 · 海珠区
+- 高德：名称一致（广州塔-东广场，阅江西路222号广州塔首层，23.106236,113.325324）
+- 简介：从广州塔东广场到首层106B，向旅游信息咨询中心问本地线路。 / Ask for local travel information at unit 106B, ground floor by Canton Tower East Plaza.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_11107832.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 海心桥 · Canton Tower and Haixinsha Waterfront at Night  `pl_gz_exp_canton_tower_river_evening`
+- experience/night_tour · main · 分数 45 · 海珠区
+- 高德：名称一致（海心桥，滨江东路(地铁3号线APM线广州塔站A口步行430米)，23.107118,113.31951）
+- 简介：从广州塔旁走上海心桥，沿珠江到海心沙看夜景。 / Cross Haixin Bridge beside Canton Tower for an evening walk toward Haixinsha.
+- 开放时间：—
+- 来源：https://ghzyj.gz.gov.cn/zwgk/ztzl/qgchfxcr/d21gqgchfxcr/xccl/content/post_9834651.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 荔枝湾游船（永庆坊码头） · Xiguan Canal Boat on Lizhiwan  `pl_gz_exp_lizhiwan_canal_boat`
+- experience/boat_tour · main · 分数 45 · 荔湾区
+- 高德：名称一致（荔枝湾游船(永庆坊码头)，恩宁路吉祥坊1号民居旁(黄沙地铁站B口步行490米)，23.114548,113.239891）
+- 简介：在永庆坊二期码头找荔枝湾画舫，沿涌看西关桥景。 / Board at Yongqingfang for a canal ride under the footbridges of old Xiguan.
+- 开放时间：—
+- 来源：https://swj.gz.gov.cn/swyw/gqsw/content/post_11101098.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 永庆坊 · Enning Road Arcades and Heritage Walk  `pl_gz_exp_yongqing_arcades_craft_walk`
+- experience/cultural_walk · main · 分数 45 · 荔湾区
+- 高德：名称一致（永庆坊，恩宁路99号，23.114821,113.237495）
+- 简介：从恩宁路99号走进永庆坊，看骑楼与西关手艺。 / Start at 99 Enning Road for arcades and craft shops in Yongqing Fang.
+- 开放时间：—
+- 来源：https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9052456.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 字活活字印刷体验馆（永庆坊店） · Movable-Type Printing at Yong Qing Fang  `pl_gz_exp_yongqing_letterpress`
+- experience/craft · main · 分数 45 · 荔湾区
+- 高德：名称一致（字活活字印刷体验馆(永庆坊店)，恩宁路99号永庆坊内(北侧)，23.115183,113.237367）
+- 简介：在永庆坊的字活体验馆排字、滚墨，印一张自己的作品。 / Set movable type and make a print at the Zihuo workshop in Yongqingfang.
+- 开放时间：—
+- 来源：https://www.qb.gd.gov.cn/jrqx/content/post_315126.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州长隆国际大马戏 · Chimelong International Circus in Guangzhou  `pl_gz_exp_chimelong_circus`
+- experience/show · main · 分数 41 · 番禺区
+- 高德：名称相近（长隆国际大马戏，汉溪大道299号长隆国际大马戏，23.00342,113.331398）
+- 简介：在番禺长隆看马戏杂技，按选定场次进场。 / See acrobatics at the Chimelong circus in Panyu. Check the day’s showtime.
+- 开放时间：—
+- 来源：https://www.chimelong.com/gz/circus/
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 百脑汇即买即退集中退付点 · Buynow Guangzhou Central Tax Refund Counter  `pl_gz_service_51461e698ae7`
+- service/tax_refund · main · 分数 41 · 天河区
+- 高德：只是第一条结果，请核对（广州百脑汇店，天河路598号(岗顶地铁站C口步行90米)，23.134543,113.33985）
+- 简介：到天河路598号百脑汇一楼办理符合条件的购物退税。 / Ask about eligible shopping refunds on level 1 of Buynow at 598 Tianhe Road.
+- 开放时间：—
+- 来源：https://guangdong.chinatax.gov.cn/gdsw/gzsw_jcdt/2026-07/06/content_fcd90aca04614736a3f0ffcaf958471f.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行广州华南碧桂园支行 · —  `pl_gz_service_c7e7caa2da18`
+- service/exchange · main · 分数 41 · 番禺区
+- 高德：名称相近（中银公益驿站(中国银行广州华南碧桂园支行)，植地庄北约西环路与植地庄北约西环二路交叉口北460米，22.997866,113.358144）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_3.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广东省木偶艺术剧院木偶戏 · Guangdong Puppet Art Theatre Performances  `pl_gz_exp_guangdong_puppet_stage`
+- experience/show · main · 分数 37 · 海珠区
+- 高德：名称相近（广东省木偶艺术剧院，洪德路43-51号(同福西地铁站A口步行220米)，23.103891,113.252107）
+- 简介：到同福西附近的剧场看岭南木偶戏 / See Guangdong puppetry at a theatre near Tongfuxi
+- 开放时间：—
+- 来源：https://www.haizhu.gov.cn/gzhzwglt/gkmlpt/content/10/10961/post_10961637.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 白云机场 T2 联合货币出发厅网点 · United Money Currency Exchange at Baiyun Airport T2 Departures  `pl_gz_service_38b28c5d058f`
+- service/exchange · main · 分数 34 · 花都区
+- 高德：只是第一条结果，请核对（广州白云国际机场T2航站楼，机场大道东888号(机场北T2地铁站B口旁)，23.39667,113.305866）
+- 简介：到白云机场T2三层出发厅T23R39换外币现钞。 / Find the cash-exchange counter at unit T23R39 in Baiyun T2 departures.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 白云机场 T2 广东方汇一层网点 · Fanghui Currency Exchange at Baiyun Airport T2 Level 1  `pl_gz_service_9bc89f048495`
+- service/exchange · main · 分数 34 · 花都区
+- 高德：只是第一条结果，请核对（广州白云国际机场T2航站楼，机场大道东888号(机场北T2地铁站B口旁)，23.39667,113.305866）
+- 简介：白云机场T2主楼一层T21R12a设有现钞兑换柜台。 / Use the currency exchange at unit T21R12a on level 1 of Baiyun T2.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 白云机场 T2 广东方汇国际中转网点 · Fanghui Currency Exchange in the Baiyun Airport T2 Transit Hall  `pl_gz_service_c9719e1ad951`
+- service/exchange · main · 分数 34 · 花都区
+- 高德：只是第一条结果，请核对（广州白云国际机场T2航站楼乘坐中国民航飞机临时身份证明办理窗口，广州白云国际机场T2航站楼3F层，23.397332,113.306099）
+- 简介：国际转国际时，在T2二层中转厅T22R97A可换现钞。 / Find unit T22R97A on level 2 of Baiyun T2 for international-to-international transfers.
+- 开放时间：—
+- 来源：https://www.safe.gov.cn/guangdong/file/file/20260123/2f7d1aa0a6bc490b86d16be8e9879275.pdf
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州塔码头「吉祥舫」南越主题夜航 · Jixiang Cruise from Canton Tower Pier  `pl_gz_exp_jixiangfang_nanyue`
+- experience/night_tour · main · 分数 33 · 海珠区
+- 高德：只是第一条结果，请核对（广州塔码头，阅江西路222号广州塔东北侧珠江堤岸边，23.107407,113.327096）
+- 简介：从广州塔码头登吉祥舫，沿珠江看夜景和南越主题舞乐。 / Board Jixiang at Canton Tower Pier for river views and a Nanyue-themed show.
+- 开放时间：—
+- 来源：https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_10911009.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 天字码头「珠水信息」水上茶居 · Pearl River Floating Yum Cha from Tianzi Pier  `pl_gz_exp_tianzi_floating_yum_cha`
+- experience/tea · main · 分数 33 · 越秀区
+- 高德：只是第一条结果，请核对（珠江夜游(天字码头)，沿江中路200号省总工会对面(解放桥西侧100米处)，23.114704,113.271155）
+- 简介：边尝广式点心，边从船上看广州。 / Have Cantonese dim sum on a Pearl River tea cruise.
+- 开放时间：—
+- 来源：https://m.gzzjyy.net/ShipTicketList/ExternalShipSchedule?pierId=14&sid=2762a1038b4f480f9ed74b95dc292b1f
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行广州员村支行 · —  `pl_gz_service_0bf6bd774286`
+- service/exchange · main · 分数 33 · 天河区
+- 高德：只是第一条结果，请核对（中国银行(员村支行)，员村二横路昌乐园10号(员村地铁站C口步行440米)，23.119838,113.363044）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行广州国贸大厦支行 · —  `pl_gz_service_609579935475`
+- service/exchange · main · 分数 33 · 天河区
+- 高德：只是第一条结果，请核对（中国银行(国贸支行)，林和街道林和西路1号国贸大厦首层，23.141552,113.323181）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行广州二沙岛支行 · —  `pl_gz_service_f1a559dc5596`
+- service/exchange · main · 分数 33 · 越秀区
+- 高德：只是第一条结果，请核对（中国银行股份有限公司广州二沙岛支行，渔唱街5号101房，23.107569,113.3086）
+- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 开放时间：—
+- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_2.htm
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 花城广场旅游信息咨询中心 · Huacheng Square Tourist Information Center  `pl_gz_service_5d4b8f50eec2`
+- service/visitor_center · main · 分数 31 · 天河区
+- 高德：只是第一条结果，请核对（猎德现代化都市旅游区游客中心，花城汇南区(花城大道地铁站B口步行70米)，23.118085,113.324604）
+- 简介：在花城广场第二少年宫东侧找旅游咨询点。 / Find the visitor desk east of the Second Children’s Palace at Huacheng Square.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_10585686.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 粤剧艺术博物馆广福台展演 · Cantonese Opera at Guangfu Stage  `pl_gz_exp_guangfutai_cantonese_opera`
+- experience/show · main · 分数 29 · 荔湾区
+- 高德：只是第一条结果，请核对（粤剧艺术博物馆，恩宁路127号，23.115423,113.238235）
+- 简介：到粤剧艺术博物馆的水上戏台听粤剧粤曲。 / Listen to Cantonese opera at the museum’s stage by the water.
+- 开放时间：—
+- 来源：https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 黄埔《海丝赋》主题餐秀 · Maritime Silk Road Dinner Show in Huangpu  `pl_gz_exp_haisi_fu_dinner_show`
+- experience/show · main · 分数 28 · 黄埔区
+- 高德：只是第一条结果，请核对（海丝赋·餐秀，金洲北路175号之四(长洲地铁站C口步行230米)，23.076454,113.430724）
+- 简介：在黄埔体验海丝故事、音乐和用餐。 / A dinner show in Huangpu built around Maritime Silk Road stories.
+- 开放时间：—
+- 来源：https://www.hp.gov.cn/xwzx/bmdt/content/post_10748102.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 沙湾古镇广东音乐与飘色文化 · Guangdong Music and Piaose Heritage at Shawan  `pl_gz_exp_shawan_music_piaose_heritage`
+- experience/cultural_walk · main · 分数 28 · 番禺区
+- 高德：只是第一条结果，请核对（沙湾古镇，福北路2号，22.900653,113.334288）
+- 简介：在沙湾老街认识广东音乐和飘色巡游。 / Learn about Guangdong music and parade tableaux in Shawan.
+- 开放时间：—
+- 来源：https://sw.gz.gov.cn/xxgk/jyta/content/post_10443423.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 第 12 批
+
+#### 广州南站到达厅旅游信息咨询中心 · —  `pl_gz_service_28fff6afab72`
+- service/visitor_center · main · 分数 26 · 番禺区
+- 高德：只是第一条结果，请核对（广州旅游信息咨询中心，东站路1号广州东站F1层(广州东站地铁站I入口旁)，23.15057,113.324278）
+- 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州南站东广场旅游信息咨询中心 · Guangzhou South Railway Station East Plaza Tourist Information Center  `pl_gz_service_87a9fe1ceaec`
+- service/visitor_center · main · 分数 26 · 番禺区
+- 高德：只是第一条结果，请核对（广州旅游信息咨询中心，东站路1号广州东站F1层(广州东站地铁站I入口旁)，23.15057,113.324278）
+- 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 会展中心码头旅游信息咨询中心 · —  `pl_gz_service_b21bd0e95743`
+- service/visitor_center · main · 分数 26 · 海珠区
+- 高德：只是第一条结果，请核对（会展中心码头，琶洲街道阅江中路382号，23.104562,113.363287）
+- 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 北京路旅游信息咨询中心 · Beijing Road Tourist Information Center  `pl_gz_service_b7e3257abb93`
+- service/visitor_center · main · 分数 26 · 越秀区
+- 高德：只是第一条结果，请核对（广州旅游信息咨询中心，北京路一街238号天河城百货西门口旁，23.122975,113.269175）
+- 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州火车东站旅游信息咨询中心 · Guangzhou East Railway Station Tourist Information Center  `pl_gz_service_e0a5b307410a`
+- service/visitor_center · main · 分数 26 · 天河区
+- 高德：只是第一条结果，请核对（广州旅游信息咨询中心，东站路1号广州东站F1层(广州东站地铁站I入口旁)，23.15057,113.324278）
+- 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 南沙湿地景区问询中心 · —  `pl_gz_service_ed33d46cf3fa`
+- service/visitor_center · main · 分数 26 · 南沙区
+- 高德：只是第一条结果，请核对（南沙区，南沙区，22.801435,113.525178）
+- 简介：现场旅游信息咨询。 / Get tourist information and on-site assistance.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_7985830.html
+- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 花都七溪地制香体验 · Traditional Incense Making at Qixidi  `pl_gz_exp_qixidi_incense_craft`
+- experience/craft · main · 分数 25 · 花都区
+- 高德：高德没找到
+- 简介：在七溪地看香料植物、做香囊。 / Discover aromatic plants and make a sachet at Qixidi.
+- 开放时间：—
+- 来源：https://www.lw.gov.cn/ywdt/jddt/content/post_11014612.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广东省非遗馆手作工坊 · Hands-On Crafts at Guangdong’s Heritage Museum  `pl_gz_exp_guangdong_ich_workshops`
+- experience/workshop · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（九曜非遗手工作坊，北京街道教育路九曜坊32号1层，23.122291,113.266174）
+- 简介：在馆内按排期选香云纱或通草画等活动。 / Look for traditional dyeing or pith painting at the museum.
+- 开放时间：—
+- 来源：https://ghzyj.gz.gov.cn/sjb/xw/gzdt/content/post_10285370.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广辉广彩传承基地广彩体验 · Canton Porcelain Painting at Guanghui  `pl_gz_exp_guanghui_porcelain`
+- experience/craft · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（广辉彩瓷非遗广彩体验馆，恩宁路121号101房(粤剧艺术博物馆西南门旁)，23.114557,113.237921）
+- 简介：在固定工坊了解广彩瓷绘与烧制。 / Explore Canton porcelain painting at a dedicated workshop.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州市文化馆非遗展教活动 · Heritage Demonstrations at Guangzhou Cultural Centre  `pl_gz_exp_guangzhou_city_ich_workshop`
+- experience/workshop · main · 分数 23 · 区未知
+- 高德：只是第一条结果，请核对（广州市文化馆，新滘中路288号，23.075673,113.329381）
+- 简介：园林式文化馆里看工艺展和配套活动。 / Pair a craft exhibition with a scheduled activity at the cultural centre.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/gkmlpt/content/10/10399/post_10399523.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 陈家祠非遗手作课 · Hands-On Heritage at Chen Clan Ancestral Hall  `pl_gz_exp_chen_clan_craft_session`
+- experience/craft · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（赵家狮非遗生活馆，恩宁路123-125号，23.114498,113.237969）
+- 简介：从祠堂装饰延伸到广彩或广绣手作。 / Look for scheduled craft sessions after visiting the ancestral hall.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/gkmlpt/content/11/11009/post_11009341.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 扶胥古运河《扶胥夜画》 · Fuxu Night Picture on the Old Canal  `pl_gz_exp_fuxu_night_water_screen`
+- experience/show · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（扶胥古运河遗址(广州市黄埔区)，南岗西路392号古榕树公园，23.084089,113.557101）
+- 简介：黄埔古运河的水幕与实景演艺线索。 / A canal-side water-screen performance lead in Huangpu.
+- 开放时间：—
+- 来源：https://www.hp.gov.cn/xwzx/zwyw/tpyw/content/post_11032140.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 广州灰塑展示中心技艺体验 · Grey Plaster Sculpture at the Guangzhou Display Centre  `pl_gz_exp_guangzhou_gray_moulding`
+- experience/craft · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（美泰广州体验中心，花城大道85号高德置地春广场A座3206，23.120095,113.322146）
+- 简介：从岭南屋脊装饰认识灰塑。 / See how Lingnan roof decorations are made in grey plaster.
+- 开放时间：—
+- 来源：https://wglj.gz.gov.cn/gzdt/wlzc/content/post_8670226.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 太古仓广州点心季手作课 · Dim Sum Workshops at Taigucang  `pl_gz_exp_taigucang_dim_sum_diy`
+- experience/cooking_class · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（MAO Livehouse广州(太古仓店)，革新路124号太古仓54汇4号仓，23.088813,113.252802）
+- 简介：广式虾饺、烧卖等节庆手作线索。 / A seasonal opportunity to try making Cantonese dim sum.
+- 开放时间：—
+- 来源：https://huacheng.gz-cmc.com/pages/2026/09/13/398d539a6dce430a9b62ab19c9e5631b.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 天字码头滨水市集 · Tianzi Pier Waterfront Market  `pl_gz_exp_tianzi_carnival_market`
+- experience/market · backup · 分数 15 · 区未知
+- 高德：只是第一条结果，请核对（天字码头，天字广场西门东100米，23.114806,113.271148）
+- 简介：游船嘉年华档期内的码头市集。 / Browse a temporary market at Tianzi Pier during the cruise carnival.
+- 开放时间：—
+- 来源：https://gwj.gz.gov.cn/ghzt/saggly/content/post_11092106.html
+- 提醒：no address: verify the point of arrival before accepting
+- [ ] accept　[ ] reject　[ ] edit：
