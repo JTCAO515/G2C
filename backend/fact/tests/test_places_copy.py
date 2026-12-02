@@ -86,3 +86,17 @@ def test_missing_oversized_or_duplicate_key_copy_fails_closed(tmp_path):
     path.write_text(path.read_text(encoding='utf-8').replace('"version"', '"version": "x", "version"', 1), encoding='utf-8')
     with pytest.raises(FactFailure):
         places.load_city('beijing', path)
+
+
+def test_new_city_copy_can_be_loaded_and_selects_new_categories(tmp_path):
+    city = 'xian'
+    experience = {
+        'id': 'pl_xa_craft', 'city': city, 'category': 'experience', 'rank': 1,
+        'name_zh': '工艺课', 'name_en': 'Craft Class', 'aliases_zh': [], 'aliases_en': [],
+    }
+    service = {**experience, 'id': 'pl_xa_locker', 'category': 'service',
+               'name_zh': '寄存柜', 'name_en': 'Luggage Lockers'}
+    path = write(tmp_path, _doc(city=city, places=[experience, service]), 'places_xian.v1.json')
+    copy = places.load_city(city, path)
+    assert places.by_category(copy, 'experience') == [experience]
+    assert places.by_category(copy, 'service') == [service]

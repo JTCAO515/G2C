@@ -25,6 +25,8 @@ COMPLETE_FIELDS = {
     'shopping': ('hours_zh', 'nearest_metro', 'address_zh', 'address_en', 'official_url'),
     'hotel': ('address_zh', 'address_en', 'star', 'price_band', 'foreign_service', 'nearest_metro', 'official_url'),
     'hub': ('to_city_zh', 'to_city_en', 'terminals', 'foreigner_tips_zh', 'official_url'),
+    'experience': ('address_zh', 'hours_zh', 'booking', 'booking_channel_zh', 'duration_minutes', 'official_url'),
+    'service': ('address_zh', 'hours_zh', 'services_zh', 'needs_passport', 'english_support', 'official_url'),
 }
 
 
