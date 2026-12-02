@@ -3,6 +3,10 @@ import Testing
 @testable import CJLioUser
 
 struct LioRedesignAssetsTests {
+    @Test func bundleLoadsTheRegisteredFixture() {
+        #expect(LioRedesignAssets.asset(id: "fixture.ra1.placeholder")?.asset == "RDAssetFixture")
+    }
+
     @Test func manifestRejectsAmbiguousAssetName() throws {
         let valid = #"""
         [{

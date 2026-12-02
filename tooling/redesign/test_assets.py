@@ -47,6 +47,8 @@ class RedesignAssetTests(unittest.TestCase):
         cases = (
             ('[{"asset": "RDMissingArtwork", ' + valid[1:] + ']', "duplicate artwork JSON key"),
             ('[{"unused": NaN, ' + valid[1:] + ']', "non-finite artwork JSON number"),
+            (json.dumps([{**self.row, "prompt": "\ud800"}]), "invalid artwork JSON scalar"),
+            ('[{"unused": 1e999, ' + valid[1:] + ']', "invalid artwork JSON scalar"),
         )
         for manifest, error in cases:
             with self.subTest(error=error):
@@ -57,6 +59,12 @@ class RedesignAssetTests(unittest.TestCase):
     def test_missing_resource(self):
         self.image.unlink()
         with self.assertRaisesRegex(ValueError, "missing image file"):
+            validate(self.resources)
+
+    def test_asset_groups_keep_flat_lookup_names(self):
+        group_metadata = self.imageset.parent / "Contents.json"
+        group_metadata.write_text(json.dumps({"properties": {"provides-namespace": True}}))
+        with self.assertRaisesRegex(ValueError, "namespaced asset catalog group"):
             validate(self.resources)
 
     def test_unregistered_resource(self):
