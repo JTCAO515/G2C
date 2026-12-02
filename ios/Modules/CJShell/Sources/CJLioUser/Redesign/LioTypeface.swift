@@ -41,15 +41,15 @@ extension LioTheme {
             self == .showCardZH ? 24.0 / 34 : 1
         }
 
-        func font(heroSize: CGFloat) -> Font {
-            let semibold = "PingFangSC-Semibold"
+        func font(heroSize: CGFloat, text: String?) -> Font {
+            func displayFontName() -> String { LioRedesignFont.fontName(for: text) }
             switch self {
             case .hanziHero:
-                return .custom(semibold, fixedSize: min(heroSize, Self.hanziHeroMaximum))
+                return .custom(displayFontName(), fixedSize: min(heroSize, Self.hanziHeroMaximum))
             case .hanziTitle:
-                return .custom(semibold, size: 28, relativeTo: .title)
+                return .custom(displayFontName(), size: 28, relativeTo: .title)
             case .hanziStop:
-                return .custom(semibold, size: 17, relativeTo: .headline)
+                return .custom(displayFontName(), size: 17, relativeTo: .headline)
             case .displayEN: return .system(.title2, design: .serif, weight: .semibold)
             case .pageTitle: return .system(.largeTitle, design: .serif, weight: .bold)
             case .section: return .system(.title3, weight: .semibold)
@@ -59,11 +59,11 @@ extension LioTheme {
             case .meta: return .footnote
             case .kicker: return .system(.caption, weight: .semibold)
             case .timeMono: return .footnote.monospacedDigit()
-            case let .sealText(size): return .custom(semibold, fixedSize: Self.sealTextSize(size))
+            case let .sealText(size): return .custom(displayFontName(), fixedSize: Self.sealTextSize(size))
             case .sealSub: return .system(size: 9, weight: .semibold)
-            case let .glyph(diameter): return .custom(semibold, fixedSize: diameter * 0.56)
-            case .showCardZH: return .custom(semibold, size: 34, relativeTo: .largeTitle)
-            case .showCardAddr: return .custom(semibold, size: 20, relativeTo: .title3)
+            case let .glyph(diameter): return .custom(displayFontName(), fixedSize: diameter * 0.56)
+            case .showCardZH: return .custom(LioRedesignFont.fallbackName, size: 34, relativeTo: .largeTitle)
+            case .showCardAddr: return .custom(LioRedesignFont.fallbackName, size: 20, relativeTo: .title3)
             case .showCardPolite: return .custom("PingFangSC-Regular", size: 17, relativeTo: .body)
             }
         }
@@ -72,11 +72,12 @@ extension LioTheme {
 
 private struct LioTypefaceModifier: ViewModifier {
     let role: LioTheme.Typeface
+    let text: String?
     @ScaledMetric(relativeTo: .largeTitle) private var heroSize = LioTheme.Typeface.hanziHeroSize
 
     func body(content: Content) -> some View {
         content
-            .font(role.font(heroSize: heroSize))
+            .font(role.font(heroSize: heroSize, text: text))
             .lineSpacing(role.lineSpacing)
             .tracking(role.tracking)
             .minimumScaleFactor(role.minimumScaleFactor)
@@ -84,7 +85,8 @@ private struct LioTypefaceModifier: ViewModifier {
 }
 
 extension View {
-    public func lioTypeface(_ role: LioTheme.Typeface) -> some View {
-        modifier(LioTypefaceModifier(role: role))
+    /// Pass the entire displayed string to use the bundled font when every character is covered.
+    public func lioTypeface(_ role: LioTheme.Typeface, text: String? = nil) -> some View {
+        modifier(LioTypefaceModifier(role: role, text: text))
     }
 }

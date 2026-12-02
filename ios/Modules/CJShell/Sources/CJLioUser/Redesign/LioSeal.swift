@@ -53,7 +53,7 @@ public struct LioSeal: View {
             switch mark {
             case let .text(text):
                 Text(verbatim: text)
-                    .lioTypeface(.sealText(size))
+                    .lioTypeface(.sealText(size), text: text)
                     .fixedSize()
             case let .eyes(state):
                 LioEyes(state: state, size: .large, palette: .onVermilion)
