@@ -19,6 +19,10 @@ type Provider = {
   // How a thinking depth is written, for providers that can cap the reasoning length. Without it, any depth other
   // than "off" is plain "thinking on".
   depthBody?: (depth: Depth) => Record<string, unknown>;
+  // What each depth means at this provider, for labels; a depth missing here is not offered for its models.
+  depthNames?: Partial<Record<Depth, string>>;
+  // What a contestant with thinking off but no depth gets: without a thinkingBody the model keeps its own default.
+  offMeans?: string;
 };
 
 /** Thinking depth for the depth trial: off, or a capped / uncapped amount of reasoning before the answer. */
@@ -35,31 +39,49 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
     thinkingBody: (thinking) => ({ enable_thinking: thinking }),
     depthBody: (depth) => depth === 'off' ? { enable_thinking: false }
       : depth === 'high' ? { enable_thinking: true } : { enable_thinking: true, thinking_budget: DASHSCOPE_BUDGET[depth] },
+    depthNames: { off: '不思考', low: '思考 1024', medium: '思考 4096', high: '思考不限' },
+    offMeans: '不思考',
   },
   deepseek: {
-    // V4 Pro and Flash think by default (about 1,100 and 700 reasoning tokens per reply on 2026-12-02); "off" has
-    // to be sent explicitly.
+    // V4 Pro and Flash think by default at effort "high" (about 1,100 and 700 reasoning tokens per reply on
+    // 2026-12-02). Effort levels are low / high / max (changelog, August 2026); off is thinking.type disabled.
+    // Contestants without a depth keep the default, so the existing references are unchanged.
     id: 'deepseek', name: 'DeepSeek', keyEnv: 'DEEPSEEK_API_KEY', baseEnv: 'DEEPSEEK_BASE_URL',
     defaultBase: 'https://api.deepseek.com', console: 'https://platform.deepseek.com/',
-    thinkingBody: (thinking) => ({ thinking: { type: thinking ? 'enabled' : 'disabled' } }),
+    depthBody: (depth) => depth === 'off' ? { thinking: { type: 'disabled' } }
+      : { thinking: { type: 'enabled' }, reasoning_effort: { low: 'low', medium: 'high', high: 'max' }[depth] },
+    depthNames: { off: '不思考', low: '思考 low', medium: '思考 high（默认）', high: '思考 max' },
+    offMeans: '默认思考（high）',
   },
   volcengine: {
     id: 'volcengine', name: '火山方舟（豆包）', keyEnv: 'ARK_API_KEY', baseEnv: 'ARK_BASE_URL',
     defaultBase: 'https://ark.cn-beijing.volces.com/api/v3', console: 'https://console.volcengine.com/ark',
     thinkingBody: (thinking) => ({ thinking: { type: thinking ? 'enabled' : 'disabled' } }),
+    // Seed 2.1 takes reasoning_effort (Chat API, top level); "deep thinking" docs, read 2026-12-02.
+    depthBody: (depth) => depth === 'off' ? { thinking: { type: 'disabled' } } : { thinking: { type: 'enabled' }, reasoning_effort: depth },
+    depthNames: { off: '不思考', low: '思考 low', medium: '思考 medium', high: '思考 high' },
+    offMeans: '不思考',
   },
   zhipu: {
-    // GLM-5.3 always thinks and does not accept "disabled", so no thinking field is sent.
+    // GLM-5.3 always thinks and refuses thinking.type "disabled" (Z.ai docs), so there is no "off". Its depth is
+    // reasoning_effort, which Zhipu documents for GLM-5.2 and later.
     id: 'zhipu', name: '智谱（GLM）', keyEnv: 'ZHIPU_API_KEY', baseEnv: 'ZHIPU_BASE_URL',
     defaultBase: 'https://open.bigmodel.cn/api/paas/v4', console: 'https://bigmodel.cn/',
+    depthBody: (depth) => (depth === 'off' ? {} : { reasoning_effort: depth }),
+    depthNames: { low: '思考 low', medium: '思考 medium', high: '思考 high' },
+    offMeans: '默认思考（关不掉）',
   },
   openai: {
     id: 'openai', name: 'OpenAI（ChatGPT）', keyEnv: 'OPENAI_API_KEY', baseEnv: 'OPENAI_BASE_URL',
     defaultBase: 'https://api.openai.com/v1', console: 'https://platform.openai.com/',
+    depthNames: { low: '推理 low（最低）', medium: '推理 medium', high: '推理 high' },
+    offMeans: '最低推理（low）',
   },
   google: {
     id: 'google', name: 'Google（Gemini）', keyEnv: 'GOOGLE_GENERATIVE_AI_API_KEY', baseEnv: 'GOOGLE_BASE_URL',
     defaultBase: 'https://generativelanguage.googleapis.com/v1beta', console: 'https://aistudio.google.com/',
+    depthNames: { off: '最少思考（minimal）', low: '思考 low', medium: '思考 medium', high: '思考 high' },
+    offMeans: '默认思考',
   },
 };
 
@@ -111,6 +133,15 @@ export function thinkingFields(providerId: ProviderId, thinking: boolean | undef
 
 type Options = Record<string, Record<string, JSONValue>>;
 
+/** What a contestant's thinking setting actually is at its provider, e.g. "max", "不思考", "默认思考（high）". */
+export function thinkingMode(model: string, thinking: boolean, depth: Depth | null): string {
+  const { provider } = splitModel(model);
+  if (!provider) return depth ? DEPTHS[depth] : thinking ? '思考' : '不思考';
+  if (depth) return provider.depthNames?.[depth] ?? DEPTHS[depth];
+  if (thinking) return provider.id === 'openai' ? '推理 high' : '思考（默认档）';
+  return provider.offMeans ?? '默认';
+}
+
 export function languageModel(model: string, thinking: boolean | undefined, depth?: Depth | null): {
   model: LanguageModel; reasoning?: Reasoning; reasoningHeadroom: number; providerOptions?: Options;
 } {
@@ -134,14 +165,16 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
     };
   }
   if (provider.id === 'google') {
-    const reasoning: Reasoning = depth ? (depth === 'off' ? 'provider-default' : depth) : thinking ? 'high' : 'provider-default';
-    // Gemini 3.5 Flash thinks by default (about 1,000 tokens per reply on 2026-12-02). Google's switch for "no
-    // thinking" on 3.x and 4 is thinkingLevel "minimal" (its docs: it may still reason a little on hard prompts).
-    const off = depth ? depth === 'off' : thinking === false;
-    return {
-      model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning, reasoningHeadroom: 0,
-      ...(off ? { providerOptions: { google: { thinkingConfig: { thinkingLevel: 'minimal' } } } } : {}),
-    };
+    // A depth is sent as Google's thinkingLevel (minimal / low / medium / high on 3.5 Flash and 4 Argon; minimal is
+    // its "no thinking", which may still reason a little on hard prompts). Without a depth the model keeps its
+    // default (3.5 Flash thinks about 1,000 tokens per reply), or "high" when thinking is on.
+    if (depth) {
+      return {
+        model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoningHeadroom: 0,
+        providerOptions: { google: { thinkingConfig: { thinkingLevel: depth === 'off' ? 'minimal' : depth } } },
+      };
+    }
+    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default', reasoningHeadroom: 0 };
   }
   const compatible = createOpenAICompatible({
     name: provider.id,

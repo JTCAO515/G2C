@@ -1,14 +1,16 @@
 import Link from 'next/link';
 import { PRODUCTION_MODEL } from '@/lib/config';
 import { q } from '@/lib/db';
+import { DEFAULT_WEIGHTS, MIN_SAMPLES, paretoFront, recommend, value, type Weights } from '@/lib/plan';
 import { costCny, PRICES, priceFor } from '@/lib/pricing';
+import { thinkingMode, type Depth } from '@/lib/providers';
 import { fmt, when } from '../../ui';
 
 // Speed and cost of each model on the same prompt (p-baseline), per reply. Answers recorded before turn_ms existed
 // take their whole-conversation time divided by the number of turns; time to first character exists only for
 // answers recorded since replies are streamed.
 type ModelRow = {
-  model: string; thinking: boolean; n: number; score: number | null;
+  model: string; thinking: boolean; depth: Depth | null; n: number; score: number | null;
   p50: number | null; p90: number | null; ttft50: number | null; ttft90: number | null; ttft_n: number;
   slow: number; out_turn: number | null; in_turn: number | null; reasoning_turn: number | null; cached_turn: number | null; tps: number | null;
 };
@@ -32,29 +34,31 @@ function slowReason(r: SlowRow): string {
   return r.first_token_ms === null ? '无首字数据' : '—';
 }
 
-export default async function SpeedPage({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
-  const { days = '7' } = await searchParams;
+export default async function SpeedPage({ searchParams }: { searchParams: Promise<{ days?: string; t?: string; c?: string }> }) {
+  const { days = '7', t, c } = await searchParams;
   const window = Math.max(1, Math.min(90, Number(days) || 7));
+  const weight = (raw: string | undefined, fallback: number) => (raw !== undefined && raw !== '' && Number.isFinite(Number(raw)) ? Math.max(0, Number(raw)) : fallback);
+  const weights: Weights = { perSecond: weight(t, DEFAULT_WEIGHTS.perSecond), perCent: weight(c, DEFAULT_WEIGHTS.perCent) };
   const since = new Date(Date.now() - (window - 1) * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
   const perTurn = `greatest(1, coalesce(a.turns, jsonb_array_length(qn.turns)))`;
   const turnMs = `coalesce(a.turn_ms, a.latency_ms / ${perTurn})`;
   const [models, slow, spend] = await Promise.all([
     q<ModelRow>(
       `with x as (
-         select c.model, c.thinking, a.composite, ${turnMs} as turn_ms, a.first_token_ms,
+         select c.model, c.thinking, c.depth, a.composite, ${turnMs} as turn_ms, a.first_token_ms,
            a.output_tokens::float / ${perTurn} as out_turn, a.input_tokens::float / ${perTurn} as in_turn,
            a.reasoning_tokens::float / ${perTurn} as reasoning_turn, a.cached_tokens::float / ${perTurn} as cached_turn
          from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
          join contestants c on c.id = a.contestant_id
          where a.error is null and a.latency_ms is not null and c.prompt_id = 'p-baseline'
            and a.created_at > now() - make_interval(days => $1))
-       select model, thinking, count(*)::int as n, avg(composite) as score,
+       select model, thinking, depth, count(*)::int as n, avg(composite) as score,
          percentile_cont(0.5) within group (order by turn_ms) as p50, percentile_cont(0.9) within group (order by turn_ms) as p90,
          percentile_cont(0.5) within group (order by first_token_ms) as ttft50, percentile_cont(0.9) within group (order by first_token_ms) as ttft90,
          count(first_token_ms)::int as ttft_n, avg(case when turn_ms >= ${SLOW_MS} then 1.0 else 0 end) as slow,
          avg(out_turn) as out_turn, avg(in_turn) as in_turn, avg(reasoning_turn) as reasoning_turn, avg(cached_turn) as cached_turn,
          avg(case when first_token_ms is not null and turn_ms > first_token_ms + 200 then out_turn / ((turn_ms - first_token_ms) / 1000.0) end) as tps
-       from x group by model, thinking`,
+       from x group by model, thinking, depth`,
       [window]),
     q<SlowRow>(
       `select r.id as round_id, c.label, c.model, c.thinking, ${turnMs} as turn_ms, a.first_token_ms,
@@ -71,10 +75,28 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
       [since]),
   ]);
 
-  const rows = models.map((m) => ({
+  const priced = models.map((m) => ({
     ...m,
+    key: `${m.model}|${m.thinking}|${m.depth ?? ''}`,
+    mode: thinkingMode(m.model, m.thinking, m.depth),
+    score: m.score === null ? null : Number(m.score),
+    seconds: m.p50 === null ? null : Number(m.p50) / 1000,
     cost: m.in_turn === null || m.out_turn === null ? null : costCny(m.model, m.in_turn, m.out_turn, m.cached_turn ?? 0),
-  })).sort((a, b) => (a.p50 ?? Infinity) - (b.p50 ?? Infinity));
+  }));
+  // Options for the plan: every model × thinking level with a score and a time.
+  const options = priced.filter((m) => m.score !== null && m.seconds !== null).map((m) => ({ ...m, score: m.score!, seconds: m.seconds! }));
+  const front = paretoFront(options.filter((o) => o.n >= MIN_SAMPLES));
+  const live = options.find((o) => o.model === PRODUCTION_MODEL && !o.thinking && !o.depth);
+  const picks = recommend(options, live?.score ?? null, weights);
+  const valueOf = new Map(options.map((o) => [o.key, value(o, weights)]));
+  const rows = priced.sort((a, b) => (valueOf.get(b.key) ?? -Infinity) - (valueOf.get(a.key) ?? -Infinity));
+  const name = (o: { model: string; mode: string }) => `${o.model.replace(/^[^/]+\//, '')} · ${o.mode}`;
+  const pickCards: [string, string, (typeof options)[number] | undefined][] = [
+    ['综合最优', `效益分最高`, picks.best],
+    ['质量最高', '综合分最高', picks.quality],
+    ['最快', '不低于现役分数里单轮最快', picks.fastest],
+    ['最省', '不低于现役分数里单次最便宜', picks.cheapest],
+  ];
   const spendRows = spend.map((s) => ({ ...s, cost: costCny(s.model, Number(s.input_tokens), Number(s.output_tokens)) }));
   const spendTotal = spendRows.reduce((sum, s) => sum + (s.cost ?? 0), 0);
 
@@ -86,12 +108,38 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
         范围：{[1, 7, 30].map((d) => <a key={d} href={`/speed?days=${d}`} style={{ marginLeft: 8 }}>{d} 天</a>)}
       </p>
 
-      <h2>模型对比</h2>
+      <h2>最优方案</h2>
+      <div className="metrics">
+        {pickCards.map(([title, rule, o]) => (
+          <div className="metric" key={title}>
+            <div className="k">{title}</div>
+            <div className="v" style={{ fontSize: 16 }}>{o ? name(o) : '样本不足'}</div>
+            <div className="small muted">
+              {o ? `${fmt(o.score)} 分 · ${o.seconds.toFixed(1)} 秒 · ${yuan(o.cost)}` : `每项至少 ${MIN_SAMPLES} 条`}<br />{rule}
+            </div>
+          </div>
+        ))}
+      </div>
+      <form className="small" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 8 }}>
+        <input type="hidden" name="days" value={window} />
+        <span className="muted">效益分 = 综合分 − 单轮每秒扣</span>
+        <input type="number" name="t" step="0.1" min="0" defaultValue={weights.perSecond} style={{ width: 70 }} />
+        <span className="muted">分 − 单次每 1 分钱扣</span>
+        <input type="number" name="c" step="0.1" min="0" defaultValue={weights.perCent} style={{ width: 70 }} />
+        <span className="muted">分</span>
+        <button type="submit">重算</button>
+      </form>
+      <p className="small muted">
+        现役：{live ? `${fmt(live.score)} 分 · ${live.seconds.toFixed(1)} 秒 · ${yuan(live.cost)}` : '—'}。
+        “前沿”= 没有别的组合在分数、速度、费用上都不差且至少一项更好。样本少于 {MIN_SAMPLES} 条的组合不参与前沿和推荐。
+      </p>
+
+      <h2>模型 × 思考档位</h2>
       <div style={{ overflowX: 'auto' }}>
-        <table style={{ minWidth: 1100 }}>
+        <table style={{ minWidth: 1180 }}>
           <thead>
             <tr>
-              <th>模型</th><th className="num">样本</th><th className="num">综合分</th>
+              <th>模型 · 思考</th><th className="num">样本</th><th className="num">综合分</th><th className="num">效益分</th>
               <th className="num">首字 p50</th><th className="num">首字 p90</th><th className="num">单轮 p50</th><th className="num">单轮 p90</th>
               <th className="num">≥10 秒</th><th className="num">生成速度</th><th className="num">输出 token</th><th className="num">思考 token</th>
               <th className="num">单次费用</th><th className="num">千次费用</th>
@@ -99,14 +147,16 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
           </thead>
           <tbody>
             {rows.map((m) => (
-              <tr key={`${m.model}${m.thinking}`}>
+              <tr key={m.key}>
                 <td>
-                  {m.model.replace(/^[^/]+\//, '')}{m.thinking ? ' · 思考' : ''}
-                  {m.model === PRODUCTION_MODEL && !m.thinking && <span className="tag good" style={{ marginLeft: 6 }}>现役</span>}
+                  {name(m)}
+                  {m.model === PRODUCTION_MODEL && !m.thinking && !m.depth && <span className="tag good" style={{ marginLeft: 6 }}>现役</span>}
+                  {front.has(m.key) && <span className="tag" style={{ marginLeft: 6 }}>前沿</span>}
                   {priceFor(m.model)?.estimate && <span className="tag" style={{ marginLeft: 6 }} title="单价来自第三方">估价</span>}
                 </td>
                 <td className="num">{m.n}</td>
                 <td className="num">{fmt(m.score)}</td>
+                <td className="num">{valueOf.has(m.key) ? fmt(valueOf.get(m.key), 1) : '—'}</td>
                 <td className="num">{sec(m.ttft50)}{m.ttft_n > 0 && m.ttft_n < m.n && <div className="small muted">{m.ttft_n} 条</div>}</td>
                 <td className="num">{sec(m.ttft90)}</td>
                 <td className="num">{sec(m.p50)}</td>
@@ -119,7 +169,7 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
                 <td className="num">{m.cost === null ? '—' : `¥${(m.cost * 1000).toFixed(2)}`}</td>
               </tr>
             ))}
-            {!rows.length && <tr><td colSpan={13} className="muted">暂无数据。</td></tr>}
+            {!rows.length && <tr><td colSpan={14} className="muted">暂无数据。</td></tr>}
           </tbody>
         </table>
       </div>
