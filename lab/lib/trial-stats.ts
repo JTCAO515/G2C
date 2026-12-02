@@ -22,11 +22,11 @@ export type Pair = {
 
 export type Verdict = 'insufficient' | 'adopt' | 'costly' | 'worse' | 'same';
 export const VERDICT_TEXT: Record<Verdict, [string, string]> = {
-  insufficient: ['还没比够', ''],
+  insufficient: ['样本不足', ''],
   adopt: ['建议采用', 'good'],
-  costly: ['更好但代价太大', 'warn'],
+  costly: ['更好但代价超标', 'warn'],
   worse: ['更差', 'bad'],
-  same: ['看不出差别', ''],
+  same: ['无明显差异', ''],
 };
 
 const mean = (xs: number[]) => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null);
@@ -64,18 +64,18 @@ export function summarize(pairs: Pair[], dimKeys: string[]): TrialSummary {
   let verdict: Verdict;
   let why: string;
   if (n < R.minPairs) {
-    verdict = 'insufficient'; why = `比了 ${n} / ${R.minPairs} 次`;
+    verdict = 'insufficient'; why = `配对 ${n} / ${R.minPairs} 轮`;
   } else if (high !== null && high < 0) {
-    verdict = 'worse'; why = '可信范围整个低于原版';
+    verdict = 'worse'; why = '95% 区间整体低于基线';
   } else if (delta !== null && low !== null && delta >= R.adoptDelta && low > 0) {
     const problems: string[] = [];
-    if ((dims.accuracy ?? 0) < -R.maxAccuracyDrop) problems.push(`准确靠谱降了 ${(-dims.accuracy!).toFixed(2)}`);
-    if ((extra ?? 0) > R.maxExtraSeconds) problems.push(`每次多等 ${extra!.toFixed(1)} 秒`);
-    if ((tokenRatio ?? 1) > R.maxCostRatio && delta < 2 * R.adoptDelta) problems.push(`字数是原版的 ${tokenRatio!.toFixed(1)} 倍`);
+    if ((dims.accuracy ?? 0) < -R.maxAccuracyDrop) problems.push(`准确靠谱降 ${(-dims.accuracy!).toFixed(2)}`);
+    if ((extra ?? 0) > R.maxExtraSeconds) problems.push(`每次多 ${extra!.toFixed(1)} 秒`);
+    if ((tokenRatio ?? 1) > R.maxCostRatio && delta < 2 * R.adoptDelta) problems.push(`输出 token ${tokenRatio!.toFixed(1)} 倍`);
     verdict = problems.length ? 'costly' : 'adopt';
-    why = problems.length ? problems.join('，') : `平均高 ${delta.toFixed(1)} 分，不是碰巧`;
+    why = problems.length ? problems.join('，') : `平均高 ${delta.toFixed(1)} 分，区间在 0 以上`;
   } else {
-    verdict = 'same'; why = delta === null ? '' : `平均 ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} 分，还不够说明更好`;
+    verdict = 'same'; why = delta === null ? '' : `平均 ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} 分，未达到采用门槛`;
   }
   return { n, delta, low, high, winRate, dims, rules, extraSeconds: extra, tokenRatio, byScenario, verdict, why };
 }

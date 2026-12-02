@@ -49,7 +49,7 @@ export default async function TrialsPage() {
   const labels = new Map(contestants.map((c) => [c.id, c.label]));
   const dimKeys = DIMENSIONS.map((d) => d.key);
   const pairs: Pair[] = pairRows.map((p) => ({ ...p, to: p.to_, tdims: p.tdims ?? {}, bdims: p.bdims ?? {} }));
-  const groups: [string, string][] = [['format', '写法：长短、标题、链接、分几条'], ['depth', '先想多久再答']];
+  const groups: [string, string][] = [['format', '格式'], ['depth', '思考深度']];
 
   // Length × score, per question type and language: where answers of that length land on average.
   const cells = new Map<string, { n: number; sum: number; rn: number; rsum: number }>();
@@ -73,24 +73,12 @@ export default async function TrialsPage() {
 
   return (
     <>
-      <h1>回答怎么写更好</h1>
-      <div className="card small" style={{ marginBottom: 12 }}>
-        <b>想回答的问题</b>：回答写长一点好还是短一点好？要不要加小标题、给官网链接、拆成几条消息发？AI 回答前多想一会儿，分数会不会更高、值不值得多等？
-        <br /><b>怎么比</b>：像做“对照实验”。每个实验选手只和它的“原版”差<b>一个地方</b>（比如只把说明书里讲长度的那段换掉，或者只让它多想一会儿）。
-        两者每次答<b>同一道题</b>，由<b>同一批老师</b>打分，所以两者的分差，就是这一个改动带来的。每轮随机上 {settings.trialPerRound} 个实验选手。
-      </div>
-      <div className="card small">
-        <b>什么时候算“值得采用”</b>（全部满足才算）：
-        <ol style={{ margin: '4px 0 4px', paddingLeft: 22 }}>
-          <li>至少比过 {TRIAL_RULES.minPairs} 次，太少可能是运气；</li>
-          <li>平均比原版多 {TRIAL_RULES.adoptDelta} 分以上（满分 100），而且“可信范围”整个在 0 以上，意思是不是碰巧赢的；</li>
-          <li>“准确靠谱”几乎不能降（1–4 分里最多降 {TRIAL_RULES.maxAccuracyDrop}），说得好听但说错了不行；</li>
-          <li>游客每次多等不超过 {TRIAL_RULES.maxExtraSeconds} 秒；</li>
-          <li>花的钱（AI 写出的字数，叫 token）不超过原版的 {TRIAL_RULES.maxCostRatio} 倍；如果多了 {TRIAL_RULES.adoptDelta * 2} 分以上就不计较。</li>
-        </ol>
-        分更高但第 3–5 条没过，标“更好但代价太大”；可信范围整个在 0 以下，标“更差”。
-        <span className="muted">实验选手每天最多用每个 AI 调用额度的 70%（{Math.round(settings.dailyCallLimit * 0.7)} 次），剩下的留给 Lio 和对照组。</span>
-      </div>
+      <h1>回答格式</h1>
+      <p className="small muted">
+        实验选手与基线只差一处，同题配对、同批裁判评分；每轮随机上场 {settings.trialPerRound} 个，最多占每日调用额度的 70%（{Math.round(settings.dailyCallLimit * 0.7)} 次）。
+        采用标准：配对 ≥ {TRIAL_RULES.minPairs}；平均分差 ≥ +{TRIAL_RULES.adoptDelta} 且 95% 区间 &gt; 0；准确靠谱下降 ≤ {TRIAL_RULES.maxAccuracyDrop}；
+        延迟增加 ≤ {TRIAL_RULES.maxExtraSeconds} 秒；输出 token ≤ {TRIAL_RULES.maxCostRatio} 倍（分差 ≥ {TRIAL_RULES.adoptDelta * 2} 时不限）。
+      </p>
 
       {groups.map(([kind, title]) => {
         const rows = contestants.filter((c) => (kind === 'depth' ? c.trial === 'depth' || c.id === 'lio-flash-think' : c.trial === kind));
@@ -101,9 +89,9 @@ export default async function TrialsPage() {
               <table className="trial-table" style={{ minWidth: 1400 }}>
                 <thead>
                   <tr>
-                    <th>实验选手</th><th style={{ minWidth: 120 }}>跟谁比（原版）</th><th className="num">比了几次</th><th className="num">平均分差</th><th className="num" title="95% 置信区间：真实分差大概率落在这个范围里">可信范围</th><th className="num">赢的比例</th>
+                    <th>实验选手</th><th style={{ minWidth: 120 }}>基线</th><th className="num">配对</th><th className="num">平均分差</th><th className="num">95% 区间</th><th className="num">胜率</th>
                     {DIMENSIONS.map((d) => <th key={d.key} className="num">{d.name}</th>)}
-                    <th className="num">硬规则过关</th><th className="num">多等几秒</th><th className="num">字数（花费）</th><th>结论</th>
+                    <th className="num">规则通过</th><th className="num">延迟增加（秒）</th><th className="num">token 倍数</th><th>结论</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -131,7 +119,7 @@ export default async function TrialsPage() {
                       </tr>
                     );
                   })}
-                  {!rows.length && <tr><td colSpan={13} className="muted">还没有实验选手（部署后首次访问会自动加入）。</td></tr>}
+                  {!rows.length && <tr><td colSpan={13} className="muted">暂无实验选手（首次访问后自动加入）。</td></tr>}
                 </tbody>
               </table>
             </div>
@@ -139,8 +127,8 @@ export default async function TrialsPage() {
         );
       })}
 
-      <h2>多长的回答分最高</h2>
-      <p className="small muted">最近 30 天所有回答，按问题类型和长度分开，看平均总分（括号里是“阅读感受”1–4 分和回答数）。每行分最高的一档加粗（至少 5 个回答才算）。中文按字数、英文按词数。</p>
+      <h2>长度与得分</h2>
+      <p className="small muted">近 30 天平均综合分，括号内为阅读感受（1–4）与样本数。每行最高档加粗（样本 ≥ 5）。中文按字，英文按词。</p>
       {(['zh', 'en'] as const).map((locale) => {
         const buckets = bucketLabels(locale);
         return (
@@ -172,10 +160,10 @@ export default async function TrialsPage() {
         );
       })}
 
-      <h2>加标题、列表、链接有没有用</h2>
-      <p className="small muted">最近 30 天里，带这种格式和不带的回答各自的平均总分。不同 AI 混在一起算，只能看个大概；要下结论，以上面的对照实验为准。</p>
+      <h2>结构特征</h2>
+      <p className="small muted">近 30 天观察数据，混合多个模型，仅供参考；结论以配对实验为准。</p>
       <table>
-        <thead><tr><th>结构</th><th className="num">带的回答</th><th className="num">平均分</th><th className="num">不带的回答</th><th className="num">平均分</th></tr></thead>
+        <thead><tr><th>特征</th><th className="num">有</th><th className="num">综合分</th><th className="num">无</th><th className="num">综合分</th></tr></thead>
         <tbody>
           {features.map((f) => (
             <tr key={f.name}><td>{f.name}</td><td className="num">{f.yes}</td><td className="num">{fmt(f.yesAvg)}</td><td className="num">{f.no}</td><td className="num">{fmt(f.noAvg)}</td></tr>
@@ -183,7 +171,7 @@ export default async function TrialsPage() {
         </tbody>
       </table>
       <p className="small muted" style={{ marginTop: 12 }}>
-        实验选手可以在 <Link href="/contestants">选手</Link> 页停用；每轮上场几个在 <Link href="/settings">设置</Link> 页改。手机上的实际显示效果在每轮对战页里看。
+        实验选手可在<Link href="/contestants">选手</Link>页停用，每轮数量在<Link href="/settings">设置</Link>页调整。
       </p>
     </>
   );

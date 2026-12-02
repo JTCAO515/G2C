@@ -103,14 +103,13 @@ export default async function DecisionPage() {
 
   return (
     <>
-      <h1>意图决策模型（Jev 等）</h1>
+      <h1>意图识别</h1>
       <p className="small muted">
-        问题：在 Lio 前面放一个只做判断的模型（TypeSafe Jev、百炼通义意图模型），能不能替掉现在每条消息都要跑的千问 intake，又不让回答变差？
-        这里只用真模型；假模型模式下不运行。和线上 Lio 完全分开，不接产品。门卫题集来自仓库 <code>eval/lio_intake_skip_eval.py</code>（{CASES_COMMIT.slice(0, 8)}），共 {cases.length} 题。
+        评估专用意图模型（Jev、通义意图）能否替代千问 intake 且不降低回答质量。仅真模型运行，不接产品。门卫题集：<code>eval/lio_intake_skip_eval.py</code>（{CASES_COMMIT.slice(0, 8)}，{cases.length} 题）。
       </p>
 
       <div className="card" style={{ marginBottom: 16 }}>
-        <h2 style={{ marginTop: 0 }}>统一结论（按当前数据自动生成）</h2>
+        <h2 style={{ marginTop: 0 }}>结论</h2>
         <ul>{conclusion.map((c, i) => <li key={i}>{c}</li>)}</ul>
       </div>
 
@@ -129,10 +128,9 @@ export default async function DecisionPage() {
         </form>
       </div>
 
-      <h2>一、门卫测试：单独测各个模型的判断</h2>
+      <h2>门卫测试</h2>
       <p className="small muted">
-        每个模型看同一批首条消息，判断“要不要进规划流程”。<b>规划误跳</b>是把规划消息放走（行程就存不下来），必须是 0；<b>咨询跳过率</b>越高，省下的千问 intake 越多。
-        Jev 返回概率，P(要规划) &lt; {settings.skipBelow} 才放走。费用按公开单价估算（Jev 美元价按 1:{7.2} 折算）。
+        同一批首条消息判断是否进入规划。规划误跳必须为 0；咨询跳过率越高越省。Jev 阈值 P(要规划) &lt; {settings.skipBelow}；费用按公开单价估算（美元按 1:{7.2}）。
       </p>
       <GateTable rows={[{ name: '现有代码规则（CJ_LIO_SKIP_INTAKE）', kind: '规则', note: '仓库里的封闭词表，不调模型', ready: true, stats: rule, verdict: { level: 'base', text: '线上现在能开的做法，其他模型和它比。' } }, ...rows.map((r) => ({ name: r.c.name, kind: r.c.kind === 'decision' ? '决策模型' : '通用模型', note: r.c.note, ready: ready.includes(r.c.id), stats: r.stats, verdict: r.verdict }))]} />
 
@@ -165,10 +163,9 @@ export default async function DecisionPage() {
         </table>
       ) : <p className="small muted">没有。</p>}
 
-      <h2>二、接入环节测试：用和不用决策模型，回答分数比一比</h2>
+      <h2>接入环节测试</h2>
       <p className="small muted">
-        同一道 Lab 题，同一个回答模型（{settings.answerModel}）、同一份现役提示词，按几种做法各答一遍：直接回答，或先由某个模型判意图、再带上对应路线的要求回答（Lab 里对“intake 后走规划或普通回答”的模拟）。
-        评审与主循环相同：三家不同厂商盲评，综合分 = 代码检查 25% + 裁判 75%。耗时含判断那一跳。
+        同题、同回答模型（{settings.answerModel}）、同提示词：直接回答 vs. 先判意图再按路线回答。评审同主循环；耗时含意图判断。
       </p>
       <table>
         <thead><tr><th>做法</th><th className="num">样本</th><th className="num">综合分</th><th className="num">比直接回答（配对）</th><th className="num">平均总耗时</th><th className="num">p95 耗时</th><th className="num">每条费用</th></tr></thead>

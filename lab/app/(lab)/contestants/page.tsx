@@ -13,12 +13,8 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
   ]);
   return (
     <>
-      <h1>选手和说明书</h1>
-      <p className="small muted">
-        一个“选手” = 一个 AI + 一份说明书（也叫提示词，就是事先交代给 AI 的话）+ 回答前要不要先想一会儿。
-        “Lio 自己”这组（上线组）用和 App 一样的 AI，只换说明书；“对照组”（参照组）用别家的 AI；“实验组”只为回答格式和思考深度的实验而设。
-        标了“建议放进 App”也只是提醒，不会自动改 App。
-      </p>
+      <h1>选手</h1>
+      <p className="small muted">选手 = 模型 + 提示词 + 思考开关。上线组用现役模型；参照组用其他模型；实验组用于格式与思考深度实验。推荐标记不会自动改动产品。</p>
       <table>
         <thead><tr><th>选手</th><th>模型</th><th>提示词</th><th className="num">近 60 轮</th><th className="num">综合</th><th></th></tr></thead>
         <tbody>
@@ -65,7 +61,7 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
         </div>
       </form>
 
-      <h2>说明书是怎么一版版改出来的</h2>
+      <h2>提示词版本</h2>
       <table>
         <thead><tr><th>提示词</th><th>由谁提出</th><th>为什么改</th><th>时间</th></tr></thead>
         <tbody>
@@ -79,7 +75,7 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
           ))}
         </tbody>
       </table>
-      <p className="small muted">每考一些轮，系统拿目前分数最高的那份说明书，交给另一个 AI，让它读 Lio 答得差的题和你写的意见，改出一个新版本。新版本放进来一起考；考够了还垫底的版本会被停用。</p>
+      <p className="small muted">反思模型基于最高分提示词、低分对战和人工规则生成新版本；样本充足后仍垫底的版本自动停用。</p>
     </>
   );
 }

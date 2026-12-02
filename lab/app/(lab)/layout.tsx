@@ -15,16 +15,16 @@ export default async function LabLayout({ children }: { children: React.ReactNod
   ]);
   const keys = keyStatus();
   const nav: NavItem[] = [
-    { href: '/', label: '总览', hint: '这个网站在做什么、最近考得怎么样' },
-    { href: '/review', label: `抽查${queue?.n ? `（${queue.n}）` : ''}`, hint: '挑出来最值得你看的回答，你来当一次老师' },
-    { href: '/questions', label: '题目', hint: '考什么题；你也可以自己出题' },
-    { href: '/contestants', label: '选手和说明书', hint: '参加考试的 AI，以及交代给它们的话（说明书）' },
-    { href: '/routing', label: '哪个 AI 更合适', hint: '哪类问题交给哪个 AI 回答最好' },
-    { href: '/trials', label: '回答怎么写更好', hint: '回答写多长、要不要标题和链接、AI 要不要先多想一会儿' },
-    { href: '/decision', label: '听懂意图（Jev）', hint: '先用一个小 AI 判断游客想干什么，值不值得' },
-    { href: '/harness', label: '改进建议', hint: '定期体检报告：Lio 哪里不好、具体怎么改' },
-    { href: '/criteria', label: '怎么打分', hint: '老师按什么打分' },
-    { href: '/settings', label: '设置', hint: '密钥、每天考多少、谁当老师' },
+    { href: '/', label: '总览', hint: '运行状况与排行' },
+    { href: '/review', label: `抽查${queue?.n ? `（${queue.n}）` : ''}`, hint: '待人工复核的对战' },
+    { href: '/questions', label: '题库', hint: '题目、出题与批量导入' },
+    { href: '/contestants', label: '选手', hint: '选手配置与提示词版本' },
+    { href: '/routing', label: '模型路由', hint: '各题型的模型表现' },
+    { href: '/trials', label: '回答格式', hint: '格式与思考深度的配对实验' },
+    { href: '/decision', label: '意图识别', hint: 'Jev 等意图模型评测' },
+    { href: '/harness', label: 'Harness', hint: 'Harness 诊断报告' },
+    { href: '/criteria', label: '评分', hint: '评分规则与裁判提示词' },
+    { href: '/settings', label: '设置', hint: '密钥、额度与运行参数' },
   ];
   return (
     <>
@@ -32,8 +32,8 @@ export default async function LabLayout({ children }: { children: React.ReactNod
         <span className="brand">Lio Lab</span>
         <NavLinks items={nav} />
         <span className="status">
-          {keys.fake ? <span className="tag warn" title="没接真 AI，回答都是假的，只用来测试网站">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
-          {settings.paused ? <span className="tag warn">自动考试已暂停</span> : <span className="tag good" title="每 5 分钟自动考几道题">自动考试中</span>}
+          {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
+          {settings.paused ? <span className="tag warn">已暂停</span> : <span className="tag good">自动运行中</span>}
           {passwordRequired() && (
             <form action={logout} className="inline"><button className="link small" type="submit">退出</button></form>
           )}

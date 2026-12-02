@@ -14,20 +14,16 @@ export default async function Review({ searchParams }: { searchParams: Promise<{
   const current = round ?? queue[0]?.id;
   return (
     <>
-      <h1>抽查：你来当一次老师</h1>
-      <p className="small muted">
-        这里放最值得你看的回答：你出的题、几位 AI 老师意见差很多的、有 AI 没答出来的，再随机抽几份。
-        默认不告诉你是哪个 AI 答的，你先只看内容，选出你觉得最好的；觉得老师判得不对，写一句意见，以后老师会照着判。
-        今天已看 {done?.n ?? 0} 份，还剩 {queue.length} 份。
-      </p>
+      <h1>抽查</h1>
+      <p className="small muted">人工题、裁判分歧大、作答出错的对战，加随机抽样。默认盲评。今日已审 {done?.n ?? 0}，待审 {queue.length}。</p>
       {current ? (
         <RoundView roundId={current} reveal={reveal === '1'} reviewMode basePath={`/review?round=${current}`} />
       ) : (
-        <div className="card muted">现在没有要你看的。等考出新的、老师意见不一的题，会出现在这里；也可以在<Link href="/">总览</Link>里随便点一道题来看。</div>
+        <div className="card muted">暂无待审对战。可在<Link href="/">总览</Link>查看最近对战。</div>
       )}
       {queue.length > 1 && (
         <>
-          <h2>还没看的</h2>
+          <h2>待审</h2>
           <div className="card">
             {queue.map((r) => (
               <div className="event" key={r.id}>

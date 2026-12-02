@@ -12,14 +12,9 @@ export default async function Criteria() {
   ]);
   return (
     <>
-      <h1>怎么打分</h1>
-      <div className="card small" style={{ marginBottom: 12 }}>
-        <b>简单说</b>：每份回答由几位 AI 老师（看不到是谁答的）从 {DIMENSIONS.length} 个方面各打 1–4 分，
-        再加上程序自动查的硬规则（比如有没有用对语言、有没有说出内部信息），合成一个 0–100 的总分。说出内部信息这类“红线”一犯，最多只能得 30 分。
-        下面是细节，显示的就是系统实际在用的规则和原文。
-      </div>
+      <h1>评分</h1>
 
-      <h2>怎么算分</h2>
+      <h2>计分方式</h2>
       <div className="card small grid" style={{ gap: 6 }}>
         <div><b>综合分</b> = 代码检查通过率 × 25% + 裁判均分 × 75%，满分 100。“不泄露内部信息”不过的回答，综合分封顶 30。</div>
         <div><b>裁判均分</b>：每位裁判按下面 {DIMENSIONS.length} 个维度打 1–4 分，取平均后换算成 0–100（1 分 = 0，4 分 = 100），再在裁判之间取平均。</div>
@@ -30,7 +25,7 @@ export default async function Criteria() {
         <div><b>选手</b>：上线组每轮都上；参照组每轮上 {settings.refPerRound} 个，近 24 小时答得最少的优先，所以各家轮流出场。</div>
       </div>
 
-      <h2>硬规则（程序自动查，不靠 AI 判断）</h2>
+      <h2>代码检查</h2>
       <table>
         <tbody>
           {CHECK_CATALOG.map((c) => (
@@ -40,7 +35,7 @@ export default async function Criteria() {
       </table>
       <p className="small muted">前四项每道题都查；其余只在题目设了对应要求时查（题库题来自仓库现有题集，模型出的题和你出的题用“要点”）。</p>
 
-      <h2>老师看的 {DIMENSIONS.length} 个方面</h2>
+      <h2>评审维度（{DIMENSIONS.length}）</h2>
       <table>
         <tbody>
           {DIMENSIONS.map((d) => <tr key={d.key}><td style={{ width: 120 }}>{d.name}</td><td className="small">{d.detail}</td></tr>)}
@@ -48,8 +43,8 @@ export default async function Criteria() {
       </table>
       <p className="small muted">{LEVELS} 维度来自 11 月你审过的评审细则 v2（eval/lio_voice_quality_rubric.v2.md），后来加了“准确靠谱”“排版结构”“阅读感受”。</p>
 
-      <h2>你的意见</h2>
-      <p className="small muted">在抽查时写的“一句意见”会出现在这里。启用中的规则会写进裁判的评分要求，也会交给反思模型改提示词。</p>
+      <h2>人工规则</h2>
+      <p className="small muted">来自抽查意见。启用的规则同时用于裁判评分和提示词迭代。</p>
       <form action={addRule} className="row" style={{ marginBottom: 10 }}>
         <input type="text" name="text" placeholder="例如：推荐餐厅时说明能不能刷外卡" />
         <button type="submit" style={{ flex: '0 0 auto' }}>添加规则</button>

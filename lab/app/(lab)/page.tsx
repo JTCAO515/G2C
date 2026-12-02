@@ -33,15 +33,15 @@ export default async function Overview() {
     <table>
       <thead>
         <tr>
-          <th>选手</th><th className="hide-sm">用的 AI</th><th className="num">答了几题</th><th className="num">总分</th>
-          <th className="num">老师打分</th><th className="num">硬规则过关</th><th className="num">比赛胜率</th><th></th>
+          <th>选手</th><th className="hide-sm">模型</th><th className="num">轮数</th><th className="num">综合分</th>
+          <th className="num">裁判均分</th><th className="num">规则通过</th><th className="num">胜率</th><th></th>
         </tr>
       </thead>
       <tbody>
         {rows.map((c) => (
           <tr key={c.id} style={{ opacity: c.enabled ? 1 : 0.5 }}>
-            <td>{c.label}{c.recommended && <span className="tag good" style={{ marginLeft: 6 }}>建议放进 App</span>}</td>
-            <td className="small muted hide-sm">{c.model}{c.thinking ? ' · 先想再答' : ''}</td>
+            <td>{c.label}{c.recommended && <span className="tag good" style={{ marginLeft: 6 }}>推荐进产品</span>}</td>
+            <td className="small muted hide-sm">{c.model}{c.thinking ? ' · 思考' : ''}</td>
             <td className="num">{c.n}</td>
             <td className="num"><ScoreTag value={c.composite} /></td>
             <td className="num">{fmt(c.jury)}</td>
@@ -57,54 +57,36 @@ export default async function Overview() {
   return (
     <>
       <h1>总览</h1>
-      <div className="card" style={{ marginBottom: 14 }}>
-        <b>这个网站在做什么？</b>把它想成一个<b>给导游 AI 考试的考场</b>：
-        <ol style={{ margin: '6px 0 6px', paddingLeft: 22 }}>
-          <li><b>出题</b>：每隔几分钟出一道外国游客会问的题，比如“我带两个大箱子，坐地铁去王府井方便吗？”</li>
-          <li><b>答题</b>：App 里现在的 Lio，和几家别的（往往更强的）AI，同时回答这道题。</li>
-          <li><b>阅卷</b>：再请另外几家 AI 当<b>阅卷老师</b>，看不到是谁答的，按“答没答到点子上、对不对、好不好读”等打分，满分 100。</li>
-          <li><b>你抽查</b>：你偶尔来看几份，觉得老师判得不对，写一句意见，以后老师就照你的意思判。</li>
-        </ol>
-        <span className="small muted">目的：找出 Lio 哪里答得不好、怎么改能更好。这里试出来的改动<b>不会自己跑到 App 里</b>，要你点头后才由 Claude 去改。</span>
-      </div>
-
       <div className="metrics">
-        <div className="metric"><div className="k">最近 24 小时考了</div><div className="v">{today?.rounds ?? 0} 轮</div><div className="small muted">一轮 = 一道题</div></div>
-        <div className="metric"><div className="k">Lio 平均分</div><div className="v">{fmt(baseline?.composite)}</div><div className="small muted">App 里现在的 Lio，满分 100</div></div>
-        <div className="metric"><div className="k">最强对手平均分</div><div className="v">{fmt(bestRef?.composite)}</div><div className="small muted">{bestRef?.label ?? '—'}</div></div>
-        <div className="metric"><div className="k">题库</div><div className="v">{questions?.total ?? 0} 道</div><div className="small muted">AI 出的 {questions?.generated ?? 0} · 你出的 {questions?.manual ?? 0}</div></div>
-        <div className="metric"><div className="k">等你抽查</div><div className="v"><Link href="/review">{queue?.n ?? 0} 份</Link></div><div className="small muted">点进去看</div></div>
+        <div className="metric"><div className="k">近 24 小时</div><div className="v">{today?.rounds ?? 0} 轮</div><div className="small muted">{today?.answers ?? 0} 份回答</div></div>
+        <div className="metric"><div className="k">现役综合分</div><div className="v">{fmt(baseline?.composite)}</div><div className="small muted">{baseline?.label ?? '—'}</div></div>
+        <div className="metric"><div className="k">最佳参照</div><div className="v">{fmt(bestRef?.composite)}</div><div className="small muted">{bestRef?.label ?? '—'}</div></div>
+        <div className="metric"><div className="k">题库</div><div className="v">{questions?.total ?? 0}</div><div className="small muted">生成 {questions?.generated ?? 0} · 人工 {questions?.manual ?? 0}</div></div>
+        <div className="metric"><div className="k">待抽查</div><div className="v"><Link href="/review">{queue?.n ?? 0}</Link></div></div>
       </div>
 
       <div className="actions" style={{ marginTop: 14 }}>
-        <form action={runNow}><button className="primary" type="submit">马上考一轮</button></form>
-        <form action={evolveNow}><button type="submit">让 AI 马上改一版说明书</button></form>
+        <form action={runNow}><button className="primary" type="submit">立即跑一轮</button></form>
+        <form action={evolveNow}><button type="submit">立即迭代提示词</button></form>
         <form action={setPaused}>
           <input type="hidden" name="paused" value={settings.paused ? '0' : '1'} />
-          <button type="submit">{settings.paused ? '继续自动考试' : '暂停自动考试'}</button>
+          <button type="submit">{settings.paused ? '恢复自动运行' : '暂停自动运行'}</button>
         </form>
-        <span className="small muted">点了之后在后台跑，一轮大约 1–3 分钟，过一会儿刷新页面就能看到。</span>
+        <span className="small muted">后台运行，约 1–3 分钟出结果。</span>
       </div>
 
-      <h2>Lio 自己：同一个 AI，换不同的“说明书”比</h2>
-      <p className="small muted">
-        “说明书”（也叫提示词）就是我们事先交代给 AI 的话，比如“先说结论、别太长”。这一组用的 AI 和 App 里一样，只换说明书。
-        系统会自己看 Lio 答得差的题，写一版新说明书放进来和原版比；分数最高的那版，你同意后才会放进 App。分数看最近 60 轮。
-      </p>
+      <h2>上线组</h2>
+      <p className="small muted">现役模型，仅提示词不同。近 60 轮。</p>
       <Table rows={prod} />
 
-      <h2>对照组：别家的 AI，用同一份说明书</h2>
-      <p className="small muted">用来看“好答案”大概能做到多好，Lio 和它们差多少，也给 Lio 提供高分范例。</p>
+      <h2>参照组</h2>
+      <p className="small muted">其他模型，使用现役提示词。</p>
       <Table rows={ref} />
-      <p className="small muted">
-        怎么看这两张表：<b>总分</b> = 老师打分占 75% + 硬规则过关占 25%。<b>老师打分</b>是几位阅卷 AI 的平均分。
-        <b>硬规则</b>是程序自动查的，不靠 AI 判断，比如有没有用对语言、有没有说出内部信息。
-        <b>比赛胜率</b>是老师把它排在别人前面的比例。“先想再答”表示这个 AI 回答前会先思考一会儿，更慢但可能更好。
-      </p>
+      <p className="small muted">综合分 = 规则通过率 × 25% + 裁判均分 × 75%（满分 100）。胜率 = 裁判排名中胜出的比例。</p>
 
-      <h2>最近考过的题</h2>
+      <h2>最近对战</h2>
       <table>
-        <thead><tr><th>时间</th><th>游客问的</th><th className="num">Lio 得分</th><th className="num">这题最高分</th><th></th></tr></thead>
+        <thead><tr><th>时间</th><th>问题</th><th className="num">现役</th><th className="num">本轮最高</th><th></th></tr></thead>
         <tbody>
           {recent.map((r) => (
             <tr key={r.id}>
@@ -115,18 +97,16 @@ export default async function Overview() {
               <td className="small">{r.review_reason && <span className="tag warn">{r.review_reason}</span>}</td>
             </tr>
           ))}
-          {!recent.length && <tr><td colSpan={5} className="muted">还没考过。点上面的“马上考一轮”。</td></tr>}
+          {!recent.length && <tr><td colSpan={5} className="muted">暂无对战。</td></tr>}
         </tbody>
       </table>
-      <p className="small muted">点题目可以看每个 AI 的回答（像手机上那样显示）和老师的评语。</p>
 
-      <h2>要练的本事</h2>
-      <p className="small muted">现在只在练“回答问题”，其他几项以后一项一项加。</p>
+      <h2>训练科目</h2>
       <div className="tags">
-        {SUBJECTS.map((s) => <span key={s.id} className={`tag ${s.status === 'running' ? 'good' : ''}`}>{s.name}{s.status === 'running' ? ' · 正在练' : ' · 还没开始'}</span>)}
+        {SUBJECTS.map((s) => <span key={s.id} className={`tag ${s.status === 'running' ? 'good' : ''}`}>{s.name}{s.status === 'running' ? ' · 运行中' : ' · 未开始'}</span>)}
       </div>
 
-      <h2>最近发生的事</h2>
+      <h2>事件</h2>
       <div className="card">
         {events.map((e, i) => (
           <div className="event" key={i}><span className="muted">{when(e.at)}</span>　<span className={`tag ${e.kind === 'error' ? 'bad' : ''}`}>{EVENT_NAMES[e.kind] ?? e.kind}</span>　{e.message}</div>
@@ -136,8 +116,7 @@ export default async function Overview() {
   );
 }
 
-// What each kind of event is, in plain words.
 const EVENT_NAMES: Record<string, string> = {
-  error: '出错', evolve: '改说明书', generate: 'AI 出题', harness: '改进建议', manual: '你的操作', question: '出题',
-  recommend: '推荐', retire: '停用', rule: '你的意见', settings: '设置', decision: '意图测试',
+  error: '错误', evolve: '提示词迭代', generate: '出题', harness: 'Harness', manual: '手动', question: '题目',
+  recommend: '推荐', retire: '停用', rule: '规则', settings: '设置', decision: '意图识别',
 };

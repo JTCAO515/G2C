@@ -21,11 +21,11 @@ export default async function Questions({ searchParams }: { searchParams: Promis
   const imported_ = new Map(batches.map((b) => [b.batch, b]));
   return (
     <>
-      <h1>题目</h1>
+      <h1>题库</h1>
 
       <form action={addQuestion} className="card grid" style={{ gap: 10 }}>
-        <b>我来出题</b>
-        <span className="small muted">你出的题会排在最前面，下一轮就考；之后会和其他题一起反复考，说明书每改一版都会再考一遍。</span>
+        <b>人工出题</b>
+        <span className="small muted">优先进入下一轮。</span>
         {error === 'turns' && <span className="small" style={{ color: 'var(--bad)' }}>先写游客的问题</span>}
         <label className="field">
           游客说的话（多轮对话就每行一句，按顺序）
@@ -57,7 +57,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
           <textarea name="reference" style={{ minHeight: 60 }} />
         </label>
         <div className="actions">
-          <label className="pick"><input type="checkbox" name="run_now" defaultChecked /> 保存后马上作答</label>
+          <label className="pick"><input type="checkbox" name="run_now" defaultChecked /> 保存后立即作答</label>
           <button className="primary" type="submit">保存这道题</button>
         </div>
       </form>
@@ -65,7 +65,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
       <div className="card grid" style={{ gap: 10, marginTop: 16 }}>
         <b>批量导入题目</b>
         <span className="small muted">
-          导入的题和你亲手出的题一样：排在最前面先跑，每道题第一次作答会进“人工抽查”队列。同一道题（同 id 或同样的话）只导入一次。
+          与人工题同等优先，首次作答进入抽查。按 id 或问题文本去重。
         </span>
         {imported !== undefined && <span className="tag good">已导入 {imported} 道{Number(skipped) ? `，${skipped} 道已存在跳过` : ''}</span>}
         {import_error && <span className="small" style={{ color: 'var(--bad)' }}>导入失败，一道都没写入：{import_error}</span>}
@@ -129,7 +129,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
           ))}
         </tbody>
       </table>
-      <p className="small muted">“Lio 得分”是 App 里的 Lio 在这道题上最近几次的平均分（越新的一次算得越重）。共 {rows.length} 题{rows.length >= 300 ? '（只显示前 300）' : ''}。</p>
+      <p className="small muted">现役得分为近期加权平均。共 {rows.length} 题{rows.length >= 300 ? '（只显示前 300）' : ''}。</p>
     </>
   );
 }
