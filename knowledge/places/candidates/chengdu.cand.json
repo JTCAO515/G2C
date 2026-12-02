@@ -997,10 +997,44 @@
         "intro_long_en": "Open-air shopping lanes with a coffee stop and Daci Temple nearby. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.653358,
+          "lng": 104.083809
+        },
+        "amap_id": "B0FFF6X49V",
+        "amap_name": "成都太古里",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFF6X49V",
+            "name": "成都太古里",
+            "address": "中纱帽街8号",
+            "type": "购物服务;商场;购物中心",
+            "lat": 30.653358,
+            "lng": 104.083809
+          },
+          {
+            "id": "B0FFGRDGTG",
+            "name": "太古里美食街",
+            "address": "纱帽街8号太古里东广场(春熙路地铁站B口步行170米)",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 30.652762,
+            "lng": 104.081643
+          },
+          {
+            "id": "B0FFGCX7RS",
+            "name": "Apple 成都太古里",
+            "address": "中纱帽街8号成都太古里东广场1349&2349号",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 30.652263,
+            "lng": 104.083941
+          }
+        ]
       },
       "score": {
         "total": 30,
@@ -1975,10 +2009,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.628779,
+          "lng": 104.140947
+        },
+        "amap_id": "B001C80DL2",
+        "amap_name": "成都东站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C80DL2",
+            "name": "成都东站",
+            "address": "邛崃山路333号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.628779,
+            "lng": 104.140947
+          },
+          {
+            "id": "BV10069529",
+            "name": "成都东客站(地铁站)",
+            "address": "2号线;7号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.62933,
+            "lng": 104.140357
+          },
+          {
+            "id": "B001C8RHHJ",
+            "name": "成都东站(北进站口)",
+            "address": "成都东站北广场2层(成都东客站地铁站入口步行400米)",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 30.629334,
+            "lng": 104.142033
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -2043,10 +2111,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.60613,
+          "lng": 104.068469
+        },
+        "amap_id": "B001C8WIJI",
+        "amap_name": "成都南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C8WIJI",
+            "name": "成都南站",
+            "address": "天仁横街",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.60613,
+            "lng": 104.068469
+          },
+          {
+            "id": "B0FFH7E1N8",
+            "name": "成都南站(南出站口)",
+            "address": "天府大道北段成都南站1层",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 30.60579,
+            "lng": 104.067698
+          },
+          {
+            "id": "B0FFH7E1NF",
+            "name": "成都南站(南进站口)",
+            "address": "天府大道北段成都南站1F层",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 30.60561,
+            "lng": 104.06854
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -2799,10 +2901,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.559807,
+          "lng": 103.951229
+        },
+        "amap_id": "B001C06GIA",
+        "amap_name": "成都双流国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C06GIA",
+            "name": "成都双流国际机场",
+            "address": "机场北二路",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.559807,
+            "lng": 103.951229
+          },
+          {
+            "id": "B001C8ORFP",
+            "name": "成都双流国际机场T2航站楼(国内出发)",
+            "address": "民航三号路西段附近",
+            "type": "交通设施服务;机场相关;机场出发/到达",
+            "lat": 30.571279,
+            "lng": 103.956689
+          },
+          {
+            "id": "B001C8SB17",
+            "name": "成都双流国际机场T2航站楼",
+            "address": "机场北二路",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.569807,
+            "lng": 103.955196
+          }
+        ]
       },
       "score": {
         "total": 40,
@@ -4027,10 +4163,28 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.603884,
+          "lng": 104.143065
+        },
+        "amap_id": "B0M6DS6BGC",
+        "amap_name": "成都东站福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0M6DS6BGC",
+            "name": "成都东站福朋喜来登酒店",
+            "address": "百日红西路318号",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 30.603884,
+            "lng": 104.143065
+          }
+        ]
       },
       "score": {
         "total": 29,
@@ -5474,44 +5628,50 @@
     {
       "id": "pl_cd_exp_furong_guocui_stage",
       "source_file": "C10/chengdu-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_exp_furong_guocui_stage",
         "city": "chengdu",
         "category": "experience",
         "tier": "main",
-        "name_zh": "四川省川剧院《芙蓉国粹》",
+        "name_zh": "芙蓉国粹川剧秀（四川省川剧院）",
         "name_en": "Furong Guocui at the Sichuan Opera Theatre",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "四川省川剧院《芙蓉国粹》",
+          "芙蓉国粹·蜀戏冠天下"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "成都市锦江区指挥街108号四川省川剧院",
+        "address_en": "Sichuan Opera Theatre, 108 Zhihui Street, Jinjiang, Chengdu",
+        "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://news.chengdu.cn/2026/0204/69835256ee85ba79dc69cb43.shtml"
+            "https://cdfrgc.com/24612/"
           ]
         },
-        "official_url": "https://news.chengdu.cn/2026/0204/69835256ee85ba79dc69cb43.shtml",
+        "official_url": "https://www.cdfrgc.com/20730/",
         "sources": [
-          "https://news.chengdu.cn/2026/0204/69835256ee85ba79dc69cb43.shtml"
+          "https://www.cdfrgc.com/20730/",
+          "https://www.cdfrgc.com/20734/",
+          "https://cdfrgc.com/24612/",
+          "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/qglb/sc/202410/t20241017_955759.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在省川剧院看川剧变脸舞台秀。",
-        "intro_short_en": "See Sichuan opera face-changing at the provincial theatre.",
-        "intro_long_zh": "成都节目介绍将《芙蓉国粹》列为四川省川剧院的变脸秀。选场和入场以官方节目单为准。",
-        "intro_long_en": "Make this a stage visit for face-changing techniques. Check the venue’s programme before setting your evening plans.",
-        "booking": null,
-        "booking_channel_zh": null,
+        "intro_short_zh": "到指挥街的省川剧院看变脸和川剧折戏。",
+        "intro_short_en": "See face-changing and scenes from Sichuan opera at the provincial theatre.",
+        "intro_long_zh": "演出在锦江区指挥街108号四川省川剧院。舞台用变脸和传统折戏讲川剧师徒的故事，可在出发前向演出方核对当天场次。",
+        "intro_long_en": "At the theatre on Zhihui Street, face-changing and scenes from Sichuan opera tell a story about a performer and their teacher. Ask the show’s box office about dates.",
+        "booking": "recommended",
+        "booking_channel_zh": "芙蓉国粹演出方售票咨询",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -5528,7 +5688,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0G3KLMP9G",
@@ -5539,12 +5699,12 @@
             "lng": 104.06885
           },
           {
-            "id": "B0JBT179SB",
-            "name": "成都芙蓉国粹演艺有限公司",
-            "address": "四川省川剧院西北门旁",
-            "type": "公司企业;公司;公司",
-            "lat": 30.651572,
-            "lng": 104.06893
+            "id": "B0JK06NMJQ",
+            "name": "芙蓉国粹川剧秀传奇变脸售票处",
+            "address": "指挥街108号四川省川剧院",
+            "type": "生活服务;售票处;售票处",
+            "lat": 30.651616,
+            "lng": 104.068645
           },
           {
             "id": "BY0001PDGZ",
@@ -5557,19 +5717,17 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 7,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_cd_exp_hetang_fuxing_teahouse",
@@ -6961,10 +7119,44 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.540683,
+          "lng": 104.08718
+        },
+        "amap_id": "B0KG2STZW1",
+        "amap_name": "成都高新万豪万枫酒店(世纪城新会展店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0KG2STZW1",
+            "name": "成都高新万豪万枫酒店(世纪城新会展店)",
+            "address": "吉龙路888号",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 30.540683,
+            "lng": 104.08718
+          },
+          {
+            "id": "B0KGLZXNK3",
+            "name": "成都高新万枫酒店停车场(入口)",
+            "address": "吉龙路888号",
+            "type": "交通设施服务;停车场;公共停车场|交通设施服务;停车场;停车场入口",
+            "lat": 30.540953,
+            "lng": 104.087309
+          },
+          {
+            "id": "B0M2BD7SQA",
+            "name": "万豪万枫酒店(仁美江誉名座店)-地下停车场",
+            "address": "吉龙路888号成都高新万豪万枫酒店(世纪城新会展店)",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 30.540725,
+            "lng": 104.087275
+          }
+        ]
       },
       "score": {
         "total": 31,
@@ -14913,43 +15105,46 @@
     {
       "id": "pl_cd_service_9a01b84e88ee",
       "source_file": "C11/chengdu-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_service_9a01b84e88ee",
         "city": "chengdu",
         "category": "service",
         "tier": "main",
         "name_zh": "中国银行成都猛追湾支行",
-        "name_en": null,
+        "name_en": "Bank of China, Mengzhuiwan Branch",
         "aliases_zh": [],
         "aliases_en": [],
         "address_zh": "成都市成华区成华大道新鸿路71、73、75号",
-        "address_en": null,
+        "address_en": "71, 73 and 75 Xinhong Road, Chenghua, Chengdu",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "english_service": null,
           "foreign_cards": null,
-          "evidence": []
+          "evidence": [
+            "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+            "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+          ]
         },
-        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
+        "official_url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_1.htm",
         "sources": [
-          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm",
-          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_1.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
           "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
         "subcategory": "exchange",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
-        "intro_short_en": "Exchange foreign cash for RMB.",
-        "intro_long_zh": null,
-        "intro_long_en": null,
-        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_zh": "在新鸿路71至75号的猛追湾中行柜台用外币现钞兑换人民币。",
+        "intro_short_en": "Exchange foreign cash at the Mengzhuiwan branch on Xinhong Road.",
+        "intro_long_zh": "请带有效护照或其他适用身份证件到柜台，先问网点是否收所持币种及办理时段。",
+        "intro_long_en": "Bring a valid passport or other accepted ID and ask the branch about its hours and supported currencies.",
+        "services_zh": "柜台外币现钞兑换人民币。",
         "needs_passport": true,
         "english_support": null
       },
@@ -15004,9 +15199,7 @@
         },
         "external_used": false
       },
-      "flags": [
-        "no English name: supply a verified name or an editorial translation before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_cd_service_9b745abb1d20",
@@ -15549,43 +15742,46 @@
     {
       "id": "pl_cd_service_c932fab1a068",
       "source_file": "C11/chengdu-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_service_c932fab1a068",
         "city": "chengdu",
         "category": "service",
         "tier": "main",
         "name_zh": "中国银行成都同仁路支行",
-        "name_en": null,
+        "name_en": "Bank of China, Tongren Road Branch",
         "aliases_zh": [],
         "aliases_en": [],
         "address_zh": "成都市青羊区中同仁路8号",
-        "address_en": null,
+        "address_en": "8 Middle Tongren Road, Qingyang, Chengdu",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "english_service": null,
           "foreign_cards": null,
-          "evidence": []
+          "evidence": [
+            "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+            "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+          ]
         },
-        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
+        "official_url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
         "sources": [
-          "https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm",
-          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+          "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
           "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
         "subcategory": "exchange",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
-        "intro_short_en": "Exchange foreign cash for RMB.",
-        "intro_long_zh": null,
-        "intro_long_en": null,
-        "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
+        "intro_short_zh": "在宽窄巷子附近的同仁路中行柜台，用外币现钞兑换人民币。",
+        "intro_short_en": "Exchange foreign cash at the Tongren Road branch near the Wide and Narrow Alleys.",
+        "intro_long_zh": "请带有效护照或其他适用身份证件到柜台，先问网点是否收所持币种及办理时段。",
+        "intro_long_en": "Bring a valid passport or other accepted ID and ask the branch about its hours and supported currencies.",
+        "services_zh": "柜台外币现钞兑换人民币。",
         "needs_passport": true,
         "english_support": null
       },
@@ -15632,9 +15828,7 @@
         },
         "external_used": false
       },
-      "flags": [
-        "no English name: supply a verified name or an editorial translation before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_cd_service_cba513974053",
@@ -16332,10 +16526,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.569214,
+          "lng": 103.956527
+        },
+        "amap_id": "B0FFFDQ5Y6",
+        "amap_name": "双流机场站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFDQ5Y6",
+            "name": "双流机场站",
+            "address": "成都双流国际机场T2航站楼B1-B2层",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 30.569214,
+            "lng": 103.956527
+          },
+          {
+            "id": "B0L2MUZH7I",
+            "name": "双流机场站(出站口)",
+            "address": "双流机场2航站楼地铁站L4口步行110米",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 30.569645,
+            "lng": 103.956075
+          },
+          {
+            "id": "BV10718659",
+            "name": "双流机场2航站楼(地铁站)",
+            "address": "10号线",
+            "type": "交通设施服务;地铁站;地铁站",
+            "lat": 30.569892,
+            "lng": 103.955607
+          }
+        ]
       },
       "score": {
         "total": 38,
@@ -17395,10 +17623,44 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.308016,
+          "lng": 104.446518
+        },
+        "amap_id": "B0FFH0JJ8F",
+        "amap_name": "成都天府国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFH0JJ8F",
+            "name": "成都天府国际机场",
+            "address": "芦葭镇空港大道",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.308016,
+            "lng": 104.446518
+          },
+          {
+            "id": "B0HUG5RIC2",
+            "name": "成都天府国际机场2号航站楼(国内出发)",
+            "address": "天府机场1号2号航站楼地铁站出入口步行280米",
+            "type": "交通设施服务;机场相关;机场出发/到达",
+            "lat": 30.309686,
+            "lng": 104.445951
+          },
+          {
+            "id": "B001C06GIA",
+            "name": "成都双流国际机场",
+            "address": "机场北二路",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 30.559807,
+            "lng": 103.951229
+          }
+        ]
       },
       "score": {
         "total": 40,
@@ -18521,10 +18783,28 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.651814,
+          "lng": 104.084844
+        },
+        "amap_id": "B0FFG7C7U4",
+        "amap_name": "Tivano意大利餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFG7C7U4",
+            "name": "Tivano意大利餐厅",
+            "address": "笔帖式街81号成都居舍酒店负一楼(春熙路太古里内)",
+            "type": "餐饮服务;外国餐厅;意式菜品餐厅",
+            "lat": 30.651814,
+            "lng": 104.084844
+          }
+        ]
       },
       "score": {
         "total": 29,
@@ -19365,10 +19645,44 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.646168,
+          "lng": 104.047992
+        },
+        "amap_id": "B001C07VJ2",
+        "amap_name": "成都武侯祠博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B001C07VJ2",
+            "name": "成都武侯祠博物馆",
+            "address": "武侯祠大街231号",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.646168,
+            "lng": 104.047992
+          },
+          {
+            "id": "B0FFFVDDR5",
+            "name": "成都武侯祠博物馆文物区",
+            "address": "武侯祠大街231号成都武侯祠博物馆内",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.64542,
+            "lng": 104.048658
+          },
+          {
+            "id": "B0FFFTBGPP",
+            "name": "成都武侯祠博物馆西区",
+            "address": "武侯祠大街231号成都武侯祠博物馆",
+            "type": "科教文化服务;博物馆;博物馆",
+            "lat": 30.644475,
+            "lng": 104.047778
+          }
+        ]
       },
       "score": {
         "total": 54,

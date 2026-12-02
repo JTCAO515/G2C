@@ -58,7 +58,16 @@
       "intro_long_en": "Climb the Badaling Great Wall for a view over the pass. The parapets and watchtowers make a good first introduction to how the wall guarded a mountain crossing.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.356188,
+          "lng": 116.016802
+        },
+        "amap_id": "B000A45467",
+        "amap_name": "八达岭长城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -110,7 +119,16 @@
       "halal": true,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.933689,
+          "lng": 116.408979
+        },
+        "amap_id": "B000A80HUG",
+        "amap_name": "白魁老号饭庄(交道口店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -164,7 +182,16 @@
         "Heading to the Great Wall or Zhangjiakou? Check whether your ticket says Beijing North or Qinghe.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.944699,
+          "lng": 116.353464
+        },
+        "amap_id": "B000A833V8",
+        "amap_name": "北京北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -217,7 +244,16 @@
         "Coming from the subway? Follow the signs for the railway entrance.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.944819,
+          "lng": 116.50841
+        },
+        "amap_id": "B000A9S5OF",
+        "amap_name": "北京朝阳站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -270,7 +306,16 @@
         "High-speed and conventional trains may use different waiting areas. Check the screens for your train number once inside.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.850889,
+          "lng": 116.301463
+        },
+        "amap_id": "B0H6XMWL0S",
+        "amap_name": "北京丰台站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -323,7 +368,16 @@
         "The subway and railway have separate ticket checks. Arrive early enough for railway security.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.865246,
+          "lng": 116.378517
+        },
+        "amap_id": "B000A83AJN",
+        "amap_name": "北京南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -377,7 +431,16 @@
         "For the Beijing–Tangshan intercity train, check that the ticket says 北京通州. Allow time to walk through the subway transfer passage.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.907451,
+          "lng": 116.705056
+        },
+        "amap_id": "B0JULSGPSI",
+        "amap_name": "北京通州站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -430,7 +493,16 @@
         "Show your driver 北京西站. Inside the station, use your train number to find the boarding gate.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.894912,
+          "lng": 116.322033
+        },
+        "amap_id": "B000A83M61",
+        "amap_name": "北京西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -483,7 +555,16 @@
         "If the ticket says 北京, look up 北京站 when getting directions.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.90283,
+          "lng": 116.427354
+        },
+        "amap_id": "B000A83C36",
+        "amap_name": "北京站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -537,7 +618,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.89644,
+          "lng": 116.400768
+        },
+        "amap_id": "B000A8ULHM",
+        "amap_name": "便宜坊烤鸭(鲜鱼口老字号美食街店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -592,7 +682,16 @@
       "intro_short_en": "Browse clothes and lifestyle shops using the mall's bilingual directories.",
       "intro_long_zh": "逛服装和生活品牌时，可用商场的双语导购屏定位。按中文店名在建国门外大街1号定位。",
       "intro_long_en": "Browse clothes and lifestyle shops using the mall's bilingual directories. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.910882,
+          "lng": 116.459288
+        },
+        "amap_id": "B000A853CF",
+        "amap_name": "国贸商城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -648,7 +747,16 @@
       "intro_long_en": "Science exhibits and interactive displays make a family stop. Pick exhibit areas by age and check separate arrangements for films or special shows.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.006023,
+          "lng": 116.398595
+        },
+        "amap_id": "B000A83GVH",
+        "amap_name": "中国科学技术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -711,7 +819,16 @@
       "intro_long_en": "Walk under cypresses at the Temple of Earth's park. Paths between old trees lead toward the formal altar and offer a different pace from the surrounding streets.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.953624,
+          "lng": 116.412441
+        },
+        "amap_id": "B0FFFE2KYA",
+        "amap_name": "地坛公园西门售票处",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -771,7 +888,16 @@
       "intro_long_en": "Plan a family route through Beijing Zoo. The grounds cover a large area, so pick a few animals to see and group nearby enclosures together.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.942105,
+          "lng": 116.336701
+        },
+        "amap_id": "B000A87IUX",
+        "amap_name": "北京动物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -823,7 +949,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.896168,
+          "lng": 116.398284
+        },
+        "amap_id": "B000A84FX4",
+        "amap_name": "都一处烧卖馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1737,7 +1872,16 @@
       "intro_long_en": "Compare a princely residence with its private garden. Pass through formal courtyards to winding paths and rockwork to see how the two halves of the estate were designed.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.937222,
+          "lng": 116.386315
+        },
+        "amap_id": "B000A645D9",
+        "amap_name": "恭王府博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1818,7 +1962,16 @@
       "intro_long_en": "Walk the Forbidden City's axis past red walls and palace halls. Compare the ceremonial courts around the Hall of Supreme Harmony with the more intimate courtyards of the inner palace.",
       "visit_minutes": 120,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.917839,
+          "lng": 116.397029
+        },
+        "amap_id": "B000A8UIN8",
+        "amap_name": "故宫博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1878,7 +2031,16 @@
       "intro_long_en": "Trace long stretches of Chinese history through objects. Choose a permanent exhibition and use its artifacts, inscriptions and images to follow changes across dynasties.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.905374,
+          "lng": 116.401304
+        },
+        "amap_id": "B000A83U0P",
+        "amap_name": "中国国家博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -1943,7 +2105,16 @@
           "https://www.marriott.com/en-us/hotels/bjsal-aloft-beijing-haidian/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.958046,
+          "lng": 116.279131
+        },
+        "amap_id": "B000A81FCI",
+        "amap_name": "北京海淀雅乐轩酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2004,7 +2175,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.850901,
+          "lng": 116.67678
+        },
+        "amap_id": "B0G0TAD1TP",
+        "amap_name": "城市大道红炉披萨烘焙坊",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2060,7 +2240,16 @@
       "intro_short_en": "Browse pearl jewelry and crafts after a visit to the Temple of Heaven.",
       "intro_long_zh": "走完天坛后，能顺路逛珍珠饰品和手工艺品。按中文店名在天坛东路46号定位。",
       "intro_long_en": "Browse pearl jewelry and crafts after a visit to the Temple of Heaven. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.886248,
+          "lng": 116.420577
+        },
+        "amap_id": "B000A20FEA",
+        "amap_name": "红桥市场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2121,7 +2310,16 @@
           "https://www.hilton.com.cn/zh-cn/hotels/bjswawa-waldorf-astoria-beijing"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.915951,
+          "lng": 116.413998
+        },
+        "amap_id": "B000AA0F26",
+        "amap_name": "北京华尔道夫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2176,7 +2374,16 @@
       "halal": true,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.93509,
+          "lng": 116.37487
+        },
+        "amap_id": "B000A7YYPF",
+        "amap_name": "护国寺小吃(护国寺西巷店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2237,7 +2444,16 @@
       "intro_long_en": "Look down the Forbidden City's roofline from Jingshan. From the hilltop, the roofs reveal the alignment of the palace courts. This makes a good companion stop to the Palace Museum.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.925875,
+          "lng": 116.396551
+        },
+        "amap_id": "B000A7I1OL",
+        "amap_name": "景山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2290,7 +2506,16 @@
       "halal": null,
       "vegetarian_friendly": true,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.948033,
+          "lng": 116.416253
+        },
+        "amap_id": "B000A8ZJ71",
+        "amap_name": "京兆尹(雍和宫店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2351,7 +2576,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.851881,
+          "lng": 116.677454
+        },
+        "amap_id": "B0G0TAE4OI",
+        "amap_name": "酷巧-巧克力商店和美味盛宴厨房",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2410,7 +2644,16 @@
       "intro_long_en": "Pair a cup of tea with a performance at Lao She Teahouse. Plan around the performance you want to see and check the current program before going.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.899703,
+          "lng": 116.393316
+        },
+        "amap_id": "B000A36908",
+        "amap_name": "老舍茶馆(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2470,7 +2713,16 @@
       "intro_long_en": "Follow the Great Wall along wooded ridges at Mutianyu. From bends in the stone path, look back to see how the wall links towers across the contours of the mountains.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.431668,
+          "lng": 116.565052
+        },
+        "amap_id": "B000A09F5A",
+        "amap_name": "慕田峪长城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2528,7 +2780,16 @@
       "foreigner_tips_en": [
         "Show your driver PEK and the terminal number together. Check with your airline whether you need T2 or T3."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.080213,
+          "lng": 116.602545
+        },
+        "amap_id": "B000A28DAE",
+        "amap_name": "北京首都国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2582,7 +2843,16 @@
       "foreigner_tips_en": [
         "PKX means Daxing Airport. When booking a ride, show the airport name in Chinese and your flight number."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.510561,
+          "lng": 116.429172
+        },
+        "amap_id": "B0FFJKHNUU",
+        "amap_name": "北京大兴国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2636,7 +2906,16 @@
         "If the ticket says 清河, select Qinghe Railway Station when looking up directions.",
         "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
       ],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.041059,
+          "lng": 116.314619
+        },
+        "amap_id": "B000A9NILR",
+        "amap_name": "清河站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -2690,7 +2969,16 @@
       "halal": null,
       "vegetarian_friendly": null,
       "reservation_needed": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.89663,
+          "lng": 116.398244
+        },
+        "amap_id": "B000A81B55",
+        "amap_name": "全聚德(前门店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3092,7 +3380,16 @@
       "intro_long_en": "Connect Beijing's city history with everyday life. Visit early in your stay to put some of the streets and historic sites you will see later into context.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.906412,
+          "lng": 116.342067
+        },
+        "amap_id": "B000A76B0A",
+        "amap_name": "首都博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3157,7 +3454,16 @@
           "https://www.marriott.com/en-us/hotels/bjspe-fairfield-beijing-capital-airport/overview/"
         ]
       },
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.061884,
+          "lng": 116.578449
+        },
+        "amap_id": "B0L3CCK1JB",
+        "amap_name": "北京首都机场万豪万枫酒店(新国展店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3211,7 +3517,16 @@
       "intro_short_en": "An indoor market for silk, clothing and small gifts.",
       "intro_long_zh": "室内市场，适合找中国丝绸、服饰和小件礼物。按中文店名在秀水东街8号定位。",
       "intro_long_en": "An indoor market for silk, clothing and small gifts. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.909476,
+          "lng": 116.449683
+        },
+        "amap_id": "B000A19E0A",
+        "amap_name": "秀水街大厦",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3261,7 +3576,16 @@
       "intro_short_en": "Shop for clothes and everyday items after a stroll by the Liangma River.",
       "intro_long_zh": "在亮马河边散步后，可去商场买衣服和生活用品。按中文店名在朝阳公园路6号定位。",
       "intro_long_en": "Shop for clothes and everyday items after a stroll by the Liangma River. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.949336,
+          "lng": 116.475944
+        },
+        "amap_id": "B000A87M2X",
+        "amap_name": "SOLANA蓝色港湾",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3311,7 +3635,16 @@
       "intro_short_en": "Open-air lanes with fashion, design shops and coffee stops.",
       "intro_long_zh": "开敞式店街，适合把时装、设计店和咖啡安排在一起。按中文店名在三里屯路19号一带定位。",
       "intro_long_en": "Open-air lanes with fashion, design shops and coffee stops. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.934871,
+          "lng": 116.45399
+        },
+        "amap_id": "B0FFFT5A1C",
+        "amap_name": "三里屯太古里",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3368,7 +3701,16 @@
       "intro_long_en": "Explore space at the Beijing Planetarium. Allow separate time for the exhibits and any sky show you choose, and check which program and ticket are available.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.937306,
+          "lng": 116.336833
+        },
+        "amap_id": "B000A88EDQ",
+        "amap_name": "北京天文馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3433,7 +3775,16 @@
       "intro_long_en": "Follow wooded slopes up Fragrant Hills. Climb gradually for changing views. In autumn, the hillsides change color as the season progresses.",
       "visit_minutes": null,
       "best_time_zh": null,
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.990107,
+          "lng": 116.188746
+        },
+        "amap_id": "B000A7O684",
+        "amap_name": "香山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",
@@ -3544,7 +3895,16 @@
       "intro_short_en": "Ask about small packs and flavor strength at this Dashilan tea shop.",
       "intro_long_zh": "在大栅栏挑花茶时，可先问小包装和茶叶浓淡。按中文店名在大栅栏街22号定位。",
       "intro_long_en": "Ask about small packs and flavor strength at this Dashilan tea shop. Use the full Chinese name when looking up this location.",
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.895792,
+          "lng": 116.396298
+        },
+        "amap_id": "B000A8X3S4",
+        "amap_name": "张一元茶庄(总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "rank": null,
       "review": {
         "status": "approved",

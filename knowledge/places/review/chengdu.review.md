@@ -6,7 +6,7 @@
 
 ### 成都武侯祠博物馆 · Wuhou Shrine Museum  `pl_cd_wuhouci`
 - attraction/history · main · 分数 54 · 武侯区
-- 高德：未查询
+- 高德：名称一致（成都武侯祠博物馆，武侯祠大街231号，30.646168,104.047992）
 - 简介：走武侯祠的红墙小路与三国祠院 / Follow red walls and Three Kingdoms stories at Wuhou Shrine.
 - 开放时间：文物区09:00–18:00，17:00停止入馆；延时及活动时段以馆方公告为准。
 - 来源：https://www.wuhouci.net.cn/pwxx
@@ -15,7 +15,7 @@
 
 ### 成都双流国际机场 · Chengdu Shuangliu International Airport  `pl_cd_ctu`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都双流国际机场，机场北二路，30.559807,103.951229）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=36
@@ -23,7 +23,7 @@
 
 ### 成都天府国际机场 · Chengdu Tianfu International Airport  `pl_cd_tfu`
 - hub/airport · main · 分数 40 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都天府国际机场，芦葭镇空港大道，30.308016,104.446518）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60
@@ -31,7 +31,7 @@
 
 ### 成都东站 · Chengdu East Railway Station  `pl_cd_chengdudong`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都东站，邛崃山路333号，30.628779,104.140947）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=35
@@ -39,7 +39,7 @@
 
 ### 成都南站 · Chengdu South Railway Station  `pl_cd_chengdunan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（成都南站，天仁横街，30.60613,104.068469）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=35
@@ -55,7 +55,7 @@
 
 ### 双流机场站 · Shuangliu Airport Railway Station  `pl_cd_shuangliujichangzhan`
 - hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- 高德：名称一致（双流机场站，成都双流国际机场T2航站楼B1-B2层，30.569214,103.956527）
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.cdairport.com/traffic3.aspx?t=35
@@ -197,7 +197,7 @@
 
 ### 成都高新万豪万枫酒店 · Fairfield by Marriott Chengdu Hi-Tech Zone  `pl_cd_gaoxinwanfeng`
 - hotel/hotel · main · 分数 31 · 高新区
-- 高德：未查询
+- 高德：只是第一条结果，请核对（成都高新万豪万枫酒店(世纪城新会展店)，吉龙路888号，30.540683,104.08718）
 - 简介：吉龙路的万枫，陆肖站可换乘地铁6号线。 / A southern Chengdu hotel with Luxiao on Line 6 listed for transport.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ctufh-fairfield-chengdu-hi-tech-zone/overview/
@@ -231,7 +231,7 @@
 
 ### 成都太古里 · Taikoo Li Chengdu  `pl_cd_cd_taikoo_li_retail`
 - shopping/mall · main · 分数 30 · 锦江区
-- 高德：未查询
+- 高德：名称一致（成都太古里，中纱帽街8号，30.653358,104.083809）
 - 简介：可把街区逛店、喝咖啡和附近的大慈寺安排在半天。 / Open-air shopping lanes with a coffee stop and Daci Temple nearby.
 - 开放时间：—
 - 来源：https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-chengdu/taikoo-li-chengdu/
@@ -255,7 +255,7 @@
 
 ### 成都东站福朋喜来登酒店 · Four Points by Sheraton Chengdu East Station  `pl_cd_dongzhanfupeng`
 - hotel/hotel · main · 分数 29 · 锦江区
-- 高德：未查询
+- 高德：名称一致（成都东站福朋喜来登酒店，百日红西路318号，30.603884,104.143065）
 - 简介：百日红西路门店，官网列海桐街地铁站与成都东站。 / An eastern Chengdu option with Haitong Street listed for metro access.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ctuep-four-points-chengdu-east-station/overview/
@@ -327,7 +327,7 @@
 
 ### TIVANO意大利餐厅 · TIVANO  `pl_cd_tivano_taiguli`
 - food/western · main · 分数 29 · 锦江区
-- 高德：未查询
+- 高德：名称一致（Tivano意大利餐厅，笔帖式街81号成都居舍酒店负一楼(春熙路太古里内)，30.651814,104.084844）
 - 简介：太古里附近的意式正餐选择，可以点手工意面。 / Try house-made pasta at this Italian restaurant near Taikoo Li.
 - 开放时间：午餐11:30–14:30，晚餐17:30–22:00。
 - 来源：https://www.upperhouse.com/en/chengdu/restaurants-and-bars/tivano/
@@ -2000,6 +2000,14 @@
 - 来源：https://www.safe.gov.cn/sichuan/2026/0121/3106.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 芙蓉国粹川剧秀（四川省川剧院） · Furong Guocui at the Sichuan Opera Theatre  `pl_cd_exp_furong_guocui_stage`
+- experience/show · main · 分数 49 · 锦江区
+- 高德：名称一致（芙蓉国粹川剧秀(四川省川剧院)，指挥街108号(锦江宾馆地铁站C2口步行370米)，30.651461,104.06885）
+- 简介：到指挥街的省川剧院看变脸和川剧折戏。 / See face-changing and scenes from Sichuan opera at the provincial theatre.
+- 开放时间：—
+- 来源：https://www.cdfrgc.com/20730/
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 中国银行成都金牛万达广场支行 · —  `pl_cd_service_2196b0df5ea2`
 - service/exchange · main · 分数 49 · 金牛区
 - 高德：名称一致（中国银行(成都金牛万达广场支行)，肖家村三巷23-33，30.690045,104.074631）
@@ -2036,13 +2044,12 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 中国银行成都猛追湾支行 · —  `pl_cd_service_9a01b84e88ee`
+#### 中国银行成都猛追湾支行 · Bank of China, Mengzhuiwan Branch  `pl_cd_service_9a01b84e88ee`
 - service/exchange · main · 分数 49 · 成华区
 - 高德：名称一致（中国银行(成都猛追湾支行)，成华大道新鸿路71-75号，30.662301,104.098917）
-- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 简介：在新鸿路71至75号的猛追湾中行柜台用外币现钞兑换人民币。 / Exchange foreign cash at the Mengzhuiwan branch on Xinhong Road.
 - 开放时间：—
-- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_1.htm
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_1.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 中国银行成都两江国际支行 · —  `pl_cd_service_9b745abb1d20`
@@ -2090,13 +2097,12 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 中国银行成都同仁路支行 · —  `pl_cd_service_c932fab1a068`
+#### 中国银行成都同仁路支行 · Bank of China, Tongren Road Branch  `pl_cd_service_c932fab1a068`
 - service/exchange · main · 分数 49 · 青羊区
 - 高德：名称一致（中国银行(成都同仁路支行)，中同仁路6号附2号(宽窄巷子地铁站B口步行370米)，30.667689,104.052009）
-- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
+- 简介：在宽窄巷子附近的同仁路中行柜台，用外币现钞兑换人民币。 / Exchange foreign cash at the Tongren Road branch near the Wide and Narrow Alleys.
 - 开放时间：—
-- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/778/779/index_124_2.htm
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 中国银行成都火车南站支行 · —  `pl_cd_service_cba513974053`
@@ -2190,6 +2196,8 @@
 - 来源：https://www.gochengdu.cn/en/article/column_167084631172793/4690
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 渤海通汇成都天府机场兑换点 · —  `pl_cd_service_68de643e0975`
 - service/exchange · main · 分数 34 · 东部新区
 - 高德：只是第一条结果，请核对（四川天府新区，天府大道南段辅路与会龙大道交叉口西160米，30.523665,104.068631）
@@ -2198,8 +2206,6 @@
 - 来源：https://www.safe.gov.cn/sichuan/file/file/20260121/b89ae71c2b0e4b9e9fb6a45d8100ad30.pdf
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 崇州道明竹艺村竹编体验 · Bamboo Weaving in Daoming Village  `pl_cd_exp_daoming_bamboo_village`
 - experience/craft · main · 分数 33 · 崇州市
@@ -2276,15 +2282,6 @@
 - 简介：走复刻的老成都街巷，找传统工艺展示。 / Explore the craft area inside Dongmen Shijing’s old-style lanes.
 - 开放时间：—
 - 来源：https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 四川省川剧院《芙蓉国粹》 · Furong Guocui at the Sichuan Opera Theatre  `pl_cd_exp_furong_guocui_stage`
-- experience/show · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（芙蓉国粹川剧秀(四川省川剧院)，指挥街108号(锦江宾馆地铁站C2口步行370米)，30.651461,104.06885）
-- 简介：在省川剧院看川剧变脸舞台秀。 / See Sichuan opera face-changing at the provincial theatre.
-- 开放时间：—
-- 来源：https://news.chengdu.cn/2026/0204/69835256ee85ba79dc69cb43.shtml
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
