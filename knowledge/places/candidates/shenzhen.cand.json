@@ -3365,17 +3365,17 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13053864.html",
-            "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html"
+            "https://www.yantian.gov.cn/ytytjdb/gkmlpt/content/12/12676/post_12676853.html"
           ]
         },
-        "official_url": "https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13053864.html",
+        "official_url": "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_12230702.html",
         "sources": [
           "https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13053864.html",
-          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html",
-          "https://www.yantian.gov.cn/isz/mtbd/content/post_13065413.html"
+          "https://www.yantian.gov.cn/ytytjdb/gkmlpt/content/12/12619/post_12619927.html?jump=true",
+          "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_12230702.html",
+          "https://www.yantian.gov.cn/ytytjdb/gkmlpt/content/12/12676/post_12676853.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
@@ -3383,8 +3383,8 @@
         "hours_source": null,
         "intro_short_zh": "在盐田疍家文化展馆看鱼贴年画雕版",
         "intro_short_en": "See the carved blocks used for Danjia fish prints in Yantian",
-        "intro_long_zh": "在盐田疍家文化展馆看鱼贴年画雕版。手作按场馆活动安排，到二楼展馆可先问有无体验场次。",
-        "intro_long_en": "See the carved blocks used for Danjia fish prints in Yantian. Ask the second-floor gallery about workshop dates if you want to try printing.",
+        "intro_long_zh": "盐田疍家文化展馆设有鱼贴工作室。想看雕版或动手拓印，出发前向盐田社区确认二楼展馆的参观和活动安排。",
+        "intro_long_en": "The Danjia cultural hall in Yantian has a fish-print workshop. Check with the Yantian community centre about gallery access and workshop dates before you go.",
         "booking": "recommended",
         "booking_channel_zh": "盐田疍家文化展馆",
         "duration_minutes": null,
@@ -4081,10 +4081,9 @@
         "sources": [
           "https://www.szlhq.gov.cn/bmdt/content/post_13070870.html",
           "https://www.guanlanprints.com/en/h-col-107.html",
-          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_13040910.html",
           "https://www.guanlanprints.com/h-col-107.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
@@ -4177,7 +4176,8 @@
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12417087.html"
+            "https://qh.sz.gov.cn/en/news/content/post_12608482.html",
+            "https://qh.sz.gov.cn/en/news/content/post_12990341.html"
           ]
         },
         "official_url": "https://qh.sz.gov.cn/en/news/content/post_12990341.html",
@@ -4187,7 +4187,7 @@
           "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-20/96667cf1-b3a2-4d32-9648-a338002c048b.PDF",
           "https://wjw.sz.gov.cn/attachment/1/1292/1292496/10569737.pdf"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "immersive_show",
@@ -4388,10 +4388,9 @@
           "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_13077950.html",
           "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_11857080.html",
           "https://octb2b.smartoct.com/index.php/m/Index/showSets/id/19/share_key/1-0-1773852879/_IS/1.html",
-          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12884664.html",
           "https://octb2b.smartoct.com/index.php/M/Index/showSets/id/19/share_key/1-718549-1781515270/_IS/1/huacheng_rid/718549.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "night_tour",

@@ -731,17 +731,17 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13053864.html",
-          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html"
+          "https://www.yantian.gov.cn/ytytjdb/gkmlpt/content/12/12676/post_12676853.html"
         ]
       },
-      "official_url": "https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13053864.html",
+      "official_url": "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_12230702.html",
       "sources": [
         "https://www.sz.gov.cn/szzt2010/szwtt/wthd/content/post_13053864.html",
-        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12234315.html",
-        "https://www.yantian.gov.cn/isz/mtbd/content/post_13065413.html"
+        "https://www.yantian.gov.cn/ytytjdb/gkmlpt/content/12/12619/post_12619927.html?jump=true",
+        "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_12230702.html",
+        "https://www.yantian.gov.cn/ytytjdb/gkmlpt/content/12/12676/post_12676853.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
@@ -749,8 +749,8 @@
       "hours_source": null,
       "intro_short_zh": "在盐田疍家文化展馆看鱼贴年画雕版",
       "intro_short_en": "See the carved blocks used for Danjia fish prints in Yantian",
-      "intro_long_zh": "在盐田疍家文化展馆看鱼贴年画雕版。手作按场馆活动安排，到二楼展馆可先问有无体验场次。",
-      "intro_long_en": "See the carved blocks used for Danjia fish prints in Yantian. Ask the second-floor gallery about workshop dates if you want to try printing.",
+      "intro_long_zh": "盐田疍家文化展馆设有鱼贴工作室。想看雕版或动手拓印，出发前向盐田社区确认二楼展馆的参观和活动安排。",
+      "intro_long_en": "The Danjia cultural hall in Yantian has a fish-print workshop. Check with the Yantian community centre about gallery access and workshop dates before you go.",
       "booking": "recommended",
       "booking_channel_zh": "盐田疍家文化展馆",
       "duration_minutes": null,
@@ -771,7 +771,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市府公开旅游线路列疍家鱼贴工作室，11月公开活动确认盐田社区党群服务中心二楼。高德 close 到同展馆。 市文旅局旅游线路确认固定工作室，区站11月报道的免费预约活动已结束，公开材料没有未来固定手作时段，行前询问。"
+        "note": "盐田街道原发工作总结确认固定鱼拓工作室，社区原发确认有预约体验，市文旅局路线把同一馆和鱼贴工作室列作旅游站点，文体通11月场次定位到盐田社区党群服务中心二楼。高德 close 同馆。11月公开活动已过，后续参观及手作场次请行前确认。"
       }
     },
     {
@@ -864,10 +864,9 @@
       "sources": [
         "https://www.szlhq.gov.cn/bmdt/content/post_13070870.html",
         "https://www.guanlanprints.com/en/h-col-107.html",
-        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_13040910.html",
         "https://www.guanlanprints.com/h-col-107.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
@@ -897,7 +896,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "11月龙华区确认场馆公开拓印，馆方英文页列手艺工作室，外籍游客已有参与记录。高德选裕新路125号美术馆，区别于169号基地。 馆方中文页确认一楼工作室日常接待，课程按排期。不同年份官方展览或场馆资料时段有差异，未当作拓印的固定开放时段。"
+        "note": "龙华区委宣传部资料确认公开拓印及有外籍游客参观，馆方中英文页对应一楼手艺工作室，课程依排期。高德同裕新路125号美术馆，区别于169号基地；未用场馆常规时段代填手作安排。"
       }
     },
     {
@@ -920,7 +919,8 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12417087.html"
+          "https://qh.sz.gov.cn/en/news/content/post_12608482.html",
+          "https://qh.sz.gov.cn/en/news/content/post_12990341.html"
         ]
       },
       "official_url": "https://qh.sz.gov.cn/en/news/content/post_12990341.html",
@@ -930,7 +930,7 @@
         "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-20/96667cf1-b3a2-4d32-9648-a338002c048b.PDF",
         "https://wjw.sz.gov.cn/attachment/1/1292/1292496/10569737.pdf"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "immersive_show",
@@ -960,7 +960,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "招商蛇口11月出具的材料列正在运行的明华轮沉浸剧，前海管理局英文页确认多语表演，另有外籍观众亲历。深圳公开设施资料核太子路32号，高德同名剧场、同门牌。没有可直接确认的当期开演时刻，依票务。"
+        "note": "招商蛇口11月披露列在营的明华轮沉浸剧，前海管理局两篇原创英文页分别确认多语演出、外籍观众亲历。深圳公开设施资料核太子路32号，高德同名剧场同门牌；当期场次及入场要求看票务。"
       }
     },
     {
@@ -990,10 +990,9 @@
         "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_13077950.html",
         "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_11857080.html",
         "https://octb2b.smartoct.com/index.php/m/Index/showSets/id/19/share_key/1-0-1773852879/_IS/1.html",
-        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12884664.html",
         "https://octb2b.smartoct.com/index.php/M/Index/showSets/id/19/share_key/1-718549-1781515270/_IS/1/huacheng_rid/718549.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "night_tour",
@@ -1023,7 +1022,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市城管及运营方核到欢乐港湾东端。高德 weak 同名摩天轮位于同一滨海文化公园。 华侨城2026年票务列摩天轮常规运营时段和闭场前30分钟停检。节假日和检查日按当日公告。"
+        "note": "市城管及运营方确认宝兴路8号欢乐港湾东端的湾区之光。高德 weak 同名摩天轮在同一公园同门牌。运营方2026年票务列常规运营时段及闭场前30分钟停检，节假日和检查日按当日公告。"
       }
     },
     {
