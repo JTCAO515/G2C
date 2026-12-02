@@ -1511,8 +1511,8 @@
         "Nanyue Palace Museum",
         "Nanyue Kingdom Palace Museum"
       ],
-      "address_zh": "广州市越秀区中山四路316号",
-      "address_en": null,
+      "address_zh": "广州市越秀区中山四路316号（王宫展区东门）",
+      "address_en": "East Gate, 316 Zhongshan 4th Road, Yuexiu District, Guangzhou",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1521,26 +1521,28 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.nywmuseum.org.cn/",
+      "official_url": "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit",
       "sources": [
+        "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit",
+        "https://www.admin.nywmuseum.org.cn/News/Details/tzgg?nid=12596",
         "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
         "https://www.nywmuseum.org.cn/"
       ],
       "checked_on": "2026-11-27",
       "confidence": "high",
-      "notes": null,
+      "notes": "从东门进入。普通参观须免费实名预约，海外游客凭预约二维码入馆。",
       "subcategory": "museum",
-      "hours_zh": "09:00–17:30，通常周一闭馆，节日安排另行查看。",
-      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "hours_zh": "周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。",
+      "hours_source": "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit",
       "ticket": {
-        "booking": null,
+        "booking": "required",
         "passport_required": null,
-        "price_cny": null,
+        "price_cny": 0,
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "南越王博物院官方公众号的王宫展区门票预约",
+        "booking_url": "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit"
       },
       "intro_short_zh": "在王宫展区看老广州地下的宫苑遗迹",
       "intro_short_en": "Explore buried palace garden remains at the Nanyue Palace site.",
@@ -1554,7 +1556,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅局区分王宫与王墓，确认王宫中山四路316号"
+        "note": "馆方导览与预约公告核对王宫东门、免费实名预约、海外观众二维码及停止入场时间"
       }
     },
     {
@@ -1581,8 +1583,8 @@
         "Museum of the Western Han Dynasty Mausoleum of the Nanyue King",
         "Museum of the Tomb of the King of Southern Yue in Western Han Dynasty"
       ],
-      "address_zh": "广州市解放北路867号",
-      "address_en": null,
+      "address_zh": "广州市越秀区解放北路867号",
+      "address_en": "867 Jiefang North Road, Yuexiu District, Guangzhou",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1591,8 +1593,10 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.nywmuseum.org.cn/",
+      "official_url": "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit",
       "sources": [
+        "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit",
+        "https://www.nywmuseum.org.cn/News/Details/tzgg?nid=12422",
         "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
         "http://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html",
         "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
@@ -1600,19 +1604,19 @@
       ],
       "checked_on": "2026-11-27",
       "confidence": "high",
-      "notes": null,
+      "notes": "王墓展区标准票10元，馆方票务支持护照购票。若想进墓室下层，请单独查看馆方预约和开放信息。",
       "subcategory": "museum",
-      "hours_zh": "09:00–17:30，通常周一闭馆，节日安排另行查看。",
-      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "hours_zh": "周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。",
+      "hours_source": "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit",
       "ticket": {
-        "booking": null,
+        "booking": "required",
         "passport_required": null,
-        "price_cny": null,
+        "price_cny": 10,
         "closed_weekdays": [
           1
         ],
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "南越王博物院官方公众号的王墓展区门票预约",
+        "booking_url": "https://duc.nywmuseum.org.cn/News/VisitIndex/Visit"
       },
       "intro_short_zh": "在南越王墓展区结合墓址看出土器物",
       "intro_short_en": "See finds from the Nanyue king's tomb near the burial site.",
@@ -1626,7 +1630,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市文旅局确认王墓展区及解放北路867号"
+        "note": "馆方导览核对解放北路867号、王墓票价及停止入场时间，票务公告确认支持护照购票"
       }
     },
     {

@@ -91,8 +91,8 @@
 - attraction/museum · main · 分数 36 · 越秀区
 - 高德：未查询
 - 简介：在王宫展区看老广州地下的宫苑遗迹 / Explore buried palace garden remains at the Nanyue Palace site.
-- 开放时间：09:00–17:30，通常周一闭馆，节日安排另行查看。
-- 来源：https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html
+- 开放时间：周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。
+- 来源：https://duc.nywmuseum.org.cn/News/VisitIndex/Visit
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -100,8 +100,8 @@
 - attraction/museum · main · 分数 36 · 越秀区
 - 高德：未查询
 - 简介：在南越王墓展区结合墓址看出土器物 / See finds from the Nanyue king's tomb near the burial site.
-- 开放时间：09:00–17:30，通常周一闭馆，节日安排另行查看。
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 开放时间：周二至周日09:00–17:30，17:00停止入场。通常周一闭馆，国家法定节假日除外。
+- 来源：https://duc.nywmuseum.org.cn/News/VisitIndex/Visit
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
