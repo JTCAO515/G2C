@@ -15,7 +15,7 @@
 
 ### 广州广交会威斯汀酒店 · The Westin Pazhou  `pl_gz_westin_pazhou_gz_extra`
 - hotel/international_brand · main · 分数 73 · 海珠区
-- 高德：名称一致（广州广交会威斯汀酒店，凤浦中路681号广交会展馆C区，23.09608,113.36369）
+- 高德：名称一致
 - 简介：在琶洲方向，部分房型可以看珠江。 / A Pazhou hotel with Pearl River views from selected rooms.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/CANWI
@@ -260,7 +260,7 @@
 
 ### 广州白云国际会议中心越秀源宿酒店 · Element Guangzhou Baiyun  `pl_gz_baiyunyuan`
 - hotel/hotel · main · 分数 35 · 白云区
-- 高德：只是第一条结果，请核对（广州白云万达广场，云城东路509号(飞翔公园地铁站出入口步行470米)，23.172397,113.266727）
+- 高德：只是第一条结果，请核对
 - 简介：白云文化广场站可作到店参照，官网也列白云站。 / A Baiyun base with metro and railway options listed by Marriott.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/canbe-element-guangzhou-baiyun/overview/
@@ -404,7 +404,7 @@
 
 ### 广州粤海喜来登酒店 · Sheraton Guangzhou Hotel  `pl_gz_yuehaixilaideng`
 - hotel/hotel · main · 分数 41 · 天河区
-- 高德：名称相近（粤海喜来登酒店，天河路208号体育西路与天河路交汇处，23.132699,113.322188）
+- 高德：名称相近
 - 简介：天河路上的喜来登，就近用体育西路站逛街。 / Tiyu Xilu and Tianhe shopping are close to this Sheraton.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/cansi-sheraton-guangzhou-hotel/overview/
@@ -440,7 +440,7 @@
 
 ### 大佛寺素食阁 · Dafo Temple Vegetarian Restaurant  `pl_gz_dafosi_sushige`
 - food/vegetarian · main · 分数 32 · 越秀区
-- 高德：只是第一条结果，请核对（大佛寺，惠新中街21号，23.122373,113.268027）
+- 高德：只是第一条结果，请核对
 - 简介：逛北京路时可找寺内二楼，点几样中式素菜。 / Order vegetarian dishes upstairs at Dafo Temple by Beijing Road.
 - 开放时间：11:00–14:00，17:00–21:00
 - 来源：https://www.dafosi.com/sys-nd/6236.html
@@ -481,7 +481,7 @@
 
 ### 广州聚龙湾太古里 · Taikoo Li Julong Wan Guangzhou  `pl_gz_julong_taikoo_li`
 - shopping/mall · main · 分数 48 · 荔湾区
-- 高德：名称一致（广州聚龙湾太古里，芳村大道东146-166号，23.089473,113.246299）
+- 高德：名称一致
 - 简介：在白鹅潭江边逛已开业的一期零售店街。 / Browse the open phase-one shops along the Bai'etan waterfront.
 - 开放时间：—
 - 来源：https://www.swireproperties.com/zh-cn/portfolio/current-developments/taikoo-li-julong-wan-guangzhou/
@@ -619,7 +619,7 @@
 
 ### 白云山风景名胜区 · Baiyun Mountain Scenic Area  `pl_gz_baiyunshan`
 - attraction/park · main · 分数 37 · 白云区
-- 高德：名称相近（广州市白云山风景名胜区，广园中路801号，23.180245,113.297041）
+- 高德：名称相近
 - 简介：到白云山沿林道找广州的开阔视野 / Walk wooded slopes above Guangzhou at Baiyun Mountain.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html

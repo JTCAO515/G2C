@@ -29698,16 +29698,7 @@
    "intro_long_en": "Walk wooded slopes above Guangzhou at Baiyun Mountain. Choose an ascent and descent that suit your group and pause for city views if the air is clear.",
    "visit_minutes": null,
    "best_time_zh": null,
-   "location": {
-    "gcj02": {
-     "lat": 23.180245,
-     "lng": 113.297041
-    },
-    "amap_id": "B0014014AD",
-    "amap_name": "广州市白云山风景名胜区",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -29822,16 +29813,7 @@
      "https://www.marriott.com/en-us/hotels/canbe-element-guangzhou-baiyun/overview/"
     ]
    },
-   "location": {
-    "gcj02": {
-     "lat": 23.172397,
-     "lng": 113.266727
-    },
-    "amap_id": "B00141IFCP",
-    "amap_name": "广州白云万达广场",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -30682,16 +30664,7 @@
    "halal": null,
    "vegetarian_friendly": true,
    "reservation_needed": null,
-   "location": {
-    "gcj02": {
-     "lat": 23.122373,
-     "lng": 113.268027
-    },
-    "amap_id": "B00140AUDQ",
-    "amap_name": "大佛寺",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -33968,16 +33941,7 @@
    "intro_short_en": "Browse the open phase-one shops along the Bai'etan waterfront.",
    "intro_long_zh": "在白鹅潭江边逛已开业的一期零售店街。按中文店名在白鹅潭聚龙湾片区定位。",
    "intro_long_en": "Browse the open phase-one shops along the Bai'etan waterfront. Use the full Chinese name when looking up this location.",
-   "location": {
-    "gcj02": {
-     "lat": 23.089473,
-     "lng": 113.246299
-    },
-    "amap_id": "B0L3TM79FI",
-    "amap_name": "广州聚龙湾太古里",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -38441,16 +38405,7 @@
      "https://www.marriott.com/en-us/hotels/CANWI"
     ]
    },
-   "location": {
-    "gcj02": {
-     "lat": 23.09608,
-     "lng": 113.36369
-    },
-    "amap_id": "B00140WGQI",
-    "amap_name": "广州广交会威斯汀酒店",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -39172,16 +39127,7 @@
      "https://www.marriott.com/en-us/hotels/cansi-sheraton-guangzhou-hotel/overview/"
     ]
    },
-   "location": {
-    "gcj02": {
-     "lat": 23.132699,
-     "lng": 113.322188
-    },
-    "amap_id": "B00140W7EL",
-    "amap_name": "粤海喜来登酒店",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -52639,16 +52585,7 @@
    "halal": true,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": {
-    "gcj02": {
-     "lat": 22.53821,
-     "lng": 114.091518
-    },
-    "amap_id": "B02F37TXRC",
-    "amap_name": "DEWAN-E-KHASS帝王娜餐厅",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -53447,16 +53384,7 @@
      "https://www.marriott.com/en-us/hotels/szxsf-sheraton-shenzhen-futian-hotel/overview/"
     ]
    },
-   "location": {
-    "gcj02": {
-     "lat": 22.535859,
-     "lng": 114.062065
-    },
-    "amap_id": "B02F309RJ2",
-    "amap_name": "深圳大中华喜来登酒店",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -55318,16 +55246,7 @@
    "intro_short_en": "Compare components and tools between different vendor counters.",
    "intro_long_zh": "想找电子零件或工具，可对比这里不同柜台的货品。按中文店名在深南中路华强北片区定位。",
    "intro_long_en": "Compare components and tools between different vendor counters. Use the full Chinese name when looking up this location.",
-   "location": {
-    "gcj02": {
-     "lat": 22.543493,
-     "lng": 114.086179
-    },
-    "amap_id": "B0MBF56Y3F",
-    "amap_name": "华强电子世界",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -56870,16 +56789,7 @@
      "https://www.marriott.com/en-us/hotels/szxfl-fairfield-shenzhen-longgang/overview/"
     ]
    },
-   "location": {
-    "gcj02": {
-     "lat": 22.682454,
-     "lng": 114.12808
-    },
-    "amap_id": "B0LRHD7NC7",
-    "amap_name": "深圳亚钢1号万豪万枫酒店",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -57492,16 +57402,7 @@
      "https://www.marriott.com/en-us/hotels/szxwi-the-westin-shenzhen-nanshan/overview/"
     ]
    },
-   "location": {
-    "gcj02": {
-     "lat": 22.537214,
-     "lng": 113.975841
-    },
-    "amap_id": "B02F37W378",
-    "amap_name": "深圳益田威斯汀酒店",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
+   "location": null,
    "rank": null,
    "review": {
     "status": "unreviewed",
