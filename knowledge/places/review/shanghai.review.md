@@ -2017,6 +2017,14 @@
 - 来源：https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 中国银行（交通大学徐汇支行） · Bank of China, Shanghai Jiao Tong University Xuhui Branch  `pl_sh_service_71907d2833f7`
+- service/exchange · main · 分数 49 · 徐汇区
+- 高德：名称一致（中国银行(交通大学徐汇支行)，广元西路45号交大慧谷科技商城F1层，31.197774,121.435704）
+- 简介：在广元西路45号一楼中行柜台用外币现钞兑换人民币。 / Exchange foreign cash for yuan at the Bank of China branch at 45 West Guangyuan Road.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 前滩太古里（退税） · Taikoo Li Qiantan Tax Refund Counter  `pl_sh_service_79dbd7f375c2`
 - service/tax_refund · main · 分数 49 · 浦东新区
 - 高德：名称相近（前滩太古里，东育路500弄1-9号，31.152823,121.481489）
@@ -2095,15 +2103,6 @@
 - 简介：浦东机场T1国内到达区6、7号门之间可问旅游信息。 / Ask for visitor information between doors 6 and 7 in Pudong T1 domestic arrivals.
 - 开放时间：市文旅指引列09:00–21:00；如遇临时调整，以现场为准。
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 中国银行上海市上海交通大学徐汇校区支行 · —  `pl_sh_service_71907d2833f7`
-- service/exchange · main · 分数 41 · 徐汇区
-- 高德：名称相近（中银公益驿站(中国银行上海市上海交通大学徐汇校区支行工会驿站)，广元西路45号交大慧谷科技商城，31.197875,121.435825）
-- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
-- 开放时间：—
-- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/522/524/index_124.htm
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 上海兴业太古汇（退税） · HKRI Taikoo Hui Tax Refund Counter  `pl_sh_service_a52c04bb7c59`

@@ -12680,42 +12680,46 @@
     {
       "id": "pl_sh_service_71907d2833f7",
       "source_file": "C11/shanghai-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_service_71907d2833f7",
         "city": "shanghai",
         "category": "service",
         "tier": "main",
-        "name_zh": "中国银行上海市上海交通大学徐汇校区支行",
-        "name_en": null,
-        "aliases_zh": [],
+        "name_zh": "中国银行（交通大学徐汇支行）",
+        "name_en": "Bank of China, Shanghai Jiao Tong University Xuhui Branch",
+        "aliases_zh": [
+          "中国银行上海市上海交通大学徐汇校区支行"
+        ],
         "aliases_en": [],
         "address_zh": "上海市徐汇区广元西路45号188部位",
-        "address_en": null,
+        "address_en": "Unit 188, 45 West Guangyuan Road, Xuhui District, Shanghai",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "english_service": null,
           "foreign_cards": null,
-          "evidence": []
+          "evidence": [
+            "https://english.shanghai.gov.cn/assets/Download/A%20guide%20to%20cross-border%20private%20financial%20services%20for%20short-term%20international%20visitors%20to%20Shanghai.pdf"
+          ]
         },
-        "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/522/524/index_124.htm",
+        "official_url": "https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm",
         "sources": [
-          "https://www.bankofchina.com/sourcedb/operations2021/406/522/524/index_124.htm",
-          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
-          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+          "https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm",
+          "https://english.shanghai.gov.cn/assets/Download/A%20guide%20to%20cross-border%20private%20financial%20services%20for%20short-term%20international%20visitors%20to%20Shanghai.pdf",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
         "subcategory": "exchange",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
-        "intro_short_en": "Exchange foreign cash for RMB.",
-        "intro_long_zh": null,
-        "intro_long_en": null,
+        "intro_short_zh": "在广元西路45号一楼中行柜台用外币现钞兑换人民币。",
+        "intro_short_en": "Exchange foreign cash for yuan at the Bank of China branch at 45 West Guangyuan Road.",
+        "intro_long_zh": "柜台在交大徐汇校区附近的广元西路45号一楼。带有效护照或其他适用身份证件，到店前可向网点确认可收币种和办理时段。",
+        "intro_long_en": "The counter is on the ground floor at 45 West Guangyuan Road, near the university’s Xuhui campus. Bring a valid passport or other accepted ID and ask the branch about currencies and hours.",
         "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
         "needs_passport": true,
         "english_support": null
@@ -12723,16 +12727,16 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 31.197875,
-          "lng": 121.435825
+          "lat": 31.197774,
+          "lng": 121.435704
         },
-        "amap_id": "B0M1JAQQ6A",
-        "amap_name": "中银公益驿站(中国银行上海市上海交通大学徐汇校区支行工会驿站)",
+        "amap_id": "B0FFG0ZGCG",
+        "amap_name": "中国银行(交通大学徐汇支行)",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "close",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFG0ZGCG",
@@ -12743,37 +12747,35 @@
             "lng": 121.435704
           },
           {
-            "id": "B0M1JAQQ6A",
-            "name": "中银公益驿站(中国银行上海市上海交通大学徐汇校区支行工会驿站)",
-            "address": "广元西路45号交大慧谷科技商城",
-            "type": "生活服务;生活服务场所;生活服务场所",
-            "lat": 31.197875,
-            "lng": 121.435825
-          },
-          {
             "id": "B0FFG0ZGCB",
             "name": "中国银行24小时自助银行(交通大学徐汇支行)",
             "address": "广元西路45号交大慧谷科技商城F1层",
             "type": "金融保险服务;自动提款机;中国银行ATM",
             "lat": 31.197903,
             "lng": 121.435915
+          },
+          {
+            "id": "B0M1JAQQ6A",
+            "name": "中银公益驿站(中国银行上海市上海交通大学徐汇校区支行工会驿站)",
+            "address": "广元西路45号交大慧谷科技商城",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 31.197875,
+            "lng": 121.435825
           }
         ]
       },
       "score": {
-        "total": 41,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 12
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no English name: supply a verified name or an editorial translation before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_sh_service_79dbd7f375c2",

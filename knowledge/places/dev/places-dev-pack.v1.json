@@ -46361,62 +46361,6 @@
    }
   },
   {
-   "id": "pl_sh_service_71907d2833f7",
-   "city": "shanghai",
-   "category": "service",
-   "tier": "main",
-   "name_zh": "中国银行上海市上海交通大学徐汇校区支行",
-   "name_en": "中国银行上海市上海交通大学徐汇校区支行",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "上海市徐汇区广元西路45号188部位",
-   "address_en": null,
-   "district_zh": "徐汇区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "english_service": null,
-    "foreign_cards": null,
-    "evidence": []
-   },
-   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/522/524/index_124.htm",
-   "sources": [
-    "https://www.bankofchina.com/sourcedb/operations2021/406/522/524/index_124.htm",
-    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
-    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
-   "subcategory": "exchange",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
-   "intro_short_en": "Exchange foreign cash for RMB.",
-   "intro_long_zh": null,
-   "intro_long_en": null,
-   "services_zh": "柜台办理个人结汇，可将外币现钞兑换成人民币。",
-   "needs_passport": true,
-   "english_support": null,
-   "location": {
-    "gcj02": {
-     "lat": 31.197875,
-     "lng": 121.435825
-    },
-    "amap_id": "B0M1JAQQ6A",
-    "amap_name": "中银公益驿站(中国银行上海市上海交通大学徐汇校区支行工会驿站)",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sh_service_b2250a7de98e",
    "city": "shanghai",
    "category": "service",
