@@ -145,7 +145,7 @@ def is_support_file(path, resources):
 
     if relative.parts[0] == CATALOG and isinstance(value, dict):
         properties = value.get("properties", {})
-        if isinstance(properties, dict) and properties.get("provides-namespace") is True:
+        if isinstance(properties, dict) and properties.get("provides-namespace", False) is not False:
             raise ValueError(f"namespaced asset catalog group: {relative.parent}")
     return isinstance(value, (dict, list))
 

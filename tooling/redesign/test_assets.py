@@ -63,9 +63,11 @@ class RedesignAssetTests(unittest.TestCase):
 
     def test_asset_groups_keep_flat_lookup_names(self):
         group_metadata = self.imageset.parent / "Contents.json"
-        group_metadata.write_text(json.dumps({"properties": {"provides-namespace": True}}))
-        with self.assertRaisesRegex(ValueError, "namespaced asset catalog group"):
-            validate(self.resources)
+        for flag in (True, 1):
+            with self.subTest(flag=flag):
+                group_metadata.write_text(json.dumps({"properties": {"provides-namespace": flag}}))
+                with self.assertRaisesRegex(ValueError, "namespaced asset catalog group"):
+                    validate(self.resources)
 
     def test_unregistered_resource(self):
         shutil.copytree(self.imageset, self.imageset.with_name("RDOrphan.imageset"))
