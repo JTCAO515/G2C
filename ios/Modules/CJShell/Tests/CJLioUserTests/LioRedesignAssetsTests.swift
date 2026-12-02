@@ -4,7 +4,18 @@ import Testing
 
 struct LioRedesignAssetsTests {
     @Test func manifestRejectsAmbiguousAssetName() throws {
-        let valid = #"[{"id":"fixture.ra1.placeholder","kind":"option","asset":"RDAssetFixture","width":48,"height":48,"dominant":"#123456","alt_zh":"示例","alt_en":"Sample"}]"#
+        let valid = #"""
+        [{
+            "id":"fixture.ra1.placeholder",
+            "kind":"option",
+            "asset":"RDAssetFixture",
+            "width":48,
+            "height":48,
+            "dominant":"#123456",
+            "alt_zh":"示例",
+            "alt_en":"Sample"
+        }]
+        """#
         let manifest = try LioRedesignAssets.decodeManifest(Data(valid.utf8))
         #expect(manifest.map(\.asset) == ["RDAssetFixture"])
 
