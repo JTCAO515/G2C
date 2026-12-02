@@ -100,9 +100,12 @@ const SCHEMA = [
   `alter table answers add column if not exists cached_tokens int`,
 ];
 
-// Changes whenever SCHEMA changes, so a new deployment applies new statements once and every later cold start
-// costs one query instead of one round trip per statement.
-const SCHEMA_VERSION = createHash('sha1').update(SCHEMA.join('\n')).digest('hex').slice(0, 12);
+// Changes whenever SCHEMA or the list of trial contestants changes, so a new deployment applies new statements and
+// adds new trials once, and every later cold start costs one query instead of one round trip per statement.
+const SCHEMA_VERSION = createHash('sha1')
+  .update(SCHEMA.join('\n'))
+  .update(trialSeeds().map((t) => t.id).join(','))
+  .digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
 
