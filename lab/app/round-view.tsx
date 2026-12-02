@@ -106,7 +106,7 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
                       <div className="tags">
                         <span className="tag">{reveal ? s.judge_model : '裁判'}</span>
                         <span className={`tag ${s.verdict === 'useful' ? 'good' : s.verdict === 'needs_work' ? 'warn' : 'bad'}`}>{VERDICTS[s.verdict ?? ''] ?? s.verdict}</span>
-                        <span className="tag">{Object.entries(s.dims ?? {}).map(([k, v]) => `${DIM_NAMES[k] ?? k} ${v}`).join(' · ')}</span>
+                        <span className="tag wrap">{Object.entries(s.dims ?? {}).map(([k, v]) => `${DIM_NAMES[k] ?? k} ${v}`).join(' · ')}</span>
                       </div>
                       <div>{s.reason}</div>
                       {s.quote && <div className="muted">“{s.quote}”</div>}

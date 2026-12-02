@@ -33,7 +33,7 @@ export default async function Overview() {
     <table>
       <thead>
         <tr>
-          <th>选手</th><th>用的 AI</th><th className="num">答了几题</th><th className="num">总分</th>
+          <th>选手</th><th className="hide-sm">用的 AI</th><th className="num">答了几题</th><th className="num">总分</th>
           <th className="num">老师打分</th><th className="num">硬规则过关</th><th className="num">比赛胜率</th><th></th>
         </tr>
       </thead>
@@ -41,7 +41,7 @@ export default async function Overview() {
         {rows.map((c) => (
           <tr key={c.id} style={{ opacity: c.enabled ? 1 : 0.5 }}>
             <td>{c.label}{c.recommended && <span className="tag good" style={{ marginLeft: 6 }}>建议放进 App</span>}</td>
-            <td className="small muted">{c.model}{c.thinking ? ' · 先想再答' : ''}</td>
+            <td className="small muted hide-sm">{c.model}{c.thinking ? ' · 先想再答' : ''}</td>
             <td className="num">{c.n}</td>
             <td className="num"><ScoreTag value={c.composite} /></td>
             <td className="num">{fmt(c.jury)}</td>

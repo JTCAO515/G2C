@@ -98,10 +98,10 @@ export default async function TrialsPage() {
           <div key={kind}>
             <h2>{title}</h2>
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ minWidth: 1400 }}>
+              <table className="trial-table" style={{ minWidth: 1400 }}>
                 <thead>
                   <tr>
-                    <th style={{ minWidth: 260 }}>实验选手</th><th style={{ minWidth: 120 }}>跟谁比（原版）</th><th className="num">比了几次</th><th className="num">平均分差</th><th className="num" title="95% 置信区间：真实分差大概率落在这个范围里">可信范围</th><th className="num">赢的比例</th>
+                    <th>实验选手</th><th style={{ minWidth: 120 }}>跟谁比（原版）</th><th className="num">比了几次</th><th className="num">平均分差</th><th className="num" title="95% 置信区间：真实分差大概率落在这个范围里">可信范围</th><th className="num">赢的比例</th>
                     {DIMENSIONS.map((d) => <th key={d.key} className="num">{d.name}</th>)}
                     <th className="num">硬规则过关</th><th className="num">多等几秒</th><th className="num">字数（花费）</th><th>结论</th>
                   </tr>
