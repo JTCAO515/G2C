@@ -358,7 +358,7 @@ public struct LioHome<MenuContent: View>: View {
         let canObserve = scenePhase == .active && pending == nil && !restoringChat && session?.available != false
         let tripCard = latestTripCard
         let tripPlan = tripPlan
-        LioTabContainer(language: language, router: router) {
+        LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             chat
         } trips: {
             tripsTab(tripCard: tripCard, tripPlan: tripPlan, canObserve: canObserve)
@@ -1149,6 +1149,10 @@ public struct LioHome<MenuContent: View>: View {
         else if opening == .beforeNext { opening = .hidden }
         typing = false
         return true
+    }
+
+    private func prefillTripDraft(_ prefix: String) {
+        setDraft(LioTripCanvasCopy.prefill(prefix, keeping: draft))
     }
 
     private func setDraft(_ value: String) {
