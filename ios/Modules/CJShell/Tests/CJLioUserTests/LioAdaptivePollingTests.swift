@@ -39,7 +39,8 @@ struct LioAdaptivePollingTests {
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_ADAPTIVE_POLLING_ENABLED", "plist": "G2CAdaptivePollingEnabled"]))
         let release = try #require(manifest["release"] as? [String: Any])
-        #expect(try !#require(release["on"] as? [String]).contains("G2C_ADAPTIVE_POLLING_ENABLED"))
+        // 58.2 (build 60) turns it on for the release; the plist and project checks above still say it is only on when the script passes it.
+        #expect(try #require(release["on"] as? [String]).contains("G2C_ADAPTIVE_POLLING_ENABLED"))
     }
 
     // MARK: schedule, fake clock
