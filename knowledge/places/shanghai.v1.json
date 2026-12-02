@@ -648,8 +648,8 @@
       },
       "official_url": "https://www.shanghaimuseum.net/mu/frontend/pg/m/en/service/visit-west",
       "sources": [
-        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html",
         "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west",
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html",
         "https://reservation.shanghaimuseum.net/",
         "https://www.shanghaimuseum.net/mu/frontend/pg/m/en/service/visit-west"
       ],
@@ -669,10 +669,10 @@
         "booking_channel_zh": "上海博物馆官方参观公告及展览购票说明",
         "booking_url": "https://reservation.shanghaimuseum.net/"
       },
-      "intro_short_zh": "在人民广场馆安排一段文物参观",
-      "intro_short_en": "Visit the Shanghai Museum on People's Square.",
-      "intro_long_zh": "在人民广场馆安排一段文物参观。先看当天展览再挑展厅，参观后可以接人民广场周边步行路线。",
-      "intro_long_en": "Visit the Shanghai Museum on People's Square. Choose a gallery from the current exhibition list. The museum makes an easy starting point for a walk around the square.",
+      "intro_short_zh": "到人民广场馆看美洲古代文明展",
+      "intro_short_en": "See ancient American civilizations at the People's Square museum.",
+      "intro_long_zh": "截至2027年11月14日，人民广场馆只展出美洲古代文明专题展。想看常设展或其他特展，请到浦东的上海博物馆东馆。",
+      "intro_long_en": "Through November 14, 2027, the People's Square site hosts only its exhibition on ancient American civilizations. For the permanent collections and other special exhibitions, visit Shanghai Museum East in Pudong.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": null,
@@ -681,7 +681,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "馆方展期公告和仓库预约规则一致，大展期间购票参观，已更新票务说明"
+        "note": "馆方确认专题展至2027-11-14，其他展览在东馆，已更新简介和购票说明"
       }
     },
     {
@@ -1009,8 +1009,8 @@
         "Yuyuan",
         "Yuyuan Gardens"
       ],
-      "address_zh": "上海市黄浦区安仁街218号",
-      "address_en": null,
+      "address_zh": "上海市黄浦区福佑路168号（豫园北门）",
+      "address_en": "Yu Garden North Gate, 168 Fuyou Road, Huangpu District, Shanghai",
       "district_zh": "黄浦区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1021,16 +1021,17 @@
       },
       "official_url": "https://www.yugarden.com.cn/",
       "sources": [
+        "https://www.yugarden.com.cn/page/ArticleView/message.html",
         "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html",
-        "https://www.yugarden.com.cn/page/articleview/message.html",
-        "https://www.yugarden.com.cn/"
+        "https://www.yugarden.com.cn/",
+        "https://www.shanghai.gov.cn/huangpu/index.html"
       ],
       "checked_on": "2026-11-27",
       "confidence": "high",
       "notes": "日间门票有淡旺季差价。夜游时段和票种另查。",
       "subcategory": "history",
       "hours_zh": "日间09:00–16:30，16:00停止入园。通常周一闭园，国家法定节假日除外。",
-      "hours_source": "https://www.yugarden.com.cn/page/articleview/message.html",
+      "hours_source": "https://www.yugarden.com.cn/page/ArticleView/message.html",
       "ticket": {
         "booking": "none",
         "passport_required": null,
@@ -1053,7 +1054,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "园方参观页核对安仁街入口、现场售票和通常周一闭园"
+        "note": "园方和市府确认散客白天可走福佑路168号北门，已更正中英文到访地址"
       }
     }
   ]
