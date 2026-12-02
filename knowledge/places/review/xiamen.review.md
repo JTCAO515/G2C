@@ -562,7 +562,7 @@
 - 高德：名称相近（厦门(K11 Select)购物艺术中心，顶石路6号(K11 Select)购物艺术中心，24.517697,118.182818）
 - 简介：在五缘湾湿地公园一带逛设有艺术空间的商场 / Browse shops and art spaces at K11 Select near Wuyuan Bay Wetland Park
 - 开放时间：—
-- 来源：https://dzswgf.mofcom.gov.cn/news/43/2026/11/1796018973421.html
+- 来源：https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南普陀寺 · Nanputuo Temple  `pl_xm_nanputuo`

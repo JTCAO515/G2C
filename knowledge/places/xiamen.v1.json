@@ -584,12 +584,12 @@
         "foreign_cards": null,
         "english_service": null,
         "evidence": [
-          "https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm"
+          "https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm",
+          "https://subsites.chinadaily.com.cn/swjen/2026-09/30/c_1216859.htm"
         ]
       },
-      "official_url": "https://dzswgf.mofcom.gov.cn/news/43/2026/11/1796018973421.html",
+      "official_url": "https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm",
       "sources": [
-        "https://dzswgf.mofcom.gov.cn/news/43/2026/11/1796018973421.html",
         "https://swt.fujian.gov.cn/xxgk/ztzl/xfcj/cjhd/202610/t20261012_7223675.htm",
         "https://subsites.chinadaily.com.cn/swjen/2026-09/30/c_1216859.htm"
       ],
@@ -618,7 +618,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "商务部公开报道2026年11月确认湖里K11已营业，省商务厅及英文商务报道同项目；高德对应顶石路6号购物艺术中心。 公开经核资料确认在五缘湾运营，未核到可引用的运营方常态时段。"
+        "note": "福建省商务厅的来源署为市场运行调节处、厦门市商务局，确认K11 Select已营业及艺术展。英文站页脚版权属厦门市商务局、正文署swj.xm.gov.cn。移除商部转载新闻。真实高德同名商场在顶石路6号。"
       }
     },
     {
