@@ -6310,9 +6310,7 @@
         },
         "official_url": "https://cdsfyy.com/",
         "sources": [
-          "https://cdsfyy.com/",
-          "https://1016948mlv26.sjdzp.cn/Desktop/Index/aboutus.html",
-          "https://1016948mlv26.sjdzp.cn/Desktop/Index/buy.html?goods_id=3292691"
+          "https://cdsfyy.com/"
         ],
         "checked_on": "2026-12-03",
         "confidence": "medium",
@@ -6322,10 +6320,10 @@
         "hours_source": null,
         "intro_short_zh": "进琴台路文化公园东门，到蜀风雅韵看川剧变脸。",
         "intro_short_en": "Enter Culture Park from Qintai Road to watch face-changing Sichuan opera.",
-        "intro_long_zh": "蜀风雅韵剧场在文化公园内。节目有川剧变脸和手影表演。演出与取票地点请分别看所选场次的票面指引。",
-        "intro_long_en": "Shufeng Yayun is inside Culture Park. The stage show features Sichuan opera face-changing and hand-shadow performances. Follow the directions on your ticket for the performance and ticket collection.",
+        "intro_long_zh": "从琴台路文化公园东门入园，到蜀风雅韵剧场看变脸和手影。出发前打剧场电话确认当日场次、购票和取票方式。",
+        "intro_long_en": "Enter through the east gate of Culture Park on Qintai Road for face-changing and hand-shadow performances. Call the theatre to confirm showtimes, booking and ticket collection.",
         "booking": "recommended",
-        "booking_channel_zh": "蜀风雅韵自营票务或剧场客服电话",
+        "booking_channel_zh": "蜀风雅韵剧场票务电话 028-87764530",
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -6371,11 +6369,11 @@
         ]
       },
       "score": {
-        "total": 33,
+        "total": 28,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 10,
+          "sources": 5,
           "complete": 7,
           "amap": 4
         },
@@ -14428,7 +14426,7 @@
     {
       "id": "pl_cd_service_44a5e49ca168",
       "source_file": "C11/chengdu-service.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_cd_service_44a5e49ca168",
         "city": "chengdu",
@@ -14454,12 +14452,11 @@
         "sources": [
           "https://www.chinatax.gov.cn/chinatax/n810219/n810739/c5242924/content.html",
           "https://www.ifsresidences.com/en-us/attractions/detail/4",
-          "https://www.wharfholdings.com/en/our-businesses/china-investment-properties",
-          "https://www.sina.cn/news/detail/5365945138676856.html"
+          "https://www.wharfholdings.com/en/our-businesses/china-investment-properties"
         ],
         "checked_on": "2026-12-03",
         "confidence": "high",
-        "notes": null,
+        "notes": "四川省税务局确认红星路三段1号成都IFS商场三楼的集中退付服务。旧高德匹配为办公及服装铺位相关结果。已用商场名、地址、入口等10组重查，现用高德接口未返回可核的商场或入口 POI。",
         "subcategory": "tax_refund",
         "hours_zh": null,
         "hours_source": null,

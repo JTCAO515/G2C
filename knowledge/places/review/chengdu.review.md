@@ -2215,14 +2215,6 @@
 - 来源：https://zhuanti.mct.gov.cn/rxhmxjgn2022/sichuan/detail/2899.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 蜀风雅韵川剧综艺 · Shufeng Yayun Sichuan Opera Revue  `pl_cd_exp_shufeng_yayun_sichuan_revue`
-- experience/show · main · 分数 33 · 青羊区
-- 高德：只是第一条结果，请核对（蜀风雅韵，琴台路73号文化公园东门(通惠门地铁站E口步行400米)，30.660299,104.045767）
-- 简介：进琴台路文化公园东门，到蜀风雅韵看川剧变脸。 / Enter Culture Park from Qintai Road to watch face-changing Sichuan opera.
-- 开放时间：—
-- 来源：https://cdsfyy.com/
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 都江堰非遗传承体验中心手作 · Hands-On Crafts at Dujiangyan Heritage Centre  `pl_cd_exp_dujiangyan_crafts_center`
 - experience/workshop · main · 分数 28 · 都江堰市
 - 高德：只是第一条结果，请核对（都江堰市非遗传承体验中心，彩虹大道北段848号，31.004655,103.654572）
@@ -2238,6 +2230,14 @@
 - 简介：从东门码头坐船，看安顺廊桥的灯光。 / Board at Dongmen Wharf for river views of the lit Anshun Covered Bridge.
 - 开放时间：—
 - 来源：https://www.gochengdu.cn/en/article/column_167083285087556/4790
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 蜀风雅韵川剧综艺 · Shufeng Yayun Sichuan Opera Revue  `pl_cd_exp_shufeng_yayun_sichuan_revue`
+- experience/show · main · 分数 28 · 青羊区
+- 高德：只是第一条结果，请核对（蜀风雅韵，琴台路73号文化公园东门(通惠门地铁站E口步行400米)，30.660299,104.045767）
+- 简介：进琴台路文化公园东门，到蜀风雅韵看川剧变脸。 / Enter Culture Park from Qintai Road to watch face-changing Sichuan opera.
+- 开放时间：—
+- 来源：https://cdsfyy.com/
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 东郊记忆大戏台茶馆 · Big Stage Teahouse at Eastern Suburb Memory  `pl_cd_exp_cd_daxitai_teahouse_performance`
