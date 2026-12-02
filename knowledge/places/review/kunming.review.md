@@ -159,12 +159,21 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 通济隆外币兑换（长水国际机场到达店） · Travelex at Kunming Airport International Arrivals  `pl_km_service_e147618a56a5`
+- service/exchange · main · 分数 49 · 区未知
+- 高德：名称相近（Travelex通济隆外币兑换(长水国际机场到达店)，长水机场B1层国际到达口旁，25.095285,102.928828）
+- 简介：在长水机场 B1 国际到达口旁的通济隆换人民币。 / Exchange cash for RMB at Travelex by international arrivals on B1.
+- 开放时间：06:00–24:00
+- 来源：https://www.travelex.com.cn/stores/
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 云南陆军讲武堂历史博物馆 · Yunnan Military Academy Museum  `pl_km_jiangwutang`
 - attraction/museum · main · 分数 48 · 五华区
 - 高德：名称一致（云南陆军讲武堂历史博物馆，翠湖西路22号，25.047875,102.700647）
 - 简介：在翠湖边看老校舍与讲武堂历史展陈。 / See the historic school buildings and museum exhibits beside Green Lake.
 - 开放时间：展厅 09:00–16:35；旧址 09:00–17:10，16:30 停止进入旧址；周一闭馆，法定节假日除外。
 - 来源：https://www.yunnanmilitaryacademymuseum.com/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明市博物馆 · Kunming Museum  `pl_km_kunming_bowuguan`
@@ -173,6 +182,7 @@
 - 简介：用考古与文物展讲昆明地方史 / Archaeology and objects trace the history of Kunming
 - 开放时间：周二至周日 09:00–17:00，16:30 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://kmmuseum.com/wap/zl_info.asp?id=21
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明恒隆广场 · Spring City 66  `pl_km_spring_city66_mall`
@@ -198,14 +208,7 @@
 - 简介：通过古滇器物和展览认识云南历史 / Artifacts from ancient Dian and other galleries introduce Yunnan history
 - 开放时间：09:00–17:00，16:30 停止入馆；周一闭馆。
 - 来源：https://www.ynmuseum.org/
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 通济隆外币兑换（长水国际机场到达店） · Travelex at Kunming Airport International Arrivals  `pl_km_service_e147618a56a5`
-- service/exchange · main · 分数 47 · 区未知
-- 高德：名称相近（Travelex通济隆外币兑换(长水国际机场到达店)，长水机场B1层国际到达口旁，25.095285,102.928828）
-- 简介：在长水机场 B1 国际到达口旁的通济隆换人民币。 / Exchange cash for RMB at Travelex by international arrivals on B1.
-- 开放时间：—
-- 来源：https://www.travelex.com.cn/stores/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 翠湖公园 · Green Lake Park  `pl_km_cuihu`
@@ -214,7 +217,10 @@
 - 简介：城市小湖有沿岸柳树和跨水步道 / Willows and causeways frame a small lake in the city
 - 开放时间：12月至次年3月06:00–23:00，4–11月06:00至次日00:00。遇活动以园方公告为准。
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663299.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 滇池边上·臻萃云南菜 · Dianchi Bianshang Yunnan Restaurant  `pl_km_dianchi_bianshang`
 - food/local_cuisine · main · 分数 46 · 西山区
@@ -255,6 +261,7 @@
 - 简介：滇池边以建筑和活动介绍多种地方文化 / Buildings and activities introduce different communities near Dianchi Lake
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 云南野生动物园 · Yunnan Wildlife Park  `pl_km_yunnan_yesheng_dongwu`
@@ -263,6 +270,7 @@
 - 简介：林地里分布多处动物观察区域 / Animal viewing areas are spaced through wooded grounds
 - 开放时间：—
 - 来源：https://www.ynzoo.cn/guide
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南屏步行街 · Nanping Pedestrian Street  `pl_km_nanping_walk_km`
@@ -304,6 +312,7 @@
 - 简介：水上小桥与湖边楼阁构成一段园路 / Bridges and waterside halls frame a park near Dianchi Lake
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663313.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 官渡古镇 · Guandu Ancient Town  `pl_km_guandu_guzhen`
@@ -312,6 +321,7 @@
 - 简介：古镇广场与老街周边有塔和寺庙 / Old lanes and a public square sit near temples and pagodas
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海埂大坝 · Haigeng Dam  `pl_km_haigeng_daba`
@@ -320,6 +330,7 @@
 - 简介：滇池东侧的堤岸可远望西山 / A waterfront embankment faces the hills across Dianchi Lake
 - 开放时间：—
 - 来源：https://yjglt.yn.gov.cn/html/2025/youyizhongjiaoyunnandeshenghuo_1222/4032258.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明植物园 · Kunming Botanical Garden  `pl_km_kunming_zhiwuyuan`
@@ -328,6 +339,7 @@
 - 简介：植物专类园和开阔温室区域适合慢看 / Plant collections and greenhouse areas make a relaxed visit
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663314.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西华湿地公园 · Xihua Wetland Park  `pl_km_xihua`
@@ -336,6 +348,7 @@
 - 简介：滇池西岸的湿地步道可看水边植物 / Wetland paths on the western shore pass waterside plants
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2024-06/06/c_993597.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西山龙门景区 · Dragon Gate, Western Hills  `pl_km_xishan_longmen`
@@ -344,6 +357,7 @@
 - 简介：岩壁栈道通向西山石窟和湖景 / A cliffside path connects rock-cut features with views of the lake
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 玉龙湾景区 · Yulong Bay Scenic Area  `pl_km_yu_longwan`
@@ -352,6 +366,7 @@
 - 简介：安宁近郊有水岸与户外活动场地 / A bay near Anning offers open-air visitor activities
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 福照楼（震庄店） · Fuzhaolou (Zhenzhuang)  `pl_km_fuzhaolou_zhenzhuang`
@@ -384,6 +399,7 @@
 - 简介：到五一路的云南美术馆看在地艺术展览。 / See exhibitions of Yunnan artists at the art museum on Wuyi Road.
 - 开放时间：周二至周日09:30–21:30，21:00停止入场。周一闭馆，法定节假日另看公告。
 - 来源：https://www.ynmsg.cn/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南亚风情第壹城 · Nanya First City  `pl_km_nanya_shops`
@@ -400,6 +416,7 @@
 - 简介：从城南岸线看高原湖面与西山 / A plateau lake opens out toward the Western Hills
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663298.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明新迎万枫酒店 · Fairfield by Marriott Kunming Xinying  `pl_km_fairfield_xinying_km`
@@ -419,6 +436,8 @@
 - 来源：https://www.marriott.com/en-us/hotels/kmgxf-fairfield-kunming-xishan/overview/
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 3 批
 
 ### 如家·neo（昆明北京路火车站店） · Home Inn neo Kunming Beijing Road Railway Station  `pl_km_homeinn_beijing_station_km`
 - hotel/hotel · main · 分数 38 · 官渡区
@@ -462,6 +481,7 @@
 - 简介：两座传统牌坊立在市中心开放空间 / Two traditional archways stand in a central public square
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663346.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明动物园 · Kunming Zoo  `pl_km_kunming_dongwuyuan`
@@ -470,6 +490,7 @@
 - 简介：以圆通山坡地为环境的市区动物园 / A city zoo occupies the slopes of Yuantong Hill
 - 开放时间：—
 - 来源：https://zfcxjst.yn.gov.cn/ewebeditor/uploadfile/20260601170038496.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明老街 · Kunming Old Street  `pl_km_kunming_laojie`
@@ -478,6 +499,7 @@
 - 简介：一段老城步行可看旧门面和转角楼房 / A walk through the old center passes historic shopfronts and corner buildings
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2023-06/19/c_902536.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 洛龙公园 · Luolong Park  `pl_km_luolong`
@@ -486,6 +508,7 @@
 - 简介：呈贡的湖岸公园可以短程慢走 / A small lakeside park offers a short walk in Chenggong
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南屏步行街 · Nanping Pedestrian Street  `pl_km_nanpingjie`
@@ -494,6 +517,7 @@
 - 简介：主城适合逛商店和看街景的步行线 / A central pedestrian street links shops and public spaces
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-06/02/c_629374.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明融创海世界 · Kunming Sunac Sea World  `pl_km_rongchuang_haishijie`
@@ -502,6 +526,7 @@
 - 简介：室内水生动物展区可作家庭行程 / Indoor aquatic exhibits offer a family outing
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 祥云荟馆庭院餐厅 · Xiangyun Courtyard Restaurant  `pl_km_xiangyun_courtyard`
@@ -518,6 +543,7 @@
 - 简介：寺院池水与殿宇在坡下相连 / Temple halls and a pond sit within a sloping compound
 - 开放时间：—
 - 来源：https://mz.yn.gov.cn/html/2018/weishudongtai_0308/27739.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 云南大学东陆校区 · Yunnan University, Donglu Campus  `pl_km_yunnan_daxue`
@@ -526,6 +552,7 @@
 - 简介：校园坡地上的老建筑与树荫步道相连 / Historic campus buildings line shaded paths on the hill
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2024-02/02/c_963564.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 云南民族博物馆 · Yunnan Nationalities Museum  `pl_km_yunnan_minzu_bowuguan`
@@ -534,6 +561,7 @@
 - 简介：服饰和工艺品展示云南多样的生活方式 / Clothing and crafts show different ways of life in Yunnan
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-09/26/c_663801.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 云南铁路博物馆 · Yunnan Railway Museum  `pl_km_yunnan_tielu`
@@ -542,6 +570,7 @@
 - 简介：用铁路器具与历史材料了解窄轨线路 / Railway equipment and records tell the story of narrow-gauge lines
 - 开放时间：—
 - 来源：https://www.ynxc.gov.cn/html/2025/whxdfocus_1128/3030862.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 云南文学艺术馆 · Yunnan Literature and Art Museum  `pl_km_yunnan_wenxue_yishu`
@@ -550,6 +579,7 @@
 - 简介：以展览介绍云南文化艺术的一处场馆 / Exhibitions introduce literature and arts from Yunnan
 - 开放时间：—
 - 来源：https://wcb.yn.gov.cn/html/2025/gongzuodongtai_0606/3061300.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明长水机场智选假日酒店 · Holiday Inn Express Kunming Changshui Airport  `pl_km_hiex_changshui_km`
@@ -594,6 +624,7 @@
 - 简介：滇池边漫步可看对岸西山轮廓 / A lakeside walk faces the outline of the Western Hills
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明黑龙潭公园 · Black Dragon Pool Park, Kunming  `pl_km_heilongtan`
@@ -602,6 +633,7 @@
 - 简介：古树和池水环绕北郊庭园 / Old trees and pools surround a garden in northern Kunming
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 捞渔河湿地公园 · Laoyuhe Wetland Park  `pl_km_laoyuhe`
@@ -610,6 +642,7 @@
 - 简介：滇池东岸湿地里有林荫和亲水步道 / Shaded paths cross wetlands on the eastern shore of Dianchi Lake
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 长水机场 B1 迎客厅行李寄存 · —  `pl_km_service_2d247a620166`
@@ -629,6 +662,8 @@
 - 来源：https://km.ynairport.com/passenger06.jhtml
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
 
 ### 渤海通汇长水机场出发外币兑换点 · —  `pl_km_service_eb4d6e5ded5c`
 - service/exchange · main · 分数 34 · 区未知
@@ -785,6 +820,7 @@
 - 简介：滇池东南岸的村巷通向开阔水面 / Village lanes lead to open water on the southeast side of Dianchi Lake
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2024-08/29/c_1016944.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 晋宁郑和公园 · Zheng He Park, Jinning  `pl_km_jinning_zhenghe`
@@ -793,6 +829,7 @@
 - 简介：晋宁的纪念园可作为主题郊游 / A memorial park in Jinning makes a short history outing
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南强街巷 · Nanqiang Street and Lanes  `pl_km_nanqiangjie`
@@ -801,6 +838,7 @@
 - 简介：昆明中心城区适合晚饭前后逛的街巷 / Central lanes fill with food stalls and visitors around dinner
 - 开放时间：—
 - 来源：https://swt.yn.gov.cn/swxx/202605/t20260522_3218104.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 熙楼（翠湖店） · Xilou (Green Lake)  `pl_km_xilou_cuihu`
@@ -842,6 +880,8 @@
 - 开放时间：—
 - 来源：https://sofitel.accor.com/zh/hotels/8529/R001.restaurant.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 5 批
 
 ### 昆明索菲特 LAN 澜餐厅 · LAN Restaurant (Sofitel Kunming)  `pl_km_lan_sofitel_km`
 - food/international · main · 分数 29 · 区未知
@@ -923,6 +963,7 @@
 - 简介：花卉交易街区能近看成批鲜花 / Freshly cut flowers fill this trading district
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 金殿名胜区 · Golden Temple Scenic Area  `pl_km_jin_dian`
@@ -931,6 +972,7 @@
 - 简介：昆明东北丘陵里的铜殿和林木 / A bronze temple sits in the wooded hills northeast of central Kunming
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2022-09/28/c_816478.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 九乡风景名胜区 · Jiuxiang Scenic Area  `pl_km_jiuxiang`
@@ -939,6 +981,7 @@
 - 简介：宜良的峡谷和洞穴可以安排日游 / Caves and gorges in Yiliang make a day trip from Kunming
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明世博园旅游区 · Kunming World Horticultural Expo Garden  `pl_km_shiboyuan`
@@ -947,6 +990,7 @@
 - 简介：园艺园区可看不同风格的园地布局 / Horticultural displays present different types of gardens
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 石林风景名胜区 · Stone Forest Scenic Area  `pl_km_shilin`
@@ -955,6 +999,7 @@
 - 简介：灰色石峰在山间挤出狭窄小径 / Grey limestone pinnacles cluster around narrow paths
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663275.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 巅·敬食1071新滇菜 · Dian Jingshi 1071 Modern Yunnan Cuisine  `pl_km_dian_jingshi_km`
@@ -1045,6 +1090,8 @@
 - 来源：https://kunming.cn/news/c/2026-11-26/14089214.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 6 批
+
 ### 椿云莱·清真过桥米线（一隅山海） · Chunyunlai Halal Crossing-the-Bridge Rice Noodles  `pl_km_chunyunlai_halal`
 - food/halal · main · 分数 24 · 区未知
 - 高德：只是第一条结果，请核对（椿云莱·云南清真过桥米线，六甲街道办事处山海荟A3集中商业项目4栋1-2层，24.943681,102.690568）
@@ -1123,6 +1170,7 @@
 - 简介：以石林和喀斯特知识为主题的展馆 / A museum uses the Stone Forest to introduce karst landscapes
 - 开放时间：—
 - 来源：https://www.chinakarstmuseum.com/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 二十六家人（关上国贸店） · Twenty-Six Families (Guanshang)  `pl_km_twentysix_diancheng`
@@ -1253,6 +1301,8 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 7 批
+
 ### 云纺文创园小小纺织工 · Hands-On Weaving at Yunfang Textile Heritage Park  `pl_km_exp_km_yunfang_small_weaver`
 - experience/workshop · main · 分数 23 · 区未知
 - 高德：只是第一条结果，请核对（云纺文创园，海埂路与永兴路交叉口东160米，25.020951,102.709896）
@@ -1268,6 +1318,7 @@
 - 简介：老城区两座塔可串成一段短步行 / Two older towers make a short walk through the city center
 - 开放时间：—
 - 来源：https://en.www.km.gov.cn/2021-09/24/c_663347.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 雄达茶文化城 · Xiongda Tea Culture Market  `pl_km_xiongda_chacheng`
@@ -1276,6 +1327,7 @@
 - 简介：可浏览茶叶和相关器具的市场街区 / Market streets offer tea leaves and equipment for brewing
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 昆明君悦 Grand Café · Grand Café (Grand Hyatt Kunming)  `pl_km_grand_cafe_hyatt_km`
@@ -1458,6 +1510,8 @@
 - 开放时间：—
 - 来源：https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 青龙峡景区 · Qinglong Gorge Scenic Area  `pl_km_qinglongxia`
 - attraction/park · backup · 分数 22 · 区未知

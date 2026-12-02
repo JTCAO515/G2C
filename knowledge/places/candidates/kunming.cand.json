@@ -13020,8 +13020,8 @@
         "confidence": "high",
         "notes": "营业时段及币种以当天柜台为准。",
         "subcategory": "exchange",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "06:00–24:00",
+        "hours_source": "https://www.travelex.com.cn/stores/",
         "intro_short_zh": "在长水机场 B1 国际到达口旁的通济隆换人民币。",
         "intro_short_en": "Exchange cash for RMB at Travelex by international arrivals on B1.",
         "intro_long_zh": null,
@@ -13055,12 +13055,12 @@
         ]
       },
       "score": {
-        "total": 47,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 5,
+          "complete": 7,
           "amap": 12
         },
         "external_used": false
