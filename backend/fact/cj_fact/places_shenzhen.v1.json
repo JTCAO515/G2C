@@ -1,0 +1,3635 @@
+{
+  "version": "g2c-places.1",
+  "city": "shenzhen",
+  "places": [
+    {
+      "id": "pl_sz_baoanruiji",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳前海华侨城瑞吉酒店",
+      "name_en": "The St. Regis Shenzhen Bao'an",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市宝安区兴业路1088号",
+      "address_en": "1088 Xingye Road, Bao’an District, Shenzhen, China 518101",
+      "district_zh": "宝安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/shenzhen/business-center-hotels.mi?pg=2",
+        "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/",
+        "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥2,432。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Luxury。",
+      "subcategory": "hotel",
+      "intro_short_zh": "酒店交通页列宝华站与宝安站，可分别搭5号线和11号线。",
+      "intro_short_en": "Two metro options for a Bao'an stay, with English listed by Marriott.",
+      "intro_long_zh": "游览深圳宝安时，可通过宝华站或宝安站在地铁5号线和11号线间选择。酒店提供英文到店资料和中英文服务语言。",
+      "intro_long_en": "On the Bao'an side of Shenzhen, Marriott names Bao Hua on Line 5 and Bao An on Line 11 for arrival. The hotel's language list includes English.",
+      "star": null,
+      "price_band": ">2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "深圳前海华侨城瑞吉酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 22.550919,
+          "lng": 113.880434
+        },
+        "amap_id": "B0IRTZDSYA",
+        "amap_name": "深圳前海华侨城瑞吉酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪英文单店核对宝安瑞吉、住宿和外宾依据，自营页面支持房价档，高德同址精确"
+      }
+    },
+    {
+      "id": "pl_sz_bijia_gongyuan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "笔架山公园",
+      "name_en": "Bijia Mountain Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区华富街道梅岗路26号",
+      "address_en": null,
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775283.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "06:00–23:00。",
+      "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775283.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "林地步道与城市楼群相邻",
+      "intro_short_en": "Wooded paths sit close to the city skyline",
+      "intro_long_zh": "林地步道与城市楼群相邻。可先走低处小径，按体力选择是否上山。",
+      "intro_long_en": "Wooded paths sit close to the city skyline. Start on the lower paths and climb farther if it suits your group.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.562893,
+          "lng": 114.080876
+        },
+        "amap_id": "B02F37T4ZP",
+        "amap_name": "笔架山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市城管局核对梅岗路26号笔架山公园与登山路径，高德同址精确。时段复核：城管公园目录确认笔架山公园开放时段"
+      }
+    },
+    {
+      "id": "pl_sz_coastal_city_nanshan",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "海岸城购物中心",
+      "name_en": "Coastal City Mall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "文心五路33号",
+      "address_en": "33 Wenxin Road 5, Nanshan District, Shenzhen",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "后海",
+        "station_en": "Houhai",
+        "line": "2号线",
+        "exit": "D1"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13000497.html",
+          "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        ]
+      },
+      "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13000497.html",
+        "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm",
+        "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm",
+        "https://www.sz.gov.cn/attachment/1/1708/1708617/12756243.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在后海有一处可以购物、看电影和歇脚的室内商场。",
+      "intro_short_en": "An indoor Houhai mall for shopping, a movie or a break.",
+      "intro_long_zh": "在后海有一处可以购物、看电影和歇脚的室内商场。按中文店名在文心五路33号定位。",
+      "intro_long_en": "An indoor Houhai mall for shopping, a movie or a break. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "交通部门指引与市政府公开名录核对后海商场和文心五路33号"
+      }
+    },
+    {
+      "id": "pl_sz_coco_park_futian",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "福田星河COCO Park",
+      "name_en": "COCO Park, Futian",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "福华三路购物公园片区",
+      "address_en": "268 Fuhua Road 3, Futian District, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "购物公园",
+        "station_en": "Shopping Park",
+        "line": "1、3号线",
+        "exit": "C、G"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+          "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf"
+        ]
+      },
+      "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf",
+        "https://www.sz.gov.cn/en_szgov/travel/malls/content/post_9600607.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "福田中心区可顺路逛服装、数码和休闲餐饮。",
+      "intro_short_en": "Browse fashion and electronics or stop for a meal in central Futian.",
+      "intro_long_zh": "福田中心区可顺路逛服装、数码和休闲餐饮。按中文店名在福华三路购物公园片区定位。",
+      "intro_long_en": "Browse fashion and electronics or stop for a meal in central Futian. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "深圳市交通部门对照福田 COCO Park 及购物公园片区"
+      }
+    },
+    {
+      "id": "pl_sz_dafen",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大芬油画村",
+      "name_en": "Dafen Oil Painting Village",
+      "aliases_zh": [
+        "大芬村",
+        "大芬油畫村"
+      ],
+      "aliases_en": [
+        "Dafen",
+        "Dafen oilpainting village",
+        "Dafen Village"
+      ],
+      "address_zh": "深圳市龙岗区布吉街道大芬社区大芬油画村",
+      "address_en": "Dafen Oil Painting Village, Dafen, Buji, Longgang, Shenzhen",
+      "district_zh": "龙岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12264255.html",
+        "https://www.sz.gov.cn/attachment/1/1297/1297529/10591712.pdf",
+        "https://www.sz.gov.cn/zfgb/2024/gb1349/content/post_11702444.html",
+        "https://www.sz.gov.cn/attachment/1/1544/1544562/12044087.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿大芬油画村小巷看画室和画框",
+      "intro_short_en": "Walk narrow lanes past painting studios in Dafen.",
+      "intro_long_zh": "沿大芬油画村小巷看画室和画框。从街边看工作室怎样使用前店空间，想体验绘画时再问开放项目。",
+      "intro_long_en": "Walk narrow lanes past painting studios in Dafen. Notice how artists use their shopfronts and ask locally about hands-on sessions if interested.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.609661,
+          "lng": 114.136236
+        },
+        "amap_id": "B02F37VM2F",
+        "amap_name": "大芬油画村",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府地名及历史风貌资料核对布吉大芬社区和公开村巷，高德精确。时段复核：市政府资料确认油画村街巷及工作室，未见街区统一营业时间；画廊和工作室各自营运"
+      }
+    },
+    {
+      "id": "pl_sz_dameisha",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大梅沙海滨公园",
+      "name_en": "Dameisha Beach Park",
+      "aliases_zh": [
+        "大梅沙",
+        "大梅沙海濱公園"
+      ],
+      "aliases_en": [
+        "Dameisha Beach",
+        "Dameisha",
+        "Dameisha Coastal Park"
+      ],
+      "address_zh": "深圳市盐田区梅沙街道梅沙社区盐梅路东大梅沙海滨公园",
+      "address_en": null,
+      "district_zh": "盐田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cgj.sz.gov.cn/xsmh/gysz/twf/bhxx/content/post_10841311.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "07:00–23:00，22:00开始清场。涉水安排以园方当日指引为准。",
+      "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/twf/bhxx/content/post_10841311.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在大梅沙看海湾、沙滩与山线",
+      "intro_short_en": "Walk the beach and mountain-backed bay at Dameisha.",
+      "intro_long_zh": "在大梅沙看海湾、沙滩与山线。沿岸留出散步时间，涉水或入园安排看官方当日提示。",
+      "intro_long_en": "Walk the beach and mountain-backed bay at Dameisha. Leave time along the shore and check current entry and water conditions before swimming.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.592429,
+          "lng": 114.307954
+        },
+        "amap_id": "B02F3001AA",
+        "amap_name": "大梅沙海滨公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "城管局核对盐梅路公园入口和公众运营时段，高德同一海滨公园。时段复核：城管园方信息确认公园开放及22:00清场，涉水开放随当日条件"
+      }
+    },
+    {
+      "id": "pl_sz_dangdai_yishu_guihua",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳市当代艺术与城市规划馆",
+      "name_en": "Shenzhen Museum of Contemporary Art and Urban Planning",
+      "aliases_zh": [
+        "当代艺术与城市规划展览馆"
+      ],
+      "aliases_en": [
+        "Museum of Contemporary Art & Planning Exhibition, Shenzhen"
+      ],
+      "address_zh": "深圳市福田区福中路184号",
+      "address_en": "184 Fuzhong Road, Futian, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.szft.gov.cn/es/news/activity/content/post_12997515.html",
+        "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
+        "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/",
+        "https://www.sz.gov.cn/en_szgov/life/cultural/galleries/index.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_12404821.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "展览、票务和开放时段以场馆当前公告为准。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日10:00–18:00，周一闭馆；特展按当期公告。",
+      "hours_source": "https://www.szft.gov.cn/es/news/activity/content/post_12997515.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "把城市规划模型和当代艺术展安排在一站",
+      "intro_short_en": "Pair urban planning with art in a sculptural civic building.",
+      "intro_long_zh": "把城市规划模型和当代艺术展安排在一站。先看馆体的曲面，再按当前展讯挑城市规划或艺术主题。",
+      "intro_long_en": "Pair urban planning with art in a sculptural civic building. Look at the exterior curves, then choose a planning or art exhibition from the current program.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.545783,
+          "lng": 114.061828
+        },
+        "amap_id": "B0FFHDUUA8",
+        "amap_name": "深圳市当代艺术与城市规划馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市地名志、文旅和场馆目录核对福中路184号，两类展览与馆舍同址，高德精确。时段复核：福田官方参观公告核对当代艺术与规划馆常规时段；特展和改革开放展览馆按本身公告"
+      }
+    },
+    {
+      "id": "pl_sz_dapeng_suocheng",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大鹏所城文化旅游区",
+      "name_en": "Dapeng Fortress Cultural Tourism Area",
+      "aliases_zh": [
+        "大鹏所城"
+      ],
+      "aliases_en": [
+        "Dapeng Ancient City",
+        "Dapeng Fortress"
+      ],
+      "address_zh": "深圳市大鹏新区鹏城村",
+      "address_en": null,
+      "district_zh": "大鹏新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.dpxq.gov.cn/ztzl/pyxsj/wzdp/zjd/content/post_11551556.html",
+        "https://www.dpxq.gov.cn/ztzl/ly/cydp/dply/rwzl/content/post_11145004.html",
+        "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11570771.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "古城公共街巷全天开放；馆舍按各自公告。",
+      "hours_source": "https://www.dpxq.gov.cn/ztzl/pyxsj/wzdp/zjd/content/post_11551556.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从大鹏所城城门走进旧海防聚落",
+      "intro_short_en": "Explore a former coastal garrison at Dapeng Fortress.",
+      "intro_long_zh": "从大鹏所城城门走进旧海防聚落。沿巷道找旧宅和城墙线索，适合与海边分开安排步行。",
+      "intro_long_en": "Explore a former coastal garrison at Dapeng Fortress. Follow lanes between the gates to look for old homes and traces of the walls, then allow separate time for the coast.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.595262,
+          "lng": 114.512664
+        },
+        "amap_id": "B0M3LZ2FSF",
+        "amap_name": "大鹏所城文化旅游区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "大鹏新区官方访客页确认鹏城村、城门与旧聚落，高德命中同一景区。时段复核：大鹏新区确认古城全天开放，馆舍的时段和预约另查"
+      }
+    },
+    {
+      "id": "pl_sz_dongmen",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "东门老街",
+      "name_en": "Dongmen Old Street",
+      "aliases_zh": [
+        "东门商业区",
+        "東門步行街",
+        "東門老街",
+        "東門商業區",
+        "東門墟"
+      ],
+      "aliases_en": [
+        "Dongmen",
+        "East Gate (Luohu)"
+      ],
+      "address_zh": "深圳市罗湖区东门步行街",
+      "address_en": "Dongmen Pedestrian Street, Luohu, Shenzhen",
+      "district_zh": "罗湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://zjj.sz.gov.cn/csml/csgx/xxgk/csyjgx/content/post_12905845.html",
+        "https://www.sz.gov.cn//zl/gbm/content/post_12702007.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在东门老街看罗湖的步行商圈",
+      "intro_short_en": "Explore the shopping lanes of Dongmen Old Street.",
+      "intro_long_zh": "在东门老街看罗湖的步行商圈。主街与支路的店铺尺度不同，可绕一圈感受深圳早期商业区。",
+      "intro_long_en": "Explore the shopping lanes of Dongmen Old Street. Compare the larger storefronts on the main route with the narrower streets branching off it.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.544098,
+          "lng": 114.115817
+        },
+        "amap_id": "BZ7JPD02M2",
+        "amap_name": "东门老街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市城市更新局2026资料核对罗湖东门步行街、骑楼和巷道，高德精确。时段复核：市住建局确认老街街区范围；步行街、商场和商铺没有统一营业时段"
+      }
+    },
+    {
+      "id": "pl_sz_dongwan_shenye",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "东湾·The Bay by Chef Fei",
+      "name_en": "The Bay by Chef Fei",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区皇岗路5001号深圳文华东方酒店一楼",
+      "address_en": "Level 1, Mandarin Oriental Shenzhen, 5001 Huanggang Road, Futian, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
+          "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm"
+        ]
+      },
+      "official_url": "https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei",
+      "sources": [
+        "https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei",
+        "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
+        "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
+        "https://www.mandarinoriental.com/ar-ae/shenzhen/futian/dine/the-bay-by-chef-fei"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "工作日午餐11:00–14:30，周末午餐10:30–14:30；晚餐17:30–21:30。",
+      "hours_source": "https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei",
+      "intro_short_zh": "在福田安排精致粤菜的一处选择。",
+      "intro_short_en": "An option for refined Cantonese food in Futian.",
+      "intro_long_zh": "在文华东方酒店一楼吃东湾。午餐可以点粤式点心，正餐菜单融合潮汕和岭南做法。",
+      "intro_long_en": "Find The Bay on the first floor of Mandarin Oriental. Order dim sum at lunch or choose dishes drawing on Chaoshan and Lingnan cooking.",
+      "cuisine_zh": "粤菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.55754,
+          "lng": 114.072025
+        },
+        "amap_id": "B0IBHHDA5R",
+        "amap_name": "深圳文华东方酒店·东湾·The Bay by Chef Fei",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "文华东方单店核对东湾一楼、粤式点心与潮汕菜，高德匹配酒店内同店。时段复核：文华东方官网核对工作日与周末午餐、每日晚餐和订位入口"
+      }
+    },
+    {
+      "id": "pl_sz_ensue_futian",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "Ensue（福田）",
+      "name_en": "Ensue",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区益田路4088号福田香格里拉酒店40层",
+      "address_en": "40F, Futian Shangri-La, 4088 Yitian Road, Futian, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
+          "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm"
+        ]
+      },
+      "official_url": "https://www.ensue-sz.com/?new=menu",
+      "sources": [
+        "https://www.ensue-sz.com/?page_id=22",
+        "https://www.ensue-sz.com/?new=menu",
+        "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
+        "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
+        "https://www.shangri-la.com/shenzhen/futianshangrila/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "western",
+      "hours_zh": "周二至周六18:00–23:00。",
+      "hours_source": "https://www.ensue-sz.com/?page_id=22",
+      "intro_short_zh": "在福田香格里拉40层尝岭南风味菜单。",
+      "intro_short_en": "Try a Lingnan tasting menu on the 40th floor of Futian Shangri-La.",
+      "intro_long_zh": "餐厅在福田香格里拉40层，菜单取材于广东山海。菜式随季节调整，可先查餐厅菜单。",
+      "intro_long_en": "On the 40th floor of Futian Shangri-La, Ensue builds its tasting menu around ingredients from Guangdong. Check the restaurant menu for the current season.",
+      "cuisine_zh": "西式创意料理",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.536362,
+          "lng": 114.057079
+        },
+        "amap_id": "B0FFL7CW5F",
+        "amap_name": "Ensue(深圳福田香格里拉大酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "餐厅官网列福田香格里拉40层及岭南主题菜单，高德核对名称和益田路门牌。时段复核：餐厅官网联络页列出餐厅营业和订位渠道；同址酒吧另有时段"
+      }
+    },
+    {
+      "id": "pl_sz_foo_futian",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "馥餐厅",
+      "name_en": "FOO",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区福华三路138号深圳四季酒店",
+      "address_en": "Four Seasons Hotel Shenzhen, 138 Fuhua Third Road, Futian District, Shenzhen, China 518048",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/?_s_icmp=far_restaurant_learnmore",
+          "https://www.fourseasons.com/zh/shenzhen/dining/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/?_s_icmp=far_restaurant_learnmore",
+      "sources": [
+        "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/",
+        "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/?_s_icmp=far_restaurant_learnmore",
+        "https://www.fourseasons.com/zh/shenzhen/dining/",
+        "https://www.fourseasons.com/shenzhen/getting-here/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "international_brand",
+      "hours_zh": "每日早餐06:30–10:30；周五至周三午间自助12:00–14:30，晚间自助17:30–21:30。",
+      "hours_source": "https://www.fourseasons.com/shenzhen/dining/restaurants/foo/",
+      "intro_short_zh": "福田一处国际风味自助餐厅，可安排一顿较完整的正餐。",
+      "intro_short_en": "An international buffet in Futian for a sit-down meal.",
+      "intro_long_zh": "福田一处国际风味自助餐厅，可安排一顿较完整的正餐。按中文店名在福田区定位。",
+      "intro_long_en": "An international buffet in Futian for a sit-down meal. Use the full Chinese name when looking up this location.",
+      "cuisine_zh": "国际自助",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "四季经营方英文单店核对福田门店和自助餐。时段复核：四季酒店确认六楼餐厅早餐和自助餐时段，接待非住客"
+      }
+    },
+    {
+      "id": "pl_sz_futian",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "福田站",
+      "name_en": "Futian Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
+        "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+        "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁接驳：2号线、3号线、11号线。"
+      ],
+      "to_city_en": [
+        "Take Shenzhen Metro Line 2, 3 or 11."
+      ],
+      "foreigner_tips_zh": [
+        "去香港西九龙时，确认票面进站点是国铁福田站。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "For Hong Kong West Kowloon, confirm your train departs from Futian Railway Station.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府中英文铁路资料和地铁线路表核对国铁福田站与 2、3、11 号线。护照提示已按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_sz_gankeng",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "甘坑古镇文化旅游区",
+      "name_en": "Gankeng Ancient Town Cultural Tourism Area",
+      "aliases_zh": [
+        "甘坑古镇",
+        "甘坑古鎮",
+        "甘坑客家小镇"
+      ],
+      "aliases_en": [
+        "Gankeng Ancient Town",
+        "Gankeng Hakka Town"
+      ],
+      "address_zh": "深圳市龙岗区吉华街道甘坑社区甘李路18号",
+      "address_en": null,
+      "district_zh": "龙岗区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/content/post_11729434.html",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在甘坑古镇看客家建筑与山地小巷",
+      "intro_short_en": "Explore Hakka buildings and hillside lanes in Gankeng.",
+      "intro_long_zh": "在甘坑古镇看客家建筑与山地小巷。可从院墙、屋顶和巷口观察不同建筑怎样适应坡地。",
+      "intro_long_en": "Explore Hakka buildings and hillside lanes in Gankeng. Look at roofs and walls from the lanes to see how the buildings fit the slope.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.656694,
+          "lng": 114.103888
+        },
+        "amap_id": "B0FFGB242E",
+        "amap_name": "甘坑古镇",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅专项名录核对甘李路18号与甘坑客家古镇，高德精确。时段复核：市文旅局确认古镇文化旅游区，未见全区现行时刻；书院、博物馆和活动分开查询"
+      }
+    },
+    {
+      "id": "pl_sz_guangmingcheng",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "光明城站",
+      "name_en": "Guangmingcheng Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
+        "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/cxtx/content/post_12867346.html",
+        "https://www.sz.gov.cn/hdjlpt/detail?pid=3218396&via=pc",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁接驳：13号线光明城站。"
+      ],
+      "to_city_en": [
+        "Take Shenzhen Metro Line 13 from Guangmingcheng Station."
+      ],
+      "foreigner_tips_zh": [
+        "从地铁站跟随铁路进站导向，核对票面「光明城」。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "From the metro, follow signs to the railway entrance and check that your ticket says 光明城.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "交通局确认 13 号线北延已开通，官方站口资料核对光明城换乘位置。护照提示已按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_sz_guangmingfupeng",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳光明福朋喜来登酒店",
+      "name_en": "Four Points by Sheraton Shenzhen Guangming",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市光明区聚丰路7号",
+      "address_en": "7 Jufeng Road, Guangming District, Shenzhen, China 518107",
+      "district_zh": "光明区",
+      "nearest_metro": {
+        "station_zh": "凤凰城",
+        "station_en": "Fenghuangcheng",
+        "line": "6号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=3",
+        "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/szxgu-four-points-shenzhen-guangming/overview/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥496。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "凤凰城站和光明城站可用于光明区抵达。",
+      "intro_short_en": "A Guangming hotel with metro and railway arrival options.",
+      "intro_long_zh": "万豪位置页列出凤凰城地铁站、光明城铁路站，也列出中文与英文。打算在深圳北部多留一晚的人，可按自己的路线选择到店方式。",
+      "intro_long_en": "Plan a Guangming stay around Fenghuangcheng for the metro or Guangmingcheng for mainline rail. English is among the languages the hotel lists.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "深圳光明福朋喜来登酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 22.755785,
+          "lng": 113.92871
+        },
+        "amap_id": "B0KRRHYYGY",
+        "amap_name": "深圳光明福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪自营单店和城市目录核对聚丰路7号、外宾依据及房价档，高德精确"
+      }
+    },
+    {
+      "id": "pl_sz_guanlan_banhua",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "观澜版画基地",
+      "name_en": "Guanlan Printmaking Base",
+      "aliases_zh": [
+        "观澜版画村"
+      ],
+      "aliases_en": [],
+      "address_zh": "深圳市龙华区观澜街道裕新路大水田古村落",
+      "address_en": "Dashuitian historic village, Yuxin Road, Guanlan, Longhua, Shenzhen",
+      "district_zh": "龙华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cgj.sz.gov.cn/xsmh/gysz/sqgy/content/post_10809131.html",
+        "https://www.szlhq.gov.cn/zjlh/tslh/lhfm/content/post_4363489.html",
+        "https://www.szlhq.gov.cn/zjlh/tslh/yxlh/content/post_4613509.html",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_11462632.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在观澜版画基地看工作空间和古村",
+      "intro_short_en": "See printmaking spaces and old houses at Guanlan Printmaking Base.",
+      "intro_long_zh": "在观澜版画基地看工作空间和古村。可把版画主题与村里保留的房屋一起看，体验项目以现场安排为准。",
+      "intro_long_en": "See printmaking spaces and old houses at Guanlan Printmaking Base. Explore the village setting as well as the art and check what is available if you want a hands-on activity.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.741534,
+          "lng": 114.088637
+        },
+        "amap_id": "B02F38RL0A",
+        "amap_name": "观澜版画村版画基地",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "城管与龙华区核对裕新路古村及版画基地，高德同址，保留游客常用简称「观澜版画村」。时段复核：市城管资料确认观澜版画村户外街区；未见全区常规时段，中国版画博物馆独立营运"
+      }
+    },
+    {
+      "id": "pl_sz_guanshanyue",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳市关山月美术馆",
+      "name_en": "Guan Shanyue Art Museum",
+      "aliases_zh": [
+        "关山月美术馆",
+        "關山月美術館"
+      ],
+      "aliases_en": [],
+      "address_zh": "深圳市红荔路6026号",
+      "address_en": null,
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzzl/content/post_11473398.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Events/Whatshappening/content/post_12364031.html",
+        "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_11127115.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00，16:30停止入馆，周一闭馆；延时展览见公告。",
+      "hours_source": "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzzl/content/post_11473398.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在关山月美术馆看绘画与展览",
+      "intro_short_en": "See painting exhibitions at the Guan Shanyue Art Museum.",
+      "intro_long_zh": "在关山月美术馆看绘画与展览。先查展讯，可把看展和莲花山附近散步放在一起。",
+      "intro_long_en": "See painting exhibitions at the Guan Shanyue Art Museum. Check the current program and combine a gallery stop with a walk near Lianhua Mountain.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.549384,
+          "lng": 114.064243
+        },
+        "amap_id": "B02F37VG18",
+        "amap_name": "关山月美术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "深圳官方外语展讯确认关山月美术馆和红荔路6026号，高德精确。时段复核：市文旅局公告确认美术馆常规白天开放和免预约，夜间延时是活动安排"
+      }
+    },
+    {
+      "id": "pl_sz_haishang_shijie",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "蛇口海上世界",
+      "name_en": "Sea World",
+      "aliases_zh": [
+        "海上世界",
+        "深圳海上世界"
+      ],
+      "aliases_en": [
+        "Sea World, Shekou"
+      ],
+      "address_zh": "深圳市南山区蛇口望海路1128号",
+      "address_en": "1128 Wanghai Road, Shekou, Nanshan, Shenzhen",
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12494469.html",
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Districts/NanshanDistrict/content/post_11884972.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到蛇口看明华轮与海上世界广场",
+      "intro_short_en": "See the Minghua ship at Sea World in Shekou.",
+      "intro_long_zh": "到蛇口看明华轮与海上世界广场。可绕船体看一圈，再接附近的公共步道和展馆。",
+      "intro_long_en": "See the Minghua ship at Sea World in Shekou. Walk around the ship's exterior, then continue to nearby public paths or an exhibition.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.482264,
+          "lng": 113.917846
+        },
+        "amap_id": "B02F302560",
+        "amap_name": "海上世界",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府中英文访客页核对明华轮广场、望海路1128号，高德同址。时段复核：市政府介绍核对明华轮周围公共活动区；船内、商户和邻近文化艺术中心各有时段"
+      }
+    },
+    {
+      "id": "pl_sz_haishang_wenhua",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海上世界文化艺术中心",
+      "name_en": "Sea World Culture and Arts Center",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Sea World Cultural and Arts Center",
+        "Sea World Culture and Arts Centre"
+      ],
+      "address_zh": "深圳市南山区蛇口望海路1187号",
+      "address_en": "1187 Wanghai Road, Shekou, Nanshan, Shenzhen",
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html",
+        "https://wtl.sz.gov.cn/ggfw/whl/msgylb/index_2.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "馆内不同展览或活动使用各自的开放时段和票务安排。",
+      "subcategory": "museum",
+      "hours_zh": "中心每日10:00–22:00；展馆周一至周五10:00–19:00，周末10:00–21:00，闭馆前30分钟停止入场。",
+      "hours_source": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在蛇口的滨海艺术中心看展",
+      "intro_short_en": "Pair a design exhibition with a waterside walk in Shekou.",
+      "intro_long_zh": "在蛇口的滨海艺术中心看展。把馆内的设计或艺术展览与馆外的海边步行连起来。",
+      "intro_long_en": "Pair a design exhibition with a waterside walk in Shekou. See what is on at the Sea World Culture and Arts Center, then continue on the surrounding paths.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.4802,
+          "lng": 113.916901
+        },
+        "amap_id": "B0FFH81O2I",
+        "amap_name": "海上世界文化艺术中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府场馆页核对望海路1187号艺术中心整体，高德精确，和海上世界广场区分。时段复核：市文体设施页分别确认中心和展馆的时间；特展票务按各场公告"
+      }
+    },
+    {
+      "id": "pl_sz_haotang_futian",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "皓堂",
+      "name_en": "The Glasshouse",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区益田路5023号深圳柏悦酒店47层",
+      "address_en": "Level 47, Park Hyatt Shenzhen, 5023 Yi Tian Road, Futian District, Shenzhen, China 518033",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf"
+        ]
+      },
+      "official_url": "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining",
+      "sources": [
+        "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining",
+        "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf",
+        "https://www.hyatt.com/park-hyatt/zh-CN/szxph-park-hyatt-shenzhen/dining"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "western",
+      "hours_zh": "早餐06:30–10:30；工作日午餐和周末早午餐12:00–14:30；晚餐18:00–21:30。",
+      "hours_source": "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining",
+      "intro_short_zh": "想安排一顿西式正餐，可先查看英文单点菜单。",
+      "intro_short_en": "Check the English à la carte menu for a Western dinner.",
+      "intro_long_zh": "从深圳柏悦上到47层的玻璃穹顶餐厅。可以看英文菜单，按当日安排选择午餐或晚餐。",
+      "intro_long_en": "Go to the glass-roofed dining room on the 47th floor of Park Hyatt Shenzhen. Check the English menu for current lunch and dinner options.",
+      "cuisine_zh": "西式创意餐",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.532025,
+          "lng": 114.055625
+        },
+        "amap_id": "B0FFL7EC02",
+        "amap_name": "深圳柏悦酒店皓堂",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "凯悦中英文餐厅页核对益田路5023号柏悦47层、玻璃穹顶和菜单，高德同名同址。时段复核：凯悦官网核对皓堂三类餐段及订位入口"
+      }
+    },
+    {
+      "id": "pl_sz_hexiangning",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "何香凝美术馆",
+      "name_en": "He Xiangning Art Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南山区深南大道9013号",
+      "address_en": null,
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://hxnart.org.cn/cn",
+      "sources": [
+        "https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588362.html",
+        "https://hxnart.org.cn/cn",
+        "https://www.sz.gov.cn/zfgb/2024/gb1349/content/post_11702444.html",
+        "https://wtl.sz.gov.cn/ggfw/whl/msgylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:30–17:00，16:30停止入馆；周一闭馆（节假日除外）。",
+      "hours_source": "https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588362.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在何香凝美术馆安排一段看展时间",
+      "intro_short_en": "Explore an exhibition at the He Xiangning Art Museum.",
+      "intro_long_zh": "在何香凝美术馆安排一段看展时间。可从馆名了解这位画家，再按当期展览选一两个主题。",
+      "intro_long_en": "Explore an exhibition at the He Xiangning Art Museum. Start with the museum's namesake painter, then pick from the exhibitions running during your visit.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.533223,
+          "lng": 113.981624
+        },
+        "amap_id": "B02F30248A",
+        "amap_name": "何香凝美术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方当期展讯和城市保护名录核对深南大道9013号美术馆，高德精确。时段复核：南山区转载馆方参观规则，确认末次入馆时间；20人及以上团体需预约"
+      }
+    },
+    {
+      "id": "pl_sz_huanle_haian",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "欢乐海岸",
+      "name_en": "OCT Harbour",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市南山区沙河街道滨海大道2008号",
+      "address_en": null,
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://wjw.sz.gov.cn/attachment/1/1472/1472654/11467975.pdf",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "滨水商业街区有涌道和公共步道",
+      "intro_short_en": "Public paths follow waterways through this visitor district",
+      "intro_long_zh": "滨水商业街区有涌道和公共步道。先绕公共临水区域，再按兴趣查看室内展演。",
+      "intro_long_en": "Public paths follow waterways through this visitor district. Start along the public waterfront and check any indoor event separately.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.523405,
+          "lng": 113.987914
+        },
+        "amap_id": "B02F38J6TZ",
+        "amap_name": "华侨城欢乐海岸",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通局和场所资料核对滨海大道2008号滨水商业街区，高德同址同主体。时段复核：交通部门核对曲水湾片区；滨水步行、商场和单独售票设施未见同一时刻表"
+      }
+    },
+    {
+      "id": "pl_sz_huanlegangwan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "欢乐港湾",
+      "name_en": "OH Bay",
+      "aliases_zh": [
+        "深圳市欢乐港湾旅游景区",
+        "歡樂港灣"
+      ],
+      "aliases_en": [
+        "OH Bay Shenzhen"
+      ],
+      "address_zh": "深圳市宝安区新安街道海天路与宝华路交汇处",
+      "address_en": null,
+      "district_zh": "宝安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.octohbay.net/home/index/notice.html",
+      "sources": [
+        "https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841306.html",
+        "https://www.octohbay.net/home/index/notice.html",
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "室外滨水空间与观景轮的开放和票务分别查询。",
+      "subcategory": "landmark",
+      "hours_zh": "滨水文化公园06:00–23:00；摩天轮及商业空间各有时段。",
+      "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841306.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在欢乐港湾看湾区摩天轮与水岸",
+      "intro_short_en": "See the Ferris wheel and bayfront at OH Bay.",
+      "intro_long_zh": "在欢乐港湾看湾区摩天轮与水岸。可先走公共滨水空间，想登摩天轮时再核对对应票种。",
+      "intro_long_en": "See the Ferris wheel and bayfront at OH Bay. Walk the public waterfront first and check ticket options if you would like to ride the wheel.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.544558,
+          "lng": 113.883731
+        },
+        "amap_id": "B0GDFSX0T6",
+        "amap_name": "欢乐港湾",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "运营方公共滨水公园指引与市交通局确认宝安欢乐港湾，高德命中项目主体。时段复核：城管公园目录核对开放时间，仅用于滨水文化公园"
+      }
+    },
+    {
+      "id": "pl_sz_huanlegu",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳欢乐谷",
+      "name_en": "Shenzhen Happy Valley",
+      "aliases_zh": [
+        "深圳歡樂谷"
+      ],
+      "aliases_en": [
+        "Happy Valley Shenzhen",
+        "Happy Valley, Shenzhen"
+      ],
+      "address_zh": "深圳市南山区侨城西街18号",
+      "address_en": null,
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://sz.happyvalley.cn/",
+      "sources": [
+        "https://sz.happyvalley.cn/frmparkmap.aspx",
+        "https://sz.happyvalley.cn/",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在深圳欢乐谷按强度选游乐项目",
+      "intro_short_en": "Pick rides for different ages at Shenzhen Happy Valley.",
+      "intro_long_zh": "在深圳欢乐谷按强度选游乐项目。可准备几项全家都能参与的设施，同时给喜欢刺激的同行者留选择。",
+      "intro_long_en": "Pick rides for different ages at Shenzhen Happy Valley. Choose a few attractions everyone can enjoy and leave room for bigger rides if your group wants them.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.54159,
+          "lng": 113.980295
+        },
+        "amap_id": "B02F30248F",
+        "amap_name": "深圳欢乐谷",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "欢乐谷运营方和深圳文旅名录核对南山侨城区域乐园，高德精确到侨城西街18号。时段复核：园方官网标示当日开闭园而无可确认的固定时刻；夜场和项目按当天公告"
+      }
+    },
+    {
+      "id": "pl_sz_huaqiangbei",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "华强北步行街景区",
+      "name_en": "Huaqiangbei Pedestrian Street Scenic Area",
+      "aliases_zh": [
+        "华强北步行街"
+      ],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区华强北步行街",
+      "address_en": null,
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/content/post_11729439.html",
+        "https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11570771.html",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿华强北感受电子商圈的街道尺度",
+      "intro_short_en": "Walk the electronic-market district of Huaqiangbei.",
+      "intro_long_zh": "沿华强北感受电子商圈的街道尺度。可从步行街选一栋市场楼，看街铺与楼内柜台的不同节奏。",
+      "intro_long_en": "Walk the electronic-market district of Huaqiangbei. Choose one market building to compare the pedestrian street with the compact counters inside.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.546776,
+          "lng": 114.086648
+        },
+        "amap_id": "B0FFGQ5R15",
+        "amap_name": "华强北步行街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅名录确认华强北步行街，复查精确命中步行街而非中心公园。时段复核：政府资料确认电子市场步行街；各电子卖场和商户自行营业，未见全街统一时刻"
+      }
+    },
+    {
+      "id": "pl_sz_k11_ecoast_shekou",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "K11 ECOAST海滨文化艺术区",
+      "name_en": "K11 ECOAST",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "蛇口太子湾",
+      "address_en": "Prince Bay, Nanshan District, Shenzhen",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "太子湾",
+        "station_en": "Taiziwan",
+        "line": "12号线",
+        "exit": "C"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html"
+        ]
+      },
+      "official_url": "https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html",
+      "sources": [
+        "https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html",
+        "https://qh.sz.gov.cn/en/news/content/post_12155044.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到太子湾逛海边商铺，也可把展览放进同一次行程。",
+      "intro_short_en": "Pair waterfront shopping with an exhibition in Prince Bay.",
+      "intro_long_zh": "到太子湾逛海边商铺，也可把展览放进同一次行程。按中文店名在蛇口太子湾定位。",
+      "intro_long_en": "Pair waterfront shopping with an exhibition in Prince Bay. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "前海管理局近期公告核对临海商场、展览空间与海滨长廊"
+      }
+    },
+    {
+      "id": "pl_sz_lianhuashan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "莲花山公园",
+      "name_en": "Lianhua Mountain Park",
+      "aliases_zh": [
+        "莲花山 (深圳)",
+        "蓮花山公園",
+        "蓮花山 (深圳)"
+      ],
+      "aliases_en": [
+        "Lianhuashan Park",
+        "Lianhuashan, Shenzhen"
+      ],
+      "address_zh": "深圳市福田区红荔路6030号",
+      "address_en": null,
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "少年宫",
+        "station_en": "Children's Palace",
+        "line": "3号线、4号线",
+        "exit": "F1"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://cgj.sz.gov.cn/xsmh/gysz/twf/dgwy/content/post_10841225.html",
+        "https://www.szmc.net/szmc_en/Time_Table/Line4/202003/75566.html",
+        "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10776567.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "06:00–23:00，22:30停止入园。",
+      "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/twf/dgwy/content/post_10841225.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从莲花山顶辨认深圳中心区天际线",
+      "intro_short_en": "Look over central Shenzhen from Lianhua Mountain Park.",
+      "intro_long_zh": "从莲花山顶辨认深圳中心区天际线。沿林间坡路上行，在山顶回望市民中心方向，可把公园与城市轴线一起看。",
+      "intro_long_en": "Look over central Shenzhen from Lianhua Mountain Park. Follow the wooded paths up and identify the civic center and the towers around it from the summit.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "深圳市公园主管部门核对莲花山地址和开放时间。时段复核：市城管局确认公园06:00–23:00开放，22:30停止入园"
+      }
+    },
+    {
+      "id": "pl_sz_luohu_mixc_shop",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "深圳万象城（罗湖）",
+      "name_en": "The MixC, Luohu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "宝安南路1881号",
+      "address_en": "1881 Bao’an Nan Road, Luohu District, Shenzhen",
+      "district_zh": "罗湖区",
+      "nearest_metro": {
+        "station_zh": "大剧院",
+        "station_en": "Grand Theater",
+        "line": "1、2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13000497.html",
+          "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        ]
+      },
+      "official_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13000497.html",
+      "sources": [
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/bmdt/content/post_13000497.html",
+        "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11857120.html",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_10670257.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在罗湖可集中逛时装、配饰与生活门店。",
+      "intro_short_en": "A Luohu stop for fashion, accessories and lifestyle stores.",
+      "intro_long_zh": "在罗湖可集中逛时装、配饰与生活门店。按中文店名在宝安南路1881号定位。",
+      "intro_long_en": "A Luohu stop for fashion, accessories and lifestyle stores. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市商务与税务部门公告核对罗湖宝安南路1881号万象城"
+      }
+    },
+    {
+      "id": "pl_sz_luohuruiji",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳瑞吉酒店",
+      "name_en": "The St. Regis Shenzhen",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市罗湖区深南东路5016号",
+      "address_en": "5016 Shennan Road East, Luohu District, Shenzhen, China 518001",
+      "district_zh": "罗湖区",
+      "nearest_metro": {
+        "station_zh": "大剧院",
+        "station_en": "Grand Theater",
+        "line": "1、2号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/",
+        "https://www.marriott.com/en-us/destinations/china/shenzhen.mi",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.marriott.com.cn/hotels/szxxr-the-st-regis-shenzhen/events/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥1,615。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Luxury。",
+      "subcategory": "hotel",
+      "intro_short_zh": "罗湖深南东路的瑞吉，酒店列有英语服务。",
+      "intro_short_en": "A Luohu stay with English listed and a high-floor pool.",
+      "intro_long_zh": "酒店位于深南东路5016号。想在罗湖逛街后回店休息，可查店内高层泳池。万豪门店资料列出普通话和英语。",
+      "intro_long_en": "Choose this Luohu property if you want an afternoon away from the street after sightseeing. The hotel lists a skyline pool and English among its languages.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "深圳瑞吉酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxxr-the-st-regis-shenzhen/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪自营目录和英文单店核对价格档、地址及外宾服务依据"
+      }
+    },
+    {
+      "id": "pl_sz_mixc_world_sz_shops",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "万象天地",
+      "name_en": "MixC World",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深南大道与沙河西路交汇处",
+      "address_en": "9668 Shennan Avenue, Shenzhen",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "高新园",
+        "station_en": "Hi-Tech Park",
+        "line": "1号线",
+        "exit": "A"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+          "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm"
+        ]
+      },
+      "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm",
+        "https://www.eyeshenzhen.com/content/2025-07/09/content_31585397.htm",
+        "https://www.sz.gov.cn/ztfw/jtly/wyk_184755/content/mpost_12990019.html",
+        "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/tycg/content/post_11136104.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "适合沿步行店街逛潮流服饰、设计商品和咖啡馆。",
+      "intro_short_en": "Stroll between fashion, design shops and cafés along the pedestrian lanes.",
+      "intro_long_zh": "适合沿步行店街逛潮流服饰、设计商品和咖啡馆。按中文店名在深南大道与沙河西路交汇处定位。",
+      "intro_long_en": "Stroll between fashion, design shops and cafés along the pedestrian lanes. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "深圳市交通部门指南核对南山万象天地和深南大道一带"
+      }
+    },
+    {
+      "id": "pl_sz_nanshanwanhao",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳中洲万豪酒店",
+      "name_en": "Shenzhen Marriott Hotel Nanshan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市南山区海德一道88号",
+      "address_en": "88 Haide Yi Road, Nanshan District, Shenzhen, China 518054",
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
+        "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/szxwt-shenzhen-marriott-hotel-nanshan/events/",
+        "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/rooms/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥1,547。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
+      "subcategory": "hotel",
+      "intro_short_zh": "海德一路的万豪，酒店交通页列后海站。",
+      "intro_short_en": "A Houhai-area hotel with metro directions from the property.",
+      "intro_long_zh": "计划把后海一带分几次逛，可住海德一路88号的这家门店。万豪英文页给出后海地铁站，并列出蛇口方向的交通选项。",
+      "intro_long_en": "Stay in Houhai for a visit centered on Nanshan. Use the operator's arrival information to plan a route from Houhai station or toward Shekou.",
+      "star": null,
+      "price_band": "1000-2000",
+      "hotel_class": "upscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "深圳中洲万豪酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 22.517502,
+          "lng": 113.933352
+        },
+        "amap_id": "B0FFFCOQGT",
+        "amap_name": "深圳中洲万豪酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪官方单店和自营报价支持海德一道88号、住宿外宾和房价档，高德同址精确"
+      }
+    },
+    {
+      "id": "pl_sz_nantou",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南头古城（新安古城）",
+      "name_en": "Nantou Ancient City (Xin'an Ancient City)",
+      "aliases_zh": [
+        "南头古城"
+      ],
+      "aliases_en": [
+        "Nantou Ancient Town",
+        "Nantou Ancient City"
+      ],
+      "address_zh": "深圳市南山区南山大道与深南大道交叉口南头古城",
+      "address_en": "Nantou City, junction of Nanshan and Shennan avenues, Nanshan, Shenzhen",
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.nantoucity.com/newsCompany/115.html",
+        "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12494469.html",
+        "https://wtl.sz.gov.cn/lyfw/lyxw/content/post_10984289.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "公共街巷全天开放；展馆和服务中心各有时段。",
+      "hours_source": "https://www.nantoucity.com/newsCompany/115.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从南头城门走进老城小巷",
+      "intro_short_en": "Enter Nantou Ancient Town through its old gate.",
+      "intro_long_zh": "从南头城门走进老城小巷。转入支路可比较旧街巷的格局与重新使用的店面。",
+      "intro_long_en": "Enter Nantou Ancient Town through its old gate. Turn into side lanes to compare the old street layout with the buildings now used by shops and studios.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.543019,
+          "lng": 113.921429
+        },
+        "amap_id": "B02F37U89L",
+        "amap_name": "南头古城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市英文访客指南确认深南大道与南山大道交汇处的南头古城，高德命中同地古城。时段复核：古城运营方确认街区全天开放；官网另列服务中心及展览时段"
+      }
+    },
+    {
+      "id": "pl_sz_one_avenue_sz",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "卓悦中心",
+      "name_en": "One Avenue",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区福华一路348号卓悦中心",
+      "address_en": "One Avenue, 348 Fuhua 1st Road, Futian, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "岗厦",
+        "station_en": "Gangxia",
+        "line": "1、10号线",
+        "exit": "B"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+          "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm"
+        ]
+      },
+      "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+      "sources": [
+        "https://www.szft.gov.cn/xxgk/zwgk/ghjh/ndjh/content/post_12161298.html",
+        "https://wjw.sz.gov.cn/attachment/1/1575/1575342/12148118.pdf",
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11857117.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11961031.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在福田中心区可沿连廊和店街逛生活品牌。",
+      "intro_short_en": "Browse lifestyle shops connected by walkways in central Futian.",
+      "intro_long_zh": "沿福田卓悦中心的街区步道走访不同商区，可以把购物和吃饭安排在同一站。",
+      "intro_long_en": "Use the walkways between One Avenue’s shopping blocks to combine a few shops and a meal in one stop.",
+      "location": {
+        "gcj02": {
+          "lat": 22.536805,
+          "lng": 114.065277
+        },
+        "amap_id": "B0FFL71RMY",
+        "amap_name": "卓悦中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市、区商务资料核对卓悦中心和福华路348号门店，同高德购物中心实体一致"
+      }
+    },
+    {
+      "id": "pl_sz_pingan_yunji",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "平安金融中心云际观光层",
+      "name_en": "Free Sky at Ping An Finance Centre",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Free Sky Observation Deck",
+        "Ping An Finance Centre Free Sky observation deck"
+      ],
+      "address_zh": "深圳市福田区益田路5033号",
+      "address_en": "Ping An Finance Centre, 5033 Yitian Road, Futian District, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://w000007.tabccc.com/",
+      "sources": [
+        "https://w000007.tabccc.com/home.html",
+        "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
+        "https://tzb.sz.gov.cn/xwzx/gzdt/content/post_1985381.html",
+        "https://w000007.tabccc.com/about-cn.html?id=6014",
+        "https://w000007.tabccc.com/freeSky.html",
+        "https://w000007.tabccc.com/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": "周一至周四10:00–20:00；周五至周日闭馆时间请向运营方核对。",
+      "hours_source": "https://w000007.tabccc.com/home.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到平安金融中心观景层看深圳街网",
+      "intro_short_en": "Look down on Shenzhen's street grid from Ping An Finance Centre.",
+      "intro_long_zh": "到平安金融中心观景层看深圳街网。在能见度好的时候，从高处辨认公园、主干道与相邻城区。",
+      "intro_long_en": "Look down on Shenzhen's street grid from Ping An Finance Centre. Go when visibility is good to pick out central parks, main roads and the surrounding districts.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.533744,
+          "lng": 114.055174
+        },
+        "amap_id": "B0FFK7OXTF",
+        "amap_name": "深圳平安金融中心云际观光层",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "深圳官方地名录和近期访客报道确认平安金融中心游客观景层，高德命中同址B1层入口。时段复核：观光层官网首页称周五至周日21:00闭馆但页脚统一写20:00；保留一致的周一至周四时段，周末与末次入场向运营方核对"
+      }
+    },
+    {
+      "id": "pl_sz_pinghu",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "平湖站",
+      "name_en": "Pinghu Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市龙岗区平湖街道上大街119号",
+      "address_en": "119 Shangdajie, Pinghu, Longgang District, Shenzhen",
+      "district_zh": "龙岗区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979899.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979899.html",
+        "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+        "https://www.lg.gov.cn/lgphjdb/gkmlpt/content/12/12763/post_12763149.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁接驳：10号线平湖站。"
+      ],
+      "to_city_en": [
+        "Take Shenzhen Metro Line 10 from Pinghu Station."
+      ],
+      "foreigner_tips_zh": [
+        "乘广深方向列车前核对是否停靠平湖。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Check that your train on the Guangzhou–Shenzhen route stops at Pinghu.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 22.692304,
+          "lng": 114.124636
+        },
+        "amap_id": "B0FFFGQ8DJ",
+        "amap_name": "平湖站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通局核对运营的国铁平湖站、上大街119号和广深城际，高德精确"
+      }
+    },
+    {
+      "id": "pl_sz_qianhai_uniwalk",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "前海壹方城",
+      "name_en": "Uniwalk, Qianhai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "新湖路99号",
+      "address_en": "99 Xinhu Road, Bao’an District, Shenzhen",
+      "district_zh": "宝安区",
+      "nearest_metro": {
+        "station_zh": "宝安中心",
+        "station_en": "Bao’an Center",
+        "line": "1、5号线",
+        "exit": "F"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12822082.html",
+          "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+          "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        ]
+      },
+      "official_url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12822082.html",
+      "sources": [
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12822082.html",
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm",
+        "https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html",
+        "https://qh.sz.gov.cn/sygnan/qhzx/zthd_1/qhgnz/shzqh/xf/sqjd/content/mpost_13081624.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "可在宝安中心地带把家庭休闲、购物和吃饭放在一起。",
+      "intro_short_en": "Combine family activities, shopping and dining in central Bao'an.",
+      "intro_long_zh": "可在宝安中心地带把家庭休闲、购物和吃饭放在一起。按中文店名在新湖路99号定位。",
+      "intro_long_en": "Combine family activities, shopping and dining in central Bao'an. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "前海管理局与深圳市交通指南核对前海壹方城及购物空间"
+      }
+    },
+    {
+      "id": "pl_sz_qianhaiwanfeng",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳前海万枫酒店",
+      "name_en": "Fairfield by Marriott Shenzhen Qianhai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市宝安区西乡金海路1233号",
+      "address_en": "1233 Jinhai Road, Xixiang, Bao'an District, Shenzhen, China 518100",
+      "district_zh": "宝安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/shenzhen/business-center-hotels.mi?pg=2",
+        "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/",
+        "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=3",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/szxqf-fairfield-shenzhen-qianhai/overview/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥472。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "宝安西乡的万枫，去地铁可看碧海湾站。",
+      "intro_short_en": "A Xixiang option with Bihaiwan listed for metro access.",
+      "intro_long_zh": "酒店位于金海路1233号，官网强调碧海湾地铁站是附近交通点。适合把宝安与深圳西部行程放在一起的人。",
+      "intro_long_en": "For a stay in western Bao'an, look up Bihaiwan in the hotel's arrival guide. The airport is also listed, so you can plan the onward journey before you travel.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "深圳前海万枫酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 22.574715,
+          "lng": 113.855718
+        },
+        "amap_id": "B0L0TXCALP",
+        "amap_name": "深圳前海万豪万枫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪单店和自营房价核对金海路1233号、外宾依据及档位，高德匹配同一万枫酒店"
+      }
+    },
+    {
+      "id": "pl_sz_rencai_gongyuan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "人才公园",
+      "name_en": "Talent Park",
+      "aliases_zh": [
+        "深圳人才公园"
+      ],
+      "aliases_en": [
+        "Shenzhen Talent Park"
+      ],
+      "address_zh": "深圳市南山区粤海街道蔚蓝海岸社区科苑南路3329号",
+      "address_en": null,
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.szns.gov.cn/mlns/stns/lc/csgy/content/post_12595660.html",
+      "sources": [
+        "https://www.szns.gov.cn/mlns/stns/lc/csgy/content/post_12595660.html",
+        "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10826592.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_10986925.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "park",
+      "hours_zh": "06:00–23:00。",
+      "hours_source": "https://www.szns.gov.cn/mlns/stns/lc/csgy/content/post_12595660.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在人才公园环湖看深圳湾高楼",
+      "intro_short_en": "Walk around Talent Park with Shenzhen Bay's towers in view.",
+      "intro_long_zh": "在人才公园环湖看深圳湾高楼。绕到湖的另一侧回望，可看高楼、步桥和水面的不同组合。",
+      "intro_long_en": "Walk around Talent Park with Shenzhen Bay's towers in view. Cross to the other side of the lake to see the towers, footbridges and water in a new arrangement.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.511353,
+          "lng": 113.946958
+        },
+        "amap_id": "B0FFI1VATT",
+        "amap_name": "深圳人才公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南山区公园名录及市府访客指引核对科苑南路3329号和深圳湾环湖路径，高德精确。时段复核：南山区公园目录核对深圳人才公园06:00–23:00"
+      }
+    },
+    {
+      "id": "pl_sz_seg_electronics_market",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "赛格广场电子市场",
+      "name_en": "SEG Electronics Market",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "华强北路1002号赛格广场",
+      "address_en": null,
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "华强路",
+        "station_en": "Huaqiang Road",
+        "line": "1号线",
+        "exit": "A"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm",
+          "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12756562.html"
+        ]
+      },
+      "official_url": "https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm",
+      "sources": [
+        "https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12756562.html",
+        "https://www.eyeshenzhen.com/content/2024-05/10/content_30929915.htm"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "market",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在华强北比较电子配件，购买前可先核对型号。",
+      "intro_short_en": "Compare electronics accessories in Huaqiangbei and check model compatibility.",
+      "intro_long_zh": "在赛格广场低楼层看手机和电脑配件。买之前先确认型号、接口和电压是否合用。",
+      "intro_long_en": "Browse phone and computer accessories on the lower floors of SEG Plaza. Check the model, connector and voltage before buying.",
+      "location": {
+        "gcj02": {
+          "lat": 22.541239,
+          "lng": 114.087444
+        },
+        "amap_id": "B02F3007DC",
+        "amap_name": "赛格广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "深圳外语城市导览核对赛格市场和华强北路1002号，高德复查命中赛格广场主体"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_bay_mixc",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "深圳湾万象城",
+      "name_en": "Shenzhen Bay MixC",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市南山区科苑南路2888号",
+      "address_en": "2888 Keyuan Road South, Nanshan District, Shenzhen",
+      "district_zh": "南山区",
+      "nearest_metro": {
+        "station_zh": "后海",
+        "station_en": "Houhai",
+        "line": "2、11号线",
+        "exit": "G"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+          "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf"
+        ]
+      },
+      "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf",
+        "https://www.sz.gov.cn/en_szgov/travel/areas/content/post_10684425.html",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_10670257.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "逛过人才公园后，可步行去看时装与生活品牌。",
+      "intro_short_en": "Walk over from Shenzhen Talent Park for fashion and lifestyle shops.",
+      "intro_long_zh": "逛过人才公园后，可步行去看时装与生活品牌。按中文店名在后海片区深圳人才公园旁定位。",
+      "intro_long_en": "Walk over from Shenzhen Talent Park for fashion and lifestyle shops. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务与税务部门公告确认深圳湾商场和科苑南路2888号，区别罗湖门店"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhen_bowuguan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳博物馆（金田路馆·历史民俗）",
+      "name_en": "Shenzhen Museum (Jintian Road Branch · History and Folk Culture)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市民中心A区",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://mobile.shenzhenmuseum.com/newsDetail?clazzName=CmsInformation&from=1&resId=8070ff15620a423ba14961a28684acdc&type=2",
+        "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/",
+        "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_11450978.html",
+        "https://wtl.sz.gov.cn/ztzl_78228/zdly/ssbwg/gk_81824/content/post_12589991.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "金田路馆位于市民中心A区。具体开放时段和个别展览安排以馆方当日公告为准。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日10:00–18:00，17:30停止入馆；周一闭馆，节假日见公告。",
+      "hours_source": "https://mobile.shenzhenmuseum.com/newsDetail?clazzName=CmsInformation&from=1&resId=8070ff15620a423ba14961a28684acdc&type=2",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在深圳博物馆金田路馆看城市与民俗",
+      "intro_short_en": "Explore Shenzhen's city history and folk culture at the Jintian Road museum.",
+      "intro_long_zh": "在深圳博物馆金田路馆看城市与民俗。可按地方生活或城市发展挑展厅，和市民中心周边步行搭配。",
+      "intro_long_en": "Explore Shenzhen's city history and folk culture at the Jintian Road museum. Choose a collection that interests you and pair the visit with a walk around the nearby civic center.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.543681,
+          "lng": 114.062126
+        },
+        "amap_id": "B02F38IRTR",
+        "amap_name": "深圳博物馆金田路馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅馆址资料和免预约公告核对金田路历史民俗馆，市民中心A区与高德同址。时段复核：馆方十月公告核对金田路馆常规时段及末次入馆；保留个人普通参观免预约"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhenbei",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "深圳北站",
+      "name_en": "Shenzhen North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
+        "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+        "https://jtys.sz.gov.cn/zwgk/jtzx/cxtx/content/post_11276216.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁接驳：4号线、5号线、6号线。"
+      ],
+      "to_city_en": [
+        "Take Shenzhen Metro Line 4, 5 or 6."
+      ],
+      "foreigner_tips_zh": [
+        "换乘高铁时核对票面是深圳北还是福田。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Check your high-speed train ticket to see whether your transfer is at Shenzhen North or Futian.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "交通局出行提醒核对深圳北站东广场与地铁 4、5、6 号线。护照提示已按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhendong",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "深圳东站",
+      "name_en": "Shenzhen East Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
+        "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+        "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁接驳：3号线、5号线，均在布吉站换乘。"
+      ],
+      "to_city_en": [
+        "At Buji, take Shenzhen Metro Line 3 or 5."
+      ],
+      "foreigner_tips_zh": [
+        "地铁抵达布吉后，按导向步行到深圳东站。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Get off the metro at Buji and follow the signs on foot to Shenzhen East Railway Station.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府铁路页与线路表核对深圳东站、布吉及 3、5 号线。护照提示已按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhenpingshan",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "深圳坪山站",
+      "name_en": "Shenzhen Pingshan Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市坪山区丹梓西路深圳坪山站",
+      "address_en": "Shenzhen Pingshan Railway Station, Danzi West Road, Pingshan, Shenzhen",
+      "district_zh": "坪山区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979919.html",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979919.html",
+        "https://jtys.sz.gov.cn/gkmlpt/content/12/12916/post_12916205.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
+        "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁接驳：16号线坪山站。"
+      ],
+      "to_city_en": [
+        "Take Shenzhen Metro Line 16 from Pingshan Station."
+      ],
+      "foreigner_tips_zh": [
+        "从中心城区前往坪山应预留地铁换乘时间。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Allow time for metro transfers if coming from central Shenzhen.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 22.707317,
+          "lng": 114.327179
+        },
+        "amap_id": "B0FFFDSOEQ",
+        "amap_name": "深圳坪山站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通局核对运营的深圳坪山铁路站，2026公示区分新增工程，高德精确"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhenwan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳湾公园（滨海休闲带）",
+      "name_en": "Shenzhen Bay Park",
+      "aliases_zh": [
+        "深圳湾公园"
+      ],
+      "aliases_en": [],
+      "address_zh": "深圳市西南部深圳湾沿岸",
+      "address_en": null,
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.szns.gov.cn/mlns/stns/kh/bhgy/content/post_12595646.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "按南山区滨海休闲带这一段收录。多个入口，导航入口待审。",
+      "subcategory": "park",
+      "hours_zh": "滨海休闲带06:00–23:00。",
+      "hours_source": "https://www.szns.gov.cn/mlns/stns/kh/bhgy/content/post_12595646.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "顺深圳湾水岸看开阔潮面",
+      "intro_short_en": "Follow the tidal waterfront at Shenzhen Bay Park.",
+      "intro_long_zh": "顺深圳湾水岸看开阔潮面。沿步道看潮水和远岸，也可以只挑一段海边慢走。",
+      "intro_long_en": "Follow the tidal waterfront at Shenzhen Bay Park. Choose a short section of promenade or keep walking to see how the shore and views change along the bay.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.518968,
+          "lng": 113.972602
+        },
+        "amap_id": "B0FFFRDS71",
+        "amap_name": "深圳湾公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南山区公园主管资料确认滨海大道岸线和开放步道，高德精确。时段复核：南山区公园目录核对滨海休闲带，限本条收录的公园范围"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhenwanwanyi",
+      "city": "shenzhen",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "深圳湾万怡酒店",
+      "name_en": "Courtyard by Marriott Shenzhen Bay",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市南山区科技南路16号",
+      "address_en": "16 Keji South Road, Nanshan District, Shenzhen, China 518057",
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
+        "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/szxsb-courtyard-shenzhen-bay/overview/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥774。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "科技南路的万怡，高新南和高新园都可搭地铁。",
+      "intro_short_en": "Two metro options for this Courtyard on Keji South Road.",
+      "intro_long_zh": "门店在南山区科技南路16号，万豪列出高新南站和高新园站。适合把南山中部的活动放在同一段行程的人。",
+      "intro_long_en": "Look up High-Tech South or Hi-Tech Park before heading out. The hotel's location guide lists both stops so you can choose the route that suits the day.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "深圳湾万怡酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 22.530584,
+          "lng": 113.950527
+        },
+        "amap_id": "B0FFJ6V7H2",
+        "amap_name": "深圳湾万怡酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪单店和自营目录核对科技南路16号、外宾依据与房价档，高德精确"
+      }
+    },
+    {
+      "id": "pl_sz_shenzhenzhan",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "深圳站",
+      "name_en": "Shenzhen Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+      "sources": [
+        "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
+        "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+        "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁接驳：1号线罗湖站。"
+      ],
+      "to_city_en": [
+        "Take Shenzhen Metro Line 1 from nearby Luohu."
+      ],
+      "foreigner_tips_zh": [
+        "票面「深圳」对应罗湖的深圳站。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "A ticket marked 深圳 refers to Shenzhen Railway Station in Luohu.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政府铁路页与线路表核对罗湖深圳站及地铁 1 号线。护照提示已按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_sz_shijiezhi_chuang",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳世界之窗",
+      "name_en": "Window of the World",
+      "aliases_zh": [
+        "世界之窗",
+        "世界之窗 (深圳)"
+      ],
+      "aliases_en": [
+        "Shenzhen Window of the World",
+        "Shijie Zhi Chuang"
+      ],
+      "address_zh": "深圳市南山区深南大道9037号",
+      "address_en": null,
+      "district_zh": "南山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.ctgii.com/scenic/theme_park/62",
+        "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
+        "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzly/content/post_12876437.html",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": "常规09:00–21:30；夜场入园和演出按园方当日公告。",
+      "hours_source": "https://www.ctgii.com/scenic/theme_park/62",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在世界之窗步行看各地地标的缩景",
+      "intro_short_en": "Compare miniature landmarks at Window of the World.",
+      "intro_long_zh": "在世界之窗步行看各地地标的缩景。按想看的地区挑路线，顺便比较不同建筑模型的比例。",
+      "intro_long_en": "Compare miniature landmarks at Window of the World. Pick a route around a few regions and look at how different models convey the original buildings.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.534662,
+          "lng": 113.972981
+        },
+        "amap_id": "B02F37V2O5",
+        "amap_name": "深圳世界之窗",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市地名志核对深南大道9037号，市文旅新公告确认景区运营，高德精确。时段复核：中旅国际核实常规开闭园、前广场售票及官方微信购票；政府当期报道显示夜间演艺随活动调整，未确认固定夜场开始时间"
+      }
+    },
+    {
+      "id": "pl_sz_shimin_zhongxin",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳市民中心广场",
+      "name_en": "Civic Center Square",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Civic Center Plaza"
+      ],
+      "address_zh": "深圳市福田区福中三路南侧市民中心广场",
+      "address_en": "Civic Center Square, south of Fuzhong 3rd Road, Futian, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774700.html",
+      "sources": [
+        "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774700.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/APEC2026/News/content/post_13067313.html",
+        "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11119846.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "日常可步行穿过广场，夜景灯光指定观赏区的开放与预约按市政府当期公告。",
+      "subcategory": "landmark",
+      "hours_zh": "公共广场全天开放。",
+      "hours_source": "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11119846.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在市民中心广场看展翼形屋顶",
+      "intro_short_en": "See the wing-shaped roof at Shenzhen's Civic Center.",
+      "intro_long_zh": "在市民中心广场看展翼形屋顶。从广场中线向北可以把低矮馆体、莲花山和周围高楼放入同一视野。",
+      "intro_long_en": "See the wing-shaped roof at Shenzhen's Civic Center. From the square, look north to see how the broad roof, Lianhua Mountain and the surrounding towers fit together.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.541525,
+          "lng": 114.05961
+        },
+        "amap_id": "B02F37UAJD",
+        "amap_name": "市民广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "城管和市府确认公共市民广场及福中三路，高德复查以广场名称命中。时段复核：政府公园指引核对广场全天开放；灯光秀指定区另有时段与预约"
+      }
+    },
+    {
+      "id": "pl_sz_sz_keji",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳科学技术馆",
+      "name_en": "Shenzhen Science and Technology Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市光明区光辉大道8号",
+      "address_en": null,
+      "district_zh": "光明区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.szgm.gov.cn/english/news/latestnews/content/post_12957625.html",
+        "https://szjgdj.sz.gov.cn/home/ztzl/mxq/jmlb/content/post_1735653.html",
+        "https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_12328610.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "可从地铁光明站连廊步行到馆，参观请先确认官方小程序的票务。",
+      "subcategory": "experience",
+      "hours_zh": "周二至周五10:00–17:00，周末及节假日09:30–18:00；周一闭馆（节假日除外）。",
+      "hours_source": "https://www.szgm.gov.cn/english/news/latestnews/content/post_12957625.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 50,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "深圳科学技术馆官方小程序购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "光明的科技场馆有多层互动展厅",
+      "intro_short_en": "Interactive galleries fill a large museum in Guangming",
+      "intro_long_zh": "光明的科技场馆有多层互动展厅。挑选适合同行者的展项，出发前确认预约和独立活动安排。",
+      "intro_long_en": "Interactive galleries fill a large museum in Guangming. Choose exhibits for your group and check the entry and activity schedule.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.772078,
+          "lng": 113.943531
+        },
+        "amap_id": "B0HGKOJD8U",
+        "amap_name": "深圳科学技术馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市科协与馆方答复核对光辉大道8号、地铁连廊与购票，高德精确。时段复核：光明区八月公告确认周末和节假日延至18:00；购票及最后入馆按馆方当日公告"
+      }
+    },
+    {
+      "id": "pl_sz_szx",
+      "city": "shenzhen",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "深圳宝安国际机场",
+      "name_en": "Shenzhen Bao'an International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html",
+      "sources": [
+        "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
+        "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/jc/",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "SZX",
+      "terminals": [
+        {
+          "name": "T3",
+          "note_zh": "公共交通入口在地面交通中心。"
+        },
+        {
+          "name": "卫星厅",
+          "note_zh": "从 T3 安检后按登机口信息乘机场捷运。"
+        }
+      ],
+      "to_city_zh": [
+        "从地面交通中心坐地铁11号线，可到福田。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 11 from the Ground Transportation Center to Futian."
+      ],
+      "foreigner_tips_zh": [
+        "去 T3 坐11号线，在「机场」站下车。看清地铁站名，福永方向另有「机场北」站。"
+      ],
+      "foreigner_tips_en": [
+        "For T3, take Line 11 to Airport (机场). Airport North (机场北), toward Fuyong, is a separate stop."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "深圳市英文出行指南核对机场 T3 与地铁11号线的乘车位置"
+      }
+    },
+    {
+      "id": "pl_sz_upperhills_retail",
+      "city": "shenzhen",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "深业上城",
+      "name_en": "UpperHills",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "皇岗路5001号",
+      "address_en": "5001 Huanggang Road, Futian District, Shenzhen",
+      "district_zh": "福田区",
+      "nearest_metro": {
+        "station_zh": "冬瓜岭",
+        "station_en": "Donggualing",
+        "line": "10号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+          "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf",
+          "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        ]
+      },
+      "official_url": "https://www.sz-upperhills.com/",
+      "sources": [
+        "https://www.sz-upperhills.com/",
+        "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf",
+        "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm",
+        "https://www.eyeshenzhen.com/content/2023-07/11/content_30329631.htm",
+        "https://gzw.sz.gov.cn/gzdj/fclb/content/post_9431452.html",
+        "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在莲花山附近把室内购物与小镇步行街放到同一趟。",
+      "intro_short_en": "Combine indoor shopping and open-air lanes near Lianhua Hill.",
+      "intro_long_zh": "在深业上城逛商场和楼上的户外街区，两个部分之间可以步行衔接。",
+      "intro_long_en": "Browse the mall, then head upstairs to the outdoor retail streets. You can walk between the two parts of the complex.",
+      "location": {
+        "gcj02": {
+          "lat": 22.557091,
+          "lng": 114.070306
+        },
+        "amap_id": "B02F38RA75",
+        "amap_name": "深圳深业上城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营方官网核对皇岗路5001号的购物中心和户外街区，高德匹配同址"
+      }
+    },
+    {
+      "id": "pl_sz_xianggong_luohu",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "香宫（罗湖）",
+      "name_en": "Shang Palace (Luohu)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "建设路1002号二层",
+      "address_en": "Level 2, Shangri-La Shenzhen, 1002 Jianshe Road, Shenzhen",
+      "district_zh": "罗湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/",
+          "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12456231.html"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/",
+      "sources": [
+        "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/",
+        "https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/",
+        "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12456231.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "周末早餐09:00–11:00；午餐11:00–14:30，晚餐17:30–21:30。",
+      "hours_source": "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/",
+      "intro_short_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。",
+      "intro_short_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station.",
+      "intro_long_zh": "到深圳站旁的罗湖香格里拉二楼吃粤菜。先看当日菜单，再选点心或几道合菜。",
+      "intro_long_en": "On the second floor of the Shangri-La beside Shenzhen Railway Station, choose dim sum or shared Cantonese dishes from the current menu.",
+      "cuisine_zh": "粤菜及点心",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.533674,
+          "lng": 114.117755
+        },
+        "amap_id": "B02F37WCAW",
+        "amap_name": "香宫(深圳香格里拉大酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "香格里拉罗湖单店和高德均明确建设路1002号酒店二层，同福田香宫区分。时段复核：香格里拉官方订位页确认罗湖所在门店和三档餐时"
+      }
+    },
+    {
+      "id": "pl_sz_xianhu_zhiwuyuan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳仙湖植物园",
+      "name_en": "Fairylake Botanical Garden",
+      "aliases_zh": [
+        "仙湖植物园",
+        "深圳市仙湖植物园",
+        "深圳市中国科学院仙湖植物园"
+      ],
+      "aliases_en": [
+        "Fairy Lake Botanical Garden",
+        "Xianhu Botanical Garden"
+      ],
+      "address_zh": "深圳市罗湖区莲塘仙湖路160号",
+      "address_en": null,
+      "district_zh": "罗湖区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.szbg.org/cn/page_nodecode-105009003.html",
+      "sources": [
+        "https://www.szbg.org/english/visitor_open.html",
+        "https://www.szbg.org/cn/page_nodecode-105009003.html",
+        "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "08:00–18:00收费，18:00–21:30免费；早间时段请查园方当期公告。",
+      "hours_source": "https://www.szbg.org/english/visitor_open.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿仙湖植物园的山坡看林木与水面",
+      "intro_short_en": "See hillside plant collections and water at Fairylake Botanical Garden.",
+      "intro_long_zh": "沿仙湖植物园的山坡看林木与水面。可按植物收藏区组织路线，给园区上下坡留一点时间。",
+      "intro_long_en": "See hillside plant collections and water at Fairylake Botanical Garden. Build a route around the collections you want to see and allow time for the changes in elevation.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.576476,
+          "lng": 114.174834
+        },
+        "amap_id": "B02F37T4NJ",
+        "amap_name": "深圳仙湖植物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "植物园运营方票务页确认仙湖路160号，高德精确，区分园区内独立场馆。时段复核：园方核实白天和晚间的票务；市城管与园方资料的清晨开园时间不一致，待园方明确"
+      }
+    },
+    {
+      "id": "pl_sz_yuanboyuan",
+      "city": "shenzhen",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "深圳国际园林花卉博览园",
+      "name_en": "Shenzhen International Garden and Flower Expo Park",
+      "aliases_zh": [
+        "深圳园博园",
+        "深圳園博園",
+        "深圳國際園林花卉博覽園"
+      ],
+      "aliases_en": [
+        "Shenzhen Guoji Yuanlin Huahui Bolanyuan"
+      ],
+      "address_zh": "深圳市福田区深南大道竹子林四路（深南大道与侨城东路交会处）",
+      "address_en": null,
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774656.html",
+      "sources": [
+        "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774656.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "06:00–23:00。",
+      "hours_source": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774656.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在深圳园博园看园林手法的变化",
+      "intro_short_en": "Compare gardens at Shenzhen's Garden and Flower Expo Park.",
+      "intro_long_zh": "在深圳园博园看园林手法的变化。用几段短坡路连接亭廊、草地和水边景观。",
+      "intro_long_en": "Compare gardens at Shenzhen's Garden and Flower Expo Park. Link pavilions, lawns and waterside views on a route with a few short slopes.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.537601,
+          "lng": 114.003766
+        },
+        "amap_id": "B02F38SLSE",
+        "amap_name": "深圳国际园林花卉博览园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "原稿误写北京园博园。深圳城管确认为竹子林的深圳国际园林花卉博览园，高德精确。时段复核：市城管公园目录核对深圳园博园06:00–23:00"
+      }
+    },
+    {
+      "id": "pl_sz_zhuoyuexuan_futian",
+      "city": "shenzhen",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "卓粤轩",
+      "name_en": "Zhuo Yue Xuan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "深圳市福田区福华三路138号深圳四季酒店",
+      "address_en": "Four Seasons Hotel Shenzhen, 138 Fuhua Third Road, Futian District, Shenzhen, China 518048",
+      "district_zh": "福田区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fourseasons.com/zh/shenzhen/dining/",
+          "https://www.fourseasons.com/shenzhen/dining/menus/zhuo-yue-xuan-a-la-carte/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/",
+      "sources": [
+        "https://www.fourseasons.com/zh/shenzhen/dining/restaurants/zhuo_yue_xuan/",
+        "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/",
+        "https://www.fourseasons.com/zh/shenzhen/dining/",
+        "https://www.fourseasons.com/shenzhen/dining/menus/zhuo-yue-xuan-a-la-carte/",
+        "https://www.fourseasons.com/shenzhen/getting-here/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "local_cuisine",
+      "hours_zh": "工作日午餐11:30–14:30，周末午餐10:30–14:30；晚餐17:30–22:30。",
+      "hours_source": "https://www.fourseasons.com/zh/shenzhen/dining/restaurants/zhuo_yue_xuan/",
+      "intro_short_zh": "在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。",
+      "intro_short_en": "Try Cantonese roast meats or seafood using the English menu.",
+      "intro_long_zh": "在福田四季酒店试卓粤轩的手工点心。想吃正餐，可以从粤菜菜单选几道一起分享。",
+      "intro_long_en": "Try Zhuo Yue Xuan’s handmade dim sum at Four Seasons Shenzhen, or choose a few Cantonese dishes to share.",
+      "cuisine_zh": "粤菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.53296,
+          "lng": 114.058135
+        },
+        "amap_id": "B02F391P8Y",
+        "amap_name": "深圳四季酒店·卓粤轩",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "四季英文单店核对粤式手作点心、福华三路138号，高德同址同店。时段复核：四季酒店中文官网核对工作日与周末午餐、晚餐及订位"
+      }
+    }
+  ]
+}

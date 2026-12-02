@@ -171,6 +171,7 @@
 - 简介：在开阔的遗址公园读懂史前城市 / An open archaeological park traces the layout of a prehistoric city
 - 开放时间：09:00–17:00，16:00 停止入园。
 - 来源：https://www.liangzhusite.com/Web/Visit/59
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国银行杭州江汉科技支行 · —  `pl_hz_service_183286b253fa`
@@ -217,6 +218,8 @@
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/556/557/index_124_2.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 中国银行杭州滨江支行 · —  `pl_hz_service_5d1f3c638fff`
 - service/exchange · main · 分数 49 · 滨江区
@@ -277,6 +280,7 @@
 - 简介：从玻璃步道俯看南宋宫殿的地基和排水遗迹 / Look down through glass at the foundations of a Southern Song palace
 - 开放时间：周二至周日09:30–17:00，16:30停止入馆；周一闭馆，法定节假日另行公告。
 - 来源：https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 奎元馆（解放路店） · Kui Yuan Restaurant, Jiefang Road  `pl_hz_kuiyuanguan_jiefang`
@@ -293,6 +297,7 @@
 - 简介：玉器和考古展把良渚人的生活串起来 / Jade objects and archaeology introduce daily life in ancient Liangzhu
 - 开放时间：周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://www.ehangzhou.gov.cn/2020-04/22/c_271578.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州城中香格里拉 · Midtown Shangri-La, Hangzhou  `pl_hz_midtown_shangrila`
@@ -309,6 +314,7 @@
 - 简介：从织造技术看到丝绸服装如何变化 / Silk weaving and clothing tell a story of changing design
 - 开放时间：周二至周日09:00–17:00，16:30停止入馆；周一闭馆，法定节假日开放。
 - 来源：https://www.chinasilkmuseum.com/cgjyy/info_6.aspx?itemid=31404
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州博物馆 · Hangzhou Museum  `pl_hz_hangzhou_bowuguan`
@@ -317,6 +323,7 @@
 - 简介：在吴山边看杭州出土的陶器、钱币和玉器 / See pottery, coins and jade at this museum near Wushan
 - 开放时间：09:00–16:30，16:00停止入馆；周二闭馆，法定节假日以馆方公告为准。
 - 来源：https://www.ehangzhou.gov.cn/2020-08/12/c_271704.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州大悦城 · Hangzhou Joy City  `pl_hz_joycity_gongshu`
@@ -367,6 +374,7 @@
 - 简介：苇荡、池塘和水道交织的杭州湿地 / Reed beds, ponds and narrow waterways define this Hangzhou wetland
 - 开放时间：—
 - 来源：https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_203b8c507e7941918e7ae0d2de550989.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州钱江新城万豪酒店 · Hangzhou Marriott Hotel Qianjiang  `pl_hz_marriott_qianjiang`
@@ -384,6 +392,7 @@
 - 简介：大型新馆可集中看浙江的历史与工艺 / A large museum campus showcases Zhejiang's history and crafts
 - 开放时间：—
 - 来源：https://www.zjmuseum.com.cn/cn/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州大厦购物城 · Hangzhou Tower Shopping City  `pl_hz_hangzhou_tower_wulin`
@@ -400,6 +409,7 @@
 - 简介：在茶园旁看制茶工具和饮茶习惯 / Tea fields surround a museum of utensils and brewing traditions
 - 开放时间：09:00–16:30；周二闭馆，节假日照常开放。
 - 来源：https://www.teamuseum.cn/mobile/basicIntroduction.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 苏堤 · Su Causeway  `pl_hz_sudi`
@@ -408,6 +418,7 @@
 - 简介：长堤越过湖心，桥上能从两面看湖 / A long causeway crosses the lake between small arched bridges
 - 开放时间：—
 - 来源：https://wbdl.hzwbzx.cn/house?id=49
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 吴山夜市 · Wushan Night Market  `pl_hz_wushan_night_market_shop`
@@ -424,7 +435,10 @@
 - 简介：西湖南岸的美术馆适合穿插在湖边散步里 / An art museum near the southern shore fits into a lakeside walk
 - 开放时间：周二至周日 09:00–17:00，16:30 停止入馆；周一闭馆，遇法定节假日照常开放。
 - 来源：https://www.zjam.org.cn/Site/news/intro/notice.shtml
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 3 批
 
 ### 杭州法云安缦 · Amanfayun  `pl_hz_amanfayun_lingyin`
 - hotel/international_brand · main · 分数 40 · 区未知
@@ -450,6 +464,7 @@
 - 简介：以宋代城市为主题的演艺和体验街区 / A themed district with shows inspired by a Song-era city
 - 开放时间：—
 - 来源：https://www.songcn.com/park/1
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 采芝斋（延安路） · Caizhizhai, Yan’an Road  `pl_hz_caizhizhai_yanan`
@@ -466,6 +481,7 @@
 - 简介：西湖西南山坡上的动物园 / A zoo on the hills southwest of West Lake
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2025-03/21/c_293043.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州西湖万枫酒店 · Fairfield by Marriott Hangzhou Xihu District  `pl_hz_fairfield_gucui`
@@ -499,6 +515,7 @@
 - 简介：贴着西湖东岸的城市步行区 / A city shopping promenade meets West Lake's eastern shore
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2021-04/02/c_276710.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宜必思杭州黄龙文三路酒店 · Ibis Hangzhou Huanglong  `pl_hz_ibis_huanglong_wensan`
@@ -534,6 +551,7 @@
 - 简介：顺着茶山和流水走一段林间小路 / A woodland walk follows streams below the tea hills
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2025-03/19/c_293059.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 六和塔 · Liuhe Pagoda  `pl_hz_liuheta`
@@ -542,6 +560,7 @@
 - 简介：钱塘江边的高塔，层檐轮廓醒目 / The layered eaves of a pagoda overlook the Qiantang River
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/attractions_12.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南宋官窑博物馆 · Southern Song Imperial Kiln Museum  `pl_hz_nansong_guanyao`
@@ -550,6 +569,7 @@
 - 简介：在窑址旁看南宋陶瓷和烧制过程 / See Southern Song ceramics beside the remains of a kiln
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2018-08/15/c_262277.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 南宋御街 · Southern Song Imperial Street  `pl_hz_nansong_yujie`
@@ -558,6 +578,7 @@
 - 简介：沿老城南北轴线走一段市井街道 / A walking street follows an old north–south route through the city
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 千岛湖 · Qiandao Lake  `pl_hz_qiandaohu`
@@ -566,6 +587,7 @@
 - 简介：在淳安的湖湾和岛群之间看山水 / Wooded islands and bays fill this large lake in Chun'an
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/hz_attractions_2.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 武林夜市 · Wulin Night Market  `pl_hz_wulin_yeshi`
@@ -574,6 +596,7 @@
 - 简介：晚间的摊位和巷子适合短逛 / Food and small stalls fill this night-market lane
 - 开放时间：—
 - 来源：https://ehangzhou.gov.cn/2025-08/13/c_294650.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 湘湖 · Xianghu Lake  `pl_hz_xianghu`
@@ -582,6 +605,7 @@
 - 简介：萧山的湖岸步道和跨水小桥 / Lakeside paths and small bridges offer a quieter walk in Xiaoshan
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/attractions_12.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州植物园 · Hangzhou Botanical Garden  `pl_hz_zhiwuyuan`
@@ -590,6 +614,7 @@
 - 简介：山脚园路串起多个植物主题区 / Garden paths connect plant collections at the foot of the hills
 - 开放时间：—
 - 来源：https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_ae7991b95d994e5498cdd77646d09b43.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州拱墅万枫酒店 · Fairfield by Marriott Hangzhou Gongshu  `pl_hz_fairfield_gongchenqiao`
@@ -607,6 +632,7 @@
 - 简介：登夕照山上的雷峰塔，俯瞰西湖南岸 / Look over West Lake from the pagoda on its southern shore
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2026-09/28/c_299204.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 如家·neo（杭州西湖湖滨银泰步行街店） · Home Inn Neo Hangzhou West Lake Hubin In77  `pl_hz_rujia_neo_hubin`
@@ -633,6 +659,8 @@
 - 开放时间：—
 - 来源：https://www.capitaland.com/cn/zh/shop/malls-listing/rafflescityhangzhou-copy.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
 
 ### 百年渔场嵊泗海鲜面（杭州萧山机场T4店） · Bainian Yuchang Shengsi Seafood Noodles, Hangzhou Airport T4  `pl_hz_bainian_yuchang_hgh_t4`
 - food/local_cuisine · main · 分数 35 · 萧山区
@@ -696,6 +724,7 @@
 - 简介：村路沿着茶坡走，可以近看龙井茶田 / Village paths bring visitors close to Longjing's tea fields
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2025-03/19/c_293059.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 麦当劳（杭州萧山机场T4 K岛店） · McDonald’s, Hangzhou Airport T4 Check-in Island K  `pl_hz_mcdonalds_hgh_t4_k`
@@ -720,6 +749,7 @@
 - 简介：拱宸桥西侧的沿河巷子和旧厂房 / Old lanes and factory buildings sit west of Gongchen Bridge
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/grand_canal_a_decade_of_world_heritage_spots.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 秦云老太婆摊摊面（杭州萧山机场T3 12号门店） · Qinyun Tantan Noodles, Hangzhou Airport T3 Door 12  `pl_hz_qinyun_noodles_hgh_t3_landside`
@@ -736,6 +766,7 @@
 - 简介：桥和亭子穿过成片荷塘的水边花园 / Bridges and pavilions thread through a lakeside lotus garden
 - 开放时间：—
 - 来源：https://wbdl.hzwbzx.cn/house?id=49
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 三潭印月 · Three Pools Mirroring the Moon  `pl_hz_santanyinyue`
@@ -744,6 +775,7 @@
 - 简介：小瀛洲边的三座石塔立在湖上 / Three little stone towers rise from the lake beside Xiaoyingzhou Island
 - 开放时间：—
 - 来源：https://wbdl.hzwbzx.cn/house?id=49
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 塘栖古镇 · Tangqi Ancient Town  `pl_hz_tangqi_guzhen`
@@ -752,6 +784,7 @@
 - 简介：在运河老镇穿过拱桥，逛两岸街市 / An arched bridge links streets in this old canal town
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/grand_canal_a_decade_of_world_heritage_spots.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 小河直街历史文化街区 · Xiaohe Historic Street  `pl_hz_xiaohe`
@@ -760,6 +793,7 @@
 - 简介：白墙小楼贴着运河水道排开的老街 / White-walled homes sit close to the canal along this old street
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2025-03/19/c_293059.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国京杭大运河博物馆 · China Grand Canal Museum, Hangzhou  `pl_hz_yunhe_bowuguan`
@@ -768,6 +802,7 @@
 - 简介：用模型和展品读懂运河怎样连接南北 / Models and objects explain how the Grand Canal linked north and south
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/grand_canal_a_decade_of_world_heritage_spots.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 知味观（杭州萧山机场T4 401登机口店） · Zhiweiguan, Hangzhou Airport T4 Gate 401  `pl_hz_zhiweiguan_hgh_t4_401`
@@ -837,6 +872,8 @@
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/556/557/index_124_2.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 5 批
 
 ### 杭州萧山机场 T4 行李寄存 · Hangzhou Xiaoshan Airport Terminal 4 Luggage Storage  `pl_hz_service_827cbe009b23`
 - service/luggage · main · 分数 33 · 萧山区
@@ -998,6 +1035,7 @@
 - 简介：吴山脚下的步行街，适合边走边看老铺 / A pedestrian street of old shopfronts at the foot of Wushan
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2020-04/09/c_242802.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 胡雪岩故居 · Former Residence of Hu Xueyan  `pl_hz_huxueyan_guju`
@@ -1006,6 +1044,7 @@
 - 简介：老宅里能看到商人家庭的院落和园子 / Courtyards and a garden fill this historic merchant's residence
 - 开放时间：—
 - 来源：https://ehangzhou.gov.cn/2018-07/12/c_271634.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 清河坊历史街区 · Qinghefang Historic District  `pl_hz_qinghefang_street_shopping`
@@ -1030,6 +1069,7 @@
 - 简介：溪流和草坡组成的南岸花园 / Streams and lawns give this south-shore park an open feel
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2021-04/22/c_276895.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西乐园羊汤饭店 · Xileyuan Mutton Soup Restaurant  `pl_hz_xile_yangtang_hefang`
@@ -1040,12 +1080,15 @@
 - 来源：https://www.hzytfd.com/
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 6 批
+
 ### 岳王庙 · Yue Fei Temple  `pl_hz_yuewangmiao`
 - attraction/history · main · 分数 30 · 区未知
 - 高德：名称相近（岳王庙-东庑，北山路80号岳王庙，30.25276,120.134812）
 - 简介：西湖北岸纪念岳飞的院落与墓园 / A memorial temple and tomb complex on West Lake's northern shore
 - 开放时间：—
 - 来源：https://www.hzzx.gov.cn/cshz/content/2023-08/07/content_8595938.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国杭帮菜博物馆饮食体验 · Hangzhou Cuisine Culture at the Cuisine Museum  `pl_hz_exp_hangzhou_cuisine_museum_tasting`
@@ -1146,6 +1189,7 @@
 - 简介：白堤东端的一座桥，湖面向两侧展开 / The bridge at the eastern end of Bai Causeway opens onto water on both sides
 - 开放时间：—
 - 来源：https://wbdl.hzwbzx.cn/house?id=49
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 花港观鱼 · Flower Harbor Park  `pl_hz_huagang`
@@ -1154,6 +1198,7 @@
 - 简介：花木环绕的西湖公园，池里能看鱼 / A leafy West Lake park built around a fish pond
 - 开放时间：—
 - 来源：https://wbdl.hzwbzx.cn/house?id=49
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 净慈寺 · Jingci Temple  `pl_hz_jingcisi`
@@ -1162,6 +1207,7 @@
 - 简介：南屏山下的寺院与西湖隔岸相望 / A temple at the foot of Nanping Hill looks toward West Lake
 - 开放时间：—
 - 来源：https://wbdl.hzwbzx.cn/house?id=49
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 武林门「江雪号」运河水上茶铺 · Jiangxue Floating Tea Shop on the Grand Canal  `pl_hz_exp_canal_jiangxue_floating_tea`
@@ -1252,6 +1298,8 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 7 批
+
 ### 小河直街一盏雅宋点茶体验 · Song-Style Tea at Yizhan Yasong on Xiaohe Street  `pl_hz_exp_xiaohe_yizhan_song_tea`
 - experience/tea · main · 分数 23 · 区未知
 - 高德：只是第一条结果，请核对（一盏雅宋·宋式手作茶肆(小河直街店)，拱宸桥街道小河直街历史文化街区46号，30.307763,120.135339）
@@ -1276,6 +1324,7 @@
 - 简介：岩壁造像和林间寺院连成一段山路 / Rock carvings and woodland temples line the foot of the hill
 - 开放时间：—
 - 来源：https://credit.hangzhou.gov.cn/col/col1229634862/art/2026/art_06ae9a789be74a728c4d3ab85495d57d.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 钱江新城城市阳台 · Hangzhou City Balcony, Qianjiang New City  `pl_hz_qianjiang_yangtai`
@@ -1284,6 +1333,7 @@
 - 简介：走上钱塘江的观景平台看两岸天际线 / Look across the Qiantang River from a broad viewing terrace
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2018-06/14/c_242801.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州西湖 · West Lake, Hangzhou  `pl_hz_xihu`
@@ -1292,6 +1342,7 @@
 - 简介：湖水、堤桥和远山是杭州最熟悉的风景 / Causeways and distant hills frame Hangzhou's best-known lake
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/2021-03/29/c_276780.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 京杭大运河杭州段·拱宸桥 · Grand Canal at Gongchen Bridge  `pl_hz_yunhe_gongchen`
@@ -1300,6 +1351,7 @@
 - 简介：从拱宸桥看杭州运河和两岸老街 / Gongchen Bridge overlooks Hangzhou's canal and its old riverside streets
 - 开放时间：—
 - 来源：https://www.ehangzhou.gov.cn/grand_canal_a_decade_of_world_heritage_spots.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 杭州武林万怡酒店 · Courtyard by Marriott Hangzhou Wulin  `pl_hz_courtyard_wulin`
@@ -1459,6 +1511,8 @@
 - 开放时间：—
 - 来源：https://wbdl.hzwbzx.cn/house?id=49
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 西泠印社 · Xiling Seal Art Society  `pl_hz_xiling_yinshe`
 - attraction/history · backup · 分数 22 · 区未知

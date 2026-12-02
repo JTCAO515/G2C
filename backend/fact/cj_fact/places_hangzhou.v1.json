@@ -142,8 +142,8 @@
       "sources": [
         "https://www.ehangzhou.gov.cn/2023-12/01/c_287967.htm",
         "https://ql.hangzhou.gov.cn/col/col1229597834/art/2026/art_d14f8d4bf3c7488489e8868877ae5ec0.html",
-        "https://hznews.hangzhou.com.cn/wenti/content/2026-09/23/content_9314134.htm",
-        "https://www.hzsc.com.cn/content/content_9923410.html"
+        "https://www.hzsc.com.cn/content/content_9923410.html",
+        "https://wgly.hangzhou.gov.cn/module/download/downfile.jsp?classid=0&filename=d45e6ae4d99f46de9fae76a62fe256dd.pdf"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -180,7 +180,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市府英文发布、侨联实地记录及2026场馆介绍确认遗址和望江路228–264号。高德 exact 选博物馆主体。 采用上城区融媒体中心刊载的馆方2026年8月公告。个人免预约，护照持有人可现场登记；团体仍需预约。"
+        "note": "杭州市文旅执法清单核望江路228–264号，馆方2026年8月签署的入馆公告列个人免预约、护照现场登记和常规时段。高德定位于馆址主体。"
       }
     },
     {
@@ -1198,7 +1198,8 @@
       "official_url": "https://www.qdhnews.com.cn/content/content_9921246.html",
       "sources": [
         "https://www.qdhnews.com.cn/content/content_9921246.html",
-        "https://www.12306.cn/en/faq.html?item=1"
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://zfgb.hangzhou.gov.cn/upload/default/bigfile/2025/06/03/20250603_5f817322513fff9f114b852dc60bab67.pdf"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -1237,7 +1238,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "国家级度假区的接驳指南确认千岛湖站。高德 exact 在淳安县文昌镇同名铁路站。"
+        "note": "杭州市政府交通规划列千岛湖铁路枢纽，国家级度假区运营方乘车指引说明站后接驳。高德精确为淳安县文昌镇同名铁路站。"
       }
     },
     {
