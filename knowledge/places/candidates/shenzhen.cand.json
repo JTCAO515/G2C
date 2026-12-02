@@ -3370,7 +3370,7 @@
     {
       "id": "pl_sz_futian",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_futian",
         "city": "shenzhen",
@@ -3395,7 +3395,9 @@
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
+          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+          "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -3411,7 +3413,7 @@
         ],
         "foreigner_tips_zh": [
           "去香港西九龙时，确认票面进站点是国铁福田站。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "For Hong Kong West Kowloon, confirm your train departs from Futian Railway Station.",
@@ -3435,7 +3437,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_sz_futian_hongshulin",
@@ -4232,7 +4235,7 @@
     {
       "id": "pl_sz_guangmingcheng",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_guangmingcheng",
         "city": "shenzhen",
@@ -4257,7 +4260,10 @@
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
+          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+          "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/cxtx/content/post_12867346.html",
+          "https://www.sz.gov.cn/hdjlpt/detail?pid=3218396&via=pc",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -4273,7 +4279,7 @@
         ],
         "foreigner_tips_zh": [
           "从地铁站跟随铁路进站导向，核对票面「光明城」。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "From the metro, follow signs to the railway entrance and check that your ticket says 光明城.",
@@ -4297,7 +4303,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_sz_guangmingfupeng",
@@ -12424,7 +12431,7 @@
     {
       "id": "pl_sz_shenzhenbei",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_shenzhenbei",
         "city": "shenzhen",
@@ -12449,7 +12456,9 @@
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
+          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+          "https://jtys.sz.gov.cn/zwgk/jtzx/cxtx/content/post_11276216.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -12465,7 +12474,7 @@
         ],
         "foreigner_tips_zh": [
           "换乘高铁时核对票面是深圳北还是福田。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Check your high-speed train ticket to see whether your transfer is at Shenzhen North or Futian.",
@@ -12489,7 +12498,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_sz_shenzhenbeimoxy",
@@ -12576,7 +12586,7 @@
     {
       "id": "pl_sz_shenzhendong",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_shenzhendong",
         "city": "shenzhen",
@@ -12601,7 +12611,9 @@
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
+          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+          "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -12617,7 +12629,7 @@
         ],
         "foreigner_tips_zh": [
           "地铁抵达布吉后，按导向步行到深圳东站。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Get off the metro at Buji and follow the signs on foot to Shenzhen East Railway Station.",
@@ -12641,7 +12653,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_sz_shenzhenpingshan",
@@ -12867,7 +12880,7 @@
     {
       "id": "pl_sz_shenzhenzhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_shenzhenzhan",
         "city": "shenzhen",
@@ -12892,7 +12905,9 @@
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
+          "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html",
+          "https://jtys.sz.gov.cn/jtzx/wycx/dtcx/dtxl/content/post_12601089.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -12908,7 +12923,7 @@
         ],
         "foreigner_tips_zh": [
           "票面「深圳」对应罗湖的深圳站。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "A ticket marked 深圳 refers to Shenzhen Railway Station in Luohu.",
@@ -12932,7 +12947,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_sz_sheraton_nanshan_sz_extra",
