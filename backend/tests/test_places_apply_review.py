@@ -17,7 +17,7 @@ import import_drafts as importer  # noqa: E402
 import placelib  # noqa: E402
 import validate  # noqa: E402
 from test_places_import import TODAY, fake_fetch, inbox, poi, second  # noqa: E402
-from test_places_pipeline import C1  # noqa: E402
+from test_places_pipeline import C1, C7, library_entry  # noqa: E402
 
 
 def imported(tmp_path, entries, fetch=None):
@@ -103,6 +103,38 @@ def test_offline_accept_does_not_admit_a_failed_live_lookup(tmp_path):
     (tmp_path / 'lib').mkdir()
     assert run(tmp_path, out, review, '--offline') == 1
     assert not (tmp_path / 'lib' / 'beijing.v1.json').exists()
+
+
+def test_admitted_hubs_keep_the_six_city_draft_until_all_six_cities_are_covered(tmp_path):
+    lib = tmp_path / 'library'
+    lib.mkdir()
+    layout = generate.LAYOUT._replace(places_dir=lib, server_dir=tmp_path / 'server', app_path=tmp_path / 'places.json',
+                                      images_path=None, hubs_path=tmp_path / 'hubs.json')
+    approved = [library_entry({**C7, 'city': city, 'id': f'pl_{abbr}_demo_hub', 'hub_type': 'rail', 'code': None},
+                              location=None)
+                for city, abbr in placelib.CITIES.items() if city in layout.required_hub_cities]
+    draft = json.dumps({'version': generate.HUBS_VERSION, 'status': 'draft',
+                        'places': [generate.hub_place(entry) for entry in approved]}).encode('utf-8')
+    layout.hubs_path.write_bytes(draft)
+
+    def write_source(entry):
+        city = entry['city']
+        path = lib / f'{city}.v1.json'
+        path.write_text(placelib.dumps({'version': placelib.VERSION, 'city': city, 'places': [entry]}), encoding='utf-8')
+
+    write_source(approved[0])
+    generate.write(layout)
+    assert layout.hubs_path.read_bytes() == draft and not generate.stale(layout)
+    assert generate.server_copy(layout, 'beijing').is_file()
+
+    for entry in approved[1:]:
+        write_source(entry)
+    assert layout.hubs_path in generate.stale(layout)
+    generate.write(layout)
+    app_hubs = json.loads(layout.hubs_path.read_bytes())
+    assert app_hubs['status'] == 'approved'
+    assert [place['id'] for place in app_hubs['places']] == [entry['id'] for entry in approved]
+    assert not generate.stale(layout)
 
 
 @pytest.mark.parametrize('draft', [

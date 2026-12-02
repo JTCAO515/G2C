@@ -1,6 +1,6 @@
 # 自有收录库（places）
 
-行程与收录库线维护（#1985 F-3）。收景点、餐饮、购物、酒店、交通枢纽、体验和便利设施，只收适合外国游客的地点。**数据由 AI 起草，必须校验后再导入。2026-12-02 JT 决定改为 AI 审核（Codex 互审或 Claude）。** 流程照 `knowledge/attractions`：JSON 唯一数据源 → validate → generate → 服务端副本和 App 副本 → CI 逐字节比对。
+行程与收录库线维护（#1985 F-3）。收景点、餐饮、购物、酒店、交通枢纽、体验和便利设施，只收适合外国游客的地点。**数据由 AI 起草，必须校验后再导入。2026-12-02 JT 决定改为 AI 审核（Codex 互审或 Claude）。本轮数据审核与独立抽查均由 Codex 执行。** 流程照 `knowledge/attractions`：JSON 唯一数据源 → validate → generate → 服务端副本和 App 副本 → CI 逐字节比对。
 
 ## 文件
 
@@ -20,7 +20,7 @@
 生成物（不要手改）：
 - 服务端副本 `backend/fact/cj_fact/places_<城市>.v1.json`，与源文件**逐字节一致**，读取入口 `cj_fact.places`（`load_city`、`by_id`、`by_category`、`match_name`）。
 - App 精简版 `ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json`：只有 id、城市、类别、`kind`、等级、排名、中英名、别名、GCJ-02 坐标、amap_id、酒店的 `price_band` / `star` / `accepts_foreigners`（其他类别为 null，「住」按它们筛选并与高德结果取交集）、一句话简介、缩略图文件名。App 在问服务端之前就能显示的就这些。精简版继续收现有五类，体验和便利设施的预约、服务信息保留在完整服务端副本；新品类有 App 支持后再纳入精简版。
-- 大交通页的枢纽副本 `ios/Modules/CJShell/Sources/CJLioUser/Resources/LioTransportHubs.v1.json`（TL-4，#2007 约定）：库里**审核通过**的机场和火车站，形状是 `{version: "g2c-transport-hubs.1", status: "approved", places: [...]}`，每条 `id, city, hub_type, name_zh, name_en, code, terminals[{name, note_zh, note_en}], to_city_zh/en, foreigner_tips_zh/en, official_url, checked_on`（库里的原值，snake_case）；机场在前、火车站在后，同类按名次。机场没有 3 位大写 `code` 会在生成时就报错（App 会整包拒载）。库里**还没有**审核通过的枢纽时不生成，大交通线手工维护的草稿（`status: draft`）原样留着；一旦有了，生成的文件接管这个路径，之后再出现 `status: approved` 却没有审核通过的枢纽支撑，算过期、`--write` 删除。App 怎么接入（草稿开关换成已审核包、`Package.swift` 资源声明）放 58.2。`terminals` 里的 `note_en` 是可选字段（C7 草稿只有中文说明）。
+- 大交通页的枢纽副本 `ios/Modules/CJShell/Sources/CJLioUser/Resources/LioTransportHubs.v1.json`（TL-4，#2007 约定）：库里**审核通过**的机场和火车站，形状是 `{version: "g2c-transport-hubs.1", status: "approved", places: [...]}`，每条 `id, city, hub_type, name_zh, name_en, code, terminals[{name, note_zh, note_en}], to_city_zh/en, foreigner_tips_zh/en, official_url, checked_on`（库里的原值，snake_case）；机场在前、火车站在后，同类按名次。机场没有 3 位大写 `code` 会在生成时就报错（App 会整包拒载）。北京、上海、广州、深圳、成都、重庆都至少有一条审核通过的枢纽后，才在此路径发布 `status: approved` 的副本。分城入库期间保留整份 `status: draft` 草稿，现有六城在内测中仍可查看。缺少六城审核覆盖的 `status: approved` 副本视为过期，由 `--write` 删除。App 怎么接入（草稿开关换成已审核包、`Package.swift` 资源声明）放 58.2。`terminals` 里的 `note_en` 是可选字段（C7 草稿只有中文说明）。
 - CI：`backend/tests/test_places_pipeline.py` 与 `backend/fact/tests/test_places_copy.py`。数据改了却没重新生成，`python` job 失败。App 副本也在 Python job 里比对（只改 `knowledge/` 的 PR 不跑 Swift job）。
 - 一个城市文件被删除时，它的副本也算过期，`--write` 会一并删掉。
 
