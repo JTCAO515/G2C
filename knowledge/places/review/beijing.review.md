@@ -2030,7 +2030,7 @@
 #### 金融街购物中心即买即退服务点 · Financial Street Shopping Centre Tax Refund Counter  `pl_bj_service_a005230ef1f0`
 - service/tax_refund · main · 分数 42 · 西城区
 - 高德：只是第一条结果，请核对（金融街购物中心，金城坊街2号，39.915619,116.361563）
-- 简介：西城区金城坊街2号有一处市内离境退税服务点。 / Find an in-city departure tax refund counter at 2 Jinchengfang Street.
+- 简介：购物后到金融街购物中心，向服务台询问即买即退办理点。 / Ask at the Financial Street Shopping Centre information desk for the tax refund counter.
 - 开放时间：随商场营业时间
 - 来源：https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd
 - [ ] accept　[ ] reject　[ ] edit：
@@ -2038,7 +2038,7 @@
 #### 中国移动首都机场 T2 营业厅 · China Mobile Beijing Capital Airport Terminal 2 Service Hall  `pl_bj_service_pek_t2_mobile`
 - service/sim · main · 分数 42 · 顺义区
 - 高德：只是第一条结果，请核对（中国移动(首都机场2号航站楼营业厅)，首都机场路11北京首都国际机场2号航站楼F1层7门内，40.079697,116.594052）
-- 简介：到首都机场T2的中国移动厅，带护照办理手机卡。 / Bring your passport to the China Mobile counter in Terminal 2.
+- 简介：到首都机场T2一层7号门内找中国移动，带护照办理手机卡。 / Bring your passport to China Mobile inside Door 7 on Level 1 of Terminal 2.
 - 开放时间：09:00–18:00
 - 来源：https://www.10086.cn/support/service/crossregion/buka/indexc.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -2046,7 +2046,7 @@
 #### 首都机场 T2 行李寄存 · Beijing Capital Airport Terminal 2 Luggage Storage  `pl_bj_service_f527030d3b76`
 - service/luggage · main · 分数 41 · 区未知
 - 高德：只是第一条结果，请核对（北京首都国际机场T2航站楼-行李寄存，首都机场路11北京首都国际机场2号航站楼2F层，40.079743,116.593542）
-- 简介：到T2一层前厅找全天人工行李寄存柜台。 / Find the 24-hour staffed baggage desk in the T2 ground-floor lobby.
+- 简介：到T2一层到达大厅7号门旁找人工寄存柜台。 / Find the staffed luggage counter next to Door 7 in the Terminal 2 arrivals hall.
 - 开放时间：24小时
 - 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -2054,7 +2054,7 @@
 #### 首都机场 T3 行李寄存 · Beijing Capital Airport Terminal 3 Luggage Storage  `pl_bj_service_faf0880d8c78`
 - service/luggage · main · 分数 41 · 区未知
 - 高德：只是第一条结果，请核对（北京首都国际机场T2航站楼-行李寄存，首都机场路11北京首都国际机场2号航站楼2F层，40.079743,116.593542）
-- 简介：到T3二层前厅找全天人工行李寄存柜台。 / Hand over baggage at the 24-hour staffed desk in the T3 second-floor lobby.
+- 简介：在T3-C二层到达大厅公共区域西侧办理行李寄存。 / Find the luggage counter on the west side of the public arrivals hall on Level 2 of T3-C.
 - 开放时间：24小时
 - 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
 - [ ] accept　[ ] reject　[ ] edit：

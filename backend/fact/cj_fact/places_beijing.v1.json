@@ -2266,6 +2266,62 @@
       }
     },
     {
+      "id": "pl_bj_service_a005230ef1f0",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "金融街购物中心即买即退服务点",
+      "name_en": "Financial Street Shopping Centre Tax Refund Counter",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区金城坊街2号金融街购物中心",
+      "address_en": "Financial Street Shopping Centre, 2 Jinchengfang Street, Xicheng District",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+        "https://taxfree.mofcom.gov.cn/taxfreeCnPc/",
+        "https://www.beijing.gov.cn/ywdt/gqrd/202607/t20260728_4794644.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "tax_refund",
+      "hours_zh": "随商场营业时间",
+      "hours_source": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
+      "intro_short_zh": "购物后到金融街购物中心，向服务台询问即买即退办理点。",
+      "intro_short_en": "Ask at the Financial Street Shopping Centre information desk for the tax refund counter.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "按适用条件办理市内即买即退，离境仍需按要求验核。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 39.915619,
+          "lng": 116.361563
+        },
+        "amap_id": "B000A62FA1",
+        "amap_name": "金融街购物中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府服务导图及2026年西城通报确认退付点设在金城坊街2号金融街购物中心。高德 weak 命中同名同门牌商场，坐标导到商场，店内按服务台指引。"
+      }
+    },
+    {
       "id": "pl_bj_service_d3b9ec192b85",
       "city": "beijing",
       "category": "service",
@@ -2379,6 +2435,62 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市重点站区官方指南确认北京南站P3停车场E6通道中铁快运寄存。用营业部名重查为 exact，同一P3 E6点位。"
+      }
+    },
+    {
+      "id": "pl_bj_service_pek_t2_mobile",
+      "city": "beijing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国移动首都机场 T2 营业厅",
+      "name_en": "China Mobile Beijing Capital Airport Terminal 2 Service Hall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京首都国际机场T2航站楼一层7号门内",
+      "address_en": "Inside Door 7, Level 1, Terminal 2, Beijing Capital International Airport",
+      "district_zh": "顺义区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+      "sources": [
+        "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+        "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+        "https://english.beijing.gov.cn/quickguideservices/purchasingsimcards/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "sim",
+      "hours_zh": "09:00–18:00",
+      "hours_source": "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+      "intro_short_zh": "到首都机场T2一层7号门内找中国移动，带护照办理手机卡。",
+      "intro_short_en": "Bring your passport to China Mobile inside Door 7 on Level 1 of Terminal 2.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "外国游客凭有效护照可到营业厅实名购买手机卡。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 40.079697,
+          "lng": 116.594052
+        },
+        "amap_id": "B0FFK9OWJG",
+        "amap_name": "中国移动(首都机场2号航站楼营业厅)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中国移动校验同名营业厅在首都机场T2一层7号门内，高德 weak 名称及门牌均吻合。市府英文购卡指南确认外宾可办理。"
       }
     },
     {

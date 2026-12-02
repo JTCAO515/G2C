@@ -14354,7 +14354,7 @@
     {
       "id": "pl_bj_service_a005230ef1f0",
       "source_file": "C11/beijing-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_service_a005230ef1f0",
         "city": "beijing",
@@ -14364,8 +14364,8 @@
         "name_en": "Financial Street Shopping Centre Tax Refund Counter",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "北京市西城区金城坊街2号",
-        "address_en": null,
+        "address_zh": "北京市西城区金城坊街2号金融街购物中心",
+        "address_en": "Financial Street Shopping Centre, 2 Jinchengfang Street, Xicheng District",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14377,16 +14377,17 @@
         "official_url": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
         "sources": [
           "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
-          "https://taxfree.mofcom.gov.cn/taxfreeCnPc/"
+          "https://taxfree.mofcom.gov.cn/taxfreeCnPc/",
+          "https://www.beijing.gov.cn/ywdt/gqrd/202607/t20260728_4794644.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "tax_refund",
         "hours_zh": "随商场营业时间",
         "hours_source": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd",
-        "intro_short_zh": "西城区金城坊街2号有一处市内离境退税服务点。",
-        "intro_short_en": "Find an in-city departure tax refund counter at 2 Jinchengfang Street.",
+        "intro_short_zh": "购物后到金融街购物中心，向服务台询问即买即退办理点。",
+        "intro_short_en": "Ask at the Financial Street Shopping Centre information desk for the tax refund counter.",
         "intro_long_zh": null,
         "intro_long_en": null,
         "services_zh": "按适用条件办理市内即买即退，离境仍需按要求验核。",
@@ -15106,7 +15107,7 @@
     {
       "id": "pl_bj_service_f527030d3b76",
       "source_file": "C11/beijing-service.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_bj_service_f527030d3b76",
         "city": "beijing",
@@ -15116,7 +15117,7 @@
         "name_en": "Beijing Capital Airport Terminal 2 Luggage Storage",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "北京首都国际机场 T2 一层前厅",
+        "address_zh": "北京首都国际机场T2一层到达大厅7号门旁",
         "address_en": null,
         "district_zh": null,
         "nearest_metro": null,
@@ -15126,22 +15127,22 @@
           "foreign_cards": null,
           "evidence": []
         },
-        "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+        "official_url": "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html",
         "sources": [
           "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
           "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "luggage",
         "hours_zh": "24小时",
-        "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
-        "intro_short_zh": "到T2一层前厅找全天人工行李寄存柜台。",
-        "intro_short_en": "Find the 24-hour staffed baggage desk in the T2 ground-floor lobby.",
+        "hours_source": "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html",
+        "intro_short_zh": "到T2一层到达大厅7号门旁找人工寄存柜台。",
+        "intro_short_en": "Find the staffed luggage counter next to Door 7 in the Terminal 2 arrivals hall.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "T2一层前厅全天人工寄存。",
+        "services_zh": "T2一层到达大厅7号门旁提供全天人工行李寄存。",
         "needs_passport": null,
         "english_support": null
       },
@@ -15196,12 +15197,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "机场官网的目标是T2一层到达大厅7号门旁。按门牌重查高德仍指向T2二层的另一处寄存设施。"
     },
     {
       "id": "pl_bj_service_faf0880d8c78",
       "source_file": "C11/beijing-service.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_bj_service_faf0880d8c78",
         "city": "beijing",
@@ -15211,7 +15213,7 @@
         "name_en": "Beijing Capital Airport Terminal 3 Luggage Storage",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "北京首都国际机场 T3 二层前厅",
+        "address_zh": "北京首都国际机场T3-C二层到达大厅公共区域西侧",
         "address_en": null,
         "district_zh": null,
         "nearest_metro": null,
@@ -15221,22 +15223,22 @@
           "foreign_cards": null,
           "evidence": []
         },
-        "official_url": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
+        "official_url": "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html",
         "sources": [
           "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
           "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "luggage",
         "hours_zh": "24小时",
-        "hours_source": "https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html",
-        "intro_short_zh": "到T3二层前厅找全天人工行李寄存柜台。",
-        "intro_short_en": "Hand over baggage at the 24-hour staffed desk in the T3 second-floor lobby.",
+        "hours_source": "https://www.bcia.com.cn/ssjfwxqy/10525/10525_f0a00ff252194bcbbf66727353e13084.html",
+        "intro_short_zh": "在T3-C二层到达大厅公共区域西侧办理行李寄存。",
+        "intro_short_en": "Find the luggage counter on the west side of the public arrivals hall on Level 2 of T3-C.",
         "intro_long_zh": null,
         "intro_long_en": null,
-        "services_zh": "T3二层前厅全天人工寄存。",
+        "services_zh": "T3-C二层到达大厅公共区西侧提供全天人工行李寄存。",
         "needs_passport": null,
         "english_support": null
       },
@@ -15291,7 +15293,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "机场官网的目标是T3-C二层到达大厅西侧。原高德命中T2，按具体位置重查只找到T3-C二层东侧。"
     },
     {
       "id": "pl_bj_service_ff0e5e171002",
@@ -15391,7 +15394,7 @@
     {
       "id": "pl_bj_service_pek_t2_mobile",
       "source_file": "C11/beijing-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_service_pek_t2_mobile",
         "city": "beijing",
@@ -15401,8 +15404,8 @@
         "name_en": "China Mobile Beijing Capital Airport Terminal 2 Service Hall",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "北京首都国际机场T2航站楼",
-        "address_en": null,
+        "address_zh": "北京首都国际机场T2航站楼一层7号门内",
+        "address_en": "Inside Door 7, Level 1, Terminal 2, Beijing Capital International Airport",
         "district_zh": "顺义区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15411,7 +15414,7 @@
           "foreign_cards": null,
           "evidence": []
         },
-        "official_url": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
+        "official_url": "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
         "sources": [
           "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
           "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
@@ -15422,9 +15425,9 @@
         "notes": null,
         "subcategory": "sim",
         "hours_zh": "09:00–18:00",
-        "hours_source": "https://english.beijing.gov.cn/contactus/faqs/list/202502/t20250226_4019780.html",
-        "intro_short_zh": "到首都机场T2的中国移动厅，带护照办理手机卡。",
-        "intro_short_en": "Bring your passport to the China Mobile counter in Terminal 2.",
+        "hours_source": "https://www.10086.cn/support/service/crossregion/buka/indexc.html",
+        "intro_short_zh": "到首都机场T2一层7号门内找中国移动，带护照办理手机卡。",
+        "intro_short_en": "Bring your passport to China Mobile inside Door 7 on Level 1 of Terminal 2.",
         "intro_long_zh": null,
         "intro_long_en": null,
         "services_zh": "外国游客凭有效护照可到营业厅实名购买手机卡。",
