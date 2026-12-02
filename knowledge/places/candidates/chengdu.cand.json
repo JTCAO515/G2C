@@ -1,7 +1,7 @@
 {
   "version": "g2c-places-candidates.1",
   "city": "chengdu",
-  "generated_on": "2026-11-28",
+  "generated_on": "2026-12-02",
   "candidates": [
     {
       "id": "pl_cd_ahem_chunxi",
@@ -229,6 +229,140 @@
       "flags": []
     },
     {
+      "id": "pl_cd_anshun_langqiao",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_anshun_langqiao",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "安顺廊桥",
+        "name_en": "Anshun Covered Bridge",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://www.cdmedi.com/contents/36/471.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "landmark",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "跨锦江的廊桥入夜可从岸边观看",
+        "intro_short_en": "A covered bridge is visible from the banks of the Jinjiang River",
+        "intro_long_zh": "跨锦江的廊桥入夜可从岸边观看。从公共步道看连续屋顶和桥的倒影，适合与夜间散步搭配。",
+        "intro_long_en": "A covered bridge is visible from the banks of the Jinjiang River. View the roofs and reflections from a public path during an evening walk.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 18,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 1,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_baihetan",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_baihetan",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "白鹤滩国家湿地公园",
+        "name_en": "Baihetan National Wetland Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市新津区五津街道兴园三路251号",
+        "address_en": null,
+        "district_zh": "新津区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "park",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "新津的湿地步道可看浅水与植物",
+        "intro_short_en": "Wetland paths overlook shallow water and vegetation in Xinjin",
+        "intro_long_zh": "新津的湿地步道可看浅水与植物。可在开放的岸线上选择一个折返点，避免走入湿地保护区。",
+        "intro_long_en": "Wetland paths overlook shallow water and vegetation in Xinjin. Use marked public paths and choose a clear turnaround point.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_bailu_yinyue",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -299,6 +433,71 @@
         "ticket.booking: Codex could not confirm it from an official page; check by hand",
         "official_url: Codex could not confirm it from an official page; check by hand"
       ]
+    },
+    {
+      "id": "pl_cd_ban_tian_mian",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_ban_tian_mian",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "半天特色面",
+        "name_en": "Ban Tian Te Se Mian",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_snack",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "成都风味面馆，适合安排一顿简餐。",
+        "intro_short_en": "Sichuan-style noodles for an informal meal.",
+        "intro_long_zh": "这里主做四川面食。行程排得紧时，可以留一餐给当地的面馆吃法。",
+        "intro_long_en": "Make this a casual noodle stop if you want to try Sichuan cooking in a single bowl.",
+        "cuisine_zh": "地方小吃",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_baoguang_guihu",
@@ -448,6 +647,73 @@
       "flags": []
     },
     {
+      "id": "pl_cd_cd_dongwuyuan",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_cd_dongwuyuan",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "成都动物园",
+        "name_en": "Chengdu Zoo",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": "https://www.cdzoo.com.cn/travel/guide/97",
+        "sources": [
+          "https://www.cdzoo.com.cn/travel/guide/97"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "experience",
+        "hours_zh": "3–10月 08:00–17:30，11月至次年2月 08:30–17:30；16:30 停止入园。",
+        "hours_source": "https://www.cdzoo.com.cn/travel/guide/97",
+        "ticket": {
+          "booking": "none",
+          "passport_required": null,
+          "price_cny": 20,
+          "closed_weekdays": null,
+          "booking_channel_zh": "成都动物园微信公众号、小程序或现场购票",
+          "booking_url": null
+        },
+        "intro_short_zh": "城市北部的动物园有多个展区",
+        "intro_short_en": "Animal habitats offer a family outing in northern Chengdu",
+        "intro_long_zh": "城市北部的动物园有多个展区。根据路线先选几个展区，预留步行和休息时间。",
+        "intro_long_en": "Animal habitats offer a family outing in northern Chengdu. Choose a few habitats and allow time for walking between them.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 21,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_cd_joy_city_shop",
       "source_file": "C8/chengdu-shopping.json",
       "status": "pending",
@@ -511,7 +777,7 @@
     {
       "id": "pl_cd_cd_taikoo_li_retail",
       "source_file": "C8/chengdu-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_cd_taikoo_li_retail",
         "city": "chengdu",
@@ -572,6 +838,203 @@
           "confidence": 12,
           "sources": 10,
           "complete": 8,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_cd_zhiwuyuan",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_cd_zhiwuyuan",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "成都市植物园",
+        "name_en": "Chengdu Botanical Garden",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": "https://chengdubg.org.cn/list-74-1.html",
+        "sources": [
+          "https://chengdubg.org.cn/list-74-1.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "上列为园区时间，沙生植物馆等室内设施另有开放时段。",
+        "subcategory": "park",
+        "hours_zh": "6月1日至8月31日 06:30–20:00；9月1日至次年5月31日 07:00–19:00。",
+        "hours_source": "https://chengdubg.org.cn/list-74-1.html",
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": 10,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "成片树木与专题植物园区适合慢走",
+        "intro_short_en": "Trees and themed plant collections make for an easy outdoor visit",
+        "intro_long_zh": "成片树木与专题植物园区适合慢走。按季节和开放公告挑展区，选择能轻松折返的步道。",
+        "intro_long_en": "Trees and themed plant collections make for an easy outdoor visit. Pick a collection based on the season and choose a path with an easy return.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 21,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_century_city_sphere_cafe",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_century_city_sphere_cafe",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都世纪城假日酒店西楼 Sphere Café",
+        "name_en": "Sphere Café at Holiday Inn Century City West Tower",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining"
+          ]
+        },
+        "official_url": "https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining",
+        "sources": [
+          "https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "western",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "世纪城西楼可一起吃西餐和中餐。",
+        "intro_short_en": "Western, Chinese and Asian dishes at Century City's West Tower.",
+        "intro_long_zh": "这家全日餐厅在西楼一层。同行者想混搭几种菜系时，可在同一桌解决。",
+        "intro_long_en": "This first-floor restaurant handles mixed tastes with Western, Chinese and other Asian dishes.",
+        "cuisine_zh": "国际餐饮",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_century_city_thai_hotpot",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_century_city_thai_hotpot",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都世纪城假日酒店西楼 Hot Thai",
+        "name_en": "Hot Thai at Holiday Inn Century City West Tower",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining"
+          ]
+        },
+        "official_url": "https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining",
+        "sources": [
+          "https://www.ihg.com/holidayinn/hotels/gb/en/chengdu/ctuhi/hoteldetail/dining"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "hotpot",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "泰式火锅，有冬阴功和椰香汤底。",
+        "intro_short_en": "Thai hot pot with tom yum or coconut-milk broth.",
+        "intro_long_zh": "在世纪城西楼，想比较川式火锅之外的口味，可以在这里尝泰式锅底。",
+        "intro_long_en": "Try a different style of hot pot on the West Tower’s 19th floor. IHG lists both tom yum and coconut-milk broths.",
+        "cuisine_zh": "泰式火锅",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
           "amap": 0
         },
         "external_used": false
@@ -646,6 +1109,73 @@
       "flags": []
     },
     {
+      "id": "pl_cd_chaxi_gu",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_chaxi_gu",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "backup",
+        "name_zh": "都江堰茶溪谷",
+        "name_en": "Chaxi Valley, Dujiangyan",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市都江堰市蒲阳街道鹿池社区石碑村",
+        "address_en": null,
+        "district_zh": "都江堰市",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "park",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "谷地和茶田适合安排近郊短走",
+        "intro_short_en": "Tea fields and valley paths offer a short excursion",
+        "intro_long_zh": "谷地和茶田适合安排近郊短走。出发前确认园区开放范围和往返交通，雨天可缩短步行。",
+        "intro_long_en": "Tea fields and valley paths offer a short excursion. Check access and return transport, and choose a shorter walk in rain.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_chengdu_bowuguan",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -658,7 +1188,8 @@
         "name_en": "Chengdu Museum",
         "aliases_zh": [
           "成博",
-          "成都市博物馆"
+          "成都市博物馆",
+          "成都博物館"
         ],
         "aliases_en": [],
         "address_zh": "成都市青羊区小河街1号",
@@ -729,8 +1260,79 @@
           "lang": "zh",
           "url": "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml",
           "kind": "discovery"
+        },
+        {
+          "alias": "成都博物館",
+          "lang": "zh",
+          "url": "https://tw.trip.com/travel-guide/attraction/chengdu/chengdu-museum-30752363",
+          "kind": "ticketing"
         }
       ]
+    },
+    {
+      "id": "pl_cd_chengdu_global_center_cafe",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_chengdu_global_center_cafe",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都环球中心洲际天堂岛咖啡厅",
+        "name_en": "Paradise Island Café at InterContinental Chengdu Global Center",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining"
+          ]
+        },
+        "official_url": "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining",
+        "sources": [
+          "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "western",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在环球中心吃国际自助或单点。",
+        "intro_short_en": "International buffet and à la carte at Global Center.",
+        "intro_long_zh": "餐厅在酒店水上乐园旁，可按自己饭量在自助和单点之间选。",
+        "intro_long_en": "The hotel café overlooks the pool and Water Park. Choose the buffet or order from the à la carte selection.",
+        "cuisine_zh": "国际餐饮",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_chengdu_huanlegu",
@@ -744,7 +1346,8 @@
         "name_zh": "成都欢乐谷",
         "name_en": "Chengdu Happy Valley",
         "aliases_zh": [
-          "成都歡樂谷"
+          "成都歡樂谷",
+          "歡樂谷（成都）"
         ],
         "aliases_en": [
           "Happy Valley Chengdu",
@@ -826,8 +1429,74 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q3127198",
           "kind": "published_traditional"
+        },
+        {
+          "alias": "歡樂谷（成都）",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q3127198",
+          "kind": "label"
         }
       ]
+    },
+    {
+      "id": "pl_cd_chengdu_museum_design_shop",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_chengdu_museum_design_shop",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "成都博物馆文创商店",
+        "name_en": "Chengdu Museum Design Shop",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.cdmuseum.com/xinwen/202509/4117.html"
+          ]
+        },
+        "official_url": "https://www.cdmuseum.com/xinwen/202509/4117.html",
+        "sources": [
+          "https://www.cdmuseum.com/xinwen/202509/4117.html",
+          "https://www.gochengdu.cn/en/article/column_167323354598747/4646"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "specialty_store",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "买以成都馆藏为灵感的小件礼物。",
+        "intro_short_en": "Shop for gifts based on the Chengdu Museum collection.",
+        "intro_long_zh": "成都博物馆公开介绍过石犀题材和馆藏器物造型的文创。可以把买纪念品放在参观后。",
+        "intro_long_en": "After the galleries, look for designs based on the stone rhinoceros and vessels in the museum collection."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 24,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_chengdu_ziran",
@@ -1136,7 +1805,7 @@
     {
       "id": "pl_cd_chengduzhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_cd_chengduzhan",
         "city": "chengdu",
@@ -1192,7 +1861,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "火车北站扩能工程仍在建，未恢复铁路客运，当前不能用作出发站"
     },
     {
       "id": "pl_cd_chenmapo_zongdian",
@@ -1257,6 +1927,65 @@
           "confidence": 12,
           "sources": 10,
           "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_chicony_chunxi_retail",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_chicony_chunxi_retail",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "成都群光广场",
+        "name_en": "Chicony Plaza Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://cdcn.stchicony.com/"
+          ]
+        },
+        "official_url": "https://cdcn.stchicony.com/",
+        "sources": [
+          "https://cdcn.stchicony.com/"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "mall",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "春熙路商圈里的多层百货。",
+        "intro_short_en": "A department-store stop in the Chunxi Road area.",
+        "intro_long_zh": "品牌官网提供楼层和购物信息。春熙路逛街时遇到下雨或需要集中买东西，可到这里。",
+        "intro_long_en": "Use the operator’s store information to plan a department-store stop during a Chunxi Road shopping day."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 19,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
           "amap": 0
         },
         "external_used": false
@@ -1595,7 +2324,7 @@
     {
       "id": "pl_cd_ctu",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_ctu",
         "city": "chengdu",
@@ -1660,6 +2389,71 @@
           "confidence": 20,
           "sources": 10,
           "complete": 10,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_da_ya_ji_sichuan",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_da_ya_ji_sichuan",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "打牙祭",
+        "name_en": "Da Ya Ji",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "主打川味菜，适合几个人一起点。",
+        "intro_short_en": "Share Sichuan dishes at Da Ya Ji.",
+        "intro_long_zh": "这是一家以川菜为主的馆子。和旅伴一起点几道不同做法的菜，可以穿插在火锅之外。",
+        "intro_long_en": "This is a place for a shared Sichuan meal between hot pot outings.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
           "amap": 0
         },
         "external_used": false
@@ -2092,6 +2886,73 @@
       ]
     },
     {
+      "id": "pl_cd_danjingtai",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_danjingtai",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "丹景台旅游景区",
+        "name_en": "Danjingtai Scenic Area",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市东部新区丹景街道",
+        "address_en": null,
+        "district_zh": "东部新区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "landmark",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "东部新区山地观景点可看开阔地形",
+        "intro_short_en": "A hilltop viewpoint looks over eastern Chengdu",
+        "intro_long_zh": "东部新区山地观景点可看开阔地形。上山前确认交通线和开放入口，天气差时可减少登高路程。",
+        "intro_long_en": "A hilltop viewpoint looks over eastern Chengdu. Check transport and gate access and shorten the climb in poor weather.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_daxiongmao_jidi",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -2225,7 +3086,8 @@
           "url": "https://zh.wikipedia.org/wiki/%E6%88%90%E9%83%BD%E5%A4%A7%E7%86%8A%E8%B2%93%E7%B9%81%E8%82%B2%E7%A0%94%E7%A9%B6%E5%9F%BA%E5%9C%B0?redirect=no",
           "kind": "published_traditional"
         }
-      ]
+      ],
+      "review_note": "已核熊猫大道1375号地址，入园时间及预约需对照基地最新通知"
     },
     {
       "id": "pl_cd_dior_cafe_taiguli",
@@ -2286,6 +3148,73 @@
           "confidence": 12,
           "sources": 5,
           "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_dong_anhu",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_dong_anhu",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "东安湖体育公园",
+        "name_en": "Dong'an Lake Sports Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "龙泉驿区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://www.sport.gov.cn/n20001280/n20001265/n20067533/c25945464/content.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "park",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "龙泉驿湖岸能看场馆和公共空间",
+        "intro_short_en": "Sports venues and public spaces line a lake in Longquanyi",
+        "intro_long_zh": "龙泉驿湖岸能看场馆和公共空间。大型活动期间核对步道及场馆开放范围。",
+        "intro_long_en": "Sports venues and public spaces line a lake in Longquanyi. Check which public paths and venues are accessible during major events.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 18,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 1,
           "amap": 0
         },
         "external_used": false
@@ -2383,9 +3312,137 @@
       ]
     },
     {
+      "id": "pl_cd_dongmen_shijing",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_dongmen_shijing",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "东门市井",
+        "name_en": "Dongmen Shijing District",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/articledeail/991"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "street",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "街巷与院落承载成都旧城主题体验",
+        "intro_short_en": "Lanes and courtyard spaces draw on old Chengdu streets",
+        "intro_long_zh": "街巷与院落承载成都旧城主题体验。沿公开街段选一段逛，活动入场按运营方当天说明。",
+        "intro_long_en": "Lanes and courtyard spaces draw on old Chengdu streets. Browse the public lanes and check access separately for specific events.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 18,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 1,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_dongmen_shijing_market",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_dongmen_shijing_market",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "东门市井",
+        "name_en": "Dongmen Shijing",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "market",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在复刻的老成都街巷找特色小店。",
+        "intro_short_en": "Browse shops on recreated old Chengdu streets.",
+        "intro_long_zh": "成都文旅把这里列入市井漫步路线。适合喜欢边走边逛的人，也可和成华区其他行程串联。",
+        "intro_long_en": "The city’s walking guide highlights this slice of recreated Chengdu street life. Allow time to browse, not just walk through."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 19,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "possible duplicate of pl_cd_dongmen_shijing (same Chinese name)"
+      ]
+    },
+    {
       "id": "pl_cd_dongzhanfupeng",
       "source_file": "C8/chengdu-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_dongzhanfupeng",
         "city": "chengdu",
@@ -2470,11 +3527,15 @@
         "aliases_zh": [
           "杜甫草堂",
           "杜甫草堂博物馆",
-          "成都杜甫草堂"
+          "成都杜甫草堂",
+          "成都杜甫草堂博物館"
         ],
         "aliases_en": [
           "Du Fu Thatched Cottage in Chengdu",
-          "Thatched Cottage of Du Fu"
+          "Thatched Cottage of Du Fu",
+          "Chengdu Du Fu Thatched Cottage Museum",
+          "Du Fu Caotang",
+          "Thatched Hut of Du Fu"
         ],
         "address_zh": "成都市青华路37号",
         "address_en": null,
@@ -2561,6 +3622,30 @@
           "lang": "zh",
           "url": "https://www.cddfct.cn/",
           "kind": "discovery"
+        },
+        {
+          "alias": "Chengdu Du Fu Thatched Cottage Museum",
+          "lang": "en",
+          "url": "https://www.trip.com/travel-guide/attraction/chengdu/chengdu-du-fu-thatched-cottage-museum-76340",
+          "kind": "ticketing"
+        },
+        {
+          "alias": "成都杜甫草堂博物館",
+          "lang": "zh",
+          "url": "https://tw.trip.com/travel-guide/attraction/chengdu/chengdu-du-fu-thatched-cottage-museum-76340",
+          "kind": "ticketing"
+        },
+        {
+          "alias": "Du Fu Caotang",
+          "lang": "en",
+          "url": "https://en.wikipedia.org/wiki/Du_Fu_Thatched_Cottage",
+          "kind": "label"
+        },
+        {
+          "alias": "Thatched Hut of Du Fu",
+          "lang": "en",
+          "url": "https://en.wikipedia.org/wiki/Thatched_Hut_of_Du_Fu?redirect=no",
+          "kind": "redirect"
         }
       ]
     },
@@ -2576,11 +3661,13 @@
         "name_zh": "都江堰景区",
         "name_en": "Dujiangyan Irrigation System",
         "aliases_zh": [
-          "都江堰"
+          "都江堰",
+          "都江堰景區"
         ],
         "aliases_en": [
           "Dujiangyan",
-          "Dujiang Weir"
+          "Dujiang Weir",
+          "Dujiangyan Scenic Area"
         ],
         "address_zh": null,
         "address_en": null,
@@ -2653,6 +3740,18 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q824157",
           "kind": "wikidata"
+        },
+        {
+          "alias": "Dujiangyan Scenic Area",
+          "lang": "en",
+          "url": "https://www.trip.com/travel-guide/attraction/dujiangyan/dujiangyan-scenic-area-76447",
+          "kind": "ticketing"
+        },
+        {
+          "alias": "都江堰景區",
+          "lang": "zh",
+          "url": "https://tw.trip.com/travel-guide/attraction/dujiangyan/dujiangyan-scenic-area-76447",
+          "kind": "ticketing"
         }
       ]
     },
@@ -2929,6 +4028,138 @@
       ]
     },
     {
+      "id": "pl_cd_fenghuanghu",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_fenghuanghu",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "青白江凤凰湖",
+        "name_en": "Fenghuang Lake, Qingbaijiang",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市青白江区凤凰大道三道299号",
+        "address_en": null,
+        "district_zh": "青白江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "park",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "湖岸与成片园地形成近郊步行空间",
+        "intro_short_en": "Lakeside paths and gardens make a walk outside the city center",
+        "intro_long_zh": "湖岸与成片园地形成近郊步行空间。花季前后活动会变，平时可选靠近入口的一段湖岸。",
+        "intro_long_en": "Lakeside paths and gardens make a walk outside the city center. Check the calendar if visiting during flowering season or take a short walk near the entrance.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_fu_rong_chuan_restaurant",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_fu_rong_chuan_restaurant",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "福蓉川",
+        "name_en": "Fu Rong Chuan",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "以川菜为主的餐桌。",
+        "intro_short_en": "A restaurant focused on Sichuan food.",
+        "intro_long_zh": "成都城市旅游美食介绍将福蓉川列在川菜一类。适合安排为一顿正餐。",
+        "intro_long_en": "The city’s visitor guide lists Fu Rong Chuan as a Sichuan restaurant for a sit-down meal.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_fuqifeipian_zongdian",
       "source_file": "C8/chengdu-food.json",
       "status": "pending",
@@ -3137,7 +4368,7 @@
     {
       "id": "pl_cd_gaoxinwanfeng",
       "source_file": "C8/chengdu-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_gaoxinwanfeng",
         "city": "chengdu",
@@ -3294,6 +4525,340 @@
       "flags": []
     },
     {
+      "id": "pl_cd_global_center_napoleon",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_global_center_napoleon",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都环球中心洲际拿破仑饼屋",
+        "name_en": "Napoleon House at InterContinental Chengdu Global Center",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining"
+          ]
+        },
+        "official_url": "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining",
+        "sources": [
+          "https://www.ihg.com/intercontinental/hotels/gb/en/chengdu/ctuic/hoteldetail/dining"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "bakery",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "环球中心大堂里的法式酥点和面包。",
+        "intro_short_en": "Napoleon pastries and breads in the Global Center lobby.",
+        "intro_long_zh": "适合在环球中心停下来买一份点心。洲际列出的品类包括拿破仑酥、蛋挞和面包。",
+        "intro_long_en": "Stop in the hotel lobby for a Napoleon pastry, an egg tart, or bread during a visit to Global Center.",
+        "cuisine_zh": "烘焙",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_grand_hyatt_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_grand_hyatt_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "成都君悦酒店",
+        "name_en": "Grand Hyatt Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hyatt.com/grand-hyatt/en-US/ctugh"
+          ]
+        },
+        "official_url": "https://www.hyatt.com/grand-hyatt/en-US/ctugh",
+        "sources": [
+          "https://www.hyatt.com/grand-hyatt/en-US/ctugh",
+          "https://www.hyatt.com/landing/destinations/chinese-mainland"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：凯悦将成都君悦定位为奢华酒店。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "在春熙路，可衔接太古里和中心区步行。",
+        "intro_short_en": "On historic Chunxi Road for a visit to Taikoo Li.",
+        "intro_long_zh": "酒店靠成都老牌步行商圈。适合把市中心购物和休息安排在一起，凯悦有英文物业及房型资料。",
+        "intro_long_en": "Use this hotel for a trip centered on Chunxi Road. Hyatt publishes English arrival and accommodation details for the property.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "luxury",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "World of Hyatt",
+          "evidence_zh": "World of Hyatt 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.hyatt.com/grand-hyatt/en-US/ctugh"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_grand_hyatt_grand_cafe",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_grand_hyatt_grand_cafe",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都群光君悦凯菲厅",
+        "name_en": "Grand Café at Grand Hyatt Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "春熙南路8号15层",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining"
+          ]
+        },
+        "official_url": "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining",
+        "sources": [
+          "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "western",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "开放厨房供应川味和国际菜。",
+        "intro_short_en": "An open kitchen serving Sichuan and international dishes.",
+        "intro_long_zh": "位于酒店十五层。同行的人口味不同，可以在一处看厨师备餐，并选择本地或国际风味。",
+        "intro_long_en": "Use the 15th-floor café for a meal with mixed tastes. The open kitchen serves Chengdu flavors alongside international options.",
+        "cuisine_zh": "国际餐饮",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 21,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_grand_hyatt_hotpot_eight",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_grand_hyatt_hotpot_eight",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都群光君悦 8号火锅餐厅",
+        "name_en": "Restaurant 8 at Grand Hyatt Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "春熙南路8号16层",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining"
+          ]
+        },
+        "official_url": "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining",
+        "sources": [
+          "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "hotpot",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "春熙南路吃川式火锅。",
+        "intro_short_en": "Sichuan hot pot at Grand Hyatt on Chunxi South Road.",
+        "intro_long_zh": "凯悦官网把这家列在十六层。进入餐厅前会经过陈列食材的区域，第一次吃火锅也便于认识选料。",
+        "intro_long_en": "Restaurant 8 is on the hotel’s 16th floor. Pass the produce and seafood displays on your way to a Sichuan hot pot meal.",
+        "cuisine_zh": "川式火锅",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 21,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_grand_hyatt_salon_tea",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_grand_hyatt_salon_tea",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都群光君悦沙龙大堂吧",
+        "name_en": "Salon at Grand Hyatt Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "春熙南路8号15层",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining"
+          ]
+        },
+        "official_url": "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining",
+        "sources": [
+          "https://www.hyatt.com/grand-hyatt/zh-CN/ctugh-grand-hyatt-chengdu/dining"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "cafe",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "春熙南路逛街后喝茶配法式点心。",
+        "intro_short_en": "Tea and French pastries near Chunxi Road shopping.",
+        "intro_long_zh": "在春熙南路安排行程后，可以上酒店十五楼喝茶、咖啡或吃点甜品。",
+        "intro_long_en": "Take a break on the 15th floor after shopping. The salon serves Chinese and Western teas alongside French pastries.",
+        "cuisine_zh": "咖啡茶饮",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 21,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_guanxian",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -3382,6 +4947,71 @@
           "kind": "manual"
         }
       ]
+    },
+    {
+      "id": "pl_cd_gui_tian_yuanzi",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_gui_tian_yuanzi",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "归田院子",
+        "name_en": "Gui Tian Yuan Zi",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "适合找一桌本地川味的旅客。",
+        "intro_short_en": "A sit-down meal built around Sichuan cooking.",
+        "intro_long_zh": "以地道川味为主。想把一顿饭留给完整的川菜，而不只是尝小吃，可以考虑这里。",
+        "intro_long_en": "Come for a full Sichuan meal after sampling the city's smaller snacks.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_guichu_shuichang",
@@ -3741,6 +5371,600 @@
       "flags": []
     },
     {
+      "id": "pl_cd_hiex_dujiangyan_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_hiex_dujiangyan_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "都江堰融创文旅城智选假日酒店",
+        "name_en": "Holiday Inn Express Dujiangyan CTC",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "都江堰市",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/holidayinnexpress/hotels/us/en/dujiangyan/ctudt/hoteldetail"
+          ]
+        },
+        "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/dujiangyan/ctudt/hoteldetail",
+        "sources": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/dujiangyan/ctudt/hoteldetail",
+          "https://www.ihgplc.com/en/our-brands",
+          "https://www.ihg.com/holidayinnexpress/hotels/th/th/dujiangyan/ctudt/hoteldetail"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：洲际 Essential，本库按中档处理。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "在都江堰文旅城，靠都江堰站方向。",
+        "intro_short_en": "A Dujiangyan stay for trips via its railway station.",
+        "intro_long_zh": "洲际物业资料列出附近都江堰站和熊猫谷。适合在中心成都之外多住一晚，留时间走都江堰。",
+        "intro_long_en": "Stay a night in Dujiangyan if you’re planning more than a quick day trip. IHG lists a local railway station and Panda Valley.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "midscale",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "IHG One Rewards",
+          "evidence_zh": "IHG One Rewards 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.ihg.com/holidayinnexpress/hotels/us/en/dujiangyan/ctudt/hoteldetail"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_hiex_wuhou_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_hiex_wuhou_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "成都武侯智选假日酒店",
+        "name_en": "Holiday Inn Express Chengdu Wuhou",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "武侯区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/holidayinnexpress/hotels/us/en/chengdu/ctuwh/hoteldetail"
+          ]
+        },
+        "official_url": "https://www.ihg.com/holidayinnexpress/hotels/us/en/chengdu/ctuwh/hoteldetail",
+        "sources": [
+          "https://www.ihg.com/holidayinnexpress/hotels/us/en/chengdu/ctuwh/hoteldetail",
+          "https://www.ihgplc.com/en/our-brands"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：洲际 Essential，本库按中档处理。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "武侯区住宿，可安排南城方向。",
+        "intro_short_en": "An IHG hotel for a stay focused on Wuhou.",
+        "intro_long_zh": "想把游览区域放在武侯，可以先用洲际的物业页核对地址。订房时留意同集团有多家成都店。",
+        "intro_long_en": "Confirm the full Wuhou property name before arranging arrival. IHG provides English information for this branch.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "midscale",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "IHG One Rewards",
+          "evidence_zh": "IHG One Rewards 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.ihg.com/holidayinnexpress/hotels/us/en/chengdu/ctuwh/hoteldetail"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_hilton_chenghua_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_hilton_chenghua_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "成都成华希尔顿酒店",
+        "name_en": "Hilton Chengdu Chenghua",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hilton.com/en/hotels/ctucuhi-hilton-chengdu-chenghua/"
+          ]
+        },
+        "official_url": "https://www.hilton.com/en/hotels/ctucuhi-hilton-chengdu-chenghua/",
+        "sources": [
+          "https://www.hilton.com/en/hotels/ctucuhi-hilton-chengdu-chenghua/",
+          "https://www.hilton.com/en/brands/"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：希尔顿全服务或生活方式品牌，按高档处理。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "成华区可安排熊猫基地和城区。",
+        "intro_short_en": "A Chenghua base for an outing to the panda research base.",
+        "intro_long_zh": "希尔顿官网把熊猫基地列作该物业可以前往的去处。若重点在城北，先用英文页核对到店信息。",
+        "intro_long_en": "Choose Chenghua if the panda base is a priority. Use the official property guide to plan travel on the day.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "upscale",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "Hilton",
+          "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.hilton.com/en/hotels/ctucuhi-hilton-chengdu-chenghua/"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_homeinn_chunxi_shuyuan_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_homeinn_chunxi_shuyuan_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "如家·neo（成都春熙路太古里书院街店）",
+        "name_en": "Home Inn neo Chengdu Shuyuan Street",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028014"
+          ]
+        },
+        "official_url": "https://www.bthhotels.com/hotel/028014",
+        "sources": [
+          "https://www.bthhotels.com/hotel/028014",
+          "https://images.bthhotels.com/investmentrelations/reports/A27E7EB0-6C86-43A9-9A79-625C3D0D8FBE.pdf"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：首旅公开年报将如家 NEO 列为经济型。",
+        "subcategory": "hotel",
+        "intro_short_zh": "书院街附近，可安排春熙路购物。",
+        "intro_short_en": "A Shuyuan Street stay for shopping around Chunxi Road.",
+        "intro_long_zh": "首旅物业列明可接待外宾。住书院街一带，想逛春熙路可按门店页确认地铁出口和位置。",
+        "intro_long_en": "Use the Shuyuan Street name when choosing among Chunxi Road branches. The operator confirms foreign guest reception for this property.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "economy",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": null,
+          "evidence_zh": "首旅如家同一门店公开页明确标记接待外宾。",
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028014"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_homeinn_fuqin_night_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_homeinn_fuqin_night_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "如家·neo（成都宽窄巷子抚琴夜市店）",
+        "name_en": "Home Inn neo Chengdu Fuqin Night Market",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "金牛区一环路西三段128号",
+        "address_en": null,
+        "district_zh": "金牛区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.bthhotels.com/wap/HotelInfo/028004?pt=info"
+          ]
+        },
+        "official_url": "https://www.bthhotels.com/wap/HotelInfo/028004?pt=info",
+        "sources": [
+          "https://www.bthhotels.com/wap/HotelInfo/028004?pt=info",
+          "https://images.bthhotels.com/investmentrelations/reports/A27E7EB0-6C86-43A9-9A79-625C3D0D8FBE.pdf"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：首旅年报列如家 NEO 为经济型。",
+        "subcategory": "hotel",
+        "intro_short_zh": "靠抚琴地铁站，可安排夜市和市西行程。",
+        "intro_short_en": "Near Fuqin for the market and western Chengdu outings.",
+        "intro_long_zh": "一环路西三段门店适合逛抚琴和周边老街。首旅官网给出物业位置并明确接待外宾。",
+        "intro_long_en": "Choose the Fuqin branch when your day includes the market or nearby lanes. The chain publishes its guest reception policy.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "economy",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": null,
+          "evidence_zh": "首旅如家同一门店公开页明确标记接待外宾。",
+          "evidence": [
+            "https://www.bthhotels.com/wap/HotelInfo/028004?pt=info"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_homeinn_huapaifang_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_homeinn_huapaifang_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "backup",
+        "name_zh": "如家·neo（成都宽窄巷子花牌坊店）",
+        "name_en": "Home Inn neo Chengdu Huapaifang Metro",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028030"
+          ]
+        },
+        "official_url": "https://www.bthhotels.com/hotel/028030",
+        "sources": [
+          "https://www.bthhotels.com/hotel/028030",
+          "https://images.bthhotels.com/investmentrelations/reports/A27E7EB0-6C86-43A9-9A79-625C3D0D8FBE.pdf"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：首旅公开年报将如家 NEO 列为经济型。",
+        "subcategory": "hotel",
+        "intro_short_zh": "花牌坊地铁方向的经济型备选。",
+        "intro_short_en": "An economy branch near Huapaifang metro in Chengdu.",
+        "intro_long_zh": "首旅分店页确认花牌坊门店接待外宾。可用完整门店名称核对住宿位置。",
+        "intro_long_en": "Use the full branch name to find a place around Huapaifang. The chain identifies the property as accepting foreign guests.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "economy",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": null,
+          "evidence_zh": "首旅如家同一门店公开页明确标记接待外宾。",
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028030"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_homeinn_wenshu_zhengfu_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_homeinn_wenshu_zhengfu_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "如家·neo（成都正府街文殊院店）",
+        "name_en": "Home Inn neo Chengdu Wenshu Monastery",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "青羊区照壁巷11号",
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028001"
+          ]
+        },
+        "official_url": "https://www.bthhotels.com/hotel/028001",
+        "sources": [
+          "https://www.bthhotels.com/hotel/028001",
+          "https://images.bthhotels.com/investmentrelations/reports/A27E7EB0-6C86-43A9-9A79-625C3D0D8FBE.pdf"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：首旅公开年报将如家 NEO 列为经济型。",
+        "subcategory": "hotel",
+        "intro_short_zh": "青羊区照壁巷，可安排文殊院行程。",
+        "intro_short_en": "A Zhaobi Lane stay for a visit to Wenshu Monastery.",
+        "intro_long_zh": "酒店在照壁巷11号。想逛文殊院及周边街区可用该门牌核对店名，首旅说明可接待外宾。",
+        "intro_long_en": "Look for the branch on Zhaobi Lane for a walk around Wenshu Monastery. The chain lists this location as accepting foreign guests.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "economy",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": null,
+          "evidence_zh": "首旅如家同一门店公开页明确标记接待外宾。",
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028001"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_homeinn_xinnanmen_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_homeinn_xinnanmen_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "backup",
+        "name_zh": "如家·neo（成都新南门地铁站店）",
+        "name_en": "Home Inn neo Chengdu Xinnanmen Metro",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "武侯区南台路8号",
+        "address_en": null,
+        "district_zh": "武侯区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028005"
+          ]
+        },
+        "official_url": "https://www.bthhotels.com/hotel/028005",
+        "sources": [
+          "https://www.bthhotels.com/hotel/028005",
+          "https://images.bthhotels.com/investmentrelations/reports/A27E7EB0-6C86-43A9-9A79-625C3D0D8FBE.pdf",
+          "https://www.bthhotels.com/Hotel/028005?ActivityCode=Act2209201&qd=20220922&referId=20220922"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：首旅公开年报将如家 NEO 列为经济型。",
+        "subcategory": "hotel",
+        "intro_short_zh": "新南门方向的地铁和巴士接驳备选。",
+        "intro_short_en": "A Xinnanmen branch for metro and coach connections.",
+        "intro_long_zh": "酒店在南台路8号，靠新南门集散点。首旅明确接待外宾，可按准确门牌定位。",
+        "intro_long_en": "Check the Nantai Road address if you’re planning to use the Xinnanmen transport area. The chain lists foreign guest reception.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "economy",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": null,
+          "evidence_zh": "首旅如家同一门店公开页明确标记接待外宾。",
+          "evidence": [
+            "https://www.bthhotels.com/hotel/028005"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
       "id": "pl_cd_huaerdaofu",
       "source_file": "C8/chengdu-hotel.json",
       "status": "pending",
@@ -4097,6 +6321,148 @@
       "flags": []
     },
     {
+      "id": "pl_cd_huaxi_kunchong",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_huaxi_kunchong",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "成都华希昆虫博物馆",
+        "name_en": "Chengdu Huaxi Insect Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "都江堰市青城山镇青城大道一号",
+        "address_en": null,
+        "district_zh": "都江堰市",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "museum",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "昆虫标本适合按外形和栖息地观察",
+        "intro_short_en": "Insect specimens reveal differences in form and habitat",
+        "intro_long_zh": "昆虫标本适合按外形和栖息地观察。亲子同行可以先找自己熟悉的昆虫，再看展览里的罕见类群。",
+        "intro_long_en": "Insect specimens reveal differences in form and habitat. Start with familiar insects before looking at less common groups.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_hyatt_centric_ring_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_hyatt_centric_ring_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "backup",
+        "name_zh": "成都光环凯悦尚萃酒店",
+        "name_en": "Hyatt Centric The Ring Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/faqs"
+          ]
+        },
+        "official_url": "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/faqs",
+        "sources": [
+          "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/faqs",
+          "https://www.hyatt.com/en-US/destinations/chinese-mainland",
+          "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：凯悦将这家 Centric 物业定位为高档，归入高档。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "靠东大路地铁站，也可去成都东站。",
+        "intro_short_en": "Near Dongdalu metro for an onward train from Chengdu East.",
+        "intro_long_zh": "凯悦官方问答给出东大路站到成都东站方向。若要从成都东站继续旅行，可用这家作为市区备选。",
+        "intro_long_en": "Check the hotel’s Dongdalu directions if your train departs from Chengdu East. The two locations are linked by metro.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "upscale",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "World of Hyatt",
+          "evidence_zh": "World of Hyatt 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/faqs"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
       "id": "pl_cd_ifs_chengdu_retail",
       "source_file": "C8/chengdu-shopping.json",
       "status": "pending",
@@ -4159,6 +6525,154 @@
         "external_used": false
       },
       "flags": []
+    },
+    {
+      "id": "pl_cd_intercon_centurycity_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_intercon_centurycity_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "成都世纪城天堂洲际大饭店",
+        "name_en": "InterContinental Century City Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuha/hoteldetail"
+          ]
+        },
+        "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuha/hoteldetail",
+        "sources": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuha/hoteldetail",
+          "https://www.ihgplc.com/en/our-brands"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：洲际 Luxury & Lifestyle 组合。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "世纪城大道，可安排成都南部出游。",
+        "intro_short_en": "On Century City Boulevard for a south Chengdu itinerary.",
+        "intro_long_zh": "洲际将环球中心列作附近去处。想在成都南部停留时，可用世纪城大道88号区分同集团其他物业。",
+        "intro_long_en": "Use the Century City Boulevard address for this InterContinental. The English hotel guide lists the Global Center as a local option.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "luxury",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "IHG One Rewards",
+          "evidence_zh": "IHG One Rewards 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuha/hoteldetail"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_intercon_globalcenter_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_intercon_globalcenter_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "backup",
+        "name_zh": "成都环球中心天堂洲际大饭店",
+        "name_en": "InterContinental Chengdu Global Center",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuic/hoteldetail"
+          ]
+        },
+        "official_url": "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuic/hoteldetail",
+        "sources": [
+          "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuic/hoteldetail",
+          "https://www.ihgplc.com/en/our-brands"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：洲际 Luxury & Lifestyle 组合。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "环球中心内，方便安排购物与室内活动。",
+        "intro_short_en": "A hotel inside the Global Center for indoor shopping and leisure.",
+        "intro_long_zh": "洲际官网说酒店与环球中心的购物、室内休闲相邻。适合想把南部行程集中在同一片区的旅客。",
+        "intro_long_en": "Choose this address if you want shopping and other indoor options under the same roof. The hotel is inside the Global Center.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "luxury",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "IHG One Rewards",
+          "evidence_zh": "IHG One Rewards 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.ihg.com/intercontinental/hotels/us/en/chengdu/ctuic/hoteldetail"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
     },
     {
       "id": "pl_cd_jianchuan",
@@ -4491,7 +7005,8 @@
           "錦里"
         ],
         "aliases_en": [
-          "Jinli"
+          "Jinli",
+          "Jinli Gujie"
         ],
         "address_zh": null,
         "address_en": null,
@@ -4570,8 +7085,73 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q6202606",
           "kind": "published_traditional"
+        },
+        {
+          "alias": "Jinli Gujie",
+          "lang": "en",
+          "url": "https://en.wikipedia.org/wiki/Jinli",
+          "kind": "label"
         }
       ]
+    },
+    {
+      "id": "pl_cd_jinsha_chunxi_gifts",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_jinsha_chunxi_gifts",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "金沙文创春熙店",
+        "name_en": "Jinsha Cultural and Creative Chunxi Store",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/column_167323354598747/4646"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/column_167323354598747/4646",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/column_167323354598747/4646"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "specialty_store",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "春熙路选金沙遗址主题纪念品。",
+        "intro_short_en": "Jinsha archaeology gifts on Chunxi Road.",
+        "intro_long_zh": "店里的礼品借用古蜀遗物造型，例如面具杯和金箔蛙纹样饰物。适合想选小件成都礼物的人。",
+        "intro_long_en": "Browse cups inspired by ancient masks, frog-pattern ornaments and music boxes drawn from Jinsha artefacts."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 19,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_jinsha_yizhi",
@@ -4683,6 +7263,126 @@
           "kind": "published_traditional"
         }
       ]
+    },
+    {
+      "id": "pl_cd_juancheng_deyuan_douban",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_juancheng_deyuan_douban",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "鹃城牌郫县豆瓣德源门店",
+        "name_en": "Juancheng Douban Shop (Deyuan)",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "菁蓉镇红旗大道北段20–28号天虎动力一楼",
+        "address_en": null,
+        "district_zh": "郫都区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.pxdb.com/companynews/1154.html"
+          ]
+        },
+        "official_url": "https://www.pxdb.com/companynews/1154.html",
+        "sources": [
+          "https://www.pxdb.com/companynews/1154.html",
+          "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/297aa68fc6ec42eda355421d0c6f0bcd"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "old_brand",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "郫都德源的鹃城牌豆瓣直营店。",
+        "intro_short_en": "A Juancheng shop for Pixian broad bean paste in Deyuan.",
+        "intro_long_zh": "可以看郫县豆瓣和调味蘸料。品牌今年公布了德源直营点地址，适合顺路选购川菜调料。",
+        "intro_long_en": "The producer lists this Deyuan shop. Look for Pixian douban, the fermented broad bean paste used in Sichuan cooking."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 26,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_juancheng_kuanzhai_douban",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_juancheng_kuanzhai_douban",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "backup",
+        "name_zh": "鹃城牌郫县豆瓣文化体验店（宽巷子）",
+        "name_en": "Juancheng Douban Store (Wide Alley)",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "宽巷子3号附1号",
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://m.thepaper.cn/newsDetail_forward_16386108"
+          ]
+        },
+        "official_url": "https://m.thepaper.cn/newsDetail_forward_16386108",
+        "sources": [
+          "https://m.thepaper.cn/newsDetail_forward_16386108",
+          "https://www.pxdb.com/companynews/858.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "old_brand",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "宽巷子豆瓣文化体验门店线索。",
+        "intro_short_en": "A Pixian douban shop formerly announced in Wide Alley.",
+        "intro_long_zh": "开店资料给出宽巷子三号附一号。当前零售门店和地址仍需品牌确认。",
+        "intro_long_en": "An opening announcement gave a Wide Alley address. Verify that this branch still serves visitors before going."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 18,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_jushe",
@@ -5321,6 +8021,73 @@
       "flags": []
     },
     {
+      "id": "pl_cd_lijieren",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_lijieren",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "李劼人故居纪念馆",
+        "name_en": "Li Jieren Former Residence Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "四川省成都市锦江区菱窠西路70号",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "museum",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "旧住宅用于介绍成都作家的生平",
+        "intro_short_en": "A former home presents the life of a Chengdu writer",
+        "intro_long_zh": "旧住宅用于介绍成都作家的生平。可先看生活空间，再看展出的照片和文献。",
+        "intro_long_en": "A former home presents the life of a Chengdu writer. Look at the living spaces before exploring the displays on the writer's work.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_lingdijiayueli",
       "source_file": "C8/chengdu-hotel.json",
       "status": "pending",
@@ -5748,6 +8515,65 @@
       "flags": []
     },
     {
+      "id": "pl_cd_lufang_centre_retail",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_lufang_centre_retail",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "backup",
+        "name_zh": "麓坊中心",
+        "name_en": "Lufang Centre",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://abazhou.gov.cn/abazhou/c101955/202611/877c9745c92d414cae326c9d5409d72f.shtml"
+          ]
+        },
+        "official_url": "https://abazhou.gov.cn/abazhou/c101955/202611/877c9745c92d414cae326c9d5409d72f.shtml",
+        "sources": [
+          "https://abazhou.gov.cn/abazhou/c101955/202611/877c9745c92d414cae326c9d5409d72f.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "mall",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "麓湖社区商铺，有地方农产市集记录。",
+        "intro_short_en": "A Luhu shopping centre that has hosted regional produce markets.",
+        "intro_long_zh": "阿坝州记录了在麓湖社区举办的地方产品活动。活动为单期，常设门店组合待核。",
+        "intro_long_en": "An Aba government report documents a local-food market here. Check the regular shops and any new market dates."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 11,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_luhu",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -5921,7 +8747,9 @@
         "name_zh": "洛带古镇",
         "name_en": "Luodai Ancient Town",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Luodai Hakka Town"
+        ],
         "address_zh": "成都市龙泉驿区洛镇府兴街132号",
         "address_en": null,
         "district_zh": "龙泉驿区",
@@ -5979,7 +8807,145 @@
         "ticket.price_cny: Codex could not confirm it from an official page; check by hand",
         "ticket.booking: Codex could not confirm it from an official page; check by hand",
         "official_url: Codex could not confirm it from an official page; check by hand"
+      ],
+      "alias_evidence": [
+        {
+          "alias": "Luodai Hakka Town",
+          "lang": "en",
+          "url": "https://zouzou.app/en/cities/chengdu",
+          "kind": "discovery"
+        }
       ]
+    },
+    {
+      "id": "pl_cd_m_loop_museum_cafe",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_m_loop_museum_cafe",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "成都博物馆 M-LOOP 咖啡厅",
+        "name_en": "M-LOOP Café at Chengdu Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.cdmuseum.com/xinwen/202602/4266.html"
+          ]
+        },
+        "official_url": "https://www.cdmuseum.com/xinwen/202602/4266.html",
+        "sources": [
+          "https://www.cdmuseum.com/xinwen/202602/4266.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "cafe",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "逛完成博可试青花椒美式。",
+        "intro_short_en": "Try a Sichuan pepper Americano at Chengdu Museum.",
+        "intro_long_zh": "成都博物馆把青花椒和咖啡配在一起，甜品则借用了馆藏石犀的造型。",
+        "intro_long_en": "After the galleries, look for the numbing green Sichuan pepper Americano or a dessert shaped like the museum’s stone rhinoceros.",
+        "cuisine_zh": "咖啡茶饮",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_mao_wu_canteen",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_mao_wu_canteen",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "茅屋大酒店餐厅",
+        "name_en": "Mao Wu Da Jiu Dian Restaurant",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "地道川菜，适合分着吃。",
+        "intro_short_en": "Sichuan cooking to share with your group.",
+        "intro_long_zh": "成都城市英文美食指南将这家列为川菜餐厅。这里的收录对象是餐馆。",
+        "intro_long_en": "GoChengdu lists this as a Sichuan restaurant. Treat it as a meal stop with friends.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_mawangzi_jinjiang",
@@ -6047,6 +9013,154 @@
         "external_used": false
       },
       "flags": []
+    },
+    {
+      "id": "pl_cd_mercure_shuawa_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_mercure_shuawa_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "成都春熙太古里美居酒店",
+        "name_en": "Mercure Chengdu Chunxi Taikoo Li",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://all.accor.com/hotel/B1Y3/index.en.shtml"
+          ]
+        },
+        "official_url": "https://all.accor.com/hotel/B1Y3/index.en.shtml",
+        "sources": [
+          "https://all.accor.com/hotel/B1Y3/index.en.shtml",
+          "https://group.accor.com/en/news-stories/midscale-economy-brands-novotel-mercure-ibis"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：雅高中档诺富特及美居系列。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "暑袜北街，方便安排春熙路与太古里。",
+        "intro_short_en": "A Shuawa Road hotel for Chunxi Road and Taikoo Li.",
+        "intro_long_zh": "酒店英文页列有锦江区物业位置和春熙路地铁接驳。适合将中心区购物放在同一次行程的人。",
+        "intro_long_en": "Use the Shuawa Road address to identify this property. Accor lists the nearby Chunxi Road metro options.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "midscale",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "ALL Accor",
+          "evidence_zh": "ALL Accor 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://all.accor.com/hotel/B1Y3/index.en.shtml"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
+      "id": "pl_cd_mercure_tianfu_square_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_mercure_tianfu_square_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "backup",
+        "name_zh": "成都春熙路天府广场美居酒店",
+        "name_en": "Mercure Chengdu Chunxi Road Tianfu Square",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": "61 East Renmin Road, Jinjiang District, Chengdu",
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://all.accor.com/hotel/C2I5/index.en.shtml"
+          ]
+        },
+        "official_url": "https://all.accor.com/hotel/C2I5/index.en.shtml",
+        "sources": [
+          "https://all.accor.com/hotel/C2I5/index.en.shtml",
+          "https://group.accor.com/en/news-stories/midscale-economy-brands-novotel-mercure-ibis"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：雅高中档诺富特及美居系列。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "人民东路，靠天府广场地铁换乘。",
+        "intro_short_en": "Near Tianfu Square metro on Renmin East Road.",
+        "intro_long_zh": "雅高官网列人民东路61号，并指明天府广场地铁站。适合计划多次坐地铁往返市中心的游客。",
+        "intro_long_en": "Use the Renmin East Road address to distinguish it from the other Chunxi Mercure. Accor lists Tianfu Square metro.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "midscale",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "ALL Accor",
+          "evidence_zh": "ALL Accor 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://all.accor.com/hotel/C2I5/index.en.shtml"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 34,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
     },
     {
       "id": "pl_cd_mingting_fandian",
@@ -6180,7 +9294,7 @@
     {
       "id": "pl_cd_mixun_chashi",
       "source_file": "C8/chengdu-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_mixun_chashi",
         "city": "chengdu",
@@ -6237,6 +9351,71 @@
           "confidence": 12,
           "sources": 10,
           "complete": 7,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_old_courtyard_37_wontons",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_old_courtyard_37_wontons",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "37号老院坝抄手",
+        "name_en": "No. 37 Lao Yuan Ba Chao Shou",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_snack",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "以川式抄手为招牌。",
+        "intro_short_en": "Try chao shou, Sichuan-style wontons.",
+        "intro_long_zh": "适合第一次尝成都抄手的人。抄手是当地馄饨的叫法，可以单独安排成一顿。",
+        "intro_long_en": "Chao shou are Sichuan wontons. Stop for a bowl if this is your first time trying them.",
+        "cuisine_zh": "地方小吃",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
           "amap": 0
         },
         "external_used": false
@@ -6373,6 +9552,73 @@
           "confidence": 12,
           "sources": 5,
           "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_pengjiazhen",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_pengjiazhen",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "backup",
+        "name_zh": "彭家珍大将军专祠纪念馆",
+        "name_en": "Peng Jiazhen Memorial Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市青白江区城厢镇公园路26号",
+        "address_en": null,
+        "district_zh": "青白江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "museum",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "青白江小型纪念场所结合老建筑展示",
+        "intro_short_en": "A memorial in Qingbaijiang occupies historic buildings",
+        "intro_long_zh": "青白江小型纪念场所结合老建筑展示。查看开放院落，从房间布局和历史资料两方面了解旧址。",
+        "intro_long_en": "A memorial in Qingbaijiang occupies historic buildings. Explore any open courts and use the displays to understand the original rooms.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
           "amap": 0
         },
         "external_used": false
@@ -6613,6 +9859,73 @@
           "confidence": 12,
           "sources": 10,
           "complete": 7,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_qinglonghu",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_qinglonghu",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "青龙湖湿地公园",
+        "name_en": "Qinglong Lake Wetland Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://www.tianfugreenroad.com/project-view.aspx?id=18&t=6"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "park",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "城东湿地有开阔水面和公共步道",
+        "intro_short_en": "Open water and public paths spread across a wetland east of the center",
+        "intro_long_zh": "城东湿地有开阔水面和公共步道。按往返交通选岸线，短走也能看水鸟与绿地。",
+        "intro_long_en": "Open water and public paths spread across a wetland east of the center. Choose an accessible shore path for a short walk with views across the water.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 18,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 1,
           "amap": 0
         },
         "external_used": false
@@ -6921,6 +10234,71 @@
       "flags": []
     },
     {
+      "id": "pl_cd_ren_ren_jiaozi",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_ren_ren_jiaozi",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "人仁水饺",
+        "name_en": "Ren Ren Shui Jiao",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_snack",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "用一餐水饺认识当地小吃。",
+        "intro_short_en": "A quick Sichuan dumpling meal.",
+        "intro_long_zh": "这家以水饺为主，适合想试另一种成都面食，又不需要点整桌菜的旅客。",
+        "intro_long_en": "Order Sichuan-style jiaozi for a quick meal between sightseeing stops.",
+        "cuisine_zh": "地方小吃",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_renmin_gongyuan",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -7032,6 +10410,198 @@
           "kind": "wikipedia"
         }
       ]
+    },
+    {
+      "id": "pl_cd_resonance_lakeside_books",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_resonance_lakeside_books",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "浮响书店",
+        "name_en": "Resonance Bookstore",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0803/6a7081b04465eb1b3549be1d.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0803/6a7081b04465eb1b3549be1d.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0803/6a7081b04465eb1b3549be1d.shtml",
+          "https://www.gochengdu.cn/en/article/city_services_/4844"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "specialty_store",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "湖边书店，有专门的成都主题选书。",
+        "intro_short_en": "A lakeside bookshop with a section about Chengdu.",
+        "intro_long_zh": "原湖畔书店翻新后改名浮响。对城市感兴趣的旅客可看成都主题选书，另有童书分区。",
+        "intro_long_en": "The renovated former Lakeside Bookstore sets aside space for books on Chengdu and for children’s reading."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 24,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_ring_cafe_249",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_ring_cafe_249",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "Cafe 249",
+        "name_en": "Cafe 249 at Hyatt Centric The Ring Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "通源街229号",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining"
+          ]
+        },
+        "official_url": "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
+        "sources": [
+          "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
+          "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "western",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "光环凯悦尚萃的餐厅，提供素食选项。",
+        "intro_short_en": "A hotel café with vegetarian options listed by Hyatt.",
+        "intro_long_zh": "酒店官网确认 Cafe 249 可提供素食选项。和不吃素的旅伴一起找餐厅时，可以先核对菜单。",
+        "intro_long_en": "Pick Cafe 249 when your party needs both standard dishes and vegetarian choices. Hyatt’s FAQ confirms the latter.",
+        "cuisine_zh": "国际餐饮",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": true,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 26,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_ring_dongda_333",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_ring_dongda_333",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "东大333中餐厅",
+        "name_en": "Dongda 333",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "通源街229号7层",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining"
+          ]
+        },
+        "official_url": "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
+        "sources": [
+          "https://www.hyatt.com/hyatt-centric/en-US/ctuct-hyatt-centric-the-ring-chengdu/dining",
+          "https://www.hyatt.com/hyatt-centric/zh-CN/ctuct-hyatt-centric-the-ring-chengdu/faqs"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "东大路旁吃川菜，官方确认有素食选项。",
+        "intro_short_en": "Sichuan cooking with vegetarian options confirmed by Hyatt.",
+        "intro_long_zh": "光环凯悦尚萃在餐厅页建议提前预订，并在常见问题页确认有素菜。对忌口有严格要求时，可请餐厅核对具体菜单。",
+        "intro_long_en": "Hyatt confirms vegetarian options and recommends reserving this terrace-side Sichuan restaurant. Ask about your exact dietary requirements before you order.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": true,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 26,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_rongleyuan_wenshu",
@@ -7173,6 +10743,73 @@
       ]
     },
     {
+      "id": "pl_cd_sansheng_huaxiang",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_sansheng_huaxiang",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "三圣花乡",
+        "name_en": "Sansheng Flower Village",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市锦江区三圣街道",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "street",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "成都东南的花木产区可以在公共路短逛",
+        "intro_short_en": "Public lanes pass flower-growing areas southeast of central Chengdu",
+        "intro_long_zh": "成都东南的花木产区可以在公共路短逛。村落与小园分散，选一段主路看花木和庭院。",
+        "intro_long_en": "Public lanes pass flower-growing areas southeast of central Chengdu. Choose one lane to see the planting areas and courtyards.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_sanzhier_yulinnan",
       "source_file": "C8/chengdu-food.json",
       "status": "pending",
@@ -7303,6 +10940,81 @@
       "flags": []
     },
     {
+      "id": "pl_cd_sheraton_lido_cd_extra",
+      "source_file": "C8/chengdu-hotel-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_sheraton_lido_cd_extra",
+        "city": "chengdu",
+        "category": "hotel",
+        "tier": "main",
+        "name_zh": "成都天府丽都喜来登饭店",
+        "name_en": "Sheraton Chengdu Lido Hotel",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/"
+          ]
+        },
+        "official_url": "https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/",
+        "sources": [
+          "https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/",
+          "https://www.marriott.com/en-us/brands.mi",
+          "https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/experiences/"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "high",
+        "notes": "分档依据：万豪 Premium。",
+        "subcategory": "international_brand",
+        "intro_short_zh": "成都中心区，可排天府广场与春熙路。",
+        "intro_short_en": "A central hotel for Tianfu Square and Chunxi Road.",
+        "intro_long_zh": "万豪周边资料列有天府广场、太古里及武侯祠。适合在地铁接驳基础上分段安排老城游览。",
+        "intro_long_en": "Use the English local guide to combine city-center attractions. The hotel lists both Tianfu Square and Chunxi Road.",
+        "star": null,
+        "price_band": null,
+        "hotel_class": "upscale",
+        "accepts_foreigners": true,
+        "foreign_service": {
+          "english_front_desk": null,
+          "foreign_guest_share": null,
+          "foreign_guest_experience": null,
+          "international_brand": "Marriott Bonvoy",
+          "evidence_zh": "Marriott Bonvoy 英文官网列出同一门店的入住信息与直订。",
+          "evidence": [
+            "https://www.marriott.com/en-us/hotels/ctuls-sheraton-chengdu-lido-hotel/overview/"
+          ]
+        }
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 33,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 20,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "no price band: it cannot enter the library until the operator's own page gives a rate"
+      ]
+    },
+    {
       "id": "pl_cd_shibijia_kuanzhai_shop",
       "source_file": "C8/chengdu-shopping.json",
       "status": "pending",
@@ -7359,6 +11071,138 @@
           "confidence": 4,
           "sources": 10,
           "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_shiyue_yaoyue_taiping",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_shiyue_yaoyue_taiping",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "backup",
+        "name_zh": "释玥·邀玥餐厅",
+        "name_en": "Yaoyue Restaurant at Shiyue",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "太平街道桃源村8组88号",
+        "address_en": null,
+        "district_zh": "天府新区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2024/0731/2435099.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2024/0731/2435099.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2024/0731/2435099.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "太平街道竹林旁的川味与融合菜。",
+        "intro_short_en": "A Taiping dining lead mixing Sichuan and other cooking styles.",
+        "intro_long_zh": "城市文旅资料曾介绍桃源村的竹林餐厅及其干烧鱼。到访前需查当天运营和交通。",
+        "intro_long_en": "The city’s guide describes a bamboo setting and Sichuan-style fish in Taoyuan Village. Check that the kitchen is taking diners before heading out.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 13,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_shouan_huamu",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_shouan_huamu",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "backup",
+        "name_zh": "寿安花木编艺公园",
+        "name_en": "Shou'an Plant Weaving Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市温江区寿安镇天星街138号",
+        "address_en": null,
+        "district_zh": "温江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "experience",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "温江的花木园以整形与编艺为主题",
+        "intro_short_en": "A garden in Wenjiang features shaped and woven plants",
+        "intro_long_zh": "温江的花木园以整形与编艺为主题。可先浏览公开园路，手作活动和开放时间另行查询。",
+        "intro_long_en": "A garden in Wenjiang features shaped and woven plants. Start on public paths and check whether any hands-on activities are running.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
           "amap": 0
         },
         "external_used": false
@@ -7782,6 +11626,73 @@
       ]
     },
     {
+      "id": "pl_cd_sichuan_hangkong",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_sichuan_hangkong",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "四川航空科技馆",
+        "name_en": "Sichuan Aviation Science Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "彭州市丽春镇航飞大道529号",
+        "address_en": null,
+        "district_zh": "彭州市",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "experience",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "航空主题展项适合作为独立家庭行程",
+        "intro_short_en": "Aviation exhibits make a separate outing for families",
+        "intro_long_zh": "航空主题展项适合作为独立家庭行程。出行前确认休馆日和可体验展项是否开放。",
+        "intro_long_en": "Aviation exhibits make a separate outing for families. Check opening days and the availability of interactive exhibits before leaving.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_sichuan_kejiguan",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -7857,6 +11768,143 @@
           "kind": "redirect"
         }
       ]
+    },
+    {
+      "id": "pl_cd_sichuan_yiyuan",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_sichuan_yiyuan",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "backup",
+        "name_zh": "四川易园园林艺术博物馆",
+        "name_en": "Sichuan Yiyuan Garden Art Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市金牛区金泉路8号",
+        "address_en": null,
+        "district_zh": "金牛区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "museum",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "园林场景可观察石材与院落的组合",
+        "intro_short_en": "Garden settings illustrate how stone and courtyards work together",
+        "intro_long_zh": "园林场景可观察石材与院落的组合。参观方式以运营方公告为准，按当天开放范围行走。",
+        "intro_long_en": "Garden settings illustrate how stone and courtyards work together. Follow the operator's access notices when choosing where to walk.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_sichuandaxue_bowuguan",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_sichuandaxue_bowuguan",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "四川大学博物馆",
+        "name_en": "Sichuan University Museum",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": "https://sum.scu.edu.cn/cgdl.htm",
+        "sources": [
+          "https://sum.scu.edu.cn/cgdl.htm",
+          "https://sum.scu.edu.cn/cgdl/zxdp.htm"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "museum",
+        "hours_zh": "周二至周日 09:00–17:00，16:30 停止入馆；周一闭馆，法定节假日除外。",
+        "hours_source": "https://sum.scu.edu.cn/cgdl.htm",
+        "ticket": {
+          "booking": "required",
+          "passport_required": null,
+          "price_cny": 30,
+          "closed_weekdays": [
+            1
+          ],
+          "booking_channel_zh": "四川大学博物馆官方小程序",
+          "booking_url": "https://sum.scu.edu.cn/cgdl/zxdp.htm"
+        },
+        "intro_short_zh": "器物展和地方考古可按主题参观",
+        "intro_short_en": "Artifacts and regional archaeology fill several museum galleries",
+        "intro_long_zh": "器物展和地方考古可按主题参观。用馆方预约指引确认入口，再按感兴趣的时期逛展。",
+        "intro_long_en": "Artifacts and regional archaeology fill several museum galleries. Use the museum's directions and choose a period or theme to explore.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 26,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_sisyphe_waterworks_1946",
@@ -8124,7 +12172,7 @@
     {
       "id": "pl_cd_tfu",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_tfu",
         "city": "chengdu",
@@ -8194,6 +12242,66 @@
       "flags": []
     },
     {
+      "id": "pl_cd_the_ring_chengdu_mall",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_the_ring_chengdu_mall",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "成都光环购物公园",
+        "name_en": "The Ring Chengdu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://5b3.cscec.com/5b3/xwzx/zyxw/202407/3805699.html"
+          ]
+        },
+        "official_url": "https://5b3.cscec.com/5b3/xwzx/zyxw/202407/3805699.html",
+        "sources": [
+          "https://5b3.cscec.com/5b3/xwzx/zyxw/202407/3805699.html",
+          "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "mall",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "锦江区带空中花园的购物中心。",
+        "intro_short_en": "A Jinjiang mall with gardens and raised walkways.",
+        "intro_long_zh": "购物中心把店铺与屋顶花园、连廊放在一起。想购物又想在室外透气，可以安排同一站。",
+        "intro_long_en": "Combine shopping with time outdoors in this Jinjiang mall’s rooftop garden and elevated walkways."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 24,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_thehall_taiguli",
       "source_file": "C8/chengdu-food.json",
       "status": "pending",
@@ -8256,6 +12364,125 @@
           "confidence": 12,
           "sources": 10,
           "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_tianfu_art_park_lakeside_design_market",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_tianfu_art_park_lakeside_design_market",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "backup",
+        "name_zh": "天府艺术公园湖畔艺术集",
+        "name_en": "Tianfu Art Park Lakeside Design Market",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0330/69c9c1f83a56c94052c69643.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0330/69c9c1f83a56c94052c69643.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2026/0330/69c9c1f83a56c94052c69643.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "market",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "湖边插画、手作市集，下一期时间待核。",
+        "intro_short_en": "A lakeside market for illustration and crafts when programmed.",
+        "intro_long_zh": "文旅报道过原创插画和手作饰品摊位。已经结束的期次不作常设，需看主办方新排期。",
+        "intro_long_en": "Past editions featured original illustration and handmade accessories. Look for a new event date before planning a visit."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 11,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_tianfu_arts_shopping_waterfront",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_tianfu_arts_shopping_waterfront",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "backup",
+        "name_zh": "天府艺术公园商业水街",
+        "name_en": "Tianfu Art Park Shopping Waterfront",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2024/0829/2440173.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2024/0829/2440173.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2024/0829/2440173.shtml",
+          "https://news.chengdu.cn/2026/0330/69c9c1f83a56c94052c69643.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "market",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "艺术公园的文创小店和水边商铺。",
+        "intro_short_en": "Gallery shops and waterfront retail in Tianfu Art Park.",
+        "intro_long_zh": "公园曾公布展馆文创店及商业水街。拟专程购物时，需查当日有哪些展馆店铺营业。",
+        "intro_long_en": "The park has housed gallery shops and a waterfront retail strip. Check which stores are open before making a special trip."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 16,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 10,
+          "complete": 2,
           "amap": 0
         },
         "external_used": false
@@ -8338,6 +12565,72 @@
           "kind": "manual"
         }
       ]
+    },
+    {
+      "id": "pl_cd_tianfu_huangcheng_mosque_hotpot",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_tianfu_huangcheng_mosque_hotpot",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "backup",
+        "name_zh": "清真·天府皇城坝百年牛肉火锅（皇城清真寺旁）",
+        "name_en": "Tianfu Huangchengba Beef Hot Pot (Mosque Branch)",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.cdich.cn/index.php/cms/dbxxm/3229.html"
+          ]
+        },
+        "official_url": "https://www.cdich.cn/index.php/cms/dbxxm/3229.html",
+        "sources": [
+          "https://www.cdich.cn/index.php/cms/dbxxm/3229.html",
+          "https://www.jintangjiang.cn/v_detail-50830.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": "非遗记录确认清真技艺；这家分店的品牌标牌和运营状态需另核，清真字段暂空。",
+        "subcategory": "hotpot",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "清真牛肉火锅线索，行前复核门店。",
+        "intro_short_en": "Beef hot pot by Huangcheng Mosque. Verify the branch before visiting.",
+        "intro_long_zh": "成都非遗中心有皇城坝清真牛肉火锅技艺记录。清真寺旁门店的当天牌示和营业渠道仍应复核。",
+        "intro_long_en": "The city’s heritage centre documents this halal hot pot tradition. The precise outlet and its current dining arrangements need a fresh check.",
+        "cuisine_zh": "川式火锅",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 17,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 10,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_tianfu_meishuguan",
@@ -8624,6 +12917,71 @@
       "flags": []
     },
     {
+      "id": "pl_cd_tianyuan_yinxiang_huayang",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_tianyuan_yinxiang_huayang",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "backup",
+        "name_zh": "田园印象（华阳店）",
+        "name_en": "Tianyuan Yinxiang (Huayang)",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "华阳街道滨河路二段201号",
+        "address_en": null,
+        "district_zh": "天府新区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2024/0731/2435099.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2024/0731/2435099.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2024/0731/2435099.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "华阳滨河路旁的成都民俗餐饮。",
+        "intro_short_en": "Chengdu home-style cooking on Huayang’s riverside road.",
+        "intro_long_zh": "文旅介绍把这家定位在华阳滨河路二段。若专程去，先核当天是否按原址营业。",
+        "intro_long_en": "The city visitor programme names this Huayang riverside address. Verify that the restaurant is still operating there before making a special trip.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 13,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_tiexiangsi_shuijie",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -8706,9 +13064,136 @@
       ]
     },
     {
+      "id": "pl_cd_tiexsi_water_street_retail",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_tiexsi_water_street_retail",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "铁像寺水街",
+        "name_en": "Tiexiang Temple Water Street",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes",
+        "sources": [
+          "https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes",
+          "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "market",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "在水街找设计小店和本地伴手礼。",
+        "intro_short_en": "Independent shops along Tiexiang Temple Water Street.",
+        "intro_long_zh": "沿水街逛时，可把购物与散步放在同一站。市级文旅把这里列为成都特色街区。",
+        "intro_long_en": "Browse a Chengdu shopping street laid out along the water. It works as an outdoor break between indoor malls."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 24,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": [
+        "possible duplicate of pl_cd_tiexiangsi_shuijie (same Chinese name)"
+      ]
+    },
+    {
+      "id": "pl_cd_tingxiang_jiangside",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_tingxiang_jiangside",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "backup",
+        "name_zh": "听香汤宴馆",
+        "name_en": "Tingxiang Tangyan Restaurant",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "猛追湾滨河路168号",
+        "address_en": null,
+        "district_zh": "成华区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2024/0731/2435099.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2024/0731/2435099.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2024/0731/2435099.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "猛追湾锦江边的庭院餐厅线索。",
+        "intro_short_en": "A courtyard restaurant lead by the Jinjiang at Mengzhuiwan.",
+        "intro_long_zh": "文旅介绍曾在猛追湾滨河路列出听香汤宴馆。移址和订位情况暂待复核。",
+        "intro_long_en": "The city tourism introduction placed Tingxiang’s courtyard dining rooms beside the Jinjiang. Verify the location and table arrangements first.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 13,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_tivano_taiguli",
       "source_file": "C8/chengdu-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_tivano_taiguli",
         "city": "chengdu",
@@ -8768,6 +13253,73 @@
           "confidence": 12,
           "sources": 10,
           "complete": 7,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_wangcongci",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_wangcongci",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "望丛祠",
+        "name_en": "Wangcong Memorial Temple",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市郫都区郫筒街道望丛中路5号",
+        "address_en": null,
+        "district_zh": "郫都区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "history",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "郫都纪念祠园以水边院落为特色",
+        "intro_short_en": "A memorial temple in Pidu includes courts by the water",
+        "intro_long_zh": "郫都纪念祠园以水边院落为特色。先看中轴与院落，再沿园内公开园路走一圈。",
+        "intro_long_en": "A memorial temple in Pidu includes courts by the water. Look at the main approach and courts before taking a short loop through the grounds.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
           "amap": 0
         },
         "external_used": false
@@ -8841,6 +13393,140 @@
       "flags": []
     },
     {
+      "id": "pl_cd_wangjianglou",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_wangjianglou",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "望江楼公园",
+        "name_en": "Wangjianglou Park",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "武侯区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": "https://www.wangjianglou.com/",
+        "sources": [
+          "https://www.wangjianglou.com/contact.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": "文物区参观须知链接本次返回404，两区开放与文物区成人票价待核。",
+        "subcategory": "history",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "竹林与江边楼阁在城区相接",
+        "intro_short_en": "Bamboo groves surround historic buildings beside the river",
+        "intro_long_zh": "竹林与江边楼阁在城区相接。开放的园路和文物区可能分开管理，先确认自己要走的区域。",
+        "intro_long_en": "Bamboo groves surround historic buildings beside the river. Check access to the route you want, since the grounds and historic buildings can have separate rules.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_wangpingjie",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_wangpingjie",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "望平街",
+        "name_en": "Wangping Street",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "成华区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://www.cq.gov.cn/ywdt/jrcq/202512/t20251205_15213291.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "street",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "锦江旁街角有小店和公开步道",
+        "intro_short_en": "Small shops meet public riverside paths near the Jinjiang",
+        "intro_long_zh": "锦江旁街角有小店和公开步道。沿街到水边短走，饭点人多时挑开敞路段停留。",
+        "intro_long_en": "Small shops meet public riverside paths near the Jinjiang. Walk to the river and look for a wider stretch if the lanes are busy.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 18,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 1,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_waterworks_1946_shops",
       "source_file": "C8/chengdu-shopping.json",
       "status": "pending",
@@ -8902,6 +13588,125 @@
       "flags": []
     },
     {
+      "id": "pl_cd_wenshufang_market_lanes",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_wenshufang_market_lanes",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "文殊坊街区商铺",
+        "name_en": "Wenshufang Shopping Lanes",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes",
+        "sources": [
+          "https://news.chengdu.cn/2026/0621/6a38045ccfd50212c36e9b08.shtml?phone=yes",
+          "https://news.chengdu.cn/2026/0425/69ecd17b8f007a160c619def.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "market",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "逛文殊院周边的文创与小店。",
+        "intro_short_en": "Local shops in the lanes by Wenshu Monastery.",
+        "intro_long_zh": "把文殊坊的小店和文殊院排在同一趟。街区有文旅零售，各店营业安排不同。",
+        "intro_long_en": "Look around the lanes after visiting Wenshu Monastery. Shop opening times vary across the district."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 24,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 10,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_wenshufang_tianfu_craft_retail",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_wenshufang_tianfu_craft_retail",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "backup",
+        "name_zh": "文殊坊天府曲苑非遗展售",
+        "name_en": "Heritage Craft Retail at Tianfu Quyuan",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.cdich.cn/index.php/cms/zixundongtai/321.html"
+          ]
+        },
+        "official_url": "https://www.cdich.cn/index.php/cms/zixundongtai/321.html",
+        "sources": [
+          "https://www.cdich.cn/index.php/cms/zixundongtai/321.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "low",
+        "notes": null,
+        "subcategory": "specialty_store",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "非遗展售线索，有蜀锦和竹编记录。",
+        "intro_short_en": "A heritage craft market lead for brocade and bamboo work.",
+        "intro_long_zh": "成都非遗中心记载曲苑曾展售蜀锦、银花丝和竹编等。固定展售安排和入口仍待复核。",
+        "intro_long_en": "The city’s heritage centre documented brocade, silver filigree and bamboo work here. Check whether the crafts are currently on sale."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 11,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 4,
+          "sources": 5,
+          "complete": 2,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_wenshuyuan",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -8915,7 +13720,8 @@
         "aliases_zh": [],
         "aliases_en": [
           "Xinxiang Monastery",
-          "Wenshu Temple (Chengdu)"
+          "Wenshu Temple (Chengdu)",
+          "Wenshu Yuan"
         ],
         "address_zh": null,
         "address_en": null,
@@ -8982,6 +13788,12 @@
           "lang": "en",
           "url": "https://en.wikipedia.org/wiki/Wenshu_Temple_(Chengdu)",
           "kind": "wikipedia"
+        },
+        {
+          "alias": "Wenshu Yuan",
+          "lang": "en",
+          "url": "https://en.wikipedia.org/wiki/Wenshu_Temple_(Chengdu)",
+          "kind": "label"
         }
       ]
     },
@@ -9137,7 +13949,7 @@
     {
       "id": "pl_cd_wuhouci",
       "source_file": "C1/chengdu.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_wuhouci",
         "city": "chengdu",
@@ -9333,6 +14145,71 @@
       "flags": []
     },
     {
+      "id": "pl_cd_xiao_ya_tang_wu",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_xiao_ya_tang_wu",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "小雅堂屋",
+        "name_en": "Xiao Ya Tang Wu",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_restaurant",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "想吃川菜时可安排的一站。",
+        "intro_short_en": "A Sichuan restaurant for a longer meal break.",
+        "intro_long_zh": "和抄手、烧麦等简餐相比，这里适合几个人一起坐下来点川菜。",
+        "intro_long_en": "Plan a meal here when your group has time to sit down and share Sichuan dishes.",
+        "cuisine_zh": "川菜与融合菜",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_xiaonantang_jiaozi",
       "source_file": "C8/chengdu-food.json",
       "status": "pending",
@@ -9391,6 +14268,130 @@
           "confidence": 12,
           "sources": 5,
           "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_xiaoyou_shaomai_qingyang",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_xiaoyou_shaomai_qingyang",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "晓友烧麦（青羊店）",
+        "name_en": "Xiao You Shao Mai (Qingyang)",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.gochengdu.cn/en/article/food/4829"
+          ]
+        },
+        "official_url": "https://www.gochengdu.cn/en/article/food/4829",
+        "sources": [
+          "https://www.gochengdu.cn/en/article/food/4829"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_snack",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "青羊区吃乐山烧麦和豆腐脑。",
+        "intro_short_en": "Leshan-style shaomai and tofu pudding in Qingyang.",
+        "intro_long_zh": "这里在成都做乐山小吃，除了烧麦，还有豆腐脑和骨汤蒸饺。",
+        "intro_long_en": "Try steamed shaomai alongside tofu pudding for a taste of Leshan without leaving Chengdu.",
+        "cuisine_zh": "地方小吃",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_xichen_paradise_walk",
+      "source_file": "C8/chengdu-shopping-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_xichen_paradise_walk",
+        "city": "chengdu",
+        "category": "shopping",
+        "tier": "main",
+        "name_zh": "龙湖成都西宸天街",
+        "name_en": "Longfor Xichen Paradise Walk",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": null,
+        "address_en": null,
+        "district_zh": null,
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://www.longfor.com/space/operations.html"
+          ]
+        },
+        "official_url": "https://www.longfor.com/space/operations.html",
+        "sources": [
+          "https://www.longfor.com/space/operations.html"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "mall",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "成都西边的室内购物备选。",
+        "intro_short_en": "An indoor shopping stop in western Chengdu.",
+        "intro_long_zh": "龙湖将西宸天街列为运营项目。适合西边行程中集中买日用品或逛商场。",
+        "intro_long_en": "Longfor lists Xichen as an operating mall. Use it as an indoor shopping stop on a day in western Chengdu."
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 19,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 2,
           "amap": 0
         },
         "external_used": false
@@ -9544,6 +14545,73 @@
       ]
     },
     {
+      "id": "pl_cd_xinchang",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_xinchang",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "新场古镇",
+        "name_en": "Xinchang Ancient Town",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市大邑县新场镇",
+        "address_en": null,
+        "district_zh": "大邑县",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "history",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "大邑老镇以临水街巷和传统店面见长",
+        "intro_short_en": "Historic shopfronts and canals shape this old town in Dayi",
+        "intro_long_zh": "大邑老镇以临水街巷和传统店面见长。可沿一段老街和水边往返，预留出城和返程时间。",
+        "intro_long_en": "Historic shopfronts and canals shape this old town in Dayi. Walk a short route near the water and allow time for travel from Chengdu.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_xinglonghu",
       "source_file": "C1/chengdu.json",
       "status": "pending",
@@ -9626,7 +14694,9 @@
         "tier": "main",
         "name_zh": "熊猫谷",
         "name_en": "Panda Valley",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "熊貓谷"
+        ],
         "aliases_en": [
           "Chengdu Field Research Center for Giant Pandas"
         ],
@@ -9689,8 +14759,81 @@
           "lang": "en",
           "url": "https://m.panda.org.cn/en/pandavalley/tour/",
           "kind": "manual"
+        },
+        {
+          "alias": "熊貓谷",
+          "lang": "zh",
+          "url": "https://tw.trip.com/travel-guide/attraction/dujiangyan/panda-valley-20911414",
+          "kind": "ticketing"
         }
       ]
+    },
+    {
+      "id": "pl_cd_xu_liaoyuan",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_xu_liaoyuan",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "成都许燎源现代设计艺术博物馆",
+        "name_en": "Xu Liaoyuan Museum of Modern Design Art",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市锦江区三圣乡红砂村3组303",
+        "address_en": null,
+        "district_zh": "锦江区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "museum",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "设计类展品为城东南补充室内去处",
+        "intro_short_en": "Design exhibitions offer an indoor stop southeast of the center",
+        "intro_long_zh": "设计类展品为城东南补充室内去处。出行前核实馆方开放，进馆后挑选自己感兴趣的设计门类。",
+        "intro_long_en": "Design exhibitions offer an indoor stop southeast of the center. Check current opening and choose the design galleries that interest you.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
     },
     {
       "id": "pl_cd_xueronghua_dongdajie",
@@ -10873,6 +16016,73 @@
       ]
     },
     {
+      "id": "pl_cd_yuantong",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_yuantong",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "backup",
+        "name_zh": "元通古镇",
+        "name_en": "Yuantong Ancient Town",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市崇州元通镇",
+        "address_en": null,
+        "district_zh": "崇州市",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "street",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "崇州老镇可从公共路看街屋与水岸",
+        "intro_short_en": "Old streets in Chongzhou pass houses and riverbanks",
+        "intro_long_zh": "崇州老镇可从公共路看街屋与水岸。适合日间散步，过河和返程交通提前看清。",
+        "intro_long_en": "Old streets in Chongzhou pass houses and riverbanks. Take a daytime walk and plan the return route across town.",
+        "visit_minutes": null,
+        "best_time_zh": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
       "id": "pl_cd_yulin_erxiang_market",
       "source_file": "C8/chengdu-shopping.json",
       "status": "pending",
@@ -11041,6 +16251,138 @@
         "halal": null,
         "vegetarian_friendly": null,
         "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 20,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 3,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_zhang_liangfen_wenshu",
+      "source_file": "C8/chengdu-food-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_zhang_liangfen_wenshu",
+        "city": "chengdu",
+        "category": "food",
+        "tier": "main",
+        "name_zh": "洞子口张老二凉粉（文殊院街）",
+        "name_en": "Zhang Liangfen (Wenshuyuan Street)",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "文殊院街39号",
+        "address_en": null,
+        "district_zh": "青羊区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": [
+            "https://news.chengdu.cn/2024/0731/2435099.shtml"
+          ]
+        },
+        "official_url": "https://news.chengdu.cn/2024/0731/2435099.shtml",
+        "sources": [
+          "https://news.chengdu.cn/2024/0731/2435099.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "local_snack",
+        "hours_zh": null,
+        "hours_source": null,
+        "intro_short_zh": "文殊院街的甜水面和黄凉粉。",
+        "intro_short_en": "Sweet-water noodles and liangfen on Wenshuyuan Street.",
+        "intro_long_zh": "店里有甜水面、黄凉粉和旋子凉粉。逛文殊坊时，可挑两种口感不同的成都小吃。",
+        "intro_long_en": "Pause on Wenshuyuan Street for thick sweet-water noodles and liangfen, a chilled starch jelly.",
+        "cuisine_zh": "地方小吃",
+        "price_per_person_cny": null,
+        "english_menu": null,
+        "halal": null,
+        "vegetarian_friendly": null,
+        "reservation_needed": null
+      },
+      "external_signals": [],
+      "location": null,
+      "amap": {
+        "status": "not-run",
+        "alternatives": []
+      },
+      "score": {
+        "total": 21,
+        "parts": {
+          "foreigner": 0,
+          "confidence": 12,
+          "sources": 5,
+          "complete": 4,
+          "amap": 0
+        },
+        "external_used": false
+      },
+      "flags": []
+    },
+    {
+      "id": "pl_cd_zhanqicun",
+      "source_file": "C1/chengdu-extra.json",
+      "status": "pending",
+      "draft": {
+        "id": "pl_cd_zhanqicun",
+        "city": "chengdu",
+        "category": "attraction",
+        "tier": "main",
+        "name_zh": "战旗村景区",
+        "name_en": "Zhanqi Village",
+        "aliases_zh": [],
+        "aliases_en": [],
+        "address_zh": "成都市郫都区唐昌街道战旗村",
+        "address_en": null,
+        "district_zh": "郫都区",
+        "nearest_metro": null,
+        "foreigner_signals": {
+          "english_signage": null,
+          "foreign_cards": null,
+          "english_service": null,
+          "evidence": []
+        },
+        "official_url": null,
+        "sources": [
+          "https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml"
+        ],
+        "checked_on": "2026-11-28",
+        "confidence": "medium",
+        "notes": null,
+        "subcategory": "street",
+        "hours_zh": null,
+        "hours_source": null,
+        "ticket": {
+          "booking": null,
+          "passport_required": null,
+          "price_cny": null,
+          "closed_weekdays": null,
+          "booking_channel_zh": null,
+          "booking_url": null
+        },
+        "intro_short_zh": "郫都乡村的公开街巷可作近郊步行",
+        "intro_short_en": "Public village lanes in Pidu offer an outing from the city",
+        "intro_long_zh": "郫都乡村的公开街巷可作近郊步行。沿公共路看看乡村建筑，小型体验场馆按当日安排。",
+        "intro_long_en": "Public village lanes in Pidu offer an outing from the city. See the village buildings from public streets and check access for any activities.",
+        "visit_minutes": null,
+        "best_time_zh": null
       },
       "external_signals": [],
       "location": null,

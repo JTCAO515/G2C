@@ -1,8 +1,26 @@
-# shenzhen 收录审核（2026-11-28）
+# shenzhen 收录审核（2026-12-02）
 
-共 153 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
+共 233 条待审，按批次排列，每批可一天审完。决定写在 CSV 的 decision 列：accept、reject 或 edit（edit 在 note 里写要改什么）。
 
 ## 第 1 批
+
+### 深圳东门智选假日酒店 · Holiday Inn Express Shenzhen Dongmen  `pl_sz_hiex_dongmen_sz_extra`
+- hotel/international_brand · main · 分数 53 · 罗湖区
+- 高德：未查询
+- 简介：罗湖区爱国路，官网列有英文到店及外卡。 / On Aiguo Road with English arrival details and listed card options.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/shenzhen/szxdm/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳柏悦酒店 · Park Hyatt Shenzhen  `pl_sz_park_hyatt_futian_extra`
+- hotel/international_brand · main · 分数 53 · 福田区
+- 高德：未查询
+- 简介：福田平安南塔，员工语言包括英语。 / In Ping An’s South Tower, with English among staff languages.
+- 开放时间：—
+- 来源：https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳宝安国际机场 · Shenzhen Bao'an International Airport  `pl_sz_szx`
 - hub/airport · main · 分数 40 · 区未知
@@ -68,6 +86,15 @@
 - 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 深圳四季酒店 · Four Seasons Hotel Shenzhen  `pl_sz_four_seasons_fuhua_extra`
+- hotel/international_brand · main · 分数 36 · 福田区
+- 高德：未查询
+- 简介：福田福华三路，酒店提供中英文地址。 / A Futian stay with a bilingual address for your arrival.
+- 开放时间：—
+- 来源：https://www.fourseasons.com/shenzhen/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 莲花山公园 · Lianhua Mountain Park  `pl_sz_lianhuashan`
 - attraction/park · main · 分数 36 · 福田区
 - 高德：未查询
@@ -104,6 +131,33 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 深圳福田中心智选假日酒店 · Holiday Inn Express Shenzhen Futian Center  `pl_sz_hiex_futian_sz_extra`
+- hotel/international_brand · main · 分数 34 · 福田区
+- 高德：未查询
+- 简介：福田区新沙路，可安排福田中心城区。 / A Xinsha Road hotel for plans in central Futian.
+- 开放时间：—
+- 来源：https://www.ihg.com/holidayinnexpress/hotels/us/en/shenzhen/szxfc/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（深圳东站布吉地铁口店） · Home Inn neo Shenzhen East Station Buji Metro  `pl_sz_homeinn_buji_jixin_extra`
+- hotel/hotel · main · 分数 34 · 龙岗区
+- 高德：未查询
+- 简介：布吉吉信街，可接续深圳东站铁路。 / A Jixin Street branch for Shenzhen East Railway Station.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/075517
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（深圳罗湖口岸国贸地铁站店） · Home Inn neo Shenzhen Luohu Guomao  `pl_sz_homeinn_renminnan_extra`
+- hotel/hotel · main · 分数 34 · 罗湖区
+- 高德：未查询
+- 简介：在人民南路，可安排罗湖口岸或东门。 / On South Renmin Road for Luohu or Dongmen.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/075505
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 平安金融中心云际观光层 · Free Sky at Ping An Finance Centre  `pl_sz_pingan_yunji`
 - attraction/landmark · main · 分数 34 · 福田区
 - 高德：未查询
@@ -111,6 +165,42 @@
 - 开放时间：—
 - 来源：https://w000007.tabccc.com/about-cn.html?id=6014
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳深铁皇冠假日酒店 · Crowne Plaza Shenzhen Nanshan  `pl_sz_crowne_nanshan_sz_extra`
+- hotel/international_brand · main · 分数 33 · 南山区
+- 高德：未查询
+- 简介：连接深大地铁站，主要在南山区出行时方便。 / Connected to Shenzhen University metro in Nanshan.
+- 开放时间：—
+- 来源：https://www.ihg.com/crowneplaza/hotels/gb/en/shenzhen/szxsn/hoteldetail
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳福田华强北希尔顿欢朋酒店 · Hampton by Hilton Shenzhen Futian Huaqiangbei  `pl_sz_hampton_huaqiangbei_extra`
+- hotel/international_brand · main · 分数 33 · 福田区
+- 高德：未查询
+- 简介：靠燕南地铁站，逛华强北方便。 / Near Yannan metro for a visit to Huaqiangbei.
+- 开放时间：—
+- 来源：https://www.hilton.com/en/hotels/szxewhx-hampton-shenzhen-futian-huaqiangbei/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 如家·neo（深圳世界之窗白石洲地铁站店） · Home Inn neo Shenzhen Baishizhou Metro  `pl_sz_homeinn_baishizhou_extra`
+- hotel/hotel · main · 分数 33 · 区未知
+- 高德：未查询
+- 简介：白石洲地铁站方向，可安排世界之窗。 / A Baishizhou metro branch for trips to Window of the World.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/075542
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳南山深铁喜来登酒店 · Sheraton Shenzhen Nanshan  `pl_sz_sheraton_nanshan_sz_extra`
+- hotel/international_brand · main · 分数 33 · 南山区
+- 高德：未查询
+- 简介：大学城方向，可安排野生动物园和大沙河。 / A university-area hotel for the Safari Park and Dasha River.
+- 开放时间：—
+- 来源：https://www.marriott.com/en-us/hotels/szxsn-sheraton-shenzhen-nanshan/overview/
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳大中华希尔顿酒店 · Hilton Shenzhen Futian  `pl_sz_dazhonghuaxierdun`
@@ -128,6 +218,8 @@
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxsf-sheraton-shenzhen-futian-hotel/overview/
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 深圳光明福朋喜来登酒店 · Four Points by Sheraton Shenzhen Guangming  `pl_sz_guangmingfupeng`
 - hotel/hotel · main · 分数 31 · 光明区
@@ -208,8 +300,6 @@
 - 开放时间：—
 - 来源：https://qh.sz.gov.cn/en/life-in-qianhai/malls-and-places-for-leisure/content/post_10660073.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 2 批
 
 ### 深圳万象城（罗湖） · The MixC, Luohu  `pl_sz_luohu_mixc_shop`
 - shopping/mall · main · 分数 30 · 罗湖区
@@ -331,6 +421,8 @@
 - 来源：https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 深圳前海万枫酒店 · Fairfield by Marriott Shenzhen Qianhai  `pl_sz_qianhaiwanfeng`
 - hotel/hotel · main · 分数 29 · 宝安区
 - 高德：未查询
@@ -410,8 +502,6 @@
 - 开放时间：06:00–22:00
 - 来源：https://www.szairport.com/szairport/zcys/202409/e3552a10554b441ba10e7655c1a59974.shtml
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 3 批
 
 ### 翠华餐厅（深圳机场T3三层店） · Tsui Wah (Shenzhen Airport T3 Level 3)  `pl_sz_cuihua_jichang`
 - food/local_cuisine · main · 分数 28 · 宝安区
@@ -535,6 +625,8 @@
 - 来源：https://www.fourseasons.com/zh/shenzhen/dining/
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 4 批
+
 ### 石岩繁花夜市 · Shiyan Fanhua Night Market  `pl_sz_fanhua_night_market`
 - shopping/market · main · 分数 26 · 宝安区
 - 高德：未查询
@@ -583,12 +675,36 @@
 - 来源：https://fgw.sz.gov.cn/ztzl/qtztzl/szscjmyjjfzzhfwpt/mqfc/myqyjdxsj/content/post_13007095.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 深圳博物馆同心路馆 · Shenzhen Museum, Tongxin Road Branch  `pl_sz_sz_bowuguan_tongxin`
+- attraction/museum · main · 分数 26 · 福田区
+- 高德：未查询
+- 简介：馆舍用于古代艺术和轮换展陈 / A museum branch presents ancient art and changing exhibitions
+- 开放时间：09:00–18:00，周一闭馆。
+- 来源：https://wtl.sz.gov.cn/ztzl_78228/zdly/ssbwg/gk_81824/content/post_12589991.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳科学技术馆 · Shenzhen Science and Technology Museum  `pl_sz_sz_keji`
+- attraction/experience · main · 分数 26 · 光明区
+- 高德：未查询
+- 简介：光明的科技场馆有多层互动展厅 / Interactive galleries fill a large museum in Guangming
+- 开放时间：周二至周五 10:00–17:00，周六至周日 09:30–17:00。
+- 来源：https://swj.sz.gov.cn/ztzl/swhjs/swllx/content/post_12328610.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 天屿水·茶蔬（卓悦中心店） · Tian yo Shui (One Avenue)  `pl_sz_tianyushui_zhuoyue`
 - food/vegetarian · main · 分数 26 · 福田区
 - 高德：未查询
 - 简介：福田逛街时可留一餐给时令素菜。 / Make time for a seasonal vegetarian meal in Futian.
 - 开放时间：—
 - 来源：https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳龙华壹方天地 · Longhua Uniworld  `pl_sz_unifung_longhua_extra`
+- shopping/mall · main · 分数 26 · 龙华区
+- 高德：未查询
+- 简介：龙华大型商场，可集中采购和用餐。 / A Longhua stop for indoor shopping and meals.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11857122.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 新荣记（平安金融中心店） · Xin Rong Ji (Ping An Finance Center)  `pl_sz_xinrongji_pingan`
@@ -607,6 +723,62 @@
 - 来源：https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Events/Whatshappening/content/post_11854379.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 深圳滨海艺术中心 · Bay Opera of Shenzhen  `pl_sz_binhai_yishu`
+- attraction/landmark · main · 分数 25 · 宝安区
+- 高德：未查询
+- 简介：宝安滨水艺术建筑适合从公开岸线看 / An arts venue in Bao'an stands by a public waterfront
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ggfw/whl/yccsylb/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 东江游击队指挥部旧址 · Dongjiang Guerrilla Headquarters Site  `pl_sz_dongjiang_jiuzhi`
+- attraction/history · main · 分数 25 · 罗湖区
+- 高德：未查询
+- 简介：老城旧址保存近代时期的建筑格局 / A former headquarters preserves part of the old city's historic fabric
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ztzl_78228/zdly/ssbwg/gk_81824/content/post_12589991.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳四季 FOO 餐厅 · FOO (Four Seasons Shenzhen)  `pl_sz_foo_fourseasons_sz_extra`
+- food/western · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：福田四季内的餐厅，有国际自助选择。 / International buffet dining at Four Seasons Shenzhen.
+- 开放时间：—
+- 来源：https://www.fourseasons.com/shenzhen/dining/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 嘉华小吃（蛇口） · Jiahua Snacks (Shekou)  `pl_sz_jiahuasnacks_shekou_extra`
+- food/local_cuisine · main · 分数 25 · 区未知
+- 高德：未查询
+- 简介：蛇口老街的传统粽子和简餐。 / Traditional rice parcels at a longtime Shekou snack shop.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12155593.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 庆春朴门（深圳南山店） · Qingchun Perma (Nanshan Shenzhen)  `pl_sz_qingchun_pumen_sz_extra`
+- food/vegetarian · main · 分数 25 · 南山区
+- 高德：未查询
+- 简介：南山的植物料理，可尝不同素食风味。 / Plant-based cooking from a Nanshan vegetarian restaurant.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2023-12/26/content_30667006.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 湾区之眼书城 · Eyes of the GBA Bookstore  `pl_sz_eyes_gba_book_extra`
+- shopping/bookstore · main · 分数 24 · 宝安区
+- 高德：未查询
+- 简介：宝安书城，可逛图书、文创和展陈。 / A Bao’an book center for books, creative goods and displays.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-09/26/content_31702484.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 怀德万象汇 · Huaide MixC One  `pl_sz_huaide_mixc_baoan_extra`
+- shopping/mall · main · 分数 24 · 宝安区
+- 高德：未查询
+- 简介：宝安福永的综合商场，可从怀德站衔接。 / A Fuyong mall connected to Huaide metro in Bao’an.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/mpost_13054316.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 深圳市当代艺术与城市规划馆 · Shenzhen Museum of Contemporary Art and Urban Planning  `pl_sz_dangdai_yishu_guihua`
 - attraction/museum · main · 分数 23 · 福田区
 - 高德：未查询
@@ -615,8 +787,6 @@
 - 来源：https://www.sz.gov.cn/en_szgov/life/cultural/galleries/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 4 批
 
 ### 雍容荟自助餐（罗湖万象城店） · Yong Rong Hui Buffet  `pl_sz_yongronghui_luohu`
 - food/local_cuisine · main · 分数 23 · 罗湖区
@@ -642,6 +812,40 @@
 - 来源：https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 白石龙文化名人大营救纪念馆 · Baishilong Cultural Figures Rescue Memorial  `pl_sz_baishilong`
+- attraction/museum · main · 分数 21 · 龙华区
+- 高德：未查询
+- 简介：小型展馆讲述深圳近代人文事件 / A small museum presents an episode in Shenzhen's modern history
+- 开放时间：09:00–12:00、14:00–17:30；周一闭馆。
+- 来源：https://wtl.sz.gov.cn/ggfw/whl/bwgylb/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### Bombay Adda 印度素食餐厅 · Bombay Adda (Shuibei)  `pl_sz_bombay_adda_shuibei_extra`
+- food/vegetarian · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：水贝一路可选南北印度素食。 / Northern and southern Indian vegetarian food in Shuibei.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-07/15/content_31611467.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 5 批
+
+### Fine Rao（京基百纳空间店） · Fine Rao (KK Mall)  `pl_sz_finerao_kk_extra`
+- food/vegetarian · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：罗湖商场内，菜单区分纯素和蛋奶素。 / A Luohu restaurant that distinguishes vegan and lacto-ovo dishes.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-07/15/content_31611454.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳中国钢结构博物馆 · China Steel Structure Museum, Shenzhen  `pl_sz_gangjiegou`
+- attraction/museum · main · 分数 21 · 南山区
+- 高德：未查询
+- 简介：模型与结构件介绍现代建筑怎样承重 / Models and structural components explain how steel buildings carry weight
+- 开放时间：09:00–17:00；周一闭馆，除春节外法定节假日开放。
+- 来源：https://wtl.sz.gov.cn/ggfw/whl/bwgylb/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 莆田餐厅（深圳湾万象城店） · PUTIEN (MixC Shenzhen Bay)  `pl_sz_putien_shenzhenwan`
 - food/international_brand · main · 分数 21 · 南山区
 - 高德：未查询
@@ -656,6 +860,14 @@
 - 简介：在蛇口看过展后，可以安排一餐西式料理。 / A Western dining option after an exhibition in Shekou.
 - 开放时间：—
 - 来源：https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 润园四季椰子鸡（华侨城创意园） · Seasons Coconut Chicken Hot Pot (OCT Loft)  `pl_sz_seasons_coconut_oct_extra`
+- food/local_cuisine · main · 分数 21 · 区未知
+- 高德：未查询
+- 简介：华侨城创意园可试椰子鸡火锅。 / Coconut chicken hot pot in the OCT Loft area.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-07/09/content_31585367.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 山海作·中国菜（华侨城店） · Shan Hai Zuo (OCT)  `pl_sz_shanhaizuo_oct`
@@ -706,6 +918,54 @@
 - 来源：https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 百草堂（蛇口） · Baicaotang (Shekou)  `pl_sz_bai_cao_tang_shekou_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：蛇口市场附近的传统小吃停留点。 / A traditional snack stop near Shekou Market.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_11500184.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### BAIA 巴亚（蛇口海上世界） · BAIA (Shekou Sea World)  `pl_sz_baia_burger_shekou_extra`
+- food/western · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：蛇口可安排一顿西式汉堡。 / A casual burger meal around Shekou’s waterfront.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2024-04/16/content_30871178.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 宝发餐厅（水头海鲜街） · Baofa Restaurant (Shuitou Seafood Street)  `pl_sz_baofa_dapeng_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：大鹏的海鲜用餐选择，可和海岸行程同排。 / A seafood meal option on a day spent in Dapeng.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2023-05/12/content_30222725.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 笔架山公园 · Bijia Mountain Park  `pl_sz_bijia_gongyuan`
+- attraction/park · main · 分数 20 · 福田区
+- 高德：未查询
+- 简介：林地步道与城市楼群相邻 / Wooded paths sit close to the city skyline
+- 开放时间：—
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775283.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### Bunco by Abidin（土耳其餐厅） · Bunco by Abidin (Shekou)  `pl_sz_bunco_turkiye_shekou_extra`
+- food/international · main · 分数 20 · 南山区
+- 高德：未查询
+- 简介：蛇口土耳其餐厅，实地报道核到英文菜名。 / A Shekou Turkish restaurant with English names on its menu.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-09/20/content_31698364.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 陈记海鲜（蛇口） · Chenji Seafood (Shekou)  `pl_sz_chenji_seafood_shekou_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：蛇口以海鲜为主的用餐选择。 / A Shekou seafood stop for a sit-down meal.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12155593.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 天后博物馆（赤湾天后宫） · Tin Hau Museum (Chiwan Tin Hau Temple)  `pl_sz_chiwan_tianhou`
 - attraction/history · main · 分数 20 · 南山区
 - 高德：未查询
@@ -751,6 +1011,22 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 德记烧腊（蛇口） · Deji Roast Meats (Shekou)  `pl_sz_deji_roast_shekou_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：蛇口一带的广式烧腊小店。 / A Cantonese roast-meat stop around Shekou Market.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_11500184.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳东湖公园 · Donghu Park, Shenzhen  `pl_sz_donghu_gongyuan`
+- attraction/park · main · 分数 20 · 罗湖区
+- 高德：未查询
+- 简介：罗湖靠水库的一片城市绿地 / A city park in Luohu lies beside the reservoir
+- 开放时间：—
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774665.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 甘坑古镇文化旅游区 · Gankeng Ancient Town Cultural Tourism Area  `pl_sz_gankeng`
 - attraction/history · main · 分数 20 · 龙岗区
 - 高德：未查询
@@ -758,6 +1034,32 @@
 - 开放时间：—
 - 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
+
+### 深圳柏悦 Garden Pavilion 中餐厅 · Garden Pavilion (Park Hyatt Shenzhen)  `pl_sz_garden_pavilion_sz_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：福田柏悦内可安排粤菜正餐。 / Cantonese cooking inside Park Hyatt Shenzhen.
+- 开放时间：—
+- 来源：https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳柏悦 The Glasshouse · The Glasshouse (Park Hyatt Shenzhen)  `pl_sz_glasshouse_parkhyatt_sz_extra`
+- food/western · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：福田高层可坐下来吃西餐与海鲜。 / A high-floor restaurant for Western cooking and seafood in Futian.
+- 开放时间：—
+- 来源：https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 观澜山水田园旅游文化园 · Guanlan Shanshui Rural Cultural Park  `pl_sz_guanlan_shanshui`
+- attraction/experience · main · 分数 20 · 龙华区
+- 高德：未查询
+- 简介：龙华园区有园地和可选体验项目 / Gardens and optional activities make an outing in Longhua
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳市关山月美术馆 · Guan Shanyue Art Museum  `pl_sz_guanshanyue`
@@ -796,6 +1098,22 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 华城渔港 · Huacheng Fishing Port Restaurant  `pl_sz_huacheng_fishingport_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：大鹏水头海鲜街一带的海鲜正餐。 / A sit-down seafood option on Dapeng’s Shuitou street.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2023-05/12/content_30222725.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 欢乐海岸 · OCT Harbour  `pl_sz_huanle_haian`
+- attraction/street · main · 分数 20 · 南山区
+- 高德：未查询
+- 简介：滨水商业街区有涌道和公共步道 / Public paths follow waterways through this visitor district
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 欢乐港湾 · OH Bay  `pl_sz_huanlegangwan`
 - attraction/landmark · main · 分数 20 · 宝安区
 - 高德：未查询
@@ -832,7 +1150,21 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 5 批
+### 佳俊八宝牛杂（蛇口） · Jiajun Beef Offal Snacks (Shekou)  `pl_sz_jiajun_beef_shekou_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：蛇口本地牛杂小吃选择。 / A local Shekou snack shop specializing in beef offal.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_11500184.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 黄师傅姜撞奶（蛇口） · Master Huang Ginger Milk Pudding (Shekou)  `pl_sz_jiangmilk_huang_shekou_extra`
+- food/local_cuisine · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：蛇口市场周边可尝广式姜撞奶。 / A Shekou stop for Cantonese ginger milk pudding.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_11500184.html
+- [ ] accept　[ ] reject　[ ] edit：
 
 ### 嘉苑饭店 · Rose Palace  `pl_sz_jiayuan_fandian`
 - food/local_cuisine · main · 分数 20 · 福田区
@@ -851,6 +1183,22 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 荔枝公园 · Litchi Park  `pl_sz_lizhi_gongyuan`
+- attraction/park · main · 分数 20 · 福田区
+- 高德：未查询
+- 简介：福田公园内水岸与树荫相连 / Shaded paths run along the water in a Futian park
+- 开放时间：—
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775287.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### MADLOBA（蛇口） · MADLOBA (Shekou)  `pl_sz_madloba_shekou_extra`
+- food/international · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：海上世界方向的格鲁吉亚餐饮。 / A Georgian meal in Shekou’s Sea World area.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2024-11/22/content_31354392.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 深圳市南山博物馆 · Shenzhen Nanshan Museum  `pl_sz_nanshan_bowuguan`
 - attraction/museum · main · 分数 20 · 南山区
 - 高德：未查询
@@ -858,6 +1206,14 @@
 - 开放时间：—
 - 来源：https://wtl.sz.gov.cn/ggfw/whl/bwgylb/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 前海石公园 · Qianhai Stone Park  `pl_sz_qianhai_shi`
+- attraction/park · main · 分数 20 · 南山区
+- 高德：未查询
+- 简介：湾岸步道把草地与开阔海景连在一起 / Waterfront paths connect lawns and open bay views
+- 开放时间：06:00–23:00。
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/twf/bhxx/content/post_10841315.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 人才公园 · Talent Park  `pl_sz_rencai_gongyuan`
@@ -897,6 +1253,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 7 批
+
 ### 深圳世界之窗 · Window of the World  `pl_sz_shijiezhi_chuang`
 - attraction/experience · main · 分数 20 · 南山区
 - 高德：未查询
@@ -904,6 +1262,22 @@
 - 开放时间：—
 - 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳市天文台 · Shenzhen Astronomical Observatory  `pl_sz_sz_tianwentai`
+- attraction/landmark · main · 分数 20 · 大鹏新区
+- 高德：未查询
+- 简介：大鹏岬角高处有观测建筑与海景 / Observatory buildings stand above the sea on the Dapeng coast
+- 开放时间：—
+- 来源：https://weather.sz.gov.cn/qixiangfuwu/kepufuwu/kepujidi/shenzhenshitianwentai/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 香蜜公园 · Xiangmi Park  `pl_sz_xiangmi_gongyuan`
+- attraction/park · main · 分数 20 · 福田区
+- 高德：未查询
+- 简介：福田城市公园里有连贯的花木步道 / Paths through flower beds and trees form a city park in Futian
+- 开放时间：—
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775275.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳仙湖植物园 · Fairylake Botanical Garden  `pl_sz_xianhu_zhiwuyuan`
@@ -942,6 +1316,14 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 深圳四季 Yi Lounge · Yi Lounge (Four Seasons Shenzhen)  `pl_sz_yi_lounge_sz_extra`
+- food/cafe · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：福田酒店内可安排饮品休息。 / A quiet indoor drinks stop in Futian.
+- 开放时间：—
+- 来源：https://www.fourseasons.com/shenzhen/dining/
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 北京园博园 · Beijing Garden Expo Park  `pl_sz_yuanboyuan`
 - attraction/park · main · 分数 20 · 福田区
 - 高德：未查询
@@ -951,6 +1333,70 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 泽田本家（振中路店） · Zetian Benjia (Zhenzhong Road)  `pl_sz_zetian_tongluo_sz_extra`
+- food/cafe · main · 分数 20 · 区未知
+- 高德：未查询
+- 简介：华强北方向可尝铜锣烧等小点。 / A dorayaki and pastry stop around Huaqiangbei.
+- 开放时间：—
+- 来源：https://htcz.sz.gov.cn/lhht/jc/content/post_11587641.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 上梅林 A Park · A Park (Shangmeilin)  `pl_sz_apark_shangmeilin_extra`
+- shopping/market · main · 分数 19 · 福田区
+- 高德：未查询
+- 简介：上梅林旧厂房改出的零售空间。 / Independent shops in repurposed buildings in Shangmeilin.
+- 开放时间：—
+- 来源：https://commerce.sz.gov.cn/xxgk/qt/gzdt_1/content/post_12647545.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 中航城君尚购物中心 · AVIC Town Junshang Shopping Center  `pl_sz_avictown_junshang_extra`
+- shopping/mall · main · 分数 19 · 区未知
+- 高德：未查询
+- 简介：市区商场，可查常设店铺和主题活动。 / An urban mall with regular shops and rotating events.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12977640.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 龙岗大运天地 · Dayun Tiandi  `pl_sz_dayun_tiandi_extra`
+- shopping/mall · main · 分数 19 · 龙岗区
+- 高德：未查询
+- 简介：龙岗可结合购物和大运公园散步。 / Shopping next to the park in Longgang’s Universiade area.
+- 开放时间：—
+- 来源：https://commerce.sz.gov.cn/xxgk/qt/gzdt_1/content/post_12647545.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 后海汇 · Houhai Hui  `pl_sz_houhai_hui_extra`
+- shopping/mall · main · 分数 19 · 南山区
+- 高德：未查询
+- 简介：在后海逛街时可以顺路补给。 / A shopping and refreshment stop in Houhai.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/tpxw/content/post_12977640.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 南澳海味街 · Nan’ao Dried Seafood Street  `pl_sz_nanao_dried_seafood_market_extra`
+- shopping/market · main · 分数 19 · 大鹏新区
+- 高德：未查询
+- 简介：深圳东部的海产干货购物街。 / A street for dried seafood and packaged coastal specialties.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12648321.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 南头古城零售街区 · Nantou Ancient Town Retail Lanes  `pl_sz_nantou_shopping_extra`
+- shopping/market · main · 分数 19 · 南山区
+- 高德：未查询
+- 简介：老城巷子里可挑独立品牌和当地文创。 / Independent shops and locally designed gifts inside Nantou.
+- 开放时间：—
+- 来源：https://zjj.sz.gov.cn/gkmlpt/content/12/12666/post_12666623.html?jump=true
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 蛇口海上世界购物街区 · Sea World Shopping Area (Shekou)  `pl_sz_shekou_seaworld_shops_extra`
+- shopping/market · main · 分数 19 · 南山区
+- 高德：未查询
+- 简介：蛇口海滨街区里可逛店和买小礼物。 / Shops and small gifts along Shekou’s Sea World waterfront.
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 大芬油画村 · Dafen Oil Painting Village  `pl_sz_dafen`
 - attraction/street · main · 分数 18 · 龙岗区
 - 高德：未查询
@@ -958,6 +1404,14 @@
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/attachment/1/1544/1544562/12044087.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳市儿童乐园 · Shenzhen Children's Amusement Park  `pl_sz_ertong_leyuan`
+- attraction/experience · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：福田的亲子游园有室外活动区域 / An outdoor amusement park in Futian makes a family outing
+- 开放时间：—
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841298.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 观澜古墟 · Guanlan Ancient Market  `pl_sz_guanlan_guxu`
@@ -978,6 +1432,22 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 荷兰花卉小镇 · Dutch Flower Town, Shenzhen  `pl_sz_holland_flower`
+- attraction/street · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：南山花卉经营街区可以沿公共路闲逛 / Public lanes serve a flower market district in Nanshan
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/xxgk/zfxxgj/gqdt/content/post_12650937.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳·红立方 · Shenzhen Red Cube  `pl_sz_honglifang`
+- attraction/experience · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：龙岗有多种科普与公共文化展项 / A Longgang complex brings science and cultural displays together
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/post_12374186.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 华侨城创意文化园 · OCT-LOFT  `pl_sz_huaqiaocheng_chuangyi`
 - attraction/street · main · 分数 18 · 南山区
 - 高德：未查询
@@ -996,6 +1466,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 8 批
+
 ### 南头古城（新安古城） · Nantou Ancient City (Xin'an Ancient City)  `pl_sz_nantou`
 - attraction/history · main · 分数 18 · 南山区
 - 高德：未查询
@@ -1003,6 +1475,22 @@
 - 开放时间：—
 - 来源：https://wtl.sz.gov.cn/lyfw/lyxw/content/post_10984289.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 水围1368文化街区 · Shuiwei 1368 Cultural District  `pl_sz_shuiwei`
+- attraction/street · main · 分数 18 · 福田区
+- 高德：未查询
+- 简介：福田旧村街巷聚集小店和夜间活动 / Small shops and evening activity fill former village lanes in Futian
+- 开放时间：—
+- 来源：http://www.szft.gov.cn/es/explore/shopping/content/post_9894166.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 文博宫 · Wenbogong Cultural District  `pl_sz_sz_wenbo_gong`
+- attraction/street · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：龙岗的文化街巷以仿古建筑为背景 / Traditional-style buildings frame walkable lanes in Longgang
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ggfw/whl/whcyyqlyb/content/post_11100327.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 梧桐山风景区 · Wutong Mountain Scenic Area  `pl_sz_wutongshan`
@@ -1021,6 +1509,14 @@
 - 开放时间：—
 - 来源：https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_11244515.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 盐田海滨栈道 · Yantian Seaside Boardwalk  `pl_sz_yan_tian_zhandao`
+- attraction/park · main · 分数 18 · 区未知
+- 高德：未查询
+- 简介：沿海有分段开放的岸线走道 / A waterfront path follows the coast in several sections
+- 开放时间：—
+- 来源：https://swj.sz.gov.cn/ztzl/swhjs/bdfc/content/post_11740468.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 观澜版画基地 · Guanlan Printmaking Base  `pl_sz_guanlan_banhua`
@@ -1043,6 +1539,51 @@
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 如家·neo（深圳草埔地铁站店） · Home Inn neo Shenzhen Caopu Metro  `pl_sz_homeinn_caopu_extra`
+- hotel/hotel · backup · 分数 34 · 罗湖区
+- 高德：未查询
+- 简介：罗湖草埔地铁站旁的备用门店。 / A Home Inn branch by Caopu metro in Luohu.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/075522
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳君悦酒店 · Grand Hyatt Shenzhen  `pl_sz_grand_hyatt_luohu_extra`
+- hotel/international_brand · backup · 分数 33 · 罗湖区
+- 高德：未查询
+- 简介：罗湖万象城旁，可安排市区购物。 / Next to The MixC for a stay focused on central Luohu.
+- 开放时间：—
+- 来源：https://www.hyatt.com/grand-hyatt/en-US/shegh-grand-hyatt-shenzhen
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳机场凯悦嘉轩酒店 · Hyatt Place Shenzhen Airport  `pl_sz_hyatt_place_airport_sz_extra`
+- hotel/international_brand · backup · 分数 33 · 区未知
+- 高德：未查询
+- 简介：宝安机场 T3 东侧，适合航班衔接。 / On the T3 side of Shenzhen Bao’an Airport.
+- 开放时间：—
+- 来源：https://www.hyatt.com/en-US/hotel/china/hyatt-place-shenzhen-airport/szxza?overlay=true
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 深圳盐田凯悦酒店 · Hyatt Regency Shenzhen Yantian  `pl_sz_regency_yantian_sz_extra`
+- hotel/international_brand · backup · 分数 33 · 盐田区
+- 高德：未查询
+- 简介：盐田住宿可安排去海边和中英街。 / A Yantian hotel for the coast and Chung Ying Street.
+- 开放时间：—
+- 来源：https://www.hyatt.com/hyatt-regency/en-US/szxry-hyatt-regency-shenzhen-yantian
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 云上四季（深圳福民地铁站店） · Fairyland Hotel Shenzhen Fumin Metro  `pl_sz_yunshang_fumin_sz_extra`
+- hotel/hotel · backup · 分数 33 · 区未知
+- 高德：未查询
+- 简介：福民地铁站方向可选的外宾住宿。 / A Fumin metro option for foreign guests.
+- 开放时间：—
+- 来源：https://www.bthhotels.com/hotel/075551?beginDate=2026-10-30&endDate=2026-10-31
+- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 深圳宝安华盛希尔顿花园酒店 · Hilton Garden Inn Shenzhen Bao'an  `pl_sz_baoanhuashengxierdun`
 - hotel/hotel · backup · 分数 31 · 宝安区
 - 高德：未查询
@@ -1058,8 +1599,6 @@
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxjw-jw-marriott-hotel-shenzhen/overview/
 - [ ] accept　[ ] reject　[ ] edit：
-
-## 第 6 批
 
 ### 深圳书城中心城 · Shenzhen Book City, Central Store  `pl_sz_sz_book_city_central`
 - shopping/boutique · backup · 分数 30 · 福田区
@@ -1141,6 +1680,8 @@
 - 来源：https://www.szairport.com/szairport/msmk/Dining.shtml
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 9 批
+
 ### 深圳大悦城 · Shenzhen Joy City  `pl_sz_shenzhen_joy_city_baoan`
 - shopping/mall · backup · 分数 28 · 宝安区
 - 高德：未查询
@@ -1181,12 +1722,28 @@
 - 来源：https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 东部华侨城 · OCT East  `pl_sz_dongbu_huaqiaocheng`
+- attraction/experience · backup · 分数 20 · 盐田区
+- 高德：未查询
+- 简介：盐田山地旅游区的景观分布较广 / Visitor areas are spread across a hilly resort in Yantian
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 福田红树林生态公园 · Futian Mangrove Ecological Park  `pl_sz_futian_hongshulin`
 - attraction/park · backup · 分数 20 · 福田区
 - 高德：未查询
 - 简介：在福田红树林生态公园看滨水植被 / Watch tidal plants and birds at Futian Mangrove Ecological Park.
 - 开放时间：—
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/zrgy/content/post_10775331.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 光明红木文化小镇 · Guangming Rosewood Culture Town  `pl_sz_guangming_hongmu`
+- attraction/street · backup · 分数 20 · 光明区
+- 高德：未查询
+- 简介：光明有展示木作工艺的街区 / A Guangming district showcases woodcraft
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 洪湖公园 · Honghu Park  `pl_sz_honghu`
@@ -1211,6 +1768,14 @@
 - 简介：走马峦山林路看溪谷地形 / Explore forest paths and valleys at Maluan Mountain.
 - 开放时间：—
 - 来源：https://cgj.sz.gov.cn/xsmh/gysz/zrgy/content/post_10774931.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 梅林山郊野公园 · Meilin Mountain Country Park  `pl_sz_meilin_shan`
+- attraction/park · backup · 分数 20 · 福田区
+- 高德：未查询
+- 简介：城北山地步道可作短途上坡行程 / Uphill paths make a short outing in northern Futian
+- 开放时间：—
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/zrgy/content/post_10774708.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 坪山美术馆 · Pingshan Art Museum  `pl_sz_pingshan_meishuguan`
@@ -1239,6 +1804,14 @@
 - 提醒：ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 阳台山森林公园 · Yangtai Mountain Forest Park  `pl_sz_yangtaishan`
+- attraction/park · backup · 分数 20 · 龙华区
+- 高德：未查询
+- 简介：龙华一带有可选登高路线的林地 / Wooded slopes in Longhua offer several climbing routes
+- 开放时间：—
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/zrgy/content/post_10774710.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 中英街 · Chung Ying Street  `pl_sz_zhongyingjie`
 - attraction/history · backup · 分数 20 · 盐田区
 - 高德：未查询
@@ -1255,6 +1828,14 @@
 - 来源：https://www.dpxq.gov.cn/ztzl/pyxsj/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 金沙湾 · Jinsha Bay  `pl_sz_jinshawan`
+- attraction/park · backup · 分数 18 · 大鹏新区
+- 高德：未查询
+- 简介：大鹏湾岸有开阔沙地和海景 / Open sand and seawater frame a bay on Dapeng Peninsula
+- 开放时间：—
+- 来源：https://www.dpxq.gov.cn/ztzl/pyxsj/index.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 清平古墟 · Qingping Ancient Market  `pl_sz_qingping_guxu`
 - attraction/street · backup · 分数 18 · 宝安区
 - 高德：未查询
@@ -1264,14 +1845,28 @@
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 7 批
-
 ### 国瓷永丰源旗舰店 · Auratic Flagship Store  `pl_sz_yongfengyuan_guanglan`
 - shopping/time_honored_brand · backup · 分数 18 · 龙华区
 - 高德：未查询
 - 简介：喜欢陶瓷可看品牌的日用餐具、茶具和展陈。 / Browse this porcelain maker's tableware, teaware and displays.
 - 开放时间：—
 - 来源：https://wtl.sz.gov.cn/gkmlpt/content/11/11397/post_11397154.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 金稻园（水头海鲜街） · Jindaoyuan (Shuitou Seafood Street)  `pl_sz_jindaoyuan_dapeng_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：大鹏同品牌餐饮线索，独立分店待核。 / A Dapeng dining lead pending a precise branch check.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2023-05/12/content_30222725.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 蛇口康乐快餐鱼仔档 · Kangle Fish Kitchen (Shekou)  `pl_sz_kangleyuzai_shekou_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：蛇口本地鱼仔餐饮候补，门牌待核。 / A local fish-kitchen lead with the current entrance to verify.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_11500184.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### La Tablée融合料理 · La Tablée  `pl_sz_latable_ronghe`
@@ -1282,10 +1877,76 @@
 - 来源：https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
+### LWLUP（蛇口） · LWLUP (Shekou)  `pl_sz_lwlup_shekou_extra`
+- food/western · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：蛇口外语餐饮候补，店址待补。 / A Shekou international dining lead with its current address to check.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-03/14/content_31488534.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+## 第 10 批
+
+### ROMAS Bar & Restaurant · ROMAS Bar & Restaurant (Sea World)  `pl_sz_romas_seaworld_extra`
+- food/western · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：蛇口西餐老店线索，需查现行地址。 / A longstanding Shekou western restaurant lead with service to verify.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2017-03/22/content_15717164.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 静寿司SHIZUKA（深圳店） · Sushi Shizuka (Shenzhen)  `pl_sz_shizuka_shenzhen`
 - food/international_brand · backup · 分数 12 · 区未知
 - 高德：未查询
 - 简介：想在深圳安排日式寿司正餐时可考虑。 / A sushi option for a sit-down Japanese meal in Shenzhen.
 - 开放时间：—
 - 来源：https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 五谷芳乳鸽王（大梅沙） · Wugufang Pigeon King (Dameisha)  `pl_sz_wugufang_dameisha_extra`
+- food/local_cuisine · backup · 分数 12 · 区未知
+- 高德：未查询
+- 简介：大梅沙附近乳鸽候补，营业待复核。 / A pigeon specialist near Dameisha, pending current branch details.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2022-09/07/content_25356136.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 甘坑客家小镇零售区 · Gankeng Hakka Town Retail Area  `pl_sz_gankeng_retail_extra`
+- shopping/market · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：客家街区零售候补，需核固定商铺。 / A Hakka-town shopping lead with the storefronts to verify.
+- 开放时间：—
+- 来源：https://wtl.sz.gov.cn/xxgk/qt/gzdt/content/post_11440212.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 后海 Kaledo 嘉乐道 · Kaledo (Houhai)  `pl_sz_kaledo_houhai_extra`
+- shopping/mall · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：后海潮流购物候补，商店导览待补。 / A Houhai lifestyle retail lead with shop details to check.
+- 开放时间：—
+- 来源：https://commerce.sz.gov.cn/xxgk/qt/gzdt_1/content/post_12647545.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 麦轩食品（深圳零售线索） · Maixuan Foods (Shenzhen Retail Lead)  `pl_sz_maixuan_sz_extra`
+- shopping/time_honored_brand · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：深圳糕点零售线索，需核固定门店。 / A Shenzhen pastry brand with its visitor shop to verify.
+- 开放时间：—
+- 来源：https://www.sz.gov.cn/cn/zjsz/fwts_1_3/tzdt_1/content/post_11067169.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 小港夜市 · Xiaogang Night Market  `pl_sz_small_hongkong_night_extra`
+- shopping/market · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：港风夜市候补，当前开集日期还要核。 / A Hong Kong-style evening market lead with dates to check.
+- 开放时间：—
+- 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_11096666.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+### Yuishin Books · Yuishin Books  `pl_sz_yuishin_books_sz_extra`
+- shopping/bookstore · backup · 分数 11 · 区未知
+- 高德：未查询
+- 简介：深圳书店候补，最近入场信息待核。 / A bookshop lead with visitor details to verify.
+- 开放时间：—
+- 来源：https://www.eyeshenzhen.com/content/2025-11/06/content_31757591.htm
 - [ ] accept　[ ] reject　[ ] edit：

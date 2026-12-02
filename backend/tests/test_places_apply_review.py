@@ -76,6 +76,49 @@ def test_nothing_is_written_when_an_accept_cannot_be_built(tmp_path):
     assert not (tmp_path / 'lib' / 'beijing.v1.json').exists() and (out / 'beijing.cand.json').read_bytes() == before
 
 
+def test_offline_accept_generates_copies_with_null_coordinates(tmp_path):
+    box = inbox(tmp_path, C1__beijing=[C1])
+    out, review = tmp_path / 'cand', tmp_path / 'review'
+    by_city, rejected, notes = importer.process(box, TODAY, library_dir=tmp_path / 'lib')
+    importer.write_outputs(by_city, rejected, notes, TODAY, out, review, 25)
+    fill(review, {C1['id']: ('accept', None, '官方来源已核对，坐标待补')})
+    lib = tmp_path / 'lib'
+    lib.mkdir()
+    assert run(tmp_path, out, review) == 1
+    assert run(tmp_path, out, review, '--offline', '--reviewer', 'codex-ai') == 0
+    source = lib / 'beijing.v1.json'
+    place = placelib.load_city(source)['places'][0]
+    assert place['location'] is None and place['review']['reviewer'] == 'codex-ai'
+    layout = generate.Layout(lib, tmp_path / 'server', tmp_path / 'app.json')
+    generate.write(layout)
+    assert generate.server_copy(layout, 'beijing').read_bytes() == source.read_bytes()
+    app_place = json.loads(layout.app_path.read_bytes())['places'][0]
+    assert (app_place['lat'], app_place['lng'], app_place['amap_id']) == (None, None, None)
+    assert not generate.stale(layout)
+
+
+def test_offline_accept_does_not_admit_a_failed_live_lookup(tmp_path):
+    out, review = imported(tmp_path, [C1], fetch=fake_fetch([]))
+    fill(review, {C1['id']: ('accept', None, '官方来源已核对')})
+    (tmp_path / 'lib').mkdir()
+    assert run(tmp_path, out, review, '--offline') == 1
+    assert not (tmp_path / 'lib' / 'beijing.v1.json').exists()
+
+
+@pytest.mark.parametrize('draft', [
+    {**C1, 'id': 'pl_xa_demo', 'city': 'xian', 'address_zh': '西安市示例路1号'},
+    {**C1, 'id': 'pl_bj_luggage_demo', 'category': 'service', 'subcategory': 'luggage', 'services_zh': '行李寄存'},
+])
+def test_offline_accept_preserves_the_location_requirement_for_expansion(tmp_path, draft):
+    city, ident = draft['city'], draft['id']
+    normalized, _ = importer.normalise(draft)
+    candidate = {'id': ident, 'status': 'pending', 'draft': normalized, 'location': None, 'amap': {'status': 'not-run'}}
+    answers = {ident: ('accept', None, '官方来源已核对')}
+    _, _, _, problems, _ = apply_review.apply(city, answers, {'candidates': [candidate]}, tmp_path / f'{city}.v1.json',
+                                               'codex-ai', TODAY, offline=True)
+    assert len(problems) == 1 and 'original six cities and categories' in problems[0]
+
+
 def test_edit_keeps_the_candidate_pending_and_a_blank_row_is_untouched(tmp_path, capsys):
     out, review = imported(tmp_path, [C1, second()])
     fill(review, {'pl_bj_gugong': ('edit', '', '英文简介太长')})

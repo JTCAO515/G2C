@@ -1,12 +1,12 @@
 """Entity links in answers (#1989, D-1; LIO-answer-rich.1): the linker, the stored effect, the read, the switches.
 
-The library documents are synthetic. The production library holds only human-approved places and none yet
-(`knowledge/places/candidates/` is not the library), so everything here supplies its own.
+The library documents used in these tests are synthetic and independent of the bundled library.
 """
 import json
 import os
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 from unittest import mock
 
@@ -255,7 +255,10 @@ class Switches(unittest.TestCase):
         self.assertIsNone(ent.entity_effect('', '110000', docs=[DOC]))
         self.assertIsNone(ent.entity_effect(answer, '999999'))                         # not a library city: nothing read
         self.assertIsNone(ent.entity_effect(answer, None))
-        self.assertIsNone(ent.entity_effect(answer, '110000'))                         # no library copy yet: nothing
+        with TemporaryDirectory() as directory:
+            missing_copy = Path(directory) / 'places_beijing.v1.json'
+            with mock.patch('cj_fact.places.path_for', return_value=missing_copy):
+                self.assertIsNone(ent.entity_effect(answer, '110000'))                 # no library copy: nothing
 
     def test_destination_codes_map_to_the_library_cities(self):
         for adcode, city in (('110000', 'beijing'), ('110105', 'beijing'), ('310100', 'shanghai'), ('440100', 'guangzhou'),

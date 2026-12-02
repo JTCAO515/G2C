@@ -1,0 +1,1007 @@
+{
+  "version": "g2c-places.1",
+  "city": "guangzhou",
+  "places": [
+    {
+      "id": "pl_gz_can",
+      "city": "guangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广州白云国际机场",
+      "name_en": "Guangzhou Baiyun International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.baiyunairport.com/guide/terminals?urlKey=terminals_en",
+      "sources": [
+        "https://www.baiyunairport.com/guide/terminals?urlKey=terminals_en",
+        "https://kgw.gz.gov.cn/xwzx/kgxw/content/post_10585952.html",
+        "https://kgw.gz.gov.cn/xwzx/kgxw/content/post_11029825.html",
+        "https://www.baiyunairport.com/byairport-web/flight/airlines?urlKey=airlines",
+        "https://kgw.gz.gov.cn/zzzq/kgxw/content/post_8420723.html",
+        "https://webresource.airchina.com.cn/zh-CN/content/c/2026-04-30/29181.shtml",
+        "https://www.eguangzhou.gov.cn/gzlatest/content/post_40700.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "CAN",
+      "terminals": [
+        {
+          "name": "T2",
+          "note_zh": "地铁机场北站连接该航站楼。"
+        },
+        {
+          "name": "T3",
+          "note_zh": "综合交通中心连接城际白云机场东站，可换乘高增接驳公交。"
+        }
+      ],
+      "to_city_zh": [
+        "T2 可从机场北站乘地铁3号线。",
+        "T3 可乘城际铁路，或先坐接驳公交到高增换地铁。"
+      ],
+      "to_city_en": [
+        "From Terminal 2, take Metro Line 3 at Airport North.",
+        "From Terminal 3, take intercity rail or catch a shuttle bus to Gaozeng Metro Station."
+      ],
+      "foreigner_tips_zh": [
+        "T2 和 T3 的进城方式不同。出发前按航司通知确认航站楼，坐城际时核对「白云机场东」站名。"
+      ],
+      "foreigner_tips_en": [
+        "T2 and T3 have different routes into town. Confirm your terminal with the airline. For intercity rail at T3, look for 白云机场东."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场公告确认 T1 已转场，机场和交通主管部门核对 T2、T3 及换乘"
+      }
+    },
+    {
+      "id": "pl_gz_daxuechengyuelexuan",
+      "city": "guangzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "广州大学城雅乐轩酒店",
+      "name_en": "Aloft Guangzhou University Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市小谷围街立德街66号",
+      "address_en": "66 Li De Street, Xiaoguwei, Guangzhou, China 510006",
+      "district_zh": "番禺区",
+      "nearest_metro": {
+        "station_zh": "大学城南",
+        "station_en": "Higher Education Mega Center South",
+        "line": "4、7、12号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/overview/"
+        ]
+      },
+      "official_url": "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/overview/",
+      "sources": [
+        "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/overview/",
+        "https://www.marriott.com/en-us/destinations/china/guangzhou.mi?pg=2",
+        "https://help.marriott.com/s/article/Article-24483",
+        "https://www.marriott.com.cn/hotels/canul-aloft-guangzhou-university-park/overview/",
+        "https://www.eguangzhou.gov.cn/gzlatest/content/post_42670.html",
+        "https://www.gz.gov.cn/attachment/7/7792/7792257/10198995.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥366。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
+      "subcategory": "hotel",
+      "intro_short_zh": "小谷围岛上的住宿，可经大学城南站出行。",
+      "intro_short_en": "An island stay near Higher Education Mega Center South station.",
+      "intro_long_zh": "想把小谷围岛和大学城排进广州行程，可从立德街66号的雅乐轩出发。门店交通页给出大学城南站，服务语言列有英语。",
+      "intro_long_en": "Choose Xiaoguwei Island when you want time in the university district. The hotel's page identifies the south metro station and lists English among the spoken languages.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Marriott Bonvoy",
+        "evidence_zh": "广州大学城雅乐轩酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
+        "evidence": [
+          "https://www.marriott.com/en-us/hotels/canul-aloft-guangzhou-university-park/overview/"
+        ]
+      },
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "万豪英文门店核对地址、外宾服务，官方城市目录核对价格档"
+      }
+    },
+    {
+      "id": "pl_gz_guangdong_bowuguan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广东省博物馆",
+      "name_en": "Guangdong Museum",
+      "aliases_zh": [
+        "廣東省博物館",
+        "廣東博物館"
+      ],
+      "aliases_en": [
+        "Guangdong Provincial Museum",
+        "Guangdong Province Museum",
+        "Guangdong sheng bowuguan"
+      ],
+      "address_zh": "天河区珠江东路2号",
+      "address_en": null,
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/rwjd/content/post_11020989.html",
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00，周一闭馆。",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在粤博把地方历史与工艺串起来看",
+      "intro_short_en": "Explore Guangdong's history and crafts at the provincial museum.",
+      "intro_long_zh": "在粤博把地方历史与工艺串起来看。先选想看的常设主题，再决定是否留时间给临时展览。",
+      "intro_long_en": "Explore Guangdong's history and crafts at the provincial museum. Choose a permanent collection that interests you before deciding how much time to allow for temporary exhibitions.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广州市文化设施名录核对珠江东路2号主馆"
+      }
+    },
+    {
+      "id": "pl_gz_guangdong_meishuguan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广东美术馆（白鹅潭馆区）",
+      "name_en": "Guangdong Museum of Art (Bai'etan)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区白鹅潭南路19号",
+      "address_en": null,
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gdmoa.org/",
+      "sources": [
+        "https://www.gdmoa.org/",
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00，周一闭馆。",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在白鹅潭看广东美术馆的展览",
+      "intro_short_en": "See exhibitions at Guangdong Museum of Art in Bai'etan.",
+      "intro_long_zh": "在白鹅潭看广东美术馆的展览。把馆内展览与白鹅潭江边步行搭配，可多留一段看展时间。",
+      "intro_long_en": "See exhibitions at Guangdong Museum of Art in Bai'etan. Pair one or two galleries with a riverfront walk around the larger art center.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅局目录核对白鹅潭美术馆地址及通常周一闭馆"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_ta",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广州塔",
+      "name_en": "Canton Tower",
+      "aliases_zh": [
+        "小蛮腰",
+        "广州电视观光塔",
+        "广州新电视塔",
+        "廣州塔",
+        "新廣州電視塔"
+      ],
+      "aliases_en": [
+        "Guangzhou TV Astronomical and Sightseeing Tower",
+        "Guangzhou Tower",
+        "Guangzhou TV & Sightseeing Tower",
+        "Guangzhou TV and Sightseeing Tower",
+        "The Guangzhou TV and Sightseeing Tower"
+      ],
+      "address_zh": "广州市海珠区阅江西路222号",
+      "address_en": null,
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.cantontower.com/?lang=zh",
+      "sources": [
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11108636.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "http://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html",
+        "https://www.cantontower.com/?lang=zh"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": "登塔票随高度和项目而异，统一价格留空。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从珠江边看广州塔的收腰轮廓",
+      "intro_short_en": "See Canton Tower's narrow waist above the Pearl River.",
+      "intro_long_zh": "从珠江边看广州塔的收腰轮廓。隔江看整座塔，再到塔下仰看交错的外部结构，是两个不同视角。",
+      "intro_long_en": "See Canton Tower's narrow waist above the Pearl River. Start across the river for the whole outline and then look up at the tower's lattice from the base.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "政府景区清单与经营方核对阅江西路222号及观景场所"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhoubaiyun",
+      "city": "guangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广州白云站",
+      "name_en": "Guangzhou Baiyun Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html",
+      "sources": [
+        "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html",
+        "https://gaj.gz.gov.cn/gaxw/tpxw/content/post_9636314.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "可经石槎路、棠颂路乘车接驳。"
+      ],
+      "to_city_en": [
+        "Road access is available via Shicha Road and Tangsong Road."
+      ],
+      "foreigner_tips_zh": [
+        "「广州白云站」是铁路站。叫车时用铁路站中文全名。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "For a ride to the railway station, use the full Chinese name 广州白云站.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路运营和交通主管部门资料已核。补当前客运来源，铁路护照提示按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhoubei",
+      "city": "guangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广州北站",
+      "name_en": "Guangzhou North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.gz.gov.cn/gkmlpt/content/8/8494/post_8494489.html",
+      "sources": [
+        "https://jtj.gz.gov.cn/gkmlpt/content/8/8494/post_8494489.html",
+        "https://kgw.gz.gov.cn/zzzq/kgxw/content/post_8420723.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://www.gz.gov.cn/attachment/7/7792/7792275/10198934.pdf",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://gzw.gz.gov.cn/qy/qydt/content/post_6933998.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "可在花都换乘地铁或城际列车。"
+      ],
+      "to_city_en": [
+        "Transfer to the metro or intercity rail in Huadu."
+      ],
+      "foreigner_tips_zh": [
+        "转乘机场交通前，先确认航空航站楼和对应城际车站。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "If you are continuing to the airport, check your flight terminal and the intercity station that serves it.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路运营和交通主管部门资料已核。护照提示按旅客用语修订并核对与花都接驳详情"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhoudong",
+      "city": "guangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广州东站",
+      "name_en": "Guangzhou East Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html",
+      "sources": [
+        "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html",
+        "https://ghzyj.gz.gov.cn/hdjlpt/yjzj/api/attachments/view/e24d4cc3fc4baebb78af3f46637db0f2",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://www.gz.gov.cn/attachment/7/7792/7792275/10198934.pdf",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://jtj.gz.gov.cn/gkmlpt/content/10/10325/post_10325301.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁1号线可到广州东站。"
+      ],
+      "to_city_en": [
+        "Metro Line 1 serves Guangzhou East Railway Station."
+      ],
+      "foreigner_tips_zh": [
+        "转去香港时先确认车票上的始发站和检票口。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Heading to Hong Kong? Confirm your departure station on the ticket, then check the boarding gate at the station.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路运营和交通主管部门资料已核。补当前客运来源，铁路护照提示按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhounan",
+      "city": "guangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广州南站",
+      "name_en": "Guangzhou South Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html",
+        "https://ghzyj.gz.gov.cn/hdjlpt/yjzj/api/attachments/view/e24d4cc3fc4baebb78af3f46637db0f2",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://www.gz.gov.cn/attachment/7/7792/7792275/10198934.pdf",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_11018604.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁2号线可进中心城区。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 2 into central Guangzhou."
+      ],
+      "foreigner_tips_zh": [
+        "去广州南站前看清票面，广州站与广州南站相距较远。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Check the station on your ticket before leaving. Guangzhou South is some distance from Guangzhou Railway Station.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路运营和交通主管部门资料已核。铁路护照提示按旅客用语修订，核对现有地铁接驳"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhouzhan",
+      "city": "guangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广州站",
+      "name_en": "Guangzhou Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/xxgk/qt/rdjyzxta/zxta/content/post_9813546.html",
+        "https://jyj.gz.gov.cn/gzsjyj/jxjy/201905/249b911482ef45f1a78914407b4b90ed/files/84ccae1dc8504684b153ecc78579bc90.pdf",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://www.gz.gov.cn/attachment/7/7792/7792275/10198934.pdf",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://jtj.gz.gov.cn/gkmlpt/content/10/10325/post_10325301.html",
+        "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_11018604.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "地铁2号线可在广州火车站换乘。"
+      ],
+      "to_city_en": [
+        "Metro Line 2 serves Guangzhou Railway Station."
+      ],
+      "foreigner_tips_zh": [
+        "给司机看中文「广州站」及车次。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Show your driver 广州站 and your train number.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路运营和交通主管部门资料已核。补市交通局客运证明，铁路护照提示按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_gz_gztkh_shops",
+      "city": "guangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "广州太古汇",
+      "name_en": "Taikoo Hui Guangzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "天河路383号",
+      "address_en": "383 Tianhe Road, Tianhe District, Guangzhou",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "石牌桥",
+        "station_en": "Shipaiqiao",
+        "line": "3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.taikoohui.com/zh-cn/",
+          "https://sw.gz.gov.cn/swzx/swyw/content/post_10468673.html"
+        ]
+      },
+      "official_url": "https://www.taikoohui.com/zh-cn/",
+      "sources": [
+        "https://www.taikoohui.com/zh-cn/",
+        "https://sw.gz.gov.cn/swzx/swyw/content/post_10468673.html",
+        "https://www.taikoohui.com/en",
+        "https://www.gz.gov.cn/attachment/7/7792/7792257/10198995.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在石牌桥一带集中逛时装、美妆与设计生活门店。",
+      "intro_short_en": "Browse fashion, beauty and design shops near Shipaiqiao.",
+      "intro_long_zh": "在石牌桥一带集中逛时装、美妆与设计生活门店。按中文店名在天河路383号定位。",
+      "intro_long_en": "Browse fashion, beauty and design shops near Shipaiqiao. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "太古地产商场主页面确认天河路383号及购物餐饮业态"
+      }
+    },
+    {
+      "id": "pl_gz_nanyue_wanggong",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南越王博物院（王宫展区）",
+      "name_en": "Nanyue King Museum (Palace Exhibition Area)",
+      "aliases_zh": [
+        "南越王博物院王宫展区",
+        "南越王宫博物馆",
+        "南越王宮博物館",
+        "南越王博物院王宮展區"
+      ],
+      "aliases_en": [
+        "Site of Palace and Garden, Nanyue King Museum",
+        "Nanyue Palace Museum",
+        "Nanyue Kingdom Palace Museum"
+      ],
+      "address_zh": "广州市越秀区中山四路316号",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nywmuseum.org.cn/",
+      "sources": [
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+        "https://www.nywmuseum.org.cn/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "09:00–17:30，通常周一闭馆，节日安排另行查看。",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在王宫展区看老广州地下的宫苑遗迹",
+      "intro_short_en": "Explore buried palace garden remains at the Nanyue Palace site.",
+      "intro_long_zh": "在王宫展区看老广州地下的宫苑遗迹。留意水渠和地层线索，可与王墓展区分开安排。",
+      "intro_long_en": "Explore buried palace garden remains at the Nanyue Palace site. Look for traces of water channels and layers from different periods. This is a separate stop from the royal tomb.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅局区分王宫与王墓，确认王宫中山四路316号"
+      }
+    },
+    {
+      "id": "pl_gz_nanyue_wangmu",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南越王博物院（王墓展区）",
+      "name_en": "Nanyue King Museum (Tomb Exhibition Area)",
+      "aliases_zh": [
+        "南越王博物院王墓展区",
+        "西汉南越王博物馆",
+        "西汉南越王墓博物馆",
+        "西漢南越王博物館",
+        "南越王博物院王墓展區"
+      ],
+      "aliases_en": [
+        "Site of King's Tomb, Nanyue King Museum",
+        "Museum of the Nanyue King Mausoleum",
+        "Western Han Nanyue King Museum",
+        "Museum of the Mausoleum of King Zhao Mo",
+        "Nanyue King Museum-The Site of King's Tomb",
+        "Museum of the Mausoleum of the Nanyue King",
+        "Museum of the Western Han Dynasty Mausoleum of the Nanyue King",
+        "Museum of the Tomb of the King of Southern Yue in Western Han Dynasty"
+      ],
+      "address_zh": "广州市解放北路867号",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nywmuseum.org.cn/",
+      "sources": [
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "http://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html",
+        "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+        "https://www.nywmuseum.org.cn/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "09:00–17:30，通常周一闭馆，节日安排另行查看。",
+      "hours_source": "https://wglj.gz.gov.cn/ggfw/lyl/lydwcx/content/post_10276260.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在南越王墓展区结合墓址看出土器物",
+      "intro_short_en": "See finds from the Nanyue king's tomb near the burial site.",
+      "intro_long_zh": "在南越王墓展区结合墓址看出土器物。展品可放回墓葬的空间理解，留意不同材料用在何处。",
+      "intro_long_en": "See finds from the Nanyue king's tomb near the burial site. Use the tomb layout to understand where objects of different materials belonged.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅局确认王墓展区及解放北路867号"
+      }
+    },
+    {
+      "id": "pl_gz_patina_zhujiangdong",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "Patina欧式餐厅及露台",
+      "name_en": "Patina Brasserie & Terrace",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "珠江东路6号",
+      "address_en": "6 East Zhujiang Road, Guangzhou, China 510623",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "花城大道",
+        "station_en": "Huacheng Dadao",
+        "line": "APM线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.rosewoodhotels.com/en/guangzhou/dining/patina-european-brasserie",
+          "https://www.rosewoodhotels.com/content/dam/rosewoodhotels/property/guangzhou/en/documents/dining/2026-1%20Patina%20Brasserie%20Lunch%20EN.pdf"
+        ]
+      },
+      "official_url": "https://www.rosewoodhotels.com/en/guangzhou/dining/patina-european-brasserie",
+      "sources": [
+        "https://www.rosewoodhotels.com/en/guangzhou/dining/patina-european-brasserie",
+        "https://www.rosewoodhotels.com/content/dam/rosewoodhotels/property/guangzhou/en/documents/dining/2026-1%20Patina%20Brasserie%20Lunch%20EN.pdf",
+        "https://www.rosewoodhotels.com/en/guangzhou/overview/location",
+        "https://www.gz.gov.cn/attachment/7/7792/7792257/10198995.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "western",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "逛完高楼景观区，可吃一餐欧式海鲜或简餐。",
+      "intro_short_en": "An option for European seafood and brasserie dishes.",
+      "intro_long_zh": "逛完高楼景观区，可吃一餐欧式海鲜或简餐。按中文店名在珠江东路6号定位。",
+      "intro_long_en": "An option for European seafood and brasserie dishes. Use the full Chinese name when looking up this location.",
+      "cuisine_zh": "欧式餐厅",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "瑰丽官方英文餐厅核对餐厅名称、欧洲菜与海鲜"
+      }
+    },
+    {
+      "id": "pl_gz_teemall_tianhe",
+      "city": "guangzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "天河城购物中心",
+      "name_en": "TEEMALL",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "天河路208号",
+      "address_en": "208 Tianhe Road, Tianhe District, Guangzhou",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "体育西路",
+        "station_en": "Tiyu Xilu",
+        "line": "1、3号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.teemall.com.cn/gzthcgwzx/txfw/jtzn/index.html",
+          "https://sw.gz.gov.cn/swzx/swyw/content/post_10468673.html"
+        ]
+      },
+      "official_url": "https://www.teemall.com.cn/gzthcgwzx/txfw/jtzn/index.html",
+      "sources": [
+        "https://www.teemall.com.cn/gzthcgwzx/txfw/jtzn/index.html",
+        "https://sw.gz.gov.cn/swzx/swyw/content/post_10468673.html",
+        "https://www.eguangzhou.gov.cn/gzlatest/content/post_48904.html",
+        "https://www.gz.gov.cn/attachment/7/7792/7792257/10198995.pdf",
+        "https://www.eguangzhou.gov.cn/gzlatest/content/post_39401.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "体育西路一带可在同一座商场购物、休息与吃饭。",
+      "intro_short_en": "A Tianhe mall for shopping, a break and a meal near Tiyu Xilu.",
+      "intro_long_zh": "体育西路一带可在同一座商场购物、休息与吃饭。按中文店名在天河路208号定位。",
+      "intro_long_en": "A Tianhe mall for shopping, a break and a meal near Tiyu Xilu. Use the full Chinese name when looking up this location.",
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市商务局核对天河路208号入境友好购物项目"
+      }
+    },
+    {
+      "id": "pl_gz_xintang",
+      "city": "guangzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "广州新塘站",
+      "name_en": "Guangzhou Xintang Railway Station",
+      "aliases_zh": [
+        "新塘站"
+      ],
+      "aliases_en": [
+        "Xintang Railway Station"
+      ],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10483759.html",
+      "sources": [
+        "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10050166.html",
+        "https://jtj.gz.gov.cn/gkmlpt/content/10/10947/post_10947514.html",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://en.by.gov.cn/2026-07/24/c_1199948.htm",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://jtj.gz.gov.cn/xwdt/gzdt/content/post_10483759.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "附近可换乘穗深城际新塘南站。"
+      ],
+      "to_city_en": [
+        "The Guangzhou–Shenzhen Intercity Railway is a short transfer away at Xintang South."
+      ],
+      "foreigner_tips_zh": [
+        "国铁新塘和城际新塘南的票面不同，换乘时分别核对站名和运营方。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "When transferring between Xintang and Xintang South, check the station name and rail operator on each ticket.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路运营和交通主管部门资料已核。广汕高铁正式站名已改为广州新塘站，旧名放别名且不与新塘南混用"
+      }
+    },
+    {
+      "id": "pl_gz_yizhen_zhujiangxi",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "意珍餐厅（珠江西路）",
+      "name_en": "Caffe Mondo",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "珠江西路5号72层",
+      "address_en": "Level 72, 5 Zhujiang West Road, Zhujiang New Town, Tianhe District, Guangzhou, China 510623",
+      "district_zh": "天河区",
+      "nearest_metro": {
+        "station_zh": "珠江新城",
+        "station_en": "Zhujiang New Town",
+        "line": "3、5号线",
+        "exit": null
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.fourseasons.com/guangzhou/dining/restaurants/caffe_mondo/",
+          "https://www.fourseasons.com/guangzhou/dining/restaurants/caffe_mondo/lunch_and_dinner/"
+        ]
+      },
+      "official_url": "https://www.fourseasons.com/guangzhou/dining/restaurants/caffe_mondo/",
+      "sources": [
+        "https://www.fourseasons.com/guangzhou/dining/restaurants/caffe_mondo/",
+        "https://www.fourseasons.com/guangzhou/dining/restaurants/caffe_mondo/lunch_and_dinner/",
+        "https://www.fourseasons.com/zh/guangzhou/getting-here/",
+        "https://press.fourseasons.com/guangzhou/hotel-facts/",
+        "https://www.gz.gov.cn/attachment/7/7792/7792257/10198995.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "western",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "想安排有江景的意式正餐，可考虑这一家。",
+      "intro_short_en": "A high-floor Italian restaurant for a meal with river views.",
+      "intro_long_zh": "想安排有江景的意式正餐，可考虑这一家。按中文店名在珠江西路5号72层定位。",
+      "intro_long_en": "A high-floor Italian restaurant for a meal with river views. Use the full Chinese name when looking up this location.",
+      "cuisine_zh": "意大利菜",
+      "price_per_person_cny": null,
+      "english_menu": true,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "四季经营方英文餐厅页核对楼层、意式菜和菜单"
+      }
+    }
+  ]
+}
