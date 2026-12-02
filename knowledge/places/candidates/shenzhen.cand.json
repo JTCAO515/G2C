@@ -601,7 +601,7 @@
     {
       "id": "pl_sz_baoanruiji",
       "source_file": "C8/shenzhen-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_baoanruiji",
         "city": "shenzhen",
@@ -625,12 +625,13 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/",
         "sources": [
+          "https://www.marriott.com/en-us/destinations/china/shenzhen/business-center-hotels.mi?pg=2",
           "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/",
           "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥2,432。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Luxury。",
         "subcategory": "hotel",
@@ -654,23 +655,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.550919,
+          "lng": 113.880434
+        },
+        "amap_id": "B0IRTZDSYA",
+        "amap_name": "深圳前海华侨城瑞吉酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0IRTZDSYA",
+            "name": "深圳前海华侨城瑞吉酒店",
+            "address": "兴业路1088号(宝安地铁站B口步行500米)",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 22.550919,
+            "lng": 113.880434
+          },
+          {
+            "id": "B0MGJYBL73",
+            "name": "深圳前海华侨城瑞吉酒店停车场",
+            "address": "兴业路1088号深圳前海华侨城瑞吉酒店",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 22.550925,
+            "lng": 113.880875
+          },
+          {
+            "id": "B0LDCBHKGR",
+            "name": "深圳前海华侨城瑞吉酒店·闲逸廊The Drawing Room",
+            "address": "新安街道兴业路1088号前海华侨城瑞吉酒店35层",
+            "type": "体育休闲服务;娱乐场所;娱乐场所",
+            "lat": 22.550801,
+            "lng": 113.880583
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪英文单店核对宝安瑞吉、住宿和外宾依据，自营页面支持房价档，高德同址精确"
     },
     {
       "id": "pl_sz_baofa_dapeng_extra",
@@ -2290,19 +2326,53 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.53821,
+          "lng": 114.091518
+        },
+        "amap_id": "B02F37TXRC",
+        "amap_name": "DEWAN-E-KHASS帝王娜餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B02F37TXRC",
+            "name": "DEWAN-E-KHASS帝王娜餐厅",
+            "address": "南园路98号DEWAN-E-KHASS帝王娜餐厅",
+            "type": "购物服务;服装鞋帽皮具店;服装鞋帽皮具店|餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 22.53821,
+            "lng": 114.091518
+          },
+          {
+            "id": "B0FFHQ7ZE0",
+            "name": "little papa印度尼泊尔餐厅(购物公园店)",
+            "address": "民田路与福华路交叉口购物公园北园负一层b18商铺",
+            "type": "餐饮服务;外国餐厅;外国餐厅",
+            "lat": 22.534924,
+            "lng": 114.053206
+          },
+          {
+            "id": "B0L07L375T",
+            "name": "巴基斯坦餐厅",
+            "address": "黄阁路247号京基御景时代大厦北区",
+            "type": "餐饮服务;外国餐厅;外国餐厅",
+            "lat": 22.707425,
+            "lng": 114.217575
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
@@ -2638,7 +2708,7 @@
     {
       "id": "pl_sz_dongwan_shenye",
       "source_file": "C8/shenzhen-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_dongwan_shenye",
         "city": "shenzhen",
@@ -2648,8 +2718,8 @@
         "name_en": "The Bay by Chef Fei",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "深业上城",
-        "address_en": "5001 Huanggang Road, Futian District, Shenzhen, China",
+        "address_zh": "深圳市福田区皇岗路5001号深圳文华东方酒店一楼",
+        "address_en": "Level 1, Mandarin Oriental Shenzhen, 5001 Huanggang Road, Futian, Shenzhen",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2661,13 +2731,14 @@
             "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm"
           ]
         },
-        "official_url": "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
+        "official_url": "https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei",
         "sources": [
+          "https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei",
           "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
           "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
           "https://www.mandarinoriental.com/ar-ae/shenzhen/futian/dine/the-bay-by-chef-fei"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
@@ -2675,8 +2746,8 @@
         "hours_source": null,
         "intro_short_zh": "在福田安排精致粤菜的一处选择。",
         "intro_short_en": "An option for refined Cantonese food in Futian.",
-        "intro_long_zh": "在福田安排精致粤菜的一处选择。按中文店名在深业上城定位。",
-        "intro_long_en": "An option for refined Cantonese food in Futian. Use the full Chinese name when looking up this location.",
+        "intro_long_zh": "在文华东方酒店一楼吃东湾。午餐可以点粤式点心，正餐菜单融合潮汕和岭南做法。",
+        "intro_long_en": "Find The Bay on the first floor of Mandarin Oriental. Order dim sum at lunch or choose dishes drawing on Chaoshan and Lingnan cooking.",
         "cuisine_zh": "粤菜",
         "price_per_person_cny": null,
         "english_menu": null,
@@ -2685,23 +2756,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.55754,
+          "lng": 114.072025
+        },
+        "amap_id": "B0IBHHDA5R",
+        "amap_name": "深圳文华东方酒店·东湾·The Bay by Chef Fei",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0J06CQGPS",
+            "name": "深圳文华东方酒店东湾·The Bay by Chef Fei(深业上城店)",
+            "address": "皇岗路5001号深圳深业上城F1层",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 22.557425,
+            "lng": 114.071725
+          },
+          {
+            "id": "B0IBHHDA5R",
+            "name": "深圳文华东方酒店·东湾·The Bay by Chef Fei",
+            "address": "皇岗路5001号文华东方酒店",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 22.55754,
+            "lng": 114.072025
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 40,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "文华东方单店核对东湾一楼、粤式点心与潮汕菜，高德匹配酒店内同店"
     },
     {
       "id": "pl_sz_enriquetomas_jichang",
@@ -2773,7 +2871,7 @@
     {
       "id": "pl_sz_ensue_futian",
       "source_file": "C8/shenzhen-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_ensue_futian",
         "city": "shenzhen",
@@ -2783,8 +2881,8 @@
         "name_en": "Ensue",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "福田香格里拉",
-        "address_en": "Futian Shangri-La, 4088 Yi Tian Road, Futian District, Shenzhen, China 518048",
+        "address_zh": "深圳市福田区益田路4088号福田香格里拉酒店40层",
+        "address_en": "40F, Futian Shangri-La, 4088 Yitian Road, Futian, Shenzhen",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2796,22 +2894,23 @@
             "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm"
           ]
         },
-        "official_url": "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
+        "official_url": "https://www.ensue-sz.com/?new=menu",
         "sources": [
+          "https://www.ensue-sz.com/?new=menu",
           "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
           "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
           "https://www.shangri-la.com/shenzhen/futianshangrila/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "western",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "想在福田尝当代创意料理，可考虑这家餐厅。",
-        "intro_short_en": "A contemporary dining option in Futian.",
-        "intro_long_zh": "想在福田尝当代创意料理，可考虑这家餐厅。按中文店名在福田香格里拉定位。",
-        "intro_long_en": "A contemporary dining option in Futian. Use the full Chinese name when looking up this location.",
+        "intro_short_zh": "在福田香格里拉40层尝岭南风味菜单。",
+        "intro_short_en": "Try a Lingnan tasting menu on the 40th floor of Futian Shangri-La.",
+        "intro_long_zh": "餐厅在福田香格里拉40层，菜单取材于广东山海。菜式随季节调整，可先查餐厅菜单。",
+        "intro_long_en": "On the 40th floor of Futian Shangri-La, Ensue builds its tasting menu around ingredients from Guangdong. Check the restaurant menu for the current season.",
         "cuisine_zh": "西式创意料理",
         "price_per_person_cny": null,
         "english_menu": null,
@@ -2820,23 +2919,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.536362,
+          "lng": 114.057079
+        },
+        "amap_id": "B0FFL7CW5F",
+        "amap_name": "Ensue(深圳福田香格里拉大酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFL7CW5F",
+            "name": "Ensue(深圳福田香格里拉大酒店)",
+            "address": "益田路4088号(福田香格里拉大酒店40楼)",
+            "type": "餐饮服务;外国餐厅;外国餐厅",
+            "lat": 22.536362,
+            "lng": 114.057079
+          },
+          {
+            "id": "B0FFL7E3OM",
+            "name": "Alcove",
+            "address": "益田路4088号(福田香格里拉大酒店40楼由Ensue进入)",
+            "type": "购物服务;专卖店;专营店",
+            "lat": 22.536369,
+            "lng": 114.056953
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "餐厅官网列福田香格里拉40层及岭南主题菜单，高德核对名称和益田路门牌"
     },
     {
       "id": "pl_sz_ertong_leyuan",
@@ -3642,19 +3768,53 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.535859,
+          "lng": 114.062065
+        },
+        "amap_id": "B02F309RJ2",
+        "amap_name": "深圳大中华喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F309RJ2",
+            "name": "深圳大中华喜来登酒店",
+            "address": "福田街道福安社区福华一路1号深圳大中华国际交易广场GF-045",
+            "type": "住宿服务;宾馆酒店;五星级宾馆|餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 22.535859,
+            "lng": 114.062065
+          },
+          {
+            "id": "B0KRR5QBDS",
+            "name": "深圳大中华喜来登酒店·怡聚轩全日制自助餐厅",
+            "address": "福华一路1号大中华国际交易广场喜來登酒店1层(会展中心地铁站)",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 22.535974,
+            "lng": 114.062102
+          },
+          {
+            "id": "B0HROOOQSC",
+            "name": "深圳大中华喜来登酒店·迩逅吧",
+            "address": "福田街道福华一路1号大中华国际交易广场喜来登酒店一层大堂",
+            "type": "体育休闲服务;娱乐场所;酒吧",
+            "lat": 22.535075,
+            "lng": 114.062325
+          }
+        ]
       },
       "score": {
-        "total": 31,
+        "total": 51,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 9,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -4309,7 +4469,7 @@
     {
       "id": "pl_sz_guangmingfupeng",
       "source_file": "C8/shenzhen-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_guangmingfupeng",
         "city": "shenzhen",
@@ -4338,13 +4498,13 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
           "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=3",
+          "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/szxgu-four-points-shenzhen-guangming/overview/",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥496。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
         "subcategory": "hotel",
@@ -4368,23 +4528,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.755785,
+          "lng": 113.92871
+        },
+        "amap_id": "B0KRRHYYGY",
+        "amap_name": "深圳光明福朋喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0KRRHYYGY",
+            "name": "深圳光明福朋喜来登酒店",
+            "address": "聚丰路7号",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 22.755785,
+            "lng": 113.92871
+          },
+          {
+            "id": "B0MBS4DZBB",
+            "name": "友电·目的地充电站汽车充电站(福朋喜来登酒店负一楼)",
+            "address": "聚丰路7号",
+            "type": "汽车服务;充电站;充电站",
+            "lat": 22.755362,
+            "lng": 113.928825
+          },
+          {
+            "id": "B0LBAMKFN9",
+            "name": "美宜佳(光明福朋喜来登酒店)",
+            "address": "光明区聚丰路伟禄科技园",
+            "type": "购物服务;便民商店/便利店;便民商店/便利店",
+            "lat": 22.755479,
+            "lng": 113.928382
+          }
+        ]
       },
       "score": {
-        "total": 31,
+        "total": 51,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 9,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪自营单店和城市目录核对聚丰路7号、外宾依据及房价档，高德精确"
     },
     {
       "id": "pl_sz_guanlan_banhua",
@@ -5016,7 +5211,7 @@
     {
       "id": "pl_sz_haotang_futian",
       "source_file": "C8/shenzhen-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_haotang_futian",
         "city": "shenzhen",
@@ -5038,13 +5233,13 @@
             "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf"
           ]
         },
-        "official_url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf",
+        "official_url": "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining",
         "sources": [
+          "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining",
           "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf",
-          "https://www.hyatt.com/park-hyatt/zh-CN/szxph-park-hyatt-shenzhen/dining",
-          "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining"
+          "https://www.hyatt.com/park-hyatt/zh-CN/szxph-park-hyatt-shenzhen/dining"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "western",
@@ -5052,8 +5247,8 @@
         "hours_source": null,
         "intro_short_zh": "想安排一顿西式正餐，可先查看英文单点菜单。",
         "intro_short_en": "Check the English à la carte menu for a Western dinner.",
-        "intro_long_zh": "想安排一顿西式正餐，可先查看英文单点菜单。按中文店名在福田区定位。",
-        "intro_long_en": "Check the English à la carte menu for a Western dinner. Use the full Chinese name when looking up this location.",
+        "intro_long_zh": "从深圳柏悦上到47层的玻璃穹顶餐厅。可以看英文菜单，按当日安排选择午餐或晚餐。",
+        "intro_long_en": "Go to the glass-roofed dining room on the 47th floor of Park Hyatt Shenzhen. Check the English menu for current lunch and dinner options.",
         "cuisine_zh": "西式创意餐",
         "price_per_person_cny": null,
         "english_menu": true,
@@ -5062,23 +5257,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.532025,
+          "lng": 114.055625
+        },
+        "amap_id": "B0FFL7EC02",
+        "amap_name": "深圳柏悦酒店皓堂",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFL7EC02",
+            "name": "深圳柏悦酒店皓堂",
+            "address": "益田路5023号深圳柏悦酒店47层",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 22.532025,
+            "lng": 114.055625
+          },
+          {
+            "id": "B0J6A5YD5I",
+            "name": "深圳柏悦酒店·皓堂·云端牛排海鲜餐厅",
+            "address": "福华三路与中心二路交叉口东南60米",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 22.532086,
+            "lng": 114.055785
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "凯悦中英文餐厅页核对益田路5023号柏悦47层、玻璃穹顶和菜单，高德同名同址"
     },
     {
       "id": "pl_sz_hechenghao_baoan_store",
@@ -6432,19 +6654,53 @@
         "intro_long_en": "Compare components and tools between different vendor counters. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.543493,
+          "lng": 114.086179
+        },
+        "amap_id": "B0MBF56Y3F",
+        "amap_name": "华强电子世界",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0MUYUPVGQ",
+            "name": "华强国际电子世界",
+            "address": "华强北路1002号赛格广场",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 22.541316,
+            "lng": 114.087445
+          },
+          {
+            "id": "B0LK2CR6D8",
+            "name": "华强电子世界(深圳二店)",
+            "address": "华强北路1019号华强广场1-6层",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 22.542496,
+            "lng": 114.086067
+          },
+          {
+            "id": "B0MBF56Y3F",
+            "name": "华强电子世界",
+            "address": "华强北步行街与振中路交叉口西北80米",
+            "type": "购物服务;家电电子卖场;数码电子",
+            "lat": 22.543493,
+            "lng": 114.086179
+          }
+        ]
       },
       "score": {
-        "total": 30,
+        "total": 50,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -6848,7 +7104,7 @@
     {
       "id": "pl_sz_ibc_shuibei_gold",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_sz_ibc_shuibei_gold",
         "city": "shenzhen",
@@ -6895,23 +7151,58 @@
         "intro_long_en": "Compare gold jewelry at Shuibei and ask about weight and making charges. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.574624,
+          "lng": 114.125015
+        },
+        "amap_id": "B0KBBCN7EJ",
+        "amap_name": "IBCMAll水贝黄金",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0KBBCN7EJ",
+            "name": "IBCMAll水贝黄金",
+            "address": "水贝ibc商场b1号楼13号铺",
+            "type": "购物服务;专卖店;珠宝首饰工艺品",
+            "lat": 22.574624,
+            "lng": 114.125015
+          },
+          {
+            "id": "B0K6JHSNCI",
+            "name": "珍是美(水贝IBC店)",
+            "address": "布心路3008号IBCMALL黄金交易中心L1层G3",
+            "type": "购物服务;专卖店;珠宝首饰工艺品",
+            "lat": 22.575021,
+            "lng": 114.124665
+          },
+          {
+            "id": "B0M1258FJO",
+            "name": "景泰蓝珐琅艺术体验馆(IBC水贝黄金交易中心)",
+            "address": "布心路3008号(水贝地铁站A口步行30米)",
+            "type": "购物服务;专卖店;珠宝首饰工艺品",
+            "lat": 22.574675,
+            "lng": 114.124325
+          }
+        ]
       },
       "score": {
-        "total": 30,
+        "total": 34,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "高德返回IBC商场地下一层单一黄金商户，不能作为黄金交易中心主体"
     },
     {
       "id": "pl_sz_jiahuasnacks_shekou_extra",
@@ -8720,19 +9011,37 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.682454,
+          "lng": 114.12808
+        },
+        "amap_id": "B0LRHD7NC7",
+        "amap_name": "深圳亚钢1号万豪万枫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0LRHD7NC7",
+            "name": "深圳亚钢1号万豪万枫酒店",
+            "address": "平湖街道富安大道18号亚钢1号1栋6F",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 22.682454,
+            "lng": 114.12808
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -9680,7 +9989,7 @@
     {
       "id": "pl_sz_nanshanwanhao",
       "source_file": "C8/shenzhen-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_nanshanwanhao",
         "city": "shenzhen",
@@ -9704,13 +10013,13 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
           "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
+          "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/szxwt-shenzhen-marriott-hotel-nanshan/events/",
           "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/rooms/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥1,547。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
         "subcategory": "hotel",
@@ -9734,23 +10043,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.517502,
+          "lng": 113.933352
+        },
+        "amap_id": "B0FFFCOQGT",
+        "amap_name": "深圳中洲万豪酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFCOQGT",
+            "name": "深圳中洲万豪酒店",
+            "address": "海德一道88号",
+            "type": "住宿服务;宾馆酒店;宾馆酒店",
+            "lat": 22.517502,
+            "lng": 113.933352
+          },
+          {
+            "id": "B0FFG92DTR",
+            "name": "深圳中洲万豪酒店·万豪中餐厅·融合粤菜",
+            "address": "海德一道88号",
+            "type": "餐饮服务;外国餐厅;外国餐厅",
+            "lat": 22.517497,
+            "lng": 113.933246
+          },
+          {
+            "id": "B0FFGOMGKC",
+            "name": "深圳中洲万豪酒店·大堂酒廊(中洲控股金融中心店)",
+            "address": "海德一道88号中洲万豪酒店43F",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 22.51744,
+            "lng": 113.933304
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪官方单店和自营报价支持海德一道88号、住宿外宾和房价档，高德同址精确"
     },
     {
       "id": "pl_sz_nanshanweisiting",
@@ -9814,19 +10158,53 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.537214,
+          "lng": 113.975841
+        },
+        "amap_id": "B02F37W378",
+        "amap_name": "深圳益田威斯汀酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F37W378",
+            "name": "深圳益田威斯汀酒店",
+            "address": "深南大道9028-2号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 22.537214,
+            "lng": 113.975841
+          },
+          {
+            "id": "B0FFI1WR7C",
+            "name": "威斯汀酒店中餐(深圳华侨城益田假日广场店)",
+            "address": "深南大道9028号深圳南山益田假日广场L1层",
+            "type": "餐饮服务;中餐厅;中餐厅",
+            "lat": 22.53721,
+            "lng": 113.976008
+          },
+          {
+            "id": "B0HKORKN99",
+            "name": "深圳益田威斯汀酒店停车场",
+            "address": "深南大道9028-2号(与益田假日广场连一体)益田威斯汀酒店",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 22.537298,
+            "lng": 113.976559
+          }
+        ]
       },
       "score": {
-        "total": 31,
+        "total": 51,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 9,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
@@ -10140,7 +10518,7 @@
     {
       "id": "pl_sz_one_avenue_sz",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_one_avenue_sz",
         "city": "shenzhen",
@@ -10150,8 +10528,8 @@
         "name_en": "One Avenue",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "深南大道与金田路交汇处东南侧",
-        "address_en": "348 Fuhua 1st Road, Futian District, Shenzhen",
+        "address_zh": "深圳市福田区福华一路348号卓悦中心",
+        "address_en": "One Avenue, 348 Fuhua 1st Road, Futian, Shenzhen",
         "district_zh": "福田区",
         "nearest_metro": {
           "station_zh": "岗厦",
@@ -10170,12 +10548,14 @@
         },
         "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
         "sources": [
+          "https://www.szft.gov.cn/xxgk/zwgk/ghjh/ndjh/content/post_12161298.html",
+          "https://wjw.sz.gov.cn/attachment/1/1575/1575342/12148118.pdf",
           "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
           "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm",
           "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11857117.html",
           "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11961031.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -10183,27 +10563,62 @@
         "hours_source": null,
         "intro_short_zh": "在福田中心区可沿连廊和店街逛生活品牌。",
         "intro_short_en": "Browse lifestyle shops connected by walkways in central Futian.",
-        "intro_long_zh": "在福田中心区可沿连廊和店街逛生活品牌。按中文店名在深南大道与金田路交汇处东南侧定位。",
-        "intro_long_en": "Browse lifestyle shops connected by walkways in central Futian. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "沿福田卓悦中心的街区步道走访不同商区，可以把购物和吃饭安排在同一站。",
+        "intro_long_en": "Use the walkways between One Avenue’s shopping blocks to combine a few shops and a meal in one stop."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.536805,
+          "lng": 114.065277
+        },
+        "amap_id": "B0FFL71RMY",
+        "amap_name": "卓悦中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFL71RMY",
+            "name": "卓悦中心",
+            "address": "福田街道福华一路348号",
+            "type": "购物服务;商场;购物中心|商务住宅;楼宇;商务写字楼",
+            "lat": 22.536805,
+            "lng": 114.065277
+          },
+          {
+            "id": "B0LKCS164S",
+            "name": "卓悦中心",
+            "address": "福华路与岗厦二路交叉口东60米",
+            "type": "商务住宅;商务住宅相关;商务住宅相关",
+            "lat": 22.535136,
+            "lng": 114.064791
+          },
+          {
+            "id": "B0FFLNL0BI",
+            "name": "卓悦中心东区",
+            "address": "深南大道2005号(卓悦中心)",
+            "type": "购物服务;商场;购物中心",
+            "lat": 22.535957,
+            "lng": 114.066437
+          }
+        ]
       },
       "score": {
-        "total": 30,
+        "total": 50,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市、区商务资料核对卓悦中心和福华路348号门店，同高德购物中心实体一致"
     },
     {
       "id": "pl_sz_park_hyatt_futian_extra",
@@ -10283,7 +10698,7 @@
     {
       "id": "pl_sz_pingan_yunji",
       "source_file": "C1/shenzhen.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_pingan_yunji",
         "city": "shenzhen",
@@ -10297,7 +10712,7 @@
           "Ping An Finance Centre Free Sky observation deck"
         ],
         "address_zh": "深圳市福田区益田路5033号",
-        "address_en": null,
+        "address_en": "Ping An Finance Centre, 5033 Yitian Road, Futian District, Shenzhen",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10308,11 +10723,13 @@
         },
         "official_url": "https://w000007.tabccc.com/",
         "sources": [
+          "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
+          "https://tzb.sz.gov.cn/xwzx/gzdt/content/post_1985381.html",
           "https://w000007.tabccc.com/about-cn.html?id=6014",
           "http://w000007.tabccc.com/freeSky.html",
           "https://w000007.tabccc.com/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "subcategory": "landmark",
@@ -10334,19 +10751,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.533744,
+          "lng": 114.055174
+        },
+        "amap_id": "B0FFK7OXTF",
+        "amap_name": "深圳平安金融中心云际观光层",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B0FFK7OXTF",
+            "name": "深圳平安金融中心云际观光层",
+            "address": "益田路5033号平安金融中心A座B1层",
+            "type": "体育休闲服务;体育休闲服务场所;体育休闲服务场所|风景名胜;风景名胜相关;旅游景点",
+            "lat": 22.533744,
+            "lng": 114.055174
+          },
+          {
+            "id": "B0HANRNX2O",
+            "name": "平安金融中心FREE SKY云际观光层礼品中心",
+            "address": "福田街道福安社区益田路5033号平安金融中心116楼东南侧",
+            "type": "购物服务;专卖店;礼品饰品店|公司企业;公司;商业贸易",
+            "lat": 22.533875,
+            "lng": 114.055375
+          },
+          {
+            "id": "B0GRHYPOKM",
+            "name": "观光层售票处(PA MALL店)",
+            "address": "益田路5033号PA MALL平安金融中心",
+            "type": "生活服务;售票处;公园景点售票处",
+            "lat": 22.534126,
+            "lng": 114.055271
+          }
+        ]
       },
       "score": {
-        "total": 34,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
-          "complete": 4,
-          "amap": 0
+          "complete": 6,
+          "amap": 12
         },
         "external_used": false
       },
@@ -10364,12 +10815,13 @@
           "url": "https://zouzou.app/en/cities/shenzhen",
           "kind": "discovery"
         }
-      ]
+      ],
+      "review_note": "深圳官方地名录和近期访客报道确认平安金融中心游客观景层，高德命中同址B1层入口"
     },
     {
       "id": "pl_sz_pinghu",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_pinghu",
         "city": "shenzhen",
@@ -10379,24 +10831,26 @@
         "name_en": "Pinghu Railway Station",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "深圳市龙岗区平湖街道上大街119号",
+        "address_en": "119 Shangdajie, Pinghu, Longgang District, Shenzhen",
+        "district_zh": "龙岗区",
         "nearest_metro": null,
         "foreigner_signals": null,
-        "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979899.html",
         "sources": [
+          "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979899.html",
+          "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
+          "https://www.lg.gov.cn/lgphjdb/gkmlpt/content/12/12763/post_12763149.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-          "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "hub_type": "rail",
@@ -10410,7 +10864,7 @@
         ],
         "foreigner_tips_zh": [
           "乘广深方向列车前核对是否停靠平湖。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Check that your train on the Guangzhou–Shenzhen route stops at Pinghu.",
@@ -10418,23 +10872,58 @@
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.692304,
+          "lng": 114.124636
+        },
+        "amap_id": "B0FFFGQ8DJ",
+        "amap_name": "平湖站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFGQ8DJ",
+            "name": "平湖站",
+            "address": "平湖街道新南社区上大街119号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 22.692304,
+            "lng": 114.124636
+          },
+          {
+            "id": "B0HBGLF7BS",
+            "name": "平湖站(进站口)",
+            "address": "平湖地铁站A口步行60米",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 22.692467,
+            "lng": 114.125078
+          },
+          {
+            "id": "B0H6PHO5ZB",
+            "name": "平湖站(出站口)",
+            "address": "平湖地铁站A口步行90米",
+            "type": "交通设施服务;火车站;出站口",
+            "lat": 22.692226,
+            "lng": 114.125174
+          }
+        ]
       },
       "score": {
-        "total": 38,
+        "total": 58,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市交通局核对运营的国铁平湖站、上大街119号和广深城际，高德精确"
     },
     {
       "id": "pl_sz_pingshan_meishuguan",
@@ -10708,7 +11197,7 @@
     {
       "id": "pl_sz_qianhaiwanfeng",
       "source_file": "C8/shenzhen-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_qianhaiwanfeng",
         "city": "shenzhen",
@@ -10732,12 +11221,13 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/",
         "sources": [
+          "https://www.marriott.com/en-us/destinations/china/shenzhen/business-center-hotels.mi?pg=2",
           "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/",
           "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=3",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/szxqf-fairfield-shenzhen-qianhai/overview/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥472。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
         "subcategory": "hotel",
@@ -10761,23 +11251,42 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.574715,
+          "lng": 113.855718
+        },
+        "amap_id": "B0L0TXCALP",
+        "amap_name": "深圳前海万豪万枫酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0L0TXCALP",
+            "name": "深圳前海万豪万枫酒店",
+            "address": "西乡街道金海路1233号京地海樾府大厦2栋",
+            "type": "住宿服务;住宿服务相关;住宿服务相关",
+            "lat": 22.574715,
+            "lng": 113.855718
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 33,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪单店和自营房价核对金海路1233号、外宾依据及档位，高德匹配同一万枫酒店"
     },
     {
       "id": "pl_sz_qianhaixiaochu_jichang",
@@ -11817,7 +12326,7 @@
     {
       "id": "pl_sz_seg_electronics_market",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_seg_electronics_market",
         "city": "shenzhen",
@@ -11851,7 +12360,7 @@
           "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12756562.html",
           "https://www.eyeshenzhen.com/content/2024-05/10/content_30929915.htm"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "market",
@@ -11859,27 +12368,62 @@
         "hours_source": null,
         "intro_short_zh": "在华强北比较电子配件，购买前可先核对型号。",
         "intro_short_en": "Compare electronics accessories in Huaqiangbei and check model compatibility.",
-        "intro_long_zh": "在华强北比较电子配件，购买前可先核对型号。按中文店名在华强北路1002号赛格广场定位。",
-        "intro_long_en": "Compare electronics accessories in Huaqiangbei and check model compatibility. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "在赛格广场低楼层看手机和电脑配件。买之前先确认型号、接口和电压是否合用。",
+        "intro_long_en": "Browse phone and computer accessories on the lower floors of SEG Plaza. Check the model, connector and voltage before buying."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.541239,
+          "lng": 114.087444
+        },
+        "amap_id": "B02F3007DC",
+        "amap_name": "赛格广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B02F3007DC",
+            "name": "赛格广场",
+            "address": "华强北路1002号(华强北地铁站D1口步行140米)",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 22.541239,
+            "lng": 114.087444
+          },
+          {
+            "id": "B0LDBAF0IC",
+            "name": "赛格广场A栋",
+            "address": "华强北路1002号赛格广场",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 22.541601,
+            "lng": 114.087161
+          },
+          {
+            "id": "BV11120920",
+            "name": "赛格广场(公交站)",
+            "address": "223路;377路;3路;M112路;M133路;M191路;M193路;M193路区间",
+            "type": "交通设施服务;公交车站;公交车站相关",
+            "lat": 22.540533,
+            "lng": 114.08756
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 48,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "深圳外语城市导览核对赛格市场和华强北路1002号，高德复查命中赛格广场主体"
     },
     {
       "id": "pl_sz_shanhaizuo_oct",
@@ -12659,7 +13203,7 @@
     {
       "id": "pl_sz_shenzhenpingshan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_shenzhenpingshan",
         "city": "shenzhen",
@@ -12669,13 +13213,15 @@
         "name_en": "Shenzhen Pingshan Railway Station",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "深圳市坪山区丹梓西路深圳坪山站",
+        "address_en": "Shenzhen Pingshan Railway Station, Danzi West Road, Pingshan, Shenzhen",
+        "district_zh": "坪山区",
         "nearest_metro": null,
         "foreigner_signals": null,
-        "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+        "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979919.html",
         "sources": [
+          "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979919.html",
+          "https://jtys.sz.gov.cn/gkmlpt/content/12/12916/post_12916205.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
@@ -12686,7 +13232,7 @@
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
         "notes": null,
         "hub_type": "rail",
@@ -12700,31 +13246,66 @@
         ],
         "foreigner_tips_zh": [
           "从中心城区前往坪山应预留地铁换乘时间。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
-          "Leave time for metro transfers if coming to Pingshan from central Shenzhen.",
+          "Allow time for metro transfers if coming from central Shenzhen.",
           "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
         ]
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.707317,
+          "lng": 114.327179
+        },
+        "amap_id": "B0FFFDSOEQ",
+        "amap_name": "深圳坪山站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFFDSOEQ",
+            "name": "深圳坪山站",
+            "address": "宝龙街道同心社区站前路3号",
+            "type": "交通设施服务;火车站;火车站",
+            "lat": 22.707317,
+            "lng": 114.327179
+          },
+          {
+            "id": "B0FFGHO7FY",
+            "name": "深圳坪山站(A进站口)",
+            "address": "丹梓西路深圳坪山站1层(坪山地铁站C口步行370米)",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 22.707271,
+            "lng": 114.327302
+          },
+          {
+            "id": "B0FFGHO7FP",
+            "name": "坪山站(检票口1)",
+            "address": "丹梓西路坪山站1F层(坪山地铁站C口步行250米)",
+            "type": "交通设施服务;火车站;进站口/检票口",
+            "lat": 22.70785,
+            "lng": 114.327415
+          }
+        ]
       },
       "score": {
-        "total": 38,
+        "total": 58,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "市交通局核对运营的深圳坪山铁路站，2026公示区分新增工程，高德精确"
     },
     {
       "id": "pl_sz_shenzhenwan",
@@ -12806,7 +13387,7 @@
     {
       "id": "pl_sz_shenzhenwanwanyi",
       "source_file": "C8/shenzhen-hotel.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_shenzhenwanwanyi",
         "city": "shenzhen",
@@ -12830,12 +13411,12 @@
         },
         "official_url": "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/",
         "sources": [
-          "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/",
           "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
+          "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/",
           "https://help.marriott.com/s/article/Article-24483",
           "https://www.marriott.com.cn/hotels/szxsb-courtyard-shenzhen-bay/overview/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥774。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
         "subcategory": "hotel",
@@ -12859,23 +13440,58 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.530584,
+          "lng": 113.950527
+        },
+        "amap_id": "B0FFJ6V7H2",
+        "amap_name": "深圳湾万怡酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "exact",
+        "alternatives": [
+          {
+            "id": "B0FFJ6V7H2",
+            "name": "深圳湾万怡酒店",
+            "address": "粤海街道科技南路16号",
+            "type": "住宿服务;宾馆酒店;经济型连锁酒店",
+            "lat": 22.530584,
+            "lng": 113.950527
+          },
+          {
+            "id": "B0FFLDB8NQ",
+            "name": "深圳湾万怡酒店停车场",
+            "address": "深圳湾万怡酒店停车场入口",
+            "type": "交通设施服务;停车场;停车场相关",
+            "lat": 22.530686,
+            "lng": 113.952111
+          },
+          {
+            "id": "B0FFKTQ9YL",
+            "name": "万怡酒店·万荟轩全日餐厅(生态园店)",
+            "address": "科技南路16号深圳湾科技生态园11栋B座深圳湾万怡酒店4层",
+            "type": "餐饮服务;中餐厅;海鲜酒楼",
+            "lat": 22.531146,
+            "lng": 113.950877
+          }
+        ]
       },
       "score": {
-        "total": 29,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 7,
-          "amap": 0
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "万豪单店和自营目录核对科技南路16号、外宾依据与房价档，高德精确"
     },
     {
       "id": "pl_sz_shenzhenzhan",
@@ -12953,7 +13569,7 @@
     {
       "id": "pl_sz_sheraton_nanshan_sz_extra",
       "source_file": "C8/shenzhen-hotel-extra.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_sz_sheraton_nanshan_sz_extra",
         "city": "shenzhen",
@@ -13005,25 +13621,60 @@
         }
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.583104,
+          "lng": 113.971953
+        },
+        "amap_id": "B0FFJ58MIF",
+        "amap_name": "深圳南山博林天瑞喜来登酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0FFJ58MIF",
+            "name": "深圳南山博林天瑞喜来登酒店",
+            "address": "留仙大道4088号",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 22.583104,
+            "lng": 113.971953
+          },
+          {
+            "id": "B0MGAAD4ZA",
+            "name": "深圳南山福朋喜来登酒店",
+            "address": "桃园东路7号南航商业大厦",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 22.531874,
+            "lng": 113.929936
+          },
+          {
+            "id": "B0LR74HHUQ",
+            "name": "深圳湾福朋喜来登酒店",
+            "address": "金蝶云大厦南门旁",
+            "type": "住宿服务;宾馆酒店;五星级宾馆",
+            "lat": 22.533043,
+            "lng": 113.954433
+          }
+        ]
       },
       "score": {
-        "total": 33,
+        "total": 37,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 3,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
       "flags": [
         "no price band: it cannot enter the library until the operator's own page gives a rate"
-      ]
+      ],
+      "review_note": "高德两次均命中留仙大道4088号博林天瑞喜来登，草稿的南山深铁喜来登另一家地址尚待核"
     },
     {
       "id": "pl_sz_shijiezhi_chuang",
@@ -13127,7 +13778,7 @@
     {
       "id": "pl_sz_shimin_zhongxin",
       "source_file": "C1/shenzhen.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_shimin_zhongxin",
         "city": "shenzhen",
@@ -13139,8 +13790,8 @@
         "aliases_en": [
           "Civic Center Plaza"
         ],
-        "address_zh": null,
-        "address_en": null,
+        "address_zh": "深圳市福田区福中三路南侧市民中心广场",
+        "address_en": "Civic Center Square, south of Fuzhong 3rd Road, Futian, Shenzhen",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13149,13 +13800,15 @@
           "english_service": null,
           "evidence": []
         },
-        "official_url": null,
+        "official_url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774700.html",
         "sources": [
+          "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774700.html",
+          "https://www.sz.gov.cn/en_szgov/news/infocus/APEC2026/News/content/post_13067313.html",
           "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11119846.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "high",
-        "notes": null,
+        "notes": "日常可步行穿过广场，夜景灯光指定观赏区的开放与预约按市政府当期公告。",
         "subcategory": "landmark",
         "hours_zh": "公共广场全天开放。",
         "hours_source": "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11119846.html",
@@ -13175,19 +13828,53 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.541525,
+          "lng": 114.05961
+        },
+        "amap_id": "B02F37UAJD",
+        "amap_name": "市民广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B02F37UAJD",
+            "name": "市民广场",
+            "address": "福中三路",
+            "type": "风景名胜;公园广场;城市广场",
+            "lat": 22.541525,
+            "lng": 114.05961
+          },
+          {
+            "id": "B0FFG67P81",
+            "name": "市民广场地下停车场",
+            "address": "深南大道北侧金田路西侧",
+            "type": "交通设施服务;停车场;公共停车场",
+            "lat": 22.541573,
+            "lng": 114.059918
+          },
+          {
+            "id": "B0FFH0ZFQ3",
+            "name": "市民广场南广场",
+            "address": "福华一路3号(市民中心地铁站F口步行420米)",
+            "type": "风景名胜;公园广场;公园广场",
+            "lat": 22.541479,
+            "lng": 114.059855
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 49,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
-          "sources": 5,
-          "complete": 3,
-          "amap": 0
+          "sources": 10,
+          "complete": 7,
+          "amap": 12
         },
         "external_used": false
       },
@@ -13199,7 +13886,8 @@
           "url": "https://shenzhen.citywalk.group/en/comprehensivepark/civic-center-square/",
           "kind": "manual"
         }
-      ]
+      ],
+      "review_note": "城管和市府确认公共市民广场及福中三路，高德复查以广场名称命中"
     },
     {
       "id": "pl_sz_shizuka_shenzhen",
@@ -14282,7 +14970,7 @@
     {
       "id": "pl_sz_upperhills_retail",
       "source_file": "C8/shenzhen-shopping.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_upperhills_retail",
         "city": "shenzhen",
@@ -14311,8 +14999,9 @@
             "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
           ]
         },
-        "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
+        "official_url": "https://www.sz-upperhills.com/",
         "sources": [
+          "https://www.sz-upperhills.com/",
           "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
           "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf",
           "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm",
@@ -14320,7 +15009,7 @@
           "https://gzw.sz.gov.cn/gzdj/fclb/content/post_9431452.html",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "mall",
@@ -14328,27 +15017,62 @@
         "hours_source": null,
         "intro_short_zh": "在莲花山附近把室内购物与小镇步行街放到同一趟。",
         "intro_short_en": "Combine indoor shopping and open-air lanes near Lianhua Hill.",
-        "intro_long_zh": "在莲花山附近把室内购物与小镇步行街放到同一趟。按中文店名在皇岗路5001号定位。",
-        "intro_long_en": "Combine indoor shopping and open-air lanes near Lianhua Hill. Use the full Chinese name when looking up this location."
+        "intro_long_zh": "在深业上城逛商场和楼上的户外街区，两个部分之间可以步行衔接。",
+        "intro_long_en": "Browse the mall, then head upstairs to the outdoor retail streets. You can walk between the two parts of the complex."
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.557091,
+          "lng": 114.070306
+        },
+        "amap_id": "B02F38RA75",
+        "amap_name": "深圳深业上城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "close",
+        "alternatives": [
+          {
+            "id": "B02F38RA75",
+            "name": "深圳深业上城",
+            "address": "华富街道莲花一村社区皇岗路5001号",
+            "type": "购物服务;商场;商场",
+            "lat": 22.557091,
+            "lng": 114.070306
+          },
+          {
+            "id": "B0FFMG8SMF",
+            "name": "深业上城北区",
+            "address": "皇岗路5001号",
+            "type": "商务住宅;住宅区;住宅小区",
+            "lat": 22.559165,
+            "lng": 114.069913
+          },
+          {
+            "id": "B0FFIVPAU8",
+            "name": "深业上城写字楼B座",
+            "address": "皇岗路5001号",
+            "type": "商务住宅;楼宇;商务写字楼",
+            "lat": 22.556203,
+            "lng": 114.071057
+          }
+        ]
       },
       "score": {
-        "total": 30,
+        "total": 42,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 8,
-          "amap": 0
+          "amap": 12
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "经营方官网核对皇岗路5001号的购物中心和户外街区，高德匹配同址"
     },
     {
       "id": "pl_sz_wenhuadongfang",
@@ -14652,7 +15376,7 @@
     {
       "id": "pl_sz_xianggong_luohu",
       "source_file": "C8/shenzhen-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_xianggong_luohu",
         "city": "shenzhen",
@@ -14675,13 +15399,13 @@
             "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12456231.html"
           ]
         },
-        "official_url": "https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/",
+        "official_url": "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/",
         "sources": [
+          "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/",
           "https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/",
-          "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12456231.html",
-          "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/"
+          "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12456231.html"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
@@ -14689,8 +15413,8 @@
         "hours_source": null,
         "intro_short_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。",
         "intro_short_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station.",
-        "intro_long_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。按中文店名在建设路1002号二层定位。",
-        "intro_long_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station. Use the full Chinese name when looking up this location.",
+        "intro_long_zh": "到深圳站旁的罗湖香格里拉二楼吃粤菜。先看当日菜单，再选点心或几道合菜。",
+        "intro_long_en": "On the second floor of the Shangri-La beside Shenzhen Railway Station, choose dim sum or shared Cantonese dishes from the current menu.",
         "cuisine_zh": "粤菜及点心",
         "price_per_person_cny": null,
         "english_menu": null,
@@ -14699,23 +15423,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.533674,
+          "lng": 114.117755
+        },
+        "amap_id": "B02F37WCAW",
+        "amap_name": "香宫(深圳香格里拉大酒店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B02F37WCAW",
+            "name": "香宫(深圳香格里拉大酒店)",
+            "address": "建设路1002号深圳香格里拉大酒店2层",
+            "type": "餐饮服务;中餐厅;广东菜(粤菜)",
+            "lat": 22.533674,
+            "lng": 114.117755
+          },
+          {
+            "id": "B02F37WL14",
+            "name": "深圳香格里拉大酒店",
+            "address": "建设路1002号(火车站东侧)",
+            "type": "住宿服务;宾馆酒店;五星级宾馆|餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 22.533523,
+            "lng": 114.118354
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "香格里拉罗湖单店和高德均明确建设路1002号酒店二层，同福田香宫区分"
     },
     {
       "id": "pl_sz_xiangmi_gongyuan",
@@ -16112,7 +16863,7 @@
     {
       "id": "pl_sz_yunjing_shenzhenwan",
       "source_file": "C8/shenzhen-food.json",
-      "status": "pending",
+      "status": "rejected",
       "draft": {
         "id": "pl_sz_yunjing_shenzhenwan",
         "city": "shenzhen",
@@ -16160,23 +16911,50 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.53421,
+          "lng": 114.062684
+        },
+        "amap_id": "B0HUTDZDNY",
+        "amap_name": "云璟高空铁板烧·日料(市中心灯光秀店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B0HUTDZDNY",
+            "name": "云璟高空铁板烧·日料(市中心灯光秀店)",
+            "address": "金田路3037号金中环国际商务大厦A座41楼4101B",
+            "type": "餐饮服务;餐饮相关场所;餐饮相关",
+            "lat": 22.53421,
+            "lng": 114.062684
+          },
+          {
+            "id": "B0JBSMMOYO",
+            "name": "莱佛士酒店·云璟Yun Jing",
+            "address": "中心路3008号深圳湾1号T7深圳鹏瑞莱佛士酒店70层",
+            "type": "餐饮服务;糕饼店;糕饼店",
+            "lat": 22.505702,
+            "lng": 113.94235
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "高德命中福田金田路一家同名日料，与深圳湾莱佛士的中餐厅不符"
     },
     {
       "id": "pl_sz_yunshang_fumin_sz_extra",
@@ -16673,7 +17451,7 @@
     {
       "id": "pl_sz_zhuoyuexuan_futian",
       "source_file": "C8/shenzhen-food.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sz_zhuoyuexuan_futian",
         "city": "shenzhen",
@@ -16696,14 +17474,14 @@
             "https://www.fourseasons.com/shenzhen/dining/menus/zhuo-yue-xuan-a-la-carte/"
           ]
         },
-        "official_url": "https://www.fourseasons.com/zh/shenzhen/dining/",
+        "official_url": "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/",
         "sources": [
+          "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/",
           "https://www.fourseasons.com/zh/shenzhen/dining/",
           "https://www.fourseasons.com/shenzhen/dining/menus/zhuo-yue-xuan-a-la-carte/",
-          "https://www.fourseasons.com/shenzhen/getting-here/",
-          "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/"
+          "https://www.fourseasons.com/shenzhen/getting-here/"
         ],
-        "checked_on": "2026-11-27",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
         "subcategory": "local_cuisine",
@@ -16711,8 +17489,8 @@
         "hours_source": null,
         "intro_short_zh": "在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。",
         "intro_short_en": "Try Cantonese roast meats or seafood using the English menu.",
-        "intro_long_zh": "在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。按中文店名在福田区定位。",
-        "intro_long_en": "Try Cantonese roast meats or seafood using the English menu. Use the full Chinese name when looking up this location.",
+        "intro_long_zh": "在福田四季酒店试卓粤轩的手工点心。想吃正餐，可以从粤菜菜单选几道一起分享。",
+        "intro_long_en": "Try Zhuo Yue Xuan’s handmade dim sum at Four Seasons Shenzhen, or choose a few Cantonese dishes to share.",
         "cuisine_zh": "粤菜",
         "price_per_person_cny": null,
         "english_menu": true,
@@ -16721,23 +17499,42 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": null,
+      "location": {
+        "gcj02": {
+          "lat": 22.53296,
+          "lng": 114.058135
+        },
+        "amap_id": "B02F391P8Y",
+        "amap_name": "深圳四季酒店·卓粤轩",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
       "amap": {
-        "status": "not-run",
-        "alternatives": []
+        "status": "weak",
+        "alternatives": [
+          {
+            "id": "B02F391P8Y",
+            "name": "深圳四季酒店·卓粤轩",
+            "address": "福华三路138号四季酒店3楼(近会展中心)",
+            "type": "餐饮服务;中餐厅;广东菜(粤菜)",
+            "lat": 22.53296,
+            "lng": 114.058135
+          }
+        ]
       },
       "score": {
-        "total": 28,
+        "total": 32,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
           "complete": 6,
-          "amap": 0
+          "amap": 4
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "四季英文单店核对粤式手作点心、福华三路138号，高德同址同店"
     },
     {
       "id": "pl_sz_zhuxilou_yuefu",

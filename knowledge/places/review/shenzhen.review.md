@@ -47,11 +47,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 平湖站 · Pinghu Railway Station  `pl_sz_pinghu`
-- hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- hub/rail · main · 分数 58 · 龙岗区
+- 高德：名称一致（平湖站，平湖街道新南社区上大街119号，22.692304,114.124636）
 - 简介：— / —
 - 开放时间：—
-- 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
+- 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979899.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳北站 · Shenzhen North Railway Station  `pl_sz_shenzhenbei`
@@ -71,11 +71,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳坪山站 · Shenzhen Pingshan Railway Station  `pl_sz_shenzhenpingshan`
-- hub/rail · main · 分数 38 · 区未知
-- 高德：未查询
+- hub/rail · main · 分数 58 · 坪山区
+- 高德：名称一致（深圳坪山站，宝龙街道同心社区站前路3号，22.707317,114.327179）
 - 简介：— / —
 - 开放时间：—
-- 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/
+- 来源：https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979919.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳站 · Shenzhen Railway Station  `pl_sz_shenzhenzhan`
@@ -159,11 +159,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 平安金融中心云际观光层 · Free Sky at Ping An Finance Centre  `pl_sz_pingan_yunji`
-- attraction/landmark · main · 分数 34 · 福田区
-- 高德：未查询
+- attraction/landmark · main · 分数 48 · 福田区
+- 高德：名称相近（深圳平安金融中心云际观光层，益田路5033号平安金融中心A座B1层，22.533744,114.055174）
 - 简介：到平安金融中心观景层看深圳街网 / Look down on Shenzhen's street grid from Ping An Finance Centre.
 - 开放时间：—
-- 来源：https://w000007.tabccc.com/about-cn.html?id=6014
+- 来源：https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -195,8 +195,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳南山深铁喜来登酒店 · Sheraton Shenzhen Nanshan  `pl_sz_sheraton_nanshan_sz_extra`
-- hotel/international_brand · main · 分数 33 · 南山区
-- 高德：未查询
+- hotel/international_brand · main · 分数 37 · 南山区
+- 高德：只是第一条结果，请核对（深圳南山博林天瑞喜来登酒店，留仙大道4088号，22.583104,113.971953）
 - 简介：大学城方向，可安排野生动物园和大沙河。 / A university-area hotel for the Safari Park and Dasha River.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxsn-sheraton-shenzhen-nanshan/overview/
@@ -212,8 +212,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳大中华喜来登酒店 · Sheraton Shenzhen Futian Hotel  `pl_sz_futianxilaideng`
-- hotel/hotel · main · 分数 31 · 福田区
-- 高德：未查询
+- hotel/hotel · main · 分数 51 · 福田区
+- 高德：名称一致（深圳大中华喜来登酒店，福田街道福安社区福华一路1号深圳大中华国际交易广场GF-045，22.535859,114.062065）
 - 简介：往返福田高铁站时可考虑，门店列出英、韩语。 / A Futian option with English and Korean in the property language list.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxsf-sheraton-shenzhen-futian-hotel/overview/
@@ -222,11 +222,11 @@
 ## 第 2 批
 
 ### 深圳光明福朋喜来登酒店 · Four Points by Sheraton Shenzhen Guangming  `pl_sz_guangmingfupeng`
-- hotel/hotel · main · 分数 31 · 光明区
-- 高德：未查询
+- hotel/hotel · main · 分数 51 · 光明区
+- 高德：名称一致（深圳光明福朋喜来登酒店，聚丰路7号，22.755785,113.92871）
 - 简介：凤凰城站和光明城站可用于光明区抵达。 / A Guangming hotel with metro and railway arrival options.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=3
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳瑞吉酒店 · The St. Regis Shenzhen  `pl_sz_luohuruiji`
@@ -238,8 +238,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳益田威斯汀酒店 · The Westin Shenzhen Nanshan  `pl_sz_nanshanweisiting`
-- hotel/hotel · main · 分数 31 · 南山区
-- 高德：未查询
+- hotel/hotel · main · 分数 51 · 南山区
+- 高德：名称一致（深圳益田威斯汀酒店，深南大道9028-2号，22.537214,113.975841）
 - 简介：世界之窗对面，可把华侨城一带景点集中游览。 / Across from Window of the World, near OCT's themed attractions.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxwi-the-westin-shenzhen-nanshan/overview/
@@ -278,16 +278,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 华强电子世界 · Huaqiang Electronic World  `pl_sz_huaqiang_electronics_world`
-- shopping/market · main · 分数 30 · 福田区
-- 高德：未查询
+- shopping/market · main · 分数 50 · 福田区
+- 高德：名称一致（华强电子世界，华强北步行街与振中路交叉口西北80米，22.543493,114.086179）
 - 简介：想找电子零件或工具，可对比这里不同柜台的货品。 / Compare components and tools between different vendor counters.
 - 开放时间：—
 - 来源：https://www.eyeshenzhen.com/content/2024-05/10/content_30929915.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### IBC水贝黄金交易中心 · IBC Shuibei Gold Trading Center  `pl_sz_ibc_shuibei_gold`
-- shopping/market · main · 分数 30 · 罗湖区
-- 高德：未查询
+- shopping/market · main · 分数 34 · 罗湖区
+- 高德：只是第一条结果，请核对（IBCMAll水贝黄金，水贝ibc商场b1号楼13号铺，22.574624,114.125015）
 - 简介：看水贝的黄金饰品柜台时，可问清重量与加工费用。 / Compare gold jewelry at Shuibei and ask about weight and making charges.
 - 开放时间：—
 - 来源：https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12081084.html
@@ -318,11 +318,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 卓悦中心 · One Avenue  `pl_sz_one_avenue_sz`
-- shopping/mall · main · 分数 30 · 福田区
-- 高德：未查询
+- shopping/mall · main · 分数 50 · 福田区
+- 高德：名称一致（卓悦中心，福田街道福华一路348号，22.536805,114.065277）
 - 简介：在福田中心区可沿连廊和店街逛生活品牌。 / Browse lifestyle shops connected by walkways in central Futian.
 - 开放时间：—
-- 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
+- 来源：https://www.szft.gov.cn/xxgk/zwgk/ghjh/ndjh/content/post_12161298.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 前海壹方城 · Uniwalk, Qianhai  `pl_sz_qianhai_uniwalk`
@@ -342,19 +342,19 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深业上城 · UpperHills  `pl_sz_upperhills_retail`
-- shopping/mall · main · 分数 30 · 福田区
-- 高德：未查询
+- shopping/mall · main · 分数 42 · 福田区
+- 高德：名称相近（深圳深业上城，华富街道莲花一村社区皇岗路5001号，22.557091,114.070306）
 - 简介：在莲花山附近把室内购物与小镇步行街放到同一趟。 / Combine indoor shopping and open-air lanes near Lianhua Hill.
 - 开放时间：—
-- 来源：https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html
+- 来源：https://www.sz-upperhills.com/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳前海华侨城瑞吉酒店 · The St. Regis Shenzhen Bao'an  `pl_sz_baoanruiji`
-- hotel/hotel · main · 分数 29 · 宝安区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 宝安区
+- 高德：名称一致（深圳前海华侨城瑞吉酒店，兴业路1088号(宝安地铁站B口步行500米)，22.550919,113.880434）
 - 简介：酒店交通页列宝华站与宝安站，可分别搭5号线和11号线。 / Two metro options for a Bao'an stay, with English listed by Marriott.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/shenzhen/business-center-hotels.mi?pg=2
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 伊挑火腿Enrique Tomas（深圳机场T3店） · Enrique Tomas (Shenzhen Airport T3)  `pl_sz_enriquetomas_jichang`
@@ -398,8 +398,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳亚钢1号万豪万枫酒店 · Fairfield by Marriott Shenzhen Longgang  `pl_sz_longgangwanfeng`
-- hotel/hotel · main · 分数 29 · 龙岗区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 龙岗区
+- 高德：名称一致（深圳亚钢1号万豪万枫酒店，平湖街道富安大道18号亚钢1号1栋6F，22.682454,114.12808）
 - 简介：龙岗福安大道的万枫，可用英文查看到店信息。 / A Longgang base with English on the hotel's language list.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/szxfl-fairfield-shenzhen-longgang/overview/
@@ -414,21 +414,21 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳中洲万豪酒店 · Shenzhen Marriott Hotel Nanshan  `pl_sz_nanshanwanhao`
-- hotel/hotel · main · 分数 29 · 南山区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 南山区
+- 高德：名称一致（深圳中洲万豪酒店，海德一道88号，22.517502,113.933352）
 - 简介：海德一路的万豪，酒店交通页列后海站。 / A Houhai-area hotel with metro directions from the property.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2
 - [ ] accept　[ ] reject　[ ] edit：
 
 ## 第 3 批
 
 ### 深圳前海万枫酒店 · Fairfield by Marriott Shenzhen Qianhai  `pl_sz_qianhaiwanfeng`
-- hotel/hotel · main · 分数 29 · 宝安区
-- 高德：未查询
+- hotel/hotel · main · 分数 33 · 宝安区
+- 高德：只是第一条结果，请核对（深圳前海万豪万枫酒店，西乡街道金海路1233号京地海樾府大厦2栋，22.574715,113.855718）
 - 简介：宝安西乡的万枫，去地铁可看碧海湾站。 / A Xixiang option with Bihaiwan listed for metro access.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/shenzhen/business-center-hotels.mi?pg=2
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 浅海小厨·潮汕小食堂（深圳机场T3店） · Qianhai Chaozhou Kitchen (Shenzhen Airport T3)  `pl_sz_qianhaixiaochu_jichang`
@@ -456,11 +456,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳湾万怡酒店 · Courtyard by Marriott Shenzhen Bay  `pl_sz_shenzhenwanwanyi`
-- hotel/hotel · main · 分数 29 · 南山区
-- 高德：未查询
+- hotel/hotel · main · 分数 49 · 南山区
+- 高德：名称一致（深圳湾万怡酒店，粤海街道科技南路16号，22.530584,113.950527）
 - 简介：科技南路的万怡，高新南和高新园都可搭地铁。 / Two metro options for this Courtyard on Keji South Road.
 - 开放时间：—
-- 来源：https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/
+- 来源：https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 太兴餐厅（深圳机场T3店） · Tai Hing (Shenzhen Airport T3)  `pl_sz_taixing_jichang`
@@ -512,27 +512,27 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 帝王娜印度巴基斯坦餐厅 · Dewan-e-Khass  `pl_sz_diwangna_futian`
-- food/halal · main · 分数 28 · 福田区
-- 高德：未查询
+- food/halal · main · 分数 32 · 福田区
+- 高德：只是第一条结果，请核对（DEWAN-E-KHASS帝王娜餐厅，南园路98号DEWAN-E-KHASS帝王娜餐厅，22.53821,114.091518）
 - 简介：福田的清真选择，可以点香米饭、烤饼和炖牛肉。 / Try biryani, naan or slow-cooked beef at this halal restaurant.
 - 开放时间：—
 - 来源：https://dewan-e-khass.com/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 东湾·The Bay by Chef Fei · The Bay by Chef Fei  `pl_sz_dongwan_shenye`
-- food/local_cuisine · main · 分数 28 · 福田区
-- 高德：未查询
+- food/local_cuisine · main · 分数 40 · 福田区
+- 高德：名称相近（深圳文华东方酒店·东湾·The Bay by Chef Fei，皇岗路5001号文华东方酒店，22.55754,114.072025）
 - 简介：在福田安排精致粤菜的一处选择。 / An option for refined Cantonese food in Futian.
 - 开放时间：—
-- 来源：https://www.szlh.gov.cn/English/news/content/mpost_12941947.html
+- 来源：https://www.mandarinoriental.com/en/shenzhen/futian/dine/the-bay-by-chef-fei
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Ensue（福田） · Ensue  `pl_sz_ensue_futian`
-- food/western · main · 分数 28 · 福田区
-- 高德：未查询
-- 简介：想在福田尝当代创意料理，可考虑这家餐厅。 / A contemporary dining option in Futian.
+- food/western · main · 分数 32 · 福田区
+- 高德：只是第一条结果，请核对（Ensue(深圳福田香格里拉大酒店)，益田路4088号(福田香格里拉大酒店40楼)，22.536362,114.057079）
+- 简介：在福田香格里拉40层尝岭南风味菜单。 / Try a Lingnan tasting menu on the 40th floor of Futian Shangri-La.
 - 开放时间：—
-- 来源：https://www.szlh.gov.cn/English/news/content/mpost_12941947.html
+- 来源：https://www.ensue-sz.com/?new=menu
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 馥餐厅 · FOO  `pl_sz_foo_futian`
@@ -552,11 +552,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 皓堂 · The Glasshouse  `pl_sz_haotang_futian`
-- food/western · main · 分数 28 · 福田区
-- 高德：未查询
+- food/western · main · 分数 32 · 福田区
+- 高德：只是第一条结果，请核对（深圳柏悦酒店皓堂，益田路5023号深圳柏悦酒店47层，22.532025,114.055625）
 - 简介：想安排一顿西式正餐，可先查看英文单点菜单。 / Check the English à la carte menu for a Western dinner.
 - 开放时间：—
-- 来源：https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf
+- 来源：https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 九龙茶记（深圳机场T3五层店） · Kowloon Cafe (Shenzhen Airport T3 Level 5)  `pl_sz_jiulongchaji_jichang`
@@ -576,28 +576,28 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 赛格广场电子市场 · SEG Electronics Market  `pl_sz_seg_electronics_market`
-- shopping/market · main · 分数 28 · 福田区
-- 高德：未查询
+- shopping/market · main · 分数 48 · 福田区
+- 高德：名称一致（赛格广场，华强北路1002号(华强北地铁站D1口步行140米)，22.541239,114.087444）
 - 简介：在华强北比较电子配件，购买前可先核对型号。 / Compare electronics accessories in Huaqiangbei and check model compatibility.
 - 开放时间：—
 - 来源：https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 深圳市民中心广场 · Civic Center Square  `pl_sz_shimin_zhongxin`
-- attraction/landmark · main · 分数 28 · 福田区
-- 高德：未查询
+- attraction/landmark · main · 分数 49 · 福田区
+- 高德：名称相近（市民广场，福中三路，22.541525,114.05961）
 - 简介：在市民中心广场看展翼形屋顶 / See the wing-shaped roof at Shenzhen's Civic Center.
 - 开放时间：公共广场全天开放。
-- 来源：https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11119846.html
+- 来源：https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10774700.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 香宫（罗湖） · Shang Palace (Luohu)  `pl_sz_xianggong_luohu`
-- food/local_cuisine · main · 分数 28 · 罗湖区
-- 高德：未查询
+- food/local_cuisine · main · 分数 32 · 罗湖区
+- 高德：只是第一条结果，请核对（香宫(深圳香格里拉大酒店)，建设路1002号深圳香格里拉大酒店2层，22.533674,114.117755）
 - 简介：走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。 / A Cantonese option near Luohu Port and Shenzhen Railway Station.
 - 开放时间：—
-- 来源：https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/
+- 来源：https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 宜必思深圳南新路酒店 · ibis Shenzhen Nanxin Road Hotel  `pl_sz_yibisi_nanxinlu`
@@ -610,19 +610,19 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 云璟中餐厅 · Yun Jing Chinese Restaurant  `pl_sz_yunjing_shenzhenwan`
-- food/local_cuisine · main · 分数 28 · 南山区
-- 高德：未查询
+- food/local_cuisine · main · 分数 32 · 南山区
+- 高德：只是第一条结果，请核对（云璟高空铁板烧·日料(市中心灯光秀店)，金田路3037号金中环国际商务大厦A座41楼4101B，22.53421,114.062684）
 - 简介：适合在深圳湾一天的行程里安排一顿粤式正餐。 / A sit-down Cantonese meal to pair with a day in Shenzhen Bay.
 - 开放时间：—
 - 来源：https://www.szlh.gov.cn/English/news/content/mpost_12941947.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 卓粤轩 · Zhuo Yue Xuan  `pl_sz_zhuoyuexuan_futian`
-- food/local_cuisine · main · 分数 28 · 福田区
-- 高德：未查询
+- food/local_cuisine · main · 分数 32 · 福田区
+- 高德：只是第一条结果，请核对（深圳四季酒店·卓粤轩，福华三路138号四季酒店3楼(近会展中心)，22.53296,114.058135）
 - 简介：在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。 / Try Cantonese roast meats or seafood using the English menu.
 - 开放时间：—
-- 来源：https://www.fourseasons.com/zh/shenzhen/dining/
+- 来源：https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ## 第 4 批

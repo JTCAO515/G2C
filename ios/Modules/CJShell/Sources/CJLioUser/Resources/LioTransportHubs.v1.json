@@ -733,6 +733,31 @@
    "checked_on": "2026-11-27"
   },
   {
+   "id": "pl_sz_pinghu",
+   "city": "shenzhen",
+   "hub_type": "rail",
+   "name_zh": "平湖站",
+   "name_en": "Pinghu Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁接驳：10号线平湖站。"
+   ],
+   "to_city_en": [
+    "Take Shenzhen Metro Line 10 from Pinghu Station."
+   ],
+   "foreigner_tips_zh": [
+    "乘广深方向列车前核对是否停靠平湖。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Check that your train on the Guangzhou–Shenzhen route stops at Pinghu.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979899.html",
+   "checked_on": "2026-12-02"
+  },
+  {
    "id": "pl_sz_shenzhenbei",
    "city": "shenzhen",
    "hub_type": "rail",
@@ -781,6 +806,31 @@
    ],
    "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
    "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sz_shenzhenpingshan",
+   "city": "shenzhen",
+   "hub_type": "rail",
+   "name_zh": "深圳坪山站",
+   "name_en": "Shenzhen Pingshan Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁接驳：16号线坪山站。"
+   ],
+   "to_city_en": [
+    "Take Shenzhen Metro Line 16 from Pingshan Station."
+   ],
+   "foreigner_tips_zh": [
+    "从中心城区前往坪山应预留地铁换乘时间。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Allow time for metro transfers if coming from central Shenzhen.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979919.html",
+   "checked_on": "2026-12-02"
   },
   {
    "id": "pl_sz_shenzhenzhan",
