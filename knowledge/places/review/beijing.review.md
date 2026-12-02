@@ -2018,12 +2018,28 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 戴月轩湖笔制作观摩 · Brush Making at Daiyuexuan  `pl_bj_exp_daiyue_brushmaking`
+- experience/craft · main · 分数 47 · 西城区
+- 高德：名称一致（戴月轩(琉璃厂东街店)，琉璃厂东街73号，39.895286,116.386396）
+- 简介：到琉璃厂东街戴月轩总店看看湖笔，先问有无现场示范。 / Visit the original Liulichang East Street brush shop and ask about demonstrations.
+- 开放时间：东街店09:00–18:00，制笔观摩先向店里确认
+- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 亮马河国际风情水岸 · Liangma River Waterfront Evening Walk  `pl_bj_exp_liangma_waterfront_night_walk`
 - experience/night_tour · main · 分数 45 · 朝阳区
 - 高德：名称一致（亮马河国际风情水岸，朝阳公园路6号蓝色港湾，39.949254,116.4788）
 - 简介：沿亮马河从蓝色港湾走到燕莎桥，傍晚可看两岸灯光。 / Follow the Liangma River path from Solana to Yansha Bridge for an evening walk.
 - 开放时间：—
 - 来源：https://swj.beijing.gov.cn/swdt/swyw/202509/t20250904_4191130.html
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 荣宝斋木版水印体验 · Woodblock Water Printing at Rongbaozhai  `pl_bj_exp_rongbaozhai_woodblock`
+- experience/craft · main · 分数 45 · 西城区
+- 高德：名称一致（荣宝斋木版水印工艺坊，玻璃厂西街19之3-4，39.895564,116.3828）
+- 简介：在琉璃厂看木版和水色怎样叠印。 / Explore woodblock water printing on Liulichang Street.
+- 开放时间：—
+- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### The Hutong 中式烹饪课 · Public Chinese Cooking Classes at The Hutong  `pl_bj_exp_hutong_public_cooking`
@@ -2154,6 +2170,8 @@
 - 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 北京北站候车大厅行李寄存柜 · Beijing North Railway Station First-Floor Waiting Hall Lockers  `pl_bj_service_ff0e5e171002`
 - service/luggage · main · 分数 36 · 区未知
 - 高德：只是第一条结果，请核对（北京站，毛家湾胡同甲13号，39.90283,116.427354）
@@ -2169,8 +2187,6 @@
 - 开放时间：周二至周日及法定节假日09:00–17:00，非节假日周一闭馆；各剧场开放范围以当日为准。
 - 来源：https://www.chncpa.org/cgylx/
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 燕京八绝博物馆工艺观摩 · Yanjing Eight Crafts at the Museum  `pl_bj_exp_yanjing_eight_crafts`
 - experience/craft · main · 分数 34 · 石景山区
@@ -2220,24 +2236,6 @@
 - 来源：https://wwj.beijing.gov.cn/bjww/362760/362767/bjwbbjbwgxldsp/fyjy/744094897/index.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 荣宝斋木版水印体验 · Woodblock Water Printing at Rongbaozhai  `pl_bj_exp_rongbaozhai_woodblock`
-- experience/craft · main · 分数 28 · 区未知
-- 高德：只是第一条结果，请核对（荣宝斋木版水印工艺坊，玻璃厂西街19之3-4，39.895564,116.3828）
-- 简介：在琉璃厂看木版和水色怎样叠印。 / Explore woodblock water printing on Liulichang Street.
-- 开放时间：—
-- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 戴月轩湖笔制作观摩 · Brush Making at Daiyuexuan  `pl_bj_exp_daiyue_brushmaking`
-- experience/craft · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（戴月轩(琉璃厂东街店)，琉璃厂东街73号，39.895286,116.386396）
-- 简介：在琉璃厂看看毛笔笔头是怎么做的。 / See how traditional writing brushes are made at Daiyuexuan.
-- 开放时间：—
-- 来源：https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
 #### 马连道茶文化探访 · Maliandao Tea District Tasting Visit  `pl_bj_exp_maliandao_tea_routes`
 - experience/tea · main · 分数 23 · 区未知
 - 高德：只是第一条结果，请核对（宏亿瓷茶文化艺术中心，北京城区马连道路14号31幢，39.880658,116.326861）
@@ -2256,21 +2254,20 @@
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 北京东韵丝绸文化艺术馆织染体验 · Weaving and Dyeing at Dongyun Silk Arts Museum  `pl_bj_exp_dongyun_dyeing`
+- experience/workshop · backup · 分数 39 · 通州区
+- 高德：名称一致（北京东韵丝绸文化艺术馆，双翼街与小堡工业区东路交汇处，39.96722,116.725779）
+- 简介：在宋庄看传统织机和缂丝，体验需问馆方场次。 / See traditional looms and kesi silk in Songzhuang. Ask about the next workshop.
+- 开放时间：馆区周二至周日09:00–17:00，织染展示和体验依场次
+- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 八达岭长城夜游 · Badaling Great Wall Night Tour  `pl_bj_exp_badaling_wall_night`
 - experience/night_tour · backup · 分数 28 · 区未知
 - 高德：名称相近（八达岭长城，西残路97号，40.356188,116.016802）
 - 简介：夜间登八达岭的季节性备选。 / A seasonal after-dark visit to the Badaling Great Wall.
 - 开放时间：—
 - 来源：https://english.beijing.gov.cn/travellinginbeijing/events/202604/t20260424_4608135.html
-- 提醒：no address: verify the point of arrival before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 北京东韵丝绸文化艺术馆织染体验 · Weaving and Dyeing at Dongyun Silk Arts Museum  `pl_bj_exp_dongyun_dyeing`
-- experience/workshop · backup · 分数 23 · 区未知
-- 高德：名称相近（北京东韵丝绸文化艺术馆，双翼街与小堡工业区东路交汇处，39.96722,116.725779）
-- 简介：通州看织染技艺，开放场次需确认。 / A weaving and dyeing workshop lead in Tongzhou.
-- 开放时间：—
-- 来源：https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 

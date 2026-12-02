@@ -3643,7 +3643,7 @@
     {
       "id": "pl_bj_exp_daiyue_brushmaking",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_daiyue_brushmaking",
         "city": "beijing",
@@ -3651,11 +3651,13 @@
         "tier": "main",
         "name_zh": "戴月轩湖笔制作观摩",
         "name_en": "Brush Making at Daiyuexuan",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "戴月轩(琉璃厂东街店)"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "北京市西城区琉璃厂东街73号戴月轩总店",
+        "address_en": "Daiyuexuan main shop, 73 Liulichang East Street, Xicheng, Beijing",
+        "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -3667,18 +3669,21 @@
         },
         "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
         "sources": [
-          "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html"
+          "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
+          "https://www.bjxch.gov.cn/zt/syndsg.html",
+          "https://www.bjxch.gov.cn/xcfw/whfw/xxxq/pnidpv992638.html",
+          "https://s.visitbeijing.com.cn/gift/153"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "在琉璃厂看看毛笔笔头是怎么做的。",
-        "intro_short_en": "See how traditional writing brushes are made at Daiyuexuan.",
-        "intro_long_zh": "北京官方非遗路线把戴月轩列为湖笔制作体验点。适合和琉璃厂书画街的步行安排在一起。",
-        "intro_long_en": "Pair the brush-making stop with a walk through Liulichang. The city’s heritage route identifies Daiyuexuan as a place to see the craft.",
+        "hours_zh": "东街店09:00–18:00，制笔观摩先向店里确认",
+        "hours_source": "https://s.visitbeijing.com.cn/gift/153",
+        "intro_short_zh": "到琉璃厂东街戴月轩总店看看湖笔，先问有无现场示范。",
+        "intro_short_en": "Visit the original Liulichang East Street brush shop and ask about demonstrations.",
+        "intro_long_zh": "到琉璃厂东街73号看不同形状和大小的湖笔，询问有无师傅示范择毛和成形。手作活动分店另排，想动手前先问具体地点和日期。",
+        "intro_long_en": "Look for brushes in different sizes at No. 73 and ask when the maker demonstrates selecting and shaping brush hairs. Confirm the branch and date before booking a hands-on session.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -3697,7 +3702,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B000A3C38D",
@@ -3726,24 +3731,22 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 47,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_bj_exp_dongyun_dyeing",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_dongyun_dyeing",
         "city": "beijing",
@@ -3751,11 +3754,13 @@
         "tier": "backup",
         "name_zh": "北京东韵丝绸文化艺术馆织染体验",
         "name_en": "Weaving and Dyeing at Dongyun Silk Arts Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "北京东韵丝绸文化艺术馆"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "北京市通州区宋庄镇艺术东区，双翼街与小堡工业区东路交叉口东韵丝绸文化艺术馆",
+        "address_en": "Dongyun Silk Arts Museum, Shuangyi Street at Xiaobao Industrial Area East Road, Songzhuang, Tongzhou, Beijing",
+        "district_zh": "通州区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -3767,18 +3772,20 @@
         },
         "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
         "sources": [
-          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html"
+          "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
+          "https://www.bjszwhg.org.cn/detail/13619",
+          "https://map.beijing.gov.cn/correction/655342a74817df6f8d6f7d26?categoryId=whlvtyjd"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "low",
         "notes": null,
         "subcategory": "workshop",
-        "hours_zh": null,
-        "hours_source": null,
-        "intro_short_zh": "通州看织染技艺，开放场次需确认。",
-        "intro_short_en": "A weaving and dyeing workshop lead in Tongzhou.",
-        "intro_long_zh": "市文旅把东韵列为固定织染技艺体验点。实际课程、年龄限制和报名方式仍待核对。",
-        "intro_long_en": "The tourism authority identifies this as a weaving and dyeing venue. Check whether the operator has a current workshop for visitors.",
+        "hours_zh": "馆区周二至周日09:00–17:00，织染展示和体验依场次",
+        "hours_source": "https://www.bjszwhg.org.cn/detail/13619",
+        "intro_short_zh": "在宋庄看传统织机和缂丝，体验需问馆方场次。",
+        "intro_short_en": "See traditional looms and kesi silk in Songzhuang. Ask about the next workshop.",
+        "intro_long_zh": "去宋庄艺术东区的东韵丝绸文化艺术馆，看传统织机和缂丝纹样。想了解缂丝怎么换色，先问馆方当天是否安排织染演示或体验。",
+        "intro_long_en": "At the museum in Songzhuang, look for traditional looms and silk tapestry patterns. Ask whether a weaving or dyeing demonstration or workshop is scheduled for your visit.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -3797,7 +3804,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "close",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFGEUDBR",
@@ -3826,19 +3833,17 @@
         ]
       },
       "score": {
-        "total": 23,
+        "total": 39,
         "parts": {
           "foreigner": 0,
           "confidence": 4,
-          "sources": 5,
-          "complete": 2,
-          "amap": 12
+          "sources": 10,
+          "complete": 5,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_bj_exp_hepingguoju_memory_lanes",
@@ -5059,7 +5064,7 @@
     {
       "id": "pl_bj_exp_rongbaozhai_woodblock",
       "source_file": "C10/beijing-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_exp_rongbaozhai_woodblock",
         "city": "beijing",
@@ -5067,11 +5072,13 @@
         "tier": "main",
         "name_zh": "荣宝斋木版水印体验",
         "name_en": "Woodblock Water Printing at Rongbaozhai",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "荣宝斋木版水印工艺坊"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "北京市西城区琉璃厂西街19-4号荣宝斋木版水印工艺坊",
+        "address_en": "Rongbaozhai Woodblock Printing Workshop, 19-4 Liulichang West Street, Xicheng, Beijing",
+        "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
@@ -5084,9 +5091,11 @@
         "official_url": "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
         "sources": [
           "https://www.beijing.gov.cn/renwen/zt/jcxclyjc/ldzn/xltj/202602/t20260214_4516829.html",
-          "https://whlyj.beijing.gov.cn/zwgk/tzgg/202603/t20260313_4556609.html"
+          "https://whlyj.beijing.gov.cn/zwgk/tzgg/202603/t20260313_4556609.html",
+          "https://www.cbbr.com.cn/contents/533/78655.html",
+          "https://wwj.beijing.gov.cn/bjww/wwjzzcslm/1737418/1738088/1742753/674354/index.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
@@ -5114,7 +5123,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0MAMS5WH8",
@@ -5143,19 +5152,17 @@
         ]
       },
       "score": {
-        "total": 28,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 2,
-          "amap": 4
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_bj_exp_yanjing_eight_crafts",
