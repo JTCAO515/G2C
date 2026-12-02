@@ -219,6 +219,128 @@
       }
     },
     {
+      "id": "pl_gz_beijinglu",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北京路步行街",
+      "name_en": "Beijing Road Pedestrian Street",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区北京路步行街",
+      "address_en": "Beijing Road Pedestrian Street, Yuexiu, Guangzhou",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "https://www.gz.gov.cn/attachment/7/7076/7076927/8157800.pdf",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017724.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从北京路步行街看新店与旧路层",
+      "intro_short_en": "See layers of older streets beneath modern Beijing Road.",
+      "intro_long_zh": "从北京路步行街看新店与旧路层。玻璃下的道路遗迹能和眼前的商业街对照，附近也适合接一段老城步行。",
+      "intro_long_en": "See layers of older streets beneath modern Beijing Road. Look through covers over the old road surfaces, then continue along the pedestrian street and its side lanes.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.120946,
+          "lng": 113.267679
+        },
+        "amap_id": "B00141RH20",
+        "amap_name": "北京路步行街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广州市文旅名录和市政范围核对越秀北京路步行街，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_beiyuanjiujia",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "北园酒家",
+      "name_en": "Beiyuan Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "小北路202号第一栋",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在越秀尝传统广州早茶，可从小份点心轮着点。",
+      "intro_short_en": "Order small plates in rounds at this traditional Guangzhou teahouse.",
+      "intro_long_zh": "在越秀小北路吃广式早茶。点几款点心轮着尝，再沿附近街道散步。",
+      "intro_long_en": "Order a few plates of Cantonese dim sum at Beiyuan on Xiaobei Road and share them over tea.",
+      "cuisine_zh": "广式早茶",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.136735,
+          "lng": 113.272599
+        },
+        "amap_id": "B00140UBT8",
+        "amap_name": "北园酒家(小北路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市商务、食安及文旅联名公示核对小北路202号第一栋早茶门店，高德同名同址"
+      }
+    },
+    {
       "id": "pl_gz_can",
       "city": "guangzhou",
       "category": "hub",
@@ -345,6 +467,69 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "长隆官网核对度假区内野生动物世界、两类游览区及票务，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_changlong_feiniao",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长隆飞鸟乐园",
+      "name_en": "Chimelong Birds Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市番禺区大石街道长隆飞鸟乐园",
+      "address_en": "Chimelong Birds Park, Dashi, Panyu District, Guangzhou",
+      "district_zh": "番禺区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.chimelong.com/gz/birdspark/",
+      "sources": [
+        "https://www.chimelong.com/gz/birdspark/",
+        "https://www.chimelong.com/gz/traffic/type_7.html?tab=6",
+        "https://www.chimelong.com/gz/birdspark/notice/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "运营方有预约和实名核验说明，外籍证件如何使用待核。",
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "园内湿地与多处鸟类观察区相连",
+      "intro_short_en": "Wetland paths connect several bird-viewing areas",
+      "intro_long_zh": "园内湿地与多处鸟类观察区相连。可先选鸟类观察路线，再按当日时间看科普活动。",
+      "intro_long_en": "Wetland paths connect several bird-viewing areas. Choose a route through the bird habitats before checking the activity schedule.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.026222,
+          "lng": 113.277443
+        },
+        "amap_id": "B0FFH0INMI",
+        "amap_name": "长隆飞鸟乐园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "长隆运营方核对飞鸟乐园和接驳、鸟类湿地游览，高德精确命中乐园主体"
       }
     },
     {
@@ -496,6 +681,69 @@
       }
     },
     {
+      "id": "pl_gz_dafosi",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大佛寺",
+      "name_en": "Dafo Temple",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区惠福东路惠新中街21号",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.dafosi.com/",
+      "sources": [
+        "https://www.dafosi.com/sys-nd/6236.html",
+        "https://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665070.html",
+        "http://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665070.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在北京路旁看大佛寺的多层殿宇",
+      "intro_short_en": "See the stacked roofs of Dafo Temple near Beijing Road.",
+      "intro_long_zh": "在北京路旁看大佛寺的多层殿宇。街边能看屋檐层叠，开放时间内可再按寺院动线步行。",
+      "intro_long_en": "See the stacked roofs of Dafo Temple near Beijing Road. Start with a view from the street and follow the temple's visitor route if it is open.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.122373,
+          "lng": 113.268027
+        },
+        "amap_id": "B00140AUDQ",
+        "amap_name": "大佛寺",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "寺院和越秀区确认北京路旁惠新中街21号的开放寺院，高德精确"
+      }
+    },
+    {
       "id": "pl_gz_daxuechengyuelexuan",
       "city": "guangzhou",
       "category": "hotel",
@@ -559,6 +807,193 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "万豪英文门店核对地址、外宾服务，官方城市目录核对价格档"
+      }
+    },
+    {
+      "id": "pl_gz_dongshanhu",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "东山湖公园",
+      "name_en": "Dongshan Lake Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "越秀区东湖路123号",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gz.gov.cn/gzgov/gsgg/201612/bab37f2e004043d38851a43f8728e81e/files/a88d1d526cd14917a1e374e3dde6353f.pdf",
+        "https://www.yuexiu.gov.cn/zjyx/lyzx/content/post_10192859.html",
+        "https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "城区水边有林荫步道与小桥",
+      "intro_short_en": "Shaded paths and bridges cross a small city park",
+      "intro_long_zh": "城区水边有林荫步道与小桥。从入口环湖走一段，适合留作市区行程的休息时间。",
+      "intro_long_en": "Shaded paths and bridges cross a small city park. Take a short turn by the water between other city stops.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.115193,
+          "lng": 113.292052
+        },
+        "amap_id": "B00140D02H",
+        "amap_name": "东山湖公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园林名录与越秀步行路线核对东湖路123号的公园，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_dongshankou",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "新河浦历史文化街区",
+      "name_en": "Xinhepu Historic District, Dongshankou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区新河浦路及周边街巷",
+      "address_en": "Xinhepu Road and surrounding lanes, Yuexiu, Guangzhou",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yuexiu.gov.cn/zjyx/lyzx/content/post_10192859.html",
+        "https://ghzyj.gz.gov.cn/sjb/zw/zcfg/content/post_10604962.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "东山老街的红砖住宅与院门适合步行看",
+      "intro_short_en": "Red-brick homes and courtyard gates line the old streets of Dongshan",
+      "intro_long_zh": "东山老街的红砖住宅与院门适合步行看。从公开街道观察屋檐和绿植，独立场馆开放另查。",
+      "intro_long_en": "Red-brick homes and courtyard gates line the old streets of Dongshan. Use public streets to see the houses and check access to individual venues.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.120275,
+          "lng": 113.297486
+        },
+        "amap_id": "B0IBSSLU04",
+        "amap_name": "新河浦历史文化街区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "越秀区官方步行线路把新河浦路列入红砖建筑街区，高德同名同址"
+      }
+    },
+    {
+      "id": "pl_gz_ertong_gongyuan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广州市儿童公园",
+      "name_en": "Guangzhou Children's Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "白云区齐心路61号",
+      "address_en": null,
+      "district_zh": "白云区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://lyylj.gz.gov.cn/stly/gyjq/gzsetgy/jqjj/content/post_11116881.html",
+        "https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "有适合家庭停留的公共户外空间",
+      "intro_short_en": "Public outdoor spaces offer a family stop in Baiyun",
+      "intro_long_zh": "有适合家庭停留的公共户外空间。按同行者年龄选活动，部分设施开放取决于天气。",
+      "intro_long_en": "Public outdoor spaces offer a family stop in Baiyun. Choose activities that suit your group and check whether weather affects equipment.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.184345,
+          "lng": 113.272088
+        },
+        "amap_id": "B0FFF54QS9",
+        "amap_name": "广州市儿童公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "公园主管部门新近资料核对白云区齐心路61号和免费开放，高德精确"
       }
     },
     {
@@ -1047,6 +1482,140 @@
       }
     },
     {
+      "id": "pl_gz_guangzhou_dongwuyuan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广州动物园",
+      "name_en": "Guangzhou Zoo",
+      "aliases_zh": [
+        "廣州動物園"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市先烈中路120号",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://lyylj.gz.gov.cn/zmhd/cjwt/gyjq/content/post_10743839.html",
+        "https://www.gz.gov.cn/gzgov/gsgg/201612/bab37f2e004043d38851a43f8728e81e/files/a88d1d526cd14917a1e374e3dde6353f.pdf",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "http://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 20,
+        "closed_weekdays": null,
+        "booking_channel_zh": "广州动物园线下售票窗口或官方微信公众号",
+        "booking_url": null
+      },
+      "intro_short_zh": "在广州动物园挑几条亲子观察路线",
+      "intro_short_en": "Plan a family route through Guangzhou Zoo.",
+      "intro_long_zh": "在广州动物园挑几条亲子观察路线。先确认想看的动物，再沿相邻展区走，减少折返。",
+      "intro_long_en": "Plan a family route through Guangzhou Zoo. Choose your priority animals and link neighboring areas to limit backtracking.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.140884,
+          "lng": 113.305342
+        },
+        "amap_id": "B00140UEO1",
+        "amap_name": "广州动物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园林局名录和票务答疑核对先烈中路120号、成人全票及官方售票，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_meishuguan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广州艺术博物院（广州美术馆）",
+      "name_en": "Guangzhou Art Museum",
+      "aliases_zh": [
+        "广州美术馆",
+        "广州艺术博物院"
+      ],
+      "aliases_en": [],
+      "address_zh": "海珠区艺苑路198号",
+      "address_en": null,
+      "district_zh": "海珠区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gzam.com.cn/index.aspx",
+      "sources": [
+        "https://www.gzam.com.cn/index.aspx",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:30，17:00停止入馆。通常周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.gzam.com.cn/index.aspx",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在广州美术馆把岭南艺术和展馆建筑一起看",
+      "intro_short_en": "Pair art exhibitions with a look at the Guangzhou Museum of Art building.",
+      "intro_long_zh": "在广州美术馆把岭南艺术和展馆建筑一起看。可从外立面开始，进馆再从当天展讯选想看的主题。",
+      "intro_long_en": "Pair art exhibitions with a look at the Guangzhou Museum of Art building. Start outside for the building's shape and check the current program for a gallery to explore.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.101076,
+          "lng": 113.326168
+        },
+        "amap_id": "B0FFKIQ1AR",
+        "amap_name": "广州艺术博物院(广州美术馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "艺术博物院官网核对艺苑路198号、闭馆日和入场截止，高德精确"
+      }
+    },
+    {
       "id": "pl_gz_guangzhou_ta",
       "city": "guangzhou",
       "category": "attraction",
@@ -1111,6 +1680,76 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "政府景区清单与经营方核对阅江西路222号及观景场所"
+      }
+    },
+    {
+      "id": "pl_gz_guangzhou_wenhuaguan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "广州市文化馆",
+      "name_en": "Guangzhou Cultural Center",
+      "aliases_zh": [
+        "广州文化馆"
+      ],
+      "aliases_en": [
+        "Guangzhou Cultural & Arts Centre"
+      ],
+      "address_zh": "广州市海珠区新滘中路288号",
+      "address_en": "288 Xinjiao Middle Road, Haizhu, Guangzhou",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gz-arts.com/",
+      "sources": [
+        "https://www.gdscc.cn/whzx/web/index.html",
+        "https://www.gz-arts.com/",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html",
+        "https://wglj.gz.gov.cn/zlxz/content/post_10424869.html",
+        "https://www.haizhu.gov.cn/hzdt/ztlm/tzhz/rjhj/lyjd/csmp/content/post_9184856.html",
+        "https://rsj.gz.gov.cn/ywzt/rcgz/rcpx/pxxx/content/post_10077326.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "展区入场与馆内活动各有安排，出发前查广州市文化馆当期的参观预约。",
+      "subcategory": "experience",
+      "hours_zh": "展区周二至周日09:00–17:30，活动时段09:00–21:00。周一通常闭馆，节假日及特殊活动看馆方公告。",
+      "hours_source": "https://wglj.gz.gov.cn/zlxz/content/post_10424869.html",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在广州文化馆看岭南园林式馆区",
+      "intro_short_en": "Walk through garden-like courtyards at Guangzhou Cultural Center.",
+      "intro_long_zh": "在广州文化馆看岭南园林式馆区。可以沿廊桥和院落慢走，活动与展览单独查官方安排。",
+      "intro_long_en": "Walk through garden-like courtyards at Guangzhou Cultural Center. Follow the covered passages between courtyards and check the posted program if you want to join an activity.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.075673,
+          "lng": 113.329381
+        },
+        "amap_id": "B0IR9AP58S",
+        "amap_name": "广州市文化馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "省文化馆公共展馆页面核对海珠区新滘中路288号，复查高德匹配新馆"
       }
     },
     {
@@ -1436,6 +2075,211 @@
       }
     },
     {
+      "id": "pl_gz_haixinsha",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海心沙",
+      "name_en": "Haixinsha Island",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Haixinsha Park"
+      ],
+      "address_zh": "广州市天河区临江大道海心沙亚运公园",
+      "address_en": "Haixinsha Asian Games Park, Linjiang Avenue, Tianhe, Guangzhou",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://ghzyj.gz.gov.cn/ywpd/cxgh/ghxkgsgb/phgbnew/gcghxkz/content/mpost_10392798.html",
+        "https://wglj.gz.gov.cn/xxgk/bmwj/ywxx/wgl/content/post_11033934.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "大型演出或展览可能调整入场和开放区域，按场地当期公告。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在海心沙看珠江和两岸地标",
+      "intro_short_en": "See riverside landmarks from Haixinsha.",
+      "intro_long_zh": "在海心沙看珠江和两岸地标。从岛边回望花城广场方向，再转向江上的广州塔。",
+      "intro_long_en": "See riverside landmarks from Haixinsha. Look back toward Flower City Square from the island, then turn toward Canton Tower across the Pearl River.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.111694,
+          "lng": 113.325151
+        },
+        "amap_id": "B00140W60B",
+        "amap_name": "海心沙亚运公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市规划和活动许可确认天河区海心沙亚运公园；高德复查命中临江大道同名公园"
+      }
+    },
+    {
+      "id": "pl_gz_huacheng_guangchang",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "花城广场",
+      "name_en": "Flower City Square",
+      "aliases_zh": [
+        "花城廣場"
+      ],
+      "aliases_en": [
+        "Huacheng Square"
+      ],
+      "address_zh": "广州市天河区珠江新城中轴线花城广场",
+      "address_en": "Huacheng Square, Zhujiang New Town central axis, Tianhe, Guangzhou",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://wglj.gz.gov.cn/tzgg/zbcg/content/post_8641333.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从花城广场看珠江新城的建筑轴线",
+      "intro_short_en": "Walk Flower City Square among Zhujiang New Town's landmarks.",
+      "intro_long_zh": "从花城广场看珠江新城的建筑轴线。南行可把塔、博物馆和歌剧院的轮廓纳入一段步行。",
+      "intro_long_en": "Walk Flower City Square among Zhujiang New Town's landmarks. Head south for a route that links views of the tower, museum and opera house.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.120498,
+          "lng": 113.324593
+        },
+        "amap_id": "B00140WGV9",
+        "amap_name": "花城广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "广州市文旅资料核对珠江新城中轴公共花城广场，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_huanan_zhiwuyuan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "华南植物园",
+      "name_en": "South China Botanical Garden",
+      "aliases_zh": [
+        "中国科学院华南植物园",
+        "华南国家植物园",
+        "中科院华南植物园",
+        "華南植物園"
+      ],
+      "aliases_en": [
+        "South China Botanical Garden, Chinese Academy of Sciences",
+        "SCBG",
+        "South China National Botanical Garden",
+        "Southern China Botanical Garden"
+      ],
+      "address_zh": "广州市天河区天源路1190号",
+      "address_en": null,
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://english.scbg.cas.cn/fl/",
+      "sources": [
+        "https://english.scbg.cas.cn/fl/",
+        "https://scbg.cas.cn/dl/",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "http://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "标准园区门票20元，温室和套票以官网为准。",
+      "subcategory": "park",
+      "hours_zh": "园区07:30–17:30，17:30停止入园。温室开放时间以园方季节安排为准。",
+      "hours_source": "https://english.scbg.cas.cn/fl/",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 20,
+        "closed_weekdays": null,
+        "booking_channel_zh": "华南植物园官网游客服务",
+        "booking_url": "https://english.scbg.cas.cn/fl/"
+      },
+      "intro_short_zh": "在华南植物园看亚热带植物和温室",
+      "intro_short_en": "Explore subtropical plants at the South China Botanical Garden.",
+      "intro_long_zh": "在华南植物园看亚热带植物和温室。按想看的植物挑园区，用露天小路和温室做两种参观体验。",
+      "intro_long_en": "Explore subtropical plants at the South China Botanical Garden. Pick an outdoor route and a greenhouse collection to see plants in two different settings.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.181902,
+          "lng": 113.367139
+        },
+        "amap_id": "B00140UEO5",
+        "amap_name": "华南国家植物园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "植物园官方中英文页核对天源路1190号游客正门、入园时间和温室，高德精确"
+      }
+    },
+    {
       "id": "pl_gz_k11_retail_gz",
       "city": "guangzhou",
       "category": "shopping",
@@ -1634,6 +2478,65 @@
       }
     },
     {
+      "id": "pl_gz_panxijiujia",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "泮溪酒家",
+      "name_en": "Panxi Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "龙津西路151号",
+      "address_en": null,
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "逛荔湾湖一带时，可安排一桌粤式早茶。",
+      "intro_short_en": "Plan a Cantonese dim sum meal near Liwan Lake.",
+      "intro_long_zh": "逛荔湾湖前后可到泮溪吃广式早茶。点几笼点心，和茶一起分着尝。",
+      "intro_long_en": "Pair a walk by Liwan Lake with Cantonese tea and dim sum at Panxi on Longjin West Road.",
+      "cuisine_zh": "广式早茶",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.121321,
+          "lng": 113.236214
+        },
+        "amap_id": "B00140GQNN",
+        "amap_name": "泮溪酒家(龙津西路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市商务、食安及文旅联名公示核对龙津西路151号早茶门店，高德同名同址"
+      }
+    },
+    {
       "id": "pl_gz_parc_central_gz",
       "city": "guangzhou",
       "category": "shopping",
@@ -1754,6 +2657,274 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "瑰丽官方英文餐厅核对餐厅名称、欧洲菜与海鲜"
+      }
+    },
+    {
+      "id": "pl_gz_qiaomei_shamian",
+      "city": "guangzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "侨美食家（沙面总店）",
+      "name_en": "Qiaomei Restaurant (Shamian)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "沙面南街52号",
+      "address_en": null,
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+        ]
+      },
+      "official_url": "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html",
+      "sources": [
+        "https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沙面散步后想吃粤式点心，可考虑这一家。",
+      "intro_short_en": "Stop for Cantonese dim sum after a walk around Shamian.",
+      "intro_long_zh": "在沙面南街的侨美食家试粤式点心，把吃饭和沙面街巷步行放在同一站。",
+      "intro_long_en": "Stop for Cantonese dim sum on Shamian South Street, before or after a walk past the island’s old buildings.",
+      "cuisine_zh": "广式早茶",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.106271,
+          "lng": 113.24403
+        },
+        "amap_id": "B00140ET5E",
+        "amap_name": "侨美食家(沙面总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市商务、食安及文旅联名公示核对侨美食家沙面门店，高德精确到沙面南街52号"
+      }
+    },
+    {
+      "id": "pl_gz_shamian",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "沙面岛",
+      "name_en": "Shamian Island",
+      "aliases_zh": [
+        "沙面",
+        "拾翠洲",
+        "沙面島"
+      ],
+      "aliases_en": [
+        "Shamian",
+        "Shameen",
+        "Shameen Island",
+        "Shameen Island, Canton"
+      ],
+      "address_zh": "广州市荔湾区沙面岛历史文化街区",
+      "address_en": "Shamian Island historic district, Liwan, Guangzhou",
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在沙面沿树荫看近代建筑",
+      "intro_short_en": "Walk shaded streets past historic buildings on Shamian.",
+      "intro_long_zh": "在沙面沿树荫看近代建筑。大路和小横街交替走，可以比较柱廊、窗户和庭院的尺度。",
+      "intro_long_en": "Walk shaded streets past historic buildings on Shamian. Move between main and side streets to compare porches, windows and garden setbacks.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.10781,
+          "lng": 113.24445
+        },
+        "amap_id": "B00140NZ25",
+        "amap_name": "沙面岛",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "荔湾区政府核对沙面岛边界和历史街巷，高德精确命中荔湾沙面岛"
+      }
+    },
+    {
+      "id": "pl_gz_shangxiajiu",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上下九步行街",
+      "name_en": "Shangxiajiu Pedestrian Street",
+      "aliases_zh": [
+        "上下九",
+        "广州上下九",
+        "上下九商业步行街",
+        "上下九商業步行街"
+      ],
+      "aliases_en": [
+        "Shangxiajiu"
+      ],
+      "address_zh": "广州市荔湾区上下九商业步行街（下九路一带）",
+      "address_en": "Shangxiajiu Pedestrian Street, around Xiajiu Road, Liwan, Guangzhou",
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html",
+        "https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html",
+        "https://gzwxb.gov.cn/context/contextId/200738"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "low",
+      "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "走上下九看连排骑楼与老店面",
+      "intro_short_en": "Walk beneath the arcades of Shangxiajiu Pedestrian Street.",
+      "intro_long_zh": "走上下九看连排骑楼与老店面。从有顶人行道穿过去，体会骑楼怎样同时服务街铺和行人。",
+      "intro_long_en": "Walk beneath the arcades of Shangxiajiu Pedestrian Street. The sheltered sidewalk is a good place to see how the buildings serve both shops and people on foot.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.11467,
+          "lng": 113.24794
+        },
+        "amap_id": "B0FFGFTXT9",
+        "amap_name": "上下九商业步行街",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "荔湾区公共休闲场地名录核对上下九步行街广场，高德同名街段"
+      }
+    },
+    {
+      "id": "pl_gz_shengxin",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "圣心大教堂（石室）",
+      "name_en": "Sacred Heart Cathedral (Shishi)",
+      "aliases_zh": [
+        "石室",
+        "耶稣圣心主教座堂",
+        "圣心大教堂"
+      ],
+      "aliases_en": [
+        "Sacred Heart Cathedral, Guangzhou"
+      ],
+      "address_zh": "广州市越秀区一德路旧部前56号",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.yuexiu.gov.cn/yxdt/rdzt/zdlyxxgk/shgysyjs/content/post_3523038.html",
+        "http://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665100.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "室内开放以教堂当日通告为准。",
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从石室教堂的双塔和石墙看哥特式细节",
+      "intro_short_en": "Look up at the stone spires of Sacred Heart Cathedral.",
+      "intro_long_zh": "从石室教堂的双塔和石墙看哥特式细节。可先在街上看整体，进入时按现场安排并给礼拜留出空间。",
+      "intro_long_en": "Look up at the stone spires of Sacred Heart Cathedral. See the full facade from the street and follow on-site arrangements if going inside during worship.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114589,
+          "lng": 113.260262
+        },
+        "amap_id": "B00140UHIZ",
+        "amap_name": "广州圣心大教堂",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "越秀区文物名录确认旧部前56号圣心大教堂，高德同址，简介区分外观与现场开放"
       }
     },
     {
@@ -2129,6 +3300,206 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "四季经营方英文餐厅页核对楼层、意式菜和菜单"
+      }
+    },
+    {
+      "id": "pl_gz_yongqingfang",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "西关永庆坊",
+      "name_en": "Yongqing Fang",
+      "aliases_zh": [
+        "永庆坊",
+        "西关永庆坊旅游区",
+        "广州市西关永庆坊旅游区"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区恩宁路99号",
+      "address_en": null,
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "https://www.gz.gov.cn/zwgk/zdly/lysc/cyzl/content/mpost_10495827.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在永庆坊走进西关的窄巷和骑楼",
+      "intro_short_en": "Explore narrow lanes and arcades in Guangzhou's old Xiguan area.",
+      "intro_long_zh": "在永庆坊走进西关的窄巷和骑楼。可把街巷与小河边的步行串在一起，留意旧宅与新店的边界。",
+      "intro_long_en": "Explore narrow lanes and arcades in Guangzhou's old Xiguan area. Link the lanes with a walk by the water and look at how new shops sit among older houses.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.114821,
+          "lng": 113.237495
+        },
+        "amap_id": "B0IUPDSJHU",
+        "amap_name": "永庆坊",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "荔湾公共场地目录核对西关永庆坊、恩宁路99号步行区，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_yueju_bowuguan",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "粤剧艺术博物馆",
+      "name_en": "Cantonese Opera Art Museum",
+      "aliases_zh": [
+        "粵劇藝術博物館"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市荔湾区恩宁路127号",
+      "address_en": null,
+      "district_zh": "荔湾区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
+        "https://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/mpost_9730490.html",
+        "http://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/post_9730490.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "通常周二至周日09:00–21:00，20:30停止入馆。法定节假日以馆方通知为准。",
+      "hours_source": "https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在园林院落里认识粤剧的舞台和服饰",
+      "intro_short_en": "Explore Cantonese opera costumes and stages in Xiguan.",
+      "intro_long_zh": "在园林院落里认识粤剧的舞台和服饰。可从戏服细节看角色差异，再观察院内戏台与观众空间的关系。",
+      "intro_long_en": "Explore Cantonese opera costumes and stages in Xiguan. Compare costume details, then look at how the courtyard stage is arranged for performers and audiences.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.115423,
+          "lng": 113.238235
+        },
+        "amap_id": "B0FFF2FCXB",
+        "amap_name": "粤剧艺术博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "荔湾区英文导览核对恩宁路127号及开放时间，高德精确"
+      }
+    },
+    {
+      "id": "pl_gz_yuexiu",
+      "city": "guangzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "越秀公园",
+      "name_en": "Yuexiu Park",
+      "aliases_zh": [
+        "越秀公園"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市解放北路988号",
+      "address_en": null,
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.gz.gov.cn/gzgov/gsgg/201612/bab37f2e004043d38851a43f8728e81e/files/a88d1d526cd14917a1e374e3dde6353f.pdf",
+        "https://lyylj.gz.gov.cn/stly/gyjq/yxgy/fwzn/content/post_5611184.html",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html",
+        "http://wglj.gz.gov.cn/mdjl/cjwt/jdjq/content/post_10878687.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "06:00–22:00，特殊安排以公园公告为准。",
+      "hours_source": "https://lyylj.gz.gov.cn/stly/gyjq/yxgy/fwzn/content/post_5611184.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在越秀公园找五羊雕塑与山路",
+      "intro_short_en": "Follow park paths to the Five Rams sculpture.",
+      "intro_long_zh": "在越秀公园找五羊雕塑与山路。从低处园路慢慢走上坡，把城中绿地和五羊传说放在同一站看。",
+      "intro_long_en": "Follow park paths to the Five Rams sculpture. Take the uphill route at your own pace and use the sculpture to learn about a local founding legend.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.140096,
+          "lng": 113.265561
+        },
+        "amap_id": "B00140BNNF",
+        "amap_name": "越秀公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园林局游园规则和名录核对解放北路988号、开放时间及五羊雕塑点，高德精确"
       }
     }
   ]

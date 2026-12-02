@@ -638,16 +638,16 @@
 ## 第 4 批
 
 ### 长隆飞鸟乐园 · Chimelong Birds Park  `pl_gz_changlong_feiniao`
-- attraction/experience · main · 分数 25 · 番禺区
-- 高德：未查询
+- attraction/experience · main · 分数 48 · 番禺区
+- 高德：名称一致（长隆飞鸟乐园，大石镇大边村边街183号，23.026222,113.277443）
 - 简介：园内湿地与多处鸟类观察区相连 / Wetland paths connect several bird-viewing areas
 - 开放时间：—
 - 来源：https://www.chimelong.com/gz/birdspark/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广东科学中心 · Guangdong Science Center  `pl_gz_guangdong_kexue`
-- attraction/museum · main · 分数 25 · 番禺区
-- 高德：未查询
+- attraction/museum · main · 分数 45 · 番禺区
+- 高德：名称一致
 - 简介：在广东科学中心用互动展项做亲子探索 / Try hands-on exhibits with children at Guangdong Science Center.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
@@ -655,20 +655,20 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州动物园 · Guangzhou Zoo  `pl_gz_guangzhou_dongwuyuan`
-- attraction/experience · main · 分数 25 · 越秀区
-- 高德：未查询
+- attraction/experience · main · 分数 45 · 越秀区
+- 高德：名称一致（广州动物园，先烈中路120号，23.140884,113.305342）
 - 简介：在广州动物园挑几条亲子观察路线 / Plan a family route through Guangzhou Zoo.
 - 开放时间：—
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 来源：https://lyylj.gz.gov.cn/zmhd/cjwt/gyjq/content/post_10743839.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州艺术博物院（广州美术馆） · Guangzhou Art Museum  `pl_gz_guangzhou_meishuguan`
-- attraction/museum · main · 分数 25 · 海珠区
-- 高德：未查询
+- attraction/museum · main · 分数 48 · 海珠区
+- 高德：名称一致（广州艺术博物院(广州美术馆)，艺苑路198号(赤岗塔地铁站B口步行140米)，23.101076,113.326168）
 - 简介：在广州美术馆把岭南艺术和展馆建筑一起看 / Pair art exhibitions with a look at the Guangzhou Museum of Art building.
-- 开放时间：—
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 开放时间：周二至周日09:00–17:30，17:00停止入馆。通常周一闭馆，法定节假日除外。
+- 来源：https://www.gzam.com.cn/index.aspx
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -681,8 +681,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州市海珠湿地公园景区 · Haizhu Wetland Park Scenic Area  `pl_gz_haizhu_shidi`
-- attraction/park · main · 分数 25 · 海珠区
-- 高德：未查询
+- attraction/park · main · 分数 45 · 海珠区
+- 高德：名称一致
 - 简介：在海珠湿地沿水道看城市里的自然 / Follow waterways and look for birds in Haizhu Wetland.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
@@ -706,11 +706,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 华南植物园 · South China Botanical Garden  `pl_gz_huanan_zhiwuyuan`
-- attraction/park · main · 分数 25 · 天河区
-- 高德：未查询
+- attraction/park · main · 分数 48 · 天河区
+- 高德：名称一致（华南国家植物园，天源路1190号，23.181902,113.367139）
 - 简介：在华南植物园看亚热带植物和温室 / Explore subtropical plants at the South China Botanical Garden.
-- 开放时间：—
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 开放时间：园区07:30–17:30，17:30停止入园。温室开放时间以园方季节安排为准。
+- 来源：https://english.scbg.cas.cn/fl/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -782,20 +782,20 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西关永庆坊 · Yongqing Fang  `pl_gz_yongqingfang`
-- attraction/street · main · 分数 25 · 荔湾区
-- 高德：未查询
+- attraction/street · main · 分数 45 · 荔湾区
+- 高德：名称一致（永庆坊，恩宁路99号，23.114821,113.237495）
 - 简介：在永庆坊走进西关的窄巷和骑楼 / Explore narrow lanes and arcades in Guangzhou's old Xiguan area.
 - 开放时间：—
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 来源：https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 越秀公园 · Yuexiu Park  `pl_gz_yuexiu`
-- attraction/park · main · 分数 25 · 越秀区
-- 高德：未查询
+- attraction/park · main · 分数 46 · 越秀区
+- 高德：名称一致（越秀公园，解放北路988号，23.140096,113.265561）
 - 简介：在越秀公园找五羊雕塑与山路 / Follow park paths to the Five Rams sculpture.
-- 开放时间：—
-- 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
+- 开放时间：06:00–22:00，特殊安排以公园公告为准。
+- 来源：https://www.gz.gov.cn/gzgov/gsgg/201612/bab37f2e004043d38851a43f8728e81e/files/a88d1d526cd14917a1e374e3dde6353f.pdf
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -818,8 +818,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 北京路步行街 · Beijing Road Pedestrian Street  `pl_gz_beijing_road_shops_gz_extra`
-- shopping/market · main · 分数 24 · 区未知
-- 高德：未查询
+- shopping/market · main · 分数 44 · 区未知
+- 高德：名称一致（北京路步行街，北京路(地铁1,2号线公园前站E出口步行170米)，23.120946,113.267679）
 - 简介：越秀老城步行街，聚集老字号和日常商铺。 / A central pedestrian street for old brands and everyday shops.
 - 开放时间：—
 - 来源：https://sw.gz.gov.cn/tpxw/content/post_11031552.html
@@ -843,8 +843,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 北京路步行街 · Beijing Road Pedestrian Street  `pl_gz_beijinglu`
-- attraction/street · main · 分数 23 · 越秀区
-- 高德：未查询
+- attraction/street · main · 分数 46 · 越秀区
+- 高德：名称一致（北京路步行街，北京路(地铁1,2号线公园前站E出口步行170米)，23.120946,113.267679）
 - 简介：从北京路步行街看新店与旧路层 / See layers of older streets beneath modern Beijing Road.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/jqml/content/post_11062518.html
@@ -878,8 +878,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 北园酒家 · Beiyuan Restaurant  `pl_gz_beiyuanjiujia`
-- food/local_cuisine · main · 分数 21 · 越秀区
-- 高德：未查询
+- food/local_cuisine · main · 分数 25 · 越秀区
+- 高德：只是第一条结果，请核对（北园酒家(小北路店)，小北路202号(地铁5号线小北站A出口步行480米)，23.136735,113.272599）
 - 简介：在越秀尝传统广州早茶，可从小份点心轮着点。 / Order small plates in rounds at this traditional Guangzhou teahouse.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
@@ -1038,16 +1038,16 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 泮溪酒家 · Panxi Restaurant  `pl_gz_panxijiujia`
-- food/local_cuisine · main · 分数 21 · 荔湾区
-- 高德：未查询
+- food/local_cuisine · main · 分数 25 · 荔湾区
+- 高德：只是第一条结果，请核对（泮溪酒家(龙津西路店)，龙津西路151号，23.121321,113.236214）
 - 简介：逛荔湾湖一带时，可安排一桌粤式早茶。 / Plan a Cantonese dim sum meal near Liwan Lake.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 侨美食家（沙面总店） · Qiaomei Restaurant (Shamian)  `pl_gz_qiaomei_shamian`
-- food/local_cuisine · main · 分数 21 · 荔湾区
-- 高德：未查询
+- food/local_cuisine · main · 分数 41 · 荔湾区
+- 高德：名称一致（侨美食家(沙面总店)，沙面南街52号，23.106271,113.24403）
 - 简介：沙面散步后想吃粤式点心，可考虑这一家。 / Stop for Cantonese dim sum after a walk around Shamian.
 - 开放时间：—
 - 来源：https://wglj.gz.gov.cn/xxgk/gzdt/tzgsgg/content/post_11014603.html
@@ -1160,20 +1160,20 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大佛寺 · Dafo Temple  `pl_gz_dafosi`
-- attraction/history · main · 分数 20 · 越秀区
-- 高德：未查询
+- attraction/history · main · 分数 46 · 越秀区
+- 高德：名称一致（大佛寺，惠新中街21号，23.122373,113.268027）
 - 简介：在北京路旁看大佛寺的多层殿宇 / See the stacked roofs of Dafo Temple near Beijing Road.
 - 开放时间：—
-- 来源：http://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665070.html
+- 来源：https://www.dafosi.com/sys-nd/6236.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 东山湖公园 · Dongshan Lake Park  `pl_gz_dongshanhu`
-- attraction/park · main · 分数 20 · 越秀区
-- 高德：未查询
+- attraction/park · main · 分数 45 · 越秀区
+- 高德：名称一致（东山湖公园，东湖路123号(东湖地铁站B3口旁)，23.115193,113.292052）
 - 简介：城区水边有林荫步道与小桥 / Shaded paths and bridges cross a small city park
 - 开放时间：—
-- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- 来源：https://www.gz.gov.cn/gzgov/gsgg/201612/bab37f2e004043d38851a43f8728e81e/files/a88d1d526cd14917a1e374e3dde6353f.pdf
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州希尔顿逸林东园阁 · Dong Yuan Ge (DoubleTree Guangzhou)  `pl_gz_dongyuan_doubletree_extra`
@@ -1185,11 +1185,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州市儿童公园 · Guangzhou Children's Park  `pl_gz_ertong_gongyuan`
-- attraction/experience · main · 分数 20 · 白云区
-- 高德：未查询
+- attraction/experience · main · 分数 45 · 白云区
+- 高德：名称一致（广州市儿童公园，齐心路61号(地铁2号线白云公园站D出口步行150米)，23.184345,113.272088）
 - 简介：有适合家庭停留的公共户外空间 / Public outdoor spaces offer a family stop in Baiyun
 - 开放时间：—
-- 来源：https://lyylj.gz.gov.cn/zwgk/sjfb/content/post_7295518.html
+- 来源：https://lyylj.gz.gov.cn/stly/gyjq/gzsetgy/jqjj/content/post_11116881.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 芳记小食店 · Fangji Snacks  `pl_gz_fangji_gz_extra`
@@ -1317,11 +1317,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 圣心大教堂（石室） · Sacred Heart Cathedral (Shishi)  `pl_gz_shengxin`
-- attraction/history · main · 分数 20 · 越秀区
-- 高德：未查询
+- attraction/history · main · 分数 37 · 越秀区
+- 高德：名称相近（广州圣心大教堂，一德路旧部前56号，23.114589,113.260262）
 - 简介：从石室教堂的双塔和石墙看哥特式细节 / Look up at the stone spires of Sacred Heart Cathedral.
 - 开放时间：—
-- 来源：http://www.yuexiu.gov.cn/zjyx/yxjd/zjwh/content/post_8665100.html
+- 来源：https://www.yuexiu.gov.cn/yxdt/rdzt/zdlyxxgk/shgysyjs/content/post_3523038.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1342,11 +1342,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 粤剧艺术博物馆 · Cantonese Opera Art Museum  `pl_gz_yueju_bowuguan`
-- attraction/museum · main · 分数 20 · 荔湾区
-- 高德：未查询
+- attraction/museum · main · 分数 46 · 荔湾区
+- 高德：名称一致（粤剧艺术博物馆，恩宁路127号，23.115423,113.238235）
 - 简介：在园林院落里认识粤剧的舞台和服饰 / Explore Cantonese opera costumes and stages in Xiguan.
-- 开放时间：—
-- 来源：http://www.lw.gov.cn/zwgkk/gzjg/qjdbsc/dbj/hldb/content/post_9730490.html
+- 开放时间：通常周二至周日09:00–21:00，20:30停止入馆。法定节假日以馆方通知为准。
+- 来源：https://www.lw.gov.cn/ywb/fw/ly/whss/content/mpost_9105819.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1391,19 +1391,19 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 新河浦历史文化街区 · Xinhepu Historic District, Dongshankou  `pl_gz_dongshankou`
-- attraction/street · main · 分数 18 · 越秀区
-- 高德：未查询
+- attraction/street · main · 分数 46 · 越秀区
+- 高德：名称一致（新河浦历史文化街区，新河浦路，23.120275,113.297486）
 - 简介：东山老街的红砖住宅与院门适合步行看 / Red-brick homes and courtyard gates line the old streets of Dongshan
 - 开放时间：—
-- 来源：https://ghzyj.gz.gov.cn/sjb/zw/zcfg/content/post_10604962.html
+- 来源：https://www.yuexiu.gov.cn/zjyx/lyzx/content/post_10192859.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 广州市文化馆 · Guangzhou Cultural Center  `pl_gz_guangzhou_wenhuaguan`
-- attraction/experience · main · 分数 18 · 区未知
-- 高德：未查询
+- attraction/experience · main · 分数 33 · 区未知
+- 高德：名称相近（广州市文化馆，新滘中路288号，23.075673,113.329381）
 - 简介：在广州文化馆看岭南园林式馆区 / Walk through garden-like courtyards at Guangzhou Cultural Center.
 - 开放时间：展区周二至周日09:00–17:30，活动时段09:00–21:00。周一通常闭馆，节假日及特殊活动看馆方公告。
-- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html
+- 来源：https://www.gdscc.cn/whzx/web/index.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
@@ -1459,8 +1459,8 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海心桥 · Haixin Bridge  `pl_gz_haixinqiao`
-- attraction/landmark · main · 分数 17 · 区未知
-- 高德：未查询
+- attraction/landmark · main · 分数 37 · 区未知
+- 高德：名称一致
 - 简介：步行过海心桥看珠江两岸 / Cross Haixin Bridge for views on both banks of the Pearl River.
 - 开放时间：每日07:00–23:00；工作日免预约，周末及法定节假日按官方微信公众号分时预约，通行仍需安检。
 - 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html
@@ -1479,31 +1479,31 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 上下九步行街 · Shangxiajiu Pedestrian Street  `pl_gz_shangxiajiu`
-- attraction/street · main · 分数 15 · 荔湾区
-- 高德：未查询
+- attraction/street · main · 分数 38 · 荔湾区
+- 高德：名称一致（上下九商业步行街，上下九步行街与德星路交叉口西130米，23.11467,113.24794）
 - 简介：走上下九看连排骑楼与老店面 / Walk beneath the arcades of Shangxiajiu Pedestrian Street.
 - 开放时间：—
-- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html
+- 来源：https://www.lw.gov.cn/ywdt/tzgg/content/mpost_10144947.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 海心沙 · Haixinsha Island  `pl_gz_haixinsha`
-- attraction/landmark · main · 分数 10 · 区未知
-- 高德：未查询
+- attraction/landmark · main · 分数 38 · 区未知
+- 高德：名称一致（海心沙亚运公园，临江大道(海心沙地铁站A口步行380米)，23.111694,113.325151）
 - 简介：在海心沙看珠江和两岸地标 / See riverside landmarks from Haixinsha.
 - 开放时间：—
-- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html
+- 来源：https://ghzyj.gz.gov.cn/ywpd/cxgh/ghxkgsgb/phgbnew/gcghxkz/content/mpost_10392798.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 花城广场 · Flower City Square  `pl_gz_huacheng_guangchang`
-- attraction/landmark · main · 分数 10 · 区未知
-- 高德：未查询
+- attraction/landmark · main · 分数 38 · 区未知
+- 高德：名称一致（花城广场，珠江新城CBD中心区，23.120498,113.324593）
 - 简介：从花城广场看珠江新城的建筑轴线 / Walk Flower City Square among Zhujiang New Town's landmarks.
 - 开放时间：—
-- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017726.html
+- 来源：https://wglj.gz.gov.cn/tzgg/zbcg/content/post_8641333.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
@@ -1519,11 +1519,11 @@
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 沙面岛 · Shamian Island  `pl_gz_shamian`
-- attraction/street · main · 分数 10 · 荔湾区
-- 高德：未查询
+- attraction/street · main · 分数 38 · 荔湾区
+- 高德：名称一致（沙面岛，荔湾区，23.10781,113.24445）
 - 简介：在沙面沿树荫看近代建筑 / Walk shaded streets past historic buildings on Shamian.
 - 开放时间：—
-- 来源：https://www.gz.gov.cn/zt/hcwl/ycdy/ycbj/content/post_11017723.html
+- 来源：https://www.lw.gov.cn/yshj/sdpt/wslhlq/ptfc/content/post_9053218.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - 提醒：hours_zh: Codex could not confirm it from an official page; check by hand；ticket.price_cny: Codex could not confirm it from an official page; check by hand；ticket.booking: Codex could not confirm it from an official page; check by hand；official_url: Codex could not confirm it from an official page; check by hand
 - [ ] accept　[ ] reject　[ ] edit：
