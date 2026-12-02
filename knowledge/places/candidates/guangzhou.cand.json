@@ -439,16 +439,7 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 23.180245,
-          "lng": 113.297041
-        },
-        "amap_id": "B0014014AD",
-        "amap_name": "广州市白云山风景名胜区",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "close",
         "alternatives": [
@@ -796,16 +787,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 23.172397,
-          "lng": 113.266727
-        },
-        "amap_id": "B00141IFCP",
-        "amap_name": "广州白云万达广场",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "weak",
         "alternatives": [
@@ -2598,16 +2580,7 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 23.122373,
-          "lng": 113.268027
-        },
-        "amap_id": "B00140AUDQ",
-        "amap_name": "大佛寺",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "weak",
         "alternatives": [
@@ -8735,16 +8708,7 @@
         "intro_long_en": "Browse the open phase-one shops along the Bai'etan waterfront. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 23.089473,
-          "lng": 113.246299
-        },
-        "amap_id": "B0L3TM79FI",
-        "amap_name": "广州聚龙湾太古里",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -15781,16 +15745,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 23.09608,
-          "lng": 113.36369
-        },
-        "amap_id": "B00140WGQI",
-        "amap_name": "广州广交会威斯汀酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -16924,16 +16879,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 23.132699,
-          "lng": 113.322188
-        },
-        "amap_id": "B00140W7EL",
-        "amap_name": "粤海喜来登酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "close",
         "alternatives": [
