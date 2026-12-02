@@ -3568,6 +3568,67 @@
       }
     },
     {
+      "id": "pl_gz_service_609579935475",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行（国贸支行）",
+      "name_en": "Bank of China, International Trade Building Branch",
+      "aliases_zh": [
+        "中国银行广州国贸大厦支行"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市天河区林和西路1号国贸大厦首层",
+      "address_en": "Ground floor, International Trade Building, 1 Linhe West Road, Tianhe, Guangzhou",
+      "district_zh": "天河区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_1.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_1.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在林和西路1号国贸大厦首层的中行柜台兑换外币现钞。",
+      "intro_short_en": "Exchange foreign cash at the ground-floor bank counter at 1 Linhe West Road.",
+      "intro_long_zh": "带有效护照或其他适用身份证件到柜台。到店前可向网点确认所持币种和办理时段。",
+      "intro_long_en": "Bring a valid passport or other accepted ID. Ask the branch which currencies it handles and when the counter is open.",
+      "services_zh": "柜台外币现钞兑换人民币。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.141552,
+          "lng": 113.323181
+        },
+        "amap_id": "B00141J6R4",
+        "amap_name": "中国银行(国贸支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。中行现行网点清单列广州市天河区林和西路1号国贸大厦首层、正常营业。真实高德 B00141J6R4 同一支行、同门牌及具体楼层或铺位，已排除工会和公益设施。中行外币兑换说明覆盖其柜台，部分币种需事前问网点。仅收录旅客现钞兑换。"
+      }
+    },
+    {
       "id": "pl_gz_service_8ab91cc70925",
       "city": "guangzhou",
       "category": "service",
@@ -3746,6 +3807,67 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "主管部门2022网点名录列阅江中路382号；其2024–2027服务文件明确设在会展中心码头、提供游客问询，2026部门预算列该网点。高德弱匹配正是同名会展中心码头、同一门牌。位置按实际码头咨询台，未写未确认时段或语言。"
+      }
+    },
+    {
+      "id": "pl_gz_service_f1a559dc5596",
+      "city": "guangzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行股份有限公司广州二沙岛支行",
+      "name_en": "Bank of China, Ersha Island Branch",
+      "aliases_zh": [
+        "中国银行广州二沙岛支行"
+      ],
+      "aliases_en": [],
+      "address_zh": "广州市越秀区渔唱街5号101房",
+      "address_en": "Unit 101, 5 Yuchang Street, Yuexiu, Guangzhou",
+      "district_zh": "越秀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_2.htm",
+      "sources": [
+        "https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_2.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在二沙岛渔唱街5号的中行柜台，用外币现钞兑换人民币。",
+      "intro_short_en": "Exchange foreign cash at the Ersha Island Bank of China counter.",
+      "intro_long_zh": "带有效护照或其他适用身份证件到柜台。到店前可向网点确认所持币种和办理时段。",
+      "intro_long_en": "Bring a valid passport or other accepted ID. Ask the branch which currencies it handles and when the counter is open.",
+      "services_zh": "柜台外币现钞兑换人民币。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 23.107569,
+          "lng": 113.3086
+        },
+        "amap_id": "B0GRKU5E5L",
+        "amap_name": "中国银行股份有限公司广州二沙岛支行",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。中行现行网点清单列广州市越秀区渔唱街5号101房、正常营业。真实高德 B0GRKU5E5L 同一支行、同门牌及具体楼层或铺位，已排除工会和公益设施。中行外币兑换说明覆盖其柜台，部分币种需事前问网点。仅收录旅客现钞兑换。"
       }
     },
     {

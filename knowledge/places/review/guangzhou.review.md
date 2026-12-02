@@ -2005,6 +2005,22 @@
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 中国银行（国贸支行） · Bank of China, International Trade Building Branch  `pl_gz_service_609579935475`
+- service/exchange · main · 分数 49 · 天河区
+- 高德：名称一致（中国银行(国贸支行)，林和街道林和西路1号国贸大厦首层，23.141552,113.323181）
+- 简介：在林和西路1号国贸大厦首层的中行柜台兑换外币现钞。 / Exchange foreign cash at the ground-floor bank counter at 1 Linhe West Road.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_1.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
+#### 中国银行股份有限公司广州二沙岛支行 · Bank of China, Ersha Island Branch  `pl_gz_service_f1a559dc5596`
+- service/exchange · main · 分数 49 · 越秀区
+- 高德：名称一致（中国银行股份有限公司广州二沙岛支行，渔唱街5号101房，23.107569,113.3086）
+- 简介：在二沙岛渔唱街5号的中行柜台，用外币现钞兑换人民币。 / Exchange foreign cash at the Ersha Island Bank of China counter.
+- 开放时间：—
+- 来源：https://www.boc.cn/sourcedb/operations2021/406/678/679/index_124_2.htm
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 海心桥 · Canton Tower and Haixinsha Waterfront at Night  `pl_gz_exp_canton_tower_river_evening`
 - experience/night_tour · main · 分数 47 · 海珠区
 - 高德：名称一致（海心桥，滨江东路(地铁3号线APM线广州塔站A口步行430米)，23.107118,113.31951）
@@ -2140,24 +2156,6 @@
 - 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
 - 开放时间：—
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 中国银行广州国贸大厦支行 · —  `pl_gz_service_609579935475`
-- service/exchange · main · 分数 33 · 天河区
-- 高德：只是第一条结果，请核对（中国银行(国贸支行)，林和街道林和西路1号国贸大厦首层，23.141552,113.323181）
-- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
-- 开放时间：—
-- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_1.htm
-- 提醒：no English name: supply a verified name or an editorial translation before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 中国银行广州二沙岛支行 · —  `pl_gz_service_f1a559dc5596`
-- service/exchange · main · 分数 33 · 越秀区
-- 高德：只是第一条结果，请核对（中国银行股份有限公司广州二沙岛支行，渔唱街5号101房，23.107569,113.3086）
-- 简介：柜台办理个人结汇，可将外币现钞兑换成人民币。 / Exchange foreign cash for RMB.
-- 开放时间：—
-- 来源：https://www.bankofchina.com/sourcedb/operations2021/406/678/679/index_124_2.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
