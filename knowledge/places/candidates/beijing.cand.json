@@ -4992,14 +4992,15 @@
         "sources": [
           "https://www.chncpa.org/cgylx/",
           "https://m.chncpa.org/cgyl_1307/cgdl/?ap=1",
-          "https://www.chncpa.org/cgyl_278/cggp/?kfType=2"
+          "https://www.chncpa.org/cgyl_278/cggp/?kfType=2",
+          "https://www.chncpa.org/cgyl_278/"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "architecture_tour",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日及法定节假日09:00–17:00，非节假日周一闭馆；各剧场开放范围以当日为准。",
+        "hours_source": "https://www.chncpa.org/cgyl_278/",
         "intro_short_zh": "持参观票进入大剧院，按官网当日列表选择开放场馆。",
         "intro_short_en": "Use a visitor ticket to see the public spaces and any halls open that day.",
         "intro_long_zh": "个人可用护照实名购票。参观票和演出票分别销售，歌剧院等场馆是否开放要看当天的参观时刻表。",
@@ -5043,12 +5044,12 @@
         ]
       },
       "score": {
-        "total": 33,
+        "total": 34,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 7,
+          "complete": 8,
           "amap": 4
         },
         "external_used": false
@@ -5190,8 +5191,8 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "craft",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日09:00–16:00，15:30停止检票；现场手作场次另查当期安排。",
+        "hours_source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
         "intro_short_zh": "在承恩寺的燕京八绝博物馆看北京传统工艺实物。",
         "intro_short_en": "See traditional Beijing crafts at the museum inside Cheng’en Temple.",
         "intro_long_zh": "到模式口大街20号承恩寺内的展厅，近看景泰蓝、漆器等工艺。参观票可先在馆方公众号查询；现场手作要另看排期。",
@@ -5243,12 +5244,12 @@
         ]
       },
       "score": {
-        "total": 33,
+        "total": 34,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
           "sources": 10,
-          "complete": 7,
+          "complete": 8,
           "amap": 4
         },
         "external_used": false

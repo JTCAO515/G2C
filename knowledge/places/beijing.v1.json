@@ -1405,14 +1405,15 @@
       "sources": [
         "https://www.chncpa.org/cgylx/",
         "https://m.chncpa.org/cgyl_1307/cgdl/?ap=1",
-        "https://www.chncpa.org/cgyl_278/cggp/?kfType=2"
+        "https://www.chncpa.org/cgyl_278/cggp/?kfType=2",
+        "https://www.chncpa.org/cgyl_278/"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
       "notes": null,
       "subcategory": "architecture_tour",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周二至周日及法定节假日09:00–17:00，非节假日周一闭馆；各剧场开放范围以当日为准。",
+      "hours_source": "https://www.chncpa.org/cgyl_278/",
       "intro_short_zh": "持参观票进入大剧院，按官网当日列表选择开放场馆。",
       "intro_short_en": "Use a visitor ticket to see the public spaces and any halls open that day.",
       "intro_long_zh": "个人可用护照实名购票。参观票和演出票分别销售，歌剧院等场馆是否开放要看当天的参观时刻表。",
@@ -1437,7 +1438,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "国家大剧院参观官网核到本部、当周参观安排与参观票。高德 weak 是西长安街2号同名本部。"
+        "note": "国家大剧院参观官网核到本部、当周参观安排与参观票。高德 weak 是西长安街2号同名本部。 大剧院2026年近期参观页与购票页均确认西长安街院址的日间参观时段；单个剧场依当日开放范围。"
       }
     },
     {
@@ -1470,8 +1471,8 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "craft",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周二至周日09:00–16:00，15:30停止检票；现场手作场次另查当期安排。",
+      "hours_source": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html",
       "intro_short_zh": "在承恩寺的燕京八绝博物馆看北京传统工艺实物。",
       "intro_short_en": "See traditional Beijing crafts at the museum inside Cheng’en Temple.",
       "intro_long_zh": "到模式口大街20号承恩寺内的展厅，近看景泰蓝、漆器等工艺。参观票可先在馆方公众号查询；现场手作要另看排期。",
@@ -1496,7 +1497,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "石景山区11月资料核定模式口20号承恩寺在营，市政府英文资料核对展陈和预约。高德为同名同门牌博物馆，排除异址暂停开放条目。"
+        "note": "石景山区11月资料核定模式口20号承恩寺在营，市政府英文资料核对展陈和预约。高德为同名同门牌博物馆，排除异址暂停开放条目。 石景山区11月公告确认承恩寺馆开放和检票截止；开放时间只对应常设工艺观览，手作另排。"
       }
     },
     {

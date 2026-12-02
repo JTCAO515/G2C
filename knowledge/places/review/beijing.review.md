@@ -2162,6 +2162,24 @@
 - 来源：https://zdzqgw.beijing.gov.cn/zqfw/cxzn/202608/t20260810_4815721.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 国家大剧院建筑参观 · Architecture Visit at the National Centre for the Performing Arts  `pl_bj_exp_ncpa_architecture_visit`
+- experience/architecture_tour · main · 分数 34 · 西城区
+- 高德：只是第一条结果，请核对（国家大剧院，西长安街2号(天安门西地铁站出入口旁)，39.904909,116.389814）
+- 简介：持参观票进入大剧院，按官网当日列表选择开放场馆。 / Use a visitor ticket to see the public spaces and any halls open that day.
+- 开放时间：周二至周日及法定节假日09:00–17:00，非节假日周一闭馆；各剧场开放范围以当日为准。
+- 来源：https://www.chncpa.org/cgylx/
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 第 12 批
+
+#### 燕京八绝博物馆工艺观摩 · Yanjing Eight Crafts at the Museum  `pl_bj_exp_yanjing_eight_crafts`
+- experience/craft · main · 分数 34 · 石景山区
+- 高德：只是第一条结果，请核对（北京燕京八绝博物馆，模式口大街20号，39.935599,116.16475）
+- 简介：在承恩寺的燕京八绝博物馆看北京传统工艺实物。 / See traditional Beijing crafts at the museum inside Cheng’en Temple.
+- 开放时间：周二至周日09:00–16:00，15:30停止检票；现场手作场次另查当期安排。
+- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 老舍茶馆《四季北京·茶》 · Four Seasons of Beijing at Lao She Teahouse  `pl_bj_exp_laoshe_four_seasons`
 - experience/show · main · 分数 33 · 西城区
 - 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
@@ -2170,30 +2188,12 @@
 - 来源：https://www.laoshechaguan.cn/list/101457.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 第 12 批
-
 #### 老舍茶馆亲子皮影戏 · Family Shadow Puppetry at Lao She Teahouse  `pl_bj_exp_laoshe_shadow_puppet`
 - experience/show · main · 分数 33 · 西城区
 - 高德：只是第一条结果，请核对（老舍茶馆(前门店)，大栅栏街道前门西大街正阳市场3号楼，39.899703,116.393316）
 - 简介：带孩子看皮影人物在灯幕上演传统故事。 / Watch shadow puppets act out traditional stories with the kids.
 - 开放时间：—
 - 来源：https://www.laoshechaguan.cn/list/306323524.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 国家大剧院建筑参观 · Architecture Visit at the National Centre for the Performing Arts  `pl_bj_exp_ncpa_architecture_visit`
-- experience/architecture_tour · main · 分数 33 · 西城区
-- 高德：只是第一条结果，请核对（国家大剧院，西长安街2号(天安门西地铁站出入口旁)，39.904909,116.389814）
-- 简介：持参观票进入大剧院，按官网当日列表选择开放场馆。 / Use a visitor ticket to see the public spaces and any halls open that day.
-- 开放时间：—
-- 来源：https://www.chncpa.org/cgylx/
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 燕京八绝博物馆工艺观摩 · Yanjing Eight Crafts at the Museum  `pl_bj_exp_yanjing_eight_crafts`
-- experience/craft · main · 分数 33 · 石景山区
-- 高德：只是第一条结果，请核对（北京燕京八绝博物馆，模式口大街20号，39.935599,116.16475）
-- 简介：在承恩寺的燕京八绝博物馆看北京传统工艺实物。 / See traditional Beijing crafts at the museum inside Cheng’en Temple.
-- 开放时间：—
-- 来源：https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 北京市珐琅厂景泰蓝体验 · Cloisonné at the Beijing Enamel Factory  `pl_bj_exp_cloisonne_enamel_factory`
