@@ -22,13 +22,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import placeimages  # noqa: E402
 import placelib  # noqa: E402
 
-Layout = namedtuple('Layout', 'places_dir server_dir app_path images_path hubs_path', defaults=(None, None))
+Layout = namedtuple('Layout', 'places_dir server_dir app_path images_path hubs_path required_hub_cities',
+                    defaults=(None, None, frozenset()))
 LAYOUT = Layout(
     placelib.PLACES_DIR,
     placelib.ROOT / 'backend/fact/cj_fact',
     placelib.ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json',
     placelib.PLACES_DIR / 'images/manifest.v1.json',
     placelib.ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioTransportHubs.v1.json',
+    frozenset(placelib.CITIES) - placelib.NEW_CITY_ADCODES.keys(),
 )
 APP_KEYS = ('id', 'city', 'category', 'kind', 'tier', 'rank', 'name_zh', 'name_en', 'aliases_zh', 'aliases_en',
             'lat', 'lng', 'amap_id', 'price_band', 'star', 'accepts_foreigners', 'intro_short_zh', 'intro_short_en',
@@ -92,11 +94,11 @@ def hub_place(entry):
     return {key: values[key] for key in HUB_KEYS}
 
 
-def render_hubs(docs):
-    """The hubs copy for the given city documents, or None when no approved hub exists."""
+def render_hubs(docs, required_cities=frozenset()):
+    """The approved hubs copy once every required city has an approved hub."""
     cities, kinds = list(placelib.CITIES), ('airport', 'rail')
     hubs = [e for doc in docs for e in doc['places'] if e['category'] == 'hub' and e['review']['status'] == 'approved']
-    if not hubs:
+    if not hubs or required_cities - {hub['city'] for hub in hubs}:
         return None
     hubs.sort(key=lambda e: (cities.index(e['city']), kinds.index(e['hub_type']), e['rank'] is None, e['rank'] or 0, e['id']))
     text = json.dumps({'version': HUBS_VERSION, 'status': 'approved', 'places': [hub_place(e) for e in hubs]},
@@ -127,7 +129,7 @@ def expected(layout=LAYOUT, thumbs=None):
         out[server_copy(layout, doc['city'])] = raw
     if any(entry['category'] in APP_CATEGORIES for doc in docs for entry in doc['places']):
         out[layout.app_path] = render_app(docs, thumbs).encode('utf-8')
-    hubs = render_hubs(docs) if layout.hubs_path else None
+    hubs = render_hubs(docs, layout.required_hub_cities) if layout.hubs_path else None
     if hubs is not None:
         out[layout.hubs_path] = hubs.encode('utf-8')
     return out
@@ -147,7 +149,7 @@ def stale(layout=LAYOUT, thumbs=None):
     if layout.app_path.is_file() and layout.app_path not in want:
         leftovers.append(layout.app_path)
     if layout.hubs_path and layout.hubs_path.is_file() and layout.hubs_path not in want and _is_generated_hubs(layout.hubs_path):
-        leftovers.append(layout.hubs_path)      # a generated pack with no approved hub behind it
+        leftovers.append(layout.hubs_path)      # a generated pack without the required approved coverage
     return bad + leftovers
 
 
