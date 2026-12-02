@@ -1,6 +1,5 @@
-"""Q-1 (#2011): the tappable-answer evaluation runs, and its gates hold on the development pack."""
+"""Q-1 (#2011): tappable-answer evaluation and its gates over the place candidate corpus."""
 import json
-from pathlib import Path
 
 import pytest
 
@@ -8,8 +7,26 @@ import eval.lio_rich_eval as rich
 
 
 @pytest.fixture(scope='module')
-def report():
-    return rich.run('dev')
+def candidate_pack(tmp_path_factory):
+    # Admission removes accepted places from the development pack, but leaves their drafts in candidates.
+    candidate_dir = rich.DEV_PACK.parent.parent / 'candidates'
+    places = []
+    for source in sorted(candidate_dir.glob('*.cand.json')):
+        doc = json.loads(source.read_text(encoding='utf-8'))
+        places.extend(candidate['draft'] for candidate in doc['candidates'])
+    pack = tmp_path_factory.mktemp('lio-rich-eval') / 'places.json'
+    pack.write_text(json.dumps({'places': places}, ensure_ascii=False), encoding='utf-8')
+    return pack
+
+
+@pytest.fixture(scope='module')
+def place_docs(candidate_pack):
+    return rich.dev_docs(candidate_pack)
+
+
+@pytest.fixture(scope='module')
+def report(place_docs):
+    return rich.run('dev', docs=place_docs)
 
 
 def test_the_gates_that_do_not_depend_on_the_unreviewed_aliases(report):
@@ -30,36 +47,35 @@ def test_the_report_has_every_number_the_acceptance_needs(report):
     assert report['entities']['expected'] >= 40 and report['followups']['n'] >= 30 and report['cards']['n'] >= 20
 
 
-def test_every_annotation_points_at_text_and_a_place_of_the_pack():
+def test_every_annotation_points_at_text_and_a_place_of_the_pack(candidate_pack):
     cases = rich.load_cases()
-    ids = {p['id'] for p in json.loads(rich.DEV_PACK.read_text(encoding='utf-8'))['places']}
+    ids = {p['id'] for p in json.loads(candidate_pack.read_text(encoding='utf-8'))['places']}
     for case in cases['entities']:
         for surface, pid in case['expected'] + case['acceptable']:
             assert surface in case['answer'] and pid in ids, (case['id'], surface, pid)
 
 
-def test_a_wrong_link_and_a_missing_one_are_both_counted():
-    docs = rich.dev_docs()
+def test_a_wrong_link_and_a_missing_one_are_both_counted(place_docs):
     cases = [dict(id='x', adcode='110000', answer='先去故宫博物院。', expected=[['故宫博物院', 'pl_bj_gugong']], acceptable=[]),
              dict(id='y', adcode='110000', answer='先去故宫博物院。', expected=[], acceptable=[]),
              dict(id='z', adcode='110000', answer='今天天气不错。', expected=[['故宫博物院', 'pl_bj_gugong']], acceptable=[])]
-    result = rich.entity_metrics(cases, docs)
+    result = rich.entity_metrics(cases, place_docs)
     assert (result['produced'], result['correct'], result['expected'], result['found']) == (2, 1, 2, 1)
     assert result['precision'] == 0.5 and result['recall'] == 0.5
 
 
-def test_the_command_line_prints_a_report_and_strict_fails_on_a_missed_target(capsys, monkeypatch):
+def test_the_command_line_prints_a_report_and_strict_fails_on_a_missed_target(capsys, monkeypatch, place_docs):
+    monkeypatch.setattr(rich, 'dev_docs', lambda: place_docs)
     assert rich.main([]) == 0
     assert json.loads(capsys.readouterr().out)['version'] == rich.VERSION
     monkeypatch.setitem(rich.TARGETS, 'entity_recall', 1.01)
     assert rich.main(['--strict']) == 1
 
 
-def test_an_acceptable_extra_counts_for_precision_but_not_for_strict_precision():
-    docs = rich.dev_docs()
+def test_an_acceptable_extra_counts_for_precision_but_not_for_strict_precision(place_docs):
     cases = [dict(id='a', adcode='110000', answer='先去故宫博物院。', expected=[], acceptable=[['故宫博物院', 'pl_bj_gugong']]),
              dict(id='b', adcode='110000', answer='先去故宫博物院。', expected=[['故宫博物院', 'pl_bj_gugong']], acceptable=[])]
-    result = rich.entity_metrics(cases, docs)
+    result = rich.entity_metrics(cases, place_docs)
     assert (result['produced'], result['correct'], result['acceptable_extra']) == (2, 2, 1)
     assert result['precision'] == 1.0 and result['strict_precision'] == 0.5
 

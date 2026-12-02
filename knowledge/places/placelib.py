@@ -98,6 +98,7 @@ CATEGORY_FIELDS = {
 # A draft must carry at least these (the rest default to null); the library carries everything.
 DRAFT_REQUIRED = frozenset({'id', 'city', 'category', 'name_zh', 'name_en', 'sources', 'checked_on', 'confidence'})
 LIBRARY_ONLY = ('location', 'rank', 'review')
+OFFLINE_ADMISSION_CATEGORIES = frozenset({'attraction', 'food', 'shopping', 'hotel', 'hub'})
 LIBRARY_NONNULL = {
     'attraction': ('subcategory', 'address_zh', *INTRO),
     'food': ('subcategory', 'address_zh', *INTRO),
@@ -443,7 +444,7 @@ def check_draft(entry, where='entry'):
 
 
 def check_library_entry(entry, city, where='entry'):
-    """Raise Invalid on the first problem of one library entry (all keys present, reviewed, located)."""
+    """Raise Invalid on the first problem of one reviewed library entry."""
     _require(type(entry) is dict, f'{where}: an object')
     where = entry['id'] if type(entry.get('id')) is str else where
     category = entry.get('category')
@@ -459,7 +460,11 @@ def check_library_entry(entry, city, where='entry'):
     for key in ('name_en', *LIBRARY_NONNULL[category]):
         _require(entry[key] is not None, f'{where}.{key}: required in the library')
     _require(entry['aliases_zh'] is not None and entry['aliases_en'] is not None, f'{where}: aliases_* must be lists (empty when none)')
-    location(entry['location'], f'{where}.location', city)
+    if entry['location'] is None:
+        _require(city not in NEW_CITY_ADCODES and category in OFFLINE_ADMISSION_CATEGORIES,
+                 f'{where}.location: null is supported only for the original six cities and categories')
+    else:
+        location(entry['location'], f'{where}.location', city)
     review(entry['review'], f'{where}.review')
     integer(entry['rank'], f'{where}.rank', 1, 100000)
     if category == 'hotel':
