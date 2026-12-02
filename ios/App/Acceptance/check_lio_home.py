@@ -62,6 +62,7 @@ def main():
     parser.add_argument("--build-dir", required=True, type=Path)
     parser.add_argument("--case", action="append", help="Run just this XCTest method. May be repeated.")
     parser.add_argument("--voiceover", action="store_true", help="Run the separate real VoiceOver engine walk; requires Xcode/iOS 27. The normal audit suite is unchanged.")
+    parser.add_argument("--rd-launch", action="store_true", help="Build the R1 launch seal and animation enabled.")
     parser.add_argument("--tools", action="store_true", help="Select one or more OS-specific Tools cases.")
     args = parser.parse_args()
     if args.tools and (args.voiceover or not args.case):
@@ -189,6 +190,18 @@ private struct LioRootFailureView: View {
                                 + "\n" + "\n".join((HERE / name).read_text() for name in fixtures) + "\n" + beta_root)
     project_text = settings.read_text().replace("space.go2china.foundation.local", "space.go2china.lio.acceptance")
     project_text = project_text.replace(json.dumps(str(app_source)), json.dumps(str(generated_source)))
+    if args.case == ["testColdLaunchKeepsComposerAvailable"]:
+        assets = json.dumps(str(ROOT / "ios/Branding/LaunchAssets.xcassets"), ensure_ascii=False)
+        project_text = project_text.replace("path = Branding/LaunchAssets.xcassets;", f"path = {assets};")
+        # The actual flag keys are in Beta's plist branch. The synthetic Debug app uses the same flag reader.
+        if args.rd_launch:
+            source_plist = ROOT / "ios/App/Info.plist"
+            test_plist = output / source_plist.name
+            original = source_plist.read_text()
+            end = original.rindex("</dict>")
+            flag = "<key>G2CRDLaunchEnabled</key><string>$(G2C_RD_LAUNCH_ENABLED)</string>\n"
+            test_plist.write_text(original[:end] + flag + original[end:])
+            project_text = project_text.replace(json.dumps(str(source_plist)), json.dumps(str(test_plist)))
     if args.tools:
         project_text = project_text.replace('G2C_DEBUG_LOCAL_NETWORK=1"', 'G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"')
     # PBX strings support literal Unicode paths. JSON's \u escapes are interpreted as text by Xcode.
@@ -216,6 +229,8 @@ private struct LioRootFailureView: View {
     suite = "G2CControl/LioVoiceOverUITests" if args.voiceover else "G2CControl/LioHomeUITests"
     if args.tools:
         suite = "G2CControl/LioToolsUITests"
+    elif args.case == ["testColdLaunchKeepsComposerAvailable"]:
+        suite = "G2CControl/LioLaunchUITests"
     selectors = [f"-only-testing:{suite}/{case}" for case in args.case] if args.case else [f"-only-testing:{suite}"]
     command = [
         "xcodebuild", "-project", str(project), "-scheme", "G2CControl",
@@ -223,6 +238,7 @@ private struct LioRootFailureView: View {
         "-derivedDataPath", str(build), "-resultBundlePath", str(result),
         "-onlyUsePackageVersionsFromResolvedFile", "-parallel-testing-enabled", "NO",
         "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
+        *(["G2C_RD_LAUNCH_ENABLED=YES", "G2C_RD_LAUNCH_IMAGE=LaunchSeal"] if args.rd_launch else []),
         *selectors, "test",
     ]
     with (output / "lio-home.log").open("w") as log:
