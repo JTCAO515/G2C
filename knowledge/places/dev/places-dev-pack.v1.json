@@ -44716,60 +44716,6 @@
    }
   },
   {
-   "id": "pl_sh_service_3c7e52fdc687",
-   "city": "shanghai",
-   "category": "service",
-   "tier": "main",
-   "name_zh": "小陆家嘴旅游服务中心",
-   "name_en": "Xiao Lujiazui Tourist Service Center",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "上海市浦东新区世纪大道1号东方明珠塔1号门游客中心内",
-   "address_en": null,
-   "district_zh": "浦东新区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "english_service": null,
-    "foreign_cards": null,
-    "evidence": []
-   },
-   "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
-   "sources": [
-    "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
-   ],
-   "checked_on": "2026-12-02",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "visitor_center",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "从东方明珠1号门进游客中心，可问小陆家嘴游览。",
-   "intro_short_en": "Find visitor information inside the Oriental Pearl Tower visitor centre at Gate 1.",
-   "intro_long_zh": null,
-   "intro_long_en": null,
-   "services_zh": "旅游信息咨询。",
-   "needs_passport": null,
-   "english_support": null,
-   "location": {
-    "gcj02": {
-     "lat": 31.237015,
-     "lng": 121.5025
-    },
-    "amap_id": "B00156EVQO",
-    "amap_name": "陆家嘴",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sh_service_71907d2833f7",
    "city": "shanghai",
    "category": "service",

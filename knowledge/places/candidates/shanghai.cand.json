@@ -12312,18 +12312,20 @@
     {
       "id": "pl_sh_service_3c7e52fdc687",
       "source_file": "C11/shanghai-service.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_service_3c7e52fdc687",
         "city": "shanghai",
         "category": "service",
         "tier": "main",
-        "name_zh": "小陆家嘴旅游服务中心",
+        "name_zh": "东方明珠广播电视塔游客服务中心",
         "name_en": "Xiao Lujiazui Tourist Service Center",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "小陆家嘴旅游服务中心"
+        ],
         "aliases_en": [],
         "address_zh": "上海市浦东新区世纪大道1号东方明珠塔1号门游客中心内",
-        "address_en": null,
+        "address_en": "Tourist Center at Gate 1, Oriental Pearl Tower, 1 Century Avenue, Pudong, Shanghai",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12342,8 +12344,8 @@
         "subcategory": "visitor_center",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "从东方明珠1号门进游客中心，可问小陆家嘴游览。",
-        "intro_short_en": "Find visitor information inside the Oriental Pearl Tower visitor centre at Gate 1.",
+        "intro_short_zh": "到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。",
+        "intro_short_en": "Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.",
         "intro_long_zh": null,
         "intro_long_en": null,
         "services_zh": "旅游信息咨询。",
@@ -12353,51 +12355,35 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 31.237015,
-          "lng": 121.5025
+          "lat": 31.239046,
+          "lng": 121.500699
         },
-        "amap_id": "B00156EVQO",
-        "amap_name": "陆家嘴",
+        "amap_id": "B0FFK6VE71",
+        "amap_name": "东方明珠广播电视塔-游客服务中心",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
-            "id": "B00156EVQO",
-            "name": "陆家嘴",
-            "address": "浦东新区",
-            "type": "地名地址信息;热点地名;热点地名",
-            "lat": 31.237015,
-            "lng": 121.5025
-          },
-          {
-            "id": "B0FFF36ROD",
-            "name": "上海欢天喜地国际旅行社(陆家嘴营业部)",
-            "address": "世纪大道55号(近东方明珠)(陆家嘴地铁站2号口旁)",
-            "type": "生活服务;售票处;售票处",
-            "lat": 31.240125,
-            "lng": 121.501425
-          },
-          {
-            "id": "B0FFJMO80P",
-            "name": "上海陆家嘴浦东大道亚朵S酒店",
-            "address": "桃林路189号",
-            "type": "住宿服务;宾馆酒店;宾馆酒店",
-            "lat": 31.240656,
-            "lng": 121.53562
+            "id": "B0FFK6VE71",
+            "name": "东方明珠广播电视塔-游客服务中心",
+            "address": "世纪大道1号东方明珠广播电视塔(东南角)",
+            "type": "生活服务;生活服务场所;生活服务场所",
+            "lat": 31.239046,
+            "lng": 121.500699
           }
         ]
       },
       "score": {
-        "total": 34,
+        "total": 50,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 5,
           "complete": 5,
-          "amap": 4
+          "amap": 20
         },
         "external_used": false
       },

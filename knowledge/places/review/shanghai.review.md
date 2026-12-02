@@ -1985,6 +1985,14 @@
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 东方明珠广播电视塔游客服务中心 · Xiao Lujiazui Tourist Service Center  `pl_sh_service_3c7e52fdc687`
+- service/visitor_center · main · 分数 50 · 浦东新区
+- 高德：名称一致（东方明珠广播电视塔-游客服务中心，世纪大道1号东方明珠广播电视塔(东南角)，31.239046,121.500699）
+- 简介：到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。 / Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.
+- 开放时间：—
+- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 上海IFC商场（退税） · Shanghai IFC Mall Tax Refund Counter  `pl_sh_service_20944641d9cd`
 - service/tax_refund · main · 分数 49 · 浦东新区
 - 高德：名称相近（上海ifc商场，世纪大道8号(陆家嘴地铁站7号口旁)，31.236165,121.502326）
@@ -2138,6 +2146,8 @@
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 浦东机场 T2 到达层行李寄存 · Pudong Airport T2 Arrivals Luggage Storage  `pl_sh_service_c37ff9cc9b29`
 - service/luggage · main · 分数 36 · 区未知
 - 高德：只是第一条结果，请核对（上海浦东国际机场2号航站楼P2停车楼，机场镇纬一路100号上海浦东国际机场2号航站楼，31.148851,121.808372）
@@ -2145,8 +2155,6 @@
 - 开放时间：06:00–24:00
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 七宝皮影艺术馆皮影戏 · Shadow Puppetry at Qibao Shadow Play Art Museum  `pl_sh_exp_qibao_shadow_show`
 - experience/show · main · 分数 34 · 闵行区
@@ -2160,14 +2168,6 @@
 - service/visitor_center · main · 分数 34 · 区未知
 - 高德：只是第一条结果，请核对（上海虹桥国际机场，虹桥路2550号，31.196029,121.339775）
 - 简介：虹桥机场T2一层到达出口对面有旅游咨询。 / For visitor information, cross from the arrivals exit on level 1 of Hongqiao T2.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 小陆家嘴旅游服务中心 · Xiao Lujiazui Tourist Service Center  `pl_sh_service_3c7e52fdc687`
-- service/visitor_center · main · 分数 34 · 浦东新区
-- 高德：只是第一条结果，请核对（陆家嘴，浦东新区，31.237015,121.5025）
-- 简介：从东方明珠1号门进游客中心，可问小陆家嘴游览。 / Find visitor information inside the Oriental Pearl Tower visitor centre at Gate 1.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：

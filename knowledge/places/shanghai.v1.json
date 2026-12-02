@@ -1175,6 +1175,62 @@
       }
     },
     {
+      "id": "pl_sh_service_3c7e52fdc687",
+      "city": "shanghai",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "东方明珠广播电视塔游客服务中心",
+      "name_en": "Xiao Lujiazui Tourist Service Center",
+      "aliases_zh": [
+        "小陆家嘴旅游服务中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市浦东新区世纪大道1号东方明珠塔1号门游客中心内",
+      "address_en": "Tourist Center at Gate 1, Oriental Pearl Tower, 1 Century Avenue, Pudong, Shanghai",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到东方明珠1号门游客中心，咨询小陆家嘴一带的游览信息。",
+      "intro_short_en": "Ask about visiting Lujiazui at the tourist center by Oriental Pearl Tower’s Gate 1.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅游信息咨询。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.239046,
+          "lng": 121.500699
+        },
+        "amap_id": "B0FFK6VE71",
+        "amap_name": "东方明珠广播电视塔-游客服务中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "上海市政府英文旅游服务中心名录给世纪大道1号东方明珠1号门游客中心。真实高德 B0FFK6VE71 同名游客服务中心在同门牌塔区东南角，区别于塔本身，名录未公布时段或语言服务。"
+      }
+    },
+    {
       "id": "pl_sh_service_52e597a18b25",
       "city": "shanghai",
       "category": "service",
