@@ -1,5 +1,6 @@
 """Model extraction boundary for nationwide Lio; never a model write capability."""
-from dataclasses import dataclass
+from copy import deepcopy
+from dataclasses import dataclass,replace
 from datetime import date,timedelta
 from hashlib import sha256
 import json
@@ -495,7 +496,7 @@ def fixed_detail_indexes(quote,bindings):
 
 
 def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phrases=False,
-                           bind_unbooked_self=False):
+                           bind_unbooked_self=False,check_coverage=True):
  """Check the model's fixed values against original declarations, before save.
 
  The existing city-independent fixed-source reader supplies a conservative
@@ -504,7 +505,7 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  original fixed event. Unverifiable commitments still require clarification.
  """
  from .lio_planning_grounding import RANGE,ISO,_fixed_item
- if not fixed_declarations_complete(fields,turns,rich_phrases=rich_phrases):return False
+ if check_coverage and not fixed_declarations_complete(fields,turns,rich_phrases=rich_phrases):return False
  fixed_declaration=_fixed_declaration(rich_phrases)
  items=fields.get('fixed_items',[])
  first=fields.get('arrival',{}).get('date',{})
@@ -549,6 +550,97 @@ def fixed_sources_complete(intake,fields,turns,city_reference,*,ordinal_days=Non
  for item in confirmed_self:
   item['applies_to']=['self']
  return True
+
+
+def split_fixed(intake,fields,turns,city_reference,*,ordinal_days=None,rich_phrases=False,bind_unbooked_self=True,dropped=()):
+    """Judge every fixed item on its own (CJ_LIO_FIXED_PARTIAL_SAVE): (kept, pending, uncovered).
+
+    `kept` are the indexes whose complete original declaration and values check out (exactly the check fixed_sources_complete makes
+    for the whole list, one item at a time) and whose later details bind to no other item; `pending` are the descriptions (the
+    traveler's own words) of every other item; `uncovered` says an original fixed declaration is represented by no item at all (kept or pending). Nothing is
+    changed or invented: the caller publishes the kept items as before and asks about the rest.
+    """
+    all_items=fields.get('fixed_items',[])
+    kept,pending=[],[]
+    for index,item in enumerate(all_items):
+        evidence=intake.sources.get('fixed_items.'+str(index),intake.sources.get('fixed_items',[]))
+        details=[ref for ref in evidence if item['description'] not in ref['quote']]
+        one=replace(intake,sources={**intake.sources,'fixed_items':[evidence[0]],'fixed_items.0':evidence})
+        single=dict(fields,fixed_items=[deepcopy(item)])
+        ok=(not (intake.fixed_detail_ambiguous and details)
+            and fixed_sources_complete(one,single,turns,city_reference,ordinal_days=ordinal_days,rich_phrases=rich_phrases,
+                                       bind_unbooked_self=bind_unbooked_self,check_coverage=False))
+        if ok:kept.append(index);all_items[index]=single['fixed_items'][0]   # the narrowed-to-self copy, as the whole-list check does
+        else:pending.append(item['description'])
+    # A declaration represented by NO item (kept or pending): the model left it out entirely, so no name can be given for it.
+    uncovered=not fixed_declarations_complete(dict(fields,fixed_items=[*all_items,*dropped]),turns,rich_phrases=rich_phrases)
+    return kept,pending,uncovered
+
+
+def keep_fixed(intake,kept):
+    """The intake with only the kept fixed items, their sources renumbered; the detail ambiguity it carried no longer applies."""
+    extraction=json.loads(json.dumps(intake.extraction))
+    items=extraction['fields'].get('fixed_items',[])
+    extraction['fields']['fixed_items']=[items[i] for i in kept]
+    if not kept and type(extraction.get('unresolved'))is list:   # no item left for a fixed-item clarification to refer to
+        extraction['unresolved']=[u for u in extraction['unresolved'] if not (type(u)is dict and type(u.get('field'))is str
+                                  and (u['field']=='fixed_items' or u['field'].startswith('fixed_items.')))]
+    sources={key:value for key,value in intake.sources.items() if not key.startswith('fixed_items')}
+    primary=intake.sources.get('fixed_items',[])
+    if kept:sources['fixed_items']=[primary[i] for i in kept]
+    for number,index in enumerate(kept):
+        sources['fixed_items.'+str(number)]=intake.sources['fixed_items.'+str(index)]
+    return replace(intake,extraction=extraction,sources=sources,fixed_detail_ambiguous=False)
+
+
+_PROJECTION_REASONS={'structured trip event required':'trip_event',
+                     'stated timezone differs from the confirmed destination':'trip_timezone',
+                     'unbound fixed arrangement':'unbound_fixed',
+                     'duplicate item':'duplicate_fixed'}
+
+
+def projection_reason(error):
+    """A code word for a refused projection: never the message itself (a preview error may quote a value)."""
+    text=str(error)
+    return _PROJECTION_REASONS.get(text) or 'other_'+sha256(text.encode('utf-8','surrogatepass')).hexdigest()[:12]
+
+
+def salvage_fixed(intake,city_reference,turns,binding):
+    """CJ_LIO_FIXED_PARTIAL_SAVE when the projection (fields_for) refuses the whole request: (intake, fields, checked, dropped)
+    with only the fixed items that project on their own, or None.
+
+    None when the request without any fixed item is refused too (the refusal is not about the fixed items: the caller
+    refuses as before) or when every item projects (nothing to set aside). Items are added one at a time and kept only while
+    the kept set still projects (two items quoting the same words are refused together as a duplicate, though each projects
+    alone: Hong Kong v3 plan3); an item set aside takes the kept items quoting the same words with it. `dropped` are all the
+    items not kept, as the model gave them; the caller names each (the same words once) in the follow-up. The detail ambiguity the intake carried stays with the
+    kept items.
+    """
+    items=intake.extraction['fields'].get('fixed_items',[])
+    if not items:return None
+    source='\n'.join(t.text for t in turns)
+    def project(kept):
+        reduced=replace(keep_fixed(intake,kept),fixed_detail_ambiguous=intake.fixed_detail_ambiguous)
+        fields,checked=fields_for(reduced,city_reference,message_id=binding.message_id,run_id=binding.run_id,source_text=source)
+        return reduced,fields,checked
+    refused=(InvalidInput,ValueError,KeyError,IndexError)
+    try:project([])
+    except refused:return None
+    kept=[]
+    for index in range(len(items)):
+        try:project([*kept,index])
+        except refused:continue
+        kept.append(index)
+    if len(kept)==len(items):return None
+    # An item set aside takes every kept item quoting the same words with it: those words are named once in the follow-up
+    # and none of them is locked (a kept twin would otherwise carry them silently while the other arrangement is lost).
+    aside={items[i].get('description') for i in range(len(items)) if i not in kept}
+    kept=[i for i in kept if items[i].get('description') not in aside]
+    try:reduced,fields,checked=project(kept)
+    except refused:
+        kept=[]
+        reduced,fields,checked=project([])
+    return reduced,fields,checked,[items[i] for i in range(len(items)) if i not in kept]
 
 
 # Current data8 notation compiler; legacy parse functions above remain unchanged.

@@ -13,6 +13,7 @@ struct LioTripHeroPresentation<LegacyHeader: View, NowCard: View>: View {
     @Environment(LioRouter.self) private var router: LioRouter?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var headerOnScreen = false
     @State private var displayedGreeting: Arrival?
 
     private struct Arrival: Equatable {
@@ -21,7 +22,7 @@ struct LioTripHeroPresentation<LegacyHeader: View, NowCard: View>: View {
     }
 
     private var arrival: Arrival? {
-        guard list.phase == .arrivalDay, isHomeVisible, scenePhase == .active,
+        guard list.phase == .arrivalDay, isHomeVisible, headerOnScreen, scenePhase == .active,
               router == nil || router?.tab == .trips else { return nil }
         return Arrival(profileStartedAt: model.profile?.startedAt, planID: list.plan?.tripID)
     }
@@ -46,20 +47,23 @@ struct LioTripHeroPresentation<LegacyHeader: View, NowCard: View>: View {
                         .transition(reduceMotion ? .identity : .opacity)
                 }
             }
+            .lioOnScreenChange { headerOnScreen = $0 }
             nowCard()
                 .offset(y: showsGreeting && !reduceMotion ? LioTheme.Spacing.sm : 0)
                 .animation(LioTheme.Motion.animation(LioTheme.Motion.enter, reduceMotion: reduceMotion), value: showsGreeting)
         }
         .task(id: arrival) {
-            guard let arrival, !Task.isCancelled,
-                  model.claimArrivalGreeting(phase: list.phase, planID: arrival.planID) else { return }
-            displayedGreeting = arrival
+            guard let arrival, !Task.isCancelled else { return }
+            if displayedGreeting != arrival {
+                guard model.claimArrivalGreeting(phase: list.phase, planID: arrival.planID) else { return }
+                displayedGreeting = arrival
+            }
             do {
                 try await Task.sleep(for: LioTripArrivalGreeting.hold)
             } catch {
-                if displayedGreeting == arrival { displayedGreeting = nil }
                 return
             }
+            guard !Task.isCancelled else { return }
             withAnimation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion)) {
                 if displayedGreeting == arrival { displayedGreeting = nil }
             }

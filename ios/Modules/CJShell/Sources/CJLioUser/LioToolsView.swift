@@ -113,24 +113,24 @@ struct LioToolsView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .accessibilityAddTraits(.isHeader)
                     suggestions(context, visible: visible)
-                    // An eager grid (#1742): a lazy one dropped the cards that a larger text size pushed off screen,
-                    // and the Dynamic Type audit then reported their text as not scaling. Cards in a row share its
-                    // height.
-                    Grid(horizontalSpacing: LioTheme.Spacing.sm, verticalSpacing: LioTheme.Spacing.sm) {
-                        ForEach(rows(cards), id: \.self) { row in
-                            GridRow(alignment: .top) {
-                                ForEach(row, id: \.self) { tool in card(tool) }
-                                if row.count < columnCount {
-                                    Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
-                                }
+                    if redesignGroups {
+                        ForEach(LioToolCatalog.grouped(cards)) { section in
+                            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                                LioToolGroupHeading(group: section.group, language: language)
+                                grid(section.tools)
                             }
                         }
+                    } else {
+                        grid(cards)
                     }
                 }
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, 18)
             }
             .background(LioTheme.paper)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                LioAskLioBar(context: language.text("About travel tools:", "关于旅行工具："), language: language)
+            }
             .navigationTitle(LioToolCatalog.title(language))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(.hidden, for: .navigationBar)
@@ -140,6 +140,20 @@ struct LioToolsView: View {
             }
         }
         .tint(LioTheme.vermilion)
+    }
+
+    /// An eager grid preserves offscreen cards for the Dynamic Type audit (#1742).
+    private func grid(_ tools: [LioTool]) -> some View {
+        Grid(horizontalSpacing: LioTheme.Spacing.sm, verticalSpacing: LioTheme.Spacing.sm) {
+            ForEach(rows(tools), id: \.self) { row in
+                GridRow(alignment: .top) {
+                    ForEach(row, id: \.self) { tool in card(tool) }
+                    if row.count < columnCount {
+                        Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                    }
+                }
+            }
+        }
     }
 
     @ViewBuilder private func card(_ tool: LioTool) -> some View {

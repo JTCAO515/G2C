@@ -28,6 +28,41 @@ struct LioTripArrivalGreetingTests {
         #expect(model.claimArrivalGreeting(phase: .arrivalDay, planID: nil))
     }
 
+    @Test(arguments: [true, false])
+    func anAlreadyLoadedViewCannotEraseTheGreeting(editsProfile: Bool) throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = LioTripHomeStore(directory: folder, isCurrent: { true })
+        let active = LioTripHomeModel(store: store)
+        active.start(.init(arrival: LioTripDay("2027-01-20"), stayDays: 7, cityID: "beijing", startedAt: date))
+        let stale = LioTripHomeModel(store: store)
+
+        #expect(active.claimArrivalGreeting(phase: .arrivalDay, planID: nil))
+        if editsProfile {
+            stale.update { $0.cityID = "shanghai" }
+            #expect(try store.load().profile?.cityID == "shanghai")
+        } else {
+            stale.setTick("payment", done: true, at: date)
+            #expect(try store.load().ticks.isDone("payment"))
+        }
+
+        let reopened = LioTripHomeModel(store: store)
+        #expect(!reopened.claimArrivalGreeting(phase: .arrivalDay, planID: nil))
+    }
+
+    @Test func aSavedPlanGreetingSurvivesCreatingTheProfileFromAStaleView() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = LioTripHomeStore(directory: folder, isCurrent: { true })
+        let active = LioTripHomeModel(store: store)
+        let stale = LioTripHomeModel(store: store)
+        #expect(active.claimArrivalGreeting(phase: .arrivalDay, planID: "plan"))
+        stale.updateOrStart(at: date) { $0.cityID = "beijing" }
+        let reopened = LioTripHomeModel(store: store)
+        #expect(reopened.profile?.cityID == "beijing")
+        #expect(!reopened.claimArrivalGreeting(phase: .arrivalDay, planID: "replacement-plan"))
+    }
+
     @Test func planOnlyGreetingSurvivesFillingInTheTripProfile() {
         let model = LioTripHomeModel(store: nil)
         #expect(model.claimArrivalGreeting(phase: .arrivalDay, planID: "plan"))

@@ -318,7 +318,7 @@ final class LioTripHomeModel {
         change(&profile)
         var snapshot = cached
         snapshot.profile = profile
-        write(snapshot)
+        write(snapshot, preservingArrivalGreetings: true)
     }
 
     /// Changes the trip's profile, making one first when there is none (#1979: the answers are asked one step at a
@@ -329,13 +329,13 @@ final class LioTripHomeModel {
         change(&profile)
         if snapshot.profile == nil { snapshot.arrivalGreetings?.continueWithProfile(startedAt: profile.startedAt) }
         snapshot.profile = profile
-        write(snapshot)
+        write(snapshot, preservingArrivalGreetings: true)
     }
 
     func setTick(_ key: String, done: Bool, at date: Date = .now) {
         var snapshot = cached
         snapshot.ticks.set(key, done: done, at: date)
-        write(snapshot)
+        write(snapshot, preservingArrivalGreetings: true)
     }
 
     /// Claim before displaying. Re-read before this automatic write so it cannot replace an unreadable
@@ -395,14 +395,29 @@ final class LioTripHomeModel {
     }
 
     @discardableResult
-    private func write(_ snapshot: LioTripHomeStore.Snapshot) -> Bool {
+    private func write(_ proposed: LioTripHomeStore.Snapshot, preservingArrivalGreetings: Bool = false) -> Bool {
         guard visible else { return false }
         guard !unread else {
             saveFailed = true
             return false
         }
+        var snapshot = proposed
         if let store {
             do {
+                if preservingArrivalGreetings {
+                    let latest = try store.load()
+                    if latest.arrivalGreetings != nil || snapshot.arrivalGreetings != nil {
+                        guard latest.profile?.startedAt == cached.profile?.startedAt,
+                              latest.endedPlanIDs == cached.endedPlanIDs else {
+                            saveFailed = true
+                            return false
+                        }
+                        snapshot.arrivalGreetings = latest.arrivalGreetings
+                        if latest.profile == nil, let profile = snapshot.profile {
+                            snapshot.arrivalGreetings?.continueWithProfile(startedAt: profile.startedAt)
+                        }
+                    }
+                }
                 try store.save(snapshot)
             } catch {
                 saveFailed = true

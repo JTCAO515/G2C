@@ -56,6 +56,7 @@ public struct LioHome<MenuContent: View>: View {
     @State private var showsProblemNotes = false
     @State private var showsEmergencySupport = false
     @State private var draft = ""
+    @State private var focusesAskedDraft = false
     @State private var chatDrafts: [Data: String] = [:]
     @State private var questionDrafts: [Data: LioQuestionDraft] = [:]
     @State private var profileEdit: ProfileEdit?
@@ -358,7 +359,8 @@ public struct LioHome<MenuContent: View>: View {
         let canObserve = scenePhase == .active && pending == nil && !restoringChat && session?.available != false
         let tripCard = latestTripCard
         let tripPlan = tripPlan
-        LioTabContainer(language: language, router: router) {
+        let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
+        let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             chat
         } trips: {
             tripsTab(tripCard: tripCard, tripPlan: tripPlan, canObserve: canObserve)
@@ -377,6 +379,7 @@ public struct LioHome<MenuContent: View>: View {
                       memory: savedMemory.map { AnyView($0.environment(\.lioMemorySuggestions, memorySuggestions)) },
                       menu: menu)
         }
+        .environment(\.lioAskLioDraft, askDraftHandler)
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
@@ -393,6 +396,8 @@ public struct LioHome<MenuContent: View>: View {
         // Menu ordering (#1606): the signed-in relay when the build enables it, or Debug's `--lio-menu-preview`.
         .environment(\.lioMenuService, menuService)
         .tint(LioTheme.vermilion)
+
+        return tabs
         .sensoryFeedback(.success, trigger: savedCelebrations)
         .disabled(chatControlsSuspended)
         .opacity(chatMasked ? 0 : 1)
@@ -515,7 +520,10 @@ public struct LioHome<MenuContent: View>: View {
             guard let issue, scenePhase == .active else { return }
             LioDiagnosticLog.shared.record(error: issue.problem, stage: .localRecord, at: issue.at)
         }
-        .onChange(of: tab) { _, _ in typing = false }
+        .onChange(of: tab) { _, selection in
+            if selection != .chat { focusesAskedDraft = false }
+            if !focusesAskedDraft { typing = false }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { typing = false }
         }
@@ -614,6 +622,19 @@ public struct LioHome<MenuContent: View>: View {
     private func askFromTrips(_ sentence: String) {
         tab = .chat
         if case .draft(let text) = LioTodoChipAsk.run(sentence, currentDraft: draft, send: { sendQuestion($0) }) { setDraft(text) }
+    }
+
+    private var askDraftHandler: ((String) -> Void)? {
+        guard LioAskLioBar.enabled else { return nil }
+        return { prefix in askLioDraft(prefix) }
+    }
+
+    private func askLioDraft(_ prefix: String) {
+        if case .draft(let text) = LioTodoChipAsk.run(prefix, currentDraft: draft, send: { _ in false }) {
+            setDraft(text)
+        }
+        focusesAskedDraft = true
+        tab = .chat
     }
 
     private func planActions(_ plan: LioPlanSummary) -> LioItineraryTimelineView.Actions {
@@ -723,12 +744,14 @@ public struct LioHome<MenuContent: View>: View {
         Color.clear.frame(height: 1).id("lio.bottom")
     }
 
+    private var redesignLaunch: Bool { LioRedesignFlags.current[.launch] }
+
     private var chat: some View {
         let pending = conversation.pending
         let latest = conversation.turns.last
         return ScrollViewReader { scroll in
             VStack(spacing: 0) {
-                floatingControls
+                floatingControls.lioRedesignLaunchBlock(0, enabled: redesignLaunch)
                 GeometryReader { viewport in
                     ScrollView {
                         // Eager stack: a lazy stack kept re-laying out without end when the text size changed once
@@ -770,14 +793,16 @@ public struct LioHome<MenuContent: View>: View {
                         }
                     }
                 }
+                .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
                 if let continuity = chatLibrary?.continuity, continuity.positionIssue != nil {
-                    positionSaveNotice(continuity)
+                    positionSaveNotice(continuity).lioRedesignLaunchBlock(2, enabled: redesignLaunch)
                 }
                 if !consent.allowsAIProcessing { LioAIOffNotice(language: language) }
                 composer
             }
         }
         .background(LioTheme.paper)
+        .lioRedesignLaunch(enabled: redesignLaunch, language: language, tripHome: tripHomeStore)
         .fullScreenCover(isPresented: Binding(get: { consent.map { !$0.storageAgreed } ?? false }, set: { _ in })) {
             if let consent {
                 LioConsentView(language: language, consent: consent) { leaveToSignIn?() }
@@ -970,8 +995,7 @@ public struct LioHome<MenuContent: View>: View {
             .frame(width: chatControlWidth, alignment: .leading)
             Spacer(minLength: 0)
             VStack(spacing: LioTheme.Spacing.xxs) {
-                LioPortrait(size: 44)
-                    .lioEntrance(.launch, active: !LioLaunchMotion.played) { LioLaunchMotion.played = true }
+                lioLaunchPortrait(redesigned: redesignLaunch)
                 // The identifier sits on the name alone so the accessibility frame doesn't include the avatar.
                 Text("Lio")
                     .font(.subheadline.weight(.semibold))
@@ -1152,6 +1176,10 @@ public struct LioHome<MenuContent: View>: View {
         return true
     }
 
+    private func prefillTripDraft(_ prefix: String) {
+        setDraft(LioTripCanvasCopy.prefill(prefix, keeping: draft))
+    }
+
     private func setDraft(_ value: String) {
         draft = value
         chatLibrary?.continuity?.updateDraft(value, for: chatID)
@@ -1189,6 +1217,13 @@ public struct LioHome<MenuContent: View>: View {
                 .frame(minHeight: 44)
                 .contentShape(Rectangle())
                 .focused($typing)
+                .task(id: focusesAskedDraft) {
+                    guard focusesAskedDraft, tab == .chat, scenePhase == .active else { return }
+                    await Task.yield()
+                    guard !Task.isCancelled, tab == .chat, scenePhase == .active else { return }
+                    typing = true
+                    focusesAskedDraft = false
+                }
                 .accessibilityIdentifier("lio.composer")
             Button {
                 if let continuity = chatLibrary?.continuity {
@@ -1324,7 +1359,7 @@ public struct LioHome<MenuContent: View>: View {
         return VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 4) {
                 Spacer(minLength: dynamicTypeSize.isAccessibilitySize ? 12 : 64)
-                if turn.status == .failed(.notSent), consent.allowsAIProcessing {
+                if turn.status == .failed(.notSent) || turn.status == .failed(.busy), consent.allowsAIProcessing {
                     Button {
                         if turn.id == conversation.turns.last?.id { followsAnswer = true }
                         conversation.resend(turn.id)
@@ -1721,6 +1756,11 @@ public struct LioHome<MenuContent: View>: View {
     @ViewBuilder
     private func messageStatus(_ turn: LioTurn) -> some View {
         switch turn.status {
+        case .working(.queued):
+            Text(language.text("It’s busy right now. You’re in the queue.", "人有点多，正在排队"))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.inkSecondary)
+                .accessibilityIdentifier("lio.queued")
         case .thinking, .working:
             let input = LioThinkingInput(turn.exploration?.progress)
             LioThinkingIndicator(since: timing.indicatorStart(turn.id), progress: input.progress, planningDays: input.planningDays,
@@ -1733,6 +1773,8 @@ public struct LioHome<MenuContent: View>: View {
             let message = switch failure {
             case .notSent: language.text("Message couldn’t be sent. Check your connection and tap to try again.",
                                          "消息没发出去。检查网络后，点感叹号重发。")
+            case .busy: language.text("It’s still busy. The message wasn’t sent; tap to try again.",
+                                      "人还是有点多，消息没发出去。点感叹号再试一次。")
             case .invalidInput: language.text("This message couldn’t be sent. Please try a different message.",
                                               "这条消息没发出去，请换个说法再试。")
             case .dailyLimit: language.text("You’ve used all your questions for today. Try again tomorrow.",

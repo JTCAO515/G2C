@@ -2,6 +2,7 @@
 import ast
 import json
 import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,18 @@ def usage(percent):
     return lambda path:(100,percent,100-percent)
 
 
+HEALTHY_API=dict(Running=True,Restarting=False,Health=dict(Status='healthy'))
+HEALTHY_WORKER=dict(Running=True,Restarting=False)
+
+
+@pytest.fixture(autouse=True)
+def isolated_host(tmp_path,monkeypatch):
+    """No docker, systemd or /srv access from tests that do not inject their own."""
+    monkeypatch.setattr(ops_alerts,'docker_inspect',lambda name:HEALTHY_API if 'api' in name else HEALTHY_WORKER)
+    monkeypatch.setattr(ops_alerts,'backup_unit_active',lambda:False)
+    monkeypatch.setattr(ops_alerts,'CHECK_LOG',str(tmp_path/'check-log.jsonl'))
+
+
 class Inbox:
     def __init__(self):self.messages=[]
     def __call__(self,config,text):self.messages.append(text);return 'delivered'
@@ -30,7 +43,7 @@ def test_host_script_stays_python36_and_stdlib_only():
     tree=ast.parse(source,feature_version=(3,6))
     modules={alias.name.split('.')[0] for node in ast.walk(tree) if isinstance(node,ast.Import) for alias in node.names}
     modules|={node.module.split('.')[0] for node in ast.walk(tree) if isinstance(node,ast.ImportFrom)}
-    assert modules<={'http','json','os','shutil','ssl','sys','time','urllib'}
+    assert modules<={'http','json','os','shutil','ssl','subprocess','sys','time','urllib'}
     assert 'fromisoformat' not in source and 'capture_output' not in source
 
 
@@ -38,7 +51,7 @@ def test_backup_unit_records_heartbeat_only_after_success_and_timer_checks():
     unit=(ROOT/'deploy/hk/g2c-beta-backup.service').read_text()
     assert 'Type=oneshot' in unit and 'ExecStartPost=/usr/bin/python3 -B /srv/g2c-beta/deploy/hk/ops_alerts.py backup-succeeded' in unit
     assert 'ops_alerts.py check' in (ROOT/'deploy/hk/g2c-beta-ops-alerts.service').read_text()
-    assert 'OnUnitActiveSec=15min' in (ROOT/'deploy/hk/g2c-beta-ops-alerts.timer').read_text()
+    assert 'OnUnitActiveSec=2min' in (ROOT/'deploy/hk/g2c-beta-ops-alerts.timer').read_text()
 
 
 def test_missing_or_stale_backup_heartbeat_alerts(tmp_path):
@@ -166,3 +179,149 @@ def test_readiness_workflow_runs_all_day_and_reports_transitions():
     assert "- cron: '7,17,27,37,47,57 * * * *'" in workflow
     assert 'ops_alerts.py probe-transition' in workflow and 'secrets.HK_ALERT_WEBHOOK_URL' in workflow
     assert 'continue-on-error: true' in workflow and '--event schedule' in workflow
+
+
+class Fleet:
+    """Injectable docker inspect: attributes hold the State dict, or None for unreadable."""
+    def __init__(self):self.api=dict(HEALTHY_API);self.worker=dict(HEALTHY_WORKER);self.backup=False
+    def inspect(self,name):return self.api if name=='g2c-beta-api-1' else self.worker
+    def backup_active(self):return self.backup
+
+
+def container_run(tmp_path,fleet,inbox):
+    beat=tmp_path/'beat.json'
+    if not beat.exists():ops_alerts.backup_succeeded(now=10**9,path=str(beat))
+    def run(now):
+        return ops_alerts.check(config(),now=10**9+now,state_path=str(tmp_path/'state.json'),deliver=inbox,
+                                heartbeat_path=beat,usage=usage(10),inspect=fleet.inspect,backup_active=fleet.backup_active)
+    return run
+
+
+def test_one_unhealthy_check_is_silent_and_two_alert_without_details(tmp_path):
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.api=dict(Running=True,Restarting=False,Health=dict(Status='starting'))
+    assert run(0)==(0,0) and inbox.messages==[]
+    assert json.loads((tmp_path/'state.json').read_text())['container_counts']=={'api':1}
+    assert run(120)==(1,0)
+    assert inbox.messages==['G2C api-beta ALERT: api container unhealthy (health=starting, 2 consecutive checks)']
+    assert run(240)==(1,0) and len(inbox.messages)==1
+
+
+def test_worker_restarting_counts_and_recovery_sends_recovered(tmp_path):
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.worker=dict(Running=True,Restarting=True)
+    run(0);assert run(120)==(1,0)
+    assert inbox.messages==['G2C api-beta ALERT: worker container unhealthy (restarting, 2 consecutive checks)']
+    fleet.worker=dict(HEALTHY_WORKER);assert run(240)==(0,0)
+    assert inbox.messages[-1]=='G2C api-beta RECOVERED: container:worker'
+    assert json.loads((tmp_path/'state.json').read_text())['container_counts']=={}
+    assert run(360)==(0,0) and len(inbox.messages)==2
+
+
+def test_worker_heartbeat_unhealthy_counts_but_starting_and_no_healthcheck_do_not(tmp_path):
+    # #2196: the worker's heartbeat healthcheck. 'unhealthy' alerts like the api; 'starting' and no Health do not.
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.worker=dict(HEALTHY_WORKER,Health=dict(Status='starting'));run(0);assert run(120)==(0,0)
+    fleet.worker=dict(HEALTHY_WORKER,Health=dict(Status='healthy'));assert run(240)==(0,0)
+    fleet.worker=dict(HEALTHY_WORKER,Health=dict(Status='unhealthy'));run(360);assert run(480)==(1,0)
+    assert inbox.messages==['G2C api-beta ALERT: worker container unhealthy (health=unhealthy, 2 consecutive checks)']
+    fleet.worker=dict(HEALTHY_WORKER);assert run(600)==(0,0)
+    assert inbox.messages[-1]=='G2C api-beta RECOVERED: container:worker'
+
+
+def test_healthy_check_between_unhealthy_ones_resets_the_count(tmp_path):
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.worker=dict(Running=False,Restarting=False)
+    run(0);fleet.worker=dict(HEALTHY_WORKER);run(120);fleet.worker=dict(Running=False,Restarting=False)
+    assert run(240)==(0,0) and inbox.messages==[]
+
+
+def test_backup_window_neither_counts_nor_alerts_and_is_recorded(tmp_path):
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.api=dict(Running=False,Restarting=False);fleet.worker=dict(Running=False,Restarting=False)
+    fleet.backup=True
+    assert run(0)==(0,0) and run(120)==(0,0) and run(240)==(0,0) and inbox.messages==[]
+    saved=json.loads((tmp_path/'state.json').read_text())
+    assert saved['container_suppressed'] is True and saved['container_counts']=={}
+    fleet.backup=False;run(360);assert inbox.messages==[]
+    assert run(480)==(2,0) and len(inbox.messages)==2
+
+
+def test_active_alert_is_not_recovered_falsely_when_backup_starts(tmp_path):
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.api=dict(Running=False,Restarting=False);run(0);run(120)
+    fleet.backup=True;assert run(240)==(1,0) and len(inbox.messages)==1
+
+
+def test_docker_failure_needs_two_checks_and_exposes_nothing(tmp_path):
+    fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.api=None;assert run(0)==(0,0) and run(120)==(1,0)
+    assert inbox.messages==['G2C api-beta ALERT: api container unhealthy (unreadable, 2 consecutive checks)']
+
+
+def test_docker_inspect_maps_failures_timeouts_and_garbage_to_none(monkeypatch):
+    monkeypatch.undo()
+    calls=[]
+    def fake(outcome):
+        def run(command,**kwargs):
+            calls.append((command,kwargs))
+            if isinstance(outcome,Exception):raise outcome
+            return outcome
+        return run
+    ok=subprocess.CompletedProcess([],0,stdout='{"Running": true}')
+    monkeypatch.setattr(ops_alerts.subprocess,'run',fake(ok))
+    assert ops_alerts.docker_inspect('g2c-beta-api-1')=={'Running':True}
+    command,kwargs=calls[0]
+    assert command[:2]==['docker','inspect'] and command[-1]=='g2c-beta-api-1' and kwargs['timeout']==10
+    assert 'capture_output' not in kwargs and 'text' not in kwargs
+    for bad in (subprocess.CompletedProcess([],1,stdout=''),subprocess.CompletedProcess([],0,stdout='not json'),
+                subprocess.CompletedProcess([],0,stdout='[1]'),subprocess.TimeoutExpired('docker',10),FileNotFoundError()):
+        monkeypatch.setattr(ops_alerts.subprocess,'run',fake(bad))
+        assert ops_alerts.docker_inspect('g2c-beta-api-1') is None
+
+
+@pytest.mark.parametrize('output,expected',[('active\n',True),('activating\n',True),('inactive\n',False),('failed\n',False)])
+def test_backup_unit_active_reads_systemctl(monkeypatch,output,expected):
+    monkeypatch.undo()
+    monkeypatch.setattr(ops_alerts.subprocess,'run',lambda command,**kw:subprocess.CompletedProcess(command,0,stdout=output))
+    assert ops_alerts.backup_unit_active()==expected
+    def boom(command,**kw):raise subprocess.TimeoutExpired('systemctl',10)
+    monkeypatch.setattr(ops_alerts.subprocess,'run',boom)
+    assert ops_alerts.backup_unit_active() is False
+
+
+def test_unconfigured_channel_is_named_in_journal_each_check(tmp_path,monkeypatch,capsys):
+    monkeypatch.setattr(ops_alerts,'check',lambda value:(0,0))
+    env=tmp_path/'alert.env';monkeypatch.setattr(ops_alerts,'CONFIG',str(env))
+    assert ops_alerts.main(['check'])==0
+    assert 'ALERT_CHANNEL_UNCONFIGURED: alert.env missing, alerts are journal-only\n' in capsys.readouterr().err
+    env.write_text('ALERT_CHANNEL=none\n');env.chmod(0o600)
+    assert ops_alerts.main(['check'])==0
+    err=capsys.readouterr().err
+    assert 'ALERT_CHANNEL_NONE: alerts are journal-only\n' in err and 'UNCONFIGURED' not in err
+    env.write_text('ALERT_CHANNEL=webhook\nALERT_WEBHOOK_URL=https://example.invalid/h\n')
+    assert ops_alerts.main(['check'])==0 and capsys.readouterr().err==''
+    monkeypatch.setattr(ops_alerts,'check',lambda value:(1,0));env.write_text('ALERT_CHANNEL=none\n')
+    assert ops_alerts.main(['check'])==1
+
+
+def test_check_appends_json_line_and_rotates_once_over_one_megabyte(tmp_path):
+    log=tmp_path/'check-log.jsonl';fleet=Fleet();inbox=Inbox();run=container_run(tmp_path,fleet,inbox)
+    fleet.worker=None;run(0);run(120)
+    lines=[json.loads(line) for line in log.read_text().splitlines()]
+    assert [l['active'] for l in lines]==[[],['container:worker']]
+    assert lines[1]==dict(time=10**9+120,active=['container:worker'],channel='none',failed=0,suppressed=False)
+    assert oct(log.stat().st_mode&0o777)=='0o600'
+    log.write_text('x'*(1024*1024+1));run(240)
+    old=tmp_path/'check-log.jsonl.1'
+    assert old.read_text()=='x'*(1024*1024+1) and len(log.read_text().splitlines())==1
+    log.write_text('y'*(1024*1024+1));run(360)
+    assert old.read_text().startswith('y') and not (tmp_path/'check-log.jsonl.2').exists()
+
+
+def test_check_log_write_failure_never_fails_the_check(tmp_path,monkeypatch):
+    monkeypatch.setattr(ops_alerts,'CHECK_LOG',str(tmp_path/'missing-dir'/'sub'/'log.jsonl'))
+    assert container_run(tmp_path,Fleet(),Inbox())(0)==(0,0)
+    def denied(*a,**k):raise PermissionError()
+    monkeypatch.setattr(ops_alerts.os,'open',denied)
+    ops_alerts._append_check_log(str(tmp_path/'x'),{})

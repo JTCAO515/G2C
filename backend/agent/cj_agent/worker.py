@@ -10,6 +10,7 @@ owner or scope from request data. Recovery rules (ADR-0003):
 """
 from dataclasses import dataclass, replace
 from contextlib import contextmanager, ExitStack, nullcontext
+import hashlib
 import json
 import logging
 import os
@@ -42,11 +43,28 @@ PERF_CHECK_SECONDS = 0.25
 _END = object()
 
 
-def perf_stream_enabled():
+def perf_stream_enabled(scope=None):
+    """CJ_LIO_PERF_STREAM=1 turns the stream latency switch on. CJ_LIO_PERF_STREAM_SUBJECTS_JSON (a JSON list of subject names)
+    narrows it to those accounts; with the list present an account that is not named, or any unreadable list, means off."""
     value = os.environ.get('CJ_LIO_PERF_STREAM', '0')
     if value not in ('0', '1'):
         raise ValueError('explicit stream latency switch value required')
-    return value == '1'
+    if value == '0':
+        return False
+    raw = os.environ.get('CJ_LIO_PERF_STREAM_SUBJECTS_JSON')
+    if raw is None:
+        return True
+    try:
+        subjects = json.loads(raw)
+        if type(subjects) is not list or any(type(subject) is not str or not subject for subject in subjects):
+            raise ValueError
+    except (ValueError, RecursionError):  # a very deeply nested value raises RecursionError, not ValueError: still off
+        logging.getLogger('cj_usage.audit').warning('LIO_PERF_STREAM_SUBJECTS_UNREADABLE')
+        return False
+    if scope is None:
+        return False
+    from cj_api.local_app import ISSUER, scope_for
+    return scope in {scope_for(ISSUER, subject) for subject in subjects}
 
 
 class _MemoryProvider(FakeProvider):
@@ -348,7 +366,7 @@ class RunWorker:
             nonlocal stream
             stream=source()
             return next(stream, _END)
-        throttle = perf_stream_enabled()
+        throttle = perf_stream_enabled(binding.scope)
         checked = None
 
         def running():
@@ -440,6 +458,13 @@ class RunWorker:
         except (DraftRejected, ProviderFailed, ProviderUnknown) as error:
             outcome = ('validation_failed' if isinstance(error, DraftRejected) else
                        'provider_failed' if isinstance(error, ProviderFailed) else 'provider_unknown')
+            # Which check refused the draft, without its message (it may quote a value): class names and a 12-hex digest of
+            # the message, matched against code literals offline. Hong Kong v3 plan3 2026-12-02 06:55 had no trace of it.
+            inner = error.__cause__ or error.__context__
+            logging.getLogger('cj_usage.audit').warning(
+                'LIO_DRAFT_OUTCOME run_id=%s outcome=%s error=%s inner=%s reason=%s', binding.run_id, outcome,
+                type(error).__name__, type(inner).__name__ if inner is not None else '-',
+                hashlib.sha256(str(error).encode('utf-8', 'surrogatepass')).hexdigest()[:12])
             state = self._event(binding, self.runs.snapshot(binding), 'draft_outcome', outcome)
             return state, None
         return state, draft.proposal_id
@@ -615,7 +640,7 @@ class RunWorker:
             safety_lines = locale is not None and safety_lines_enabled()
             phase='answer_stream'
             answered = ''
-            perf = perf_stream_enabled()
+            perf = perf_stream_enabled(binding.scope)
             last_flush = None  # the first write is never delayed
             split_layout = False
             destinations = []
