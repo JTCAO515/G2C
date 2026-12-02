@@ -1,0 +1,9 @@
+# Test-only layer over the repo's own deploy/Dockerfile image: trust the rig CA so the unmodified
+# TLS clients (raw asyncio + h11 for the model, default-store for AMap) can reach the fake hosts.
+ARG BASE
+FROM ${BASE}
+USER root
+COPY ca.pem /tmp/rig-ca.pem
+RUN python -c "import certifi;open(certifi.where(),'a').write('\n'+open('/tmp/rig-ca.pem').read())" \
+    && cat /tmp/rig-ca.pem >> /etc/ssl/certs/ca-certificates.crt && rm /tmp/rig-ca.pem
+USER cj

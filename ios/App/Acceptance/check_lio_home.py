@@ -68,8 +68,10 @@ def main():
     if args.tools and (args.voiceover or not args.case):
         parser.error("--tools requires explicit --case selections and cannot be combined with --voiceover")
     output, build = args.output.resolve(), args.build_dir.resolve()
-    if output.is_relative_to(ROOT) or build.is_relative_to(ROOT):
-        parser.error("Keep build and evidence outside the repository")
+    if output.is_relative_to(ROOT):
+        parser.error("Keep evidence outside the repository")
+    if build.is_relative_to(ROOT) and not build.is_relative_to(ROOT / ".dd"):
+        parser.error("Keep the build outside the repository or under its .dd directory")
     output.mkdir(parents=True, exist_ok=False)
     if args.tools and any(case in args.case for case in (
         "testToolsPhotoPickerPairsRelayFixtureLinesOnIOS17", "testToolsPhotoQuotaOffersRetryWithoutLocalRecognitionOnIOS17",
@@ -202,6 +204,10 @@ private struct LioRootFailureView: View {
             project_text = project_text.replace(json.dumps(str(source_plist)), json.dumps(str(test_plist)))
     if args.tools:
         project_text = project_text.replace('G2C_DEBUG_LOCAL_NETWORK=1"', 'G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"')
+    # PBX strings support literal Unicode paths. JSON's \u escapes are interpreted as text by Xcode.
+    for path in (ROOT, output):
+        project_text = project_text.replace(json.dumps(str(path))[1:-1],
+                                            json.dumps(str(path), ensure_ascii=False)[1:-1])
     settings.write_text(project_text)
     if args.tools and any(case in args.case for case in (
         "testLocalSupportDraftReopensAndClearsWithoutSending",
@@ -215,7 +221,8 @@ private struct LioRootFailureView: View {
             "keychain-access-groups": [bundle],
         }))
         settings.write_text(settings.read_text().replace(
-            json.dumps(str(ROOT / "ios/App/Development.entitlements")), json.dumps(str(entitlement)),
+            json.dumps(str(ROOT / "ios/App/Development.entitlements"), ensure_ascii=False),
+            json.dumps(str(entitlement), ensure_ascii=False),
         ))
     result = output / "lio-home.xcresult"
     env = {key: value for key, value in os.environ.items() if not key.startswith(("G2C_DEV_", "SIMCTL_CHILD_"))}
@@ -238,7 +245,7 @@ private struct LioRootFailureView: View {
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)
     summary = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)])
     (output / "summary.json").write_bytes(summary)
-    expected = 1 if args.voiceover else 89
+    expected = 1 if args.voiceover else 96
     assert json.loads(summary)["passedTests"] == (len(args.case) if args.case else expected), summary
 
 

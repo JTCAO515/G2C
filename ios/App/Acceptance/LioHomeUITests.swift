@@ -1146,10 +1146,67 @@ import CryptoKit
         XCTAssertTrue(reduceMotion.waitForExistence(timeout: 8), settings.debugDescription)
         let original = reduceMotion.value as! String
         XCTAssertTrue(["0", "1"].contains(original))
-        if (original == "1") != enabled { reduceMotion.tap() }
-        XCTAssertEqual(reduceMotion.value as? String, enabled ? "1" : "0")
+        if (original == "1") != enabled {
+            // Settings may expose the whole labeled row as the switch on a recent iOS simulator.
+            reduceMotion.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        let setting = NSPredicate(format: "value == %@", enabled ? "1" : "0")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: setting, object: reduceMotion)],
+                                      timeout: 5), .completed)
         settings.terminate()
         return original == "1"
+    }
+
+    func testRedesignEyesPreservesProgressAccessibility() {
+        for language in ["zh-Hans", "en"] {
+            let chinese = language == "zh-Hans"
+            for dark in [false, true] {
+                let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+                let base = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-stable",
+                            "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", dark ? "dark" : "light"]
+                for redesign in [false, true] {
+                    app.launchArguments = base + (redesign ? ["--lio-thinking-redesign"] : [])
+                    app.launch()
+                    let rows = app.staticTexts.matching(identifier: "lio.progress")
+                    XCTAssertTrue(rows.element(boundBy: 1).waitForExistence(timeout: 12))
+                    XCTAssertEqual(rows.count, 5)
+                    XCTAssertEqual(rows.element(boundBy: 1).label, chinese ? "Lio 正在回复…" : "Lio is replying…")
+                    let expected = redesign
+                        ? (chinese ? "在看地图…" : "Looking at the map…")
+                        : (chinese ? "正在整理信息…" : "Pulling the details together…")
+                    XCTAssertEqual(rows.element(boundBy: 1).value as? String, expected)
+                    XCTAssertEqual(rows.element(boundBy: 3).value as? String,
+                                   chinese ? "正在比较几家酒店的位置" : "Comparing where the hotels are")
+                    let screenshot = XCTAttachment(screenshot: app.screenshot())
+                    screenshot.name = "RC-1-\(language)-\(dark ? "dark" : "light")-\(redesign ? "on" : "off")"
+                    screenshot.lifetime = .keepAlways
+                    add(screenshot)
+                    app.terminate()
+                }
+            }
+        }
+    }
+
+    func testRedesignEyesWithReduceMotion() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(true)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-redesign",
+                               "--lio-thinking-stable", "--lio-thinking-reduced", "-cj.ui.language.v1", "en"]
+        app.launch()
+        let rows = app.staticTexts.matching(identifier: "lio.progress")
+        let still = rows.element(boundBy: 0)
+        let updated = rows.element(boundBy: 3)
+        XCTAssertTrue(still.waitForExistence(timeout: 15))
+        let stillBefore = still.screenshot().pngRepresentation
+        let frame = updated.frame
+        let replace = app.buttons["fixture.thinking.replace"]
+        XCTAssertEqual(replace.value as? String, "enabled")
+        replace.tap()
+        XCTAssertEqual(updated.value as? String, "Checking your next stop")
+        XCTAssertEqual(updated.frame.origin, frame.origin)
+        XCTAssertEqual(still.screenshot().pngRepresentation, stillBefore)
     }
 
     private func exerciseThinkingIndicator(reduceMotion: Bool) {

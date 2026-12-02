@@ -106,6 +106,7 @@ class PlanningDetails:
     clarification: str | None
     references: tuple
     pace: PlanPace | None = None
+    followup: str = ''   # CJ_LIO_FIXED_PARTIAL_SAVE: the fixed question appended to the saved-itinerary answer
 
 
 def unsaved_plan_answer(worker,binding,state,locale,*,retained):
@@ -586,7 +587,7 @@ class LioPlanSave:
                 answer=saved_summary(locale,(last-first).days+1,
                     details.pace,dated=True,retained=head is not None,
                     rich_applied=rich_first and publisher.generation_used in RICH_GENERATION_PROFILES)
-            state = worker._event(binding, state, 'text_delta', answer)
+            state = worker._event(binding, state, 'text_delta', answer+details.followup)
         else:
             state=unsaved_plan_answer(worker,binding,state,locale,retained=head is not None)
         return worker._event(binding, state, 'completed')

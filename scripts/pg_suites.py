@@ -646,6 +646,14 @@ def group_hk_recovery():
 GROUPS.update(hk_recovery=group_hk_recovery)
 
 
+def group_hk_backup_online():
+    pg=Path(os.environ.get('CJ_PG17_BINDIR',bindir()))
+    return script('scripts/hk_backup_online_local_check.py',env=dict(clean_env(),CJ_PG_BINDIR=str(pg),PATH=str(pg)+os.pathsep+os.environ['PATH']))
+
+
+GROUPS.update(hk_backup_online=group_hk_backup_online)
+
+
 def group_hk_cloud_rehearsal():
     pg=Path(os.environ.get('CJ_PG17_BINDIR',bindir()))
     return script('scripts/hk_cloud_rehearsal_local_check.py',env=dict(clean_env(),CJ_PG_BINDIR=str(pg),PATH=str(pg)+os.pathsep+os.environ['PATH']))
@@ -676,6 +684,13 @@ def group_lio_projection():
 
 
 GROUPS.update(lio_projection=group_lio_projection)
+
+
+def group_lio_timeline_status():
+    return script('backend/cj_api/tests/lio_timeline_status_pg.py')
+
+
+GROUPS.update(lio_timeline_status=group_lio_timeline_status)
 
 
 def group_lio_origin_compat():
@@ -882,7 +897,7 @@ MINUTES = {
     'memory_publication': 0.7, 'fact_tool': 0.7, 'edit_memory': 0.7, 'needs_trip': 0.6,
     'trip_calendar': 0.5, 'structured_read': 0.5, 'needs_runtime': 0.5, 'memory_trip_erasure': 0.5,
     'place_tool': 0.4, 'place_draft_source': 0.4, 'memory_incremental_worker': 0.4,
-    'memory_decision_evidence': 0.4, 'hk_recovery': 0.4, 'supabase_pool_reset': 0.3,
+    'memory_decision_evidence': 0.4, 'hk_recovery': 0.4, 'hk_backup_online': 0.3, 'supabase_pool_reset': 0.3,
     'message_source': 0.3, 'hk_cloud_rehearsal': 0.3, 'feasibility_runtime': 0.3,
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
