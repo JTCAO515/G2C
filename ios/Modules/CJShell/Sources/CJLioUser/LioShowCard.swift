@@ -47,6 +47,7 @@ struct LioShowCardSheet<Accessory: View>: View {
                     }
                     .toolbar(flipped ? .hidden : .visible, for: .navigationBar)
                     .toolbar(.hidden, for: .tabBar)
+                    .statusBarHidden(flipped)
                     .background(LioShowCardScreenAnchor(brightness: brightness).allowsHitTesting(false))
                     .onChange(of: scenePhase, initial: true) { _, phase in
                         brightness.setActive(phase == .active)

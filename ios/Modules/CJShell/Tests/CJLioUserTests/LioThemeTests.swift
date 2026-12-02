@@ -142,7 +142,14 @@ struct LioThemeTests {
     @Test func launchScreenUsesThePaperColorInBothAppearances() throws {
         let ios = Self.shell.deletingLastPathComponent().deletingLastPathComponent()
         let plist = try String(contentsOf: ios.appendingPathComponent("App/Info.plist"), encoding: .utf8)
-        #expect(plist.contains("<key>UILaunchScreen</key><dict><key>UIColorName</key><string>LaunchPaper</string></dict>"))
+        // The surrounding Info.plist uses Xcode preprocessor directives.
+        let launchKey = try #require(plist.range(of: "<key>UILaunchScreen</key>"))
+        let closingDict = try #require(plist.range(of: "</dict>", range: launchKey.upperBound..<plist.endIndex))
+        let launchXML = Data("<plist version=\"1.0\">\(plist[launchKey.upperBound..<closingDict.upperBound])</plist>".utf8)
+        let launchScreen = try #require(try PropertyListSerialization.propertyList(from: launchXML, format: nil) as? [String: Any])
+        #expect(launchScreen["UIColorName"] as? String == "LaunchPaper")
+        #expect(launchScreen["UIImageName"] as? String == "$(G2C_RD_LAUNCH_IMAGE)")
+        #expect(launchScreen["UIImageRespectsSafeAreaInsets"] as? Bool == false)
         let file = ios.appendingPathComponent("Branding/LaunchAssets.xcassets/LaunchPaper.colorset/Contents.json")
         let set = try JSONDecoder().decode(ColorSet.self, from: Data(contentsOf: file))
         let paper = try Self.swatch("paper")

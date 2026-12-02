@@ -7,8 +7,16 @@ struct LioPlanCard: View {
     let plan: LioPlanSummary
     let language: LioLanguage
     let open: () -> Void
+    @Environment(\.lioChatTripFlags) private var flags
 
     var body: some View {
+        LioChatTripCard(title: plan.title, days: plan.days.count, dates: plan.days.compactMap(\.date),
+                        language: language) {
+            cardControls()
+        }
+    }
+
+    private func cardControls() -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             Label(language.text("Trip plan", "行程方案"), systemImage: "map")
                 .font(.caption.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
@@ -16,6 +24,9 @@ struct LioPlanCard: View {
                 .fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
             Text(language.text("\(plan.days.count) days · \(plan.stopCount) stops", "\(plan.days.count) 天 · \(plan.stopCount) 个地点"))
                 .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+            if flags[.unroll], let day = plan.itinerary.days.first, !day.stops.isEmpty {
+                LioChatTripStops(day: day, language: language)
+            }
             Button(action: open) {
                 Label(language.text("View day by day", "按天查看"), systemImage: "list.bullet.below.rectangle")
             }

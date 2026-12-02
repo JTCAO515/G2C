@@ -90,15 +90,26 @@ struct LioTripHome: View {
     var body: some View {
         NavigationStack(path: $path) {
             TimelineView(.everyMinute) { context in
-                let now = fixedNow ?? context.date
-                let list = checklist(at: now)
+                let nowDate = fixedNow ?? context.date
+                let list = checklist(at: nowDate)
                 ScrollView {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                         if plansUnreadable { newerPlansNotice }
-                        header(list)
-                        if let current = list.now { nowCard(current, list) }
+                        if LioRedesignFlags.current[.tripHome] {
+                            LioTripHeroPresentation(language: language, list: list, model: model,
+                                                    phaseSymbol: phaseSymbol(list.phase),
+                                                    isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
+                                header(list)
+                            } nowCard: {
+                                if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+                            }
+                            LioTripMomentTools(phase: list.phase, now: nowDate, timeZone: timeZone, language: language)
+                        } else {
+                            header(list)
+                            if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+                        }
                         if LioRedesignFlags.current[.share] {
-                            LioTodaysPageEntry(language: language, checklist: list, now: now, timeZone: timeZone)
+                            LioTodaysPageEntry(language: language, checklist: list, now: nowDate, timeZone: timeZone)
                         }
                         // JT 2026-11-25: in China, today's plan sits right under "Now".
                         if list.showsScheduleFirst { schedule(list) }
@@ -289,12 +300,15 @@ struct LioTripHome: View {
 
     // MARK: - Now
 
-    @ViewBuilder private func nowCard(_ now: LioTripNow, _ list: LioTripChecklist) -> some View {
+    @ViewBuilder private func nowCard(_ now: LioTripNow, _ list: LioTripChecklist, nowDate: Date) -> some View {
+        let redesign = LioRedesignFlags.current[.tripHome]
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Label(language.text("Now", "现在"), systemImage: "sparkle")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(LioTheme.vermilion)
-                .accessibilityAddTraits(.isHeader)
+            if !(redesign && now.hasNextStop) {
+                Label(language.text("Now", "现在"), systemImage: "sparkle")
+                    .lioTripNowTypeface(.kicker, legacy: .caption.weight(.semibold))
+                    .foregroundStyle(LioTheme.vermilion)
+                    .accessibilityAddTraits(.isHeader)
+            }
             switch now {
             case .prepare(let done, let total, let next):
                 nowText(language.text("\(done) of \(total) ready", "准备进度 \(done)/\(total)"),
@@ -316,7 +330,12 @@ struct LioTripHome: View {
                 progress(done, total)
                 if let next, next.hasGo { primary(LioTripHomeCopy.go(language), "lio.trip-home.now.go") { open(next) } }
             case .today(let day, let next, let remaining):
-                todayCard(day: day, next: next, remaining: remaining, list: list)
+                if redesign, let next {
+                    LioTripNextStopCard(next: next, list: list, day: day, now: nowDate, timeZone: timeZone,
+                                       showCards: tools.showCards, language: language) { path.append(.schedule) }
+                } else {
+                    todayCard(day: day, next: next, remaining: remaining, list: list)
+                }
             case .backToHotel(let saved):
                 backToHotelCard(saved: saved)
             case .ended(let days):
@@ -373,11 +392,11 @@ struct LioTripHome: View {
     private func nowText(_ title: String, _ detail: String?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
             Text(title)
-                .font(LioTheme.display(.title2).weight(.semibold))
+                .lioTripNowTypeface(.displayEN, legacy: LioTheme.display(.title2).weight(.semibold))
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let detail {
-                Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                Text(detail).lioTripNowTypeface(.secondary, legacy: .subheadline).foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

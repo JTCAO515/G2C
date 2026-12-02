@@ -22,7 +22,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import placelib  # noqa: E402
 
 BASE = 'https://restapi.amap.com'
-CITY_ZH = {'beijing': '北京', 'shanghai': '上海', 'guangzhou': '广州', 'shenzhen': '深圳', 'chengdu': '成都', 'chongqing': '重庆'}
+CITY_ZH = {
+    'beijing': '北京', 'shanghai': '上海', 'guangzhou': '广州', 'shenzhen': '深圳', 'chengdu': '成都', 'chongqing': '重庆',
+    'xian': '西安', 'hangzhou': '杭州', 'suzhou': '苏州', 'nanjing': '南京', 'xiamen': '厦门', 'guilin': '桂林',
+    'kunming': '昆明', 'qingdao': '青岛',
+}
 # Amap infocodes that mean "stop, this will not get better": bad key, no permission, daily quota gone.
 FATAL = {'10001', '10002', '10003', '10009', '10010', '10011', '10012', '10013', '10020', '10021'}
 RETRY = {'10004', '10014', '10019'}  # too frequent
@@ -56,7 +60,9 @@ def make_fetch(key, timeout=10, pause=0.25, cache_dir=None):
         for attempt in range(3):
             try:
                 with urlopen(Request(url, headers={'User-Agent': 'g2c-places-import'}), timeout=timeout) as response:
-                    doc = json.loads(response.read().decode('utf-8'))
+                    doc = json.loads(scrub(response.read().decode('utf-8'), key))
+                    if type(doc) is not dict:
+                        raise AmapError('expected a response object')
             except Exception as error:  # network or JSON: report without the URL (it carries the key)
                 raise AmapError(f'{path}: {scrub(type(error).__name__ + ": " + str(error), key)}') from None
             finally:
@@ -74,6 +80,8 @@ def make_fetch(key, timeout=10, pause=0.25, cache_dir=None):
 
 
 def _check(doc, path):
+    if type(doc) is not dict:
+        raise AmapError(f'{path}: expected a response object')
     if doc.get('status') != '1':
         code = str(doc.get('infocode'))
         message = f'{path}: Amap infocode {code} {doc.get("info")}'
@@ -83,23 +91,30 @@ def _check(doc, path):
 
 def _point(location):
     """'lng,lat' -> (lat, lng) rounded to 6 decimals, or None."""
-    match = re.fullmatch(r'\s*(-?[0-9]+(?:\.[0-9]+)?),(-?[0-9]+(?:\.[0-9]+)?)\s*', location or '')
+    match = re.fullmatch(r'\s*(-?[0-9]+(?:\.[0-9]+)?),(-?[0-9]+(?:\.[0-9]+)?)\s*', location) if isinstance(location, str) else None
     return None if match is None else (round(float(match.group(2)), 6), round(float(match.group(1)), 6))
 
 
-def _in_city(point, city):
-    south, north, west, east = placelib.CITY_BOXES[city]
+def _city_box(city):
+    if city not in placelib.CITY_BOXES:
+        raise AmapError(f'{city}: Amap administrative box has not been generated')
+    return placelib.CITY_BOXES[city]
+
+
+def _in_city(point, box):
+    south, north, west, east = box
     return point is not None and south <= point[0] <= north and west <= point[1] <= east
 
 
 def search(fetch, city, keywords):
     """Up to 5 POIs {id,name,address,type,lat,lng} of `keywords` inside the city, in Amap's order."""
+    box = _city_box(city)
     doc = _check(fetch('/v3/place/text', {'keywords': keywords, 'city': CITY_ZH[city], 'citylimit': 'true',
                                           'offset': '5', 'page': '1', 'extensions': 'base'}), '/v3/place/text')
     found = []
     for poi in doc.get('pois') or []:
         point = _point(poi.get('location'))
-        if not _in_city(point, city) or not poi.get('id') or not poi.get('name'):
+        if not _in_city(point, box) or not poi.get('id') or not poi.get('name'):
             continue
         address = poi.get('address')
         found.append({'id': poi['id'], 'name': poi['name'], 'address': address if isinstance(address, str) else '',
@@ -109,10 +124,11 @@ def search(fetch, city, keywords):
 
 def geocode(fetch, city, address):
     """The first geocode result inside the city as {lat,lng,name}, or None."""
+    box = _city_box(city)
     doc = _check(fetch('/v3/geocode/geo', {'address': address, 'city': CITY_ZH[city]}), '/v3/geocode/geo')
     for item in doc.get('geocodes') or []:
         point = _point(item.get('location'))
-        if _in_city(point, city):
+        if _in_city(point, box):
             formatted = item.get('formatted_address')
             return {'lat': point[0], 'lng': point[1], 'name': formatted if isinstance(formatted, str) and formatted else None}
     return None
@@ -146,7 +162,10 @@ def locate(fetch, place, today):
     city = place['city']
     pois = search(fetch, city, place['name_zh'])
     status, best = classify(place, pois)
-    info = {'status': status, 'alternatives': [dict(p) for p in pois[:3]]}
+    alternatives = pois[:3]
+    if best is not None and best not in alternatives:
+        alternatives[-1] = best  # retain the selected POI's address for review
+    info = {'status': status, 'alternatives': alternatives}
     if best is not None:
         return ({'gcj02': {'lat': best['lat'], 'lng': best['lng']}, 'amap_id': best['id'], 'amap_name': best['name'],
                  'method': 'amap-poi-search', 'geocoded_on': today}, info)

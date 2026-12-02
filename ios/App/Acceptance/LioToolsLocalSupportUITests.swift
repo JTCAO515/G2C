@@ -27,20 +27,33 @@ import XCTest
             capture.lifetime = .keepAlways
             add(capture)
         }
-        func flip(_ prefix: String, _ label: String) {
+        let medicineSentence = "这是我平时用的药。请问有相同成分的吗？"
+        let pharmacyNote = "本卡只说明症状和需求，不是诊断。用药请遵医嘱、咨询药师。"
+        func flip(_ prefix: String, _ label: String, medicine: Bool = false) {
             let original = app.staticTexts[prefix + ".name"]
             XCTAssertTrue(original.waitForExistence(timeout: 6))
             let sentence = original.label
+            if medicine {
+                XCTAssertEqual(sentence, "您好，" + medicineSentence)
+                screenshot(label + "-front")
+            }
             tap(prefix + ".flip")
             let bright = app.staticTexts[prefix + ".bright.name"]
             XCTAssertTrue(bright.waitForExistence(timeout: 6))
-            XCTAssertEqual(bright.label, sentence)
+            screenshot(label)
+            XCTAssertEqual(bright.label, medicine ? medicineSentence : sentence)
+            if medicine {
+                let face = app.descendants(matching: .any).matching(identifier: prefix + ".bright").firstMatch
+                let greetings = face.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "您好"))
+                XCTAssertEqual(greetings.count, 1, greetings.allElementsBoundByIndex.map(\.label).joined(separator: " / "))
+                XCTAssertTrue(face.staticTexts[pharmacyNote].exists)
+            }
             XCTAssertFalse(app.staticTexts[prefix + ".english"].exists)
             XCTAssertFalse(app.buttons[prefix + ".done"].exists)
             XCTAssertTrue(app.frame.contains(bright.frame))
-            screenshot(label)
             bright.tap()
             XCTAssertTrue(original.waitForExistence(timeout: 6))
+            XCTAssertEqual(original.label, sentence)
             XCTAssertTrue(app.buttons[prefix + ".done"].exists)
         }
 
@@ -48,7 +61,9 @@ import XCTest
         tap("lio.tools.show-cards")
         tap("lio.show-card.sameMedicine")
         tap("lio.show-card.show")
-        XCTAssertTrue(app.staticTexts["lio.show-card.sheet.name"].waitForExistence(timeout: 6))
+        let disabledTitle = app.staticTexts["lio.show-card.sheet.name"]
+        XCTAssertTrue(disabledTitle.waitForExistence(timeout: 6))
+        XCTAssertEqual(disabledTitle.label, "您好，" + medicineSentence)
         XCTAssertFalse(app.buttons["lio.show-card.sheet.flip"].exists)
         screenshot("off")
         app.terminate()
@@ -57,7 +72,7 @@ import XCTest
         tap("lio.tools.show-cards")
         tap("lio.show-card.sameMedicine")
         tap("lio.show-card.show")
-        flip("lio.show-card.sheet", "long-chinese")
+        flip("lio.show-card.sheet", "en-dark", medicine: true)
         app.terminate()
 
         launch(true)
@@ -92,7 +107,7 @@ import XCTest
             tap("lio.tools.show-cards")
             tap("lio.show-card.sameMedicine")
             tap("lio.show-card.show")
-            flip("lio.show-card.sheet", "\(language)-\(appearance)")
+            flip("lio.show-card.sheet", "\(language)-\(appearance)", medicine: true)
             app.terminate()
         }
     }
