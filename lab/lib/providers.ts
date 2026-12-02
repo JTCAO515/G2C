@@ -3,7 +3,7 @@
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import { createOpenAI } from '@ai-sdk/openai';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
-import type { LanguageModel } from 'ai';
+import type { JSONValue, LanguageModel } from 'ai';
 
 export type ProviderId = 'dashscope' | 'deepseek' | 'volcengine' | 'zhipu' | 'openai' | 'google';
 
@@ -37,8 +37,11 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
       : depth === 'high' ? { enable_thinking: true } : { enable_thinking: true, thinking_budget: DASHSCOPE_BUDGET[depth] },
   },
   deepseek: {
+    // V4 Pro and Flash think by default (about 1,100 and 700 reasoning tokens per reply on 2026-12-02); "off" has
+    // to be sent explicitly.
     id: 'deepseek', name: 'DeepSeek', keyEnv: 'DEEPSEEK_API_KEY', baseEnv: 'DEEPSEEK_BASE_URL',
     defaultBase: 'https://api.deepseek.com', console: 'https://platform.deepseek.com/',
+    thinkingBody: (thinking) => ({ thinking: { type: thinking ? 'enabled' : 'disabled' } }),
   },
   volcengine: {
     id: 'volcengine', name: '火山方舟（豆包）', keyEnv: 'ARK_API_KEY', baseEnv: 'ARK_BASE_URL',
@@ -98,8 +101,18 @@ type Reasoning = 'provider-default' | 'low' | 'medium' | 'high';
 
 /** The model object for one call, the shared reasoning option for providers that understand it, and how many extra
  * output tokens to allow for reasoning (OpenAI counts reasoning tokens against max_output_tokens). */
+/** The thinking fields an OpenAI-compatible provider gets in its request body, or none for the model default. */
+export function thinkingFields(providerId: ProviderId, thinking: boolean | undefined, depth?: Depth | null): Record<string, unknown> {
+  const provider = PROVIDERS[providerId];
+  if (depth && provider.depthBody) return provider.depthBody(depth);
+  const on = depth ? depth !== 'off' : thinking;
+  return on === undefined || !provider.thinkingBody ? {} : provider.thinkingBody(on);
+}
+
+type Options = Record<string, Record<string, JSONValue>>;
+
 export function languageModel(model: string, thinking: boolean | undefined, depth?: Depth | null): {
-  model: LanguageModel; reasoning?: Reasoning; reasoningHeadroom: number; providerOptions?: Record<string, Record<string, null>>;
+  model: LanguageModel; reasoning?: Reasoning; reasoningHeadroom: number; providerOptions?: Options;
 } {
   const { provider, id } = splitModel(model);
   if (!provider) throw new Error(`未知的供应商：${model}（应写成 dashscope/、deepseek/、volcengine/、zhipu/、openai/、google/ 开头）`);
@@ -122,18 +135,20 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
   }
   if (provider.id === 'google') {
     const reasoning: Reasoning = depth ? (depth === 'off' ? 'provider-default' : depth) : thinking ? 'high' : 'provider-default';
-    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning, reasoningHeadroom: 0 };
+    // Gemini 3.5 Flash thinks by default (about 1,000 tokens per reply on 2026-12-02). Google's switch for "no
+    // thinking" on 3.x and 4 is thinkingLevel "minimal" (its docs: it may still reason a little on hard prompts).
+    const off = depth ? depth === 'off' : thinking === false;
+    return {
+      model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning, reasoningHeadroom: 0,
+      ...(off ? { providerOptions: { google: { thinkingConfig: { thinkingLevel: 'minimal' } } } } : {}),
+    };
   }
   const compatible = createOpenAICompatible({
     name: provider.id,
     baseURL,
     apiKey,
     includeUsage: true,
-    transformRequestBody: (body) => {
-      if (depth && provider.depthBody) return { ...body, ...provider.depthBody(depth) };
-      const on = depth ? depth !== 'off' : thinking;
-      return on === undefined || !provider.thinkingBody ? body : { ...body, ...provider.thinkingBody(on) };
-    },
+    transformRequestBody: (body) => ({ ...body, ...thinkingFields(provider.id, thinking, depth) }),
   });
   const sent = provider.id === 'volcengine' ? arkEndpoints()[id] ?? id : id;
   // GLM always thinks and some DeepSeek models do too; their reasoning also counts against max_tokens (a 2,048-token
