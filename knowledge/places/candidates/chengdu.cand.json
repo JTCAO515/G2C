@@ -1607,7 +1607,7 @@
     {
       "id": "pl_cd_chengdudong",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_chengdudong",
         "city": "chengdu",
@@ -1628,7 +1628,8 @@
           "https://admin.canedu.org.cn/upload/file/20241009/1728437548915149.pdf",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -1637,14 +1638,14 @@
         "code": null,
         "terminals": null,
         "to_city_zh": [
-          "可在成都东客站搭地铁2号线。"
+          "国铁站可换乘地铁成都东客站，出站后沿地铁标志走。"
         ],
         "to_city_en": [
-          "Take Metro Line 2 at Chengdu East Railway Station."
+          "Follow the Metro signs from the railway station to Chengdu East Railway Station metro stop."
         ],
         "foreigner_tips_zh": [
           "地铁导向常写「成都东客站」，铁路车票写「成都东」。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Subway signs say 成都东客站. Railway tickets use 成都东 for the same rail hub.",
@@ -1668,12 +1669,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_cd_chengdunan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_chengdunan",
         "city": "chengdu",
@@ -1694,7 +1696,8 @@
           "https://cdcz.chengdu.gov.cn/cdsczj/c116719/2025-03/18/d94a11576b1747efbf502f478e1eeb86/files/4716c4a326ce41a2abb408b4f0eae73b.pdf",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -1703,14 +1706,14 @@
         "code": null,
         "terminals": null,
         "to_city_zh": [
-          "在地铁火车南站可换乘，包括18号线。"
+          "铁路站可换乘地铁火车南站，沿地铁标志前往。"
         ],
         "to_city_en": [
-          "Follow the signs to South Railway Station for the metro, including Line 18."
+          "Follow signs from the railway station to South Railway Station metro stop."
         ],
         "foreigner_tips_zh": [
           "去机场前核对下一程是地铁还是国铁，站内按各自导向走。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Before heading to the airport, check if your next leg is on the metro or a mainline train. Follow the signs for that service.",
@@ -1734,7 +1737,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_cd_chengduxi",
@@ -11212,7 +11216,7 @@
     {
       "id": "pl_cd_shuangliujichangzhan",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cd_shuangliujichangzhan",
         "city": "chengdu",
@@ -11234,7 +11238,8 @@
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://www.cdairport.com/en/traffic3.aspx?t=167",
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -11250,7 +11255,7 @@
         ],
         "foreigner_tips_zh": [
           "国铁双流机场站与地铁航站楼站使用不同入口，请看门头的铁路或地铁标识。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Mainline trains and the terminal metro use separate entrances. Check which service is shown above the entrance.",
@@ -11274,7 +11279,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_cd_shufeng_yayun",

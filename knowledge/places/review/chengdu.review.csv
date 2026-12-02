@@ -2,10 +2,10 @@
 1,pl_cd_wuhouci,attraction,history,main,54,成都武侯祠博物馆,Wuhou Shrine Museum,武侯区,未查询,,,,,走武侯祠的红墙小路与三国祠院,Follow red walls and Three Kingdoms stories at Wuhou Shrine.,,https://www.wuhouci.net.cn/,有,,accept,,馆方官网、票务及导览核对武侯祠大街231号与三国祠院
 1,pl_cd_ctu,hub,airport,main,40,成都双流国际机场,Chengdu Shuangliu International Airport,,未查询,,,,,,,,https://www.cdairport.com/traffic3.aspx?t=36,,,accept,,双流机场官方地铁页与互通指南核对航站楼及 10、19 号线
 1,pl_cd_tfu,hub,airport,main,40,成都天府国际机场,Chengdu Tianfu International Airport,,未查询,,,,,,,,https://www.cdairport.com/news_detail.aspx?cid=2507&page=1&t=60,,,accept,,双流机场发布的官方互通指南核对天府机场到城内、到双流的轨道连接
-1,pl_cd_chengdudong,hub,rail,main,38,成都东站,Chengdu East Railway Station,,未查询,,,,,,,,https://www.cdairport.com/traffic3.aspx?t=35,,,,,
-1,pl_cd_chengdunan,hub,rail,main,38,成都南站,Chengdu South Railway Station,,未查询,,,,,,,,https://www.cdairport.com/traffic3.aspx?t=35,,,,,
+1,pl_cd_chengdudong,hub,rail,main,38,成都东站,Chengdu East Railway Station,,未查询,,,,,,,,https://www.cdairport.com/traffic3.aspx?t=35,,,accept,,机场铁路指引确认成都东站的国铁与地铁接驳。护照提示已按旅客用语修订
+1,pl_cd_chengdunan,hub,rail,main,38,成都南站,Chengdu South Railway Station,,未查询,,,,,,,,https://www.cdairport.com/traffic3.aspx?t=35,,,accept,,机场铁路指引确认成都南站的国铁与地铁接驳。护照提示已按旅客用语修订
 1,pl_cd_chengduxi,hub,rail,main,38,成都西站,Chengdu West Railway Station,,未查询,,,,,,,,https://www.12306.cn/mormhweb/zxdt_news/202609/t20260913_46323.html,,,,,
-1,pl_cd_shuangliujichangzhan,hub,rail,main,38,双流机场站,Shuangliu Airport Railway Station,,未查询,,,,,,,,https://www.cdairport.com/traffic3.aspx?t=35,,,,,
+1,pl_cd_shuangliujichangzhan,hub,rail,main,38,双流机场站,Shuangliu Airport Railway Station,,未查询,,,,,,,,https://www.cdairport.com/traffic3.aspx?t=35,,,accept,,机场官网确认双流机场铁路站与机场地铁换乘。护照提示已按旅客用语修订
 1,pl_cd_tianfujichangzhan,hub,rail,main,38,天府机场站,Tianfu Airport Railway Station,,未查询,,,,,,,,https://www.sctyzx.gov.cn/scyw/202312/54301809.html,,,,,
 1,pl_cd_chengdu_bowuguan,attraction,museum,main,36,成都博物馆,Chengdu Museum,青羊区,未查询,,,,,用成博的展品串起成都城与市井生活,Explore Chengdu's city history and everyday life at Chengdu Museum.,周二至周四及周日09:00–17:00，16:30停止入馆。周五、周六09:00–20:30，20:00停止入馆。通常周一闭馆，法定节假日除外。,https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml,有,,,,
 1,pl_cd_daxiongmao_jidi,attraction,experience,main,36,成都大熊猫繁育研究基地,Chengdu Research Base of Giant Panda Breeding,成华区,未查询,,,,,沿林间步道观察大熊猫,Watch giant pandas from paths through a landscaped reserve.,11月–次年2月08:00–16:30可入园，17:30开始清园。3–10月07:30–17:00可入园，18:00开始清园。,https://wlt.sc.gov.cn/scwlt/c100297/introduce.shtml,有,,edit,,已核熊猫大道1375号地址，入园时间及预约需对照基地最新通知

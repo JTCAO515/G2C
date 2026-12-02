@@ -2316,7 +2316,7 @@
     {
       "id": "pl_cq_chongqingbei",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqingbei",
         "city": "chongqing",
@@ -2337,7 +2337,9 @@
           "https://wap.cq.gov.cn/ywdt/bmts/202602/t20260212_15439223.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+          "https://zfcxjw.cq.gov.cn/zjzj/tszj/gdjt/202211/t20221128_11340147.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -2353,7 +2355,7 @@
         ],
         "foreigner_tips_zh": [
           "看清车票或导航提示的南广场、北广场，预留步行时间。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Check whether your ticket or directions point to North Square or South Square, and allow time to walk.",
@@ -2377,12 +2379,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_cq_chongqingdong",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqingdong",
         "city": "chongqing",
@@ -2404,7 +2407,9 @@
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
           "https://english.cq.gov.cn/specials/getaround/railway/202608/t20260810_15911663.html",
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+          "https://www.cq.gov.cn/ywdt/bmts/202507/t20250728_14853868.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -2420,7 +2425,7 @@
         ],
         "foreigner_tips_zh": [
           "把票面「重庆东」给司机看，提前走到相应铁路进站口。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Show your driver 重庆东 on your ticket and leave time to reach the railway entrance.",
@@ -2444,12 +2449,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_cq_chongqingxi",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_chongqingxi",
         "city": "chongqing",
@@ -2471,7 +2477,8 @@
           "https://zfcxjw.cq.gov.cn/zjzj/tszj/gdjt/202211/t20221128_11340147.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -2487,7 +2494,7 @@
         ],
         "foreigner_tips_zh": [
           "跨站换车前核对票面「重庆西」和「重庆北」，预留进站时间。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "For a transfer across town, double-check whether your ticket says 重庆西 or 重庆北 and leave time to enter the next station.",
@@ -2511,7 +2518,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_cq_chongqingzhan",
@@ -12946,7 +12954,7 @@
     {
       "id": "pl_cq_shapingba",
       "source_file": "C7/hubs.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_cq_shapingba",
         "city": "chongqing",
@@ -12968,7 +12976,8 @@
           "https://wap.cq.gov.cn/ywdt/bmts/202602/t20260212_15439223.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html"
+          "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+          "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
         ],
         "checked_on": "2026-11-27",
         "confidence": "high",
@@ -12984,7 +12993,7 @@
         ],
         "foreigner_tips_zh": [
           "铁路、地铁与购物场所入口相邻，按「铁路进站」导向找检票区域。",
-          "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
+          "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
         ],
         "foreigner_tips_en": [
           "Follow the railway entrance signs to the ticket gates. The subway and shops have separate entrances nearby.",
@@ -13008,7 +13017,8 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "review_note": "补官方交通资料并重写护照提示"
     },
     {
       "id": "pl_cq_sheraton_nanbin_cq_extra",

@@ -683,6 +683,131 @@
    "checked_on": "2026-11-27"
   },
   {
+   "id": "pl_sz_futian",
+   "city": "shenzhen",
+   "hub_type": "rail",
+   "name_zh": "福田站",
+   "name_en": "Futian Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁接驳：2号线、3号线、11号线。"
+   ],
+   "to_city_en": [
+    "Take Shenzhen Metro Line 2, 3 or 11."
+   ],
+   "foreigner_tips_zh": [
+    "去香港西九龙时，确认票面进站点是国铁福田站。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "For Hong Kong West Kowloon, confirm your train departs from Futian Railway Station.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sz_guangmingcheng",
+   "city": "shenzhen",
+   "hub_type": "rail",
+   "name_zh": "光明城站",
+   "name_en": "Guangmingcheng Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁接驳：13号线光明城站。"
+   ],
+   "to_city_en": [
+    "Take Shenzhen Metro Line 13 from Guangmingcheng Station."
+   ],
+   "foreigner_tips_zh": [
+    "从地铁站跟随铁路进站导向，核对票面「光明城」。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "From the metro, follow signs to the railway entrance and check that your ticket says 光明城.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sz_shenzhenbei",
+   "city": "shenzhen",
+   "hub_type": "rail",
+   "name_zh": "深圳北站",
+   "name_en": "Shenzhen North Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁接驳：4号线、5号线、6号线。"
+   ],
+   "to_city_en": [
+    "Take Shenzhen Metro Line 4, 5 or 6."
+   ],
+   "foreigner_tips_zh": [
+    "换乘高铁时核对票面是深圳北还是福田。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Check your high-speed train ticket to see whether your transfer is at Shenzhen North or Futian.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sz_shenzhendong",
+   "city": "shenzhen",
+   "hub_type": "rail",
+   "name_zh": "深圳东站",
+   "name_en": "Shenzhen East Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁接驳：3号线、5号线，均在布吉站换乘。"
+   ],
+   "to_city_en": [
+    "At Buji, take Shenzhen Metro Line 3 or 5."
+   ],
+   "foreigner_tips_zh": [
+    "地铁抵达布吉后，按导向步行到深圳东站。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Get off the metro at Buji and follow the signs on foot to Shenzhen East Railway Station.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_sz_shenzhenzhan",
+   "city": "shenzhen",
+   "hub_type": "rail",
+   "name_zh": "深圳站",
+   "name_en": "Shenzhen Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "地铁接驳：1号线罗湖站。"
+   ],
+   "to_city_en": [
+    "Take Shenzhen Metro Line 1 from nearby Luohu."
+   ],
+   "foreigner_tips_zh": [
+    "票面「深圳」对应罗湖的深圳站。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "A ticket marked 深圳 refers to Shenzhen Railway Station in Luohu.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
+   "checked_on": "2026-11-27"
+  },
+  {
    "id": "pl_cd_ctu",
    "city": "chengdu",
    "hub_type": "airport",
@@ -751,6 +876,81 @@
    "checked_on": "2026-11-27"
   },
   {
+   "id": "pl_cd_chengdudong",
+   "city": "chengdu",
+   "hub_type": "rail",
+   "name_zh": "成都东站",
+   "name_en": "Chengdu East Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "国铁站可换乘地铁成都东客站，出站后沿地铁标志走。"
+   ],
+   "to_city_en": [
+    "Follow the Metro signs from the railway station to Chengdu East Railway Station metro stop."
+   ],
+   "foreigner_tips_zh": [
+    "地铁导向常写「成都东客站」，铁路车票写「成都东」。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Subway signs say 成都东客站. Railway tickets use 成都东 for the same rail hub.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cd_chengdunan",
+   "city": "chengdu",
+   "hub_type": "rail",
+   "name_zh": "成都南站",
+   "name_en": "Chengdu South Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "铁路站可换乘地铁火车南站，沿地铁标志前往。"
+   ],
+   "to_city_en": [
+    "Follow signs from the railway station to South Railway Station metro stop."
+   ],
+   "foreigner_tips_zh": [
+    "去机场前核对下一程是地铁还是国铁，站内按各自导向走。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Before heading to the airport, check if your next leg is on the metro or a mainline train. Follow the signs for that service.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cd_shuangliujichangzhan",
+   "city": "chengdu",
+   "hub_type": "rail",
+   "name_zh": "双流机场站",
+   "name_en": "Shuangliu Airport Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "双流机场综合交通内可换乘机场地铁。"
+   ],
+   "to_city_en": [
+    "Use the transport center at Shuangliu Airport to transfer to the metro."
+   ],
+   "foreigner_tips_zh": [
+    "国铁双流机场站与地铁航站楼站使用不同入口，请看门头的铁路或地铁标识。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Mainline trains and the terminal metro use separate entrances. Check which service is shown above the entrance.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
+   "checked_on": "2026-11-27"
+  },
+  {
    "id": "pl_cq_ckg",
    "city": "chongqing",
    "hub_type": "airport",
@@ -787,6 +987,106 @@
     "T2 and T3 are in different parts of Chongqing Jiangbei Airport. Show your driver the terminal and flight number before leaving."
    ],
    "official_url": "https://www.cq.gov.cn/ywdt/jrcq/202512/t20251223_15262778.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cq_chongqingbei",
+   "city": "chongqing",
+   "hub_type": "rail",
+   "name_zh": "重庆北站",
+   "name_en": "Chongqing North Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可由南北广场换乘轨道交通，环线可通重庆西站。"
+   ],
+   "to_city_en": [
+    "The north and south squares both have rail transit connections. The Loop Line goes to Chongqing West Railway Station."
+   ],
+   "foreigner_tips_zh": [
+    "看清车票或导航提示的南广场、北广场，预留步行时间。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Check whether your ticket or directions point to North Square or South Square, and allow time to walk.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtj.cq.gov.cn/sy_240/bmdt/202101/t20210120_8788761.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cq_chongqingdong",
+   "city": "chongqing",
+   "hub_type": "rail",
+   "name_zh": "重庆东站",
+   "name_en": "Chongqing East Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "轨道交通6号线已接驳重庆东站。"
+   ],
+   "to_city_en": [
+    "Take Chongqing Rail Transit Line 6."
+   ],
+   "foreigner_tips_zh": [
+    "把票面「重庆东」给司机看，提前走到相应铁路进站口。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Show your driver 重庆东 on your ticket and leave time to reach the railway entrance.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://jtysw.cq.gov.cn/sy_240/jdtp/202506/t20250627_14753977.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cq_chongqingxi",
+   "city": "chongqing",
+   "hub_type": "rail",
+   "name_zh": "重庆西站",
+   "name_en": "Chongqing West Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "轨道交通环线可进城，亦可通重庆北站。"
+   ],
+   "to_city_en": [
+    "Take the Loop Line into the city or to Chongqing North Railway Station."
+   ],
+   "foreigner_tips_zh": [
+    "跨站换车前核对票面「重庆西」和「重庆北」，预留进站时间。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "For a transfer across town, double-check whether your ticket says 重庆西 or 重庆北 and leave time to enter the next station.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202607/t20260701_15791713.html",
+   "checked_on": "2026-11-27"
+  },
+  {
+   "id": "pl_cq_shapingba",
+   "city": "chongqing",
+   "hub_type": "rail",
+   "name_zh": "沙坪坝站",
+   "name_en": "Shapingba Railway Station",
+   "code": null,
+   "terminals": null,
+   "to_city_zh": [
+    "可从地下换乘厅转轨道交通，环线途经沙坪坝。"
+   ],
+   "to_city_en": [
+    "Follow the underground concourse to Chongqing Rail Transit, including the Loop Line."
+   ],
+   "foreigner_tips_zh": [
+    "铁路、地铁与购物场所入口相邻，按「铁路进站」导向找检票区域。",
+    "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+   ],
+   "foreigner_tips_en": [
+    "Follow the railway entrance signs to the ticket gates. The subway and shops have separate entrances nearby.",
+    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+   ],
+   "official_url": "https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/jt/jtzx/202501/t20250113_14133075.html",
    "checked_on": "2026-11-27"
   }
  ]

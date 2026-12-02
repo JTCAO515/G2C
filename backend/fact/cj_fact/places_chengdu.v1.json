@@ -58,6 +58,110 @@
       }
     },
     {
+      "id": "pl_cd_chengdudong",
+      "city": "chengdu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "成都东站",
+      "name_en": "Chengdu East Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
+      "sources": [
+        "https://www.cdairport.com/traffic3.aspx?t=35",
+        "https://admin.canedu.org.cn/upload/file/20241009/1728437548915149.pdf",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "国铁站可换乘地铁成都东客站，出站后沿地铁标志走。"
+      ],
+      "to_city_en": [
+        "Follow the Metro signs from the railway station to Chengdu East Railway Station metro stop."
+      ],
+      "foreigner_tips_zh": [
+        "地铁导向常写「成都东客站」，铁路车票写「成都东」。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Subway signs say 成都东客站. Railway tickets use 成都东 for the same rail hub.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场铁路指引确认成都东站的国铁与地铁接驳。护照提示已按旅客用语修订"
+      }
+    },
+    {
+      "id": "pl_cd_chengdunan",
+      "city": "chengdu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "成都南站",
+      "name_en": "Chengdu South Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
+      "sources": [
+        "https://www.cdairport.com/traffic3.aspx?t=35",
+        "https://cdcz.chengdu.gov.cn/cdsczj/c116719/2025-03/18/d94a11576b1747efbf502f478e1eeb86/files/4716c4a326ce41a2abb408b4f0eae73b.pdf",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "铁路站可换乘地铁火车南站，沿地铁标志前往。"
+      ],
+      "to_city_en": [
+        "Follow signs from the railway station to South Railway Station metro stop."
+      ],
+      "foreigner_tips_zh": [
+        "去机场前核对下一程是地铁还是国铁，站内按各自导向走。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Before heading to the airport, check if your next leg is on the metro or a mainline train. Follow the signs for that service.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场铁路指引确认成都南站的国铁与地铁接驳。护照提示已按旅客用语修订"
+      }
+    },
+    {
       "id": "pl_cd_ctu",
       "city": "chengdu",
       "category": "hub",
@@ -288,6 +392,59 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "成都居舍官网核对谧寻茶室及植物食材餐点"
+      }
+    },
+    {
+      "id": "pl_cd_shuangliujichangzhan",
+      "city": "chengdu",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "双流机场站",
+      "name_en": "Shuangliu Airport Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": null,
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.cdairport.com/traffic3.aspx?t=35",
+      "sources": [
+        "https://www.cdairport.com/traffic3.aspx?t=35",
+        "https://www.cdairport.com/traffic3.aspx?t=36",
+        "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
+        "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
+        "https://www.cdairport.com/en/traffic3.aspx?t=167",
+        "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
+        "https://kyfw.12306.cn/otn/gonggao/realNameTicket.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "双流机场综合交通内可换乘机场地铁。"
+      ],
+      "to_city_en": [
+        "Use the transport center at Shuangliu Airport to transfer to the metro."
+      ],
+      "foreigner_tips_zh": [
+        "国铁双流机场站与地铁航站楼站使用不同入口，请看门头的铁路或地铁标识。",
+        "请带上买票时用的那本护照。闸机读不出来时，走有工作人员的通道。"
+      ],
+      "foreigner_tips_en": [
+        "Mainline trains and the terminal metro use separate entrances. Check which service is shown above the entrance.",
+        "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
+      ],
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场官网确认双流机场铁路站与机场地铁换乘。护照提示已按旅客用语修订"
       }
     },
     {

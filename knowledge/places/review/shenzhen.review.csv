@@ -2,13 +2,13 @@
 1,pl_sz_hiex_dongmen_sz_extra,hotel,international_brand,main,53,深圳东门智选假日酒店,Holiday Inn Express Shenzhen Dongmen,罗湖区,未查询,,,,,罗湖区爱国路，官网列有英文到店及外卡。,On Aiguo Road with English arrival details and listed card options.,,https://www.ihg.com/holidayinnexpress/hotels/us/en/shenzhen/szxdm/hoteldetail,,no price band: it cannot enter the library until the operator's own page gives a rate,,,
 1,pl_sz_park_hyatt_futian_extra,hotel,international_brand,main,53,深圳柏悦酒店,Park Hyatt Shenzhen,福田区,未查询,,,,,福田平安南塔，员工语言包括英语。,"In Ping An’s South Tower, with English among staff languages.",,https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen,,no price band: it cannot enter the library until the operator's own page gives a rate,,,
 1,pl_sz_szx,hub,airport,main,40,深圳宝安国际机场,Shenzhen Bao'an International Airport,,未查询,,,,,,,,https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html,,,accept,,深圳市英文出行指南核对机场 T3 与地铁11号线的乘车位置
-1,pl_sz_futian,hub,rail,main,38,福田站,Futian Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,,,
-1,pl_sz_guangmingcheng,hub,rail,main,38,光明城站,Guangmingcheng Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,,,
+1,pl_sz_futian,hub,rail,main,38,福田站,Futian Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,accept,,市政府中英文铁路资料和地铁线路表核对国铁福田站与 2、3、11 号线。护照提示已按旅客用语修订
+1,pl_sz_guangmingcheng,hub,rail,main,38,光明城站,Guangmingcheng Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,accept,,交通局确认 13 号线北延已开通，官方站口资料核对光明城换乘位置。护照提示已按旅客用语修订
 1,pl_sz_pinghu,hub,rail,main,38,平湖站,Pinghu Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,,,
-1,pl_sz_shenzhenbei,hub,rail,main,38,深圳北站,Shenzhen North Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,,,
-1,pl_sz_shenzhendong,hub,rail,main,38,深圳东站,Shenzhen East Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,,,
+1,pl_sz_shenzhenbei,hub,rail,main,38,深圳北站,Shenzhen North Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,accept,,交通局出行提醒核对深圳北站东广场与地铁 4、5、6 号线。护照提示已按旅客用语修订
+1,pl_sz_shenzhendong,hub,rail,main,38,深圳东站,Shenzhen East Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,accept,,市政府铁路页与线路表核对深圳东站、布吉及 3、5 号线。护照提示已按旅客用语修订
 1,pl_sz_shenzhenpingshan,hub,rail,main,38,深圳坪山站,Shenzhen Pingshan Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,,,
-1,pl_sz_shenzhenzhan,hub,rail,main,38,深圳站,Shenzhen Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,,,
+1,pl_sz_shenzhenzhan,hub,rail,main,38,深圳站,Shenzhen Railway Station,,未查询,,,,,,,,https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/,,,accept,,市政府铁路页与线路表核对罗湖深圳站及地铁 1 号线。护照提示已按旅客用语修订
 1,pl_sz_four_seasons_fuhua_extra,hotel,international_brand,main,36,深圳四季酒店,Four Seasons Hotel Shenzhen,福田区,未查询,,,,,福田福华三路，酒店提供中英文地址。,A Futian stay with a bilingual address for your arrival.,,https://www.fourseasons.com/shenzhen/,,no price band: it cannot enter the library until the operator's own page gives a rate,,,
 1,pl_sz_lianhuashan,attraction,park,main,36,莲花山公园,Lianhua Mountain Park,福田区,未查询,,,,,从莲花山顶辨认深圳中心区天际线,Look over central Shenzhen from Lianhua Mountain Park.,06:00–23:00，22:30停止入园。,https://cgj.sz.gov.cn/xsmh/gysz/twf/dgwy/content/post_10841225.html,有,,accept,,深圳市公园主管部门核对莲花山地址和开放时间
 1,pl_sz_rujia_neo_changlong,hotel,hotel,main,36,如家·neo（深圳东站布吉长龙地铁站店）,Home Inn neo — Shenzhen East Railway Station / Changlong,龙岗区,未查询,,,,,在布吉长龙站A口附近，可搭5号线转乘火车。,"A Buji stopover near Changlong Station, with a laundry room on-site.",,https://www.bthhotels.com/hotel/075510,,no price band: it cannot enter the library until the operator's own page gives a rate,,,
