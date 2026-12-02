@@ -42,6 +42,18 @@ class RedesignAssetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing fields alt_en"):
             validate(self.resources)
 
+    def test_invalid_json_cannot_hide_behind_an_ignored_or_duplicate_field(self):
+        valid = json.dumps(self.row)
+        cases = (
+            ('[{"asset": "RDMissingArtwork", ' + valid[1:] + ']', "duplicate artwork JSON key"),
+            ('[{"unused": NaN, ' + valid[1:] + ']', "non-finite artwork JSON number"),
+        )
+        for manifest, error in cases:
+            with self.subTest(error=error):
+                self.manifest.write_text(manifest)
+                with self.assertRaisesRegex(ValueError, error):
+                    validate(self.resources)
+
     def test_missing_resource(self):
         self.image.unlink()
         with self.assertRaisesRegex(ValueError, "missing image file"):

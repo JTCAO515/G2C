@@ -9,6 +9,8 @@ import sys
 from PIL import Image, ImageStat
 from pillow_heif import register_heif_opener
 
+from backend.strict_json.cj_strict_json import reject_duplicates
+
 ROOT = Path(__file__).resolve().parents[2]
 RESOURCES = ROOT / "ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign"
 CATALOG = "RedesignAssets.xcassets"
@@ -28,7 +30,14 @@ register_heif_opener()
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    def reject_constant(_):
+        raise ValueError("non-finite artwork JSON number")
+
+    return json.loads(
+        path.read_text(encoding="utf-8"),
+        object_pairs_hook=reject_duplicates(ValueError, "duplicate artwork JSON key"),
+        parse_constant=reject_constant,
+    )
 
 
 def dimensions_for(row):
