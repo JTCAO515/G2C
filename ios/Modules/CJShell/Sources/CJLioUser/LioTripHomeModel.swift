@@ -200,6 +200,7 @@ struct LioTripTicks: Codable, Equatable, Sendable {
         /// Saved plans whose trips the traveller ended here; they are not taken as the current trip again.
         /// Optional so files written before it existed still read.
         var endedPlanIDs: [String]?
+        var arrivalGreetings: LioTripArrivalGreetings?
     }
 
     let directory: URL
@@ -221,7 +222,7 @@ struct LioTripTicks: Codable, Equatable, Sendable {
     }
 
     /// A damaged or newer file reads as an empty trip home, so the traveller can start again.
-    func load() throws -> Snapshot {
+    func load(requiresReadableArchive: Bool = false) throws -> Snapshot {
         guard isCurrent() else { throw CancellationError() }
         let data: Data
         do {
@@ -229,8 +230,11 @@ struct LioTripTicks: Codable, Equatable, Sendable {
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
             return Snapshot()
         }
-        guard let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 else { return Snapshot() }
-        return archive.snapshot ?? Snapshot()
+        if let archive = try? JSONDecoder().decode(Archive.self, from: data), archive.version == 1 {
+            return archive.snapshot ?? Snapshot()
+        }
+        if requiresReadableArchive { throw CocoaError(.fileReadCorruptFile) }
+        return Snapshot()
     }
 
     func save(_ snapshot: Snapshot) throws {
@@ -312,21 +316,49 @@ final class LioTripHomeModel {
     func update(_ change: (inout LioTripProfile) -> Void) {
         guard var profile = cached.profile else { return }
         change(&profile)
-        write(.init(profile: profile, ticks: cached.ticks, endedPlanIDs: cached.endedPlanIDs))
+        var snapshot = cached
+        snapshot.profile = profile
+        write(snapshot, preservingArrivalGreetings: true)
     }
 
     /// Changes the trip's profile, making one first when there is none (#1979: the answers are asked one step at a
     /// time, so the first answer starts the trip). Ticks made before are kept.
     func updateOrStart(at date: Date = .now, _ change: (inout LioTripProfile) -> Void) {
-        var profile = cached.profile ?? LioTripProfile(arrival: nil, stayDays: nil, cityID: nil, startedAt: date)
+        var snapshot = cached
+        var profile = snapshot.profile ?? LioTripProfile(arrival: nil, stayDays: nil, cityID: nil, startedAt: date)
         change(&profile)
-        write(.init(profile: profile, ticks: cached.ticks, endedPlanIDs: cached.endedPlanIDs))
+        if snapshot.profile == nil { snapshot.arrivalGreetings?.continueWithProfile(startedAt: profile.startedAt) }
+        snapshot.profile = profile
+        write(snapshot, preservingArrivalGreetings: true)
     }
 
     func setTick(_ key: String, done: Bool, at date: Date = .now) {
-        var ticks = cached.ticks
-        ticks.set(key, done: done, at: date)
-        write(.init(profile: cached.profile, ticks: ticks, endedPlanIDs: cached.endedPlanIDs))
+        var snapshot = cached
+        snapshot.ticks.set(key, done: done, at: date)
+        write(snapshot, preservingArrivalGreetings: true)
+    }
+
+    /// Claim before displaying. Re-read before this automatic write so it cannot replace an unreadable
+    /// archive or replay a greeting claimed by another view of the same account.
+    func claimArrivalGreeting(phase: LioTripPhase, planID: String?) -> Bool {
+        guard phase == .arrivalDay, visible else { return false }
+        var snapshot = cached
+        if let store {
+            do {
+                snapshot = try store.load(requiresReadableArchive: true)
+            } catch {
+                return false
+            }
+            guard snapshot.profile == cached.profile else { return false }
+            unread = false
+        }
+        var greetings = snapshot.arrivalGreetings ?? .init()
+        guard greetings.claim(profileStartedAt: snapshot.profile?.startedAt, planID: planID) else {
+            cached = snapshot
+            return false
+        }
+        snapshot.arrivalGreetings = greetings
+        return write(snapshot)
     }
 
     /// Ends this trip on the phone: the profile and ticks go; saved plans and tool data stay where they are.
@@ -362,22 +394,39 @@ final class LioTripHomeModel {
         cached = .init()
     }
 
-    private func write(_ snapshot: LioTripHomeStore.Snapshot) {
-        guard visible else { return }
+    @discardableResult
+    private func write(_ proposed: LioTripHomeStore.Snapshot, preservingArrivalGreetings: Bool = false) -> Bool {
+        guard visible else { return false }
         guard !unread else {
             saveFailed = true
-            return
+            return false
         }
+        var snapshot = proposed
         if let store {
             do {
+                if preservingArrivalGreetings {
+                    let latest = try store.load()
+                    if latest.arrivalGreetings != nil || snapshot.arrivalGreetings != nil {
+                        guard latest.profile?.startedAt == cached.profile?.startedAt,
+                              latest.endedPlanIDs == cached.endedPlanIDs else {
+                            saveFailed = true
+                            return false
+                        }
+                        snapshot.arrivalGreetings = latest.arrivalGreetings
+                        if latest.profile == nil, let profile = snapshot.profile {
+                            snapshot.arrivalGreetings?.continueWithProfile(startedAt: profile.startedAt)
+                        }
+                    }
+                }
                 try store.save(snapshot)
             } catch {
                 saveFailed = true
-                return
+                return false
             }
         }
         saveFailed = false
         cached = snapshot
+        return true
     }
 }
 
