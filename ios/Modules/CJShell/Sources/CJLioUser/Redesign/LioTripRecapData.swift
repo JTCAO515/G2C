@@ -44,12 +44,8 @@ struct LioTodaysPageData: Equatable, Identifiable, Sendable {
         let richDay = checklist.schedule.first(where: \.isToday).flatMap { scheduled in
             checklist.plan?.itinerary.days.first { $0.number == scheduled.number }
         }
-        let stops = LioRecapLocations.shareable(in: richDay?.stops ?? [])
-        let tripStops = LioRecapLocations.shareable(in: checklist.plan?.itinerary.days.flatMap(\.stops) ?? [])
-        let visited = LioRecapLocations.visited(arrivals: madeToday, compatibleStops: tripStops)
-        let planned = stops.map {
-            LioRecapPlace(name: .init(en: $0.place.nameEN, zh: $0.place.nameZH), visited: false)
-        }
+        let visited = LioRecapLocations.visited(arrivals: madeToday)
+        let planned = LioRecapLocations.planned(in: richDay?.stops ?? [])
         var seen = Set<String>()
         places = Array((visited + planned).filter { seen.insert($0.name.zh.isEmpty ? $0.name.en : $0.name.zh).inserted }
             .prefix(Self.maximumPlaces))
@@ -101,8 +97,7 @@ struct LioTripRecapData: Equatable, Identifiable, Sendable {
         let tripArrivals = (arrivals ?? []).filter { (first...last).contains(LioTripDay(date: $0.arrivedAt, timeZone: timeZone)) }
         stampCount = tripArrivals.count
         recordedCityCount = Set(tripArrivals.map(\.city)).count
-        let stops = LioRecapLocations.shareable(in: checklist.plan?.itinerary.days.flatMap(\.stops) ?? [])
-        places = LioRecapLocations.visited(arrivals: tripArrivals, compatibleStops: stops)
+        places = LioRecapLocations.visited(arrivals: tripArrivals)
         // The trip-home store retires these ticks with the trip. Its existing completed-arrival rows use separate keys.
         let arrivalCheckmarks = checklist.tasks.filter { $0.done == .followsArrival }.map(\.key)
         checkedOff = Set(ticks.done.keys).union(arrivalCheckmarks).count
@@ -110,26 +105,37 @@ struct LioTripRecapData: Equatable, Identifiable, Sendable {
 }
 
 private enum LioRecapLocations {
-    static func shareable(in stops: [LioRichItinerary.Stop]) -> [LioRichItinerary.Stop] {
-        stops.filter { $0.kind != .hotel && $0.kind != .transport && (!$0.place.nameZH.isEmpty || !$0.place.nameEN.isEmpty) }
+    static func planned(in stops: [LioRichItinerary.Stop]) -> [LioRecapPlace] {
+        stops.compactMap { stop in
+            guard stop.kind != .hotel && stop.kind != .transport else { return nil }
+            let place = stop.place
+            if place.matched, !place.nameZH.isEmpty || !place.nameEN.isEmpty {
+                return LioRecapPlace(name: .init(en: place.nameEN, zh: place.nameZH), visited: false)
+            }
+            // Older plans store the traveller's text as an unmatched label. Only use an exact,
+            // unique bundled route match, and render that route's names instead of the label.
+            let matches = LioPassportPlaces.cities.compactMap { city in
+                let key = LioPassportPlaces.placeKey(city: city.id, nameZH: place.nameZH, nameEN: place.nameEN)
+                return city.stops.first { $0.id == key }
+            }
+            guard matches.count == 1, let publicStop = matches.first else { return nil }
+            return LioRecapPlace(name: .init(en: publicStop.nameEN, zh: publicStop.nameZH), visited: false)
+        }
     }
 
-    static func visited(arrivals: [LioPassportStamps.Stamp], compatibleStops: [LioRichItinerary.Stop]) -> [LioRecapPlace] {
+    static func visited(arrivals: [LioPassportStamps.Stamp]) -> [LioRecapPlace] {
         arrivals.compactMap { stamp in
             let place = LioPassportPlaces.cities.first { $0.id == stamp.city }?.stops.first { $0.id == stamp.placeKey }
             if let place {
                 return LioRecapPlace(name: .init(en: place.nameEN, zh: place.nameZH), visited: true)
             }
             let libraryPrefix = "place:"
-            if stamp.placeKey.hasPrefix(libraryPrefix),
-               let known = LioPlaceRepository.bundled.place(id: String(stamp.placeKey.dropFirst(libraryPrefix.count))),
-               known.city == stamp.city, known.category != .hotel, known.category != .hub {
-                return LioRecapPlace(name: .init(en: known.nameEN, zh: known.nameZH), visited: true)
-            }
-            guard let stop = compatibleStops.first(where: {
-                LioPassportPlaces.placeKey(city: stamp.city, nameZH: $0.place.nameZH, nameEN: $0.place.nameEN) == stamp.placeKey
-            }) else { return nil }
-            return LioRecapPlace(name: .init(en: stop.place.nameEN, zh: stop.place.nameZH), visited: true)
+            let places = LioPlaceRepository.bundled
+            guard stamp.placeKey.hasPrefix(libraryPrefix),
+                  let known = places.place(id: String(stamp.placeKey.dropFirst(libraryPrefix.count))),
+                  known.city == stamp.city, known.category != .hotel, known.category != .hub,
+                  !places.isDevelopmentData(known) else { return nil }
+            return LioRecapPlace(name: .init(en: known.nameEN, zh: known.nameZH), visited: true)
         }
     }
 }

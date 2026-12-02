@@ -57,6 +57,25 @@ struct LioTripRecapTests {
         #expect(LioTripRecapData(checklist: ongoing, timeZone: zone, arrivals: [park], ticks: ticks) == nil)
     }
 
+    @Test func shareImagesOnlyUseCheckedOrCanonicalPublicNames() throws {
+        let now = try instant("2026-12-09", hour: 20)
+        let privateLabel = "Private booking at 18 Example Road, reference TEST-42"
+        let privateItem = LioPlanSummary.Item(id: "private", label: privateLabel,
+                                              startTime: "08:00", endTime: nil, fixed: nil)
+        let privateMark = try stamp(privateLabel, privateLabel, at: now)
+        let park = try stamp("景山公园", "Jingshan Park", at: now)
+        let today = try checklist(at: now, firstItems: [privateItem])
+        let page = try #require(LioTodaysPageData(checklist: today, at: now, in: zone, arrivals: [privateMark, park]))
+        #expect(page.places.map(\.name.en) == ["Jingshan Park", "Palace Museum", "Nanluoguxiang"])
+        #expect(page.stamps == 2)
+
+        let ended = try checklist(at: instant("2026-12-12", hour: 10), firstItems: [privateItem])
+        let recap = try #require(LioTripRecapData(checklist: ended, timeZone: zone,
+                                                   arrivals: [privateMark, park], ticks: .init()))
+        #expect(recap.places.map(\.name.en) == ["Jingshan Park"])
+        #expect(recap.stampCount == 2)
+    }
+
     private func instant(_ text: String, hour: Int) throws -> Date {
         let day = try #require(LioTripDay(text))
         return day.start(in: zone).addingTimeInterval(TimeInterval(hour * 3600))
@@ -67,11 +86,12 @@ struct LioTripRecapTests {
         return .init(placeKey: key, city: "beijing", arrivedAt: date)
     }
 
-    private func checklist(at now: Date, ticks: LioTripTicks = .init()) throws -> LioTripChecklist {
+    private func checklist(at now: Date, ticks: LioTripTicks = .init(),
+                           firstItems: [LioPlanSummary.Item] = []) throws -> LioTripChecklist {
         let arrival = try #require(LioTripDay("2026-12-08"))
         let profile = LioTripProfile(arrival: arrival, stayDays: 4, cityID: "beijing", startedAt: now)
         let plan = LioPlanSummary(tripID: "sample-trip", tripVersion: 1, title: "Sample", startDate: "2026-12-08",
-                                  undated: false, days: [.init(number: 2, date: "2026-12-09", items: [
+                                  undated: false, days: [.init(number: 2, date: "2026-12-09", items: firstItems + [
             .init(id: "2a", label: "故宫博物院", startTime: "09:00", endTime: nil, fixed: nil),
             .init(id: "2b", label: "景山公园", startTime: "14:00", endTime: nil, fixed: nil),
             .init(id: "2c", label: "南锣鼓巷", startTime: "18:30", endTime: nil, fixed: nil),
