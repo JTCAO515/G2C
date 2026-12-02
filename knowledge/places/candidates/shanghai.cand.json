@@ -3823,18 +3823,20 @@
     {
       "id": "pl_sh_exp_yin_soup_dumpling",
       "source_file": "C10/shanghai-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_exp_yin_soup_dumpling",
         "city": "shanghai",
         "category": "experience",
         "tier": "main",
-        "name_zh": "Yin Studio 小笼包制作课",
+        "name_zh": "Yin Studio Cooking class",
         "name_en": "Soup Dumpling Workshop at Yin Studio",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "Yin Studio 小笼包制作课"
+        ],
         "aliases_en": [],
-        "address_zh": "上海市徐汇区广元路190弄二楼",
-        "address_en": null,
+        "address_zh": "上海市徐汇区广元路190弄17号2楼",
+        "address_en": "2F, No. 17, Lane 190, Guangyuan Road, Xuhui District, Shanghai",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3842,7 +3844,8 @@
           "foreign_cards": null,
           "english_service": true,
           "evidence": [
-            "https://www.yinstudioshanghai.com/classes"
+            "https://www.yinstudioshanghai.com/classes",
+            "https://www.yinstudioshanghai.com/contact"
           ]
         },
         "official_url": "https://www.yinstudioshanghai.com/classes",
@@ -3850,16 +3853,16 @@
           "https://www.yinstudioshanghai.com/classes",
           "https://www.yinstudioshanghai.com/contact"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "cooking_class",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在徐汇工作室从擀皮到捏褶，亲手做小笼包。",
-        "intro_short_en": "Roll wrappers and pleat soup dumplings in a small Xuhui cooking class.",
-        "intro_long_zh": "这堂小班课适合第一次做小笼包的人，工作室提供中英日语教学。预约时确认人数、可选时段及饮食需求。",
-        "intro_long_en": "The small class welcomes beginners and offers instruction in English, Japanese or Chinese. Check the session and share dietary requirements when booking.",
+        "intro_short_zh": "在徐汇做一笼小笼包，从和面到捏褶、蒸制。",
+        "intro_short_en": "Learn to mix the dough, fold and steam soup dumplings in Xuhui.",
+        "intro_long_zh": "到广元路190弄二楼跟着老师和面、包馅，最后蒸熟品尝。课程约两小时半，可用中文、英语或日语上课，提前通过工作室官网预约。",
+        "intro_long_en": "At the upstairs studio on Guangyuan Road, make dough and fill, fold and steam your soup dumplings. Allow about two and a half hours and book ahead for instruction in English, Japanese or Chinese.",
         "booking": "required",
         "booking_channel_zh": "Yin Studio 官网联系预约",
         "duration_minutes": 150,
@@ -3869,51 +3872,35 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 31.238173,
-          "lng": 121.448273
+          "lat": 31.199425,
+          "lng": 121.438225
         },
-        "amap_id": "B0JG7X6NAN",
-        "amap_name": "程Studio(静安MOHO店)",
+        "amap_id": "B0KUO5XVJN",
+        "amap_name": "Yin Studio Cooking class",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
-            "id": "B0JG7X6NAN",
-            "name": "程Studio(静安MOHO店)",
-            "address": "江宁路699号MOHO",
-            "type": "购物服务;服装鞋帽皮具店;服装鞋帽皮具店",
-            "lat": 31.238173,
-            "lng": 121.448273
-          },
-          {
-            "id": "B0I2BSW56Q",
-            "name": "Modern Studio",
-            "address": "8号桥1期创意园区",
-            "type": "生活服务;生活服务场所;生活服务场所",
-            "lat": 31.21084,
-            "lng": 121.4713
-          },
-          {
-            "id": "B0GUVSU5L2",
-            "name": "KITMAN STUDIO",
-            "address": "1108",
-            "type": "生活服务;生活服务场所;生活服务场所",
-            "lat": 31.222117,
-            "lng": 121.424596
+            "id": "B0KUO5XVJN",
+            "name": "Yin Studio Cooking class",
+            "address": "广元路190弄17号2楼",
+            "type": "科教文化服务;培训机构;培训机构",
+            "lat": 31.199425,
+            "lng": 121.438225
           }
         ]
       },
       "score": {
-        "total": 54,
+        "total": 70,
         "parts": {
           "foreigner": 20,
           "confidence": 12,
           "sources": 10,
           "complete": 8,
-          "amap": 4
+          "amap": 20
         },
         "external_used": false
       },

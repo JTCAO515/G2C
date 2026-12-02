@@ -1945,6 +1945,14 @@
 
 ### 第 11 批
 
+#### Yin Studio Cooking class · Soup Dumpling Workshop at Yin Studio  `pl_sh_exp_yin_soup_dumpling`
+- experience/cooking_class · main · 分数 70 · 徐汇区
+- 高德：名称一致（Yin Studio Cooking class，广元路190弄17号2楼，31.199425,121.438225）
+- 简介：在徐汇做一笼小笼包，从和面到捏褶、蒸制。 / Learn to mix the dough, fold and steam soup dumplings in Xuhui.
+- 开放时间：—
+- 来源：https://www.yinstudioshanghai.com/classes
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 上海旅游咨询服务中心（旧校场路店） · Yuyuan Tourist Service Center  `pl_sh_service_8a727715d4f9`
 - service/visitor_center · main · 分数 57 · 黄浦区
 - 高德：名称一致（上海旅游咨询服务中心(旧校场路店)，旧校场路123号(豫园地铁站7号口步行430米)，31.226092,121.490987）
@@ -1959,14 +1967,6 @@
 - 简介：到武康路393甲的老房子艺术中心找咨询台。 / Find the tourist desk inside the Old House Art Center at 393A Wukang Road.
 - 开放时间：周日至周五09:00–17:00，周六及法定节假日09:00–20:30。
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### Yin Studio 小笼包制作课 · Soup Dumpling Workshop at Yin Studio  `pl_sh_exp_yin_soup_dumpling`
-- experience/cooking_class · main · 分数 54 · 徐汇区
-- 高德：只是第一条结果，请核对（程Studio(静安MOHO店)，江宁路699号MOHO，31.238173,121.448273）
-- 简介：在徐汇工作室从擀皮到捏褶，亲手做小笼包。 / Roll wrappers and pleat soup dumplings in a small Xuhui cooking class.
-- 开放时间：—
-- 来源：https://www.yinstudioshanghai.com/classes
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 上海马戏城《时空之旅2》 · ERA2 at Shanghai Circus World  `pl_sh_exp_era_circus_shanghai`
