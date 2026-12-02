@@ -119,6 +119,7 @@
 - 简介：从兵马俑军阵看秦代陶塑的细节 / See rows of terracotta figures in the Qin emperor's burial complex.
 - 开放时间：每日 08:30 开始检票；3月16日至11月15日 17:00 停止检票，其余日期 16:30 停止检票；节假日以公告为准。
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安君悦酒店 · Grand Hyatt Xi'an  `pl_xa_grand_hyatt_jinye`
@@ -171,6 +172,7 @@
 - 简介：在三学街看石碑上的书法和石刻 / See calligraphy carved in stone at the Beilin Museum
 - 开放时间：09:00–18:30，17:00 停止检票；以馆方最近公告为准。
 - 来源：https://www.beilin-museum.com/index.php?lang=en
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 中国银行西安临潼区支行 · Bank of China Xi’an Lintong Branch  `pl_xa_service_1660dc2e0dc2`
@@ -216,6 +218,8 @@
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124_2.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 中国银行西安丈八北路支行 · —  `pl_xa_service_787d5c3e4ba2`
 - service/exchange · main · 分数 49 · 雁塔区
@@ -293,6 +297,7 @@
 - 简介：通过遗址展厅看史前聚落如何布局 / Read the layout of a prehistoric settlement at Banpo.
 - 开放时间：3月1日至11月30日08:00–17:30，17:00停止入馆；12月1日至次年2月底08:00–17:00，16:30停止入馆。
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 华清宫 · Huaqing Palace  `pl_xa_huaqinggong`
@@ -301,6 +306,7 @@
 - 简介：在骊山山脚看昔日温泉宫苑 / Explore the former hot-spring palace at the foot of Lishan.
 - 开放时间：日间景区07:30–17:30，17:00停止售票和入园；活动或天气调整以当期公告为准。
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 曲江海洋极地公园 · Qujiang Ocean and Polar Park  `pl_xa_qujiang_haiyang`
@@ -309,6 +315,7 @@
 - 简介：在曲江安排一站室内海洋亲子体验 / Plan a family stop around aquatic exhibits in Qujiang.
 - 开放时间：平日 09:00–18:30，售票至16:30。海洋馆16:45、极地馆17:45 停止检票；节假日以公告为准。
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 陕西历史博物馆（小寨馆） · Shaanxi History Museum (Xiaozhai)  `pl_xa_shaanxi_lishi_bowuguan`
@@ -317,6 +324,7 @@
 - 简介：用不同时代的器物串起陕西历史 / Explore Shaanxi's history through objects at the Xiaozhai museum.
 - 开放时间：冬季（11月15日至次年3月14日）09:00–17:30，16:30 停止入场，每周一闭馆，法定节假日以公告为准。
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 陕西历史博物馆秦汉馆 · Shaanxi History Museum Qin and Han Branch  `pl_xa_shaanxi_lishi_qinhan`
@@ -325,6 +333,7 @@
 - 简介：在秦汉馆集中看秦汉时期的制度和生活 / Explore the Qin and Han eras at the museum's Qinhan branch.
 - 开放时间：冬季（11月15日至次年3月14日）09:00–17:30，16:30 停止入场，每周二闭馆，法定节假日以公告为准。
 - 来源：https://www.xixianxinqu.gov.cn/xwzx/tzgg/1773271538107695106.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 魏家凉皮（科技路店） · Wei Jia Liangpi, Keji Road  `pl_xa_weijia_liangpi_kejilu`
@@ -341,6 +350,7 @@
 - 简介：把城市史展览与小雁塔放在一站 / Pair city-history exhibits with the Small Wild Goose Pagoda.
 - 开放时间：淡季（11月15日至次年3月14日）09:00–17:30，16:30 停止入园；每周二闭馆，法定节假日除外。
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 八路军西安办事处纪念馆 · Eighth Route Army Xi'an Office Memorial Museum  `pl_xa_balu_banshichu`
@@ -349,6 +359,7 @@
 - 简介：在七贤庄了解办事处旧址与近代历史 / Explore twentieth-century Xi'an in the Qixianzhuang compound.
 - 开放时间：09:00–17:00，16:30 停止入馆；周一闭馆，法定节假日除外。
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 凯德广场·新地城 · CapitaLand Xindi City  `pl_xa_capitaland_xindicheng`
@@ -365,6 +376,7 @@
 - 简介：从丹凤门一带认识唐代宫城尺度 / Get a sense of a Tang palace complex at Daming Palace.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大唐不夜城 · Grand Tang All Day Mall  `pl_xa_datang_buyecheng`
@@ -373,6 +385,7 @@
 - 简介：傍晚沿雁塔南路走过唐风街灯和雕塑 / See Tang-inspired lights and sculptures on a walk along Yanta South Road
 - 开放时间：—
 - 来源：https://qjxq.xa.gov.cn/xwzx/xwdt/2090369656621707266.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 大唐芙蓉园 · Tang Paradise  `pl_xa_datang_furongyuan`
@@ -381,6 +394,7 @@
 - 简介：在湖畔看唐风主题园林的楼阁与桥 / Walk among Tang-inspired garden buildings at Tang Paradise.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 樊记腊汁肉夹馍（竹笆市店） · Fanji Roujiamo, Zhubashi Street  `pl_xa_fanji_rjiamo`
@@ -421,7 +435,10 @@
 - 简介：从化石和标本认识陕西的自然 / See fossils and natural history at the Shaanxi Museum of Nature.
 - 开放时间：周三至周日 09:00–17:00。
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 3 批
 
 ### 西安赛瑞喜来登大酒店 · Sheraton Xi'an North City Hotel  `pl_xa_sheraton_north_city`
 - hotel/international_brand · main · 分数 46 · 区未知
@@ -462,6 +479,7 @@
 - 简介：从公馆空间了解西安事变的历史背景 / Learn about the Xi'an Incident at a historic residence.
 - 开放时间：周二至周日 08:30–17:00；周一闭馆，法定节假日和重要纪念日除外。
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安鼓楼 · Drum Tower of Xi'an  `pl_xa_gulou`
@@ -470,6 +488,7 @@
 - 简介：在鼓楼一带衔接钟楼和北院门街巷 / Use the Drum Tower as a starting point for the old lanes.
 - 开放时间：淡季 08:30–18:00，17:30 停止检票。
 - 来源：https://en.xa.gov.cn/CultureTravel/Attractions/1691691501245550594.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 锦餐厅（西安锦江西京国际饭店） · Jin Restaurant, Jin Jiang West Capital International Hotel  `pl_xa_jin_restaurant_xijing`
@@ -486,6 +505,7 @@
 - 简介：从钟楼认识西安老城十字轴线 / Get oriented at the Bell Tower in the center of Xi'an.
 - 开放时间：淡季 08:30–18:00，17:30 停止检票。
 - 来源：https://en.xa.gov.cn/CultureTravel/Attractions/1691691501245550594.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安SKP · Xi’an SKP  `pl_xa_skp_yongning`
@@ -510,6 +530,7 @@
 - 简介：登上城墙辨认老城的街道格局 / Walk above the old city on Xi'an's fortification wall.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安面食与饺子制作体验 · Xi’an Noodle and Dumpling Cooking with a Local Host  `pl_xa_exp_xian_biang_biang_and_dumpling_class`
@@ -529,12 +550,21 @@
 - 来源：https://wlj.xa.gov.cn/wlxw/wlzx/2087336614999195650.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 西安南门城墙希尔顿欢朋酒店 · Hampton by Hilton Xi'an South Gate City Wall  `pl_xa_hampton_south_gate`
+- hotel/international_brand · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（西安南门古城墙希尔顿欢朋酒店，环城南路西段18号C栋，34.250164,108.94353）
+- 简介：环城南路西段的酒店，出门可沿城墙步行去永宁门。 / Stay on Huancheng South Road for a walk along the city wall to Yongning Gate.
+- 开放时间：—
+- 来源：https://www.hilton.com/en/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 陕西考古博物馆 · Shaanxi Archaeology Museum  `pl_xa_kaogu_bowuguan`
 - attraction/museum · main · 分数 41 · 区未知
 - 高德：名称一致（陕西考古博物馆，文苑南路与终南大道交汇处东北侧，34.11806,108.882207）
 - 简介：从发掘与整理的角度理解文物 / Explore the process of archaeology as well as its finds.
 - 开放时间：09:00–17:00，16:20 停止检票。
 - 来源：https://pcticket.shxkgy.cn/museum/
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 赛格国际购物中心 · SAGA International Shopping Center  `pl_xa_saga_xiaozhai`
@@ -599,6 +629,7 @@
 - 简介：在秦岭山前安排动物观察与亲子步行 / Plan a family wildlife outing at the Qinling foothills.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 秦岭国家植物园 · Qinling National Botanical Garden  `pl_xa_qinling_zhiwuyuan`
@@ -607,6 +638,7 @@
 - 简介：在秦岭植物园沿山地步道看植物变化 / Explore plant collections at the Qinling foothills.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安世博园 · Xi'an Expo Park  `pl_xa_shiboyuan`
@@ -615,7 +647,10 @@
 - 简介：在世博园沿水看园林和会展留下的布局 / Explore the garden and waterfront layout left by the expo.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 4 批
 
 ### 兴庆宫公园 · Xingqing Palace Park  `pl_xa_xingqinggong`
 - attraction/park · main · 分数 40 · 碑林区
@@ -623,6 +658,7 @@
 - 简介：在兴庆宫公园沿湖走一段城市绿地 / Walk by the lake at Xingqing Palace Park.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 永兴坊 · Yongxingfang  `pl_xa_yongxingfang`
@@ -631,6 +667,7 @@
 - 简介：走进中山门旁的地方饮食文化街区 / Explore local food traditions beside Zhongshan Gate.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 炙焰（西安丽思卡尔顿酒店） · Tasuro, The Ritz-Carlton Xi’an  `pl_xa_zhuoyan_ritz`
@@ -647,6 +684,7 @@
 - 简介：在钟鼓楼旁逛北院门与老街支巷 / Explore the lanes around Beiyuanmen and Xi'an's Muslim Quarter.
 - 开放时间：—
 - 来源：https://zygh.xa.gov.cn/ywpd/cxghgsgb/ghglpqgs/2109828845696290817.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 老陈家烩菜（东新街） · Lao Chen Jia Stew, Dongxin Street  `pl_xa_chenjia_huicai_dongxin`
@@ -666,15 +704,6 @@
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 西安城墙南门希尔顿欢朋酒店 · Hampton by Hilton Xi'an South Gate City Wall  `pl_xa_hampton_south_gate`
-- hotel/international_brand · main · 分数 38 · 区未知
-- 高德：只是第一条结果，请核对（西安南门古城墙希尔顿欢朋酒店，环城南路西段18号C栋，34.250164,108.94353）
-- 简介：在环城南路住宿，适合以南门为起点游城墙。 / A South Gate base on the west section of Huancheng South Road.
-- 开放时间：—
-- 来源：https://www.hilton.com/en/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/
-- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### Maple House（西安君悦酒店） · Maple House, Grand Hyatt Xi’an  `pl_xa_maple_house_grand_hyatt`
 - food/international · main · 分数 38 · 区未知
 - 高德：只是第一条结果，请核对（西安君悦酒店，锦业路12号，34.192593,108.880681）
@@ -689,6 +718,7 @@
 - 简介：沿曲江池散步看水岸和桥 / Follow the lakeside paths at Qujiang Pool.
 - 开放时间：—
 - 来源：https://qjxq.xa.gov.cn/zjqj/gyqj/tsqj/5df21c6365cbd81235fc2049.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 如家·neo（西安西部大道郭杜西地铁站店） · Home Inn Neo Xi'an Guodu West Metro  `pl_xa_rujia_neo_guoduxi`
@@ -723,6 +753,7 @@
 - 简介：从院门与房间排列看老城民居 / See how a historic Xi'an courtyard home was arranged.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 沪江小馆（西安锦江西京国际饭店） · Hujiang Bistro, Jin Jiang West Capital International Hotel  `pl_xa_hujiang_bistro_xijing`
@@ -831,6 +862,8 @@
 - 来源：https://www.hilton.com/en/hotels/xiyhihi-hilton-xian-city-wall/dining/
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 5 批
+
 ### In Town Café（西安曲江希尔顿嘉悦里） · In Town Café, Canopy by Hilton Xi’an Qujiang  `pl_xa_in_town_canopy`
 - food/cafe · main · 分数 33 · 区未知
 - 高德：只是第一条结果，请核对（西安曲江希尔顿嘉悦里酒店，雁南一路15号，34.21236,108.963456）
@@ -922,6 +955,7 @@
 - 简介：在白鹿原走访民俗主题街区 / Explore a folk-culture themed outing at Bailucang.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### Changan Wok（西安香格里拉） · Changan Wok, Shangri-La Xian  `pl_xa_changan_wok_shangrila`
@@ -938,6 +972,7 @@
 - 简介：沿山路看崩塌岩块与秦岭山形 / See rockfall terrain and Qinling slopes at Cuihua Mountain.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 华清宫实景舞剧《长恨歌》 · The Song of Everlasting Sorrow at Huaqing Palace  `pl_xa_exp_huaqing_song_everlasting_sorrow`
@@ -971,6 +1006,7 @@
 - 简介：在西大街旁看城隍庙的木构和院门 / Explore the temple courtyards off West Street.
 - 开放时间：—
 - 来源：https://www.sxfycc.com/home/Index/library_detail.html?id=203
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安广仁寺 · Guangren Temple, Xi'an  `pl_xa_guangrensi`
@@ -979,6 +1015,7 @@
 - 简介：在西北城角附近认识藏传佛教寺院 / Visit a Tibetan Buddhist temple near the city's northwest wall.
 - 开放时间：—
 - 来源：https://en.xa.gov.cn/CultureTravel/Attractions/1691691508807880707.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 贾三清真灌汤包子馆（北院门总店） · Jiasan Halal Soup Dumplings, Beiyuanmen  `pl_xa_jiasan_beiyuanmen`
@@ -1027,6 +1064,7 @@
 - 简介：沿老街看笔墨纸砚与书法相关铺面 / Walk a historic street associated with calligraphy supplies.
 - 开放时间：—
 - 来源：https://whhlyt.shaanxi.gov.cn/sy/wlyw/202504/P020250418335374198077.pdf
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 魏家凉皮（锦业旺都店） · Wei Jia Liangpi, Jinye Wangdu  `pl_xa_weijia_liangpi_jinye`
@@ -1036,6 +1074,8 @@
 - 开放时间：—
 - 来源：https://www.weijia1999.com/html/address/index.html
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 6 批
 
 ### 魏家凉皮（矿山路海景印象城店） · Wei Jia Liangpi, Kuangshan Road Impression City  `pl_xa_weijia_liangpi_kuangshan`
 - food/local_cuisine · main · 分数 30 · 未央区
@@ -1147,6 +1187,7 @@
 - 简介：看砖塔逐层收窄的轮廓与寺院院落 / See the tapering brick pagoda and its temple setting.
 - 开放时间：—
 - 来源：https://xadfz.xa.gov.cn/xadq/rwxa/1802954373708996609.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 丝路欢乐世界 · Silk Road Happy World  `pl_xa_silu_huanle`
@@ -1155,6 +1196,7 @@
 - 简介：按兴趣组合丝路主题乐园的一日体验 / Choose rides and shows for a day at Silk Road Happy World.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 朋乐龙虾烧烤（东新街） · Pengle Crayfish and Grill, Dongxin Street  `pl_xa_pengle_xiaolongxia_dongxin`
@@ -1195,6 +1237,7 @@
 - 简介：在大唐西市一带认识昔日长安的市场主题 / Explore the theme of Chang'an's Western Market at Datang Xishi.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 书院门文房与书法文化步行 · Calligraphy and Writing Tools Walk at Shuyuanmen  `pl_xa_exp_shuyuanmen_calligraphy_walk`
@@ -1212,6 +1255,7 @@
 - 简介：在汉城湖走水边步道和园林段 / Walk along Hancheng Lake in northern Xi'an.
 - 开放时间：—
 - 来源：https://wlj.xa.gov.cn/wlml/lyjq/1.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安南五台景区 · Nanwutai Scenic Area  `pl_xa_nanwutai`
@@ -1220,6 +1264,7 @@
 - 简介：到南五台沿山路感受秦岭的高差 / Take a hillside walk at Nanwutai in the Qinling range.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安青龙寺遗址景区 · Qinglong Temple Site  `pl_xa_qinglongsi`
@@ -1228,6 +1273,7 @@
 - 简介：在青龙寺看古寺遗址与季节园景 / Explore the temple site and gardens at Qinglong Temple.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 汉长安城未央宫国家遗址公园 · Weiyang Palace Archaeological Park  `pl_xa_weiyanggong`
@@ -1236,6 +1282,7 @@
 - 简介：沿低平遗存认识汉代长安的宫城空间 / Explore the ground plan of a Han palace at Weiyang.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 易俗社文化街区 · Yisushe Cultural District  `pl_xa_yisushe`
@@ -1244,7 +1291,10 @@
 - 简介：从文化街区接触秦腔与西安戏曲 / Explore Xi'an's opera traditions around Yisushe.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 7 批
 
 ### 老菜场市井街区早市体验 · Morning Market at Lao Caichang  `pl_xa_exp_laocaichang_market_walk`
 - experience/market · main · 分数 23 · 区未知
@@ -1287,6 +1337,7 @@
 - 简介：从化觉巷走进多进式清真寺院落 / Enter a sequence of courtyards at the Great Mosque of Xi'an.
 - 开放时间：—
 - 来源：https://xadfz.xa.gov.cn/xadq/rwxa/1861327952662859777.html
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安浐灞喜来登酒店 · Sheraton Xi'an Chanba  `pl_xa_sheraton_chanba`
@@ -1323,6 +1374,14 @@
 - 开放时间：—
 - 来源：https://www.hyatt.com/hyatt-regency/en-US/xiyhr-hyatt-regency-xian
 - 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 西安高新阳光城希尔顿花园酒店 · Hilton Garden Inn Xi'an High-Tech Zone  `pl_xa_hgi_boshi`
+- hotel/international_brand · backup · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（希尔顿花园酒店(西安阳光城店)，博士路60号，34.168323,108.868606）
+- 简介：博士路上的酒店，旁边是阳光天地购物中心。 / Stay on Boshi Road beside the Sunshine City shopping centre.
+- 开放时间：—
+- 来源：https://www.hilton.com/en/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 西安浐灞国家湿地公园 · Xi'an Chanba National Wetland Park  `pl_xa_chanba_shidi`
@@ -1363,15 +1422,6 @@
 - 简介：用山路串起秦岭林线与山谷视野 / Follow mountain paths through Zhuque National Forest Park.
 - 开放时间：—
 - 来源：https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 西安高新区希尔顿花园酒店 · Hilton Garden Inn Xi'an High-Tech Zone  `pl_xa_hgi_boshi`
-- hotel/international_brand · backup · 分数 38 · 区未知
-- 高德：只是第一条结果，请核对（希尔顿花园酒店(西安阳光城店)，博士路60号，34.168323,108.868606）
-- 简介：在博士路落脚，想吃饭购物可去对面的阳光天地。 / Stay across from Sunshine City Mall for an easy meal or errand.
-- 开放时间：—
-- 来源：https://www.hilton.com/en/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/
-- 提醒：no price band: it cannot enter the library until the operator's own page gives a rate
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 蓝田猿人遗址 · Lantian Early Human Site  `pl_xa_lantian_yuanren`
@@ -1454,6 +1504,8 @@
 - 来源：https://app.xinhuanet.com/news/article.html?articleId=202607276b4892196e2b47aead3344e2f5f03bf1
 - 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 8 批
 
 ### 西安古旧书店 · Xi’an Old and Used Bookstore  `pl_xa_xian_old_books`
 - shopping/time_honored_brand · backup · 分数 20 · 区未知

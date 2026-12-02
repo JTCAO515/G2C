@@ -695,6 +695,76 @@
       }
     },
     {
+      "id": "pl_xa_hampton_south_gate",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "西安南门城墙希尔顿欢朋酒店",
+      "name_en": "Hampton by Hilton Xi'an South Gate City Wall",
+      "aliases_zh": [
+        "西安城墙南门希尔顿欢朋酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市环城南路西段18号C座",
+      "address_en": "Building C, 18 West Section, Huancheng South Road, Xi'an, China 710000",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/",
+          "https://www.hilton.com/zh-hans/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/hotel-info/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/",
+        "https://www.hilton.com/zh-hans/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/hotel-info/",
+        "https://www.hilton.com/zh-hans/locations/china/xian/hampton-by-hilton/?page_id=73"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": "分档依据：希尔顿集团官网品牌定位为精选服务，本库按中档处理。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "环城南路西段的酒店，出门可沿城墙步行去永宁门。",
+      "intro_short_en": "Stay on Huancheng South Road for a walk along the city wall to Yongning Gate.",
+      "intro_long_zh": "酒店在环城南路西段18号C座，官网提供热早餐。以城墙南门为起点时，可先沿环城南路步行到永宁门。",
+      "intro_long_en": "The hotel serves a hot breakfast at Building C, 18 West Huancheng South Road. Follow the road along the wall to Yongning Gate.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿英文官网公开列出同一物业的英文到店与入住信息，并提供该门店直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/xiyhrhx-hampton-xian-south-gate-city-wall/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 34.250164,
+          "lng": 108.94353
+        },
+        "amap_id": "B0KACC0XTS",
+        "amap_name": "西安南门古城墙希尔顿欢朋酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。运营方中英文页同列环城南路西段18号C座及入住信息；高德 B0KACC0XTS 为同一楼栋的南门古城墙欢朋。含费用会员参考起价398元，归入500元以下；具体日期以直订页面为准。"
+      }
+    },
+    {
       "id": "pl_xa_hampton_yongxingfang",
       "city": "xian",
       "category": "hotel",
@@ -759,6 +829,76 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "同一物业英文直订、到店与入住页佐证接待外籍旅客。地址与高德 exact 一致；希尔顿自营房源页给出会员参考起价人民币461元，使用对应价格段。"
+      }
+    },
+    {
+      "id": "pl_xa_hgi_boshi",
+      "city": "xian",
+      "category": "hotel",
+      "tier": "backup",
+      "name_zh": "西安高新阳光城希尔顿花园酒店",
+      "name_en": "Hilton Garden Inn Xi'an High-Tech Zone",
+      "aliases_zh": [
+        "西安高新区希尔顿花园酒店"
+      ],
+      "aliases_en": [],
+      "address_zh": "陕西省西安市高新区博士路60号",
+      "address_en": "60 Boshi Road, High-Tech Zone, Xi'an, China 710000",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hilton.com/en/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/",
+          "https://www.hilton.com/zh-hans/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/hotel-location/"
+        ]
+      },
+      "official_url": "https://www.hilton.com/en/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/",
+      "sources": [
+        "https://www.hilton.com/en/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/",
+        "https://www.hilton.com/zh-hans/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/hotel-location/",
+        "https://www.hilton.com/zh-hans/locations/china/xian/hilton-garden-inn/?cid=OM"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": "分档依据：希尔顿集团官网品牌定位为精选服务，本库按中档处理。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "博士路上的酒店，旁边是阳光天地购物中心。",
+      "intro_short_en": "Stay on Boshi Road beside the Sunshine City shopping centre.",
+      "intro_long_zh": "门店在博士路60号，店内设有餐厅。住在高新区时，可步行到旁边的阳光天地购物和用餐。",
+      "intro_long_en": "The hotel at 60 Boshi Road has its own restaurant. The adjacent Sunshine City shopping centre has shops and places to eat.",
+      "star": null,
+      "price_band": "<500",
+      "hotel_class": "midscale",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Hilton",
+        "evidence_zh": "希尔顿英文官网公开列出同一物业的英文到店与入住信息，并提供该门店直订。",
+        "evidence": [
+          "https://www.hilton.com/en/hotels/siatzgi-hilton-garden-inn-xian-high-tech-zone/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 34.168323,
+          "lng": 108.868606
+        },
+        "amap_id": "B0FFGH0CRQ",
+        "amap_name": "希尔顿花园酒店(西安阳光城店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "2026-12-03 补核。运营方中英文页列博士路60号、阳光天地旁；高德 B0FFGH0CRQ 为同门牌的西安阳光城店，排除高新希尔顿及公交站。含费用会员提前预付参考起价317元，归入500元以下。"
       }
     },
     {
