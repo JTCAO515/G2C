@@ -49079,65 +49079,6 @@
    }
   },
   {
-   "id": "pl_sz_baoanruiji",
-   "city": "shenzhen",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "深圳前海华侨城瑞吉酒店",
-   "name_en": "The St. Regis Shenzhen Bao'an",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳市宝安区兴业路1088号",
-   "address_en": "1088 Xingye Road, Bao’an District, Shenzhen, China 518101",
-   "district_zh": "宝安区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/",
-    "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥2,432。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Luxury。",
-   "subcategory": "hotel",
-   "intro_short_zh": "酒店交通页列宝华站与宝安站，可分别搭5号线和11号线。",
-   "intro_short_en": "Two metro options for a Bao'an stay, with English listed by Marriott.",
-   "intro_long_zh": "游览深圳宝安时，可通过宝华站或宝安站在地铁5号线和11号线间选择。酒店提供英文到店资料和中英文服务语言。",
-   "intro_long_en": "On the Bao'an side of Shenzhen, Marriott names Bao Hua on Line 5 and Bao An on Line 11 for arrival. The hotel's language list includes English.",
-   "star": null,
-   "price_band": ">2000",
-   "hotel_class": "luxury",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "深圳前海华侨城瑞吉酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxxs-the-st-regis-shenzhen-baoan/overview/"
-    ]
-   },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_baofa_dapeng_extra",
    "city": "shenzhen",
    "category": "food",
@@ -50199,7 +50140,16 @@
    "halal": true,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.53821,
+     "lng": 114.091518
+    },
+    "amap_id": "B02F37TXRC",
+    "amap_name": "DEWAN-E-KHASS帝王娜餐厅",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -50427,59 +50377,6 @@
    }
   },
   {
-   "id": "pl_sz_dongwan_shenye",
-   "city": "shenzhen",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "东湾·The Bay by Chef Fei",
-   "name_en": "The Bay by Chef Fei",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深业上城",
-   "address_en": "5001 Huanggang Road, Futian District, Shenzhen, China",
-   "district_zh": "福田区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-     "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm"
-    ]
-   },
-   "official_url": "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-   "sources": [
-    "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-    "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
-    "https://www.mandarinoriental.com/ar-ae/shenzhen/futian/dine/the-bay-by-chef-fei"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "local_cuisine",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在福田安排精致粤菜的一处选择。",
-   "intro_short_en": "An option for refined Cantonese food in Futian.",
-   "intro_long_zh": "在福田安排精致粤菜的一处选择。按中文店名在深业上城定位。",
-   "intro_long_en": "An option for refined Cantonese food in Futian. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "粤菜",
-   "price_per_person_cny": null,
-   "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_enriquetomas_jichang",
    "city": "shenzhen",
    "category": "food",
@@ -50517,59 +50414,6 @@
    "intro_long_zh": "这家适合想吃西班牙火腿或买份轻食的旅客。按中文店名在深圳机场T3三层定位。",
    "intro_long_en": "A stop for Spanish ham or a light snack in Terminal 3. Use the full Chinese name when looking up this location.",
    "cuisine_zh": "西班牙火腿轻食",
-   "price_per_person_cny": null,
-   "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_ensue_futian",
-   "city": "shenzhen",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "Ensue（福田）",
-   "name_en": "Ensue",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "福田香格里拉",
-   "address_en": "Futian Shangri-La, 4088 Yi Tian Road, Futian District, Shenzhen, China 518048",
-   "district_zh": "福田区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-     "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm"
-    ]
-   },
-   "official_url": "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-   "sources": [
-    "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-    "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
-    "https://www.shangri-la.com/shenzhen/futianshangrila/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "western",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "想在福田尝当代创意料理，可考虑这家餐厅。",
-   "intro_short_en": "A contemporary dining option in Futian.",
-   "intro_long_zh": "想在福田尝当代创意料理，可考虑这家餐厅。按中文店名在福田香格里拉定位。",
-   "intro_long_en": "A contemporary dining option in Futian. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "西式创意料理",
    "price_per_person_cny": null,
    "english_menu": null,
    "halal": null,
@@ -51104,7 +50948,16 @@
      "https://www.marriott.com/en-us/hotels/szxsf-sheraton-shenzhen-futian-hotel/overview/"
     ]
    },
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.535859,
+     "lng": 114.062065
+    },
+    "amap_id": "B02F309RJ2",
+    "amap_name": "深圳大中华喜来登酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -51522,71 +51375,6 @@
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_guangmingfupeng",
-   "city": "shenzhen",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "深圳光明福朋喜来登酒店",
-   "name_en": "Four Points by Sheraton Shenzhen Guangming",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳市光明区聚丰路7号",
-   "address_en": "7 Jufeng Road, Guangming District, Shenzhen, China 518107",
-   "district_zh": "光明区",
-   "nearest_metro": {
-    "station_zh": "凤凰城",
-    "station_en": "Fenghuangcheng",
-    "line": "6号线",
-    "exit": null
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/",
-    "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=3",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/szxgu-four-points-shenzhen-guangming/overview/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥496。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
-   "subcategory": "hotel",
-   "intro_short_zh": "凤凰城站和光明城站可用于光明区抵达。",
-   "intro_short_en": "A Guangming hotel with metro and railway arrival options.",
-   "intro_long_zh": "万豪位置页列出凤凰城地铁站、光明城铁路站，也列出中文与英文。打算在深圳北部多留一晚的人，可按自己的路线选择到店方式。",
-   "intro_long_en": "Plan a Guangming stay around Fenghuangcheng for the metro or Guangmingcheng for mainline rail. English is among the languages the hotel lists.",
-   "star": null,
-   "price_band": "<500",
-   "hotel_class": "midscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "深圳光明福朋喜来登酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxgu-four-points-shenzhen-guangming/overview/"
-    ]
-   },
    "location": null,
    "rank": null,
    "review": {
@@ -52018,58 +51806,6 @@
      "https://www.hilton.com/en/hotels/szxewhx-hampton-shenzhen-futian-huaqiangbei/"
     ]
    },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_haotang_futian",
-   "city": "shenzhen",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "皓堂",
-   "name_en": "The Glasshouse",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳市福田区益田路5023号深圳柏悦酒店47层",
-   "address_en": "Level 47, Park Hyatt Shenzhen, 5023 Yi Tian Road, Futian District, Shenzhen, China 518033",
-   "district_zh": "福田区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf"
-    ]
-   },
-   "official_url": "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf",
-   "sources": [
-    "https://www.hyatt.com/content/dam/hotel/propertysites/assets/park/szxph/documents/en_us/dining/the-glasshouse/The-Glasshouse-A-La-Carte-Menu.pdf",
-    "https://www.hyatt.com/park-hyatt/zh-CN/szxph-park-hyatt-shenzhen/dining",
-    "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen/dining"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "western",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "想安排一顿西式正餐，可先查看英文单点菜单。",
-   "intro_short_en": "Check the English à la carte menu for a Western dinner.",
-   "intro_long_zh": "想安排一顿西式正餐，可先查看英文单点菜单。按中文店名在福田区定位。",
-   "intro_long_en": "Check the English à la carte menu for a Western dinner. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "西式创意餐",
-   "price_per_person_cny": null,
-   "english_menu": true,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
    "location": null,
    "rank": null,
    "review": {
@@ -53083,7 +52819,16 @@
    "intro_short_en": "Compare components and tools between different vendor counters.",
    "intro_long_zh": "想找电子零件或工具，可对比这里不同柜台的货品。按中文店名在深南中路华强北片区定位。",
    "intro_long_en": "Compare components and tools between different vendor counters. Use the full Chinese name when looking up this location.",
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.543493,
+     "lng": 114.086179
+    },
+    "amap_id": "B0MBF56Y3F",
+    "amap_name": "华强电子世界",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -53359,59 +53104,6 @@
      "https://www.hyatt.com/en-US/hotel/china/hyatt-place-shenzhen-airport/szxza?overlay=true"
     ]
    },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_ibc_shuibei_gold",
-   "city": "shenzhen",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "IBC水贝黄金交易中心",
-   "name_en": "IBC Shuibei Gold Trading Center",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "布心路3008号",
-   "address_en": "3008 Buxin Road, Luohu District, Shenzhen",
-   "district_zh": "罗湖区",
-   "nearest_metro": {
-    "station_zh": "水贝",
-    "station_en": "Shuibei",
-    "line": "3号线",
-    "exit": null
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12081084.html",
-     "https://www.sz.gov.cn/szzt2010/yhyshj/yszx/content/mpost_13055716.html"
-    ]
-   },
-   "official_url": "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12081084.html",
-   "sources": [
-    "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12081084.html",
-    "https://www.sz.gov.cn/szzt2010/yhyshj/yszx/content/mpost_13055716.html",
-    "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "market",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "看水贝的黄金饰品柜台时，可问清重量与加工费用。",
-   "intro_short_en": "Compare gold jewelry at Shuibei and ask about weight and making charges.",
-   "intro_long_zh": "看水贝的黄金饰品柜台时，可问清重量与加工费用。按中文店名在布心路3008号定位。",
-   "intro_long_en": "Compare gold jewelry at Shuibei and ask about weight and making charges. Use the full Chinese name when looking up this location.",
    "location": null,
    "rank": null,
    "review": {
@@ -54679,7 +54371,16 @@
      "https://www.marriott.com/en-us/hotels/szxfl-fairfield-shenzhen-longgang/overview/"
     ]
    },
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.682454,
+     "lng": 114.12808
+    },
+    "amap_id": "B0LRHD7NC7",
+    "amap_name": "深圳亚钢1号万豪万枫酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -55237,66 +54938,6 @@
    }
   },
   {
-   "id": "pl_sz_nanshanwanhao",
-   "city": "shenzhen",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "深圳中洲万豪酒店",
-   "name_en": "Shenzhen Marriott Hotel Nanshan",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳市南山区海德一道88号",
-   "address_en": "88 Haide Yi Road, Nanshan District, Shenzhen, China 518054",
-   "district_zh": "南山区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/",
-    "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/szxwt-shenzhen-marriott-hotel-nanshan/events/",
-    "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/rooms/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥1,547。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
-   "subcategory": "hotel",
-   "intro_short_zh": "海德一路的万豪，酒店交通页列后海站。",
-   "intro_short_en": "A Houhai-area hotel with metro directions from the property.",
-   "intro_long_zh": "计划把后海一带分几次逛，可住海德一路88号的这家门店。万豪英文页给出后海地铁站，并列出蛇口方向的交通选项。",
-   "intro_long_en": "Stay in Houhai for a visit centered on Nanshan. Use the operator's arrival information to plan a route from Houhai station or toward Shekou.",
-   "star": null,
-   "price_band": "1000-2000",
-   "hotel_class": "upscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "深圳中洲万豪酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxwt-shenzhen-marriott-hotel-nanshan/overview/"
-    ]
-   },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_nanshanweisiting",
    "city": "shenzhen",
    "category": "hotel",
@@ -55352,7 +54993,16 @@
      "https://www.marriott.com/en-us/hotels/szxwi-the-westin-shenzhen-nanshan/overview/"
     ]
    },
-   "location": null,
+   "location": {
+    "gcj02": {
+     "lat": 22.537214,
+     "lng": 113.975841
+    },
+    "amap_id": "B02F37W378",
+    "amap_name": "深圳益田威斯汀酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
    "rank": null,
    "review": {
     "status": "unreviewed",
@@ -55587,59 +55237,6 @@
    }
   },
   {
-   "id": "pl_sz_one_avenue_sz",
-   "city": "shenzhen",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "卓悦中心",
-   "name_en": "One Avenue",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深南大道与金田路交汇处东南侧",
-   "address_en": "348 Fuhua 1st Road, Futian District, Shenzhen",
-   "district_zh": "福田区",
-   "nearest_metro": {
-    "station_zh": "岗厦",
-    "station_en": "Gangxia",
-    "line": "1、10号线",
-    "exit": "B"
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
-     "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm"
-    ]
-   },
-   "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
-   "sources": [
-    "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
-    "https://www.eyeshenzhen.com/content/2020-09/28/content_18804581.htm",
-    "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11857117.html",
-    "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Shopping/content/post_11961031.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "mall",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在福田中心区可沿连廊和店街逛生活品牌。",
-   "intro_short_en": "Browse lifestyle shops connected by walkways in central Futian.",
-   "intro_long_zh": "在福田中心区可沿连廊和店街逛生活品牌。按中文店名在深南大道与金田路交汇处东南侧定位。",
-   "intro_long_en": "Browse lifestyle shops connected by walkways in central Futian. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_park_hyatt_futian_extra",
    "city": "shenzhen",
    "category": "hotel",
@@ -55688,118 +55285,6 @@
      "https://www.hyatt.com/park-hyatt/en-US/szxph-park-hyatt-shenzhen"
     ]
    },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_pingan_yunji",
-   "city": "shenzhen",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "平安金融中心云际观光层",
-   "name_en": "Free Sky at Ping An Finance Centre",
-   "aliases_zh": [],
-   "aliases_en": [
-    "Free Sky Observation Deck",
-    "Ping An Finance Centre Free Sky observation deck"
-   ],
-   "address_zh": "深圳市福田区益田路5033号",
-   "address_en": null,
-   "district_zh": "福田区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": "https://w000007.tabccc.com/",
-   "sources": [
-    "https://w000007.tabccc.com/about-cn.html?id=6014",
-    "http://w000007.tabccc.com/freeSky.html",
-    "https://w000007.tabccc.com/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "landmark",
-   "hours_zh": null,
-   "hours_source": null,
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "到平安金融中心观景层看深圳街网",
-   "intro_short_en": "Look down on Shenzhen's street grid from Ping An Finance Centre.",
-   "intro_long_zh": "到平安金融中心观景层看深圳街网。在能见度好的时候，从高处辨认公园、主干道与相邻城区。",
-   "intro_long_en": "Look down on Shenzhen's street grid from Ping An Finance Centre. Go when visibility is good to pick out central parks, main roads and the surrounding districts.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_pinghu",
-   "city": "shenzhen",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "平湖站",
-   "name_en": "Pinghu Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-   "sources": [
-    "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
-    "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-    "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "地铁接驳：10号线平湖站。"
-   ],
-   "to_city_en": [
-    "Take Shenzhen Metro Line 10 from Pinghu Station."
-   ],
-   "foreigner_tips_zh": [
-    "乘广深方向列车前核对是否停靠平湖。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "Check that your train on the Guangzhou–Shenzhen route stops at Pinghu.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
    "location": null,
    "rank": null,
    "review": {
@@ -55954,65 +55439,6 @@
    "intro_long_en": "Waterfront paths connect lawns and open bay views. Use the public shore paths for a short break during a Qianhai visit.",
    "visit_minutes": null,
    "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_qianhaiwanfeng",
-   "city": "shenzhen",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "深圳前海万枫酒店",
-   "name_en": "Fairfield by Marriott Shenzhen Qianhai",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳市宝安区西乡金海路1233号",
-   "address_en": "1233 Jinhai Road, Xixiang, Bao'an District, Shenzhen, China 518100",
-   "district_zh": "宝安区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/",
-    "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=3",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/szxqf-fairfield-shenzhen-qianhai/overview/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥472。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
-   "subcategory": "hotel",
-   "intro_short_zh": "宝安西乡的万枫，去地铁可看碧海湾站。",
-   "intro_short_en": "A Xixiang option with Bihaiwan listed for metro access.",
-   "intro_long_zh": "酒店位于金海路1233号，官网强调碧海湾地铁站是附近交通点。适合把宝安与深圳西部行程放在一起的人。",
-   "intro_long_en": "For a stay in western Bao'an, look up Bihaiwan in the hotel's arrival guide. The airport is also listed, so you can plan the onward journey before you travel.",
-   "star": null,
-   "price_band": "<500",
-   "hotel_class": "midscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "深圳前海万枫酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxqf-fairfield-shenzhen-qianhai/overview/"
-    ]
-   },
    "location": null,
    "rank": null,
    "review": {
@@ -56799,58 +56225,6 @@
    }
   },
   {
-   "id": "pl_sz_seg_electronics_market",
-   "city": "shenzhen",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "赛格广场电子市场",
-   "name_en": "SEG Electronics Market",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "华强北路1002号赛格广场",
-   "address_en": null,
-   "district_zh": "福田区",
-   "nearest_metro": {
-    "station_zh": "华强路",
-    "station_en": "Huaqiang Road",
-    "line": "1号线",
-    "exit": "A"
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm",
-     "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12756562.html"
-    ]
-   },
-   "official_url": "https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm",
-   "sources": [
-    "https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm",
-    "https://www.sz.gov.cn/cn/xxgk/zfxxgj/zwdt/content/post_12756562.html",
-    "https://www.eyeshenzhen.com/content/2024-05/10/content_30929915.htm"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "market",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在华强北比较电子配件，购买前可先核对型号。",
-   "intro_short_en": "Compare electronics accessories in Huaqiangbei and check model compatibility.",
-   "intro_long_zh": "在华强北比较电子配件，购买前可先核对型号。按中文店名在华强北路1002号赛格广场定位。",
-   "intro_long_en": "Compare electronics accessories in Huaqiangbei and check model compatibility. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_shanhaizuo_oct",
    "city": "shenzhen",
    "category": "food",
@@ -57282,61 +56656,6 @@
    }
   },
   {
-   "id": "pl_sz_shenzhenpingshan",
-   "city": "shenzhen",
-   "category": "hub",
-   "tier": "main",
-   "name_zh": "深圳坪山站",
-   "name_en": "Shenzhen Pingshan Railway Station",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": null,
-   "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-   "sources": [
-    "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
-    "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
-    "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
-    "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
-    "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
-    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260825/463ac3099fa344f39182e623f83943f7.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/trains/content/post_11538776.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "hub_type": "rail",
-   "code": null,
-   "terminals": null,
-   "to_city_zh": [
-    "地铁接驳：16号线坪山站。"
-   ],
-   "to_city_en": [
-    "Take Shenzhen Metro Line 16 from Pingshan Station."
-   ],
-   "foreigner_tips_zh": [
-    "从中心城区前往坪山应预留地铁换乘时间。",
-    "带上购票时使用的护照原件，闸机读不出证件时走人工通道。"
-   ],
-   "foreigner_tips_en": [
-    "Leave time for metro transfers if coming to Pingshan from central Shenzhen.",
-    "Bring the original passport you used to book. If the gate can't read it, use a staffed lane."
-   ],
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_shenzhenwan",
    "city": "shenzhen",
    "category": "attraction",
@@ -57381,123 +56700,6 @@
    "intro_long_en": "Follow the tidal waterfront at Shenzhen Bay Park. Choose a short section of promenade or keep walking to see how the shore and views change along the bay.",
    "visit_minutes": null,
    "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_shenzhenwanwanyi",
-   "city": "shenzhen",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "深圳湾万怡酒店",
-   "name_en": "Courtyard by Marriott Shenzhen Bay",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳市南山区科技南路16号",
-   "address_en": "16 Keji South Road, Nanshan District, Shenzhen, China 518057",
-   "district_zh": "南山区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/",
-    "https://www.marriott.com/en-us/destinations/china/shenzhen.mi?pg=2",
-    "https://help.marriott.com/s/article/Article-24483",
-    "https://www.marriott.com.cn/hotels/szxsb-courtyard-shenzhen-bay/overview/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sat, Dec 26 - Sun, Dec 27。 官网样本为每房每晚人民币 ¥774。当前价以所选日期及房型的报价为准。 分档依据：万豪集团列为 Select 精选服务品牌，本库按中档处理。",
-   "subcategory": "hotel",
-   "intro_short_zh": "科技南路的万怡，高新南和高新园都可搭地铁。",
-   "intro_short_en": "Two metro options for this Courtyard on Keji South Road.",
-   "intro_long_zh": "门店在南山区科技南路16号，万豪列出高新南站和高新园站。适合把南山中部的活动放在同一段行程的人。",
-   "intro_long_en": "Look up High-Tech South or Hi-Tech Park before heading out. The hotel's location guide lists both stops so you can choose the route that suits the day.",
-   "star": null,
-   "price_band": "500-1000",
-   "hotel_class": "midscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "深圳湾万怡酒店由国际酒店品牌或集团 Marriott Bonvoy 的官网正式列出并提供预订入口。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxsb-courtyard-shenzhen-bay/overview/"
-    ]
-   },
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_sheraton_nanshan_sz_extra",
-   "city": "shenzhen",
-   "category": "hotel",
-   "tier": "main",
-   "name_zh": "深圳南山深铁喜来登酒店",
-   "name_en": "Sheraton Shenzhen Nanshan",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "南山区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxsn-sheraton-shenzhen-nanshan/overview/"
-    ]
-   },
-   "official_url": "https://www.marriott.com/en-us/hotels/szxsn-sheraton-shenzhen-nanshan/overview/",
-   "sources": [
-    "https://www.marriott.com/en-us/hotels/szxsn-sheraton-shenzhen-nanshan/overview/",
-    "https://www.marriott.com/en-us/brands.mi",
-    "https://www.marriott.com/en-us/hotels/szxsn-sheraton-shenzhen-nanshan/experiences/"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "high",
-   "notes": "分档依据：万豪 Premium。",
-   "subcategory": "international_brand",
-   "intro_short_zh": "大学城方向，可安排野生动物园和大沙河。",
-   "intro_short_en": "A university-area hotel for the Safari Park and Dasha River.",
-   "intro_long_zh": "万豪把大学城、野生动物园、大沙河公园列作附近去处。想把行程放在南山北部可查这个店。",
-   "intro_long_en": "Choose this when the northern part of Nanshan is the focus of your trip. Marriott has an English guide to local attractions.",
-   "star": null,
-   "price_band": null,
-   "hotel_class": "upscale",
-   "accepts_foreigners": true,
-   "foreign_service": {
-    "english_front_desk": null,
-    "foreign_guest_share": null,
-    "foreign_guest_experience": null,
-    "international_brand": "Marriott Bonvoy",
-    "evidence_zh": "Marriott Bonvoy 英文官网列出同一门店的入住信息与直订。",
-    "evidence": [
-     "https://www.marriott.com/en-us/hotels/szxsn-sheraton-shenzhen-nanshan/overview/"
-    ]
-   },
    "location": null,
    "rank": null,
    "review": {
@@ -57554,60 +56756,6 @@
    "intro_short_en": "Compare miniature landmarks at Window of the World.",
    "intro_long_zh": "在世界之窗步行看各地地标的缩景。按想看的地区挑路线，顺便比较不同建筑模型的比例。",
    "intro_long_en": "Compare miniature landmarks at Window of the World. Pick a route around a few regions and look at how different models convey the original buildings.",
-   "visit_minutes": null,
-   "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_shimin_zhongxin",
-   "city": "shenzhen",
-   "category": "attraction",
-   "tier": "main",
-   "name_zh": "深圳市民中心广场",
-   "name_en": "Civic Center Square",
-   "aliases_zh": [],
-   "aliases_en": [
-    "Civic Center Plaza"
-   ],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": "福田区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": []
-   },
-   "official_url": null,
-   "sources": [
-    "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11119846.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "high",
-   "notes": null,
-   "subcategory": "landmark",
-   "hours_zh": "公共广场全天开放。",
-   "hours_source": "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_11119846.html",
-   "ticket": {
-    "booking": null,
-    "passport_required": null,
-    "price_cny": null,
-    "closed_weekdays": null,
-    "booking_channel_zh": null,
-    "booking_url": null
-   },
-   "intro_short_zh": "在市民中心广场看展翼形屋顶",
-   "intro_short_en": "See the wing-shaped roof at Shenzhen's Civic Center.",
-   "intro_long_zh": "在市民中心广场看展翼形屋顶。从广场中线向北可以把低矮馆体、莲花山和周围高楼放入同一视野。",
-   "intro_long_en": "See the wing-shaped roof at Shenzhen's Civic Center. From the square, look north to see how the broad roof, Lianhua Mountain and the surrounding towers fit together.",
    "visit_minutes": null,
    "best_time_zh": null,
    "location": null,
@@ -58390,62 +57538,6 @@
    }
   },
   {
-   "id": "pl_sz_upperhills_retail",
-   "city": "shenzhen",
-   "category": "shopping",
-   "tier": "main",
-   "name_zh": "深业上城",
-   "name_en": "UpperHills",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "皇岗路5001号",
-   "address_en": "5001 Huanggang Road, Futian District, Shenzhen",
-   "district_zh": "福田区",
-   "nearest_metro": {
-    "station_zh": "冬瓜岭",
-    "station_en": "Donggualing",
-    "line": "10号线",
-    "exit": null
-   },
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
-     "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf",
-     "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
-    ]
-   },
-   "official_url": "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
-   "sources": [
-    "https://jtys.sz.gov.cn/szsjtysjwzgkml/szsjtysjwzgkml/seztfw/jtly/wyk/content/post_12990018.html",
-    "https://www.eyeshenzhen.com/download/%E5%86%8C%E5%AD%9020251210.pdf",
-    "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm",
-    "https://www.eyeshenzhen.com/content/2023-07/11/content_30329631.htm",
-    "https://gzw.sz.gov.cn/gzdj/fclb/content/post_9431452.html",
-    "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "mall",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在莲花山附近把室内购物与小镇步行街放到同一趟。",
-   "intro_short_en": "Combine indoor shopping and open-air lanes near Lianhua Hill.",
-   "intro_long_zh": "在莲花山附近把室内购物与小镇步行街放到同一趟。按中文店名在皇岗路5001号定位。",
-   "intro_long_en": "Combine indoor shopping and open-air lanes near Lianhua Hill. Use the full Chinese name when looking up this location.",
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_wenhuadongfang",
    "city": "shenzhen",
    "category": "hotel",
@@ -58655,59 +57747,6 @@
    "intro_long_en": "Choose an uphill route in the Wutong Mountain area. Set a turnaround point for your group and look for views where the city meets mountain and coast.",
    "visit_minutes": null,
    "best_time_zh": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_xianggong_luohu",
-   "city": "shenzhen",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "香宫（罗湖）",
-   "name_en": "Shang Palace (Luohu)",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "建设路1002号二层",
-   "address_en": "Level 2, Shangri-La Shenzhen, 1002 Jianshe Road, Shenzhen",
-   "district_zh": "罗湖区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/",
-     "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12456231.html"
-    ]
-   },
-   "official_url": "https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/",
-   "sources": [
-    "https://www.shangri-la.com/cn/shenzhen/shangrila/dining/restaurants/shang-palace/",
-    "https://amr.sz.gov.cn/xxgk/xwzx/mtbd/content/post_12456231.html",
-    "https://www.shangri-la.com/restaurants-bars/shenzhen/shangrila/shang-palace/book-a-table/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "local_cuisine",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。",
-   "intro_short_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station.",
-   "intro_long_zh": "走罗湖口岸和深圳站一带时，可考虑这里吃粤菜。按中文店名在建设路1002号二层定位。",
-   "intro_long_en": "A Cantonese option near Luohu Port and Shenzhen Railway Station. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "粤菜及点心",
-   "price_per_person_cny": null,
-   "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
    "location": null,
    "rank": null,
    "review": {
@@ -59676,60 +58715,6 @@
    }
   },
   {
-   "id": "pl_sz_yunjing_shenzhenwan",
-   "city": "shenzhen",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "云璟中餐厅",
-   "name_en": "Yun Jing Chinese Restaurant",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳湾鹏瑞莱佛士",
-   "address_en": "Level 70, Raffles Shenzhen, Tower 7, One Shenzhen Bay, 3008 Zhongxin Road, Nanshan District, Shenzhen, China 518054",
-   "district_zh": "南山区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-     "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm"
-    ]
-   },
-   "official_url": "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-   "sources": [
-    "https://www.szlh.gov.cn/English/news/content/mpost_12941947.html",
-    "https://www.eyeshenzhen.com/content/2026-02/02/content_31931787.htm",
-    "https://www.raffles.com/shenzhen/",
-    "https://www.raffles.com/shenzhen/dining/yun-jing/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "local_cuisine",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "适合在深圳湾一天的行程里安排一顿粤式正餐。",
-   "intro_short_en": "A sit-down Cantonese meal to pair with a day in Shenzhen Bay.",
-   "intro_long_zh": "适合在深圳湾一天的行程里安排一顿粤式正餐。按中文店名在深圳湾鹏瑞莱佛士定位。",
-   "intro_long_en": "A sit-down Cantonese meal to pair with a day in Shenzhen Bay. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "粤菜",
-   "price_per_person_cny": null,
-   "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sz_yunshang_fumin_sz_extra",
    "city": "shenzhen",
    "category": "hotel",
@@ -60088,60 +59073,6 @@
    "cuisine_zh": "中式简餐",
    "price_per_person_cny": null,
    "english_menu": null,
-   "halal": null,
-   "vegetarian_friendly": null,
-   "reservation_needed": null,
-   "location": null,
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sz_zhuoyuexuan_futian",
-   "city": "shenzhen",
-   "category": "food",
-   "tier": "main",
-   "name_zh": "卓粤轩",
-   "name_en": "Zhuo Yue Xuan",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "深圳市福田区福华三路138号深圳四季酒店",
-   "address_en": "Four Seasons Hotel Shenzhen, 138 Fuhua Third Road, Futian District, Shenzhen, China 518048",
-   "district_zh": "福田区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://www.fourseasons.com/zh/shenzhen/dining/",
-     "https://www.fourseasons.com/shenzhen/dining/menus/zhuo-yue-xuan-a-la-carte/"
-    ]
-   },
-   "official_url": "https://www.fourseasons.com/zh/shenzhen/dining/",
-   "sources": [
-    "https://www.fourseasons.com/zh/shenzhen/dining/",
-    "https://www.fourseasons.com/shenzhen/dining/menus/zhuo-yue-xuan-a-la-carte/",
-    "https://www.fourseasons.com/shenzhen/getting-here/",
-    "https://www.fourseasons.com/shenzhen/dining/restaurants/zhuo_yue_xuan/"
-   ],
-   "checked_on": "2026-11-27",
-   "confidence": "medium",
-   "notes": "营业依据为当前经营方点位或近期主管部门的具名记录。",
-   "subcategory": "local_cuisine",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。",
-   "intro_short_en": "Try Cantonese roast meats or seafood using the English menu.",
-   "intro_long_zh": "在福田可以点粤式烧味或海鲜，点餐可参考英文菜单。按中文店名在福田区定位。",
-   "intro_long_en": "Try Cantonese roast meats or seafood using the English menu. Use the full Chinese name when looking up this location.",
-   "cuisine_zh": "粤菜",
-   "price_per_person_cny": null,
-   "english_menu": true,
    "halal": null,
    "vegetarian_friendly": null,
    "reservation_needed": null,
