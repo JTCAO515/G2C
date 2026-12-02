@@ -97,7 +97,7 @@
 
 ### 长江索道 · Yangtze River Cableway  `pl_cq_changjiang_suodao`
 - attraction/experience · main · 分数 49 · 渝中区
-- 高德：名称相近（重庆长江索道北站，重庆市解放碑街道新华路151号(小什字地铁站5B口旁)上新街4号重庆长江索道，29.557845,106.582889）
+- 高德：名称相近
 - 简介：坐长江索道从空中看重庆两岸 / Cross the Yangtze above the water on Chongqing's cableway.
 - 开放时间：3–11月08:00–22:00，法定节假日07:30–23:00。12月–次年2月08:00–21:00，法定节假日07:30–22:30。临时调整见运营公告。
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html
@@ -327,7 +327,7 @@
 
 ### 咖啡厅（观音桥凯悦） · Market Café, Guanyinqiao  `pl_cq_market_cafe_guanyin`
 - food/western · main · 分数 33 · 两江新区
-- 高德：只是第一条结果，请核对（重庆富力凯悦酒店，北城天街11号，29.580242,106.535697）
+- 高德：只是第一条结果，请核对
 - 简介：同行者口味不同时，可在一间餐厅选不同菜式。 / An international buffet for travelers looking for different dishes at one table.
 - 开放时间：周六、周日午餐12:00–14:30；周五至周日晚餐17:30–21:30
 - 来源：https://www.hyatt.com/hyatt-regency/en-US/chong-hyatt-regency-chongqing/dining
@@ -383,7 +383,7 @@
 
 ### 重庆渝中半岛福朋喜来登酒店 · Four Points by Sheraton Chongqing Yuzhong Peninsula  `pl_cq_yuzhongfupeng`
 - hotel/hotel · main · 分数 49 · 渝中区
-- 高德：名称一致（重庆渝中半岛福朋喜来登酒店，中山三路156号，29.558202,106.548994）
+- 高德：名称一致
 - 简介：中山三路的门店，万豪列明英语与中文。 / A Yuzhong Peninsula option on Zhongshan 3rd Road, with English listed.
 - 开放时间：—
 - 来源：https://www.marriott.com/en-us/hotels/ckgyp-four-points-chongqing-yuzhong-peninsula/overview/
@@ -407,7 +407,7 @@
 
 ### 重庆万象城 · The MixC Chongqing  `pl_cq_cq_mixc_retail`
 - shopping/mall · main · 分数 48 · 九龙坡区
-- 高德：名称一致（重庆万象城，谢家湾正街55号(谢家湾地铁站6号口步行450米)，29.517778,106.518844）
+- 高德：名称一致
 - 简介：在谢家湾找一站式服装、配饰及生活零售。 / One stop for fashion, accessories and everyday shopping in Xiejiawan.
 - 开放时间：—
 - 来源：https://cq.gov.cn/ywdt/zwhd/bmdt/202411/t20241106_13774850.html
@@ -476,7 +476,7 @@
 
 ### 长嘉汇购物公园 · Changjiahui Shopping Park  `pl_cq_changjiahui_retail_cq`
 - shopping/mall · main · 分数 46 · 南岸区
-- 高德：名称一致（长嘉汇购物公园，泰昌路69号，29.578216,106.58603）
+- 高德：名称一致
 - 简介：在弹子石和南滨路的行程间，可留一站逛店歇脚。 / Take a shopping break between Danzishi and the Nanbin Road waterfront.
 - 开放时间：—
 - 来源：https://www.cq.gov.cn/ywdt/zwhd/qxdt/202602/t20260214_15445478.html
@@ -540,7 +540,7 @@
 
 ### 万州站 · Wanzhou Railway Station  `pl_cq_wanzhouzhan`
 - hub/rail · main · 分数 46 · 区未知
-- 高德：名称一致（万州站，站前路，30.754642,108.399991）
+- 高德：名称一致
 - 简介：— / —
 - 开放时间：—
 - 来源：https://www.wz.gov.cn/zwxx_266/jdtp/202602/t20260203_15374523.html
@@ -614,7 +614,7 @@
 
 ### 重庆大足石刻景区 · Dazu Rock Carvings  `pl_cq_dazu_shike`
 - attraction/history · main · 分数 35 · 大足区
-- 高德：名称相近（大足石刻游客中心(公交站)，大足205路，29.745938,105.76613）
+- 高德：名称相近
 - 简介：在大足石刻看贴着崖面的成组造像 / See groups of figures carved into the cliffs at Dazu.
 - 开放时间：—
 - 来源：https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html

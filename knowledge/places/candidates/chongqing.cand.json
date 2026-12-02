@@ -988,16 +988,7 @@
         "intro_long_en": "Take a shopping break between Danzishi and the Nanbin Road waterfront. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 29.578216,
-          "lng": 106.58603
-        },
-        "amap_id": "B0FFH435WX",
-        "amap_name": "长嘉汇购物公园",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -1101,16 +1092,7 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 29.557845,
-          "lng": 106.582889
-        },
-        "amap_id": "B0FFKC768W",
-        "amap_name": "重庆长江索道北站",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "close",
         "alternatives": [
@@ -3551,16 +3533,7 @@
         "intro_long_en": "One stop for fashion, accessories and everyday shopping in Xiejiawan. Use the full Chinese name when looking up this location."
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 29.517778,
-          "lng": 106.518844
-        },
-        "amap_id": "B0FFF3O598",
-        "amap_name": "重庆万象城",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -4008,16 +3981,7 @@
         "best_time_zh": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 29.745938,
-          "lng": 105.76613
-        },
-        "amap_id": "BV09190830",
-        "amap_name": "大足石刻游客中心(公交站)",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "close",
         "alternatives": [
@@ -10428,16 +10392,7 @@
         "reservation_needed": null
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 29.580242,
-          "lng": 106.535697
-        },
-        "amap_id": "B00178Y6TC",
-        "amap_name": "重庆富力凯悦酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "weak",
         "alternatives": [
@@ -15276,16 +15231,7 @@
         ]
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 30.754642,
-          "lng": 108.399991
-        },
-        "amap_id": "B00170IC5J",
-        "amap_name": "万州站",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
@@ -17066,16 +17012,7 @@
         }
       },
       "external_signals": [],
-      "location": {
-        "gcj02": {
-          "lat": 29.558202,
-          "lng": 106.548994
-        },
-        "amap_id": "B0MBD7GSE8",
-        "amap_name": "重庆渝中半岛福朋喜来登酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
+      "location": null,
       "amap": {
         "status": "exact",
         "alternatives": [
