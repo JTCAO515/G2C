@@ -2057,6 +2057,14 @@
 - 来源：https://www.shcat.com.cn/zh/programs
 - [ ] accept　[ ] reject　[ ] edit：
 
+#### 江南第一茶楼 · Jiangnan First Teahouse in Zhujiajiao  `pl_sh_exp_zhujiajiao_tea_ping_tan`
+- experience/tea · main · 分数 45 · 青浦区
+- 高德：名称一致（江南第一茶楼，朱家角古镇北大街208-212号，31.111142,121.055526）
+- 简介：在朱家角北大街的老茶楼点一壶茶，看漕港河。 / Order a pot of tea at a historic Zhujiajiao teahouse overlooking the Caogang River.
+- 开放时间：—
+- 来源：https://www.shqp.gov.cn/japanese/news/20261014/1397287.html
+- [ ] accept　[ ] reject　[ ] edit：
+
 #### 上海木文化博物馆木作工坊 · Woodworking at Shanghai Wood Culture Museum  `pl_sh_exp_shanghai_wood_museum_workshop`
 - experience/workshop · main · 分数 42 · 宝山区
 - 高德：名称相近（上海木文化博物馆，沪太路2751号，31.309879,121.412129）
@@ -2138,6 +2146,8 @@
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 第 12 批
+
 #### 浦东机场 T1 出发层行李寄存 · Pudong Airport T1 Departures Luggage Storage  `pl_sh_service_a8370cb306da`
 - service/luggage · main · 分数 36 · 区未知
 - 高德：只是第一条结果，请核对（星巴克臻选(浦东机场T1出发区店)，浦东机场T1出发公众区店，31.149257,121.803799）
@@ -2145,8 +2155,6 @@
 - 开放时间：06:00–24:00
 - 来源：https://english.shanghai.gov.cn/en-ImmigrationCustoms/20251209/36b340cf0024461c9beea7e60d3a9541.html
 - [ ] accept　[ ] reject　[ ] edit：
-
-### 第 12 批
 
 #### 浦东机场 T2 到达层行李寄存 · Pudong Airport T2 Arrivals Luggage Storage  `pl_sh_service_c37ff9cc9b29`
 - service/luggage · main · 分数 36 · 区未知
@@ -2172,10 +2180,10 @@
 - 来源：https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-#### 苏州河夜间城市步行 · Suzhou Creek Night Walk  `pl_sh_exp_suzhou_creek_walk_at_night`
+#### 光二仓库滨河步行 · Suzhou Creek Walk from Guang’er Warehouse  `pl_sh_exp_suzhou_creek_walk_at_night`
 - experience/night_tour · main · 分数 29 · 静安区
-- 高德：只是第一条结果，请核对（苏州河，黄浦区，31.243712,121.48882）
-- 简介：从光二仓库外沿河步行，看苏州河两岸和旧仓库外墙亮灯。 / Start outside Guang’er Warehouse and follow the creek past former warehouses.
+- 高德：只是第一条结果，请核对（百空间光二仓库，光复路195(新闸路地铁站1号口步行280米)，31.240166,121.468649）
+- 简介：从光二仓库外沿苏州河步行，看老仓库和河岸夜景。 / Follow Suzhou Creek from Guang’er Warehouse for industrial buildings and evening views.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html
 - [ ] accept　[ ] reject　[ ] edit：
@@ -2219,15 +2227,6 @@
 - 简介：到江川路看马桥豆腐干的传统做法。 / See how Maqiao dried tofu is made on Jiangchuan Road.
 - 开放时间：—
 - 来源：https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html
-- [ ] accept　[ ] reject　[ ] edit：
-
-#### 朱家角江南第一茶楼茶体验 · Tea at Jiangnan No. 1 Teahouse in Zhujiajiao  `pl_sh_exp_zhujiajiao_tea_ping_tan`
-- experience/tea · main · 分数 23 · 区未知
-- 高德：只是第一条结果，请核对（江南第一茶楼，朱家角古镇北大街208-212号，31.111142,121.055526）
-- 简介：在朱家角北大街的老茶楼喝茶。 / Stop for tea in a historic building on Zhujiajiao’s North Street.
-- 开放时间：—
-- 来源：https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html
-- 提醒：no address: verify the point of arrival before accepting
 - [ ] accept　[ ] reject　[ ] edit：
 
 #### 汇东村葫芦刻画 · Gourd Carving and Painting in Huidong Village  `pl_sh_exp_huidong_gourd_carving`

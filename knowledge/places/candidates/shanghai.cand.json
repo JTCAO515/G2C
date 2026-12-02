@@ -3624,18 +3624,20 @@
     {
       "id": "pl_sh_exp_suzhou_creek_walk_at_night",
       "source_file": "C10/shanghai-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_exp_suzhou_creek_walk_at_night",
         "city": "shanghai",
         "category": "experience",
         "tier": "main",
-        "name_zh": "苏州河夜间城市步行",
-        "name_en": "Suzhou Creek Night Walk",
-        "aliases_zh": [],
+        "name_zh": "光二仓库滨河步行",
+        "name_en": "Suzhou Creek Walk from Guang’er Warehouse",
+        "aliases_zh": [
+          "苏州河夜间城市步行"
+        ],
         "aliases_en": [],
         "address_zh": "上海市静安区光复路195号光二仓库外的苏州河步道（起点）",
-        "address_en": null,
+        "address_en": "Waterfront path outside Guang’er Warehouse, 195 Guangfu Road, Jing’an, Shanghai",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3649,8 +3651,8 @@
         "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
         "sources": [
           "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
-          "https://www.jingan.gov.cn/rmtzx/003001/20260811/b20be365-b428-4dfd-97ec-363caccc9548.html",
-          "https://www.jingan.gov.cn/rmtzx/003001/20261125/ba92d612-06b2-4394-9258-002177881340.html"
+          "https://www.jingan.gov.cn/govxxgk/JA0/2026-05-27/8f9114d4-aeb2-4abc-b958-0865ca409474.html",
+          "https://www.shanghai.gov.cn/nw17239/20260803/4c25cab1c69d491e8eea748b29d6be23.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -3658,10 +3660,10 @@
         "subcategory": "night_tour",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "从光二仓库外沿河步行，看苏州河两岸和旧仓库外墙亮灯。",
-        "intro_short_en": "Start outside Guang’er Warehouse and follow the creek past former warehouses.",
-        "intro_long_zh": "从光复路195号附近的公共步道出发，沿河经过光三仓库，往苏河湾万象天地走。看的是河岸和老仓库外观，沿线展馆和商铺各有开放时间。",
-        "intro_long_en": "Start on the public path near 195 Guangfu Road, pass Guangsan Warehouse and walk towards Suhewan MixC World. The route takes in riverside buildings from outside. Check opening hours separately if you want to go in.",
+        "intro_short_zh": "从光二仓库外沿苏州河步行，看老仓库和河岸夜景。",
+        "intro_short_en": "Follow Suzhou Creek from Guang’er Warehouse for industrial buildings and evening views.",
+        "intro_long_zh": "在光复路195号光二仓库外找河边公共步道。沿水往光三仓库和苏河湾万象天地走，沿途可看老仓库外观。各展馆和店铺有各自时段。",
+        "intro_long_en": "Start on the public path outside Guang’er Warehouse at 195 Guangfu Road. Follow the water past Guangsan Warehouse toward Suhewan MixC World. Galleries and shops keep their own hours.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -3671,11 +3673,11 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 31.243712,
-          "lng": 121.48882
+          "lat": 31.240166,
+          "lng": 121.468649
         },
-        "amap_id": "B0FFF3CSQR",
-        "amap_name": "苏州河",
+        "amap_id": "B00155E48M",
+        "amap_name": "百空间光二仓库",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
@@ -3683,28 +3685,28 @@
         "status": "weak",
         "alternatives": [
           {
-            "id": "B0FFF3CSQR",
-            "name": "苏州河",
-            "address": "黄浦区",
-            "type": "地名地址信息;自然地名;自然地名",
-            "lat": 31.243712,
-            "lng": 121.48882
+            "id": "B00155E48M",
+            "name": "百空间光二仓库",
+            "address": "光复路195(新闸路地铁站1号口步行280米)",
+            "type": "商务住宅;产业园区;产业园区",
+            "lat": 31.240166,
+            "lng": 121.468649
           },
           {
-            "id": "B0FFFWUAZP",
-            "name": "苏州河景观步廊",
-            "address": "上海市周家桥街道长宁路与芙蓉江路交口西南30米",
-            "type": "风景名胜;风景名胜;风景名胜",
-            "lat": 31.21784,
-            "lng": 121.393033
+            "id": "B00155L44T",
+            "name": "河滨大楼",
+            "address": "北苏州路370号(天潼路地铁站3号口步行230米)",
+            "type": "商务住宅;楼宇;商住两用楼宇",
+            "lat": 31.24335,
+            "lng": 121.483476
           },
           {
-            "id": "B0FFGFAD8V",
-            "name": "苏州河",
-            "address": "长宁区",
-            "type": "地名地址信息;自然地名;河流",
-            "lat": 31.222902,
-            "lng": 121.370604
+            "id": "B0MG7DHB6U",
+            "name": "Dialogs(百空间光二仓库店)",
+            "address": "上海城区光复路195号F305A",
+            "type": "购物服务;购物相关场所;购物相关场所",
+            "lat": 31.239885,
+            "lng": 121.468693
           }
         ]
       },
@@ -4204,42 +4206,47 @@
     {
       "id": "pl_sh_exp_zhujiajiao_tea_ping_tan",
       "source_file": "C10/shanghai-experience.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_exp_zhujiajiao_tea_ping_tan",
         "city": "shanghai",
         "category": "experience",
         "tier": "main",
-        "name_zh": "朱家角江南第一茶楼茶体验",
-        "name_en": "Tea at Jiangnan No. 1 Teahouse in Zhujiajiao",
-        "aliases_zh": [],
+        "name_zh": "江南第一茶楼",
+        "name_en": "Jiangnan First Teahouse in Zhujiajiao",
+        "aliases_zh": [
+          "朱家角江南第一茶楼",
+          "朱家角俱乐部茶楼"
+        ],
         "aliases_en": [],
-        "address_zh": null,
-        "address_en": null,
-        "district_zh": null,
+        "address_zh": "上海市青浦区朱家角镇北大街208、210、212号",
+        "address_en": "208, 210 and 212 North Street, Zhujiajiao, Qingpu, Shanghai",
+        "district_zh": "青浦区",
         "nearest_metro": null,
         "foreigner_signals": {
           "english_signage": null,
           "foreign_cards": null,
           "english_service": null,
           "evidence": [
-            "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
+            "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html"
           ]
         },
-        "official_url": "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html",
+        "official_url": "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html",
         "sources": [
-          "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
+          "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html",
+          "https://www.shqp.gov.cn/tv/wwgj/20211013/893773.html",
+          "https://www.shanghai.gov.cn/nw17239/20260604/74cd25f4674c414c922b5c69ff882fcb.html"
         ],
-        "checked_on": "2026-11-28",
+        "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "tea",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "在朱家角北大街的老茶楼喝茶。",
-        "intro_short_en": "Stop for tea in a historic building on Zhujiajiao’s North Street.",
-        "intro_long_zh": "区文旅路线介绍了这座茶楼和苏州评弹。喝茶可独立安排，如想听评弹，先核表演日期。",
-        "intro_long_en": "Use the North Street teahouse as a pause between canal walks. The district introduces Suzhou storytelling and singing here, but the performance schedule varies.",
+        "intro_short_zh": "在朱家角北大街的老茶楼点一壶茶，看漕港河。",
+        "intro_short_en": "Order a pot of tea at a historic Zhujiajiao teahouse overlooking the Caogang River.",
+        "intro_long_zh": "在北大街找带红砖拱门的江南第一茶楼。青浦区文物名录载这座二层茶楼始建于清末，临河窗边可以望见漕港河。",
+        "intro_long_en": "Look for the brick arches on North Street. Qingpu’s heritage register dates this two-storey teahouse to the late Qing dynasty. Ask for a riverside table for views of the Caogang River.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -4258,7 +4265,7 @@
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "weak",
+        "status": "exact",
         "alternatives": [
           {
             "id": "B0FFG80J3F",
@@ -4267,23 +4274,37 @@
             "type": "餐饮服务;茶艺馆;茶艺馆",
             "lat": 31.111142,
             "lng": 121.055526
+          },
+          {
+            "id": "B0FFL26JNM",
+            "name": "江南第一松",
+            "address": "广庵路与学府路交叉口西南180米",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.983837,
+            "lng": 121.114964
+          },
+          {
+            "id": "B0FFL5K49O",
+            "name": "江南第一松",
+            "address": "亭林镇新建西街2东南60米",
+            "type": "风景名胜;风景名胜相关;旅游景点",
+            "lat": 30.882616,
+            "lng": 121.31527
           }
         ]
       },
       "score": {
-        "total": 23,
+        "total": 45,
         "parts": {
           "foreigner": 0,
           "confidence": 12,
-          "sources": 5,
-          "complete": 2,
-          "amap": 4
+          "sources": 10,
+          "complete": 3,
+          "amap": 20
         },
         "external_used": false
       },
-      "flags": [
-        "no address: verify the point of arrival before accepting"
-      ]
+      "flags": []
     },
     {
       "id": "pl_sh_fengjing",

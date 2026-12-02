@@ -493,6 +493,68 @@
       }
     },
     {
+      "id": "pl_sh_exp_suzhou_creek_walk_at_night",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "光二仓库滨河步行",
+      "name_en": "Suzhou Creek Walk from Guang’er Warehouse",
+      "aliases_zh": [
+        "苏州河夜间城市步行"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市静安区光复路195号光二仓库外的苏州河步道（起点）",
+      "address_en": "Waterfront path outside Guang’er Warehouse, 195 Guangfu Road, Jing’an, Shanghai",
+      "district_zh": "静安区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html"
+        ]
+      },
+      "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
+      "sources": [
+        "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
+        "https://www.jingan.gov.cn/govxxgk/JA0/2026-05-27/8f9114d4-aeb2-4abc-b958-0865ca409474.html",
+        "https://www.shanghai.gov.cn/nw17239/20260803/4c25cab1c69d491e8eea748b29d6be23.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从光二仓库外沿苏州河步行，看老仓库和河岸夜景。",
+      "intro_short_en": "Follow Suzhou Creek from Guang’er Warehouse for industrial buildings and evening views.",
+      "intro_long_zh": "在光复路195号光二仓库外找河边公共步道。沿水往光三仓库和苏河湾万象天地走，沿途可看老仓库外观。各展馆和店铺有各自时段。",
+      "intro_long_en": "Start on the public path outside Guang’er Warehouse at 195 Guangfu Road. Follow the water past Guangsan Warehouse toward Suhewan MixC World. Galleries and shops keep their own hours.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.240166,
+          "lng": 121.468649
+        },
+        "amap_id": "B00155E48M",
+        "amap_name": "百空间光二仓库",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "静安区供稿的上海市英文路线从光二仓库沿苏河步行至光三仓库、苏河湾万象天地；区政府答复及展览指南分别确认公共滨水步道和195号起点地标。高德 B00155E48M 的仓库同门牌，游客路线从楼外开始。"
+      }
+    },
+    {
       "id": "pl_sh_exp_zhuanqiao_bucket_cake",
       "city": "shanghai",
       "category": "experience",
@@ -548,6 +610,69 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市府英文资料列鹤翔路40号及预约制作。高德 weak 为同店阿小弟桶蒸糕，鹤翔路40号一致。"
+      }
+    },
+    {
+      "id": "pl_sh_exp_zhujiajiao_tea_ping_tan",
+      "city": "shanghai",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "江南第一茶楼",
+      "name_en": "Jiangnan First Teahouse in Zhujiajiao",
+      "aliases_zh": [
+        "朱家角江南第一茶楼",
+        "朱家角俱乐部茶楼"
+      ],
+      "aliases_en": [],
+      "address_zh": "上海市青浦区朱家角镇北大街208、210、212号",
+      "address_en": "208, 210 and 212 North Street, Zhujiajiao, Qingpu, Shanghai",
+      "district_zh": "青浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html"
+        ]
+      },
+      "official_url": "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html",
+      "sources": [
+        "https://www.shqp.gov.cn/japanese/news/20261014/1397287.html",
+        "https://www.shqp.gov.cn/tv/wwgj/20211013/893773.html",
+        "https://www.shanghai.gov.cn/nw17239/20260604/74cd25f4674c414c922b5c69ff882fcb.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在朱家角北大街的老茶楼点一壶茶，看漕港河。",
+      "intro_short_en": "Order a pot of tea at a historic Zhujiajiao teahouse overlooking the Caogang River.",
+      "intro_long_zh": "在北大街找带红砖拱门的江南第一茶楼。青浦区文物名录载这座二层茶楼始建于清末，临河窗边可以望见漕港河。",
+      "intro_long_en": "Look for the brick arches on North Street. Qingpu’s heritage register dates this two-storey teahouse to the late Qing dynasty. Ask for a riverside table for views of the Caogang River.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.111142,
+          "lng": 121.055526
+        },
+        "amap_id": "B0FFG80J3F",
+        "amap_name": "江南第一茶楼",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青浦区2026年10月面向旅客的日文路线明确可到江南第一茶楼点茶，区文旅名录核北大街三个门牌与建筑，青浦区今年的市府稿确认靠窗漕港河。高德 B0FFG80J3F 同名同门牌。评弹和水上体验没有当前一手排期，体验只录现场喝茶。"
       }
     },
     {

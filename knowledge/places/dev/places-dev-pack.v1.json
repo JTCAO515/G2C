@@ -39695,66 +39695,6 @@
    }
   },
   {
-   "id": "pl_sh_exp_suzhou_creek_walk_at_night",
-   "city": "shanghai",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "苏州河夜间城市步行",
-   "name_en": "Suzhou Creek Night Walk",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": "上海市静安区光复路195号光二仓库外的苏州河步道（起点）",
-   "address_en": null,
-   "district_zh": "静安区",
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html"
-    ]
-   },
-   "official_url": "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
-   "sources": [
-    "https://english.shanghai.gov.cn/en-CityTour/20260824/f56c4bc34d8b487fb69819d4ee6499b1.html",
-    "https://www.jingan.gov.cn/rmtzx/003001/20260811/b20be365-b428-4dfd-97ec-363caccc9548.html",
-    "https://www.jingan.gov.cn/rmtzx/003001/20261125/ba92d612-06b2-4394-9258-002177881340.html"
-   ],
-   "checked_on": "2026-12-02",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "night_tour",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "从光二仓库外沿河步行，看苏州河两岸和旧仓库外墙亮灯。",
-   "intro_short_en": "Start outside Guang’er Warehouse and follow the creek past former warehouses.",
-   "intro_long_zh": "从光复路195号附近的公共步道出发，沿河经过光三仓库，往苏河湾万象天地走。看的是河岸和老仓库外观，沿线展馆和商铺各有开放时间。",
-   "intro_long_en": "Start on the public path near 195 Guangfu Road, pass Guangsan Warehouse and walk towards Suhewan MixC World. The route takes in riverside buildings from outside. Check opening hours separately if you want to go in.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 31.243712,
-     "lng": 121.48882
-    },
-    "amap_id": "B0FFF3CSQR",
-    "amap_name": "苏州河",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
    "id": "pl_sh_exp_yin_soup_dumpling",
    "city": "shanghai",
    "category": "experience",
@@ -39906,64 +39846,6 @@
    "intro_short_en": "A canal boat and tea experience in Zhujiajiao, when available.",
    "intro_long_zh": "区文旅路线记录了从茶楼出发的茶点船。该项目可能与普通摇橹船不同，需核实上船处、船家和天气。",
    "intro_long_en": "The district describes a tea-and-pastry boat trip from the teahouse. Verify the specific boat and boarding point if the tea service matters.",
-   "booking": null,
-   "booking_channel_zh": null,
-   "duration_minutes": null,
-   "language_support": null,
-   "price_cny": null,
-   "location": {
-    "gcj02": {
-     "lat": 31.111142,
-     "lng": 121.055526
-    },
-    "amap_id": "B0FFG80J3F",
-    "amap_name": "江南第一茶楼",
-    "method": "amap-poi-search",
-    "geocoded_on": "2026-12-02"
-   },
-   "rank": null,
-   "review": {
-    "status": "unreviewed",
-    "reviewer": null,
-    "reviewed_on": null,
-    "note": null
-   }
-  },
-  {
-   "id": "pl_sh_exp_zhujiajiao_tea_ping_tan",
-   "city": "shanghai",
-   "category": "experience",
-   "tier": "main",
-   "name_zh": "朱家角江南第一茶楼茶体验",
-   "name_en": "Tea at Jiangnan No. 1 Teahouse in Zhujiajiao",
-   "aliases_zh": [],
-   "aliases_en": [],
-   "address_zh": null,
-   "address_en": null,
-   "district_zh": null,
-   "nearest_metro": null,
-   "foreigner_signals": {
-    "english_signage": null,
-    "foreign_cards": null,
-    "english_service": null,
-    "evidence": [
-     "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
-    ]
-   },
-   "official_url": "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html",
-   "sources": [
-    "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html"
-   ],
-   "checked_on": "2026-11-28",
-   "confidence": "medium",
-   "notes": null,
-   "subcategory": "tea",
-   "hours_zh": null,
-   "hours_source": null,
-   "intro_short_zh": "在朱家角北大街的老茶楼喝茶。",
-   "intro_short_en": "Stop for tea in a historic building on Zhujiajiao’s North Street.",
-   "intro_long_zh": "区文旅路线介绍了这座茶楼和苏州评弹。喝茶可独立安排，如想听评弹，先核表演日期。",
-   "intro_long_en": "Use the North Street teahouse as a pause between canal walks. The district introduces Suzhou storytelling and singing here, but the performance schedule varies.",
    "booking": null,
    "booking_channel_zh": null,
    "duration_minutes": null,
