@@ -117,5 +117,7 @@ export function languageModel(model: string, thinking: boolean | undefined): {
     transformRequestBody: (body) => (thinking === undefined || !provider.thinkingBody ? body : { ...body, ...provider.thinkingBody(thinking) }),
   });
   const sent = provider.id === 'volcengine' ? arkEndpoints()[id] ?? id : id;
-  return { model: compatible.chatModel(sent), reasoningHeadroom: 0 };
+  // GLM always thinks and some DeepSeek models do too; their reasoning also counts against max_tokens (a 2,048-token
+  // answer budget came back empty with finish "length"), so give every call room for it. Unused room costs nothing.
+  return { model: compatible.chatModel(sent), reasoningHeadroom: thinking === true ? 12_000 : 6_000 };
 }
