@@ -169,6 +169,36 @@ _DIAGNOSTIC_CODES={
 }
 
 
+# Field names a source may be filed under in the log (#2315); any other key is logged as `other`.
+# Mirrors cj_agent.lio_intake_facts_schema.FieldSource.field (kept in sync by test_lio_intake_reject_detail).
+SOURCE_FIELD_NAMES=frozenset({'start_date','duration_days','party_size','pace','budget_currency',
+    'budget_total','budget_per_person','budget_paid','budget_basis','budget_includes',
+    'overseas_timezone','arrival.date','arrival.time','arrival.timezone','arrival.place',
+    'departure.date','departure.time','departure.timezone','departure.place',
+    'overseas_departure.date','overseas_departure.time','overseas_departure.timezone',
+    'overseas_departure.place','companions','temporary_conditions','fixed_items'})
+
+
+def source_field_label(name):
+ if name in SOURCE_FIELD_NAMES:return name
+ if type(name) is str and re.fullmatch(r'fixed_items\.[0-9]{1,3}',name):return 'fixed_items.n'
+ return 'other'
+
+
+def source_binding_detail(where,index,quote,turns):
+ """Structure of a source-binding failure (#2315): which kind of reference, why, and whether the quote
+ sits in another turn (an off-by-one source_index, #994) or only matches after NFKC/space folding.
+ Booleans and counts only; never the quote or the message."""
+ if type(index) is not int or not 0<=index<len(turns):kind='index_out_of_range'
+ elif type(quote) is not str or not quote:kind='quote_empty'
+ else:kind='quote_not_in_turn'
+ usable=type(quote) is str and bool(quote)
+ elsewhere=usable and any(quote in turn.text for turn in turns)
+ fold=lambda text:re.sub(r'\s+','',unicodedata.normalize('NFKC',text)).casefold()
+ folded=usable and bool(fold(quote)) and any(fold(quote) in fold(turn.text) for turn in turns)
+ return '%s:%s:turns=%d:elsewhere=%d:folded=%d'%(where,kind,len(turns),elsewhere,folded)
+
+
 def diagnostic_code(error):
  # Arbitrary model/error values never reach an operational log. The private
  # selected output carries its original bytes for subsequent diagnosis.
@@ -276,18 +306,21 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
   current_request=value['current_request']
  sources=value['field_sources']
  if type(sources) is not dict:raise InvalidInput('original field evidence required')
- def source(ref):
+ def source(ref,where='field'):
   exact(ref,('source_index','quote'))
   index,quote=ref['source_index'],ref['quote']
   if (type(index) is not int or not 0<=index<len(turns) or type(quote) is not str or not quote
-      or quote not in turns[index].text):raise InvalidInput('field quote is not in the original message')
- for references in sources.values():
+      or quote not in turns[index].text):
+   error=InvalidInput('field quote is not in the original message')
+   error.detail=source_binding_detail(where,index,quote,turns)
+   raise error
+ for name,references in sources.items():
   if type(references) is not list or not references:raise InvalidInput('nonempty original field sources required')
-  for ref in references:source(ref)
+  for ref in references:source(ref,'field.'+source_field_label(name))
  city=value['city']
  if city is not None:
   exact(city,('query','normalized_name','province','source_index','quote'))
-  source({k:city[k] for k in ('source_index','quote')})
+  source({k:city[k] for k in ('source_index','quote')},'city')
   if modes:
    if type(city['query']) is not str or not city['query'].strip() or city['query'] not in city['quote']:
     raise InvalidInput('city query must preserve its original destination mention')
@@ -320,9 +353,9 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
   primary=[];item_sources={};bindings=[]
   for n,item in enumerate(items):
    exact(item,FIXED_FIELDS)
-   ref=item.pop('source_ref');details=item.pop('detail_refs');source(ref)
+   ref=item.pop('source_ref');details=item.pop('detail_refs');source(ref,'fixed')
    if type(details) is not list or len(details)>8:raise InvalidInput('bounded item detail sources required')
-   for detail in details:source(detail)
+   for detail in details:source(detail,'fixed_detail')
    label=item.pop('label')
    if type(label) is not str or not label.strip() or label not in ref['quote']:
     raise InvalidInput('fixed label must be an original primary source span')
