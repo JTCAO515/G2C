@@ -833,8 +833,13 @@
       "tier": "main",
       "name_zh": "东山湖公园",
       "name_en": "Dongshan Lake Park",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "東山湖",
+        "東山湖公園"
+      ],
+      "aliases_en": [
+        "Dongshanhu Park"
+      ],
       "address_zh": "越秀区东湖路123号",
       "address_en": null,
       "district_zh": "越秀区",
@@ -958,7 +963,9 @@
       "tier": "main",
       "name_zh": "广州市儿童公园",
       "name_en": "Guangzhou Children's Park",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "廣州市兒童公園"
+      ],
       "aliases_en": [],
       "address_zh": "白云区齐心路61号",
       "address_en": null,
@@ -2133,7 +2140,9 @@
       "tier": "main",
       "name_zh": "广州地铁博物馆",
       "name_en": "Guangzhou Metro Museum",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "廣州地鐵博物館"
+      ],
       "aliases_en": [],
       "address_zh": "广州市海珠区新港东路1228号万胜广场C塔裙楼",
       "address_en": null,

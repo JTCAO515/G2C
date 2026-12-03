@@ -582,8 +582,12 @@
         "tier": "main",
         "name_zh": "南京市博物馆（朝天宫）",
         "name_en": "Nanjing Municipal Museum at Chaotian Palace",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "南京市博物馆"
+        ],
+        "aliases_en": [
+          "Nanjing Municipal Museum"
+        ],
         "address_zh": "秦淮区朝天宫4号",
         "address_en": null,
         "district_zh": "秦淮区",
@@ -673,7 +677,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "南京市博物馆",
+          "lang": "zh",
+          "url": "https://wlj.nanjing.gov.cn/whcg/bwg/njsbwg/201807/t20180731_1078652.html",
+          "kind": "manual"
+        },
+        {
+          "alias": "Nanjing Municipal Museum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q9516518",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_nj_chaotiangong_antiques_nj",
@@ -1084,7 +1102,8 @@
         "name_zh": "大报恩寺遗址公园",
         "name_en": "Grand Bao'en Temple Heritage Park",
         "aliases_zh": [
-          "大报恩寺遗址景区"
+          "大报恩寺遗址景区",
+          "大报恩寺遗址公园景区"
         ],
         "aliases_en": [],
         "address_zh": "秦淮区中华门外雨花路1号",
@@ -1175,7 +1194,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "大报恩寺遗址公园景区",
+          "lang": "zh",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_nj_dai_yuet_heen_ritz_nj",
@@ -5978,8 +6005,12 @@
         "tier": "main",
         "name_zh": "江宁织造博物馆",
         "name_en": "Jiangning Imperial Silk Museum",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "南京江宁织造博物馆"
+        ],
+        "aliases_en": [
+          "Jiangning weaving government Museum"
+        ],
         "address_zh": "玄武区长江路123号",
         "address_en": null,
         "district_zh": "玄武区",
@@ -6069,7 +6100,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "南京江宁织造博物馆",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q15911231",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Jiangning weaving government Museum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q15911231",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_nj_jiangsu_meishuguan",
@@ -10023,7 +10068,12 @@
         "name_zh": "明孝陵",
         "name_en": "Ming Xiaoling Mausoleum",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Ming Xiaoling",
+          "Xiaoling Mausoleum",
+          "Xiao Mausoleum of Ming Dynasty",
+          "Xiao Ling"
+        ],
         "address_zh": "石象路7号",
         "address_en": null,
         "district_zh": "玄武区",
@@ -10112,7 +10162,33 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Ming Xiaoling",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q28769",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Xiaoling Mausoleum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q28769",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Xiao Mausoleum of Ming Dynasty",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q28769",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Xiao Ling",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q28769",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_nj_mochouhu",
@@ -10534,7 +10610,9 @@
         "name_zh": "南京古生物博物馆",
         "name_en": "Nanjing Museum of Paleontology",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Nanjing Museum of Palaeontology"
+        ],
         "address_zh": "玄武区北京东路39号",
         "address_en": "39 Beijing East Road, Xuanwu District",
         "district_zh": "玄武区",
@@ -10626,7 +10704,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Nanjing Museum of Palaeontology",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q10906673",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_nj_nanjing_huanlegu",
@@ -16297,7 +16383,9 @@
         "tier": "main",
         "name_zh": "玄武湖景区",
         "name_en": "Xuanwu Lake",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "玄武湖"
+        ],
         "aliases_en": [],
         "address_zh": "玄武区玄武门路1号（玄武门）",
         "address_en": "1 Xuanwumen Road, Xuanwu District",
@@ -16386,7 +16474,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "玄武湖",
+          "lang": "zh",
+          "url": "https://www.xuanwuhu.net/",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_nj_xunwei_jinling_twelve",
@@ -18367,8 +18463,14 @@
         "tier": "main",
         "name_zh": "南京总统府景区",
         "name_en": "Presidential Palace, Nanjing",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "南京总统府",
+          "南京總統府"
+        ],
+        "aliases_en": [
+          "Presidential Palace of Nanjing",
+          "Former presidential palace in Nanjing"
+        ],
         "address_zh": "长江路292号",
         "address_en": null,
         "district_zh": "玄武区",
@@ -18459,7 +18561,33 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "南京总统府",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1065016",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "南京總統府",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1065016",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Presidential Palace of Nanjing",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1065016",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Former presidential palace in Nanjing",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1065016",
+          "kind": "wikidata"
+        }
+      ]
     }
   ]
 }

@@ -946,7 +946,10 @@
       "tier": "main",
       "name_zh": "重庆大韩民国临时政府旧址陈列馆",
       "name_en": "Provisional Government of Korea Site Museum",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "大韩民国临时政府旧址陈列馆",
+        "重庆大韩民国临时政府旧址"
+      ],
       "aliases_en": [],
       "address_zh": "重庆市渝中区七星岗莲花池38号",
       "address_en": "38 Lianhuachi, Qixinggang, Yuzhong District, Chongqing",
@@ -1819,7 +1822,9 @@
       "tier": "main",
       "name_zh": "佛图关公园",
       "name_en": "Fotuguan Park",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "佛图关森林公园"
+      ],
       "aliases_en": [],
       "address_zh": "重庆市渝中区长江一路鹅颈巷佛图关公园",
       "address_en": "Fotuguan Park, Ejing Lane off Changjiang 1st Road, Yuzhong, Chongqing",
@@ -3001,7 +3006,8 @@
         "三峡博物馆"
       ],
       "aliases_en": [
-        "Three Gorges Museum"
+        "Three Gorges Museum",
+        "Chongqing China Three Gorges Museum"
       ],
       "address_zh": "重庆市渝中区人民路236号",
       "address_en": null,

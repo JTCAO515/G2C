@@ -67,7 +67,13 @@
       "name_zh": "沧浪亭",
       "name_en": "Canglang Pavilion",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Great Wave Pavilion",
+        "Surging Wave Pavilion",
+        "Blue Wave Pavilion",
+        "The Canglang Pavilion",
+        "CangLangting Garden"
+      ],
       "address_zh": "沧浪亭街3号",
       "address_en": null,
       "district_zh": "姑苏区",
@@ -431,7 +437,10 @@
       "name_zh": "环秀山庄",
       "name_en": "Mountain Villa with Embracing Beauty",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "The Mountain Villa with Embracing Beauty",
+        "Huanxiu Shanzhuang Garden"
+      ],
       "address_zh": "姑苏区景德路274号",
       "address_en": null,
       "district_zh": "姑苏区",
@@ -738,8 +747,12 @@
       "tier": "main",
       "name_zh": "留园",
       "name_en": "Lingering Garden",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "留園"
+      ],
+      "aliases_en": [
+        "The Lingering Garden"
+      ],
       "address_zh": "苏州市姑苏区留园路338号",
       "address_en": null,
       "district_zh": "姑苏区",
@@ -804,7 +817,10 @@
       "name_zh": "耦园",
       "name_en": "Couple's Retreat Garden",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "The Couple's Retreat",
+        "Ou Garden"
+      ],
       "address_zh": "姑苏区仓街小新桥巷6号",
       "address_en": "6 Xiaoxinqiao Lane, Gusu District",
       "district_zh": "姑苏区",
@@ -1222,7 +1238,10 @@
       "name_zh": "狮子林",
       "name_en": "Lion Grove Garden",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "The Lion Forest Garden",
+        "ShiZilin Garden"
+      ],
       "address_zh": "苏州市姑苏区园林路23号",
       "address_en": null,
       "district_zh": "姑苏区",
@@ -1410,7 +1429,9 @@
       "name_zh": "苏州博物馆西馆",
       "name_en": "Suzhou Museum, West Branch",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Suzhou Museum West"
+      ],
       "address_zh": "江苏省苏州市高新区长江路399号",
       "address_en": null,
       "district_zh": null,
@@ -1772,8 +1793,16 @@
       "tier": "main",
       "name_zh": "吴文化博物馆",
       "name_en": "Museum of Wu",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "苏州吴文化博物馆",
+        "吴中博物馆"
+      ],
+      "aliases_en": [
+        "Wu Cultural Museum",
+        "Museum of Wu Culture",
+        "Wuzhong Museum",
+        "Suzhou Museum of Wu Culture"
+      ],
       "address_zh": "澹台街9号",
       "address_en": null,
       "district_zh": "吴中区",
@@ -1838,7 +1867,10 @@
       "name_zh": "艺圃",
       "name_en": "Garden of Cultivation",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "The Garden of Cultivation",
+        "Yipu Garden"
+      ],
       "address_zh": "姑苏区文衙弄5号",
       "address_en": "5 Wenya Lane, Gusu District",
       "district_zh": "姑苏区",
@@ -1900,8 +1932,12 @@
       "tier": "main",
       "name_zh": "拙政园",
       "name_en": "Humble Administrator's Garden",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "拙政園"
+      ],
+      "aliases_en": [
+        "The Humble Administrator's Garden"
+      ],
       "address_zh": "苏州市姑苏区东北街178号",
       "address_en": null,
       "district_zh": "姑苏区",

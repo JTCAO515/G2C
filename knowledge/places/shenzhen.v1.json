@@ -79,7 +79,9 @@
       "name_zh": "笔架山公园",
       "name_en": "Bijia Mountain Park",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Bijiashan Park"
+      ],
       "address_zh": "深圳市福田区华富街道梅岗路26号",
       "address_en": null,
       "district_zh": "福田区",
@@ -1904,8 +1906,12 @@
       "tier": "main",
       "name_zh": "欢乐海岸",
       "name_en": "OCT Harbour",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "歡樂海岸"
+      ],
+      "aliases_en": [
+        "OCT Bay"
+      ],
       "address_zh": "深圳市南山区沙河街道滨海大道2008号",
       "address_en": null,
       "district_zh": "南山区",
@@ -4137,8 +4143,12 @@
       "tier": "main",
       "name_zh": "深圳科学技术馆",
       "name_en": "Shenzhen Science and Technology Museum",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "深圳科学技术馆（新馆）"
+      ],
+      "aliases_en": [
+        "Shenzhen Science & Technology Museum"
+      ],
       "address_zh": "深圳市光明区光辉大道8号",
       "address_en": null,
       "district_zh": "光明区",

@@ -4838,7 +4838,10 @@
         "name_zh": "伏波山景区",
         "name_en": "Fubo Hill",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Fubo Hill Scenic Area",
+          "Fubo Mountain Scenic Area"
+        ],
         "address_zh": "滨江路27号",
         "address_en": "27 Binjiang Road, Guilin",
         "district_zh": null,
@@ -4927,7 +4930,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Fubo Hill Scenic Area",
+          "lang": "en",
+          "url": "https://www.glljsh.com/en",
+          "kind": "official"
+        },
+        {
+          "alias": "Fubo Mountain Scenic Area",
+          "lang": "en",
+          "url": "https://www.glljsh.com/en",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_gl_gaoxin_wanda_gl",
@@ -11520,8 +11537,16 @@
         "tier": "main",
         "name_zh": "七星景区",
         "name_en": "Seven Star Scenic Area",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "七星景區"
+        ],
+        "aliases_en": [
+          "Qixing Park",
+          "Seven Star Park",
+          "Seven-Star Park",
+          "Qixing Gongyuan",
+          "Qi Xing Park"
+        ],
         "address_zh": "七星区七星路1号",
         "address_en": null,
         "district_zh": "七星区",
@@ -11612,7 +11637,45 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "七星景區",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q6860293",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Qixing Park",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q6860293",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Seven Star Park",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q6860293",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Seven-Star Park",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q6860293",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Qixing Gongyuan",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q6860293",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Qi Xing Park",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q6860293",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_gl_ramada_yangshuo_gl",
@@ -15520,7 +15583,9 @@
         "name_zh": "象鼻山",
         "name_en": "Elephant Trunk Hill",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Elephant Hill"
+        ],
         "address_zh": "广西壮族自治区桂林市象山区民主路1号象鼻山景区",
         "address_en": null,
         "district_zh": "象山区",
@@ -15611,7 +15676,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Elephant Hill",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q5359378",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_gl_xiaoyaolou",

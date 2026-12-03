@@ -3337,7 +3337,9 @@
       "tier": "main",
       "name_zh": "首都博物馆",
       "name_en": "Capital Museum",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "首都博物館"
+      ],
       "aliases_en": [
         "Beijing Capital Museum"
       ],

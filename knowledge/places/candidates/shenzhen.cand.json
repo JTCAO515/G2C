@@ -785,7 +785,9 @@
         "name_zh": "笔架山公园",
         "name_en": "Bijia Mountain Park",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Bijiashan Park"
+        ],
         "address_zh": "深圳市福田区华富街道梅岗路26号",
         "address_en": null,
         "district_zh": "福田区",
@@ -873,7 +875,15 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市城管局核对梅岗路26号笔架山公园与登山路径，高德同址精确。时段复核：城管公园目录确认笔架山公园开放时段"
+      "review_note": "市城管局核对梅岗路26号笔架山公园与登山路径，高德同址精确。时段复核：城管公园目录确认笔架山公园开放时段",
+      "alias_evidence": [
+        {
+          "alias": "Bijiashan Park",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q15898034",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_sz_binhai_yishu",
@@ -8952,8 +8962,12 @@
         "tier": "main",
         "name_zh": "欢乐海岸",
         "name_en": "OCT Harbour",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "歡樂海岸"
+        ],
+        "aliases_en": [
+          "OCT Bay"
+        ],
         "address_zh": "深圳市南山区沙河街道滨海大道2008号",
         "address_en": null,
         "district_zh": "南山区",
@@ -9043,7 +9057,21 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市交通局和场所资料核对滨海大道2008号滨水商业街区，高德同址同主体。时段复核：交通部门核对曲水湾片区；滨水步行、商场和单独售票设施未见同一时刻表"
+      "review_note": "市交通局和场所资料核对滨海大道2008号滨水商业街区，高德同址同主体。时段复核：交通部门核对曲水湾片区；滨水步行、商场和单独售票设施未见同一时刻表",
+      "alias_evidence": [
+        {
+          "alias": "歡樂海岸",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q25101738",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "OCT Bay",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q25101738",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_sz_huanlegangwan",
@@ -19394,8 +19422,12 @@
         "tier": "main",
         "name_zh": "深圳科学技术馆",
         "name_en": "Shenzhen Science and Technology Museum",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "深圳科学技术馆（新馆）"
+        ],
+        "aliases_en": [
+          "Shenzhen Science & Technology Museum"
+        ],
         "address_zh": "深圳市光明区光辉大道8号",
         "address_en": null,
         "district_zh": "光明区",
@@ -19487,7 +19519,21 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市科协与馆方答复核对光辉大道8号、地铁连廊与购票，高德精确。时段复核：光明区八月公告确认周末和节假日延至18:00；购票及最后入馆按馆方当日公告"
+      "review_note": "市科协与馆方答复核对光辉大道8号、地铁连廊与购票，高德精确。时段复核：光明区八月公告确认周末和节假日延至18:00；购票及最后入馆按馆方当日公告",
+      "alias_evidence": [
+        {
+          "alias": "深圳科学技术馆（新馆）",
+          "lang": "zh",
+          "url": "https://www.szlh.gov.cn/zmhd/wdzsk/content/post_12242353.html",
+          "kind": "official"
+        },
+        {
+          "alias": "Shenzhen Science & Technology Museum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q134578940",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_sz_sz_tianwentai",

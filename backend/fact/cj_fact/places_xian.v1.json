@@ -9,8 +9,14 @@
       "tier": "main",
       "name_zh": "西安半坡博物馆",
       "name_en": "Xi'an Banpo Museum",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "西安半坡博物館",
+        "半坡博物馆"
+      ],
+      "aliases_en": [
+        "Xian Banpo Museum",
+        "Xi'an Banpo Bowuguan"
+      ],
       "address_zh": "灞桥区半坡路155号",
       "address_en": null,
       "district_zh": "灞桥区",
@@ -75,8 +81,12 @@
       "tier": "main",
       "name_zh": "西安碑林博物馆",
       "name_en": "Xi'an Beilin Museum",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "西安碑林"
+      ],
+      "aliases_en": [
+        "Xi'an Stele Forest Museum"
+      ],
       "address_zh": "碑林区三学街15号",
       "address_en": "15 Sanxue Street, Beilin District, Xi’an",
       "district_zh": "碑林区",
@@ -387,7 +397,9 @@
       "name_zh": "大唐不夜城",
       "name_en": "Grand Tang All Day Mall",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Great Tang All Day Mall"
+      ],
       "address_zh": "雁塔区曲江新区雁塔南路428号",
       "address_en": null,
       "district_zh": "雁塔区",
@@ -449,7 +461,9 @@
       "tier": "main",
       "name_zh": "大唐芙蓉园",
       "name_en": "Tang Paradise",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "芙蓉园"
+      ],
       "aliases_en": [],
       "address_zh": "陕西省西安市雁塔区曲江新区芙蓉西路99号",
       "address_en": null,
@@ -1044,8 +1058,15 @@
       "tier": "main",
       "name_zh": "华清宫",
       "name_en": "Huaqing Palace",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "华清宫遗址",
+        "华清池",
+        "華清池"
+      ],
+      "aliases_en": [
+        "Huaqing Chi",
+        "Huaqing Pool"
+      ],
       "address_zh": "陕西省西安市临潼区华清路38号",
       "address_en": null,
       "district_zh": "临潼区",
@@ -1516,8 +1537,12 @@
       "tier": "main",
       "name_zh": "陕西历史博物馆（小寨馆）",
       "name_en": "Shaanxi History Museum (Xiaozhai)",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "陝西歷史博物館"
+      ],
+      "aliases_en": [
+        "Shaanxi History Museum"
+      ],
       "address_zh": "雁塔区小寨东路91号",
       "address_en": null,
       "district_zh": "雁塔区",
@@ -1706,7 +1731,9 @@
       "aliases_zh": [
         "西安博物院（小雁塔）"
       ],
-      "aliases_en": [],
+      "aliases_en": [
+        "Xi'an Museum"
+      ],
       "address_zh": "碑林区友谊西路72号",
       "address_en": null,
       "district_zh": "碑林区",
