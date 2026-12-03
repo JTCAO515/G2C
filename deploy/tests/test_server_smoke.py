@@ -290,7 +290,7 @@ def test_smoke_keeps_the_original_short_prompts():
 
 
 @pytest.mark.parametrize(('reason', 'expected'), [
-    ('http_503', 'FAIL'), ('http_timeout', 'FAIL'), ('required_answer_missing', 'FAIL'),
+    ('http_503', 'FAIL'), ('http_502', 'FAIL'), ('http_timeout', 'FAIL'), ('required_answer_missing', 'FAIL'),
     ('message_write_outcome', 'FAIL'), ('http_429', 'HOLD'), ('unbound_message_ack', 'HOLD'),
     ('translation_receipt_unknown', 'HOLD'),
 ])
