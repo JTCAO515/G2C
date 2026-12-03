@@ -30,6 +30,9 @@ struct LioChatHomeView: View {
     @Environment(LioRouter.self) private var router: LioRouter?
     @LioNationalityBinding private var nationality
     @State private var trip: TripRead?
+    /// #2328: the lion's pose; a shortcut tap changes it and makes the lion hop.
+    @State private var pose: LioChatHomePose = .hello
+    @State private var hops = 0
 
     private struct TripRead {
         let model: LioTripHomeModel
@@ -59,11 +62,11 @@ struct LioChatHomeView: View {
                 if let now = context?.now {
                     LioNowStrip(copy: now, action: openTrip)
                 }
-                greeting
+                LioChatHomeLion(pose: pose, hops: hops, language: language)
+                shortcuts
                 if let context {
                     ideas(city: context.ideaCity)
                 }
-                shortcuts
             }
         }
         .task(id: Refresh(store: tripStore?.id, tab: router?.tab, active: scenePhase == .active, language: language)) {
@@ -95,60 +98,46 @@ struct LioChatHomeView: View {
         return (now, now == nil ? "beijing" : city?.id)
     }
 
-    private var greeting: some View {
-        let title = language.text("Hi, I'm Lio.", "你好，我是 Lio")
-        let subtitle = language.text("Where are you headed?", "这次想去哪儿？")
-        return VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-            Text(title)
-                .lioTypeface(language == .chinese ? .hanziTitle : .displayEN)
-                .foregroundStyle(LioTheme.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text(subtitle)
-                .lioTypeface(.secondary)
-                .foregroundStyle(LioTheme.inkSecondary)
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("lio.opening")
-        .contextMenu {
-            Button {
-                UIPasteboard.general.string = title + "\n" + subtitle
-            } label: {
-                Label(language.text("Copy", "复制"), systemImage: "doc.on.doc")
-            }
-            .accessibilityIdentifier("lio.copy.opening")
-        }
-    }
-
     @ViewBuilder private func ideas(city: String?) -> some View {
         let cards = LioChatIdea.cards(city: city)
         if !cards.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
-                    ForEach(cards) { idea in
-                        LioIdeaCard(idea: idea, language: language, useDraft: useDraft)
-                    }
+            // #2328: ideas are lines of text; the lion is the picture.
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                ForEach(cards.prefix(3)) { idea in
+                    LioIdeaLine(idea: idea, language: language, useDraft: useDraft)
                 }
             }
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("lio.chat-home.ideas")
         }
     }
 
     private var shortcuts: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: LioTheme.Spacing.xs) {
+        HStack(spacing: LioTheme.Spacing.xs) {
                 ForEach(Shortcut.allCases, id: \.rawValue) { shortcut in
                     let label = shortcut.label.text(language)
+                    let selected = pose == shortcut.pose
                     Button {
+                        pose = shortcut.pose
+                        hops += 1
                         useDraft(shortcut.prefix.text(language))
                     } label: {
-                        HStack(spacing: LioTheme.Spacing.xxs) {
-                            LioGlyphBadge(shortcut.glyph, size: .compact)
+                        VStack(spacing: LioTheme.Spacing.xxs) {
+                            shortcutFigure(shortcut)
+                                .frame(width: LioTheme.ChatHomeLion.shortcutSide, height: LioTheme.ChatHomeLion.shortcutSide)
+                                .accessibilityHidden(true)
                             Text(label).lioTypeface(.meta).foregroundStyle(LioTheme.ink)
+                                .lineLimit(1).minimumScaleFactor(0.8)
                         }
-                        .padding(.horizontal, LioTheme.Spacing.xs)
-                        .frame(minWidth: 44, minHeight: 44)
-                        .fixedSize(horizontal: true, vertical: false)
+                        .padding(.vertical, LioTheme.Spacing.xs)
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                        .overlay {
+                            if selected {
+                                RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+                                    .strokeBorder(LioTheme.vermilion, lineWidth: LioTheme.GlyphBadge.stroke)
+                            }
+                        }
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
@@ -157,7 +146,15 @@ struct LioChatHomeView: View {
                                                      "填入开头，补充问题后自行发送。"))
                     .accessibilityIdentifier("lio.example.\(shortcut.rawValue)")
                 }
-            }
+        }
+    }
+
+    /// The shortcut's own little lion; without the bundled sticker, its category pictogram.
+    @ViewBuilder private func shortcutFigure(_ shortcut: Shortcut) -> some View {
+        if let image = LioRedesignAssets.image(id: shortcut.pose.assetID) {
+            image.resizable().scaledToFit()
+        } else {
+            LioGlyphBadge(shortcut.glyph, size: .header)
         }
     }
 
@@ -170,6 +167,15 @@ struct LioChatHomeView: View {
             case .go: "行"
             case .see: "游"
             case .stay: "住"
+            }
+        }
+
+        var pose: LioChatHomePose {
+            switch self {
+            case .eat: .eat
+            case .go: .walk
+            case .see: .photo
+            case .stay: .night
             }
         }
 
