@@ -42,7 +42,13 @@ class OriginalMemoryInputChecks(unittest.TestCase):
                 self.assertTrue(consumes_sources(json.dumps(envelope).encode(), original, refs))
                 quote = dict(envelope, messages=[dict(role='user', content=self.memory()['content'])])
                 self.assertFalse(consumes_sources(json.dumps(quote).encode(), self.memory()['content'], refs))
+        # #2299: a DeepSeek answer records its own registered supplier; any other pair stays unknown.
+        deepseek = dict(lio, endpoint='https://api.deepseek.com', model='deepseek-flash')
+        self.assertTrue(consumes_sources(json.dumps(deepseek).encode(), original, refs))
         for unknown in (
+            dict(lio, model='deepseek-flash'),
+            dict(deepseek, model='qwen3.8-flash'),
+            dict(deepseek, endpoint='https://api.deepseek.com/v1'),
             dict(lio, native_turn_profile='unknown'),
             dict(lio, answer_format_profile='unknown'),
             dict(lio, synthetic_only=1),
