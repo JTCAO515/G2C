@@ -1,8 +1,32 @@
 import Link from 'next/link';
+import { SCENARIOS } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
 import { harnessMap, type PairedResult } from '@/lib/harness';
 import { harnessNow, queuePromptTrial } from '../../actions';
 import { fmt, when } from '../../ui';
+
+const blocks = harnessMap.prompt_blocks.filter((block) => block.in_lab_zh || block.in_lab_en);
+
+function ExperimentVariant({ alternate = false }: { alternate?: boolean }) {
+  const suffix = alternate ? '_b' : '';
+  return (
+    <fieldset className="experiment-variant">
+      <legend>{alternate ? '变体 B（可选）' : '变体 A'}</legend>
+      <label className="field">名称<input name={`title${suffix}`} type="text" maxLength={120} required={!alternate} /></label>
+      <div className="row">
+        <label className="field">Harness 提示词块
+          <select name={`block${suffix}`} defaultValue="OPENING">
+            {blocks.map((block) => <option value={block.name} key={block.name}>{block.name}{block.invariant ? '（仅追加）' : ''}</option>)}
+          </select>
+        </label>
+        <label className="field">改法
+          <select name={`kind${suffix}`}><option value="prompt_append">追加</option><option value="prompt_replace">整块替换</option></select>
+        </label>
+      </div>
+      <label className="field">提示词、结构或 Skill 指令<textarea name={`new_text${suffix}`} maxLength={4000} required={!alternate} /></label>
+    </fieldset>
+  );
+}
 
 const STATUS: Record<string, [string, string]> = {
   analyzing: ['分析中', 'warn'],
@@ -11,8 +35,9 @@ const STATUS: Record<string, [string, string]> = {
   failed: ['失败', 'bad'],
 };
 
-export default async function HarnessPage({ searchParams }: { searchParams: Promise<{ prompt_error?: string }> }) {
-  const [settings, reports, tests, rounds, requested, lastMark, params] = await Promise.all([
+export default async function HarnessPage({ searchParams }: { searchParams: Promise<{ prompt_error?: string; question?: string }> }) {
+  const params = await searchParams;
+  const [settings, reports, tests, rounds, requested, lastMark, questions] = await Promise.all([
     getSettings(),
     q<{ id: string; status: string; trigger: string; window_rounds: number; summary: string | null; error: string | null; created_at: string; synthesizer: string | null; items: number; adopted: number; rejected: number; pending: number }>(
     `select r.id, r.status, r.trigger, r.window_rounds, r.summary, r.error, r.created_at, r.synthesizer,
@@ -26,7 +51,9 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
     one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`),
     one(`select key from settings where key = 'harness:requested'`),
     one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' and trigger <> 'manual_prompt' order by created_at desc limit 1`),
-    searchParams,
+    q<{ id: string; turns: string[]; scenario: string; locale: string }>(
+      `select id, turns, scenario, locale from questions where status = 'active'
+       order by (id = $1) desc, priority desc, created_at desc limit 150`, [params.question ?? '']),
   ]);
   const sinceLast = (rounds?.value ?? 0) - (lastMark?.round_mark ?? 0);
 
@@ -46,24 +73,21 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
       </div>
 
       <section className="card workbench-prompt" id="prompt-trial" aria-labelledby="prompt-trial-title">
-        <h2 id="prompt-trial-title">试一条提示词</h2>
-        <p className="small muted">改一个提示词块，和当前 Lio 用同一模型、同一题、同一批裁判比较。</p>
+        <h2 id="prompt-trial-title">做一次 Harness 对照</h2>
+        <p className="small muted">现役为基线。A、B 各改一个块，可以比较提示词、回答结构或 Skill 指令。涉及真实工具和事实注入的方案交给 G2C 实现验收。</p>
         {params.prompt_error && <div className="notice" role="alert">{params.prompt_error}</div>}
         <form action={queuePromptTrial} className="grid">
-          <label className="field">实验名称<input name="title" type="text" maxLength={120} required /></label>
-          <div className="row">
-            <label className="field">提示词块
-              <select name="block" required>
-                {harnessMap.prompt_blocks.filter((b) => b.in_lab_zh || b.in_lab_en).map((b) => (
-                  <option value={b.name} key={b.name}>{b.name}{b.invariant ? '（仅追加）' : ''}</option>
-                ))}
-              </select>
-            </label>
-            <label className="field">改动方式
-              <select name="kind"><option value="prompt_append">追加</option><option value="prompt_replace">整块替换</option></select>
-            </label>
-          </div>
-          <label className="field">提示词文字<textarea name="new_text" maxLength={4000} required /></label>
+          <label className="field">对照题目
+            <select name="question_id" defaultValue={questions.some((question) => question.id === params.question) ? params.question : ''}>
+              <option value="">随题库轮转，验证普遍效果</option>
+              {questions.map((question) => (
+                <option key={question.id} value={question.id}>
+                  {SCENARIOS[question.scenario] ?? question.scenario} · {question.locale.toUpperCase()} · {question.turns.join(' → ').slice(0, 100)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="experiment-variants"><ExperimentVariant /><ExperimentVariant alternate /></div>
           <div><button type="submit" className="primary">加入配对实验</button></div>
         </form>
       </section>

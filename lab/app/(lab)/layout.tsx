@@ -20,7 +20,7 @@ export default async function LabLayout({ children }: { children: React.ReactNod
     { href: '/review', label: `抽查${queue?.n ? `（${queue.n}）` : ''}`, hint: '待人工复核的对战' },
     { href: '/questions', label: '题库', hint: '题目、出题与批量导入' },
     { href: '/contestants', label: '选手', hint: '选手配置与提示词版本' },
-    { href: '/routing', label: '模型路由', hint: '各题型的模型表现' },
+    { href: '/routing', label: '模型评分卡', hint: '质量、稳定性、速度和费用对比' },
     { href: '/speed', label: '速度与费用', hint: '各模型的首字、单轮耗时与单次费用' },
     { href: '/trials', label: '回答格式', hint: '格式与思考深度的配对实验' },
     { href: '/decision', label: '意图识别', hint: '意图识别对照与历史实验' },

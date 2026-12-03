@@ -35,7 +35,9 @@ export const FINISHED_PAIR = `r.status = 'done'
 
 export const HARNESS_PAIRS = `
   with pairs as (
-    select r.id, r.created_at, ${PAIRED_SCORES}, jury.tj, jury.bj, a.latency_ms - b.latency_ms as latency_delta
+    select r.id, r.question_id, r.created_at, ${PAIRED_SCORES}, jury.tj, jury.bj,
+      (jury.tdims->>'accuracy')::double precision - (jury.bdims->>'accuracy')::double precision as accuracy_delta,
+      (jury.tdims->>'format')::double precision - (jury.bdims->>'format')::double precision as format_delta, a.latency_ms - b.latency_ms as latency_delta
     from answers a
     join rounds r on r.id = a.round_id
     join answers b on b.round_id = r.id and b.contestant_id = $2
@@ -51,7 +53,10 @@ export const HARNESS_PAIRS = `
       end
       and (c.trial is distinct from 'depth' or a.prompt_id = c.prompt_id)
   )
-  select count(*)::int as n, avg(tc - bc) as delta, avg(tj - bj) as jury_delta,
+  select count(*)::int as n, count(distinct question_id)::int as distinct_questions,
+    count(*) filter (where tc > bc)::int as wins, count(*) filter (where tc < bc)::int as losses,
+    avg(accuracy_delta) as accuracy_delta, avg(format_delta) as format_delta,
+    avg(tc - bc) as delta, avg(tj - bj) as jury_delta,
     avg(tc) as composite, avg(bc) as base, avg(latency_delta)::double precision as latency_delta,
     array(select id from pairs order by created_at desc, id desc limit 3) as sample_rounds
   from pairs`;

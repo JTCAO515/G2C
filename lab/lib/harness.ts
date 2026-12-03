@@ -6,7 +6,7 @@ import map from '../data/harness-snapshot.json';
 import { CHECK_CATALOG } from './checks';
 import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
-import { available, callModel, parseJsonObject, vendorOf } from './models';
+import { available, callModel, fakeMode, parseJsonObject, vendorOf } from './models';
 import { applyChange, isPromptChange, parseSkillDraft, type Change, type SkillDraft } from './harness-change';
 import { HARNESS_PAIRS } from './paired-evidence';
 import { thinkingMode } from './providers';
@@ -30,9 +30,9 @@ export type ItemExample = {
   judges?: { model: string; reason: string; fact?: string }[];
 };
 /** What makes an item concrete: where it applies, real examples, how to build it, how to accept it. */
-export type ItemDetails = { scope?: string; examples?: ItemExample[]; steps?: string[]; metric?: Metric; before?: string | null; skill?: SkillDraft };
+export type ItemDetails = { scope?: string; examples?: ItemExample[]; steps?: string[]; metric?: Metric; before?: string | null; skill?: SkillDraft; question_id?: string };
 export type HarnessReport = {
-  id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence_md: string | null;
+  id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence?: { data_mode?: 'fake' | 'real'; source_commit?: string } | null; evidence_md: string | null;
   drafts: { model: string; text: string; error?: string }[] | null; summary: string | null; synthesizer: string | null;
   error: string | null; created_at: string; finished_at: string | null; synth_errors: { model: string; error: string }[] | null;
 };
@@ -51,6 +51,11 @@ export type PairedResult = {
   base: number | null;
   latency_delta: number | null;
   sample_rounds?: string[];
+  distinct_questions?: number;
+  wins?: number;
+  losses?: number;
+  accuracy_delta?: number | null;
+  format_delta?: number | null;
 };
 
 const n0 = (v: unknown) => (v === null || v === undefined ? null : Number(v));
@@ -63,6 +68,8 @@ export async function paired(contestantId: string): Promise<PairedResult> {
   return {
     n: Number(row?.n ?? 0), delta: n0(row?.delta), jury_delta: n0(row?.jury_delta), composite: n0(row?.composite),
     base: n0(row?.base), latency_delta: n0(row?.latency_delta), sample_rounds: row?.sample_rounds ?? [],
+    distinct_questions: row?.distinct_questions ?? 0, wins: row?.wins ?? 0, losses: row?.losses ?? 0,
+    accuracy_delta: n0(row?.accuracy_delta), format_delta: n0(row?.format_delta),
   };
 }
 
@@ -262,7 +269,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.n ? `（${p.test_result.sample_rounds ? '同裁判配对' : '历史配对'} ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
     : '这是第一份。'));
 
-  const data = { rounds: roundCount, board, gaps, checks, worst: worst.map((w) => w.round_id) };
+  const data = { data_mode: fakeMode() ? 'fake' : 'real', source_commit: harnessMap.source_commit, rounds: roundCount, board, gaps, checks, worst: worst.map((w) => w.round_id) };
   return { data, markdown: md.join('\n\n'), rounds: roundCount };
 }
 
@@ -510,12 +517,24 @@ export async function synthesize(settings: Settings, id: string): Promise<string
 // ---------- lab tests of prompt-block items ----------
 /** Finish tests that have enough paired rounds and start queued ones while there is room. */
 export async function runTests(settings: Settings): Promise<string[]> {
+  const key = 'harness-test-lease';
+  if (!(await acquire(RUN_LIMIT_MS + 30_000, key))) return [];
+  try {
+    return await updateTests(settings);
+  } finally {
+    await release(key);
+  }
+}
+
+async function updateTests(settings: Settings): Promise<string[]> {
   const notes: string[] = [];
   const base = await one<{ model: string; thinking: boolean; depth: string | null; prompt_id: string; text_zh: string; text_en: string }>(
     `select c.model, c.thinking, c.depth, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
   if (!base) return notes;
-  const running = await q<{ id: string; contestant_id: string; title: string }>(
-    `select id, contestant_id, title from harness_items where test_status = 'running'`);
+  const running = await q<{ id: string; contestant_id: string; title: string; target_inactive: boolean }>(
+    `select i.id, i.contestant_id, i.title,
+       i.details->>'question_id' is not null and q.status is distinct from 'active' as target_inactive
+     from harness_items i left join questions q on q.id = i.details->>'question_id' where i.test_status = 'running'`);
   let active = 0;
   for (const item of running) {
     // The live prompt moved on (a new repo prompt, or the live model changed) since this test was built: its
@@ -531,10 +550,10 @@ export async function runTests(settings: Settings): Promise<string[]> {
     }
     const result = await paired(item.contestant_id);
     const contestant = await one<{ enabled: boolean }>(`select enabled from contestants where id = $1`, [item.contestant_id]);
-    if (result.n >= settings.harnessTestRounds || !contestant?.enabled) {
+    if (result.n >= settings.harnessTestRounds || item.target_inactive || !contestant?.enabled) {
       await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
       await q(`update harness_items set test_status = 'done', test_result = $2::jsonb, test_note = $3 where id = $1`,
-        [item.id, json(result), contestant?.enabled ? null : '测试选手被手动停用，按停用时的数据计']);
+        [item.id, json(result), item.target_inactive ? '指定题目已停用，按当前数据计' : contestant?.enabled ? null : '测试选手被手动停用，按停用时的数据计']);
       notes.push(`${item.title}：配对 ${result.n} 轮，${result.delta === null ? '—' : `${result.delta >= 0 ? '+' : ''}${r1(result.delta)}`}`);
       await logEvent('harness', `harness 实测结束：${item.title.slice(0, 60)}，配对 ${result.n} 轮，综合 ${result.delta === null ? '—' : `${result.delta >= 0 ? '+' : ''}${r1(result.delta)}`}`, item.id);
     } else {
@@ -543,28 +562,70 @@ export async function runTests(settings: Settings): Promise<string[]> {
     }
   }
   if (active >= settings.maxHarnessTests) return notes;
-  const queued = await q<HarnessItem>(
-    `select i.* from harness_items i join harness_reports r on r.id = i.report_id
-     where i.test_status = 'queued' and i.decision <> 'reject' order by (r.trigger = 'manual_prompt') desc, r.created_at desc, i.idx limit 20`);
+  const queued = await q<HarnessItem & { trigger: string }>(
+    `select i.*, r.trigger from harness_items i join harness_reports r on r.id = i.report_id
+     where i.test_status = 'queued' and i.decision <> 'reject' and r.status = 'ready'
+     order by (r.trigger = 'manual_prompt') desc, r.created_at desc, r.id, i.idx`);
+  const manualGroups = new Map<string, HarnessItem[]>();
+  for (const item of queued) {
+    if (item.trigger !== 'manual_prompt') continue;
+    const group = manualGroups.get(item.report_id) ?? [];
+    group.push(item);
+    manualGroups.set(item.report_id, group);
+  }
+  const handled = new Set<string>();
   for (const item of queued) {
     if (active >= settings.maxHarnessTests) break;
-    const applied = applyChange(item.change ?? { kind: '' }, base, harnessMap.prompt_blocks, invariants);
-    if ('error' in applied) {
-      await q(`update harness_items set test_status = 'invalid', test_note = $2 where id = $1`, [item.id, applied.error]);
+    const related = manualGroups.get(item.report_id) ?? [item];
+    if (handled.has(item.id)) continue;
+    for (const member of related) handled.add(member.id);
+    if (active + related.length > settings.maxHarnessTests) continue;
+    const prepared = related.map((candidate) => ({
+      candidate,
+      applied: applyChange(candidate.change ?? { kind: '' }, base, harnessMap.prompt_blocks, invariants),
+    }));
+    const invalid = prepared.find((entry) => 'error' in entry.applied);
+    if (invalid && 'error' in invalid.applied) {
+      await q(`update harness_items set test_status = 'invalid', test_note = $2 where id = any($1::text[]) and test_status = 'queued'`,
+        [related.map((candidate) => candidate.id), `${invalid.candidate.title}：${invalid.applied.error}`]);
       continue;
     }
-    const promptId = newId('p');
-    await q(`insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes) values ($1,$2,$3,$4,$5,$6,$7::jsonb)`,
-      [promptId, base.prompt_id, applied.zh, applied.en, `harness:${item.report_id}`, `harness 建议：${item.title}`, json([`${item.change?.kind} ${item.change?.block}`])]);
-    const contestantId = newId('h');
-    await q(
-      `insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id, harness_item)
-       values ($1,$2,$3,$4,$5,$6,'prod',0,$7,$8)`,
-      [contestantId, `harness 实测：${item.title.slice(0, 40)}`, base.model, base.thinking, base.depth, promptId, BASE, item.id],
+
+    const variants = prepared.flatMap(({ candidate, applied }) => {
+      if ('error' in applied) return [];
+      return [{
+        item_id: candidate.id, prompt_id: newId('p'), contestant_id: newId('h'),
+        text_zh: applied.zh, text_en: applied.en, prompt_author: `harness:${candidate.report_id}`,
+        label: `harness 实测：${candidate.title.slice(0, 40)}`,
+        changes: [`${candidate.change?.kind} ${candidate.change?.block}`],
+      }];
+    });
+    // Make every variant visible together. A simultaneous tick cannot see half of a manual A/B test.
+    const started = await q<{ id: string }>(
+      `with proposed as (
+         select v.* from jsonb_to_recordset($1::jsonb) as v(
+           item_id text, prompt_id text, contestant_id text, text_zh text, text_en text, prompt_author text, label text, changes jsonb)
+       ), eligible as (
+         select p.* from proposed p join harness_items i on i.id = p.item_id
+         where i.test_status = 'queued' and i.decision <> 'reject' for update of i
+       ), prompts_created as (
+         insert into prompts (id, parent_id, text_zh, text_en, author, rationale, changes)
+         select prompt_id, $2, text_zh, text_en, prompt_author, label, changes
+         from eligible where (select count(*) from eligible) = (select count(*) from proposed)
+         returning id
+       ), seats as (
+         insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id, harness_item)
+         select e.contestant_id, e.label, $3, $4, $5, p.id, 'prod', 0, $6, e.item_id
+         from eligible e join prompts_created p on p.id = e.prompt_id returning id, prompt_id, harness_item
+       )
+       update harness_items i set test_status = 'running', contestant_id = s.id, prompt_id = s.prompt_id
+       from seats s where s.harness_item = i.id returning i.id`,
+      [json(variants), base.prompt_id, base.model, base.thinking, base.depth, BASE],
     );
-    await q(`update harness_items set test_status = 'running', contestant_id = $2, prompt_id = $3 where id = $1`, [item.id, contestantId, promptId]);
-    await logEvent('harness', `harness 实测开始：${item.title.slice(0, 60)}`, contestantId);
-    active++;
+    if (started.length) {
+      await logEvent('harness', `harness 实测开始：${related.map((candidate) => candidate.title.slice(0, 40)).join('、')}`, item.report_id);
+      active += started.length;
+    }
   }
   return notes;
 }
@@ -598,21 +659,41 @@ export async function harnessRun(settings: Settings): Promise<string | null> {
   }
 }
 
-export async function queueManualPrompt(title: string, change: Change): Promise<{ id: string } | { error: string }> {
-  const base = await one<{ text_zh: string; text_en: string }>(
-    `select p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
+export async function queueManualPrompt(
+  variants: { title: string; change: Change }[],
+  questionId: string | null,
+): Promise<{ id: string } | { error: string }> {
+  const [base, question, settings] = await Promise.all([
+    one<{ text_zh: string; text_en: string }>(
+      `select p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]),
+    questionId ? one<{ id: string }>(`select id from questions where id = $1 and status = 'active'`, [questionId]) : null,
+    getSettings(),
+  ]);
   if (!base) return { error: '现役提示词暂不可用' };
-  const applied = applyChange(change, base, harnessMap.prompt_blocks, invariants);
-  if ('error' in applied) return applied;
+  if (questionId && !question) return { error: '指定题目已停用或不存在' };
+  if (variants.length > settings.maxHarnessTests) return { error: '设置中的同时实测名额不足，请增加名额后提交。' };
+  const seen = new Set<string>();
+  for (const variant of variants) {
+    const applied = applyChange(variant.change, base, harnessMap.prompt_blocks, invariants);
+    if ('error' in applied) return { error: `${variant.title}：${applied.error}` };
+    const rendered = json(applied);
+    if (seen.has(rendered)) return { error: '两个变体生成了相同的提示词，请修改其中一个。' };
+    seen.add(rendered);
+  }
   const id = newId('hr');
+  const items = await Promise.all(variants.map(async ({ title, change }, index) => ({
+    id: newId('hi'), idx: index + 1, title, change,
+    details: { ...await itemDetails({ area: 'prompt', title, change }), question_id: questionId ?? undefined },
+  })));
   await q(
     `with report as (
-       insert into harness_reports (id, status, trigger, summary, finished_at)
-       values ($1, 'ready', 'manual_prompt', '手动提示词实验', now()) returning id
+       insert into harness_reports (id, status, trigger, summary, finished_at, evidence)
+       values ($1, 'ready', 'manual_prompt', '手动 Harness 对照', now(), $3::jsonb) returning id
      )
-     insert into harness_items (id, report_id, idx, area, title, change, test_status, details)
-     select $2, report.id, 1, 'prompt', $3, $4::jsonb, 'queued', $5::jsonb from report`,
-    [id, newId('hi'), title, json(change), json(await itemDetails({ area: 'prompt', title, change }))],
+     insert into harness_items (id, report_id, idx, area, title, change, test_status, details, target)
+     select item.id, report.id, item.idx, 'prompt', item.title, item.change, 'queued', item.details, $4::jsonb
+     from report cross join jsonb_to_recordset($2::jsonb) as item(id text, idx int, title text, change jsonb, details jsonb)`,
+    [id, json(items), json({ data_mode: fakeMode() ? 'fake' : 'real', source_commit: harnessMap.source_commit }), json([harnessMap.prompt_file])],
   );
   return { id };
 }
@@ -636,6 +717,44 @@ export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | '
   }
 }
 
+export async function exportAgentPacket(id: string, opts: { all?: boolean; origin?: string } = {}) {
+  const [report, items] = await Promise.all([
+    one<HarnessReport>(`select * from harness_reports where id = $1`, [id]),
+    q<HarnessItem & { baseline_prompt_id: string | null }>(
+      `select i.*, p.parent_id as baseline_prompt_id from harness_items i
+       left join prompts p on p.id = i.prompt_id where i.report_id = $1 order by i.idx`, [id]),
+  ]);
+  if (!report) return null;
+  return {
+    version: 1,
+    report_id: id,
+    status: report.status,
+    created_at: report.created_at,
+    created_from: report.trigger,
+    repository: 'JTCAO515/G2C',
+    lab_url: opts.origin ? `${opts.origin}/harness/${id}` : null,
+    review_scope: opts.all ? 'all_non_rejected' : 'adopted_only',
+    evidence: {
+      mode: report.evidence?.data_mode ?? 'unknown',
+      snapshot_commit: report.evidence?.source_commit ?? null,
+      completed_rounds_in_window: report.window_rounds,
+      summary: report.summary,
+      supporting_markdown: report.evidence_md,
+    },
+    items: items.filter((item) => opts.all ? item.decision !== 'reject' : item.decision === 'adopt').map((item) => ({
+      id: item.id, title: item.title, area: item.area, decision: item.decision, note: item.note,
+      problem: item.problem, impact: item.details?.scope, evidence: item.evidence,
+      change: item.change, before: item.details?.before, target_files: item.target ?? [],
+      steps: item.details?.steps ?? [], expected: item.expected, risks: item.risk,
+      acceptance: item.details?.metric ?? null, regression_test: item.test, skill: item.details?.skill,
+      question_id: item.details?.question_id ?? null, examples: item.details?.examples ?? [],
+      baseline_prompt_id: item.baseline_prompt_id, experiment_prompt_id: item.prompt_id,
+      lab_test: { status: item.test_status, note: item.test_note, result: item.test_result },
+      product_validation: 'unrun',
+    })),
+  };
+}
+
 export async function exportMarkdown(id: string, opts: { all?: boolean; origin?: string } = {}): Promise<string | null> {
   const [report, items, settings] = await Promise.all([
     one<HarnessReport>(`select * from harness_reports where id = $1`, [id]),
@@ -648,15 +767,16 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
   const rejected = items.filter((i) => i.decision === 'reject');
   const date = new Date(report.created_at).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
   const out: string[] = [
-    `# Lio harness 改进单 ${report.id}`,
-    `来源：Lio Lab${opts.origin ? `（${opts.origin}/harness/${report.id}）` : ''}，${date} 生成；数据窗口最近 ${report.window_rounds} 轮；工作台提示词基线来自仓库提交 ${harnessMap.source_commit.slice(0, 8)}（${harnessMap.prompt_file}，flat 版式、detailed）。汇总模型 ${report.synthesizer ?? '—'}，分析师 ${(report.drafts ?? []).filter((d) => !d.error).map((d) => d.model).join('、')}。`,
-    '## 给 Claude 的说明',
+    `# Lio Harness 改进单 ${report.id}`,
+    `来源：Lio Lab${opts.origin ? `（${opts.origin}/harness/${report.id}）` : ''}，${date} 生成；数据窗口最近 ${report.window_rounds} 轮；工作台提示词基线记录 ${report.evidence?.source_commit?.slice(0, 8) ?? '历史报告未记录'}（${harnessMap.prompt_file}，flat 版式、detailed）。汇总模型 ${report.synthesizer ?? '—'}，分析师 ${(report.drafts ?? []).filter((d) => !d.error).map((d) => d.model).join('、')}。`,
+    '## 给 Codex / Claude Code 的实现说明',
     [
-      '- 下面每一条是 JT 在 Lio Lab 里确认过的 harness 改动。请在 G2C 仓库按 AGENTS.md 的流程实现：先读最新 origin/main，从 main 开分支，PR 正文第一行写 `Refs #2134`（或对应的票），合并要独立评审。',
+      '- 以条目的决定为准，实施范围限 JT 已采纳的建议。读取当前 G2C 的 AGENTS.md、最新 main 和目标文件，记录实际基线 SHA；评测计划与生产发布按现行仓库门禁处理。',
       '- 先核对每条的“目标文件”和现在 main 上的代码是否还对得上；提示词块的文字以 main 为准，如果块已被改过，按这条的意图重新落到现在的文字上。',
       '- 提示词块在 `backend/message/cj_message/lio_prompt.py`，块名就是模块里的常量名（带 .zh/.en、.flat/.one-screen 的是 dict 的键）。改完跑相关测试（`backend/message/tests`、`backend/cj_api/tests` 里以 lio_ 开头的），再运行 `python3 -B lab/scripts/sync_repo.py` 和 `python3 -B lab/scripts/sync_harness.py` 更新工作台快照，让工作台下一轮用上新基线。',
       '- 工作台实测覆盖回答提示词。新配对结果使用同轮、同裁判、同评分维度，基线固定为实验创建时的提示词。历史配对采用当时的评分口径。',
-      '- 不确定的地方先问 JT，不要扩大改动范围。',
+      '- 先复现问题和核对目标文件，再落最小改动。以相同的题保留原失败和改后证据，另挑几道相似和边界题验证。回报实际差值、失败和未验证项。',
+      `- Lab 本报告的数据来源：${report.evidence?.data_mode ?? '历史报告未记录'}。G2C 工具、真实数据和端到端验收需要在实现后执行。`,
     ].join('\n'),
   ];
   if (report.summary) out.push(`## 报告摘要\n\n${report.summary}`);
@@ -681,6 +801,8 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
       `- 风险：${item.risk ?? ''}`,
       `- 验证方法：${item.test ?? ''}`,
       `- 工作台实测：${testLine(item, testRounds)}`,
+      ...(item.test_result?.distinct_questions === undefined ? [] : [`- 样本：${item.test_result.distinct_questions} 道独立题；胜 ${item.test_result.wins} / 负 ${item.test_result.losses} 轮。`]),
+      ...(item.details?.question_id ? [`- 指定对照题：${item.details.question_id}。泛化验证需补多个问题。`] : []),
       ...(item.test_result?.sample_rounds?.length ? [`- 实测原始轮次：${item.test_result.sample_rounds.map((round) =>
         opts.origin ? `[${round}](${opts.origin}/rounds/${round}?reveal=1)` : `\`${round}\``).join('、')}`] : []),
       `- 提出者：${(item.supported_by ?? []).join('、') || '—'}；把握 ${item.confidence === null ? '—' : Math.round(item.confidence * 100) + '%'}`,

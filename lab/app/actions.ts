@@ -256,14 +256,19 @@ export async function harnessNow() {
 
 export async function queuePromptTrial(form: FormData) {
   await requireAuth();
-  const title = text(form, 'title');
-  const kind = text(form, 'kind');
-  const block = text(form, 'block');
-  const new_text = text(form, 'new_text');
-  if (!title || title.length > 120 || !new_text || new_text.length > 4000 || !['prompt_append', 'prompt_replace'].includes(kind)) {
-    redirect('/harness?prompt_error=' + encodeURIComponent('请填标题和内容，选择追加或替换。'));
+  const variants = [];
+  for (const suffix of ['', '_b']) {
+    const title = text(form, `title${suffix}`);
+    const new_text = text(form, `new_text${suffix}`);
+    const kind = text(form, `kind${suffix}`);
+    const block = text(form, `block${suffix}`);
+    if (suffix && !title && !new_text) continue;
+    if (!title || title.length > 120 || !new_text || new_text.length > 4000 || !['prompt_append', 'prompt_replace'].includes(kind)) {
+      redirect('/harness?prompt_error=' + encodeURIComponent('请填实验名称和内容，选择追加或替换。'));
+    }
+    variants.push({ title, change: { kind, block, new_text } });
   }
-  const result = await queueManualPrompt(title, { kind, block, new_text });
+  const result = await queueManualPrompt(variants, text(form, 'question_id') || null);
   if ('error' in result) redirect('/harness?prompt_error=' + encodeURIComponent(result.error));
   revalidatePath('/harness');
   redirect(`/harness/${result.id}`);

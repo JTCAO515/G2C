@@ -23,7 +23,8 @@ export type CallResult = {
   text: string; inputTokens: number; outputTokens: number; latencyMs: number;
   firstTokenMs: number | null; // until the first answer text arrived; only measured for streamed calls (answers)
   reasoningTokens: number; // part of outputTokens
-  cachedTokens: number; // part of inputTokens
+  cachedTokens: number;
+  finishReason: string | null; // part of inputTokens
 };
 
 export class ModelUnavailable extends Error {}
@@ -104,7 +105,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
       result = {
         // Rough token counts so cost and speed pages have something to show; not real usage.
         text, inputTokens: Math.round((input.system.length + JSON.stringify(input.messages).length) / 3),
-        outputTokens: Math.round(text.length / 2), latencyMs, reasoningTokens: 0, cachedTokens: 0,
+        outputTokens: Math.round(text.length / 2), latencyMs, reasoningTokens: 0, cachedTokens: 0, finishReason: null,
         firstTokenMs: input.purpose === 'answer' ? Math.round(latencyMs * 0.3) : null,
       };
     } else {
@@ -145,6 +146,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         inputTokens: usage.inputTokens ?? 0,
         outputTokens: usage.outputTokens ?? 0,
         latencyMs: Date.now() - started,
+        finishReason: finish,
         firstTokenMs,
         reasoningTokens: usage.outputTokenDetails?.reasoningTokens ?? 0,
         cachedTokens: usage.inputTokenDetails?.cacheReadTokens ?? 0,

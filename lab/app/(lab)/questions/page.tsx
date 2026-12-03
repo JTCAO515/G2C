@@ -7,14 +7,18 @@ import { ScoreTag, Scenario, SOURCE, when } from '../../ui';
 
 const FILTERS = [['', '全部'], ['manual', '我出的'], ['generated', '模型出题'], ['repo', '题库']] as const;
 
-type Search = { source?: string; error?: string; sort?: string; batch?: string; imported?: string; skipped?: string; import_error?: string };
+type Search = { scenario?: string; locale?: string; text?: string; multi?: string; source?: string; error?: string; sort?: string; batch?: string; imported?: string; skipped?: string; import_error?: string };
 
 export default async function Questions({ searchParams }: { searchParams: Promise<Search> }) {
-  const { source = '', error, sort, batch = '', imported, skipped, import_error } = await searchParams;
+  const { source = '', error, sort, batch = '', imported, skipped, import_error, scenario = '', locale = '', text = '', multi } = await searchParams;
   const order = sort === 'weak' ? 'avg_score asc nulls last' : 'created_at desc';
   const [rows, batches] = await Promise.all([
     q<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; runs: number; avg_score: number | null; status: string; created_at: string; why: string | null; reference_answer: string | null; tags: string[] | null; batch: string | null }>(
-      `select * from questions where ($1 = '' or source = $1) and ($2 = '' or batch = $2) order by status = 'active' desc, ${order} limit 300`, [source, batch]),
+      `select * from questions where ($1 = '' or source = $1) and ($2 = '' or batch = $2)
+       and ($3 = '' or scenario = $3) and ($4 = '' or locale = $4)
+       and ($5 = '' or strpos(lower(turns::text), lower($5)) > 0)
+       and (not $6::boolean or jsonb_array_length(turns) > 1)
+       order by status = 'active' desc, ${order} limit 300`, [source, batch, scenario, locale, text.slice(0, 160), multi === '1']),
     q<{ batch: string; n: number; played: number }>(
       `select batch, count(*)::int as n, count(*) filter (where runs > 0)::int as played from questions where batch is not null group by batch`),
   ]);
@@ -22,6 +26,22 @@ export default async function Questions({ searchParams }: { searchParams: Promis
   return (
     <>
       <h1>题库</h1>
+
+      <form method="get" className="card row scorecard-filters">
+        <input type="hidden" name="source" value={source} />
+        <input type="hidden" name="batch" value={batch} />
+        <input type="hidden" name="sort" value={sort ?? ''} />
+        <label className="field">搜索题目<input type="text" name="text" defaultValue={text} maxLength={160} /></label>
+        <label className="field">题型<select name="scenario" defaultValue={scenario}>
+          <option value="">全部题型</option>
+          {Object.entries(SCENARIOS).map(([key, title]) => <option key={key} value={key}>{title}</option>)}
+        </select></label>
+        <label className="field">语言<select name="locale" defaultValue={locale}>
+          <option value="">中英都看</option><option value="zh">中文</option><option value="en">英文</option>
+        </select></label>
+        <label className="pick"><input type="checkbox" name="multi" value="1" defaultChecked={multi === '1'} />仅多轮</label>
+        <div><button type="submit">筛选题库</button></div>
+      </form>
 
       <form action={addQuestion} className="card grid" style={{ gap: 10 }}>
         <b>人工出题</b>

@@ -64,7 +64,7 @@ export default async function Overview() {
           <h1 id="workbench-title">Harness 工作台</h1>
           <p>用游客问答找出 Lio 的问题，试一条提示词，再用证据决定下一步该改哪里。</p>
           <div className="actions">
-            <Link href="/harness#prompt-trial" className="button workbench-primary">试一条提示词</Link>
+            <Link href="/harness#prompt-trial" className="button workbench-primary">做 Harness 对照</Link>
             <form action={harnessNow}><button type="submit">生成改进报告</button></form>
           </div>
         </div>

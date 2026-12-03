@@ -42,7 +42,7 @@ test('both experiment queries require a finished round and shared judge scores',
 
     const harness = await db.query(HARNESS_PAIRS, ['h', 'live']);
     assert.deepEqual(harness.rows, [{
-      n: 1, delta: -25, jury_delta: 40, composite: 30, base: 55, latency_delta: 400, sample_rounds: ['valid'],
+      n: 1, distinct_questions: 1, wins: 0, losses: 1, accuracy_delta: 1, format_delta: null, delta: -25, jury_delta: 40, composite: 30, base: 55, latency_delta: 400, sample_rounds: ['valid'],
     }]);
     const trials = await db.query(FORMAT_DEPTH_PAIRS);
     assert.deepEqual(trials.rows, [{

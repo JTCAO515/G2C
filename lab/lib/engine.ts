@@ -4,7 +4,7 @@
 import type { ModelMessage } from 'ai';
 import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
-import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
+import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { runTests } from './harness';
 import { available, callModel, callsToday, chinaDates, fakeMode, parseJsonObject, pausedModels, vendorOf } from './models';
@@ -79,6 +79,7 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
   const started = Date.now();
   try {
     const roundsSoFar = await counter('rounds');
+    await runTests(settings).catch((error) => report.errors.push(`harness 实测准备失败：${String((error as Error).message ?? error)}`));
     const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
     if (!opts.questionId && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
       try {
@@ -126,18 +127,25 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   const mine = await one<Question>(`select * from questions where status = 'active' and priority > 0 and runs = 0 order by created_at limit 1`);
   if (mine) return mine;
   const roll = Math.random();
-  if (roll < 0.2) {
+  if (roll < 0.3) {
+    const targeted = await one<Question>(
+      `select q.* from harness_items i join questions q on q.id = i.details->>'question_id'
+       where i.test_status = 'running' and q.status = 'active'
+       order by coalesce((i.test_result->>'n')::int, 0), i.created_at limit 1`);
+    if (targeted) return targeted;
+  }
+  if (roll < 0.5) {
     const multiTurn = await one<Question>(
       `select * from questions where status = 'active' and jsonb_array_length(turns) > 1 order by runs asc, random() limit 1`);
     if (multiTurn) return multiTurn;
   }
-  if (roll < 0.5) {
+  if (roll < 0.7) {
     // The weakest questions for the production baseline get replayed so changes show up where they matter.
     // Until something has been played (a fresh database) there is nothing to replay: fall through to the least played.
     const weak = await one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
     if (weak) return weak;
   }
-  if (roll < 0.65) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
+  if (roll < 0.8) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
     .then((x) => x ?? one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`));
   return one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`);
 }
@@ -158,12 +166,16 @@ export async function generateQuestions(settings: Settings, count: number): Prom
   });
   const parsed = parseJsonObject<{ questions: { locale: string; scenario: string; turns: string[]; key_points?: string[][]; why?: string }[] }>(reply.text);
   let added = 0;
-  for (const item of parsed.questions ?? []) {
-    if (!['zh', 'en'].includes(item.locale) || !Array.isArray(item.turns) || !item.turns.length || item.turns.some((t) => typeof t !== 'string' || !t.trim())) continue;
+  for (const item of Array.isArray(parsed.questions) ? parsed.questions.slice(0, count) : []) {
+    if (!item || !['zh', 'en'].includes(item.locale) || !Object.hasOwn(SCENARIOS, item.scenario)
+      || !Array.isArray(item.turns) || item.turns.length < 1 || item.turns.length > 3
+      || item.turns.some((turn) => typeof turn !== 'string' || !turn.trim() || turn.length > 600)
+      || (item.scenario === 'followup' && item.turns.length < 2)) continue;
+    item.turns = item.turns.map((turn) => turn.trim());
     const exists = await one(`select id from questions where turns = $1::jsonb`, [json(item.turns)]);
     if (exists) continue;
     const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const require = (item.key_points ?? []).filter((g) => Array.isArray(g) && g.length).map((g) => g.map((w) => escape(String(w))));
+    const require = (Array.isArray(item.key_points) ? item.key_points : []).filter((g) => Array.isArray(g) && g.length).map((g) => g.map((w) => escape(String(w))));
     await q(
       `insert into questions (id, source, author, locale, scenario, turns, checks, why) values ($1,'generated',$2,$3,$4,$5::jsonb,$6::jsonb,$7)`,
       [newId('q'), model, item.locale, item.scenario, json(item.turns), json(require.length ? { require } : {}), item.why ?? null],
@@ -188,6 +200,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
       system, messages: transcript as ModelMessage[],
       context: { ...question, turnIndex: i, model: contestant.model },
     });
+    if (reply.finishReason === 'length') throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
     transcript.push({ role: 'assistant', content: reply.text });
     latency += reply.latencyMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
     reasoning += reply.reasoningTokens; cached += reply.cachedTokens;
@@ -209,7 +222,12 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const paused = await pausedModels();
   const underLimit = (model: string) => (used.get(model) ?? 0) < callLimit(model, settings);
   const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
-  const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => playable(c.model));
+  const prod = (await q<Contestant>(
+    `select c.* from contestants c left join harness_items i on i.id = c.harness_item
+     where c.enabled and c.grp = 'prod'
+       and (i.details->>'question_id' is null or i.details->>'question_id' = $1)
+     order by c.created_at`, [question.id],
+  )).filter((c) => playable(c.model));
   const ref = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
      where c.enabled and c.grp = 'ref' group by c.id order by count(a.id) asc, random()`,

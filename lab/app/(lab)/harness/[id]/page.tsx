@@ -3,8 +3,9 @@ import { notFound } from 'next/navigation';
 import { getSettings, one, q } from '@/lib/db';
 import { exportMarkdown, harnessMap, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
 import { HARNESS_AREAS } from '@/lib/prompts';
-import { SCENARIOS } from '@/lib/config';
+import { LIVE_ID, SCENARIOS } from '@/lib/config';
 import { parseJsonObject } from '@/lib/models';
+import { AppReply } from '../../../app-reply';
 import { decideHarnessItem } from '../../../actions';
 import { CopyBox } from '../../../copy-box';
 import { when } from '../../../ui';
@@ -21,6 +22,16 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
   ]);
   if (!report) notFound();
   const manualPrompt = report.trigger === 'manual_prompt';
+  const commonRound = manualPrompt && items.length ? items[0].test_result?.sample_rounds?.find((round) =>
+    items.every((item) => item.test_result?.sample_rounds?.includes(round))) : undefined;
+  const comparison = commonRound
+    ? await q<{ contestant_id: string; final_text: string; turns: string[] }>(
+      `select a.contestant_id, a.final_text, q.turns from answers a join rounds r on r.id = a.round_id
+       join questions q on q.id = r.question_id where a.round_id = $1 and a.contestant_id = any($2::text[])
+       and a.error is null and a.final_text is not null`,
+      [commonRound, [LIVE_ID, ...items.flatMap((item) => item.contestant_id ? [item.contestant_id] : [])]],
+    ) : [];
+  const displayOrder = [{ id: LIVE_ID, title: '基线' }, ...items.map((item) => ({ id: item.contestant_id, title: item.title }))];
   const adopted = items.filter((i) => i.decision === 'adopt').length;
   const exported = adopted ? exportText : null;
   const findings = (report.drafts ?? []).map((d) => {
@@ -54,12 +65,29 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
         <div className="card" style={{ fontSize: 15, lineHeight: 1.7 }}>{report.summary}</div>
       )}
 
+      {manualPrompt && comparison.length > 0 && (
+        <section className="card" aria-labelledby="comparison-title">
+          <div className="workbench-section-heading">
+            <h2 id="comparison-title">同一轮原答对照</h2>
+            <Link href={`/rounds/${commonRound}?reveal=1`}>查看完整问答和裁判</Link>
+          </div>
+          <p className="small">{comparison[0].turns.join(' → ')}</p>
+          <div className="experiment-variants">
+            {displayOrder.map(({ id: contestantId, title }) => {
+              const answer = comparison.find((row) => row.contestant_id === contestantId);
+              if (!answer) return null;
+              return <div className="experiment-variant" key={contestantId}><strong>{title}</strong><AppReply text={answer.final_text} /></div>;
+            })}
+          </div>
+        </section>
+      )}
+
       {report.status === 'ready' && (
         <>
-          <h2>导出给 Claude</h2>
+          <h2>导出给 Codex / Claude Code</h2>
           <p className="small muted">
-            逐条决定后，把下面的全文复制发给 Claude。导出只含“采纳”的条目，附证据包和实现说明；“不采纳”的会列成“不要做”。
-            也可以打开 <a href={`/api/harness/${id}`} target="_blank" rel="noreferrer">Markdown 原文</a>（<a href={`/api/harness/${id}?download=1`}>下载</a>），
+            逐条决定后，把下面的全文复制给 Codex 或 Claude Code。导出只含“采纳”的条目，附证据包和实现说明；“不采纳”的会列成“不要做”。
+            也可以打开 <a href={`/api/harness/${id}`} target="_blank" rel="noreferrer">Markdown 原文</a>（<a href={`/api/harness/${id}?download=1`}>下载</a>），另可<a href={`/api/harness/${id}?format=json&download=1`}>下载结构化 JSON</a>。
             或 <a href={`/api/harness/${id}?all=1`} target="_blank" rel="noreferrer">导出全部未拒绝的条目</a>。
           </p>
           {exported ? <CopyBox text={exported} /> : <p className="muted small">还没有采纳任何一条。</p>}
@@ -143,6 +171,19 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
                   <span key={round}>　<Link href={`/rounds/${round}?reveal=1`}>实测原答 {index + 1}</Link></span>
                 ))}
               </div>
+              {item.details?.question_id && (
+                <div className="small">
+                  <Link href={`/questions/${item.details.question_id}`}>查看指定题目</Link>
+                  {' · '}同题复测可以看改动方向，泛化效果用题库多题验证。
+                </div>
+              )}
+              {item.test_result?.distinct_questions !== undefined && (
+                <div className="small muted">
+                  {item.test_result.distinct_questions} 道独立题 · 胜 {item.test_result.wins} / 负 {item.test_result.losses} 轮
+                  {' · '}准确靠谱 {item.test_result.accuracy_delta == null ? '—' : item.test_result.accuracy_delta.toFixed(2)}
+                  {' · '}排版结构 {item.test_result.format_delta == null ? '—' : item.test_result.format_delta.toFixed(2)}
+                </div>
+              )}
               <form action={decideHarnessItem} className="grid" style={{ gap: 6, borderTop: '1px solid var(--line)', paddingTop: 8 }}>
                 <input type="hidden" name="id" value={item.id} />
                 <div className="actions">
@@ -150,7 +191,7 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
                     <label key={value} className="pick"><input type="radio" name="decision" value={value} defaultChecked={item.decision === value} />{label}</label>
                   ))}
                 </div>
-                <textarea name="note" placeholder="备注（可选）：为什么、怎么改更好，会一起导出给 Claude" defaultValue={item.note ?? ''} style={{ minHeight: 50 }} />
+                <textarea name="note" placeholder="备注（可选）：为什么、怎么改更好，会一起导出给 Codex / Claude Code" defaultValue={item.note ?? ''} style={{ minHeight: 50 }} />
                 <div><button type="submit">保存决定</button></div>
               </form>
             </div>
