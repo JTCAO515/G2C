@@ -43,8 +43,10 @@ class RuntimeModel:
         logical=decode(self.originals.input(token,message_id,operation_id))
         config=self.provider.config
         supplier=m4_supplier(config)
-        if supplier is not None and not supplier.strict_schema:
-            # Captured-wire runtime hosts are pinned to DashScope (c0, runtime card).
+        if (supplier is not None and not supplier.strict_schema
+                or getattr(self.provider,'answer',None) is not None):
+            # Captured-wire runtime hosts are pinned to DashScope (c0, runtime card); a provider that hands
+            # STREAM@2 turns to DeepSeek (#2299 option A) is never a pinned runtime model.
             raise Unavailable('ACTUAL_MODEL_SUPPLIER_UNSUPPORTED')
         structured=logical.get('structured_profile')
         if isinstance(structured,str) and (structured.startswith('LIO-exploration-') or structured in EXPLORATION_PROFILES):

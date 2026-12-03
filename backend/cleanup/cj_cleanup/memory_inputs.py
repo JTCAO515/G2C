@@ -14,7 +14,7 @@ _HK_FIELDS = _LEGACY_FIELDS | {'endpoint', 'model', 'synthetic_only', 'native_to
 _HK_NATIVE_FIELDS = _HK_FIELDS | {'native_turn_profile', 'external_tools_disabled'}
 _HK_LIO_FIELDS = _HK_NATIVE_FIELDS | {'answer_format_profile'}
 # (endpoint, model) of each fixed M4 supplier. DeepSeek Flash answers when
-# CJ_MODEL_PROVIDER=deepseek (JT 2026-12-03, #2299); DashScope stays its fallback.
+# CJ_MODEL_PROVIDER=deepseek (JT 2026-12-03, #2299 option A): STREAM@2 answer turns record DeepSeek.
 REGISTERED_MODELS = frozenset({
     ('https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen3.8-flash'),
     ('https://api.deepseek.com', 'deepseek-flash'),

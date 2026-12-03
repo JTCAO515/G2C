@@ -21,7 +21,6 @@ import httpx
 import h11
 from cj_strict_json import reject_duplicates
 from cj_usage.metered_exit import GuardedWireWrite, UNLOCKED_WIRE_START
-from .local_schema import SchemaMismatch, SchemaUnsupported, require_supported, validate
 
 
 class ProviderFailed(Exception):
@@ -212,13 +211,12 @@ M4_BASE='https://dashscope.aliyuncs.com/compatible-mode/v1'
 M4_MODEL='qwen3.8-flash'
 M4_REGION='cn-beijing'
 M4_REAL_OUTPUT_TOKENS=1536
-# JT 2026-12-03 (#2299 option B): Lio's model may be DeepSeek Flash with low thinking, selected by
-# CJ_MODEL_PROVIDER=deepseek (default dashscope). Read 2026-12-03 from api-docs.deepseek.com: model
-# `deepseek-flash`, OpenAI format at https://api.deepseek.com/chat/completions, thinking switched by
-# `thinking.type` and `reasoning_effort`. It has no `json_schema` response format, its strict functions need
-# the /beta address and refuse minLength/maxLength/minItems/maxItems, and a thinking request may not name the
-# function in `tool_choice`. Its structured output is therefore checked locally (local_schema.py) and, when
-# that check fails on a complete receipt, the same request goes once to the DashScope provider.
+# JT 2026-12-03 (#2299 option A): with CJ_MODEL_PROVIDER=deepseek, only the free-text Lio answer turns of
+# MODEL-TOOL-TURN-STREAM@2 go to DeepSeek Flash with low thinking; every strict structured call (intake,
+# drafts, exploration, discussion preview, memory, the named-function V2 turn) stays on DashScope. Read
+# 2026-12-03 from api-docs.deepseek.com: model `deepseek-flash`, OpenAI format at
+# https://api.deepseek.com/chat/completions, thinking switched by `thinking.type` and `reasoning_effort`,
+# `tool_choice` auto/none only while thinking, and a tool round's `reasoning_content` must be sent back.
 DEEPSEEK_BASE='https://api.deepseek.com'
 DEEPSEEK_MODEL='deepseek-flash'
 DEEPSEEK_REGION='cn-mainland'
@@ -226,7 +224,6 @@ DEEPSEEK_REGION='cn-mainland'
 # answer keeps the DashScope limit and thinking gets this much on top. Confirm on the first keyed check.
 DEEPSEEK_REASONING_TOKENS=4096
 DEEPSEEK_REASONING_CHARS=65536
-M4_FALLBACK_SUFFIX='.qwen'
 
 
 @dataclass(frozen=True)
@@ -238,7 +235,7 @@ class M4Supplier:
     target:str
     model_id:str
     region:str
-    strict_schema:bool  # honours json_schema strict, function strict and a named tool_choice
+    strict_schema:bool  # honours json_schema strict, function strict and a named tool_choice (DashScope only)
     reasoning_tokens:int
     wire_bound:int
     sse_bound:int
@@ -255,13 +252,6 @@ M4_SUPPLIERS={
     'deepseek':M4Supplier('deepseek',DEEPSEEK_BASE,'api.deepseek.com','/chat/completions',
                           DEEPSEEK_MODEL,DEEPSEEK_REGION,False,DEEPSEEK_REASONING_TOKENS,4194304,4194304),
 }
-
-
-def m4_fallback_attempt(attempt):
-    """The journal attempt of a DashScope fallback: same registered scope, so the same sublimit line."""
-    match=re.fullmatch(r'(g2c1-[a-f0-9]{32}-)[a-f0-9]{32}',attempt)
-    if match is None:return attempt+M4_FALLBACK_SUFFIX
-    return match[1]+hashlib.sha256((attempt+M4_FALLBACK_SUFFIX).encode()).hexdigest()[:32]
 
 
 def m4_supplier(config):
@@ -291,24 +281,13 @@ class _M4Rejection(ProviderUnknown):
         self.reason=reason
 
 
-class LocalSchemaRejected(ProviderUnknown):
-    """A complete, settled DeepSeek reply that failed the local schema check.
-
-    Its supplier receipt is already in the journal. Without a fallback provider
-    callers see it as the same ProviderUnknown a strict-schema failure gives.
-    """
-    def __init__(self,reason):
-        super().__init__('M4 local schema check rejected the model output')
-        self.reason=reason
-
-
+# Keywords DeepSeek documents as unsupported in function parameters. STREAM@2 tools are not strict on
+# DashScope either; the registered tool hosts check every argument after the turn.
 _DEEPSEEK_DROPPED=frozenset({'minLength','maxLength','minItems','maxItems','oneOf'})
-_DEEPSEEK_JSON=('\nOutput json only: one JSON object, no other text, that conforms to this JSON Schema '
-                '(it is checked before use):\n')
 
 
 def _deepseek_schema(node):
-    """A request copy without the keywords DeepSeek refuses; the original stays the local check."""
+    """A request copy without the keywords DeepSeek refuses; property names are kept."""
     if type(node) is list:return [_deepseek_schema(child) for child in node]
     if type(node) is not dict:return node
     out={}
@@ -322,46 +301,29 @@ def _deepseek_schema(node):
 
 
 def _deepseek_body(body,supplier):
-    """Rewrite one strict DashScope body for DeepSeek and return the local check it needs.
+    """Rewrite one STREAM@2 DashScope body for DeepSeek thinking (option A).
 
-    json_schema becomes json_object with the schema in the system message; a named
-    tool_choice becomes auto; `strict`, parallel_tool_calls and the refused keywords
-    are not sent. The returned check is (kind, function name or None, original schema).
+    Only auto/none tool_choice and plain-text answers reach here; anything that
+    needs strict structured output stays on DashScope and is refused.
     """
-    body=dict(body);check=None
+    if ('response_format' in body or body.get('tool_choice') not in ('auto','none')
+            or any(tool.get('function',{}).get('strict') for tool in body.get('tools',[]))):
+        raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
+    body=dict(body)
     del body['enable_thinking']
     body.update(supplier.thinking())
     body['max_tokens']+=supplier.reasoning_tokens
     body.pop('parallel_tool_calls',None)
     messages=[dict(message) for message in body['messages']]
     for message in messages:
-        # DeepSeek returns 400 when a tool round's reasoning is missing. A DashScope
-        # fallback round has none to return.
+        # DeepSeek returns 400 when a tool round's reasoning is missing.
         if message.get('role')=='assistant' and message.get('tool_calls') and 'reasoning_content' not in message:
             message['reasoning_content']=''
-    choice=body.get('tool_choice')
-    if type(choice) is dict:
-        name=choice['function']['name']
-        definition=[tool for tool in body['tools'] if tool['function']['name']==name]
-        if len(definition)!=1:raise ProviderFailed('explicit named model function required')
-        check=('function',name,definition[0]['function']['parameters'])
-        body['tool_choice']='auto'
+    body['messages']=messages
     if 'tools' in body:
         body['tools']=[dict(type=tool['type'],function={key:(_deepseek_schema(value) if key=='parameters' else value)
-                       for key,value in tool['function'].items() if key!='strict'}) for tool in body['tools']]
-    response=body.get('response_format')
-    if type(response) is dict and response.get('type')=='json_schema':
-        if check is not None:raise ProviderFailed('one structured output check required')
-        schema=response['json_schema']['schema']
-        check=('json',None,schema)
-        body['response_format']={'type':'json_object'}
-        messages[0]=dict(messages[0],content=messages[0]['content']+_DEEPSEEK_JSON+
-                         json.dumps(schema,ensure_ascii=False,separators=(',',':')))
-    body['messages']=messages
-    if check is not None:
-        try:require_supported(check[2])
-        except SchemaUnsupported:raise ProviderFailed('locally checkable model schema required') from None
-    return body,check
+                       for key,value in tool['function'].items()}) for tool in body['tools']]
+    return body
 
 
 def _m4_native_answer_format():
@@ -550,20 +512,20 @@ class MeteredDashScopeProvider:
     stream() alone stays closed: an original Meter operation must bind invoke().
     Native function calls are converted to the existing internal tool-turn data.
     Financial billing remains UNKNOWN even when token usage is supplied.
-    A DeepSeek provider carries its DashScope fallback (same journal) for replies
-    that fail the local schema check; DashScope itself never has one.
+    A DashScope provider may carry a DeepSeek `answer` provider on the same journal
+    (#2299 option A): only MODEL-TOOL-TURN-STREAM@2 calls are handed to it.
     """
-    def __init__(self,config,authorization,*,transport=None,fallback=None):
+    def __init__(self,config,authorization,*,transport=None,answer=None):
         supplier=m4_supplier(config)
         if (supplier is None
                 or not 1<=config.max_output_tokens<=M4_REAL_OUTPUT_TOKENS or not 0<config.timeout_seconds<=90):
             raise ProviderFailed('M4 Beijing configuration required')
-        if fallback is not None and (supplier.strict_schema or type(fallback) is not MeteredDashScopeProvider
-                or not fallback.supplier.strict_schema or fallback.fallback is not None
-                or fallback.authorization is not authorization):
-            raise ProviderFailed('M4 DashScope fallback on the same journal required')
+        if answer is not None and (not supplier.strict_schema or type(answer) is not MeteredDashScopeProvider
+                or answer.supplier.strict_schema or answer.answer is not None
+                or answer.authorization is not authorization):
+            raise ProviderFailed('M4 DeepSeek answer provider on the same journal required')
         self.config,self.authorization,self.transport=config,authorization,transport
-        self.supplier,self.fallback=supplier,fallback
+        self.supplier,self.answer=supplier,answer
         self.calls=0
 
     def stream(self,*args,**kwargs):
@@ -617,29 +579,21 @@ class MeteredDashScopeProvider:
                 try:loop.run_until_complete(asyncio.gather(task,return_exceptions=True))
                 finally:loop.close()
 
-    def invoke(self,messages,system,attempt,**options):
-        """One original model call; for DeepSeek at most one DashScope fallback.
+    def supplier_for(self,native_turn_profile):
+        """The fixed supplier that answers a call of this profile."""
+        if self.answer is not None and native_turn_profile==M4_NATIVE_TURN_BUFFERED:return self.answer.supplier
+        return self.supplier
 
-        The fallback runs only after a complete, settled DeepSeek reply failed the
-        local schema check, before any of its text was yielded. It is a new journal
-        attempt (m4_fallback_attempt) with its own hold, and its send is
-        handed to the RUN host as a GuardedWireWrite so it stays under the dispatch
-        fence. It carries no wire capture: evidence hosts only run DashScope.
+    def invoke(self,messages,system,attempt,**options):
+        """One original model call, by the supplier of its profile (#2299 option A).
+
+        STREAM@2 free-text answer turns go to the DeepSeek `answer` provider when one
+        is installed; every other call stays here. Same journal attempt, one call,
+        no retry and no fallback.
         """
-        if self.fallback is None:
-            yield from self._invoke(messages,system,attempt,**options)
-            return
-        try:
-            yield from self._invoke(messages,system,attempt,**options)
-            return
-        except LocalSchemaRejected as rejected:
-            reason=rejected.reason
-        logging.getLogger('cj_usage.audit').warning(
-            'M4_SUPPLIER_FALLBACK attempt_sha256=%s supplier=%s fallback=%s reason=%s',
-            hashlib.sha256(attempt.encode()).hexdigest(),self.supplier.name,self.fallback.supplier.name,reason)
-        fallback=dict(options,wire_observer=None)
-        if self.fallback.transport is None:fallback['guarded_connect']=True
-        yield from self.fallback._invoke(messages,system,m4_fallback_attempt(attempt),**fallback)
+        if self.answer is not None and options.get('native_turn_profile')==M4_NATIVE_TURN_BUFFERED:
+            return self.answer._invoke(messages,system,attempt,**options)
+        return self._invoke(messages,system,attempt,**options)
 
     def _invoke(self,messages,system,attempt,*,tools=None,receipt,guard,native_reply=None,tool_choice=None,
                native_turn_profile=None,final_answer=False,release_after_send=False,lio_answer=False,structured_profile=None,intake_source_index=None,wire_observer=None,
@@ -781,9 +735,11 @@ class MeteredDashScopeProvider:
                 from .lio_intake_schema import RESPONSE_FORMAT
                 body['response_format']=RESPONSE_FORMAT
             else:body['response_format']={'type':'json_object'}
-        local_check=None
         if not self.supplier.strict_schema:
-            body,local_check=_deepseek_body(body,self.supplier)
+            if native_turn_profile!=M4_NATIVE_TURN_BUFFERED or wire_observer is not None:
+                # Structured calls and captured-wire hosts are pinned to DashScope.
+                raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
+            body=_deepseek_body(body,self.supplier)
         raw=canonical(body)
         if len(raw)>32768:raise ProviderFailed('bounded M4 model input required')
         self.authorization.begin(attempt,'model',raw)
@@ -986,33 +942,10 @@ class MeteredDashScopeProvider:
                                 usage=tokens,receipt_sha256=hashlib.sha256(next(iter(response_ids)).encode()).hexdigest(),
                                 actual_cost_cny='UNKNOWN')
 
-                def local_reject(code):
-                    # DeepSeek only: its output missed the frozen schema DashScope enforces.
-                    # A complete receipt is settled first, so the fallback holds only itself.
-                    nonlocal committed,failure_reason
-                    failure_reason='local_schema'
-                    if incomplete_receipt:raise ProviderUnknown('M4 local schema check failed; receipt incomplete')
-                    self.authorization.finish(attempt,settled());committed=True
-                    logging.getLogger('cj_usage.audit').warning(
-                        'M4_LOCAL_SCHEMA_REJECTED attempt_sha256=%s supplier=%s code=%s',
-                        hashlib.sha256(attempt.encode()).hexdigest(),self.supplier.name,code)
-                    raise LocalSchemaRejected(code)
-
-                def local_validate(value):
-                    try:validate(local_check[2],value)
-                    except SchemaMismatch as error:local_reject(error.args[0])
-
                 result=None
                 phase='structured_output'
                 if not native_tools and system is not None:
-                    if local_check is not None:
-                        try:
-                            structured=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_structured_field'))
-                        except (ValueError,RecursionError):
-                            local_reject('json')
-                        local_validate(structured)
-                    else:
-                        structured=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_structured_field'))
+                    structured=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_structured_field'))
                     if self.config.api_key in json.dumps(structured,ensure_ascii=False):
                         raise ProviderUnknown('M4 structured model secret echo rejected')
                 if native_tools and (not incremental or calls):
@@ -1021,7 +954,6 @@ class MeteredDashScopeProvider:
                     if proxy:
                         phase='native_function_turn'
                         if len(calls)!=1 or next(iter(calls.values()))['name']!=expected_function_name:
-                            if local_check is not None:local_reject('function_call')
                             raise ProviderUnknown('single named model turn required')
                         arguments=next(iter(calls.values()))['arguments']
                         if incomplete_receipt and len(arguments)>unsettled_answer_limit:
@@ -1030,20 +962,13 @@ class MeteredDashScopeProvider:
                             result=json.loads(arguments,object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_turn_field'))
                         except (ValueError,TypeError,RecursionError) as error:
                             reason=('native_json_duplicate' if error.args==('duplicate_native_turn_field',) else 'native_json_invalid')
-                            if local_check is not None:local_reject(reason)
                             raise _M4Rejection(reason,'native turn JSON unavailable') from None
-                        if local_check is not None:local_validate(result)
                     elif calls:
                         result=dict(version='MODEL-tool-turn.1',kind='tool',answer=None,calls=[
                             dict(name=c['name'],arguments=json.loads(c['arguments'],object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_argument_field'))) for _,c in sorted(calls.items())])
                     else:
                         phase='native_answer_json'
-                        try:
-                            answer=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_answer_field'))
-                        except (ValueError,RecursionError):
-                            if local_check is None:raise
-                            local_reject('json')
-                        if local_check is not None:local_validate(answer)
+                        answer=json.loads(''.join(texts),object_pairs_hook=reject_duplicates(ValueError,'duplicate_native_answer_field'))
                         phase='native_answer_contract'
                         result=dict(version='MODEL-tool-turn.1',kind='answer',answer=answer,calls=[])
                     # Same strict internal parser used by the formal tool host.
@@ -1065,7 +990,6 @@ class MeteredDashScopeProvider:
                             fields=set(result)
                             envelope_shape=(sum(1<<i for i,key in enumerate(_M4_TURN_FIELDS) if key in fields),
                                             len(fields-set(_M4_TURN_FIELDS)))
-                        if local_check is not None:local_reject(reason)
                         raise _M4Rejection(reason,'native turn contract unavailable') from None
                     if proxy and (len(parsed.calls)>4 or final_answer and parsed.calls):
                         raise ProviderUnknown('native turn external tools disabled or bound exceeded')

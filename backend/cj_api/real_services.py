@@ -400,17 +400,17 @@ class RealServices:
         subjects=frozenset(json.loads((Path(auth_dir)/'invited.json').read_text()))
         root=Path.home()/'.local/share/g2c/m4-real-services'
         budget=AuthorizationBudget(root,authorization_guard=authorization_guard,demo=bool(demo_subjects))
-        model=MeteredDashScopeProvider(DashScopeConfig(
-            M4_BASE,M4_MODEL,secret('CJ_MODEL_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
-        # JT 2026-12-03 (#2299 option B): CJ_MODEL_PROVIDER=deepseek answers with DeepSeek Flash
-        # (low thinking) and keeps DashScope as its one-time fallback; absent means dashscope.
+        # JT 2026-12-03 (#2299 option A): CJ_MODEL_PROVIDER=deepseek hands only the free-text STREAM@2
+        # answer turns to DeepSeek Flash (low thinking) on the same journal; every structured call stays
+        # on DashScope. Absent means dashscope.
         supplier=os.environ.get('CJ_MODEL_PROVIDER','dashscope')
-        if supplier=='deepseek':
-            model=MeteredDashScopeProvider(DashScopeConfig(
-                DEEPSEEK_BASE,DEEPSEEK_MODEL,secret('CJ_DEEPSEEK_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),
-                budget,fallback=model)
-        elif supplier!='dashscope':
+        if supplier not in ('dashscope','deepseek'):
             raise ValueError('explicit CJ_MODEL_PROVIDER required: dashscope or deepseek')
+        answer=(MeteredDashScopeProvider(DashScopeConfig(
+            DEEPSEEK_BASE,DEEPSEEK_MODEL,secret('CJ_DEEPSEEK_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
+            if supplier=='deepseek' else None)
+        model=MeteredDashScopeProvider(DashScopeConfig(
+            M4_BASE,M4_MODEL,secret('CJ_MODEL_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget,answer=answer)
         return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects)
 
 
@@ -822,8 +822,9 @@ class RealTools:
                     _,selected_tools=render('',selected_tools,fragments,profile='authority')
             except Invalid:
                 raise BudgetUnknown('original runtime text baseline changed') from None
-        raw=canonical(dict(messages=messages,system=system,endpoint=self.services.model.config.base_url,
-                           model=self.services.model.config.model_id,synthetic_only=True,
+        answering=self.services.model.supplier_for(turn_profile if native_turn else None)
+        raw=canonical(dict(messages=messages,system=system,endpoint=answering.base_url,
+                           model=answering.model_id,synthetic_only=True,
                            native_tools=selected_tools,
                            **({'draft_profile':argument.profile,'response_format_sha256':grouped_schema_sha256(argument.profile)} if grouped else {}),
                            **({'discussion_preview_days':argument.day_count,'response_format_sha256':
