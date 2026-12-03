@@ -1263,21 +1263,25 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": null,
+      "official_url": "https://sina.cn/news/detail/5364852613713625.html",
       "sources": [
-        "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm"
+        "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm",
+        "https://sina.cn/news/detail/5364852613713625.html",
+        "https://www.sina.cn/news/detail/5324217525470248.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": "09:00–17:30，17:00 停止入馆。",
-      "hours_source": "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm",
+      "hours_zh": "周二至周五09:00–17:30，17:00停止入馆。周末及法定节假日09:00–20:00，19:30停止入馆。周一闭馆，假期安排见馆方公告。",
+      "hours_source": "https://sina.cn/news/detail/5364852613713625.html",
       "ticket": {
         "booking": null,
         "passport_required": null,
         "price_cny": 0,
-        "closed_weekdays": null,
+        "closed_weekdays": [
+          1
+        ],
         "booking_channel_zh": null,
         "booking_url": null
       },
@@ -1301,8 +1305,8 @@
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "福建省府英文游客资料给出文化艺术中心博物馆，高德 exact 同名同体育路95号。"
+        "reviewed_on": "2026-12-03",
+        "note": "已核对厦门市博物馆11月13日官方公告及厦门市文旅局7月公告的平日和周末/节假日开放时段。高德 exact 同名同体育路95号。"
       }
     },
     {

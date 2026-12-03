@@ -287,6 +287,15 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+### 厦门市博物馆 · Xiamen Museum  `pl_xm_xiamen_bowuguan`
+- attraction/museum · main · 分数 48 · 思明区
+- 高德：名称一致（厦门市博物馆，体育路95号，24.49097,118.109209）
+- 简介：从海港、古物和地方展读厦门历史 / Artifacts and local exhibitions trace the city's maritime story
+- 开放时间：周二至周五09:00–17:30，17:00停止入馆。周末及法定节假日09:00–20:00，19:30停止入馆。周一闭馆，假期安排见馆方公告。
+- 来源：https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm
+- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
+- [ ] accept　[ ] reject　[ ] edit：
+
 ### 厦门园林植物园 · Xiamen Botanical Garden  `pl_xm_xiamen_zhiwu`
 - attraction/park · main · 分数 48 · 思明区
 - 高德：名称一致（厦门园林植物园，虎园路25号，24.447728,118.109277）
@@ -433,6 +442,8 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
+## 第 3 批
+
 ### 五缘湾湿地公园 · Wuyuan Bay Wetland Park  `pl_xm_wuyuanwan_shidi`
 - attraction/park · main · 分数 43 · 区未知
 - 高德：名称一致（五缘湾湿地公园，环岛干道，24.516071,118.178133）
@@ -442,8 +453,6 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 3 批
-
 ### 中国银行厦门华大支行 · —  `pl_xm_service_1b930ff805a3`
 - service/exchange · main · 分数 41 · 集美区
 - 高德：名称相近（中国银行(厦门华大支行)(内部专用)，华侨大学厦门校区学生综合服务楼一层，24.604351,118.087994）
@@ -451,15 +460,6 @@
 - 开放时间：—
 - 来源：https://www.bankofchina.com/sourcedb/operations2021/406/586/588/index_124_2.htm
 - 提醒：no English name: supply a verified name or an editorial translation before accepting
-- [ ] accept　[ ] reject　[ ] edit：
-
-### 厦门市博物馆 · Xiamen Museum  `pl_xm_xiamen_bowuguan`
-- attraction/museum · main · 分数 41 · 思明区
-- 高德：名称一致（厦门市博物馆，体育路95号，24.49097,118.109209）
-- 简介：从海港、古物和地方展读厦门历史 / Artifacts and local exhibitions trace the city's maritime story
-- 开放时间：09:00–17:30，17:00 停止入馆。
-- 来源：https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm
-- 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 如家（厦门中山路步行街中山公园地铁站店） · Home Inn Xiamen Zhongshan Park Metro  `pl_xm_rujia_zhongshan_park`
