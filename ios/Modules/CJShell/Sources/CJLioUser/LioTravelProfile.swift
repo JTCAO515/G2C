@@ -112,9 +112,27 @@ extension LioFoodAllergen {
 /// `.lioToolServices(LioToolServices().with(LioTravelProfileSource.device(...)))`; entries read it with
 /// `context.services.get(LioTravelProfileSource.self)`.
 public struct LioTravelProfileSource: Sendable {
-    let read: @MainActor @Sendable (_ today: LioTripDay) -> LioTravelProfile
+    typealias PlanAdjustment = @MainActor @Sendable ([LioPlanSummary]) -> [LioPlanSummary]
+    private let load: @MainActor @Sendable (_ today: LioTripDay, _ adjust: PlanAdjustment?) -> LioTravelProfile
+    /// #2305: how the trip home's list differs from the plans saved on this phone (the server's trips beside them);
+    /// nil reads the phone's plans alone, as before.
+    private var planAdjustment: PlanAdjustment?
 
-    init(read: @escaping @MainActor @Sendable (_ today: LioTripDay) -> LioTravelProfile) { self.read = read }
+    init(read: @escaping @MainActor @Sendable (_ today: LioTripDay) -> LioTravelProfile) { load = { today, _ in read(today) } }
+
+    private init(load: @escaping @MainActor @Sendable (_ today: LioTripDay, _ adjust: PlanAdjustment?) -> LioTravelProfile) {
+        self.load = load
+    }
+
+    @MainActor func read(_ today: LioTripDay) -> LioTravelProfile { load(today, planAdjustment) }
+
+    /// #2305: the same source, picking the current trip from `adjust(saved plans)`, so the tools and "Add to trip"
+    /// talk about the trip the trip home shows.
+    func adjustingPlans(_ adjust: @escaping PlanAdjustment) -> Self {
+        var copy = self
+        copy.planAdjustment = adjust
+        return copy
+    }
 
     /// The signed-in account's files: saved plans, trip home, Back to Hotel and show-card details, plus the
     /// nationality setting. A store that cannot be read (account changed, phone locked) counts as empty.
@@ -122,17 +140,17 @@ public struct LioTravelProfileSource: Sendable {
                               defaults: UserDefaults = .standard,
                               isCurrent: @escaping @MainActor @Sendable () -> Bool) -> Self {
         let defaults = UncheckedDefaults(value: defaults)
-        return Self { today in
+        return Self(load: { today, adjust in
             guard isCurrent() else { return LioTravelProfile() }
             let hotelStore = LioReturnHotelStore(
                 directory: LioReturnHotelStore.storageDirectory(inMessageDirectory: messageDirectory), isCurrent: isCurrent)
             let detailsStore = LioShowCardDetailsStore(
                 directory: LioShowCardDetailsStore.storageDirectory(inMessageDirectory: messageDirectory), isCurrent: isCurrent)
             return LioTravelProfile.aggregate(
-                tripHome: try? tripHome.load(), plans: (try? savedPlans.load()) ?? [],
+                tripHome: try? tripHome.load(), plans: (adjust ?? { $0 })((try? savedPlans.load()) ?? []),
                 nationality: defaults.value.string(forKey: LioArrivalTrip.nationalityStorageKey),
                 hotel: (try? hotelStore.load()) ?? nil, showCard: try? detailsStore.load(), today: today)
-        }
+        })
     }
 
     private struct UncheckedDefaults: @unchecked Sendable { let value: UserDefaults }
