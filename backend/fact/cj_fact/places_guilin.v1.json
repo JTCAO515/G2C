@@ -256,7 +256,7 @@
       "category": "experience",
       "tier": "main",
       "name_zh": "阳朔《桂林千古情》",
-      "name_en": "Romance of Guilin in Yangshuo",
+      "name_en": "Guilin Songcheng Show",
       "aliases_zh": [
         "桂林千古情景区"
       ],
@@ -279,16 +279,16 @@
         "https://m.songcn.com/index.html",
         "https://www.songcn.com/yc/park/8"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
       "hours_zh": null,
       "hours_source": null,
       "intro_short_zh": "到阳朔千古情景区看歌舞演出《桂林千古情》。",
-      "intro_short_en": "See the stage show Romance of Guilin at the venue in Yangshuo.",
+      "intro_short_en": "See the stage show Guilin Songcheng Show at the venue in Yangshuo.",
       "intro_long_zh": "到千古情大道的桂林千古情景区，买票时核对演出场次及证件要求。演出以歌舞和舞台布景呈现桂林与阳朔的故事。",
-      "intro_long_en": "Head to the Romance of Guilin scenic area and check showtimes and ID requirements when you book. The performance uses dance, music and sets to tell stories about the region.",
+      "intro_long_en": "Head to Guilin Songcheng Show Park and check showtimes and ID requirements when you book. The performance uses dance, music and sets to tell stories about the region.",
       "booking": "required",
       "booking_channel_zh": "宋城演艺官方售票或景区窗口",
       "duration_minutes": null,
@@ -309,7 +309,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "宋城自营官网确认实际驻演景区和购票入口；以景区专名核实高德，排除同名餐馆，地址保留运营方公布的游客到访路名。 千古情常态演出实际场次随日期而变，出发前在宋城官方售票处按日期核对。"
+        "note": "宋城自营官网确认实际驻演景区和购票入口；以景区专名核实高德，排除同名餐馆，地址保留运营方公布的游客到访路名。 千古情常态演出实际场次随日期而变，出发前在宋城官方售票处按日期核对。2026-12-03 英文名改用官网的 Guilin Songcheng Show。"
       }
     },
     {
@@ -647,16 +647,16 @@
         "https://www.mingguimifen.cn/about/",
         "https://www.mingguimifen.cn/store/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "local_cuisine",
       "hours_zh": null,
       "hours_source": null,
       "intro_short_zh": "在骖鸾路口吃带卤汁的桂林米粉。",
-      "intro_short_en": "Try Guilin rice noodles with braising sauce near the Canluan Road junction.",
-      "intro_long_zh": "从漓江路转到骖鸾路，找明桂米粉的骖鸾总店。可以先拌卤汁和配料，再按口味加辣。",
-      "intro_long_en": "Look for the Canluan branch near the junction with Lijiang Road. Mix the sauce and toppings into the noodles, then add chilli if you like.",
+      "intro_short_en": "Try Guilin rice noodles with braising sauce on Canluan Road.",
+      "intro_long_zh": "到骖鸾路找明桂米粉的骖鸾总店。可以先拌卤汁和配料，再按口味加辣。",
+      "intro_long_en": "Look for the Canluan Road branch. Mix the sauce and toppings into the noodles, then add chilli if you like.",
       "cuisine_zh": "桂林及广西风味",
       "price_per_person_cny": null,
       "english_menu": null,
@@ -678,61 +678,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "品牌官网确认明桂米粉经营内容和门店入口，实测高德选骖鸾路金桂苑总店。游客可在同址核对店招和菜单，暂留时段空值。"
-      }
-    },
-    {
-      "id": "pl_gl_mixc_guilin",
-      "city": "guilin",
-      "category": "shopping",
-      "tier": "main",
-      "name_zh": "桂林万象城",
-      "name_en": "Guilin MixC",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "秀峰区红岭路1号桂林万象城购物商场",
-      "address_en": null,
-      "district_zh": "秀峰区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=446992&type=2"
-        ]
-      },
-      "official_url": null,
-      "sources": [
-        "https://www.ccagm.org.cn/bg-yj/10032.html",
-        "https://www.alittle-tea.com/storelocations/1/26/283/?index_m3_blink=283&page=105"
-      ],
-      "checked_on": "2026-12-03",
-      "confidence": "medium",
-      "notes": null,
-      "subcategory": "mall",
-      "hours_zh": null,
-      "hours_source": null,
-      "intro_short_zh": "在红岭路的万象城逛店或找一处室内用餐",
-      "intro_short_en": "Shop or stop for a meal at Guilin MixC on Hongling Road",
-      "intro_long_zh": "在红岭路的万象城逛店或找一处室内用餐。到琴潭片区时跟商场标识找零售或餐饮楼层。",
-      "intro_long_en": "Shop or stop for a meal at Guilin MixC on Hongling Road. In the Qintan area, follow the mall signs to the shops or dining floors.",
-      "location": {
-        "gcj02": {
-          "lat": 25.262813,
-          "lng": 110.269287
-        },
-        "amap_id": "B0FFGQ2TDY",
-        "amap_name": "桂林万象城",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "百货行业协会据商务部零售案例确认红岭路与机场路交界的万象城，商场内茶饮运营方门店名录确认红岭路1号。高德 exact 为商场主体。 购物中心整体营业时间未核到当前经营方指引，单店资料不能用作全场时段。2026-12-03 Claude 复核：行业协会案例页不作官方网址。"
+        "note": "品牌官网确认明桂米粉经营内容和门店入口，实测高德选骖鸾路金桂苑总店。游客可在同址核对店招和菜单，暂留时段空值。2026-12-03 删去没有出处的漓江路走法。"
       }
     },
     {
@@ -956,14 +902,14 @@
         "https://zjt.gxzf.gov.cn/zfxxgk/fdzdgknr/yjzj1/P020230719410114428615.pdf",
         "https://m.glljsh.com/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
-      "notes": "象鼻山门票免费。运营方列有与夜游组成的收费套票；单独入园预约方式待核。",
+      "notes": "官网2024-07-23公告取消分时预约：无需提前预约，入口扫码领取免费电子门票，同一实名信息最多领三张。运营方另有与夜游组合的收费套票。",
       "subcategory": "landmark",
       "hours_zh": "景区官网公示07:00–21:00，各门通行和临时调整看当日公告。",
       "hours_source": "https://m.glljsh.com/",
       "ticket": {
-        "booking": null,
+        "booking": "none",
         "passport_required": null,
         "price_cny": 0,
         "closed_weekdays": null,
@@ -991,7 +937,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "景区自营入口、广西公园名录及港铁到访资料对应象鼻山；高德 exact 均在民主路1号。 运营方12月2日首页象山专栏明确公示07:00–21:00。旧公告另列各门通行，未将旧时段用于全部入口。"
+        "note": "景区自营入口、广西公园名录及港铁到访资料对应象鼻山；高德 exact 均在民主路1号。 运营方12月2日首页象山专栏明确公示07:00–21:00。旧公告另列各门通行，未将旧时段用于全部入口。2026-12-03 按景区公告补无需预约。"
       }
     },
     {

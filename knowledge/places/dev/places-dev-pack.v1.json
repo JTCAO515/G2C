@@ -38392,6 +38392,60 @@
    }
   },
   {
+   "id": "pl_gl_mixc_guilin",
+   "city": "guilin",
+   "category": "shopping",
+   "tier": "main",
+   "name_zh": "桂林万象城",
+   "name_en": "Guilin MixC",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "秀峰区红岭路1号桂林万象城购物商场",
+   "address_en": null,
+   "district_zh": "秀峰区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=446992&type=2"
+    ]
+   },
+   "official_url": null,
+   "sources": [
+    "https://www.ccagm.org.cn/bg-yj/10032.html",
+    "https://www.alittle-tea.com/storelocations/1/26/283/?index_m3_blink=283&page=105"
+   ],
+   "checked_on": "2026-12-03",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "mall",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在红岭路的万象城逛店或找一处室内用餐",
+   "intro_short_en": "Shop or stop for a meal at Guilin MixC on Hongling Road",
+   "intro_long_zh": "在红岭路的万象城逛店或找一处室内用餐。到琴潭片区时跟商场标识找零售或餐饮楼层。",
+   "intro_long_en": "Shop or stop for a meal at Guilin MixC on Hongling Road. In the Qintan area, follow the mall signs to the shops or dining floors.",
+   "location": {
+    "gcj02": {
+     "lat": 25.262813,
+     "lng": 110.269287
+    },
+    "amap_id": "B0FFGQ2TDY",
+    "amap_name": "桂林万象城",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_gl_mountain_retreat_dining",
    "city": "guilin",
    "category": "food",
