@@ -3,7 +3,7 @@
 
 // When a trial counts as better than its baseline. Paired differences come from rounds where both answered.
 export const TRIAL_RULES = {
-  minPairs: 20, // fewer paired rounds: "样本不足"
+  minPairs: 20, // fewer distinct paired questions: "样本不足"
   adoptDelta: 3, // composite points the trial must gain on average…
   // …with the 95 % interval of the paired difference above zero, and these limits on the side effects:
   maxAccuracyDrop: 0.1, // the 准确靠谱 dimension (1–4) may not fall by more than this
@@ -12,7 +12,7 @@ export const TRIAL_RULES = {
 };
 
 export type Pair = {
-  trial: string; scenario: string; locale: string;
+  trial: string; scenario: string; locale: string; questionId: string; multiTurn: boolean;
   tc: number; bc: number; // composite 0–100
   tr: number | null; br: number | null; // rule pass rate 0–1
   tl: number | null; bl: number | null; // latency ms
@@ -33,19 +33,27 @@ export const VERDICT_TEXT: Record<Verdict, [string, string]> = {
 const mean = (xs: number[]) => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null);
 
 export type TrialSummary = {
-  n: number; delta: number | null; low: number | null; high: number | null; winRate: number | null;
+  n: number; questions: number; multiTurnQuestions: number; delta: number | null; low: number | null; high: number | null; winRate: number | null;
   dims: Record<string, number | null>; rules: number | null; extraSeconds: number | null; tokenRatio: number | null;
   byScenario: Record<string, { n: number; delta: number }>; verdict: Verdict; why: string;
 };
 
 export function summarize(pairs: Pair[], dimKeys: string[]): TrialSummary {
-  const d = pairs.map((p) => p.tc - p.bc);
-  const n = d.length;
+  const byQuestion = new Map<string, number[]>();
+  for (const pair of pairs) {
+    const scores = byQuestion.get(pair.questionId) ?? [];
+    scores.push(pair.tc - pair.bc);
+    byQuestion.set(pair.questionId, scores);
+  }
+  const d = Array.from(byQuestion.values(), (scores) => scores.reduce((total, score) => total + score, 0) / scores.length);
+  const n = pairs.length;
+  const questions = d.length;
+  const multiTurnQuestions = new Set(pairs.filter((pair) => pair.multiTurn).map((pair) => pair.questionId)).size;
   const delta = mean(d);
   let low: number | null = null, high: number | null = null;
-  if (n >= 2 && delta !== null) {
-    const sd = Math.sqrt(d.reduce((s, v) => s + (v - delta) ** 2, 0) / (n - 1));
-    const half = 1.96 * sd / Math.sqrt(n);
+  if (questions >= 2 && delta !== null) {
+    const sd = Math.sqrt(d.reduce((s, v) => s + (v - delta) ** 2, 0) / (questions - 1));
+    const half = 1.96 * sd / Math.sqrt(questions);
     low = delta - half; high = delta + half;
   }
   const dims: Record<string, number | null> = {};
@@ -60,12 +68,12 @@ export function summarize(pairs: Pair[], dimKeys: string[]): TrialSummary {
     cell.delta = (cell.delta * cell.n + (p.tc - p.bc)) / (cell.n + 1);
     cell.n++;
   }
-  const winRate = n ? d.filter((v) => v > 0).length / n : null;
+  const winRate = questions ? d.filter((v) => v > 0).length / questions : null;
   const R = TRIAL_RULES;
   let verdict: Verdict;
   let why: string;
-  if (n < R.minPairs) {
-    verdict = 'insufficient'; why = `配对 ${n} / ${R.minPairs} 轮`;
+  if (questions < R.minPairs) {
+    verdict = 'insufficient'; why = `独立题目 ${questions} / ${R.minPairs} 道`;
   } else if (high !== null && high < 0) {
     verdict = 'worse'; why = '95% 区间整体低于基线';
   } else if (delta !== null && low !== null && delta >= R.adoptDelta && low > 0) {
@@ -89,7 +97,7 @@ export function summarize(pairs: Pair[], dimKeys: string[]): TrialSummary {
   } else {
     verdict = 'same'; why = delta === null ? '' : `平均 ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} 分，未达到采用门槛`;
   }
-  return { n, delta, low, high, winRate, dims, rules, extraSeconds: extra, tokenRatio, byScenario, verdict, why };
+  return { n, questions, multiTurnQuestions, delta, low, high, winRate, dims, rules, extraSeconds: extra, tokenRatio, byScenario, verdict, why };
 }
 
 // Length buckets for "how long is best", in the units the checks count (Chinese characters / English words).

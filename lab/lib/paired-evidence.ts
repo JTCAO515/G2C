@@ -57,7 +57,7 @@ export const HARNESS_PAIRS = `
   from pairs`;
 
 export const FORMAT_DEPTH_PAIRS = `
-  select c.id as trial, r.id as round_id, qn.scenario, qn.locale, ${PAIRED_SCORES},
+  select c.id as trial, r.id as round_id, qn.id as question_id, qn.scenario, qn.locale, jsonb_array_length(qn.turns) > 1 as multi_turn, ${PAIRED_SCORES},
     a.rule_rate as tr, b.rule_rate as br, a.latency_ms as tl, b.latency_ms as bl,
     a.output_tokens as to_, b.output_tokens as bo, jury.tdims, jury.bdims
   from answers a

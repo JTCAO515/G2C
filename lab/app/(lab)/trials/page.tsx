@@ -7,7 +7,7 @@ import { bucketLabels, bucketOf, summarize, TRIAL_RULES, VERDICT_TEXT, type Pair
 import { trialSeeds } from '@/lib/trials';
 import { fmt } from '../../ui';
 
-type PairRow = Omit<Pair, 'to'> & { round_id: string; to_: number | null };
+type PairRow = Omit<Pair, 'to' | 'questionId' | 'multiTurn'> & { round_id: string; question_id: string; multi_turn: boolean; to_: number | null };
 type LengthRow = { scenario: string; locale: string; units: number; composite: number; reading: number | null; headings: number; lists: number; messages: number; links: number };
 
 const signed = (v: number | null | undefined, digits = 1) => (v === null || v === undefined ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(digits)}`);
@@ -36,7 +36,7 @@ export default async function TrialsPage() {
   const pairsByTrial = new Map<string, (Pair & { round_id: string })[]>();
   for (const pair of pairRows) {
     const pairs = pairsByTrial.get(pair.trial) ?? [];
-    pairs.push({ ...pair, to: pair.to_ });
+    pairs.push({ ...pair, to: pair.to_, questionId: pair.question_id, multiTurn: pair.multi_turn });
     pairsByTrial.set(pair.trial, pairs);
   }
   const groups: [string, string][] = [['format', '格式'], ['depth', '思考深度']];
@@ -65,8 +65,8 @@ export default async function TrialsPage() {
     <>
       <h1>回答格式</h1>
       <p className="small muted">
-        配对只统计同一轮中由同一位裁判按相同维度评过双方的回答。运行中的实验按当前提示词版本统计。每轮最多安排 {settings.trialPerRound} 个实验选手。
-        采用标准：配对 ≥ {TRIAL_RULES.minPairs}；平均分差 ≥ +{TRIAL_RULES.adoptDelta} 且 95% 区间 &gt; 0；准确靠谱下降 ≤ {TRIAL_RULES.maxAccuracyDrop}；
+        配对使用共同裁判和同一评分维度。置信区间按独立题目计算，重复跑同一道题先取均值。每轮最多安排 {settings.trialPerRound} 个实验选手。
+        采用标准：独立配对题 ≥ {TRIAL_RULES.minPairs}；平均分差 ≥ +{TRIAL_RULES.adoptDelta} 且 95% 区间 &gt; 0；准确靠谱下降 ≤ {TRIAL_RULES.maxAccuracyDrop}；
         延迟增加 ≤ {TRIAL_RULES.maxExtraSeconds} 秒；输出 token ≤ {TRIAL_RULES.maxCostRatio} 倍（分差 ≥ {TRIAL_RULES.adoptDelta * 2} 时不限）。
       </p>
 
@@ -99,7 +99,8 @@ export default async function TrialsPage() {
                         </td>
                         <td className="small">{labels.get(base) ?? base}</td>
                         <td className="num">
-                          {s.n}
+                          {s.questions} 题 · {s.n} 轮
+                          <div className="small muted">多轮对话 {s.multiTurnQuestions} 题</div>
                           {pairs.length > 0 && (
                             <details className="small">
                               <summary>最近实测</summary>

@@ -42,9 +42,8 @@ test('the live Lio is DeepSeek Flash at thinking low, and only domestic models a
   assert.ok(!isLive({ model: 'dashscope/qwen3.8-flash', depth: null }));
   const live = DEFAULT_CONTESTANTS.find((c) => c.id === LIVE_ID);
   assert.ok(live && isLive(live) && live.thinking);
-  for (const c of DEFAULT_CONTESTANTS) assert.ok(/^(dashscope|deepseek|volcengine)\//.test(c.model), c.model);
-  // A judge never scores its own vendor, so a DeepSeek judge could not score the live Lio.
-  assert.ok(!DEFAULT_SETTINGS.judges.some((m) => m.startsWith('deepseek/')));
+  for (const c of DEFAULT_CONTESTANTS) assert.ok(/^(dashscope|deepseek|volcengine|hunyuan|moonshot)\//.test(c.model), c.model);
+  assert.equal(new Set(DEFAULT_SETTINGS.judges.map((m) => m.split('/')[0])).size, 5);
   const all = [DEFAULT_SETTINGS.judges, DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers].flat();
   assert.ok(!all.some((m) => m.startsWith('zhipu/')));
 });

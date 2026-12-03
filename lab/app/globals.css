@@ -156,3 +156,43 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
   pre.prompt { font-size: 12px; max-height: 360px; }
   .app-phone { max-width: 100%; }
 }
+
+.workbench-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(220px, 1fr);
+  gap: clamp(24px, 6vw, 72px);
+  margin-block: 8px 28px;
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid #314e49;
+  border-radius: 18px;
+  background: #163633;
+  color: #f4f4e9;
+}
+.workbench-hero h1 { font-size: clamp(28px, 4vw, 46px); font-weight: 650; margin-block: 0 10px; }
+.workbench-hero p { max-width: 37ch; color: #dae9dd; margin-block: 0 22px; }
+.workbench-hero .button, .workbench-hero button { background: #2a4944; border-color: #739188; color: #fff; }
+.workbench-hero .workbench-primary { background: #d6eed7; color: #153a31; border-color: #d6eed7; font-weight: 650; }
+.workbench-totals { display: grid; margin: 0; align-content: center; }
+.workbench-totals div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid #527169; }
+.workbench-totals dt { font-size: 13px; color: #dae9dd; }
+.workbench-totals dd { margin: 0; font-size: 20px; font-variant-numeric: tabular-nums; }
+.workbench-totals dd a { color: #d6eed7; }
+.workbench-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.workbench-section-heading h2, .workbench-prompt h2 { margin: 0; }
+.workbench-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.workbench-list li { display: grid; grid-template-columns: 10em minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 14px 16px; }
+.workbench-list li + li { border-top: 1px solid var(--line); }
+.workbench-list .tag { justify-self: start; max-width: 100%; white-space: normal; }
+.workbench-direction-title { color: var(--text); font-weight: 650; }
+.workbench-diagnostics, .workbench-prompt { margin-block: 20px; }
+.workbench-diagnostics .actions { margin-top: 12px; }
+.workbench-prompt { scroll-margin-top: 100px; }
+.skill-draft { display: grid; grid-template-columns: minmax(7em, auto) minmax(0, 1fr); gap: 6px 12px; margin: 0; }
+.skill-draft dt { color: var(--muted); }
+.skill-draft dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 640px) {
+  .workbench-hero { grid-template-columns: 1fr; }
+  .workbench-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; }
+  .workbench-list li > div { grid-column: 1 / -1; grid-row: 2; }
+  .workbench-prompt { scroll-margin-top: 10px; }
+}

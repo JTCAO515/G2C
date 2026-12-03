@@ -28,32 +28,39 @@ export type ContestantSeed = {
   protected?: boolean;
 };
 
+export const HUNYUAN_MODEL = 'hunyuan/hy4-flash';
+export const KIMI_MODEL = 'moonshot/kimi-k2.6';
+const QWEN_MODEL = 'dashscope/qwen4-max';
+const DOUBAO_MODEL = 'volcengine/doubao-seed-2-1-pro';
+const DEEPSEEK_REVIEW_MODEL = 'deepseek/deepseek-v4-pro';
+
 // prod: the model Lio runs on today; its prompt is what the loop evolves.
 // ref: other models with the same baseline prompt, to show the ceiling and supply good examples.
-// Contestants are domestic models only (JT, 2026-12-03): Gemini and ChatGPT stay as judges, question writers and
-// analysts but no longer answer; Zhipu GLM is retired. Their rows stay in the database, disabled, with their history.
+// Historical contestants remain visible; only the approved five vendors can run.
 export const DEFAULT_CONTESTANTS: ContestantSeed[] = [
   { id: LIVE_ID, label: LIVE_LABEL, model: PRODUCTION_MODEL, thinking: true, depth: PRODUCTION_DEPTH, grp: 'prod', protected: true },
   { id: OLD_LIVE_ID, label: OLD_LIVE_LABEL, model: 'dashscope/qwen3.8-flash', thinking: false, grp: 'ref' },
-  { id: 'ref-qwen-max', label: '千问 4 Max', model: 'dashscope/qwen4-max', thinking: false, grp: 'ref' },
+  { id: 'ref-qwen-max', label: '千问 4 Max', model: QWEN_MODEL, thinking: false, grp: 'ref' },
   { id: 'ref-deepseek-pro', label: 'DeepSeek V4 Pro', model: 'deepseek/deepseek-v4-pro', thinking: false, grp: 'ref' },
-  { id: 'ref-doubao-pro', label: '豆包 Seed 2.1 Pro', model: 'volcengine/doubao-seed-2-1-pro', thinking: false, grp: 'ref' },
+  { id: 'ref-doubao-pro', label: '豆包 Seed 2.1 Pro', model: DOUBAO_MODEL, thinking: false, grp: 'ref' },
+  { id: 'ref-hunyuan-hy4-flash', label: '腾讯混元 Hy4 Flash', model: HUNYUAN_MODEL, thinking: false, depth: 'off', grp: 'ref' },
+  { id: 'ref-kimi-k26', label: 'Kimi K2.6', model: KIMI_MODEL, thinking: false, depth: 'off', grp: 'ref' },
 ];
 
 export const DEFAULT_SETTINGS = {
   paused: false,
   // The jury pool. Each round draws judgesPerRound of them from different providers, and a judge never scores
   // an answer from its own provider, so every provider both answers and judges the others.
-  // No DeepSeek judge: a judge never scores its own vendor, so it could not score the live Lio.
-  judges: ['google/gemini-4-argon', 'dashscope/qwen4-max', 'volcengine/doubao-seed-2-1-pro', 'openai/gpt-6.2-astra'],
+  // Prioritize judges that can score the live DeepSeek baseline. DeepSeek can still judge other vendors.
+  judges: [QWEN_MODEL, DOUBAO_MODEL, HUNYUAN_MODEL, KIMI_MODEL, DEEPSEEK_REVIEW_MODEL],
   judgesPerRound: 3,
   // Reference contestants per round (the production group always plays); the ones that played least go first.
   refPerRound: 6,
   // Format and thinking-depth trials (lib/trials.ts) per round, least-played first; each brings its baseline along.
   trialPerRound: 3,
   // Who writes new questions and who proposes prompt changes; each call takes the next one in turn.
-  generators: ['google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'dashscope/qwen4-max', 'openai/gpt-6.2-astra', 'volcengine/doubao-seed-2-1-pro'],
-  reflectors: ['google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'dashscope/qwen4-max'],
+  generators: [QWEN_MODEL, DOUBAO_MODEL, PRODUCTION_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
+  reflectors: [QWEN_MODEL, DEEPSEEK_REVIEW_MODEL, DOUBAO_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
   dailyCallLimit: 1000, // per model per day (Asia/Shanghai)
   // The production model plays every round with every production prompt variant and harness test (often ten or
   // more answers a round), so the shared limit ran out by early morning and the live Lio stopped playing for the
@@ -69,9 +76,9 @@ export const DEFAULT_SETTINGS = {
   reviewRandomRate: 0.1,
   // Harness reports: analysts (three from different vendors) each propose changes from the evidence pack;
   // one synthesizer, from another vendor when possible, merges them into the report.
-  analysts: ['google/gemini-4-argon', 'dashscope/qwen4-max', 'deepseek/deepseek-v4-pro'],
+  analysts: [QWEN_MODEL, DEEPSEEK_REVIEW_MODEL, DOUBAO_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
   analystsPerReport: 3,
-  synthesizers: ['google/gemini-4-argon', 'dashscope/qwen4-max'],
+  synthesizers: [QWEN_MODEL, DOUBAO_MODEL, DEEPSEEK_REVIEW_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
   harnessEvery: 40, // write a harness report every N rounds
   harnessWindow: 150, // the evidence pack covers the last N finished rounds
   harnessTestRounds: 20, // a prompt-block test stops after this many rounds paired with the live prompt

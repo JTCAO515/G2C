@@ -1,11 +1,9 @@
-// The six providers the lab calls directly, each with its own key (no gateway in between).
+// Provider adapters. The active roster is enforced before a model can be called.
 // A model is written "<provider>/<model id as that provider names it>", e.g. "deepseek/deepseek-v4-pro".
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import { createOpenAI } from '@ai-sdk/openai';
-import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import type { JSONValue, LanguageModel } from 'ai';
 
-export type ProviderId = 'dashscope' | 'deepseek' | 'volcengine' | 'zhipu' | 'openai' | 'google';
+export type ProviderId = 'dashscope' | 'deepseek' | 'volcengine' | 'zhipu' | 'openai' | 'google' | 'hunyuan' | 'moonshot';
 
 type Provider = {
   id: ProviderId;
@@ -62,6 +60,20 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
     depthNames: { off: '不思考', low: '思考 low', medium: '思考 medium', high: '思考 high' },
     offMeans: '不思考',
   },
+  hunyuan: {
+    id: 'hunyuan', name: '腾讯混元（TokenHub）', keyEnv: 'HUNYUAN_API_KEY', baseEnv: 'HUNYUAN_BASE_URL',
+    defaultBase: 'https://tokenhub.tencentmaas.com/v1', console: 'https://console.cloud.tencent.com/tokenhub',
+    thinkingBody: (thinking) => ({ reasoning_effort: thinking ? 'high' : 'no_think' }),
+    depthNames: { off: '不思考', high: '思考 high' },
+    offMeans: '不思考',
+  },
+  moonshot: {
+    id: 'moonshot', name: '月之暗面（Kimi）', keyEnv: 'MOONSHOT_API_KEY', baseEnv: 'MOONSHOT_BASE_URL',
+    defaultBase: 'https://api.moonshot.cn/v1', console: 'https://platform.kimi.com/',
+    thinkingBody: (thinking) => ({ thinking: { type: thinking ? 'enabled' : 'disabled' } }),
+    depthNames: { off: '不思考', high: '思考开启' },
+    offMeans: '不思考',
+  },
   zhipu: {
     // GLM-5.3 always thinks and refuses thinking.type "disabled" (Z.ai docs), so there is no "off". Its depth is
     // reasoning_effort, which Zhipu documents for GLM-5.2 and later.
@@ -107,16 +119,23 @@ export function splitModel(model: string): { provider: Provider | undefined; id:
 }
 
 function key(p: Provider): string | undefined {
-  return process.env[p.keyEnv] || (p.id === 'google' ? process.env.GEMINI_API_KEY : undefined);
+  return process.env[p.keyEnv];
+}
+
+export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['dashscope', 'deepseek', 'volcengine', 'hunyuan', 'moonshot'];
+
+export function modelAllowed(model: string): boolean {
+  const { provider, id } = splitModel(model);
+  return !!id && !!provider && ACTIVE_PROVIDERS.includes(provider.id);
 }
 
 export function providerReady(model: string): boolean {
   const { provider } = splitModel(model);
-  return !!provider && !!key(provider);
+  return modelAllowed(model) && !!provider && !!key(provider);
 }
 
 export function providerStatus() {
-  return Object.values(PROVIDERS).map((p) => ({ ...p, ready: !!key(p), base: process.env[p.baseEnv] || p.defaultBase }));
+  return ACTIVE_PROVIDERS.map((id) => PROVIDERS[id]).map((p) => ({ ...p, ready: !!key(p), base: process.env[p.baseEnv] || p.defaultBase }));
 }
 
 type Reasoning = 'provider-default' | 'low' | 'medium' | 'high';
@@ -146,36 +165,10 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
   model: LanguageModel; reasoning?: Reasoning; reasoningHeadroom: number; providerOptions?: Options;
 } {
   const { provider, id } = splitModel(model);
-  if (!provider) throw new Error(`未知的供应商：${model}（应写成 dashscope/、deepseek/、volcengine/、zhipu/、openai/、google/ 开头）`);
+  if (!provider || !modelAllowed(model)) throw new Error(`模型不在 Lab 的运行名单：${model}`);
   const apiKey = key(provider);
   if (!apiKey) throw new Error(`${provider.name} 没有配置 ${provider.keyEnv}`);
   const baseURL = process.env[provider.baseEnv] || provider.defaultBase;
-  if (provider.id === 'openai') {
-    // GPT-6.x always reasons (its lowest effort is "low"), and the reasoning tokens come out of the same output
-    // budget: with a 2,048-token answer budget the reasoning used it all and the reply came back empty. "Thinking
-    // off" is the lowest effort, and every call gets room for the reasoning on top of the answer.
-    // A depth wins over the on/off switch. GPT cannot switch reasoning off, so "off" is its lowest effort.
-    const reasoning: Reasoning = depth ? (depth === 'off' ? 'low' : depth)
-      : thinking === true ? 'high' : thinking === false ? 'low' : 'provider-default';
-    // With an effort set, the SDK also asks for "detailed" reasoning summaries, which OpenAI only gives verified
-    // organizations; the lab never shows them, so ask for none.
-    return {
-      model: createOpenAI({ apiKey, baseURL })(id), reasoning, providerOptions: { openai: { reasoningSummary: null } },
-      reasoningHeadroom: reasoning === 'high' ? 24_000 : reasoning === 'low' ? 6_000 : 12_000,
-    };
-  }
-  if (provider.id === 'google') {
-    // A depth is sent as Google's thinkingLevel (minimal / low / medium / high on 3.5 Flash and 4 Argon; minimal is
-    // its "no thinking", which may still reason a little on hard prompts). Without a depth the model keeps its
-    // default (3.5 Flash thinks about 1,000 tokens per reply), or "high" when thinking is on.
-    if (depth) {
-      return {
-        model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoningHeadroom: 0,
-        providerOptions: { google: { thinkingConfig: { thinkingLevel: depth === 'off' ? 'minimal' : depth } } },
-      };
-    }
-    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default', reasoningHeadroom: 0 };
-  }
   const compatible = createOpenAICompatible({
     name: provider.id,
     baseURL,

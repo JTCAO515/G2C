@@ -4,7 +4,7 @@
 import type { ModelMessage } from 'ai';
 import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
-import { callLimit, LIVE_ID, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
+import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { runTests } from './harness';
 import { available, callModel, callsToday, chinaDates, parseJsonObject, pausedModels, vendorOf } from './models';
@@ -27,7 +27,11 @@ const TRIAL_SHARE = 0.7;
 /** judgesPerRound judges from different vendors, drawn at random from the pool each round. */
 export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
   const chosen: string[] = [];
-  for (const model of shuffle(settings.judges.filter(available))) {
+  const candidates = shuffle(settings.judges.filter(available));
+  const liveVendor = vendorOf(PRODUCTION_MODEL);
+  const order = [...candidates.filter((model) => vendorOf(model) !== liveVendor),
+    ...candidates.filter((model) => vendorOf(model) === liveVendor)];
+  for (const model of order) {
     if (chosen.length >= settings.judgesPerRound) break;
     if (!chosen.some((c) => vendorOf(c) === vendorOf(model))) chosen.push(model);
   }
@@ -122,13 +126,18 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   const mine = await one<Question>(`select * from questions where status = 'active' and priority > 0 and runs = 0 order by created_at limit 1`);
   if (mine) return mine;
   const roll = Math.random();
-  if (roll < 0.4) {
+  if (roll < 0.2) {
+    const multiTurn = await one<Question>(
+      `select * from questions where status = 'active' and jsonb_array_length(turns) > 1 order by runs asc, random() limit 1`);
+    if (multiTurn) return multiTurn;
+  }
+  if (roll < 0.5) {
     // The weakest questions for the production baseline get replayed so changes show up where they matter.
     // Until something has been played (a fresh database) there is nothing to replay: fall through to the least played.
     const weak = await one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
     if (weak) return weak;
   }
-  if (roll < 0.55) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
+  if (roll < 0.65) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
     .then((x) => x ?? one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`));
   return one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`);
 }

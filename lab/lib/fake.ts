@@ -100,6 +100,8 @@ function analyze(evidence: string) {
     steps: ['第 1 步：在 lio_prompt.py 的 OPENING 常量后追加一句', '第 2 步：在 backend/message/tests/test_lio_prompt.py 断言新句子在 zh/en 两版都出现'],
     metric: { name: '“不以寒暄开头”检查失败率（现役）', now: '30%', target: '≤10%', rounds: 20 },
   });
+  const skillSample = evidence.split('## 候选 Skill 的问题样本')[1]?.split('## 6.')[0] ?? '';
+  const skillRounds = [...new Set(skillSample.match(/r-[0-9a-f]{8}/g) ?? [])].slice(0, 2);
   const all = [
     { area: 'prompt', title: '开头直接给结论', problem: '（示意）现役常以铺垫开头，结论在第二段。', evidence: '（示意）不以寒暄开头检查失败率 30%。',
       change: { kind: 'prompt_append', block: 'OPENING', new_text: 'The first sentence must answer the question or give the first action.' },
@@ -114,5 +116,19 @@ function analyze(evidence: string) {
       change: { kind: 'prompt_replace', block: 'FACTS', new_text: 'Be accurate.' }, target: ['backend/message/cj_message/lio_prompt.py'],
       expected: '', risk: '', priority: 'P2', confidence: 0.2, test: '' },
   ];
-  return { findings: '（示意）开头铺垫多，约束回应不足。', proposals: all.filter(() => Math.random() < 0.8).map((p) => ({ ...p, ...concrete() })) };
+  const proposals: unknown[] = all.filter(() => Math.random() < 0.8).map((p) => ({ ...p, ...concrete() }));
+  if (skillRounds.length === 2) {
+    proposals.push({
+      area: 'skill', title: '交通问题的出发条件核对（示意）',
+      problem: '（示意）缺少城市、出发地或目的地时，游客容易拿到无法照做的路线。',
+      examples: skillRounds.map((round) => ({ round, note: '（示意）用于验证 Skill 展示，不作为产品证据' })),
+      change: { kind: 'skill', skill: {
+        trigger: '游客明确询问起点到终点的交通方式。', inputs: '城市、起点、终点和官方路线结果。',
+        procedure: '先检查必要地点，然后查询路线并讲清下一步。', output: '先给建议，再列可执行步骤。',
+        boundary: '地点不完整时追问。路线工具无结果时说明可查询的渠道。',
+      }},
+      test: '用两道交通正例、一道地点推荐反例和一道路线缺失题验证。',
+    });
+  }
+  return { findings: '（示意）开头铺垫多，约束回应不足。', proposals };
 }

@@ -8,6 +8,7 @@ import {
   DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
 } from './config';
 import { formatVariants, trialSeeds } from './trials';
+import { ACTIVE_PROVIDERS, modelAllowed } from './providers';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -106,6 +107,7 @@ const SCHEMA = [
 // adds new trials once, and every later cold start costs one query instead of one round trip per statement.
 const SCHEMA_VERSION = createHash('sha1')
   .update(SCHEMA.join('\n'))
+  .update(JSON.stringify(DEFAULT_CONTESTANTS))
   .update(trialSeeds().map((t) => t.id).join(','))
   .update(snapshot.source_commit)
   .digest('hex').slice(0, 12);
@@ -160,6 +162,7 @@ function ready(): Promise<void> {
     for (const statement of SCHEMA) await raw(statement);
     await seed();
     await moveLiveToDeepSeek();
+    await seedCurrentRoster();
     await seedTrials();
     await followRepoPrompt();
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
@@ -171,6 +174,18 @@ function ready(): Promise<void> {
   return g.__labReady;
 }
 
+async function seedCurrentRoster() {
+  for (const c of DEFAULT_CONTESTANTS) {
+    await raw(
+      `insert into contestants (id, label, model, thinking, prompt_id, grp, protected, depth) values ($1,$2,$3,$4,'p-baseline',$5,$6,$7)
+       on conflict (id) do nothing`,
+      [c.id, c.label, c.model, c.thinking, c.grp, !!c.protected, c.depth ?? null],
+    );
+  }
+  await raw(`update contestants set enabled = false where enabled
+    and split_part(model, '/', 1) <> all($1::text[])`, [ACTIVE_PROVIDERS]);
+}
+
 async function seed() {
   const [{ count }] = await raw('select count(*)::int as count from prompts');
   if (count > 0) return;
@@ -179,13 +194,6 @@ async function seed() {
     `insert into prompts (id, text_zh, text_en, author, rationale) values ('p-baseline', $1, $2, 'repo', $3)`,
     [p.zh_flat, p.en_flat, `现役 Lio 回答提示词（仓库 ${snapshot.source_commit.slice(0, 8)}，flat 版式）`],
   );
-  for (const c of DEFAULT_CONTESTANTS) {
-    await raw(
-      `insert into contestants (id, label, model, thinking, prompt_id, grp, protected, depth) values ($1,$2,$3,$4,'p-baseline',$5,$6,$7)
-       on conflict (id) do nothing`,
-      [c.id, c.label, c.model, c.thinking, c.grp, !!c.protected, c.depth ?? null],
-    );
-  }
   for (const item of snapshot.questions) {
     await raw(
       `insert into questions (id, source, author, locale, scenario, turns, checks, origin)
@@ -255,7 +263,7 @@ async function moveLiveToDeepSeek() {
       trialPerRound: Math.max(current.trialPerRound ?? 0, DEFAULT_SETTINGS.trialPerRound),
     };
     await raw(`update settings set value = $1::jsonb where key = 'main'`, [json(next)]);
-    notes.push(`裁判池改为 ${next.judges.join('、')}（不含 DeepSeek，才能给现役打分）；出题、提案、分析、汇总里去掉智谱`);
+    notes.push(`裁判池改为 ${next.judges.join('、')}；答题、裁判和分析共用当前供应商名单`);
   }
   await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [MOVE_KEY]);
   if (notes.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [notes.join('。')]);
@@ -307,7 +315,15 @@ async function seedTrials() {
 
 export async function getSettings(): Promise<Settings> {
   const row = await one<{ value: Partial<Settings> }>(`select value from settings where key = 'main'`);
-  return { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
+  const settings = { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
+  for (const role of ['judges', 'generators', 'reflectors', 'analysts', 'synthesizers'] as const) {
+    const configured = settings[role].filter(modelAllowed);
+    const newVendors = DEFAULT_SETTINGS[role].filter((model) =>
+      (role === 'judges' || model.startsWith('hunyuan/') || model.startsWith('moonshot/'))
+      && !configured.some((existing) => existing.split('/')[0] === model.split('/')[0]));
+    settings[role] = configured.length ? [...configured, ...newVendors] : DEFAULT_SETTINGS[role];
+  }
+  return settings;
 }
 
 export async function saveSettings(patch: Partial<Settings>) {

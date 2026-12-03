@@ -25,7 +25,7 @@ export default async function SettingsPage() {
           {keys.providers.map((p) => (
             <tr key={p.id}>
               <td>{p.name}<div className="small muted">模型写成 {p.id}/…</div></td>
-              <td className="small"><code>{p.keyEnv}</code>{p.id === 'google' && <div className="muted">或 GEMINI_API_KEY</div>}</td>
+              <td className="small"><code>{p.keyEnv}</code></td>
               <td>{p.ready ? <span className="tag good">已配置</span> : <span className="tag">未配置</span>}</td>
               <td className="small muted">{p.base}<div><a href={p.console} target="_blank" rel="noreferrer">去控制台拿密钥</a></div></td>
             </tr>

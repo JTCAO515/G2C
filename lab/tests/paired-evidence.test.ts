@@ -7,7 +7,7 @@ test('both experiment queries require a finished round and shared judge scores',
   const db = new PGlite();
   try {
     await db.exec(`
-      create table questions (id text primary key, scenario text, locale text);
+      create table questions (id text primary key, scenario text, locale text, turns jsonb);
       create table rounds (id text primary key, question_id text, status text, created_at timestamptz default now());
       create table prompts (id text primary key, parent_id text);
       create table contestants (id text primary key, grp text, trial text, baseline text,
@@ -16,7 +16,7 @@ test('both experiment queries require a finished round and shared judge scores',
         rule_rate double precision, rule_checks jsonb, composite double precision, error text,
         latency_ms int, output_tokens int);
       create table answer_scores (answer_id text, judge_model text, dims jsonb, overall double precision);
-      insert into questions values ('q1', 'practical', 'zh');
+      insert into questions values ('q1', 'practical', 'zh', '["怎么去？","带小孩呢？"]');
       insert into rounds (id, question_id, status) values
         ('valid', 'q1', 'done'), ('no-jury', 'q1', 'done'), ('disjoint', 'q1', 'done'),
         ('running', 'q1', 'running'), ('new-baseline', 'q1', 'done'), ('different-rubric', 'q1', 'done');
@@ -46,7 +46,7 @@ test('both experiment queries require a finished round and shared judge scores',
     }]);
     const trials = await db.query(FORMAT_DEPTH_PAIRS);
     assert.deepEqual(trials.rows, [{
-      trial: 't', round_id: 'valid', scenario: 'practical', locale: 'zh', tc: 85, bc: 55,
+      trial: 't', round_id: 'valid', question_id: 'q1', scenario: 'practical', locale: 'zh', multi_turn: true, tc: 85, bc: 55,
       tr: 1, br: 1, tl: 1400, bl: 1000, to_: 50, bo: 50, tdims: { accuracy: 3 }, bdims: { accuracy: 2 },
     }]);
   } finally {

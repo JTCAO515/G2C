@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { arkEndpoints, languageModel, thinkingFields, thinkingMode } from '../lib/providers.ts';
+import { arkEndpoints, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
   assert.deepEqual(arkEndpoints(''), {});
@@ -22,13 +22,21 @@ test('contestants without a depth keep the model default; a depth is sent explic
   assert.deepEqual(thinkingFields('zhipu', true, 'high'), { reasoning_effort: 'high' });
 });
 
-test('Gemini: a depth is a thinking level, no depth keeps the default', () => {
-  process.env.GOOGLE_GENERATIVE_AI_API_KEY ||= 'test-key';
-  const level = (l: string) => ({ google: { thinkingConfig: { thinkingLevel: l } } });
-  assert.deepEqual(languageModel('google/gemini-3.5-flash', false, 'off').providerOptions, level('minimal'));
-  assert.deepEqual(languageModel('google/gemini-4-argon', true, 'medium').providerOptions, level('medium'));
-  assert.equal(languageModel('google/gemini-3.5-flash', false).providerOptions, undefined);
-  assert.equal(languageModel('google/gemini-4-argon', true).reasoning, 'high');
+test('retired providers cannot construct clients or enter the runtime roster', () => {
+  for (const model of ['google/gemini-4-argon', 'openai/gpt-6.2-sol', 'zhipu/glm-5.3', 'typesafe/jev']) {
+    assert.equal(modelAllowed(model), false);
+    assert.equal(providerReady(model), false);
+    assert.throws(() => languageModel(model, false), /不在 Lab 的运行名单/);
+  }
+});
+
+test('Hy4 Flash and Kimi K2.6 use their documented on/off parameters', () => {
+  assert.equal(modelAllowed('hunyuan/hy4-flash'), true);
+  assert.equal(modelAllowed('moonshot/kimi-k2.6'), true);
+  assert.deepEqual(thinkingFields('hunyuan', false, 'off'), { reasoning_effort: 'no_think' });
+  assert.deepEqual(thinkingFields('hunyuan', true, 'high'), { reasoning_effort: 'high' });
+  assert.deepEqual(thinkingFields('moonshot', false, 'off'), { thinking: { type: 'disabled' } });
+  assert.deepEqual(thinkingFields('moonshot', true, 'high'), { thinking: { type: 'enabled' } });
 });
 
 test('the thinking mode label says what the provider really does', () => {

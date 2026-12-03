@@ -162,8 +162,8 @@ function llmClassifier(model: string) {
 export const CLASSIFIERS: ClassifierDef[] = [
   {
     id: 'jev', name: 'Jev（TypeSafe 决策模型）', kind: 'decision', model: 'typesafe/jev-1.14.0', vendor: 'typesafe',
-    note: '只返回概率与选项，不生成文字；按输入 token 计费，美国端点',
-    ready: () => !!process.env.TYPESAFE_API_KEY, run: runJev,
+    note: '历史实验，当前已停用。',
+    ready: () => false, run: runJev,
   },
   {
     id: 'tongyi-intent', name: '通义意图理解 tongyi-intent-detect-v3', kind: 'decision', model: 'dashscope/tongyi-intent-detect-v3', vendor: 'dashscope',

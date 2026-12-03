@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getSettings, one, q } from '@/lib/db';
 import { harnessMap, type PairedResult } from '@/lib/harness';
-import { harnessNow } from '../../actions';
+import { harnessNow, queuePromptTrial } from '../../actions';
 import { fmt, when } from '../../ui';
 
 const STATUS: Record<string, [string, string]> = {
@@ -11,8 +11,8 @@ const STATUS: Record<string, [string, string]> = {
   failed: ['失败', 'bad'],
 };
 
-export default async function HarnessPage() {
-  const [settings, reports, tests, rounds, requested, lastMark] = await Promise.all([
+export default async function HarnessPage({ searchParams }: { searchParams: Promise<{ prompt_error?: string }> }) {
+  const [settings, reports, tests, rounds, requested, lastMark, params] = await Promise.all([
     getSettings(),
     q<{ id: string; status: string; trigger: string; window_rounds: number; summary: string | null; error: string | null; created_at: string; synthesizer: string | null; items: number; adopted: number; rejected: number; pending: number }>(
     `select r.id, r.status, r.trigger, r.window_rounds, r.summary, r.error, r.created_at, r.synthesizer,
@@ -25,7 +25,8 @@ export default async function HarnessPage() {
      order by test_status desc, created_at`),
     one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`),
     one(`select key from settings where key = 'harness:requested'`),
-    one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' order by created_at desc limit 1`),
+    one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' and trigger <> 'manual_prompt' order by created_at desc limit 1`),
+    searchParams,
   ]);
   const sinceLast = (rounds?.value ?? 0) - (lastMark?.round_mark ?? 0);
 
@@ -43,6 +44,29 @@ export default async function HarnessPage() {
           距上一份 {sinceLast} / {settings.harnessEvery} 轮。{requested ? '已排队，5 分钟内开始。' : ''}生成约需 3–10 分钟。提示词基线 {harnessMap.source_commit.slice(0, 8)}。
         </span>
       </div>
+
+      <section className="card workbench-prompt" id="prompt-trial" aria-labelledby="prompt-trial-title">
+        <h2 id="prompt-trial-title">试一条提示词</h2>
+        <p className="small muted">改一个提示词块，和当前 Lio 用同一模型、同一题、同一批裁判比较。</p>
+        {params.prompt_error && <div className="notice" role="alert">{params.prompt_error}</div>}
+        <form action={queuePromptTrial} className="grid">
+          <label className="field">实验名称<input name="title" type="text" maxLength={120} required /></label>
+          <div className="row">
+            <label className="field">提示词块
+              <select name="block" required>
+                {harnessMap.prompt_blocks.filter((b) => b.in_lab_zh || b.in_lab_en).map((b) => (
+                  <option value={b.name} key={b.name}>{b.name}{b.invariant ? '（仅追加）' : ''}</option>
+                ))}
+              </select>
+            </label>
+            <label className="field">改动方式
+              <select name="kind"><option value="prompt_append">追加</option><option value="prompt_replace">整块替换</option></select>
+            </label>
+          </div>
+          <label className="field">提示词文字<textarea name="new_text" maxLength={4000} required /></label>
+          <div><button type="submit" className="primary">加入配对实验</button></div>
+        </form>
+      </section>
 
       {tests.length > 0 && (
         <>
@@ -70,7 +94,7 @@ export default async function HarnessPage() {
         <tbody>
           {reports.map((r) => (
             <tr key={r.id}>
-              <td className="small muted">{when(r.created_at)}<div>{r.trigger === 'manual' ? '手动' : '自动'} · {r.window_rounds} 轮</div></td>
+              <td className="small muted">{when(r.created_at)}<div>{r.trigger === 'manual_prompt' ? '提示词实验' : `${r.trigger === 'manual' ? '手动报告' : '自动报告'} · ${r.window_rounds} 轮`}</div></td>
               <td><span className={`tag ${STATUS[r.status]?.[1] ?? ''}`}>{STATUS[r.status]?.[0] ?? r.status}</span></td>
               <td className="small">
                 <Link href={`/harness/${r.id}`}>{r.id}</Link>

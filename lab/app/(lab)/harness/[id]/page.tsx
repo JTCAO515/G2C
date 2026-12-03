@@ -20,6 +20,7 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
     exportMarkdown(id),
   ]);
   if (!report) notFound();
+  const manualPrompt = report.trigger === 'manual_prompt';
   const adopted = items.filter((i) => i.decision === 'adopt').length;
   const exported = adopted ? exportText : null;
   const findings = (report.drafts ?? []).map((d) => {
@@ -35,9 +36,9 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
   return (
     <>
       <p className="small"><Link href="/harness">← Harness 诊断</Link></p>
-      <h1>Harness 报告 {report.id}</h1>
+      <h1>{manualPrompt ? '提示词实验' : 'Harness 改进报告'}</h1>
       <p className="small muted">
-        {when(report.created_at)} · {report.trigger === 'manual' ? '手动' : '自动'}生成 · 最近 {report.window_rounds} 轮 ·
+        {when(report.created_at)} · {manualPrompt ? '手动实验' : `分析最近 ${report.window_rounds} 轮`} ·
         分析师 {findings.filter((f) => f.count).map((f) => f.model).join('、') || '—'} · 汇总 {report.synthesizer ?? '—'} · 提示词基线 {harnessMap.source_commit.slice(0, 8)}
       </p>
       {report.status === 'failed' && <div className="notice">报告失败：{report.error}</div>}
@@ -105,7 +106,16 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
                   </div>
                 </details>
               )}
-              {item.change && (
+              {item.details?.skill && (
+                <dl className="skill-draft small">
+                  <dt>触发条件</dt><dd>{item.details.skill.trigger}</dd>
+                  <dt>输入与事实来源</dt><dd>{item.details.skill.inputs}</dd>
+                  <dt>处理过程</dt><dd>{item.details.skill.procedure}</dd>
+                  <dt>输出</dt><dd>{item.details.skill.output}</dd>
+                  <dt>适用边界</dt><dd>{item.details.skill.boundary}</dd>
+                </dl>
+              )}
+              {item.change && item.change.kind !== 'skill' && (
                 isPromptChange(item.change) ? (
                   <div className="grid" style={{ gap: 4 }}>
                     <div className="small muted">改动：{item.change.kind === 'prompt_replace' ? '替换' : '追加到'}提示词块 <code>{item.change.block}</code>{block && !block.in_lab_zh && !block.in_lab_en ? `（这个块只在“${block.when}”时出现）` : ''}</div>

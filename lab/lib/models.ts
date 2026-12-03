@@ -2,7 +2,7 @@
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
 import { APICallError, generateText, streamText, type LanguageModelUsage, type ModelMessage } from 'ai';
 import { callLimit, envFlag } from './config';
-import { languageModel, providerReady, providerStatus, type Depth } from './providers';
+import { languageModel, modelAllowed, providerReady, providerStatus, type Depth } from './providers';
 import { getSettings, q } from './db';
 import { fakeReply, type Purpose } from './fake';
 import { repairJson } from './json-repair';
@@ -32,7 +32,7 @@ export const vendorOf = (model: string) => model.split('/')[0];
 
 /** In fake mode every model is available; otherwise only those whose provider key is set. */
 export function available(model: string): boolean {
-  return fakeMode() || providerReady(model);
+  return modelAllowed(model) && (fakeMode() || providerReady(model));
 }
 
 export function fakeMode(): boolean {
@@ -93,6 +93,7 @@ async function record(model: string, ok: boolean, inputTokens = 0, outputTokens 
 }
 
 export async function callModel(input: CallInput): Promise<CallResult> {
+  if (!available(input.model)) throw new ModelUnavailable(`模型未启用或未配置密钥：${input.model}`);
   await admit(input.model);
   const started = Date.now();
   try {

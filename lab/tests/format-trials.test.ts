@@ -75,13 +75,15 @@ test('the phone preview reads Markdown the way the App does', () => {
 });
 
 const pair = (delta: number, extra: Partial<Pair> = {}): Pair => ({
-  trial: 't', scenario: 'practical', locale: 'zh', tc: 70 + delta, bc: 70, tr: 1, br: 1, tl: 5000, bl: 5000, to: 300, bo: 300,
+  trial: 't', questionId: 'first', multiTurn: false, scenario: 'practical', locale: 'zh', tc: 70 + delta, bc: 70, tr: 1, br: 1, tl: 5000, bl: 5000, to: 300, bo: 300,
   tdims: { accuracy: 3 }, bdims: { accuracy: 3 }, ...extra,
 });
 
 test('paired verdicts follow the quantitative rules', () => {
   assert.equal(summarize([pair(10)], ['accuracy']).verdict, 'insufficient');
-  const many = (f: (i: number) => Pair) => Array.from({ length: TRIAL_RULES.minPairs }, (_, i) => f(i));
+  const replayed = summarize(Array.from({ length: 30 }, () => pair(6, { multiTurn: true })), ['accuracy']);
+  assert.deepEqual([replayed.n, replayed.questions, replayed.multiTurnQuestions, replayed.verdict], [30, 1, 1, 'insufficient']);
+  const many = (f: (i: number) => Pair) => Array.from({ length: TRIAL_RULES.minPairs }, (_, i) => ({ ...f(i), questionId: `q-${i}` }));
   assert.equal(summarize(many((i) => pair(5 + (i % 3))), ['accuracy']).verdict, 'adopt');
   assert.equal(summarize(many((i) => pair(-5 - (i % 3))), ['accuracy']).verdict, 'worse');
   assert.equal(summarize(many((i) => pair(i % 2 ? 3 : -3)), ['accuracy']).verdict, 'same');

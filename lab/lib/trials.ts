@@ -5,7 +5,7 @@ import repo from '../data/repo-snapshot.json';
 import map from '../data/harness-snapshot.json';
 import { thinkingMode, type Depth } from './providers';
 import { buildFormatVariants, type FormatVariant } from './trial-prompts';
-import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL } from './config';
+import { DEFAULT_CONTESTANTS, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL } from './config';
 
 export type { FormatVariant };
 export { TRIAL_RULES } from './trial-stats';
@@ -42,11 +42,25 @@ const LIVE_LADDER: [Depth, string][] = [
 ];
 
 export function trialSeeds(): TrialSeed[] {
-  return LIVE_LADDER.filter(([d]) => d !== PRODUCTION_DEPTH).map(([d, note]) => {
+  const live: TrialSeed[] = LIVE_LADDER.filter(([d]) => d !== PRODUCTION_DEPTH).map(([d, note]) => {
     const mode = thinkingMode(PRODUCTION_MODEL, d !== 'off', d);
     return {
       id: `trial-live-${d}`, label: `思考·现役 DeepSeek Flash ${mode}`, model: PRODUCTION_MODEL, thinking: d !== 'off', depth: d,
       promptId: 'p-baseline', trial: 'depth', baseline: LIVE_ID, note: `${note}基线为现役（${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}）。`,
     };
   });
+  const referenceLevels: Record<string, Depth[]> = {
+    'ref-qwen-max': ['low', 'medium', 'high'],
+    'ref-doubao-pro': ['low', 'medium', 'high'],
+    'ref-hunyuan-hy4-flash': ['high'],
+    'ref-kimi-k26': ['high'],
+  };
+  const references = DEFAULT_CONTESTANTS.flatMap((base) =>
+    (referenceLevels[base.id] ?? []).map((depth): TrialSeed => ({
+      id: `trial-depth-v2-${base.id}-${depth}`,
+      label: `思考·${base.label} ${thinkingMode(base.model, true, depth)}`,
+      model: base.model, thinking: true, depth, promptId: 'p-baseline', trial: 'depth', baseline: base.id,
+      note: `同一模型、同一提示词，对照 ${thinkingMode(base.model, base.thinking, base.depth ?? null)}。`,
+    })));
+  return [...live, ...references];
 }

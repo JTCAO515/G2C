@@ -1,5 +1,15 @@
 // Applying a harness item's prompt-block change to the live prompt. Pure, so tests run without a database.
-export type Change = { kind: string; block?: string; new_text?: string; detail?: string };
+export type SkillDraft = { trigger: string; inputs: string; procedure: string; output: string; boundary: string };
+export type Change = { kind: string; block?: string; new_text?: string; detail?: string; skill?: SkillDraft };
+
+const SKILL_FIELDS = ['trigger', 'inputs', 'procedure', 'output', 'boundary'] as const;
+
+export function parseSkillDraft(input: unknown): SkillDraft | undefined {
+  if (!input || typeof input !== 'object') return;
+  const fields = input as Record<string, unknown>;
+  if (!SKILL_FIELDS.every((field) => typeof fields[field] === 'string' && fields[field].trim())) return;
+  return Object.fromEntries(SKILL_FIELDS.map((field) => [field, String(fields[field]).trim().slice(0, 1600)])) as SkillDraft;
+}
 export type Block = { name: string; text: string; invariant: boolean; when: string };
 
 export function isPromptChange(change: Change | null | undefined): boolean {

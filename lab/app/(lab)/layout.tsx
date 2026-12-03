@@ -15,15 +15,15 @@ export default async function LabLayout({ children }: { children: React.ReactNod
   ]);
   const keys = keyStatus();
   const nav: NavItem[] = [
-    { href: '/', label: '总览', hint: '运行状况与排行' },
+    { href: '/', label: '工作台', hint: 'Harness 改进与待审核建议' },
+    { href: '/harness', label: 'Harness 实验', hint: '提示词实验、Skill 候选与改进报告' },
     { href: '/review', label: `抽查${queue?.n ? `（${queue.n}）` : ''}`, hint: '待人工复核的对战' },
     { href: '/questions', label: '题库', hint: '题目、出题与批量导入' },
     { href: '/contestants', label: '选手', hint: '选手配置与提示词版本' },
     { href: '/routing', label: '模型路由', hint: '各题型的模型表现' },
     { href: '/speed', label: '速度与费用', hint: '各模型的首字、单轮耗时与单次费用' },
     { href: '/trials', label: '回答格式', hint: '格式与思考深度的配对实验' },
-    { href: '/decision', label: '意图识别', hint: 'Jev 等意图模型评测' },
-    { href: '/harness', label: 'Harness', hint: 'Harness 诊断报告' },
+    { href: '/decision', label: '意图识别', hint: '意图识别对照与历史实验' },
     { href: '/criteria', label: '评分', hint: '评分规则与裁判提示词' },
     { href: '/settings', label: '设置', hint: '密钥、额度与运行参数' },
   ];

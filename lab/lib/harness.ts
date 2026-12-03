@@ -7,7 +7,7 @@ import { CHECK_CATALOG } from './checks';
 import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
 import { available, callModel, parseJsonObject, vendorOf } from './models';
-import { applyChange, isPromptChange, type Change } from './harness-change';
+import { applyChange, isPromptChange, parseSkillDraft, type Change, type SkillDraft } from './harness-change';
 import { HARNESS_PAIRS } from './paired-evidence';
 import { thinkingMode } from './providers';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser, type HarnessMap } from './prompts';
@@ -24,13 +24,13 @@ export type Proposal = {
 };
 /** One real round behind an item, looked up by the program from the round id the analyst cited. */
 export type ItemExample = {
-  round: string; note: string; found: boolean; scenario?: string; locale?: string; turns?: string[];
+  round: string; note: string; found: boolean; questionId?: string; scenario?: string; locale?: string; turns?: string[];
   live?: { composite: number | null; text: string; failed: string[] };
   best?: { label: string; composite: number; text: string } | null;
   judges?: { model: string; reason: string; fact?: string }[];
 };
 /** What makes an item concrete: where it applies, real examples, how to build it, how to accept it. */
-export type ItemDetails = { scope?: string; examples?: ItemExample[]; steps?: string[]; metric?: Metric; before?: string | null };
+export type ItemDetails = { scope?: string; examples?: ItemExample[]; steps?: string[]; metric?: Metric; before?: string | null; skill?: SkillDraft };
 export type HarnessReport = {
   id: string; status: string; trigger: string; round_mark: number; window_rounds: number; evidence_md: string | null;
   drafts: { model: string; text: string; error?: string }[] | null; summary: string | null; synthesizer: string | null;
@@ -74,10 +74,10 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
 
   const board = await q<{ id: string; label: string; model: string; thinking: boolean; grp: string; harness_item: string | null; n: number; errors: number; composite: number | null; jury: number | null; rules: number | null; latency: number | null; out_tok: number | null }>(
     `select c.id, c.label, c.model, c.thinking, c.grp, c.harness_item, count(a.id)::int as n, count(a.error)::int as errors,
-       avg(a.composite) as composite, avg(a.jury_score) as jury, avg(a.rule_rate) as rules, avg(a.latency_ms) as latency,
+       avg(a.composite) filter (where a.jury_score is not null) as composite, avg(a.jury_score) as jury, avg(a.rule_rate) as rules, avg(a.latency_ms) as latency,
        avg(a.output_tokens) as out_tok
      from contestants c join answers a on a.contestant_id = c.id and a.round_id in ${recent}
-     group by c.id order by avg(a.composite) desc nulls last`,
+     group by c.id order by composite desc nulls last`,
   );
   md.push(`# 证据包\n\n窗口：最近 ${roundCount} 轮（每轮一道题，所有选手同题作答）。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
   md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 组 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
@@ -87,7 +87,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   const cells = await q<{ scenario: string; locale: string; id: string; label: string; grp: string; n: number; composite: number }>(
     `select qn.scenario, qn.locale, c.id, c.label, c.grp, count(*)::int as n, avg(a.composite) as composite
      from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id join contestants c on c.id = a.contestant_id
-     where a.round_id in ${recent} and a.composite is not null and c.harness_item is null group by 1, 2, 3, 4, 5`,
+     where a.round_id in ${recent} and a.jury_score is not null and c.harness_item is null group by 1, 2, 3, 4, 5`,
   );
   const gaps: { key: string; base: number; n: number; best: string; bestScore: number; gap: number }[] = [];
   for (const key of [...new Set(cells.map((c) => `${c.scenario}/${c.locale}`))]) {
@@ -98,7 +98,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     gaps.push({ key, base: Number(base.composite), n: base.n, best: best ? `${best.label}` : '—', bestScore: best ? Number(best.composite) : NaN, gap: best ? Number(best.composite) - Number(base.composite) : NaN });
   }
   gaps.sort((a, b) => (Number.isNaN(b.gap) ? -1 : b.gap) - (Number.isNaN(a.gap) ? -1 : a.gap));
-  md.push('## 2. 按题型和语言：现役 vs 该格最强参照\n\n| 题型/语言 | 现役轮数 | 现役 | 最强参照 | 参照分 | 差距 |\n|---|---|---|---|---|---|\n' +
+  md.push('## 2. 按题型和语言：现役与参照的观察分差（各自样本）\n\n| 题型/语言 | 现役轮数 | 现役 | 最强参照 | 参照分 | 差距 |\n|---|---|---|---|---|---|\n' +
     gaps.map((g) => `| ${SCENARIOS[g.key.split('/')[0]] ?? g.key.split('/')[0]}/${g.key.split('/')[1]} | ${g.n} | ${r1(g.base)} | ${g.best} | ${r1(g.bestScore)} | ${r1(g.gap)} |`).join('\n'));
 
   // Per-dimension averages (1–4) for the live Lio, the reference group, and the best reference.
@@ -110,7 +110,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   const refIds = new Set(board.filter((c) => c.grp === 'ref').map((c) => c.id));
   const bestRef = board.find((c) => c.grp === 'ref' && c.n >= 5);
   const dimRow = (rows: Record<string, any>[], key: string) => {
-    const vals = rows.map((r) => Number(r[key])).filter((v) => !Number.isNaN(v));
+    const vals = rows.flatMap((r) => r[key] == null ? [] : [Number(r[key])]);
     return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : NaN;
   };
   const baseDims = dims.filter((d) => d.id === BASE);
@@ -181,7 +181,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   const worst = await q<{ id: string; round_id: string; final_text: string | null; composite: number; turns: string[]; scenario: string; locale: string; rule_checks: { label: string; passed: boolean }[] | null }>(
     `select a.id, a.round_id, a.final_text, a.composite, qn.turns, qn.scenario, qn.locale, a.rule_checks from answers a
      join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-     where a.contestant_id = $1 and a.composite is not null and a.round_id in ${recent} order by a.composite asc limit 8`,
+     where a.contestant_id = $1 and a.jury_score is not null and a.round_id in ${recent} order by a.composite asc limit 8`,
     [BASE],
   );
   const lows: string[] = [];
@@ -190,7 +190,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
       `select judge_model, verdict, reason, fact_issue from answer_scores where answer_id = $1`, [w.id]);
     const best = await one<{ label: string; model: string; final_text: string; composite: number }>(
       `select c.label, c.model, a.final_text, a.composite from answers a join contestants c on c.id = a.contestant_id
-       where a.round_id = $1 and a.composite is not null and c.harness_item is null order by a.composite desc limit 1`, [w.round_id]);
+       where a.round_id = $1 and a.jury_score is not null and c.harness_item is null order by a.composite desc limit 1`, [w.round_id]);
     const failed = (w.rule_checks ?? []).filter((c) => !c.passed).map((c) => c.label);
     lows.push([
       `### 轮次 ${w.round_id}（${SCENARIOS[w.scenario] ?? w.scenario}/${w.locale}，现役 ${r1(Number(w.composite))} 分）`,
@@ -202,6 +202,21 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     ].filter(Boolean).join('\n'));
   }
   md.push(`## 5. 现役得分最低的 ${lows.length} 题\n\n${lows.join('\n\n')}`);
+
+  const skillCases = await q<{ id: string; scenario: string; locale: string; turns: string[] }>(
+    `with cases as (
+       select distinct on (qn.id) r.id, qn.id as question_id, qn.scenario, qn.locale, qn.turns, a.composite
+       from rounds r join questions qn on qn.id = r.question_id
+       join answers a on a.round_id = r.id and a.contestant_id = $1
+       where r.id in ${recent} and a.jury_score is not null
+       order by qn.id, r.created_at desc, r.id desc
+     ), ranked as (
+       select *, row_number() over (partition by scenario, locale order by composite, id) as rank
+       from cases
+     )
+     select id, scenario, locale, turns from ranked order by rank, scenario, locale, id limit 36`, [BASE]);
+  md.push('## 候选 Skill 的问题样本（每道题仅列最近有效一轮）\n\n' +
+    (skillCases.map((c) => `- ${c.id} · ${SCENARIOS[c.scenario] ?? c.scenario}/${c.locale} · ${cut(c.turns.join(' → '), 260)}`).join('\n') || '暂无有裁判分的问题样本。'));
 
   // Fact issues the judges flagged on live answers.
   const facts = await q<{ round_id: string; fact_issue: string }>(
@@ -280,8 +295,8 @@ export async function lookupExamples(cited: { round?: string; note?: string }[],
     const round = String(c?.round ?? '').trim().match(/r-[\w-]+/)?.[0];
     if (!round || seen.has(round)) continue;
     seen.add(round);
-    const qn = await one<{ scenario: string; locale: string; turns: string[] }>(
-      `select qn.scenario, qn.locale, qn.turns from rounds r join questions qn on qn.id = r.question_id where r.id = $1`, [round]);
+    const qn = await one<{ id: string; scenario: string; locale: string; turns: string[] }>(
+      `select qn.id, qn.scenario, qn.locale, qn.turns from rounds r join questions qn on qn.id = r.question_id where r.id = $1`, [round]);
     if (!qn) { out.push({ round, note: String(c.note ?? ''), found: false }); continue; }
     const live = await one<{ id: string; final_text: string | null; composite: number | null; rule_checks: { label: string; passed: boolean }[] | null }>(
       `select id, final_text, composite, rule_checks from answers where round_id = $1 and contestant_id = $2`, [round, BASE]);
@@ -291,7 +306,7 @@ export async function lookupExamples(cited: { round?: string; note?: string }[],
     const judges = live ? await q<{ judge_model: string; reason: string | null; fact_issue: string | null }>(
       `select judge_model, reason, fact_issue from answer_scores where answer_id = $1`, [live.id]) : [];
     out.push({
-      round, note: String(c.note ?? ''), found: true, scenario: qn.scenario, locale: qn.locale, turns: qn.turns,
+      round, note: String(c.note ?? ''), found: true, questionId: qn.id, scenario: qn.scenario, locale: qn.locale, turns: qn.turns,
       live: live ? { composite: n0(live.composite), text: cut(live.final_text, 600), failed: (live.rule_checks ?? []).filter((x) => !x.passed).map((x) => x.label) } : undefined,
       best: best ? { label: best.label, composite: Number(best.composite), text: cut(best.final_text, 600) } : null,
       judges: judges.map((j) => ({ model: j.judge_model.split('/')[0], reason: cut(j.reason, 240), fact: j.fact_issue ? cut(j.fact_issue, 160) : undefined })),
@@ -312,6 +327,7 @@ export async function itemDetails(item: Proposal): Promise<ItemDetails> {
     metric,
     examples: await lookupExamples(Array.isArray(item.examples) ? item.examples : []),
     before: block?.text ?? null,
+    skill: item.change?.kind === 'skill' ? parseSkillDraft(item.change.skill) : undefined,
   };
 }
 
@@ -319,6 +335,10 @@ export async function itemDetails(item: Proposal): Promise<ItemDetails> {
 export function detailsMarkdown(d: ItemDetails | null): string[] {
   if (!d) return [];
   const out: string[] = [];
+  if (d.skill) {
+    out.push(`- Skill 触发：${d.skill.trigger}`, `- 输入与事实来源：${d.skill.inputs}`,
+      `- 处理流程：${d.skill.procedure}`, `- 输出：${d.skill.output}`, `- 边界与例外：${d.skill.boundary}`);
+  }
   if (d.scope) out.push(`- 影响面：${d.scope}`);
   if (d.metric?.name) out.push(`- 验收指标：${d.metric.name}，现在 ${d.metric.now ?? '—'} → 目标 ${d.metric.target ?? '—'}${d.metric.rounds ? `（至少 ${d.metric.rounds} 轮配对后判断）` : ''}`);
   if (d.steps?.length) out.push(`- 实施步骤：\n${d.steps.map((s, i) => `  ${i + 1}. ${s.replace(/^第\s*\d+\s*步[：:]\s*/, '')}`).join('\n')}`);
@@ -428,30 +448,40 @@ export async function synthesize(settings: Settings, id: string): Promise<string
       raws = parsed.items;
     }
     const items = raws.filter((i) => i && typeof i.title === 'string' && i.title.trim()).slice(0, 12);
-    for (const [idx, raw] of items.entries()) {
+    const citedInReport = new Set(report.evidence_md?.match(/\br-[0-9a-f]{8}\b/g) ?? []);
+    let written = 0;
+    for (const raw of items) {
       // The synthesizer cites proposals by id; their change, target and authors come from the drafts as written.
       const sources = (Array.isArray(raw.sources) ? raw.sources : raw.sources ? [raw.sources] : []).map(String).filter((s) => byId.has(s));
       const first = sources.length ? byId.get(sources[0]) : undefined;
       const fromSources = sources.map((s) => byId.get(s)!);
       const item: Proposal = {
         ...raw,
-        change: raw.change && (isPromptChange(raw.change) || raw.change.detail) ? raw.change : first?.change,
+        change: raw.change && (isPromptChange(raw.change) || raw.change.detail || parseSkillDraft(raw.change.skill)) ? raw.change : first?.change,
         target: raw.target && (!Array.isArray(raw.target) || raw.target.length) ? raw.target : first?.target,
         supported_by: [...new Set(sources.map((s) => byId.get(s)!.model))],
         scope: raw.scope || first?.scope,
         steps: listOf(raw.steps).length ? raw.steps : first?.steps,
         metric: raw.metric?.name ? raw.metric : first?.metric,
         // Examples from the synthesizer first, then every source's, one per round.
-        examples: [...(raw.examples ?? []), ...fromSources.flatMap((p) => p.examples ?? [])],
+        examples: [...(Array.isArray(raw.examples) ? raw.examples : []), ...fromSources.flatMap((p) => Array.isArray(p.examples) ? p.examples : [])],
       };
+      if (item.change?.kind === 'skill') {
+        item.area = 'skill';
+        item.examples = item.examples?.filter((example) => example?.round && citedInReport.has(example.round));
+      }
       const details = await itemDetails(item);
+      if (item.area === 'skill') {
+        const distinct = new Set(details.examples?.filter((example) => example.live && example.questionId).map((example) => example.questionId));
+        if (!details.skill || distinct.size < 2 || !item.test) continue;
+      }
       const target = Array.isArray(item.target) ? item.target.map(String) : item.target ? [String(item.target)] : [];
       const testable = isPromptChange(item.change);
       await q(
         `insert into harness_items (id, report_id, idx, area, title, problem, evidence, change, target, expected, risk, priority,
            confidence, test, supported_by, test_status, details)
          values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9::jsonb,$10,$11,$12,$13,$14,$15::jsonb,$16,$17::jsonb)`,
-        [newId('hi'), id, idx + 1, HARNESS_AREAS[item.area] ? item.area : 'prompt', item.title.slice(0, 300), item.problem ?? null,
+        [newId('hi'), id, ++written, HARNESS_AREAS[item.area] ? item.area : 'prompt', item.title.slice(0, 300), item.problem ?? null,
           item.evidence ?? null, json(item.change ?? null), json(target), item.expected ?? null, item.risk ?? null,
           ['P0', 'P1', 'P2'].includes(String(item.priority)) ? item.priority : 'P2',
           Number.isFinite(Number(item.confidence)) ? Math.max(0, Math.min(1, Number(item.confidence))) : null,
@@ -461,9 +491,9 @@ export async function synthesize(settings: Settings, id: string): Promise<string
     await q(`update harness_reports set status = 'ready', summary = $2, synthesizer = $3, finished_at = now() where id = $1`,
       [id, summary, model ?? null]);
     const note = model ? `${model} 汇总` : '汇总模型都失败，直接列出分析师的方案';
-    await logEvent('harness', `harness 报告 ${id} 写好了：${items.length} 条建议，${note}`, id);
+    await logEvent('harness', `harness 报告 ${id} 写好了：${written} 条建议，${note}`, id);
     await runTests(settings);
-    return `写好了 harness 报告 ${id}（${items.length} 条，${note}）`;
+    return `写好了 harness 报告 ${id}（${written} 条，${note}）`;
   } catch (error) {
     const message = String((error as Error).message ?? error).slice(0, 300);
     if (model && failures.length + 1 <= SYNTH_ATTEMPTS) {
@@ -515,7 +545,7 @@ export async function runTests(settings: Settings): Promise<string[]> {
   if (active >= settings.maxHarnessTests) return notes;
   const queued = await q<HarnessItem>(
     `select i.* from harness_items i join harness_reports r on r.id = i.report_id
-     where i.test_status = 'queued' and i.decision <> 'reject' order by r.created_at desc, i.idx limit 20`);
+     where i.test_status = 'queued' and i.decision <> 'reject' order by (r.trigger = 'manual_prompt') desc, r.created_at desc, i.idx limit 20`);
   for (const item of queued) {
     if (active >= settings.maxHarnessTests) break;
     const applied = applyChange(item.change ?? { kind: '' }, base, harnessMap.prompt_blocks, invariants);
@@ -555,7 +585,7 @@ export async function harnessRun(settings: Settings): Promise<string | null> {
     if (pending) return await synthesize(settings, pending.id);
     const roundsSoFar = (await one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`))?.value ?? 0;
     const requested = await one<{ value: boolean }>(`select value from settings where key = 'harness:requested'`);
-    const last = await one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' order by created_at desc limit 1`);
+    const last = await one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' and trigger <> 'manual_prompt' order by created_at desc limit 1`);
     // After a failed report, wait an hour before trying again on schedule, so a broken model is not called every run.
     const failedRecently = await one(`select id from harness_reports where status = 'failed' and created_at > now() - interval '1 hour'`);
     const due = roundsSoFar >= 20 && roundsSoFar - (last?.round_mark ?? 0) >= settings.harnessEvery && !failedRecently;
@@ -566,6 +596,25 @@ export async function harnessRun(settings: Settings): Promise<string | null> {
   } finally {
     await release('harness-lease');
   }
+}
+
+export async function queueManualPrompt(title: string, change: Change): Promise<{ id: string } | { error: string }> {
+  const base = await one<{ text_zh: string; text_en: string }>(
+    `select p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
+  if (!base) return { error: '现役提示词暂不可用' };
+  const applied = applyChange(change, base, harnessMap.prompt_blocks, invariants);
+  if ('error' in applied) return applied;
+  const id = newId('hr');
+  await q(
+    `with report as (
+       insert into harness_reports (id, status, trigger, summary, finished_at)
+       values ($1, 'ready', 'manual_prompt', '手动提示词实验', now()) returning id
+     )
+     insert into harness_items (id, report_id, idx, area, title, change, test_status, details)
+     select $2, report.id, 1, 'prompt', $3, $4::jsonb, 'queued', $5::jsonb from report`,
+    [id, newId('hi'), title, json(change), json(await itemDetails({ area: 'prompt', title, change }))],
+  );
+  return { id };
 }
 
 export async function requestHarnessReport() {
@@ -618,7 +667,7 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
     const changeText = !change ? '（没有给出具体改动）'
       : isPromptChange(change)
         ? `${change.kind === 'prompt_replace' ? '替换' : '追加到'}提示词块 \`${change.block}\`${change.kind === 'prompt_replace' ? '，新文字' : '之后'}：\n\n\`\`\`text\n${change.new_text}\n\`\`\`${change.kind === 'prompt_replace' ? `\n\n现在的文字（仓库 ${harnessMap.source_commit.slice(0, 8)}）：\n\n\`\`\`text\n${harnessMap.prompt_blocks.find((b) => b.name === change.block)?.text ?? '（快照里没有这个块）'}\n\`\`\`` : ''}`
-        : `${change.kind}：${change.detail ?? ''}`;
+        : change.kind === 'skill' ? 'Skill 候选，按上面的触发条件、输入、流程、输出和边界核对。' : `${change.kind}：${change.detail ?? ''}`;
     const appendBefore = change && isPromptChange(change) && change.kind === 'prompt_append' && item.details?.before
       ? `\n\n追加位置之前的现有文字（仓库 ${harnessMap.source_commit.slice(0, 8)}）：\n\n\`\`\`text\n${item.details.before}\n\`\`\`` : '';
     out.push([
