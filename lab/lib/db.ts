@@ -107,6 +107,7 @@ const SCHEMA = [
 const SCHEMA_VERSION = createHash('sha1')
   .update(SCHEMA.join('\n'))
   .update(trialSeeds().map((t) => t.id).join(','))
+  .update(snapshot.source_commit)
   .digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
@@ -160,6 +161,7 @@ function ready(): Promise<void> {
     await seed();
     await moveLiveToDeepSeek();
     await seedTrials();
+    await followRepoPrompt();
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
                on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
@@ -257,6 +259,29 @@ async function moveLiveToDeepSeek() {
   }
   await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [MOVE_KEY]);
   if (notes.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [notes.join('。')]);
+}
+
+/**
+ * When a deploy carries a newer repo prompt (lab/data/repo-snapshot.json, refreshed with scripts/sync_repo.py after
+ * a prompt change lands on main), it becomes a prompt of its own and every enabled contestant that was on the
+ * previous repo prompt (the live Lio, the references, the depth trials) moves to it. Earlier answers keep the
+ * prompt they were given, so the change shows as a step on the pages rather than rewriting history.
+ */
+async function followRepoPrompt() {
+  const p = snapshot.prompts as Record<string, string>;
+  let id = (await raw(`select id from prompts where author = 'repo' and text_zh = $1 and text_en = $2 order by created_at desc limit 1`,
+    [p.zh_flat, p.en_flat]))[0]?.id as string | undefined;
+  if (!id) {
+    const parent = (await raw(`select id from prompts where author = 'repo' order by created_at desc limit 1`))[0]?.id ?? null;
+    id = `p-repo-${snapshot.source_commit.slice(0, 8)}`;
+    await raw(`insert into prompts (id, parent_id, text_zh, text_en, author, rationale) values ($1,$2,$3,$4,'repo',$5) on conflict (id) do nothing`,
+      [id, parent, p.zh_flat, p.en_flat, `现役 Lio 回答提示词（仓库 ${snapshot.source_commit.slice(0, 8)}，flat 版式）`]);
+  }
+  const moved = await raw(
+    `update contestants set prompt_id = $1 where enabled and prompt_id <> $1
+       and prompt_id in (select id from prompts where author = 'repo') returning label`, [id]);
+  if (moved.length) await raw(`insert into events (kind, message) values ('seed', $1)`,
+    [`现役提示词更新为仓库 ${snapshot.source_commit.slice(0, 8)}（${id}）：${moved.length} 个选手改用新版（${moved.map((r) => r.label).join('、')}）`]);
 }
 
 /** Adds the trial prompts and contestants that are missing; never changes ones already there (JT may disable them). */

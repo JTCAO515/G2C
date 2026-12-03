@@ -6,7 +6,7 @@ import { costCny, PRICES, priceFor } from '@/lib/pricing';
 import { thinkingMode, type Depth } from '@/lib/providers';
 import { fmt, when } from '../../ui';
 
-// Speed and cost of each model on the same prompt (p-baseline), per reply. Answers recorded before turn_ms existed
+// Speed and cost of each model on the same prompt (the repo's live prompt), per reply. Answers recorded before turn_ms existed
 // take their whole-conversation time divided by the number of turns; time to first character exists only for
 // answers recorded since replies are streamed.
 type ModelRow = {
@@ -50,7 +50,7 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
            a.reasoning_tokens::float / ${perTurn} as reasoning_turn, a.cached_tokens::float / ${perTurn} as cached_turn
          from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
          join contestants c on c.id = a.contestant_id
-         where a.error is null and a.latency_ms is not null and c.prompt_id = 'p-baseline'
+         where a.error is null and a.latency_ms is not null and c.prompt_id in (select id from prompts where author = 'repo')
            and a.created_at > now() - make_interval(days => $1))
        select model, thinking, depth, count(*)::int as n, avg(composite) as score,
          percentile_cont(0.5) within group (order by turn_ms) as p50, percentile_cont(0.9) within group (order by turn_ms) as p90,
@@ -104,7 +104,7 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
     <>
       <h1>速度与费用</h1>
       <p className="small muted">
-        同一提示词（p-baseline），按单条回复统计，近 {window} 天。首字 = 开始请求到第一个字；单轮 = 一条回复的总耗时。
+        同一提示词（仓库现役版），按单条回复统计，近 {window} 天。首字 = 开始请求到第一个字；单轮 = 一条回复的总耗时。
         范围：{[1, 7, 30].map((d) => <a key={d} href={`/speed?days=${d}`} style={{ marginLeft: 8 }}>{d} 天</a>)}
       </p>
 

@@ -18,7 +18,7 @@ export default async function Routing({ searchParams }: { searchParams: Promise<
      from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
      join contestants c on c.id = a.contestant_id
      where a.composite is not null and a.created_at > now() - make_interval(days => $1)
-       and c.prompt_id = 'p-baseline'
+       and c.prompt_id in (select id from prompts where author = 'repo')
      group by qn.scenario, qn.locale, c.model, c.thinking`,
     [window]);
   const models = [...new Set(rows.map((r) => `${r.model}${r.thinking ? ' · 思考' : ''}`))].sort();
