@@ -15,8 +15,8 @@
 锚点按生成器写法写在对应行的行尾（生成器只给英文版写 id，所以第 12 节中英两条都写）：recipients（第 5 节，避免生成器按节号默认给第 5 节 cross-border）、cross-border（第 6 节）、in-person-services、website-requests（第 12 节）。
 -->
 
-- 版本：1.0　生效日期：2026 年 12 月 1 日
-- Version: 1.0　Effective date: 1 December 2026
+- 版本：1.1　生效日期：2026 年 12 月 9 日
+- Version: 1.1　Effective date: 9 December 2026
 - 中英文如有不一致，以中文版为准。/ If the Chinese and English versions differ, the Chinese version prevails.
 
 ## 1. 我们是谁 / Who we are
