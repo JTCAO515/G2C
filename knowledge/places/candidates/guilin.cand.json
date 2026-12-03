@@ -2271,7 +2271,7 @@
     {
       "id": "pl_gl_east_west_lane_shops",
       "source_file": "C8/guilin-shopping.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_gl_east_west_lane_shops",
         "city": "guilin",

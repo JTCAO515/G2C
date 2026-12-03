@@ -126,59 +126,6 @@
       }
     },
     {
-      "id": "pl_gl_east_west_lane_shops",
-      "city": "guilin",
-      "category": "shopping",
-      "tier": "main",
-      "name_zh": "桂林东西巷",
-      "name_en": "Guilin East–West Alley",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "秀峰区解放东路18号",
-      "address_en": null,
-      "district_zh": "秀峰区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": []
-      },
-      "official_url": "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
-      "sources": [
-        "https://fgw.gxzf.gov.cn/zfxxgkzl/fdzdgknr/ghjh/zxgh/P020220825415798520087.pdf",
-        "https://m.qlgl.gov.cn/article-3-66536-1.html",
-        "https://wlt.gxzf.gov.cn/zfxxgk/fdzdgknr/tzgg/P020220331392676067638.pdf"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "medium",
-      "notes": null,
-      "subcategory": "market",
-      "hours_zh": null,
-      "hours_source": null,
-      "intro_short_zh": "在解放东路的东西巷逛青石街巷里的小店。",
-      "intro_short_en": "Browse small shops in the pedestrian lanes off Jiefang East Road.",
-      "intro_long_zh": "从解放东路18号附近进入东西巷，沿街巷看小吃铺和旅拍店。可把它安排在靖江王城附近的步行行程里。",
-      "intro_long_en": "Enter East–West Alley near 18 Jiefang East Road for snack and photo shops. It can fit into a walk around the Jingjiang Princes’ City.",
-      "location": {
-        "gcj02": {
-          "lat": 25.278717,
-          "lng": 110.299731
-        },
-        "amap_id": "B0FFFV91CN",
-        "amap_name": "东西巷",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "自治区发改和文旅公开规划明确东西巷为旅游休闲街区。高德实际地图为同名街区。商铺时段各自公示。"
-      }
-    },
-    {
       "id": "pl_gl_exp_gl_banyan_fuli_fan_painting",
       "city": "guilin",
       "category": "experience",
