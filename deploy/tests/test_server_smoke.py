@@ -290,7 +290,7 @@ def test_smoke_keeps_the_original_short_prompts():
 
 
 @pytest.mark.parametrize(('reason', 'expected'), [
-    ('http_503', 'FAIL'), ('http_timeout', 'FAIL'), ('required_answer_missing', 'FAIL'),
+    ('http_503', 'FAIL'), ('http_502', 'FAIL'), ('http_timeout', 'FAIL'), ('required_answer_missing', 'FAIL'),
     ('message_write_outcome', 'FAIL'), ('http_429', 'HOLD'), ('unbound_message_ack', 'HOLD'),
     ('translation_receipt_unknown', 'HOLD'),
 ])
@@ -340,6 +340,43 @@ def test_quick_smoke_calls_chat_text_and_link_once_with_original_budget(monkeypa
     assert cost['conservative_cny_1e7'] == (11 if unresolved else 34)
     assert cost['unresolved_attempts'] == unresolved
     assert records[-1] == dict(kind='quick_verdict', status='HOLD' if unresolved else 'PASS', rollback=False)
+
+
+@pytest.mark.parametrize(('taxi_reason', 'taxi_status', 'verdict'), [
+    ('http_502', 'SUPPLIER_SKIP', 'HOLD'), ('http_429', 'SUPPLIER_SKIP', 'HOLD'),
+    ('http_500', 'FAIL', 'FAIL'), ('http_503', 'FAIL', 'FAIL'),
+])
+def test_quick_taxi_supplier_side_failure_holds_instead_of_rollback(monkeypatch, capsys, taxi_reason, taxi_status,
+                                                                    verdict):
+    # #2318: 12-03 the DiDi key was rejected (-32002 -> 502) and the old verdict asked for a rollback that
+    # could not fix it. Only the taxi step changes; other 5xx still roll back.
+    from cj_api.taxi_tools import LINK
+    from cj_api.translation import ROUTE
+    from deploy.hk import translation_relay, translation_smoke
+
+    def send(token, route, *, document, timeout, content_type):
+        if route == ROUTE:
+            return dict(version='TRANSLATION.1', kind='text', items=[
+                dict(source_text='你好', translated_text='Greetings.')]), None
+        assert route == LINK
+        raise smoke.SmokeResult('FAIL', taxi_reason)
+
+    monkeypatch.setattr(translation_relay, 'translation_state', lambda: True)
+    monkeypatch.setattr(smoke, 'run_case', lambda *args, quick: dict(status='PASS'))
+    monkeypatch.setattr(smoke, 'request', send)
+    monkeypatch.setattr(translation_smoke, 'receipt', lambda *args: 23)
+    monkeypatch.setattr(ceiling, 'budget_state', lambda *args: dict(tail=0, used=0))
+    monkeypatch.setattr(ceiling, 'restrict', lambda budget, before: ceiling.dialogue_cash_cap(before['translation_required']))
+    monkeypatch.setattr(ceiling, 'settlement', lambda budget, owner, cap, tail: (
+        1, dict(estimated_cny_1e7=11, conservative_cny_1e7=11, unresolved_attempts=0), 11))
+
+    start = datetime.now(timezone.utc)
+    code = smoke.run_quick(None, 'chat-session', 'c-owner', start, start + timedelta(minutes=10),
+                           ('plugin-scope', 'plugin-session'))
+    records = [json.loads(row) for row in capsys.readouterr().out.splitlines()]
+    assert next(row for row in records if row['kind'] == 'taxi') == dict(kind='taxi', status=taxi_status, reason=taxi_reason)
+    assert records[-1] == dict(kind='quick_verdict', status=verdict, rollback=verdict == 'FAIL')
+    assert code == {'HOLD': 2, 'FAIL': 1}[verdict]
 
 
 @pytest.mark.parametrize('wire_version', (1, 2))
