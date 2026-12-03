@@ -284,6 +284,19 @@ def test_supplier_rpc_failure_remains_bounded_and_redacted(code, status, kind, c
     assert raised.value.status == status
     assert 'private-path' not in caplog.text
     assert ('didi_key_rejected' in caplog.text) is (code == -32002)
+    if code == -32002:
+        assert 'ALERT didi_key_rejected tool=taxi_estimate via=rpc' in caplog.text
+
+
+@pytest.mark.parametrize('via', ['http_401', 'http_403', 'private-path', None, ['http_401']])
+def test_key_rejection_alert_names_only_known_origins(via, caplog):
+    # #2314: only the transport's own HTTP origins reach the log; anything else reads as a JSON-RPC rejection.
+    provider = DiDiInformation(lambda *_: {'error': {'code': -32002, 'via': via}})
+    with pytest.raises(PluginError, match='^supplier_unavailable$'):
+        provider.call('maps_textsearch', {})
+    shown = via if via in ('http_401', 'http_403') else 'rpc'
+    assert f'ALERT didi_key_rejected tool=maps_textsearch via={shown}' in caplog.text
+    assert 'private-path' not in caplog.text
 
 
 def test_provider_rate_limit_waits_and_retries_once():

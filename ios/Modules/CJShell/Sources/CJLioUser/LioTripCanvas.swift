@@ -106,6 +106,9 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
     /// "Want to go": places kept but not on any day.
     var wishlist: [Point]
     var legs: [Leg]
+    /// #2332: set by every change made on this phone (a move, an edit, a removal, a wish, a day); nil in a canvas nobody
+    /// changed and in files written before it existed (those fall back to `hasUserEdits`).
+    var changedOnPhone: Bool?
 
     // MARK: - Making one
 
@@ -171,6 +174,8 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
     var isEmpty: Bool { pointCount == 0 }
     /// The traveller has changed or added something here, so a newer copy of the plan must not replace it.
     var hasUserEdits: Bool { !wishlist.isEmpty || days.contains { $0.points.contains { $0.origin == .user } } }
+    /// #2332: anything was changed here, removals and added days included (`hasUserEdits` cannot see those).
+    var hasLocalChanges: Bool { changedOnPhone == true || hasUserEdits }
 
     /// "Day N" counts across the whole trip, whatever the segment.
     func dayNumber(_ dayID: String) -> Int? { days.firstIndex { $0.id == dayID }.map { $0 + 1 } }
@@ -222,6 +227,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         var point = take(from)
         point.origin = .user
         segments[target.segment].days[target.day].points.insert(point, at: at)
+        changedOnPhone = true
         return true
     }
 
@@ -242,6 +248,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         var point = take(from)
         point.origin = .user
         wishlist.insert(point, at: at)
+        changedOnPhone = true
         return true
     }
 
@@ -277,6 +284,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         guard let from = locate(id) else { return nil }
         let point = take(from)
         legs.removeAll { $0.fromID == id || $0.toID == id }
+        changedOnPhone = true
         return point
     }
 
@@ -289,6 +297,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         let en = nameEN.map { Self.clip($0.trimmingCharacters(in: .whitespacesAndNewlines)) }.flatMap { $0.isEmpty ? nil : $0 } ?? zh
         wishlist.append(Point(id: id, placeID: placeID, nameZH: zh, nameEN: en, address: nil,
                               coordinate: coordinate?.isValid == true ? coordinate : nil, time: nil, kind: .unspecified, origin: .user))
+        changedOnPhone = true
         return true
     }
 
@@ -316,6 +325,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         case .day(let s, let d, let i): segments[s].days[d].points[i] = point
         case .wishlist(let i): wishlist[i] = point
         }
+        changedOnPhone = true
         return true
     }
 
@@ -329,6 +339,7 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
         while used.contains("day-\(number)") { number += 1 }
         let id = "day-\(number)"
         segments[segments.count - 1].days.append(Day(id: id, date: nil, theme: "", area: "", points: []))
+        changedOnPhone = true
         return id
     }
 
@@ -355,12 +366,19 @@ struct LioTripCanvas: Equatable, Codable, Sendable {
     }
 
     /// The canvas to show: the saved one, unless the plan has a newer version and the traveller changed nothing here,
-    /// in which case the newer plan is converted afresh. (Merging a newer Lio draft into a canvas the traveller has
-    /// edited comes with the server's automatic write.)
+    /// in which case the newer plan is converted afresh. A changed canvas is kept, and the screen offers the newer
+    /// version (`isOutdated`, #2332); nothing merges the two (changes stay on this phone in build 61).
     static func resolved(stored: LioTripCanvas?, plan: LioPlanSummary) -> LioTripCanvas {
         guard let stored, stored.tripID == plan.tripID else { return LioTripCanvas(plan: plan) }
-        if plan.tripVersion > stored.sourceVersion, !stored.hasUserEdits { return LioTripCanvas(plan: plan) }
+        if plan.tripVersion > stored.sourceVersion, !stored.hasLocalChanges { return LioTripCanvas(plan: plan) }
         return stored
+    }
+
+    /// #2332: `plan` is a newer version of this trip than the one the canvas was made from, held back because the
+    /// traveller changed the canvas here.
+    func isOutdated(by plan: LioPlanSummary?) -> Bool {
+        guard let plan, plan.tripID == tripID else { return false }
+        return plan.tripVersion > sourceVersion && hasLocalChanges
     }
 }
 
