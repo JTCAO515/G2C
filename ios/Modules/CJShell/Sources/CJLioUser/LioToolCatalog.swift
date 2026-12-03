@@ -68,9 +68,10 @@ enum LioToolCatalog {
         .convenience: "急", .localSupport: "急"
     ]
 
-    /// The tools that have no card of their own on the plain grid but get one in the grouped layout (#2311): Local
-    /// Support, so "Help" holds more than one card. It is reached from SOS as before.
-    static let groupedOnlyCards: [LioTool] = [.localSupport]
+    /// The tools that have no card of their own on the plain grid but get one in the grouped layout: Local Support
+    /// (#2311), so "Help" holds more than one card and it stays reachable from SOS as before; and Back to Hotel
+    /// (#2348, JT 2026-12-03), which closes "Getting around" instead of being found only through suggestions.
+    static let groupedOnlyCards: [LioTool] = [.returnHotel, .localSupport]
 
     /// The cards of the grouped layout: the grid's cards, then each `groupedOnlyCards` tool this build can open.
     static func groupedCards(_ cards: [LioTool], visible: [LioTool]) -> [LioTool] {

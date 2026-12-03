@@ -26,19 +26,35 @@ final class LioServerTripPlans {
     /// The detail reads one visit to the Trips tab may make (the server is a small machine). A trip already read
     /// costs nothing while its version is unchanged, so later visits fill in the rest, up to `maximumCount`.
     static let readsPerRefresh = 5
+    /// #2305: coming back to the Trips tab within this time reads nothing again, unless something the listing
+    /// depends on changed (the phone's list, the open chat's trips, an undo).
+    static let minimumInterval: Duration = .seconds(30)
 
     private(set) var plans: [LioPlanSummary] = []
     @ObservationIgnored private var owner: UUID?
     @ObservationIgnored private var attempt = 0
+    @ObservationIgnored private var lastRead: (key: ReadKey, at: ContinuousClock.Instant)?
+
+    private struct ReadKey: Equatable {
+        let localIDs: Set<String>
+        let recent: [String]
+        let revision: Int
+    }
 
     /// Reads the listing and then the trips that are not already saved on this phone (`localIDs`), the open chat's
     /// trips first (`recent`, oldest first), then in the listing's order. `owner` is the signed-in session: when it
-    /// changes, the previous account's trips are dropped before anything is read.
-    func refresh(library: LioTripLibrary?, localIDs: Set<String>, recent: [String] = [], owner: UUID?) async {
+    /// changes, the previous account's trips are dropped before anything is read. `revision` goes up when an undo
+    /// changed what the server lists. A refresh within `minimumInterval` of the last complete one, with the same
+    /// inputs, reads nothing.
+    func refresh(library: LioTripLibrary?, localIDs: Set<String>, recent: [String] = [], revision: Int = 0, owner: UUID?,
+                 now: ContinuousClock.Instant = .now) async {
         if owner != self.owner {
             self.owner = owner
             plans = []
+            lastRead = nil
         }
+        let key = ReadKey(localIDs: localIDs, recent: recent, revision: revision)
+        if let lastRead, lastRead.key == key, now - lastRead.at < Self.minimumInterval { return }
         attempt += 1
         let mine = attempt
         guard let library else {
@@ -71,7 +87,8 @@ final class LioServerTripPlans {
             reads += 1
             do {
                 let record = try await library.detail(entry.tripID)
-                guard mine == attempt else { return }
+                // A read finished after the tab went away: stop here rather than read the rest.
+                guard mine == attempt, !Task.isCancelled else { return }
                 read[entry.tripID] = record.flatMap(LioPlanSummary.init(serverTrip:))
             } catch {
                 // A read cut short (the tab went away) must not publish half a list.
@@ -81,6 +98,7 @@ final class LioServerTripPlans {
         }
         guard mine == attempt, !Task.isCancelled else { return }
         plans = wanted.compactMap { read[$0.tripID] }
+        lastRead = (key, now)
     }
 
     /// What the trip home lists. A trip saved on this phone is shown once, as the phone has it (its places may have

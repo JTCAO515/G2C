@@ -2,62 +2,30 @@
 import SwiftUI
 import UIKit
 
-enum LioLocalAddressResult {
-    case address(String)
-    case permissionDenied
-    case offline
-    case unavailable
-}
-
 struct LioLocalAddressView: View {
     let language: LioLanguage
     let resolve: @MainActor () async -> LioLocalAddressResult
     @State private var request: UUID?
     @State private var outcome: LioLocalAddressResult?
 
+    @Environment(\.openURL) private var openURL
+
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                if let outcome {
-                    switch outcome {
-                    case .address(let address):
-                        Text(address)
-                            .font(.largeTitle.bold())
-                            .accessibilityIdentifier("lio.support.location.address")
-                        Button {
-                            UIPasteboard.general.string = address
-                        } label: {
-                            Label(language.text("Copy address", "复制地址"), systemImage: "doc.on.doc")
-                                .foregroundStyle(LioTheme.ink)
-                                .frame(minHeight: 44)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("lio.support.location.copy")
-                    case .permissionDenied:
-                        message(language.text("Location access is off. You can still use the help cards.",
-                                              "定位权限未开启。你仍可以使用求助卡片。"))
-                    case .offline:
-                        message(language.text("Connect to the internet to look up your address.",
-                                              "联网后可查看当前位置的中文地址。"))
-                    case .unavailable:
-                        message(language.text("Your address couldn't be found. Try again.",
-                                              "暂时查不到当前位置的地址，请重试。"))
-                    }
-                }
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                Text(language.text("When you tap, your location is sent to our server, rounded to about 100 m, and looked up with Gaode (AMap). The address may not be your exact door.",
+                                   "点按后，你的位置会发到我们的服务器，降到约 100 米精度后交给高德找地址。地址不一定精确到门口。"))
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                if let outcome { result(outcome) }
                 if request != nil {
                     ProgressView(language.text("Finding your address…", "正在查找地址…"))
                 }
-                Button {
-                    outcome = nil
-                    request = UUID()
-                } label: {
-                    Label(language.text("Find my address", "查看我的地址"), systemImage: "location")
-                        .foregroundStyle(LioTheme.ink)
-                        .frame(minHeight: 44)
-                        .padding(.horizontal, 14)
-                        .background(LioTheme.surface, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                Button(action: start) {
+                    Label(outcome == nil ? language.text("Find my address", "查看我的地址")
+                                         : language.text("Find it again", "再找一次"), systemImage: "location")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(LioSecondaryButtonStyle())
                 .disabled(request != nil)
                 .accessibilityIdentifier("lio.support.location.lookup")
             }
@@ -70,17 +38,51 @@ struct LioLocalAddressView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: request) {
             guard request != nil else { return }
-            let result = await resolve()
+            let found = await resolve()
             guard !Task.isCancelled else { return }
-            outcome = result
+            outcome = found
             request = nil
         }
     }
 
-    private func message(_ text: String) -> some View {
-        Text(text)
-            .foregroundStyle(LioTheme.inkSecondary)
-            .accessibilityIdentifier("lio.support.location.problem")
+    private func start() {
+        outcome = nil
+        request = UUID()
+    }
+
+    @ViewBuilder private func result(_ outcome: LioLocalAddressResult) -> some View {
+        if case .address(let address) = outcome {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                Text(address)
+                    .font(.largeTitle.bold())
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("lio.support.location.address")
+                Button {
+                    UIPasteboard.general.string = address
+                } label: {
+                    Label(language.text("Copy address", "复制地址"), systemImage: "doc.on.doc")
+                        .frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("lio.support.location.copy")
+            }
+            .padding(LioTheme.Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        } else if let message = outcome.message(language) {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Text(message)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                    .accessibilityIdentifier("lio.support.location.problem")
+                if outcome == .consentNeeded {
+                    LioLocationConsentButton(language: language, allowed: start)
+                }
+                if outcome == .noPosition, let url = URL(string: UIApplication.openSettingsURLString) {
+                    Button(language.text("Open Settings", "打开设置")) { openURL(url) }
+                        .frame(minHeight: 44)
+                }
+            }
+        }
     }
 }
 #if DEBUG

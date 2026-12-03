@@ -356,7 +356,8 @@ struct LioTaxiView: View {
     }
 
     private func message(_ error: Error) -> String {
-        switch error as? LioTaxiFailure {
+        if LioToolOffline.matches(error) { return LioToolOffline.message(language) }
+        return switch error as? LioTaxiFailure {
         case .locationDenied:
             language.text("Location is unavailable. Choose a pickup point.", "无法使用定位，请手动选择起点。")
         case .outOfService:

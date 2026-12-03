@@ -117,6 +117,7 @@ struct LioTransportView: View {
             DatePicker(language.text("Date", "日期"), selection: $date,
                        in: LioTransportQuery.calendar.startOfDay(for: Date())...LioTransportQuery.lastBookableDay(),
                        displayedComponents: [.date])
+                .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("lio.transport.date")
             ScrollView(.horizontal, showsIndicators: false) {

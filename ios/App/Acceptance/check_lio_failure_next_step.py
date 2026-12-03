@@ -43,7 +43,7 @@ def main():
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         builder = object.__new__(module.XCTestDriver); builder.directory = output; builder.write_project(0)
         tests = (HERE / 'LioFailureNextStepUITests.swift').read_text()
-        texts = {'unavailable': {'en': 'I couldn’t complete this request.', 'zh-Hans': '这次没能完成你的请求。'},
+        texts = {'unavailable': {'en': 'I couldn’t produce an answer this time. You can ask again.', 'zh-Hans': '这次没能生成回答，可以再问一次。'},
                  'limit': {'en': 'Lio couldn’t finish this request within the current limit.', 'zh-Hans': '这次没能在限额内答完。'}}
         scenario = '--lio-accepted-' + ('failure' if args.failure == 'unavailable' else 'limit') + '-acceptance'
         for key, value in {'__FAILURE_LANGUAGE__': args.language, '__FAILURE_APPEARANCE__': args.appearance,
