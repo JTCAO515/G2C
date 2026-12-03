@@ -7,7 +7,7 @@ import type { Depth } from './providers';
 import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { requestHarnessReport, runTests } from './harness';
-import { DEPTH_SUITE_ID, nextMatrix, queueBenchmark, readMatrix, saveMatrix, type Matrix } from './matrix';
+import { DEPTH_SUITE_ID, benchmarkConclusion, matrixEvidence, nextMatrix, queueBenchmark, readMatrix, saveMatrix, type Matrix } from './matrix';
 import { answerQuality } from './model-scorecard';
 import { JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
@@ -329,6 +329,9 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
       ? `${unavailable[0]} 当前不可用、已暂停或剩余额度不足`
       : judges.length < 3 ? '可用裁判不足三家' : '实验选手配置不完整';
     await saveMatrix({ ...plan, state: plan.suite ? 'queued' : 'blocked', message });
+    if (plan.suite && !fakeMode()) console.info('[lab-benchmark]', JSON.stringify({
+      id: plan.id, suite: plan.suite.kind, status: 'waiting', completed: plan.rounds.length, required: plan.repeats, reason: message,
+    }));
     return { message };
   }
   const round = newId('r');
@@ -341,7 +344,23 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
     if (state?.status !== 'matrix_failed') throw error;
   }
   const complete = running.rounds.length >= running.repeats;
-  await saveMatrix({ ...running, state: complete ? 'done' : 'queued' });
+  const saved: Matrix = { ...running, state: complete ? 'done' : 'queued' };
+  await saveMatrix(saved);
+  if (plan.suite && !fakeMode()) {
+    console.info('[lab-benchmark]', JSON.stringify({
+      id: plan.id, suite: plan.suite.kind, status: saved.state, completed: saved.rounds.length, required: saved.repeats, roundId: round,
+    }));
+    if (complete) {
+      const evidence = await matrixEvidence(saved);
+      const decision = benchmarkConclusion(saved, evidence);
+      console.info('[lab-benchmark-final]', JSON.stringify({
+        id: plan.id, suite: plan.suite.kind, sourceCommit: plan.sourceCommit, settled: decision?.settled,
+        winner: decision?.winner ? { model: decision.winner.cell.model, depth: decision.winner.cell.depth, variant: decision.winner.cell.variant,
+          score: decision.winner.score, accuracy: decision.winner.accuracy, errorRate: decision.winner.errorRate } : null,
+        covered: decision?.rows.map((row) => ({ model: row.cell.model, depth: row.cell.depth, paired: row.paired, disqualified: row.disqualified })),
+      }));
+    }
+  }
   if (complete && plan.suite?.kind === 'system_prompt') await requestHarnessReport();
   return { round };
 }
@@ -485,6 +504,9 @@ async function playEvaluationRound(
     console.info('[lab-round]', JSON.stringify({
       roundId,
       matrixId: matrix?.id,
+      ...(matrix?.suite ? { completedProfiles: played.map((answer) => ({
+        model: answer.contestant.model, depth: answer.contestant.depth, ok: answer.ok,
+      })) } : {}),
       answeredModels: [...new Set(answered.map((answer) => answer.contestant.model))],
       scoringJudges: [...scoringJudges],
       failedModels: [...new Set(played.filter((answer) => !answer.ok).map((answer) => answer.contestant.model))],
