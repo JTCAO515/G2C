@@ -265,3 +265,59 @@ class LioMemoryPreferenceTest(unittest.TestCase):
                     entry('travel.budget', 'luxury travel experiences'), text))
                 self.assertFalse(supported_preference(
                     entry('travel.budget', '豪华旅行体验'), text))
+
+
+class MixedTurnTest(unittest.TestCase):
+    """#2065: one first-person preference clause plus a request yields that preference; nothing else is widened."""
+
+    def test_a_stated_preference_next_to_a_request_is_supported(self):
+        for slot, original, text, quote in (
+            ('diet.spicy', '我不吃辣，帮我规划北京三天行程', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '我不吃辣。帮我规划北京三天行程。', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '我平时不吃辣，帮我规划北京三天行程', '我平时不吃辣', '我平时不吃辣'),
+            ('diet.spicy', "I don't like spicy food, plan three days in Beijing for me.", "I don't like spicy food",
+             "I don't like spicy food"),
+            ('travel.pace', '我喜欢慢节奏的旅行，下个月去成都玩四天', '慢节奏的旅行', '我喜欢慢节奏的旅行'),
+            ('travel.pace', 'I prefer a slow pace, so plan Xi\'an for three days.', 'a slow pace', 'I prefer a slow pace'),
+            ('lodging.style', '我喜欢住精品酒店；推荐一下上海的住处', '住精品酒店', '我喜欢住精品酒店'),
+            ('travel.interests', '我喜欢博物馆，第一次来北京，怎么安排？', '博物馆', '我喜欢博物馆'),
+            ('travel.interests', 'I enjoy museums. What should I do in Shanghai for two days?', 'museums', 'I enjoy museums'),
+            ('travel.budget', '旅行预算一般是每天500元，帮我看看杭州两日游', '旅行预算一般是每天500元', '旅行预算一般是每天500元'),
+            ('diet.taste', '记住我喜欢川菜，晚上吃什么', '川菜', '记住我喜欢川菜'),
+        ):
+            with self.subTest(original=original):
+                self.assertIn(quote, original)
+                self.assertTrue(supported_preference(entry(slot, text, quote=quote), original))
+
+    def test_mixed_turns_never_widen_past_scope_quotes_questions_or_other_people(self):
+        for slot, original, text in (
+            ('lodging.style', '豪华酒店，三晚大概多少钱？', '豪华酒店'),        # bare topic, not a statement
+            ('lodging.style', '住豪华酒店，三晚多少钱', '豪华酒店'),
+            ('diet.spicy', '不吃辣的话，成都有什么好吃的', '不吃辣'),
+            ('travel.interests', '博物馆，美食，你推荐哪个', '博物馆'),
+            ('travel.interests', '我喜欢博物馆吗，帮我想想', '博物馆'),
+            ('travel.interests', '我喜欢博物馆？帮我规划', '博物馆'),
+            ('lodging.style', '我喜欢豪华酒店，但这次预算有限', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，这次而已', '豪华酒店'),
+            ('lodging.style', 'I prefer luxury hotels, for this trip only.', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, but plan a budget trip.', 'luxury hotels'),
+            ('lodging.style', '翻译：我喜欢豪华酒店，谢谢', '豪华酒店'),
+            ('lodging.style', 'Translate this, I prefer luxury hotels.', 'luxury hotels'),
+            ('lodging.style', '“我喜欢豪华酒店”，这句话英文怎么说', '豪华酒店'),
+            ('lodging.style', '我朋友说，我喜欢豪华酒店', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，我老婆喜欢民宿', '豪华酒店'),
+            ('lodging.style', '我以前，我喜欢豪华酒店', '豪华酒店'),
+            ('lodging.style', 'If I prefer luxury hotels, what changes?', 'luxury hotels'),
+            ('lodging.style', '我喜欢豪华酒店，我喜欢经济型酒店，帮我选', '豪华酒店'),
+            ('diet.spicy', '我不吃辣，因为胃病，帮我规划', '不吃辣'),               # sensitive anywhere
+            ('travel.pace', '我喜欢慢节奏的旅行，我在吃药，帮我规划', '慢节奏的旅行'),
+            ('travel.pace', '我喜欢慢节奏的旅行，带我妈去成都', '慢节奏的旅行'),
+        ):
+            with self.subTest(original=original):
+                self.assertFalse(supported_preference(entry(slot, text, quote=text), original))
+
+    def test_the_quote_must_still_carry_the_same_value(self):
+        original = '我喜欢慢节奏的旅行，帮我规划成都四天'
+        self.assertFalse(supported_preference(entry('travel.pace', '慢节奏的旅行', quote='快节奏的旅行'), original))
+        self.assertFalse(supported_preference(entry('travel.pace', '快节奏的旅行', quote='我喜欢慢节奏的旅行'), original))
+        self.assertFalse(supported_preference(entry('travel.pace', '慢节奏的旅行', quote=original), original))

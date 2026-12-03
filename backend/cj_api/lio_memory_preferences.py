@@ -150,10 +150,70 @@ def explicit_pilot_preferences(text, slots, *, max_entries):
     return tuple(found)
 
 
+# #2065: a turn that mixes one preference with a request ("我不吃辣，帮我规划北京三天行程") used to yield nothing, because
+# every statement had to be a preference. Such a turn now counts when one clause is a first-person statement of the
+# slot (`_stated_value`) and no clause of the turn scopes, contrasts, quotes or reports it (`_QUALIFIER`). The forms
+# and the sensitive gate are unchanged and still cover the whole turn; only the mixed-turn rule is new.
+_CLAUSE = re.compile(r'((?:[^，,；;。！!？?\n.]|\.(?![\s]|$))+)((?:[，,；;。！!？?\n]|\.(?=\s|$)|\s)*)')
+_QUESTION_END = re.compile(r'(?:吗|呢|么|嘛)\s*$')
+# Words that make a mixed turn ambiguous about a lasting preference of the traveler: contrast, a one-off scope, quoting,
+# translating or reporting, someone else, a denial. Matched in every clause that is not itself a stated preference (a
+# stated clause fully matches a form, so its own words, such as "I don't like spicy food", are the form's); a hit
+# means no mixed-turn candidate (the old whole-turn rule still applies). Erring wide only costs one missed "记住" button.
+_QUALIFIER = re.compile(
+    r'但是|但|不过|可是|然而|除了|除非|只是|而已|仅限|这次|这趟|这回|本次|今天|今晚|明天|暂时|临时|偶尔|有时|'
+    r'翻译|译成|转述|引用|原话|他说|她说|他们说|别人|朋友|同事|老婆|老公|太太|丈夫|妻子|爸|妈|父母|孩子|家人|'
+    r'不是|并不|其实不|没有说|以前|过去|曾经|不再|假如|如果|要是|万一|["“”‘’「」『』]|'
+    r'(?<![A-Za-z])(?:but|however|though|although|except|unless|only|just|this (?:trip|time)|for now|today|tonight|'
+    r'tomorrow|sometimes|occasionally|translate[sd]?|translation|quote[sd]?|says?|said|told|friends?|wife|husband|'
+    r'partner|parents?|kids?|children|family|colleagues?|(?:is|are|am|was|were|do|does|did)(?:n.?t| not)|not|never|no longer|'
+    r'anymore|used to|if|instead)(?![A-Za-z])',
+    re.IGNORECASE)
+
+
+def _stated_value(form, clause):
+    """The slot value of a first-person statement clause ("我不吃辣", "I prefer luxury hotels"), else None.
+
+    A bare value ("豪华酒店", "museums") is a statement only when it is the whole turn (the old rule); inside a mixed
+    turn it may be a question's topic ("豪华酒店，三晚多少钱"), so it never counts here."""
+    text = clause.strip()
+    remembered = _REMEMBER.match(text) is not None
+    text = _TRAVEL_QUALIFIER.sub('', _REMEMBER.sub('', text).rstrip('.。!！'))
+    match = form.fullmatch(text)
+    if match is None:
+        return None
+    group = 'en' if match['en'] is not None else 'zh' if match['zh'] is not None else None
+    # An `extra` alternative is a whole first-person sentence, and so is "旅行预算…每天N元" (the traveler's own budget);
+    # otherwise the prefix before the value must say it.
+    stated = group is None or match.start(group) > 0 or remembered or match[group].startswith('旅行预算')
+    if not stated:
+        return None
+    return _value(form, clause)
+
+
+def _mixed_values(form, original):
+    """Values of the slot stated in a mixed turn, or None when the turn has no usable stated clause.
+
+    A qualifier in any other clause, or a stated clause that is asked as a question, voids the whole turn."""
+    values = set()
+    for clause, end in _CLAUSE.findall(original):
+        if not clause.strip():
+            continue
+        value = _stated_value(form, clause)
+        if value is None:
+            if _QUALIFIER.search(clause):
+                return None
+            continue
+        if '?' in end or '？' in end or _QUESTION_END.search(clause):
+            return None
+        values.add(value)
+    return values or None
+
+
 def supported_preference(entry, original):
-    """Accept only a supported value stated in the complete original turn."""
+    """Accept only a supported value stated in the original turn (whole-turn rule or mixed-turn rule, #2065)."""
     # Relaxing this rule (or `_FORMS` / `_statements` / `_value`) must change `lio_memory_gate` in the same PR: the
-    # extraction gate skips a turn only because no statement here can match a form (`test_lio_memory_gate.Writable`).
+    # extraction gate skips a turn only because no form can match anywhere in it (`test_lio_memory_gate.Writable`).
     if sensitive(original) or sensitive(entry.text) or any(sensitive(evidence.quote) for evidence in entry.evidence):
         return False
     form = _FORMS.get(entry.slot)
@@ -164,6 +224,9 @@ def supported_preference(entry, original):
         return False
     statements = _statements(original)
     values = {_value(form, statement) for statement in statements} - {None}
-    return (values == {value}
+    if (values == {value}
             and all(any(_value(allowed, statement) is not None for allowed in _FORMS.values())
-                    for statement in statements))
+                    for statement in statements)):
+        return True
+    # #2065 mixed turn: every stated value of this slot agrees with the entry (its quotes were checked above).
+    return _mixed_values(form, original) == {value}
