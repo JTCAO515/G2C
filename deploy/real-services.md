@@ -163,4 +163,6 @@ DeepSeek 在思考模式下不支持 `json_schema` 严格输出和指定函数�
 计价按回执里的（模型、区域、端点）分别取价：千问 0.8/2.7，DeepSeek 2/8 元每百万 token（高峰价，不推断夜间半价与缓存命中折扣）；两者计入同一 ¥10,000 停止线。
 runtime 卡片、c0 固定与取证宿主仍只接受 DashScope，遇到 DeepSeek 直接 `ACTUAL_MODEL_SUPPLIER_UNSUPPORTED`。
 
+生产打开开关的前提：M4 授权条目 20（DeepSeek，单独 PR）已由 JT 明确同意并合并，JT 本人已填好密钥并确认打开。
+
 回滚：从 `worker.env` 删掉这两行（或改回 `dashscope`）后重启 worker。回滚目标镜像必须已经认识这两个键（即包含本改动），否则旧镜像会因未注册字段拒绝启动——先回滚配置，再回滚镜像。
