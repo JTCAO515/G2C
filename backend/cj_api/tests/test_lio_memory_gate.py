@@ -188,7 +188,7 @@ class Writable(unittest.TestCase):
         # #2065: a preference clause next to a plain request, in either order
         requests = ('帮我规划北京三天行程', '推荐一下上海的住处', 'plan three days in Beijing', 'what should I do in Shanghai')
         for _ in range(3000):
-            first, request = rng.choice(base), rng.choice(requests)
+            first, request = rng.choice(remember) + rng.choice(base) + rng.choice(travel), rng.choice(requests)
             joint = rng.choice(('，', ', ', '；', '。', '. ', '\n'))
             pair = (case[rng.randrange(5)](first), request) if rng.randrange(2) else (request, case[rng.randrange(5)](first))
             texts.append(pair[0] + joint + pair[1] + rng.choice(end))
@@ -198,7 +198,7 @@ class Writable(unittest.TestCase):
         written = [text for text in self.candidates() if self.writable(text)]
         self.assertGreater(len(written), 50000)                             # the generator really reaches the forms
         mixed = [text for text in written if any(r in text for r in ('帮我规划北京', '推荐一下上海', 'plan three days', 'what should I do'))]
-        self.assertGreater(len(mixed), 300)                                 # and the #2065 mixed turns
+        self.assertGreater(len(mixed), 2000)                                # and the #2065 mixed turns
         gated = [text for text in written if not gate.has_preference_cue(text)]
         self.assertEqual(gated, [])
 

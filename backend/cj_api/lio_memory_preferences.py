@@ -151,62 +151,83 @@ def explicit_pilot_preferences(text, slots, *, max_entries):
 
 
 # #2065: a turn that mixes one preference with a request ("我不吃辣，帮我规划北京三天行程") used to yield nothing, because
-# every statement had to be a preference. Such a turn now counts when one clause is a first-person statement of the
-# slot (`_stated_value`) and no clause of the turn scopes, contrasts, quotes or reports it (`_QUALIFIER`). The forms
-# and the sensitive gate are unchanged and still cover the whole turn; only the mixed-turn rule is new.
+# every statement had to be a preference. Such a turn now counts only when it is built from a closed set of clause kinds
+# (review b5a207ef: a blacklist of bad words let reported speech, "别记", translation and self-correction through):
+#   - the preference: a first-person statement of the slot that begins with 我 or I (`_stated_value`); no bare value,
+#     no subjectless "prefers …" / "no spicy food", no budget figure without 我;
+#   - optionally, right before it, a lone "记住" / "remember" clause;
+#   - other first-person statements of any slot (they must not conflict with this slot's value);
+#   - plain requests (`_REQUEST`: plan, recommend, how to get, what/where …) with none of `_QUALIFIER` in them.
+# Any other clause (他说, 比如, 别记, 用英文怎么说, 说错了, 对吧, 我是回民, 这一次预算有限 …) voids the mixed rule. The
+# forms and the sensitive gate are unchanged and still cover the whole turn.
 _CLAUSE = re.compile(r'((?:[^，,；;。！!？?\n.]|\.(?![\s]|$))+)((?:[，,；;。！!？?\n]|\.(?=\s|$)|\s)*)')
 _QUESTION_END = re.compile(r'(?:吗|呢|么|嘛)\s*$')
-# Words that make a mixed turn ambiguous about a lasting preference of the traveler: contrast, a one-off scope, quoting,
-# translating or reporting, someone else, a denial. Matched in every clause that is not itself a stated preference (a
-# stated clause fully matches a form, so its own words, such as "I don't like spicy food", are the form's); a hit
-# means no mixed-turn candidate (the old whole-turn rule still applies). Erring wide only costs one missed "记住" button.
+_FIRST_PERSON = re.compile(r"(?:我(?!们)|I(?:'m|’m)?\s)", re.IGNORECASE)
+_REMEMBER_ALONE = re.compile(r'(?:(?:请(?:帮我)?)?记住|(?:please )?remember(?: that)?)', re.IGNORECASE)
+_REQUEST = re.compile(
+    r'(?:(?:所以|那|那么|然后|另外|顺便)\s*)?(?:'
+    r'(?:请|麻烦|能不能|能否|可以|可不可以)?\s*(?:帮我们?|帮忙|给我们?|替我们?)?\s*'
+    r'(?:规划|安排|推荐|介绍|看看|看一下|找|查|排|设计|计划|做个|出个)|'
+    r'(?:我们?)?(?:想|打算|准备|计划|要)?(?:去|来|到)(?!了)|(?:下(?:个)?(?:周|月|星期)|明天|后天|周末|月底|月初)|'
+    r'(?:第一次|头一次)来|怎么(?:去|走|玩|安排|规划|逛)|(?:有|还有)(?:什么|哪些|啥)|哪(?:里|儿|些|个|家)|'
+    r'(?:晚上|中午|早上|今晚|早餐|午饭|晚饭)?吃(?:什么|啥)|几天|多少钱|多久|'
+    r'(?:so |and |then )?(?:please |can you |could you |would you )?(?:plan|help|recommend|suggest|find|book|show|give|'
+    r'make|arrange|organi[sz]e|tell me (?:what|where|how))|what (?:should|can|could|to|are|is (?:good|there))|'
+    r'where (?:should|can|to|is|are)|which|how (?:should|can I|do I get|to get|long|far|much|many)|'
+    r'(?:i\'?m|we\'?re|i am|we are) (?:going|heading|visiting|travel)|(?:going|heading) to|(?:next|coming) (?:week|month)'
+    r')', re.IGNORECASE)
+# Words that must not appear in a request clause of a mixed turn: someone else, reporting, translating or writing, a
+# memory instruction, a correction or joke, a tag question, a one-off scope or a hypothesis. Erring wide only costs
+# one missed "记住" button; the old whole-turn rule still applies.
 _QUALIFIER = re.compile(
-    r'但是|但|不过|可是|然而|除了|除非|只是|而已|仅限|这次|这趟|这回|本次|今天|今晚|明天|暂时|临时|偶尔|有时|'
-    r'翻译|译成|转述|引用|原话|他说|她说|他们说|别人|朋友|同事|老婆|老公|太太|丈夫|妻子|爸|妈|父母|孩子|家人|'
-    r'不是|并不|其实不|没有说|以前|过去|曾经|不再|假如|如果|要是|万一|["“”‘’「」『』]|'
-    r'(?<![A-Za-z])(?:but|however|though|although|except|unless|only|just|this (?:trip|time)|for now|today|tonight|'
-    r'tomorrow|sometimes|occasionally|translate[sd]?|translation|quote[sd]?|says?|said|told|friends?|wife|husband|'
-    r'partner|parents?|kids?|children|family|colleagues?|(?:is|are|am|was|were|do|does|did)(?:n.?t| not)|not|never|no longer|'
-    r'anymore|used to|if|instead)(?![A-Za-z])',
+    r'但是|但|不过|可是|然而|除了|除非|只是|而已|仅限|这次|这一次|这趟|这回|这一回|本次|此行|今天|今晚|暂时|临时|偶尔|有时|'
+    r'翻译|译|转述|引用|原话|说|讲|写|读|念|英文|英语|日语|韩语|中文|普通话|'
+    r'记|忘|别|不用|不要|算了|开玩笑|玩笑|说错|其实|对吧|是吧|对不对|是不是|你知道|'
+    r'他|她|别人|朋友|同事|室友|老板|客户|老婆|老公|太太|丈夫|妻子|爸|妈|父母|孩子|儿子|女儿|家人|男友|女友|'
+    r'不是|并不|没有|以前|过去|曾经|不再|假如|假设|比如|例如|如果|要是|万一|["“”‘’「」『』]|'
+    r'(?<![A-Za-z])(?:but|however|though|although|except|unless|only|just|this (?:trip|time|one)|for now|today|tonight|'
+    r'sometimes|occasionally|translat\w*|quote[sd]?|says?|saying|said|told|tell (?:the|them|him|her|my)|write|writing|'
+    r'kidding|joke|joking|actually|forget|remember|no need|right|correct|isn\'?t it|friends?|wife|husband|partner|'
+    r'parents?|mom|mum|dad|son|daughter|boss|client|roommate|boyfriend|girlfriend|kids?|children|family|colleagues?|'
+    r'he|she|they|his|her|their|not|never|no longer|anymore|used to|if|suppose|example|instead)(?![A-Za-z])',
     re.IGNORECASE)
 
 
 def _stated_value(form, clause):
-    """The slot value of a first-person statement clause ("我不吃辣", "I prefer luxury hotels"), else None.
-
-    A bare value ("豪华酒店", "museums") is a statement only when it is the whole turn (the old rule); inside a mixed
-    turn it may be a question's topic ("豪华酒店，三晚多少钱"), so it never counts here."""
-    text = clause.strip()
-    remembered = _REMEMBER.match(text) is not None
-    text = _TRAVEL_QUALIFIER.sub('', _REMEMBER.sub('', text).rstrip('.。!！'))
-    match = form.fullmatch(text)
-    if match is None:
+    """The slot value of a first-person statement clause that begins with 我 or I ("我不吃辣", "I prefer luxury
+    hotels", "记住我喜欢川菜"), else None. A bare value ("豪华酒店") is a statement only when it is the whole turn (the
+    old rule); inside a mixed turn it may be a question's topic ("豪华酒店，三晚多少钱"), so it never counts here."""
+    text = _REMEMBER.sub('', clause.strip())
+    if _FIRST_PERSON.match(text) is None:
         return None
-    group = 'en' if match['en'] is not None else 'zh' if match['zh'] is not None else None
-    # An `extra` alternative is a whole first-person sentence, and so is "旅行预算…每天N元" (the traveler's own budget);
-    # otherwise the prefix before the value must say it.
-    stated = group is None or match.start(group) > 0 or remembered or match[group].startswith('旅行预算')
-    if not stated:
+    if form.fullmatch(_TRAVEL_QUALIFIER.sub('', text.rstrip('.。!！'))) is None:
         return None
     return _value(form, clause)
 
 
-def _mixed_values(form, original):
-    """Values of the slot stated in a mixed turn, or None when the turn has no usable stated clause.
+def _stated_any(clause):
+    return any(_stated_value(form, clause) is not None for form in _FORMS.values())
 
-    A qualifier in any other clause, or a stated clause that is asked as a question, voids the whole turn."""
+
+def _mixed_values(form, original):
+    """Values of the slot stated in a mixed turn, or None when any clause is not one of the allowed kinds."""
+    clauses = [(clause, end) for clause, end in _CLAUSE.findall(original) if clause.strip()]
     values = set()
-    for clause, end in _CLAUSE.findall(original):
-        if not clause.strip():
-            continue
+    for index, (clause, end) in enumerate(clauses):
+        asked = '?' in end or '？' in end or _QUESTION_END.search(clause) is not None
         value = _stated_value(form, clause)
-        if value is None:
-            if _QUALIFIER.search(clause):
+        if value is not None:
+            if asked:
                 return None
-            continue
-        if '?' in end or '？' in end or _QUESTION_END.search(clause):
+            values.add(value)
+        elif _stated_any(clause):
+            if asked:
+                return None
+        elif _REMEMBER_ALONE.fullmatch(clause.strip()):
+            if index + 1 >= len(clauses) or _stated_value(form, clauses[index + 1][0]) is None:
+                return None
+        elif _REQUEST.match(clause.strip()) is None or _QUALIFIER.search(clause):
             return None
-        values.add(value)
     return values or None
 
 
