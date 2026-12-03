@@ -1,10 +1,22 @@
 enum LioToolSuggestions {
-    /// #2347: the pictogram on a suggestion tile. Exchange rates shares the money key with the Payment guide, and the
-    /// two are suggested together before the trip, so it shows two arrows while the guide keeps the card.
+    /// The pictogram on a suggestion tile: the tool's category pictogram, unless `ownSymbols` gives it one of its own.
     static func symbol(for tool: LioTool) -> String? {
         guard let key = LioToolCatalog.badgeKeyByTool[tool] else { return nil }
-        return tool == .currency ? currencySymbol : LioGlyphBadge.symbolName(for: key)
+        return ownSymbols[tool] ?? LioGlyphBadge.symbolName(for: key)
     }
+
+    /// Tools that `pick` puts in one row beside another tool of the same category, which would otherwise draw the
+    /// same pictogram twice. #2347: Exchange rates beside the Payment guide (money) before the trip. #2377: Taxi beside
+    /// Metro in the morning and beside Back to Hotel at night (getting around); Menu order beside Nearby at meal times
+    /// (food); Show cards beside Translation at meal times and at night (talk). The tools grid and the category keys
+    /// are unchanged.
+    static let ownSymbols: [LioTool: String] = [
+        .currency: currencySymbol,
+        .taxi: "car.fill",
+        .returnHotel: "house.fill",
+        .menuOrder: "menucard.fill",
+        .showCards: "person.text.rectangle.fill"
+    ]
 
     static let currencySymbol = "arrow.left.arrow.right"
 
