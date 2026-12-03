@@ -3565,8 +3565,13 @@
         "tier": "main",
         "name_zh": "东山湖公园",
         "name_en": "Dongshan Lake Park",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "東山湖",
+          "東山湖公園"
+        ],
+        "aliases_en": [
+          "Dongshanhu Park"
+        ],
         "address_zh": "越秀区东湖路123号",
         "address_en": null,
         "district_zh": "越秀区",
@@ -3656,7 +3661,27 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "园林名录与越秀步行路线核对东湖路123号的公园，高德精确"
+      "review_note": "园林名录与越秀步行路线核对东湖路123号的公园，高德精确",
+      "alias_evidence": [
+        {
+          "alias": "東山湖",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q10870096",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "東山湖公園",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q10870096",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Dongshanhu Park",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q10870096",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_gz_dongshankou",
@@ -3896,7 +3921,9 @@
         "tier": "main",
         "name_zh": "广州市儿童公园",
         "name_en": "Guangzhou Children's Park",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "廣州市兒童公園"
+        ],
         "aliases_en": [],
         "address_zh": "白云区齐心路61号",
         "address_en": null,
@@ -3986,7 +4013,15 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "公园主管部门新近资料核对白云区齐心路61号和免费开放，高德精确"
+      "review_note": "公园主管部门新近资料核对白云区齐心路61号和免费开放，高德精确",
+      "alias_evidence": [
+        {
+          "alias": "廣州市兒童公園",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q11062079",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_gz_exp_canton_tower_river_evening",
@@ -7451,7 +7486,9 @@
         "tier": "main",
         "name_zh": "广州地铁博物馆",
         "name_en": "Guangzhou Metro Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "廣州地鐵博物館"
+        ],
         "aliases_en": [],
         "address_zh": "广州市海珠区新港东路1228号万胜广场C塔裙楼",
         "address_en": null,
@@ -7544,7 +7581,15 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "区政府的馆方资料核对万胜围C塔、地铁展及官方微信预约，高德精确"
+      "review_note": "区政府的馆方资料核对万胜围C塔、地铁展及官方微信预约，高德精确",
+      "alias_evidence": [
+        {
+          "alias": "廣州地鐵博物館",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q38247611",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_gz_guangzhou_dongwuyuan",

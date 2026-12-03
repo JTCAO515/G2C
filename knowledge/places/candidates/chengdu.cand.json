@@ -310,7 +310,9 @@
         "name_zh": "安顺廊桥",
         "name_en": "Anshun Covered Bridge",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Anshun Bridge"
+        ],
         "address_zh": "成都市锦江区滨江东路安顺廊桥",
         "address_en": "Anshun Bridge, Binjiang East Road, Jinjiang, Chengdu",
         "district_zh": "锦江区",
@@ -399,7 +401,15 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市文化资料核对九眼桥附近安顺廊桥，高德位于同一滨江段，仅推荐从公共岸线观桥。时段复核：规划资料对应公共桥廊，营业信息指桥上餐厅；未见桥廊本身常规关闭时间"
+      "review_note": "市文化资料核对九眼桥附近安顺廊桥，高德位于同一滨江段，仅推荐从公共岸线观桥。时段复核：规划资料对应公共桥廊，营业信息指桥上餐厅；未见桥廊本身常规关闭时间",
+      "alias_evidence": [
+        {
+          "alias": "Anshun Bridge",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q3366223",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_cd_baihetan",
@@ -1061,7 +1071,9 @@
         "tier": "main",
         "name_zh": "成都市植物园",
         "name_en": "Chengdu Botanical Garden",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "成都植物园"
+        ],
         "aliases_en": [],
         "address_zh": "成都市金牛区蓉都大道天回路1116号",
         "address_en": "1116 Tianhui Road, Rongdu Avenue, Jinniu, Chengdu",
@@ -1151,7 +1163,15 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "运营方游客页和馆内资料核对天回路1116号植物园主体，高德复查精确。时段复核：园方游园指南分六月至八月及其余月份，按季节查开放时间"
+      "review_note": "运营方游客页和馆内资料核对天回路1116号植物园主体，高德复查精确。时段复核：园方游园指南分六月至八月及其余月份，按季节查开放时间",
+      "alias_evidence": [
+        {
+          "alias": "成都植物园",
+          "lang": "zh",
+          "url": "https://chengdubg.org.cn/list-74-1.html",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_cd_century_city_sphere_cafe",
@@ -9613,7 +9633,9 @@
           "四川省建川博物馆",
           "建川博物馆"
         ],
-        "aliases_en": [],
+        "aliases_en": [
+          "Sichuan Museum Of Jianchuan"
+        ],
         "address_zh": "四川省成都市大邑县安仁镇迎宾路二段550号",
         "address_en": null,
         "district_zh": "大邑县",
@@ -9718,6 +9740,12 @@
           "lang": "zh",
           "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E5%B7%9D%E5%8D%9A%E7%89%A9%E9%A6%86",
           "kind": "wikipedia"
+        },
+        {
+          "alias": "Sichuan Museum Of Jianchuan",
+          "lang": "en",
+          "url": "https://www.jc-museum.cn/en/",
+          "kind": "official"
         }
       ],
       "review_note": "运营方和四川省景区名录核对安仁镇建川博物馆聚落，高德匹配同一建筑群。时段复核：建川博物馆官网票务页分别说明开馆、停售与最后入场"
@@ -16888,7 +16916,10 @@
           "四川省博物馆",
           "四川省博物院"
         ],
-        "aliases_en": [],
+        "aliases_en": [
+          "Museum of Sichuan",
+          "Sichuan Provincial Museum"
+        ],
         "address_zh": "成都市青羊区青华路5号",
         "address_en": "5 Qinghua Road, Qingyang, Chengdu",
         "district_zh": "青羊区",
@@ -16993,6 +17024,18 @@
           "lang": "zh",
           "url": "https://zh.wikipedia.org/wiki/%E5%9B%9B%E5%B7%9D%E7%9C%81%E5%8D%9A%E7%89%A9%E9%99%A2?redirect=no",
           "kind": "redirect"
+        },
+        {
+          "alias": "Museum of Sichuan",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q10924774",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Sichuan Provincial Museum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q10924774",
+          "kind": "wikidata"
         }
       ],
       "review_note": "馆方核对青华路5号到访位置及参观预约入口，高德精确，区别旧稿园区另一地址。时段复核：查馆方参观指南的常规开闭馆和预约入口；入馆截止与暑期延时以场馆当期公告"

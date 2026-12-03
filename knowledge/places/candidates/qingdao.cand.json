@@ -15,7 +15,9 @@
         "name_zh": "青岛奥林匹克帆船中心",
         "name_en": "Qingdao Olympic Sailing Center",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Qingdao International Sailing Centre"
+        ],
         "address_zh": "市南区澳门路86号奥帆中心（滨海步道到访参考）",
         "address_en": null,
         "district_zh": "市南区",
@@ -105,7 +107,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Qingdao International Sailing Centre",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1252041",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_qd_aofan_bowuguan",
@@ -220,8 +230,12 @@
         "tier": "main",
         "name_zh": "八大关风景区",
         "name_en": "Badaguan Scenic Area",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "八大关"
+        ],
+        "aliases_en": [
+          "Eight Great Passes"
+        ],
         "address_zh": "市南区武胜关支路10号一带",
         "address_en": null,
         "district_zh": "市南区",
@@ -309,7 +323,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "八大关",
+          "lang": "zh",
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml",
+          "kind": "official"
+        },
+        {
+          "alias": "Eight Great Passes",
+          "lang": "en",
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_qd_bakery_1903_dengzhou",
@@ -18029,7 +18057,9 @@
           "栈桥",
           "栈桥景区"
         ],
-        "aliases_en": [],
+        "aliases_en": [
+          "Zhan Qiao"
+        ],
         "address_zh": "市南区太平路12号",
         "address_en": null,
         "district_zh": "市南区",
@@ -18119,7 +18149,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Zhan Qiao",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q8070114",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_qd_zhongshan_gongyuan",

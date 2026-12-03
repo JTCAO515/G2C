@@ -7941,7 +7941,9 @@
         "name_zh": "昆明市博物馆",
         "name_en": "Kunming Museum",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Kunming City Museum"
+        ],
         "address_zh": "昆明市拓东路93号",
         "address_en": null,
         "district_zh": null,
@@ -8031,7 +8033,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Kunming City Museum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q6444888",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_km_kunming_dongwuyuan",
@@ -16836,7 +16846,9 @@
         "tier": "main",
         "name_zh": "云南美术馆",
         "name_en": "Yunnan Art Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "云南美术馆（云南画院）"
+        ],
         "aliases_en": [],
         "address_zh": "五华区五一路118号",
         "address_en": null,
@@ -16917,7 +16929,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "云南美术馆（云南画院）",
+          "lang": "zh",
+          "url": "https://www.ynmsg.cn/",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_km_yunnan_minzu_bowuguan",
@@ -17035,7 +17055,9 @@
         "name_zh": "云南民族村",
         "name_en": "Yunnan Nationalities Village",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Yunnan Ethnic Village"
+        ],
         "address_zh": "云南省昆明市西山区滇池路1310号",
         "address_en": null,
         "district_zh": null,
@@ -17124,7 +17146,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Yunnan Ethnic Village",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q9384908",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_km_yunnan_shangye_daguan",

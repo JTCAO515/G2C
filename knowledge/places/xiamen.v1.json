@@ -437,8 +437,13 @@
       "tier": "main",
       "name_zh": "鼓浪屿",
       "name_en": "Kulangsu",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "鼓浪嶼"
+      ],
+      "aliases_en": [
+        "Gulangyu",
+        "Kou-lang-se"
+      ],
       "address_zh": "思明区鼓浪屿，可从三丘田或内厝澳码头登岛",
       "address_en": null,
       "district_zh": "思明区",
@@ -630,7 +635,10 @@
       "name_zh": "胡里山炮台",
       "name_en": "Hulishan Fortress",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Hulishan Fort",
+        "Battery at Hulishan"
+      ],
       "address_zh": "思明区曾厝垵路2号",
       "address_en": null,
       "district_zh": "思明区",

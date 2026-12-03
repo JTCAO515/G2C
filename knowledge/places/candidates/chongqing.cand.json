@@ -3827,7 +3827,10 @@
         "tier": "main",
         "name_zh": "重庆大韩民国临时政府旧址陈列馆",
         "name_en": "Provisional Government of Korea Site Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "大韩民国临时政府旧址陈列馆",
+          "重庆大韩民国临时政府旧址"
+        ],
         "aliases_en": [],
         "address_zh": "重庆市渝中区七星岗莲花池38号",
         "address_en": "38 Lianhuachi, Qixinggang, Yuzhong District, Chongqing",
@@ -3905,7 +3908,21 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "馆方和文旅委确认莲花池38号及免费开放，高德精确。时段复核：市文化旅游委博物馆开放目录核对陈列馆常规时段，假日另查"
+      "review_note": "馆方和文旅委确认莲花池38号及免费开放，高德精确。时段复核：市文化旅游委博物馆开放目录核对陈列馆常规时段，假日另查",
+      "alias_evidence": [
+        {
+          "alias": "大韩民国临时政府旧址陈列馆",
+          "lang": "zh",
+          "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+          "kind": "official"
+        },
+        {
+          "alias": "重庆大韩民国临时政府旧址",
+          "lang": "zh",
+          "url": "https://www.hanguoguancq.cn/index.html",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_cq_cq_kangzhan_yizhi",
@@ -7307,7 +7324,9 @@
         "tier": "main",
         "name_zh": "佛图关公园",
         "name_en": "Fotuguan Park",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "佛图关森林公园"
+        ],
         "aliases_en": [],
         "address_zh": "重庆市渝中区长江一路鹅颈巷佛图关公园",
         "address_en": "Fotuguan Park, Ejing Lane off Changjiang 1st Road, Yuzhong, Chongqing",
@@ -7399,7 +7418,15 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确。时段复核：区规划列开放型公园；公园南门旁的鹅岭栈桥9:00–18:00只属于栈桥，不能覆盖公园"
+      "review_note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确。时段复核：区规划列开放型公园；公园南门旁的鹅岭栈桥9:00–18:00只属于栈桥，不能覆盖公园",
+      "alias_evidence": [
+        {
+          "alias": "佛图关森林公园",
+          "lang": "zh",
+          "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202403/t20240306_13008109.html",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_cq_ganpopo_laoxao",
@@ -15825,7 +15852,8 @@
           "三峡博物馆"
         ],
         "aliases_en": [
-          "Three Gorges Museum"
+          "Three Gorges Museum",
+          "Chongqing China Three Gorges Museum"
         ],
         "address_zh": "重庆市渝中区人民路236号",
         "address_en": null,
@@ -15932,6 +15960,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q10872783",
           "kind": "manual"
+        },
+        {
+          "alias": "Chongqing China Three Gorges Museum",
+          "lang": "en",
+          "url": "https://www.3gmuseum.cn/web/column/col5009448.html",
+          "kind": "official"
         }
       ],
       "review_note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放。时段复核：市政府最新指南与馆方英文须知核对主馆时段；按馆方取消预约公告凭有效证件入馆"

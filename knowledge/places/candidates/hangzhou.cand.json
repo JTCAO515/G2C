@@ -8536,7 +8536,14 @@
         "name_zh": "雷峰塔",
         "name_en": "Leifeng Pagoda",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Lei-feng Pagoda",
+          "Leifengta",
+          "Leifeng Tower",
+          "Leifeng Ta",
+          "Lei Feng Pagoda",
+          "Thunder Peak Pagoda"
+        ],
         "address_zh": "南山路15号",
         "address_en": null,
         "district_zh": "西湖区",
@@ -8624,7 +8631,45 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Lei-feng Pagoda",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1155765",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Leifengta",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1155765",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Leifeng Tower",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1155765",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Leifeng Ta",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1155765",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Lei Feng Pagoda",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1155765",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Thunder Peak Pagoda",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1155765",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_hz_liangchen_hushunan",
@@ -8721,7 +8766,9 @@
         "name_zh": "良渚博物院",
         "name_en": "Liangzhu Museum",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Liangzhu Culture Museum"
+        ],
         "address_zh": "杭州市余杭区美丽洲路1号",
         "address_en": null,
         "district_zh": "余杭区",
@@ -8812,7 +8859,15 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Liangzhu Culture Museum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q11978829",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_hz_liangzhu_yizhi",
@@ -17196,7 +17251,10 @@
         "tier": "main",
         "name_zh": "西溪国家湿地公园",
         "name_en": "Xixi National Wetland Park",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "西溪濕地",
+          "杭州西溪国家湿地公园"
+        ],
         "aliases_en": [],
         "address_zh": "浙江省杭州市西湖区天目山路518号西溪国家湿地公园周家村入口",
         "address_en": null,
@@ -17286,7 +17344,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "西溪濕地",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1089272",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "杭州西溪国家湿地公园",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1089272",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_hz_yema_pagoda",

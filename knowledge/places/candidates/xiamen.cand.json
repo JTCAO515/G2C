@@ -4581,8 +4581,13 @@
         "tier": "main",
         "name_zh": "鼓浪屿",
         "name_en": "Kulangsu",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "鼓浪嶼"
+        ],
+        "aliases_en": [
+          "Gulangyu",
+          "Kou-lang-se"
+        ],
         "address_zh": "思明区鼓浪屿，可从三丘田或内厝澳码头登岛",
         "address_en": null,
         "district_zh": "思明区",
@@ -4674,7 +4679,27 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "鼓浪嶼",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1025339",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Gulangyu",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1025339",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Kou-lang-se",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1025339",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_xm_gulangyu_waiguo_wenwu",
@@ -6247,7 +6272,10 @@
         "name_zh": "胡里山炮台",
         "name_en": "Hulishan Fortress",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Hulishan Fort",
+          "Battery at Hulishan"
+        ],
         "address_zh": "思明区曾厝垵路2号",
         "address_en": null,
         "district_zh": "思明区",
@@ -6338,7 +6366,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Hulishan Fort",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q15903382",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Battery at Hulishan",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q15903382",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_xm_huweishan",

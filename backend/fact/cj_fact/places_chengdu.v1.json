@@ -144,7 +144,9 @@
       "name_zh": "安顺廊桥",
       "name_en": "Anshun Covered Bridge",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Anshun Bridge"
+      ],
       "address_zh": "成都市锦江区滨江东路安顺廊桥",
       "address_en": "Anshun Bridge, Binjiang East Road, Jinjiang, Chengdu",
       "district_zh": "锦江区",
@@ -380,7 +382,9 @@
       "tier": "main",
       "name_zh": "成都市植物园",
       "name_en": "Chengdu Botanical Garden",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "成都植物园"
+      ],
       "aliases_en": [],
       "address_zh": "成都市金牛区蓉都大道天回路1116号",
       "address_en": "1116 Tianhui Road, Rongdu Avenue, Jinniu, Chengdu",
@@ -2458,7 +2462,9 @@
         "四川省建川博物馆",
         "建川博物馆"
       ],
-      "aliases_en": [],
+      "aliases_en": [
+        "Sichuan Museum Of Jianchuan"
+      ],
       "address_zh": "四川省成都市大邑县安仁镇迎宾路二段550号",
       "address_en": null,
       "district_zh": "大邑县",
@@ -3503,7 +3509,10 @@
         "四川省博物馆",
         "四川省博物院"
       ],
-      "aliases_en": [],
+      "aliases_en": [
+        "Museum of Sichuan",
+        "Sichuan Provincial Museum"
+      ],
       "address_zh": "成都市青羊区青华路5号",
       "address_en": "5 Qinghua Road, Qingyang, Chengdu",
       "district_zh": "青羊区",

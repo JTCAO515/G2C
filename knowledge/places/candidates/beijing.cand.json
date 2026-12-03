@@ -16748,7 +16748,9 @@
         "tier": "main",
         "name_zh": "首都博物馆",
         "name_en": "Capital Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "首都博物館"
+        ],
         "aliases_en": [
           "Beijing Capital Museum"
         ],
@@ -16850,6 +16852,12 @@
           "lang": "en",
           "url": "https://en.wikipedia.org/wiki/Beijing_Capital_Museum?redirect=no",
           "kind": "redirect"
+        },
+        {
+          "alias": "首都博物館",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1189666",
+          "kind": "wikidata"
         }
       ],
       "review_note": "2026年馆方主馆参观指南确认 09:00–17:00、16:00 停止入馆及周二闭馆。"
