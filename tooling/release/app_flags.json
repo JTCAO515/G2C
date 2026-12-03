@@ -146,7 +146,8 @@
     { "setting": "G2C_RD_SHARE_LION_ENABLED", "plist": "G2CRDShareLionEnabled" },
     { "setting": "G2C_ADAPTIVE_POLLING_ENABLED", "plist": "G2CAdaptivePollingEnabled" },
     { "setting": "G2C_TIMELINE_PROBE_ENABLED", "plist": "G2CTimelineProbeEnabled" },
-    { "setting": "G2C_TRIP_HOME_SERVER_TRIPS_ENABLED", "plist": "G2CTripHomeServerTripsEnabled" }
+    { "setting": "G2C_TRIP_HOME_SERVER_TRIPS_ENABLED", "plist": "G2CTripHomeServerTripsEnabled" },
+    { "setting": "G2C_LOCAL_ADDRESS_ENABLED", "plist": "G2CLocalAddressEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
