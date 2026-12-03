@@ -38,4 +38,11 @@ iPhone 18 Pro · iOS 27.2 · 本地 Debug · 17 个 R1 开关全部开启。所�
 - [英浅](61-2330-lion-states--en-light.png) · [英深](61-2330-lion-states--en-dark.png) · [中浅](61-2330-lion-states--zh-Hans-light.png) · [中深](61-2330-lion-states--zh-Hans-dark.png)
 - [开关关与开对照](61-2330-lion-states--off-vs-on.png)：关时保持构建 60 的眼睛。
 
+### 61 · 到访盖章卡与回顾末页欢呼醒狮（#2339，`G2C_RD_SHARE_LION_ENABLED` 默认关）
+
+iPhone 17 Pro · iOS 26.5 · 本地 Debug。到访卡用 `--lio-rd-gallery-arrival-card` 打开的样卡（北京第 3 枚章，故宫博物院），画布菜单「我到了」后弹出的是同一个预览页。
+
+- [到访卡：英浅 · 英深 · 中浅 · 中深](61-2339-arrival-card.png)
+- [回顾末页：中浅 · 英深](61-2339-recap-cheer.png)
+
 [商店合成稿和分镜](../store/README.md) · [行为记录](../notes/RA-5.md)

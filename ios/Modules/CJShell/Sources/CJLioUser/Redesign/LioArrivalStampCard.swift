@@ -225,4 +225,22 @@ extension LioTheme.Share {
     /// The "到此" seal stamped over the lion's paw on the arrival card.
     static let arrivalSeal: CGFloat = 220
 }
+
+#if DEBUG
+extension LioArrivalStampCardData {
+    /// `--lio-rd-gallery-arrival-card`: the Palace Museum as the third Beijing stamp, 3 December 2026, noon in Beijing.
+    static var gallerySample: LioArrivalStampCardData? {
+        guard let city = LioPassportPlaces.cities.first(where: { $0.id == "beijing" }) else { return nil }
+        let palace = city.stops.first { $0.nameZH.contains("故宫") } ?? city.stops.last
+        let others = city.stops.filter { $0.id != palace?.id }.prefix(2)
+        guard let palace, others.count == 2 else { return nil }
+        let day = Date(timeIntervalSince1970: 1_796_270_400)
+        let stamps = others.enumerated().map {
+            LioPassportStamps.Stamp(placeKey: $0.element.id, city: city.id, arrivedAt: day.addingTimeInterval(Double($0.offset - 2) * 3_600))
+        } + [LioPassportStamps.Stamp(placeKey: palace.id, city: city.id, arrivedAt: day)]
+        return LioArrivalStampCardData(stamp: .init(city: city.id, placeKey: palace.id), nameZH: palace.nameZH,
+                                       nameEN: palace.nameEN, stamps: stamps)
+    }
+}
+#endif
 #endif
