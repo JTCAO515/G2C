@@ -11,7 +11,7 @@ from cj_api.lio_exploration_policy import Scene
 class ExplorationSafetyLines(unittest.TestCase):
     def answer(self, question, model_text, switch):
         planner = ExplorationPlanning.__new__(ExplorationPlanning)
-        planner._input = lambda worker, view, text, extra: [dict(role='user', content=text)]
+        planner._input = lambda worker, binding, view, text, extra: [dict(role='user', content=text)]
         finished = []
         planner._finish = lambda worker, binding, state, body, scene, locale: finished.append(body) or 'done'
         worker = SimpleNamespace(tools=SimpleNamespace(answer=lambda *args, **kwargs: iter((model_text,))),

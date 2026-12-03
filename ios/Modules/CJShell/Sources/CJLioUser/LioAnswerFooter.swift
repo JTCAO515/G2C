@@ -22,6 +22,16 @@ enum LioAIDisclosureFeature {
     }
 }
 
+/// Build 60 feedback (#2323): whether the chat scrolls to the bottom when an answer's footer (the AI line, "Not
+/// helpful") appears. The answer was followed to the bottom when it finished; the footer comes a moment later and
+/// would otherwise stay under the message box. Only while the traveller has not scrolled away, only for the newest
+/// answer, and never for an exploration reply, which is shown from its top on purpose.
+enum LioAnswerFooterFollow {
+    static func shouldFollow(follows: Bool, isLatest: Bool, exploration: Bool, onChat: Bool, active: Bool) -> Bool {
+        follows && isLatest && !exploration && onChat && active
+    }
+}
+
 /// #1753 (W4-9): a "Not helpful" control under each finished answer, then optional details. Behind
 /// `G2CAnswerFeedbackEnabled`, off unless the build says YES (wording approved by the coordinator under JT's
 /// pre-authorisation, 2026-11-26). Independent of the AI line: either, both or neither may show.

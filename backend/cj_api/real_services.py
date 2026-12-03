@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 from cj_agent.provider import (
     CompleteUnsettledAnswer, CompleteUnsettledTurn,
-    DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M4_MODEL,M4_REAL_OUTPUT_TOKENS,
+    DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M4_MODEL,M4_REAL_OUTPUT_TOKENS,DEEPSEEK_BASE,DEEPSEEK_MODEL,
     M4_NATIVE_TURN_PROFILE_V2,M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED,ProviderUnknown,ProviderFailed,
 )
 from cj_fact.contract_v1 import decode_query as fact_query
@@ -400,8 +400,17 @@ class RealServices:
         subjects=frozenset(json.loads((Path(auth_dir)/'invited.json').read_text()))
         root=Path.home()/'.local/share/g2c/m4-real-services'
         budget=AuthorizationBudget(root,authorization_guard=authorization_guard,demo=bool(demo_subjects))
+        # JT 2026-12-03 (#2299 option A): CJ_MODEL_PROVIDER=deepseek hands only the free-text STREAM@2
+        # answer turns to DeepSeek Flash (low thinking) on the same journal; every structured call stays
+        # on DashScope. Absent means dashscope.
+        supplier=os.environ.get('CJ_MODEL_PROVIDER','dashscope')
+        if supplier not in ('dashscope','deepseek'):
+            raise ValueError('explicit CJ_MODEL_PROVIDER required: dashscope or deepseek')
+        answer=(MeteredDashScopeProvider(DashScopeConfig(
+            DEEPSEEK_BASE,DEEPSEEK_MODEL,secret('CJ_DEEPSEEK_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
+            if supplier=='deepseek' else None)
         model=MeteredDashScopeProvider(DashScopeConfig(
-            M4_BASE,M4_MODEL,secret('CJ_MODEL_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
+            M4_BASE,M4_MODEL,secret('CJ_MODEL_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget,answer=answer)
         return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects)
 
 
@@ -813,7 +822,9 @@ class RealTools:
                     _,selected_tools=render('',selected_tools,fragments,profile='authority')
             except Invalid:
                 raise BudgetUnknown('original runtime text baseline changed') from None
-        raw=canonical(dict(messages=messages,system=system,endpoint=M4_BASE,model=M4_MODEL,synthetic_only=True,
+        answering=self.services.model.supplier_for(turn_profile if native_turn else None)
+        raw=canonical(dict(messages=messages,system=system,endpoint=answering.base_url,
+                           model=answering.model_id,synthetic_only=True,
                            native_tools=selected_tools,
                            **({'draft_profile':argument.profile,'response_format_sha256':grouped_schema_sha256(argument.profile)} if grouped else {}),
                            **({'discussion_preview_days':argument.day_count,'response_format_sha256':
@@ -901,6 +912,13 @@ class RealTools:
                                 check();yield check;check()
                         memory_descriptor=(dict(epoch=rejection_memory.snapshot.epoch,
                             payload_sha256=hashlib.sha256(rejection_memory.payload).hexdigest())if rejection_memory is not None else None)
+                        from cj_message import lio_plan_memory
+                        if memory_descriptor is not None and lio_plan_memory.guard_enabled():
+                            # #2084: the intake got the guarded memory (filtered, or none). Describe what was sent, or the
+                            # read-back of this rejection finds a different packet (or none) in the recorded input.
+                            given=lio_plan_memory.given_payload(inputs['messages'])
+                            memory_descriptor=(None if given is None else
+                                dict(memory_descriptor,payload_sha256=hashlib.sha256(given).hexdigest()))
                         stream=observe_stream(operation,stream,metadata,rejection_lifetime,memory_descriptor)
                     if capture_model or capture_intake:
                         # Preserve streaming latency. A complete artifact is
@@ -1139,6 +1157,15 @@ class RealTools:
                     system+=prompt_text(blocks,lio_locale)
                     for block in blocks:
                         for key,title,url in block.sources:yield LioCitation(key,title,url,None)
+            # Lab hr-b76be6f2 (dispatch B, 2026-12-03): code, not the model, turns "next month" into the travel
+            # year-month (from the request day) and looks up A→B routes; a route question without a found route
+            # gets `route_facts: none`, so the answer names no line, transfer or minutes from memory.
+            from .lio_fact_blocks import planned_travel_month,travel_month_text,trip_facts_enabled
+            if trip_facts_enabled():
+                from .lio_route_facts import route_facts_text
+                month=planned_travel_month(messages[-1]['content'],lio_question_day)
+                if month is not None:system+=travel_month_text(month)
+                system+=route_facts_text(messages[-1]['content'],city_name=city.name if city is not None else None)
         if binding.scope in self.buffered_streaming_scopes:profile=M4_NATIVE_TURN_BUFFERED
         elif binding.scope in self.streaming_scopes:profile=M4_NATIVE_TURN_STREAM
         else:profile=M4_NATIVE_TURN_PROFILE_V2

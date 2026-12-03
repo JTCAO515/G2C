@@ -9,6 +9,32 @@ public struct LioRedesignGallery: View {
         self.language = language
     }
 
+    /// `--lio-rd-gallery-wake-frames`: the lion's four frames with the two eye targets outlined, to check that the
+    /// targets sit on the eyes in every frame.
+    private var wakeFrames: some View {
+        let side: CGFloat = 170
+        return ScrollView {
+            VStack(spacing: LioTheme.Spacing.xs) {
+                ForEach(LioWakeLionFrame.allCases, id: \.self) { frame in
+                    if let image = LioRedesignAssets.image(id: frame.assetID) {
+                        image.resizable().scaledToFit()
+                            .frame(width: side, height: side)
+                            .overlay {
+                                ForEach([LioWakeLionFrame.leftEye.x, LioWakeLionFrame.rightEye.x], id: \.self) { x in
+                                    Circle().strokeBorder(LioTheme.porcelain, lineWidth: 1)
+                                        .frame(width: side * 0.32, height: side * 0.32)
+                                        .position(x: side * x, y: side * LioWakeLionFrame.leftEye.y)
+                                }
+                            }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, LioTheme.Spacing.xl)
+        }
+        .background(LioTheme.paper.ignoresSafeArea())
+    }
+
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
@@ -28,6 +54,20 @@ public struct LioRedesignGallery: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(LioTheme.paper)
+        .overlay {
+            // `--lio-rd-gallery-wake`: the eye-dotting ceremony on its own, which otherwise needs a first sign-in.
+            #if os(iOS)
+            if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-wake-frames") {
+                wakeFrames
+            } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-arrival-card"),
+                      let sample = LioArrivalStampCardData.gallerySample {
+                // #2339: the arrival card's sheet with a sample stamp, which otherwise needs a signed-in passport.
+                LioArrivalStampCardSheet(data: sample, language: language)
+            } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-wake") {
+                LioWakeCeremonyView(language: language) {}
+            }
+            #endif
+        }
         .foregroundStyle(LioTheme.ink)
         .accessibilityIdentifier("lio.rd.gallery")
     }

@@ -119,8 +119,9 @@ LioEyes(state: .idle | .look(.left/.right/.up/.down) | .closed | .wide, size: .i
 LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32), tint: .vermilion | .porcelain, filled: Bool = false)
 ```
 
-- 圆形，描边 1.5，字为 `glyph` 角色。`filled` 时实底、字用 `onVermilion`。
-- 两套字：站点类型 `食 住 行 游 购 娱`；工具分组 `行 住 食 话 钱 急`。「行」一律用 `porcelain`，其余 `vermilion`。
+- 圆形，描边 1.5。`filled` 时实底、图形用 `onVermilion`。
+- **徽标里画图形，不画汉字**（JT 2026-12-03，构建 60 反馈）。调用处仍然传原来的类别键，键只用来查图形，不显示：行 `tram.fill`、住 `bed.double.fill`、食 `fork.knife`、游 `binoculars.fill`、购 `bag.fill`、娱 `sparkles`、话 `bubble.left.and.bubble.right.fill`、钱 `creditcard.fill`、急 `cross.case.fill`；表里没有的键画 `mappin`。图形字号 = 直径 × 0.5，半粗，不随 Dynamic Type 变。
+- 两套键：站点类型 `食 住 行 游 购 娱`；工具分组 `行 食 话 急`（四组，见 7.11）。「行」一律用 `porcelain`，其余 `vermilion`。
 - 必须与文字标签成对出现；读屏只读英文或中文类别名，徽标隐藏。
 
 ## 6. 动效
@@ -142,7 +143,7 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 
 ### 7.1 启动印与冷启动（开关 `RDLaunch`）
 
-- 静态启动屏：`LaunchPaper` 底色不变，中央加一张图 `LaunchSeal`（76×76 的实底印，内有双眼和 7pt 的 `GO2CHINA`），位置为屏幕垂直 43% 处。浅色、深色各一张。
+- 静态启动屏：`LaunchPaper` 底色不变，中央一张图，图集名仍叫 `LaunchSeal`，内容改为闭着眼的醒狮头像（160×160，取自 `lio.eyes.closed`；JT 2026-12-03，构建 60 反馈：原来的红色印章换掉）。系统居中显示。浅色、深色用同一张。
 - 首帧与启动屏像素对齐。时间轴：0–300ms 印静止；300–560ms 印抬起（scale 1 → 1.16，上移 10pt，淡出）；300–900ms Lio 头像从印的位置飞到顶栏原位（scale 2 → 1，`spring(response: 0.5, dampingFraction: 0.78)`）；560–900ms 页面内容自上而下每块错开 60ms 上浮 12pt 并淡入。
 - 每个进程只播一次（沿用 `LioLaunchMotion.played`）。从后台回来不播；离开超过 4 小时回到前台，头像做一次 0.3 秒的轻点头（scale 1 → 0.96 → 1）。
 - 变体：只换印文和一句话。出发当天「出发」；阶段首次变成「今天到达」时「欢迎来到 <城市>」。节日变体留到后续票。
@@ -150,7 +151,7 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 ### 7.2 点睛（开关 `RDWake`）
 
 - 时机：某账号第一次登录成功之后、进入主界面之前，一生一次（按账号记在本机）。登录页不改。
-- 布局：`paper` 底。中央 136×136 的印框（`seal` 描边 4pt，圆角 16），框内两只闭着的眼（眼径 46，间距 14）。下方 `hanziTitle`「点睛，唤醒 Lio」和 `secondary`「Dot the eyes to wake the lion」；再下一行 `meta`「醒狮要点了眼睛才算醒。/ In lion dance, a new lion wakes when its eyes are dotted.」
+- 布局：`paper` 底。中央 200×200 的醒狮头像（JT 2026-12-03，构建 60 反馈），四帧 `lio.eyes.closed / half / open / smile`：没点是闭眼，点一只半睁，点两只睁开，眨两下后微笑。两只眼睛上各有一个 64pt 的透明点按区，点中后出印色涟漪。包里缺这四帧时退回原来的画法：136×136 的印框（`seal` 描边 4pt，圆角 16），框内两只闭着的眼（眼径 46，间距 14）。下方 `hanziTitle`「点睛，唤醒 Lio」和 `secondary`「Dot the eyes to wake the lion」；再下一行 `meta`「醒狮要点了眼睛才算醒。/ In lion dance, a new lion wakes when its eyes are dotted.」
 - 交互：点一只眼，朱点从中心晕开（scale 0.3 → 2.3，opacity 0.95 → 0，650ms），眼睁开（scaleY 0.1 → 1，450ms 弹簧），`.impact(.soft)`。两眼都开后 500ms 眨两下，再过 1.3 秒印框缩小上移淡出，Lio 头像（104pt）、`displayEN`「Hi, I'm Lio.」和「你好，我是 Lio」淡入上浮；停 1.2 秒后进主界面。
 - 3 秒无操作出现「跳过 / Skip」文字按钮。VoiceOver 下整屏是一个按钮「唤醒 Lio / Wake Lio」。减弱动态效果：直接显示问候 1.2 秒。
 - 睁眼的眼睛画法：同心圆，由内到外为瞳（`#17120E`，半径 44%）、金环（`#D9A441`，到 60%）、白环（到 80%）、墨边；左上白色高光。
@@ -160,10 +161,10 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 只在已知为空的新对话显示，替换现有开场气泡和小图标行；有消息后恢复现有布局。
 
 - 此刻带（有当前行程才出现）：顶栏下方 8pt，高 40 的 `surface` 胶囊，左 `cardTitle`「<城市> · 还有 N 天」，右 `secondary`「下一步：<下一件要办的事> ›」。在华时左为「第 N 天 · <时间>」，右为「下一站：<站名> ›」。点按进入行程首页。数据只读 `LioTripHomeModel`，不新增存储。
-- 问候：`displayEN`「Hi, I'm Lio.」，下方 `secondary` 用现有开场文案的最后一句。中文界面用 `hanziTitle`「你好，我是 Lio」。
-- 灵感卡：横向滚动，卡 148×176，圆角 20，上方图 148×112，图上左下角 `hanziTitle` 的地名（压 `photoScrim`），下方 `meta` 两行钩子。首批每城 6 张，按当前行程城市取，没有行程取北京。点卡只把一句话填进草稿，不发送。
-- 单字印快捷行：`食 Eat`、`行 Go`、`游 See`、`住 Stay` 四个 `LioGlyphBadge.compact` 加标签，点选只填开头，行为与现有小图标行相同，无障碍标识沿用。
-
+- **构建 60 反馈后改（JT 2026-12-03，#2328）：不用方块图片卡，以醒狮为主体。**
+- 醒狮：中央 200×200 的醒狮贴纸（`lio.sticker.*`），上方一句气泡话（`secondary`，胶囊卡片），无障碍标识 `lio.opening`。默认姿势 `hello`：「Hi, I'm Lio. Where are you headed? / 你好，我是 Lio。这次想去哪儿？」。待机时以底边为轴缓慢呼吸（缩放 1→1.02，2.4 秒往返）；换姿势时跳一下（上移 12pt 再落回）。减弱动态效果：不呼吸、不跳。缺贴纸时显示圆形头像。
+- 快捷入口：Eat / Go / See / Stay 四格等宽，每格一只小醒狮（52pt：吃饭 `eat`、走路 `walk`、拍照 `photo`、提灯 `night`）加标签；点选时填开头（行为与原来相同，无障碍标识 `lio.example.<n>` 沿用），大醒狮换成对应姿势、气泡换成对应的一句话，选中格描印色边。缺贴纸时显示该类别的图形徽标。
+- 灵感：改成文字条（胶囊卡片，地名 + 钩子），每城取前 3 条，点了填进草稿；无障碍标识 `lio.chat-home.<idea id>` 沿用。原来的 148×176 图片卡不再使用。
 ### 7.4 等待与调用语（开关 `RDEyes`）
 
 分级不变：0.3 秒内不显示；之后显示；6 秒起加状态语；15 秒起「这次要多想一会儿…」。把呼吸头像后的三点换成 `LioEyes.inline`。
@@ -229,18 +230,18 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 ### 7.11 工具页分组（开关 `RDToolsGroups`）
 
 - 页面顶部一排「此刻用得上」（同 7.9 的数据源）。
-- 下面按六组排列，每组一个标题行：`LioGlyphBadge.header` 加 `section` 标题，组内仍是现有的双列卡片。
+- 下面按四组排列（JT 2026-12-03，构建 60 反馈：原来六组里有三组只有一张卡，太散），每组一个标题行：`LioGlyphBadge.header` 加 `section` 标题，组内仍是现有的双列卡片。
 
-| 组 | 字 | 标题 | 归入（按现有工具，没开的不显示） |
+| 组 | 徽标键 | 标题 | 卡片（没开的不显示） |
 |---|---|---|---|
-| 行 | 行 | 出行 / Getting around | 打车、地铁、大交通、航班与火车查询、回酒店 |
-| 住 | 住 | 住宿 / Stay | 酒店、落地清单里的入住 |
-| 食 | 食 | 吃饭 / Eat | 点菜、附近（餐饮） |
-| 话 | 话 | 沟通 / Talk | 翻译、常用语、出示卡 |
-| 钱 | 钱 | 钱 / Money | 支付指南、汇率 |
-| 急 | 急 | 应急 / Urgent | 医疗卡、领事馆、本地协助、紧急求助 |
+| transit | 行 | 出行 / Getting around | 打车、地铁、大交通 |
+| eatStay | 食 | 吃住 / Eat & stay | 住、吃喝玩 |
+| talkPay | 话 | 沟通与支付 / Talk & pay | 出示卡、翻译、钱 |
+| help | 急 | 求助 / Help | 附近便利、本地协助 |
 
-分组信息作为数据加在 `LioToolCatalog`（每个工具一个 `group` 字段），注册表只追加。空组不显示。
+「本地协助」只在分组布局里有卡（`LioToolCatalog.groupedOnlyCards`），平铺的九宫格不变；它仍然从 SOS 进入。不占卡的工具（回酒店、路书、落地模式、附近、点餐、景点预约、支付开通指南、汇率换算）各归一组。「此刻用得上」里每个工具的徽标按工具自己的用途画（`LioToolCatalog.badgeKeyByTool`，比如支付指南仍画卡片），不跟着所在的组。
+
+分组信息作为数据放在 `LioToolCatalog.groupsByTool`（每个工具对应一组），注册表不动。空组不显示。
 
 ### 7.12 出示卡亮卡（开关 `RDShowCard`）
 
@@ -252,7 +253,7 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 ### 7.13 全局「问 Lio」胶囊（开关 `RDAskLio`）
 
 - 组件 `LioAskLioBar(context:)`：高 44 的 `surface` 胶囊，贴在页面底部安全区上方、Tab 栏之上，左侧 28pt 头像，文字 `secondary`「问 Lio… / Ask Lio…」。
-- 点按：切到聊天 Tab，把上下文前缀填进草稿（不发送），并聚焦输入框。上下文前缀由调用页提供一句话，例如「关于<站名>：」「关于<城市>地铁<站名>站：」「这句翻译：<原文>」。
+- 点按：切到聊天 Tab，把上下文前缀填进草稿（不发送），并聚焦输入框。上下文前缀由调用页提供一句话，例如「关于<站名>：」「关于<城市>地铁<站名>站：」「这句翻译：<原文>」。页面没有具体对象可问时（工具列表页）不填前缀，只切到聊天并聚焦输入框（JT 2026-12-03，构建 60 反馈：「关于旅行工具：」这种泛泛的前缀只会让回答变差）。
 - 接入：工具页、地铁站点卡、翻译结果页、行程首页、画布。聊天页自己不显示。
 
 ### 7.14 我的 · 护照首屏（开关 `RDPassport`）
@@ -332,3 +333,5 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 | RDShare | `G2C_RD_SHARE_ENABLED` | `G2CRDShareEnabled` | 海报、Lio 说、今天的一页、入境卡 |
 | RDRecap | `G2C_RD_RECAP_ENABLED` | `G2CRDRecapEnabled` | 旅行回顾 |
 | RDNaming | `G2C_RD_NAMING_ENABLED` | `G2CRDNamingEnabled` | 名词收敛 |
+| RDLionStates | `G2C_RD_LION_STATES_ENABLED` | `G2CRDLionStatesEnabled` | 工具页空状态、出错、离线用醒狮贴纸（#2330，61） |
+| RDShareLion | `G2C_RD_SHARE_LION_ENABLED` | `G2CRDShareLionEnabled` | 分享物用全身醒狮：到访盖章卡、回顾末页欢呼（#2339），Lio 说卡片（#2340），海报签名（#2341）（61） |

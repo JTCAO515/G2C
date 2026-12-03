@@ -220,6 +220,32 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
             configuration.load_secret_environment(role,root=tmp_path)
 
 
+def test_model_supplier_keys_are_optional_worker_only_secret_fields(tmp_path):
+    """#2299 option A: the DeepSeek switch and key enter only through the worker's owned secret file; absent
+    stays DashScope; api.env refuses them; and neither may arrive through the container environment."""
+    assert configuration.MODEL_SUPPLIER_KEYS=={'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'}
+    for role in ('api','worker'):
+        base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
+        path=tmp_path/(role+'.env')
+        def write(text):path.write_text(text);path.chmod(0o600)
+        write(base+'CJ_MODEL_PROVIDER=deepseek\nCJ_DEEPSEEK_API_KEY=fixture-not-a-key\n')
+        if role=='api':
+            with patch.dict(os.environ,{},clear=True),pytest.raises(ValueError,match='explicit_secret_environment_fields'):
+                configuration.load_secret_environment(role,root=tmp_path)
+            continue
+        with patch.dict(os.environ,{},clear=True):
+            configuration.load_secret_environment(role,root=tmp_path)
+            assert os.environ['CJ_MODEL_PROVIDER']=='deepseek'
+        write(base)
+        with patch.dict(os.environ,{},clear=True):
+            configuration.load_secret_environment(role,root=tmp_path)
+            assert not any(name in os.environ for name in configuration.MODEL_SUPPLIER_KEYS)
+        for name in sorted(configuration.MODEL_SUPPLIER_KEYS):
+            with patch.dict(os.environ,{name:'from-container'},clear=True),\
+                    pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
+                configuration.load_secret_environment(role,root=tmp_path)
+
+
 def test_perf_switches_are_registered_per_reading_role_without_breaking_common_env(tmp_path):
     """#2210: performance switch names are optional keys of the role that reads them; absent stays the default;
     a name registered for the other role or not registered at all is still refused; and a leftover common.env
@@ -227,12 +253,12 @@ def test_perf_switches_are_registered_per_reading_role_without_breaking_common_e
     api,worker=configuration.PERF_SWITCHES_API,configuration.PERF_SWITCHES_WORKER
     assert api=={'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
                  'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
-                 'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER'}
+                 'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER','CJ_MESSAGE_DELIVERY_NOTIFY'}
     assert worker=={'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
                     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
                     'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
                     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
-                    'CJ_GUARD_AMAP_OPEN_SECONDS'}
+                    'CJ_GUARD_AMAP_OPEN_SECONDS','CJ_WORKER_DELIVERY_NOTIFY'}
     for role,mine,other in (('api',api,worker-api),('worker',worker,api-worker)):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')

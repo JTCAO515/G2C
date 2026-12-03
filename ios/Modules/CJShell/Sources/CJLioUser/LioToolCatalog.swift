@@ -24,40 +24,59 @@ enum LioToolCatalog {
         var enabled: Set<LioTool> = []
     }
 
+    /// Build 60 feedback (#2311, JT 2026-12-03): four groups by what the traveller is doing, instead of six of which
+    /// three held a single card.
     enum Group: String, CaseIterable {
-        case transit, stay, food, talk, money, urgent
+        case transit, eatStay, talkPay, help
 
+        /// The key `LioGlyphBadge` draws the group's pictogram for.
         var glyph: Character {
             switch self {
             case .transit: "行"
-            case .stay: "住"
-            case .food: "食"
-            case .talk: "话"
-            case .money: "钱"
-            case .urgent: "急"
+            case .eatStay: "食"
+            case .talkPay: "话"
+            case .help: "急"
             }
         }
 
         func title(_ language: LioLanguage) -> String {
             switch self {
             case .transit: language.text("Getting around", "出行")
-            case .stay: language.text("Stay", "住宿")
-            case .food: language.text("Eat", "吃饭")
-            case .talk: language.text("Talk", "沟通")
-            case .money: language.text("Money", "钱")
-            case .urgent: language.text("Urgent", "应急")
+            case .eatStay: language.text("Eat & stay", "吃住")
+            case .talkPay: language.text("Talk & pay", "沟通与支付")
+            case .help: language.text("Help", "求助")
             }
         }
     }
 
     static let groupsByTool: [LioTool: Group] = [
         .taxi: .transit, .metro: .transit, .transport: .transit, .returnHotel: .transit, .roadbook: .transit,
-        .hotels: .stay, .arrival: .stay,
-        .eatPlay: .food, .nearby: .food, .menuOrder: .food, .attractionBooking: .food,
-        .translation: .talk, .showCards: .talk,
-        .money: .money, .payment: .money, .currency: .money,
-        .localSupport: .urgent, .convenience: .urgent
+        .hotels: .eatStay, .arrival: .eatStay, .eatPlay: .eatStay, .nearby: .eatStay, .menuOrder: .eatStay,
+        .attractionBooking: .eatStay,
+        .translation: .talkPay, .showCards: .talkPay, .money: .talkPay, .payment: .talkPay, .currency: .talkPay,
+        .convenience: .help, .localSupport: .help
     ]
+
+    /// The pictogram key of one tool's own badge ("Useful right now"). It names what the tool is for, which is finer
+    /// than its group: the payment guide keeps the card pictogram although it sits under "Talk & pay".
+    static let badgeKeyByTool: [LioTool: Character] = [
+        .taxi: "行", .metro: "行", .transport: "行", .returnHotel: "行", .roadbook: "行",
+        .hotels: "住", .arrival: "住",
+        .eatPlay: "食", .nearby: "食", .menuOrder: "食", .attractionBooking: "食",
+        .translation: "话", .showCards: "话",
+        .money: "钱", .payment: "钱", .currency: "钱",
+        .convenience: "急", .localSupport: "急"
+    ]
+
+    /// The tools that have no card of their own on the plain grid but get one in the grouped layout: Local Support
+    /// (#2311), so "Help" holds more than one card and it stays reachable from SOS as before; and Back to Hotel
+    /// (#2348, JT 2026-12-03), which closes "Getting around" instead of being found only through suggestions.
+    static let groupedOnlyCards: [LioTool] = [.returnHotel, .localSupport]
+
+    /// The cards of the grouped layout: the grid's cards, then each `groupedOnlyCards` tool this build can open.
+    static func groupedCards(_ cards: [LioTool], visible: [LioTool]) -> [LioTool] {
+        cards + groupedOnlyCards.filter { visible.contains($0) && !cards.contains($0) }
+    }
 
     struct GroupedTools: Identifiable {
         let group: Group

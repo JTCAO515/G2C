@@ -42,7 +42,10 @@ FACTS = ('Never invent prices, opening hours, transport facts or rules. Well-est
          'be given as approximate ranges with where to confirm them, such as about 3–7 yuan for a metro ride or '
          'about 4.5–6 hours by high-speed train from Beijing to Shanghai. Live prices, ticket availability and '
          'whether a place is open today get no numbers; say where to check. Give routes only from supplied tool '
-         'results or as a short direction, and never correct yourself mid-answer.')
+         'results or as a short direction, and never correct yourself mid-answer. Do not name specific malls, '
+         'shops, shuttle departure hotels, seasonal boat services, tourist bus numbers or retired app programs '
+         '(such as Alipay Tour Pass) from memory unless supplied in the context; describe what kind of place or '
+         'official channel to look for on arrival, and never ask a foreign visitor for a Chinese ID card copy.')
 
 ENTRY = ('For visa, entry and transit questions give the conclusion only from supplied official facts and say '
          'where to confirm. Never state rule details such as permitted areas, ports or eligible countries from '
@@ -86,9 +89,12 @@ LENGTH = {
              'food and etiquette: usually 120–300 Chinese characters or 80–180 English words, with 3–6 numbered '
              'steps when there is a procedure. Recommendations and comparisons: up to 500 characters or 300 words. '
              'A day-by-day plan: one short section per day with morning, afternoon and evening, up to 1000 '
-             'characters or 600 words in total; for more than three days keep each day to two bullet lines. Where '
-             'it helps, name the metro line or station, the rough walking or ride time, and one or two practical '
-             'tips such as passport reservations, a cash backup or busy hours.'),
+             'characters or 600 words in total; for more than three days keep each day to two bullet lines. Give a '
+             'line number, station, transfer point, exit letter, travel direction or journey minutes only when '
+             'supplied route facts contain them; well-known reference figures stay approximate ranges. Without '
+             'route facts still deliver a usable plan: which mode to take, where to board or hail it, how to pay '
+             'with cash, what to show the driver or ask staff, and where to confirm the exact line and time. Add '
+             'one or two practical tips such as passport reservations, a cash backup or busy hours.'),
     'one-screen': ('Body length: procedures and facts 80–150 Chinese characters or 50–90 English words; '
                    'recommendations nearby 80–130 or 50–80; comparisons 120–180 or 70–110; day plans 120–200 or '
                    '70–120; a change says only what changed, 50–100 or 30–60.'),

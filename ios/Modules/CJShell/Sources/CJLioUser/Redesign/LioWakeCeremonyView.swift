@@ -6,6 +6,34 @@ enum LioWakeCeremonyStage: Equatable {
     }
 }
 
+/// Build 60 feedback (JT 2026-12-03): the eyes that are dotted are the lion's own. Four bundled frames of the
+/// lion-dance head: asleep, one eye dotted, both dotted, awake and smiling.
+enum LioWakeLionFrame: CaseIterable, Sendable {
+    case closed, half, open, smile
+
+    /// The frame's id in the redesign asset manifest.
+    var assetID: String {
+        switch self {
+        case .closed: "lio.eyes.closed"
+        case .half: "lio.eyes.half"
+        case .open: "lio.eyes.open"
+        case .smile: "lio.eyes.smile"
+        }
+    }
+
+    /// One dotted eye half opens them, two open them; a blink goes back through half open; then the smile stays.
+    static func showing(dotted: Int, blinking: Bool, smiling: Bool) -> Self {
+        if smiling { return .smile }
+        if dotted <= 0 { return .closed }
+        if dotted == 1 || blinking { return .half }
+        return .open
+    }
+
+    /// Where each eye sits in the square frame, as a share of its side (measured on the 1024 px artwork).
+    static let leftEye = (x: 0.31, y: 0.62)
+    static let rightEye = (x: 0.69, y: 0.62)
+}
+
 #if os(iOS)
 import SwiftUI
 
@@ -17,6 +45,8 @@ extension LioTheme {
         static let eyeSize: CGFloat = 46
         static let eyeSpacing: CGFloat = 14
         static let portraitSize: CGFloat = 104
+        static let lionSize: CGFloat = 200
+        static let lionEyeTarget: CGFloat = 64
         static let rippleDiameter: CGFloat = 24
         static let pupil = Color(red: 23 / 255, green: 18 / 255, blue: 14 / 255)
         static let iris = Color(red: 217 / 255, green: 164 / 255, blue: 65 / 255)
@@ -97,7 +127,18 @@ struct LioWakeCeremonyView: View {
     @State private var stage: LioWakeCeremonyStage = .dotting
     @State private var dotted: Set<Eye> = []
     @State private var blinking = false
+    @State private var smiling = false
     @State private var showSkip = false
+
+    /// The four frames, or nil when the build does not carry all of them: the drawn stamp is shown instead.
+    private static let lionFrames: [LioWakeLionFrame: Image]? = {
+        var frames: [LioWakeLionFrame: Image] = [:]
+        for frame in LioWakeLionFrame.allCases {
+            guard let image = LioRedesignAssets.image(id: frame.assetID) else { return nil }
+            frames[frame] = image
+        }
+        return frames
+    }()
 
     private typealias Style = LioTheme.WakeCeremony
     private typealias Motion = LioTheme.Motion
@@ -136,12 +177,7 @@ struct LioWakeCeremonyView: View {
     @ViewBuilder private func dotting(minimumHeight: CGFloat) -> some View {
         if voiceOver {
             Button { dot([.left, .right]) } label: {
-                instructions {
-                    stamp {
-                        eye(.left)
-                        eye(.right)
-                    }
-                }
+                instructions { figure(interactive: false) }
                 .frame(maxWidth: .infinity, minHeight: minimumHeight)
                 .contentShape(Rectangle())
             }
@@ -151,12 +187,7 @@ struct LioWakeCeremonyView: View {
             .disabled(visibleStage != .dotting)
         } else {
             VStack(spacing: LioTheme.Spacing.md) {
-                instructions {
-                    stamp {
-                        eyeButton(.left)
-                        eyeButton(.right)
-                    }
-                }
+                instructions { figure(interactive: true) }
                 Button(action: complete) {
                     Text(LioWakeCopy.skip(language))
                         .lioTypeface(.secondary)
@@ -191,6 +222,40 @@ struct LioWakeCeremonyView: View {
         .padding(LioTheme.Spacing.lg)
     }
 
+    /// The lion's head with a target over each eye; without the bundled frames, the drawn stamp and its two eyes.
+    @ViewBuilder private func figure(interactive: Bool) -> some View {
+        if let frames = Self.lionFrames {
+            let shown = LioWakeLionFrame.showing(dotted: dotted.count, blinking: blinking, smiling: smiling)
+            ZStack {
+                ForEach(LioWakeLionFrame.allCases, id: \.self) { frame in
+                    frames[frame]?
+                        .resizable()
+                        .scaledToFit()
+                        .opacity(frame == shown ? 1 : 0)
+                }
+                ForEach([Eye.left, .right], id: \.self) { side in
+                    let place = side == .left ? LioWakeLionFrame.leftEye : LioWakeLionFrame.rightEye
+                    Group {
+                        if interactive { eyeButton(side) } else { eye(side) }
+                    }
+                    .position(x: Style.lionSize * place.x, y: Style.lionSize * place.y)
+                }
+            }
+            .frame(width: Style.lionSize, height: Style.lionSize)
+            .animation(Motion.micro, value: shown)
+        } else {
+            stamp {
+                if interactive {
+                    eyeButton(.left)
+                    eyeButton(.right)
+                } else {
+                    eye(.left)
+                    eye(.right)
+                }
+            }
+        }
+    }
+
     private func stamp<Eyes: View>(@ViewBuilder eyes: () -> Eyes) -> some View {
         HStack(spacing: Style.eyeSpacing, content: eyes)
             .frame(width: Style.stampSize, height: Style.stampSize)
@@ -211,9 +276,14 @@ struct LioWakeCeremonyView: View {
         .disabled(dotted.contains(side) || visibleStage != .dotting)
     }
 
-    private func eye(_ side: Eye) -> some View {
-        LioWakeEye(isOpen: dotted.contains(side), blinking: blinking)
-            .accessibilityHidden(true)
+    @ViewBuilder private func eye(_ side: Eye) -> some View {
+        if Self.lionFrames != nil {
+            LioWakeEyeTarget(isOpen: dotted.contains(side))
+                .accessibilityHidden(true)
+        } else {
+            LioWakeEye(isOpen: dotted.contains(side), blinking: blinking)
+                .accessibilityHidden(true)
+        }
     }
 
     private var greeting: some View {
@@ -253,6 +323,7 @@ struct LioWakeCeremonyView: View {
                     blinking = false
                     try await Task.sleep(for: Motion.wakeCeremonyBlink)
                 }
+                smiling = true
                 try await Task.sleep(for: Motion.wakeCeremonyPostBlink)
                 withAnimation(Motion.change) { stage = .greeting }
             case .greeting:
@@ -261,6 +332,29 @@ struct LioWakeCeremonyView: View {
                 complete()
             }
         } catch { return } // Task.sleep cancellation retires the stage.
+    }
+}
+
+/// The place to touch over one of the lion's eyes: nothing is drawn until it is dotted, then the seal-red ripple.
+private struct LioWakeEyeTarget: View {
+    let isOpen: Bool
+    @State private var rippleExpanded = false
+
+    private typealias Style = LioTheme.WakeCeremony
+
+    var body: some View {
+        ZStack {
+            Color.clear
+            if isOpen {
+                Circle()
+                    .fill(LioTheme.seal)
+                    .frame(width: Style.rippleDiameter, height: Style.rippleDiameter)
+                    .scaleEffect(rippleExpanded ? 2.3 : 0.3)
+                    .opacity(rippleExpanded ? 0 : 0.95)
+                    .onAppear { withAnimation(LioTheme.Motion.wakeCeremonyRipple) { rippleExpanded = true } }
+            }
+        }
+        .frame(width: Style.lionEyeTarget, height: Style.lionEyeTarget)
     }
 }
 

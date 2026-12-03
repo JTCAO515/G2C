@@ -12,10 +12,30 @@ EXTRA_COLLECTIONS=frozenset({'companions','temporary_conditions'})
 PARTS=('date','time','timezone','place')
 
 
-def _observations(values,unknown,uncertain):
+def _paths_detail(scope,allowed,unknown,uncertain):
+    """Code-owned path names of an unknown/uncertain path failure (#2315); never model values.
+
+    Only names that are also in `allowed` (schema-defined field paths) are listed; anything the model
+    invented is counted, not named."""
+    parts=[scope]
+    seen=set();duplicate=set()
+    for path in unknown:
+        if path in seen:duplicate.add(path)
+        seen.add(path)
+    if duplicate:parts.append('duplicate='+('|'.join(sorted(duplicate&allowed))or'other'))
+    outside=(set(unknown)|set(uncertain))-allowed
+    if outside:parts.append('not_allowed=%d'%len(outside))
+    overlap=set(unknown)&set(uncertain)
+    if overlap:parts.append('overlap='+('|'.join(sorted(overlap&allowed))or'other'))
+    return ':'.join(parts)
+
+
+def _observations(values,unknown,uncertain,scope='core'):
     allowed=set(values)
     if len(set(unknown))!=len(unknown) or not set(unknown)<=allowed or not set(uncertain)<=allowed or set(unknown)&set(uncertain):
-        raise InvalidInput('flat unknown/uncertain paths must be explicit and disjoint')
+        error=InvalidInput('flat unknown/uncertain paths must be explicit and disjoint')
+        error.detail=_paths_detail(scope,allowed,unknown,uncertain)
+        raise error
     if any(not note.strip() or len(note.encode())>4096 for note in uncertain.values()):
         raise InvalidInput('original uncertainty note required')
     result={}
@@ -46,8 +66,8 @@ def compile_flat(data,turns,*,current_dates=False):
         elif key in EXTRA_EVENTS:
             for part in PARTS:extra_values[key+'.'+part]=None if extra[key] is None else extra[key][part]
         elif key not in EXTRA_COLLECTIONS:raise InvalidInput('noncanonical extra field required')
-    optional=_observations(extra_values,data['extra_unknown_fields'],data['extra_uncertain_fields'])
-    fixed_observations=[_observations({key:item[key] for key in FIXED_VALUES},item['unknown_fields'],item['uncertain_fields']) for item in data['fixed_items']]
+    optional=_observations(extra_values,data['extra_unknown_fields'],data['extra_uncertain_fields'],'extra')
+    fixed_observations=[_observations({key:item[key] for key in FIXED_VALUES},item['unknown_fields'],item['uncertain_fields'],'fixed') for item in data['fixed_items']]
     # Non-execution consumes no planning parameters. Supplied optional facts do
     # not become required execution inputs or a path to a writer.
     common={key:data[key] for key in ('intent','reply','needs_tools','city','current_source_index')}
