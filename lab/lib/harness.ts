@@ -8,6 +8,7 @@ import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, t
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
 import { available, callModel, parseJsonObject, vendorOf } from './models';
 import { applyChange, isPromptChange, type Change } from './harness-change';
+import { HARNESS_PAIRS } from './paired-evidence';
 import { thinkingMode } from './providers';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser, type HarnessMap } from './prompts';
 
@@ -42,24 +43,26 @@ export type HarnessItem = {
   test_status: string; test_note: string | null; contestant_id: string | null; prompt_id: string | null;
   test_result: PairedResult | null; details: ItemDetails | null;
 };
-export type PairedResult = { n: number; delta: number | null; jury_delta: number | null; composite: number | null; base: number | null; latency_delta: number | null };
+export type PairedResult = {
+  n: number;
+  delta: number | null;
+  jury_delta: number | null;
+  composite: number | null;
+  base: number | null;
+  latency_delta: number | null;
+  sample_rounds?: string[];
+};
 
 const n0 = (v: unknown) => (v === null || v === undefined ? null : Number(v));
 const r1 = (v: number | null | undefined) => (v === null || v === undefined || Number.isNaN(v) ? '—' : (Math.round(v * 10) / 10).toString());
 const cut = (s: string | null | undefined, max: number) => (!s ? '' : s.length > max ? `${s.slice(0, max)}…` : s);
 
-/** Mean composite difference of a contestant against the live Lio over the rounds where both were scored. */
+/** Mean difference on completed rounds with shared jury scores and the matching baseline prompt. */
 export async function paired(contestantId: string): Promise<PairedResult> {
-  const row = await one<Record<string, unknown>>(
-    `select count(*)::int as n, avg(x.composite - b.composite) as delta, avg(x.jury_score - b.jury_score) as jury_delta,
-       avg(x.composite) as composite, avg(b.composite) as base, avg(x.latency_ms - b.latency_ms) as latency_delta
-     from answers x join answers b on b.round_id = x.round_id and b.contestant_id = $2
-     where x.contestant_id = $1 and x.composite is not null and b.composite is not null`,
-    [contestantId, BASE],
-  );
+  const row = await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE]);
   return {
     n: Number(row?.n ?? 0), delta: n0(row?.delta), jury_delta: n0(row?.jury_delta), composite: n0(row?.composite),
-    base: n0(row?.base), latency_delta: n0(row?.latency_delta),
+    base: n0(row?.base), latency_delta: n0(row?.latency_delta), sample_rounds: row?.sample_rounds ?? [],
   };
 }
 
@@ -222,7 +225,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     if (!p.n) continue;
     variantLines.push(`- ${v.label}（${v.id}${v.enabled ? '' : '，已停用'}）：配对 ${p.n} 轮，综合 ${p.delta! >= 0 ? '+' : ''}${r1(p.delta)}，评审 ${p.jury_delta! >= 0 ? '+' : ''}${r1(p.jury_delta)}，延迟 ${p.latency_delta === null ? '—' : `${p.latency_delta >= 0 ? '+' : ''}${r1(p.latency_delta / 1000)} s`}。${v.harness_item ? '' : v.rationale ? `改动理由：${cut(v.rationale, 300)}` : ''}`);
   }
-  md.push(`## 7. 同模型的其他配置（和现役配对比较：同一轮两者都有分时的平均差）\n\n${variantLines.join('\n') || '暂无足够数据。'}`);
+  md.push(`## 7. 同模型的其他配置（同轮、同裁判、同评分维度的平均差）\n\n${variantLines.join('\n') || '暂无足够数据。'}`);
 
   // What JT said.
   const rules = await q<{ text: string }>(`select text from rules where status = 'active' order by created_at`);
@@ -241,7 +244,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
      where r.status = 'ready' order by r.created_at desc, i.idx limit 30`);
   const decided = { adopt: '采纳', reject: '不采纳', later: '待定', pending: '未决定' } as Record<string, string>;
   md.push('## 9. 之前的 harness 报告\n\n' + (past.length
-    ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.n ? `（实测配对 ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
+    ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.n ? `（${p.test_result.sample_rounds ? '同裁判配对' : '历史配对'} ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
     : '这是第一份。'));
 
   const data = { rounds: roundCount, board, gaps, checks, worst: worst.map((w) => w.round_id) };
@@ -574,7 +577,7 @@ const DECISION: Record<string, string> = { adopt: '采纳', reject: '不采纳',
 
 export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | 'test_result'>, rounds: number): string {
   const r = item.test_result;
-  const delta = r && r.n ? `配对 ${r.n} 轮，综合 ${r.delta! >= 0 ? '+' : ''}${r1(r.delta)}（${r1(r.base)} → ${r1(r.composite)}），评审 ${r.jury_delta! >= 0 ? '+' : ''}${r1(r.jury_delta)}${r.latency_delta === null ? '' : `，延迟 ${r.latency_delta >= 0 ? '+' : ''}${r1(r.latency_delta / 1000)} s`}` : '';
+  const delta = r && r.n ? `${r.sample_rounds ? '同裁判配对' : '历史配对'} ${r.n} 轮，综合 ${r.delta! >= 0 ? '+' : ''}${r1(r.delta)}（${r1(r.base)} → ${r1(r.composite)}），评审 ${r.jury_delta! >= 0 ? '+' : ''}${r1(r.jury_delta)}${r.latency_delta === null ? '' : `，延迟 ${r.latency_delta >= 0 ? '+' : ''}${r1(r.latency_delta / 1000)} s`}` : '';
   switch (item.test_status) {
     case 'queued': return '排队等待工作台实测';
     case 'running': return `工作台实测中（目标 ${rounds} 轮）${delta ? `：${delta}` : ''}`;
@@ -603,7 +606,7 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
       '- 下面每一条是 JT 在 Lio Lab 里确认过的 harness 改动。请在 G2C 仓库按 AGENTS.md 的流程实现：先读最新 origin/main，从 main 开分支，PR 正文第一行写 `Refs #2134`（或对应的票），合并要独立评审。',
       '- 先核对每条的“目标文件”和现在 main 上的代码是否还对得上；提示词块的文字以 main 为准，如果块已被改过，按这条的意图重新落到现在的文字上。',
       '- 提示词块在 `backend/message/cj_message/lio_prompt.py`，块名就是模块里的常量名（带 .zh/.en、.flat/.one-screen 的是 dict 的键）。改完跑相关测试（`backend/message/tests`、`backend/cj_api/tests` 里以 lio_ 开头的），再运行 `python3 -B lab/scripts/sync_repo.py` 和 `python3 -B lab/scripts/sync_harness.py` 更新工作台快照，让工作台下一轮用上新基线。',
-      '- 工作台实测只覆盖回答提示词（不含工具、任务理解、意图解析、安全必含句），数字是“同一轮里和现役提示词配对”的平均差，样本小时只看方向。',
+      '- 工作台实测覆盖回答提示词。新配对结果使用同轮、同裁判、同评分维度，基线固定为实验创建时的提示词。历史配对采用当时的评分口径。',
       '- 不确定的地方先问 JT，不要扩大改动范围。',
     ].join('\n'),
   ];
@@ -629,6 +632,8 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
       `- 风险：${item.risk ?? ''}`,
       `- 验证方法：${item.test ?? ''}`,
       `- 工作台实测：${testLine(item, testRounds)}`,
+      ...(item.test_result?.sample_rounds?.length ? [`- 实测原始轮次：${item.test_result.sample_rounds.map((round) =>
+        opts.origin ? `[${round}](${opts.origin}/rounds/${round}?reveal=1)` : `\`${round}\``).join('、')}`] : []),
       `- 提出者：${(item.supported_by ?? []).join('、') || '—'}；把握 ${item.confidence === null ? '—' : Math.round(item.confidence * 100) + '%'}`,
       '',
       `改动：${changeText}${appendBefore}`,

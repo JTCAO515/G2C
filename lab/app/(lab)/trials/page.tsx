@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { LIVE_ID, SCENARIOS } from '@/lib/config';
 import { getSettings, q } from '@/lib/db';
+import { FORMAT_DEPTH_PAIRS } from '@/lib/paired-evidence';
 import { DIMENSIONS } from '@/lib/prompts';
 import { bucketLabels, bucketOf, summarize, TRIAL_RULES, VERDICT_TEXT, type Pair } from '@/lib/trial-stats';
 import { trialSeeds } from '@/lib/trials';
 import { fmt } from '../../ui';
 
-type PairRow = Omit<Pair, 'tdims' | 'bdims' | 'to'> & { to_: number | null; tdims: Record<string, number> | null; bdims: Record<string, number> | null };
+type PairRow = Omit<Pair, 'to'> & { round_id: string; to_: number | null };
 type LengthRow = { scenario: string; locale: string; units: number; composite: number; reading: number | null; headings: number; lists: number; messages: number; links: number };
 
 const signed = (v: number | null | undefined, digits = 1) => (v === null || v === undefined ? '—' : `${v >= 0 ? '+' : ''}${v.toFixed(digits)}`);
@@ -19,23 +20,7 @@ export default async function TrialsPage() {
       `select id, label, model, depth, trial, baseline, enabled from contestants
        where grp = 'trial' or id in ('lio-flash-think', '${LIVE_ID}') or id in (select baseline from contestants where grp = 'trial')
        order by trial, created_at`),
-    q<PairRow>(
-      `with pairs as (
-         select c.id as trial, a.id as ta, b.id as ba, qn.scenario, qn.locale, a.composite as tc, b.composite as bc,
-           a.rule_rate as tr, b.rule_rate as br, a.latency_ms as tl, b.latency_ms as bl, a.output_tokens as to_, b.output_tokens as bo
-         from answers a
-         join contestants c on c.id = a.contestant_id and (c.grp = 'trial' or c.id = 'lio-flash-think')
-         join answers b on b.round_id = a.round_id
-           and b.contestant_id = c.baseline
-         join rounds r on r.id = a.round_id
-         join questions qn on qn.id = r.question_id
-         where a.composite is not null and b.composite is not null and a.error is null and b.error is null)
-       select p.*,
-         (select jsonb_object_agg(k, v) from (select e.key as k, avg(e.value::float) as v from answer_scores s, jsonb_each_text(s.dims) e
-            where s.answer_id = p.ta group by e.key) x) as tdims,
-         (select jsonb_object_agg(k, v) from (select e.key as k, avg(e.value::float) as v from answer_scores s, jsonb_each_text(s.dims) e
-            where s.answer_id = p.ba group by e.key) y) as bdims
-       from pairs p limit 20000`),
+    q<PairRow>(FORMAT_DEPTH_PAIRS),
     q<LengthRow>(
       `select qn.scenario, qn.locale, (a.format_stats->>'units')::int as units, a.composite,
          (select avg((s.dims->>'reading')::float) from answer_scores s where s.answer_id = a.id) as reading,
@@ -48,7 +33,12 @@ export default async function TrialsPage() {
   const notes = new Map(trialSeeds().map((t) => [t.id, t.note]));
   const labels = new Map(contestants.map((c) => [c.id, c.label]));
   const dimKeys = DIMENSIONS.map((d) => d.key);
-  const pairs: Pair[] = pairRows.map((p) => ({ ...p, to: p.to_, tdims: p.tdims ?? {}, bdims: p.bdims ?? {} }));
+  const pairsByTrial = new Map<string, (Pair & { round_id: string })[]>();
+  for (const pair of pairRows) {
+    const pairs = pairsByTrial.get(pair.trial) ?? [];
+    pairs.push({ ...pair, to: pair.to_ });
+    pairsByTrial.set(pair.trial, pairs);
+  }
   const groups: [string, string][] = [['format', '格式'], ['depth', '思考深度']];
 
   // Length × score, per question type and language: where answers of that length land on average.
@@ -75,7 +65,7 @@ export default async function TrialsPage() {
     <>
       <h1>回答格式</h1>
       <p className="small muted">
-        实验选手与基线只差一处，同题配对、同批裁判评分；每轮随机上场 {settings.trialPerRound} 个，最多占每日调用额度的 70%（{Math.round(settings.dailyCallLimit * 0.7)} 次）。
+        配对只统计同一轮中由同一位裁判按相同维度评过双方的回答。运行中的实验按当前提示词版本统计。每轮最多安排 {settings.trialPerRound} 个实验选手。
         采用标准：配对 ≥ {TRIAL_RULES.minPairs}；平均分差 ≥ +{TRIAL_RULES.adoptDelta} 且 95% 区间 &gt; 0；准确靠谱下降 ≤ {TRIAL_RULES.maxAccuracyDrop}；
         延迟增加 ≤ {TRIAL_RULES.maxExtraSeconds} 秒；输出 token ≤ {TRIAL_RULES.maxCostRatio} 倍（分差 ≥ {TRIAL_RULES.adoptDelta * 2} 时不限）。
       </p>
@@ -89,14 +79,15 @@ export default async function TrialsPage() {
               <table className="trial-table" style={{ minWidth: 1400 }}>
                 <thead>
                   <tr>
-                    <th>实验选手</th><th style={{ minWidth: 120 }}>基线</th><th className="num">配对</th><th className="num">平均分差</th><th className="num">95% 区间</th><th className="num">胜率</th>
+                    <th>实验选手</th><th style={{ minWidth: 120 }}>基线</th><th className="num">同裁判配对</th><th className="num">平均分差</th><th className="num">95% 区间</th><th className="num">胜率</th>
                     {DIMENSIONS.map((d) => <th key={d.key} className="num">{d.name}</th>)}
                     <th className="num">规则通过</th><th className="num">延迟增加（秒）</th><th className="num">token 倍数</th><th>结论</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((c) => {
-                    const s = summarize(pairs.filter((p) => p.trial === c.id), dimKeys);
+                    const pairs = pairsByTrial.get(c.id) ?? [];
+                    const s = summarize(pairs, dimKeys);
                     const base = c.baseline ?? '';
                     const [vText, vTone] = VERDICT_TEXT[s.verdict];
                     return (
@@ -107,7 +98,19 @@ export default async function TrialsPage() {
                           )}
                         </td>
                         <td className="small">{labels.get(base) ?? base}</td>
-                        <td className="num">{s.n}</td>
+                        <td className="num">
+                          {s.n}
+                          {pairs.length > 0 && (
+                            <details className="small">
+                              <summary>最近实测</summary>
+                              {pairs.slice(0, 3).map((pair) => (
+                                <div key={pair.round_id}>
+                                  <Link href={`/rounds/${pair.round_id}?reveal=1`}>{SCENARIOS[pair.scenario] ?? pair.scenario} · {pair.locale.toUpperCase()} · {signed(pair.tc - pair.bc)}</Link>
+                                </div>
+                              ))}
+                            </details>
+                          )}
+                        </td>
                         <td className={`num ${tone(s.delta, 1)}`}>{signed(s.delta)}</td>
                         <td className="num small">{s.low === null ? '—' : `${signed(s.low)} ~ ${signed(s.high)}`}</td>
                         <td className="num">{s.winRate === null ? '—' : `${Math.round(s.winRate * 100)}%`}</td>
@@ -115,11 +118,13 @@ export default async function TrialsPage() {
                         <td className="num">{s.rules === null ? '—' : `${signed(s.rules, 0)}%`}</td>
                         <td className="num">{signed(s.extraSeconds)}</td>
                         <td className="num">{s.tokenRatio === null ? '—' : `${s.tokenRatio.toFixed(2)} 倍`}</td>
-                        <td><span className={`tag ${vTone}`}>{vText}</span><div className="small muted">{s.why}</div></td>
+                        <td>{c.enabled
+                          ? <><span className={`tag ${vTone}`}>{vText}</span><div className="small muted">{s.why}</div></>
+                          : <span className="tag">已停用 · 历史数据</span>}</td>
                       </tr>
                     );
                   })}
-                  {!rows.length && <tr><td colSpan={13} className="muted">暂无实验选手（首次访问后自动加入）。</td></tr>}
+                  {!rows.length && <tr><td colSpan={DIMENSIONS.length + 10} className="muted">暂无实验选手。</td></tr>}
                 </tbody>
               </table>
             </div>

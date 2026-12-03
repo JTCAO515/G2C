@@ -34,7 +34,7 @@ export default async function HarnessPage() {
       <h1>Harness 诊断</h1>
       <p className="small muted">
         每 {settings.harnessEvery} 轮基于最近 {settings.harnessWindow} 轮数据生成一份报告：{settings.analystsPerReport} 家模型独立分析，另一家汇总。
-        覆盖提示词、工具调用、回答结构、流程、路由、记忆与安全；提示词类建议自动配对实测 {settings.harnessTestRounds} 轮。
+        覆盖提示词、工具调用、回答结构、流程、路由、记忆与安全。提示词实测目标为 {settings.harnessTestRounds} 轮同裁判配对。
         采纳的条目导出给 Claude 实施，工作台不改产品代码。
       </p>
       <div className="actions" style={{ marginBottom: 12 }}>
@@ -54,9 +54,9 @@ export default async function HarnessPage() {
                 <tr key={t.id}>
                   <td><Link href={`/harness/${t.report_id}#${t.id}`}>{t.title}</Link></td>
                   <td>{t.test_status === 'running' ? <span className="tag warn">实测中</span> : <span className="tag">排队</span>}</td>
-                  <td className="num">{t.test_result?.n ?? 0} / {settings.harnessTestRounds}</td>
-                  <td className="num">{t.test_result?.n ? `${(t.test_result.delta ?? 0) >= 0 ? '+' : ''}${fmt(t.test_result.delta, 1)}` : '—'}</td>
-                  <td className="num">{t.test_result?.n ? `${(t.test_result.jury_delta ?? 0) >= 0 ? '+' : ''}${fmt(t.test_result.jury_delta, 1)}` : '—'}</td>
+                  <td className="num">{t.test_result && !t.test_result.sample_rounds ? '待重算' : `${t.test_result?.n ?? 0} / ${settings.harnessTestRounds}`}</td>
+                  <td className="num">{t.test_result?.sample_rounds && t.test_result.delta !== null ? `${t.test_result.delta >= 0 ? '+' : ''}${fmt(t.test_result.delta, 1)}` : '—'}</td>
+                  <td className="num">{t.test_result?.sample_rounds && t.test_result.jury_delta !== null ? `${t.test_result.jury_delta >= 0 ? '+' : ''}${fmt(t.test_result.jury_delta, 1)}` : '—'}</td>
                 </tr>
               ))}
             </tbody>

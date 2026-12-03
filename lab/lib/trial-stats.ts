@@ -20,9 +20,10 @@ export type Pair = {
   tdims: Record<string, number>; bdims: Record<string, number>; // jury mean per dimension, 1–4
 };
 
-export type Verdict = 'insufficient' | 'adopt' | 'costly' | 'worse' | 'same';
+export type Verdict = 'insufficient' | 'incomplete' | 'adopt' | 'costly' | 'worse' | 'same';
 export const VERDICT_TEXT: Record<Verdict, [string, string]> = {
   insufficient: ['样本不足', ''],
+  incomplete: ['待补指标', 'warn'],
   adopt: ['建议采用', 'good'],
   costly: ['更好但代价超标', 'warn'],
   worse: ['更差', 'bad'],
@@ -69,11 +70,22 @@ export function summarize(pairs: Pair[], dimKeys: string[]): TrialSummary {
     verdict = 'worse'; why = '95% 区间整体低于基线';
   } else if (delta !== null && low !== null && delta >= R.adoptDelta && low > 0) {
     const problems: string[] = [];
-    if ((dims.accuracy ?? 0) < -R.maxAccuracyDrop) problems.push(`准确靠谱降 ${(-dims.accuracy!).toFixed(2)}`);
-    if ((extra ?? 0) > R.maxExtraSeconds) problems.push(`每次多 ${extra!.toFixed(1)} 秒`);
-    if ((tokenRatio ?? 1) > R.maxCostRatio && delta < 2 * R.adoptDelta) problems.push(`输出 token ${tokenRatio!.toFixed(1)} 倍`);
-    verdict = problems.length ? 'costly' : 'adopt';
-    why = problems.length ? problems.join('，') : `平均高 ${delta.toFixed(1)} 分，区间在 0 以上`;
+    const missing: string[] = [];
+    if (dims.accuracy == null) missing.push('准确靠谱');
+    else if (dims.accuracy < -R.maxAccuracyDrop) problems.push(`准确靠谱降 ${(-dims.accuracy).toFixed(2)}`);
+    if (extra === null) missing.push('延迟');
+    else if (extra > R.maxExtraSeconds) problems.push(`每次多 ${extra.toFixed(1)} 秒`);
+    if (delta < 2 * R.adoptDelta) {
+      if (tokenRatio === null) missing.push('输出 token');
+      else if (tokenRatio > R.maxCostRatio) problems.push(`输出 token ${tokenRatio.toFixed(1)} 倍`);
+    }
+    if (problems.length) {
+      verdict = 'costly'; why = problems.join('，');
+    } else if (missing.length) {
+      verdict = 'incomplete'; why = `缺少配对指标：${missing.join('、')}`;
+    } else {
+      verdict = 'adopt'; why = `平均高 ${delta.toFixed(1)} 分，区间在 0 以上`;
+    }
   } else {
     verdict = 'same'; why = delta === null ? '' : `平均 ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} 分，未达到采用门槛`;
   }

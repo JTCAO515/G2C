@@ -129,7 +129,9 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
               {item.test && <div className="small"><span className="muted">验证　</span>{item.test}</div>}
               <div className="small">
                 <span className="muted">工作台实测　</span>{testLine(item, settings.harnessTestRounds)}
-                {item.contestant_id && <>　<Link href="/contestants">看选手</Link></>}
+                {item.test_result?.sample_rounds?.map((round, index) => (
+                  <span key={round}>　<Link href={`/rounds/${round}?reveal=1`}>实测原答 {index + 1}</Link></span>
+                ))}
               </div>
               <form action={decideHarnessItem} className="grid" style={{ gap: 6, borderTop: '1px solid var(--line)', paddingTop: 8 }}>
                 <input type="hidden" name="id" value={item.id} />

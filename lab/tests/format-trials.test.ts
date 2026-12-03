@@ -90,6 +90,9 @@ test('paired verdicts follow the quantitative rules', () => {
   assert.match(slow.why, /多 7\.0 秒/);
   const wrong = summarize(many((i) => pair(5 + (i % 3), { tdims: { accuracy: 2.5 } })), ['accuracy']);
   assert.equal(wrong.verdict, 'costly');
+  const incomplete = summarize(many(() => pair(5, { tdims: {}, tl: null, to: null })), ['accuracy']);
+  assert.equal(incomplete.verdict, 'incomplete');
+  assert.match(incomplete.why, /准确靠谱、延迟、输出 token/);
 });
 
 test('length buckets', () => {
