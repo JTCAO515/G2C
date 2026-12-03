@@ -72,15 +72,21 @@ def test_a_fresh_listener_asks_for_a_pass_first():
 
 
 def test_a_notification_ends_the_wait_at_once_and_queued_ones_are_drained():
-    clock = Clock();ln, _, _ = listener(['timeout', 1, 3], clock);ln.ensure()
+    clock = Clock();ln, _, _ = listener(['timeout', 1, 3], clock);ln.ensure();trusted(ln, clock)
     beats = []
     assert dl.idle_wait(ln, 2, beat=lambda: beats.append(clock.now), stop=lambda: False, clock=clock) == 'notified'
     # One empty slice (3 s), then the notification; the drain uses timeout 0 and does not wait.
     assert beats == [3.0] and ln.connection.waits == [3, 3, 0] and clock.now == 3.0
 
 
+def trusted(ln, clock):
+    # The session has heard the API recently, as after one real notification.
+    ln._heard_at = clock.now
+    return ln
+
+
 def test_without_notification_it_passes_after_the_fallback_and_beats_every_slice():
-    clock = Clock();ln, _, _ = listener([], clock);ln.ensure()
+    clock = Clock();ln, _, _ = listener([], clock);ln.ensure();trusted(ln, clock)
     beats = []
     assert dl.idle_wait(ln, 2, beat=lambda: beats.append(clock.now), stop=lambda: False, clock=clock) == 'fallback'
     assert clock.now == dl.FALLBACK_SECONDS and len(beats) == dl.FALLBACK_SECONDS // dl.SLICE_SECONDS
@@ -118,7 +124,7 @@ def test_an_unreachable_database_keeps_the_previous_pacing_and_alerts_once_per_o
 
 
 def test_a_stop_request_ends_the_wait_between_slices():
-    clock = Clock();ln, _, _ = listener([], clock);ln.ensure()
+    clock = Clock();ln, _, _ = listener([], clock);ln.ensure();trusted(ln, clock)
     calls = []
     assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: (calls.append(1), len(calls) > 2)[1], clock=clock) == 'stop'
     assert clock.now == 2 * dl.SLICE_SECONDS
@@ -185,3 +191,34 @@ def test_worker_loop_on_still_sleeps_after_a_pass_with_work(monkeypatch, tmp_pat
 def test_worker_loop_refuses_a_malformed_switch_at_start(monkeypatch, tmp_path):
     with pytest.raises(ValueError, match='explicit_worker_delivery_notify_0_or_1_required'):
         run_loop(monkeypatch, tmp_path, switch='yes', outcomes=[])
+
+
+def test_until_a_notification_is_heard_the_wait_is_no_longer_than_the_paced_sleep():
+    # Worker switch on, API switch still off: pick-up must not get slower than the paced sleep (2 s on HK).
+    clock = Clock();ln, _, _ = listener([], clock);ln.ensure()
+    assert not ln.trusted()
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'fallback'
+    assert clock.now == 2
+
+
+def test_a_heard_notification_earns_the_long_fallback_and_it_expires():
+    clock = Clock();ln, _, _ = listener([1], clock);ln.ensure()
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'notified'
+    assert ln.trusted()
+    start = clock.now
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'fallback'
+    assert clock.now - start == dl.FALLBACK_SECONDS
+    clock.now = start + dl.TRUSTED_SECONDS
+    assert not ln.trusted()  # quiet for TRUSTED_SECONDS (or the API switched off): back to the paced wait
+    start = clock.now
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'fallback'
+    assert clock.now - start == 2
+
+
+def test_a_reconnected_session_must_hear_again_before_waiting_long():
+    clock = Clock();ln, _, _ = listener([1, 0, 'error'], clock);ln.ensure()
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'notified'
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'failed'
+    clock.now += dl.RETRY_SECONDS
+    assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'fresh'
+    assert not ln.trusted()

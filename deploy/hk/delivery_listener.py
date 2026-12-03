@@ -5,7 +5,10 @@ INSERT into cj_message_delivery, in the same transaction (cj_message.postgres.Re
 delivers it only at COMMIT and never for a rolled-back message. No migration and no trigger. The payload is empty
 and never read: a notification only ends the idle wait, and the next pass still scans every invited scope under
 that scope's own RLS role. Without a notification (switch off on the API, a lost one, or deliveries written by
-something else) the idle worker still passes every FALLBACK_SECONDS. While waiting it keeps its heartbeat fresh
+something else) the idle worker still passes every FALLBACK_SECONDS. The long fallback applies only while this
+LISTEN session has heard a notification within TRUSTED_SECONDS; otherwise (the API switch still off, just
+reconnected, or quiet for a long time) the previous paced wait is kept, so switching the worker on first, or the API
+off first, never makes pick-up slower than today. While waiting it keeps its heartbeat fresh
 (the API gate requires one younger than 15 s). A LISTEN connection that cannot be opened or that fails is retried
 no sooner than RETRY_SECONDS later; until then the previous paced sleep applies. Each outage prints one
 `ALERT delivery_listener_unavailable`, not one per round.
@@ -20,6 +23,7 @@ CHANNEL='cj_message_delivery'
 FALLBACK_SECONDS=30
 SLICE_SECONDS=3
 RETRY_SECONDS=10
+TRUSTED_SECONDS=600
 
 
 def enabled():
@@ -37,7 +41,7 @@ class DeliveryListener:
 
     def __init__(self,conninfo,*,connect=psycopg.connect,clock=time.monotonic,alert=_alert):
         self.conninfo=dict(conninfo);self._connect=connect;self._clock=clock;self._alert=alert
-        self.connection=None;self._retry_at=0.0;self._alerted=False
+        self.connection=None;self._retry_at=0.0;self._alerted=False;self._heard_at=None
 
     def _down(self):
         self._retry_at=self._clock()+RETRY_SECONDS
@@ -56,7 +60,7 @@ class DeliveryListener:
         except (psycopg.Error,OSError):
             self._down()
             return 'down'
-        self.connection=connection;self._alerted=False
+        self.connection=connection;self._alerted=False;self._heard_at=None
         return 'fresh'
 
     def wait(self,seconds):
@@ -65,11 +69,16 @@ class DeliveryListener:
         try:
             notified=any(True for _ in self.connection.notifies(timeout=seconds,stop_after=1))
             if notified:
+                self._heard_at=self._clock()
                 for _ in self.connection.notifies(timeout=0):pass
             return notified
         except (psycopg.Error,OSError):
             self.close();self._down()
             return None
+
+    def trusted(self):
+        """True while this session heard a notification within TRUSTED_SECONDS: the API side is evidently sending."""
+        return self._heard_at is not None and self._clock()-self._heard_at<TRUSTED_SECONDS
 
     def close(self):
         if self.connection is not None:
@@ -80,12 +89,14 @@ class DeliveryListener:
 
 def idle_wait(listener,pause,*,beat,stop,clock=time.monotonic,sleep=time.sleep):
     """Wait after a quiet, healthy pass. Returns what ended it: 'notified', 'fallback', 'fresh', 'failed',
-    'stop' (``stop()`` became true, e.g. a hot-switch re-exec) or 'paced' (no listener: plain ``pause``)."""
+    'stop' (``stop()`` became true, e.g. a hot-switch re-exec) or 'paced' (no listener: plain ``pause``).
+    'fallback' also ends an untrusted wait after ``pause`` seconds."""
     state=listener.ensure()
     if state=='fresh':return 'fresh'
     if state=='down':
         sleep(pause);return 'paced'
-    deadline=clock()+FALLBACK_SECONDS
+    # Until the API side has proven it sends, wait no longer than the paced sleep (a notification still ends it early).
+    deadline=clock()+(FALLBACK_SECONDS if listener.trusted() else pause)
     while True:
         if stop():return 'stop'
         remaining=deadline-clock()
