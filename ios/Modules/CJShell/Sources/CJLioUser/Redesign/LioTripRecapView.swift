@@ -126,14 +126,24 @@ private struct LioTripRecapPanel<Footer: View>: View {
                 LioSeal("到此", style: .outline, size: .medium, accessibilityLabel: title)
                     .accessibilityHidden(true)
             }
+            if page == .fromLio && LioShareLion.enabled, let lion = LioRedesignAssets.image(id: Self.cheerID) {
+                // #2339: the last page waves goodbye with the cheering lion. One lion per page, so it drops the avatar.
+                lion.resizable().scaledToFit()
+                    .frame(width: exported ? LioTheme.Share.recapLion : LioTheme.StateLion.side,
+                           height: exported ? LioTheme.Share.recapLion : LioTheme.StateLion.side)
+                    .accessibilityHidden(true)
+            }
             if page == .fromLio && exported {
-                LioShareSignature(language: language, caption: .init(en: "Lio · Go2China", zh: "Lio · Go2China"))
+                LioShareSignature(language: language, caption: .init(en: "Lio · Go2China", zh: "Lio · Go2China"),
+                                  showsPortrait: !LioShareLion.enabled)
             }
             footer()
         }
         .foregroundStyle(LioTheme.ink)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
+
+    static var cheerID: String { "lio.sticker.cheer" }
 
     private var lines: [String] {
         switch page {
@@ -187,5 +197,7 @@ private struct LioRecapTypeface: ViewModifier {
 extension LioTheme.Share {
     /// Height of one panel in the shared recap. Even a full recap fits in one image.
     static let recapPanelHeight: CGFloat = 660
+    /// The cheering lion on the exported last page, sized to leave room for the signature below it.
+    static let recapLion: CGFloat = 180
 }
 #endif
