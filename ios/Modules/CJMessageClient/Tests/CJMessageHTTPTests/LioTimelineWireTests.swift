@@ -39,6 +39,40 @@ struct LioTimelineWireTests {
         #expect(first.sources.last?.link == nil)
     }
 
+    /// #2336: a failure reason a newer server adds must not hide the whole conversation.
+    @Test func anUnknownFailureReasonReadsAsUnavailableAndKeepsTheRestOfThePage() throws {
+        let data = page("""
+            {"message_id":"one","text":"Where?","answer":"Take line 2.","status":"completed","failure":null,"sources":[],"trip":null,"memory":null},
+            {"message_id":"two","text":"When?","answer":"","status":"failed","failure":"unknown","sources":[],"trip":null,"memory":null}
+            """)
+        let snapshot = try LioTimelineWire.decodePage(data, for: conversation)
+        #expect(snapshot.messages.map(\.state) == [.completed, .unavailable])
+        #expect(snapshot.messages.first?.answer == "Take line 2.")
+        let notText = page("""
+            {"message_id":"two","text":"When?","answer":"","status":"failed","failure":7,"sources":[],"trip":null,"memory":null}
+            """)
+        #expect(throws: (any Error).self) { try LioTimelineWire.decodePage(notText, for: conversation) }
+        let inconsistent = page("""
+            {"message_id":"one","text":"Where?","answer":"","status":"completed","failure":"unknown","sources":[]}
+            """)
+        #expect(throws: MessageHTTPFailure.self) { try LioTimelineWire.decodePage(inconsistent) }
+    }
+
+    /// #2336: a newer server's activity (#2239 adds some behind a switch) is not shown and never fails the page.
+    @Test func anUnknownActivityIsIgnoredAndTheRowStillReads() throws {
+        let data = page("""
+            {"message_id":"one","text":"Where?","answer":"","status":"answering","failure":null,"activity":"checking_trains","sources":[],"trip":null,"memory":null},
+            {"message_id":"two","text":"When?","answer":"","status":"answering","failure":null,"activity":"checking_weather","sources":[],"trip":null,"memory":null}
+            """)
+        let snapshot = try LioTimelineWire.decodePage(data, for: conversation)
+        #expect(snapshot.messages.map(\.state) == [.answering, .answering])
+        #expect(snapshot.messages.map(\.activity) == [nil, .weather])
+        let notText = page("""
+            {"message_id":"one","text":"Where?","answer":"","status":"answering","failure":null,"activity":3,"sources":[],"trip":null,"memory":null}
+            """)
+        #expect(throws: (any Error).self) { try LioTimelineWire.decodePage(notText, for: conversation) }
+    }
+
     @Test func rejectsInconsistentStateAndConversation() throws {
         let data = page("""
             {"message_id":"one","text":"Where?","answer":"","status":"completed","failure":"quota","sources":[]}
