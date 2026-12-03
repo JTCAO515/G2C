@@ -170,8 +170,19 @@ _DIAGNOSTIC_CODES={
 
 
 # Field names a source may be filed under in the log (#2315); any other key is logged as `other`.
-SOURCE_FIELD_NAMES=frozenset({'duration_days','start_date','party_size','city','budget','pace','arrival','departure',
-    'companions','temporary_conditions','overseas_departure','overseas_timezone','fixed_items'})
+# Mirrors cj_agent.lio_intake_facts_schema.FieldSource.field (kept in sync by test_lio_intake_reject_detail).
+SOURCE_FIELD_NAMES=frozenset({'start_date','duration_days','party_size','pace','budget_currency',
+    'budget_total','budget_per_person','budget_paid','budget_basis','budget_includes',
+    'overseas_timezone','arrival.date','arrival.time','arrival.timezone','arrival.place',
+    'departure.date','departure.time','departure.timezone','departure.place',
+    'overseas_departure.date','overseas_departure.time','overseas_departure.timezone',
+    'overseas_departure.place','companions','temporary_conditions','fixed_items'})
+
+
+def source_field_label(name):
+ if name in SOURCE_FIELD_NAMES:return name
+ if type(name) is str and re.fullmatch(r'fixed_items\.[0-9]{1,3}',name):return 'fixed_items.n'
+ return 'other'
 
 
 def source_binding_detail(where,index,quote,turns):
@@ -305,7 +316,7 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
    raise error
  for name,references in sources.items():
   if type(references) is not list or not references:raise InvalidInput('nonempty original field sources required')
-  for ref in references:source(ref,'field.'+(name if name in SOURCE_FIELD_NAMES else 'other'))
+  for ref in references:source(ref,'field.'+source_field_label(name))
  city=value['city']
  if city is not None:
   exact(city,('query','normalized_name','province','source_index','quote'))

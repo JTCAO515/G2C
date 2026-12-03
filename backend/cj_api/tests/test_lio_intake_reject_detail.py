@@ -2,12 +2,14 @@
 from datetime import date
 import json
 from pathlib import Path
+from typing import get_args
 import unittest
 
+from cj_agent.lio_intake_facts_schema import FieldSource
 from cj_agent.lio_intake_optional_schema import OptionalIntake
 from cj_api.lio_flat_intake import _observations
 from cj_api.lio_flow_intake import parse_flow
-from cj_api.lio_national_intake import diagnostic_code,source_binding_detail
+from cj_api.lio_national_intake import diagnostic_code,source_binding_detail,source_field_label,SOURCE_FIELD_NAMES
 from cj_api.lio_planning_grounding import PlanningTurn
 from cj_needs.domain import InvalidInput
 
@@ -51,6 +53,13 @@ class SourceBindingDetail(unittest.TestCase):
                          'field.start_date:quote_not_in_turn:turns=2:elsewhere=0:folded=1')
         self.assertEqual(source_binding_detail('field.other',1,'北京',TURNS),
                          'field.other:quote_not_in_turn:turns=2:elsewhere=0:folded=0')
+
+    def test_field_labels_follow_the_schema_and_hide_invented_keys(self):
+        self.assertEqual(SOURCE_FIELD_NAMES-{'fixed_items'},frozenset(get_args(FieldSource.model_fields['field'].annotation)))
+        self.assertEqual(source_field_label('arrival.date'),'arrival.date')
+        self.assertEqual(source_field_label('fixed_items.3'),'fixed_items.n')
+        for name in ('我住在静安寺','budget','fixed_items.x',None,'fixed_items.1\n'):
+            self.assertEqual(source_field_label(name),'other')
 
     def test_original_rejection_carries_detail_without_text(self):
         refs=({'message_id':'fixture-city-original'},)
