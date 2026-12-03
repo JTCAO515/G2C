@@ -59520,6 +59520,64 @@
    }
   },
   {
+   "id": "pl_nj_service_676c32cddc23",
+   "city": "nanjing",
+   "category": "service",
+   "tier": "main",
+   "name_zh": "中国银行南京禄口机场支行",
+   "name_en": "Bank of China Nanjing Lukou Airport Branch",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "禄口国际机场T2航站楼国际出发厅1号门附近",
+   "address_en": null,
+   "district_zh": "江宁区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "english_service": null,
+    "foreign_cards": null,
+    "evidence": []
+   },
+   "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124.htm",
+   "sources": [
+    "https://www.csair.com/hk/zh/tourguide/airport_service/airports_info/domestic/18h96jr3m68us.shtml",
+    "https://www.nanjing.gov.cn/zgnjsjb/jrtt/202404/t20240403_4201476.html",
+    "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124.htm",
+    "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+    "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "medium",
+   "notes": "回到候选：银行及南航指向T2国际出发厅1号门。高德同电话点写往T1方向，另一同名T2侧点与普通候机区同坐标且无电话。柜台导航点待核。",
+   "subcategory": "exchange",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "到禄口机场T2国际出发厅1号门附近的中行柜台兑换外币",
+   "intro_short_en": "Exchange cash at Bank of China near Door 1 in Terminal 2 International Departures",
+   "intro_long_zh": null,
+   "intro_long_en": null,
+   "services_zh": "个人外币现钞兑换；支持币种以柜台为准。",
+   "needs_passport": true,
+   "english_support": null,
+   "location": {
+    "gcj02": {
+     "lat": 31.731652,
+     "lng": 118.872869
+    },
+    "amap_id": "B0FFGRFBHS",
+    "amap_name": "中国银行(南京禄口机场支行)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_nj_service_70f7458c61b8",
    "city": "nanjing",
    "category": "service",

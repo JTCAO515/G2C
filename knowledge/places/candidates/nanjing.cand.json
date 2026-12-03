@@ -13751,7 +13751,7 @@
     {
       "id": "pl_nj_service_676c32cddc23",
       "source_file": "C11/nanjing-service.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_nj_service_676c32cddc23",
         "city": "nanjing",
@@ -13781,7 +13781,7 @@
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
-        "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+        "notes": "回到候选：银行及南航指向T2国际出发厅1号门。高德同电话点写往T1方向，另一同名T2侧点与普通候机区同坐标且无电话。柜台导航点待核。",
         "subcategory": "exchange",
         "hours_zh": null,
         "hours_source": null,
