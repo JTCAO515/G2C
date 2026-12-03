@@ -893,6 +893,15 @@ def group_signin_schema():
 GROUPS.update(signin_schema=group_signin_schema)
 
 
+def group_formal_signin():
+    # #1883 (ADR-0011): worker sign-in logic (tokens, codes, merge, admission, pool, erasure race) on restricted PG.
+    return _fresh_runtime_check('formal_signin',55890,'cj1883_formal',
+        f'/tmp/cj1883-formal-{os.getpid()}','backend/auth/tests/formal_signin_pg.py')
+
+
+GROUPS.update(formal_signin=group_formal_signin)
+
+
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
 # 2026-11-24 (ubuntu-latest, eatmydata; the last one with two lanes per runner). Groups under 0.2
 # minutes are left to DEFAULT_MINUTES. Used only to balance --shard; every group still runs on
