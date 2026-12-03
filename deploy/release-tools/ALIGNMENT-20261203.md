@@ -40,14 +40,14 @@
 ## 三、仓库版更新，保留仓库写法（状态目录内容没有覆盖仓库）
 
 - `step-release-program.py`：#1715（ad0c9665）和 #2121 review（c72c113d）加的 `backup.image` 钉前移、`backup_idle()`、`pinned_versions!=TARGET`、从 ROOT 读回 pin 并拒绝空选择。状态目录版没有这些（`grep -c backup_pin` 为 0）。
-- `hk-operator.py`：状态目录版写死 `/Users/jtsm5p/...` 的 worktree 和私钥路径，复制提交里改成了 `Path.home()`。仓库版（#1950）改为 `Path.cwd()` 加 `G2C_RELEASE_SSH_KEY`。这是路径重构，不是内容差异。
+- `hk-operator.py`：状态目录版写死 `本机用户主目录下` 的 worktree 和私钥路径，复制提交里改成了 `Path.home()`。仓库版（#1950）改为 `Path.cwd()` 加 `G2C_RELEASE_SSH_KEY`。这是路径重构，不是内容差异。
 - `s55-smoke.py`、`s-build52-quick-restore.py`、`s-build53-batch-smoke.py`：状态目录里的 `assert sha256(…)==EXPECTED_OPERATOR`、`EXPECTED_RUNNER`、`QUICK_SHA`、`LOGIN_SHA` 是 #1950 有意去掉的代码互钉。s55 的那行在复制时就有，不是后来加的。`quick-restore` 在状态目录里唯一的变化就是钉值（e312b0c0 → db11e7c1），所以仓库版不动。
 - `rel.sh`、`step-gate.sh`、`step-ledger.sh`、`README.md`：只在仓库里有（#1950、#2318、#2325）。
 - #2325 的 `SUPPLIER_SKIP` 和 `HOLD` 在 `deploy/hk/server_smoke.py`，不在本目录，本次不涉及。
 
 ## 四、拿不准、没有改的地方（需要审查或后续处理）
 
-1. **`make-abi-policy.py` 的 `PREVIOUS`**：按状态目录照搬，现在指向 42b4a79c（f0e0-d567）。可是第十三步已经把 1ac40fb9（374b-fdb7）装成现役。下次换代前，应改指 `policy-374b9977-fdb71b5d-20261203.json` / `1ac40fb9…` 并送审。状态目录里没有这个改动，所以本次不改。
+1. **`make-abi-policy.py` 的 `PREVIOUS`**：状态目录版指向 42b4a79c（f0e0-d567），但第十三步已经把 1ac40fb9（374b-fdb7）装成现役。C3 在本 PR 里直接改指 `policy-374b9977-fdb71b5d-20261203.json` / `1ac40fb9…`，与 `s54-release-verify.py` 一致。7c355eb1 的 ABI 四个文件与 fdb71b5d 相同，所以第十四步之后用它给第十五步出新策略时，前置断言成立。生成的策略仍要单独送审。
 2. **`step-release-program.py` 合并版没有整体审过**：62 版（679de31b）和 #1715 版分别审过，合在一起的版本要在本 PR 里一并审。另外，62 版专用的 `EXTENSION` 检查要求「升级前延期期行数为 0」。第七步以后这些行已经存在，所以**下一次 schema 升级不能直接沿用**，必须重新填写 SOURCE、OLD、FROM、TARGET，并重新处理 EXTENSION 一段。
 3. **worker 健康字段放宽**（quick、batch、late 三个文件，12-02）：状态目录里没有审查记录，只有 lane 日志。本 PR 按红线走，Opus medium 会覆盖它。
 4. **`c-session-reissue-20261203.py`**：`LIVE_IMAGE_ID` 钉在第十三步的 app（02dd20dc…），日期后缀是 20261203，而且是一次性的（attempt 标记写在 STATE）。下次重签要派生新文件，换现役镜像和日期，然后送审。不能直接重跑这个文件。
@@ -71,7 +71,7 @@
 |---|---|---|
 | build52-quick-translation-worker.py | 0 | 相同 |
 | build52-quick-translation.py | 10 | 与 #1950 重构的剩余差异相同 |
-| hk-operator.py | 7 | 只有 WORKTREE 和 SSH 私钥路径不同（见第三节）。复制基准用 `Path.home()`，状态版写死 `/Users/jtsm5p`，所以行文本不同，但都属于路径重构 |
+| hk-operator.py | 7 | 只有 WORKTREE 和 SSH 私钥路径不同（见第三节）。复制基准用 `Path.home()`，状态版写死本机用户主目录，所以行文本不同，但都属于路径重构 |
 | install-reviewed-abi-20261127-step60.py | 0 | 相同 |
 | make-abi-policy.py | 0 | 相同 |
 | prepare-release-20261119.py | 2 | 与 #1950 重构相同 |

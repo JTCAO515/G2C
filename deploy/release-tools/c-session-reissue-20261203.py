@@ -39,7 +39,7 @@ NAMES = ('zh', 'en')
 MINUTES = 10080
 LIVE_IMAGE_ID = 'sha256:02dd20dce9dcdf6531ce851461195f78bb17ee10a6a51aec7357d143edeae0d8'  # g2c-beta:fdb71b5d (live, step 13)
 MARKER = STATE / 'c-session-reissue-20261203.attempt'
-SSH = ['ssh', '-i', str(Path.home() / '.ssh/g2c-beta.pem'), '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
+SSH = ['ssh', '-i', os.path.expanduser(os.environ.get('G2C_RELEASE_SSH_KEY', '~/.ssh/g2c-beta.pem')), '-o', 'BatchMode=yes', '-o', 'StrictHostKeyChecking=yes',
        '-o', 'ConnectTimeout=8', 'root@47.83.147.176']
 
 PROGRAM = r"""
