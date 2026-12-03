@@ -1892,14 +1892,28 @@ public struct LioHome<MenuContent: View>: View {
                                               "这次没能在限额内答完。")
             case .unfinished: language.text("I couldn’t finish this one.", "这次没答完。")
             case .waiting: language.text("I don’t have an answer for this yet.", "这条消息暂时还没有回答。")
-            case .unavailable where turn.fromTimeline:
-                language.text("I couldn’t complete this request.", "这次没能完成你的请求。")
+            // #2317: the server's failed row (a run that ended unknown with nothing shown reads the same).
+            case .unavailable where turn.fromTimeline: LioAskAgainDraft.message(language)
             case .unavailable: language.text("Chat isn’t available right now.", "现在暂时不能聊天。")
             }
             Text(message)
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.failure")
+            if failure == .unavailable, turn.fromTimeline, consent.allowsAIProcessing {
+                // #2317: puts the question back in the box only; the traveller sends it as a new question.
+                Button {
+                    if let text = LioAskAgainDraft.draft(question: turn.question.text, current: draft) { setDraft(text) }
+                    followsAnswer = true
+                    typing = true
+                } label: {
+                    RunReadableText(text: LioAskAgainDraft.button(language), color: LioTheme.ink)
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("lio.failure.ask-again")
+            }
             if failure == .serviceLimit || (failure == .unavailable && turn.fromTimeline) {
                 Text(language.text(
                     "If this keeps happening, view problem notes and contact the demo organiser.",

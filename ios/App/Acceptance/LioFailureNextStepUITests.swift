@@ -43,5 +43,16 @@ import XCTest
         XCTAssertEqual(app.staticTexts["lio.fixture.send-count"].label, "1")
         XCTAssertFalse(app.buttons["lio.resend"].exists)
         XCTAssertFalse(app.buttons["lio.askAgain"].exists)
+        // #2317: "Ask again" only puts the question back in the box; nothing is sent.
+        let askAgain = app.buttons["lio.failure.ask-again"]
+        XCTAssertEqual(askAgain.exists, "__FAILURE_SCENARIO__" == "--lio-accepted-failure-acceptance")
+        if askAgain.exists {
+            XCTAssertGreaterThanOrEqual(askAgain.frame.height, 44)
+            askAgain.tap()
+            XCTAssertEqual(composer.value as? String, "Plan a short trip.")
+            XCTAssertEqual(app.staticTexts["lio.fixture.send-count"].label, "1")
+            let filled = XCTAttachment(screenshot: app.screenshot())
+            filled.name = "ask-again-filled"; filled.lifetime = .keepAlways; add(filled)
+        }
     }
 }
