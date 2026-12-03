@@ -361,7 +361,9 @@ class NationalLioPlanning:
             ' (quote only the following original text):\n'+turn.text)for index,turn in enumerate(turns)]
         memory_offset=0
         if worker.memory_run is not None:
-            memory_messages=worker.memory_run.messages(text)
+            # #2084: through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on; off, unchanged.
+            from cj_message.lio_plan_memory import guarded
+            memory_messages=guarded(worker,binding,worker.memory_run.messages(text))[0]
             messages=[*memory_messages[:-1],*messages]
             # Code-owned Memory user slots precede the indexed originals; the
             # model may count them, so source locators are corrected by quote.

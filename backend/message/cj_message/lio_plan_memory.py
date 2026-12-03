@@ -63,3 +63,51 @@ def shape(messages, allowed):
         result.append(dict(message, content=MEMORY_PREFIX + json.dumps(payload, ensure_ascii=False, separators=(',', ':'))))
         used = True
     return result, used
+
+
+# #2084 / #2067: every other path that hands the run's memory to a model goes through the same rules, behind
+# CJ_LIO_MEMORY_GUARD (off by default; off, nothing below is read and every path is byte for byte as before):
+# the saved-plan draft (`worker._draft`), a scoped edit, the ordinary answer, the exploration answer, the intake and a
+# discussion while CJ_LIO_PLAN_MEMORY is off. With the consent switch on, an account that is not `granted` (never
+# chose, or withdrew) gets no memory in any of them; the remembered items themselves are kept, and come back once the
+# account grants again (#2067). Health and religion items are removed on every path. No guidance sentence is added.
+def guard_enabled():
+    value = os.environ.get('CJ_LIO_MEMORY_GUARD', 'off')
+    if value not in ('off', 'on'):
+        raise ValueError('explicit CJ_LIO_MEMORY_GUARD value required')
+    return value == 'on'
+
+
+def allowed(worker, binding):
+    """True unless the consent switch is on and this account is not `granted`; a read that fails is no."""
+    try:
+        from cj_api.lio_memory_consent import consent_required
+        if not consent_required():
+            return True
+        lio_memory = getattr(worker, 'lio_memory', None)
+        return lio_memory is not None and lio_memory.plan_memory_allowed(binding.scope) is True
+    except Exception:
+        return False
+
+
+def guarded(worker, binding, messages):
+    """`(messages, given)`. Switch off: the same list object and `given` None. On: `shape` under `allowed`, and
+    `given` says whether any memory is left for the model."""
+    if not guard_enabled():
+        return messages, None
+    return shape(messages, allowed(worker, binding))
+
+
+def kept_item(command):
+    """`used_effect` filter matching `shape`: an item whose own text is health or religion was never given."""
+    from cj_api.lio_memory_preferences import sensitive
+    return not sensitive(command.text)
+
+
+def given_payload(messages):
+    """The memory payload bytes the model is actually given in `messages` (the first memory message), or None.
+    With the guard on this is the filtered payload, not the run's: provenance must describe what was sent."""
+    for message in messages:
+        if _is_memory(message) and type(message['content']) is str:
+            return message['content'][len(MEMORY_PREFIX):].encode('utf-8')
+    return None

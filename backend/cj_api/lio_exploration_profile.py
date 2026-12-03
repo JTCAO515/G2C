@@ -396,19 +396,21 @@ def parse_supported_updates(raw, originals,*,registered_city_terms=()):
             dropped.append((update.factor_key, str(error)))
     return tuple(facts), tuple(dropped)
 
-def memory_prefill(memory_run):
+def memory_prefill(memory_run, keep=None):
     """Consume the already captured, admitted Memory payload, never a model copy.
 
     The caller retains the real RuntimeRun hold through final publication. Every
     turn rebuilds this projection from the current snapshot. A manual Memory
     source has its actual ID/version/text; it has no invented chat MID or quote.
+    `keep(text)`, when given, drops the items it refuses (#2084: health or religion).
     """
     if memory_run is None:
         return ()
     data = json.loads(memory_run.payload)
     facts = []
     for factor in BY_KEY.values():
-        rows = [row for row in data['items'] if row['subject'] == 'self' and row['slot'] in factor.memory_slots]
+        rows = [row for row in data['items'] if row['subject'] == 'self' and row['slot'] in factor.memory_slots
+                and (keep is None or keep(row['text']))]
         if rows:
             sources = tuple(MemorySource(row['slot'], row['source_id'], row['source_version'], row['version'], row['text']) for row in rows)
             # Two saved slots for one factor are both retained, not silently
@@ -524,7 +526,7 @@ def restore(raw, originals, memory_run=None):
     return restore_context(decode_context(raw),originals,memory_run)
 
 
-def restore_context(stored, originals, memory_run=None,*,registered_city_terms=()):
+def restore_context(stored, originals, memory_run=None,*,registered_city_terms=(),memory_keep=None):
     """Rebind validated context to current protected originals/Memory.
 
     Stored memory/default projections never become fresh user authority. Memory
@@ -549,4 +551,4 @@ def restore_context(stored, originals, memory_run=None,*,registered_city_terms=(
         updates.append(dict(factor_key=fact.factor_key,value=fact.value,state=fact.state,sources=refs))
     parsed = parse_updates(json.dumps(dict(version='LIO-profile-update.1',updates=updates)), originals,
         registered_city_terms=registered_city_terms)
-    return merge({}, parsed, memory_prefill(memory_run))
+    return merge({}, parsed, memory_prefill(memory_run, memory_keep))

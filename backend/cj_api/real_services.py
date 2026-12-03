@@ -912,6 +912,13 @@ class RealTools:
                                 check();yield check;check()
                         memory_descriptor=(dict(epoch=rejection_memory.snapshot.epoch,
                             payload_sha256=hashlib.sha256(rejection_memory.payload).hexdigest())if rejection_memory is not None else None)
+                        from cj_message import lio_plan_memory
+                        if memory_descriptor is not None and lio_plan_memory.guard_enabled():
+                            # #2084: the intake got the guarded memory (filtered, or none). Describe what was sent, or the
+                            # read-back of this rejection finds a different packet (or none) in the recorded input.
+                            given=lio_plan_memory.given_payload(inputs['messages'])
+                            memory_descriptor=(None if given is None else
+                                dict(memory_descriptor,payload_sha256=hashlib.sha256(given).hexdigest()))
                         stream=observe_stream(operation,stream,metadata,rejection_lifetime,memory_descriptor)
                     if capture_model or capture_intake:
                         # Preserve streaming latency. A complete artifact is
