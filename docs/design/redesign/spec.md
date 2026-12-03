@@ -143,7 +143,7 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 
 ### 7.1 启动印与冷启动（开关 `RDLaunch`）
 
-- 静态启动屏：`LaunchPaper` 底色不变，中央加一张图 `LaunchSeal`（76×76 的实底印，内有双眼和 7pt 的 `GO2CHINA`），位置为屏幕垂直 43% 处。浅色、深色各一张。
+- 静态启动屏：`LaunchPaper` 底色不变，中央一张图，图集名仍叫 `LaunchSeal`，内容改为闭着眼的醒狮头像（160×160，取自 `lio.eyes.closed`；JT 2026-12-03，构建 60 反馈：原来的红色印章换掉）。系统居中显示。浅色、深色用同一张。
 - 首帧与启动屏像素对齐。时间轴：0–300ms 印静止；300–560ms 印抬起（scale 1 → 1.16，上移 10pt，淡出）；300–900ms Lio 头像从印的位置飞到顶栏原位（scale 2 → 1，`spring(response: 0.5, dampingFraction: 0.78)`）；560–900ms 页面内容自上而下每块错开 60ms 上浮 12pt 并淡入。
 - 每个进程只播一次（沿用 `LioLaunchMotion.played`）。从后台回来不播；离开超过 4 小时回到前台，头像做一次 0.3 秒的轻点头（scale 1 → 0.96 → 1）。
 - 变体：只换印文和一句话。出发当天「出发」；阶段首次变成「今天到达」时「欢迎来到 <城市>」。节日变体留到后续票。
@@ -151,7 +151,7 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 ### 7.2 点睛（开关 `RDWake`）
 
 - 时机：某账号第一次登录成功之后、进入主界面之前，一生一次（按账号记在本机）。登录页不改。
-- 布局：`paper` 底。中央 136×136 的印框（`seal` 描边 4pt，圆角 16），框内两只闭着的眼（眼径 46，间距 14）。下方 `hanziTitle`「点睛，唤醒 Lio」和 `secondary`「Dot the eyes to wake the lion」；再下一行 `meta`「醒狮要点了眼睛才算醒。/ In lion dance, a new lion wakes when its eyes are dotted.」
+- 布局：`paper` 底。中央 200×200 的醒狮头像（JT 2026-12-03，构建 60 反馈），四帧 `lio.eyes.closed / half / open / smile`：没点是闭眼，点一只半睁，点两只睁开，眨两下后微笑。两只眼睛上各有一个 64pt 的透明点按区，点中后出印色涟漪。包里缺这四帧时退回原来的画法：136×136 的印框（`seal` 描边 4pt，圆角 16），框内两只闭着的眼（眼径 46，间距 14）。下方 `hanziTitle`「点睛，唤醒 Lio」和 `secondary`「Dot the eyes to wake the lion」；再下一行 `meta`「醒狮要点了眼睛才算醒。/ In lion dance, a new lion wakes when its eyes are dotted.」
 - 交互：点一只眼，朱点从中心晕开（scale 0.3 → 2.3，opacity 0.95 → 0，650ms），眼睁开（scaleY 0.1 → 1，450ms 弹簧），`.impact(.soft)`。两眼都开后 500ms 眨两下，再过 1.3 秒印框缩小上移淡出，Lio 头像（104pt）、`displayEN`「Hi, I'm Lio.」和「你好，我是 Lio」淡入上浮；停 1.2 秒后进主界面。
 - 3 秒无操作出现「跳过 / Skip」文字按钮。VoiceOver 下整屏是一个按钮「唤醒 Lio / Wake Lio」。减弱动态效果：直接显示问候 1.2 秒。
 - 睁眼的眼睛画法：同心圆，由内到外为瞳（`#17120E`，半径 44%）、金环（`#D9A441`，到 60%）、白环（到 80%）、墨边；左上白色高光。

@@ -150,7 +150,7 @@ JT 于 2026-12-02 批准 #2170 的 16 张原始 PNG 原样随包。预算例外�
 
 ## 7. 启动印（2 张）
 
-系统启动屏只能放静态图，所以这一项出位图。由代码渲染导出，不用图像模型：用 `LioSeal(size: .large)` 的画法渲染 76×76pt 的实底印（内含双眼和 `GO2CHINA`），导出 @2x、@3x 的 PNG，浅色用 `seal` 浅色值、深色用深色值，放进 asset catalog 的 `LaunchSeal`（Any / Dark）。
+系统启动屏只能放静态图，所以这一项出位图。构建 60 反馈后（JT 2026-12-03）不再用代码渲染的红色印章，改用闭着眼的醒狮头像：把 `lio.eyes.closed` 的原图（`RDLioEyesClosed.png`，1024px）等比缩到 320px（@2x）和 480px（@3x），即 160×160pt，放进 asset catalog 的 `LaunchSeal`（图集名没改，发版脚本和 Info.plist 不用动；浅色、深色同一张）。重新生成：`sips -Z 320 RDLioEyesClosed.png --out launch-lion@2x.png`，`sips -Z 480 … --out launch-lion@3x.png`。原来的渲染脚本 `ios/Branding/render_launch_seal.swift` 已删除。
 
 ## 8. 字体
 
