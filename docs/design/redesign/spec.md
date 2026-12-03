@@ -119,8 +119,9 @@ LioEyes(state: .idle | .look(.left/.right/.up/.down) | .closed | .wide, size: .i
 LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32), tint: .vermilion | .porcelain, filled: Bool = false)
 ```
 
-- 圆形，描边 1.5，字为 `glyph` 角色。`filled` 时实底、字用 `onVermilion`。
-- 两套字：站点类型 `食 住 行 游 购 娱`；工具分组 `行 住 食 话 钱 急`。「行」一律用 `porcelain`，其余 `vermilion`。
+- 圆形，描边 1.5。`filled` 时实底、图形用 `onVermilion`。
+- **徽标里画图形，不画汉字**（JT 2026-12-03，构建 60 反馈）。调用处仍然传原来的类别键，键只用来查图形，不显示：行 `tram.fill`、住 `bed.double.fill`、食 `fork.knife`、游 `binoculars.fill`、购 `bag.fill`、娱 `sparkles`、话 `bubble.left.and.bubble.right.fill`、钱 `creditcard.fill`、急 `cross.case.fill`；表里没有的键画 `mappin`。图形字号 = 直径 × 0.5，半粗，不随 Dynamic Type 变。
+- 两套键：站点类型 `食 住 行 游 购 娱`；工具分组 `行 住 食 话 钱 急`。「行」一律用 `porcelain`，其余 `vermilion`。
 - 必须与文字标签成对出现；读屏只读英文或中文类别名，徽标隐藏。
 
 ## 6. 动效
