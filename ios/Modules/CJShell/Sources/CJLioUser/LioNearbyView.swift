@@ -403,7 +403,7 @@ struct LioNearbyPlaceView: View {
                         .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 }
                 Button { showsAddress = true } label: {
-                    action(language.text("Show the address in Chinese", "出示中文地址"), symbol: "character.bubble")
+                    action(language.text("Show the address in Chinese", "出示中文地址"), symbol: "text.bubble")
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.nearby.action.address")

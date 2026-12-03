@@ -95,3 +95,16 @@ def test_changed_expected_model_card_still_requires_an_explicit_revision():
     model['parameters']['max_tokens_by_profile'][RICH[0]]=1024
     with pytest.raises(Invalid,match='B_MODEL_PROFILE_REQUIRES_EXPLICIT_REVISION'):
         freeze_national_v2(dict(code_sha='a'*40,image_digest='sha256:'+'b'*64,model=model),resource_root=ROOT)
+
+
+def test_deepseek_provider_is_never_a_pinned_runtime_model():
+    """#2299: captured-wire runtime hosts stay DashScope-only; a DeepSeek or DeepSeek-routing provider fails closed."""
+    from cj_agent.provider import DEEPSEEK_BASE,DEEPSEEK_MODEL
+    deepseek=SimpleNamespace(config=DashScopeConfig(DEEPSEEK_BASE,DEEPSEEK_MODEL,'offline-model-observer',max_output_tokens=1536))
+    assert configured_model(deepseek,M4_NATIVE_TURN_BUFFERED)!=source_c0_national_v2()['model']
+    assert configured_model(provider(1536),M4_NATIVE_TURN_BUFFERED)==source_c0_national_v2()['model']
+    with pytest.raises(Unavailable,match='ACTUAL_MODEL_SUPPLIER_UNSUPPORTED'):
+        observer(deepseek,dict(native_turn_profile=M4_NATIVE_TURN_BUFFERED),wire(1536))('fixture-token','fixture-mid','fixture-op')
+    routed=SimpleNamespace(config=provider(1536).config,answer=object())
+    with pytest.raises(Unavailable,match='ACTUAL_MODEL_SUPPLIER_UNSUPPORTED'):
+        observer(routed,dict(native_turn_profile=M4_NATIVE_TURN_BUFFERED),wire(1536))('fixture-token','fixture-mid','fixture-op')

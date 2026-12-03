@@ -590,9 +590,16 @@ def run(budget, database, scope, token, owner, start, end, *, translation_sessio
     return 0
 
 
+# #2318: the taxi API answers 502 for every DiDi-side failure (key rejected -32002 included) and 429 for its
+# rate limit; a cutover cannot fix either, so they hold the release for an operator instead of a rollback.
+TAXI_SUPPLIER_REASONS = frozenset({'http_502', 'http_429'})
+
+
 def quick_status(result):
     if result['status'] in {'PASS', 'UNRUN'}:
         return result['status']
+    if result['status'] == 'SUPPLIER_SKIP':
+        return 'HOLD'
     reason = result.get('reason') or ''
     if reason in {'http_timeout', 'message_write_outcome', 'original_run_deadline',
                   'required_answer_missing', 'translation_result_invalid', 'taxi_link_missing',
@@ -615,6 +622,8 @@ def quick_taxi(token, send):
                                             to_lat='40.053061', to_lng='116.306205'))
         return dict(status='PASS', ref=ref)
     except SmokeResult as error:
+        if error.reason in TAXI_SUPPLIER_REASONS:
+            return dict(status='SUPPLIER_SKIP', reason=error.reason)
         return dict(status=error.status, reason=error.reason)
     except PluginError:
         return dict(status='FAIL', reason='taxi_link_missing')
