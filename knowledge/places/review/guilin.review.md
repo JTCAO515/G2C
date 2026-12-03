@@ -177,7 +177,7 @@
 - attraction/history · main · 分数 48 · 秀峰区
 - 高德：名称一致（独秀峰·王城景区，王城路1号，25.281648,110.299118）
 - 简介：从靖江王城的明代王府院落走到独秀峰山脚。 / Explore the Ming palace courtyards at the foot of Solitary Beauty Peak.
-- 开放时间：08:00开放入园，18:00停止入园，22:00闭园；全年开放（官网当日公示，出发前再核对）。
+- 开放时间：开放时间按日公示，出发前查景区官网当日信息（2026-12-03公示08:00入园、18:00停止入园）。
 - 来源：https://www.glwangcheng.com/jingqudaolan/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：

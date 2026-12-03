@@ -91,7 +91,7 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": "08:00开放入园，18:00停止入园，22:00闭园；全年开放（官网当日公示，出发前再核对）。",
+      "hours_zh": "开放时间按日公示，出发前查景区官网当日信息（2026-12-03公示08:00入园、18:00停止入园）。",
       "hours_source": "https://www.glwangcheng.com/",
       "ticket": {
         "booking": "required",
@@ -122,7 +122,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。运营方景区导览和文旅部名录均指秀峰区的独秀峰与王城合区，高德 B0305097KU 同名、王城路1号并落王城内。侧门或停车场的点未使用。2026-12-03 Claude 复核：按景区官网首页补填当日公示时段与须提前购票。"
+        "note": "2026-12-03 补核。运营方景区导览和文旅部名录均指秀峰区的独秀峰与王城合区，高德 B0305097KU 同名、王城路1号并落王城内。侧门或停车场的点未使用。2026-12-03 Claude 复核：按景区官网首页补填当日公示时段与须提前购票。2026-12-03 单日公示时段改为注明日期并提示按日查询。"
       }
     },
     {
@@ -398,7 +398,7 @@
       "sources": [
         "https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
@@ -414,8 +414,8 @@
       },
       "intro_short_zh": "在龙隐路看岩壁刻字和馆藏碑石",
       "intro_short_en": "See rock inscriptions and stone tablets on Longyin Road",
-      "intro_long_zh": "在龙隐路看岩壁刻字和馆藏碑石。洞里的题刻顺着石壁分布，再到展厅看立起的石碑。",
-      "intro_long_en": "See rock inscriptions and stone tablets on Longyin Road. Follow the writing along the cave walls, then look for upright tablets in the galleries.",
+      "intro_long_zh": "在龙隐路看岩壁刻字和馆藏碑石。洞里的题刻顺着石壁分布。开放时间和证件要求请出发前向馆方确认。",
+      "intro_long_en": "See rock inscriptions and stone tablets on Longyin Road. Follow the writing along the cave walls. Confirm opening hours and ID requirements with the museum before you go.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -433,7 +433,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市府文博名录与高德 exact 均为龙隐路1号桂海碑林博物馆，位置对应专馆。 分区开放时间不能直接沿用七星公园。市府名录支持龙隐路1号，未核到可用的当前馆时。"
+        "note": "市府文博名录与高德 exact 均为龙隐路1号桂海碑林博物馆，位置对应专馆。 分区开放时间不能直接沿用七星公园。市府名录支持龙隐路1号，未核到可用的当前馆时。2026-12-03 馆方网站本机读不到，删去未核实的展厅说法，提示出发前确认。"
       }
     },
     {
@@ -461,7 +461,7 @@
         "https://www.gxgllib.org.cn/fwzn/show-178.html",
         "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/201705/t20170519_789965.htm"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
@@ -477,8 +477,8 @@
       },
       "intro_short_zh": "到临桂区看桂林的器物和城市历史",
       "intro_short_en": "Explore Guilin’s history and objects at the Lingui museum",
-      "intro_long_zh": "到临桂区看桂林的器物和城市历史。场馆在平桂西路，挨着桂林图书馆和大剧院，留出从老城区过去的时间。",
-      "intro_long_en": "Explore Guilin’s history and objects at the Lingui museum. It is on Pinggui West Road near the library and theatre. Allow travel time from the old town.",
+      "intro_long_zh": "到临桂区看桂林的器物和城市历史。场馆在平桂西路，挨着桂林图书馆和大剧院。开放时间和预约要求请出发前向馆方确认。",
+      "intro_long_en": "Explore Guilin’s history and objects at the Lingui museum on Pinggui West Road near the library and theatre. Confirm opening hours and booking rules with the museum before you go.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -496,7 +496,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "文旅部载新馆，桂林市文博名录和广西桂林图书馆到访说明支持临桂区平桂西路一院两馆。高德为馆主体。馆方时段页未能以HTTPS读回，暂留时段空值。"
+        "note": "文旅部载新馆，桂林市文博名录和广西桂林图书馆到访说明支持临桂区平桂西路一院两馆。高德为馆主体。馆方时段页未能以HTTPS读回，暂留时段空值。2026-12-03 馆方网站本机读不到，开放时间与预约留空，提示出发前确认。"
       }
     },
     {
