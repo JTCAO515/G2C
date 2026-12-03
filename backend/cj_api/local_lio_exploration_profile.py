@@ -86,12 +86,25 @@ class ProfileContext:
             raise RuntimeDenied('protected original profile source unavailable')
         return tuple(originals),tuple(refs),stored
 
+    @staticmethod
+    def _memory(worker,binding):
+        """`(run, keep)` for the profile's memory facts. CJ_LIO_MEMORY_GUARD off: the run as is. On (#2084): no run
+        for an account that may not use memory, and no health or religion item."""
+        from cj_message import lio_plan_memory
+        if worker.memory_run is None or not lio_plan_memory.guard_enabled():
+            return worker.memory_run,None
+        if not lio_plan_memory.allowed(worker,binding):
+            return None,None
+        from .lio_memory_preferences import sensitive
+        return worker.memory_run,lambda text:not sensitive(text)
+
     def read(self,worker,binding):
         originals,refs,previous=self.capture(binding)
         cities=self._city_terms(binding)
-        try:profile={} if previous is None else restore_context(previous,originals,worker.memory_run,registered_city_terms=cities)
+        run,keep=self._memory(worker,binding)
+        try:profile={} if previous is None else restore_context(previous,originals,run,registered_city_terms=cities,memory_keep=keep)
         except InvalidInput as error:raise RuntimeDenied('stored profile source unavailable') from error
-        profile=merge(profile,(),memory_prefill(worker.memory_run))
+        profile=merge(profile,(),memory_prefill(run,keep))
         encoded=json.dumps(dict(refs=refs,profile=snapshot(profile)),ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
         return ProfileView(originals,refs,profile,sha256(encoded).hexdigest(),cities)
 
@@ -124,7 +137,7 @@ class ProfileContext:
             logging.getLogger('cj_usage.audit').info('LIO_PROFILE_UPDATE_DROPPED run_id=%s factor=%s reason=%s %s',
                 binding.run_id,drop_log_key(key),reason,
                 shapes.get(key,'shape=unavailable') if drop_log_key(key)!='unknown' else 'shape=unavailable')
-        profile = merge(profile,updates,memory_prefill(worker.memory_run))
+        profile = merge(profile,updates,memory_prefill(*self._memory(worker,binding)))
         if plan_now:
             profile.update({fact.key:fact for fact in default_proposals(profile,originals[-1])})
 
