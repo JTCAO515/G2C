@@ -137,7 +137,7 @@
       "name_en": "Baodao Tangchu",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "市北区大鲍岛芝罘路84号",
+      "address_zh": "市北区李村路芝罘路交叉口（中山路地铁站A口步行约210米）",
       "address_en": null,
       "district_zh": "市北区",
       "nearest_metro": null,
@@ -153,16 +153,16 @@
       "sources": [
         "https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "local_cuisine",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "在大鲍岛芝罘路的里院餐厅分尝青岛菜",
-      "intro_short_en": "Share Qingdao dishes in a courtyard restaurant on Zhifu Road",
-      "intro_long_zh": "在大鲍岛芝罘路的里院餐厅分尝青岛菜。逛完街巷可以坐下，按菜单找几道青岛风味合点。",
-      "intro_long_en": "Share Qingdao dishes in a courtyard restaurant on Zhifu Road. After a walk through the lanes, sit down and choose a few local dishes from the menu.",
+      "intro_short_zh": "到大鲍岛的鲍岛堂厨分尝青岛菜",
+      "intro_short_en": "Share Qingdao dishes at Baodao Tangchu in Dabaodao",
+      "intro_long_zh": "到大鲍岛的鲍岛堂厨分尝青岛菜。逛完街巷可以坐下，按菜单找几道青岛风味合点。",
+      "intro_long_en": "Share Qingdao dishes at Baodao Tangchu in Dabaodao. After a walk through the lanes, sit down and choose a few local dishes from the menu.",
       "cuisine_zh": "青岛及山东风味",
       "price_per_person_cny": null,
       "english_menu": null,
@@ -184,7 +184,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "青岛市府公开的大鲍岛街区资料列同名菜馆，实际高德同名餐饮主体位于芝罘路与李村路口。门牌作定位提示，未录营业时间。"
+        "note": "青岛市府公开的大鲍岛街区资料列同名菜馆，实际高德同名餐饮主体位于芝罘路与李村路口。门牌作定位提示，未录营业时间。2026-12-03 门牌与“里院餐厅”没有出处；地址改用高德记录。"
       }
     },
     {
@@ -1612,7 +1612,7 @@
         "https://www.safe.gov.cn/qingdao/2025/1209/2835.html",
         "https://wap.exchangebank.cn/index.php?c=category&id=34"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": null,
       "subcategory": "exchange",
@@ -1623,7 +1623,7 @@
       "intro_long_zh": null,
       "intro_long_en": null,
       "services_zh": "个人外币现钞兑换，营业时间和币种以柜台为准。",
-      "needs_passport": null,
+      "needs_passport": true,
       "english_support": null,
       "location": {
         "gcj02": {
@@ -1640,7 +1640,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "国家外汇局青岛名录截至2026-09-30，列宇鑫国际到达L1L-S_9；高德同名机场店位于国际到达一楼。 外汇局截至2026年9月的名录确认国际到达商铺L1L-S_9，未公开兑换时段。 宇鑫官网列青岛唯一在营网点为机场国际到达层1号门旁，和外汇局一楼L1L-S_9登记相符，营业07:00–23:30。"
+        "note": "国家外汇局青岛名录截至2026-09-30，列宇鑫国际到达L1L-S_9；高德同名机场店位于国际到达一楼。 外汇局截至2026年9月的名录确认国际到达商铺L1L-S_9，未公开兑换时段。 宇鑫官网列青岛唯一在营网点为机场国际到达层1号门旁，和外汇局一楼L1L-S_9登记相符，营业07:00–23:30。2026-12-03 按宇鑫官网“办理请携带本人有效身份证件”补证件要求。"
       }
     },
     {
