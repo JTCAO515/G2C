@@ -26,12 +26,14 @@ _ROUTE = re.compile(
     r'\bby (?:metro|subway|bus|train|taxi)\b|\bhow long does it take to get\b|\bwhich (?:metro |subway )?line\b', re.I)
 _PAY = re.compile(
     r'支付宝|微信支付|怎么付|如何支付|(?:能|可以)(?:用|刷)[^，,。？?]{0,8}(?:卡|支付|付)|'
-    r'\balipay\b|\bwechat\s*pay\b|\bpay (?:with|by|in cash)\b|\bpay for (?:the )?(?:metro|subway|bus|taxi|train|tickets?)\b', re.I)
+    r'\balipay\b|\bwechat\s*pay\b|\b(?:apple|google|samsung)\s*pay\b|\bpay (?:with|by|in cash)\b|\bpay for (?:the )?(?:metro|subway|bus|taxi|train|tickets?)\b', re.I)
 _TAXI = re.compile(r'打车|叫车|出租车|网约车|滴滴|\bdidi\b|\b(?:take|get|call|book|hail) (?:a )?(?:taxi|cab)\b|\btaxis?\b', re.I)
 # Anything that could lean on earlier words keeps the context: a plan or a day of it, any 这/那, an ordinal, a hotel,
 # "it", "there", "the <generic noun>". Missing a stand-alone question costs nothing; dropping context it needs does.
 _REFERS = re.compile(
-    r'行程|规划|计划|安排|攻略|这|那|刚才|之前|前面|上面|上次|你说|你推荐|你提到|酒店|住的|'
+    r'行程|规划|计划|安排|攻略|这|那|它|他们|她们|刚|之前|前面|上面|上次|你说|你推荐|你提到|酒店|住的|朋友家|'
+    r'(?:订|约|定|选|去过|看中)(?:的|好的|了的)|的地方|吃饭|\b(?:dinner|lunch|breakfast)\b|'
+    r'\b(?:we|i|you)(?: just)? (?:booked|reserved|chose|picked|visited|saw|liked)\b|'
     r'第[一二三四五六七八九十\d]+|[上下]一?个|[一二三四五六七八九十两\d]+\s*(?:天|日)|顺便|再去|'
     r'\b(?:itinerary|plan|planned|schedule|trip|day\s*\d+|there|here|it|its|them|that|this|these|those|same|'
     r'first|second|third|fourth|fifth|last|next|other|previous|earlier|above|again|hotel|you (?:mentioned|suggested|recommended|said))\b|'

@@ -28,6 +28,8 @@ PRACTICAL = (
     'Which metro line goes to the Great Wall?',
     '高铁从上海到杭州怎么坐',
     'How do I get to the Louvre from Gare du Nord by metro?',
+    'Can I use Apple Pay on the Shanghai metro?',
+    '怎么从首都机场去天安门',
 )
 KEEPS_CONTEXT = (
     # names or leans on the plan
@@ -70,6 +72,15 @@ KEEPS_CONTEXT = (
     'How do I go back by metro?',
     'How do I get to the hospital?',
     'How do I get to a museum by subway?',
+    # third review of #2375: a pronoun, or a place the traveler booked or chose earlier
+    '它怎么去',
+    '怎么去我们刚订的餐馆',
+    '去我们约好的地方怎么打车',
+    '到我朋友家怎么走',
+    'How do I get to the restaurant we booked?',
+    'How do I get to the museum I picked by metro?',
+    '怎么去吃饭的地方',
+    'How do I get to dinner by taxi?',
     # a planning request, even with a transit word
     '帮我规划一下坐地铁的上海一日游',
     'Plan a trip with the metro',
