@@ -468,6 +468,9 @@ public struct LioHome<MenuContent: View>: View {
         }
         .sheet(isPresented: $showsEmergencySupport) {
             LioEmergencySupportSheet(language: language, draftStorage: activeSupportDraft)
+                // #1260: "Where am I?" in SOS. Nil, as before, unless the build turns it on.
+                .environment(\.lioNearbyService, LioLocalAddressFeature.enabledInBuild ? nearbyService : nil)
+                .environment(\.lioLocationConsent, LioLocalAddressFeature.enabledInBuild ? locationConsent : nil)
         }
         .sheet(isPresented: $showsProblemNotes) { problemNotesSheet }
         .sheet(isPresented: $showsMemoryNotePage) {
