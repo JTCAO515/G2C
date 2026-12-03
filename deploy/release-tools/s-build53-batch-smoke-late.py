@@ -65,8 +65,9 @@ def main():
     assert preflight==dict(kind='preflight',status='PASS',provider_calls=0,source=source,
                             previous_source=gate['previous_source'],gate_sha256=sha256(gate_bytes).hexdigest())
     readback = json.loads(private(STATE/(run+'-readback.stdout')))
-    assert all(readback[role].split()==[source,image,'true']+(['healthy'] if role=='api' else [])
-               for role in ('api','worker'))
+    # 12-02: since #2238 the worker has a healthcheck, so its readback line may carry 'starting' or 'healthy'.
+    assert readback['api'].split()==[source,image,'true','healthy']
+    assert readback['worker'].split() in ([source,image,'true'],[source,image,'true','starting'],[source,image,'true','healthy'])
     assert not (STATE/(run+'-smoke-run.stdout')).exists()
     now = datetime.now(timezone.utc)
     # run -42 (2026-11-25): the cutover finished at 13:49:38Z, 3 min before the 25-min gate closed, so the

@@ -54,6 +54,10 @@
 | 10 quick-restore | `s-build52-quick-restore.py $R` | |
 | 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
 
+s55 之后按需跑 @88 冒烟：`s60-lio-smoke.py $R plan3|plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。
+
+2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
+
 读回检查：`cj_ops_console` 是 NOLOGIN；jt-workbench 是 healthy；告警 check 为 0；GC 日志正常。
 
 ## schema 升级（一次只升一级）

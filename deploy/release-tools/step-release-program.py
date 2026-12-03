@@ -21,13 +21,21 @@ from datetime import datetime,timezone
 from pathlib import Path
 
 ROOT=Path('/srv/g2c-beta')
-SOURCE='dfc8a8d8ccef1bb6c893a9b95ed5ede01ee13439'  # filled after the source is chosen; first push CI verified before the gate
-OLD='e0bea8430d1223b23919d82ae276af03b878b575'  # running after first59
-OLD_OPERATOR='e0bea8430d1223b23919d82ae276af03b878b575'
-FROM,TARGET=59,60
+SOURCE='9c2deba027b22babc7fd9c1ae5969ec15241bfe0'  # step 62 source (main with #2175 and the 12-02 batch); first push CI verified before the gate
+OLD='f0e02651cc69146a47bc818cfad5fd32c1366653'  # running app after the 12-01 L release (R=-63)
+OLD_OPERATOR='a35eb88cf1b3d2cc1df916911504378fd2bb2aa6'  # operator unchanged since step 3 (app-only L releases)
+FROM,TARGET=61,62
 FILES=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
-# 0060 adds no column to an existing table; a later step that does must list it here.
+# 0062 adds no column (it only relaxes cj_demo_invitation_shape); a later step that does must list it here.
 ADDED_COLUMNS={}
+# 0062's step also provisions the Demo extension period (deploy/hk/demo_period_extension.py): a new ledger row
+# per already-bootstrapped Demo account, and for a native4-qualified one a format-2 row plus a profile row. Those
+# rows (and only those) are left out of the row hashes and counted on their own; every other row and sequence must
+# stay byte-identical. The extension period runs 2027-01-01T00:00+08:00 (1798732800) to 2027-02-01T00:00+08:00
+# (1801411200); no row of that period can exist before this step (HK runs a pre-#2175 image).
+EXTENSION_ROW="(ledger->'config'->>'period_start')='1798732800' AND (ledger->'config'->>'period_end')='1801411200'"
+EXTENSION={'public.cj_usage_ledger_candidate':EXTENSION_ROW,
+    'public.cj_native4_usage_profile':'ledger_scope IN (SELECT scope_id FROM public.cj_usage_ledger_candidate WHERE '+EXTENSION_ROW+')'}
 
 def command(arguments):
     return subprocess.check_output(arguments,stderr=subprocess.PIPE,timeout=300)
@@ -63,15 +71,21 @@ def snapshot_program(tables=None,sequences=None):
     return PREFIX+(
         "from deploy.hk import staging;import migrate,hashlib;from psycopg import sql\n"
         "added="+repr(added)+"\n"
+        "extension="+repr(EXTENSION)+"\n"
         "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
         "  db.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY')\n"
         "  tables="+("[t for t in staging.business_tables(migrate.inventory(db))]" if tables is None else repr(tables))+"\n"
         "  names="+("staging.sequence_names(db)" if sequences is None else repr(sequences))+"\n"
-        "  data={}\n"
+        "  data={};extended={}\n"
+        "  assert set(extension)<=set(tables)\n"
         "  for t in tables:\n"
-        "   rows=db.execute(sql.SQL(\"SELECT encode(sha256(convert_to((to_jsonb(r)-%s::text)::text,'UTF8')),'hex') FROM {} r ORDER BY 1\").format(sql.Identifier(*t.split('.'))),(added.get(t,''),)).fetchall()\n"
+        "   keep=sql.SQL(' WHERE ('+extension[t]+') IS NOT TRUE') if t in extension else sql.SQL('')\n"
+        "   rows=db.execute(sql.SQL(\"SELECT encode(sha256(convert_to((to_jsonb(r)-%s::text)::text,'UTF8')),'hex') FROM {} r{} ORDER BY 1\").format(sql.Identifier(*t.split('.')),keep),(added.get(t,''),)).fetchall()\n"
         "   data[t]=dict(count=len(rows),sha256=hashlib.sha256(''.join(x[0] for x in rows).encode('ascii')).hexdigest())\n"
-        "  print(json.dumps({'tables':tables,'data':data,'sequences':staging.sequence_state(db,names)},sort_keys=True))")
+        "   if t in extension:\n"
+        "    extended[t]=db.execute(sql.SQL('SELECT count(*) FROM {} WHERE '+extension[t]).format(sql.Identifier(*t.split('.')))).fetchone()[0]\n"
+        "    assert data[t]['count']+extended[t]==db.execute(sql.SQL('SELECT count(*) FROM {}').format(sql.Identifier(*t.split('.')))).fetchone()[0]\n"
+        "  print(json.dumps({'tables':tables,'data':data,'extended':extended,'sequences':staging.sequence_state(db,names)},sort_keys=True))")
 
 QUALIFY=PREFIX+(
     "from deploy.hk import demo_schema;import migrate\n"
@@ -79,6 +93,7 @@ QUALIFY=PREFIX+(
     "  db.execute('SET TRANSACTION READ ONLY')\n"
     "  assert migrate.applied(db)==list(range(1,"+str(TARGET+1)+"))\n"
     "  demo_schema.rollback_rows(db,"+str(TARGET)+")\n"
+    "  from deploy.hk import demo_period_extension;demo_period_extension.verify_applied(db)\n"
     "  assert db.execute(\"SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_ops_console'\").fetchall()==[(False,)]\n"
     +"".join("  assert db.execute("+repr('SELECT count(*) FROM '+table+' WHERE NOT ('+predicate+')')+").fetchone()==(0,)\n"
              for table,(_,predicate) in ADDED_COLUMNS.items())+
@@ -88,6 +103,23 @@ QUALIFY=PREFIX+(
     "   marker=checkpoint.verified(Path('/control/demo-schema%d.json'%n))\n"
     "   assert marker['state']=='COMPLETE' and 'from_version' not in marker and marker['lineage']==prior['lineage']\n"
     "  print('SCHEMA"+str(TARGET)+"_QUALIFIED')")
+
+# Read-only, new operator image: every Demo account with a first-period ledger already has the three scope rows
+# provision would otherwise insert, and no extension ledger; prints the exact expected created/profile counts.
+EXPECT=PREFIX+(
+    "from deploy.hk import demo_period_extension as e;from cj_api.local_app import ISSUER,scope_for\n"
+    "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
+    "  db.execute('SET TRANSACTION READ ONLY')\n"
+    "  roster,first,extension=e._periods();created=profiles=0\n"
+    "  for s in roster:\n"
+    "   if e._ledger(db,s,first,lock=False) is None:continue\n"
+    "   sc=scope_for(ISSUER,s)\n"
+    "   assert db.execute('SELECT 1 FROM cj_message_scope WHERE scope=%s',(sc,)).fetchone()==(1,)\n"
+    "   assert db.execute('SELECT version FROM cj_local_run_protection WHERE scope=%s',(sc,)).fetchone()==('local-budget-needs.1',)\n"
+    "   assert db.execute('SELECT 1 FROM cj_local_metered_profile WHERE scope=%s',(sc,)).fetchone()==(1,)\n"
+    "   assert e._ledger(db,s,extension,lock=False) is None\n"
+    "   created+=1;profiles+=e._qualified(db,s,first)\n"
+    "  print(json.dumps(dict(created=created,profiles=profiles)))")
 
 def main(arguments=None):
     args=sys.argv[1:]if arguments is None else arguments
@@ -180,7 +212,8 @@ def main(arguments=None):
             raise ValueError('daily backup must be idle (state %r); retry after it finishes'%state)
     backup_idle()
     window();unchanged()
-    print(json.dumps(dict(stage='STEP%d_PREFLIGHT_PASS'%TARGET,ledger=before['ledger'],source=SOURCE)),flush=True)
+    expected=json.loads(run(gate['operator_image_id'],EXPECT))
+    print(json.dumps(dict(stage='STEP%d_PREFLIGHT_PASS'%TARGET,ledger=before['ledger'],source=SOURCE,extension=expected)),flush=True)
     if '--apply'not in args:return
     save('intent.json',dict(source=SOURCE,gate_sha256=digest(gate_path),ledger=before['ledger'],
         original_selector_sha256=hashlib.sha256(selector).hexdigest(),configuration_sha256=static))
@@ -197,10 +230,19 @@ def main(arguments=None):
         if backup['schema']!=list(range(1,FROM+1)):raise ValueError('original schema'+str(FROM)+' safety checkpoint required')
         window();unchanged()
         upgrade=PREFIX+"from deploy.hk import demo_schema;demo_schema.upgrade(Path('/control'),Path('/backups'),target="+str(TARGET)+")"
-        run(gate['operator_image_id'],upgrade,write=True)
+        if set(original['extended'].values())!={0}:raise ValueError('no Demo extension period row may predate step'+str(TARGET))
+        if json.loads(run(gate['operator_image_id'],EXPECT))!=expected:raise ValueError('Demo extension expectation changed')
+        printed=re.findall(r'(?m)^Demo extension period: ([0-9]+) ledgers created, ([0-9]+) already present$',
+                           run(gate['operator_image_id'],upgrade,write=True).decode())
+        if len(printed)!=1 or printed[0][1]!='0':raise ValueError('one fresh Demo extension provisioning required')
+        created=int(printed[0][0])
         after=json.loads(run(gate['operator_image_id'],snapshot_program(original['tables'],list(original['sequences']))))
-        save('schema%d-data.json'%TARGET,after)
+        save('schema%d-data.json'%TARGET,dict(after,provisioned=created))
+        extended=after.pop('extended');original.pop('extended')
         if after!=original:raise ValueError('original data or sequence changed during additive'+str(TARGET))
+        if (created!=expected['created'] or extended['public.cj_usage_ledger_candidate']!=created or
+                extended['public.cj_native4_usage_profile']!=expected['profiles']):
+            raise ValueError('Demo extension rows differ from the provisioned count')
         run(gate['operator_image_id'],QUALIFY)
         upgraded=proof(new_image);save('schema%d-proof.json'%TARGET,upgraded)
         if not idle(upgraded)or upgraded['ledger']!=before['ledger']:raise ValueError('original ledger or drain changed')
