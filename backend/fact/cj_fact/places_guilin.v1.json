@@ -11,7 +11,7 @@
       "name_en": "Bai Yun at Banyan Tree Yangshuo",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "阳朔县福利镇正东街168号阳朔悦榕庄内",
+      "address_zh": "阳朔县福利镇镇东街168号阳朔悦榕庄内",
       "address_en": null,
       "district_zh": "阳朔县",
       "nearest_metro": null,
@@ -59,7 +59,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "运营方英文餐饮页确认白云餐厅与广西粤式菜，品牌地址福利镇正东街168号。高德同址餐厅点，未用酒店主体。 悦榕庄的白云餐厅独立页面和餐饮列表同列午、晚餐营业时间。2026-12-03 Claude 复核：菜系按餐厅页改为广西菜与粤菜。"
+        "note": "运营方英文餐饮页确认白云餐厅与广西粤式菜，品牌地址福利镇正东街168号。高德同址餐厅点，未用酒店主体。 悦榕庄的白云餐厅独立页面和餐饮列表同列午、晚餐营业时间。2026-12-03 Claude 复核：菜系按餐厅页改为广西菜与粤菜。2026-12-03 中文街名按度假村官网改为镇东街。"
       }
     },
     {
@@ -135,7 +135,7 @@
       "aliases_zh": [],
       "aliases_en": [],
       "address_zh": "阳朔县福利镇镇东街168号阳朔悦榕庄前台（集合点）",
-      "address_en": "Meet at Banyan Tree Yangshuo reception, 168 Zhengdong Street, Fuli",
+      "address_en": "Meet at Banyan Tree Yangshuo reception, 168 Zhendong Street, Fuli",
       "district_zh": "阳朔县",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -182,7 +182,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。悦榕庄体验说明只面向住客，明确在酒店前台预约，再由酒店送到福利古镇工坊。地图选酒店同门牌且面向住客的集合点，正文区分工坊与集合地，不公开猜测工坊门牌。"
+        "note": "2026-12-03 补核。悦榕庄体验说明只面向住客，明确在酒店前台预约，再由酒店送到福利古镇工坊。地图选酒店同门牌且面向住客的集合点，正文区分工坊与集合地，不公开猜测工坊门牌。2026-12-03 英文街名按度假村官网改为 Zhendong。"
       }
     },
     {

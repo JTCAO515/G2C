@@ -1846,7 +1846,7 @@
     {
       "id": "pl_km_doubletree_airport_km",
       "source_file": "C8/kunming-hotel.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_km_doubletree_airport_km",
         "city": "kunming",
@@ -3737,7 +3737,6 @@
         "official_url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
         "sources": [
           "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
-          "https://mz.yn.gov.cn/html/2020/gongzuodongtai_0706/35859.html",
           "https://www.ynxc.gov.cn/html/2025/whxdfocus_0416/3022943.html"
         ],
         "checked_on": "2026-12-03",
@@ -8442,7 +8441,7 @@
     {
       "id": "pl_km_kunming_zhiwuyuan",
       "source_file": "C1/kunming.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_km_kunming_zhiwuyuan",
         "city": "kunming",
@@ -14530,16 +14529,16 @@
           "https://www.hanglung.com/en-us/properties/mainland-properties/kunming/springcity-66",
           "https://www.hanglung.com/zh-cn/group/media/connections/our-stories/corporate/2017/201806_sc66"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "mall",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "到东风广场旁的恒隆商场逛店和吃饭",
-        "intro_short_en": "Shop and eat at Spring City 66 beside Dongfeng Square",
-        "intro_long_zh": "到东风广场旁的恒隆商场逛店和吃饭。从地铁东风广场站跟商场标识走，去商场里的零售和餐饮楼层。",
-        "intro_long_en": "Shop and eat at Spring City 66 beside Dongfeng Square. Follow the mall signs from the metro to the shopping and dining floors."
+        "intro_short_zh": "到东风东路的恒隆商场逛店和吃饭",
+        "intro_short_en": "Shop and eat at Spring City 66 on East Dongfeng Road",
+        "intro_long_zh": "到东风东路的恒隆商场逛店和吃饭。进场后跟商场标识去零售和餐饮楼层。",
+        "intro_long_en": "Shop and eat at Spring City 66 on East Dongfeng Road. Follow the mall signs to the retail and dining floors."
       },
       "external_signals": [],
       "location": {
@@ -16952,20 +16951,22 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "museum",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "周二至周日09:00–16:30，周一闭馆。",
+        "hours_source": "https://www.ynnmuseum.cn/",
         "ticket": {
-          "booking": null,
+          "booking": "required",
           "passport_required": null,
           "price_cny": null,
-          "closed_weekdays": null,
-          "booking_channel_zh": null,
-          "booking_url": null
+          "closed_weekdays": [
+            1
+          ],
+          "booking_channel_zh": "“云南民族博物馆”官方公众号菜单【预约】，凭预约二维码入馆。",
+          "booking_url": "https://www.ynnmuseum.cn/"
         },
         "intro_short_zh": "在滇池边看云南各地的服饰、织具与乐器。",
         "intro_short_en": "See clothing, weaving tools and instruments from around Yunnan.",
-        "intro_long_zh": "在滇池路的主馆看云南各民族的服饰、纺织工具和乐器。散客可凭有效证件到大厅领取参观券，特展的参观规则另查。",
-        "intro_long_en": "Visit the main museum for collections of dress, textiles and musical instruments. Bring valid ID to collect a ticket for the permanent galleries, and check rules for any special exhibitions.",
+        "intro_long_zh": "在滇池路的主馆看云南各民族的服饰、纺织工具和乐器。参观前在博物馆官方公众号预约，凭预约二维码入馆；特展规则另查。",
+        "intro_long_en": "Visit the main museum for collections of dress, textiles and musical instruments. Book through the museum’s official WeChat account and show the booking QR code at the door. Special exhibitions may differ.",
         "visit_minutes": null,
         "best_time_zh": null
       },

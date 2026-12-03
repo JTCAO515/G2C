@@ -200,77 +200,6 @@
       }
     },
     {
-      "id": "pl_km_doubletree_airport_km",
-      "city": "kunming",
-      "category": "hotel",
-      "tier": "main",
-      "name_zh": "昆明空港希尔顿逸林酒店",
-      "name_en": "DoubleTree by Hilton Kunming Airport",
-      "aliases_zh": [
-        "昆明长水机场希尔顿逸林酒店",
-        "昆明空港希尔顿逸林酒店（昆明长水国际机场店）"
-      ],
-      "aliases_en": [],
-      "address_zh": "官渡区空港大道12001-1号",
-      "address_en": null,
-      "district_zh": "官渡区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/"
-        ]
-      },
-      "official_url": "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/",
-      "sources": [
-        "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/",
-        "https://www.hilton.com/zh-hans/hotels/kmgapdi-doubletree-kunming-airport/hotel-location/",
-        "https://www.hilton.com/en/locations/china/kunming/doubletree-by-hilton/",
-        "https://www.hilton.com/en/brands/"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "2026-12-02 核对希尔顿自营房源页，近30天会员参考起价人民币381元每晚。实际价格随入住日期及房型变化。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "在长水机场附近过夜，可向酒店预约航站楼接驳。",
-      "intro_short_en": "Stay near Changshui Airport and ask the hotel about its terminal shuttle.",
-      "intro_long_zh": "酒店在空港大道12001-1号，适合晚到或次日早班机。出发前可联系酒店确认接驳时段和上车点。",
-      "intro_long_en": "The hotel is at 12001-1 Airport Road, useful for a late arrival or an early flight. Ask the hotel about shuttle times and the pickup point.",
-      "star": null,
-      "price_band": "<500",
-      "hotel_class": "upscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": null,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": null,
-        "international_brand": "Hilton",
-        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
-        "evidence": [
-          "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/"
-        ]
-      },
-      "location": {
-        "gcj02": {
-          "lat": 25.06334,
-          "lng": 102.927934
-        },
-        "amap_id": "B0GKUCHKHS",
-        "amap_name": "昆明空港希尔顿逸林酒店(昆明长水国际机场店)",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "酒店英文官网显示同一物业可直订、入住及班车信息，门牌空港大道12001-1与高德同一酒店相符。希尔顿自营近期房源参考起价381元；高德排除3号楼的子POI。"
-      }
-    },
-    {
       "id": "pl_km_dounan_flower_market",
       "city": "kunming",
       "category": "shopping",
@@ -410,7 +339,6 @@
       "official_url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
       "sources": [
         "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
-        "https://mz.yn.gov.cn/html/2020/gongzuodongtai_0706/35859.html",
         "https://www.ynxc.gov.cn/html/2025/whxdfocus_0416/3022943.html"
       ],
       "checked_on": "2026-12-03",
@@ -443,7 +371,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。云南省委宣传部门2026年介绍官渡传习馆在云秀路古镇1幢3号，并介绍现存工艺、展陈和研学；高德 B0FFHI09W4 同名同1栋3号。当前散客课程与语言未填。"
+        "note": "2026-12-03 补核。云南省委宣传部门2026年介绍官渡传习馆在云秀路古镇1幢3号，并介绍现存工艺、展陈和研学；高德 B0FFHI09W4 同名同1栋3号。当前散客课程与语言未填。2026-12-03 去掉已 404 的来源页。"
       }
     },
     {
@@ -696,68 +624,6 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "昆明客运接驳公开指引及高德 exact 均为呈贡昆明南客运站，真实 POI 在联大街。"
-      }
-    },
-    {
-      "id": "pl_km_kunming_zhiwuyuan",
-      "city": "kunming",
-      "category": "attraction",
-      "tier": "main",
-      "name_zh": "昆明植物园",
-      "name_en": "Kunming Botanical Garden",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "盘龙区蓝黑路132号",
-      "address_en": "132 Lanhei Road, Panlong District",
-      "district_zh": "盘龙区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": []
-      },
-      "official_url": "https://kbg.kib.cas.cn/",
-      "sources": [
-        "https://kbg.kib.cas.cn/",
-        "https://kbg.kib.cas.cn/yyzn/mpxx/jjsf/"
-      ],
-      "checked_on": "2026-12-03",
-      "confidence": "medium",
-      "notes": null,
-      "subcategory": "park",
-      "hours_zh": null,
-      "hours_source": null,
-      "ticket": {
-        "booking": null,
-        "passport_required": null,
-        "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
-      },
-      "intro_short_zh": "在植物园看云南珍稀植物，想进扶荔宫先查预约。",
-      "intro_short_en": "Explore Yunnan’s plants and check booking if you want to visit the greenhouse.",
-      "intro_long_zh": "园内有保存云南特色植物的专类园。户外可顺路看不同种类的树木和草本，想进扶荔宫温室时提前查园方预约。",
-      "intro_long_en": "Walk through the outdoor collections for plants native to Yunnan. If you plan to visit the Fuli Palace greenhouse, check its separate booking arrangements first.",
-      "visit_minutes": null,
-      "best_time_zh": null,
-      "location": {
-        "gcj02": {
-          "lat": 25.137912,
-          "lng": 102.742754
-        },
-        "amap_id": "B03670000E",
-        "amap_name": "昆明植物园",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。中科院昆明植物研究所植物园官网列蓝黑路132号及对公众开放的园区；园方另列扶荔宫预约，未把温室规则写成全园规则。高德 B03670000E 同名同门牌。"
       }
     },
     {
@@ -1016,16 +882,16 @@
         "https://www.hanglung.com/en-us/properties/mainland-properties/kunming/springcity-66",
         "https://www.hanglung.com/zh-cn/group/media/connections/our-stories/corporate/2017/201806_sc66"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "mall",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "到东风广场旁的恒隆商场逛店和吃饭",
-      "intro_short_en": "Shop and eat at Spring City 66 beside Dongfeng Square",
-      "intro_long_zh": "到东风广场旁的恒隆商场逛店和吃饭。从地铁东风广场站跟商场标识走，去商场里的零售和餐饮楼层。",
-      "intro_long_en": "Shop and eat at Spring City 66 beside Dongfeng Square. Follow the mall signs from the metro to the shopping and dining floors.",
+      "intro_short_zh": "到东风东路的恒隆商场逛店和吃饭",
+      "intro_short_en": "Shop and eat at Spring City 66 on East Dongfeng Road",
+      "intro_long_zh": "到东风东路的恒隆商场逛店和吃饭。进场后跟商场标识去零售和餐饮楼层。",
+      "intro_long_en": "Shop and eat at Spring City 66 on East Dongfeng Road. Follow the mall signs to the retail and dining floors.",
       "location": {
         "gcj02": {
           "lat": 25.036892,
@@ -1041,7 +907,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "商场运营方列东风东路21–23号的购物商场及地铁衔接，高德 exact 标23号，选择商场而非办公楼。 运营方页面列写字楼联系时间，未核得购物中心整体营业时间。"
+        "note": "商场运营方列东风东路21–23号的购物商场及地铁衔接，高德 exact 标23号，选择商场而非办公楼。 运营方页面列写字楼联系时间，未核得购物中心整体营业时间。2026-12-03 删去没有出处的广场位置与地铁站名。"
       }
     },
     {
@@ -1260,20 +1126,22 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "museum",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "周二至周日09:00–16:30，周一闭馆。",
+      "hours_source": "https://www.ynnmuseum.cn/",
       "ticket": {
-        "booking": null,
+        "booking": "required",
         "passport_required": null,
         "price_cny": null,
-        "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“云南民族博物馆”官方公众号菜单【预约】，凭预约二维码入馆。",
+        "booking_url": "https://www.ynnmuseum.cn/"
       },
       "intro_short_zh": "在滇池边看云南各地的服饰、织具与乐器。",
       "intro_short_en": "See clothing, weaving tools and instruments from around Yunnan.",
-      "intro_long_zh": "在滇池路的主馆看云南各民族的服饰、纺织工具和乐器。散客可凭有效证件到大厅领取参观券，特展的参观规则另查。",
-      "intro_long_en": "Visit the main museum for collections of dress, textiles and musical instruments. Bring valid ID to collect a ticket for the permanent galleries, and check rules for any special exhibitions.",
+      "intro_long_zh": "在滇池路的主馆看云南各民族的服饰、纺织工具和乐器。参观前在博物馆官方公众号预约，凭预约二维码入馆；特展规则另查。",
+      "intro_long_en": "Visit the main museum for collections of dress, textiles and musical instruments. Book through the museum’s official WeChat account and show the booking QR code at the door. Special exhibitions may differ.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -1291,7 +1159,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。云南民族博物馆官网列公众常设展览、散客凭有效证件领票，高德 B036703129 同名、滇池路1503号。此条只指公共主馆，东侧馆另行限制的临展未收。"
+        "note": "2026-12-03 补核。云南民族博物馆官网列公众常设展览、散客凭有效证件领票，高德 B036703129 同名、滇池路1503号。此条只指公共主馆，东侧馆另行限制的临展未收。2026-12-03 官网现写须公众号预约、凭二维码入馆；改掉“凭证件领票”，补开放时间。"
       }
     },
     {

@@ -63455,6 +63455,77 @@
    }
   },
   {
+   "id": "pl_km_doubletree_airport_km",
+   "city": "kunming",
+   "category": "hotel",
+   "tier": "main",
+   "name_zh": "昆明空港希尔顿逸林酒店",
+   "name_en": "DoubleTree by Hilton Kunming Airport",
+   "aliases_zh": [
+    "昆明长水机场希尔顿逸林酒店",
+    "昆明空港希尔顿逸林酒店（昆明长水国际机场店）"
+   ],
+   "aliases_en": [],
+   "address_zh": "官渡区空港大道12001-1号",
+   "address_en": null,
+   "district_zh": "官渡区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/",
+    "https://www.hilton.com/zh-hans/hotels/kmgapdi-doubletree-kunming-airport/hotel-location/",
+    "https://www.hilton.com/en/locations/china/kunming/doubletree-by-hilton/",
+    "https://www.hilton.com/en/brands/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 核对希尔顿自营房源页，近30天会员参考起价人民币381元每晚。实际价格随入住日期及房型变化。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "在长水机场附近过夜，可向酒店预约航站楼接驳。",
+   "intro_short_en": "Stay near Changshui Airport and ask the hotel about its terminal shuttle.",
+   "intro_long_zh": "酒店在空港大道12001-1号，适合晚到或次日早班机。出发前可联系酒店确认接驳时段和上车点。",
+   "intro_long_en": "The hotel is at 12001-1 Airport Road, useful for a late arrival or an early flight. Ask the hotel about shuttle times and the pickup point.",
+   "star": null,
+   "price_band": "<500",
+   "hotel_class": "upscale",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/kmgapdi-doubletree-kunming-airport/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 25.06334,
+     "lng": 102.927934
+    },
+    "amap_id": "B0GKUCHKHS",
+    "amap_name": "昆明空港希尔顿逸林酒店(昆明长水国际机场店)",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_km_dounan",
    "city": "kunming",
    "category": "attraction",
@@ -66867,6 +66938,68 @@
     },
     "amap_id": "B0MUYLS70F",
     "amap_name": "昆明老街",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_km_kunming_zhiwuyuan",
+   "city": "kunming",
+   "category": "attraction",
+   "tier": "main",
+   "name_zh": "昆明植物园",
+   "name_en": "Kunming Botanical Garden",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "盘龙区蓝黑路132号",
+   "address_en": "132 Lanhei Road, Panlong District",
+   "district_zh": "盘龙区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": []
+   },
+   "official_url": "https://kbg.kib.cas.cn/",
+   "sources": [
+    "https://kbg.kib.cas.cn/",
+    "https://kbg.kib.cas.cn/yyzn/mpxx/jjsf/"
+   ],
+   "checked_on": "2026-12-03",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "park",
+   "hours_zh": null,
+   "hours_source": null,
+   "ticket": {
+    "booking": null,
+    "passport_required": null,
+    "price_cny": null,
+    "closed_weekdays": null,
+    "booking_channel_zh": null,
+    "booking_url": null
+   },
+   "intro_short_zh": "在植物园看云南珍稀植物，想进扶荔宫先查预约。",
+   "intro_short_en": "Explore Yunnan’s plants and check booking if you want to visit the greenhouse.",
+   "intro_long_zh": "园内有保存云南特色植物的专类园。户外可顺路看不同种类的树木和草本，想进扶荔宫温室时提前查园方预约。",
+   "intro_long_en": "Walk through the outdoor collections for plants native to Yunnan. If you plan to visit the Fuli Palace greenhouse, check its separate booking arrangements first.",
+   "visit_minutes": null,
+   "best_time_zh": null,
+   "location": {
+    "gcj02": {
+     "lat": 25.137912,
+     "lng": 102.742754
+    },
+    "amap_id": "B03670000E",
+    "amap_name": "昆明植物园",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },
@@ -130066,6 +130199,73 @@
     },
     "amap_id": "B0KA7H0KKH",
     "amap_name": "鲜承中餐厅·厦门华尔道夫酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_xm_waldorf_lianhua",
+   "city": "xiamen",
+   "category": "hotel",
+   "tier": "main",
+   "name_zh": "厦门华尔道夫酒店",
+   "name_en": "Waldorf Astoria Xiamen",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "思明区莲花北路1号磐基莲花里",
+   "address_en": "1 Lianhua North Road, Siming District, Xiamen",
+   "district_zh": "思明区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/",
+    "https://www.hilton.com.cn/zh-cn/hotels/xmnwawa-waldorf-astoria-xiamen",
+    "https://www.hilton.com/en-gb/locations/china/xiamen/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币1372元，价格按入住日期变化。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "住莲花公园旁，可给城市公园和街区散步留一段。",
+   "intro_short_en": "A Siming stay next to Lianhua Park.",
+   "intro_long_zh": "华尔道夫的英文物业页将酒店定位在莲花北路，紧邻莲花公园。礼宾可协助安排市内交通。",
+   "intro_long_en": "Use the Lianhua North Road address for a stay near the park. The property lists concierge help with local transportation.",
+   "star": null,
+   "price_band": "1000-2000",
+   "hotel_class": "luxury",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/xmnwawa-waldorf-astoria-xiamen/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 24.484301,
+     "lng": 118.127929
+    },
+    "amap_id": "B0GDJZ5LHN",
+    "amap_name": "厦门华尔道夫酒店",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },
