@@ -7,7 +7,7 @@ import type { Depth } from './providers';
 import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { runTests } from './harness';
-import { available, callModel, callsToday, chinaDates, parseJsonObject, pausedModels, vendorOf } from './models';
+import { available, callModel, callsToday, chinaDates, fakeMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
 export type Question = {
@@ -280,6 +280,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const rules = await activeRules();
   const { today } = chinaDates();
   const perAnswer = new Map<string, number[]>();
+  const scoringJudges = new Set<string>();
   await Promise.all(judges.map(async (judge) => {
     const visible = shuffle(answered.filter((a) => vendorOf(a.contestant.model) !== vendorOf(judge)));
     if (!visible.length) return;
@@ -304,6 +305,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
            on conflict (answer_id, judge_model) do nothing`,
           [target.id, judge, json(dims), item.verdict ?? null, item.reason ?? null, item.quote ?? null, item.fact_issue || null, overall],
         );
+        scoringJudges.add(judge);
         perAnswer.set(target.id, [...(perAnswer.get(target.id) ?? []), overall]);
       }
       // Pairwise wins from this judge's ranking.
@@ -348,6 +350,15 @@ export async function runRound(question: Question, settings: Settings): Promise<
                         when avg_score is null then $2 else avg_score * 0.6 + $2 * 0.4 end where id = $1`,
     [question.id, baseline?.composite ?? null],
   );
+  if (!fakeMode()) {
+    // A production smoke check needs to tell which providers returned, without recording any dialogue here.
+    console.info('[lab-round]', JSON.stringify({
+      roundId,
+      answeredModels: [...new Set(answered.map((answer) => answer.contestant.model))],
+      scoringJudges: [...scoringJudges],
+      failedModels: [...new Set(played.filter((answer) => !answer.ok).map((answer) => answer.contestant.model))],
+    }));
+  }
   return roundId;
 }
 
