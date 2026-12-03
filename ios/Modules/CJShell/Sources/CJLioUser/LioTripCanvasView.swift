@@ -38,6 +38,8 @@ struct LioTripCanvasScreen: View {
         .task {
             if model == nil { model = LioTripCanvasModel(plan: plan, store: store) }
         }
+        // #2332: a newer version of the plan arriving while the canvas is open (the trip home reads the server again).
+        .onChange(of: plan?.tripVersion) { model?.receive(plan) }
     }
 }
 
@@ -81,6 +83,9 @@ struct LioTripCanvasView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 header
+                if model.newerPlan != nil {
+                    LioTripCanvasNewerVersion(language: language, takeNewer: { model.takeNewer() }, keepMine: { model.keepMine() })
+                }
                 if let memoryLabel {
                     LioTripMemoryLabelView(label: memoryLabel, language: language,
                                            open: router.map { router in { router.openMemory(itemID: $0) } })
