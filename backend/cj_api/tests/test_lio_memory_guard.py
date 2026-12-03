@@ -155,6 +155,20 @@ class Exploration(Env):
         self.assertEqual(memory_texts(self.model_input(granted(False))), [])
         self.assertEqual(memory_texts(self.model_input(granted(True))), CLEAN)
 
+    def test_the_pipeline_model_call_goes_through_the_same_input(self):
+        # The skeleton/wording pipeline (local_lio_pipeline_calls.model_call) calls the planner's real _input: a
+        # signature change that misses it fails here, not only in the PG suites.
+        from cj_api import local_lio_pipeline_calls as calls
+        planner = ExplorationPlanning.__new__(ExplorationPlanning)
+        planner.database = None
+        worker = SimpleNamespace(memory_run=MemoryRun(list(TEXTS)), lio_memory=None, provider=None,
+                                 messages=SimpleNamespace(query=lambda message_id: None))
+        view = SimpleNamespace(profile={}, originals=(SimpleNamespace(text='成都有什么好吃的'),), references=())
+        self.guard()
+        with mock.patch.object(calls, 'ExplorationOrigin'), mock.patch.object(calls, 'ExplorationInput') as packet:
+            calls.model_call(planner, worker, BINDING, view, 'profile', 'system', {})
+        self.assertEqual(memory_texts(json.loads(packet.call_args.args[1])), CLEAN)
+
 
 def profile_run(*texts):
     return SimpleNamespace(payload=json.dumps(dict(version='MEMORY-RUN-CONSUME@2', items=[dict(

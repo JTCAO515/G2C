@@ -31,7 +31,7 @@ class Call:
 
 def model_call(host,worker,binding,view,profile,system,extra):
     origin=ExplorationOrigin(host.database,binding,worker.messages.query(binding.message_id))
-    messages=host._input(worker,view,view.originals[-1].text,extra)
+    messages=host._input(worker,binding,view,view.originals[-1].text,extra)
     return Call('model','model.lio_exploration.1',
         ExplorationInput(profile,packed(messages),system,worker.provider,origin),tuple(view.references))
 
