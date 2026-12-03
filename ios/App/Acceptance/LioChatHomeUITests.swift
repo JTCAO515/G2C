@@ -24,25 +24,24 @@ import XCTest
         XCTAssertTrue(header.waitForExistence(timeout: 10))
     }
 
-    func testLargestTextCanSwipeTheIdeas() {
+    /// #2328: at the largest text size the ideas are full-width lines and the shortcuts sit two to a row.
+    func testLargestTextKeepsTheIdeasAndShortcutsReachable() {
         continueAfterFailure = false
         let app = launch(chinese: true, dark: false, largest: true)
         let first = app.buttons["lio.chat-home.idea.beijing.hutong"]
         XCTAssertTrue(first.waitForExistence(timeout: 10))
-        XCTAssertTrue(first.isHittable)
-        let ideas = app.scrollViews["lio.chat-home.ideas"]
-        XCTAssertTrue(ideas.exists)
-        XCTAssertGreaterThan(first.frame.height, 176)
-        attach(app, "rc-2-zh-light-accessibility-largest-first")
-        let later = app.buttons["lio.chat-home.idea.beijing.wall"]
-        let start = first.coordinate(withNormalizedOffset: CGVector(dx: 0.86, dy: 0.11))
-        let end = first.coordinate(withNormalizedOffset: CGVector(dx: 0.17, dy: 0.11))
-        // Use the visible upper image area. At AX5 much of the carousel frame is below the viewport.
-        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.1)
+        XCTAssertEqual(first.label, "胡同, 走着逛胡同，半天")
+        for index in 0..<4 {
+            let shortcut = app.buttons["lio.example.\(index)"]
+            for _ in 0..<4 where !shortcut.isHittable { app.swipeUp() }
+            XCTAssertTrue(shortcut.isHittable, "\(index)")
+            XCTAssertGreaterThanOrEqual(shortcut.frame.height, 44)
+        }
+        let later = app.buttons["lio.chat-home.idea.beijing.duck"]
+        for _ in 0..<4 where !later.isHittable { app.swipeUp() }
         XCTAssertTrue(later.isHittable, app.debugDescription)
-        // The entire label and hook remain available after the carousel scrolls.
-        XCTAssertEqual(later.label, "长城, 人少的那一段长城")
-        attach(app, "rc-2-zh-light-accessibility-largest-swiped")
+        XCTAssertEqual(later.label, "烤鸭, 本地人去哪吃烤鸭")
+        attach(app, "rc-2-zh-light-accessibility-largest")
     }
 
     private func exercise(chinese: Bool, dark: Bool) throws {
@@ -90,6 +89,10 @@ import XCTest
         app.tabBars.buttons[chinese ? "聊天" : "Chat"].tap()
         firstShortcut.tap()
         XCTAssertEqual(composer.value as? String, chinese ? "美食：" : "Food: ")
+        // #2328: the lion takes the shortcut's pose and says its line.
+        XCTAssertEqual(app.staticTexts["lio.opening"].label,
+                       chinese ? "饿了吗？告诉我城市和口味。" : "Hungry? Tell me the city and what you like.")
+        XCTAssertTrue(firstShortcut.isSelected)
         if !chinese && !dark {
             app.buttons["lio.send"].tap()
             XCTAssertTrue(app.staticTexts["A synthetic reply."].waitForExistence(timeout: 10))

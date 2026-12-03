@@ -1,6 +1,5 @@
 #if os(iOS)
 import SwiftUI
-import UIKit
 
 private struct LioChatHomeEnabledKey: EnvironmentKey {
     static let defaultValue = LioRedesignFlags.current[.chatHome]
@@ -24,6 +23,7 @@ struct LioChatHomeView: View {
     let useDraft: (String) -> Void
 
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @Environment(\.lioHotelFinder) private var hotelFinder
     @Environment(\.lioReminderScope) private var reminderScope
@@ -112,41 +112,52 @@ struct LioChatHomeView: View {
         }
     }
 
+    /// Four tiles in a row; at accessibility text sizes two rows of two, so the labels are not squeezed.
     private var shortcuts: some View {
-        HStack(spacing: LioTheme.Spacing.xs) {
-                ForEach(Shortcut.allCases, id: \.rawValue) { shortcut in
-                    let label = shortcut.label.text(language)
-                    let selected = pose == shortcut.pose
-                    Button {
-                        pose = shortcut.pose
-                        hops += 1
-                        useDraft(shortcut.prefix.text(language))
-                    } label: {
-                        VStack(spacing: LioTheme.Spacing.xxs) {
-                            shortcutFigure(shortcut)
-                                .frame(width: LioTheme.ChatHomeLion.shortcutSide, height: LioTheme.ChatHomeLion.shortcutSide)
-                                .accessibilityHidden(true)
-                            Text(label).lioTypeface(.meta).foregroundStyle(LioTheme.ink)
-                                .lineLimit(1).minimumScaleFactor(0.8)
-                        }
-                        .padding(.vertical, LioTheme.Spacing.xs)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-                        .overlay {
-                            if selected {
-                                RoundedRectangle(cornerRadius: LioTheme.Radius.card)
-                                    .strokeBorder(LioTheme.vermilion, lineWidth: LioTheme.GlyphBadge.stroke)
-                            }
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(label)
-                    .accessibilityHint(language.text("Adds a starter. Finish your question, then send it.",
-                                                     "填入开头，补充问题后自行发送。"))
-                    .accessibilityIdentifier("lio.example.\(shortcut.rawValue)")
+        let rows: [[Shortcut]] = typeSize.isAccessibilitySize ? [[.eat, .go], [.see, .stay]] : [Shortcut.allCases]
+        return VStack(spacing: LioTheme.Spacing.xs) {
+            ForEach(rows, id: \.first) { row in
+                HStack(spacing: LioTheme.Spacing.xs) {
+                    ForEach(row, id: \.rawValue) { shortcutTile($0) }
                 }
+            }
         }
+    }
+
+    private func shortcutTile(_ shortcut: Shortcut) -> some View {
+        let label = shortcut.label.text(language)
+        let selected = pose == shortcut.pose
+        return Button {
+            pose = shortcut.pose
+            hops += 1
+            useDraft(shortcut.prefix.text(language))
+        } label: {
+            VStack(spacing: LioTheme.Spacing.xxs) {
+                shortcutFigure(shortcut)
+                    .frame(width: LioTheme.ChatHomeLion.shortcutSide, height: LioTheme.ChatHomeLion.shortcutSide)
+                    .accessibilityHidden(true)
+                Text(label).lioTypeface(.meta).foregroundStyle(LioTheme.ink)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                    .minimumScaleFactor(0.8)
+            }
+            .padding(.vertical, LioTheme.Spacing.xs)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            .overlay {
+                if selected {
+                    RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+                        .strokeBorder(LioTheme.vermilion, lineWidth: LioTheme.GlyphBadge.stroke)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityHint(language.text("Adds a starter. Finish your question, then send it.",
+                                         "填入开头，补充问题后自行发送。"))
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("lio.example.\(shortcut.rawValue)")
     }
 
     /// The shortcut's own little lion; without the bundled sticker, its category pictogram.

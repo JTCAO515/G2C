@@ -71,6 +71,8 @@ struct LioChatHomeLion: View {
                 breathing = true
             }
         }
+        // Coming back to the chat starts the breath again rather than leaving it stopped half way.
+        .onDisappear { breathing = false }
         .task(id: hops) {
             guard hops > 0, !reduceMotion else { return }
             withAnimation(LioTheme.Motion.emphasis) { hopping = true }
