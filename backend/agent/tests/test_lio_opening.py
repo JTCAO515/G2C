@@ -13,7 +13,8 @@ from cj_run.fixture import MemoryRepository
 from test_worker_cancel import Drafts
 from test_worker_followups import Messages
 
-# Constructed by C2 after the 12-02 seat report (no screenshot or original text exists); shaped like the reported line.
+# Constructed by C2 after the 12-02 seat report (no screenshot or original text exists; not reproduced with a real
+# model, decided by the 61 coordinator on 12-03); shaped like the reported line.
 INTRO_ZH = '我是 Lio，帮你规划中国旅行：行程、交通、支付、景点都可以问。'
 BODY_ZH = '从人民广场去外滩，坐地铁 2 号线到南京东路站，出站步行约 10 分钟。'
 INTRO_EN = "I'm Lio, your China travel helper: trips, transport, payments and sights. "
@@ -40,8 +41,8 @@ def text_of(chunks):
     ((INTRO_EN + BODY_EN,), BODY_EN),
     (('你好！' + INTRO_ZH + '\n\n' + BODY_ZH,), BODY_ZH),
     (('Hi! ' + INTRO_EN + BODY_EN,), BODY_EN),
-    (('我是Lio。' + BODY_ZH,), BODY_ZH),
-    (('I am Lio! ' + BODY_EN,), BODY_EN),
+    (('我是Lio，你的中国旅行助手。' + BODY_ZH,), BODY_ZH),
+    (('I am Lio, here to help! ' + BODY_EN,), BODY_EN),
     # streamed one character at a time
     (tuple(INTRO_ZH + BODY_ZH), BODY_ZH),
     (tuple(INTRO_EN + BODY_EN), BODY_EN),
@@ -57,6 +58,13 @@ def test_a_leading_introduction_is_dropped(chunks, expected):
     BODY_ZH + INTRO_ZH,                               # an introduction later in the answer is not the opening
     '我是 Lio' + '，' * 200 + BODY_ZH,                  # an "opening" too long to be a stock introduction
     INTRO_ZH,                                         # the whole answer: kept rather than emptied
+    # a sentence that merely mentions Lio is body text, never the stock introduction
+    'Lio 帮你查过了：' + BODY_ZH,
+    '这条路线 Lio 帮你规划好了。' + BODY_ZH,
+    'Lio checked the timetable. ' + BODY_EN,
+    '我是 Lio。' + BODY_ZH,                            # the name alone, no offer of what Lio does
+    'I am Lio. ' + BODY_EN,
+    '我是 Lio 的老用户推荐来的吗？' + BODY_ZH,           # "我是 Lio" inside another phrase, no offer
     '', '   ',
 ])
 def test_anything_else_passes_unchanged(text):

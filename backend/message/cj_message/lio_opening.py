@@ -4,8 +4,9 @@ The prompts already say not to start with a greeting or a self-introduction (`li
 OPENING rule); on 12-02 a seat still saw answers open with a sentence like "我是 Lio，帮你规划中国旅行：行程、交通、
 支付、景点都可以问". This filter is code, not prompt: behind CJ_LIO_OPENING_FILTER (off by default; off, the worker
 passes the model's chunks through untouched), it holds back the start of the streamed answer until the first
-sentence is complete, and drops that sentence (with a greeting in front of it) when it starts with "我是 Lio" /
-"I'm Lio" / "I am Lio". Nothing else in the answer is changed.
+sentence is complete, and drops that sentence (with a greeting in front of it) only when it starts with "我是 Lio" /
+"I'm Lio" / "I am Lio" AND goes on to say what Lio does (helper, planning, "ask me about ..."). A sentence that
+merely mentions Lio, or "我是 Lio。" with nothing after it, is kept. Nothing else in the answer is changed.
 
 It never applies when the traveler asked who Lio is or what it can do (the fixed self-description answers those),
 and it never empties an answer: an answer that is nothing but the introduction is kept as written.
@@ -22,6 +23,9 @@ MAX_OPENING = 160
 
 _GREETING = re.compile(r'\s*(?:(?:你好|您好|嗨|哈喽|hi|hello|hey)(?:呀|啊|哦)?[!！,，.。~～]*\s*)?', re.I)
 _INTRO = re.compile(r'(?:我是\s*Lio|I[\'’]m\s+Lio|I\s+am\s+Lio)(?![A-Za-z0-9_])', re.I)
+# The rest of an introduction sentence that says what Lio does: the stock "我是 Lio，帮你……都可以问" shape.
+_OFFER = re.compile(r'帮|助手|规划|旅行|行程|交通|支付|景点|可以问|问我|'
+                    r'(?<![A-Za-z])(?:help|helper|assistant|guide|plan|planning|travel|trips?|ask me)(?![A-Za-z])', re.I)
 # The end of the opening sentence: Chinese or English sentence punctuation, or a line break. A colon does not end it.
 _END = re.compile(r'[。！？!?\n]|\.(?=\s|$)')
 
@@ -53,6 +57,8 @@ def _decide(held, final):
     end = _END.search(rest, intro.end())
     if end is None:
         return (True, held) if final or len(held) > MAX_OPENING else (False, None)
+    if _OFFER.search(rest, intro.end(), end.start()) is None:
+        return True, held   # "我是 Lio" without saying what it does: not the stock introduction
     remainder = rest[end.end():].lstrip()
     if not remainder and final:
         return True, held   # the whole answer is the introduction: keep it rather than send nothing
