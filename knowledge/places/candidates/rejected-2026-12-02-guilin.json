@@ -1,0 +1,54 @@
+{
+  "rejected": [
+    {
+      "file": "C8/guilin-food.json",
+      "id": "pl_gl_chongshan_mifen_flagship",
+      "errors": [
+        "pl_gl_chongshan_mifen_flagship.sources[1]: www.sohu.com is a third-party site, not an official source"
+      ]
+    },
+    {
+      "file": "C8/guilin-food.json",
+      "id": "pl_gl_youyixuan_mifen",
+      "errors": [
+        "pl_gl_youyixuan_mifen.sources[1]: www.sohu.com is a third-party site, not an official source"
+      ]
+    },
+    {
+      "file": "C8/guilin-food.json",
+      "id": "pl_gl_laoyanjie_wanfu",
+      "errors": [
+        "pl_gl_laoyanjie_wanfu.sources[1]: www.sohu.com is a third-party site, not an official source"
+      ]
+    },
+    {
+      "file": "C8/guilin-food.json",
+      "id": "pl_gl_fenghuang_banyu_youcha",
+      "errors": [
+        "pl_gl_fenghuang_banyu_youcha.sources[1]: www.sohu.com is a third-party site, not an official source"
+      ]
+    },
+    {
+      "file": "C8/guilin-food.json",
+      "id": "pl_gl_xiangmi_tai",
+      "errors": [
+        "pl_gl_xiangmi_tai.sources[1]: www.sohu.com is a third-party site, not an official source"
+      ]
+    },
+    {
+      "file": "C8/guilin-food.json",
+      "id": "pl_gl_guanshanyao_youcha",
+      "errors": [
+        "pl_gl_guanshanyao_youcha.sources[1]: www.sohu.com is a third-party site, not an official source"
+      ]
+    },
+    {
+      "file": "C8/guilin-food.json",
+      "id": "pl_gl_laosi_yang_mifen",
+      "errors": [
+        "pl_gl_laosi_yang_mifen.sources[1]: www.sohu.com is a third-party site, not an official source"
+      ]
+    }
+  ],
+  "notes": []
+}
