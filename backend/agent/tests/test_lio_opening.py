@@ -36,19 +36,22 @@ def text_of(chunks):
     return ''.join(c for c in chunks if isinstance(c, str))
 
 
-@pytest.mark.parametrize('chunks,expected', [
-    ((INTRO_ZH + BODY_ZH,), BODY_ZH),
-    ((INTRO_EN + BODY_EN,), BODY_EN),
-    (('你好！' + INTRO_ZH + '\n\n' + BODY_ZH,), BODY_ZH),
-    (('Hi! ' + INTRO_EN + BODY_EN,), BODY_EN),
-    (('我是Lio，你的中国旅行助手。' + BODY_ZH,), BODY_ZH),
-    (('I am Lio, here to help! ' + BODY_EN,), BODY_EN),
-    # streamed one character at a time
-    (tuple(INTRO_ZH + BODY_ZH), BODY_ZH),
-    (tuple(INTRO_EN + BODY_EN), BODY_EN),
+@pytest.mark.parametrize('text,expected', [
+    (INTRO_ZH + BODY_ZH, BODY_ZH),
+    (INTRO_EN + BODY_EN, BODY_EN),
+    ('你好！' + INTRO_ZH + '\n\n' + BODY_ZH, BODY_ZH),
+    ('你好，' + INTRO_ZH + BODY_ZH, BODY_ZH),
+    ('Hi! ' + INTRO_EN + BODY_EN, BODY_EN),
+    ('Hello! ' + INTRO_EN + BODY_EN, BODY_EN),
+    ('我是Lio，你的中国旅行助手。' + BODY_ZH, BODY_ZH),
+    ('我是  Lio，帮你规划行程。' + BODY_ZH, BODY_ZH),
+    ('I am Lio, here to help! ' + BODY_EN, BODY_EN),
 ])
-def test_a_leading_introduction_is_dropped(chunks, expected):
-    assert text_of(filtered(*chunks)) == expected
+def test_a_leading_introduction_is_dropped(text, expected):
+    # whole, one character at a time, and in uneven pieces: the same result every way
+    assert text_of(filtered(text)) == expected
+    assert text_of(filtered(*tuple(text))) == expected
+    assert text_of(filtered(*(text[i:i + 3] for i in range(0, len(text), 3)))) == expected
 
 
 @pytest.mark.parametrize('text', [
@@ -64,12 +67,16 @@ def test_a_leading_introduction_is_dropped(chunks, expected):
     'Lio checked the timetable. ' + BODY_EN,
     '我是 Lio。' + BODY_ZH,                            # the name alone, no offer of what Lio does
     'I am Lio. ' + BODY_EN,
-    '我是 Lio 的老用户推荐来的吗？' + BODY_ZH,           # "我是 Lio" inside another phrase, no offer
+    '我是 Lio 的老用户推荐来的吗？' + BODY_ZH,
+    'Hey, the Bund is best at night. ' + BODY_EN,     # a greeting not followed by an introduction
+    '你好，' + BODY_ZH,
+    "I'm Lionel's friend, any tips? " + BODY_EN,           # "我是 Lio" inside another phrase, no offer
     '', '   ',
 ])
 def test_anything_else_passes_unchanged(text):
     assert text_of(filtered(text)) == text
     assert text_of(filtered(*tuple(text))) == text
+    assert text_of(filtered(*(text[i:i + 3] for i in range(0, len(text), 3)))) == text
 
 
 def test_non_text_chunks_pass_through_in_order_while_the_opening_is_held():

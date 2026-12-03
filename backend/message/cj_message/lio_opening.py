@@ -43,6 +43,20 @@ def applies(question):
     return _SELF_QUESTION.search(question) is None and _CAPABILITY_QUESTION.search(question) is None
 
 
+_GREETINGS = ('你好', '您好', '嗨', '哈喽', 'hi', 'hello', 'hey')
+_INTROS = ('我是lio', "i'mlio", 'i’mlio', 'iamlio')
+
+
+def _could_grow(held, rest):
+    """True while the text so far is still the start of a greeting or of "我是 Lio" / "I'm Lio" (spaces ignored), so
+    a stream that arrives a character at a time is decided exactly as the same text arriving whole."""
+    start = held.lstrip().lower()
+    if start and any(word.startswith(start) for word in _GREETINGS):
+        return True
+    candidate = re.sub(r'\s+', '', rest).lower()
+    return any(form.startswith(candidate) for form in _INTROS)
+
+
 def _decide(held, final):
     """`(decided, text)` for the held-back opening: the text to release, or `(False, None)` to keep holding."""
     rest = held[_GREETING.match(held).end():]
@@ -51,9 +65,7 @@ def _decide(held, final):
     intro = _INTRO.match(rest)
     if intro is None:
         # Not (yet) an introduction. Keep holding only while what is there could still grow into one.
-        candidate = rest[:12]
-        could_be = any(form.lower().startswith(candidate.lower()) for form in ('我是 Lio', '我是Lio', "I'm Lio", 'I’m Lio', 'I am Lio'))
-        return (True, held) if final or not could_be or len(held) > MAX_OPENING else (False, None)
+        return (True, held) if final or not _could_grow(held, rest) or len(held) > MAX_OPENING else (False, None)
     end = _END.search(rest, intro.end())
     if end is None:
         return (True, held) if final or len(held) > MAX_OPENING else (False, None)
