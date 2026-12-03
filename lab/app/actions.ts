@@ -8,6 +8,8 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { evolve, generateQuestions, tick } from '@/lib/engine';
+import { requestHarnessReport } from '@/lib/harness';
+import { BUILTIN_BATCHES, validateBatch } from '@/lib/question-import';
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim();
 const lines = (value: string) => value.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -83,6 +85,46 @@ export async function addQuestion(form: FormData) {
   await logEvent('question', `你出了一道题：${turns[0].slice(0, 60)}`, id);
   if (form.get('run_now')) background(() => tick({ questionId: id, force: true }), '作答');
   redirect(`/questions/${id}`);
+}
+
+/** Imports a batch of hand-written questions (built-in file or pasted JSON). They count as JT's own questions:
+ * high priority, played first, and each one's first round goes to the review queue for a spot check. */
+export async function importQuestions(form: FormData) {
+  await requireAuth();
+  const builtin = text(form, 'builtin');
+  let raw: unknown;
+  if (builtin) {
+    raw = BUILTIN_BATCHES.find((b) => b.batch === builtin);
+    if (!raw) redirect('/questions?import_error=' + encodeURIComponent('找不到这个内置题集'));
+  } else {
+    try {
+      raw = JSON.parse(text(form, 'json'));
+    } catch (error) {
+      redirect('/questions?import_error=' + encodeURIComponent(`不是合法的 JSON：${String((error as Error).message).slice(0, 120)}`));
+    }
+  }
+  const { name, author, questions, errors } = validateBatch(raw);
+  if (errors.length || !questions.length) {
+    redirect('/questions?import_error=' + encodeURIComponent((errors.length ? errors : ['没有题目']).slice(0, 8).join('；')));
+  }
+  const batch = name || `import-${new Date().toISOString().slice(0, 10)}`;
+  const by = text(form, 'author') || author || 'JT';
+  let added = 0, skipped = 0;
+  for (const item of questions) {
+    // Same id, or the same words in the same order, is the same question: imported once.
+    const dup = await one(`select id from questions where id = $1 or turns = $2::jsonb limit 1`, [item.id ?? '', json(item.turns)]);
+    if (dup) { skipped++; continue; }
+    await q(
+      `insert into questions (id, source, author, locale, scenario, turns, checks, why, reference_answer, priority, tags, batch, origin)
+       values ($1,'manual',$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,10,$9::jsonb,$10,$11)`,
+      [item.id ?? newId('q'), by, item.locale, item.scenario, json(item.turns), json(item.checks), item.why, item.reference,
+        json(item.tags), batch, `import:${batch}`],
+    );
+    added++;
+  }
+  await logEvent('question', `导入题集 ${batch}：新增 ${added} 道${skipped ? `，${skipped} 道已存在跳过` : ''}（出题人 ${by}）`);
+  revalidatePath('/questions');
+  redirect(`/questions?source=manual&imported=${added}&skipped=${skipped}&batch=${encodeURIComponent(batch)}`);
 }
 
 export async function runQuestion(form: FormData) {
@@ -180,13 +222,48 @@ export async function updateSettings(form: FormData) {
     generators: models('generators').length ? models('generators') : current.generators,
     reflectors: models('reflectors').length ? models('reflectors') : current.reflectors,
     dailyCallLimit: num('dailyCallLimit', 1, 100000, current.dailyCallLimit),
+    liveCallLimit: num('liveCallLimit', 1, 100000, current.liveCallLimit),
     evolveEvery: num('evolveEvery', 1, 1000, current.evolveEvery),
     generateEvery: num('generateEvery', 1, 1000, current.generateEvery),
     generatedPoolTarget: num('generatedPoolTarget', 0, 5000, current.generatedPoolTarget),
     maxProdVariants: num('maxProdVariants', 1, 10, current.maxProdVariants),
     judgesPerRound: num('judgesPerRound', 1, 7, current.judgesPerRound),
     refPerRound: num('refPerRound', 0, 12, current.refPerRound),
+    trialPerRound: num('trialPerRound', 0, 6, current.trialPerRound),
+    analysts: models('analysts').length ? models('analysts') : current.analysts,
+    synthesizers: models('synthesizers').length ? models('synthesizers') : current.synthesizers,
+    analystsPerReport: num('analystsPerReport', 1, 6, current.analystsPerReport),
+    harnessEvery: num('harnessEvery', 5, 10000, current.harnessEvery),
+    harnessWindow: num('harnessWindow', 10, 2000, current.harnessWindow),
+    harnessTestRounds: num('harnessTestRounds', 3, 500, current.harnessTestRounds),
+    maxHarnessTests: num('maxHarnessTests', 0, 6, current.maxHarnessTests),
   });
   await logEvent('settings', '更新了设置');
   revalidatePath('/settings');
+}
+
+// ---------- harness reports ----------
+export async function harnessNow() {
+  await requireAuth();
+  // The next run of /api/harness/run (cron, every 5 minutes, 800 s limit) picks the request up. A server action
+  // cannot hold a report: its function stops at 300 s, and analysis plus synthesis can take longer.
+  await requestHarnessReport();
+  await logEvent('manual', '手动要求生成 harness 报告');
+  revalidatePath('/harness');
+}
+
+export async function decideHarnessItem(form: FormData) {
+  await requireAuth();
+  const id = text(form, 'id');
+  const decision = ['adopt', 'reject', 'later', 'pending'].includes(text(form, 'decision')) ? text(form, 'decision') : 'pending';
+  const item = await one<{ report_id: string; contestant_id: string | null; test_status: string }>(
+    `update harness_items set decision = $2, note = $3, decided_at = now() where id = $1 returning report_id, contestant_id, test_status`,
+    [id, decision, text(form, 'note') || null]);
+  if (!item) redirect('/harness');
+  // A rejected item stops its lab test so it does not keep using rounds.
+  if (decision === 'reject' && item.contestant_id && item.test_status === 'running') {
+    await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
+  }
+  revalidatePath(`/harness/${item.report_id}`);
+  redirect(`/harness/${item.report_id}#${id}`);
 }

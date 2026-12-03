@@ -2,20 +2,27 @@
 // (every enabled contestant answers one question, code checks run, the jury scores blind), and every few
 // rounds let a reflector model propose a better prompt for the production model, which then competes too.
 import type { ModelMessage } from 'ai';
-import { runChecks, ruleRate, type QuestionChecks } from './checks';
-import { TICK_BUDGET_MS, type Settings } from './config';
-import { getSettings, invariants, json, logEvent, newId, one, q, saveSettings } from './db';
-import { available, callModel, chinaDates, parseJsonObject, vendorOf } from './models';
-import { contestantSystem, DIMENSIONS, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser } from './prompts';
+import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
+import type { Depth } from './providers';
+import { callLimit, LIVE_ID, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
+import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
+import { runTests } from './harness';
+import { available, callModel, callsToday, chinaDates, parseJsonObject, pausedModels, vendorOf } from './models';
+import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
 export type Question = {
   id: string; source: string; locale: string; scenario: string; turns: string[]; checks: QuestionChecks;
   reference_answer: string | null; priority: number; runs: number;
 };
-type Contestant = { id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean };
+type Contestant = {
+  id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean;
+  depth: Depth | null; trial: string | null; baseline: string | null; enabled: boolean;
+};
 type Prompt = { id: string; text_zh: string; text_en: string };
 
 const LABELS = 'ABCDEFGHIJKLMNOP'.split('');
+/** Share of a model's daily call limit that format and depth trials may use. */
+const TRIAL_SHARE = 0.7;
 
 /** judgesPerRound judges from different vendors, drawn at random from the pool each round. */
 export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
@@ -56,19 +63,6 @@ async function rotate(key: string, all: string[]): Promise<string> {
   return list[(n - 1) % list.length];
 }
 
-// ---------- lease: only one tick at a time ----------
-async function acquire(ms: number): Promise<boolean> {
-  await q(`insert into settings (key, value) values ('lease', to_jsonb(0::bigint)) on conflict do nothing`);
-  const row = await one(
-    `update settings set value = to_jsonb($1::bigint) where key = 'lease' and (value)::bigint < $2::bigint returning key`,
-    [Date.now() + ms, Date.now()],
-  );
-  return !!row;
-}
-async function release() {
-  await q(`update settings set value = to_jsonb(0::bigint) where key = 'lease'`);
-}
-
 export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[] };
 
 export async function tick(opts: { questionId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
@@ -76,7 +70,8 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
   const settings = await getSettings();
   if (settings.paused && !opts.force) return { ...report, skipped: '已暂停' };
   const budget = opts.budgetMs ?? TICK_BUDGET_MS;
-  if (!(await acquire(budget + 60_000))) return { ...report, skipped: '上一轮还在跑' };
+  // The lease outlives the function limit, so a slow tick is never joined by the next cron call.
+  if (!(await acquire(RUN_LIMIT_MS + 30_000))) return { ...report, skipped: '上一轮还在跑' };
   const started = Date.now();
   try {
     const roundsSoFar = await counter('rounds');
@@ -101,6 +96,8 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
         break;
       }
       const n = await counter('rounds', 1);
+      // Stop harness tests that reached their round count, and start queued ones, between rounds.
+      await runTests(settings).catch((error) => report.errors.push(`harness 实测记账失败：${String((error as Error).message ?? error)}`));
       if (n % settings.evolveEvery === 0) {
         try {
           report.evolved = await evolve(settings);
@@ -112,8 +109,9 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
     }
   } finally {
     await release();
+    // In finally, so a tick that stopped after harness work still records its errors.
+    if (report.errors.length) await logEvent('error', report.errors.join('；'));
   }
-  if (report.errors.length) await logEvent('error', report.errors.join('；'));
   return report;
 }
 
@@ -126,7 +124,9 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   const roll = Math.random();
   if (roll < 0.4) {
     // The weakest questions for the production baseline get replayed so changes show up where they matter.
-    return one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
+    // Until something has been played (a fresh database) there is nothing to replay: fall through to the least played.
+    const weak = await one<Question>(`select * from questions where status = 'active' and runs > 0 order by coalesce(avg_score, 0) asc, random() limit 1`);
+    if (weak) return weak;
   }
   if (roll < 0.55) return one<Question>(`select * from questions where status = 'active' and priority > 0 order by random() limit 1`)
     .then((x) => x ?? one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`));
@@ -170,33 +170,67 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   const { today, tomorrow } = chinaDates();
   const system = contestantSystem(question.locale === 'zh' ? prompt.text_zh : prompt.text_en, today, tomorrow);
   const transcript: { role: 'user' | 'assistant'; content: string }[] = [];
-  let latency = 0, inTok = 0, outTok = 0;
+  let latency = 0, inTok = 0, outTok = 0, reasoning = 0, cached = 0;
+  const firsts: number[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     const reply = await callModel({
-      model: contestant.model, thinking: contestant.thinking, purpose: 'answer', maxOutputTokens: 2048,
+      model: contestant.model, thinking: contestant.thinking, depth: contestant.depth, purpose: 'answer', maxOutputTokens: 2048,
       system, messages: transcript as ModelMessage[],
       context: { ...question, turnIndex: i, model: contestant.model },
     });
     transcript.push({ role: 'assistant', content: reply.text });
     latency += reply.latencyMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
+    reasoning += reply.reasoningTokens; cached += reply.cachedTokens;
+    if (reply.firstTokenMs !== null) firsts.push(reply.firstTokenMs);
   }
-  return { transcript, latency, inTok, outTok };
+  // latency is the whole conversation; per turn is what one reply takes, comparable across one- and multi-turn questions.
+  const turns = question.turns.length;
+  const firstToken = firsts.length ? Math.round(firsts.reduce((a, b) => a + b, 0) / firsts.length) : null;
+  return { transcript, latency, inTok, outTok, reasoning, cached, turns, turnMs: Math.round(latency / Math.max(1, turns)), firstToken };
 }
 
 type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: string; fact_issue?: string } & Record<string, unknown>;
 
 export async function runRound(question: Question, settings: Settings): Promise<string> {
-  // The production group plays every round; reference models take turns, least-played first.
-  // Contestants whose provider key is not set sit out instead of failing.
-  const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => available(c.model));
+  // The production group plays every round; reference models take turns, least-played first. Contestants whose
+  // provider key is not set, whose model has used its daily call limit, or whose model is paused after repeated
+  // failures (no balance, not activated) sit out instead of taking a seat only to fail.
+  const used = await callsToday();
+  const paused = await pausedModels();
+  const underLimit = (model: string) => (used.get(model) ?? 0) < callLimit(model, settings);
+  const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
+  const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => playable(c.model));
   const ref = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
-     where c.enabled and c.grp <> 'prod' group by c.id order by count(a.id) asc, random()`,
-  )).filter((c) => available(c.model)).slice(0, settings.refPerRound);
-  const contestants = [...prod, ...ref].slice(0, LABELS.length);
+     where c.enabled and c.grp = 'ref' group by c.id order by count(a.id) asc, random()`,
+  )).filter((c) => playable(c.model)).slice(0, settings.refPerRound);
+  // Trials (format / thinking depth) take turns the same way; each brings its baseline into the round, so every
+  // trial answer has a same-question, same-jury baseline answer to be compared with. Trials share each model's
+  // daily call limit with the live Lio and the references (the live model's depth trials share the live limit), so they sit out once
+  // their model or their baseline's model has used TRIAL_SHARE of it: the rest of the day is kept for those.
+  const underTrialShare = (model: string) => !paused.has(model) && (used.get(model) ?? 0) < callLimit(model, settings) * TRIAL_SHARE;
+  const trials = (await q<Contestant>(
+    `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
+     where c.enabled and c.grp = 'trial' group by c.id order by count(a.id) asc, random()`,
+  )).filter((c) => available(c.model) && underTrialShare(c.model)).slice(0, settings.trialPerRound ?? 0);
+  // Seats: production first, then each trial with its baseline, then references fill what is left. With many
+  // production prompt variants the references alone used to fill all 16 seats and the trials never played.
+  const playing = [...prod];
+  const seat = (c: Contestant) => { if (!playing.some((p) => p.id === c.id)) playing.push(c); };
+  for (const t of trials) {
+    const base = playing.find((c) => c.id === t.baseline) ?? ref.find((c) => c.id === t.baseline)
+      ?? (t.baseline ? await one<Contestant>(`select * from contestants where id = $1 and enabled`, [t.baseline]) : undefined);
+    if (!base || !available(base.model) || !underTrialShare(base.model)) continue; // no baseline to compare with: the trial sits this round out
+    const needed = (playing.some((c) => c.id === base.id) ? 0 : 1) + 1;
+    if (playing.length + needed > LABELS.length) break;
+    seat(base); seat(t);
+  }
+  for (const r of ref) if (playing.length < LABELS.length) seat(r);
+  const contestants = playing.slice(0, LABELS.length);
   if (!contestants.length) throw new Error('没有启用的选手');
-  const judges = pickJudges(settings);
+  // Paused judges and judges at their daily limit would only fail; the others are drawn from different providers.
+  const judges = pickJudges({ ...settings, judges: settings.judges.filter((m) => playable(m)) });
   const roundId = newId('r');
   await q(`insert into rounds (id, question_id, status) values ($1, $2, 'running')`, [roundId, question.id]);
   const labels = shuffle(LABELS.slice(0, contestants.length));
@@ -209,11 +243,14 @@ export async function runRound(question: Question, settings: Settings): Promise<
       if (!prompt) throw new Error(`缺少提示词 ${c.prompt_id}`);
       const r = await playOne(c, prompt, question);
       const finalText = r.transcript[r.transcript.length - 1].content;
-      const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText);
+      const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText,
+        promptForbids(question.locale === 'zh' ? prompt.text_zh : prompt.text_en));
       await q(
-        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate)
-         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12)`,
-        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks)],
+        `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate, format_stats,
+           turns, turn_ms, first_token_ms, reasoning_tokens, cached_tokens)
+         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18)`,
+        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json(formatStats(finalText, question.locale)),
+          r.turns, r.turnMs, r.firstToken, r.reasoning, r.cached],
       );
       return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true };
     } catch (error) {
@@ -250,9 +287,9 @@ export async function runRound(question: Question, settings: Settings): Promise<
       for (const item of parsed.answers ?? []) {
         const target = visible.find((v) => v.label === item.label);
         if (!target) continue;
-        const dims = Object.fromEntries(DIMENSIONS.map((d) => [d.key, Math.max(1, Math.min(4, Number(item[d.key]) || 1))]));
-        const mean = Object.values(dims).reduce((s, v) => s + v, 0) / DIMENSIONS.length;
-        const overall = ((mean - 1) / 3) * 100;
+        const scored = scoreDims(item);
+        if (!scored) continue;
+        const { dims, overall } = scored;
         await q(
           `insert into answer_scores (answer_id, judge_model, dims, verdict, reason, quote, fact_issue, overall) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8)
            on conflict (answer_id, judge_model) do nothing`,
@@ -295,7 +332,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
     [roundId, spread, reasons.length > 0, reasons.join('、') || null]);
 
   const baseline = await one<{ composite: number }>(
-    `select composite from answers where round_id = $1 and contestant_id = 'lio-flash'`, [roundId]);
+    `select composite from answers where round_id = $1 and contestant_id = $2`, [roundId, LIVE_ID]);
   await q(
     `update questions set runs = runs + 1,
        avg_score = case when $2::double precision is null then avg_score
@@ -309,11 +346,11 @@ export async function runRound(question: Question, settings: Settings): Promise<
 export async function leaderboard(windowRounds = 60) {
   return q<{
     id: string; label: string; model: string; thinking: boolean; grp: string; generation: number; enabled: boolean;
-    protected: boolean; recommended: boolean; prompt_id: string; n: number; errors: number; composite: number | null;
+    protected: boolean; recommended: boolean; prompt_id: string; harness_item: string | null; n: number; errors: number; composite: number | null;
     jury: number | null; rules: number | null; wins: number; losses: number;
   }>(
     `with recent as (select id from rounds where status = 'done' order by created_at desc limit $1)
-     select c.id, c.label, c.model, c.thinking, c.grp, c.generation, c.enabled, c.protected, c.recommended, c.prompt_id,
+     select c.id, c.label, c.model, c.thinking, c.grp, c.generation, c.enabled, c.protected, c.recommended, c.prompt_id, c.harness_item,
        count(a.id)::int as n, count(a.error)::int as errors, avg(a.composite) as composite, avg(a.jury_score) as jury,
        avg(a.rule_rate) as rules, coalesce(sum(a.wins), 0)::int as wins, coalesce(sum(a.losses), 0)::int as losses
      from contestants c left join answers a on a.contestant_id = c.id and a.round_id in (select id from recent)
@@ -323,7 +360,8 @@ export async function leaderboard(windowRounds = 60) {
 }
 
 export async function evolve(settings: Settings): Promise<string | null> {
-  const board = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && c.n >= settings.minRoundsForChampion && c.composite !== null);
+  // Harness tests play in the production group but are not candidates to evolve from.
+  const board = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && !c.harness_item && c.n >= settings.minRoundsForChampion && c.composite !== null);
   if (!board.length) {
     await logEvent('evolve', `跳过：上线组还没有选手跑满 ${settings.minRoundsForChampion} 轮`);
     return null;
@@ -373,8 +411,8 @@ export async function evolve(settings: Settings): Promise<string | null> {
   const generation = (parent?.generation ?? 0) + 1;
   const contestantId = newId('v');
   await q(
-    `insert into contestants (id, label, model, thinking, prompt_id, grp, generation, parent_id) values ($1,$2,$3,$4,$5,'prod',$6,$7)`,
-    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, champion.model, champion.thinking, promptId, generation, champion.id],
+    `insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id) values ($1,$2,$3,$4,$5,$6,'prod',$7,$8)`,
+    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, champion.model, champion.thinking, parent?.depth ?? null, promptId, generation, champion.id],
   );
   // Keep at most maxProdVariants evolved prod contestants: retire the weakest one that has had a fair run.
   const variants = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && !c.protected && c.generation > 0);

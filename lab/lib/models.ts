@@ -1,22 +1,30 @@
 // Every model call goes through here: the daily cap, the failure breaker and the usage counter apply to all
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
-import { generateText, type ModelMessage } from 'ai';
-import { envFlag } from './config';
-import { languageModel, providerReady, providerStatus } from './providers';
+import { APICallError, generateText, streamText, type LanguageModelUsage, type ModelMessage } from 'ai';
+import { callLimit, envFlag } from './config';
+import { languageModel, providerReady, providerStatus, type Depth } from './providers';
 import { getSettings, q } from './db';
 import { fakeReply, type Purpose } from './fake';
+import { repairJson } from './json-repair';
 
 export type CallInput = {
   model: string;
   system: string;
   messages: ModelMessage[];
   thinking?: boolean; // undefined: the model's own default
+  depth?: Depth | null; // thinking depth trial; wins over `thinking` when set
   maxOutputTokens?: number;
+  timeoutMs?: number; // default 150 s; harness analysis gets longer, it runs in its own 800 s function
   purpose: Purpose;
   context?: unknown; // only read by the fake models
 };
 
-export type CallResult = { text: string; inputTokens: number; outputTokens: number; latencyMs: number };
+export type CallResult = {
+  text: string; inputTokens: number; outputTokens: number; latencyMs: number;
+  firstTokenMs: number | null; // until the first answer text arrived; only measured for streamed calls (answers)
+  reasoningTokens: number; // part of outputTokens
+  cachedTokens: number; // part of inputTokens
+};
 
 export class ModelUnavailable extends Error {}
 
@@ -40,6 +48,18 @@ function today(): string {
   return new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
 }
 
+/** Calls each model has made today (Asia/Shanghai), for callers that want to stay under the daily limit. */
+export async function callsToday(): Promise<Map<string, number>> {
+  const rows = await q<{ model: string; calls: number }>(`select model, calls from usage where day = $1`, [today()]);
+  return new Map(rows.map((r) => [r.model, Number(r.calls)]));
+}
+
+/** Models paused after repeated failures (no balance, not activated, timeouts) until their pause ends. */
+export async function pausedModels(): Promise<Set<string>> {
+  const rows = await q<{ model: string }>(`select model from model_health where disabled_until > now()`);
+  return new Set(rows.map((r) => r.model));
+}
+
 async function admit(model: string) {
   const settings = await getSettings();
   const health = (await q<{ disabled_until: string | null }>(`select disabled_until from model_health where model = $1`, [model]))[0];
@@ -47,7 +67,8 @@ async function admit(model: string) {
     throw new ModelUnavailable(`${model} 连续失败，暂停到 ${new Date(health.disabled_until).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai' })}`);
   }
   const used = (await q<{ calls: number }>(`select calls from usage where day = $1 and model = $2`, [today(), model]))[0];
-  if ((used?.calls ?? 0) >= settings.dailyCallLimit) throw new ModelUnavailable(`${model} 今天已达 ${settings.dailyCallLimit} 次上限`);
+  const limit = callLimit(model, settings);
+  if ((used?.calls ?? 0) >= limit) throw new ModelUnavailable(`${model} 今天已达 ${limit} 次上限`);
 }
 
 async function record(model: string, ok: boolean, inputTokens = 0, outputTokens = 0, error?: string) {
@@ -78,32 +99,84 @@ export async function callModel(input: CallInput): Promise<CallResult> {
     let result: CallResult;
     if (fakeMode()) {
       const text = await fakeReply(input);
-      result = { text, inputTokens: 0, outputTokens: 0, latencyMs: Date.now() - started };
+      const latencyMs = Date.now() - started;
+      result = {
+        // Rough token counts so cost and speed pages have something to show; not real usage.
+        text, inputTokens: Math.round((input.system.length + JSON.stringify(input.messages).length) / 3),
+        outputTokens: Math.round(text.length / 2), latencyMs, reasoningTokens: 0, cachedTokens: 0,
+        firstTokenMs: input.purpose === 'answer' ? Math.round(latencyMs * 0.3) : null,
+      };
     } else {
-      const chosen = languageModel(input.model, input.thinking);
-      const response = await generateText({
+      const chosen = languageModel(input.model, input.thinking, input.depth);
+      const maxOutputTokens = (input.maxOutputTokens ?? 4096) + chosen.reasoningHeadroom;
+      const request = {
         model: chosen.model,
         system: input.system,
         messages: input.messages,
-        maxOutputTokens: input.maxOutputTokens ?? 4096,
+        maxOutputTokens,
         ...(chosen.reasoning ? { reasoning: chosen.reasoning } : {}),
-        abortSignal: AbortSignal.timeout(150_000),
-      });
+        ...(chosen.providerOptions ? { providerOptions: chosen.providerOptions } : {}),
+        abortSignal: AbortSignal.timeout(input.timeoutMs ?? 150_000),
+      };
+      let text: string, usage: LanguageModelUsage, finish: string, firstTokenMs: number | null = null;
+      if (input.purpose === 'answer') {
+        // Answers stream, as the App's do, so the time to the first character is measured, not only the total.
+        const stream = streamText({ ...request, onError: () => {} });
+        text = '';
+        for await (const part of stream.fullStream) {
+          if (part.type === 'text-delta') {
+            if (firstTokenMs === null && part.text.trim()) firstTokenMs = Date.now() - started;
+            text += part.text;
+          } else if (part.type === 'error') {
+            throw part.error;
+          }
+        }
+        [usage, finish] = await Promise.all([stream.usage, stream.finishReason]);
+      } else {
+        const response = await generateText(request);
+        text = response.text; usage = response.usage; finish = response.finishReason;
+      }
+      if (!text.trim()) {
+        throw new Error(`empty reply (finish: ${finish}, ${usage.outputTokens ?? '?'} of ${maxOutputTokens} output tokens)`);
+      }
       result = {
-        text: response.text,
-        inputTokens: response.usage.inputTokens ?? 0,
-        outputTokens: response.usage.outputTokens ?? 0,
+        text,
+        inputTokens: usage.inputTokens ?? 0,
+        outputTokens: usage.outputTokens ?? 0,
         latencyMs: Date.now() - started,
+        firstTokenMs,
+        reasoningTokens: usage.outputTokenDetails?.reasoningTokens ?? 0,
+        cachedTokens: usage.inputTokenDetails?.cacheReadTokens ?? 0,
       };
     }
     if (!result.text.trim()) throw new Error('empty reply');
     await record(input.model, true, result.inputTokens, result.outputTokens);
     return result;
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
+    const message = describeError(error);
+    console.error(`[model] ${input.model} ${input.purpose} failed: ${message}`);
     await record(input.model, false, 0, 0, message);
     throw error;
   }
+}
+
+/** The HTTP status and the provider's own error code, so a failure says why (bad key, no access, quota, region…). */
+export function describeError(error: unknown): string {
+  let message = error instanceof Error ? error.message : String(error);
+  if (APICallError.isInstance(error)) {
+    let code = '';
+    try {
+      // Google sends a numeric code with a status string ({code: 400, status: 'INVALID_ARGUMENT'}).
+      const body = JSON.parse(error.responseBody ?? '') as { error?: { code?: string | number; type?: string; status?: string } };
+      code = String(body.error?.code || body.error?.type || '');
+      if (body.error?.status) code = code ? `${code} ${body.error.status}` : body.error.status;
+    } catch {
+      // not JSON
+    }
+    message = `HTTP ${error.statusCode ?? '?'}${code ? ` ${code}` : ''}: ${message}`;
+    if (code.startsWith('InvalidEndpointOrModel')) message = `${message}（火山方舟要用推理接入点：在 ARK_ENDPOINTS 里写 模型名=ep-…）`;
+  }
+  return message.replace(/sk-[\w*-]{6,}/g, 'sk-…').slice(0, 500);
 }
 
 /** The first JSON object in a model reply, tolerating code fences and text around it. */
@@ -112,8 +185,18 @@ export function parseJsonObject<T>(text: string): T {
   const body = fenced ? fenced[1] : text;
   const start = body.indexOf('{');
   const end = body.lastIndexOf('}');
-  if (start < 0 || end <= start) throw new Error('no JSON object in reply');
-  return JSON.parse(body.slice(start, end + 1)) as T;
+  if (start < 0) throw new Error('no JSON object in reply');
+  try {
+    if (end <= start) throw new Error('no closing brace in reply');
+    return JSON.parse(body.slice(start, end + 1)) as T;
+  } catch (error) {
+    // Unescaped quotes, raw line breaks, trailing commas or a cut-off reply: repair and try once more.
+    try {
+      return JSON.parse(repairJson(body.slice(start))) as T;
+    } catch {
+      throw error;
+    }
+  }
 }
 
 export function chinaDates() {

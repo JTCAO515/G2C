@@ -1,10 +1,13 @@
 // One SQL entry for both places the lab runs: Neon Postgres on Vercel (DATABASE_URL) and an embedded
 // PGlite database on a laptop (lab/.data/pglite). Values that are objects go in as JSON text with ::jsonb.
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import snapshot from '../data/repo-snapshot.json';
-import { DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, type Settings } from './config';
+import {
+  DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
+} from './config';
+import { formatVariants, trialSeeds } from './trials';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -56,7 +59,56 @@ const SCHEMA = [
   `create table if not exists events (
     id bigserial primary key, at timestamptz not null default now(), kind text not null, message text not null,
     ref text)`,
+  // Harness reports: analysts read an evidence pack built from the rounds, a synthesizer merges their
+  // proposals into items, prompt-block items get a lab test, and JT decides each item before export.
+  `create table if not exists harness_reports (
+    id text primary key, status text not null, trigger text not null, round_mark int not null default 0,
+    window_rounds int not null default 0, evidence jsonb, evidence_md text, drafts jsonb, summary text,
+    synthesizer text, error text, created_at timestamptz not null default now(), finished_at timestamptz)`,
+  `create table if not exists harness_items (
+    id text primary key, report_id text not null, idx int not null, area text not null, title text not null,
+    problem text, evidence text, change jsonb, target jsonb, expected text, risk text, priority text,
+    confidence double precision, test text, supported_by jsonb, decision text not null default 'pending',
+    note text, decided_at timestamptz, test_status text not null default 'none', test_note text,
+    contestant_id text, prompt_id text, test_result jsonb, created_at timestamptz not null default now())`,
+  `alter table contestants add column if not exists harness_item text`,
+  `alter table harness_reports add column if not exists synth_errors jsonb`,
+  // What makes an item concrete: scope, steps, acceptance metric, looked-up example rounds, the block's current text.
+  `alter table harness_items add column if not exists details jsonb`,
+  // Indexes for the queries every page runs: recent rounds, answers by round and by contestant, the review queue.
+  `create index if not exists rounds_created_idx on rounds (created_at desc)`,
+  `create index if not exists rounds_question_idx on rounds (question_id, created_at desc)`,
+  `create index if not exists rounds_review_idx on rounds (created_at) where needs_review and not reviewed`,
+  `create index if not exists answers_round_idx on answers (round_id)`,
+  `create index if not exists answers_contestant_idx on answers (contestant_id, created_at desc)`,
+  `create index if not exists judgments_round_idx on judgments (round_id)`,
+  `create index if not exists reviews_round_idx on reviews (round_id)`,
+  `create index if not exists questions_status_idx on questions (status, runs)`,
+  `create index if not exists harness_items_report_idx on harness_items (report_id, idx)`,
+  // Format and thinking-depth trials (lib/trials.ts), question tags for imported batches, and per-answer format
+  // measurements (length, lists, headings, links, messages) for relating format to score.
+  `alter table questions add column if not exists tags jsonb not null default '[]'::jsonb`,
+  `alter table questions add column if not exists batch text`,
+  `alter table contestants add column if not exists depth text`,
+  `alter table contestants add column if not exists trial text`,
+  `alter table contestants add column if not exists baseline text`,
+  `alter table answers add column if not exists format_stats jsonb`,
+  // Speed and cost per answer: turns, average time per reply, average time to the first character (streamed),
+  // reasoning tokens (part of output_tokens) and cached input tokens (part of input_tokens).
+  `alter table answers add column if not exists turns int`,
+  `alter table answers add column if not exists turn_ms int`,
+  `alter table answers add column if not exists first_token_ms int`,
+  `alter table answers add column if not exists reasoning_tokens int`,
+  `alter table answers add column if not exists cached_tokens int`,
 ];
+
+// Changes whenever SCHEMA or the list of trial contestants changes, so a new deployment applies new statements and
+// adds new trials once, and every later cold start costs one query instead of one round trip per statement.
+const SCHEMA_VERSION = createHash('sha1')
+  .update(SCHEMA.join('\n'))
+  .update(trialSeeds().map((t) => t.id).join(','))
+  .update(snapshot.source_commit)
+  .digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
 
@@ -103,8 +155,15 @@ export function json(value: unknown): string {
 
 function ready(): Promise<void> {
   g.__labReady ??= (async () => {
+    const current = await raw(`select value from settings where key = 'schema'`).catch(() => []);
+    if (current[0]?.value === SCHEMA_VERSION) return;
     for (const statement of SCHEMA) await raw(statement);
     await seed();
+    await moveLiveToDeepSeek();
+    await seedTrials();
+    await followRepoPrompt();
+    await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
+               on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
     g.__labReady = undefined;
     throw error;
@@ -122,9 +181,9 @@ async function seed() {
   );
   for (const c of DEFAULT_CONTESTANTS) {
     await raw(
-      `insert into contestants (id, label, model, thinking, prompt_id, grp, protected) values ($1,$2,$3,$4,'p-baseline',$5,$6)
+      `insert into contestants (id, label, model, thinking, prompt_id, grp, protected, depth) values ($1,$2,$3,$4,'p-baseline',$5,$6,$7)
        on conflict (id) do nothing`,
-      [c.id, c.label, c.model, c.thinking, c.grp, !!c.protected],
+      [c.id, c.label, c.model, c.thinking, c.grp, !!c.protected, c.depth ?? null],
     );
   }
   for (const item of snapshot.questions) {
@@ -142,6 +201,110 @@ async function seed() {
   ]);
 }
 
+const MOVE_KEY = 'migration:live-deepseek-flash';
+// Answering models that leave the line-up on 2026-12-03 (JT): Gemini and ChatGPT only judge from now on, GLM is
+// retired, Doubao Lite was never activated, and the old live model's thinking variant and the DeepSeek Flash
+// reference duplicate the live model's own depth trials.
+const RETIRED_VENDORS = ['google', 'openai', 'zhipu'];
+const RETIRED_IDS = ['ref-doubao-lite', 'lio-flash-think', 'ref-deepseek-flash'];
+
+/**
+ * One time: the live Lio moves from Qwen 3.8 Flash to DeepSeek Flash (thinking low). Its answers so far move to
+ * a reference contestant of their own, so the new live scores start clean and the old ones stay comparable; the
+ * prompt variants and harness tests that ran on the old model stop, and harness tests still running start again
+ * on the new one. Answering models are cut to domestic ones and GLM leaves the settings.
+ */
+async function moveLiveToDeepSeek() {
+  if ((await raw(`select 1 from settings where key = $1`, [MOVE_KEY])).length) return;
+  const notes: string[] = [];
+  const live = (await raw(`select model, prompt_id from contestants where id = $1`, [LIVE_ID]))[0];
+  if (live && live.model !== PRODUCTION_MODEL) {
+    await raw(`insert into contestants (id, label, model, thinking, prompt_id, grp) select $2, $3, model, thinking, prompt_id, 'ref'
+               from contestants where id = $1 on conflict (id) do nothing`, [LIVE_ID, OLD_LIVE_ID, OLD_LIVE_LABEL]);
+    const [{ moved }] = await raw(`with m as (update answers set contestant_id = $2 where contestant_id = $1 returning 1)
+                                   select count(*)::int as moved from m`, [LIVE_ID, OLD_LIVE_ID]);
+    await raw(`update contestants set baseline = $2 where baseline = $1`, [LIVE_ID, OLD_LIVE_ID]);
+    await raw(`update contestants set baseline = $1 where id = 'lio-flash-think'`, [OLD_LIVE_ID]);
+    const requeued = await raw(
+      `update harness_items set test_status = 'queued', contestant_id = null, prompt_id = null, test_result = null,
+         test_note = '现役换成 DeepSeek Flash，重新排队实测' where test_status = 'running' returning id`);
+    const stopped = await raw(`update contestants set enabled = false where grp = 'prod' and id <> $1 and enabled returning id`, [LIVE_ID]);
+    await raw(`update contestants set model = $2, thinking = true, depth = $3, label = $4, enabled = true where id = $1`,
+      [LIVE_ID, PRODUCTION_MODEL, PRODUCTION_DEPTH, LIVE_LABEL]);
+    notes.push(`现役换成 ${PRODUCTION_MODEL}（思考 ${PRODUCTION_DEPTH}）；原现役 ${live.model} 的 ${moved} 条回答归到“${OLD_LIVE_LABEL}”`,
+      `停用旧模型上的提示词变体和 harness 实测选手 ${stopped.length} 个，${requeued.length} 条在测的 harness 建议重新排队`);
+  }
+  const off = await raw(
+    `update contestants set enabled = false where enabled and grp <> 'prod'
+       and (split_part(model, '/', 1) = any($1::text[]) or id = any($2::text[])) returning label`, [RETIRED_VENDORS, RETIRED_IDS]);
+  if (off.length) notes.push(`停用 ${off.length} 个选手：${off.map((r) => r.label).join('、')}`);
+  const row = (await raw(`select value from settings where key = 'main'`))[0];
+  if (row) {
+    const current = row.value as Settings;
+    const keep = (list: string[] | undefined, fallback: string[]) => {
+      const kept = (list ?? fallback).filter((m) => !m.startsWith('zhipu/'));
+      return kept.length ? kept : fallback;
+    };
+    const next: Settings = {
+      ...current,
+      judges: DEFAULT_SETTINGS.judges,
+      generators: keep(current.generators, DEFAULT_SETTINGS.generators),
+      reflectors: keep(current.reflectors, DEFAULT_SETTINGS.reflectors),
+      analysts: keep(current.analysts, DEFAULT_SETTINGS.analysts),
+      synthesizers: keep(current.synthesizers, DEFAULT_SETTINGS.synthesizers),
+      trialPerRound: Math.max(current.trialPerRound ?? 0, DEFAULT_SETTINGS.trialPerRound),
+    };
+    await raw(`update settings set value = $1::jsonb where key = 'main'`, [json(next)]);
+    notes.push(`裁判池改为 ${next.judges.join('、')}（不含 DeepSeek，才能给现役打分）；出题、提案、分析、汇总里去掉智谱`);
+  }
+  await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [MOVE_KEY]);
+  if (notes.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [notes.join('。')]);
+}
+
+/**
+ * When a deploy carries a newer repo prompt (lab/data/repo-snapshot.json, refreshed with scripts/sync_repo.py after
+ * a prompt change lands on main), it becomes a prompt of its own and every enabled contestant that was on the
+ * previous repo prompt (the live Lio, the references, the depth trials) moves to it. Earlier answers keep the
+ * prompt they were given, so the change shows as a step on the pages rather than rewriting history.
+ */
+async function followRepoPrompt() {
+  const p = snapshot.prompts as Record<string, string>;
+  let id = (await raw(`select id from prompts where author = 'repo' and text_zh = $1 and text_en = $2 order by created_at desc limit 1`,
+    [p.zh_flat, p.en_flat]))[0]?.id as string | undefined;
+  if (!id) {
+    const parent = (await raw(`select id from prompts where author = 'repo' order by created_at desc limit 1`))[0]?.id ?? null;
+    id = `p-repo-${snapshot.source_commit.slice(0, 8)}`;
+    await raw(`insert into prompts (id, parent_id, text_zh, text_en, author, rationale) values ($1,$2,$3,$4,'repo',$5) on conflict (id) do nothing`,
+      [id, parent, p.zh_flat, p.en_flat, `现役 Lio 回答提示词（仓库 ${snapshot.source_commit.slice(0, 8)}，flat 版式）`]);
+  }
+  const moved = await raw(
+    `update contestants set prompt_id = $1 where enabled and prompt_id <> $1
+       and prompt_id in (select id from prompts where author = 'repo') returning label`, [id]);
+  if (moved.length) await raw(`insert into events (kind, message) values ('seed', $1)`,
+    [`现役提示词更新为仓库 ${snapshot.source_commit.slice(0, 8)}（${id}）：${moved.length} 个选手改用新版（${moved.map((r) => r.label).join('、')}）`]);
+}
+
+/** Adds the trial prompts and contestants that are missing; never changes ones already there (JT may disable them). */
+async function seedTrials() {
+  const added: string[] = [];
+  for (const f of formatVariants()) {
+    await raw(`insert into prompts (id, text_zh, text_en, author, rationale) values ($1,$2,$3,'trial',$4) on conflict (id) do nothing`,
+      [f.promptId, f.zh, f.en, `格式实验：${f.label}。${f.note}`]);
+  }
+  for (const t of trialSeeds()) {
+    const rows = await raw(
+      `insert into contestants (id, label, model, thinking, prompt_id, grp, depth, trial, baseline)
+       values ($1,$2,$3,$4,$5,'trial',$6,$7,$8) on conflict (id) do nothing returning id`,
+      [t.id, t.label, t.model, t.thinking, t.promptId, t.depth, t.trial, t.baseline]);
+    if (rows.length) added.push(t.label);
+  }
+  if (added.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [`新增实验选手 ${added.length} 个：${added.join('、')}`]);
+  // A trial taken out of lib/trials.ts (for example a level the model rejects) stops playing; its answers stay.
+  const dropped = await raw(`update contestants set enabled = false where grp = 'trial' and enabled and not (id = any($1::text[])) returning label`,
+    [trialSeeds().map((t) => t.id)]);
+  if (dropped.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [`停用已移除的实验选手：${dropped.map((r) => r.label).join('、')}`]);
+}
+
 export async function getSettings(): Promise<Settings> {
   const row = await one<{ value: Partial<Settings> }>(`select value from settings where key = 'main'`);
   return { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
@@ -156,6 +319,19 @@ export async function saveSettings(patch: Partial<Settings>) {
 
 export async function logEvent(kind: string, message: string, ref?: string) {
   await q(`insert into events (kind, message, ref) values ($1, $2, $3)`, [kind, message, ref ?? null]);
+}
+
+/** A lease in the settings table, so only one call of a kind (the tick, a harness run) works at a time. */
+export async function acquire(ms: number, key = 'lease'): Promise<boolean> {
+  await q(`insert into settings (key, value) values ($1, to_jsonb(0::bigint)) on conflict do nothing`, [key]);
+  const row = await one(
+    `update settings set value = to_jsonb($1::bigint) where key = $3 and (value)::bigint < $2::bigint returning key`,
+    [Date.now() + ms, Date.now(), key],
+  );
+  return !!row;
+}
+export async function release(key = 'lease') {
+  await q(`update settings set value = to_jsonb(0::bigint) where key = $1`, [key]);
 }
 
 export const invariants: string[] = snapshot.invariants;

@@ -1,16 +1,19 @@
 import { getSettings, q, sourceCommit } from '@/lib/db';
+import { callLimit } from '@/lib/config';
 import { keyStatus } from '@/lib/models';
 import { updateSettings } from '../../actions';
 import { when } from '../../ui';
 
 export default async function SettingsPage() {
-  const settings = await getSettings();
   const keys = keyStatus();
-  const usage = await q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
+  const [settings, usage, health] = await Promise.all([
+    getSettings(),
+    q<{ model: string; calls: number; failures: number; input_tokens: string; output_tokens: string }>(
     `select model, calls, failures, input_tokens, output_tokens from usage
-     where day = (now() at time zone 'Asia/Shanghai')::date order by calls desc`);
-  const health = await q<{ model: string; consecutive_failures: number; disabled_until: string | null; last_error: string | null }>(
-    `select * from model_health where consecutive_failures > 0 order by consecutive_failures desc`);
+     where day = (now() at time zone 'Asia/Shanghai')::date order by calls desc`),
+    q<{ model: string; consecutive_failures: number; disabled_until: string | null; last_error: string | null }>(
+    `select * from model_health where consecutive_failures > 0 order by consecutive_failures desc`),
+  ]);
   return (
     <>
       <h1>设置</h1>
@@ -42,11 +45,23 @@ export default async function SettingsPage() {
         <div className="row">
           <label className="field">每轮几位裁判<input type="number" name="judgesPerRound" defaultValue={settings.judgesPerRound} /></label>
           <label className="field">每轮几个参照组选手<input type="number" name="refPerRound" defaultValue={settings.refPerRound} /></label>
-          <label className="field">每个模型每天最多调用<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
+          <label className="field">每轮几个格式/思考实验选手（会带上各自的基线）<input type="number" name="trialPerRound" defaultValue={settings.trialPerRound} /></label>
+          <label className="field">每个模型每天最多调用（实验选手最多用其中 70%）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
+          <label className="field">现役模型每天最多调用（上线组每轮都上，单独计）<input type="number" name="liveCallLimit" defaultValue={settings.liveCallLimit} /></label>
           <label className="field">每几轮提一版新提示词<input type="number" name="evolveEvery" defaultValue={settings.evolveEvery} /></label>
           <label className="field">每几轮出一批新题<input type="number" name="generateEvery" defaultValue={settings.generateEvery} /></label>
           <label className="field">模型出题保有量<input type="number" name="generatedPoolTarget" defaultValue={settings.generatedPoolTarget} /></label>
           <label className="field">上线组最多几个变体<input type="number" name="maxProdVariants" defaultValue={settings.maxProdVariants} /></label>
+        </div>
+        <h3 style={{ margin: '6px 0 0' }}>Harness 报告</h3>
+        <label className="field">分析模型（每份报告从不同厂商里抽几位，各自独立出方案）<textarea name="analysts" defaultValue={settings.analysts.join('\n')} /></label>
+        <label className="field">汇总模型（尽量选和分析师不同厂商的一位）<textarea name="synthesizers" defaultValue={settings.synthesizers.join('\n')} /></label>
+        <div className="row">
+          <label className="field">每份报告几位分析师<input type="number" name="analystsPerReport" defaultValue={settings.analystsPerReport} /></label>
+          <label className="field">每几轮写一份报告<input type="number" name="harnessEvery" defaultValue={settings.harnessEvery} /></label>
+          <label className="field">证据包覆盖最近几轮<input type="number" name="harnessWindow" defaultValue={settings.harnessWindow} /></label>
+          <label className="field">提示词实测跑几轮<input type="number" name="harnessTestRounds" defaultValue={settings.harnessTestRounds} /></label>
+          <label className="field">同时实测几条（0 = 不实测）<input type="number" name="maxHarnessTests" defaultValue={settings.maxHarnessTests} /></label>
         </div>
         <div><button className="primary" type="submit">保存</button></div>
       </form>
@@ -56,7 +71,7 @@ export default async function SettingsPage() {
         <thead><tr><th>模型</th><th className="num">调用</th><th className="num">失败</th><th className="num">输入 token</th><th className="num">输出 token</th></tr></thead>
         <tbody>
           {usage.map((u) => (
-            <tr key={u.model}><td>{u.model}</td><td className="num">{u.calls} / {settings.dailyCallLimit}</td><td className="num">{u.failures}</td><td className="num">{Number(u.input_tokens).toLocaleString()}</td><td className="num">{Number(u.output_tokens).toLocaleString()}</td></tr>
+            <tr key={u.model}><td>{u.model}</td><td className="num">{u.calls} / {callLimit(u.model, settings)}</td><td className="num">{u.failures}</td><td className="num">{Number(u.input_tokens).toLocaleString()}</td><td className="num">{Number(u.output_tokens).toLocaleString()}</td></tr>
           ))}
           {!usage.length && <tr><td colSpan={5} className="muted">今天还没有调用。</td></tr>}
         </tbody>

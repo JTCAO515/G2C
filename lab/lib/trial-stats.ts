@@ -1,0 +1,95 @@
+// Numbers for the trials page, kept free of the database so they can be tested. A trial is compared with its
+// baseline only on rounds where both answered the same question in front of the same jury (paired differences).
+
+// When a trial counts as better than its baseline. Paired differences come from rounds where both answered.
+export const TRIAL_RULES = {
+  minPairs: 20, // fewer paired rounds: "样本不足"
+  adoptDelta: 3, // composite points the trial must gain on average…
+  // …with the 95 % interval of the paired difference above zero, and these limits on the side effects:
+  maxAccuracyDrop: 0.1, // the 准确靠谱 dimension (1–4) may not fall by more than this
+  maxExtraSeconds: 3, // average extra latency per answer
+  maxCostRatio: 2, // output tokens may at most double unless the gain is at least twice adoptDelta
+};
+
+export type Pair = {
+  trial: string; scenario: string; locale: string;
+  tc: number; bc: number; // composite 0–100
+  tr: number | null; br: number | null; // rule pass rate 0–1
+  tl: number | null; bl: number | null; // latency ms
+  to: number | null; bo: number | null; // output tokens
+  tdims: Record<string, number>; bdims: Record<string, number>; // jury mean per dimension, 1–4
+};
+
+export type Verdict = 'insufficient' | 'adopt' | 'costly' | 'worse' | 'same';
+export const VERDICT_TEXT: Record<Verdict, [string, string]> = {
+  insufficient: ['样本不足', ''],
+  adopt: ['建议采用', 'good'],
+  costly: ['更好但代价超标', 'warn'],
+  worse: ['更差', 'bad'],
+  same: ['无明显差异', ''],
+};
+
+const mean = (xs: number[]) => (xs.length ? xs.reduce((s, v) => s + v, 0) / xs.length : null);
+
+export type TrialSummary = {
+  n: number; delta: number | null; low: number | null; high: number | null; winRate: number | null;
+  dims: Record<string, number | null>; rules: number | null; extraSeconds: number | null; tokenRatio: number | null;
+  byScenario: Record<string, { n: number; delta: number }>; verdict: Verdict; why: string;
+};
+
+export function summarize(pairs: Pair[], dimKeys: string[]): TrialSummary {
+  const d = pairs.map((p) => p.tc - p.bc);
+  const n = d.length;
+  const delta = mean(d);
+  let low: number | null = null, high: number | null = null;
+  if (n >= 2 && delta !== null) {
+    const sd = Math.sqrt(d.reduce((s, v) => s + (v - delta) ** 2, 0) / (n - 1));
+    const half = 1.96 * sd / Math.sqrt(n);
+    low = delta - half; high = delta + half;
+  }
+  const dims: Record<string, number | null> = {};
+  for (const k of dimKeys) dims[k] = mean(pairs.filter((p) => p.tdims[k] != null && p.bdims[k] != null).map((p) => p.tdims[k] - p.bdims[k]));
+  const rules = mean(pairs.filter((p) => p.tr != null && p.br != null).map((p) => (p.tr! - p.br!) * 100));
+  const extra = mean(pairs.filter((p) => p.tl != null && p.bl != null).map((p) => (p.tl! - p.bl!) / 1000));
+  const tokPairs = pairs.filter((p) => p.to != null && p.bo != null && p.bo > 0);
+  const tokenRatio = tokPairs.length ? tokPairs.reduce((s, p) => s + p.to!, 0) / tokPairs.reduce((s, p) => s + p.bo!, 0) : null;
+  const byScenario: Record<string, { n: number; delta: number }> = {};
+  for (const p of pairs) {
+    const cell = (byScenario[p.scenario] ??= { n: 0, delta: 0 });
+    cell.delta = (cell.delta * cell.n + (p.tc - p.bc)) / (cell.n + 1);
+    cell.n++;
+  }
+  const winRate = n ? d.filter((v) => v > 0).length / n : null;
+  const R = TRIAL_RULES;
+  let verdict: Verdict;
+  let why: string;
+  if (n < R.minPairs) {
+    verdict = 'insufficient'; why = `配对 ${n} / ${R.minPairs} 轮`;
+  } else if (high !== null && high < 0) {
+    verdict = 'worse'; why = '95% 区间整体低于基线';
+  } else if (delta !== null && low !== null && delta >= R.adoptDelta && low > 0) {
+    const problems: string[] = [];
+    if ((dims.accuracy ?? 0) < -R.maxAccuracyDrop) problems.push(`准确靠谱降 ${(-dims.accuracy!).toFixed(2)}`);
+    if ((extra ?? 0) > R.maxExtraSeconds) problems.push(`每次多 ${extra!.toFixed(1)} 秒`);
+    if ((tokenRatio ?? 1) > R.maxCostRatio && delta < 2 * R.adoptDelta) problems.push(`输出 token ${tokenRatio!.toFixed(1)} 倍`);
+    verdict = problems.length ? 'costly' : 'adopt';
+    why = problems.length ? problems.join('，') : `平均高 ${delta.toFixed(1)} 分，区间在 0 以上`;
+  } else {
+    verdict = 'same'; why = delta === null ? '' : `平均 ${delta >= 0 ? '+' : ''}${delta.toFixed(1)} 分，未达到采用门槛`;
+  }
+  return { n, delta, low, high, winRate, dims, rules, extraSeconds: extra, tokenRatio, byScenario, verdict, why };
+}
+
+// Length buckets for "how long is best", in the units the checks count (Chinese characters / English words).
+export const LENGTH_BUCKETS: Record<string, number[]> = { zh: [80, 150, 300, 500, 800], en: [50, 90, 180, 300, 500] };
+
+export function bucketOf(units: number, locale: string): string {
+  const edges = LENGTH_BUCKETS[locale] ?? LENGTH_BUCKETS.en;
+  for (let i = 0; i < edges.length; i++) if (units < edges[i]) return i === 0 ? `<${edges[0]}` : `${edges[i - 1]}–${edges[i]}`;
+  return `≥${edges[edges.length - 1]}`;
+}
+
+export function bucketLabels(locale: string): string[] {
+  const edges = LENGTH_BUCKETS[locale] ?? LENGTH_BUCKETS.en;
+  return [`<${edges[0]}`, ...edges.slice(1).map((e, i) => `${edges[i]}–${e}`), `≥${edges[edges.length - 1]}`];
+}

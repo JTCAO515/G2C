@@ -1,30 +1,37 @@
-import Link from 'next/link';
 import { passwordRequired, requireAuth } from '@/lib/auth';
 import { getSettings, one } from '@/lib/db';
 import { keyStatus } from '@/lib/models';
 import { logout } from '../actions';
+import { NavLinks, type NavItem } from '../nav-links';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 300;
+export const maxDuration = 800; // the run buttons play rounds in the background of these requests
 
 export default async function LabLayout({ children }: { children: React.ReactNode }) {
   await requireAuth();
-  const settings = await getSettings();
+  const [settings, queue] = await Promise.all([
+    getSettings(),
+    one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`),
+  ]);
   const keys = keyStatus();
-  const queue = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
+  const nav: NavItem[] = [
+    { href: '/', label: '总览', hint: '运行状况与排行' },
+    { href: '/review', label: `抽查${queue?.n ? `（${queue.n}）` : ''}`, hint: '待人工复核的对战' },
+    { href: '/questions', label: '题库', hint: '题目、出题与批量导入' },
+    { href: '/contestants', label: '选手', hint: '选手配置与提示词版本' },
+    { href: '/routing', label: '模型路由', hint: '各题型的模型表现' },
+    { href: '/speed', label: '速度与费用', hint: '各模型的首字、单轮耗时与单次费用' },
+    { href: '/trials', label: '回答格式', hint: '格式与思考深度的配对实验' },
+    { href: '/decision', label: '意图识别', hint: 'Jev 等意图模型评测' },
+    { href: '/harness', label: 'Harness', hint: 'Harness 诊断报告' },
+    { href: '/criteria', label: '评分', hint: '评分规则与裁判提示词' },
+    { href: '/settings', label: '设置', hint: '密钥、额度与运行参数' },
+  ];
   return (
     <>
       <header className="top">
         <span className="brand">Lio Lab</span>
-        <nav>
-          <Link href="/">总览</Link>
-          <Link href="/review">抽查{queue?.n ? `（${queue.n}）` : ''}</Link>
-          <Link href="/questions">题库与出题</Link>
-          <Link href="/contestants">选手与提示词</Link>
-          <Link href="/routing">模型选型</Link>
-          <Link href="/criteria">评分标准</Link>
-          <Link href="/settings">设置</Link>
-        </nav>
+        <NavLinks items={nav} />
         <span className="status">
           {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
           {settings.paused ? <span className="tag warn">已暂停</span> : <span className="tag good">自动运行中</span>}

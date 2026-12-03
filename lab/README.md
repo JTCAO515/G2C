@@ -23,6 +23,17 @@
 
 现役提示词和题库来自仓库快照 `data/repo-snapshot.json`，由 `python3 -B lab/scripts/sync_repo.py`（在仓库根目录运行）生成，记着来源提交。
 
+## Harness 诊断
+
+“Harness 诊断”页把对战数据变成给 G2C 仓库的改进单。工作台不改产品代码，改进单由 JT 决定后交给 Claude 实现。
+
+1. 每 40 轮（设置页可改），或点“现在生成报告”：把最近 150 轮整理成证据包，包括选手总表（分数、延迟、token）、按题型和语言的现役与最强参照差距、五个评审维度、代码检查失败率、现役最低分题（附评审理由和同题最高分回答）、事实疑点、同模型其他配置的配对比较、JT 的要求和抽查，以及之前报告的决定。
+2. 三位不同厂商的分析模型各自读证据包和 harness 地图，独立提方案，范围包括提示词块、工具、回答结构、流程、路由、记忆和安全。每条方案要写证据、具体改动、目标文件、预期、风险和验证方法。之后由另一家的汇总模型去重、排序，写成报告。分析和汇总分两次运行，各占一次函数调用。
+3. 改提示词块的方案（替换某块，或在某块后追加）自动生成一个测试选手：现役模型加改过一块的现役提示词。它在上线组里跑 20 轮，记录和现役同轮配对的平均分差。底线块只能追加不能替换。工作台不跑的块（工具、版式等）标为“只能在仓库里验证”。
+4. JT 逐条选“采纳 / 待定 / 不采纳”，可以写备注。“导出给 Claude”生成 Markdown，包含实现说明、采纳的条目（含改动原文、当前文字、实测结果）、不采纳的清单和证据包。可以在页面上复制，也可以从 `/api/harness/<id>` 取原文。
+
+harness 地图 `data/harness-snapshot.json` 由 `python3 -B lab/scripts/sync_harness.py` 生成，内容是 `lio_prompt.py` 的全部块（标出底线块和工作台在跑的块）和 harness 其他部件的文件清单。生成时会检查文件是否存在，以及块文字能否拼回 `repo-snapshot.json` 里的提示词。仓库改了提示词，先运行 `sync_repo.py`，再运行 `sync_harness.py`。
+
 ## 本机试用（不花钱）
 
 ```bash
@@ -39,9 +50,17 @@ LAB_FAKE_MODELS=1 npm run dev
 
 1. 新建 Vercel 项目，连这个仓库，Root Directory 设为 `lab`，Framework 选 Next.js。
 2. Storage → 加一个 Postgres（例如 Marketplace 里的 Neon），它会写入 `DATABASE_URL`。表在第一次访问时自动建好并灌入题库。
-3. Environment Variables：`LAB_PASSWORD`（必填）、`CRON_SECRET`（随机长串），以及六家的密钥：`DASHSCOPE_API_KEY`、`DEEPSEEK_API_KEY`、`ARK_API_KEY`、`ZHIPU_API_KEY`、`OPENAI_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY`（用哪家填哪家，设置页显示每家是否已配置）。
+3. Environment Variables：`LAB_PASSWORD`（必填）、`CRON_SECRET`（随机长串），以及六家的密钥：`DASHSCOPE_API_KEY`、`DEEPSEEK_API_KEY`、`ARK_API_KEY`、`ZHIPU_API_KEY`、`OPENAI_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY`（用哪家填哪家，设置页显示每家是否已配置）。豆包要先在火山方舟“在线推理”里为每个模型建推理接入点，再加 `ARK_ENDPOINTS`，写法 `doubao-seed-2-1-pro=ep-…,doubao-seed-2-1-lite=ep-…`（工作台里的模型名照旧，调用时换成接入点）。
 4. 部署。`vercel.json` 里的 Cron 每 5 分钟调一次 `/api/tick`（需要 Pro 套餐）；`lab/` 没变的提交跳过构建。
 5. 绑一个自己的域名：默认的 vercel.app 域名在中国大陆经常打不开。
+
+## 意图决策（Jev）页
+
+独立的一个 tab（`/decision`），回答一个问题：在 Lio 前面放一个只做判断的模型（TypeSafe Jev、百炼 `tongyi-intent-detect-v3`），能不能替掉每条消息都要跑的千问 intake，又不让回答变差。只用真模型，假模型模式下不运行；定时任务 `/api/decision/tick` 每 10 分钟一次，和主循环分开，有自己的暂停开关和每日上限。
+
+- **门卫测试**：各分类器（Jev、通义意图模型、千问 4 Max / 3.8 Flash 当分类器）判断同一批首条消息“要不要进规划流程”，和仓库现有规则（`CJ_LIO_SKIP_INTAKE`）比规划误跳、咨询跳过率、耗时、费用。题集 `data/decision-cases.json` 由 `python3 -B lab/scripts/sync_decision.py --root <main 检出>` 从 `eval/lio_intake_skip_eval.py` 生成，页面上也能加题。
+- **接入环节测试**：同一道 Lab 题、同一个回答模型，分别“直接回答”和“先由某个模型判意图、再带对应路线要求回答”，同一套三家盲评打分，看接入决策模型后分数、耗时、费用怎么变。
+- 代码在 `lib/decision/`，页面 `app/(lab)/decision/`。Jev 需要 `TYPESAFE_API_KEY`（JT 2026-12-02 会话中要求接入 Lab 测试；只发 Lab 的合成题，不接产品）。
 
 ## 费用和保护
 
@@ -55,11 +74,12 @@ LAB_FAKE_MODELS=1 npm run dev
 | 路径 | 内容 |
 |---|---|
 | `lib/engine.ts` | 出题、对战、打分、进化 |
+| `lib/harness.ts`、`lib/harness-change.ts` | 证据包、分析与汇总、提示词块实测、导出给 Claude |
 | `lib/prompts.ts` | 裁判、出题、反思模型的提示词原文（评分标准页原样显示） |
 | `lib/checks.ts` | 代码检查 |
 | `lib/models.ts` | 模型调用、每日上限、失败熔断 |
 | `lib/db.ts` | 表结构、首次灌数据（Neon 或本机 PGlite） |
 | `lib/fake.ts` | 假模型 |
-| `app/(lab)/` | 页面：总览、抽查、题库与出题、选手与提示词、评分标准、设置 |
+| `app/(lab)/` | 页面：总览、抽查、题库与出题、选手与提示词、模型选型、Harness 诊断、评分标准、设置 |
 
 单测：`npm test`；类型检查：`npm run typecheck`。

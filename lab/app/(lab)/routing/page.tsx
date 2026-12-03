@@ -1,21 +1,24 @@
 import { SCENARIOS } from '@/lib/config';
 import { q } from '@/lib/db';
+import { costCny } from '@/lib/pricing';
 import { fmt } from '../../ui';
 
 // Which model answers which kind of question best. This table is the training data for a future router:
 // every cell is (question type, language) x model, with quality, latency and size of the answer.
-type Cell = { scenario: string; locale: string; model: string; thinking: boolean; n: number; score: number; latency: number; tokens: number };
+type Cell = { scenario: string; locale: string; model: string; thinking: boolean; n: number; score: number; latency: number; tokens: number; input: number };
 
 export default async function Routing({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   const { days = '7' } = await searchParams;
   const window = Math.max(1, Math.min(90, Number(days) || 7));
   const rows = await q<Cell>(
     `select qn.scenario, qn.locale, c.model, c.thinking, count(*)::int as n, avg(a.composite) as score,
-            avg(a.latency_ms) as latency, avg(a.output_tokens) as tokens
+            avg(coalesce(a.turn_ms, a.latency_ms / greatest(1, jsonb_array_length(qn.turns)))) as latency,
+            avg(a.output_tokens::float / greatest(1, jsonb_array_length(qn.turns))) as tokens,
+            avg(a.input_tokens::float / greatest(1, jsonb_array_length(qn.turns))) as input
      from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
      join contestants c on c.id = a.contestant_id
      where a.composite is not null and a.created_at > now() - make_interval(days => $1)
-       and c.prompt_id = 'p-baseline'
+       and c.prompt_id in (select id from prompts where author = 'repo')
      group by qn.scenario, qn.locale, c.model, c.thinking`,
     [window]);
   const models = [...new Set(rows.map((r) => `${r.model}${r.thinking ? ' · 思考' : ''}`))].sort();
@@ -24,26 +27,29 @@ export default async function Routing({ searchParams }: { searchParams: Promise<
   const overall = models.map((m) => {
     const mine = rows.filter((r) => `${r.model}${r.thinking ? ' · 思考' : ''}` === m);
     const n = mine.reduce((s, r) => s + r.n, 0);
-    return { m, n, score: n ? mine.reduce((s, r) => s + r.score * r.n, 0) / n : null, latency: n ? mine.reduce((s, r) => s + r.latency * r.n, 0) / n : null };
+    const avg = (f: (r: Cell) => number) => (n ? mine.reduce((s, r) => s + f(r) * r.n, 0) / n : null);
+    const input = avg((r) => Number(r.input)), output = avg((r) => Number(r.tokens));
+    return { m, n, score: avg((r) => Number(r.score)), latency: avg((r) => Number(r.latency)),
+      cost: input === null || output === null || !mine[0] ? null : costCny(mine[0].model, input, output) };
   }).sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   return (
     <>
-      <h1>模型选型</h1>
+      <h1>模型路由</h1>
       <p className="small muted">
-        同一份现役提示词下，每个模型在每类问题上的综合分（近 {window} 天）。每类问题里分数最高、样本不少于 5 的模型标绿。积累够了，这张表就是“哪类问题交给哪个模型”的路由训练数据。
-        换时间范围：{[1, 7, 30].map((d) => <a key={d} href={`/routing?days=${d}`} style={{ marginLeft: 8 }}>{d} 天</a>)}
+        统一使用现役提示词，近 {window} 天。每类最高分（样本 ≥ 5）标绿。
+        范围：{[1, 7, 30].map((d) => <a key={d} href={`/routing?days=${d}`} style={{ marginLeft: 8 }}>{d} 天</a>)}
       </p>
       <h2>总体</h2>
       <table>
-        <thead><tr><th>模型</th><th className="num">样本</th><th className="num">综合</th><th className="num">平均耗时</th></tr></thead>
+        <thead><tr><th>模型</th><th className="num">样本</th><th className="num">综合分</th><th className="num">单轮耗时</th><th className="num">单次费用</th></tr></thead>
         <tbody>
           {overall.map((o) => (
-            <tr key={o.m}><td>{o.m}</td><td className="num">{o.n}</td><td className="num">{fmt(o.score)}</td><td className="num">{o.latency ? `${fmt(o.latency / 1000, 1)} 秒` : '—'}</td></tr>
+            <tr key={o.m}><td>{o.m}</td><td className="num">{o.n}</td><td className="num">{fmt(o.score)}</td><td className="num">{o.latency ? `${fmt(o.latency / 1000, 1)} 秒` : '—'}</td><td className="num">{o.cost === null ? '—' : `¥${o.cost.toFixed(4)}`}</td></tr>
           ))}
-          {!overall.length && <tr><td colSpan={4} className="muted">还没有数据。</td></tr>}
+          {!overall.length && <tr><td colSpan={5} className="muted">暂无数据。</td></tr>}
         </tbody>
       </table>
-      <h2>按题型和语言</h2>
+      <h2>按题型与语言</h2>
       <div style={{ overflowX: 'auto' }}>
         <table style={{ minWidth: 300 + models.length * 90 }}>
           <thead>

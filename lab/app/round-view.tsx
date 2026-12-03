@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { q, one } from '@/lib/db';
 import { VERDICTS, DIMENSIONS } from '@/lib/prompts';
-import type { CheckResult } from '@/lib/checks';
+import type { CheckResult, FormatStats } from '@/lib/checks';
+import { DEPTHS, type Depth } from '@/lib/providers';
+import { AppReply } from './app-reply';
 import { submitReview } from './actions';
 import { fmt, ScoreTag, Scenario, SOURCE, Turns, when } from './ui';
 
@@ -9,23 +11,42 @@ type AnswerRow = {
   id: string; blind_label: string; contestant_id: string; label: string; model: string; thinking: boolean; grp: string;
   transcript: { role: string; content: string }[]; final_text: string | null; error: string | null; rule_checks: CheckResult[] | null;
   rule_rate: number | null; jury_score: number | null; composite: number | null; latency_ms: number | null; wins: number; losses: number;
+  depth: Depth | null; format_stats: FormatStats | null; output_tokens: number | null;
 };
+
+// Scores written before 2026-12-02 used a single "表达" dimension instead of 排版结构 + 阅读感受.
+const DIM_NAMES: Record<string, string> = { ...Object.fromEntries(DIMENSIONS.map((d) => [d.key, d.name])), expression: '表达' };
+
+function statsLine(s: FormatStats | null, locale: string | undefined): string {
+  if (!s) return '';
+  const unit = locale === 'en' ? '词' : '字';
+  const parts = [`${s.units} ${unit}`, `首段 ${s.first_units} ${unit}`, `${s.paragraphs} 段`];
+  if (s.list_items) parts.push(`${s.list_items} 条列表`);
+  if (s.headings) parts.push(`${s.headings} 个标题`);
+  if (s.bold) parts.push(`${s.bold} 处加粗`);
+  if (s.links) parts.push(`${s.links} 个链接`);
+  if (s.messages > 1) parts.push(`${s.messages} 条消息`);
+  return parts.join(' · ');
+}
 type ScoreRow = { answer_id: string; judge_model: string; dims: Record<string, number>; verdict: string | null; reason: string | null; quote: string | null; fact_issue: string | null; overall: number };
 
 export async function RoundView({ roundId, reveal, reviewMode, basePath }: { roundId: string; reveal: boolean; reviewMode?: boolean; basePath: string }) {
-  const round = await one<{ id: string; question_id: string; created_at: string; disagreement: number | null; review_reason: string | null; reviewed: boolean; status: string; error: string | null }>(
-    `select * from rounds where id = $1`, [roundId]);
+  // Every query keys on the round id, so they all run at once; the question comes along through the round.
+  const [round, question, answers, scores, judgeErrors, reviews] = await Promise.all([
+    one<{ id: string; question_id: string; created_at: string; disagreement: number | null; review_reason: string | null; reviewed: boolean; status: string; error: string | null }>(
+      `select * from rounds where id = $1`, [roundId]),
+    one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; why: string | null; reference_answer: string | null }>(
+      `select qn.* from questions qn join rounds r on r.question_id = qn.id where r.id = $1`, [roundId]),
+    q<AnswerRow>(
+      `select a.*, c.label, c.model, c.thinking, c.grp, c.depth from answers a join contestants c on c.id = a.contestant_id
+       where a.round_id = $1 order by a.blind_label`, [roundId]),
+    q<ScoreRow>(`select s.* from answer_scores s join answers a on a.id = s.answer_id where a.round_id = $1`, [roundId]),
+    q<{ judge_model: string; error: string }>(`select judge_model, error from judgments where round_id = $1 and error is not null`, [roundId]),
+    q<{ pick_answer_id: string | null; tie: boolean; rewrite: string | null; note: string | null; created_at: string }>(
+      `select * from reviews where round_id = $1 order by created_at`, [roundId]),
+  ]);
   if (!round) return <p className="muted">找不到这一轮。</p>;
-  const question = await one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; why: string | null; reference_answer: string | null }>(
-    `select * from questions where id = $1`, [round.question_id]);
-  const answers = await q<AnswerRow>(
-    `select a.*, c.label, c.model, c.thinking, c.grp from answers a join contestants c on c.id = a.contestant_id
-     where a.round_id = $1 order by a.blind_label`, [roundId]);
-  const scores = await q<ScoreRow>(`select s.* from answer_scores s join answers a on a.id = s.answer_id where a.round_id = $1`, [roundId]);
-  const judgeErrors = await q<{ judge_model: string; error: string }>(`select judge_model, error from judgments where round_id = $1 and error is not null`, [roundId]);
-  const reviews = await q<{ pick_answer_id: string | null; tie: boolean; rewrite: string | null; note: string | null; created_at: string }>(
-    `select * from reviews where round_id = $1 order by created_at`, [roundId]);
-  const name = (a: AnswerRow) => (reveal ? `${a.label} · ${a.model}${a.thinking ? ' · 思考' : ''}` : `回答 ${a.blind_label}`);
+  const name = (a: AnswerRow) => (reveal ? `${a.label} · ${a.model}${a.depth ? ` · ${DEPTHS[a.depth]}` : a.thinking ? ' · 思考' : ''}` : `回答 ${a.blind_label}`);
 
   return (
     <div className="grid" style={{ gap: 16 }}>
@@ -69,19 +90,23 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
                       </div>
                     </details>
                   )}
-                  <div className="body">{a.final_text}</div>
+                  <AppReply text={a.final_text ?? ''} />
+                  <details className="small">
+                    <summary>Markdown 原文{a.format_stats ? ` · ${statsLine(a.format_stats, question?.locale)}` : ''}</summary>
+                    <div className="body" style={{ marginTop: 6 }}>{a.final_text}</div>
+                  </details>
                   <div className="tags">
                     {(a.rule_checks ?? []).map((c) => (
                       <span key={c.id} className={`tag ${c.passed ? 'good' : c.redLine ? 'bad' : 'warn'}`}>{c.passed ? '✓' : '✗'} {c.label}</span>
                     ))}
                   </div>
-                  <div className="small muted">代码检查 {fmt((a.rule_rate ?? 0) * 100)}% · 裁判均分 {fmt(a.jury_score)} · 名次胜 {a.wins} 负 {a.losses}{a.latency_ms ? ` · ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}</div>
+                  <div className="small muted">代码检查 {fmt((a.rule_rate ?? 0) * 100)}% · 裁判均分 {fmt(a.jury_score)} · 名次胜 {a.wins} 负 {a.losses}{a.latency_ms ? ` · ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}{a.output_tokens ? ` · 输出 ${a.output_tokens} token` : ''}</div>
                   {mine.map((s) => (
                     <div className="judge" key={s.judge_model}>
                       <div className="tags">
                         <span className="tag">{reveal ? s.judge_model : '裁判'}</span>
                         <span className={`tag ${s.verdict === 'useful' ? 'good' : s.verdict === 'needs_work' ? 'warn' : 'bad'}`}>{VERDICTS[s.verdict ?? ''] ?? s.verdict}</span>
-                        <span className="tag">{DIMENSIONS.map((d) => `${d.name} ${s.dims?.[d.key] ?? '-'}`).join(' · ')}</span>
+                        <span className="tag wrap">{Object.entries(s.dims ?? {}).map(([k, v]) => `${DIM_NAMES[k] ?? k} ${v}`).join(' · ')}</span>
                       </div>
                       <div>{s.reason}</div>
                       {s.quote && <div className="muted">“{s.quote}”</div>}

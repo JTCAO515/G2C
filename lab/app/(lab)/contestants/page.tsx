@@ -6,19 +6,21 @@ import { ScoreTag, when } from '../../ui';
 
 export default async function Contestants({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
-  const board = await leaderboard();
-  const prompts = await q<{ id: string; parent_id: string | null; author: string; rationale: string | null; changes: string[] | null; created_at: string }>(
-    `select id, parent_id, author, rationale, changes, created_at from prompts order by created_at desc`);
+  const [board, prompts] = await Promise.all([
+    leaderboard(),
+    q<{ id: string; parent_id: string | null; author: string; rationale: string | null; changes: string[] | null; created_at: string }>(
+    `select id, parent_id, author, rationale, changes, created_at from prompts order by created_at desc`),
+  ]);
   return (
     <>
-      <h1>选手与提示词</h1>
-      <p className="small muted">选手 = 模型 + 是否思考 + 提示词。上线组用现役模型，只比提示词；参照组用更强的模型。“推荐进产品”只是标记，不会自动改线上 Lio。</p>
+      <h1>选手</h1>
+      <p className="small muted">选手 = 模型 + 提示词 + 思考开关。上线组用现役模型；参照组用其他模型；实验组用于格式与思考深度实验。推荐标记不会自动改动产品。</p>
       <table>
         <thead><tr><th>选手</th><th>模型</th><th>提示词</th><th className="num">近 60 轮</th><th className="num">综合</th><th></th></tr></thead>
         <tbody>
           {board.map((c) => (
             <tr key={c.id} style={{ opacity: c.enabled ? 1 : 0.5 }}>
-              <td>{c.label} <span className="tag">{c.grp === 'prod' ? '上线组' : '参照组'}</span>{c.recommended && <span className="tag good">推荐进产品</span>}</td>
+              <td>{c.label} <span className="tag">{c.grp === 'prod' ? '上线组' : c.grp === 'trial' ? '实验组' : '参照组'}</span>{c.recommended && <span className="tag good">推荐进产品</span>}</td>
               <td className="small muted">{c.model}{c.thinking ? ' · 思考' : ''}</td>
               <td className="small"><Link href={`/prompts/${c.prompt_id}`}>{c.prompt_id}</Link>{c.generation > 0 && <span className="muted"> · 第 {c.generation} 代</span>}</td>
               <td className="num">{c.n} 轮{c.errors ? ` · ${c.errors} 错` : ''}</td>
@@ -59,7 +61,7 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
         </div>
       </form>
 
-      <h2>提示词的演化</h2>
+      <h2>提示词版本</h2>
       <table>
         <thead><tr><th>提示词</th><th>由谁提出</th><th>为什么改</th><th>时间</th></tr></thead>
         <tbody>
@@ -73,7 +75,7 @@ export default async function Contestants({ searchParams }: { searchParams: Prom
           ))}
         </tbody>
       </table>
-      <p className="small muted">每跑若干轮，系统取上线组当前第一名的提示词，交给反思模型读它的低分题和你的规则，提出新版本。上线组最多保留几个变体，跑够轮数还垫底的会被停用。</p>
+      <p className="small muted">反思模型基于最高分提示词、低分对战和人工规则生成新版本；样本充足后仍垫底的版本自动停用。</p>
     </>
   );
 }
