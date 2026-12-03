@@ -49,7 +49,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | 翻译 | 你输入的文字、录下的语音、拍摄或选择的图片（上传前去掉照片里的位置等元数据） | 翻译、朗读 |
 | 点餐 | 菜单照片（服务器不保存照片） | 识别并解释菜品 |
 | 打车 | 搜索词、上车点和目的地；选「当前位置」时为设备精确位置 | 查询地点、估价、生成滴滴叫车链接 |
-| 附近 | 设备位置（发给地图服务前降到约 100 米精度） | 查找附近的地点、「我在哪」 |
+| 附近 | 设备位置（发给地图服务前降到约 100 米精度） | 查找附近的地点 |
 | 其他工具 | 城市、地点名、酒店地标、航班号、出行日期等你输入的查询条件 | 查询地点、路线、天气、汇率、航班、火车、酒店 |
 | 景点预约提醒 | 你选的景点和日期 | 在你的设备上按时提醒（本机通知，不发给我们的服务器） |
 | 问题反馈 | App 内目前没有提交反馈的入口；受邀测试者在内部测试群里发截图、问题记录和发生时间 | 处理问题 |
@@ -65,7 +65,7 @@ This policy covers the Go2China iOS app and the website go2china.space.
 | Translation | Text you type, voice you record, photos you take or choose (location and other metadata removed before upload) | Translating and reading aloud |
 | Menu | Menu photos (our server does not keep them) | Reading and explaining dishes |
 | Taxi | Search terms, pickup and destination; your precise device location when you choose "Current location" | Finding places, fare estimates, DiDi ride links |
-| Nearby | Your device location (reduced to about 100 m before it goes to the map service) | Finding places near you, "Where am I" |
+| Nearby | Your device location (reduced to about 100 m before it goes to the map service) | Finding places near you |
 | Other tools | City, place names, hotel landmarks, flight numbers, travel dates and other search terms you enter | Places, routes, weather, exchange rates, flights, trains, hotels |
 | Sight booking reminders | The sight and date you choose | Reminders on your device (local notifications, not sent to our servers) |
 | Feedback | There is no way to submit feedback in the app yet; invited testers share screenshots, the issue record and the time in the internal testing group | Handling the issue |
