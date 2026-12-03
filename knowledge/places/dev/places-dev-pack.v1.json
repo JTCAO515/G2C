@@ -82290,6 +82290,73 @@
    }
   },
   {
+   "id": "pl_qd_doubletree_moviemetro_qd",
+   "city": "qingdao",
+   "category": "hotel",
+   "tier": "backup",
+   "name_zh": "青岛东方影都希尔顿逸林酒店",
+   "name_en": "DoubleTree by Hilton Qingdao Oriental Movie Metropolis",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "黄岛区星海湾路788号",
+   "address_en": null,
+   "district_zh": "黄岛区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/",
+    "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/hotel-location/",
+    "https://www.hilton.com/en/locations/china/qingdao/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币327元，价格按入住日期变化。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "黄岛临海岛上，近东方影都一带。",
+   "intro_short_en": "An island hotel in Huangdao for a visit to Oriental Movie Metropolis.",
+   "intro_long_zh": "适合把住宿安排在西海岸。希尔顿官方说明物业在黄岛的岛上，可用酒店名称区分同品牌不同分店。",
+   "intro_long_en": "Choose this location for the movie district if your itinerary is on the west side of the bay. Check Hilton’s property address before arranging a ride.",
+   "star": null,
+   "price_band": "<500",
+   "hotel_class": "upscale",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 35.89909,
+     "lng": 120.115267
+    },
+    "amap_id": "B0FFING080",
+    "amap_name": "青岛东方影都希尔顿逸林酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_qd_erlongshan",
    "city": "qingdao",
    "category": "attraction",
@@ -83667,6 +83734,139 @@
    }
   },
   {
+   "id": "pl_qd_hampton_beach_qd",
+   "city": "qingdao",
+   "category": "hotel",
+   "tier": "backup",
+   "name_zh": "青岛金沙滩希尔顿欢朋酒店",
+   "name_en": "Hampton by Hilton Qingdao Jinshatan",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "黄岛区珠江路47-7号",
+   "address_en": null,
+   "district_zh": "黄岛区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/",
+    "https://www.hilton.com.cn/zh-cn/hotels/taopshx-hampton-by-hilton-qingdao-jinshatan",
+    "https://www.hilton.com/en/locations/china/qingdao/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币352元，价格按入住日期变化。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "金沙滩一带，可安排唐岛湾湿地公园。",
+   "intro_short_en": "A Golden Beach-area hotel for an outing to Tangdaowan.",
+   "intro_long_zh": "希尔顿列出金沙滩和唐岛湾附近去处。适合先在黄岛游览、早上需要酒店早餐的旅客。",
+   "intro_long_en": "Use the Jinshatan Hampton for a West Coast trip that includes Tangdaowan. The official listing distinguishes it from the full-service Hilton.",
+   "star": null,
+   "price_band": "<500",
+   "hotel_class": "midscale",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 35.968421,
+     "lng": 120.235021
+    },
+    "amap_id": "B0LDFMX8SM",
+    "amap_name": "青岛金沙滩希尔顿欢朋酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_qd_hampton_xinduxin_qd",
+   "city": "qingdao",
+   "category": "hotel",
+   "tier": "main",
+   "name_zh": "青岛市北新都心希尔顿欢朋酒店",
+   "name_en": "Hampton by Hilton Qingdao Shibei Xinduxin",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "市北区洛阳路8号",
+   "address_en": null,
+   "district_zh": "市北区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/",
+    "https://www.hilton.com/en/locations/china/qingdao/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币352元，价格按入住日期变化。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "洛阳路的市北酒店，有早餐和公交接驳。",
+   "intro_short_en": "A Luoyang Road hotel for visits in northern Shibei.",
+   "intro_long_zh": "希尔顿官网给出洛阳路位置及周边公交信息。想把住宿留在市北，可先查这家与目的地的交通。",
+   "intro_long_en": "Look up the Luoyang Road location if your days are based north of the main waterfront. The hotel lists nearby bus links.",
+   "star": null,
+   "price_band": "<500",
+   "hotel_class": "midscale",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 36.138831,
+     "lng": 120.393215
+    },
+    "amap_id": "B0KGUHG1UI",
+    "amap_name": "青岛市北新都心希尔顿欢朋酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_qd_hiex_citycenter_qd",
    "city": "qingdao",
    "category": "hotel",
@@ -83721,6 +83921,73 @@
     },
     "amap_id": "B0H1LUHVO9",
     "amap_name": "青岛五四广场奥帆中心智选假日酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_qd_hilton_goldenbeach_qd",
+   "city": "qingdao",
+   "category": "hotel",
+   "tier": "main",
+   "name_zh": "青岛金沙滩希尔顿酒店",
+   "name_en": "Hilton Qingdao Golden Beach",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "黄岛区嘉陵江东路1号",
+   "address_en": null,
+   "district_zh": "黄岛区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/",
+    "https://www.hilton.com.cn/zh-cn/hotel/Qingdao/hilton-qingdao-taogbhi/wY6Pr4BBAZpqJ5J.html",
+    "https://www.hilton.com/en/locations/china/qingdao/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币372元，价格按入住日期变化。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "金沙滩方向，有儿童泳池和自行车租用。",
+   "intro_short_en": "By Golden Beach, with a kids’ pool and bike rentals.",
+   "intro_long_zh": "适合留时间在黄岛走海边。希尔顿官网列有儿童泳池、自行车租用和周边金沙滩信息，使用条件以酒店为准。",
+   "intro_long_en": "Keep this address on the west side of the bay if you’re traveling with children. The hotel lists both a kids’ pool and bike rental.",
+   "star": null,
+   "price_band": "<500",
+   "hotel_class": "upscale",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 35.957047,
+     "lng": 120.236857
+    },
+    "amap_id": "B0FFFADRNK",
+    "amap_name": "青岛金沙滩希尔顿酒店",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },

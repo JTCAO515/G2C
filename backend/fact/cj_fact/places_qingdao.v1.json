@@ -272,7 +272,7 @@
         "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf",
         "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/xxgkml_551/gzxx/202508/t20250813_10023045.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "street",
@@ -288,8 +288,8 @@
       },
       "intro_short_zh": "沿海泊路走进青岛老城的里院与小巷",
       "intro_short_en": "Explore Qingdao’s old courtyard lanes from Haipo Road",
-      "intro_long_zh": "沿海泊路走进青岛老城的里院与小巷。先在海泊路35号附近找里院展览馆，再步行去四方路看看街巷的砖墙和店面。",
-      "intro_long_en": "Explore Qingdao’s old courtyard lanes from Haipo Road. Start near the courtyard exhibit at No. 35, then walk toward Sifang Road.",
+      "intro_long_zh": "沿海泊路走进青岛老城的里院与小巷，再步行去四方路看看街巷的砖墙和店面。",
+      "intro_long_en": "Explore Qingdao’s old courtyard lanes from Haipo Road, then walk toward Sifang Road.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -307,7 +307,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市府资料确认大鲍岛里院和海泊路35号展馆。高德 exact 为街区入口参考点，同现行公开游览范围。"
+        "note": "市府资料确认大鲍岛里院和海泊路35号展馆。高德 exact 为街区入口参考点，同现行公开游览范围。2026-12-03 删去来源里没有的里院展览馆。"
       }
     },
     {
@@ -373,73 +373,6 @@
       }
     },
     {
-      "id": "pl_qd_doubletree_moviemetro_qd",
-      "city": "qingdao",
-      "category": "hotel",
-      "tier": "backup",
-      "name_zh": "青岛东方影都希尔顿逸林酒店",
-      "name_en": "DoubleTree by Hilton Qingdao Oriental Movie Metropolis",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "黄岛区星海湾路788号",
-      "address_en": null,
-      "district_zh": "黄岛区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/"
-        ]
-      },
-      "official_url": "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/",
-      "sources": [
-        "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/",
-        "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/hotel-location/",
-        "https://www.hilton.com/en/locations/china/qingdao/"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币327元，价格按入住日期变化。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "黄岛临海岛上，近东方影都一带。",
-      "intro_short_en": "An island hotel in Huangdao for a visit to Oriental Movie Metropolis.",
-      "intro_long_zh": "适合把住宿安排在西海岸。希尔顿官方说明物业在黄岛的岛上，可用酒店名称区分同品牌不同分店。",
-      "intro_long_en": "Choose this location for the movie district if your itinerary is on the west side of the bay. Check Hilton’s property address before arranging a ride.",
-      "star": null,
-      "price_band": "<500",
-      "hotel_class": "upscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": null,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": null,
-        "international_brand": "Hilton",
-        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taommdi-doubletree-qingdao-oriental-movie-metropolis/"
-        ]
-      },
-      "location": {
-        "gcj02": {
-          "lat": 35.89909,
-          "lng": 120.115267
-        },
-        "amap_id": "B0FFING080",
-        "amap_name": "青岛东方影都希尔顿逸林酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "官网到店页和高德均列黄岛星海湾路788号。同一物业的英文直订及入住说明是接待外宾的依据。自营房源页会员参考起价人民币327元。"
-      }
-    },
-    {
       "id": "pl_qd_exp_qd_aquarium_live_show",
       "city": "qingdao",
       "category": "experience",
@@ -466,16 +399,16 @@
         "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261002_10746304.shtml",
         "https://www.qingdao.gov.cn/ywdt/bmdt/202602/t20260228_10521279.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
       "hours_zh": null,
       "hours_source": null,
-      "intro_short_zh": "到海底世界的水下剧场看潜水员演出",
-      "intro_short_en": "Watch divers perform in Qingdao’s underwater theatre",
-      "intro_long_zh": "到海底世界的水下剧场看潜水员演出。节目会随日期变化，进馆先看当天场次，再安排逛其他展馆。",
-      "intro_long_en": "Watch divers perform in Qingdao’s underwater theatre. The programme changes by date, so check the show board when you arrive and plan the other galleries around it.",
+      "intro_short_zh": "到青岛海底世界看水下演艺",
+      "intro_short_en": "Watch an underwater performance at Qingdao Underwater World",
+      "intro_long_zh": "到青岛海底世界看水下演艺。节目会随日期变化，进馆先看当天场次，再安排逛其他展馆。",
+      "intro_long_en": "Watch an underwater performance at Qingdao Underwater World. The programme changes by date, so check the show board when you arrive.",
       "booking": null,
       "booking_channel_zh": null,
       "duration_minutes": null,
@@ -496,7 +429,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市政务旅游名录列莱阳路2号，高德 close 为海底世界。市府2026年多次记录场馆水下演出，简介按现场场次表说明。 市文旅资料证实莱阳路海底世界有水下演艺，节庆会临时加场，固定场次未核到现行官表。"
+        "note": "市政务旅游名录列莱阳路2号，高德 close 为海底世界。市府2026年多次记录场馆水下演出，简介按现场场次表说明。 市文旅资料证实莱阳路海底世界有水下演艺，节庆会临时加场，固定场次未核到现行官表。2026-12-03 删去没有出处的潜水员和水下剧场说法。"
       }
     },
     {
@@ -526,7 +459,7 @@
         "https://www.qingdao.gov.cn/ywdt/qsdt/202609/t20260907_10723518.shtml",
         "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "cultural_walk",
@@ -534,8 +467,8 @@
       "hours_source": null,
       "intro_short_zh": "从海泊路35号出发，沿大鲍岛街巷看里院外观。",
       "intro_short_en": "Start at 35 Haipo Road and explore the streets around the historic courtyard buildings.",
-      "intro_long_zh": "由海泊路35号往高密路走，看看砖墙、拱门和沿街院落的布局，再到海泊路一带。院里开放情况看现场指引。",
-      "intro_long_en": "Walk from 35 Haipo Road toward Gaomi Road. Look at the brickwork and archways from the street and follow posted signs for any courtyard that is open.",
+      "intro_long_zh": "沿海泊路一带走里院街巷，看看砖墙、拱门和沿街院落的布局。院里开放情况看现场指引。",
+      "intro_long_en": "Walk the lanes around Haipo Road. Look at the brickwork and archways from the street and follow posted signs for any courtyard that is open.",
       "booking": null,
       "booking_channel_zh": null,
       "duration_minutes": null,
@@ -556,7 +489,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市府里院线路资料确认海泊路35号起点。高德 weak 对应同门牌的大鲍岛文化休闲街区游客中心。"
+        "note": "市府里院线路资料确认海泊路35号起点。高德 weak 对应同门牌的大鲍岛文化休闲街区游客中心。2026-12-03 删去来源里没有的高密路走法。"
       }
     },
     {
@@ -855,206 +788,6 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市文旅2026旅游发布确认江西路11号和互动展。高德 exact 选科教场馆，排除塔楼办公室和停车场。 市府资料确认江西路11号和展项，场馆营业随活动调整，未核到可引用的当期运营方时段。"
-      }
-    },
-    {
-      "id": "pl_qd_hampton_beach_qd",
-      "city": "qingdao",
-      "category": "hotel",
-      "tier": "backup",
-      "name_zh": "青岛金沙滩希尔顿欢朋酒店",
-      "name_en": "Hampton by Hilton Qingdao Jinshatan",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "黄岛区珠江路47-7号",
-      "address_en": null,
-      "district_zh": "黄岛区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/"
-        ]
-      },
-      "official_url": "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/",
-      "sources": [
-        "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/",
-        "https://www.hilton.com.cn/zh-cn/hotels/taopshx-hampton-by-hilton-qingdao-jinshatan",
-        "https://www.hilton.com/en/locations/china/qingdao/"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币352元，价格按入住日期变化。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "金沙滩一带，可安排唐岛湾湿地公园。",
-      "intro_short_en": "A Golden Beach-area hotel for an outing to Tangdaowan.",
-      "intro_long_zh": "希尔顿列出金沙滩和唐岛湾附近去处。适合先在黄岛游览、早上需要酒店早餐的旅客。",
-      "intro_long_en": "Use the Jinshatan Hampton for a West Coast trip that includes Tangdaowan. The official listing distinguishes it from the full-service Hilton.",
-      "star": null,
-      "price_band": "<500",
-      "hotel_class": "midscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": null,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": null,
-        "international_brand": "Hilton",
-        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taopshx-hampton-qingdao-jinshatan/"
-        ]
-      },
-      "location": {
-        "gcj02": {
-          "lat": 35.968421,
-          "lng": 120.235021
-        },
-        "amap_id": "B0LDFMX8SM",
-        "amap_name": "青岛金沙滩希尔顿欢朋酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "中英文官网一致列珠江路47-7号，高德同名酒店标47号，属同一主门牌。同一物业的英文直订及入住说明是接待外宾的依据。自营房源页会员参考起价人民币352元。"
-      }
-    },
-    {
-      "id": "pl_qd_hampton_xinduxin_qd",
-      "city": "qingdao",
-      "category": "hotel",
-      "tier": "main",
-      "name_zh": "青岛市北新都心希尔顿欢朋酒店",
-      "name_en": "Hampton by Hilton Qingdao Shibei Xinduxin",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "市北区洛阳路8号",
-      "address_en": null,
-      "district_zh": "市北区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/"
-        ]
-      },
-      "official_url": "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/",
-      "sources": [
-        "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/",
-        "https://www.hilton.com/en/locations/china/qingdao/"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币352元，价格按入住日期变化。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "洛阳路的市北酒店，有早餐和公交接驳。",
-      "intro_short_en": "A Luoyang Road hotel for visits in northern Shibei.",
-      "intro_long_zh": "希尔顿官网给出洛阳路位置及周边公交信息。想把住宿留在市北，可先查这家与目的地的交通。",
-      "intro_long_en": "Look up the Luoyang Road location if your days are based north of the main waterfront. The hotel lists nearby bus links.",
-      "star": null,
-      "price_band": "<500",
-      "hotel_class": "midscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": null,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": null,
-        "international_brand": "Hilton",
-        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taonshx-hampton-qingdao-shibei-xinduxin/"
-        ]
-      },
-      "location": {
-        "gcj02": {
-          "lat": 36.138831,
-          "lng": 120.393215
-        },
-        "amap_id": "B0KGUHG1UI",
-        "amap_name": "青岛市北新都心希尔顿欢朋酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "品牌官网与高德的洛阳路8号一致。同一物业的英文直订及入住说明是接待外宾的依据。自营房源页会员参考起价人民币352元。"
-      }
-    },
-    {
-      "id": "pl_qd_hilton_goldenbeach_qd",
-      "city": "qingdao",
-      "category": "hotel",
-      "tier": "main",
-      "name_zh": "青岛金沙滩希尔顿酒店",
-      "name_en": "Hilton Qingdao Golden Beach",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "黄岛区嘉陵江东路1号",
-      "address_en": null,
-      "district_zh": "黄岛区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/"
-        ]
-      },
-      "official_url": "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/",
-      "sources": [
-        "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/",
-        "https://www.hilton.com.cn/zh-cn/hotel/Qingdao/hilton-qingdao-taogbhi/wY6Pr4BBAZpqJ5J.html",
-        "https://www.hilton.com/en/locations/china/qingdao/"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币372元，价格按入住日期变化。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "金沙滩方向，有儿童泳池和自行车租用。",
-      "intro_short_en": "By Golden Beach, with a kids’ pool and bike rentals.",
-      "intro_long_zh": "适合留时间在黄岛走海边。希尔顿官网列有儿童泳池、自行车租用和周边金沙滩信息，使用条件以酒店为准。",
-      "intro_long_en": "Keep this address on the west side of the bay if you’re traveling with children. The hotel lists both a kids’ pool and bike rental.",
-      "star": null,
-      "price_band": "<500",
-      "hotel_class": "upscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": null,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": null,
-        "international_brand": "Hilton",
-        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
-        "evidence": [
-          "https://www.hilton.com/en/hotels/taogbhi-hilton-qingdao-golden-beach/"
-        ]
-      },
-      "location": {
-        "gcj02": {
-          "lat": 35.957047,
-          "lng": 120.236857
-        },
-        "amap_id": "B0FFFADRNK",
-        "amap_name": "青岛金沙滩希尔顿酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "中英文官网与高德均列嘉陵江东路1号，区别于珠江路的欢朋。同一物业的英文直订及入住说明是接待外宾的依据。自营房源页会员参考起价人民币372元。"
       }
     },
     {
@@ -1528,10 +1261,10 @@
         "booking_channel_zh": null,
         "booking_url": null
       },
-      "intro_short_zh": "在第一海水浴场旁看水母和海底隧道。",
-      "intro_short_en": "See jellyfish and walk the aquarium tunnel beside No. 1 Bathing Beach.",
-      "intro_long_zh": "青岛海底世界就在鲁迅公园与第一海水浴场之间。可安排先看水母，再走海底隧道，购票时核对所含场馆。",
-      "intro_long_en": "Between Lu Xun Park and No. 1 Bathing Beach, visit the jellyfish displays and walk the underwater tunnel. Check which exhibition halls your ticket covers.",
+      "intro_short_zh": "在第一海水浴场旁看海洋生物大展缸。",
+      "intro_short_en": "See marine life in large tanks beside No. 1 Bathing Beach.",
+      "intro_long_zh": "青岛海底世界就在鲁迅公园与第一海水浴场之间。馆内有高大的圆柱展缸和可看鲨鱼的大面积观景墙，购票时核对所含场馆。",
+      "intro_long_en": "Between Lu Xun Park and No. 1 Bathing Beach, look for the tall cylindrical tank and the wide viewing wall with sharks. Check which halls your ticket covers.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -1549,7 +1282,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。青岛市政府旅游介绍和2026访客公开信息明确莱阳路2号，高德 B0214082FI 同名同门牌。票价时段以当期官方为准。"
+        "note": "2026-12-03 补核。青岛市政府旅游介绍和2026访客公开信息明确莱阳路2号，高德 B0214082FI 同名同门牌。票价时段以当期官方为准。2026-12-03 删去来源里没有的水母和海底隧道。"
       }
     },
     {
@@ -1991,7 +1724,7 @@
         "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520360.shtml",
         "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
@@ -2005,10 +1738,10 @@
         "booking_channel_zh": null,
         "booking_url": null
       },
-      "intro_short_zh": "红色海边雕塑面向新区天际线",
-      "intro_short_en": "A red sculpture stands against the waterfront skyline",
-      "intro_long_zh": "红色海边雕塑面向新区天际线。广场临海侧较开阔，适合继续沿岸走向奥帆中心。",
-      "intro_long_en": "A red sculpture stands against the waterfront skyline. Use the seaward side of the square to start a walk toward the sailing center.",
+      "intro_short_zh": "“五月的风”雕塑面向新区天际线",
+      "intro_short_en": "The May Wind sculpture stands against the waterfront skyline",
+      "intro_long_zh": "“五月的风”雕塑面向新区天际线。广场临海侧较开阔，适合继续沿岸走向奥帆中心。",
+      "intro_long_en": "The May Wind sculpture stands against the waterfront skyline. Use the seaward side of the square to start a walk toward the sailing center.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -2026,7 +1759,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "市府游客资料确认滨海广场；现行轨道指南和高德 exact 都指东海路同一五四广场。"
+        "note": "市府游客资料确认滨海广场；现行轨道指南和高德 exact 都指东海路同一五四广场。2026-12-03 雕塑改用来源里的名称，删去颜色。"
       }
     },
     {
@@ -2067,10 +1800,10 @@
         "booking_channel_zh": null,
         "booking_url": null
       },
-      "intro_short_zh": "沿海堤走到小青岛灯塔附近，看青岛湾。",
-      "intro_short_en": "Walk the causeway toward the lighthouse for a view of Qingdao Bay.",
-      "intro_long_zh": "从琴屿路沿海堤步行到小青岛，远看白色灯塔和湾对面的栈桥。遇强风浪时出发前查公园公告。",
-      "intro_long_en": "Follow Qinyu Road and the causeway out to Little Qingdao. Look for the white lighthouse and Zhanqiao Pier across the bay, and check park notices in rough weather.",
+      "intro_short_zh": "到琴屿路的小青岛公园看青岛湾。",
+      "intro_short_en": "Visit Little Qingdao Park off Qinyu Road for a view of Qingdao Bay.",
+      "intro_long_zh": "从琴屿路去小青岛公园看海湾。遇强风浪时公园和通道可能临时关闭，出发前查公告。",
+      "intro_long_en": "Reach Little Qingdao Park from Qinyu Road for views of the bay. Rough seas can close access, so check notices before you go.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -2088,7 +1821,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。市园林部门公共游览设施信息、2026年公园复开公告同指琴屿路小青岛公园。高德 B0214069MY 同名同公园，列琴屿路26号。未把灯塔内部开放当作公园开放。"
+        "note": "2026-12-03 补核。市园林部门公共游览设施信息、2026年公园复开公告同指琴屿路小青岛公园。高德 B0214069MY 同名同公园，列琴屿路26号。未把灯塔内部开放当作公园开放。2026-12-03 删去来源里没有的海堤和灯塔说法。"
       }
     },
     {
@@ -2182,7 +1915,7 @@
         "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261006_10746545.shtml",
         "https://m.qdxin.cn/detail/397492.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
@@ -2198,8 +1931,8 @@
       },
       "intro_short_zh": "沿栈桥开放的前段看海湾与回澜阁。",
       "intro_short_en": "Walk the open part of Zhanqiao Pier for bay and Huilan Pavilion views.",
-      "intro_long_zh": "从太平路12号的岸端步行到栈桥。回澜阁及桥末端正在修缮，沿开放的前段看海湾，以现场通行指示为准。",
-      "intro_long_en": "Access the pier from Taiping Road. Huilan Pavilion and the far end of the pier are closed for repairs. Follow signs to the open section for views of the bay.",
+      "intro_long_zh": "从太平路12号的岸端步行到栈桥。回澜阁及周边自2026年10月13日起封闭修缮（公告预计12月中旬竣工），能走到哪里以现场指示为准。",
+      "intro_long_en": "Access the pier from Taiping Road. Huilan Pavilion and the area around it closed for repairs on 13 October 2026, with completion expected in mid-December. Follow the signs on site.",
       "visit_minutes": null,
       "best_time_zh": null,
       "location": {
@@ -2217,7 +1950,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "青岛市文旅局近期游客路线涵盖栈桥和回澜阁。高德按已核别名精确命中太平路12号的景区入口，排除太平路8号的同名商场。 市府转载的管理方公告确认回澜阁及周边修缮封闭，11月25日现场报道确认桥前段仍可走。完工计划不代表已经恢复。"
+        "note": "青岛市文旅局近期游客路线涵盖栈桥和回澜阁。高德按已核别名精确命中太平路12号的景区入口，排除太平路8号的同名商场。 市府转载的管理方公告确认回澜阁及周边修缮封闭，11月25日现场报道确认桥前段仍可走。完工计划不代表已经恢复。2026-12-03 按10月6日公告写明封闭起始日和预计竣工时间。"
       }
     }
   ]

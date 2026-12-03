@@ -1159,7 +1159,7 @@
           "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf",
           "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/xxgkml_551/gzxx/202508/t20250813_10023045.shtml"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "street",
@@ -1175,8 +1175,8 @@
         },
         "intro_short_zh": "沿海泊路走进青岛老城的里院与小巷",
         "intro_short_en": "Explore Qingdao’s old courtyard lanes from Haipo Road",
-        "intro_long_zh": "沿海泊路走进青岛老城的里院与小巷。先在海泊路35号附近找里院展览馆，再步行去四方路看看街巷的砖墙和店面。",
-        "intro_long_en": "Explore Qingdao’s old courtyard lanes from Haipo Road. Start near the courtyard exhibit at No. 35, then walk toward Sifang Road.",
+        "intro_long_zh": "沿海泊路走进青岛老城的里院与小巷，再步行去四方路看看街巷的砖墙和店面。",
+        "intro_long_en": "Explore Qingdao’s old courtyard lanes from Haipo Road, then walk toward Sifang Road.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -1904,7 +1904,7 @@
     {
       "id": "pl_qd_doubletree_moviemetro_qd",
       "source_file": "C8/qingdao-hotel.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_qd_doubletree_moviemetro_qd",
         "city": "qingdao",
@@ -2248,16 +2248,16 @@
           "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261002_10746304.shtml",
           "https://www.qingdao.gov.cn/ywdt/bmdt/202602/t20260228_10521279.shtml"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "show",
         "hours_zh": null,
         "hours_source": null,
-        "intro_short_zh": "到海底世界的水下剧场看潜水员演出",
-        "intro_short_en": "Watch divers perform in Qingdao’s underwater theatre",
-        "intro_long_zh": "到海底世界的水下剧场看潜水员演出。节目会随日期变化，进馆先看当天场次，再安排逛其他展馆。",
-        "intro_long_en": "Watch divers perform in Qingdao’s underwater theatre. The programme changes by date, so check the show board when you arrive and plan the other galleries around it.",
+        "intro_short_zh": "到青岛海底世界看水下演艺",
+        "intro_short_en": "Watch an underwater performance at Qingdao Underwater World",
+        "intro_long_zh": "到青岛海底世界看水下演艺。节目会随日期变化，进馆先看当天场次，再安排逛其他展馆。",
+        "intro_long_en": "Watch an underwater performance at Qingdao Underwater World. The programme changes by date, so check the show board when you arrive.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -2417,7 +2417,7 @@
           "https://www.qingdao.gov.cn/ywdt/qsdt/202609/t20260907_10723518.shtml",
           "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "cultural_walk",
@@ -2425,8 +2425,8 @@
         "hours_source": null,
         "intro_short_zh": "从海泊路35号出发，沿大鲍岛街巷看里院外观。",
         "intro_short_en": "Start at 35 Haipo Road and explore the streets around the historic courtyard buildings.",
-        "intro_long_zh": "由海泊路35号往高密路走，看看砖墙、拱门和沿街院落的布局，再到海泊路一带。院里开放情况看现场指引。",
-        "intro_long_en": "Walk from 35 Haipo Road toward Gaomi Road. Look at the brickwork and archways from the street and follow posted signs for any courtyard that is open.",
+        "intro_long_zh": "沿海泊路一带走里院街巷，看看砖墙、拱门和沿街院落的布局。院里开放情况看现场指引。",
+        "intro_long_en": "Walk the lanes around Haipo Road. Look at the brickwork and archways from the street and follow posted signs for any courtyard that is open.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -5316,7 +5316,7 @@
     {
       "id": "pl_qd_hampton_beach_qd",
       "source_file": "C8/qingdao-hotel.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_qd_hampton_beach_qd",
         "city": "qingdao",
@@ -5423,7 +5423,7 @@
     {
       "id": "pl_qd_hampton_xinduxin_qd",
       "source_file": "C8/qingdao-hotel.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_qd_hampton_xinduxin_qd",
         "city": "qingdao",
@@ -5621,7 +5621,7 @@
     {
       "id": "pl_qd_hilton_goldenbeach_qd",
       "source_file": "C8/qingdao-hotel.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_qd_hilton_goldenbeach_qd",
         "city": "qingdao",
@@ -11118,10 +11118,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "在第一海水浴场旁看水母和海底隧道。",
-        "intro_short_en": "See jellyfish and walk the aquarium tunnel beside No. 1 Bathing Beach.",
-        "intro_long_zh": "青岛海底世界就在鲁迅公园与第一海水浴场之间。可安排先看水母，再走海底隧道，购票时核对所含场馆。",
-        "intro_long_en": "Between Lu Xun Park and No. 1 Bathing Beach, visit the jellyfish displays and walk the underwater tunnel. Check which exhibition halls your ticket covers.",
+        "intro_short_zh": "在第一海水浴场旁看海洋生物大展缸。",
+        "intro_short_en": "See marine life in large tanks beside No. 1 Bathing Beach.",
+        "intro_long_zh": "青岛海底世界就在鲁迅公园与第一海水浴场之间。馆内有高大的圆柱展缸和可看鲨鱼的大面积观景墙，购票时核对所含场馆。",
+        "intro_long_en": "Between Lu Xun Park and No. 1 Bathing Beach, look for the tall cylindrical tank and the wide viewing wall with sharks. Check which halls your ticket covers.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -16558,7 +16558,7 @@
           "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520360.shtml",
           "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
@@ -16572,10 +16572,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "红色海边雕塑面向新区天际线",
-        "intro_short_en": "A red sculpture stands against the waterfront skyline",
-        "intro_long_zh": "红色海边雕塑面向新区天际线。广场临海侧较开阔，适合继续沿岸走向奥帆中心。",
-        "intro_long_en": "A red sculpture stands against the waterfront skyline. Use the seaward side of the square to start a walk toward the sailing center.",
+        "intro_short_zh": "“五月的风”雕塑面向新区天际线",
+        "intro_short_en": "The May Wind sculpture stands against the waterfront skyline",
+        "intro_long_zh": "“五月的风”雕塑面向新区天际线。广场临海侧较开阔，适合继续沿岸走向奥帆中心。",
+        "intro_long_en": "The May Wind sculpture stands against the waterfront skyline. Use the seaward side of the square to start a walk toward the sailing center.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -16876,10 +16876,10 @@
           "booking_channel_zh": null,
           "booking_url": null
         },
-        "intro_short_zh": "沿海堤走到小青岛灯塔附近，看青岛湾。",
-        "intro_short_en": "Walk the causeway toward the lighthouse for a view of Qingdao Bay.",
-        "intro_long_zh": "从琴屿路沿海堤步行到小青岛，远看白色灯塔和湾对面的栈桥。遇强风浪时出发前查公园公告。",
-        "intro_long_en": "Follow Qinyu Road and the causeway out to Little Qingdao. Look for the white lighthouse and Zhanqiao Pier across the bay, and check park notices in rough weather.",
+        "intro_short_zh": "到琴屿路的小青岛公园看青岛湾。",
+        "intro_short_en": "Visit Little Qingdao Park off Qinyu Road for a view of Qingdao Bay.",
+        "intro_long_zh": "从琴屿路去小青岛公园看海湾。遇强风浪时公园和通道可能临时关闭，出发前查公告。",
+        "intro_long_en": "Reach Little Qingdao Park from Qinyu Road for views of the bay. Rough seas can close access, so check notices before you go.",
         "visit_minutes": null,
         "best_time_zh": null
       },
@@ -18047,7 +18047,7 @@
           "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261006_10746545.shtml",
           "https://m.qdxin.cn/detail/397492.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
@@ -18063,8 +18063,8 @@
         },
         "intro_short_zh": "沿栈桥开放的前段看海湾与回澜阁。",
         "intro_short_en": "Walk the open part of Zhanqiao Pier for bay and Huilan Pavilion views.",
-        "intro_long_zh": "从太平路12号的岸端步行到栈桥。回澜阁及桥末端正在修缮，沿开放的前段看海湾，以现场通行指示为准。",
-        "intro_long_en": "Access the pier from Taiping Road. Huilan Pavilion and the far end of the pier are closed for repairs. Follow signs to the open section for views of the bay.",
+        "intro_long_zh": "从太平路12号的岸端步行到栈桥。回澜阁及周边自2026年10月13日起封闭修缮（公告预计12月中旬竣工），能走到哪里以现场指示为准。",
+        "intro_long_en": "Access the pier from Taiping Road. Huilan Pavilion and the area around it closed for repairs on 13 October 2026, with completion expected in mid-December. Follow the signs on site.",
         "visit_minutes": null,
         "best_time_zh": null
       },
