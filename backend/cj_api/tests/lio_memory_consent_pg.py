@@ -52,6 +52,19 @@ def main(config, conninfo):
     assert store.granted(alice) is False
     print('PASS no record: reads as withdrawn and not recorded; not granted')
 
+    # --- #2068: a brand-new account (no message scope row yet) can record consent ----------------------------------
+    carol = scope_for(ISSUER, 'm4-synthetic-demo-cccccccccccc')
+    def scope_rows(scope):
+        with owner() as conn:
+            return conn.execute('SELECT count(*) FROM cj_message_scope WHERE scope=%s', (scope,)).fetchone()[0]
+    assert store.current(carol)['recorded'] is False and scope_rows(carol) == 0          # reading never provisions
+    fresh = store.record(carol, 'granted', TEXT, 'n1')
+    assert fresh['recorded'] and fresh['state'] == 'granted' and store.granted(carol) is True
+    assert scope_rows(carol) == 1 and [r[:2] for r in rows(carol)] == [(1, 'granted')]
+    assert store.record(carol, 'granted', TEXT, 'n1')['state'] == 'granted' and len(rows(carol)) == 1   # retry
+    assert store.record(carol, 'withdrawn', TEXT, 'n2')['state'] == 'withdrawn' and scope_rows(carol) == 1
+    print('PASS new account: the first consent change creates only the empty scope row, then appends as usual')
+
     # --- grant, repeat, withdraw, grant -------------------------------------------------------------------
     first = store.record(alice, 'granted', TEXT, 'r1')
     assert first['recorded'] and first['state'] == 'granted' and first['consent_text_version'] == TEXT
@@ -141,8 +154,9 @@ def main(config, conninfo):
     scratch = tempfile.mkdtemp(prefix='cj2080-')
     atexit.register(shutil.rmtree, scratch, True)                  # holds a development key; gone when the script ends
     auth = Path(scratch) / 'auth'
-    dev_auth.init(auth, ['m4-synthetic-demo-aaaaaaaaaaaa'])
+    dev_auth.init(auth, ['m4-synthetic-demo-aaaaaaaaaaaa', 'm4-synthetic-demo-dddddddddddd'])
     alice_token = dev_auth.token(auth, 'm4-synthetic-demo-aaaaaaaaaaaa', 30)
+    dave_token = dev_auth.token(auth, 'm4-synthetic-demo-dddddddddddd', 30)
     database = LocalDatabase(conninfo)
     boundary = Boundary(checker_for(auth), lambda p: database.message_repository(scope_for(p.issuer, p.subject)), lambda: 'unused')
 
@@ -181,7 +195,15 @@ def main(config, conninfo):
     register_lio_memory_consent_routes(broken, SimpleNamespace(with_history_context=lambda token, operation: (_ for _ in ()).throw(RuntimeError('blocked'))), store)
     assert TestClient(broken).get('/v1/lio/memory/consent', headers=headers).status_code == 503
     assert len(rows(alice)) == 4                                                        # only the one real withdrawal was appended
-    print('PASS routes: GET and PUT over the real store, retry idempotent, reused request id 409, strict bodies 400, no token 401')
+    # #2068: through the real boundary, a new account's first request is the consent PUT (before any message): 200, not 503.
+    dave = scope_for(ISSUER, 'm4-synthetic-demo-dddddddddddd')
+    assert scope_rows(dave) == 0
+    dave_put = http.put('/v1/lio/memory/consent', content=json.dumps(dict(
+        version='LIO-memory-consent.1', state='granted', consent_text_version=TEXT, request_id='d1')).encode(),
+        headers={'Authorization': 'Bearer ' + dave_token, 'Content-Type': 'application/octet-stream'})
+    assert dave_put.status_code == 200 and dave_put.json()['state'] == 'granted', (dave_put.status_code, dave_put.text)
+    assert scope_rows(dave) == 1 and store.granted(dave) is True
+    print('PASS routes: GET and PUT over the real store, retry idempotent, reused request id 409, strict bodies 400, no token 401, new account PUT 200')
 
     # --- erasure and down ----------------------------------------------------------------------------------------------------
     with owner() as conn:
@@ -199,7 +221,8 @@ def main(config, conninfo):
             assert 'retained private data' in str(error)
         else:
             raise AssertionError('down ran with consent records present')
-        conn.execute('DELETE FROM cj_message_scope WHERE scope=%s', (bob,))
+        for scope in (bob, scope_for(ISSUER, 'm4-synthetic-demo-cccccccccccc'), scope_for(ISSUER, 'm4-synthetic-demo-dddddddddddd')):
+            conn.execute('DELETE FROM cj_message_scope WHERE scope=%s', (scope,))
         migrate.down(conn, migrations, 59)
         assert conn.execute("SELECT to_regclass('public.cj_lio_memory_consent')").fetchone()[0] is None
         migrate.up(conn, migrations, 60)
