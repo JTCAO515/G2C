@@ -1913,15 +1913,17 @@ public struct LioHome<MenuContent: View>: View {
             }
             if failure == .unavailable, turn.fromTimeline, consent.allowsAIProcessing {
                 // #2317: puts the question back in the box only; the traveller sends it as a new question.
-                Button(LioAskAgainDraft.button(language)) {
+                Button {
                     if let text = LioAskAgainDraft.draft(question: turn.question.text, current: draft) { setDraft(text) }
                     followsAnswer = true
                     typing = true
+                } label: {
+                    RunReadableText(text: LioAskAgainDraft.button(language), color: LioTheme.ink)
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
                 }
-                    .buttonStyle(.bordered)
-                    .tint(LioTheme.vermilion)
-                    .controlSize(.large)
-                    .accessibilityIdentifier("lio.failure.ask-again")
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("lio.failure.ask-again")
             }
             if failure == .unfinished, consent.allowsAIProcessing {
                 Button(language.text("Ask again", "重新问")) {
