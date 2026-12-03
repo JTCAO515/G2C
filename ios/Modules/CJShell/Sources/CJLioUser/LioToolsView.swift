@@ -129,7 +129,10 @@ struct LioToolsView: View {
             }
             .background(LioTheme.paper)
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                LioAskLioBar(context: language.text("About travel tools:", "关于旅行工具："), language: language)
+                // Build 60 feedback (JT 2026-12-03): the list of tools has nothing specific to ask about, and a fixed
+                // "About travel tools:" in front of the traveller's question only made Lio's answer worse. The chat
+                // opens with the message box focused and whatever the traveller had typed left as it was.
+                LioAskLioBar(context: "", language: language)
             }
             .navigationTitle(LioToolCatalog.title(language))
             .navigationBarTitleDisplayMode(.inline)
