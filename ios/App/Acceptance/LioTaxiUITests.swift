@@ -50,15 +50,22 @@ import XCTest
             XCTAssertTrue(app.staticTexts["新建宫门路19号"].waitForExistence(timeout: 5))
         }
 
+        // #1451 (#1465): without DiDi, "Open in DiDi" goes straight to the App Store. This fixture's App Store opener
+        // does nothing, so the jump itself is checked on a device (#29). Here: not installed is not an error, the
+        // Alipay way is in the guide, and the driver card still works.
         let app = taxiFixture(scenario: "no-app")
         defer { app.terminate() }
         selectTaxiDestination(app, label: "Summer Palace")
-        app.buttons["lio.taxi.handoff"].tap()
-        XCTAssertTrue(app.buttons["Get DiDi in the App Store"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Use DiDi in Alipay"].isHittable)
-        let driverOption = app.buttons.matching(NSPredicate(format: "label == %@ AND identifier != %@",
-                                                            "Show the driver", "lio.taxi.driver")).firstMatch
-        XCTAssertTrue(driverOption.exists)
+        let handoff = app.buttons["lio.taxi.handoff"]
+        handoff.tap()
+        XCTAssertFalse(app.buttons["Try again"].waitForExistence(timeout: 3), "not installed is not a failure")
+        XCTAssertTrue(handoff.isHittable)
+        app.buttons["Taxi guide"].tap()
+        let alipay = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "In Alipay")).firstMatch
+        XCTAssertTrue(alipay.waitForExistence(timeout: 5))
+        app.buttons["Done"].tap()
+        app.buttons["lio.taxi.driver"].tap()
+        XCTAssertTrue(app.staticTexts["新建宫门路19号"].waitForExistence(timeout: 5))
     }
 
     @objc func testTaxiFixtureAllowsManualPickupAfterLocationDenial() {
