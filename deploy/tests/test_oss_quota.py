@@ -153,6 +153,7 @@ def test_recovery_signed_document_is_not_platform_root_authority(tmp_path,monkey
 
 
 RENEWED='2026-12-31T16:00:00+00:00'
+EXTENDED='2027-01-31T16:00:00+00:00'
 HEAD=oss.HeadObjectRequest(bucket=oss_backup.BUCKET,key='backups/20261104T000000Z-'+'a'*64+'/database.dump')
 
 
@@ -169,8 +170,8 @@ def clock(monkeypatch,when):
 
 
 def test_approved_expiries_come_from_the_reviewed_deadline_config():
-    assert oss_quota.APPROVED_EXPIRIES==('2026-11-30T16:00:00+00:00',RENEWED)
-    assert oss_quota.TERMS==(('2026-11-30T16:00:00+00:00',300,1000),(RENEWED,300,1000),(RENEWED,600,1300))
+    assert oss_quota.APPROVED_EXPIRIES==('2026-11-30T16:00:00+00:00',RENEWED,EXTENDED)
+    assert oss_quota.TERMS==(('2026-11-30T16:00:00+00:00',300,1000),(RENEWED,300,1000),(RENEWED,600,1300),(EXTENDED,600,1300))
 
 
 def test_600_request_term_keeps_the_original_counter_and_stops_at_600(tmp_path,monkeypatch):
@@ -206,7 +207,7 @@ def test_terms_may_only_grow(tmp_path):
     import json as _json
     base=_json.loads(oss_quota.TERMS_PATH.read_text())
     for mutate in (lambda d:d['terms'].reverse(),lambda d:d['terms'][-1].update(request_limit=200),
-                   lambda d:d['terms'][-1].update(expires_at='2027-01-31T16:00:00+00:00'),lambda d:d['terms'].clear()):
+                   lambda d:d['terms'][-1].update(expires_at='2027-02-28T16:00:00+00:00'),lambda d:d['terms'].clear()):
         data=_json.loads(_json.dumps(base));mutate(data);path=tmp_path/'terms.json';path.write_text(_json.dumps(data))
         with pytest.raises(ValueError):oss_quota.load_terms(path)
 
@@ -263,6 +264,15 @@ def test_old_expiry_still_closes_at_its_own_end_until_root_renews(tmp_path,monke
     with pytest.raises(ValueError,match='OSS_allowance_expired'):oss_quota.policy()
 
 
+def test_extended_term_keeps_the_same_limits_and_closes_at_its_own_end(tmp_path,monkeypatch):
+    root=tmp_path/'control';policy=allowance(root,monkeypatch,requests=5)
+    renew(monkeypatch,policy,expires_at=EXTENDED,request_limit=600,hold_limit_fen=1300)
+    clock(monkeypatch,datetime(2027,1,31,15,59,59,tzinfo=timezone.utc))
+    assert oss_quota.policy()[0]['expires_at']==EXTENDED
+    clock(monkeypatch,datetime(2027,1,31,16,tzinfo=timezone.utc))
+    with pytest.raises(ValueError,match='OSS_allowance_expired'):oss_quota.policy()
+
+
 @pytest.mark.parametrize('changes',[dict(request_limit=600.0,hold_limit_fen=1300),dict(request_limit=600,hold_limit_fen=1300.0),
     dict(request_limit=600,hold_limit_fen=True),dict(byte_limit=float(2*GIB),request_limit=600,hold_limit_fen=1300)])
 def test_limits_must_be_exact_integers(tmp_path,monkeypatch,changes):
@@ -293,3 +303,44 @@ def test_free_mode_600_term_and_multi_step_renewal_keep_counting(tmp_path,monkey
     with pytest.raises(oss.exceptions.OperationError):client.head_object(HEAD)
     state=checkpoint.verified(root/'usage.json')
     assert state['requests']==6 and state['authorization_sha256']==final!=step and len(session.calls)==3
+
+
+# #659: GetBucketVersioning is counted in the same signed ledger as a bucket-level kind.
+def test_bucket_versioning_is_one_counted_bucket_level_request_and_object_requests_continue(tmp_path,monkeypatch):
+    root=tmp_path/'control';allowance(root,monkeypatch,requests=2);session=Session();client=Client(service(session),root=root)
+    result=client.get_bucket_versioning(oss.GetBucketVersioningRequest(bucket=oss_backup.BUCKET))
+    assert result.version_status=='Enabled' and session.calls==['GET']
+    state=checkpoint.verified(root/'usage.json');assert state['requests']==3 and state['reserved_bytes']==0
+    intent=checkpoint.verified(root/'intents/000003.json')
+    assert intent['kind']=='versioning' and intent['bytes']==0 and intent['sequence']==3
+    assert intent['object_sha256']==hashlib.sha256(checkpoint.canonical(dict(bucket=oss_backup.BUCKET))).hexdigest()
+    # The ledger with a bucket-level record still validates for the next object request.
+    with pytest.raises(oss.exceptions.OperationError):
+        client.head_object(oss.HeadObjectRequest(bucket=oss_backup.BUCKET,key='backups/20261104T000000Z-'+'a'*64+'/manifest.json'))
+    assert session.calls==['GET','HEAD'] and checkpoint.verified(root/'usage.json')['requests']==4
+
+
+def test_bucket_versioning_refuses_other_bucket_object_key_bytes_and_exhausted_allowance(tmp_path,monkeypatch):
+    root=tmp_path/'control';allowance(root,monkeypatch);session=Session();client=Client(service(session),root=root)
+    with pytest.raises(ValueError,match='fixed_backup_bucket'):client.get_bucket_versioning(oss.GetBucketVersioningRequest(bucket='other-bucket'))
+    class WithKey:bucket=oss_backup.BUCKET;key='backups/20261104T000000Z-'+'a'*64+'/manifest.json'
+    with pytest.raises(ValueError,match='bucket_level_request_has_no_object'):client.reserve(WithKey(),'versioning')
+    with pytest.raises(ValueError,match='bounded_original_object'):
+        client.reserve(oss.GetBucketVersioningRequest(bucket=oss_backup.BUCKET),'versioning',byte_count=1)
+    with pytest.raises(ValueError,match='known_OSS_request_kind'):
+        client.reserve(oss.GetBucketVersioningRequest(bucket=oss_backup.BUCKET),'list')
+    assert session.calls==[] and checkpoint.verified(root/'usage.json')['requests']==0
+    root=tmp_path/'full';allowance(root,monkeypatch,requests=300);client=Client(service(session),root=root)
+    with pytest.raises(ValueError,match='exhausted'):client.get_bucket_versioning(oss.GetBucketVersioningRequest(bucket=oss_backup.BUCKET))
+    assert session.calls==[] and checkpoint.verified(root/'usage.json')['requests']==300
+
+
+def test_a_ledger_record_of_an_unknown_kind_holds_every_request(tmp_path,monkeypatch):
+    root=tmp_path/'control';allowance(root,monkeypatch,requests=1);session=Session();client=Client(service(session),root=root)
+    path=root/'intents/000001.json';value=checkpoint.verified(path);value['kind']='list'
+    path.chmod(0o600);path.write_text(json.dumps(checkpoint.envelope(value)));path.chmod(0o400)
+    tip=hashlib.sha256(checkpoint.canonical(value)).hexdigest();state=checkpoint.verified(root/'usage.json');state['tip']=tip
+    checkpoint.atomic(root/'usage.json',state)
+    with pytest.raises(ValueError,match='HOLD_original_OSS_intent_invalid'):
+        client.get_bucket_versioning(oss.GetBucketVersioningRequest(bucket=oss_backup.BUCKET))
+    assert session.calls==[]

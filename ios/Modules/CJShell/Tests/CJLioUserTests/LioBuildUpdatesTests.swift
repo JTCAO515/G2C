@@ -5,23 +5,30 @@ import Testing
 struct LioBuildUpdatesTests {
     @Test func bundledBookKeepsOnlyCurrentAndPreviousAndBothLanguages() throws {
         let book = try LioBuildUpdates.bundled.get()
-        #expect(book.currentBuild == 59)
-        #expect(book.releases.map(\.build) == [59, 58])
-        let current = try book.release(for: 59)
-        let previous = try book.release(for: 58)
-        #expect(current.previousBuild == 58)
+        #expect(book.currentBuild == 60)
+        #expect(book.releases.map(\.build) == [60, 59])
+        let current = try book.release(for: 60)
+        let previous = try book.release(for: 59)
+        #expect(current.previousBuild == 59)
         #expect(current.sections.map(\.id) == [.changes, .comparison, .testing, .known, .service])
-        // The TestFlight notes open with "58.1" so the build is not taken for the 59 release (JT 2026-11-28).
-        #expect(current.whatToTest(.chinese).contains("58.1"))
-        #expect(current.whatToTest(.english).contains("58.1"))
-        #expect(current.whatToTest(.chinese).contains("「工具」从 15 个减到 9 个"))
-        #expect(current.whatToTest(.english).contains("Tools go from 15 to 9"))
-        #expect(current.whatToTest(.chinese).contains("航班号的服务暂时关着"))
-        #expect(current.whatToTest(.english).contains("flight number service is switched off"))
-        #expect(previous.whatToTest(.chinese).contains("新登录页"))
-        #expect(previous.whatToTest(.english).contains("New sign-in screen"))
-        #expect(previous.whatToTest(.chinese).contains("由 AI 生成，可能有误"))
-        #expect(previous.whatToTest(.english).contains("in the old format, may still fire after account deletion"))
+        // The first line of the TestFlight notes (typed in App Store Connect) is "58.2（速度与稳定性）+ 新界面" so the build is not taken for another release (JT 2026-11-28).
+        // Build 60 also turns on the R1 redesign flags (#2136; JT 2026-12-02 chose every R1 flag on for this internal build).
+        #expect(current.whatToTest(.chinese).contains("58.2（速度与稳定性）+ 新界面"))
+        #expect(current.whatToTest(.english).contains("58.2 (speed and stability) + new look"))
+        #expect(current.whatToTest(.chinese).contains("亮给对方看"))
+        #expect(current.whatToTest(.english).contains("Reduce Motion"))
+        #expect(current.whatToTest(.chinese).contains("回答出现得更快"))
+        #expect(current.whatToTest(.english).contains("Answers show up sooner"))
+        #expect(current.whatToTest(.chinese).contains("人有点多，正在排队"))
+        #expect(current.whatToTest(.english).contains("You’re in the queue"))
+        #expect(previous.previousBuild == 58)
+        #expect(previous.whatToTest(.chinese).contains("58.1"))
+        #expect(previous.whatToTest(.english).contains("58.1"))
+        #expect(previous.whatToTest(.chinese).contains("「工具」从 15 个减到 9 个"))
+        #expect(previous.whatToTest(.english).contains("Tools go from 15 to 9"))
+        #expect(previous.whatToTest(.chinese).contains("航班号的服务暂时关着"))
+        #expect(previous.whatToTest(.english).contains("flight number service is switched off"))
+        #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 58) }
         #expect(throws: LioBuildUpdates.Failure.unlistedBuild) { try book.release(for: 57) }
     }
 

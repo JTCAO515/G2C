@@ -1,7 +1,8 @@
 """Import Codex drafts into place candidates and write the review table (#1986, F-4).
 
-Reads `<inbox>/C1/*.json` (attractions), `<inbox>/C7/hubs.json` (hubs) and `<inbox>/C8/*.json` (food,
-shopping, hotels). Every file is a JSON list of draft entries in the formats of `coord/codex/`. Drafts are
+Reads C1 (attractions), C7 (hubs), C8 (food, shopping, hotels), C10 (experiences) and C11 (services).
+C1 and C8 also accept `-extra` drafts for the original six cities.
+Every file is a JSON list of draft entries in the formats of `coord/codex/`. Drafts are
 never trusted: an entry that fails `placelib.check_draft` goes to the rejected list, not the candidates.
 
 For each clean entry the importer
@@ -9,10 +10,10 @@ For each clean entry the importer
   2. scores it (`score.py`),
   3. keeps it in `<out>/<city>.cand.json` with status "pending",
 and writes the review table `<review>/<city>.review.csv|md`: pending entries in review order, in batches
-of `--batch-size` (default 25: what JT can review in a day). Nothing enters `knowledge/places/<city>.v1.json`
-without a person's decision (`apply_review.py`, #1988).
+of `--batch-size` (default 25). Nothing enters `knowledge/places/<city>.v1.json` without a recorded
+review decision (`apply_review.py`, #1988).
 
-Re-running is safe: entries a person already decided are kept as they are, pending ones are refreshed.
+Re-running is safe: entries already decided are kept as they are, pending ones are refreshed.
 
 Usage (repository root):
   python3 -B knowledge/places/import/import_drafts.py --inbox ../codex-inbox --today 2026-11-29            # offline
@@ -40,11 +41,15 @@ import score as scoring  # noqa: E402
 VERSION = 'g2c-places-candidates.1'
 DEFAULT_OUT = placelib.PLACES_DIR / 'candidates'
 DEFAULT_REVIEW = placelib.PLACES_DIR / 'review'
-# Draft files by folder: C1 `<city>.json`, C7 `hubs.json`, C8 `<city>-food|shopping|hotel.json`. Anything else in
-# those folders (a manifest, Codex's `intro-rewrite-sources.json` side file) is not a list of places.
-SOURCES = (('C1', r'(beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing)\.json'), ('C7', r'hubs\.json'),
-           ('C8', r'(beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing)-(food|shopping|hotel)\.json'))
-SKIP = {'manifest.json'}
+# Select only place arrays, excluding side files such as C8/intro-rewrite-sources.json.
+CITY_PATTERN = '|'.join(placelib.CITIES)
+SOURCES = (
+    ('C1', rf'(?:{CITY_PATTERN})(?:-extra)?\.json'),
+    ('C7', r'hubs(?:-new)?\.json'),
+    ('C8', rf'(?:{CITY_PATTERN})-(?:food|shopping|hotel)(?:-extra)?\.json'),
+    ('C10', rf'(?:{CITY_PATTERN})-experience\.json'),
+    ('C11', rf'(?:{CITY_PATTERN})-service\.json'),
+)
 AMAP_LABEL = {'exact': '名称一致', 'close': '名称相近', 'weak': '只是第一条结果，请核对', 'address-only': '只按地址定位',
               'none': '高德没找到', 'not-run': '未查询', 'error': '查询出错'}
 
@@ -65,10 +70,13 @@ def normalise(entry):
 
 def read_inbox(inbox):
     """([(source name, entry)], [file problems]) for every draft file found."""
-    entries, problems = [], []
+    entries, supplements, problems = [], [], []
     for folder, pattern in SOURCES:
         for path in sorted((Path(inbox) / folder).glob('*.json')):
-            if path.name in SKIP or path.name.startswith('.') or re.fullmatch(pattern, path.name) is None:
+            if re.fullmatch(pattern, path.name) is None:
+                continue
+            is_extra = path.stem.endswith('-extra')
+            if is_extra and path.stem.split('-', 1)[0] in placelib.NEW_CITY_ADCODES:
                 continue
             name = f'{folder}/{path.name}'
             try:
@@ -79,8 +87,16 @@ def read_inbox(inbox):
             if type(doc) is not list:
                 problems.append({'file': name, 'id': None, 'errors': ['the file must be a JSON list of entries']})
                 continue
-            entries += [(name, entry) for entry in doc]
-    return entries, problems
+            destination = supplements if is_extra else entries
+            for entry in doc:
+                # C7's new-city lists sometimes provide only terminal names.
+                if name == 'C7/hubs-new.json' and type(entry) is dict and type(entry.get('terminals')) is list:
+                    entry['terminals'] = [
+                        {'name': item, 'note_zh': None} if type(item) is str else item for item in entry['terminals']
+                    ]
+                destination.append((name, entry))
+    # A duplicate in a supplement is reported against the base draft.
+    return entries + supplements, problems
 
 
 def _read_side(inbox, name):
@@ -139,7 +155,7 @@ def _apply_recheck(entry, row):
 def apply_followups(entries, inbox, notes):
     """C1's later files laid over the drafts: ([(source, entry)], {id: [flags]}, {id: alias evidence}).
 
-    * `C1/aliases.json`: every alias Codex found, added to the entry's own (which all stay); the evidence per
+    * `C1/aliases.json` and `C1/aliases-new.json`: every alias Codex found, added to the entry's own (which all stay); the evidence per
       alias is kept next to the candidate, so the reviewer can see where a spelling comes from.
     * `C1/recheck.json`: field-level rechecks. A new value is applied only when the entry is still a clean
       draft with it (otherwise a note says why); a `new: null` row means Codex could not confirm that field,
@@ -147,9 +163,10 @@ def apply_followups(entries, inbox, notes):
       skipped (the draft changed since the recheck).
     """
     aliases, problem = _read_side(inbox, 'aliases.json')
+    new_aliases, new_problem = _read_side(inbox, 'aliases-new.json')
     rows, other = _read_side(inbox, 'recheck.json')
-    notes += [p for p in (problem, other) if p]
-    aliases = {row['id']: row for row in aliases}
+    notes += [p for p in (problem, new_problem, other) if p]
+    aliases = {row['id']: row for row in [*aliases, *new_aliases]}
     rechecks = {}
     for row in rows:
         if type(row.get('field')) is str and 'new' in row and 'old' in row:
@@ -218,15 +235,31 @@ def load_library_ids(library_dir):
     return ids
 
 
-def process(inbox, today, fetch=None, use_external=False, library_dir=placelib.PLACES_DIR, existing=None, keep_signals=False, protected=frozenset()):
+def process(inbox, today, fetch=None, use_external=False, library_dir=placelib.PLACES_DIR, existing=None,
+            keep_signals=False, protected=frozenset(), city=None, categories=None):
     """Return ({city: [candidate]}, [rejected], [notes]). `fetch` None means no Amap lookups."""
-    existing = existing or {}
+    existing = {ident: old for ident, old in (existing or {}).items() if city is None or old['draft']['city'] == city}
     entries, rejected = read_inbox(inbox)
     unreadable_files = {problem['file'] for problem in rejected if problem.get('id') is None}
     in_library, seen, by_city, notes = load_library_ids(library_dir), {}, {}, []
     entries, followup_flags, alias_evidence = apply_followups(entries, inbox, notes)
     names = {}
     for source, entry in entries:
+        if city is not None or categories:
+            folder, filename = source.split('/', 1)
+            file_city, _, suffix = Path(filename).stem.partition('-')
+            file_category = {'C1': 'attraction', 'C7': 'hub'}.get(folder, suffix.partition('-')[0])
+            fields = entry if isinstance(entry, dict) else {}
+            entry_city, entry_category = fields.get('city'), fields.get('category')
+            # A source can establish the review scope for a malformed row. It cannot fix the row.
+            if not isinstance(entry_city, str) or entry_city not in placelib.CITIES:
+                entry_city = None if folder == 'C7' else file_city
+            if entry_category not in placelib.CATEGORIES:
+                entry_category = file_category
+            if city is not None and entry_city not in (None, city):
+                continue
+            if categories and entry_category not in categories:
+                continue
         errors, warnings = placelib.check_draft(entry, source)
         ident = entry.get('id') if isinstance(entry, dict) else None
         if not errors and ident in seen:
@@ -239,9 +272,13 @@ def process(inbox, today, fetch=None, use_external=False, library_dir=placelib.P
             notes.append(f'{ident}: already in the library, skipped')
             continue
         old = existing.get(ident)
-        if old is not None and old['status'] != 'pending':
-            by_city.setdefault(entry['city'], []).append(old)
-            continue
+        if old is not None:
+            if categories and old['draft']['category'] not in categories:
+                notes.append(f'{ident}: existing candidate belongs to another category, skipped')
+                continue
+            if old['status'] != 'pending':
+                by_city.setdefault(entry['city'], []).append(old)
+                continue
         draft, signals = normalise(entry)
         location, info = None, {'status': 'not-run', 'alternatives': []}
         if fetch is not None:
@@ -252,6 +289,10 @@ def process(inbox, today, fetch=None, use_external=False, library_dir=placelib.P
                 if 'stopping' in str(error):
                     raise
         flags = list(warnings) + followup_flags.get(ident, [])
+        if entry['category'] == 'service' and draft['name_en'] is None:
+            flags.append('no English name: supply a verified name or an editorial translation before accepting')
+        if entry['category'] == 'experience' and draft['address_zh'] is None:
+            flags.append('no address: verify the point of arrival before accepting')
         if entry['category'] == 'hotel' and draft.get('price_band') is None:
             flags.append('no price band: it cannot enter the library until the operator\'s own page gives a rate')
         key = (draft['city'], draft['name_zh'].casefold())
@@ -264,28 +305,29 @@ def process(inbox, today, fetch=None, use_external=False, library_dir=placelib.P
             'score': scoring.score(draft, info['status'], signals, use_external), 'flags': flags,
             **({'alias_evidence': alias_evidence[ident]} if ident in alias_evidence else {}),
         })
-    for city in sorted(set(by_city) | {old['draft']['city'] for old in existing.values()}):
-        items = by_city.setdefault(city, [])
+    for existing_city in sorted(set(by_city) | {old['draft']['city'] for old in existing.values()}):
+        items = by_city.setdefault(existing_city, [])
         kept = {item['id'] for item in items}
         for ident, old in sorted(existing.items()):
-            if old['draft']['city'] != city or ident in kept:
+            if old['draft']['city'] != existing_city or ident in kept:
                 continue
             unreadable = old.get('source_file') in unreadable_files or not (Path(inbox) / str(old.get('source_file'))).is_file()
             decided = old['status'] != 'pending' or old.get('review_note') or ident in protected   # an edit or a typed answer is a decision too
-            if decided or unreadable:     # a decision stays on record; a file we could not read says nothing about its entries
+            out_of_scope = categories and old['draft']['category'] not in categories
+            if out_of_scope or decided or unreadable:     # a decision stays on record; a file we could not read says nothing about its entries
                 items.append(old)
             else:                         # Codex took it out of its files: it is no longer up for review
                 notes.append(f'{ident}: no longer in the inbox, dropped from review')
         items.sort(key=lambda c: c['id'])
         if not items:
-            del by_city[city]
+            del by_city[existing_city]
     return by_city, rejected, notes
 
 
-def load_existing(out_dir):
+def load_existing(out_dir, cities=placelib.CITIES):
     """{id: candidate} from the candidate files already written."""
     found = {}
-    for city in placelib.CITIES:
+    for city in cities:
         path = Path(out_dir) / f'{city}.cand.json'
         if path.is_file():
             doc = json.loads(path.read_text(encoding='utf-8'))
@@ -305,8 +347,9 @@ def review_rows(candidates, batch_size, images=frozenset()):
     rows = []
     for index, cand in enumerate(pending):
         draft, info = cand['draft'], cand['amap']
-        best = info['alternatives'][0] if info['alternatives'] else None
-        point = (cand['location'] or {}).get('gcj02') or {}
+        location = cand['location'] or {}
+        best = next((poi for poi in info['alternatives'] if poi['id'] == location.get('amap_id')), None)
+        point = location.get('gcj02') or {}
         rows.append({
             'batch': index // batch_size + 1, 'id': cand['id'], 'category': draft['category'],
             'kind': draft.get('subcategory') or draft.get('hub_type'), 'tier': draft['tier'], 'score': cand['score']['total'],
@@ -357,7 +400,7 @@ def render_md(city, rows, today):
             batch = row['batch']
             lines += [f'## 第 {batch} 批', '']
         lines += [
-            f'### {row["name_zh"]} · {row["name_en"]}  `{row["id"]}`',
+            f'### {row["name_zh"]} · {row["name_en"] or "—"}  `{row["id"]}`',
             f'- {row["category"]}/{row["kind"]} · {row["tier"]} · 分数 {row["score"]} · {row["district"] or "区未知"}',
             f'- 高德：{row["amap_status"]}' + (f'（{row["amap_name"]}，{row["amap_address"] or "无地址"}，{row["lat"]},{row["lng"]}）' if row['lat'] else ''),
             f'- 简介：{row["intro_zh"] or "—"} / {row["intro_en"] or "—"}',
@@ -390,7 +433,7 @@ def render_preview(city, rows, image_dir, today):
         picture = (f'<img src="{base}/{esc(row["id"])}_thumb.png" alt="示意图 {esc(row["name_zh"])}">' if row['image']
                    else '<img alt="" style="visibility:hidden">')
         parts.append(
-            f'<div class="c">{picture}<div><div class="n">{esc(row["name_zh"])} · {esc(row["name_en"])} <span class="m">{esc(row["id"])}</span>'
+            f'<div class="c">{picture}<div><div class="n">{esc(row["name_zh"])} · {esc(row["name_en"] or "—")} <span class="m">{esc(row["id"])}</span>'
             + (' <span class="tag">示意图</span>' if row['image'] else '') + '</div>'
             f'<div class="m">{esc(str(row["category"]))}/{esc(str(row["kind"]))} · {esc(row["tier"])} · 分数 {row["score"]} · {esc(row["district"] or "区未知")} · 高德：{esc(row["amap_status"])}</div>'
             f'<div>{esc(row["intro_zh"] or "—")}</div><div class="m">{esc(row["intro_en"] or "—")}</div>'
@@ -400,7 +443,8 @@ def render_preview(city, rows, image_dir, today):
 
 # ---------------------------------------------------------------- run
 
-def write_outputs(by_city, rejected, notes, today, out_dir, review_dir, batch_size, images=frozenset(), image_dir=None, preview_dir=None):
+def write_outputs(by_city, rejected, notes, today, out_dir, review_dir, batch_size, images=frozenset(), image_dir=None,
+                  preview_dir=None, city_scope=None):
     out_dir, review_dir = Path(out_dir), Path(review_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     review_dir.mkdir(parents=True, exist_ok=True)
@@ -419,7 +463,8 @@ def write_outputs(by_city, rejected, notes, today, out_dir, review_dir, batch_si
             Path(preview_dir).mkdir(parents=True, exist_ok=True)
             (Path(preview_dir) / f'{city}.preview.html').write_text(render_preview(city, rows, image_dir, today), encoding='utf-8')
         written.append((city, len(items), len(rows)))
-    report = out_dir / f'rejected-{today}.json'
+    report_suffix = f'{today}-{city_scope}' if city_scope else today
+    report = out_dir / f'rejected-{report_suffix}.json'
     if rejected or notes:
         report.write_text(dumps({'rejected': rejected, 'notes': notes}), encoding='utf-8')
     elif report.is_file():  # a clean re-run must not leave the earlier run's problems behind
@@ -436,6 +481,9 @@ def main(argv=None):
     parser.add_argument('--batch-size', type=int, default=25)
     parser.add_argument('--images', help="Codex's C2 folder with the pictures (default: <inbox>/C2); only entries that have a picture are marked")
     parser.add_argument('--preview-dir', help='write <city>.preview.html here (thumbnails next to each entry, for the reviewer; keep it outside the repository)')
+    parser.add_argument('--city', choices=placelib.CITIES, help='refresh only this city')
+    parser.add_argument('--category', action='append', choices=placelib.CATEGORIES,
+                        help='refresh only this category (repeatable; requires --city)')
     parser.add_argument('--live', action='store_true', help='look places up on Amap (needs the key in the environment)')
     parser.add_argument('--key-env', default='CJ_AMAP_WEB_KEY')
     parser.add_argument('--cache', help='directory for Amap answers (default: <inbox>/.amap-cache); never committed')
@@ -444,6 +492,8 @@ def main(argv=None):
     parser.add_argument('--use-external-signals', action='store_true',
                         help='let Tripadvisor-style ranks count in the score (only after the terms decision)')
     args = parser.parse_args(argv)
+    if args.category and args.city is None:
+        parser.error('--category requires --city')
     placelib.day(args.today, '--today')
     fetch = None
     if args.live:
@@ -451,21 +501,27 @@ def main(argv=None):
         if not key:
             print(f'--live needs the Amap Web Service key in ${args.key_env}', file=sys.stderr)
             return 2
+        if args.city and args.city not in placelib.CITY_BOXES:
+            print(f'--live needs the Amap administrative box for {args.city}', file=sys.stderr)
+            return 2
         fetch = amap.make_fetch(key, cache_dir=args.cache or Path(args.inbox) / '.amap-cache')
-    existing = load_existing(args.out)
-    typed = {ident for city in placelib.CITIES for ident in read_filled(Path(args.review) / f'{city}.review.csv')}
+    cities = [args.city] if args.city else placelib.CITIES
+    existing = load_existing(args.out, cities)
+    typed = {ident for city in cities for ident in read_filled(Path(args.review) / f'{city}.review.csv')}
     try:
         by_city, rejected, notes = process(args.inbox, args.today, fetch, args.use_external_signals, existing=existing,
-                                            keep_signals=args.keep_external_signals, protected=typed)
+                                            keep_signals=args.keep_external_signals, protected=typed,
+                                            city=args.city, categories=args.category)
     except amap.AmapError as error:
         print(f'FAIL: {error}', file=sys.stderr)
         return 1
     image_dir = args.images or Path(args.inbox) / 'C2'
     images = read_image_ids(image_dir)
     for city, total, pending in write_outputs(by_city, rejected, notes, args.today, args.out, args.review, args.batch_size,
-                                              images, image_dir, args.preview_dir):
+                                              images, image_dir, args.preview_dir, city_scope=args.city):
         print(f'{city}: {total} candidates, {pending} pending review')
-    print(f'{len(rejected)} rejected, {len(notes)} notes' + (f' (see rejected-{args.today}.json)' if rejected or notes else ''))
+    report_suffix = f'{args.today}-{args.city}' if args.city else args.today
+    print(f'{len(rejected)} rejected, {len(notes)} notes' + (f' (see rejected-{report_suffix}.json)' if rejected or notes else ''))
     return 0
 
 

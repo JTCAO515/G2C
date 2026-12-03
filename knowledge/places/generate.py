@@ -22,17 +22,27 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import placeimages  # noqa: E402
 import placelib  # noqa: E402
 
-Layout = namedtuple('Layout', 'places_dir server_dir app_path images_path hubs_path', defaults=(None, None))
+# LioHubPack accepts only these cities. One unsupported city would invalidate the whole pack.
+APP_HUB_CITIES = frozenset(('beijing', 'shanghai', 'guangzhou', 'shenzhen', 'chengdu', 'chongqing'))
+
+Layout = namedtuple('Layout', 'places_dir server_dir app_path images_path hubs_path required_hub_cities',
+                    defaults=(None, None, frozenset()))
 LAYOUT = Layout(
     placelib.PLACES_DIR,
     placelib.ROOT / 'backend/fact/cj_fact',
     placelib.ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioPlaces.v1.json',
     placelib.PLACES_DIR / 'images/manifest.v1.json',
     placelib.ROOT / 'ios/Modules/CJShell/Sources/CJLioUser/Resources/LioTransportHubs.v1.json',
+    APP_HUB_CITIES,
 )
 APP_KEYS = ('id', 'city', 'category', 'kind', 'tier', 'rank', 'name_zh', 'name_en', 'aliases_zh', 'aliases_en',
             'lat', 'lng', 'amap_id', 'price_band', 'star', 'accepts_foreigners', 'intro_short_zh', 'intro_short_en',
             'thumb')
+
+
+# The App has typed consumers for these categories. Experience and service stay in the full server
+# copy until the App supports those categories and their practical fields.
+APP_CATEGORIES = ('attraction', 'food', 'shopping', 'hotel', 'hub')
 
 
 def server_copy(layout, city):
@@ -40,14 +50,15 @@ def server_copy(layout, city):
 
 
 def app_place(entry, thumb):
-    point = entry['location']['gcj02']
+    location = entry['location']
+    point = location['gcj02'] if location is not None else {'lat': None, 'lng': None}
     return {
         'id': entry['id'], 'city': entry['city'], 'category': entry['category'],
         'kind': entry['hub_type'] if entry['category'] == 'hub' else entry['subcategory'],
         'tier': entry['tier'], 'rank': entry['rank'],
         'name_zh': entry['name_zh'], 'name_en': entry['name_en'],
         'aliases_zh': entry['aliases_zh'], 'aliases_en': entry['aliases_en'],
-        'lat': point['lat'], 'lng': point['lng'], 'amap_id': entry['location']['amap_id'],
+        'lat': point['lat'], 'lng': point['lng'], 'amap_id': location['amap_id'] if location is not None else None,
         # Hotels only (null for every other category): "Stay" filters on these and intersects with Amap results.
         'price_band': entry.get('price_band'), 'star': entry.get('star'),
         'accepts_foreigners': entry.get('accepts_foreigners'),
@@ -59,9 +70,12 @@ def app_place(entry, thumb):
 def render_app(docs, thumbs=None):
     """The App copy for the given city documents; places are ordered city, category, rank (unranked last), id."""
     thumbs = thumbs or {}
-    cities, categories = list(placelib.CITIES), list(placelib.CATEGORIES)
-    places = [app_place(entry, thumbs.get(entry['id'])) for doc in docs for entry in doc['places']]
-    places.sort(key=lambda p: (cities.index(p['city']), categories.index(p['category']), p['rank'] is None, p['rank'] or 0, p['id']))
+    cities = list(placelib.CITIES)
+    places = [
+        app_place(entry, thumbs.get(entry['id']))
+        for doc in docs for entry in doc['places'] if entry['category'] in APP_CATEGORIES
+    ]
+    places.sort(key=lambda p: (cities.index(p['city']), APP_CATEGORIES.index(p['category']), p['rank'] is None, p['rank'] or 0, p['id']))
     return json.dumps({'version': placelib.APP_VERSION, 'places': places}, ensure_ascii=False, separators=(',', ':')) + '\n'
 
 
@@ -83,11 +97,12 @@ def hub_place(entry):
     return {key: values[key] for key in HUB_KEYS}
 
 
-def render_hubs(docs):
-    """The hubs copy for the given city documents, or None when no approved hub exists."""
+def render_hubs(docs, required_cities=frozenset()):
+    """The approved hubs copy once every required city has an approved hub."""
     cities, kinds = list(placelib.CITIES), ('airport', 'rail')
-    hubs = [e for doc in docs for e in doc['places'] if e['category'] == 'hub' and e['review']['status'] == 'approved']
-    if not hubs:
+    hubs = [entry for doc in docs if doc['city'] in APP_HUB_CITIES for entry in doc['places']
+            if entry['category'] == 'hub' and entry['review']['status'] == 'approved']
+    if not hubs or required_cities - {hub['city'] for hub in hubs}:
         return None
     hubs.sort(key=lambda e: (cities.index(e['city']), kinds.index(e['hub_type']), e['rank'] is None, e['rank'] or 0, e['id']))
     text = json.dumps({'version': HUBS_VERSION, 'status': 'approved', 'places': [hub_place(e) for e in hubs]},
@@ -116,11 +131,11 @@ def expected(layout=LAYOUT, thumbs=None):
         _require_canonical(path, raw, doc)
         docs.append(doc)
         out[server_copy(layout, doc['city'])] = raw
-    if docs:
+    if any(entry['category'] in APP_CATEGORIES for doc in docs for entry in doc['places']):
         out[layout.app_path] = render_app(docs, thumbs).encode('utf-8')
-        hubs = render_hubs(docs) if layout.hubs_path else None
-        if hubs is not None:
-            out[layout.hubs_path] = hubs.encode('utf-8')
+    hubs = render_hubs(docs, layout.required_hub_cities) if layout.hubs_path else None
+    if hubs is not None:
+        out[layout.hubs_path] = hubs.encode('utf-8')
     return out
 
 
@@ -138,7 +153,7 @@ def stale(layout=LAYOUT, thumbs=None):
     if layout.app_path.is_file() and layout.app_path not in want:
         leftovers.append(layout.app_path)
     if layout.hubs_path and layout.hubs_path.is_file() and layout.hubs_path not in want and _is_generated_hubs(layout.hubs_path):
-        leftovers.append(layout.hubs_path)      # a generated pack with no approved hub behind it
+        leftovers.append(layout.hubs_path)      # a generated pack without the required approved coverage
     return bad + leftovers
 
 

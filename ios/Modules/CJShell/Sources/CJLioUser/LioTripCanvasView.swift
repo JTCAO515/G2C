@@ -29,7 +29,8 @@ struct LioTripCanvasScreen: View {
         Group {
             if let model {
                 LioTripCanvasView(language: language, model: model, openChat: openChat, map: map,
-                                  memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled))
+                                  memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
+                                  templateCity: plan?.templateCityID)
             } else {
                 LioTheme.paper.ignoresSafeArea()
             }
@@ -52,6 +53,11 @@ struct LioTripCanvasView: View {
     var map: ((LioTripCanvas) -> AnyView)?
     /// #2010: "Based on your preferences" for the whole plan; nil shows nothing.
     var memoryLabel: LioTripMemoryLabel?
+    var templateCity: String?
+    @Environment(\.lioTripCanvasDraft) private var prefillChat
+    @Environment(\.lioPassportStamps) private var passportStore
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var passport = LioTripCanvasPassport()
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var mode: Mode = .timeline
     @State private var editing: LioTripCanvas.Point?
@@ -62,6 +68,14 @@ struct LioTripCanvasView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var canvas: LioTripCanvas { model.canvas }
+    private var hasRedesignRows: Bool { LioRedesignFlags.current[.placeImages] }
+    private var activePassport: LioPassportStamps? {
+        guard LioRedesignFlags.current[.passport], let passportStore, passportStore.current else { return nil }
+        return passportStore
+    }
+    private var stampStoreID: UUID? {
+        scenePhase == .active && (router == nil || router?.tab == .trips) ? activePassport?.id : nil
+    }
 
     var body: some View {
         ScrollView {
@@ -76,6 +90,11 @@ struct LioTripCanvasView: View {
                 case .timeline: timeline
                 case .map: mapSlot
                 }
+                if passport.hasProblem {
+                    Label(LioTripCanvasCopy.stampProblem(language), systemImage: "exclamationmark.triangle")
+                        .lioTypeface(.meta).foregroundStyle(LioTheme.inkSecondary)
+                        .accessibilityIdentifier("lio.trip-canvas.stamp-failed")
+                }
                 if model.saveFailed {
                     Label(language.text("This change could not be saved on this phone.", "这次改动没能存到手机上。"),
                           systemImage: "exclamationmark.triangle")
@@ -87,7 +106,7 @@ struct LioTripCanvasView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .lioPage()
-        .navigationTitle(language.text("Trip canvas", "行程画布"))
+        .navigationTitle(LioNaming.editTrip.text(language))
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(LioTheme.paper, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -98,6 +117,7 @@ struct LioTripCanvasView: View {
                 model.edit(point.id, name: name, in: language, time: time)
             }
         }
+        .task(id: stampStoreID) { passport.load(stampStoreID == nil ? nil : activePassport) }
         .accessibilityIdentifier("lio.trip-canvas")
     }
 
@@ -141,7 +161,8 @@ struct LioTripCanvasView: View {
         } else {
             VStack(spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "map").font(.title).foregroundStyle(LioTheme.inkSecondary).accessibilityHidden(true)
-                Text(language.text("The map view is coming soon.", "地图视图即将上线。"))
+                Text(LioRedesignFlags.current[.tripHome] ? LioTripCanvasCopy.mapPlaceholder(language)
+                    : language.text("The map view is coming soon.", "地图视图即将上线。"))
                     .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                     .multilineTextAlignment(.center)
             }
@@ -284,23 +305,38 @@ struct LioTripCanvasView: View {
     }
 
     private func pointRow(_ point: LioTripCanvas.Point, position: Position) -> some View {
-        HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
-            thumbnail(point)
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
-                if let time = point.time {
-                    Text(time).font(.footnote.monospacedDigit()).foregroundStyle(LioTheme.inkSecondary)
+        let stamp = activePassport.flatMap { _ -> LioTripCanvasStamp? in
+            guard case .day(let day, _) = position else { return nil }
+            return LioTripCanvasStamp(point: point, in: canvas, dayID: day.id, templateCity: templateCity)
+        }
+        let hasArrived = stamp.map { passport.arrivals.contains($0) } ?? false
+        return HStack(alignment: .top, spacing: LioTheme.Spacing.sm) {
+            if hasRedesignRows {
+                LioTripCanvasPointPresentation(point: point, language: language,
+                                               thumbnail: LioTripCanvasPointPresentation.image(for: point), stamped: hasArrived)
+            } else {
+                thumbnail(point)
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
+                    if let time = point.time {
+                        Text(time).font(.footnote.monospacedDigit()).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    if hasArrived {
+                        HStack(spacing: LioTheme.Spacing.xs) {
+                            legacyPointName(point)
+                            LioTripCanvasArrivalSeal(language: language)
+                        }
+                    } else {
+                        legacyPointName(point)
+                    }
+                    if language == .english, point.nameZH != point.nameEN, !point.nameZH.isEmpty {
+                        Text(point.nameZH).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                    }
+                    let kind = point.kind.title(language)
+                    if !kind.isEmpty { Text(kind).font(.caption).foregroundStyle(LioTheme.inkSecondary) }
                 }
-                Text(point.name(language))
-                    .font(.headline).foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                if language == .english, point.nameZH != point.nameEN, !point.nameZH.isEmpty {
-                    Text(point.nameZH).font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                }
-                let kind = point.kind.title(language)
-                if !kind.isEmpty { Text(kind).font(.caption).foregroundStyle(LioTheme.inkSecondary) }
             }
             Spacer(minLength: 0)
-            actionsMenu(point, position: position)
+            actionsMenu(point, position: position, stamp: stamp, hasArrived: hasArrived)
         }
         .padding(LioTheme.Spacing.xs)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -322,7 +358,13 @@ struct LioTripCanvasView: View {
         .accessibilityIdentifier("lio.trip-canvas.point.\(point.id)")
     }
 
-    /// The thumbnail. Places have no pictures yet, so each shows its kind's symbol; the picture goes here when they do.
+    private func legacyPointName(_ point: LioTripCanvas.Point) -> some View {
+        Text(point.name(language))
+            .font(.headline).foregroundStyle(LioTheme.ink)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// The legacy type symbol when the redesigned rows are off.
     private func thumbnail(_ point: LioTripCanvas.Point) -> some View {
         RoundedRectangle(cornerRadius: LioTheme.Radius.small)
             .fill(LioTheme.surfaceSunken)
@@ -337,12 +379,19 @@ struct LioTripCanvasView: View {
         let leg = canvas.leg(from: from.id, to: to.id)
         return HStack(spacing: LioTheme.Spacing.sm) {
             Image(systemName: leg?.symbol ?? "arrow.down")
-                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
+                .font(.footnote).foregroundStyle(hasRedesignRows ? LioTheme.porcelain : LioTheme.inkSecondary)
                 .frame(width: thumbnailSize)
                 .accessibilityHidden(true)
-            Text(leg?.description(language) ?? language.text("Travel to be set", "交通待定"))
-                .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
-                .fixedSize(horizontal: false, vertical: true)
+            let description = leg?.description(language) ?? language.text("Travel to be set", "交通待定")
+            Group {
+                if hasRedesignRows {
+                    Text(description).lioTypeface(.meta)
+                } else {
+                    Text(description).font(.footnote)
+                }
+            }
+            .foregroundStyle(LioTheme.inkSecondary)
+            .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
         .padding(.horizontal, LioTheme.Spacing.xs)
@@ -351,8 +400,26 @@ struct LioTripCanvasView: View {
     }
 
     /// The same moves as dragging, for those who cannot drag, plus edit and delete.
-    private func actionsMenu(_ point: LioTripCanvas.Point, position: Position) -> some View {
+    private func actionsMenu(_ point: LioTripCanvas.Point, position: Position, stamp: LioTripCanvasStamp?,
+                             hasArrived: Bool) -> some View {
         Menu {
+            if LioRedesignFlags.current[.tripHome], let prefillChat {
+                Button {
+                    let prefix = LioTripCanvasCopy.changePrefix(day: dayNumber(position), name: point.name(language), language: language)
+                    prefillChat(prefix)
+                } label: {
+                    Label(LioTripCanvasCopy.askLio(language), systemImage: "bubble.left")
+                }
+                .accessibilityIdentifier("lio.trip-canvas.ask-lio")
+            }
+            if let stamp, !hasArrived {
+                Button {
+                    if let activePassport { passport.mark(stamp, in: activePassport) }
+                } label: {
+                    Label(LioTripCanvasCopy.markArrival(language), systemImage: "checkmark.seal")
+                }
+                .accessibilityIdentifier("lio.trip-canvas.mark-arrival")
+            }
             Button { model.shift(point.id, by: -1) } label: {
                 Label(language.text("Move up", "上移"), systemImage: "arrow.up")
             }
@@ -390,6 +457,11 @@ struct LioTripCanvasView: View {
         }
         .accessibilityLabel(language.text("Actions for \(point.name(language))", "\(point.name(language)) 的操作"))
         .accessibilityIdentifier("lio.trip-canvas.menu.\(point.id)")
+    }
+
+    private func dayNumber(_ position: Position) -> Int? {
+        if case .day(let day, _) = position { return canvas.dayNumber(day.id) }
+        return nil
     }
 
     private func isOn(_ day: LioTripCanvas.Day, _ point: LioTripCanvas.Point) -> Bool {

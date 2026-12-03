@@ -299,6 +299,8 @@ def main(config, conninfo):
     with owner() as conn:
         conn.autocommit = True
         migrations = migrate.load()
+        # 0062 down refuses an invitation that ends after the old 2027-01-01 bound; an operator shortens it first.
+        conn.execute("UPDATE public.cj_message_scope SET demo_invite_expires_at='2027-01-01T00:00:00+08:00'::timestamptz WHERE demo_invite_expires_at>'2027-01-01T00:00:00+08:00'::timestamptz")
         try:
             migrate.down(conn, migrations, 58)
         except psycopg.Error as error:

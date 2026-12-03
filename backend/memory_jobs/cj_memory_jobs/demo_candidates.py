@@ -111,6 +111,32 @@ class DemoCandidates:
             guard('demo_publication_receipt')
             return result if result is not None else b'null'
 
+    def messages_with_candidates(self, context, token):
+        """Message IDs that have at least one current long-term candidate in this scope (one query for a whole page).
+
+        A superset of the messages for which ``current`` can return a candidate: it applies the same item/source
+        conditions but not the per-message job, origin-equality or kind filters. A timeline page uses it to skip the
+        per-message projection (and its separate admission checks and connections) where nothing can be shown.
+        """
+        if context.principal.subject not in self.selected_subjects:
+            raise Unavailable('Demo candidate scope unavailable')
+        repository, _, guard = self.collection._binding(context, token)
+        with repository.transaction() as memory:
+            tx = PublicationTransaction(memory)
+            if not self._projection_available(tx):
+                guard('demo_candidates_absent')
+                return frozenset()
+            tx.cur.execute('''SELECT DISTINCT r.ref->>'message_id' FROM cj_memory_item i
+                JOIN cj_memory_history_origin o ON (o.scope,o.source_id,o.item_id)=(i.scope,i.source_id,i.item_id)
+                JOIN cj_memory_source s ON (s.scope,s.source_id,s.version)=(i.scope,i.source_id,i.source_version)
+                CROSS JOIN LATERAL jsonb_array_elements(o.origin_refs) AS r(ref)
+                WHERE i.scope=%s AND i.status='candidate' AND i.extent='long_term'
+                AND s.authorized AND s.active AND NOT s.confirmed AND s.expires_at>clock_timestamp()''',
+                (tx.scope,))
+            present = frozenset(row[0] for row in tx.cur.fetchall() if isinstance(row[0], str))
+            guard('demo_candidates_present')
+            return present
+
     def current(self, context, token, message_id, run_id, after_candidate_id=''):
         """Only the current candidates from this protected original MESSAGE/RUN."""
         stored, (repository, _, guard) = self._binding(context, token, message_id, run_id)

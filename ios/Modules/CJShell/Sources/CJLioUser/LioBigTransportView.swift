@@ -186,15 +186,20 @@ struct LioTransportLookupView: View {
                     .accessibilityIdentifier("lio.bigtransport.norelay")
             }
             if let flightProblem {
-                Text(flightProblem.message(language))
+                let message = flightProblem.message(language)
+                Text(message)
                     .foregroundStyle(LioTheme.danger)
                     .accessibilityIdentifier("lio.bigtransport.flightproblem")
+                    .lioStateNotice(.error, title: message, identifier: "lio.bigtransport.flightproblem")
             }
             if pending != nil {
                 ProgressView(language.text("Looking up…", "正在查找…")).frame(maxWidth: .infinity)
             }
             if let failure {
-                Text(failure.message(language)).accessibilityIdentifier("lio.bigtransport.flightfailed")
+                let message = failure.message(language)
+                Text(message).accessibilityIdentifier("lio.bigtransport.flightfailed")
+                    .lioStateNotice(failure == .offline ? .offline : .error, title: message,
+                                    identifier: "lio.bigtransport.flightfailed")
             }
             if let result, pending == nil { flightResults(result) }
             Text(language.text("Times and status come from VariFlight and can change; check the airline or airport notice before you leave.",
@@ -224,9 +229,10 @@ struct LioTransportLookupView: View {
     @ViewBuilder private func flightResults(_ result: LioFlightLookupResult) -> some View {
         if result.flights.isEmpty {
             let (number, day) = (result.query.number, result.query.day)
-            Text(language.text("No flight \(number) found on \(day). Check the number and date.",
-                               "\(day) 没有查到航班 \(number)。请核对航班号和日期。"))
-                .accessibilityIdentifier("lio.bigtransport.flightempty")
+            let message = language.text("No flight \(number) found on \(day). Check the number and date.",
+                                        "\(day) 没有查到航班 \(number)。请核对航班号和日期。")
+            Text(message).accessibilityIdentifier("lio.bigtransport.flightempty")
+                .lioStateNotice(.empty, title: message, identifier: "lio.bigtransport.flightempty")
         } else {
             ForEach(result.flights) { flight in flightCard(flight, day: result.query.day) }
             if result.more {
@@ -335,9 +341,11 @@ struct LioTransportLookupView: View {
             .padding(LioTheme.Spacing.md)
             .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
             if let trainProblem {
-                Text(trainProblem.message(language))
+                let message = trainProblem.message(language)
+                Text(message)
                     .foregroundStyle(LioTheme.danger)
                     .accessibilityIdentifier("lio.bigtransport.trainproblem")
+                    .lioStateNotice(.error, title: message, identifier: "lio.bigtransport.trainproblem")
             }
             if let number = trainNumber { trainHandOff(number) }
             Text(LioTrainLookup.reason(language))

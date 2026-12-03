@@ -34,6 +34,8 @@ services:
       - /srv/g2c-beta/access-log:/access-log
       - /srv/g2c-beta/plugin-state:/plugin-state
       - /srv/g2c-beta/lio-log:/lio-log
+      # Read only when CJ_HOT_SWITCHES=1 (deploy/hk/hot_switches.py); an absent directory is created empty.
+      - /srv/g2c-beta/switches:/run/config/switches:ro
     depends_on: {migrate: {condition: service_completed_successfully}}
     healthcheck:
       test: [CMD, python, -m, deploy.hk.healthcheck]
@@ -51,6 +53,15 @@ services:
       - /srv/g2c-beta/common.env
     environment:
       CJ_M4_BUDGET_PRODUCER: hk-beta-47.83.147.176
+    # #2196: worker liveness from its own heartbeat (fresh and ready). Docker does not restart an unhealthy
+    # container; ops_alerts counts an 'unhealthy' worker like an unhealthy api and alerts after consecutive checks.
+    # restart: unless-stopped (above) already brings back a worker process that exits.
+    healthcheck:
+      test: [CMD, python, -B, -m, deploy.hk.healthcheck, worker]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     volumes:
       - /srv/g2c-beta/worker.env:/run/secrets/worker.env:ro
       - /srv/g2c-beta/supabase-ca.crt:/run/config/supabase-ca.crt:ro
@@ -60,6 +71,7 @@ services:
       - /srv/g2c-beta/control/budget:/control/budget
       - /srv/g2c-beta/rejected-intakes:/rejected-intakes
       - /srv/g2c-beta/lio-log:/lio-log
+      - /srv/g2c-beta/switches:/run/config/switches:ro
     depends_on: {migrate: {condition: service_completed_successfully}}
   caddy:
     image: caddy:2.11.7-alpine@sha256:e70b164da81ef698b3ad19af799ea6086ce6d9e48ed4079eb9fe26f6fbf14ee5

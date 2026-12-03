@@ -40,7 +40,13 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
 
     var identifier: String { "lio.tools." + rawValue }
     var symbol: String { entry?.symbol ?? "square.grid.2x2" }
-    func name(_ language: LioLanguage) -> String { entry.map { language.text($0.name.en, $0.name.zh) } ?? rawValue }
+    func name(_ language: LioLanguage) -> String {
+        switch self {
+        case .arrival: return LioNaming.arrivalDay.text(language)
+        case .roadbook: return LioNaming.popularRoutes.text(language)
+        default: return entry.map { language.text($0.name.en, $0.name.zh) } ?? rawValue
+        }
+    }
     /// One short sentence under the name; kept to two lines at the default text size.
     func summary(_ language: LioLanguage) -> String { entry.map { language.text($0.summary.en, $0.summary.zh) } ?? "" }
 
@@ -193,7 +199,7 @@ enum LioToolRegistry {
                                  isCurrent: context.sessionIsCurrent, section: LioShowCardSection(route: route))
             #endif
         },
-        LioToolEntry(.translation, symbol: "character.bubble",
+        LioToolEntry(.translation, symbol: "bubble.left.and.text.bubble.right",
                      name: ("Translation", "翻译"), summary: ("Type, speak or snap a photo", "打字、说话或拍照翻译")) { context, _ in
             #if os(iOS)
             if context.aiProcessingAllowed {

@@ -60,6 +60,7 @@ struct LioNearbyView: View {
     @State private var radius = 1000
     @State private var nearest = false
     @State private var places: [LioNearbyPOI] = []
+    @State private var failureKind: LioStateKind = .error
     @State private var phase = LioNearbyPhase.locating
     @State private var selected: LioNearbyPOI?
     @State private var camera: MapCameraPosition = .automatic
@@ -190,24 +191,20 @@ struct LioNearbyView: View {
                                             : language.text("Looking around…", "正在查找附近…"))
                 .frame(maxWidth: .infinity, minHeight: 80)
         case .failed(let failure):
-            VStack(alignment: .leading, spacing: 8) {
-                Text(message(failure)).accessibilityIdentifier("lio.nearby.problem")
-                if failure == .consentNeeded {
-                    LioLocationConsentButton(language: language) { Task { await locate() } }
+            if LioStateKind.redesignEnabled {
+                LioStateView(kind: failureKind, title: message(failure), identifier: "lio.nearby.problem") {
+                    nearbyRecovery(failure)
                 }
-                HStack {
-                    if failure == .locationDenied {
-                        Button(language.text("Open Settings", "打开设置")) {
-                            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
-                        }
-                    }
-                    Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+            } else {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(message(failure)).accessibilityIdentifier("lio.nearby.problem")
+                    nearbyRecovery(failure)
                 }
-                .frame(minHeight: 44)
+                .padding(LioTheme.Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
             }
-            .padding(LioTheme.Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
         case .ready:
             if let essential {
                 // NEARBY.2 fixed wording: ATMs never claimed to take foreign cards; luggage found by name only.
@@ -218,12 +215,17 @@ struct LioNearbyView: View {
                     .accessibilityIdentifier("lio.nearby.essential-heading")
             }
             if places.isEmpty {
-                Text(essential == nil && categories.isEmpty ? language.text("Choose at least one kind of place.", "请至少选择一类地点。")
-                                        : language.text("Nothing found in this range. Try a larger distance.",
-                                                        "这个范围内没有找到，试试扩大范围。"))
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .frame(maxWidth: .infinity, minHeight: 80)
-                    .accessibilityIdentifier("lio.nearby.empty")
+                let message = essential == nil && categories.isEmpty
+                    ? language.text("Choose at least one kind of place.", "请至少选择一类地点。")
+                    : language.text("Nothing found in this range. Try a larger distance.", "这个范围内没有找到，试试扩大范围。")
+                if LioStateKind.redesignEnabled {
+                    LioStateView(kind: .empty, title: message, identifier: "lio.nearby.empty")
+                } else {
+                    Text(message)
+                        .foregroundStyle(LioTheme.inkSecondary)
+                        .frame(maxWidth: .infinity, minHeight: 80)
+                        .accessibilityIdentifier("lio.nearby.empty")
+                }
             }
             ForEach(places) { place in
                 Button { selected = place } label: { row(place) }
@@ -234,6 +236,21 @@ struct LioNearbyView: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
         }
+    }
+
+    @ViewBuilder private func nearbyRecovery(_ failure: LioNearbyFailure) -> some View {
+        if failure == .consentNeeded {
+            LioLocationConsentButton(language: language) { Task { await locate() } }
+        }
+        HStack {
+            if failure == .locationDenied {
+                Button(language.text("Open Settings", "打开设置")) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+            }
+            Button(language.text("Try again", "重试")) { Task { here == nil ? await locate() : await search() } }
+        }
+        .frame(minHeight: 44)
     }
 
     private func row(_ place: LioNearbyPOI) -> some View {
@@ -305,6 +322,7 @@ struct LioNearbyView: View {
         } catch is CancellationError {
             return
         } catch {
+            failureKind = LioStateKind(failure: error)
             phase = .failed(error as? LioNearbyFailure ?? .unavailable)
         }
     }
@@ -322,6 +340,7 @@ struct LioNearbyView: View {
             return
         } catch {
             places = []
+            failureKind = LioStateKind(failure: error)
             phase = .failed(error as? LioNearbyFailure ?? .unavailable)
         }
     }
@@ -384,7 +403,7 @@ struct LioNearbyPlaceView: View {
                         .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                 }
                 Button { showsAddress = true } label: {
-                    action(language.text("Show the address in Chinese", "出示中文地址"), symbol: "character.bubble")
+                    action(language.text("Show the address in Chinese", "出示中文地址"), symbol: "text.bubble")
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.nearby.action.address")
@@ -434,11 +453,15 @@ extension LioNearbyService {
     static var previewFromArguments: LioNearbyService? {
         guard ProcessInfo.processInfo.arguments.contains("--lio-nearby-preview") else { return nil }
         let denied = ProcessInfo.processInfo.arguments.contains("--lio-nearby-preview-location-denied")
+        let empty = ProcessInfo.processInfo.arguments.contains("--lio-nearby-preview-empty")
+        let offline = ProcessInfo.processInfo.arguments.contains("--lio-nearby-preview-offline")
         return LioNearbyService(currentLocation: {
             if denied { throw LioNearbyFailure.locationDenied }
             return .init(nameZH: "王府井", nameEN: "Wangfujing", addressZH: "北京市东城区王府井大街",
                          coordinate: .init(latitude: 39.9110, longitude: 116.4102, referenceSystem: .wgs84))
         }, search: { query in
+            if offline { throw URLError(.notConnectedToInternet) }
+            if empty { return [] }
             let all: [LioNearbyPOI] = [
                 .init(id: "1", name: "四季民福烤鸭店", address: "东华门大街", category: .food,
                       coordinate: .init(latitude: 39.9142, longitude: 116.4035, referenceSystem: .gcj02),

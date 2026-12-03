@@ -56,6 +56,7 @@ struct DemoBetaRootView: View {
                 .lioMedicalCardStorage(root.localMedicalCardStorage())
                 // #1741: the passport nationality is kept per account; migrated from the device-wide key on first read.
                 .lioNationality(trip.messages.lioNationality)
+                .lioPassport(stamps: trip.messages.lioPassportStamps)
                 // #1922: sight booking reminders are set and read under this account's own identifier prefix.
                 .lioReminderScope(trip.messages.lioReminderScope)
                 .lioToolServices(LioToolServices().with(LioTravelProfileSource.device(
@@ -65,6 +66,10 @@ struct DemoBetaRootView: View {
                         return root.trip === trip
                     })))
                 .id(root.lioPresentationID)
+                .lioWakeCeremony(enabled: LioRedesignFlags.current[.wake], language: shell.language.lio,
+                                 scope: root.lioWakeScope, isCurrent: {
+                    root.lioWakeScope == $0 && !root.finishingDemoCleanup
+                })
             } else if root.accounts.isResuming {
                 LioSessionRecoveryView(language: shell.language.lio,
                                        showsRetry: root.accounts.state == .networkUnknown || root.accounts.state == .storageUnavailable,

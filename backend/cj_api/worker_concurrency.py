@@ -27,11 +27,47 @@ MAX_CONCURRENCY = 4
 _LOGGED = set()
 
 
+class ScopeFailure(Exception):
+    """One account's run failed (not the database, not the composition); the other accounts' outcomes are kept."""
+
+    def __init__(self, cause, results):
+        super().__init__(type(cause).__name__)
+        self.results = results
+
+
+def isolate_scope_failures():
+    """CJ_WORKER_ISOLATE_SCOPE_FAILURES=1: a failed scope no longer marks the whole worker (and so every API request) unavailable.
+
+    Default off keeps the old behaviour: run_once raises the first scope failure after every scope ran, and the
+    entrypoint then reports the worker unavailable, which makes the API answer 503 to everybody until a pass succeeds.
+    """
+    value = os.environ.get('CJ_WORKER_ISOLATE_SCOPE_FAILURES', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit worker scope failure isolation 0 or 1 required')
+    return value == '1'
+
+
+LARGE_MAX_CONCURRENCY = 20
+
+
+def max_concurrency():
+    """4 (the original bound) unless CJ_WORKER_CONCURRENCY_LARGE=1, which allows up to 20.
+
+    Lio runs mostly wait for the model, so more scopes at once raise throughput; the pool guard below still caps the
+    effective number at pool_size // PEAK_CONNECTIONS, so this alone never lets runs starve each other of connections.
+    """
+    value = os.environ.get('CJ_WORKER_CONCURRENCY_LARGE', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit worker concurrency bound 0 or 1 required')
+    return LARGE_MAX_CONCURRENCY if value == '1' else MAX_CONCURRENCY
+
+
 def configured_concurrency():
-    """The server switch: 1 (default, sequential) to MAX_CONCURRENCY."""
+    """The server switch: 1 (default, sequential) to max_concurrency()."""
     value = os.environ.get('CJ_WORKER_SCOPE_CONCURRENCY', '1')
-    if re.fullmatch(r'[1-9]', value) is None or int(value) > MAX_CONCURRENCY:
-        raise ValueError('explicit worker scope concurrency 1-4 required')
+    limit = max_concurrency()
+    if re.fullmatch(r'[1-9][0-9]?', value) is None or int(value) > limit:
+        raise ValueError(f'explicit worker scope concurrency 1-{limit} required')
     return int(value)
 
 

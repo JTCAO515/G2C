@@ -8,6 +8,8 @@ struct LioExplorationReplyView: View {
     @Binding var questions: LioQuestionDraft
     let language: LioLanguage
     let canSend: Bool
+    var redesignFlags: LioRedesignFlags = .current
+    var offersQuoteCard = false
     var editProfile: ((LioExplorationPresentation.ProfileEntry) -> Void)? = nil
     let onSend: (String) -> Void
     @State private var exitsConsumed = false
@@ -15,7 +17,12 @@ struct LioExplorationReplyView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
 
+    private var usesQuestionPager: Bool {
+        redesignFlags[.questionCards] && !typeSize.isAccessibilitySize && !questions.questions.isEmpty
+    }
+
     var body: some View {
+        let quote = offersQuoteCard ? LioQuoteCopy.answer(presentation, questionCount: questions.questions.count) : nil
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             HStack(spacing: LioTheme.Spacing.xs) {
                 LioPortrait(size: 22)
@@ -25,11 +32,18 @@ struct LioExplorationReplyView: View {
             if !presentation.profile.isEmpty { profile }
             ForEach(presentation.segments.indices, id: \.self) { index in
                 bubble(presentation.segments[index].text, identifier: "lio.segment.\(index)")
+                    .lioQuoteCardMenu(quote, language: language)
             }
             if let answer = presentation.plainAnswer(questionCount: questions.questions.count) {
                 bubble(answer, identifier: "lio.answer")
+                    .lioQuoteCardMenu(quote, language: language)
             }
-            if !questions.questions.isEmpty {
+            if usesQuestionPager {
+                LioQuestionPager(draft: $questions, language: language, canSend: canSend, onSend: onSend) {
+                    exitActions
+                }
+                .id(questions.messageID)
+            } else if !questions.questions.isEmpty {
                 LioQuestionForm(draft: $questions, language: language, canSend: canSend, onSend: onSend)
             }
             ForEach(presentation.notices) { notice in
@@ -65,21 +79,25 @@ struct LioExplorationReplyView: View {
                     card
                 }
             }
-            if !exitsConsumed && !presentation.exits.isEmpty {
-                if typeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
-                } else {
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: LioTheme.Spacing.xs) { exitButtons }
-                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
-                    }
-                }
-            }
+            if !usesQuestionPager { exitActions }
         }
         .accessibilityElement(children: .contain)
         .font(.body)
         .sheet(item: $editing) { entry in
             LioProfileChangeSheet(entry: entry, language: language, canSend: canSend, onSend: onSend)
+        }
+    }
+
+    @ViewBuilder private var exitActions: some View {
+        if !exitsConsumed && !presentation.exits.isEmpty {
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: LioTheme.Spacing.xs) { exitButtons }
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { exitButtons }
+                }
+            }
         }
     }
 

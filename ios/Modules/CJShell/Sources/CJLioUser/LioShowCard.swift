@@ -15,7 +15,17 @@ struct LioShowCardSheet<Accessory: View>: View {
     var identifierPrefix = "lio.show-card.sheet"
     @ViewBuilder var accessory: () -> Accessory
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var priorIdleTimer: Bool?
+    @State private var flipped = false
+    @State private var brightness = LioShowCardBrightness()
+
+    private var redesignEnabled: Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("--lio-rd-show-card") { return true }
+        #endif
+        return LioRedesignFlags.current[.showCard]
+    }
 
     init(language: LioLanguage, content: LioShowCardContent, title: String? = nil,
          identifierPrefix: String = "lio.show-card.sheet", @ViewBuilder accessory: @escaping () -> Accessory) {
@@ -28,28 +38,24 @@ struct LioShowCardSheet<Accessory: View>: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
-                    LioShowCardFace(content: content, identifierPrefix: identifierPrefix)
-                        .textSelection(.enabled)
-                    accessory()
-                }
-                .padding(LioTheme.Spacing.lg)
-            }
-            .background(LioTheme.paper)
-            .foregroundStyle(LioTheme.ink)
-            .navigationTitle(title ?? language.text("Show this card", "出示给对方"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    // Navigation-bar text does not follow Dynamic Type; this label does.
-                    Button { dismiss() } label: {
-                        RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.vermilion).fixedSize()
-                            .frame(minHeight: 44)
+            if redesignEnabled {
+                front(showButton: true)
+                    .lioFlip(isFlipped: flipped) {
+                        LioShowCardBrightFace(content: content, language: language, identifierPrefix: identifierPrefix) {
+                            setFlipped(false)
+                        }
                     }
-                    .accessibilityLabel(language.text("Close", "关闭"))
-                    .accessibilityIdentifier(identifierPrefix + ".done")
-                }
+                    .toolbar(flipped ? .hidden : .visible, for: .navigationBar)
+                    .toolbar(.hidden, for: .tabBar)
+                    .statusBarHidden(flipped)
+                    .background(LioShowCardScreenAnchor(brightness: brightness).allowsHitTesting(false))
+                    .onChange(of: scenePhase, initial: true) { _, phase in
+                        brightness.setActive(phase == .active)
+                        if phase != .active { setFlipped(false) }
+                    }
+                    .onDisappear { brightness.disappear() }
+            } else {
+                front(showButton: false)
             }
         }
         .tint(LioTheme.vermilion)
@@ -62,6 +68,52 @@ struct LioShowCardSheet<Accessory: View>: View {
             if let priorIdleTimer {
                 UIApplication.shared.isIdleTimerDisabled = priorIdleTimer
                 self.priorIdleTimer = nil
+            }
+        }
+    }
+
+    private func setFlipped(_ value: Bool) {
+        flipped = value
+        brightness.setShowing(value)
+    }
+
+    @ViewBuilder private func front(showButton: Bool) -> some View {
+        if showButton {
+            frontCard.safeAreaInset(edge: .bottom, spacing: 0) {
+                Button(language.text("Show", "亮给对方看")) { setFlipped(true) }
+                    .buttonStyle(LioPrimaryButtonStyle())
+                    .accessibilityIdentifier(identifierPrefix + ".flip")
+                    .padding(LioTheme.Spacing.md)
+                    .frame(maxWidth: .infinity)
+                    .background(LioTheme.paper)
+            }
+        } else {
+            frontCard
+        }
+    }
+
+    private var frontCard: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
+                LioShowCardFace(content: content, identifierPrefix: identifierPrefix)
+                    .textSelection(.enabled)
+                accessory()
+            }
+            .padding(LioTheme.Spacing.lg)
+        }
+        .background(LioTheme.paper)
+        .foregroundStyle(LioTheme.ink)
+        .navigationTitle(title ?? language.text("Show this card", "出示给对方"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                // Navigation-bar text does not follow Dynamic Type; this label does.
+                Button { dismiss() } label: {
+                    RunReadableText(text: language.text("Close", "关闭"), color: LioTheme.vermilion).fixedSize()
+                        .frame(minHeight: 44)
+                }
+                .accessibilityLabel(language.text("Close", "关闭"))
+                .accessibilityIdentifier(identifierPrefix + ".done")
             }
         }
     }

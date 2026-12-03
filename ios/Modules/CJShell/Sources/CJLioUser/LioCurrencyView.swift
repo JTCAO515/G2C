@@ -35,19 +35,17 @@ struct LioCurrencyView: View {
                 if isLoading {
                     ProgressView(language.text("Getting exchange rates…", "正在获取汇率…"))
                 } else if let loadProblem {
-                    Text(message(loadProblem))
-                        .accessibilityIdentifier("lio.currency.error")
-                    if snapshot != nil {
-                        Text(language.text("Showing the last available rates.", "正在显示上次获取的汇率。"))
+                    let title = message(loadProblem)
+                    if LioStateKind.redesignEnabled {
+                        LioStateView(kind: loadProblem == .offline ? .offline : .error, title: title,
+                                     identifier: "lio.currency.error", message: lastRates, action: refreshButton)
+                    } else {
+                        Text(title).accessibilityIdentifier("lio.currency.error")
+                        lastRates()
+                        refreshButton()
                     }
-                }
-
-                if !isLoading {
-                    Button { refresh += 1 } label: {
-                        Label(language.text("Refresh rates", "更新汇率"), systemImage: "arrow.clockwise")
-                    }
-                    .buttonStyle(LioSecondaryButtonStyle())
-                    .accessibilityIdentifier("lio.currency.refresh")
+                } else {
+                    refreshButton()
                 }
             }
             .padding(18)
@@ -90,6 +88,20 @@ struct LioCurrencyView: View {
                 loadProblem = error as? LioCurrencyRelayFailure ?? .unavailable
             }
         }
+    }
+
+    @ViewBuilder private func lastRates() -> some View {
+        if snapshot != nil {
+            Text(language.text("Showing the last available rates.", "正在显示上次获取的汇率。"))
+        }
+    }
+
+    private func refreshButton() -> some View {
+        Button { refresh += 1 } label: {
+            Label(language.text("Refresh rates", "更新汇率"), systemImage: "arrow.clockwise")
+        }
+        .buttonStyle(LioSecondaryButtonStyle())
+        .accessibilityIdentifier("lio.currency.refresh")
     }
 
     private func message(_ failure: LioCurrencyRelayFailure) -> String {

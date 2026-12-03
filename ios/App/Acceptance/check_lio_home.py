@@ -62,13 +62,16 @@ def main():
     parser.add_argument("--build-dir", required=True, type=Path)
     parser.add_argument("--case", action="append", help="Run just this XCTest method. May be repeated.")
     parser.add_argument("--voiceover", action="store_true", help="Run the separate real VoiceOver engine walk; requires Xcode/iOS 27. The normal audit suite is unchanged.")
+    parser.add_argument("--rd-launch", action="store_true", help="Build the R1 launch seal and animation enabled.")
     parser.add_argument("--tools", action="store_true", help="Select one or more OS-specific Tools cases.")
     args = parser.parse_args()
     if args.tools and (args.voiceover or not args.case):
         parser.error("--tools requires explicit --case selections and cannot be combined with --voiceover")
     output, build = args.output.resolve(), args.build_dir.resolve()
-    if output.is_relative_to(ROOT) or build.is_relative_to(ROOT):
-        parser.error("Keep build and evidence outside the repository")
+    if output.is_relative_to(ROOT):
+        parser.error("Keep evidence outside the repository")
+    if build.is_relative_to(ROOT) and not build.is_relative_to(ROOT / ".dd"):
+        parser.error("Keep the build outside the repository or under its .dd directory")
     output.mkdir(parents=True, exist_ok=False)
     if args.tools and any(case in args.case for case in (
         "testToolsPhotoPickerPairsRelayFixtureLinesOnIOS17", "testToolsPhotoQuotaOffersRetryWithoutLocalRecognitionOnIOS17",
@@ -187,8 +190,24 @@ private struct LioRootFailureView: View {
                                 + "\n" + "\n".join((HERE / name).read_text() for name in fixtures) + "\n" + beta_root)
     project_text = settings.read_text().replace("space.go2china.foundation.local", "space.go2china.lio.acceptance")
     project_text = project_text.replace(json.dumps(str(app_source)), json.dumps(str(generated_source)))
+    if args.case == ["testColdLaunchKeepsComposerAvailable"]:
+        assets = json.dumps(str(ROOT / "ios/Branding/LaunchAssets.xcassets"), ensure_ascii=False)
+        project_text = project_text.replace("path = Branding/LaunchAssets.xcassets;", f"path = {assets};")
+        # The actual flag keys are in Beta's plist branch. The synthetic Debug app uses the same flag reader.
+        if args.rd_launch:
+            source_plist = ROOT / "ios/App/Info.plist"
+            test_plist = output / source_plist.name
+            original = source_plist.read_text()
+            end = original.rindex("</dict>")
+            flag = "<key>G2CRDLaunchEnabled</key><string>$(G2C_RD_LAUNCH_ENABLED)</string>\n"
+            test_plist.write_text(original[:end] + flag + original[end:])
+            project_text = project_text.replace(json.dumps(str(source_plist)), json.dumps(str(test_plist)))
     if args.tools:
         project_text = project_text.replace('G2C_DEBUG_LOCAL_NETWORK=1"', 'G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"')
+    # PBX strings support literal Unicode paths. JSON's \u escapes are interpreted as text by Xcode.
+    for path in (ROOT, output):
+        project_text = project_text.replace(json.dumps(str(path))[1:-1],
+                                            json.dumps(str(path), ensure_ascii=False)[1:-1])
     settings.write_text(project_text)
     if args.tools and any(case in args.case for case in (
         "testLocalSupportDraftReopensAndClearsWithoutSending",
@@ -202,13 +221,16 @@ private struct LioRootFailureView: View {
             "keychain-access-groups": [bundle],
         }))
         settings.write_text(settings.read_text().replace(
-            json.dumps(str(ROOT / "ios/App/Development.entitlements")), json.dumps(str(entitlement)),
+            json.dumps(str(ROOT / "ios/App/Development.entitlements"), ensure_ascii=False),
+            json.dumps(str(entitlement), ensure_ascii=False),
         ))
     result = output / "lio-home.xcresult"
     env = {key: value for key, value in os.environ.items() if not key.startswith(("G2C_DEV_", "SIMCTL_CHILD_"))}
     suite = "G2CControl/LioVoiceOverUITests" if args.voiceover else "G2CControl/LioHomeUITests"
     if args.tools:
         suite = "G2CControl/LioToolsUITests"
+    elif args.case == ["testColdLaunchKeepsComposerAvailable"]:
+        suite = "G2CControl/LioLaunchUITests"
     selectors = [f"-only-testing:{suite}/{case}" for case in args.case] if args.case else [f"-only-testing:{suite}"]
     command = [
         "xcodebuild", "-project", str(project), "-scheme", "G2CControl",
@@ -216,13 +238,14 @@ private struct LioRootFailureView: View {
         "-derivedDataPath", str(build), "-resultBundlePath", str(result),
         "-onlyUsePackageVersionsFromResolvedFile", "-parallel-testing-enabled", "NO",
         "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGNING_ALLOWED=YES", "CODE_SIGN_IDENTITY=-",
+        *(["G2C_RD_LAUNCH_ENABLED=YES", "G2C_RD_LAUNCH_IMAGE=LaunchSeal"] if args.rd_launch else []),
         *selectors, "test",
     ]
     with (output / "lio-home.log").open("w") as log:
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)
     summary = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)])
     (output / "summary.json").write_bytes(summary)
-    expected = 1 if args.voiceover else 89
+    expected = 1 if args.voiceover else 99
     assert json.loads(summary)["passedTests"] == (len(args.case) if args.case else expected), summary
 
 

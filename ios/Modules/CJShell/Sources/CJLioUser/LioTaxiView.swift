@@ -35,6 +35,7 @@ struct LioTaxiView: View {
     private struct RequestFailure {
         let action: Action
         let message: String
+        let kind: LioStateKind
     }
 
     private var route: LioTaxiRoute? {
@@ -57,6 +58,12 @@ struct LioTaxiView: View {
                 }
                 if let recentNotice { Text(recentNotice).foregroundStyle(LioTheme.inkSecondary) }
                 estimateCard
+                if LioStateKind.redesignEnabled, let failure {
+                    LioStateView(kind: failure.kind, title: failure.message, identifier: "lio.taxi.problem") {
+                        retryRide(failure)
+                    }
+                    .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                }
             }
             .padding(LioTheme.Spacing.md)
         }
@@ -227,13 +234,11 @@ struct LioTaxiView: View {
     private var rideActions: some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             if requestPending { ProgressView(language.text("Getting ride details…", "正在获取打车信息…")) }
-            if let failure {
+            if let failure, !LioStateKind.redesignEnabled {
                 HStack {
                     Text(failure.message).font(.subheadline)
                     Spacer(minLength: 8)
-                    Button(language.text("Try again", "重试")) { start(failure.action) }
-                        .frame(minHeight: 44)
-                        .disabled(route == nil || requestPending)
+                    retryRide(failure)
                 }
             }
             if route == nil {
@@ -339,9 +344,15 @@ struct LioTaxiView: View {
             return
         } catch {
             guard isCurrent(operation) else { return }
-            failure = RequestFailure(action: operation.action, message: message(error))
+            failure = RequestFailure(action: operation.action, message: message(error), kind: .init(failure: error))
         }
         requests.retire()
+    }
+
+    private func retryRide(_ failure: RequestFailure) -> some View {
+        Button(language.text("Try again", "重试")) { start(failure.action) }
+            .frame(minHeight: 44)
+            .disabled(route == nil || requestPending)
     }
 
     private func message(_ error: Error) -> String {
@@ -413,7 +424,12 @@ private struct LioTaxiPlacePicker: View {
     @State private var filled = false
     @State private var submittedQuery: LioTaxiSearchQuery?
     @State private var result: [LioTaxiPlace] = []
-    @State private var searchNotice: String?
+    @State private var searchNotice: SearchNotice?
+
+    private struct SearchNotice {
+        let kind: LioStateKind
+        let text: String
+    }
     @State private var isSearching = false
 
     private var selectedCity: LioTaxiCity {
@@ -449,9 +465,13 @@ private struct LioTaxiPlacePicker: View {
                     .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearching)
                 if isSearching { ProgressView(language.text("Searching…", "正在搜索…")) }
                 if let searchNotice {
-                    Label(searchNotice, systemImage: "magnifyingglass")
-                        .foregroundStyle(LioTheme.inkSecondary)
-                        .accessibilityIdentifier("lio.taxi.search-notice")
+                    if LioStateKind.redesignEnabled {
+                        LioStateView(kind: searchNotice.kind, title: searchNotice.text, identifier: "lio.taxi.search-notice")
+                    } else {
+                        Label(searchNotice.text, systemImage: "magnifyingglass")
+                            .foregroundStyle(LioTheme.inkSecondary)
+                            .accessibilityIdentifier("lio.taxi.search-notice")
+                    }
                 }
                 rows(result, identifier: "lio.taxi.search-row")
             } header: {
@@ -491,7 +511,10 @@ private struct LioTaxiPlacePicker: View {
                 let matches = try await search(submittedQuery)
                 try Task.checkCancellation()
                 result = matches
-                if matches.isEmpty { searchNotice = LioTaxiSearchNotice.noMatches(for: submittedQuery, language: language) }
+                if matches.isEmpty {
+                    searchNotice = SearchNotice(kind: .empty,
+                                                text: LioTaxiSearchNotice.noMatches(for: submittedQuery, language: language))
+                }
             } catch is CancellationError {
                 // A session change ends the search without cancelling this task; leave the picker usable.
                 if !Task.isCancelled {
@@ -501,7 +524,8 @@ private struct LioTaxiPlacePicker: View {
                 return
             } catch {
                 guard !Task.isCancelled else { return }
-                searchNotice = LioTaxiSearchNotice.failure(error, language: language)
+                searchNotice = SearchNotice(kind: .init(failure: error),
+                                            text: LioTaxiSearchNotice.failure(error, language: language))
             }
             isSearching = false
             self.submittedQuery = nil

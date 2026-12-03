@@ -129,5 +129,45 @@ class ScopeConcurrency(unittest.TestCase):
                 configured_concurrency()
 
 
+class ScopeFailureIsolation(unittest.TestCase):
+    """Stability: one account's failed run must not mark the whole worker (and so every API request) unavailable."""
+
+    def run_isolated(self, tracker, scopes, value):
+        with mock.patch.dict(os.environ, {'CJ_WORKER_ISOLATE_SCOPE_FAILURES': value} if value is not None else {}):
+            if value is None:
+                os.environ.pop('CJ_WORKER_ISOLATE_SCOPE_FAILURES', None)
+            return run(tracker, scopes, switch='1', pool=None)
+
+    def test_default_off_keeps_raising_the_original_failure(self):
+        for value in (None, '0'):
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, 'unresolved for b'):
+                self.run_isolated(Tracker(fail={'b'}), ['a', 'b', 'c'], value)
+
+    def test_on_wraps_a_scope_failure_and_keeps_the_other_outcomes(self):
+        from cj_api.worker_concurrency import ScopeFailure
+        tracker = Tracker(fail={'b'})
+        with self.assertRaises(ScopeFailure) as caught:
+            self.run_isolated(tracker, ['a', 'b', 'c'], '1')
+        self.assertEqual(caught.exception.results, ['outcome-a', 'outcome-c'])
+        self.assertEqual(str(caught.exception), 'RuntimeError')
+        self.assertEqual(tracker.processed, ['a', 'b', 'c'])
+
+    def test_a_database_error_is_still_the_deployments_problem(self):
+        import psycopg
+
+        class Broken(Tracker):
+            def worker(self, database, model, auth, scope, checker, **kwargs):
+                raise psycopg.OperationalError('database unavailable')
+        with self.assertRaises(psycopg.OperationalError):
+            self.run_isolated(Broken(), ['a'], '1')
+
+    def test_switch_accepts_only_zero_or_one(self):
+        from cj_api.worker_concurrency import isolate_scope_failures
+        for value in ('2', 'yes', ''):
+            with self.subTest(value=value), mock.patch.dict(os.environ, {'CJ_WORKER_ISOLATE_SCOPE_FAILURES': value}), \
+                    self.assertRaises(ValueError):
+                isolate_scope_failures()
+
+
 if __name__ == '__main__':
     unittest.main()

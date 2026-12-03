@@ -21,7 +21,7 @@ Memory fence、原动作只读恢复均继续生效。默认 local/Fake 路径�
 原387停线只作为显式历史测试保留。地点/路线/天气每 intent保守占用¥1。
 JT于2026-11-05在C会话把工具停止线改为¥10000（[#495记录](https://github.com/JTCAO515/G2C/issues/495#issuecomment-6644812116)），
 原工具总预算¥200未提高，实际出口按停止线与总预算的较小值拒绝新付费意图，因此当前最多保守占用¥200。
-各分类同时保持M4的1200/600/200/240次数上限，事实页保守占用0，原M4期2026-11-30结束（固定分界 `m4_original_period_end`）；Demo 主体按 `hk_demo` 延续至2026-12-31，两者都只在 `backend/usage/cj_usage/authorization_deadlines.json`（#1716）；UNKNOWN不释放占用。
+各分类同时保持M4的1200/600/200/240次数上限，事实页保守占用0，原M4期2026-11-30结束（固定分界 `m4_original_period_end`）；Demo 主体按 `hk_demo` 延续至2027-01-31（延期期为新增一期、每期上限不变，2026-12-01 用户授权对话线决定），两者都只在 `backend/usage/cj_usage/authorization_deadlines.json`（#1716）；UNKNOWN不释放占用。
 提高额度只改变未来新intent门禁；原SQLite路径、全部历史intent/receipt和既有验收批次保持原样，不迁移或清零。
 完整 receipt 的 `provider_call=1` 只证明完成一次调用，绝不表示人民币实付已知；实际账单 UNKNOWN。
 模型 receipt 身份只取供应商ID的hash，独立于token用量；授权账本跨attempt拒绝重用ID，第二次保持UNKNOWN。
@@ -144,3 +144,26 @@ M4真实入口默认使用坐标路线profile；生产HTTP不送POI覆盖参数�
 新profile核steps首尾与原坐标各相距最多25米，并拒绝低于保守两点跨度的距离；缺少path点则UNKNOWN、明显错点或不可能短距离则binding_mismatch，不输出原估计。
 25米是本profile的近邻匹配门限，跨度检查另留1%球面/坐标差异及两端门限余量；均不是供应商精度、入口、道路通行或未来可用保证，不修改供应商数值/原坐标或推断出入口。
 默认旧adapter解析、冻结PLACE/Geo数据codec、legacy显式`coordinate_routes=False`取证路径不变。退出判定分别核G1/C1 profile，C1逐笔核唯一walking原参数不含POI覆盖。
+
+## 主模型供应商开关（#2299 方案 A，默认关闭）
+
+`CJ_MODEL_PROVIDER` 只在香港 worker 的 600 环境文件 `worker.env` 里读取；不写或写 `dashscope` 时行为与改动前完全一样（北京 `qwen3.8-flash`，请求字节不变）。
+写 `deepseek` 时，**只有** Lio 回答的流式档 `MODEL-TOOL-TURN-STREAM@2` 工具轮改由 `deepseek-flash` 回答（`https://api.deepseek.com/chat/completions`，开思考、`reasoning_effort=low`）。香港 Demo 名单账号的 Lio 回答走的就是这一档。密钥只读 `CJ_DEEPSEEK_API_KEY`，由 JT 本人填入。两项都不能放进容器环境或 `api.env`，否则启动即拒绝；其他取值也直接拒绝启动。
+其余调用全部留在千问，请求字节不变：意图收集、行程稿、探索、讨论预览、记忆、具名函数档 `model-tool-turn-function.2`、STREAM@1。
+文档核对日期 2026-12-03：[对话接口](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion)、[思考模式](https://api-docs.deepseek.com/zh-cn/guides/thinking_mode)、[工具调用](https://api-docs.deepseek.com/guides/tool_calls)、[价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)。
+
+STREAM@2 本来就是纯文本回答加非 strict 工具（`tool_choice` 为 auto/none），工具参数由各工具宿主照常校验，所以不需要本地 schema 校验，也没有回退。发给 DeepSeek 时只做这几处改写：
+
+- 去掉 `enable_thinking`，加 `thinking={type:enabled}`、`reasoning_effort=low`；不发 `parallel_tool_calls`。
+- 工具声明去掉 DeepSeek 文档列为不支持的 `minLength/maxLength/minItems/maxItems/oneOf`。
+- 工具循环里把本轮的 `reasoning_content` 原样传回 DeepSeek；没有记录的轮次补空串。DashScope 请求不带该字段。
+- `max_tokens` 在原上限上加 4096 作思考余量；思考内容另有 65536 字符上限，超出按协议错误处理。
+
+DeepSeek 调用与千问一样：同一授权账本、一个 attempt、一次调用，不重试、不回退；回执不完整时 INTENT 保持占用（ADR-0003）。DeepSeek provider 收到 STREAM@2 以外的调用，或带 wire 捕获的调用，会在发送前拒绝。
+
+计价按回执里的（模型、区域、端点）分别取价：千问 0.8/2.7，DeepSeek 2/8 元每百万 token（高峰价，不推断夜间半价与缓存命中折扣）；两者计入同一 ¥10,000 停止线。
+runtime 卡片、c0 固定与取证宿主仍只接受 DashScope；装了 DeepSeek 回答 provider 时直接 `ACTUAL_MODEL_SUPPLIER_UNSUPPORTED`，显式模型取证窗口也会拒绝 STREAM@2。
+
+生产打开开关的前提：M4 授权条目 20（DeepSeek，单独 PR）已由 JT 明确同意并合并，JT 本人已填好密钥并确认打开。
+
+回滚：从 `worker.env` 删掉这两行（或改回 `dashscope`）后重启 worker。回滚目标镜像必须已经认识这两个键（即包含本改动），否则旧镜像会因未注册字段拒绝启动——先回滚配置，再回滚镜像。

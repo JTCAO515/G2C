@@ -124,12 +124,32 @@
     {
       "setting": "G2C_TRIP_MEMORY_LABEL_ENABLED",
       "plist": "G2CTripMemoryLabelEnabled"
-    }
+    },
+    { "setting": "G2C_RD_LAUNCH_ENABLED", "plist": "G2CRDLaunchEnabled" },
+    { "setting": "G2C_RD_WAKE_ENABLED", "plist": "G2CRDWakeEnabled" },
+    { "setting": "G2C_RD_EYES_ENABLED", "plist": "G2CRDEyesEnabled" },
+    { "setting": "G2C_RD_SEAL_ENABLED", "plist": "G2CRDSealEnabled" },
+    { "setting": "G2C_RD_UNROLL_ENABLED", "plist": "G2CRDUnrollEnabled" },
+    { "setting": "G2C_RD_CHAT_HOME_ENABLED", "plist": "G2CRDChatHomeEnabled" },
+    { "setting": "G2C_RD_QUESTION_CARDS_ENABLED", "plist": "G2CRDQuestionCardsEnabled" },
+    { "setting": "G2C_RD_PLACE_IMAGES_ENABLED", "plist": "G2CRDPlaceImagesEnabled" },
+    { "setting": "G2C_RD_TRIP_HOME_ENABLED", "plist": "G2CRDTripHomeEnabled" },
+    { "setting": "G2C_RD_LANDING_TAB_ENABLED", "plist": "G2CRDLandingTabEnabled" },
+    { "setting": "G2C_RD_TOOLS_GROUPS_ENABLED", "plist": "G2CRDToolsGroupsEnabled" },
+    { "setting": "G2C_RD_ASK_LIO_ENABLED", "plist": "G2CRDAskLioEnabled" },
+    { "setting": "G2C_RD_SHOW_CARD_ENABLED", "plist": "G2CRDShowCardEnabled" },
+    { "setting": "G2C_RD_PASSPORT_ENABLED", "plist": "G2CRDPassportEnabled" },
+    { "setting": "G2C_RD_SHARE_ENABLED", "plist": "G2CRDShareEnabled" },
+    { "setting": "G2C_RD_RECAP_ENABLED", "plist": "G2CRDRecapEnabled" },
+    { "setting": "G2C_RD_NAMING_ENABLED", "plist": "G2CRDNamingEnabled" },
+    { "setting": "G2C_ADAPTIVE_POLLING_ENABLED", "plist": "G2CAdaptivePollingEnabled" },
+    { "setting": "G2C_TIMELINE_PROBE_ENABLED", "plist": "G2CTimelineProbeEnabled" },
+    { "setting": "G2C_TRIP_HOME_SERVER_TRIPS_ENABLED", "plist": "G2CTripHomeServerTripsEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
-    "build": 59,
-    "previous": 58,
+    "build": 60,
+    "previous": 59,
     "marketing_version": "0.1.0",
     "on": [
       "G2C_TAXI_ENABLED",
@@ -152,7 +172,26 @@
       "G2C_ANSWER_LAYOUT_ENABLED",
       "G2C_ANSWER_RICH_ENABLED",
       "G2C_CHAT_TRIP_PLACES_ENABLED",
-      "G2C_TRIP_CANVAS_ENABLED"
+      "G2C_TRIP_CANVAS_ENABLED",
+      "G2C_ADAPTIVE_POLLING_ENABLED",
+      "G2C_TIMELINE_PROBE_ENABLED",
+      "G2C_RD_LAUNCH_ENABLED",
+      "G2C_RD_WAKE_ENABLED",
+      "G2C_RD_EYES_ENABLED",
+      "G2C_RD_SEAL_ENABLED",
+      "G2C_RD_UNROLL_ENABLED",
+      "G2C_RD_CHAT_HOME_ENABLED",
+      "G2C_RD_QUESTION_CARDS_ENABLED",
+      "G2C_RD_PLACE_IMAGES_ENABLED",
+      "G2C_RD_TRIP_HOME_ENABLED",
+      "G2C_RD_LANDING_TAB_ENABLED",
+      "G2C_RD_TOOLS_GROUPS_ENABLED",
+      "G2C_RD_ASK_LIO_ENABLED",
+      "G2C_RD_SHOW_CARD_ENABLED",
+      "G2C_RD_PASSPORT_ENABLED",
+      "G2C_RD_SHARE_ENABLED",
+      "G2C_RD_RECAP_ENABLED",
+      "G2C_RD_NAMING_ENABLED"
     ]
   }
 }

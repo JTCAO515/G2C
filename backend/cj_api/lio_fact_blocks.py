@@ -37,6 +37,46 @@ _TOPIC_WORDS = (
 _VISA_FREE = ('免签以官方为准', 'Visa-free eligibility: check the official source')
 
 
+def trip_facts_enabled():
+    """Server switch for the code-computed travel month and route facts; off unless explicitly set to 1."""
+    value = os.environ.get('CJ_LIO_TRIP_FACTS', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit trip facts switch value required')
+    return value == '1'
+
+
+# 「下个月」「下月」「next month」, not 「下下个月」 (two months on) or 「上个月」.
+_NEXT_MONTH = re.compile(r'(?<!下)下个?月|\bnext month\b', re.I)
+
+
+def planned_travel_month(text, base):
+    """(year, month) the traveler means by next month / 下个月, counted from the request, or None.
+
+    base is the request's Beijing calendar day (cj_message_receipt.demo_question_day) or an aware
+    timestamp. Calendar months, not 30 days: 2026-12-02 → 2027-01, 2027-01-31 → 2027-02. Without a
+    trusted base (None, a naive timestamp) nothing is computed.
+    """
+    if not isinstance(text, str) or not _NEXT_MONTH.search(text):
+        return None
+    if isinstance(base, datetime):
+        if base.tzinfo is None or base.utcoffset() is None:
+            return None
+        base = base.astimezone(CHINA).date()
+    if not isinstance(base, date):
+        return None
+    return base.year + base.month // 12, base.month % 12 + 1
+
+
+def travel_month_text(month):
+    """The answer-prompt line: the traveler's planned travel year-month, and nothing about event dates."""
+    year, number = month
+    return (f'\ntraveler_travel_month: {year:04d}-{number:02d} (the traveler\'s planned travel year and month, computed by '
+            'code from "next month" / 下个月 and the day the message was sent, Beijing time). It is only when the '
+            'traveler plans to travel, never the date of an event, fair or exhibition: an event date stays unknown unless '
+            'a reviewed fact with an official source above gives it, so do not say whether an event is on, open or closed '
+            'that month; keep helping prepare the visit as asked and point to the official site for the dates.')
+
+
 def fact_blocks_enabled():
     """Server switch; off unless explicitly set to 1."""
     value = os.environ.get('CJ_LIO_FACT_BLOCKS', '0')

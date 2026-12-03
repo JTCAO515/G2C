@@ -30,6 +30,8 @@ class Session:
             assert headers['x-oss-server-side-encryption']=='AES256'
             payload=b''.join(data);self.objects[key]=(payload,headers['x-oss-meta-sha256'])
             crc=Crc64(0);crc.update(payload);response_headers['x-oss-hash-crc64ecma']=str(crc.sum64())
+        elif method=='GET' and 'versioning' in parse_qs(urlsplit(url).query,keep_blank_values=True):
+            assert key in ('','/');body=b'<VersioningConfiguration><Status>Enabled</Status></VersioningConfiguration>'
         elif method=='GET' and 'acl' in parse_qs(urlsplit(url).query,keep_blank_values=True):
             body=('<AccessControlPolicy><AccessControlList><Grant>'+self.acl+'</Grant></AccessControlList></AccessControlPolicy>').encode()
         elif method=='GET':

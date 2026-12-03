@@ -34,10 +34,37 @@ TOOL_TOTAL_CNY=500
 CNY_SCALE=10_000_000
 MODEL_INPUT_PRICE=8
 MODEL_OUTPUT_PRICE=27
+# Per-token prices (10^-7 CNY) of each fixed M4 supplier, keyed by the receipt's exact
+# (model_id, region, endpoint); any other receipt keeps its full hold. Receipts already in the
+# journal keep the price of the model that answered them.
+# deepseek-flash (JT 2026-12-03, #2299): peak list price read 2026-12-03 from
+# https://api-docs.deepseek.com/zh-cn/quick_start/pricing, input (cache miss) 2 and output 8 CNY per
+# million tokens. Off-peak is half and a cache hit is 0.04; like DashScope, cache and off-peak
+# discounts are not inferred. The page bills total input and output tokens and does not say whether
+# thinking tokens sit inside completion_tokens; the receipt keeps reasoning_tokens for that check.
+MODEL_PRICES={
+    ('qwen3.8-flash','cn-beijing','https://dashscope.aliyuncs.com/compatible-mode/v1'):(MODEL_INPUT_PRICE,MODEL_OUTPUT_PRICE),
+    ('deepseek-flash','cn-mainland','https://api.deepseek.com'):(20,80),
+}
+# Gaode list price, read 2026-12-01 from https://lbs.amap.com/pages/base_service_price and
+# https://lbs.amap.com/upgrade: basic search (keyword, around, ID lookup) 30 CNY per 10,000 calls
+# with no discount; basic LBS (walking, driving and transit routes, administrative districts)
+# 30 CNY per 10,000 in the highest tier; weather 30 CNY per 10,000. Neither page names an API version, so POI 2.0 (v5)
+# takes the same price as v3; 30 CNY per 10,000 is the highest per-call price either page lists.
 AMAP_PRICE=30_000
+# Only RECEIVED rows whose receipt names one of these exact endpoints and carries a 64-hex
+# response_sha256 are priced; every other row keeps its full unit hold. Receipts already in the
+# journal are priced when read, so adding an endpoint here changes no stored row.
 AMAP_ENDPOINTS={
-    'place': frozenset(('https://restapi.amap.com/v3/place/text','https://restapi.amap.com/v3/place/detail')),
-    'route': frozenset(('https://restapi.amap.com/v3/direction/walking','https://restapi.amap.com/v3/direction/driving')),
+    'place': frozenset(('https://restapi.amap.com/v3/place/text','https://restapi.amap.com/v3/place/detail',
+                        # POI 2.0, written by lio_poi2_tool (observe_poi2) since 2026-11-14.
+                        'https://restapi.amap.com/v5/place/text','https://restapi.amap.com/v5/place/around',
+                        'https://restapi.amap.com/v5/place/detail',
+                        # Administrative districts, written by the Lio city lookup (lio_city.py) since 2026-11-11.
+                        'https://restapi.amap.com/v3/config/district')),
+    'route': frozenset(('https://restapi.amap.com/v3/direction/walking','https://restapi.amap.com/v3/direction/driving',
+                        # Transit routes written by lio_route_tool (observe_route).
+                        'https://restapi.amap.com/v3/direction/transit/integrated')),
     'weather': frozenset(('https://restapi.amap.com/v3/weather/weatherInfo',)),
 }
 # #2 / PR507 is outside this SQLite ledger: 8 complete Beijing receipts and
@@ -46,6 +73,7 @@ M1_ESTIMATED=1294*MODEL_INPUT_PRICE+129*MODEL_OUTPUT_PRICE
 M1_UNRESOLVED_CNY=MODEL_M1_HOLD_CNY-8
 # The original M4 period ends at a fixed boundary; Demo subjects continue to hk_demo.
 DEADLINE=boundary('m4_original_period_end')
+DEMO_FIRST_END=boundary('hk_demo_first_period_end')  # the first Demo period's fixed end; its ledgers are keyed by it
 DEMO_DEADLINE=deadline('hk_demo')
 MAC_PRODUCER='codex-mac'
 HK_PRODUCER='hk-beta-47.83.147.176'
@@ -84,8 +112,9 @@ def _price_receipt(kind, raw):
         if receipt.get('service') == 'menu.1':
             from .menu_budget import menu_price
             return menu_price(receipt)
-        if (receipt.get('model_id')!='qwen3.8-flash' or receipt.get('region')!='cn-beijing'
-                or receipt.get('endpoint')!='https://dashscope.aliyuncs.com/compatible-mode/v1'):
+        supplier=(receipt.get('model_id'),receipt.get('region'),receipt.get('endpoint'))
+        prices=MODEL_PRICES.get(supplier) if all(type(value) is str for value in supplier) else None
+        if prices is None:
             return None
         usage=receipt.get('usage')
         if type(usage) is not dict:
@@ -94,7 +123,7 @@ def _price_receipt(kind, raw):
         if (any(type(value) is not int or not 0<=value<=1_000_000 for value in (prompt,completion,total))
                 or not 0<total==prompt+completion):
             return None
-        return prompt*MODEL_INPUT_PRICE+completion*MODEL_OUTPUT_PRICE
+        return prompt*prices[0]+completion*prices[1]
     endpoint=receipt.get('endpoint')
     services=shared_tool_services()
     if receipt.get('service') in services:
