@@ -55,7 +55,8 @@
 - 6.5 英寸：[`app-store/6.5in/`](app-store/6.5in/)，1284 × 2778，由同一版式等比缩放，再上下各裁几像素。
 - 只放 `tooling/release/app_flags.json` 里 `release.on` 已打开的功能：新版聊天首页、新版行程首页、工具分组。醒狮分享、醒狮状态的开关默认关，不放进截图。
 - 「回酒店」一屏会露出真实酒店的品牌名，所以没用。对话回答、亮卡要点进页面才看得到，本版没有截。
-- 待 JT 定：选哪几屏、标题文案。定稿前要换一份前后一致的样例：现在行程标题写 7 天，日程里写的是「北京五日」。
+- 待 JT 定：选哪几屏、标题文案。
+- 样例原来写停留 7 天，日程却是「北京五日」，前后对不上。#2388 已把样例的停留天数改成直接取计划天数（5 天）。本目录的 JPEG 还是修正前截的；等 JT 定了选屏和标题，按定稿只重新出一次图。
 
 原始截图（8 张，约 2.7 MB）不进 git，用 [`tools/capture_app_store.sh`](tools/capture_app_store.sh) 重新截。来源是 main `5d003543` 的本地 Debug 构建，构建参数是 `INFOPLIST_PREPROCESSOR_DEFINITIONS="G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"`，模拟器是 iPhone 17 Pro Max，iOS 27.2。每屏的启动参数写在脚本里，状态栏固定为 9:41、满电。用同一个构建重截，截图逐像素相同；再交给 `make_app_store.py`，输出的 JPEG 逐字节相同。
 

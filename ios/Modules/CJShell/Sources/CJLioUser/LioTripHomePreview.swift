@@ -90,7 +90,8 @@ extension LioTripHomePreview {
 
     private static func snapshot(_ scene: Scene) -> LioTripHomeStore.Snapshot {
         guard scene != .none else { return .init() }
-        let profile = LioTripProfile(arrival: LioTripDay("2026-12-08"), stayDays: 7, cityID: "beijing",
+        // The stay is the plan's own days ("Five days in Beijing", 8–12 Dec), so the hero and the schedule agree (#2388).
+        let profile = LioTripProfile(arrival: LioTripDay("2026-12-08"), stayDays: plan(.english).days.count, cityID: "beijing",
                                      startedAt: at("2026-11-25 09:00"))
         let ticked: [String]
         switch scene {
