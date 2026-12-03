@@ -95,6 +95,32 @@ class Template(unittest.TestCase):
         with self.assertRaises(ValueError):render('zh', layout='cards')
 
 
+class LabGuards(unittest.TestCase):
+    """Lio Lab paired runs (2026-12-03): FACTS only gains a trailing sentence; flat LENGTH stops inviting routes."""
+    FACTS_BASE = ('Never invent prices, opening hours, transport facts or rules. Well-established reference figures may '
+                  'be given as approximate ranges with where to confirm them, such as about 3–7 yuan for a metro ride or '
+                  'about 4.5–6 hours by high-speed train from Beijing to Shanghai. Live prices, ticket availability and '
+                  'whether a place is open today get no numbers; say where to check. Give routes only from supplied tool '
+                  'results or as a short direction, and never correct yourself mid-answer.')
+    FACTS_ADDED = ('Do not name specific malls, shops, shuttle departure hotels, seasonal boat services, tourist bus '
+                   'numbers or retired app programs (such as Alipay Tour Pass) from memory unless supplied in the '
+                   'context; describe what kind of place or official channel to look for on arrival, and never ask a '
+                   'foreign visitor for a Chinese ID card copy.')
+
+    def test_facts_floor_is_an_unchanged_prefix_with_the_added_sentence(self):
+        self.assertTrue(lio_prompt.FACTS.startswith(self.FACTS_BASE))
+        self.assertEqual(lio_prompt.FACTS, self.FACTS_BASE + ' ' + self.FACTS_ADDED)
+        for locale in ('zh', 'en'):
+            self.assertIn(lio_prompt.FACTS, render(locale))
+
+    def test_flat_length_gives_route_details_only_from_supplied_route_facts(self):
+        flat = lio_prompt.LENGTH['flat']
+        self.assertNotIn('name the metro line or station', flat)
+        self.assertIn('only when supplied route facts contain them', flat)
+        self.assertIn('where to confirm the exact line and time', flat)
+        self.assertIn(flat, render('en', detailed=True))
+
+
 class RealAnswerPath(unittest.TestCase):
     def system_for(self, question, locale, *, switch):
         from test_m4_real_services import KEY, Boundaries, sse

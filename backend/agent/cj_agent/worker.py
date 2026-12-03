@@ -31,6 +31,7 @@ from cj_place.draft_source import PlaceSourceUnavailable
 
 from .draft import DRAFT_SYSTEM, DraftRejected
 from .run_timing import RunTiming
+from .run_unknown import unknown_site
 from .provider import CompleteUnsettledAnswer, FakeProvider, MeteredDashScopeProvider, ProviderFailed, ProviderUnknown
 
 FLUSH_CHARS = 24
@@ -765,7 +766,8 @@ class RunWorker:
         except ProviderUnknown as error:
             if locale is not None:
                 logging.getLogger('cj_usage.audit').warning(
-                    'LIO_RUN_UNKNOWN run_id=%s phase=%s error_class=%s',binding.run_id,phase,type(error).__name__)
+                    'LIO_RUN_UNKNOWN run_id=%s phase=%s error_class=%s site=%s reason=%s cause=%s',
+                    binding.run_id,phase,type(error).__name__,*unknown_site(error))
             state = self._event(binding, self.runs.snapshot(binding), 'unknown')
         return self._finish(receipt, state, proposal_id)
 

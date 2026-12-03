@@ -31,5 +31,14 @@ class FeesChecks(unittest.TestCase):
         row=received(100,10);row['receipt']['usage']['total_tokens']=99
         self.assertEqual(token_estimate([row])['unknown_model_attempts'],1)
 
+    def test_deepseek_receipts_use_their_own_price_and_are_listed_per_supplier(self):
+        deepseek=received(1000,300);deepseek['receipt'].update(model_id='deepseek-flash',region='cn-mainland')
+        r=token_estimate([received(1294,129),deepseek])
+        self.assertEqual(r['known_receipt_subtotal_cny'],'0.0057835')
+        self.assertEqual(r['prices']['deepseek-flash@cn-mainland']['receipts'],1)
+        self.assertEqual(r['prices']['qwen3.8-flash@cn-beijing']['receipts'],1)
+        wrong=received(1,1);wrong['receipt']['model_id']='deepseek-flash'
+        self.assertEqual(token_estimate([wrong])['unknown_model_attempts'],1)
+
 
 if __name__=='__main__':unittest.main()

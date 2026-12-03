@@ -10,6 +10,13 @@ SOURCE='https://help.aliyun.com/zh/model-studio/qwen3-8-flash'
 AS_OF='2026-11-05'
 INPUT=Decimal('0.8')
 OUTPUT=Decimal('2.7')
+# Public list prices per (model, region), CNY per million tokens: (input, output, source, as_of).
+# deepseek-flash answers Lio when CJ_MODEL_PROVIDER=deepseek (#2299); its peak price, no off-peak or cache discount.
+PRICES={
+    ('qwen3.8-flash','cn-beijing'):(INPUT,OUTPUT,SOURCE,AS_OF),
+    ('deepseek-flash','cn-mainland'):(Decimal('2'),Decimal('8'),
+                                      'https://api-docs.deepseek.com/zh-cn/quick_start/pricing','2026-12-03'),
+}
 
 
 def receipt_tokens(row):
@@ -22,19 +29,27 @@ def receipt_tokens(row):
 
 
 def token_estimate(attempts):
-    known=0;unknown=0;input_tokens=0;output_tokens=0
+    known=0;unknown=0;input_tokens=0;output_tokens=0;models=Counter();tokens={}
     for row in attempts:
         if row['kind']!='model':continue
         receipt=row.get('receipt')
         usage=receipt_tokens(row)
-        if (usage is None
-                or receipt.get('model_id')!='qwen3.8-flash'
-                or receipt.get('region')!='cn-beijing'):
+        supplier=None if usage is None else (receipt.get('model_id'),receipt.get('region'))
+        price=PRICES.get(supplier) if supplier is not None and all(type(v) is str for v in supplier) else None
+        if price is None:
             unknown+=1;continue
-        known+=1;input_tokens+=usage['prompt_tokens'];output_tokens+=usage['completion_tokens']
-    subtotal=(Decimal(input_tokens)*INPUT+Decimal(output_tokens)*OUTPUT)/Decimal(1000000)
+        known+=1;input_tokens+=usage['prompt_tokens'];output_tokens+=usage['completion_tokens'];models[supplier]+=1
+        prompt,completion=tokens.get(supplier,(0,0))
+        tokens[supplier]=(prompt+usage['prompt_tokens'],completion+usage['completion_tokens'])
+    # Per supplier as before (same digits for a qwen-only report), then summed across suppliers.
+    parts=[(Decimal(prompt)*PRICES[supplier][0]+Decimal(completion)*PRICES[supplier][1])/Decimal(1000000)
+           for supplier,(prompt,completion) in sorted(tokens.items())]
+    subtotal=sum(parts[1:],parts[0]) if parts else (Decimal(0)*INPUT+Decimal(0)*OUTPUT)/Decimal(1000000)
+    prices={model+'@'+region:dict(input_per_million=str(PRICES[(model,region)][0]),output_per_million=str(PRICES[(model,region)][1]),
+                                  source=PRICES[(model,region)][2],source_as_of=PRICES[(model,region)][3],receipts=count)
+            for (model,region),count in sorted(models.items())}
     return dict(currency='CNY',basis='estimated_public_price_not_billed',source=SOURCE,source_as_of=AS_OF,
-        model='qwen3.8-flash',region='cn-beijing',input_per_million=str(INPUT),output_per_million=str(OUTPUT),
+        model='qwen3.8-flash',region='cn-beijing',input_per_million=str(INPUT),output_per_million=str(OUTPUT),prices=prices,
         complete_model_receipts=known,unknown_model_attempts=unknown,prompt_tokens=input_tokens,completion_tokens=output_tokens,
         known_receipt_subtotal_cny=str(subtotal),entire_model_estimate_cny=str(subtotal) if known and not unknown else None,
         actual_billed_cny='UNKNOWN',tool_monetary_cost='UNKNOWN',

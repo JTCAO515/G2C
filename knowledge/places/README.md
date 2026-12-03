@@ -1,6 +1,6 @@
 # 自有收录库（places）
 
-行程与收录库线维护（#1985 F-3）。收景点、餐饮、购物、酒店、交通枢纽、体验和便利设施，只收适合外国游客的地点。**数据由 AI 起草，必须校验后再导入。2026-12-02 JT 决定改为 AI 审核（Codex 互审或 Claude）。本轮数据审核与独立抽查均由 Codex 执行。** 流程照 `knowledge/attractions`：JSON 唯一数据源 → validate → generate → 服务端副本和 App 副本 → CI 逐字节比对。
+行程与收录库线维护（#1985 F-3）。收景点、餐饮、购物、酒店、交通枢纽、体验和便利设施，只收适合外国游客的地点。**数据由 AI 起草，必须校验后再导入。2026-12-02 JT 决定改为 AI 审核（Codex 互审或 Claude）。2026-12-02～12-03 的批次由 Codex 审核与抽查；2026-12-03 起改由 Claude Code 接手，独立抽查由不继承作者上下文的 Claude 子代理执行。** 流程照 `knowledge/attractions`：JSON 唯一数据源 → validate → generate → 服务端副本和 App 副本 → CI 逐字节比对。
 
 ## 文件
 

@@ -40,6 +40,9 @@ class DiDiEstimateExpired(PluginError):
         super().__init__(502, 'supplier_unavailable')
 
 
+KEY_REJECTED_VIA = frozenset({'http_401', 'http_403'})
+
+
 class DiDiInformation:
     """Transport receives only fixed-tool calls. This adapter owns error mapping."""
 
@@ -71,7 +74,9 @@ class DiDiInformation:
         if code == -32001:
             raise PluginError(429, 'rate_limited')
         if code == -32002:
-            _LOGGER.warning('ALERT didi_key_rejected')
+            via = result['error'].get('via')
+            _LOGGER.warning('ALERT didi_key_rejected tool=%s via=%s', selected.value,
+                            via if type(via) is str and via in KEY_REJECTED_VIA else 'rpc')
         if code == -32010:
             raise PluginError(400, 'invalid_request')
         if code == -32021:

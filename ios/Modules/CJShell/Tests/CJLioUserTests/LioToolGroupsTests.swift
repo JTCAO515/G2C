@@ -12,8 +12,44 @@ struct LioToolGroupsTests {
 
     @Test func emptyGroupsAreOmittedAndCardOrderIsPreservedWithinAGroup() {
         let sections = LioToolCatalog.grouped([.translation, .taxi, .metro, .showCards])
-        #expect(sections.map(\.group) == [.transit, .talk])
+        #expect(sections.map(\.group) == [.transit, .talkPay])
         #expect(sections.map(\.tools) == [[.taxi, .metro], [.translation, .showCards]])
         #expect(LioToolCatalog.grouped([]).isEmpty)
+    }
+
+    /// #2311 (build 60 feedback, JT 2026-12-03): four groups, and Local Support has a card in the grouped layout.
+    @Test func theNineCardsAndLocalSupportFallIntoFourGroups() {
+        let availability = LioToolCatalog.Availability(
+            taxi: true, currency: true, hotels: true, nearby: true, roadbook: true, transport: true, arrival: true,
+            attractionBooking: true, menuOrder: true, returnHotel: true, convenience: true)
+        let cards = LioToolCatalog.cards(availability)
+        let shown = LioToolCatalog.groupedCards(cards, visible: LioToolCatalog.visible(availability))
+        let sections = LioToolCatalog.grouped(shown)
+        #expect(LioToolCatalog.Group.allCases == [.transit, .eatStay, .talkPay, .help])
+        #expect(sections.map(\.group) == [.transit, .eatStay, .talkPay, .help])
+        #expect(sections.map(\.tools) == [[.taxi, .metro, .transport], [.hotels, .eatPlay],
+                                          [.showCards, .translation, .money], [.convenience, .localSupport]])
+        #expect(sections.map { $0.group.title(.chinese) } == ["出行", "吃住", "沟通与支付", "求助"])
+        #expect(sections.map { $0.group.title(.english) } == ["Getting around", "Eat & stay", "Talk & pay", "Help"])
+    }
+
+    @Test func everyToolsOwnBadgeNamesWhatItIsFor() {
+        #expect(Set(LioToolCatalog.badgeKeyByTool.keys) == Set(LioTool.allCases))
+        for key in LioToolCatalog.badgeKeyByTool.values {
+            #expect(LioGlyphBadge.symbols[key] != nil, "\(key)")
+        }
+        #expect(LioToolCatalog.badgeKeyByTool[.payment] == "钱", "not the bubbles of its group")
+        #expect(LioToolCatalog.badgeKeyByTool[.hotels] == "住")
+    }
+
+    @Test func thePlainGridKeepsItsNineCardsAndLocalSupportIsAddedOnce() {
+        let availability = LioToolCatalog.Availability(taxi: true, currency: true, hotels: true, nearby: true,
+                                                       transport: true, convenience: true)
+        let cards = LioToolCatalog.cards(availability)
+        #expect(!cards.contains(.localSupport), "the plain grid is unchanged")
+        let visible = LioToolCatalog.visible(availability)
+        #expect(LioToolCatalog.groupedCards(cards, visible: visible) == cards + [.localSupport])
+        #expect(LioToolCatalog.groupedCards(cards + [.localSupport], visible: visible) == cards + [.localSupport])
+        #expect(LioToolCatalog.groupedCards(cards, visible: cards) == cards, "not added when the build cannot open it")
     }
 }

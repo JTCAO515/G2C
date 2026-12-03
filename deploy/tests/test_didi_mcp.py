@@ -75,3 +75,19 @@ def test_transport_does_not_expose_http_exception_or_retry_ambiguous_request(wir
         transfer.call('taxi_estimate', {})
     assert str(raised.value) == 'supplier_unavailable'
     assert len(connection.seen) == 1
+
+
+@pytest.mark.parametrize('status', [401, 403])
+def test_http_key_rejection_keeps_its_origin_in_the_alert(wire, status, caplog):
+    # #2314: 401 (stale key) and 403 (refused caller) both surface as -32002; the alert keeps which one.
+    connection, reply = wire
+
+    class Refused(reply):
+        pass
+    Refused.status = status
+    connection.reply = Refused(b'{"detail":"fixture+key"}')
+    transfer = DiDiInformation(DiDiMCPTransport('fixture+key', connection=connection))
+    with pytest.raises(PluginError, match='^supplier_unavailable$'):
+        transfer.call('maps_textsearch', {})
+    assert f'ALERT didi_key_rejected tool=maps_textsearch via=http_{status}' in caplog.text
+    assert 'fixture' not in caplog.text

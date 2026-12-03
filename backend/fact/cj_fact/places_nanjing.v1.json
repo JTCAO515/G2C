@@ -1,0 +1,2102 @@
+{
+  "version": "g2c-places.1",
+  "city": "nanjing",
+  "places": [
+    {
+      "id": "pl_nj_avantgarde_wutaishan",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "先锋书店（五台山总店）",
+      "name_en": "Librairie Avant-Garde, Wutaishan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市广州路173号五台山体育馆地下车库",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://ghj.nanjing.gov.cn/xwzx/tpxw/202604/t20260428_5831322.html"
+        ]
+      },
+      "official_url": "https://ghj.nanjing.gov.cn/xwzx/tpxw/202604/t20260428_5831322.html",
+      "sources": [
+        "https://ghj.nanjing.gov.cn/xwzx/tpxw/202604/t20260428_5831322.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "bookstore",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在五台山旧车库改造的书店逛书架和文创。",
+      "intro_short_en": "Browse books and stationery in a former underground garage in Wutaishan.",
+      "intro_long_zh": "从广州路173号找五台山体育馆地下入口。这家是先锋书店的五台山总店，可以留一段雨天时间看书或挑明信片。",
+      "intro_long_en": "Find the underground entrance at 173 Guangzhou Road. This is the Wutaishan flagship, a place to browse books or pick up a postcard.",
+      "location": {
+        "gcj02": {
+          "lat": 32.05072,
+          "lng": 118.773496
+        },
+        "amap_id": "B001905YQ1",
+        "amap_name": "先锋书店(五台山总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南京市规划资源局名录列广州路173号地下车库；书店自发复业通知与高德 exact 的五台山总店相符。"
+      }
+    },
+    {
+      "id": "pl_nj_chaotiangong",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南京市博物馆（朝天宫）",
+      "name_en": "Nanjing Municipal Museum at Chaotian Palace",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "秦淮区朝天宫4号",
+      "address_en": null,
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+      "sources": [
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://www.nanjing.gov.cn/njxx/202611/t20261117_6041614.html",
+        "https://wlj.nanjing.gov.cn/whcg/bwg/njsbwg/201807/t20180731_1078652.html",
+        "https://njmuseumadmin.com/Stadium/index"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "2026 年市发改委价格手册列普通门票最高 25 元，实际售价待核。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–18:00，17:00停止售票。周一闭馆，法定节假日正常开放。",
+      "hours_source": "https://njmuseumadmin.com/Stadium/index",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "走进朝天宫的院落，在古建筑里看南京城史和出土文物",
+      "intro_short_en": "Explore Nanjing’s history inside the courtyards of Chaotian Palace",
+      "intro_long_zh": "走进朝天宫的院落，在古建筑里看南京城史和出土文物。馆舍沿台阶和院落铺开，走访时可留时间看建筑细节。",
+      "intro_long_en": "Explore Nanjing’s history inside the courtyards of Chaotian Palace. Galleries sit within the historic complex, so allow time for the buildings as well as the objects.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.034552,
+          "lng": 118.77545
+        },
+        "amap_id": "B00190B8ZD",
+        "amap_name": "南京市博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅名录及11月开放公告确认朝天宫4号南京市博物馆。高德选同一博物馆，与南京博物院分开。 运营总馆最新参观页列常规开放至18:00，17:00停售，优先于较早的文旅旧页。"
+      }
+    },
+    {
+      "id": "pl_nj_chengqiang_bowuguan",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南京城墙博物馆",
+      "name_en": "Nanjing City Wall Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "秦淮区边营1号",
+      "address_en": null,
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://jw.nanjing.gov.cn/jzlj/zdxl/202611/t20261106_6034078.html",
+      "sources": [
+        "https://jw.nanjing.gov.cn/jzlj/zdxl/202611/t20261106_6034078.html",
+        "https://ql.nanjing.gov.cn/whjl_/202412/t20241211_5030688.html",
+        "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202610/t20261019_6020907.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在中华门旁看城砖铭文和南京城墙的营造模型",
+      "intro_short_en": "Discover how Nanjing built its city wall through bricks and models",
+      "intro_long_zh": "在中华门旁看城砖铭文和南京城墙的营造模型。看完可以到馆外观察中华门瓮城的布局。",
+      "intro_long_en": "Discover how Nanjing built its city wall through bricks and models. Outside the museum, look at the layout of the fortified Zhonghua Gate.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.012551,
+          "lng": 118.783016
+        },
+        "amap_id": "B0H3XR19VD",
+        "amap_name": "南京城墙博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府及侨联确认中华门东侧边营1号博物馆，有外来访客记录。高德 exact 是新民坊路边营1号馆体。 存有前期试开放、暑期延时和单日活动时段，待确认馆方当前常规时段，不采用中华门城堡时间。"
+      }
+    },
+    {
+      "id": "pl_nj_dabaoensi",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大报恩寺遗址公园",
+      "name_en": "Grand Bao'en Temple Heritage Park",
+      "aliases_zh": [
+        "大报恩寺遗址景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "秦淮区中华门外雨花路1号",
+      "address_en": null,
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+      "sources": [
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://www.nanjing.gov.cn/zzb/ywdt/njxx/202607/t20260730_5885720.html",
+        "https://wlj.nanjing.gov.cn/whyw/202408/t20240820_4744655.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "2026 年市发改委价格手册列普通门票最高 90 元，实际售价待核。",
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在雨花路看大报恩寺遗址、琉璃构件和塔的展示",
+      "intro_short_en": "Explore the remains and glazed-tile displays at Grand Bao’en Temple",
+      "intro_long_zh": "在雨花路看大报恩寺遗址、琉璃构件和塔的展示。沿展馆动线先看考古遗存，再看琉璃塔的历史。",
+      "intro_long_en": "Explore the remains and glazed-tile displays at Grand Bao’en Temple. Start with the excavated site, then trace the history of the porcelain pagoda.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.009204,
+          "lng": 118.78301
+        },
+        "amap_id": "B0FFGYKCUJ",
+        "amap_name": "大报恩寺遗址景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅名录列雨花路1号，市府确认遗址博物馆开放，文旅记录有外宾票机。按官方景区简称高德 exact 命中雨花路1号景区，排除公交站。 市文旅资料确认日夜有不同项目，近期运营方部分活动另改时段，未核到足以录入的现行总开放公告。"
+      }
+    },
+    {
+      "id": "pl_nj_deji_plaza",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "德基广场",
+      "name_en": "Deji Plaza",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区中山路18号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://swj.nanjing.gov.cn/bmdt/202607/t20260728_5884601.html"
+        ]
+      },
+      "official_url": "https://swj.nanjing.gov.cn/bmdt/202607/t20260728_5884601.html",
+      "sources": [
+        "https://swj.nanjing.gov.cn/bmdt/202607/t20260728_5884601.html",
+        "https://www.dejiart.com/visit/",
+        "https://www.uniqlo.com/cn/shop/shop073.html",
+        "https://www.dejiart.com/en/visit/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在新街口德基广场逛商店，也可顺路看展。",
+      "intro_short_en": "Shop at Deji Plaza in Xinjiekou and consider a stop at its art museum.",
+      "intro_long_zh": "从中山路18号进入，看楼层指引区分一期和二期。艺术馆在二期，展览安排与票务以馆方为准。",
+      "intro_long_en": "Enter at 18 Zhongshan Road and check the directory for the two phases. The art museum is in Phase II and publishes its own exhibition and ticket details.",
+      "location": {
+        "gcj02": {
+          "lat": 32.044077,
+          "lng": 118.784902
+        },
+        "amap_id": "B001906FVA",
+        "amap_name": "南京德基广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市商务局列德基为消费场所，园内艺术馆与现营品牌均列中山路18号，高德指整体商场。 广场各部分和店铺的运营时间不同，二期八楼博物馆时段不代填全商场。"
+      }
+    },
+    {
+      "id": "pl_nj_exp_nj_deji_digital_jinling",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "德基艺术博物馆《金陵图》互动体验",
+      "name_en": "An Era in Jinling at Deji Art Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市玄武区中山路18号德基广场二期8楼",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.dejiart.com/en/exhibition/jinlingtushuziyishuzhan/"
+        ]
+      },
+      "official_url": "https://www.dejiart.com/en/exhibition/jinlingtushuziyishuzhan/",
+      "sources": [
+        "https://www.dejiart.com/en/exhibition/jinlingtushuziyishuzhan/",
+        "https://www.dejiart.com/visit/tickets/",
+        "https://www.dejiart.com/visit/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": "馆方列每日10:00至次日00:00，展览售票和临时安排看当日公告。",
+      "hours_source": "https://www.dejiart.com/visit/",
+      "intro_short_zh": "在德基二期八楼，用互动角色走进《金陵图》。",
+      "intro_short_en": "Enter the digital scroll as a character on the eighth floor of Deji Plaza.",
+      "intro_long_zh": "馆方把描绘宋代南京街巷的画卷做成交互展。入场可选一个画中角色，沿长屏了解摊贩和居民的生活。",
+      "intro_long_en": "Choose a character and follow the long digital scroll to learn about traders and residents in Song-era Nanjing.",
+      "booking": "required",
+      "booking_channel_zh": "德基艺术博物馆官网票务",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.044875,
+          "lng": 118.785075
+        },
+        "amap_id": "B0K2JNZED0",
+        "amap_name": "德基艺术博物馆(德基广场二期店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方英文页面确认常设数字展、互动角色与德基二期八楼。高德 weak 是同名艺术博物馆、同栋同层。 展馆官网明确二期8层、营业时间，并在票务段点名金陵图数字艺术展。旧季节安排不代替现行参观页。"
+      }
+    },
+    {
+      "id": "pl_nj_exp_nj_gaochun_pottery_wheel",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "高淳南京市现代陶瓷博物馆陶艺",
+      "name_en": "Pottery at the Nanjing Modern Ceramics Museum",
+      "aliases_zh": [
+        "国瓷小镇(高淳陶瓷博物馆)"
+      ],
+      "aliases_en": [],
+      "address_zh": "高淳区汶溪路387号国瓷小镇",
+      "address_en": "387 Wenxi Road, Gaochun Ceramics Town, Gaochun District",
+      "district_zh": "高淳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html"
+        ]
+      },
+      "official_url": "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html",
+      "sources": [
+        "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html",
+        "https://njstm.org.cn/html/cglm/lmcy/",
+        "https://www.nanjing.gov.cn/zgnjsjb/jrtt/202603/t20260331_5815299.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在高淳陶艺工坊试拉坯或给瓷坯上色。",
+      "intro_short_en": "Try throwing clay or painting unfired porcelain in Gaochun.",
+      "intro_long_zh": "先在高淳陶瓷博物馆了解制瓷，再向工坊询问有无散客拉坯或彩绘课。想带走作品，可以先问清烧制与取件时间。",
+      "intro_long_en": "See how porcelain is made at the museum, then ask the workshop about wheel throwing or painting. If you want to take home your work, ask about firing and pickup.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.334492,
+          "lng": 118.940719
+        },
+        "amap_id": "B0FFJCKI7V",
+        "amap_name": "国瓷小镇(高淳陶瓷博物馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。南京市2026年11月公布的研学项目与3月农业农村局路线均列高淳陶瓷博物馆拉坯与彩绘，南京科技馆名录列同一陶瓷基地地址；高德 B0FFJCKI7V 同场馆、同门牌。没有假定每日散客班或英语教学。"
+      }
+    },
+    {
+      "id": "pl_nj_exp_nj_qinhuai_painted_boat",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "夫子庙泮池秦淮画舫夜游",
+      "name_en": "Qinhuai Evening Boat from Confucius Temple",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市秦淮区夫子庙大照壁北侧泮池码头",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html"
+        ]
+      },
+      "official_url": "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+      "sources": [
+        "https://shuiwu.nanjing.gov.cn/bmdt/202610/t20261013_5925166.html",
+        "https://www.njqh.gov.cn/dmqh/yzqh/qhhssylx/",
+        "https://wlj.nanjing.gov.cn/whyw/202607/t20260730_5886202.html",
+        "https://www.nanjing.gov.cn/zgnjsjb/jrtt/202407/t20240701_4702756.html",
+        "https://jtj.nanjing.gov.cn/bmdt/202402/t20240223_4173029.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "night_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在夫子庙一带从船上看秦淮水岸。",
+      "intro_short_en": "See Qinhuai’s old riverfront from a boat after dark.",
+      "intro_long_zh": "内河与外河线路和码头不同。出发前按秦淮区官方介绍及船家售票核返程与天气。",
+      "intro_long_en": "Choose the inner-river route if you want the Confucius Temple waterfront. Verify the pier, sailing and return before buying.",
+      "booking": "required",
+      "booking_channel_zh": "夫子庙秦淮画舫官方售票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.020086,
+          "lng": 118.789902
+        },
+        "amap_id": "B0FFGR6RRY",
+        "amap_name": "南京秦淮河画舫",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府地名资料与交通局明确泮池为夫子庙画舫登船处，高德 weak 为泮池码头同名画舫。"
+      }
+    },
+    {
+      "id": "pl_nj_exp_nj_science_dome_cinema",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南京科技馆球幕影院",
+      "name_en": "Dome Cinema at Nanjing Science Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "雨花台区紫荆花路9号南京科技馆内",
+      "address_en": null,
+      "district_zh": "雨花台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.njstm.org.cn/html/kjyc/txyy/2845.html"
+        ]
+      },
+      "official_url": "https://www.njstm.org.cn/html/kjyc/txyy/2845.html",
+      "sources": [
+        "https://www.njstm.org.cn/html/kjyc/txyy/2845.html",
+        "https://www.njstm.org.cn/html/dlfw/ylxz/2840.html",
+        "https://wlj.nanjing.gov.cn/whyw/202610/t20261019_6020967.html",
+        "https://www.njstm.org.cn/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "interactive",
+      "hours_zh": "科技馆周三至周日09:00–17:00，16:00停止入园，节假日另看公告。球幕场次以当日排期为准。",
+      "hours_source": "https://www.njstm.org.cn/",
+      "intro_short_zh": "到南京科技馆的球幕影院看穹顶科普影片。",
+      "intro_short_en": "See a science film under the dome at Nanjing Science Museum.",
+      "intro_long_zh": "到紫荆花路9号的科技馆后，按馆内导览找球幕影院。先看当天放映片名、场次和语言，再到影院窗口购票。",
+      "intro_long_en": "At 9 Zijinghua Road, follow the museum signs to the dome cinema. Check the day’s titles, times and languages before getting a ticket.",
+      "booking": null,
+      "booking_channel_zh": "南京科技馆官网、公众号或影院现场",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.985727,
+          "lng": 118.783967
+        },
+        "amap_id": "B001914SN6",
+        "amap_name": "南京科技馆球幕影院&数字天象厅(紫荆花路店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南京科技馆自营影院资料与南京市文旅2026年观影报道确认该馆在营。高德核到紫荆花路9号同名球幕影院。 科技馆首页和游览须知分别给出入园时段与球幕放映查询渠道，区分开馆与排片。"
+      }
+    },
+    {
+      "id": "pl_nj_exp_nj_wuxiang_culture_walk",
+      "city": "nanjing",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "溧水无想水镇唐风街区体验",
+      "name_en": "Tang-Style Street Experience at Wuxiang Water Town",
+      "aliases_zh": [
+        "无想水镇景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "溧水区永阳街道金井路66号",
+      "address_en": "66 Jinjing Road, Yongyang, Lishui District",
+      "district_zh": "溧水区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html"
+        ]
+      },
+      "official_url": "https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html",
+      "sources": [
+        "https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html",
+        "https://www.nanjing.gov.cn/njxx/202611/t20261110_6036152.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "沿无想水镇的水边走唐风街巷。",
+      "intro_short_en": "Walk the Tang-inspired lanes and waterways at Wuxiang Water Town.",
+      "intro_long_zh": "从金井路进无想水镇，沿水边看街巷和桥。庙区活动与街区不同，需要参加礼仪或看表演时先查景区当天安排。",
+      "intro_long_en": "Enter from Jinjing Road and follow the lanes and bridges by the water. Check the day’s schedule if you want to visit a ceremony or performance in the temple area.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.622696,
+          "lng": 119.037959
+        },
+        "amap_id": "B0HGPASVX6",
+        "amap_name": "无想水镇景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。南京市文旅局2026年9月直接列溧水金井路66号与景区活动，市政府2026年11月仍列具体到访项目。高德 B0HGPASVX6 同名同门牌。仅收常设街区体验，演出查当天。"
+      }
+    },
+    {
+      "id": "pl_nj_jiangning_zhizao",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "江宁织造博物馆",
+      "name_en": "Jiangning Imperial Silk Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区长江路123号",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/MuseumsGalleries/",
+      "sources": [
+        "https://english.nanjing.gov.cn/IWantto/Travel/PlacestoGo/MuseumsGalleries/",
+        "https://www.nanjing.gov.cn/njxx/202611/t20261117_6041614.html",
+        "https://www.nanjing.gov.cn/zt/njcxtjcsgxdzyjrxzhcs/gxzs/202610/t20261009_5922616.html",
+        "https://njmuseumadmin.com/Stadium/index/id/3"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "2026 年市发改委价格手册列普通门票最高 30 元，实际售价待核。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:30，17:00停止售票。周一闭馆，法定节假日正常开放。",
+      "hours_source": "https://njmuseumadmin.com/Stadium/index/id/3",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到长江路看清代织造工艺和南京文学里的江宁织造",
+      "intro_short_en": "Explore Qing-era silk production and its links to Nanjing literature",
+      "intro_long_zh": "到长江路看清代织造工艺和南京文学里的江宁织造。可以先看纺织展品，再看展览如何把织造府和《红楼梦》联系起来。",
+      "intro_long_en": "Explore Qing-era silk production and its links to Nanjing literature. Start with the textile displays, then see how the museum connects the office to Dream of the Red Chamber.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.042136,
+          "lng": 118.794071
+        },
+        "amap_id": "B001911KPA",
+        "amap_name": "江宁织造博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅英文馆介列长江路123号，11月市府记录正常开放，高德 exact 选长江路展馆。 运营总馆按长江路123号发布展馆时段和售票截止。另售沉浸展演的场次以演出公告为准。"
+      }
+    },
+    {
+      "id": "pl_nj_lishui_rail",
+      "city": "nanjing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "溧水站",
+      "name_en": "Lishui Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "溧水区东屏街道徐溪村",
+      "address_en": null,
+      "district_zh": "溧水区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://kyfw.12306.cn/mormhweb/kyyyz/shanghai/201001/t20100124_1180.html",
+      "sources": [
+        "https://kyfw.12306.cn/mormhweb/kyyyz/shanghai/201001/t20100124_1180.html",
+        "https://www.njls.gov.cn/zjls/qqjj/",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "铁路站在溧水区东屏一带。去溧水城区可按站前交通指引查公交或出租车。"
+      ],
+      "to_city_en": [
+        "The railway station is in the Dongping area of Lishui District. Check the transport signs outside for buses or taxis toward central Lishui."
+      ],
+      "foreigner_tips_zh": [
+        "给司机看「宁杭高铁溧水站」，并核对购票时登记的车站。",
+        "用护照购票请带同一本护照。"
+      ],
+      "foreigner_tips_en": [
+        "Show 宁杭高铁溧水站 when getting directions. Confirm you are headed to the high-speed railway station.",
+        "Bring the same passport you used to buy your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.679428,
+          "lng": 119.096298
+        },
+        "amap_id": "B001913WHS",
+        "amap_name": "溧水站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "12306客运站表列东屏徐溪村的宁杭高铁站，区府资料确认东屏设站，高德 exact 同址。"
+      }
+    },
+    {
+      "id": "pl_nj_liuchao",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "六朝博物馆",
+      "name_en": "Six Dynasties Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区长江路302号",
+      "address_en": "302 Changjiang Road, Xuanwu District",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://njmuseumadmin.com/Stadium/index/id/6",
+      "sources": [
+        "https://njmuseumadmin.com/Stadium/index/id/6",
+        "https://wlj.nanjing.gov.cn/whcg/bwg/lcbwg/"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "2026 年市发改委价格手册列普通门票最高 30 元，实际售价待核。",
+      "subcategory": "museum",
+      "hours_zh": "09:00–17:30（17:00停止售票），周一闭馆，法定节假日除外。",
+      "hours_source": "https://njmuseumadmin.com/Stadium/index/id/6",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在长江路先看建康城遗址，再看六朝器物。",
+      "intro_short_en": "See remains of ancient Jiankang and objects from the Six Dynasties.",
+      "intro_long_zh": "博物馆建在六朝建康城遗址的一部分上。从地下一层的城址展览看当时的城墙，再上楼看六朝人物与器物。",
+      "intro_long_en": "The museum stands on part of ancient Jiankang. Start downstairs with the city remains, then go upstairs for exhibits on the people and objects of the Six Dynasties.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.04284,
+          "lng": 118.799124
+        },
+        "amap_id": "B0019135C5",
+        "amap_name": "六朝博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。南京市博物总馆与文旅局均列长江路302号及固定展览，运营方列公众开放时段；高德 B0019135C5 同名同门牌。"
+      }
+    },
+    {
+      "id": "pl_nj_meiyuan_jinling_hotel",
+      "city": "nanjing",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "金陵饭店·梅苑",
+      "name_en": "Jinling Hotel Meiyuan",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "鼓楼区汉中路2号金陵饭店金陵楼2层",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.nanjing.gov.cn/IWantto/Travel/NanjingCuisine/RestaurantRecommendations/202405/t20240509_4662037.html"
+        ]
+      },
+      "official_url": "https://english.nanjing.gov.cn/IWantto/Travel/NanjingCuisine/RestaurantRecommendations/202405/t20240509_4662037.html",
+      "sources": [
+        "https://english.nanjing.gov.cn/IWantto/Travel/NanjingCuisine/RestaurantRecommendations/202405/t20240509_4662037.html",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202408/t20240819_4742106.html",
+        "https://wlj.nanjing.gov.cn/whyw/202608/t20260821_5897660.html",
+        "https://swj.nanjing.gov.cn/bmdt/202602/t20260202_5785252.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到金陵饭店二层吃淮扬菜。",
+      "intro_short_en": "Try Huaiyang dishes at Meiyuan on the second floor of Jinling Hotel.",
+      "intro_long_zh": "从汉中路2号进入金陵饭店，找金陵楼二层梅苑。想尝淮扬菜时可向餐厅询问当季菜单。",
+      "intro_long_en": "Enter Jinling Hotel at 2 Hanzhong Road and find Meiyuan on the second floor of the Jinling building. Ask what Huaiyang dishes are in season.",
+      "cuisine_zh": "金陵菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.042534,
+          "lng": 118.782819
+        },
+        "amap_id": "B0KR96BKW0",
+        "amap_name": "金陵饭店·梅苑",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "南京市府英文页列梅苑餐厅，文旅饭店名录与高德校对汉中路2号，地图命中二层梅苑本体。"
+      }
+    },
+    {
+      "id": "pl_nj_mingxiaoling",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "明孝陵",
+      "name_en": "Ming Xiaoling Mausoleum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "石象路7号",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://zschina.nanjing.gov.cn/fjms/jqjd/mxljq/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "实名购票，境外游客可用护照或外国人永久居留身份证。",
+      "subcategory": "history",
+      "hours_zh": "售票时间为2–11月 06:30–18:30，12月至次年1月 07:00–17:30。",
+      "hours_source": "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 70,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿石象路步行到紫金山下的明代陵园",
+      "intro_short_en": "An avenue of stone figures leads toward a Ming imperial mausoleum",
+      "intro_long_zh": "沿石象路步行到紫金山下的明代陵园。神道两旁有石象、石马等雕刻，过金水桥后可沿中轴线走到陵寝建筑。",
+      "intro_long_en": "An avenue of stone figures leads toward a Ming imperial mausoleum. Explore the spirit way and the tomb buildings as two parts of the same visit.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.051926,
+          "lng": 118.840463
+        },
+        "amap_id": "B0FFFFKG55",
+        "amap_name": "明孝陵景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "钟山景区管理局证实石象路游线及护照可购票；市文旅列石象路7号，高德 close 为明孝陵景区而非博物馆。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_bowuyuan",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南京博物院",
+      "name_en": "Nanjing Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "中山东路321号",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.njmuseum.org.cn/zh/visitIndex",
+      "sources": [
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://www.njmuseum.org.cn/zh/visitIndex",
+        "https://www.njmuseum.org.cn/es/visitIndex",
+        "https://www.njmuseum.org.cn/en/newsDetails?id=381205"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "常设基本陈列免费，部分临展、演出另收费。",
+      "subcategory": "museum",
+      "hours_zh": "09:00–17:00，16:00 停止检票；周一闭馆，节假日和寒暑假以公告为准。",
+      "hours_source": "https://www.njmuseum.org.cn/zh/visitIndex",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "南京博物院官方微信小程序；持外籍护照预约后到正门东侧服务窗口核验。",
+        "booking_url": "https://www.njmuseum.org.cn/es/visitIndex"
+      },
+      "intro_short_zh": "展厅横跨考古、工艺与地方生活",
+      "intro_short_en": "Galleries cover archaeology, craftsmanship and regional life",
+      "intro_long_zh": "展厅横跨考古、工艺和地方生活。持外籍护照可在官方小程序实名预约，到场带护照原件和预约凭证，走正门东侧绿色通道服务窗口。",
+      "intro_long_en": "Visit galleries on archaeology and regional life. If booking with a foreign passport, reserve in the museum’s official WeChat mini-program and bring your original passport and confirmation to the service window east of the main gate.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.040802,
+          "lng": 118.825064
+        },
+        "amap_id": "B001907TGR",
+        "amap_name": "南京博物院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。馆方现行参观须知确认实名预约、16:00停止检票，外籍护照预约后持原件和凭证走正门东侧人工窗口。绿通窗口是办入馆手续，未写成免预约。高德中山东路321号原点不变。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_gushengwu",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南京古生物博物馆",
+      "name_en": "Nanjing Museum of Paleontology",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区北京东路39号",
+      "address_en": "39 Beijing East Road, Xuanwu District",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.nmp.ac.cn/bwggk/cgzn/",
+      "sources": [
+        "https://www.nmp.ac.cn/bwggk/cgzn/",
+        "https://www.nmp.ac.cn/",
+        "https://nmp.ac.cn/xwzx/gnkx/202605/t20260505_836088.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周三至周日09:00–17:00（16:00停止入馆）；节假日查当期公告。",
+      "hours_source": "https://www.nmp.ac.cn/bwggk/cgzn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1,
+          2
+        ],
+        "booking_channel_zh": "南京古生物博物馆官方微信公众号",
+        "booking_url": null
+      },
+      "intro_short_zh": "在鸡鸣寺旁从化石看海洋生物与鸟类起源。",
+      "intro_short_en": "See fossils of early sea life and birds near Jiming Temple.",
+      "intro_long_zh": "展馆以化石串起生命演化，可看澄江动物群与中华龙鸟。入馆需实名预约，持护照可先拨打馆方咨询电话确认预约方式。",
+      "intro_long_en": "Look for Chengjiang fossils and the feathered dinosaur Sinosauropteryx. Reservations are required. If you use a passport, call the museum to confirm how to book.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.059611,
+          "lng": 118.795172
+        },
+        "amap_id": "B001906KX9",
+        "amap_name": "南京古生物博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。馆方官网明确北京东路39号、改造后2026年正式复开和预约渠道；高德 B001906KX9 同名同门牌。馆方未公布护照在线流程，提示出发前联系。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjing_ifc_mall",
+      "city": "nanjing",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "南京ifc商场（河西）",
+      "name_en": "Nanjing ifc Mall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "建邺区江东中路345号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.nanjingifcmall.com.cn/en"
+        ]
+      },
+      "official_url": "https://www.nanjingifcmall.com.cn/en",
+      "sources": [
+        "https://www.nanjingifcmall.com.cn/en",
+        "https://www.nanjingifcmall.com.cn/about"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00–22:00，商户活动和影院可能另有时段。",
+      "hours_source": "https://www.nanjingifcmall.com.cn/about",
+      "intro_short_zh": "在河西元通站旁逛国金中心商场。",
+      "intro_short_en": "Shop and eat at Nanjing ifc Mall near Yuantong station in Hexi.",
+      "intro_long_zh": "从江东中路345号找商场入口。商场官网有英文楼层导览，可查商店和餐饮。",
+      "intro_long_en": "Use the mall entrance at 345 Jiangdong Middle Road. The mall website has an English directory for shops and dining.",
+      "location": {
+        "gcj02": {
+          "lat": 31.993728,
+          "lng": 118.721767
+        },
+        "amap_id": "B0IUMMLIOX",
+        "amap_name": "南京ifc商场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "英文经营方网站给出345号和现营商店，实际高德命中同门牌商场主体。 营运方中文到访资料明确江东中路345号商场时段，影院和办公塔楼时段不代填。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjingnan",
+      "city": "nanjing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "南京南站",
+      "name_en": "Nanjing South Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市雨花台区玉兰路南京南站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.nanjing.gov.cn/bmdt/202509/t20250923_5655026.html",
+      "sources": [
+        "https://jtj.nanjing.gov.cn/bmdt/202509/t20250923_5655026.html",
+        "https://gaj.nanjing.gov.cn/njsgaj/202410/t20241021_4989283.html",
+        "https://www.nanjing.gov.cn/zzb/ywdt/msxx/202609/t20260929_5919052.html",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "进市区可搭地铁1号线、3号线，也可按指引选择6号线或S3号线。",
+        "去禄口机场可按S1号线指引候车。"
+      ],
+      "to_city_en": [
+        "Use Metro Lines 1 or 3 for central Nanjing. Follow the station signs for Lines 6 and S3 if they fit your route.",
+        "Follow the Metro Line S1 signs for Lukou International Airport."
+      ],
+      "foreigner_tips_zh": [
+        "车票写「南京南」时，订车给司机看「南京南站」。",
+        "出站按彩色地贴找地铁或各类乘车点。用护照购票时带原件。"
+      ],
+      "foreigner_tips_en": [
+        "For a ticket marked 南京南, show your driver 南京南站.",
+        "Follow the color-coded signs to your onward transport. Carry the original passport you used to book."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.968763,
+          "lng": 118.798034
+        },
+        "amap_id": "B00190YPLY",
+        "amap_name": "南京南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通局与铁路客运指引确认为南京南站，高德 exact 为玉兰路客运枢纽。"
+      }
+    },
+    {
+      "id": "pl_nj_nanjingzhan",
+      "city": "nanjing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "南京站",
+      "name_en": "Nanjing Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市玄武区龙蟠路111号南京站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://jtj.nanjing.gov.cn/bmdt/202509/t20250923_5655026.html",
+      "sources": [
+        "https://jtj.nanjing.gov.cn/bmdt/202509/t20250923_5655026.html",
+        "https://gaj.nanjing.gov.cn/njsgaj/202503/t20250317_5096408.html",
+        "https://kyfw.12306.cn/mormhweb/czyd_2143/js/nj/",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "铁路站换乘地铁1号线和3号线。",
+        "按出站区域的彩色地贴找公交、出租车或网约车。"
+      ],
+      "to_city_en": [
+        "Use Metro Line 1 or 3 from the railway station.",
+        "Follow the color-coded floor signs for buses, taxis or app-based rides."
+      ],
+      "foreigner_tips_zh": [
+        "车票显示「南京」时，导航选「南京站」。",
+        "用护照购票的旅客请带同一本护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "If your ticket just says 南京, navigate to 南京站, Nanjing Railway Station.",
+        "Bring the same passport you used to buy your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 32.087125,
+          "lng": 118.79751
+        },
+        "amap_id": "B001905HYA",
+        "amap_name": "南京站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通局区分南京站与南京南站，高德 exact 为龙蟠路南京站客运站。"
+      }
+    },
+    {
+      "id": "pl_nj_niushoushan",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "牛首山文化旅游区",
+      "name_en": "Niushoushan Cultural Tourism Zone",
+      "aliases_zh": [
+        "南京牛首山文化旅游区"
+      ],
+      "aliases_en": [],
+      "address_zh": "江宁区宁丹大道18号",
+      "address_en": "18 Ningdan Avenue, Jiangning District",
+      "district_zh": "江宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.niushoushan.net/Notify/2690.html"
+        ]
+      },
+      "official_url": "https://www.niushoushan.net/TicketInfomation.html",
+      "sources": [
+        "https://www.niushoushan.net/TicketInfomation.html",
+        "https://tchinese.niushoushan.net/Notify/3172.html",
+        "https://www.niushoushan.net/Notify/2690.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": "运营方购票须知称佛顶寺暂停开放，恢复时间待公告。 2026 年市发改委价格手册列普通门票最高 160 元，实际售价待核。",
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": "https://www.niushoushan.net/TicketInfomation.html"
+      },
+      "intro_short_zh": "在牛首山步行或乘区间车参观佛顶宫。",
+      "intro_short_en": "Walk or take the shuttle up Niushou Mountain to visit Usnisa Palace.",
+      "intro_long_zh": "景区各建筑分布在山上。可以先到佛顶宫，再按体力决定是否步行参观其他建筑。持护照的游客可先向东游客中心确认实名票务。",
+      "intro_long_en": "Start with Usnisa Palace and allow time for the hills between sites. Passport holders can check ticketing with the east visitor center before heading uphill.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.903309,
+          "lng": 118.74415
+        },
+        "amap_id": "B001908F04",
+        "amap_name": "南京牛首山文化旅游区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。牛首山运营方的介绍列宁丹大道18号，票务官网与实名入园通知证实开放参观及境外证件窗口路径。高德 B001908F04 同景区、同门牌。逐日安排以票务公告为准。"
+      }
+    },
+    {
+      "id": "pl_nj_nkg",
+      "city": "nanjing",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "南京禄口国际机场",
+      "name_en": "Nanjing Lukou International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省南京市江宁区禄口街道南京禄口国际机场",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://m.airchina.com.cn/c/invoke/bdgl/nkg@pgzhcn",
+      "sources": [
+        "https://m.airchina.com.cn/c/invoke/bdgl/nkg@pgzhcn",
+        "https://www.nanjing.gov.cn/zzb/ywdt/msxx/202609/t20260929_5919052.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "NKG",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": "按航司确认值机楼，国航实际承运航班的航司指引列 T1。"
+        },
+        {
+          "name": "T2",
+          "note_zh": "不同航司使用的航站楼可能不同，按当日航班指引。"
+        }
+      ],
+      "to_city_zh": [
+        "搭地铁S1号线可到南京南站，地铁站在T1和T2之间的地下层。",
+        "S1号线与6号线有贯通运行。看车站标识核对目的地及列车行车区段。"
+      ],
+      "to_city_en": [
+        "Take Metro Line S1 to Nanjing South. The airport metro station is below ground between T1 and T2.",
+        "Some services run through from S1 to Line 6. Check the destination shown at the station."
+      ],
+      "foreigner_tips_zh": [
+        "看机票上的 NKG 和航站楼号。订车时一并出示中文机场名和航站楼。"
+      ],
+      "foreigner_tips_en": [
+        "Check your ticket for NKG and the terminal number. Show the driver both the Chinese airport name and the terminal."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.731634,
+          "lng": 118.871181
+        },
+        "amap_id": "B00190YOCU",
+        "amap_name": "南京禄口国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "航空公司机场指南与高德 exact 均指江宁禄口的实际机场，按航司确认出发航站楼。"
+      }
+    },
+    {
+      "id": "pl_nj_service_25c781130f93",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "明孝陵博物馆人工行李寄存",
+      "name_en": "Ming Xiaoling Museum Luggage Storage",
+      "aliases_zh": [
+        "明孝陵博物馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "玄武区四方城1号明孝陵博物馆内",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+          "https://zschina.nanjing.gov.cn/lyzx/202504/t20250430_5140298.html"
+        ]
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202504/t20250430_5140298.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202509/t20250930_5660552.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到四方城1号的明孝陵博物馆问工作人员寄存行李",
+      "intro_short_en": "Ask staff at Ming Xiaoling Museum, No. 1 Sifangcheng, about bag storage",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "人工行李寄存。使用前向博物馆人员确认可寄存的物品和取回时间。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.044904,
+          "lng": 118.843185
+        },
+        "amap_id": "B00190BS7S",
+        "amap_name": "明孝陵博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "管理局近两年公告均列四方城1号博物馆人工寄存。高德核到博物馆建筑，进馆后问行李柜台。 管理局将人工寄存时间交由现场提示，未采用自助柜的24小时时段。"
+      }
+    },
+    {
+      "id": "pl_nj_service_51612ee59c95",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行南京鼓楼支行",
+      "name_en": "Bank of China Nanjing Gulou Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "南京市北京西路34号",
+      "address_en": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124_2.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124_2.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到北京西路34号的中行柜台，带护照。",
+      "intro_short_en": "Bring your passport to the branch counter at 34 Beijing West Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "办理个人外币现钞柜台兑换，建议先核对可受理币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.059988,
+          "lng": 118.769573
+        },
+        "amap_id": "B001907JVG",
+        "amap_name": "中国银行(南京鼓楼支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行官网营业网点和高德 exact 均为北京西路34号，银行现钞兑换说明确认外国游客持护照可办。"
+      }
+    },
+    {
+      "id": "pl_nj_service_6eb82cb5dc4b",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "钟山风景名胜区明孝陵景区3号门售票处（寄存）",
+      "name_en": "Ming Xiaoling Gate 3 Luggage Lockers",
+      "aliases_zh": [
+        "钟山风景名胜区明孝陵景区3号门售票处"
+      ],
+      "aliases_en": [],
+      "address_zh": "玄武区石象路7号明孝陵景区3号门售票处附近",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+          "https://zschina.nanjing.gov.cn/zszx/dtxx/202602/t20260204_5787329.html"
+        ]
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202602/t20260204_5787329.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "具体开放时间见现场提示。",
+      "subcategory": "luggage",
+      "hours_zh": "管理局列自助柜24小时开放，景区出入口临时调整看现场提示。",
+      "hours_source": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "intro_short_zh": "从苜蓿园站前往明孝陵，可在景区3号门找自助寄存柜。",
+      "intro_short_en": "Find self-service luggage lockers at Gate 3 of Ming Xiaoling.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "自助行李寄存。存包前查看现场的可用柜型、收费和取回提示。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.042704,
+          "lng": 118.836305
+        },
+        "amap_id": "B0FFFTBCHL",
+        "amap_name": "钟山风景名胜区明孝陵景区3号门售票处",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "管理局确认景区3号门有寄存柜、从地铁苜蓿园站可达；高德地名为同门售票处，到门后按现场标识找寄存柜。 同一管理局目前公开的两份2026服务指南均列3号门自助柜时段。"
+      }
+    },
+    {
+      "id": "pl_nj_service_7df7fd5b45dc",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中山陵游客中心寄存",
+      "name_en": "Zhongshan Scenic Area Visitor Center Luggage Storage",
+      "aliases_zh": [
+        "钟山风景名胜区游客中心"
+      ],
+      "aliases_en": [],
+      "address_zh": "玄武区中山陵商业街6号楼钟山风景名胜区游客中心",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+          "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html"
+        ]
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+        "https://zschina.nanjing.gov.cn/zszx/dtxx/202506/t20250626_5593899.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202504/t20250430_5140298.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "具体开放时间见现场提示。",
+      "subcategory": "luggage",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到中山陵商业街6号楼游客中心找寄存柜或人工寄存",
+      "intro_short_en": "Find lockers or staffed bag storage at Building 6 on Zhongshanling Commercial Street",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "自助寄存柜和人工行李寄存。取回时段和收费以现场公示为准。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.054914,
+          "lng": 118.851624
+        },
+        "amap_id": "B0G1D5GRL2",
+        "amap_name": "钟山风景名胜区游客中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "管理局新服务公告列人工寄存和自助柜；旧公告与英文官方导览确认同一游客中心，中山陵商业街6号楼。高德取同址建筑。"
+      }
+    },
+    {
+      "id": "pl_nj_service_8a19cb51f9dc",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "苜蓿园地铁站1号口（自助柜）",
+      "name_en": "Muxuyuan Metro Exit 1 Luggage Lockers",
+      "aliases_zh": [
+        "苜蓿园地铁站1号口"
+      ],
+      "aliases_en": [],
+      "address_zh": "玄武区中山门大街与陵园路交会处，地铁2号线苜蓿园站1号口",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+          "https://zschina.nanjing.gov.cn/lyzx/202504/t20250403_5110859.html"
+        ]
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202504/t20250403_5110859.html",
+        "https://www.nanjing.gov.cn/njxx/202604/t20260422_5827833.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "具体开放时间见现场提示。",
+      "subcategory": "luggage",
+      "hours_zh": "管理局列自助柜24小时开放，取件请留意地铁通道开放。",
+      "hours_source": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "intro_short_zh": "去钟山前，可在地铁2号线苜蓿园站1号口找自助寄存柜。",
+      "intro_short_en": "Look for bag lockers by Exit 1 of Muxuyuan Station on Metro Line 2.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "自助行李寄存。存包前查看现场的可用柜型、收费和取回提示。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.040423,
+          "lng": 118.835449
+        },
+        "amap_id": "BX10014398",
+        "amap_name": "苜蓿园地铁站1号口",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中山陵园管理局的公开指南列苜蓿园站自助寄存，清明指南注明1号出口，市府确认路口，高德取同地铁站1号口。 管理局将苜蓿园站列在自助柜公开时段范围内，旧址说明确认1号口。"
+      }
+    },
+    {
+      "id": "pl_nj_service_b626d0eebac5",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中山陵·下马坊地铁站2号口（自助柜）",
+      "name_en": "Xiamafang Metro Exit 2 Luggage Lockers",
+      "aliases_zh": [
+        "中山陵·下马坊地铁站2号口"
+      ],
+      "aliases_en": [],
+      "address_zh": "玄武区中山门大街地铁2号线中山陵·下马坊站2号口",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+          "https://zschina.nanjing.gov.cn/fjms/fwzn/ggclx/",
+          "https://www.nanjing.gov.cn/hdjl/hygq/202509/t20250930_5661571.html"
+        ]
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+        "https://zschina.nanjing.gov.cn/fjms/fwzn/ggclx/",
+        "https://www.nanjing.gov.cn/hdjl/hygq/202509/t20250930_5661571.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "具体开放时间见现场提示。",
+      "subcategory": "luggage",
+      "hours_zh": "管理局列自助柜24小时开放，取件请留意地铁通道开放。",
+      "hours_source": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "intro_short_zh": "到地铁2号线中山陵·下马坊站，从2号口找自助寄存柜。",
+      "intro_short_en": "Look for luggage lockers at Exit 2 of Xiamafang Station on Metro Line 2.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "自助行李寄存。存包前查看现场的可用柜型、收费和取回提示。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.03803,
+          "lng": 118.847935
+        },
+        "amap_id": "BX10014449",
+        "amap_name": "中山陵·下马坊地铁站2号口",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "管理局列下马坊站自助寄存，市府说明设于2号出口；高德取2号线同名2号口。 管理局列下马坊站自助柜公开时段，市府说明2号口。"
+      }
+    },
+    {
+      "id": "pl_nj_service_cdfc829a17be",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行南京中山东路支行",
+      "name_en": "Bank of China Nanjing Zhongshan East Road Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "秦淮区中山东路378号",
+      "address_en": null,
+      "district_zh": "秦淮区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124_3.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124_3.htm",
+        "https://www.bankofchina.com/ebanking/service/cs1/202404/t20240403_24845717.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到中山东路378号的中行柜台兑换外币现钞",
+      "intro_short_en": "Exchange foreign cash at the Bank of China counter at 378 East Zhongshan Road",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "银行柜台提供个人外币现钞兑换。可先向网点确认币种。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.040491,
+          "lng": 118.798181
+        },
+        "amap_id": "B00190A8E4",
+        "amap_name": "中国银行(南京中山东路支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行网点名录列正常营业的中山东路378号支行，高德 exact 同一柜台。境外来宾手册确认个人现钞兑换。"
+      }
+    },
+    {
+      "id": "pl_nj_service_f0b58d6f2f28",
+      "city": "nanjing",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "南京抗日航空烈士纪念馆（自助柜）",
+      "name_en": "Nanjing Aviation Martyrs Memorial Luggage Lockers",
+      "aliases_zh": [
+        "南京抗日航空烈士纪念馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "玄武区蒋王庙街289号南京抗日航空烈士纪念馆",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+          "https://zschina.nanjing.gov.cn/lyzx/202510/t20251021_5673538.html"
+        ]
+      },
+      "official_url": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "sources": [
+        "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
+        "https://zschina.nanjing.gov.cn/lyzx/202510/t20251021_5673538.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "具体开放时间见现场提示。",
+      "subcategory": "luggage",
+      "hours_zh": "寄存柜09:00–17:30，闭馆日和临时调整看馆方公告。",
+      "hours_source": "https://zschina.nanjing.gov.cn/lyzx/202606/t20260618_5862979.html",
+      "intro_short_zh": "到蒋王庙街289号纪念馆参观，可向工作人员询问自助寄存柜。",
+      "intro_short_en": "Ask about bag lockers at the memorial, No. 289 Jiangwangmiao Street.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "自助行李寄存。存包前查看现场的可用柜型、收费和取回提示。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.089137,
+          "lng": 118.84593
+        },
+        "amap_id": "B0FFFZ46FO",
+        "amap_name": "南京抗日航空烈士纪念馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "管理局明确纪念馆内有寄存，馆方资料确认蒋王庙街289号，高德定位到紫金山北麓同一纪念馆。 景区指南单列南京抗日航空烈士纪念馆柜机时段，没有采用通常24小时的描述。"
+      }
+    },
+    {
+      "id": "pl_nj_shangrila_gulou",
+      "city": "nanjing",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "南京香格里拉",
+      "name_en": "Shangri-La Nanjing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "鼓楼区中央路329号",
+      "address_en": null,
+      "district_zh": "鼓楼区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shangri-la.com/nanjing/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/nanjing/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/nanjing/shangrila/",
+        "https://www.shangri-la.com/cn/nanjing/shangrila/about/local-guide/",
+        "https://www.shangri-la.com/cn/shangrila/city/nanjing/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 核对品牌官网城市房源，官网参考起价人民币770元每晚。单笔价格按入住日期、房型和优惠资格变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住鼓楼中央路，步行到地铁或玄武湖。",
+      "intro_short_en": "Stay on Zhongyang Road for the metro and walks by Xuanwu Lake.",
+      "intro_long_zh": "酒店在鼓楼区中央路329号，靠近玄武湖。可先把湖边散步安排在抵达当天，再乘地铁去市区其他景点。",
+      "intro_long_en": "Use the entrance at 329 Zhongyang Road. Leave time for a walk by Xuanwu Lake on arrival, and take the metro for other parts of the city.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La",
+        "evidence_zh": "Shangri-La 英文官网有同一门店的入住资料与直订。",
+        "evidence": [
+          "https://www.shangri-la.com/nanjing/shangrila/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 32.078346,
+          "lng": 118.782862
+        },
+        "amap_id": "B001911M8H",
+        "amap_name": "南京香格里拉大酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "酒店官方到店页与高德 close 的酒店本体门牌一致；同一物业有英文入住指导和官网直订。品牌官网城市房源参考起价人民币770元每晚。"
+      }
+    },
+    {
+      "id": "pl_nj_xuanwuhu",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "玄武湖景区",
+      "name_en": "Xuanwu Lake",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "玄武区玄武门路1号（玄武门）",
+      "address_en": "1 Xuanwumen Road, Xuanwu District",
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.xuanwuhu.net/",
+      "sources": [
+        "https://www.xuanwuhu.net/",
+        "https://www.xuanwuhu.net/UploadFile/20260921023237.pdf"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "环湖区域全天；五洲和情侣园4–10月 06:00–22:00，11月至次年3月 06:00–21:00。",
+      "hours_source": "https://www.xuanwuhu.net/",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从玄武门沿湖走，再经堤桥上五洲。",
+      "intro_short_en": "Walk from Xuanwu Gate to the islands across the lake’s causeways.",
+      "intro_long_zh": "从玄武门沿堤往环洲走，可以继续串起几座湖中小洲。环湖路与五洲分开管理，傍晚进五洲前先查当天关门时间。",
+      "intro_long_en": "Start at Xuanwu Gate and follow the causeway to Huanzhou, then cross to neighboring islands. Before an evening walk, check when the island paths close.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.069455,
+          "lng": 118.812688
+        },
+        "amap_id": "B00190BBCZ",
+        "amap_name": "玄武湖景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。2026年景区导游图采用玄武门路1号，景区官网确认免费公共开放、五洲开放与环湖路分开；高德 B00190BBCZ 同景区，沿用玄武巷1号旧式写法。"
+      }
+    },
+    {
+      "id": "pl_nj_yuhuatai",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "雨花台风景区",
+      "name_en": "Yuhuatai Scenic Area",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "雨花路215号",
+      "address_en": null,
+      "district_zh": "雨花台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+      "sources": [
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://yht.nanjing.gov.cn/rednanjing/hszxmap/202506/t20250611_5583622.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "林地、石阶和纪念空间相连",
+      "intro_short_en": "Wooded grounds and steps connect several memorial spaces",
+      "intro_long_zh": "林地、石阶和纪念空间相连。沿开放路线行走，给广场和展区分别留时间。",
+      "intro_long_en": "Wooded grounds and steps connect several memorial spaces. Follow the open paths and take time at both the outdoor memorial spaces and exhibitions.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.997896,
+          "lng": 118.781727
+        },
+        "amap_id": "B00190BBCW",
+        "amap_name": "南京雨花台风景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅及管理机构均确认雨花路215号雨花台风景区，高德 close 同名同门牌。 运营方公开的纪念馆及讲解时段不能用于整个雨花台风景区。"
+      }
+    },
+    {
+      "id": "pl_nj_zongtongfu",
+      "city": "nanjing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "南京总统府景区",
+      "name_en": "Presidential Palace, Nanjing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "长江路292号",
+      "address_en": null,
+      "district_zh": "玄武区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://yht.nanjing.gov.cn/rednanjing/hszxmap/202506/t20250611_5583670.html",
+      "sources": [
+        "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
+        "https://www.njztf.cn/index.sh",
+        "https://yht.nanjing.gov.cn/rednanjing/hszxmap/202506/t20250611_5583670.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官网有门楼等建筑围挡施工公告，现场范围按运营方最新指引。",
+      "subcategory": "history",
+      "hours_zh": "3月1日至10月14日 08:30–18:00，17:00 停止入馆；10月15日至次年2月底 08:30–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.njztf.cn/index.sh",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 35,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "南京总统府官方微信公众号及官网售票",
+        "booking_url": "https://www.njztf.cn/index.sh"
+      },
+      "intro_short_zh": "院落和花园串起南京一段近代史",
+      "intro_short_en": "Courtyards and gardens trace a chapter of modern Chinese history",
+      "intro_long_zh": "院落和花园串起南京一段近代史。分开看旧办公建筑和园林，两条参观线能呈现不同的空间。",
+      "intro_long_en": "Courtyards and gardens trace a chapter of modern Chinese history. Set aside separate time for the former offices and the garden paths.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 32.044228,
+          "lng": 118.797398
+        },
+        "amap_id": "B00190BMRC",
+        "amap_name": "总统府",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府参观名录确认长江路292号总统府，真实高德 close 同门牌。"
+      }
+    }
+  ]
+}

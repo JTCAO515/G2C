@@ -22,6 +22,12 @@ from . import checkpoint
 from .configuration import authorization
 
 GIB=1024**3
+# Request kinds a signed intent may carry. Object kinds name one backup object; the bucket kind names only the fixed
+# bucket (#659 GetBucketVersioning). An image without 'versioning' refuses a ledger that holds one, so the daily
+# backup image (backup.image) must carry this code before the first bucket-level request is made.
+OBJECT_KINDS=('head','acl','put','get')
+BUCKET_KINDS=('versioning',)
+KINDS=OBJECT_KINDS+BUCKET_KINDS
 ROOT=Path('/control/oss-quota')
 AUTHORITY=Path('/run/authorizations/oss.json')
 APPROVED_EXPIRIES=approved_utc_texts('oss_backup')
@@ -112,7 +118,14 @@ class Client:
         from .oss_backup import BUCKET,object_limit
         authorization()
         if request.bucket!=BUCKET:raise ValueError('fixed_backup_bucket_required')
-        maximum=object_limit(request.key)
+        if kind not in KINDS:raise ValueError('known_OSS_request_kind_required')
+        # #659: the one bucket-level request (GetBucketVersioning) is counted like any other request, bound to the
+        # fixed bucket alone and never to an object or bytes.
+        if kind in BUCKET_KINDS:
+            if getattr(request,'key',None) is not None:raise ValueError('bucket_level_request_has_no_object')
+            maximum=0;target=dict(bucket=request.bucket)
+        else:
+            maximum=object_limit(request.key);target=dict(bucket=request.bucket,key=request.key)
         if type(byte_count) is not int or not 0<=byte_count<=maximum:raise ValueError('bounded_original_object_required')
         if self.root.is_symlink():raise ValueError('original_OSS_quota_directory_required')
         with checkpoint.lock(self.root):
@@ -135,7 +148,7 @@ class Client:
                 path=history/f'{index:06d}.json';private(path,0o400);intent=checkpoint.verified(path)
                 if (set(intent)!={'version','authorization_sha256','sequence','previous','kind','object_sha256','bytes'}
                         or intent['version']!='g2c-beta-oss-intent.1' or intent['authorization_sha256'] not in lineage
-                        or intent['sequence']!=index or intent['previous']!=tip or intent['kind'] not in ('head','acl','put','get')
+                        or intent['sequence']!=index or intent['previous']!=tip or intent['kind'] not in KINDS
                         or type(intent['object_sha256']) is not str or re.fullmatch('[0-9a-f]{64}',intent['object_sha256']) is None
                         or type(intent['bytes']) is not int or not 0<=intent['bytes']<=67108864):raise ValueError('HOLD_original_OSS_intent_invalid')
                 total+=intent['bytes'];tip=hashlib.sha256(checkpoint.canonical(intent)).hexdigest()
@@ -144,7 +157,7 @@ class Client:
             hold=2*count+(size*200+GIB-1)//GIB if allowed['mode']=='paid_capped' else 0
             if count>allowed['request_limit'] or size>2*GIB or hold>allowed['hold_limit_fen']:raise ValueError('OSS_allowance_exhausted')
             intent=dict(version='g2c-beta-oss-intent.1',authorization_sha256=current,sequence=count,previous=tip,kind=kind,
-                object_sha256=hashlib.sha256(checkpoint.canonical(dict(bucket=request.bucket,key=request.key))).hexdigest(),bytes=byte_count)
+                object_sha256=hashlib.sha256(checkpoint.canonical(target)).hexdigest(),bytes=byte_count)
             descriptor=os.open(history/f'{count:06d}.json',os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o400)
             with os.fdopen(descriptor,'w') as output:
                 json.dump(checkpoint.envelope(intent),output);output.flush();os.fsync(output.fileno())
@@ -170,6 +183,10 @@ class Client:
     def put_object(self,request):
         identity=self.reserve(request,'put',byte_count=request.content_length);self.before_send(identity)
         return self.wrapped.put_object(request)
+
+    def get_bucket_versioning(self,request):
+        identity=self.reserve(request,'versioning');self.before_send(identity)
+        return self.wrapped.get_bucket_versioning(request)
 
     def get_object(self,request):
         from .oss_backup import object_limit

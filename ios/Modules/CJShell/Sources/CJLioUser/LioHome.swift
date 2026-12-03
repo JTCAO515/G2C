@@ -43,6 +43,8 @@ public struct LioHome<MenuContent: View>: View {
     @State private var autosaveUndo: LioAutosaveUndo?
     /// #1994: bumped after an undo so the trip list is read again (a withdrawn first save no longer appears in it).
     @State private var tripListRevision = 0
+    /// #2297: the server's trips the trip home shows beside the phone's saved plans (`G2CTripHomeServerTripsEnabled`).
+    @State private var serverTripPlans = LioServerTripPlans()
     /// #1999: whether this build asks before showing memory suggestions (`G2CMemoryConsentEnabled`); off means as before.
     private let memoryConsentOn = LioMemoryConsentFeature.enabledInBuild
     private let savedMemory: AnyView?
@@ -363,6 +365,7 @@ public struct LioHome<MenuContent: View>: View {
         let tripCard = latestTripCard
         let tripPlan = tripPlan
         let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
+        let profilePlans = travelProfilePlans
         let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             chat
         } trips: {
@@ -383,6 +386,11 @@ public struct LioHome<MenuContent: View>: View {
                       menu: menu)
         }
         .environment(\.lioAskLioDraft, askDraftHandler)
+        // #2305: the tools pick the current trip from the same list as the trip home (server trips included).
+        .transformEnvironment(\.lioToolServices) { services in
+            guard let profilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
+            services = services.with(source.adjustingPlans(profilePlans))
+        }
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
@@ -605,12 +613,18 @@ public struct LioHome<MenuContent: View>: View {
                 LioItineraryTimelineView(itinerary: LioItineraryTimelineView.beijingPreview(language), language: language)
             }
         } else if LioTripHomeFeature.enabledInBuild && !showsAllTrips {
-            LioTripHomeTab(language: language, store: tripHomeStore, plans: savedPlans.plans,
+            LioTripHomeTab(language: language, store: tripHomeStore, plans: tripHomePlans,
                            plansUnreadable: savedPlans.unreadable, savedPlans: savedPlans,
                            messageDirectory: messageDirectory, isCurrent: toolsSessionIsCurrent,
                            showAllTrips: { showsAllTrips = true }, openChat: { tab = .chat },
                            askLio: { sentence in askFromTrips(sentence) })
                 .id(tripHomeStore?.id)
+                .task(id: serverTripsRead) {
+                    guard LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
+                    await serverTripPlans.refresh(library: tripLibrary, localIDs: Set(serverTripsRead.local),
+                                                  recent: serverTripsRead.chatTrips, revision: serverTripsRead.revision,
+                                                  owner: serverTripsRead.session)
+                }
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
                          tripPlan: tripPlan, currentPlan: tripPlan?.current(for: tripCard),
@@ -622,6 +636,37 @@ public struct LioHome<MenuContent: View>: View {
                          backToTripHome: LioTripHomeFeature.enabledInBuild ? { showsAllTrips = false; tripPath = [] } : nil,
                          listRevision: tripListRevision) { tab = .chat }
         }
+    }
+
+    /// #2297: what the trip home lists. With the build's switch off this is the phone's saved plans, as before.
+    private var tripHomePlans: [LioPlanSummary] {
+        guard LioTripHomeServerTripsFeature.enabledInBuild else { return savedPlans.plans }
+        return LioServerTripPlans.merged(local: savedPlans.plans, server: serverTripPlans.plans,
+                                         recent: conversation.itineraries.map(\.id))
+    }
+
+    /// #2305: how the tools' travel profile turns the phone's saved plans into the trip home's list; nil (switch off)
+    /// leaves the tools reading the phone's plans alone. The server's trips and the chat's are read here, in the body,
+    /// so the tools follow them as they change.
+    private var travelProfilePlans: LioTravelProfileSource.PlanAdjustment? {
+        guard LioTripHomeServerTripsFeature.enabledInBuild else { return nil }
+        let server = serverTripPlans.plans, recent = conversation.itineraries.map(\.id)
+        return { local in LioServerTripPlans.merged(local: local, server: server, recent: recent) }
+    }
+
+    /// #2297: when the server's trips are read again: the Trips tab comes forward, the account's session changes, the
+    /// chat shows another trip, an undo changes the listing, or the phone's own list changes.
+    private struct ServerTripsRead: Equatable {
+        let shown: Bool
+        let session: UUID?
+        let revision: Int
+        let local: [String]
+        let chatTrips: [String]
+    }
+
+    private var serverTripsRead: ServerTripsRead {
+        ServerTripsRead(shown: tab == .trips, session: session?.revision, revision: tripListRevision,
+                        local: savedPlans.plans.map(\.tripID), chatTrips: conversation.itineraries.map(\.id))
     }
 
     /// A 「去办」 chip (#1979): the chat opens and the sentence is sent as a question; if the chat will not take it, the
@@ -1487,6 +1532,14 @@ public struct LioHome<MenuContent: View>: View {
             messageStatus(turn)
             if answerShown(turn) {
                 LioAnswerFooter(language: language, showsDisclosure: showsAIDisclosure, feedback: feedbackControl(turn))
+                    .onAppear {
+                        // Build 60 feedback (#2323): the footer appears after the answer has already been followed to
+                        // the bottom, so its own height stayed under the message box. Follow once more for it.
+                        guard LioAnswerFooterFollow.shouldFollow(follows: followsAnswer, isLatest: conversation.turns.last?.id == turn.id,
+                                                                 exploration: turn.exploration != nil, onChat: tab == .chat,
+                                                                 active: scenePhase == .active) else { return }
+                        scroll.scrollTo("lio.bottom", anchor: .bottom)
+                    }
             }
             if let memoryActions {
                 if memoryGate == .ask, turn.id == memoryAskTurnID {
@@ -1668,13 +1721,13 @@ public struct LioHome<MenuContent: View>: View {
     /// is on in this build (`G2CTripCanvasEnabled`) and the phone has a trip folder.
     private var placeAdder: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? {
         LioPlaceTripAdd.adder(canvasOn: LioTripCanvasFeature.enabledInBuild, store: LioTripCanvasStore(tripHome: tripHomeStore),
-                              plans: savedPlans.plans)
+                              plans: tripHomePlans)
     }
 
     /// #2004, #2005: "Add to trip" in Stay and Explore, the same add as the place card's.
     private var toolsPlaceAdder: (@MainActor (LioPlace) -> Bool)? {
         LioPlaceTripAdd.toolAdder(canvasOn: LioTripCanvasFeature.enabledInBuild, store: LioTripCanvasStore(tripHome: tripHomeStore),
-                                  plans: savedPlans.plans)
+                                  plans: tripHomePlans)
     }
 
     private var tripSuggestionTools: (@MainActor () -> Set<LioTool>)? {
