@@ -8,7 +8,7 @@ import {
   DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
 } from './config';
 import { formatVariants, trialSeeds } from './trials';
-import { ANSWER_MODELS, JUDGE_MODELS, canAnswer } from './model-policy';
+import { ANSWER_MODELS, AUTHOR_MODELS, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, canAuthor } from './model-policy';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -103,6 +103,8 @@ const SCHEMA = [
   `alter table answers add column if not exists cached_tokens int`,
 ];
 
+const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
+
 // Changes whenever SCHEMA or the list of trial contestants changes, so a new deployment applies new statements and
 // adds new trials once, and every later cold start costs one query instead of one round trip per statement.
 const SCHEMA_VERSION = createHash('sha1')
@@ -110,6 +112,7 @@ const SCHEMA_VERSION = createHash('sha1')
   .update(JSON.stringify(DEFAULT_CONTESTANTS))
   .update(trialSeeds().map((t) => t.id).join(','))
   .update(snapshot.source_commit)
+  .update(OPENAI_CREDIT_REFRESH)
   .digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
@@ -165,6 +168,7 @@ function ready(): Promise<void> {
     await seedCurrentRoster();
     await seedTrials();
     await followRepoPrompt();
+    await refreshOpenAICredit();
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
                on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
@@ -172,6 +176,19 @@ function ready(): Promise<void> {
     throw error;
   });
   return g.__labReady;
+}
+
+/** JT confirmed the refill. Recheck Astra on its next scheduled call while preserving its last error. */
+async function refreshOpenAICredit() {
+  await raw(
+    `with accepted as (
+       insert into settings (key, value) values ($1, to_jsonb(now()::text))
+       on conflict (key) do nothing returning key
+     )
+     update model_health set consecutive_failures = 0, disabled_until = null
+     where model = $2 and last_error ilike any($3::text[]) and exists (select 1 from accepted)`,
+    [OPENAI_CREDIT_REFRESH, GPT_ASTRA, ['%no credits remaining%', '%insufficient_quota%', '%billing_hard_limit_reached%']],
+  );
 }
 
 async function seedCurrentRoster() {
@@ -316,10 +333,13 @@ async function seedTrials() {
 export async function getSettings(): Promise<Settings> {
   const row = await one<{ value: Partial<Settings> }>(`select value from settings where key = 'main'`);
   const settings = { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
+  const legacy = row?.value?.evaluatorPolicy !== EVALUATOR_POLICY;
+  settings.evaluatorPolicy = EVALUATOR_POLICY;
   settings.judges = [...JUDGE_MODELS];
+  if (legacy) settings.judgesPerRound = Math.max(4, settings.judgesPerRound);
   for (const role of ['generators', 'reflectors', 'analysts', 'synthesizers'] as const) {
-    const configured = settings[role].filter(canAnswer);
-    settings[role] = configured.length ? configured : DEFAULT_SETTINGS[role];
+    const configured = settings[role].filter(canAuthor);
+    settings[role] = legacy || !configured.length ? [...AUTHOR_MODELS] : configured;
   }
   return settings;
 }

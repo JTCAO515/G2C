@@ -321,7 +321,7 @@ export async function createMatrix(form: FormData) {
   const result = await queueMatrix({
     questionId, hypothesis, minimumDelta, repeats, variants,
     models: form.getAll('model').map(String),
-    jury: pickJudges({ ...(await getSettings()), judgesPerRound: 3 }),
+    jury: pickJudges({ ...(await getSettings()), judgesPerRound: 4 }),
     prior,
   });
   if ('error' in result) redirect('/harness/compare?error=' + encodeURIComponent(result.error));

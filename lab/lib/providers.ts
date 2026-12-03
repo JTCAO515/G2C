@@ -4,7 +4,7 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createOpenAI } from '@ai-sdk/openai';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import type { JSONValue, LanguageModel } from 'ai';
-import { QWEN_FLASH, canAnswer, canJudge } from './model-policy.ts';
+import { GEMINI_ARGON, GEMINI_CARBON, QWEN_FLASH, canAnswer, canJudge } from './model-policy.ts';
 
 export type ProviderId = 'dashscope' | 'deepseek' | 'volcengine' | 'zhipu' | 'openai' | 'google' | 'hunyuan' | 'moonshot';
 
@@ -158,12 +158,18 @@ export function thinkingFields(providerId: ProviderId, thinking: boolean | undef
   return on === undefined || !provider.thinkingBody ? {} : provider.thinkingBody(on);
 }
 
+export function googleThinkingLevel(model: string, depth: Depth): 'minimal' | 'low' | 'medium' | 'high' {
+  if (depth !== 'off') return depth;
+  return model === GEMINI_ARGON || model === GEMINI_CARBON ? 'low' : 'minimal';
+}
+
 type Options = Record<string, Record<string, JSONValue>>;
 
 /** What a contestant's thinking setting actually is at its provider, e.g. "max", "不思考", "默认思考（high）". */
 export function thinkingMode(model: string, thinking: boolean, depth: Depth | null): string {
   const { provider } = splitModel(model);
   if (!provider) return depth ? DEPTHS[depth] : thinking ? '思考' : '不思考';
+  if ((model === GEMINI_ARGON || model === GEMINI_CARBON) && depth === 'off') return '思考 low（最低）';
   if (model === QWEN_FLASH && depth && depth !== 'off') return `思考 ${depth === 'high' ? 'xhigh' : depth}`;
   if (depth) return provider.depthNames?.[depth] ?? DEPTHS[depth];
   if (thinking) return provider.id === 'openai' ? '推理 high' : '思考（默认档）';
@@ -193,13 +199,12 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
     };
   }
   if (provider.id === 'google') {
-    // A depth is sent as Google's thinkingLevel (minimal / low / medium / high on 3.5 Flash and 4 Argon; minimal is
-    // its "no thinking", which may still reason a little on hard prompts). Without a depth the model keeps its
-    // default (3.5 Flash thinks about 1,000 tokens per reply), or "high" when thinking is on.
+    // Carbon and Argon both reject MINIMAL. The jury profile uses their
+    // lowest supported effort when a task asks for no thinking.
     if (depth) {
       return {
         model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoningHeadroom: 0,
-        providerOptions: { google: { thinkingConfig: { thinkingLevel: depth === 'off' ? 'minimal' : depth } } },
+        providerOptions: { google: { thinkingConfig: { thinkingLevel: googleThinkingLevel(model, depth) } } },
       };
     }
     return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default', reasoningHeadroom: 0 };

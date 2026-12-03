@@ -4,10 +4,10 @@ import type { Question } from './engine';
 import { applyChange, type Change } from './harness-change';
 import { harnessMap } from './harness-map';
 import { benchmarkConclusion, matrixEvidence, queuePostTrainingMatrix, readMatrix, type Matrix } from './matrix';
-import { ANSWER_MODELS, DEEPSEEK_FLASH, JUDGE_MODELS, REPORT_REVIEWER, canAnswer } from './model-policy';
+import { ANSWER_MODELS, DEEPSEEK_FLASH, JUDGE_MODELS, REPORT_REVIEWERS, canAnswer } from './model-policy';
 import { pairedDiagnostics } from './score-statistics';
 import { SCORECARD_LIMITS } from './model-scorecard';
-import { available, callModel, fakeMode, parseJsonObject } from './models';
+import { available, callModel, fakeMode, parseJsonObject, pickReportReviewer, vendorOf } from './models';
 
 const PREFIX = 'posttrain:';
 const HOLDOUT_SIZE = 12;
@@ -144,7 +144,7 @@ export function eligibleSource(source: Matrix): boolean {
 export async function preparePostTraining(sourceId: string, teacher = DEEPSEEK_FLASH): Promise<{ id: string } | { error: string }> {
   const source = await readMatrix(sourceId);
   if (!source || !eligibleSource(source)) return { error: '需要已完成、同一 G2C 快照和模式的三模型专项' } as const;
-  if (!available(teacher) || !available(REPORT_REVIEWER, 'report_review')) return { error: '提炼模型或独立评委暂不可用' } as const;
+  if (!available(teacher) || !await pickReportReviewer(vendorOf(teacher))) return { error: '提炼模型或独立评委暂不可用' } as const;
   const [training, holdout] = await Promise.all([trainingExamples(source), prepareHoldout(source)]);
   if (training.length < 4) return { error: '至少需要 4 道不同题的有效好坏对照，才能提炼规则' } as const;
   if (holdout.length < HOLDOUT_SIZE) return { error: `去重后只有 ${holdout.length} 道未用于源实验的题，需要 ${HOLDOUT_SIZE} 道` } as const;
@@ -202,9 +202,11 @@ export async function runPostTraining(id: string) {
       if ('error' in applied) throw new Error(applied.error);
 
       let review: Review;
+      const reviewer = await pickReportReviewer(vendorOf(job.teacher));
       try {
+        if (!reviewer) throw new Error('高档独立评委均未就绪');
         const reply = await callModel({
-          model: REPORT_REVIEWER, purpose: 'report_review', timeoutMs: 95_000, thinking: false, maxOutputTokens: 3000,
+          model: reviewer, purpose: 'report_review', timeoutMs: 95_000, thinking: false, maxOutputTokens: 3000,
           context: { postTraining: true },
           system: '你是独立 G2C Harness 裁判。仅核对候选规则能否从开发题证据推出、是否可能过度触发、是否保留事实与权限。不能用不存在的测试假定效果。返回 JSON {"verdict":"approve|revise","finding":"具体证据核对","risks":"要验证的边界"}。',
           messages: [{ role: 'user', content: JSON.stringify({ artifact, developmentPairs: job.training.filter((item) => evidenceIds.includes(item.id)) }) }],
@@ -212,10 +214,10 @@ export async function runPostTraining(id: string) {
         const parsed = parseJsonObject<Partial<Review>>(reply.text);
         if (!['approve','revise'].includes(parsed.verdict ?? '') || typeof parsed.finding !== 'string' || !parsed.finding.trim()
           || typeof parsed.risks !== 'string') throw new Error('无有效的独立评审回执');
-        review = { model: REPORT_REVIEWER, verdict: parsed.verdict as 'approve' | 'revise',
+        review = { model: reviewer, verdict: parsed.verdict as 'approve' | 'revise',
           finding: parsed.finding.slice(0, 1800), risks: parsed.risks.slice(0, 1400) };
       } catch (error) {
-        review = { model: REPORT_REVIEWER, verdict: 'unavailable', finding: String((error as Error).message ?? error).slice(0, 300), risks: '' };
+        review = { model: reviewer ?? REPORT_REVIEWERS[0], verdict: 'unavailable', finding: String((error as Error).message ?? error).slice(0, 300), risks: '' };
       }
       if (review.verdict !== 'approve') {
         await write({ ...job, stage: 'needs_revision', artifact, review });

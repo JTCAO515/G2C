@@ -1,6 +1,6 @@
 import { getSettings, q, sourceCommit } from '@/lib/db';
 import { LIVE_ID, callLimit } from '@/lib/config';
-import { canAnswer, canJudge, REPORT_REVIEWER } from '@/lib/model-policy';
+import { canAnswer, canJudge, REPORT_REVIEWERS } from '@/lib/model-policy';
 import { MODEL_CATALOG, catalogModelStatus } from '@/lib/model-catalog';
 import { runtimeStatus } from '@/lib/runtime-status';
 import { splitModel, thinkingMode, type Depth } from '@/lib/providers';
@@ -54,7 +54,7 @@ export default async function SettingsPage() {
       </div>
 
       <h2>模型目录与运行名单</h2>
-      <p className="small muted">列出 Lab 常驻型号与可选的文本模型。候选型号可在跨模型实验里单次启用。当前执行中的模型用绿色标明。</p>
+      <p className="small muted">列出 Lab 常驻型号与可选的文本模型。高档模型负责出题、分析、汇总和评审。答题实验使用三款 Flash 模型。当前执行中的模型用绿色标明。</p>
       {keys.providers.map((provider) => (
         <section className="card model-provider" key={provider.id}>
           <h3>{provider.name}</h3>
@@ -68,7 +68,7 @@ export default async function SettingsPage() {
                   ...(seats.some((seat) => seat.id === LIVE_ID) ? ['现役答题'] : []),
                   ...(seats.some((seat) => seat.grp === 'ref') ? ['参照答题'] : []),
                   ...(seats.some((seat) => seat.grp === 'trial') ? ['思考实测'] : []),
-                  ...(model === REPORT_REVIEWER ? ['独立报告评审'] : []),
+                  ...(REPORT_REVIEWERS.includes(model) ? ['独立报告评审'] : []),
                   ...roles.filter(([, models]) => models.includes(model)).map(([label]) => label),
                 ];
                 const configurations = [...new Set(seats.map((seat) => thinkingMode(model, seat.thinking, seat.depth)))];

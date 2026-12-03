@@ -1,3 +1,4 @@
+import { GEMINI_ARGON, GEMINI_CARBON, GPT_ASTRA } from './model-policy';
 import { PRODUCTION_MODEL } from './config';
 import { available, fakeMode } from './models';
 import { arkEndpoints, splitModel, type Depth } from './providers';
@@ -18,6 +19,9 @@ const HY = 'https://cloud.tencent.com/product/tokenhub';
 const KIMI = 'https://platform.kimi.com/';
 
 export const MODEL_CATALOG: readonly Entry[] = [
+  { model: GPT_ASTRA, name: 'GPT-6.2 Astra', use: '旗舰出题、汇总与评审', depth: 'low', docs: 'https://developers.openai.com/api/docs/models/gpt-6.2-astra' },
+  { model: GEMINI_CARBON, name: 'Gemini 4 Carbon', use: 'Gemini 旗舰出题、汇总与评审', depth: 'low', docs: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/' },
+  { model: GEMINI_ARGON, name: 'Gemini 4 Argon', use: '已封存实验的原裁判', depth: 'low', docs: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon' },
   { model: 'dashscope/qwen4-max', name: '千问 4 Max', use: '复杂问题、质量参照', depth: 'off', docs: QWEN },
   { model: 'dashscope/qwen3.8-flash', name: '千问 3.8 Flash', use: '快速应答、成本参照', depth: 'off', docs: QWEN },
   { model: 'dashscope/qwen3.8-max', name: '千问 3.8 Max', use: '上一代旗舰对照', depth: 'off', docs: QWEN },

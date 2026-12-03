@@ -9,7 +9,7 @@ import { acquire, getSettings, invariants, json, logEvent, newId, one, q, releas
 import { requestHarnessReport, runTests } from './harness';
 import { DEPTH_SUITE_ID, benchmarkConclusion, matrixEvidence, nextMatrix, queueBenchmark, readMatrix, saveMatrix, type Matrix } from './matrix';
 import { answerQuality } from './model-scorecard';
-import { JUDGE_MODELS } from './model-policy';
+import { AUTHOR_MODELS, JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
 import { available, callModel, callsToday, chinaDates, fakeMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
@@ -32,9 +32,8 @@ const TRIAL_SHARE = 0.7;
 export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
   const chosen: string[] = [];
   const candidates = shuffle(settings.judges.filter((model) => available(model, 'judge')));
-  const liveVendor = vendorOf(PRODUCTION_MODEL);
-  const order = [...candidates.filter((model) => vendorOf(model) !== liveVendor),
-    ...candidates.filter((model) => vendorOf(model) === liveVendor)];
+  const order = [...candidates.filter((model) => AUTHOR_MODELS.includes(model)),
+    ...candidates.filter((model) => !AUTHOR_MODELS.includes(model))];
   for (const model of order) {
     if (chosen.length >= settings.judgesPerRound) break;
     if (!chosen.some((c) => vendorOf(c) === vendorOf(model))) chosen.push(model);
@@ -65,7 +64,8 @@ async function counter(key: string, add = 0): Promise<number> {
 }
 
 async function rotate(key: string, all: string[]): Promise<string> {
-  const list = all.filter((model) => available(model)); // skip providers whose key is not set
+  const paused = await pausedModels();
+  const list = all.filter((model) => available(model, 'author') && !paused.has(model));
   if (!list.length) throw new Error('没有配置好密钥的模型可用');
   const n = await counter(`rotate:${key}`, 1);
   return list[(n - 1) % list.length];

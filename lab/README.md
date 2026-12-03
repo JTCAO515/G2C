@@ -48,7 +48,7 @@ harness 地图 `data/harness-snapshot.json` 由 `python3 -B lab/scripts/sync_har
 
 ## 三模型专项评估
 
-作答仅使用混元 Hy4 Flash、DeepSeek Flash 和千问 3.8 Flash。Gemini、ChatGPT、Kimi、DeepSeek V4 Pro 和千问 4 Max 负责盲评；千问 4 Max 还独立审查 Harness 报告。研究报告会保留该裁判的证据核对和复验意见。
+作答仅使用混元 Hy4 Flash、DeepSeek Flash 和千问 3.8 Flash。Gemini 4 Carbon、GPT-6.2 Astra、DeepSeek V4 Pro 和千问 4 Max 负责出题、Harness 分析、汇总和评审，Kimi 是补充盲评。已封存的实验沿用原 Gemini Argon；Carbon 与 Argon 均用厂商支持的思考档。研究报告会保留该裁判的证据核对和复验意见。
 
 思考档专项比较混元关闭/HIGH、DeepSeek 关闭/LOW/HIGH/MAX、千问关闭/LOW/MEDIUM/XHIGH。固定 20 道仓库题、版本化系统提示词、规则和评委名单。随后三模型共同比较 G2C 当前系统提示词和两条具体改法。至少两个共同评委才计配对。重要事实错误、错误率超过 5% 或准确性明显退步时，不给配置推荐。
 

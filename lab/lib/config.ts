@@ -1,7 +1,7 @@
 // Defaults for the first seed and the loop. Contestants and judges can be changed later on the pages;
 // these only fill an empty database.
 
-import { ANSWER_MODELS, DEEPSEEK_FLASH, HY4_FLASH, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
+import { AUTHOR_MODELS, DEEPSEEK_FLASH, EVALUATOR_POLICY, HY4_FLASH, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
 import type { Depth } from './providers';
 
 // The live Lio. JT moved it from Qwen 3.8 Flash (no thinking) to DeepSeek Flash with thinking "low" on 2026-12-03:
@@ -39,18 +39,19 @@ export const DEFAULT_CONTESTANTS: ContestantSeed[] = [
 
 export const DEFAULT_SETTINGS = {
   paused: false,
+  evaluatorPolicy: EVALUATOR_POLICY,
   // The jury pool. Each round draws judgesPerRound of them from different providers, and a judge never scores
   // an answer from its own provider, so every provider both answers and judges the others.
-  // Prioritize judges that can score the live DeepSeek baseline. DeepSeek can still judge other vendors.
+  // Four flagship judges, with Kimi available as an additional neutral judge.
   judges: [...JUDGE_MODELS],
-  judgesPerRound: 3,
+  judgesPerRound: 4,
   // Reference contestants per round (the production group always plays); the ones that played least go first.
   refPerRound: 6,
   // Format and thinking-depth trials (lib/trials.ts) per round, least-played first; each brings its baseline along.
   trialPerRound: 3,
   // Who writes new questions and who proposes prompt changes; each call takes the next one in turn.
-  generators: [...ANSWER_MODELS],
-  reflectors: [...ANSWER_MODELS],
+  generators: [...AUTHOR_MODELS],
+  reflectors: [...AUTHOR_MODELS],
   dailyCallLimit: 1000, // per model per day (Asia/Shanghai)
   qwenFlashDailyCallLimit: null as number | null, // null leaves Qwen 3.8 Flash without a Lab daily cap
   // The production model plays every round with every production prompt variant and harness test (often ten or
@@ -67,9 +68,9 @@ export const DEFAULT_SETTINGS = {
   reviewRandomRate: 0.1,
   // Harness reports: analysts (three from different vendors) each propose changes from the evidence pack;
   // one synthesizer, from another vendor when possible, merges them into the report.
-  analysts: [...ANSWER_MODELS],
+  analysts: [...AUTHOR_MODELS],
   analystsPerReport: 3,
-  synthesizers: [...ANSWER_MODELS],
+  synthesizers: [...AUTHOR_MODELS],
   harnessEvery: 40, // write a harness report every N rounds
   harnessWindow: 150, // the evidence pack covers the last N finished rounds
   harnessTestRounds: 20, // a prompt-block test stops after this many rounds paired with the live prompt

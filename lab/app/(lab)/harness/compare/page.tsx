@@ -99,7 +99,7 @@ export default async function ComparePage({ searchParams }: {
           </select></label>
           <label className="field">同题最小改善分<input type="number" name="minimum_delta" min="1" max="30" defaultValue="3" required /></label>
         </div>
-        <div className="actions"><button type="submit" className="primary">创建同题实验</button><span className="small muted">每轮跑一遍所有模型和变体，再由三家裁判盲评。</span></div>
+        <div className="actions"><button type="submit" className="primary">创建同题实验</button><span className="small muted">每轮跑一遍所有模型和变体，再由高档裁判盲评。</span></div>
       </form>
 
       <h2>最近的跨模型实验</h2>

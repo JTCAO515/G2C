@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ANSWER_MODELS, JUDGE_MODELS, REPORT_REVIEWER, permitted } from '../lib/model-policy.ts';
-import { arkEndpoints, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
+import { ANSWER_MODELS, AUTHOR_MODELS, GEMINI_ARGON, GEMINI_CARBON, JUDGE_MODELS, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
+import { arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
   assert.deepEqual(arkEndpoints(''), {});
@@ -44,11 +44,13 @@ test('evaluation roles are disjoint and Qwen Flash uses its three native reasoni
   for (const model of ANSWER_MODELS) {
     assert.ok(permitted(model, 'answer'));
     assert.equal(permitted(model, 'judge'), false);
+    assert.equal(permitted(model, 'author'), false);
   }
   for (const model of JUDGE_MODELS) {
     assert.ok(permitted(model, 'judge'));
     assert.equal(permitted(model, 'answer'), false);
-    assert.equal(permitted(model, 'report_review'), model === REPORT_REVIEWER);
+    assert.equal(permitted(model, 'report_review'), REPORT_REVIEWERS.includes(model));
+    assert.equal(permitted(model, 'author'), AUTHOR_MODELS.includes(model));
   }
   assert.deepEqual(thinkingFields('dashscope', true, 'low', 'dashscope/qwen3.8-flash'),
     { enable_thinking: true, preserve_thinking: false, reasoning_effort: 'low' });
@@ -64,4 +66,17 @@ test('the thinking mode label says what the provider really does', () => {
   assert.equal(thinkingMode('dashscope/qwen3.8-flash', false, null), '不思考');
   assert.equal(thinkingMode('openai/gpt-6.2-sol', false, null), '最低推理（low）');
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
+});
+
+test('flagship workflow roles remain separate, and Gemini judges use a supported minimum', () => {
+  for (const purpose of ['generate', 'reflect', 'analyze', 'synthesize']) {
+    assert.equal(modelRole(purpose), 'author');
+    assert.ok(permitted(GEMINI_CARBON, modelRole(purpose)));
+  }
+  assert.equal(modelRole('distill'), 'answer');
+  assert.equal(permitted(GEMINI_ARGON, 'judge'), true);
+  assert.equal(permitted(GEMINI_ARGON, 'author'), false);
+  assert.equal(googleThinkingLevel(GEMINI_ARGON, 'off'), 'low');
+  assert.equal(googleThinkingLevel(GEMINI_CARBON, 'off'), 'low');
+  assert.equal(googleThinkingLevel(GEMINI_CARBON, 'high'), 'high');
 });

@@ -7,10 +7,10 @@ import { DEPTH_SUITE_ID, PROMPT_SUITE_ID, benchmarkConclusion, matrixEvidence, r
 import { CHECK_CATALOG } from './checks';
 import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
-import { available, callModel, fakeMode, parseJsonObject, vendorOf } from './models';
+import { available, callModel, fakeMode, parseJsonObject, pausedModels, pickReportReviewer, vendorOf } from './models';
 import { applyChange, isPromptChange, parseSkillDraft, type Change, type SkillDraft } from './harness-change';
 import { HARNESS_PAIRS } from './paired-evidence';
-import { REPORT_REVIEWER } from './model-policy';
+import { REPORT_REVIEWERS } from './model-policy';
 import { thinkingMode } from './providers';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser } from './prompts';
 
@@ -294,7 +294,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
 // ---------- the report, in two phases so each fits one function call ----------
 function pickDistinct(models: string[], count: number, avoid: string[] = []): string[] {
   const chosen: string[] = [];
-  const pool = models.filter((model) => available(model));
+  const pool = models.filter((model) => available(model, 'author'));
   for (const m of [...pool].sort(() => Math.random() - 0.5)) {
     if (chosen.length >= count) break;
     if (chosen.some((c) => vendorOf(c) === vendorOf(m)) || avoid.includes(vendorOf(m))) continue;
@@ -399,7 +399,8 @@ export async function analyze(settings: Settings, trigger: string, roundMark: nu
     if (evidence.rounds < 10) throw new Error(`只有 ${evidence.rounds} 轮数据，至少要 10 轮`);
     await q(`update harness_reports set evidence = $2::jsonb, evidence_md = $3, window_rounds = $4 where id = $1`,
       [id, json(evidence.data), evidence.markdown, evidence.rounds]);
-    const analysts = pickDistinct(settings.analysts, settings.analystsPerReport);
+    const paused = await pausedModels();
+    const analysts = pickDistinct(settings.analysts.filter((model) => !paused.has(model)), settings.analystsPerReport);
     if (!analysts.length) throw new Error('没有可用的分析模型（检查密钥和设置里的分析模型）');
     const drafts = await Promise.all(analysts.map(async (model) => {
       try {
@@ -430,9 +431,10 @@ const SYNTH_ATTEMPTS = 2;
 const PRIORITY_ORDER: Record<string, number> = { P0: 0, P1: 1, P2: 2 };
 
 /** A judge audits the already prepared report, with read-back examples looked up from the actual rounds. */
-async function reviewHarnessReport(reportId: string, evidence: string): Promise<ReportReview> {
-  const unavailable = (summary: string): ReportReview => ({ model: REPORT_REVIEWER, status: 'unavailable', summary, items: [] });
-  if (!available(REPORT_REVIEWER, 'report_review')) return unavailable('报告评委未就绪，建议仍待独立评审。');
+async function reviewHarnessReport(reportId: string, evidence: string, synthesizer?: string): Promise<ReportReview> {
+  const reviewer = await pickReportReviewer(synthesizer ? vendorOf(synthesizer) : undefined);
+  const unavailable = (summary: string): ReportReview => ({ model: reviewer ?? REPORT_REVIEWERS[0], status: 'unavailable', summary, items: [] });
+  if (!reviewer) return unavailable('高档报告评委均未就绪，建议仍待独立评审。');
   const items = await q<HarnessItem>(`select * from harness_items where report_id = $1 order by idx`, [reportId]);
   if (!items.length) return unavailable('没有可审阅的建议。');
   try {
@@ -442,7 +444,7 @@ async function reviewHarnessReport(reportId: string, evidence: string): Promise<
       examples: item.details?.examples, steps: item.details?.steps, metric: item.details?.metric, test: item.test,
     }));
     const reply = await callModel({
-      model: REPORT_REVIEWER, purpose: 'report_review', thinking: false, timeoutMs: 90_000, maxOutputTokens: 6500,
+      model: reviewer, purpose: 'report_review', thinking: false, timeoutMs: 90_000, maxOutputTokens: 6500,
       context: { itemIds: items.map((item) => item.id) },
       system: [
         '你是独立评审 G2C Lio Lab 报告的裁判，只审证据与可执行性，不直接改提示词。',
@@ -464,7 +466,7 @@ async function reviewHarnessReport(reportId: string, evidence: string): Promise<
       return [{ id: item.id, verdict: match.verdict, finding: match.finding.slice(0, 1400), nextTest: match.nextTest.slice(0, 1400) }];
     });
     if (checked.length !== items.length) throw new Error(`评委完成 ${checked.length}/${items.length} 项，整份报告待复核`);
-    return { model: REPORT_REVIEWER, status: 'reviewed', summary: parsed.summary.slice(0, 2000), items: checked };
+    return { model: reviewer, status: 'reviewed', summary: parsed.summary.slice(0, 2000), items: checked };
   } catch (error) {
     return unavailable(`未取得完整评审回执：${String((error as Error).message ?? error).slice(0, 220)}`);
   }
@@ -500,9 +502,11 @@ export async function synthesize(settings: Settings, id: string): Promise<string
     } else {
       const avoid = [...drafts.map((d) => vendorOf(d.model)), ...failures.map((f) => vendorOf(f.model))];
       const tried = failures.map((f) => f.model);
-      model = pickDistinct(settings.synthesizers, 1, avoid)[0]
-        ?? pickDistinct(settings.synthesizers.filter((m) => !tried.includes(m)), 1)[0]
-        ?? pickDistinct(settings.synthesizers, 1)[0];
+      const paused = await pausedModels();
+      const synthesizers = settings.synthesizers.filter((candidate) => !paused.has(candidate));
+      model = pickDistinct(synthesizers, 1, avoid)[0]
+        ?? pickDistinct(synthesizers.filter((m) => !tried.includes(m)), 1)[0]
+        ?? pickDistinct(synthesizers, 1)[0];
       if (!model) throw new Error('没有可用的汇总模型');
       const reply = await callModel({
         model, purpose: 'synthesize', maxOutputTokens: 8000, timeoutMs: MODEL_TIMEOUT_MS, context: { numbered },
@@ -554,7 +558,7 @@ export async function synthesize(settings: Settings, id: string): Promise<string
           item.test ?? null, json(item.supported_by ?? []), testable ? 'queued' : 'none', json(details)],
       );
     }
-    const review = await reviewHarnessReport(id, report.evidence_md ?? '');
+    const review = await reviewHarnessReport(id, report.evidence_md ?? '', model);
     const contradicted = review.items.filter((item) => item.verdict === 'contradicted').map((item) => item.id);
     if (contradicted.length) {
       await q(`update harness_items set test_status = 'invalid', test_note = '报告评委指出改法与证据矛盾，待人工核对'

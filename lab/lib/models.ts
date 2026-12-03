@@ -1,7 +1,7 @@
 // Every model call goes through here: the daily cap, the failure breaker and the usage counter apply to all
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
 import { APICallError, generateText, streamText, type LanguageModelUsage, type ModelMessage } from 'ai';
-import { modelRole, permitted, type ModelRole } from './model-policy';
+import { modelRole, permitted, REPORT_REVIEWERS, type ModelRole } from './model-policy';
 import { callLimit, envFlag } from './config';
 import { languageModel, modelAllowed, providerReady, providerStatus, type Depth } from './providers';
 import { getSettings, q } from './db';
@@ -62,6 +62,14 @@ export async function pausedModels(): Promise<Set<string>> {
   return new Set(rows.map((r) => r.model));
 }
 
+/** Prefer a ready flagship from a different vendor than the report's author. */
+export async function pickReportReviewer(avoidVendor?: string): Promise<string | null> {
+  const [settings, used, paused] = await Promise.all([getSettings(), callsToday(), pausedModels()]);
+  const ready = REPORT_REVIEWERS.filter((model) => available(model, 'report_review') && !paused.has(model)
+    && (used.get(model) ?? 0) < callLimit(model, settings));
+  return ready.find((model) => vendorOf(model) !== avoidVendor) ?? ready[0] ?? null;
+}
+
 async function admit(model: string) {
   const settings = await getSettings();
   const health = (await q<{ disabled_until: string | null }>(`select disabled_until from model_health where model = $1`, [model]))[0];
@@ -84,12 +92,15 @@ async function record(model: string, ok: boolean, inputTokens = 0, outputTokens 
     await q(`insert into model_health (model, consecutive_failures) values ($1, 0)
              on conflict (model) do update set consecutive_failures = 0, disabled_until = null`, [model]);
   } else {
-    // Five failures in a row pause the model for an hour, so a dead key or a removed model stops burning ticks.
+    // A provider-confirmed billing interruption cannot recover through immediate reruns.
+    const billingBlocked = /no credits remaining|insufficient_quota|billing_hard_limit_reached/i.test(error ?? '');
     await q(
-      `insert into model_health (model, consecutive_failures, last_error) values ($1, 1, $2)
+      `insert into model_health (model, consecutive_failures, last_error, disabled_until)
+       values ($1, 1, $2, case when $3::boolean then now() + interval '1 hour' end)
        on conflict (model) do update set consecutive_failures = model_health.consecutive_failures + 1, last_error = $2,
-         disabled_until = case when model_health.consecutive_failures + 1 >= 5 then now() + interval '1 hour' else model_health.disabled_until end`,
-      [model, (error ?? '').slice(0, 500)],
+         disabled_until = case when $3::boolean or model_health.consecutive_failures + 1 >= 5
+           then now() + interval '1 hour' else model_health.disabled_until end`,
+      [model, (error ?? '').slice(0, 500), billingBlocked],
     );
   }
 }
