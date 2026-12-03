@@ -290,6 +290,10 @@ class MixedTurnTest(unittest.TestCase):
             ('diet.spicy', '你好，我不吃辣，北京三天', '我不吃辣', '我不吃辣'),
             ('diet.spicy', '我第一次来北京，我不吃辣', '我不吃辣', '我不吃辣'),
             ('travel.interests', 'Hi, I enjoy museums, any tips for Beijing?', 'museums', 'I enjoy museums'),
+            ('diet.spicy', '我不吃辣，北京有什么推荐', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '记住我不吃辣，下周去上海玩三天', '我不吃辣', '我不吃辣'),
+            ('travel.interests', "I enjoy museums. I'm going to Xi'an next week", 'museums', 'I enjoy museums'),
+            ('travel.interests', 'I enjoy museums, how do I get to Suzhou from Shanghai?', 'museums', 'I enjoy museums'),
             ('diet.taste', '记住我喜欢川菜，晚上吃什么', '川菜', '记住我喜欢川菜'),
         ):
             with self.subTest(original=original):
@@ -371,8 +375,34 @@ class MixedTurnTest(unittest.TestCase):
             ('diet.spicy', '我不吃辣，帮我找附近的牙科诊所', '我不吃辣'),
             ('diet.spicy', '我不吃辣，帮我找个寺庙去烧香', '我不吃辣'),
             ('diet.spicy', '我不吃辣，推荐点最辣的', '我不吃辣'),
+            # review 61a3c947: a travel word anywhere is not a request; the clause must be a plain one in full
+            ('diet.spicy', '我不吃辣，推荐几种日文表达', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐个粤语表达', '我不吃辣'),
+            ('diet.spicy', "I don't like spicy food, recommend how to express this in Cantonese", "I don't like spicy food"),
+            ('diet.spicy', "I don't like spicy food, suggest a Mandarin version", "I don't like spicy food"),
+            ('diet.spicy', "I don't like spicy food, any tips to express it in Chinese", "I don't like spicy food"),
+            ('lodging.style', '我喜欢豪华酒店，按这个设定出个3天行程', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，模拟一个游客的3天行程', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，扮成游客推荐路线', '豪华酒店'),
+            ('lodging.style', 'I prefer luxury hotels, design an itinerary for this character', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, give a 3 day itinerary for a fictional traveler', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, test case: plan 3 days', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, in this scenario what to do in Beijing', 'luxury hotels'),
+            ('travel.pace', '我喜欢慢节奏的旅行，推荐术后恢复期的3天行程', '慢节奏的旅行'),
+            ('travel.pace', '我喜欢慢节奏的旅行，推荐适合腿脚不灵的路线', '慢节奏的旅行'),
+            ('travel.pace', 'I prefer a slow pace, plan 3 days with rests for my knee', 'a slow pace'),
+            ('diet.spicy', '我不吃辣，推荐清淡养胃的餐厅', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐几家素斋', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐不含猪肉的餐厅', '我不吃辣'),
+            ('lodging.style', '我喜欢豪华酒店，帮我推荐最便宜的青旅路线', '豪华酒店'),
+            ('lodging.style', 'I prefer luxury hotels, yet plan a cheap 3 day trip', 'luxury hotels'),
+            ('lodging.style', '我喜欢豪华酒店，那是三年前的行程', '豪华酒店'),
+            # a destination outside the closed list is only a missed button
+            ('diet.spicy', '我不吃辣，帮我规划遵义三天行程', '我不吃辣'),
         ):
             with self.subTest(original=original):
+                # the entry itself is well formed: said alone, it would be supported
+                self.assertTrue(supported_preference(entry(slot, text, quote=text), text))
                 self.assertFalse(supported_preference(entry(slot, text, quote=text), original))
 
     def test_the_quote_must_still_carry_the_same_value(self):
