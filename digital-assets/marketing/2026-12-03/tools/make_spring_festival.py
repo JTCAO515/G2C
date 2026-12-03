@@ -1,10 +1,13 @@
 """2027 Spring Festival greeting drafts (#2343). Usage: make_spring_festival.py <repo> <outdir>"""
-import sys, os
+import sys, os, json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 repo, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
 FONT = f"{repo}/ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign/Fonts/LioTravelSerifSC-Heavy.otf"
-LIO = f"{repo}/ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign/RedesignAssets.xcassets/Lio/RDLioCheer.imageset/RDLioCheer.png"
+RES = f"{repo}/ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign"
+_cheer = next(a for a in json.load(open(f"{RES}/assets.v1.json")) if a["id"] == "lio.sticker.cheer")
+assert _cheer["kind"] == "sticker" and _cheer["approved_by"], "only lions JT approved go out"  # #2137 rule 7
+LIO = f"{RES}/RedesignAssets.xcassets/Lio/{_cheer['asset']}.imageset/{_cheer['asset']}.png"
 VERMILION, DEEP, PAPER, GOLD, INK = (0xC0,0x35,0x2B), (0x8E,0x1F,0x18), (0xFA,0xF6,0xEF), (0xD4,0xAE,0x5C), (0x1F,0x1A,0x15)
 def font(px): return ImageFont.truetype(FONT, px)
 
