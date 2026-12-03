@@ -1,4 +1,5 @@
 import { getSettings, q, sourceCommit } from '@/lib/db';
+import { callLimit } from '@/lib/config';
 import { keyStatus } from '@/lib/models';
 import { updateSettings } from '../../actions';
 import { when } from '../../ui';
@@ -46,6 +47,7 @@ export default async function SettingsPage() {
           <label className="field">每轮几个参照组选手<input type="number" name="refPerRound" defaultValue={settings.refPerRound} /></label>
           <label className="field">每轮几个格式/思考实验选手（会带上各自的基线）<input type="number" name="trialPerRound" defaultValue={settings.trialPerRound} /></label>
           <label className="field">每个模型每天最多调用（实验选手最多用其中 70%）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
+          <label className="field">现役模型每天最多调用（上线组每轮都上，单独计）<input type="number" name="liveCallLimit" defaultValue={settings.liveCallLimit} /></label>
           <label className="field">每几轮提一版新提示词<input type="number" name="evolveEvery" defaultValue={settings.evolveEvery} /></label>
           <label className="field">每几轮出一批新题<input type="number" name="generateEvery" defaultValue={settings.generateEvery} /></label>
           <label className="field">模型出题保有量<input type="number" name="generatedPoolTarget" defaultValue={settings.generatedPoolTarget} /></label>
@@ -69,7 +71,7 @@ export default async function SettingsPage() {
         <thead><tr><th>模型</th><th className="num">调用</th><th className="num">失败</th><th className="num">输入 token</th><th className="num">输出 token</th></tr></thead>
         <tbody>
           {usage.map((u) => (
-            <tr key={u.model}><td>{u.model}</td><td className="num">{u.calls} / {settings.dailyCallLimit}</td><td className="num">{u.failures}</td><td className="num">{Number(u.input_tokens).toLocaleString()}</td><td className="num">{Number(u.output_tokens).toLocaleString()}</td></tr>
+            <tr key={u.model}><td>{u.model}</td><td className="num">{u.calls} / {callLimit(u.model, settings)}</td><td className="num">{u.failures}</td><td className="num">{Number(u.input_tokens).toLocaleString()}</td><td className="num">{Number(u.output_tokens).toLocaleString()}</td></tr>
           ))}
           {!usage.length && <tr><td colSpan={5} className="muted">今天还没有调用。</td></tr>}
         </tbody>

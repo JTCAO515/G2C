@@ -52,6 +52,10 @@ export const DEFAULT_SETTINGS = {
   generators: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'zhipu/glm-5.3', 'dashscope/qwen4-max', 'volcengine/doubao-seed-2-1-pro'],
   reflectors: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'dashscope/qwen4-max'],
   dailyCallLimit: 600, // per model per day (Asia/Shanghai)
+  // The production model plays every round with every production prompt variant and harness test (often ten or
+  // more answers a round), so the shared limit ran out by early morning and the live Lio stopped playing for the
+  // rest of the day. It is also the cheapest model (about CNY 0.0014 a reply), so it gets its own, larger limit.
+  liveCallLimit: 5000,
   generatedPoolTarget: 80, // keep about this many active model-written questions
   generateEvery: 6, // write new questions every N rounds
   evolveEvery: 8, // propose a new prompt every N rounds
@@ -70,6 +74,11 @@ export const DEFAULT_SETTINGS = {
   maxHarnessTests: 3, // prompt-block tests playing at the same time
 };
 export type Settings = typeof DEFAULT_SETTINGS;
+
+/** Daily call limit for one model: the production model has its own (never lower than the shared one). */
+export function callLimit(model: string, settings: Pick<Settings, 'dailyCallLimit'> & { liveCallLimit?: number }): number {
+  return model === PRODUCTION_MODEL ? Math.max(settings.liveCallLimit ?? 0, settings.dailyCallLimit) : settings.dailyCallLimit;
+}
 
 export const SCENARIOS: Record<string, string> = {
   planning: '行程规划',

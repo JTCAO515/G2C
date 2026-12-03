@@ -1,7 +1,7 @@
 // Every model call goes through here: the daily cap, the failure breaker and the usage counter apply to all
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
 import { APICallError, generateText, streamText, type LanguageModelUsage, type ModelMessage } from 'ai';
-import { envFlag } from './config';
+import { callLimit, envFlag } from './config';
 import { languageModel, providerReady, providerStatus, type Depth } from './providers';
 import { getSettings, q } from './db';
 import { fakeReply, type Purpose } from './fake';
@@ -54,6 +54,12 @@ export async function callsToday(): Promise<Map<string, number>> {
   return new Map(rows.map((r) => [r.model, Number(r.calls)]));
 }
 
+/** Models paused after repeated failures (no balance, not activated, timeouts) until their pause ends. */
+export async function pausedModels(): Promise<Set<string>> {
+  const rows = await q<{ model: string }>(`select model from model_health where disabled_until > now()`);
+  return new Set(rows.map((r) => r.model));
+}
+
 async function admit(model: string) {
   const settings = await getSettings();
   const health = (await q<{ disabled_until: string | null }>(`select disabled_until from model_health where model = $1`, [model]))[0];
@@ -61,7 +67,8 @@ async function admit(model: string) {
     throw new ModelUnavailable(`${model} 连续失败，暂停到 ${new Date(health.disabled_until).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai' })}`);
   }
   const used = (await q<{ calls: number }>(`select calls from usage where day = $1 and model = $2`, [today(), model]))[0];
-  if ((used?.calls ?? 0) >= settings.dailyCallLimit) throw new ModelUnavailable(`${model} 今天已达 ${settings.dailyCallLimit} 次上限`);
+  const limit = callLimit(model, settings);
+  if ((used?.calls ?? 0) >= limit) throw new ModelUnavailable(`${model} 今天已达 ${limit} 次上限`);
 }
 
 async function record(model: string, ok: boolean, inputTokens = 0, outputTokens = 0, error?: string) {

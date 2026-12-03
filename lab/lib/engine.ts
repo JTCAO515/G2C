@@ -4,10 +4,10 @@
 import type { ModelMessage } from 'ai';
 import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
-import { RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
+import { callLimit, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { runTests } from './harness';
-import { available, callModel, callsToday, chinaDates, parseJsonObject, vendorOf } from './models';
+import { available, callModel, callsToday, chinaDates, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
 export type Question = {
@@ -194,10 +194,12 @@ type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: s
 
 export async function runRound(question: Question, settings: Settings): Promise<string> {
   // The production group plays every round; reference models take turns, least-played first. Contestants whose
-  // provider key is not set, or whose model has used its daily call limit, sit out instead of failing.
+  // provider key is not set, whose model has used its daily call limit, or whose model is paused after repeated
+  // failures (no balance, not activated) sit out instead of taking a seat only to fail.
   const used = await callsToday();
-  const underLimit = (model: string) => (used.get(model) ?? 0) < settings.dailyCallLimit;
-  const playable = (model: string) => available(model) && underLimit(model);
+  const paused = await pausedModels();
+  const underLimit = (model: string) => (used.get(model) ?? 0) < callLimit(model, settings);
+  const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
   const prod = (await q<Contestant>(`select * from contestants where enabled and grp = 'prod' order by created_at`)).filter((c) => playable(c.model));
   const ref = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
@@ -207,7 +209,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
   // trial answer has a same-question, same-jury baseline answer to be compared with. Trials share each model's
   // daily call limit with the live Lio and the references (qwen3.8-flash is the live model), so they sit out once
   // their model or their baseline's model has used TRIAL_SHARE of it: the rest of the day is kept for those.
-  const underTrialShare = (model: string) => (used.get(model) ?? 0) < settings.dailyCallLimit * TRIAL_SHARE;
+  const underTrialShare = (model: string) => !paused.has(model) && (used.get(model) ?? 0) < callLimit(model, settings) * TRIAL_SHARE;
   const trials = (await q<Contestant>(
     `select c.* from contestants c left join answers a on a.contestant_id = c.id and a.created_at > now() - interval '24 hours'
      where c.enabled and c.grp = 'trial' group by c.id order by count(a.id) asc, random()`,
@@ -227,7 +229,8 @@ export async function runRound(question: Question, settings: Settings): Promise<
   for (const r of ref) if (playing.length < LABELS.length) seat(r);
   const contestants = playing.slice(0, LABELS.length);
   if (!contestants.length) throw new Error('没有启用的选手');
-  const judges = pickJudges(settings);
+  // Paused judges and judges at their daily limit would only fail; the others are drawn from different providers.
+  const judges = pickJudges({ ...settings, judges: settings.judges.filter((m) => playable(m)) });
   const roundId = newId('r');
   await q(`insert into rounds (id, question_id, status) values ($1, $2, 'running')`, [roundId, question.id]);
   const labels = shuffle(LABELS.slice(0, contestants.length));

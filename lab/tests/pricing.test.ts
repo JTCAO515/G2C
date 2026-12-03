@@ -27,3 +27,10 @@ test('every built-in contestant model has a price', () => {
   for (const c of DEFAULT_CONTESTANTS) assert.ok(priceFor(c.model), c.model);
   for (const p of Object.values(PRICES)) assert.ok(p.input >= 0 && p.output >= 0 && p.checked);
 });
+
+test('the production model has its own daily limit, never below the shared one', async () => {
+  const { callLimit, PRODUCTION_MODEL } = await import('../lib/config.ts');
+  assert.equal(callLimit(PRODUCTION_MODEL, { dailyCallLimit: 1000, liveCallLimit: 5000 }), 5000);
+  assert.equal(callLimit(PRODUCTION_MODEL, { dailyCallLimit: 1000, liveCallLimit: 500 }), 1000);
+  assert.equal(callLimit('dashscope/qwen4-max', { dailyCallLimit: 1000, liveCallLimit: 5000 }), 1000);
+});

@@ -211,6 +211,10 @@ async function seedTrials() {
     if (rows.length) added.push(t.label);
   }
   if (added.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [`新增实验选手 ${added.length} 个：${added.join('、')}`]);
+  // A trial taken out of lib/trials.ts (for example a level the model rejects) stops playing; its answers stay.
+  const dropped = await raw(`update contestants set enabled = false where grp = 'trial' and enabled and not (id = any($1::text[])) returning label`,
+    [trialSeeds().map((t) => t.id)]);
+  if (dropped.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [`停用已移除的实验选手：${dropped.map((r) => r.label).join('、')}`]);
 }
 
 export async function getSettings(): Promise<Settings> {

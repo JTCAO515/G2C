@@ -222,6 +222,7 @@ export async function updateSettings(form: FormData) {
     generators: models('generators').length ? models('generators') : current.generators,
     reflectors: models('reflectors').length ? models('reflectors') : current.reflectors,
     dailyCallLimit: num('dailyCallLimit', 1, 100000, current.dailyCallLimit),
+    liveCallLimit: num('liveCallLimit', 1, 100000, current.liveCallLimit),
     evolveEvery: num('evolveEvery', 1, 1000, current.evolveEvery),
     generateEvery: num('generateEvery', 1, 1000, current.generateEvery),
     generatedPoolTarget: num('generatedPoolTarget', 0, 5000, current.generatedPoolTarget),

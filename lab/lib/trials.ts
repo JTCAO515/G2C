@@ -36,7 +36,8 @@ const GPT = 'openai/gpt-6.2-astra';
 const DEPTH_LADDERS: [string, string, string, Depth[], string][] = [
   ['deepseek/deepseek-v4-pro', 'DeepSeek V4 Pro', 'ref-deepseek-pro', ['off', 'low', 'high'], '默认思考 high'],
   ['deepseek/deepseek-flash', 'DeepSeek Flash', 'ref-deepseek-flash', ['off', 'low', 'high'], '默认思考 high'],
-  ['google/gemini-4-argon', 'Gemini 4 Argon', 'ref-gemini', ['off', 'low', 'medium', 'high'], '默认思考'],
+  // 4 Argon rejects minimal ("Thinking level MINIMAL is not supported for this model", 2026-12-03); low is its floor.
+  ['google/gemini-4-argon', 'Gemini 4 Argon', 'ref-gemini', ['low', 'medium', 'high'], '默认思考'],
   ['google/gemini-3.5-flash', 'Gemini 3.5 Flash', 'ref-gemini-flash', ['off', 'low', 'medium', 'high'], '默认思考'],
   ['volcengine/doubao-seed-2-1-pro', '豆包 Seed 2.1 Pro', 'ref-doubao-pro', ['low', 'medium', 'high'], '不思考'],
   ['zhipu/glm-5.3', '智谱 GLM-5.3', 'ref-glm', ['low', 'medium', 'high'], '默认思考（关不掉）'],
