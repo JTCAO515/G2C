@@ -35838,6 +35838,73 @@
    }
   },
   {
+   "id": "pl_gl_hampton_lingui",
+   "city": "guilin",
+   "category": "hotel",
+   "tier": "main",
+   "name_zh": "桂林临桂希尔顿欢朋酒店",
+   "name_en": "Hampton by Hilton Guilin Lingui",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "临桂区西城南路5号花样年麓湖国际社区",
+   "address_en": "No. 5 Xicheng South Road, Lingui District, Guilin",
+   "district_zh": "临桂区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/",
+    "https://www.hilton.com.cn/zh-cn/hotels/kwlhxhx-hampton-by-hilton-guilin-lingui",
+    "https://www.hilton.com/en/locations/china/guilin/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 核对希尔顿自营桂林房源页近30天会员参考起价人民币296元，价格按日期变化。到访定位采用品牌中国官网所列麓湖国际社区。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "住在临桂麓湖边，可安排新区和临桂博物馆片区行程",
+   "intro_short_en": "A Lingui base near Luhu for sights in the newer district",
+   "intro_long_zh": "这家酒店在临桂的花样年麓湖国际社区。要逛临桂片区和桂林博物馆，可以从这里出发；去老城时另留交通时间。",
+   "intro_long_en": "This hotel is in the Luhu International complex in Lingui. It is a base for sights such as Guilin Museum. Allow a separate journey to reach the old town.",
+   "star": null,
+   "price_band": "<500",
+   "hotel_class": "midscale",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "酒店官网提供英文直订。官方英文页列出同一门店的入住信息。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 25.218561,
+     "lng": 110.169766
+    },
+    "amap_id": "B0FFHXA642",
+    "amap_name": "桂林临桂希尔顿欢朋酒店",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_gl_hampton_xiufeng",
    "city": "guilin",
    "category": "hotel",
@@ -35945,6 +36012,72 @@
     },
     "amap_id": "B0GKSHMB70",
     "amap_name": "黑山鲜鱼批发市场",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gl_hgi_diecai_li_river",
+   "city": "guilin",
+   "category": "hotel",
+   "tier": "backup",
+   "name_zh": "桂林叠彩漓江希尔顿花园酒店",
+   "name_en": "Hilton Garden Inn Guilin Diecai Li River",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "叠彩区中山北路95号",
+   "address_en": null,
+   "district_zh": "叠彩区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/"
+    ]
+   },
+   "official_url": "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/",
+    "https://www.hilton.com/en/locations/china/guilin/"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "high",
+   "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币353元，价格按入住日期变化。",
+   "subcategory": "international_brand",
+   "intro_short_zh": "邻漓江和木龙湖，适合安排叠彩区行程。",
+   "intro_short_en": "Use this hotel for the Li River and Mulong Lake in Diecai.",
+   "intro_long_zh": "希尔顿官网把虞山公园和叠彩山列为附近景点。想在市区北部游湖和上山，可从这处酒店出发。",
+   "intro_long_en": "Build a day around Yushan Park or Diecai Hill, then return to a hotel close to the river. Hilton lists both places on its property page.",
+   "star": null,
+   "price_band": "<500",
+   "hotel_class": "midscale",
+   "accepts_foreigners": true,
+   "foreign_service": {
+    "english_front_desk": null,
+    "foreign_guest_share": null,
+    "foreign_guest_experience": null,
+    "international_brand": "Hilton",
+    "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
+    "evidence": [
+     "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/"
+    ]
+   },
+   "location": {
+    "gcj02": {
+     "lat": 25.301721,
+     "lng": 110.29962
+    },
+    "amap_id": "B0MBT5CI68",
+    "amap_name": "桂林叠彩漓江希尔顿花园酒店",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },

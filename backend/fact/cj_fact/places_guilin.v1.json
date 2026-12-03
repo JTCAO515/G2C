@@ -28,7 +28,7 @@
         "https://www.banyantree.com/china/yangshuo/dining/bai-yun",
         "https://www.banyantree.com/cn/contact-us"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "local_cuisine",
@@ -38,7 +38,7 @@
       "intro_short_en": "Try Guangxi or Cantonese dishes at Bai Yun in Banyan Tree Yangshuo",
       "intro_long_zh": "到福利镇悦榕庄的白云餐厅点广西菜或粤菜。餐厅在度假村内，出发前可向餐厅确认当日座位和菜单。",
       "intro_long_en": "Try Guangxi or Cantonese dishes at Bai Yun in the Banyan Tree resort. Confirm tables and the menu before making the trip to Fuli.",
-      "cuisine_zh": "桂林及广西风味",
+      "cuisine_zh": "广西菜与粤菜",
       "price_per_person_cny": null,
       "english_menu": null,
       "halal": null,
@@ -59,7 +59,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "运营方英文餐饮页确认白云餐厅与广西粤式菜，品牌地址福利镇正东街168号。高德同址餐厅点，未用酒店主体。 悦榕庄的白云餐厅独立页面和餐饮列表同列午、晚餐营业时间。"
+        "note": "运营方英文餐饮页确认白云餐厅与广西粤式菜，品牌地址福利镇正东街168号。高德同址餐厅点，未用酒店主体。 悦榕庄的白云餐厅独立页面和餐饮列表同列午、晚餐营业时间。2026-12-03 Claude 复核：菜系按餐厅页改为广西菜与粤菜。"
       }
     },
     {
@@ -91,15 +91,15 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "08:00开放入园，18:00停止入园，22:00闭园；全年开放（官网当日公示，出发前再核对）。",
+      "hours_source": "https://www.glwangcheng.com/",
       "ticket": {
-        "booking": null,
+        "booking": "required",
         "passport_required": null,
         "price_cny": null,
         "closed_weekdays": null,
-        "booking_channel_zh": null,
-        "booking_url": null
+        "booking_channel_zh": "景区官网在线订票",
+        "booking_url": "https://www.glwangcheng.com/"
       },
       "intro_short_zh": "从靖江王城的明代王府院落走到独秀峰山脚。",
       "intro_short_en": "Explore the Ming palace courtyards at the foot of Solitary Beauty Peak.",
@@ -122,7 +122,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。运营方景区导览和文旅部名录均指秀峰区的独秀峰与王城合区，高德 B0305097KU 同名、王城路1号并落王城内。侧门或停车场的点未使用。"
+        "note": "2026-12-03 补核。运营方景区导览和文旅部名录均指秀峰区的独秀峰与王城合区，高德 B0305097KU 同名、王城路1号并落王城内。侧门或停车场的点未使用。2026-12-03 Claude 复核：按景区官网首页补填当日公示时段与须提前购票。"
       }
     },
     {
@@ -190,7 +190,7 @@
       "city": "guilin",
       "category": "experience",
       "tier": "main",
-      "name_zh": "磨盘山码头",
+      "name_zh": "漓江游船（磨盘山至阳朔）",
       "name_en": "Li River Scenic Cruise from Guilin to Yangshuo",
       "aliases_zh": [
         "漓江三星游船（磨盘山客运港）",
@@ -217,7 +217,7 @@
         "https://wx.liriver.com.cn/h5/Tourist",
         "https://www.liriver.com.cn/mobile/article/zxlj.tzgg/279"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": "磨盘山客运港三星游船按漓江售票处所选日期开航。遇活动或天气调整，请核对票面及当日公告。",
       "subcategory": "boat_tour",
@@ -247,7 +247,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "漓江景区官方当前线路和码头公告确认磨盘山客运港的三星游船单程到阳朔。按实际码头名重查真实高德。 12月2日票务页面仍独立列磨盘山客运港。12月12日徒步大会临时改班，未写入常态时段。"
+        "note": "漓江景区官方当前线路和码头公告确认磨盘山客运港的三星游船单程到阳朔。按实际码头名重查真实高德。 12月2日票务页面仍独立列磨盘山客运港。12月12日徒步大会临时改班，未写入常态时段。2026-12-03 Claude 复核：中文名由码头名改为游船名，与英文名一致。"
       }
     },
     {
@@ -341,8 +341,8 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "07:00–18:30，18:00后停止入园。",
+      "hours_source": "https://www.glljsh.com/",
       "ticket": {
         "booking": null,
         "passport_required": null,
@@ -372,7 +372,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。两江四湖运营方本页列伏波山及还珠洞，游客咨询点列滨江路27号，2026年10月有运营更新；高德 B030501FFB 为同名景区同门牌，非单列无门牌的山峰。"
+        "note": "2026-12-03 补核。两江四湖运营方本页列伏波山及还珠洞，游客咨询点列滨江路27号，2026年10月有运营更新；高德 B030501FFB 为同名景区同门牌，非单列无门牌的山峰。2026-12-03 Claude 复核：按两江四湖官网首页伏波叠彩游览区补填开放时间；还珠洞见同页。"
       }
     },
     {
@@ -520,18 +520,18 @@
         "https://www.liriver.com.cn/page/article/lyfw.jtcx",
         "https://www.12306.cn/en/faq.html?item=1"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": null,
       "hub_type": "rail",
       "code": null,
       "terminals": null,
       "to_city_zh": [
-        "出站看公交指引，往十字街方向可查询当日市区车。",
+        "出站看公交指引，查当日去市区的车。",
         "转机场大巴时，按机场官网指引从出站口连廊购票并前往公交停车场。"
       ],
       "to_city_en": [
-        "Follow the bus signs after exiting. Check the day’s services toward the Shizijie area.",
+        "Follow the bus signs after exiting and check the day’s services into town.",
         "For the airport bus, the airport guide points to the exit concourse ticket desk and the bus parking area."
       ],
       "foreigner_tips_zh": [
@@ -557,7 +557,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "漓江景区及桂林机场公开交通信息核桂林北站，铁路部门说明外宾可用证件。高德精确为叠彩区北辰路的桂林北站。"
+        "note": "漓江景区及桂林机场公开交通信息核桂林北站，铁路部门说明外宾可用证件。高德精确为叠彩区北辰路的桂林北站。2026-12-03 Claude 复核：删去来源里没有的十字街方向。"
       }
     },
     {
@@ -580,19 +580,17 @@
         "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html",
         "https://www.12306.cn/en/faq.html?item=1"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": null,
       "hub_type": "rail",
       "code": null,
       "terminals": null,
       "to_city_zh": [
-        "去市区可从站前接驳。要转机场大巴，可看运营方列出的桂林站广场售票和乘车指引。",
-        "若需去桂林北站，可查询桂林公交公布的两站间试运营快线是否当日服务。"
+        "去市区可从站前接驳。要转机场大巴，可看运营方列出的桂林站广场售票和乘车指引。"
       ],
       "to_city_en": [
-        "Use the connections in front of the station. For the airport bus, check the operator’s pickup guide for the station square.",
-        "For Guilin North, check whether the bus operator’s trial shuttle between the two stations is running that day."
+        "Use the connections in front of the station. For the airport bus, check the operator’s pickup guide for the station square."
       ],
       "foreigner_tips_zh": [
         "票面写「桂林」请去桂林站，带「北」或「西」须另找对应车站。",
@@ -617,7 +615,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "漓江景区运营方和桂林机场均列桂林站接驳，12306解释外宾证件。高德定位中山南路39号同一铁路站。"
+        "note": "漓江景区运营方和桂林机场均列桂林站接驳，12306解释外宾证件。高德定位中山南路39号同一铁路站。2026-12-03 Claude 复核：删去来源里没有的两站间快线提示。"
       }
     },
     {
@@ -637,9 +635,10 @@
       "official_url": "https://www.liriver.com.cn/page/article/lyfw.jtcx",
       "sources": [
         "https://www.liriver.com.cn/page/article/lyfw.jtcx",
-        "https://www.12306.cn/en/faq.html?item=1"
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://gl.airport.gx.cn/html/jiaotongxinxi/jiaotonggongju/snjcdb/73.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": null,
       "hub_type": "rail",
@@ -647,11 +646,11 @@
       "terminals": null,
       "to_city_zh": [
         "站在灵川县定江镇。去桂林市区时先按站前标识查看到市区的接驳。",
-        "市交通部门曾在节日期间安排西站至北站摆渡。如需转车，请看当日公告。"
+        "机场大巴有桂林北站、桂林西站到两江机场的班线，班次以机场巴士官方售票系统当日发售为准。"
       ],
       "to_city_en": [
         "The station is in Dingjiang, Lingchuan County. Check the signs outside for onward transport to central Guilin.",
-        "The city has run holiday shuttles to Guilin North. Check the day’s notice if you need that transfer."
+        "An airport bus runs from Guilin North via Guilin West to Liangjiang Airport. Check the day’s departures in the official ticket system."
       ],
       "foreigner_tips_zh": [
         "桂林西、桂林北和桂林是三个不同车站。出发前核对车票上的站名。",
@@ -676,140 +675,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "漓江景区运营方公开交通信息列桂林西站，12306说明外宾证件。高德精确为灵川县定江镇西站东路同一铁路站。"
-      }
-    },
-    {
-      "id": "pl_gl_hampton_lingui",
-      "city": "guilin",
-      "category": "hotel",
-      "tier": "main",
-      "name_zh": "桂林临桂希尔顿欢朋酒店",
-      "name_en": "Hampton by Hilton Guilin Lingui",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "临桂区西城南路5号花样年麓湖国际社区",
-      "address_en": "No. 7 Xicheng South Road, Lingui District, Guilin",
-      "district_zh": "临桂区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/"
-        ]
-      },
-      "official_url": "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/",
-      "sources": [
-        "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/",
-        "https://www.hilton.com.cn/zh-cn/hotels/kwlhxhx-hampton-by-hilton-guilin-lingui",
-        "https://www.hilton.com/en/locations/china/guilin/"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "2026-12-02 核对希尔顿自营桂林房源页近30天会员参考起价人民币296元，价格按日期变化。到访定位采用品牌中国官网所列麓湖国际社区。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "住在临桂麓湖边，可安排新区和临桂博物馆片区行程",
-      "intro_short_en": "A Lingui base near Luhu for sights in the newer district",
-      "intro_long_zh": "这家酒店在临桂的花样年麓湖国际社区。要逛临桂片区和桂林博物馆，可以从这里出发；去老城时另留交通时间。",
-      "intro_long_en": "This hotel is in the Luhu International complex in Lingui. It is a base for sights such as Guilin Museum. Allow a separate journey to reach the old town.",
-      "star": null,
-      "price_band": "<500",
-      "hotel_class": "midscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": null,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": null,
-        "international_brand": "Hilton",
-        "evidence_zh": "酒店官网提供英文直订。官方英文页列出同一门店的入住信息。",
-        "evidence": [
-          "https://www.hilton.com/en/hotels/kwlhxhx-hampton-guilin-lingui/"
-        ]
-      },
-      "location": {
-        "gcj02": {
-          "lat": 25.218561,
-          "lng": 110.169766
-        },
-        "amap_id": "B0FFHXA642",
-        "amap_name": "桂林临桂希尔顿欢朋酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "酒店中英直订；希尔顿中国门店页列麓湖国际西城南路5号，高德 exact 为同名酒店5号而非住宅点。自营会员参考起价296元。"
-      }
-    },
-    {
-      "id": "pl_gl_hgi_diecai_li_river",
-      "city": "guilin",
-      "category": "hotel",
-      "tier": "backup",
-      "name_zh": "桂林叠彩漓江希尔顿花园酒店",
-      "name_en": "Hilton Garden Inn Guilin Diecai Li River",
-      "aliases_zh": [],
-      "aliases_en": [],
-      "address_zh": "叠彩区中山北路95号",
-      "address_en": null,
-      "district_zh": "叠彩区",
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "foreign_cards": null,
-        "english_service": null,
-        "evidence": [
-          "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/"
-        ]
-      },
-      "official_url": "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/",
-      "sources": [
-        "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/",
-        "https://www.hilton.com/en/locations/china/guilin/"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": "2026-12-02 查希尔顿自营房源页，近30天会员参考起价人民币353元，价格按入住日期变化。",
-      "subcategory": "international_brand",
-      "intro_short_zh": "邻漓江和木龙湖，适合安排叠彩区行程。",
-      "intro_short_en": "Use this hotel for the Li River and Mulong Lake in Diecai.",
-      "intro_long_zh": "希尔顿官网把虞山公园和叠彩山列为附近景点。想在市区北部游湖和上山，可从这处酒店出发。",
-      "intro_long_en": "Build a day around Yushan Park or Diecai Hill, then return to a hotel close to the river. Hilton lists both places on its property page.",
-      "star": null,
-      "price_band": "<500",
-      "hotel_class": "midscale",
-      "accepts_foreigners": true,
-      "foreign_service": {
-        "english_front_desk": null,
-        "foreign_guest_share": null,
-        "foreign_guest_experience": null,
-        "international_brand": "Hilton",
-        "evidence_zh": "Hilton 英文官网列出同一门店的入住信息与直订。",
-        "evidence": [
-          "https://www.hilton.com/en/hotels/kwlgigi-hilton-garden-inn-guilin-diecai-li-river/"
-        ]
-      },
-      "location": {
-        "gcj02": {
-          "lat": 25.301721,
-          "lng": 110.29962
-        },
-        "amap_id": "B0MBT5CI68",
-        "amap_name": "桂林叠彩漓江希尔顿花园酒店",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "品牌官网与高德的中山北路95号一致。同一物业的英文直订及入住说明是接待外宾的依据。自营房源页会员参考起价人民币353元。"
+        "note": "漓江景区运营方公开交通信息列桂林西站，12306说明外宾证件。高德精确为灵川县定江镇西站东路同一铁路站。2026-12-03 Claude 复核：删去来源里没有的节日摆渡说法，改为机场官网列出的机场大巴班线。"
       }
     },
     {
@@ -960,12 +826,12 @@
           "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=446992&type=2"
         ]
       },
-      "official_url": "https://www.ccagm.org.cn/bg-yj/10032.html",
+      "official_url": null,
       "sources": [
         "https://www.ccagm.org.cn/bg-yj/10032.html",
         "https://www.alittle-tea.com/storelocations/1/26/283/?index_m3_blink=283&page=105"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": null,
       "subcategory": "mall",
@@ -990,7 +856,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "百货行业协会据商务部零售案例确认红岭路与机场路交界的万象城，商场内茶饮运营方门店名录确认红岭路1号。高德 exact 为商场主体。 购物中心整体营业时间未核到当前经营方指引，单店资料不能用作全场时段。"
+        "note": "百货行业协会据商务部零售案例确认红岭路与机场路交界的万象城，商场内茶饮运营方门店名录确认红岭路1号。高德 exact 为商场主体。 购物中心整体营业时间未核到当前经营方指引，单店资料不能用作全场时段。2026-12-03 Claude 复核：行业协会案例页不作官方网址。"
       }
     },
     {
@@ -1146,14 +1012,14 @@
         "https://www.shangri-la.com/cn/guilin/shangrila/",
         "https://www.shangri-la.com/cn/corporate/terms-conditions/"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": "2026-12-02 核对酒店自营豪华房住两晚含早总价人民币1298元，约649元每晚，实际按日期和房型变化。",
       "subcategory": "international_brand",
-      "intro_short_zh": "住在漓江东岸，客房可选江景或花园景",
-      "intro_short_en": "Choose a Li River or garden view from this east-bank hotel",
-      "intro_long_zh": "住在漓江东岸，客房可选江景或花园景。酒店在环城北二路，逛完市区可回到江边散步。",
-      "intro_long_en": "Choose a Li River or garden view from this east-bank hotel on North Ring Road. The riverfront setting is a change of pace after visiting the city centre.",
+      "intro_short_zh": "住在漓江边，客房可看江景或园景",
+      "intro_short_en": "Choose a Li River or garden view from this riverside hotel",
+      "intro_long_zh": "住在漓江边，客房可看江景或园景。酒店在环城北二路，逛完市区可回到江边散步。",
+      "intro_long_en": "Choose a Li River or garden view from this riverside hotel on North Ring Road. The setting is a change of pace after visiting the city centre.",
       "star": null,
       "price_band": "500-1000",
       "hotel_class": "luxury",
@@ -1184,7 +1050,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
-        "note": "酒店英文直订、集团护照可用于入住。环城北二路111号及物业与高德 exact 一致，官方两晚含早价约649元每晚。"
+        "note": "酒店英文直订、集团护照可用于入住。环城北二路111号及物业与高德 exact 一致，官方两晚含早价约649元每晚。2026-12-03 Claude 复核：删去没有出处的“东岸”。"
       }
     },
     {

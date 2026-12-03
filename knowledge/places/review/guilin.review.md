@@ -177,7 +177,7 @@
 - attraction/history · main · 分数 48 · 秀峰区
 - 高德：名称一致（独秀峰·王城景区，王城路1号，25.281648,110.299118）
 - 简介：从靖江王城的明代王府院落走到独秀峰山脚。 / Explore the Ming palace courtyards at the foot of Solitary Beauty Peak.
-- 开放时间：—
+- 开放时间：08:00开放入园，18:00停止入园，22:00闭园；全年开放（官网当日公示，出发前再核对）。
 - 来源：https://www.glwangcheng.com/jingqudaolan/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -186,7 +186,7 @@
 - attraction/history · main · 分数 48 · 区未知
 - 高德：名称一致（伏波山景区，滨江路27号，25.283391,110.303848）
 - 简介：走访漓江边的伏波山石刻和还珠洞。 / Visit rock inscriptions and Huanzhu Cave by the Li River.
-- 开放时间：—
+- 开放时间：07:00–18:30，18:00后停止入园。
 - 来源：https://www.glljsh.com/scenic/dcfb.html
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
