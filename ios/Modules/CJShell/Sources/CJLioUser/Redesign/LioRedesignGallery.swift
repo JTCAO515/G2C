@@ -63,6 +63,22 @@ public struct LioRedesignGallery: View {
                       let sample = LioArrivalStampCardData.gallerySample {
                 // #2339: the arrival card's sheet with a sample stamp, which otherwise needs a signed-in passport.
                 LioArrivalStampCardSheet(data: sample, language: language)
+            } else if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--lio-rd-gallery-poster"),
+                      let qr = LioShareRenderer.siteQRCode() {
+                // #2341: one poster template at export size, scaled to the screen, on a sample Beijing trip.
+                let arguments = ProcessInfo.processInfo.arguments
+                let name = index + 1 < arguments.count ? arguments[index + 1] : ""
+                GeometryReader { proxy in
+                    let size = LioTheme.Share.poster
+                    let scale = min(proxy.size.width / size.width, proxy.size.height / size.height)
+                    LioTripPoster(data: LioTripPosterData(gallery: language),
+                                  template: LioTripPoster.Template(rawValue: name) ?? .illustrated,
+                                  language: language, qr: qr)
+                        .scaleEffect(scale, anchor: .topLeading)
+                        .frame(width: size.width * scale, height: size.height * scale, alignment: .topLeading)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .background(LioTheme.paper)
             } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-suggestions") {
                 // #2347: the "Useful right now" row before the trip with every tool on, which in the app needs a
                 // signed-in exchange-rate service for Exchange rates to show beside the Payment guide.
