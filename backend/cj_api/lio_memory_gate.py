@@ -14,8 +14,10 @@ nothing is prepared, no model is called, nothing is written.
 
 The width is guaranteed by the form layer (`_forms` below): the publication rule
 (`lio_memory_preferences.supported_preference`) writes only a turn whose every statement fully matches one of the
-pilot's preference forms (`_FORMS`), and any such form anywhere in the text is a cue here, so no writable turn can be
-gated (property test `test_lio_memory_gate.Writable`). Relaxing that rule must change this module in the same PR.
+pilot's preference forms (`_FORMS`), or (#2065) a mixed turn in which one clause fully matches a form as a first-person
+statement. Either way a form matches somewhere in the text, and any such form anywhere in the text is a cue here, so
+no writable turn can be gated (property test `test_lio_memory_gate.Writable`, which builds mixed turns too). Relaxing
+that rule further must change this module in the same PR.
 The heuristic word lists (first person + verb, bare preference words, statements about oneself) only widen it further:
 letting a plain question through costs one call, gating a preference loses it.
 """
