@@ -7,11 +7,15 @@ and never read: a notification only ends the idle wait, and the next pass still 
 that scope's own RLS role. Without a notification (switch off on the API, a lost one, or deliveries written by
 something else) the idle worker still passes every FALLBACK_SECONDS. The long fallback applies only while this
 LISTEN session has heard a notification within TRUSTED_SECONDS; otherwise (the API switch still off, just
-reconnected, or quiet for a long time) the previous paced wait is kept, so switching the worker on first, or the API
-off first, never makes pick-up slower than today. While waiting it keeps its heartbeat fresh
+reconnected, or quiet for a long time) the previous paced wait is kept, so switching the worker on first never makes
+pick-up slower than today. Known limit: switching the API off while the worker is still on can delay pick-up to the
+30 s fallback for up to TRUSTED_SECONDS (the worker cannot tell "no messages" from "no notifications"); switch the
+worker off first. While waiting it keeps its heartbeat fresh
 (the API gate requires one younger than 15 s). A LISTEN connection that cannot be opened or that fails is retried
 no sooner than RETRY_SECONDS later; until then the previous paced sleep applies. Each outage prints one
-`ALERT delivery_listener_unavailable`, not one per round.
+`ALERT delivery_listener_unavailable`, not one per round; an outage ends only when a wait on the session succeeds,
+so a session that connects but keeps dropping still alerts once. Unlike the scoped runtime connections, this one
+runs no identity or environment check: it executes LISTEN only and never reads a payload or a row.
 """
 import os
 import sys
@@ -23,7 +27,7 @@ CHANNEL='cj_message_delivery'
 FALLBACK_SECONDS=30
 SLICE_SECONDS=3
 RETRY_SECONDS=10
-TRUSTED_SECONDS=600
+TRUSTED_SECONDS=120
 
 
 def enabled():
@@ -60,7 +64,7 @@ class DeliveryListener:
         except (psycopg.Error,OSError):
             self._down()
             return 'down'
-        self.connection=connection;self._alerted=False;self._heard_at=None
+        self.connection=connection;self._heard_at=None
         return 'fresh'
 
     def wait(self,seconds):
@@ -68,6 +72,7 @@ class DeliveryListener:
         False on timeout, None when the session failed (it is closed and retried later)."""
         try:
             notified=any(True for _ in self.connection.notifies(timeout=seconds,stop_after=1))
+            self._alerted=False  # the session works: a later failure is a new outage
             if notified:
                 self._heard_at=self._clock()
                 for _ in self.connection.notifies(timeout=0):pass

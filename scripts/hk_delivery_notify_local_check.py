@@ -115,14 +115,24 @@ def main():
                 assert received(listener,1.0)==[('cj_message_delivery','')]
             # The worker side ends its idle wait on the notification of a message accepted 1 s later.
             ln=delivery_listener.DeliveryListener(config)
-            assert ln.ensure()=='fresh' and ln.ensure()=='listening'
-            def later():
-                time.sleep(1.0);service().receive(wire('m4',2))
-            thread=threading.Thread(target=later);thread.start()
-            started=time.monotonic()
-            outcome=delivery_listener.idle_wait(ln,1,beat=lambda:None,stop=lambda:False)
-            waited=time.monotonic()-started;thread.join()
+            assert ln.ensure()=='fresh' and ln.ensure()=='listening' and not ln.trusted()
+            def wake(message_id,sequence,delay):
+                def later():
+                    time.sleep(delay);service().receive(wire(message_id,sequence))
+                thread=threading.Thread(target=later);thread.start()
+                started=time.monotonic()
+                outcome=delivery_listener.idle_wait(ln,pause,beat=lambda:None,stop=lambda:False)
+                waited=time.monotonic()-started;thread.join()
+                return outcome,waited
+            # Untrusted (nothing heard yet): the wait is capped at the paced sleep, a notification still ends it early.
+            pause=5
+            outcome,waited=wake('m4',2,1.0)
             assert outcome=='notified' and 0.8<waited<2.0,(outcome,waited)
+            # Now trusted: with pause=1 it waits past the paced sleep (toward the 30 s fallback) and wakes on the next one.
+            assert ln.trusted()
+            pause=1
+            outcome,waited=wake('m5',3,2.0)
+            assert outcome=='notified' and 1.8<waited<3.0,(outcome,waited)
             ln.close()
             os.environ.pop(SWITCH,None)
             print(f'PASS delivery notify: off silent, on after commit only in {took:.3f}s, rollback silent, '

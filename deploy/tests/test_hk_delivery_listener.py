@@ -119,8 +119,19 @@ def test_an_unreachable_database_keeps_the_previous_pacing_and_alerts_once_per_o
     assert len(attempts) == 3 and alerts == [0.0]              # still the same outage: no new alert
     clock.now += dl.RETRY_SECONDS
     assert ln.ensure() == 'fresh' and len(attempts) == 4
-    ln.connection.script = ['error']
+    ln.connection.script = ['timeout', 'error']
+    assert ln.wait(3) is False and len(alerts) == 1            # a working wait ends the outage
     assert ln.wait(3) is None and len(alerts) == 2             # a new outage after recovery alerts again
+
+
+def test_a_session_that_connects_but_keeps_dropping_alerts_once():
+    clock = Clock();ln, attempts, alerts = listener([], clock)
+    for _ in range(4):
+        assert ln.ensure() == 'fresh'
+        ln.connection.script = ['error']
+        assert ln.wait(3) is None
+        clock.now += dl.RETRY_SECONDS
+    assert len(attempts) == 4 and alerts == [0.0]
 
 
 def test_a_stop_request_ends_the_wait_between_slices():
