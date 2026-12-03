@@ -1139,6 +1139,15 @@ class RealTools:
                     system+=prompt_text(blocks,lio_locale)
                     for block in blocks:
                         for key,title,url in block.sources:yield LioCitation(key,title,url,None)
+            # Lab hr-b76be6f2 (dispatch B, 2026-12-03): code, not the model, turns "next month" into the travel
+            # year-month (from the request day) and looks up A→B routes; a route question without a found route
+            # gets `route_facts: none`, so the answer names no line, transfer or minutes from memory.
+            from .lio_fact_blocks import planned_travel_month,travel_month_text,trip_facts_enabled
+            if trip_facts_enabled():
+                from .lio_route_facts import route_facts_text
+                month=planned_travel_month(messages[-1]['content'],lio_question_day)
+                if month is not None:system+=travel_month_text(month)
+                system+=route_facts_text(messages[-1]['content'],city_name=city.name if city is not None else None)
         if binding.scope in self.buffered_streaming_scopes:profile=M4_NATIVE_TURN_BUFFERED
         elif binding.scope in self.streaming_scopes:profile=M4_NATIVE_TURN_STREAM
         else:profile=M4_NATIVE_TURN_PROFILE_V2
