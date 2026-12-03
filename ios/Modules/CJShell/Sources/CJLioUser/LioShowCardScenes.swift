@@ -3,6 +3,18 @@ import Foundation
 /// What a show card says (#1572): Chinese for the person being shown, English so the traveller knows what it says.
 /// The driver sign (#1550) is one kind of show card.
 struct LioShowCardContent: Equatable, Sendable {
+    enum Presentation: Equatable, Sendable {
+        case general, driver, frontDesk
+
+        var greeting: String {
+            switch self {
+            case .general: "您好："
+            case .driver: "师傅您好，请送我到："
+            case .frontDesk: "您好，我想办理："
+            }
+        }
+    }
+
     /// A short Chinese line above the main sentence, such as 请送我到这个火车站.
     var leadZH: String?
     /// The largest line.
@@ -14,11 +26,12 @@ struct LioShowCardContent: Equatable, Sendable {
     /// A small note under the card, in both languages (the pharmacy cards carry their safety note here).
     var noteZH: String?
     var noteEN: String?
+    var presentation: Presentation = .general
 
     static func driver(nameZH: String, nameEN: String?, addressZH: String?, requestZH: String?) -> Self {
         Self(leadZH: requestZH.flatMap(\.nonEmpty), mainZH: nameZH,
              detailsZH: [addressZH?.nonEmpty].compactMap { $0 },
-             english: [nameEN?.nonEmpty].compactMap { $0 }.filter { $0 != nameZH })
+             english: [nameEN?.nonEmpty].compactMap { $0 }.filter { $0 != nameZH }, presentation: .driver)
     }
 
     /// A phrase card (#1742, formerly the Phrase Cards tool): the Chinese sentence large, the English under it.
@@ -165,8 +178,14 @@ enum LioShowCardKind: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    // swiftlint:disable:next cyclomatic_complexity function_body_length
     func content(_ input: LioShowCardInput) -> LioShowCardContent {
+        var card = cardContent(input)
+        if scene == .hotel { card.presentation = .frontDesk }
+        return card
+    }
+
+    // swiftlint:disable:next cyclomatic_complexity function_body_length
+    private func cardContent(_ input: LioShowCardInput) -> LioShowCardContent {
         switch self {
         case .checkIn:
             var card = LioShowCardContent(mainZH: "您好，我有预订，想办理入住。",

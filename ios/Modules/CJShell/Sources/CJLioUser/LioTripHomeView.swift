@@ -90,12 +90,27 @@ struct LioTripHome: View {
     var body: some View {
         NavigationStack(path: $path) {
             TimelineView(.everyMinute) { context in
-                let list = checklist(at: fixedNow ?? context.date)
+                let nowDate = fixedNow ?? context.date
+                let list = checklist(at: nowDate)
                 ScrollView {
                     VStack(alignment: .leading, spacing: LioTheme.Spacing.lg) {
                         if plansUnreadable { newerPlansNotice }
-                        header(list)
-                        if let now = list.now { nowCard(now, list) }
+                        if LioRedesignFlags.current[.tripHome] {
+                            LioTripHeroPresentation(language: language, list: list, model: model,
+                                                    phaseSymbol: phaseSymbol(list.phase),
+                                                    isHomeVisible: path.isEmpty && sheet == nil && !showsMedicalCard && !confirmsEnd) {
+                                header(list)
+                            } nowCard: {
+                                if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+                            }
+                            LioTripMomentTools(phase: list.phase, now: nowDate, timeZone: timeZone, language: language)
+                        } else {
+                            header(list)
+                            if let now = list.now { nowCard(now, list, nowDate: nowDate) }
+                        }
+                        if LioRedesignFlags.current[.share] {
+                            LioTodaysPageEntry(language: language, checklist: list, now: nowDate, timeZone: timeZone)
+                        }
                         // JT 2026-11-25: in China, today's plan sits right under "Now".
                         if list.showsScheduleFirst { schedule(list) }
                         ForEach(LioTripStage.allCases.filter { $0 >= list.phase.stage }, id: \.self) { stage in
@@ -285,12 +300,15 @@ struct LioTripHome: View {
 
     // MARK: - Now
 
-    @ViewBuilder private func nowCard(_ now: LioTripNow, _ list: LioTripChecklist) -> some View {
+    @ViewBuilder private func nowCard(_ now: LioTripNow, _ list: LioTripChecklist, nowDate: Date) -> some View {
+        let redesign = LioRedesignFlags.current[.tripHome]
         VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-            Label(language.text("Now", "现在"), systemImage: "sparkle")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(LioTheme.vermilion)
-                .accessibilityAddTraits(.isHeader)
+            if !(redesign && now.hasNextStop) {
+                Label(language.text("Now", "现在"), systemImage: "sparkle")
+                    .lioTripNowTypeface(.kicker, legacy: .caption.weight(.semibold))
+                    .foregroundStyle(LioTheme.vermilion)
+                    .accessibilityAddTraits(.isHeader)
+            }
             switch now {
             case .prepare(let done, let total, let next):
                 nowText(language.text("\(done) of \(total) ready", "准备进度 \(done)/\(total)"),
@@ -300,25 +318,35 @@ struct LioTripHome: View {
             case .ready:
                 nowText(language.text("All set before you fly", "出发前的事都办好了"),
                         LioTripHomeCopy.phase(list.phase, language))
-                if list.plan != nil { secondary(language.text("See the plan", "查看日程"), "lio.trip-home.now.plan") { path.append(.schedule) } }
+                if list.plan != nil { secondary(LioNaming.seePlan.text(language), "lio.trip-home.now.plan") { path.append(.schedule) } }
             case .landing(let done, let total):
                 nowText(language.text("Arrival checklist: \(done) of \(total)", "落地清单 \(done)/\(total)"),
                         language.text("Passport control, data and the ride to your hotel, step by step.", "过关、上网、去酒店，一步步来。"))
                 progress(done, total)
-                primary(language.text("Open Arrival Mode", "打开落地模式"), "lio.trip-home.now.arrival") { path.append(.arrival) }
+                primary(LioNaming.openArrival.text(language), "lio.trip-home.now.arrival") { path.append(.arrival) }
             case .landingTasks(let done, let total, let next):
                 nowText(language.text("Today: \(done) of \(total) done", "今天要办 \(done)/\(total)"),
                         next.map { language.text("Next: \(LioTripHomeCopy.title($0, language))", "下一件：\(LioTripHomeCopy.title($0, language))") })
                 progress(done, total)
                 if let next, next.hasGo { primary(LioTripHomeCopy.go(language), "lio.trip-home.now.go") { open(next) } }
             case .today(let day, let next, let remaining):
-                todayCard(day: day, next: next, remaining: remaining, list: list)
+                if redesign, let next {
+                    LioTripNextStopCard(next: next, list: list, day: day, now: nowDate, timeZone: timeZone,
+                                       showCards: tools.showCards, language: language) { path.append(.schedule) }
+                } else {
+                    todayCard(day: day, next: next, remaining: remaining, list: list)
+                }
             case .backToHotel(let saved):
                 backToHotelCard(saved: saved)
             case .ended(let days):
                 nowText(language.text("Your trip has ended", "这趟旅行结束了"),
                         days.map { language.text("\($0) days in China. Start a new trip when you plan the next one.", "在中国的 \($0) 天结束了。下次出发前再开始新的旅行。") })
-                primary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                if LioRedesignFlags.current[.recap] {
+                    LioTripRecapEntry(language: language, checklist: list, timeZone: timeZone, ticks: model.ticks)
+                    secondary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                } else {
+                    primary(language.text("Start a new trip", "开始新的旅行"), "lio.trip-home.now.new-trip") { confirmsEnd = true }
+                }
             }
         }
         .padding(LioTheme.Spacing.md)
@@ -364,11 +392,11 @@ struct LioTripHome: View {
     private func nowText(_ title: String, _ detail: String?) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xxs) {
             Text(title)
-                .font(LioTheme.display(.title2).weight(.semibold))
+                .lioTripNowTypeface(.displayEN, legacy: LioTheme.display(.title2).weight(.semibold))
                 .foregroundStyle(LioTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let detail {
-                Text(detail).font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                Text(detail).lioTripNowTypeface(.secondary, legacy: .subheadline).foregroundStyle(LioTheme.inkSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -410,7 +438,7 @@ struct LioTripHome: View {
                             .foregroundStyle(LioTheme.ink)
                             .accessibilityAddTraits(.isHeader)
                         Spacer(minLength: LioTheme.Spacing.xs)
-                        Text(language.text("\(open.count) to do", "\(open.count) 项待办"))
+                        Text(LioNaming.todoCount(open.count, language))
                             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
                     }
                 }
@@ -719,14 +747,14 @@ struct LioTripHome: View {
     @ViewBuilder private func schedule(_ list: LioTripChecklist) -> some View {
         if list.phase != .ended {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
-                Text(language.text("Day by day", "日程"))
+                Text(LioNaming.dayByDay.text(language))
                     .font(LioTheme.display(.title3).weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
                     .accessibilityAddTraits(.isHeader)
                 if let plan = list.plan {
                     Text(plan.title).font(.subheadline.weight(.semibold)).foregroundStyle(LioTheme.inkSecondary)
-                    ForEach(list.schedule) { day in scheduleDay(day) }
-                    secondary(language.text("See all \(plan.days.count) days", "查看完整日程（共 \(plan.days.count) 天）"),
+                    ForEach(list.schedule) { day in scheduleDay(day, today: list.today) }
+                    secondary(LioNaming.showAllDays(plan.days.count, language),
                               "lio.trip-home.schedule.all") { path.append(.schedule) }
                 } else {
                     Text(language.text("No day-by-day plan yet. Lio can plan it with you.", "还没有按天的安排，可以请 Lio 一起排。"))
@@ -742,13 +770,13 @@ struct LioTripHome: View {
         }
     }
 
-    private func scheduleDay(_ day: LioTripScheduleDay) -> some View {
+    private func scheduleDay(_ day: LioTripScheduleDay, today: LioTripDay) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(spacing: LioTheme.Spacing.xs) {
-                Text([language.text("Day \(day.number)", "第 \(day.number) 天"),
+                Text([LioNaming.scheduleDay(day, today: today, language),
                       day.date.map { LioTripHomeCopy.dayText($0, language) }].compactMap { $0 }.joined(separator: " · "))
                     .font(.headline).foregroundStyle(LioTheme.ink)
-                if day.isToday {
+                if day.isToday && !LioRedesignFlags.current[.naming] {
                     Text(language.text("Today", "今天"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(LioTheme.onVermilion)
@@ -793,10 +821,10 @@ struct LioTripHome: View {
     private var shortcutItems: [Shortcut] {
         var items: [Shortcut] = []
         if canvasEnabled {
-            items.append(.init(id: "canvas", symbol: "calendar", title: language.text("Trip canvas", "行程画布"), page: .canvas))
+            items.append(.init(id: "canvas", symbol: "calendar", title: LioNaming.editTrip.text(language), page: .canvas))
         }
         if tools.arrival != nil {
-            items.append(.init(id: "arrival", symbol: "airplane.arrival", title: language.text("Arrival Mode", "落地模式"), page: .arrival))
+            items.append(.init(id: "arrival", symbol: "airplane.arrival", title: LioNaming.arrivalDay.text(language), page: .arrival))
         }
         if tools.hotelStore != nil {
             items.append(.init(id: "hotel", symbol: "bed.double", title: language.text("Back to Hotel", "回酒店"), page: .hotel))
@@ -878,7 +906,7 @@ struct LioTripHome: View {
         case .roadbook:
             LioRoadbookLibraryView(language: language, store: tools.roadbookStore,
                                    candidates: plans.map { LioRoadbook(savedPlan: $0) },
-                                   savedPlans: savedPlans, canvasUse: templateCanvasUse)
+                                   savedPlans: savedPlans, canvasUse: templateCanvasUse, fromOfflineAndExport: true)
         }
     }
 

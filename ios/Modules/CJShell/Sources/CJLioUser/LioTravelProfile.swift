@@ -14,6 +14,8 @@ struct LioTravelProfile: Equatable, Sendable {
     var arrival: LioTripDay?
     /// Trip home's length of stay, else the current saved plan's number of days.
     var stayDays: Int?
+    /// The selected trip's phase as the Trip home presents it on the day this profile is read.
+    var tripPhase: LioTripPhase?
     /// Trip home's first city (metro catalogue id). Saved plans carry no city.
     var city: City?
     /// The passport country code chosen in Local Support / Arrival Mode.
@@ -39,6 +41,11 @@ struct LioTravelProfile: Equatable, Sendable {
         var result = LioTravelProfile()
         result.arrival = profile?.arrival ?? plan?.startDate.flatMap(LioTripDay.init)
         result.stayDays = profile?.stayDays ?? plan.flatMap { $0.days.isEmpty ? nil : $0.days.count }
+        if let arrival = result.arrival {
+            let checklistDays = profile?.stayDays ?? plan.map { max($0.days.count, 1) }
+            let lastDay = checklistDays.map { arrival.adding(days: $0 - 1) }
+            result.tripPhase = LioTripChecklist.phase(arrival: arrival, lastDay: lastDay, today: today)
+        }
         result.city = profile?.cityID.flatMap(LioMetroCity.named).map { City(id: $0.id, nameZH: $0.nameZH, nameEN: $0.nameEN) }
         let code = nationality?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         result.nationality = code.isEmpty ? nil : code

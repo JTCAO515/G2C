@@ -716,6 +716,25 @@ import CryptoKit
     }
 }
 
+@MainActor final class LioLaunchUITests: XCTestCase {
+    func testColdLaunchKeepsComposerAvailable() {
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", "en", "-lio.ui.appearance.v1", "light"]
+        app.launch()
+        let field = app.descendants(matching: .any)["lio.composer"].firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 1))
+        XCTAssertTrue(field.isHittable)
+        field.tap()
+        field.typeText("Beijing")
+        XCTAssertTrue((field.value as? String)?.contains("Beijing") == true)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "cold-launch-composer"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+}
+
 @MainActor final class LioHomeUITests: XCTestCase {
     func testUnsentOriginalAndDifferentDraftStayVisibleAcrossRelaunchInBothLanguages() throws {
         continueAfterFailure = false
@@ -1127,10 +1146,67 @@ import CryptoKit
         XCTAssertTrue(reduceMotion.waitForExistence(timeout: 8), settings.debugDescription)
         let original = reduceMotion.value as! String
         XCTAssertTrue(["0", "1"].contains(original))
-        if (original == "1") != enabled { reduceMotion.tap() }
-        XCTAssertEqual(reduceMotion.value as? String, enabled ? "1" : "0")
+        if (original == "1") != enabled {
+            // Settings may expose the whole labeled row as the switch on a recent iOS simulator.
+            reduceMotion.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        }
+        let setting = NSPredicate(format: "value == %@", enabled ? "1" : "0")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: setting, object: reduceMotion)],
+                                      timeout: 5), .completed)
         settings.terminate()
         return original == "1"
+    }
+
+    func testRedesignEyesPreservesProgressAccessibility() {
+        for language in ["zh-Hans", "en"] {
+            let chinese = language == "zh-Hans"
+            for dark in [false, true] {
+                let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+                let base = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-stable",
+                            "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", dark ? "dark" : "light"]
+                for redesign in [false, true] {
+                    app.launchArguments = base + (redesign ? ["--lio-thinking-redesign"] : [])
+                    app.launch()
+                    let rows = app.staticTexts.matching(identifier: "lio.progress")
+                    XCTAssertTrue(rows.element(boundBy: 1).waitForExistence(timeout: 12))
+                    XCTAssertEqual(rows.count, 5)
+                    XCTAssertEqual(rows.element(boundBy: 1).label, chinese ? "Lio 正在回复…" : "Lio is replying…")
+                    let expected = redesign
+                        ? (chinese ? "在看地图…" : "Looking at the map…")
+                        : (chinese ? "正在整理信息…" : "Pulling the details together…")
+                    XCTAssertEqual(rows.element(boundBy: 1).value as? String, expected)
+                    XCTAssertEqual(rows.element(boundBy: 3).value as? String,
+                                   chinese ? "正在比较几家酒店的位置" : "Comparing where the hotels are")
+                    let screenshot = XCTAttachment(screenshot: app.screenshot())
+                    screenshot.name = "RC-1-\(language)-\(dark ? "dark" : "light")-\(redesign ? "on" : "off")"
+                    screenshot.lifetime = .keepAlways
+                    add(screenshot)
+                    app.terminate()
+                }
+            }
+        }
+    }
+
+    func testRedesignEyesWithReduceMotion() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(true)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-thinking-acceptance", "--lio-thinking-redesign",
+                               "--lio-thinking-stable", "--lio-thinking-reduced", "-cj.ui.language.v1", "en"]
+        app.launch()
+        let rows = app.staticTexts.matching(identifier: "lio.progress")
+        let still = rows.element(boundBy: 0)
+        let updated = rows.element(boundBy: 3)
+        XCTAssertTrue(still.waitForExistence(timeout: 15))
+        let stillBefore = still.screenshot().pngRepresentation
+        let frame = updated.frame
+        let replace = app.buttons["fixture.thinking.replace"]
+        XCTAssertEqual(replace.value as? String, "enabled")
+        replace.tap()
+        XCTAssertEqual(updated.value as? String, "Checking your next stop")
+        XCTAssertEqual(updated.frame.origin, frame.origin)
+        XCTAssertEqual(still.screenshot().pngRepresentation, stillBefore)
     }
 
     private func exerciseThinkingIndicator(reduceMotion: Bool) {
@@ -3278,6 +3354,87 @@ import CryptoKit
     /// through the chat and removed again.
     func testPlanCardOpensTheDayByDayPageChinese() throws { try exercisePlanCard(chinese: true) }
     func testPlanCardOpensTheDayByDayPageEnglish() throws { try exercisePlanCard(chinese: false) }
+
+    func testRedesignTripCardCoverAndZoomRoute() {
+        for language in ["en", "zh-Hans"] {
+            let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+            for appearance in ["light", "dark"] {
+                for redesigned in [false, true] {
+                    app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-plan-acceptance",
+                                           "-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance]
+                        + (redesigned ? ["--lio-home-plan-redesign"] : [])
+                    app.launch()
+                    let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
+                    XCTAssertTrue(composer.waitForExistence(timeout: 12))
+                    composer.tap()
+                    composer.typeText(language == "en" ? "Plan three days in Beijing" : "帮我规划三天北京自由行")
+                    app.buttons["lio.send"].tap()
+                    let open = app.buttons["lio.plan.open"]
+                    XCTAssertTrue(open.waitForExistence(timeout: 15))
+                    let cover = app.descendants(matching: .any).matching(identifier: "lio.redesign.trip.cover").firstMatch
+                    XCTAssertEqual(cover.exists, redesigned)
+                    let target = redesigned ? cover : open
+                    for _ in 0..<8 where !target.isHittable { app.swipeUp() }
+                    XCTAssertTrue(target.isHittable)
+                    let shot = XCTAttachment(screenshot: app.screenshot())
+                    shot.name = "RC-4-\(language)-\(appearance)-\(redesigned ? "on" : "off")"
+                    shot.lifetime = .keepAlways
+                    add(shot)
+                    for _ in 0..<8 where !open.isHittable { app.swipeUp() }
+                    XCTAssertTrue(open.isHittable)
+                    open.tap()
+                    XCTAssertTrue(app.buttons["lio.plan.done"].waitForExistence(timeout: 5))
+                    app.buttons["lio.plan.done"].tap()
+                    XCTAssertTrue(app.buttons["lio.plan.done"].waitForNonExistence(timeout: 5))
+                    app.terminate()
+                }
+            }
+        }
+    }
+
+    func testRedesignTripSealUsesReceiptAndWaitsForRealDayData() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(true)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-seal-acceptance",
+                               "--lio-home-seal-redesign", "--lio-home-plan-redesign",
+                               "-cj.ui.language.v1", "zh-Hans"]
+        app.launch()
+        let pending = app.staticTexts["尚未确认保存"]
+        XCTAssertTrue(pending.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["已保存"].exists)
+        let day = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.1").firstMatch
+        XCTAssertFalse(day.exists)
+        app.buttons["fixture.trip.confirm"].tap()
+        XCTAssertTrue(app.staticTexts["已保存"].waitForExistence(timeout: 3))
+        XCTAssertFalse(pending.exists)
+        XCTAssertFalse(day.exists)
+        app.buttons["fixture.trip.day"].tap()
+        XCTAssertTrue(day.waitForExistence(timeout: 3))
+    }
+
+    func testRedesignTripUnrollWaitsForEachReceivedDay() {
+        continueAfterFailure = false
+        let original = setSimulatorReduceMotion(false)
+        defer { _ = setSimulatorReduceMotion(original) }
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        app.launchArguments = ["--lio-preview", "--lio-exploration-home-acceptance", "--lio-home-seal-acceptance",
+                               "--lio-home-plan-redesign", "-cj.ui.language.v1", "en"]
+        app.launch()
+        let receive = app.buttons["fixture.trip.day"]
+        XCTAssertTrue(receive.waitForExistence(timeout: 10))
+        let first = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.1").firstMatch
+        let second = app.descendants(matching: .any).matching(identifier: "fixture.trip.known-day.2").firstMatch
+        XCTAssertFalse(first.exists)
+        XCTAssertFalse(second.exists)
+        XCTAssertFalse(app.staticTexts["Save not confirmed"].exists)
+        receive.tap()
+        XCTAssertTrue(first.waitForExistence(timeout: 4))
+        XCTAssertFalse(second.exists)
+        receive.tap()
+        XCTAssertTrue(second.waitForExistence(timeout: 4))
+    }
 
     private func exercisePlanCard(chinese: Bool) throws {
         continueAfterFailure = false

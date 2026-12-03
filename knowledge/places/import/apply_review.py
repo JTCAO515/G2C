@@ -15,8 +15,8 @@ unless `--replace` says so (the old reviewer, day and rank are lost, so the summ
 Both files are written through a temporary file and renamed, so a kill or a full disk leaves the old one.
 
 All or nothing per city: if any accepted entry makes the city file invalid, nothing is written and every
-problem is listed. Only a person's `accept` brings an entry into the library; the reviewer name and day
-are written into each entry, so the audit trail is in the data.
+problem is listed. An `accept` records the reviewer name and date. With `--offline`, candidates whose
+Amap lookup was not run may enter with a null location where the library allows offline admission.
 
 Usage (repository root):
   python3 -B knowledge/places/import/apply_review.py beijing --reviewer JT --on 2026-11-30
@@ -60,9 +60,10 @@ def read_decisions(path):
     return found
 
 
-def library_entry(candidate, rank, reviewer, today, note):
+def library_entry(candidate, rank, reviewer, today, note, *, offline=False):
     """The library entry an accepted candidate becomes."""
-    placelib._require(candidate['location'] is not None, f'{candidate["id"]}: no location (Amap found nothing); cannot accept')
+    placelib._require(candidate['location'] is not None or (offline and candidate['amap']['status'] == 'not-run'),
+                     f'{candidate["id"]}: no location; only a lookup that was not run may be accepted with --offline')
     entry = {key: value for key, value in candidate['draft'].items() if key != 'external_signals'}
     entry['location'] = candidate['location']
     entry['rank'] = rank
@@ -71,7 +72,7 @@ def library_entry(candidate, rank, reviewer, today, note):
     return {key: entry.get(key) for key in keys}
 
 
-def apply(city, decisions, candidates_doc, library_path, reviewer, today, allow_replace=False):
+def apply(city, decisions, candidates_doc, library_path, reviewer, today, allow_replace=False, *, offline=False):
     """(new library document, new candidate document, edits, problems, replaced ids). Writes nothing."""
     placelib.text(reviewer, 'reviewer')
     placelib.day(today, 'date')
@@ -89,7 +90,7 @@ def apply(city, decisions, candidates_doc, library_path, reviewer, today, allow_
         in_library = ident in places
         if decision == 'accept' and in_library and not allow_replace and cand['status'] == 'pending':
             try:   # a run cut off after the library was written: the same answer again finds the same entry, so it only finishes the job
-                if library_entry(cand, rank, reviewer, today, note) == places[ident]:
+                if library_entry(cand, rank, reviewer, today, note, offline=offline) == places[ident]:
                     accepted[ident] = places[ident]
                     continue
             except (placelib.Invalid, KeyError, TypeError):
@@ -120,7 +121,7 @@ def apply(city, decisions, candidates_doc, library_path, reviewer, today, allow_
             edits.append(f'{ident}: {note}')
         else:
             try:
-                accepted[ident] = library_entry(cand, rank, reviewer, today, note)
+                accepted[ident] = library_entry(cand, rank, reviewer, today, note, offline=offline)
             except placelib.Invalid as error:
                 problems.append(str(error))
             except (KeyError, TypeError) as error:
@@ -161,6 +162,7 @@ def main(argv=None):
     parser.add_argument('--candidates', default=str(import_drafts.DEFAULT_OUT))
     parser.add_argument('--library-dir', default=str(placelib.PLACES_DIR))
     parser.add_argument('--replace', action='store_true', help='let an accept overwrite an entry that is already in the library')
+    parser.add_argument('--offline', action='store_true', help='allow a null location for the original six cities and categories if Amap lookup was not run')
     args = parser.parse_args(argv)
     table = Path(args.table or import_drafts.DEFAULT_REVIEW / f'{args.city}.review.csv')
     cand_path = Path(args.candidates) / f'{args.city}.cand.json'
@@ -171,7 +173,8 @@ def main(argv=None):
             doc = json.loads(cand_path.read_text(encoding='utf-8'))
         except ValueError as error:
             raise placelib.Invalid(f'{cand_path.name} is not valid JSON ({error})') from None
-        library, doc, edits, problems, replaced = apply(args.city, decisions, doc, library_path, args.reviewer, args.on, args.replace)
+        library, doc, edits, problems, replaced = apply(args.city, decisions, doc, library_path, args.reviewer, args.on,
+                                                       args.replace, offline=args.offline)
     except (placelib.Invalid, OSError, ValueError) as error:
         print(f'FAIL: {error}', file=sys.stderr)
         return 1

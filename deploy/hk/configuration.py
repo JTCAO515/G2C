@@ -19,7 +19,7 @@ from cj_api.local_run_context import LocalRunContext,load_run_context
 from cj_api.supabase_test_database import SupabaseTestDatabase
 from cj_strict_json import reject_duplicates
 from cj_trip.confirmation import ConfirmationSigner
-from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE
+from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
 from cj_usage.authorization_deadlines import deadline
 
 
@@ -69,6 +69,26 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
     'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON'})
 
+# 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
+# common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
+# value is written by this change. Each is registered ONLY for the role that reads it (see the table in the PR).
+# Unlike LIO_SWITCHES these are NOT part of the "already in os.environ" refusal below: while common.env still
+# carries a switch, registering it must not stop the api/worker container from starting. Once the switch is moved
+# into api.env/worker.env (after two releases, per the roster rule) the file value wins over any leftover
+# common.env copy, because os.environ.update(values) runs last. Anything not listed here is still refused.
+PERF_SWITCHES_API=frozenset({
+    'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
+    # #2196 later perf switches (#2224 #2225): names only.
+    'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
+    'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER'})
+PERF_SWITCHES_WORKER=frozenset({
+    'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
+    'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
+    # #2196 later perf switches (#2222 #2226 and this change): names only, still optional and off by default.
+    'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
+    'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
+    'CJ_GUARD_AMAP_OPEN_SECONDS'})
+
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
     """Docker receives only paths; secret bytes enter this process, not Config.Env."""
@@ -80,8 +100,9 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
                    NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES
                   if role=='worker' and file=='worker' else set())
-        allowed=names|optional
-        if any(name in os.environ for name in allowed):raise ValueError('persistent_container_secret_environment_refused')
+        perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
+        allowed=names|optional|perf
+        if any(name in os.environ for name in names|optional):raise ValueError('persistent_container_secret_environment_refused')
         descriptor=os.open(Path(root)/(file+'.env'),os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
         with os.fdopen(descriptor,'rb') as source:
             metadata=os.fstat(source.fileno())
@@ -159,17 +180,42 @@ def _worker_assembly_pair(key,worker,assembly_subjects,error):
     return assembly_subjects
 
 
-def demo_periods(context, now):
+def demo_chain(context):
+    """The original period, the first Demo period and the extension period, each a full run context.
+
+    Meter ledgers are keyed by their period, so the first Demo period ends at the fixed
+    ``DEMO_FIRST_END`` and only the extension period ends at ``DEMO_DEADLINE``.
+    """
     current=context.current
     meter=current.meter
     if meter.period_end!=int(DEADLINE.timestamp()):
         raise ValueError('original HK Demo Meter period required')
-    following=replace(context,current=replace(current,meter=replace(meter,
-        period_start=meter.period_end,period_end=int(DEMO_DEADLINE.timestamp()))),
+    first=replace(context,current=replace(current,meter=replace(meter,
+        period_start=meter.period_end,period_end=int(DEMO_FIRST_END.timestamp()))),
         history=(current,*context.history))
-    if meter.period_start<=now<meter.period_end:return context,following
-    if meter.period_end<=now<following.current.meter.period_end:return following,None
+    extension=replace(first,current=replace(first.current,meter=replace(first.current.meter,
+        period_start=int(DEMO_FIRST_END.timestamp()),period_end=int(DEMO_DEADLINE.timestamp()))),
+        history=(first.current,*first.history))
+    return context,first,extension
+
+
+def demo_periods(context, now):
+    """(active context, the one that follows it or None) for the wall-clock `now`."""
+    chain=demo_chain(context)
+    for index,period in enumerate(chain):
+        meter=period.current.meter
+        if meter.period_start<=now<meter.period_end:
+            return period,(chain[index+1] if index+1<len(chain) else None)
     raise ValueError('active HK Demo Meter period required')
+
+
+def demo_later_periods(context, now):
+    """Contexts after the next one (their ledgers are provisioned together with it)."""
+    chain=demo_chain(context)
+    index=next((i for i,period in enumerate(chain)
+                if period.current.meter.period_start<=now<period.current.meter.period_end),None)
+    if index is None:raise ValueError('active HK Demo Meter period required')
+    return tuple(chain[index+2:])
 
 
 def beta_subjects():
@@ -207,6 +253,8 @@ class Runtime:
     assembly_model_stream_subjects:frozenset=frozenset()
     demo_subjects:frozenset=frozenset()
     demo_next_context:LocalRunContext|None=None
+    demo_later_contexts:tuple=()
+    worker:bool=False
     _database:SupabaseTestDatabase|None=field(default=None,init=False)
 
     @classmethod
@@ -285,10 +333,13 @@ class Runtime:
         context=load_run_context(context_path,require_active=not demo_subjects)
         if context.version!='CJ-LOCAL-RUN@2':raise ValueError('registered_beta_run_context_required')
         next_context=None
-        if demo_subjects:context,next_context=demo_periods(context,datetime.now(timezone.utc).timestamp())
+        later=()
+        if demo_subjects:
+            now=datetime.now(timezone.utc).timestamp()
+            later=demo_later_periods(context,now);context,next_context=demo_periods(context,now)
         return cls(auth,context,context_path,descriptors,typed_memory,frozenset(subjects),memory_runtime,
                    typed_message_subjects,assembly_subjects,assembly_run_credential_subjects,assembly_model_stream_subjects,
-                   demo_subjects,next_context)
+                   demo_subjects,next_context,later,worker=worker)
 
     @property
     def planning_subjects(self):
@@ -303,15 +354,18 @@ class Runtime:
     def database(self):
         authorization()
         if self._database is None:
-            size=os.environ.get('CJ_BETA_DB_POOL_SIZE')
-            if size is not None and re.fullmatch('[1-8]',size) is None:
-                raise ValueError('bounded_beta_runtime_pool_required')
+            from cj_api.composition import CompositionUnavailable
+            from cj_api.supabase_test_database import parse_pool_size
+            # #2196: the worker may take its own (larger) pool; absent, both processes keep the shared size.
+            name='CJ_BETA_DB_POOL_SIZE_WORKER' if self.worker and 'CJ_BETA_DB_POOL_SIZE_WORKER' in os.environ else 'CJ_BETA_DB_POOL_SIZE'
+            try:pool_size=parse_pool_size(os.environ.get(name))
+            except CompositionUnavailable:raise ValueError('bounded_beta_runtime_pool_required') from None
             local=local_database_target()
             ca=None if local else os.environ['CJ_SUPABASE_CA_FILE']
             self._database=SupabaseTestDatabase(os.environ['CJ_SUPABASE_RUNTIME_URI'],ca,run_context=self.context,
                 travel_context=self.typed_memory is not None or self.memory_runtime is not None,
                 needs_context=bool(self.planning_subjects),transaction_guard=runtime_transaction,
-                pool_size=None if size is None else int(size),local_socket=local)
+                pool_size=pool_size,local_socket=local)
         return self._database
 
     def app(self):
@@ -357,7 +411,7 @@ class Runtime:
 
             def lio_memory_factory(boundary):
                 candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory)
-                return LioMemoryCards(candidates.collection,candidates.current)
+                return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
         lio_undo_sources=None
         if self.demo_subjects:
@@ -403,12 +457,14 @@ class Runtime:
             current_authorization(local_socket=local_database_target())
             require_environment()
 
+        lio_reads=lio_read_lease_paths()
+
         @app.middleware('http')
         async def retirement_lease(request,call_next):
             path=request.url.path
             if ((request.method=='POST' and path in ('/v1/messages','/v2/messages'))
                     or (request.method=='GET' and (path in ('/v1/run-events','/v2/run-events')
-                        or self.typed_memory is not None and path=='/v2/memories'))):
+                        or self.typed_memory is not None and path=='/v2/memories' or path in lio_reads))):
                 with permit_retirement_read_lease(database,require_current):
                     return await call_next(request)
             return await call_next(request)
@@ -418,6 +474,19 @@ class Runtime:
         if self._database is not None:self._database.close()
         for fd in self.descriptors:os.close(fd)
         self.descriptors.clear()
+
+
+LIO_READ_PATHS=frozenset({'/v1/lio/timeline','/v2/lio/timeline','/v3/lio/timeline','/v2/lio/messages','/v3/lio/messages'})
+
+
+def lio_read_lease_paths():
+    """CJ_LIO_READ_LEASE=1: the Lio read-only GETs join the existing retirement read lease (default off: none do).
+
+    Each admission check still reads the current retirement state; only the per-check connection is shared.
+    """
+    value=os.environ.get('CJ_LIO_READ_LEASE','0')
+    if value not in ('0','1'):raise ValueError('explicit_lio_read_lease_0_or_1_required')
+    return LIO_READ_PATHS if value=='1' else frozenset()
 
 
 def runtime_transaction(cursor):

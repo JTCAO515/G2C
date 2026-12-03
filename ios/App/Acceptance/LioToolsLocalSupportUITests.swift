@@ -1,6 +1,117 @@
 import XCTest
 
 @MainActor extension LioToolsUITests {
+    @objc func testRedesignShowCardsFlipAtFourEntrances() {
+        continueAfterFailure = false
+        let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
+        let base = ["--lio-preview", "--lio-tools-preview", "--lio-initial-tab", "tools",
+                    "--lio-taxi-preview", "--lio-return-hotel-preview", "--lio-tools-all-cards",
+                    "-lio.taxi.seen-guide.v1", "YES"]
+
+        func launch(_ enabled: Bool, language: String = "en", appearance: String = "dark") {
+            app.launchArguments = base + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance]
+                + (enabled ? ["--lio-rd-show-card"] : [])
+            app.launch()
+            XCTAssertTrue(app.buttons["lio.tools.show-cards"].waitForExistence(timeout: 8))
+        }
+        func tap(_ identifier: String) {
+            let button = app.buttons[identifier]
+            XCTAssertTrue(button.waitForExistence(timeout: 6), identifier)
+            for _ in 0..<12 where !button.isHittable { app.swipeUp() }
+            XCTAssertTrue(button.isHittable, identifier)
+            button.tap()
+        }
+        func screenshot(_ label: String) {
+            let capture = XCTAttachment(screenshot: app.screenshot())
+            capture.name = "ru-3-" + label
+            capture.lifetime = .keepAlways
+            add(capture)
+        }
+        let medicineSentence = "这是我平时用的药。请问有相同成分的吗？"
+        let pharmacyNote = "本卡只说明症状和需求，不是诊断。用药请遵医嘱、咨询药师。"
+        func flip(_ prefix: String, _ label: String, medicine: Bool = false) {
+            let original = app.staticTexts[prefix + ".name"]
+            XCTAssertTrue(original.waitForExistence(timeout: 6))
+            let sentence = original.label
+            if medicine {
+                XCTAssertEqual(sentence, "您好，" + medicineSentence)
+                screenshot(label + "-front")
+            }
+            tap(prefix + ".flip")
+            let bright = app.staticTexts[prefix + ".bright.name"]
+            XCTAssertTrue(bright.waitForExistence(timeout: 6))
+            screenshot(label)
+            XCTAssertEqual(bright.label, medicine ? medicineSentence : sentence)
+            if medicine {
+                let face = app.descendants(matching: .any).matching(identifier: prefix + ".bright").firstMatch
+                let greetings = face.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "您好"))
+                XCTAssertEqual(greetings.count, 1, greetings.allElementsBoundByIndex.map(\.label).joined(separator: " / "))
+                XCTAssertTrue(face.staticTexts[pharmacyNote].exists)
+            }
+            XCTAssertFalse(app.staticTexts[prefix + ".english"].exists)
+            XCTAssertFalse(app.buttons[prefix + ".done"].exists)
+            XCTAssertTrue(app.frame.contains(bright.frame))
+            bright.tap()
+            XCTAssertTrue(original.waitForExistence(timeout: 6))
+            XCTAssertEqual(original.label, sentence)
+            XCTAssertTrue(app.buttons[prefix + ".done"].exists)
+        }
+
+        launch(false)
+        tap("lio.tools.show-cards")
+        tap("lio.show-card.sameMedicine")
+        tap("lio.show-card.show")
+        let disabledTitle = app.staticTexts["lio.show-card.sheet.name"]
+        XCTAssertTrue(disabledTitle.waitForExistence(timeout: 6))
+        XCTAssertEqual(disabledTitle.label, "您好，" + medicineSentence)
+        XCTAssertFalse(app.buttons["lio.show-card.sheet.flip"].exists)
+        screenshot("off")
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.show-cards")
+        tap("lio.show-card.sameMedicine")
+        tap("lio.show-card.show")
+        flip("lio.show-card.sheet", "en-dark", medicine: true)
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.show-cards")
+        tap("lio.business.meeting")
+        let contact = app.textFields["lio.business.meeting.contact"]
+        XCTAssertTrue(contact.waitForExistence(timeout: 6))
+        contact.tap()
+        contact.typeText("广州某某贸易有限公司 李明")
+        tap("lio.business.meeting.show")
+        flip("lio.business.meeting.sheet", "meeting")
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.return-hotel")
+        tap("lio.return-hotel.driver")
+        flip("lio.return-hotel.driver-sign", "hotel")
+        app.terminate()
+
+        launch(true)
+        tap("lio.tools.taxi")
+        tap("lio.taxi.destination")
+        let location = app.buttons.containing(.staticText, identifier: "Summer Palace").firstMatch
+        XCTAssertTrue(location.waitForExistence(timeout: 6))
+        location.tap()
+        tap("lio.taxi.driver")
+        flip("lio.taxi.driver-card", "driver")
+        app.terminate()
+
+        for (language, appearance) in [("en", "light"), ("zh-Hans", "light"), ("zh-Hans", "dark")] {
+            launch(true, language: language, appearance: appearance)
+            tap("lio.tools.show-cards")
+            tap("lio.show-card.sameMedicine")
+            tap("lio.show-card.show")
+            flip("lio.show-card.sheet", "\(language)-\(appearance)", medicine: true)
+            app.terminate()
+        }
+    }
+
     @objc func testMedicalCardRequiresDisclosureAndCanBeShownAndCleared() throws {
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")

@@ -182,10 +182,12 @@ import Testing
         #expect(c.placeID == "pl_bj_jingshan" && c.coordinate == nil && canvas.isValid)
     }
 
-    @Test func productionKnowsNoPlaceSoPointsKeepOnlyNameAndPoint() {
+    @Test func anAbsentPlaceLibraryLeavesEachNameAndPoint() {
         #expect(LioNoPlaceLookup().match(name: "故宫博物院", city: "beijing") == nil)
-        #expect(LioPlaceLookups.standard.match(name: "故宫博物院", city: nil) == nil)
-        let canvas = LioTripCanvas(template: LioRoadbookTemplates.beijing(.chinese))
+        let repository = LioPlaceLookups.makeCanvasRepository(library: nil, arguments: ["app"], environment: [:])
+        let lookup = LioRepositoryPlaceLookup(repository: repository)
+        #expect(lookup.match(name: "故宫博物院", city: nil) == nil)
+        let canvas = LioTripCanvas(template: LioRoadbookTemplates.beijing(.chinese), lookup: lookup)
         #expect(canvas.days.flatMap(\.points).allSatisfy { $0.placeID == nil && $0.coordinate != nil })
     }
 

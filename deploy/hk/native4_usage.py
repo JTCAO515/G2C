@@ -32,7 +32,7 @@ def qualify(connection,runtime,subject,control,*,apply=False):
         raise ValueError('existing native MESSAGE profile required')
     contexts=[runtime.context]
     if subject in runtime.demo_subjects and runtime.demo_next_context is not None:
-        contexts.append(runtime.demo_next_context)
+        contexts.extend((runtime.demo_next_context,*runtime.demo_later_contexts))
     snapshots=[]
     for context in contexts:
         config=context.current.meter;account=ledger_scope_for(scope,config)

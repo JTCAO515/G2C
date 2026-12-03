@@ -105,6 +105,13 @@ class Transaction:
         self.service_sessions=service_sessions
         self._service_chats=set()
 
+    def pending_and_known(self, message_id):
+        """(this scope's unacknowledged deliveries, whether ``message_id`` was already accepted). Read only."""
+        self.cur.execute('SELECT count(*) FILTER (WHERE NOT acknowledged), coalesce(bool_or(message_id = %s), false) '
+                         'FROM cj_message_delivery WHERE scope = %s', (message_id, self.scope))
+        pending, known = self.cur.fetchone()
+        return int(pending), bool(known)
+
     def local_execution(self, message_id=None, run_id=None):
         # None is the domain repository seam, never installed by LocalDatabase.
         if self.local_run_mode is None: return False

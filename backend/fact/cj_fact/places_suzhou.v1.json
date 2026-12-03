@@ -1,0 +1,1962 @@
+{
+  "version": "g2c-places.1",
+  "city": "suzhou",
+  "places": [
+    {
+      "id": "pl_su_bicester_yangcheng",
+      "city": "suzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "比斯特苏州购物村",
+      "name_en": "Bicester Village Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州工业园区唯亭阳澄环路969号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": true,
+        "english_service": true,
+        "evidence": [
+          "https://jiangsu.chinatax.gov.cn/art/2025/5/13/art_22364_502978.html"
+        ]
+      },
+      "official_url": "https://sz.thebicestercollection.cn/contact-us",
+      "sources": [
+        "https://sz.thebicestercollection.cn/contact-us",
+        "https://www.suzhou.gov.cn/szsrmzf/bmzx/202604/2771c547bf6547fd8fd0861c3131b6b5.shtml",
+        "https://jiangsu.chinatax.gov.cn/art/2025/5/13/art_22364_502978.html",
+        "https://www.sipac.gov.cn/szgyyq/dthg202601/202601/382345d89c094b85aa00bbf88f511616.shtml",
+        "https://sz.thebicestercollection.cn/en/your-visit"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到阳澄湖半岛的购物村逛奥特莱斯店铺。",
+      "intro_short_en": "Browse outlet shops on the Yangcheng Lake peninsula.",
+      "intro_long_zh": "从阳澄环路969号进入，公共交通可查比斯特苏州购物村南门站。各店自定折扣和换货规则。",
+      "intro_long_en": "Use the entrance at 969 Yangcheng Ring Road. For buses, look up the South Gate stop. Discounts and returns vary by shop.",
+      "location": {
+        "gcj02": {
+          "lat": 31.379248,
+          "lng": 120.761188
+        },
+        "amap_id": "B0FFF3NK6F",
+        "amap_name": "比斯特苏州购物村",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "官网与高德同为阳澄环路969号，苏州交通部门确认新南门站名。 运营方当前公开到访页仅展示营业时间入口，缓存与其他近期牌示不同，具体时段暂留空。"
+      }
+    },
+    {
+      "id": "pl_su_canglangting",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "沧浪亭",
+      "name_en": "Canglang Pavilion",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "沧浪亭街3号",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201904/92cba6ca05a2451bb363c82895cc862e.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/sjwhyclm/201611/3463a6e6a4694335a3c1faf115718cae.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "3–10月07:30–17:30，17:00停止检票；11月至次年2月07:30–17:00，16:30停止检票；延时开放看当期公告。",
+      "hours_source": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "隔着水道先看园墙与长廊，再入园",
+      "intro_short_en": "The wall and corridor of this garden face a quiet canal",
+      "intro_long_zh": "隔着水道先看园墙与长廊，再入园。沿外墙走时可看看漏窗，走进园内又能从同一扇窗回望水边。",
+      "intro_long_en": "The wall and corridor of this garden face a quiet canal. Look through the openings from the outside, then see how they frame the canal from within.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.294656,
+          "lng": 120.625746
+        },
+        "amap_id": "B020001IYY",
+        "amap_name": "沧浪亭",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "苏州市府景区资料确认沧浪亭街3号，园林局列入日常开放，高德 exact 选中园林主体。 园林局原表将沧浪亭与留园、可园等列在同一常规时段组；2026暑期延长属另行安排。"
+      }
+    },
+    {
+      "id": "pl_su_eslite_suzhou_bookstore",
+      "city": "suzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "诚品生活苏州",
+      "name_en": "Eslite Spectrum Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州工业园区月廊街8号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://meet.eslite.com/tw/sc/store/201802200001"
+        ]
+      },
+      "official_url": "https://meet.eslite.com/tw/sc/store/201802200001",
+      "sources": [
+        "https://meet.eslite.com/tw/sc/store/201802200001",
+        "https://www.suzhou.gov.cn/szsrmzf/wtly/202604/ed452790d5d14467a8a7fbfbabbd4306.shtml",
+        "https://www.eslitecorp.com/eslite/branch.jsp?id=76&page_no=1&site_id=eslite_cn"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "bookstore",
+      "hours_zh": "10:00–22:00，临时调整以商场公告为准。",
+      "hours_source": "https://meet.eslite.com/tw/sc/store/201802200001",
+      "intro_short_zh": "在金鸡湖附近的诚品逛书店和文创店。",
+      "intro_short_en": "Browse books and stationery near Jinji Lake at Eslite Spectrum.",
+      "intro_long_zh": "到月廊街8号，沿楼层导览找书店和文创区。可与金鸡湖东岸行程一起安排。",
+      "intro_long_en": "At 8 Yuelang Street, follow the floor directory to the bookstore and design shops. Pair the stop with a walk on Jinji Lake’s east shore.",
+      "location": {
+        "gcj02": {
+          "lat": 31.321141,
+          "lng": 120.709887
+        },
+        "amap_id": "B0FFGCPUT3",
+        "amap_name": "诚品生活",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "诚品的门店页和苏州市公共文化中心名录均确认月廊街8号，高德为同址商场主体。 诚品运营方按苏州月廊街8号发布整座场馆营业时间；活动另排。"
+      }
+    },
+    {
+      "id": "pl_su_exp_kunshan_kunqu_theatre",
+      "city": "suzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "昆山当代昆剧院（梁辰鱼昆曲剧场）",
+      "name_en": "Kunqu at Liang Chenyu Theatre in Kunshan",
+      "aliases_zh": [
+        "昆山当代昆剧院"
+      ],
+      "aliases_en": [],
+      "address_zh": "昆山市前进中路321号昆山当代昆剧院",
+      "address_en": null,
+      "district_zh": "昆山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ks.gov.cn/kss/tsks/202409/4a40853fa3ba431c9cac5a9f1637e17a.shtml",
+          "https://www.suzhou.gov.cn/szsrmzf/wtly/202609/6ea9520e41054a4c9c7bf0290539cd50.shtml"
+        ]
+      },
+      "official_url": "https://www.ks.gov.cn/kss/tsks/202409/4a40853fa3ba431c9cac5a9f1637e17a.shtml",
+      "sources": [
+        "https://www.ks.gov.cn/kss/tsks/202409/4a40853fa3ba431c9cac5a9f1637e17a.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/wtly/202609/6ea9520e41054a4c9c7bf0290539cd50.shtml",
+        "https://www.ksrmtzx.com/news/detail/5266"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": "昆曲常规在周五晚、周六下午演出，具体时间按当日节目单。",
+      "hours_source": "https://www.ks.gov.cn/kss/tsks/202409/4a40853fa3ba431c9cac5a9f1637e17a.shtml",
+      "intro_short_zh": "到前进中路的梁辰鱼昆曲剧场看昆曲折子戏",
+      "intro_short_en": "See short scenes from Kunqu opera at Liang Chenyu Theatre in Kunshan",
+      "intro_long_zh": "到前进中路的梁辰鱼昆曲剧场看昆曲折子戏。购票前核对昆山当代昆剧院的当期节目单，入场后随场馆标识去剧场。",
+      "intro_long_en": "See short scenes from Kunqu opera at Liang Chenyu Theatre in Kunshan. Check the company’s current programme and follow signs inside the venue.",
+      "booking": "recommended",
+      "booking_channel_zh": "昆山当代昆剧院票务",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.382557,
+          "lng": 120.970777
+        },
+        "amap_id": "B0FFIBSZ8O",
+        "amap_name": "昆山当代昆剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "昆山市府介绍剧场在当代昆剧院内，市文旅有2026年场馆演出记录，院团发布地址前进中路321号。高德选院馆主体，排除南广场。 昆山市院团介绍明确梁辰鱼剧场常规昆曲演出日段，当日剧目和入场安排另查。"
+      }
+    },
+    {
+      "id": "pl_su_exp_su_biluochun_tasting",
+      "city": "suzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "中国洞庭山碧螺春茶博馆茶艺",
+      "name_en": "Biluochun Tea Experiences at Dongting Mountain Tea Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "吴中区金庭镇堂里村堂里198号，水月坞碧螺春茶文化园",
+      "address_en": null,
+      "district_zh": "吴中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://guozw.suzhou.gov.cn/gzw/szgz/202512/89c03451b84a401190b8113dc68409fa.shtml"
+        ]
+      },
+      "official_url": "https://guozw.suzhou.gov.cn/gzw/szgz/202512/89c03451b84a401190b8113dc68409fa.shtml",
+      "sources": [
+        "https://guozw.suzhou.gov.cn/gzw/szgz/202512/89c03451b84a401190b8113dc68409fa.shtml",
+        "https://ggzy.suzhou.gov.cn/jyxx/003034/003034003/20260909/b9b81238-3de6-4548-b121-b58a6fe671ba.html",
+        "https://www.suzhou.gov.cn/szsrmzf/dstx/202503/3cba4f72a54a4e5d89b4ca618aa85a49.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "tea",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到太湖西山的茶博馆看碧螺春，询问当期评茶或点茶课。",
+      "intro_short_en": "Visit the West Hill tea museum to learn about Biluochun and ask about tasting sessions.",
+      "intro_long_zh": "到金庭镇堂里村的茶文化园，先看制茶展陈，再问馆方可报名的评茶或宋式点茶课。体验时间和语言以馆方安排为准。",
+      "intro_long_en": "At the tea park in Tangli Village, start with the tea-making exhibits. Ask the museum about current tasting or whisked-tea classes and the language used.",
+      "booking": null,
+      "booking_channel_zh": "中国洞庭山碧螺春茶博馆现场及馆方安排",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.116295,
+          "lng": 120.25184
+        },
+        "amap_id": "B02001G6B0",
+        "amap_name": "中国洞庭山碧螺春茶博馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "所属农发集团公开确认茶博馆体验课，茶文化园运营单位资料列堂里198号，真实高德指西山堂里村同名茶博馆。 市国资委资料确认主题展陈和茶艺体验，活动是否可当日参加需先问场馆，暂无独立开放时段。"
+      }
+    },
+    {
+      "id": "pl_su_exp_su_shantang_boat",
+      "city": "suzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "山塘河夜游船",
+      "name_en": "Shantang Canal Night Boat",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市姑苏区山塘街白居易码头（白公祠东侧）",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeguang/202609/e247690defab4fa789a49d4b194bd997.shtml"
+        ]
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeguang/202609/e247690defab4fa789a49d4b194bd997.shtml",
+      "sources": [
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/yeguang/202609/e247690defab4fa789a49d4b194bd997.shtml",
+        "https://cgj.suzhou.gov.cn/srsz/sytp/202609/568c7c2067034d669271cd56e14e4810.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/cqty/202605/8dc90ea85aaa4b9bbd52f5a20e0724b3.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "boat_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从山塘街白居易码头上船，看两岸灯笼和石桥。",
+      "intro_short_en": "Board at Bai Juyi Pier to see lanterns and stone bridges along the canal.",
+      "intro_long_zh": "到白居易码头先问当晚是否发船、船线及停靠点。乘船后可沿河辨认石桥、临水民居和灯笼。",
+      "intro_long_en": "Ask at Bai Juyi Pier about that evening’s departures, route and stops. From the boat, look for stone bridges, waterfront homes and lanterns.",
+      "booking": null,
+      "booking_channel_zh": "白居易码头官方售票处，查当日夜航",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.315316,
+          "lng": 120.604131
+        },
+        "amap_id": "B0IB27T8N8",
+        "amap_name": "山塘街白居易码头游船",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。苏州市旅游咨询中心2026年明确白居易码头可搭夜游船，高德点不变。船票与开放式街区分开。官方资料未要求统一提前预约，保留当日码头售票及班次指引。"
+      }
+    },
+    {
+      "id": "pl_su_exp_su_taihuxue_crafts",
+      "city": "suzhou",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "吴江太湖雪蚕桑文化园手作",
+      "name_en": "Silk and Cocoon Crafts at Taihuxue Cultural Park",
+      "aliases_zh": [
+        "太湖雪蚕桑文化园"
+      ],
+      "aliases_en": [],
+      "address_zh": "吴江区震泽镇三扇村太湖雪蚕桑文化园",
+      "address_en": "Taihuxue Silk and Mulberry Park, Sanshan Village, Zhenze, Wujiang District",
+      "district_zh": "吴江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.wujiang.gov.cn/zgwj/bmdt/202604/c519e92b91604023a693087663198835.shtml"
+        ]
+      },
+      "official_url": "https://www.wujiang.gov.cn/zgwj/bmdt/202604/c519e92b91604023a693087663198835.shtml",
+      "sources": [
+        "https://www.wujiang.gov.cn/zgwj/bmdt/202604/c519e92b91604023a693087663198835.shtml",
+        "https://szql.suzhou.gov.cn/szsql/szshqwhjljd/202301/d4cff8a4fb2e4057b92a7208c7bfda47.shtml",
+        "https://www.wujiang.gov.cn/zgwj/whjj/202604/670898ee5b924717a2f9e1013f49b26f.shtml",
+        "https://www.wujiang.gov.cn/zgwj/tpxw/202511/25764e9b6e774c14b608fec2cfa5247d.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "workshop",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在震泽看蚕茧怎样变成丝，选一项蚕茧手作。",
+      "intro_short_en": "See how cocoons become silk in Zhenze and ask about hands-on crafts.",
+      "intro_long_zh": "先看蚕桑展陈和缫丝，再向园方询问当天是否可做蚕茧手作。活蚕、采桑果等户外项目随季节变化。",
+      "intro_long_en": "Start with the exhibits on silkworms and silk reeling, then ask which cocoon crafts are available. Live silkworms and mulberry picking depend on the season.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 30.935922,
+          "lng": 120.500365
+        },
+        "amap_id": "B0FFHQBG4S",
+        "amap_name": "太湖雪蚕桑文化园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。吴江区外办记录法国师生到访同一文化园，吴江文旅与苏州侨联确认体验项目。区政府确认太湖雪农文旅点在三扇村；高德 B0FFHQBG4S 同名同村。课程视当天安排，无固定语言或价格。"
+      }
+    },
+    {
+      "id": "pl_su_huanxiu",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "环秀山庄",
+      "name_en": "Mountain Villa with Embracing Beauty",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "姑苏区景德路274号",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://ylj.suzhou.gov.cn/szsylj/gzdt3/202412/88975005cd364db1a98dbcc0a44cc97d.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/gzdt3/202412/88975005cd364db1a98dbcc0a44cc97d.shtml",
+        "https://visitsz.wglj.suzhou.com.cn/news-detail.aspx?id=3013",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "3–10月07:30–17:30，17:00停止检票；11月至次年2月07:30–17:00，16:30停止检票；延时开放看当期公告。",
+      "hours_source": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在景德路的小园里看石山怎样围出山谷",
+      "intro_short_en": "See how stone forms a miniature ravine in a small garden on Jingde Road",
+      "intro_long_zh": "在景德路的小园里看石山怎样围出山谷。沿允许通行的园路走，观察峰石、洞壑和水面的布局。",
+      "intro_long_en": "See how stone forms a miniature ravine in a small garden on Jingde Road. Follow open paths to compare the rock peaks, hollows and water.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.310945,
+          "lng": 120.613522
+        },
+        "amap_id": "B02000ISHS",
+        "amap_name": "环秀山庄",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园林局确认景德路274号及假山科普区与遗产本体共同开放，2026文旅更新有营业记录。高德 exact 为园林主体。 园林局原表列环秀山庄在拙政园管理处时段组，按常态时段；现场假山区视管控开放。"
+      }
+    },
+    {
+      "id": "pl_su_huixianglou_beiju",
+      "city": "suzhou",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "回香楼清真餐厅",
+      "name_en": "Huixianglou Halal Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区北局二弄20号",
+      "address_en": "20 Beiju Ernong, Gusu District, Suzhou",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml"
+        ]
+      },
+      "official_url": "https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml",
+      "sources": [
+        "https://mzzjswj.suzhou.gov.cn/zjj/sxqdt/202308/4c1c0c5a5e524be8b492ca27c3a0dbc9.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "苏州市民族宗教事务局按观前商圈的清真餐厅介绍该实体。",
+      "subcategory": "halal",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在观前商圈北局二弄找这家清真餐厅。",
+      "intro_short_en": "Find this halal restaurant on Beiju Lane 2 near Guanqian.",
+      "intro_long_zh": "从观前商圈走到北局二弄20号，按清真招牌找回香楼。可以先请店员确认菜单和配料。",
+      "intro_long_en": "Walk to 20 Beiju Lane 2 near Guanqian and look for the restaurant’s halal sign. Ask staff about the menu and ingredients.",
+      "cuisine_zh": "清真菜、苏式鱼菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": true,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.309343,
+          "lng": 120.624264
+        },
+        "amap_id": "B0FFFCODIG",
+        "amap_name": "回香楼清真餐厅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "苏州市民族宗教事务局直接确认该家观前商圈清真餐厅；真实高德同名列北局二弄20号。移除媒体美食榜与无一手依据的菜品、参考价格。"
+      }
+    },
+    {
+      "id": "pl_su_huqiu",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "虎丘山风景名胜区",
+      "name_en": "Tiger Hill Scenic Area",
+      "aliases_zh": [
+        "虎丘山风景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "姑苏区虎丘山门内8号（南侧由山塘街前往）",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://ylj.suzhou.gov.cn/szsylj/fjmsq/201912/3ee3f5ee803240e0b2ae2feafa95173e.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/fjmsq/201912/3ee3f5ee803240e0b2ae2feafa95173e.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202606/595d9049563c41e290ceb8daac0aa903.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官方价目有旺季70元和淡季60元。",
+      "subcategory": "history",
+      "hours_zh": "5–10月 07:30–18:00，17:30 停止检票；11月至次年4月 07:30–17:30，17:00 停止检票。",
+      "hours_source": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿虎丘山路走向云岩寺塔，途中可看剑池",
+      "intro_short_en": "Follow the path up Tiger Hill past Sword Pool toward Yunyan Temple Pagoda",
+      "intro_long_zh": "沿虎丘山路走向云岩寺塔，途中可看剑池。由山塘街一侧进景区，登坡时给台阶和观景停留留出时间。",
+      "intro_long_en": "Follow the path up Tiger Hill past Sword Pool toward Yunyan Temple Pagoda. Enter from the Shantang Street side for a walk with steps and places to pause.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.334584,
+          "lng": 120.580016
+        },
+        "amap_id": "B020001DMQ",
+        "amap_name": "虎丘山风景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园林局和文旅名录给出虎丘山门及临山塘街路线，2026有日游记录。以正式景区别名取高德主体，排除谷地子景点和检票处。"
+      }
+    },
+    {
+      "id": "pl_su_keyuan",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "可园",
+      "name_en": "Ke Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "姑苏区人民路48号（近沧浪亭）",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://ylj.suzhou.gov.cn/szsylj/ylml/201901/51928453a0ad41359203d86db25a8ff5.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/ylml/201901/51928453a0ad41359203d86db25a8ff5.shtml",
+        "https://www.suzhou.gov.cn/szyljs/gzdt/202606/afc5b3809d8249b5a4edd40f73814cbd.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": "3–10月07:30–17:30，17:00停止检票；11月至次年2月07:30–17:00，16:30停止检票；延时开放看当期公告。",
+      "hours_source": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在沧浪亭对面的书院园林看池水和廊屋",
+      "intro_short_en": "See the pond and covered walks in a former academy garden near Canglang Pavilion",
+      "intro_long_zh": "在沧浪亭对面的书院园林看池水和廊屋。可沿水边看不同角度下的书院建筑和园景。",
+      "intro_long_en": "See the pond and covered walks in this academy garden near Canglang Pavilion. Walk along the water to see how the buildings frame the garden.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.295432,
+          "lng": 120.625003
+        },
+        "amap_id": "B02000JDWI",
+        "amap_name": "可园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "苏州市园林局的园林名录、市政府园林开放信息和同局季节开放原表确认可园地址及开放时段。实测高德为同名园林的点位。"
+      }
+    },
+    {
+      "id": "pl_su_kunshannan",
+      "city": "suzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "昆山南站",
+      "name_en": "Kunshan South Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市昆山市创业路南昆山南站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.suzhou.gov.cn/szsrmzf/jtcx/202605/f73cad87c1a8441cbdd7a546876a6756.shtml",
+      "sources": [
+        "https://www.suzhou.gov.cn/szsrmzf/jtcx/202605/f73cad87c1a8441cbdd7a546876a6756.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/szyw/202412/f8fada83c29744e6b2d21d8c902d53e5.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站后可按指引到公交候车区，也有出租车和网约车分区。"
+      ],
+      "to_city_en": [
+        "After leaving the station, follow signs for buses, taxis or app-based rides."
+      ],
+      "foreigner_tips_zh": [
+        "昆山南站服务苏州市下辖的昆山市。请核对车票上的「昆山南」，再选择当地住宿或接驳路线。",
+        "乘车请携带购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Kunshan South serves the Kunshan area within Suzhou municipality. Check for 昆山南 on your ticket before planning local transport.",
+        "Bring the original passport used to book your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.352682,
+          "lng": 120.950113
+        },
+        "amap_id": "B020016FSS",
+        "amap_name": "昆山南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府交通资料和高德 exact 均指昆山市的南站铁路客运枢纽。"
+      }
+    },
+    {
+      "id": "pl_su_liuyuan",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "留园",
+      "name_en": "Lingering Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区留园路338号",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/b7c0f2058c75498c9ecbacf234e25b08.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202607/b227d3fe322a4df686a55eeba69b30c6.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官方公布的成人门票为旺季55元，淡季45元。",
+      "subcategory": "history",
+      "hours_zh": "3–10月 07:30–17:30，17:00 停止检票；11月至次年2月 07:30–17:00，16:30 停止检票；节假日另行公告。",
+      "hours_source": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "长廊穿过小院，再进入开阔水景",
+      "intro_short_en": "Long corridors lead through small courts into an open waterside garden",
+      "intro_long_zh": "长廊穿过小院，再进入开阔水景。入口一带的转折较多，可以留心窗洞怎样逐层露出园中景物。",
+      "intro_long_en": "Long corridors lead through small courts into an open waterside garden. Watch how openings along the entrance route reveal the garden a little at a time.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.315369,
+          "lng": 120.59226
+        },
+        "amap_id": "B02000IFFA",
+        "amap_name": "留园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园林局留园资料及市府开放公告核到留园路338号，高德 exact 同址。"
+      }
+    },
+    {
+      "id": "pl_su_ouyuan",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "耦园",
+      "name_en": "Couple's Retreat Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "姑苏区仓街小新桥巷6号",
+      "address_en": "6 Xiaoxinqiao Lane, Gusu District",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从小新桥巷进园，看老宅东西两侧的园景。",
+      "intro_short_en": "Enter from Xiaoxinqiao Lane and explore the gardens on either side of the old house.",
+      "intro_long_zh": "耦园的住宅夹在东园与西园之间。从小新桥巷进门，沿廊走到临河一侧，可把庭院与水巷连着看。",
+      "intro_long_en": "The old residence sits between two gardens. Enter from Xiaoxinqiao Lane and follow the covered walkways toward the canal to see how the house and courtyards sit beside the water.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.31623,
+          "lng": 120.63835
+        },
+        "amap_id": "B0FFF5U2QK",
+        "amap_name": "耦园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。园林和绿化管理局与市文旅局均列小新桥巷6号，并有园方公布的参观价目；高德 B0FFF5U2QK 同名同门牌。未确定当前预约和当日开放时段。"
+      }
+    },
+    {
+      "id": "pl_su_service_1a620bddde5e",
+      "city": "suzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行苏州民治路支行",
+      "name_en": "Bank of China Suzhou Minzhi Road Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市公园路80号",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/542/547/index_124_1.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/542/547/index_124_1.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到公园路80号中行柜台，带护照。",
+      "intro_short_en": "Bring your passport to the branch counter at 80 Gongyuan Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "可办理个人外币现钞兑换，币种先向网点核对。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.303595,
+          "lng": 120.629515
+        },
+        "amap_id": "B02000ICT5",
+        "amap_name": "中国银行(苏州民治路支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行现行网点和高德 exact 同指公园路80号，银行现钞兑换指南说明外宾可持护照办理。"
+      }
+    },
+    {
+      "id": "pl_su_service_5fe8578a4f97",
+      "city": "suzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "昆山市旅游咨询服务中心",
+      "name_en": "Kunshan Tourist Information Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市昆山市玉山镇集街100号",
+      "address_en": null,
+      "district_zh": "昆山市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+      "sources": [
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/wtly/202601/ad56dd5fa36c4025a49059144dc90c9a.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": "08:30–16:30",
+      "hours_source": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+      "intro_short_zh": "文旅咨询及资料取阅。",
+      "intro_short_en": "Get tourist information and on-site assistance.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "文旅咨询及资料取阅。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.379869,
+          "lng": 120.963077
+        },
+        "amap_id": "B0FFHFQ8WZ",
+        "amap_name": "昆山市旅游咨询服务中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "文旅局服务名录和高德 exact 同为昆山市玉山镇集街100号，2026年市府资料仍列该中心办理游客服务。"
+      }
+    },
+    {
+      "id": "pl_su_service_a96ed6915af9",
+      "city": "suzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "苏州旅游咨询凤凰街中心站",
+      "name_en": "Suzhou Visitor Information Center – Fenghuang Street",
+      "aliases_zh": [
+        "苏州市旅游咨询中心(凤凰街中心站)"
+      ],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区凤凰街276号",
+      "address_en": "276 Fenghuang Street, Gusu District",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+      "sources": [
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在定慧寺巷口问古城路线，也可寄存行李。",
+      "intro_short_en": "Stop by the Dinghuisi Lane corner for old-town directions or luggage storage.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅行咨询、路线规划、预约指引、资料取阅、行李寄存",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.306293,
+          "lng": 120.632326
+        },
+        "amap_id": "B02001HDDU",
+        "amap_name": "苏州市旅游咨询中心(凤凰街中心站)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。市文旅名录列凤凰街276号及旅行咨询、寄存，市旅游咨询中心2026年国庆公告确认运营。高德 B02001HDDU 同一分点、同门牌。"
+      }
+    },
+    {
+      "id": "pl_su_service_bab167c20ba9",
+      "city": "suzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "苏州旅游咨询东北街中心站",
+      "name_en": "Suzhou Visitor Information Center – Dongbei Street",
+      "aliases_zh": [
+        "苏州市旅游咨询中心(东北街中心站)"
+      ],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区东北街231号",
+      "address_en": "231 Dongbei Street, Gusu District",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+      "sources": [
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在东北街领地图，问园林预约，也可寄存行李。",
+      "intro_short_en": "Pick up a map, ask about garden reservations, or leave luggage on Dongbei Street.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "旅行咨询、路线规划、预约指引、资料取阅、行李寄存",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.322607,
+          "lng": 120.628313
+        },
+        "amap_id": "B0FFFCOMKN",
+        "amap_name": "苏州市旅游咨询中心(东北街中心站)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。市文旅名录和市旅游咨询中心2026年国庆公告可相互印证。高德 B0FFFCOMKN 同一分点，同东北街231号。季节与假日开门时间不同，结构化时段留空。"
+      }
+    },
+    {
+      "id": "pl_su_service_ca00ecd540d5",
+      "city": "suzhou",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "苏州旅游咨询十全街中心站",
+      "name_en": "Suzhou Visitor Information Center – Shiquan Street",
+      "aliases_zh": [
+        "苏州市旅游咨询中心(十全街中心站)"
+      ],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区阔家头巷26号",
+      "address_en": "26 Kuojiatou Lane, Gusu District",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": [
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+          "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
+        ]
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+      "sources": [
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/gzdt/202610/fa6fbe1310cc4897a5f28e7ac02618be.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到沈德潜故居的咨询站问路线、景点预约和寄存。",
+      "intro_short_en": "Ask about sights or store bags at Shen Deqian’s former residence.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "多语种旅游咨询、路线规划、预约指引、资料取阅、行李寄存",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.297701,
+          "lng": 120.63298
+        },
+        "amap_id": "B0KGOULIPY",
+        "amap_name": "苏州市旅游咨询中心(十全街中心站)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。市文旅名录列阔家头巷26号，2026年国庆公告确认沈德潜故居就是该咨询中心。高德 B0KGOULIPY 同名，描述为故居内南侧，等同同一分点。"
+      }
+    },
+    {
+      "id": "pl_su_shangrila_shishan",
+      "city": "suzhou",
+      "category": "hotel",
+      "tier": "main",
+      "name_zh": "苏州香格里拉",
+      "name_en": "Shangri-La Suzhou",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州高新区塔园路168号",
+      "address_en": null,
+      "district_zh": "虎丘区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.shangri-la.com/suzhou/shangrila/"
+        ]
+      },
+      "official_url": "https://www.shangri-la.com/suzhou/shangrila/",
+      "sources": [
+        "https://www.shangri-la.com/suzhou/shangrila/",
+        "https://www.shangri-la.com/cn/suzhou/shangrila/about/local-guide/",
+        "https://www.shangri-la.com/cn/shangrila/city/suzhou/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "2026-12-02 核对品牌官网城市房源，官网参考起价人民币643元每晚。单笔价格按入住日期、房型和优惠资格变化。",
+      "subcategory": "international_brand",
+      "intro_short_zh": "住狮山塔园路，走访苏州博物馆西馆时可以从这里出发。",
+      "intro_short_en": "A Shishan base on Tayuan Road for visiting the Suzhou Museum West branch.",
+      "intro_long_zh": "酒店在塔园路168号。适合安排狮山和苏州博物馆西馆，出门时可请前台确认当天路线。",
+      "intro_long_en": "The hotel is at 168 Tayuan Road. Use this branch for Shishan and Suzhou Museum West, and ask the desk about the route before leaving.",
+      "star": null,
+      "price_band": "500-1000",
+      "hotel_class": "luxury",
+      "accepts_foreigners": true,
+      "foreign_service": {
+        "english_front_desk": null,
+        "foreign_guest_share": null,
+        "foreign_guest_experience": null,
+        "international_brand": "Shangri-La",
+        "evidence_zh": "Shangri-La 的英文物业页公开提供同一酒店的抵达、入住及直订信息。",
+        "evidence": [
+          "https://www.shangri-la.com/suzhou/shangrila/"
+        ]
+      },
+      "location": {
+        "gcj02": {
+          "lat": 31.292433,
+          "lng": 120.558877
+        },
+        "amap_id": "B020001UM1",
+        "amap_name": "苏州香格里拉大酒店",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "酒店官方到店页与高德 close 的酒店本体门牌一致；同一物业有英文入住指导和官网直订。品牌官网城市房源参考起价人民币643元每晚。"
+      }
+    },
+    {
+      "id": "pl_su_shizilin",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "狮子林",
+      "name_en": "Lion Grove Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区园林路23号",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/767dcf47765b40549969f1a6989c689c.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202607/b227d3fe322a4df686a55eeba69b30c6.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官方公布的成人门票为旺季40元，淡季30元。",
+      "subcategory": "history",
+      "hours_zh": "3–10月 07:30–17:30，17:00 停止检票；11月至次年2月 07:30–17:00，16:30 停止检票；节假日另行公告。",
+      "hours_source": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "太湖石叠成高低错落的假山",
+      "intro_short_en": "Tall limestone rockeries form the focus of this classical garden",
+      "intro_long_zh": "太湖石叠成高低错落的假山。假山洞道有窄处和台阶，也可沿池边从外面看石峰的轮廓。",
+      "intro_long_en": "Tall limestone rockeries form the focus of this classical garden. The rockery has tight passages and steps. For an easier visit, look at the formations from across the pond.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.321068,
+          "lng": 120.629095
+        },
+        "amap_id": "B020001B0C",
+        "amap_name": "狮子林",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅名录与高德 exact 均指园林路23号狮子林。"
+      }
+    },
+    {
+      "id": "pl_su_shuangta_market_shop",
+      "city": "suzhou",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "双塔市集",
+      "name_en": "Shuangta Market",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "姑苏区定慧寺巷与石匠弄交叉口，石匠弄2号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml"
+        ]
+      },
+      "official_url": "https://www.gusu.gov.cn/gsq/fhgs/202604/a0e9605d52a849ee8163697e721823fb.shtml",
+      "sources": [
+        "https://www.gusu.gov.cn/gsq/fhgs/202604/a0e9605d52a849ee8163697e721823fb.shtml",
+        "https://www.suzhou.gov.cn/gsbdbwlyjc/ygou/202008/94234b8d2109402b9d17222712494b7a.shtml",
+        "https://zfcjj.suzhou.gov.cn/szszjj/gzdt/202309/de4fa992b3fe4bdb97cf6ddfb4a614f2.shtml",
+        "https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "market",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在双塔市集逛菜摊、熟食铺和小店。",
+      "intro_short_en": "Browse produce, cooked snacks and small shops at Shuangta Market.",
+      "intro_long_zh": "从定慧寺巷走到石匠弄，在双塔旁找市集入口。逛老城时可以顺路在熟食铺买点小吃。",
+      "intro_long_en": "Walk through Dinghuisi Lane to Shijiang Lane and look for the market near the Twin Pagodas. It is an easy stop for snacks in the old town.",
+      "location": {
+        "gcj02": {
+          "lat": 31.30684,
+          "lng": 120.635401
+        },
+        "amap_id": "B0FFFCVMQA",
+        "amap_name": "双塔市集",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "姑苏区双塔街道2026文章确认罗汉院双塔旁的双塔市集，市文旅局购物指南、市住建局更新案例和市府英文老城市场页均对应本地点。真实高德同名市场和同入口一带。"
+      }
+    },
+    {
+      "id": "pl_su_suzhou_bowuguan",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "苏州博物馆本馆",
+      "name_en": "Suzhou Museum, Main Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区东北街204号",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.szmuseum.com/",
+      "sources": [
+        "https://www.szmuseum.com/",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/yebo/202609/8dee494a6a564f64bfaef77cc1f84f17.shtml",
+        "https://www.szmuseum.com/Other/ReservationTip",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/3c3c5288f66d4d91859d80abe1d6e30e.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202607/b227d3fe322a4df686a55eeba69b30c6.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.szmuseum.com/Other/ReservationTip",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "苏州博物馆官网、官方微信公众号或苏州博物馆全预约微信小程序",
+        "booking_url": "https://www.szmuseum.com/Other/ReservationTip"
+      },
+      "intro_short_zh": "白墙灰线的馆舍里看苏州文物与园景",
+      "intro_short_en": "White walls and grey rooflines frame Suzhou artifacts and garden views",
+      "intro_long_zh": "白墙灰线的馆舍里看苏州文物与园景。入口靠近拙政园，但两处各有参观安排。馆内可以把展厅和中庭分开停留。",
+      "intro_long_en": "White walls and grey rooflines frame Suzhou artifacts and garden views. The entrance is near the Humble Administrator's Garden, with separate access arrangements. Allow time for both the galleries and the courtyard.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.322948,
+          "lng": 120.627856
+        },
+        "amap_id": "B020001285",
+        "amap_name": "苏州博物馆(本馆)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府参观公告和高德 exact 均指东北街204号本馆，预约可用本人护照。"
+      }
+    },
+    {
+      "id": "pl_su_suzhou_bowuguan_xi",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "苏州博物馆西馆",
+      "name_en": "Suzhou Museum, West Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市高新区长江路399号",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.szmuseum.com/",
+      "sources": [
+        "https://www.szmuseum.com/",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202606/4400419e8737429bb7c000f4198b5834.shtml",
+        "https://www.szmuseum.com/Other/ReservationTip",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/3c3c5288f66d4d91859d80abe1d6e30e.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202607/b227d3fe322a4df686a55eeba69b30c6.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.szmuseum.com/Other/ReservationTip",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "西馆空间宽敞，可看不同主题的展厅",
+      "intro_short_en": "The west branch offers large rooms for exhibitions on several themes",
+      "intro_long_zh": "西馆空间宽敞，可看不同主题的展厅。查看当天开放的展区，再选适合同行者的主题。它与东北街本馆分开，出发前认准地址。",
+      "intro_long_en": "The west branch offers large rooms for exhibitions on several themes. Check which exhibitions are open and choose a theme. This is a different destination from the main museum on Dongbei Street.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.289366,
+          "lng": 120.548055
+        },
+        "amap_id": "B0FFJWJ0NG",
+        "amap_name": "苏州博物馆西馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府参观公告和高德 exact 均指长江路399号西馆，区分本馆。"
+      }
+    },
+    {
+      "id": "pl_su_suzhoubei",
+      "city": "suzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "苏州北站",
+      "name_en": "Suzhou North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市相城区城通路苏州北站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.suzhou.gov.cn/szsrmzf/jtcx/202602/7c6eb0f8ac504deea3be6209b981d38c.shtml",
+      "sources": [
+        "https://www.suzhou.gov.cn/szsrmzf/jtcx/202602/7c6eb0f8ac504deea3be6209b981d38c.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202601/74a91e5b239d4f41ae3ed095e59add23.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "搭地铁2号线进城，找「高铁苏州北站」标识。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 2 into the city from the stop marked Suzhou North Railway Station."
+      ],
+      "foreigner_tips_zh": [
+        "把「苏州北站」出示给司机，并核对车票上的「苏州北」。",
+        "乘车请携带购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Show 苏州北站 to your driver and confirm your ticket says 苏州北.",
+        "Bring the original passport used to book your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.421546,
+          "lng": 120.644306
+        },
+        "amap_id": "B020015V08",
+        "amap_name": "苏州北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通指南确认苏州北客运站与地铁2号线，高德 exact 匹配城通路上的铁路站。"
+      }
+    },
+    {
+      "id": "pl_su_suzhounan",
+      "city": "suzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "苏州南站",
+      "name_en": "Suzhou South Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市吴江区黎里镇黎川路苏州南站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202603/45d7621c460e486a86f618fe4ff3e3cc.shtml",
+      "sources": [
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202603/45d7621c460e486a86f618fe4ff3e3cc.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/szyw/202412/f8fada83c29744e6b2d21d8c902d53e5.shtml",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://www.suzhou.gov.cn/szsrmzf/szyw/202405/d1c42cfd28e7494aaf524025772eb7fc.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "可查苏州南站往返工业园区的定制客运班车，线路有奥体中心和圆融天幕街等站点。",
+        "购票前核对当天服务和上下车方向。"
+      ],
+      "to_city_en": [
+        "Check the dedicated coach between Suzhou South and the Industrial Park. Its stops include Suzhou Olympic Sports Centre and Harmony Times Square.",
+        "Check the service and boarding direction for your travel day."
+      ],
+      "foreigner_tips_zh": [
+        "车票写「苏州南」时，导航选「苏州南站」。",
+        "乘车请携带购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "For a ticket that says 苏州南, use Suzhou South Railway Station in your map app.",
+        "Bring the original passport used to book your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.062892,
+          "lng": 120.799458
+        },
+        "amap_id": "B0G1RA0HZI",
+        "amap_name": "苏州南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府资料确认吴江黎里南站和旅客接驳，高德 exact 选中黎川路同名铁路站。"
+      }
+    },
+    {
+      "id": "pl_su_suzhouxinqu",
+      "city": "suzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "苏州新区站",
+      "name_en": "Suzhou New District Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市高新区城际路苏州新区站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.suzhou.gov.cn/szsrmzf/jtcx/202602/7c6eb0f8ac504deea3be6209b981d38c.shtml",
+      "sources": [
+        "https://www.suzhou.gov.cn/szsrmzf/jtcx/202602/7c6eb0f8ac504deea3be6209b981d38c.shtml",
+        "https://www.suzhou.gov.cn/678ktzt/gdjtgzdt/202407/cff057bec92345f1886867fe4b64b494.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/szyw/202412/f8fada83c29744e6b2d21d8c902d53e5.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "换乘地铁3号线或6号线，按「苏州新区火车站」指引。"
+      ],
+      "to_city_en": [
+        "Follow the New District Railway Station signs for Metro Line 3 or 6."
+      ],
+      "foreigner_tips_zh": [
+        "司机看中文可用「苏州新区站」，票面站名含「新区」。",
+        "乘车请携带购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Show your driver 苏州新区站 and check for 新区 in the station name on your ticket.",
+        "Bring the original passport used to book your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.372297,
+          "lng": 120.525082
+        },
+        "amap_id": "B02000JR83",
+        "amap_name": "苏州新区站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "苏州交通指南确认新区站与地铁3、6号线，高德 exact 选中城际路同名铁路站。"
+      }
+    },
+    {
+      "id": "pl_su_suzhouyuanqu",
+      "city": "suzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "苏州园区站",
+      "name_en": "Suzhou Industrial Park Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州工业园区唯亭街道至和西路苏州园区站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.suzhou.gov.cn/szsrmzf/jtcx/202602/7c6eb0f8ac504deea3be6209b981d38c.shtml",
+      "sources": [
+        "https://www.suzhou.gov.cn/szsrmzf/jtcx/202602/7c6eb0f8ac504deea3be6209b981d38c.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/szyw/202412/f8fada83c29744e6b2d21d8c902d53e5.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "铁路园区站与地铁3号线和8号线接驳。"
+      ],
+      "to_city_en": [
+        "Transfer to Metro Line 3 or 8 from Suzhou Industrial Park Railway Station."
+      ],
+      "foreigner_tips_zh": [
+        "查车票常用站名「苏州园区」。出发前确认导航点是铁路车站。",
+        "乘车请携带购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "Look for 苏州园区 on the ticket and choose the railway station when navigating.",
+        "Bring the original passport used to book your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.341215,
+          "lng": 120.711549
+        },
+        "amap_id": "B02000K28P",
+        "amap_name": "苏州园区站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "苏州官方换乘指南和高德 exact 对应园区铁路站，可按指示换乘地铁3、8号线。"
+      }
+    },
+    {
+      "id": "pl_su_suzhouzhan",
+      "city": "suzhou",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "苏州站",
+      "name_en": "Suzhou Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "江苏省苏州市姑苏区苏站路苏州站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/568a4eac0636443c968cfc195b9a3e29.shtml",
+      "sources": [
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/568a4eac0636443c968cfc195b9a3e29.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/jtcx/202602/7c6eb0f8ac504deea3be6209b981d38c.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "站内可换乘地铁2号线和4号线。",
+        "去山塘街可搭2号线。去观前街可搭4号线到察院场。"
+      ],
+      "to_city_en": [
+        "Use Metro Lines 2 or 4 from the railway station.",
+        "Take Line 2 for Shantang Street. Take Line 4 to Chayuanchang for Guanqian Street."
+      ],
+      "foreigner_tips_zh": [
+        "车票若写「苏州」，导航用「苏州站」。接送前确认南、北广场。",
+        "乘车请携带购票时使用的护照原件。"
+      ],
+      "foreigner_tips_en": [
+        "If your ticket says 苏州, navigate to Suzhou Railway Station and check which plaza your pickup uses.",
+        "Bring the original passport used to book your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 31.329683,
+          "lng": 120.61087
+        },
+        "amap_id": "B0200172JB",
+        "amap_name": "苏州站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市交通指南确认苏州站客运枢纽及地铁2、4号线，高德 exact 为苏站路铁路客运站。"
+      }
+    },
+    {
+      "id": "pl_su_wuwenhua_bowuguan",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "吴文化博物馆",
+      "name_en": "Museum of Wu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "澹台街9号",
+      "address_en": null,
+      "district_zh": "吴中区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.wuzhongmuseum.com/en/",
+      "sources": [
+        "https://www.wuzhongmuseum.com/en/",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/bwg/list_tt.shtml",
+        "https://tzb.suzhou.gov.cn/tzb/gyyq/202109/16fe2206d2cf461d9e24565c80e8e3a0.shtml",
+        "https://jyj.suzhou.gov.cn/szjyj/tpxw/202603/209ef4e4a2d1430faf5e1462f8c6ef25.shtml",
+        "https://app.wuzhongmuseum.com/portal"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "09:00–17:00，周一闭馆，法定节假日除外。",
+      "hours_source": "https://app.wuzhongmuseum.com/portal",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在宝带桥旁看吴地出土的器物",
+      "intro_short_en": "Explore the archaeology of the Wu region beside Baodai Bridge",
+      "intro_long_zh": "在宝带桥旁看吴地出土的器物。常设展从考古发现讲到吴地的风物和手艺，时间有限可以先逛考古展。",
+      "intro_long_en": "Explore the archaeology of the Wu region beside Baodai Bridge. Permanent galleries bring together excavated objects and local crafts. Start with the archaeology galleries for a shorter visit.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.253742,
+          "lng": 120.648596
+        },
+        "amap_id": "B0FFMDQXZK",
+        "amap_name": "苏州吴文化博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "获市文旅博物馆名录与2026年开放活动支持，澹台街9号。高德匹配馆体，排除了停车场。 馆方入口确认澹台街9号与开放时间；未另推停止入馆时间。"
+      }
+    },
+    {
+      "id": "pl_su_yipu",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "艺圃",
+      "name_en": "Garden of Cultivation",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "姑苏区文衙弄5号",
+      "address_en": "5 Wenya Lane, Gusu District",
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/whyz/list_tt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从文衙弄进小园，在池边看明代乳鱼亭。",
+      "intro_short_en": "Step off Wenya Lane into a small garden with a Ming-era pond pavilion.",
+      "intro_long_zh": "穿过窄巷后，园内视线沿着池塘打开。东岸的乳鱼亭保留明代形制，池水、石岸和亭子在同一段园路上。",
+      "intro_long_en": "The narrow entrance lane opens onto a pond. Look for Ruyu Pavilion on the east bank, a surviving Ming-era structure beside the stone edge.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.313026,
+          "lng": 120.609229
+        },
+        "amap_id": "B02000IFCL",
+        "amap_name": "艺圃",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。园林和绿化管理局与市文旅局均列文衙弄5号，园林局价目保留公共参观；高德 B02000IFCL 同名同门牌。"
+      }
+    },
+    {
+      "id": "pl_su_zhuozhengyuan",
+      "city": "suzhou",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "拙政园",
+      "name_en": "Humble Administrator's Garden",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "苏州市姑苏区东北街178号",
+      "address_en": null,
+      "district_zh": "姑苏区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+      "sources": [
+        "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml",
+        "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/mpjg/wztt.shtml",
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202607/b227d3fe322a4df686a55eeba69b30c6.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官方公布的成人门票为旺季80元，淡季70元。",
+      "subcategory": "history",
+      "hours_zh": "3–10月 07:30–17:30，17:00 停止检票；11月至次年2月 07:30–17:00，16:30 停止检票；节假日另行公告。",
+      "hours_source": "https://ylj.suzhou.gov.cn/szsylj/kfsj/wztt.shtml",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "以水池分隔院落的苏州名园",
+      "intro_short_en": "Water divides the courtyards of Suzhou's best-known classical garden",
+      "intro_long_zh": "以水池分隔院落的苏州名园。穿过厅堂再走到池边，每过一座桥，水面和屋顶便换一个角度。",
+      "intro_long_en": "Water divides the courtyards of Suzhou's best-known classical garden. Cross from the halls to the ponds to see how each bridge frames a different view.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 31.324194,
+          "lng": 120.629211
+        },
+        "amap_id": "B020001R2Q",
+        "amap_name": "拙政园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "园林局及市文旅的日游入口同为东北街178号，高德 exact 同址。"
+      }
+    }
+  ]
+}

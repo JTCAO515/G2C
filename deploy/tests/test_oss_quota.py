@@ -153,6 +153,7 @@ def test_recovery_signed_document_is_not_platform_root_authority(tmp_path,monkey
 
 
 RENEWED='2026-12-31T16:00:00+00:00'
+EXTENDED='2027-01-31T16:00:00+00:00'
 HEAD=oss.HeadObjectRequest(bucket=oss_backup.BUCKET,key='backups/20261104T000000Z-'+'a'*64+'/database.dump')
 
 
@@ -169,8 +170,8 @@ def clock(monkeypatch,when):
 
 
 def test_approved_expiries_come_from_the_reviewed_deadline_config():
-    assert oss_quota.APPROVED_EXPIRIES==('2026-11-30T16:00:00+00:00',RENEWED)
-    assert oss_quota.TERMS==(('2026-11-30T16:00:00+00:00',300,1000),(RENEWED,300,1000),(RENEWED,600,1300))
+    assert oss_quota.APPROVED_EXPIRIES==('2026-11-30T16:00:00+00:00',RENEWED,EXTENDED)
+    assert oss_quota.TERMS==(('2026-11-30T16:00:00+00:00',300,1000),(RENEWED,300,1000),(RENEWED,600,1300),(EXTENDED,600,1300))
 
 
 def test_600_request_term_keeps_the_original_counter_and_stops_at_600(tmp_path,monkeypatch):
@@ -206,7 +207,7 @@ def test_terms_may_only_grow(tmp_path):
     import json as _json
     base=_json.loads(oss_quota.TERMS_PATH.read_text())
     for mutate in (lambda d:d['terms'].reverse(),lambda d:d['terms'][-1].update(request_limit=200),
-                   lambda d:d['terms'][-1].update(expires_at='2027-01-31T16:00:00+00:00'),lambda d:d['terms'].clear()):
+                   lambda d:d['terms'][-1].update(expires_at='2027-02-28T16:00:00+00:00'),lambda d:d['terms'].clear()):
         data=_json.loads(_json.dumps(base));mutate(data);path=tmp_path/'terms.json';path.write_text(_json.dumps(data))
         with pytest.raises(ValueError):oss_quota.load_terms(path)
 
@@ -260,6 +261,15 @@ def test_old_expiry_still_closes_at_its_own_end_until_root_renews(tmp_path,monke
     with pytest.raises(ValueError,match='OSS_allowance_expired'):oss_quota.policy()
     renew(monkeypatch,policy);assert oss_quota.policy()[0]['expires_at']==RENEWED
     clock(monkeypatch,datetime(2026,12,31,16,tzinfo=timezone.utc))
+    with pytest.raises(ValueError,match='OSS_allowance_expired'):oss_quota.policy()
+
+
+def test_extended_term_keeps_the_same_limits_and_closes_at_its_own_end(tmp_path,monkeypatch):
+    root=tmp_path/'control';policy=allowance(root,monkeypatch,requests=5)
+    renew(monkeypatch,policy,expires_at=EXTENDED,request_limit=600,hold_limit_fen=1300)
+    clock(monkeypatch,datetime(2027,1,31,15,59,59,tzinfo=timezone.utc))
+    assert oss_quota.policy()[0]['expires_at']==EXTENDED
+    clock(monkeypatch,datetime(2027,1,31,16,tzinfo=timezone.utc))
     with pytest.raises(ValueError,match='OSS_allowance_expired'):oss_quota.policy()
 
 

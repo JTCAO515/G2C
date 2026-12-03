@@ -152,6 +152,8 @@ def explicit_pilot_preferences(text, slots, *, max_entries):
 
 def supported_preference(entry, original):
     """Accept only a supported value stated in the complete original turn."""
+    # Relaxing this rule (or `_FORMS` / `_statements` / `_value`) must change `lio_memory_gate` in the same PR: the
+    # extraction gate skips a turn only because no statement here can match a form (`test_lio_memory_gate.Writable`).
     if sensitive(original) or sensitive(entry.text) or any(sensitive(evidence.quote) for evidence in entry.evidence):
         return False
     form = _FORMS.get(entry.slot)

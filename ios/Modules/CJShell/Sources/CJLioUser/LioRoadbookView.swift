@@ -12,6 +12,7 @@ struct LioRoadbookLibraryView: View {
     var savedPlans: LioSavedPlansModel? = nil
     /// #1997: given only with the trip canvas on; "Use as my trip" then makes and opens the canvas.
     var canvasUse: LioTemplateCanvasUse? = nil
+    var fromOfflineAndExport = false
     @State private var kept: [LioRoadbook] = []
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.lioRoadbookEnricher) private var injectedEnricher
@@ -66,7 +67,7 @@ struct LioRoadbookLibraryView: View {
         }
         .foregroundStyle(LioTheme.ink)
         .background(LioTheme.paper)
-        .navigationTitle(language.text("Roadbook", "路书"))
+        .navigationTitle((fromOfflineAndExport ? LioNaming.savedRoutes : .popularRoutes).text(language))
         .navigationBarTitleDisplayMode(.inline)
         .tint(LioTheme.vermilion)
         .onAppear(perform: reload)
@@ -82,6 +83,24 @@ private struct LioRoadbookCard: View {
     let kept: Bool
 
     var body: some View {
+        let shape = RoundedRectangle(cornerRadius: LioTheme.Radius.card)
+        Group {
+            if LioRedesignFlags.current[.placeImages], roadbook.source == .template, let city = roadbook.city {
+                VStack(alignment: .leading, spacing: 0) {
+                    LioRoadbookCover(city: city, language: language)
+                    details(showCity: false)
+                }
+                .clipShape(shape)
+            } else {
+                details(showCity: true)
+            }
+        }
+        .lioCard(shape)
+        .contentShape(shape)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func details(showCity: Bool) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
             HStack(alignment: .center, spacing: LioTheme.Spacing.xs) {
                 Image(systemName: "book.closed")
@@ -95,9 +114,11 @@ private struct LioRoadbookCard: View {
                     .foregroundStyle(LioTheme.inkSecondary)
                     .lineLimit(2)
             }
-            Text(roadbook.coverTitle(language))
-                .font(.headline)
-                .lineLimit(2)
+            if showCity {
+                Text(roadbook.coverTitle(language))
+                    .font(.headline)
+                    .lineLimit(2)
+            }
             Text(roadbook.itinerary.title)
                 .font(.subheadline)
                 .lineLimit(2)
@@ -117,9 +138,6 @@ private struct LioRoadbookCard: View {
         .multilineTextAlignment(.leading)
         .frame(maxWidth: .infinity, minHeight: 132, alignment: .topLeading)
         .padding(LioTheme.Spacing.md)
-        .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -255,6 +273,15 @@ struct LioRoadbookView: View {
                 .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                 .disabled(exporting)
                 .accessibilityIdentifier("lio.roadbook.pdf")
+                if LioRedesignFlags.current[.share] {
+                    NavigationLink {
+                        LioTripPosterComposer(data: LioTripPosterData(book: book, language: language), language: language)
+                    } label: {
+                        Label(LioShareCopy.poster.text(language), systemImage: "photo.on.rectangle")
+                    }
+                    .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
+                    .accessibilityIdentifier("lio.roadbook.poster")
+                }
             }
             .padding(.top, LioTheme.Spacing.xs)
             useAsTrip
@@ -513,7 +540,7 @@ struct LioRoadbookView: View {
                         .frame(minHeight: 44)
                         .accessibilityIdentifier("lio.roadbook.template-saved")
                     if let canvasUse {
-                        Button(language.text("Open trip canvas", "打开行程画布")) { openCanvas(canvasUse) }
+                        Button(LioNaming.openCanvas.text(language)) { openCanvas(canvasUse) }
                             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
                             .accessibilityIdentifier("lio.roadbook.template-open-canvas")
                     } else if let router {
