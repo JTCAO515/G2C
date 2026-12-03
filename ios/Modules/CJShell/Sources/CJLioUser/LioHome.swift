@@ -1896,6 +1896,20 @@ public struct LioHome<MenuContent: View>: View {
                 .font(.footnote)
                 .foregroundStyle(LioTheme.inkSecondary)
                 .accessibilityIdentifier("lio.failure")
+            if failure == .unavailable, turn.fromTimeline, consent.allowsAIProcessing {
+                // #2317: puts the question back in the box only; the traveller sends it as a new question.
+                Button {
+                    if let text = LioAskAgainDraft.draft(question: turn.question.text, current: draft) { setDraft(text) }
+                    followsAnswer = true
+                    typing = true
+                } label: {
+                    RunReadableText(text: LioAskAgainDraft.button(language), color: LioTheme.ink)
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.bordered)
+                .accessibilityIdentifier("lio.failure.ask-again")
+            }
             if failure == .serviceLimit || (failure == .unavailable && turn.fromTimeline) {
                 Text(language.text(
                     "If this keeps happening, view problem notes and contact the demo organiser.",
@@ -1910,20 +1924,6 @@ public struct LioHome<MenuContent: View>: View {
                 }
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("lio.failure.problems")
-            }
-            if failure == .unavailable, turn.fromTimeline, consent.allowsAIProcessing {
-                // #2317: puts the question back in the box only; the traveller sends it as a new question.
-                Button {
-                    if let text = LioAskAgainDraft.draft(question: turn.question.text, current: draft) { setDraft(text) }
-                    followsAnswer = true
-                    typing = true
-                } label: {
-                    RunReadableText(text: LioAskAgainDraft.button(language), color: LioTheme.ink)
-                        .frame(minHeight: 44, alignment: .leading)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("lio.failure.ask-again")
             }
             if failure == .unfinished, consent.allowsAIProcessing {
                 Button(language.text("Ask again", "重新问")) {
