@@ -103,7 +103,10 @@ export default async function SettingsPage() {
           <label className="field">每轮几位裁判<input type="number" name="judgesPerRound" defaultValue={settings.judgesPerRound} /></label>
           <label className="field">每轮几个参照组选手<input type="number" name="refPerRound" defaultValue={settings.refPerRound} /></label>
           <label className="field">每轮几个格式/思考实验选手（会带上各自的基线）<input type="number" name="trialPerRound" defaultValue={settings.trialPerRound} /></label>
-          <label className="field">每个模型每天最多调用（实验选手最多用其中 70%）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
+          <label className="field">默认每模型每日调用上限（实验选手最多使用额度的 70%）<input type="number" name="dailyCallLimit" defaultValue={settings.dailyCallLimit} /></label>
+          <label className="field">千问 3.8 Flash 每日调用上限（留空为不限）
+            <input type="number" name="qwenFlashDailyCallLimit" min="1" max="100000" defaultValue={settings.qwenFlashDailyCallLimit ?? ''} placeholder="不限" />
+          </label>
           <label className="field">现役模型每天最多调用（上线组每轮都上，单独计）<input type="number" name="liveCallLimit" defaultValue={settings.liveCallLimit} /></label>
           <label className="field">每几轮提一版新提示词<input type="number" name="evolveEvery" defaultValue={settings.evolveEvery} /></label>
           <label className="field">每几轮出一批新题<input type="number" name="generateEvery" defaultValue={settings.generateEvery} /></label>
@@ -127,9 +130,10 @@ export default async function SettingsPage() {
       <table>
         <thead><tr><th>模型</th><th className="num">调用</th><th className="num">失败</th><th className="num">输入 token</th><th className="num">输出 token</th></tr></thead>
         <tbody>
-          {usage.map((u) => (
-            <tr key={u.model}><td>{u.model}</td><td className="num">{u.calls} / {callLimit(u.model, settings)}</td><td className="num">{u.failures}</td><td className="num">{Number(u.input_tokens).toLocaleString()}</td><td className="num">{Number(u.output_tokens).toLocaleString()}</td></tr>
-          ))}
+          {usage.map((u) => {
+            const limit = callLimit(u.model, settings);
+            return <tr key={u.model}><td>{u.model}</td><td className="num">{u.calls} / {Number.isFinite(limit) ? limit : '不限'}</td><td className="num">{u.failures}</td><td className="num">{Number(u.input_tokens).toLocaleString()}</td><td className="num">{Number(u.output_tokens).toLocaleString()}</td></tr>;
+          })}
           {!usage.length && <tr><td colSpan={5} className="muted">今天还没有调用。</td></tr>}
         </tbody>
       </table>

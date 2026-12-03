@@ -52,6 +52,7 @@ export const DEFAULT_SETTINGS = {
   generators: [...ANSWER_MODELS],
   reflectors: [...ANSWER_MODELS],
   dailyCallLimit: 1000, // per model per day (Asia/Shanghai)
+  qwenFlashDailyCallLimit: null as number | null, // null leaves Qwen 3.8 Flash without a Lab daily cap
   // The production model plays every round with every production prompt variant and harness test (often ten or
   // more answers a round), so the shared limit ran out by early morning and the live Lio stopped playing for the
   // rest of the day. It is also cheap (DeepSeek Flash low, about CNY 0.006 a reply), so it gets its own, larger limit;
@@ -76,8 +77,10 @@ export const DEFAULT_SETTINGS = {
 };
 export type Settings = typeof DEFAULT_SETTINGS;
 
-/** Daily call limit for one model: the production model has its own (never lower than the shared one). */
-export function callLimit(model: string, settings: Pick<Settings, 'dailyCallLimit'> & { liveCallLimit?: number }): number {
+/** Effective Lab cap. An unconfigured Qwen 3.8 Flash override has no daily limit. */
+export function callLimit(model: string, settings: Pick<Settings, 'dailyCallLimit'>
+  & Partial<Pick<Settings, 'liveCallLimit' | 'qwenFlashDailyCallLimit'>>): number {
+  if (model === QWEN_FLASH) return settings.qwenFlashDailyCallLimit ?? Number.POSITIVE_INFINITY;
   return model === PRODUCTION_MODEL ? Math.max(settings.liveCallLimit ?? 0, settings.dailyCallLimit) : settings.dailyCallLimit;
 }
 

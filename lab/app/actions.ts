@@ -215,7 +215,7 @@ export async function addContestant(form: FormData) {
 export async function updateSettings(form: FormData) {
   await requireAuth();
   const models = (key: string) => lines(text(form, key).replace(/[,，]/g, '\n'));
-  const num = (key: string, min: number, max: number, fallback: number) => {
+  const num = <T extends number | null>(key: string, min: number, max: number, fallback: T): number | T => {
     const n = Number(text(form, key));
     return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : fallback;
   };
@@ -225,6 +225,8 @@ export async function updateSettings(form: FormData) {
     generators: models('generators').length ? models('generators') : current.generators,
     reflectors: models('reflectors').length ? models('reflectors') : current.reflectors,
     dailyCallLimit: num('dailyCallLimit', 1, 100000, current.dailyCallLimit),
+    qwenFlashDailyCallLimit: form.has('qwenFlashDailyCallLimit') && !text(form, 'qwenFlashDailyCallLimit')
+      ? null : num('qwenFlashDailyCallLimit', 1, 100000, current.qwenFlashDailyCallLimit),
     liveCallLimit: num('liveCallLimit', 1, 100000, current.liveCallLimit),
     evolveEvery: num('evolveEvery', 1, 1000, current.evolveEvery),
     generateEvery: num('generateEvery', 1, 1000, current.generateEvery),

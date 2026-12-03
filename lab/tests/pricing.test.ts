@@ -35,6 +35,15 @@ test('the production model has its own daily limit, never below the shared one',
   assert.equal(callLimit('dashscope/qwen4-max', { dailyCallLimit: 1000, liveCallLimit: 5000 }), 1000);
 });
 
+test('Qwen 3.8 Flash has no default Lab daily cap, with a model-specific finite override', async () => {
+  const { callLimit, DEFAULT_SETTINGS, PRODUCTION_MODEL } = await import('../lib/config.ts');
+  assert.equal(callLimit('dashscope/qwen3.8-flash', DEFAULT_SETTINGS), Number.POSITIVE_INFINITY);
+  const settings = { dailyCallLimit: 1000, liveCallLimit: 5000, qwenFlashDailyCallLimit: 200 };
+  assert.equal(callLimit('dashscope/qwen3.8-flash', settings), 200);
+  assert.equal(callLimit('dashscope/qwen4-max', settings), 1000);
+  assert.equal(callLimit(PRODUCTION_MODEL, settings), 5000);
+});
+
 test('the live Lio is DeepSeek Flash at thinking low, and only domestic models answer', async () => {
   const { isLive, DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID } = await import('../lib/config.ts');
   assert.ok(isLive({ model: 'deepseek/deepseek-flash', depth: 'low' }));
