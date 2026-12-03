@@ -13,6 +13,12 @@ _LEGACY_FIELDS = {'messages', 'system'}
 _HK_FIELDS = _LEGACY_FIELDS | {'endpoint', 'model', 'synthetic_only', 'native_tools'}
 _HK_NATIVE_FIELDS = _HK_FIELDS | {'native_turn_profile', 'external_tools_disabled'}
 _HK_LIO_FIELDS = _HK_NATIVE_FIELDS | {'answer_format_profile'}
+# (endpoint, model) of each fixed M4 supplier. DeepSeek Flash answers when
+# CJ_MODEL_PROVIDER=deepseek (JT 2026-12-03, #2299); DashScope stays its fallback.
+REGISTERED_MODELS = frozenset({
+    ('https://dashscope.aliyuncs.com/compatible-mode/v1', 'qwen3.8-flash'),
+    ('https://api.deepseek.com', 'deepseek-flash'),
+})
 _HK_NATIVE_PROFILES = (
     'model-tool-turn-function.1', 'model-tool-turn-function.2',
     'MODEL-TOOL-TURN-STREAM@1', 'MODEL-TOOL-TURN-STREAM@2',
@@ -30,8 +36,7 @@ def _registered_model_envelope(value):
         return True
     if fields not in (_HK_FIELDS, _HK_NATIVE_FIELDS, _HK_LIO_FIELDS):
         return False
-    if (value['endpoint'] != 'https://dashscope.aliyuncs.com/compatible-mode/v1'
-            or value['model'] != 'qwen3.8-flash' or value['synthetic_only'] is not True
+    if ((value['endpoint'], value['model']) not in REGISTERED_MODELS or value['synthetic_only'] is not True
             or (value['system'] is not None and type(value['system']) is not str)):
         return False
     if fields == _HK_FIELDS:

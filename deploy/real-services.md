@@ -144,3 +144,23 @@ M4真实入口默认使用坐标路线profile；生产HTTP不送POI覆盖参数�
 新profile核steps首尾与原坐标各相距最多25米，并拒绝低于保守两点跨度的距离；缺少path点则UNKNOWN、明显错点或不可能短距离则binding_mismatch，不输出原估计。
 25米是本profile的近邻匹配门限，跨度检查另留1%球面/坐标差异及两端门限余量；均不是供应商精度、入口、道路通行或未来可用保证，不修改供应商数值/原坐标或推断出入口。
 默认旧adapter解析、冻结PLACE/Geo数据codec、legacy显式`coordinate_routes=False`取证路径不变。退出判定分别核G1/C1 profile，C1逐笔核唯一walking原参数不含POI覆盖。
+
+## 主模型供应商开关（#2299 方案 B，默认关闭）
+
+`CJ_MODEL_PROVIDER` 只在香港 worker 的 600 环境文件 `worker.env` 里读取；不写或写 `dashscope` 时行为与改动前完全一样（北京 `qwen3.8-flash`，请求字节不变）。
+写 `deepseek` 时，Lio 主答模型改为 `deepseek-flash`（`https://api.deepseek.com/chat/completions`，开思考、`reasoning_effort=low`），密钥只读 `CJ_DEEPSEEK_API_KEY`，由 JT 本人填入；两项都不能放进容器环境或 `api.env`，否则启动即拒绝。其他取值直接拒绝启动。
+文档核对日期 2026-12-03：[对话接口](https://api-docs.deepseek.com/zh-cn/api/create-chat-completion)、[思考模式](https://api-docs.deepseek.com/zh-cn/guides/thinking_mode)、[JSON 输出](https://api-docs.deepseek.com/zh-cn/guides/json_mode)、[价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)。
+
+DeepSeek 在思考模式下不支持 `json_schema` 严格输出和指定函数，因此：
+
+- 结构化调用改用 `json_object`，原冻结 schema 原样附在系统消息末尾，回复先过本地严格校验（`backend/agent/cj_agent/local_schema.py`，只实现冻结 schema 用到的关键字，遇到未实现的关键字直接拒绝，不放过）。
+- 工具轮的指定函数改为 `tool_choice=auto`；工具声明去掉 `strict` 和 DeepSeek 不支持的长度、条数、`oneOf` 关键字，参数仍按原 schema 本地校验。
+- 工具循环里把本轮的 `reasoning_content` 原样传回 DeepSeek；DashScope 请求不带该字段。
+- `max_tokens` 在原上限上加 4096 作思考余量；思考内容另有 65536 字符上限，超出按协议错误处理。
+
+本地校验不通过时（回复的回执已完整）：先按 DeepSeek 价格结清这次回执，再**只调用一次**北京 `qwen3.8-flash`（原请求，严格 schema），该调用有自己的授权账本 attempt（同一 `g2c1` 范围内派生）和自己的占用，发送仍在 RUN Meter 栅栏之内；千问也不通过就按原规则失败。回执不完整时不回退，INTENT 保持占用。日志只记 `M4_SUPPLIER_FALLBACK`/`M4_LOCAL_SCHEMA_REJECTED` 与固定错误码，不记模型内容。
+
+计价按回执里的（模型、区域、端点）分别取价：千问 0.8/2.7，DeepSeek 2/8 元每百万 token（高峰价，不推断夜间半价与缓存命中折扣）；两者计入同一 ¥10,000 停止线。
+runtime 卡片、c0 固定与取证宿主仍只接受 DashScope，遇到 DeepSeek 直接 `ACTUAL_MODEL_SUPPLIER_UNSUPPORTED`。
+
+回滚：从 `worker.env` 删掉这两行（或改回 `dashscope`）后重启 worker。回滚目标镜像必须已经认识这两个键（即包含本改动），否则旧镜像会因未注册字段拒绝启动——先回滚配置，再回滚镜像。

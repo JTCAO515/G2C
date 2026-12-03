@@ -19,6 +19,7 @@
 | # | 供应商 | 方式 | 主机 | 触发 | 发出的个人信息类别 | 代码依据 |
 |---|---|---|---|---|---|---|
 | 1 | 阿里云百炼 DashScope | 服务端 API | `dashscope.aliyuncs.com`（北京） | Lio 对话/规划/记忆抽取 | 原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py:325-345, 570-600`；`backend/cj_api/real_services.py:658` |
+| 1b | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | Lio 对话/规划/记忆抽取，**仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299）；本地校验不通过时同一请求回退一次到第 1 行百炼 | 同第 1 行：原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`_deepseek_body`）；`backend/cj_api/real_services.py`（`from_environment`） |
 | 1a | 同上 | 服务端 API | 同上 + `dashscope-result-bj.oss-cn-beijing.aliyuncs.com`（TTS 结果下载） | 翻译插件（文字/语音/图片/TTS） | 原文、媒体（语音、照片，已去 EXIF） | `backend/cj_api/translation.py:30, 47-49, 304-421` |
 | 1b | 同上 | 服务端 API | 同上 | 点餐（OCR + 解释） | 媒体（菜单照片）、OCR 文字 | `backend/cj_api/lio_menu.py:298-330` |
 | 1c | 同上 | 服务端 API | 同上 | 路书 | 无（公开地点名/营业时间/地铁站） | `backend/cj_api/lio_roadbook.py:255-258, 343-380` |

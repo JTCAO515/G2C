@@ -22,7 +22,7 @@ from zoneinfo import ZoneInfo
 
 from cj_agent.provider import (
     CompleteUnsettledAnswer, CompleteUnsettledTurn,
-    DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M4_MODEL,M4_REAL_OUTPUT_TOKENS,
+    DashScopeConfig,MeteredDashScopeProvider,M4_BASE,M4_MODEL,M4_REAL_OUTPUT_TOKENS,DEEPSEEK_BASE,DEEPSEEK_MODEL,
     M4_NATIVE_TURN_PROFILE_V2,M4_NATIVE_TURN_STREAM,M4_NATIVE_TURN_BUFFERED,ProviderUnknown,ProviderFailed,
 )
 from cj_fact.contract_v1 import decode_query as fact_query
@@ -402,6 +402,15 @@ class RealServices:
         budget=AuthorizationBudget(root,authorization_guard=authorization_guard,demo=bool(demo_subjects))
         model=MeteredDashScopeProvider(DashScopeConfig(
             M4_BASE,M4_MODEL,secret('CJ_MODEL_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),budget)
+        # JT 2026-12-03 (#2299 option B): CJ_MODEL_PROVIDER=deepseek answers with DeepSeek Flash
+        # (low thinking) and keeps DashScope as its one-time fallback; absent means dashscope.
+        supplier=os.environ.get('CJ_MODEL_PROVIDER','dashscope')
+        if supplier=='deepseek':
+            model=MeteredDashScopeProvider(DashScopeConfig(
+                DEEPSEEK_BASE,DEEPSEEK_MODEL,secret('CJ_DEEPSEEK_API_KEY'),max_output_tokens=M4_REAL_OUTPUT_TOKENS),
+                budget,fallback=model)
+        elif supplier!='dashscope':
+            raise ValueError('explicit CJ_MODEL_PROVIDER required: dashscope or deepseek')
         return cls(model,secret('CJ_AMAP_WEB_KEY'),subjects,demo_subjects,national_subjects)
 
 
@@ -813,7 +822,8 @@ class RealTools:
                     _,selected_tools=render('',selected_tools,fragments,profile='authority')
             except Invalid:
                 raise BudgetUnknown('original runtime text baseline changed') from None
-        raw=canonical(dict(messages=messages,system=system,endpoint=M4_BASE,model=M4_MODEL,synthetic_only=True,
+        raw=canonical(dict(messages=messages,system=system,endpoint=self.services.model.config.base_url,
+                           model=self.services.model.config.model_id,synthetic_only=True,
                            native_tools=selected_tools,
                            **({'draft_profile':argument.profile,'response_format_sha256':grouped_schema_sha256(argument.profile)} if grouped else {}),
                            **({'discussion_preview_days':argument.day_count,'response_format_sha256':
