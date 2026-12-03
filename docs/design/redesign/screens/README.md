@@ -68,4 +68,10 @@ iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-poster <illust
 - [文字款：英浅 · 英深 · 中浅 · 中深](61-2341-poster-lion--type.png)
 - [开关关（同 main）与开对照：插画款 · 地图款](61-2341-poster-lion--off-vs-on.png)
 
+### 61 · 「此刻用得上」同一行不再画两个相同图标（#2377）
+
+iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-suggestions china` 在组件画廊打开在华 8 点、12 点、15 点、21 点的建议行（所有工具可用；不带 `china` 时还有出发前和到达日）。打车画汽车、回酒店画房子、点菜画菜单、出示卡画名片，其余工具仍用分类图标；工具页不变。
+
+- [在华四个时段：英浅 · 英深 · 中浅 · 中深](61-2377-suggestion-icons.png)
+
 [商店合成稿和分镜](../store/README.md) · [行为记录](../notes/RA-5.md)
