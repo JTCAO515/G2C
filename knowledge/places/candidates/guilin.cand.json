@@ -15656,7 +15656,7 @@
         ],
         "address_zh": "广西壮族自治区桂林市象山区民主路1号象鼻山景区",
         "address_en": null,
-        "address_source": "map",
+        "address_source": "official",
         "district_zh": "象山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15757,7 +15757,7 @@
       "address_evidence": [
         {
           "number": "1",
-          "amap_id": "B030506W0W"
+          "url": "https://www.highspeed.mtr.com.hk/res/pdf/itinerary-guilin-sc.pdf"
         }
       ]
     },

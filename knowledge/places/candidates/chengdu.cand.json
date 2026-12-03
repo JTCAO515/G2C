@@ -14888,7 +14888,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区新光华街7号航天科技大厦",
         "address_en": null,
-        "address_source": null,
+        "address_source": "official",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14972,7 +14972,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "7",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm"
+        }
+      ]
     },
     {
       "id": "pl_cd_service_67ef76e34744",

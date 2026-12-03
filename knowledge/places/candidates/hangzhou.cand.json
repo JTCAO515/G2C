@@ -4838,7 +4838,7 @@
         "aliases_en": [],
         "address_zh": "西湖街道圣塘景区2号-1",
         "address_en": null,
-        "address_source": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4906,7 +4906,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://www.china-greentea.com.cn/store-layout"
+        }
+      ]
     },
     {
       "id": "pl_hz_greentea_xixi_rainbow",
@@ -6174,7 +6180,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市上城区环城东路1号杭州站",
         "address_en": null,
-        "address_source": "map",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6184,9 +6190,10 @@
           "https://www.mtr.com.hk/archive/corporate/en/consultancy/HZMTR%20route%20map.pdf",
           "https://www.ehangzhou.gov.cn/2018-06/15/c_274611.htm",
           "https://www.12306.cn/en/faq.html?item=1",
-          "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+          "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf",
+          "https://wgly.hangzhou.gov.cn/art/2024/1/2/art_1229733905_58952557.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": null,
         "hub_type": "rail",
@@ -6262,7 +6269,7 @@
       "address_evidence": [
         {
           "number": "1",
-          "amap_id": "B023B07ERI"
+          "url": "https://wgly.hangzhou.gov.cn/art/2024/1/2/art_1229733905_58952557.html"
         }
       ]
     },

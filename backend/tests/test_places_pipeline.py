@@ -563,6 +563,8 @@ def test_new_city_coordinate_validation_requires_its_generated_box(monkeypatch):
     ('北京市东城区景山前街4号', True), ('虹桥路一号', True), ('朝阳公园路6号蓝色港湾', True), ('成都市锦江区水井街19–21号', True),
     ('北京首都国际机场T2航站楼一层7号门内', False), ('福田区地铁7号线皇岗口岸站', False), ('广州塔码头5号登船口', False),
     ('东方新天地首层SS02号', False), ('南京市栖霞区南京东站', False), (None, False),
+    ('成都市锦江区新光华街7号航天科技大厦', True), ('西湖街道圣塘景区2号-1', True), ('建设路8号站前广场', True),
+    ('白云机场2号航站楼', False), ('前门西大街正阳市场3号楼', False), ('罗湖站2号出口', False),
 ])
 def test_which_addresses_count_as_having_a_door_number(address, expected):
     assert placelib.has_door_number(address) is expected

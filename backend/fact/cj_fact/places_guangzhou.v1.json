@@ -4357,7 +4357,7 @@
       "aliases_en": [],
       "address_zh": "广州市天河区天河路228号",
       "address_en": "228 Tianhe Road, Tianhe District, Guangzhou, China 510620",
-      "address_source": "map",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": {
         "station_zh": "体育中心",
@@ -4379,9 +4379,10 @@
         "https://www.marriott.com/en-us/destinations/china/guangzhou.mi",
         "https://help.marriott.com/s/article/Article-24483",
         "https://www.marriott.com.cn/hotels/canti-guangzhou-marriott-hotel-tianhe/overview/",
-        "https://www.marriott.com/hotels/hotel-rooms/canti-guangzhou-marriott-hotel-tianhe/"
+        "https://www.marriott.com/hotels/hotel-rooms/canti-guangzhou-marriott-hotel-tianhe/",
+        "https://www.thnet.gov.cn/attachment/7/7590/7590403/9606146.doc"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥1,615。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
       "subcategory": "hotel",
