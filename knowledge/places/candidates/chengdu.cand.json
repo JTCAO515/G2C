@@ -87,6 +87,7 @@
         ],
         "address_zh": "成都市大邑县安仁镇安仁古镇",
         "address_en": "Anren Ancient Town, Anren, Dayi County, Chengdu",
+        "address_source": null,
         "district_zh": "大邑县",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -204,6 +205,7 @@
         "aliases_en": [],
         "address_zh": "成都市安仁镇迎宾路198号",
         "address_en": "198 Ying Bin Road, Anren, Chengdu, China 611331",
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -296,7 +298,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪单店核对安仁迎宾路198号、外宾依据与官方房价档，高德精确"
+      "review_note": "万豪单店核对安仁迎宾路198号、外宾依据与官方房价档，高德精确",
+      "address_evidence": [
+        {
+          "number": "198",
+          "amap_id": "B0FFG6LM4B"
+        }
+      ]
     },
     {
       "id": "pl_cd_anshun_langqiao",
@@ -315,6 +323,7 @@
         ],
         "address_zh": "成都市锦江区滨江东路安顺廊桥",
         "address_en": "Anshun Bridge, Binjiang East Road, Jinjiang, Chengdu",
+        "address_source": null,
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -777,6 +786,7 @@
         "aliases_en": [],
         "address_zh": "成都市成华区昭觉寺南路234号",
         "address_en": "234 Zhaojuesi South Road, Chenghua, Chengdu",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -863,7 +873,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "动物园官网核对昭觉寺南路234号及园区，高德同址精确。时段复核：动物园官网列出两季开园时间及停止入园时间"
+      "review_note": "动物园官网核对昭觉寺南路234号及园区，高德同址精确。时段复核：动物园官网列出两季开园时间及停止入园时间",
+      "address_evidence": [
+        {
+          "number": "234",
+          "url": "https://www.cdzoo.com.cn/about_us/contact"
+        }
+      ]
     },
     {
       "id": "pl_cd_cd_joy_city_shop",
@@ -880,6 +896,7 @@
         "aliases_en": [],
         "address_zh": "大悦路518号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "武侯区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -959,7 +976,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "经营方确认成都大悦城、户外广场与购物餐饮，高德精确到大悦路518号"
+      "review_note": "经营方确认成都大悦城、户外广场与购物餐饮，高德精确到大悦路518号",
+      "address_evidence": [
+        {
+          "number": "518",
+          "url": "https://www.grandjoy.com/detail/340.html"
+        }
+      ]
     },
     {
       "id": "pl_cd_cd_taikoo_li_retail",
@@ -976,6 +999,7 @@
         "aliases_en": [],
         "address_zh": "大慈寺与春熙路之间",
         "address_en": "8 Middle Shamao Street, Jinjiang District, Chengdu",
+        "address_source": null,
         "district_zh": "锦江区",
         "nearest_metro": {
           "station_zh": "春熙路",
@@ -1077,6 +1101,7 @@
         "aliases_en": [],
         "address_zh": "成都市金牛区蓉都大道天回路1116号",
         "address_en": "1116 Tianhui Road, Rongdu Avenue, Jinniu, Chengdu",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1170,6 +1195,12 @@
           "lang": "zh",
           "url": "https://chengdubg.org.cn/list-74-1.html",
           "kind": "official"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1116",
+          "url": "https://chengdubg.org.cn/show-105-84-1.html"
         }
       ]
     },
@@ -1465,6 +1496,7 @@
         "aliases_en": [],
         "address_zh": "成都市青羊区小河街1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1574,7 +1606,13 @@
           "kind": "ticketing"
         }
       ],
-      "review_note": "馆方导览核对小河街1号及周五、周六延时开放，实名预约与仓库规则一致，高德精确。时段复核：馆方开放指引分周五、周六延长时段和其他开馆日，节假日另查"
+      "review_note": "馆方导览核对小河街1号及周五、周六延时开放，实名预约与仓库规则一致，高德精确。时段复核：馆方开放指引分周五、周六延长时段和其他开馆日，节假日另查",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.cdmuseum.com/zhinan/"
+        }
+      ]
     },
     {
       "id": "pl_cd_chengdu_global_center_cafe",
@@ -1662,6 +1700,7 @@
         ],
         "address_zh": "成都市金牛区西华大道16号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "金牛区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1779,7 +1818,13 @@
           "kind": "label"
         }
       ],
-      "review_note": "欢乐谷经营方核对成都金牛区乐园与动线，高德精确到西华大道16号。时段复核：园方只公布分期时段，当前录值明确截止日期及后续查询方式"
+      "review_note": "欢乐谷经营方核对成都金牛区乐园与动线，高德精确到西华大道16号。时段复核：园方只公布分期时段，当前录值明确截止日期及后续查询方式",
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://cd.happyvalley.cn/"
+        }
+      ]
     },
     {
       "id": "pl_cd_chengdu_museum_design_shop",
@@ -1863,6 +1908,7 @@
         ],
         "address_zh": "成都市成华区成华大道十里店路88号",
         "address_en": "88 Shilidian Road, Chenghua Avenue, Chenghua District, Chengdu",
+        "address_source": "map",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1981,7 +2027,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方确认十里店路88号和恐龙化石常展，高德精确命中自然博物馆。时段复核：馆方参观须知核对常规开放、末次入馆及节假日例外，购票方式看当期公告"
+      "review_note": "馆方确认十里店路88号和恐龙化石常展，高德精确命中自然博物馆。时段复核：馆方参观须知核对常规开放、末次入馆及节假日例外，购票方式看当期公告",
+      "address_evidence": [
+        {
+          "number": "88",
+          "amap_id": "B0FFLA0FTW"
+        }
+      ]
     },
     {
       "id": "pl_cd_chengdudong",
@@ -1998,6 +2050,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -2097,6 +2150,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -2482,6 +2536,7 @@
         "aliases_en": [],
         "address_zh": "成都市郫都区古城镇荣华北巷8号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "郫都区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2580,7 +2635,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "博物馆经营方核对荣华北巷8号川菜主题展馆，高德同址精确。时段复核：博物馆官网联络页核对本馆对外营业时段"
+      "review_note": "博物馆经营方核对荣华北巷8号川菜主题展馆，高德同址精确。时段复核：博物馆官网联络页核对本馆对外营业时段",
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.cmuseum.com/"
+        }
+      ]
     },
     {
       "id": "pl_cd_chuanxi_zhuhai",
@@ -2684,6 +2745,7 @@
         ],
         "address_zh": "成都市锦江区春熙路步行街",
         "address_en": "Chunxi Road Pedestrian Street, Jinjiang, Chengdu",
+        "address_source": null,
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2881,6 +2943,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -3184,6 +3247,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区大慈寺路大慈寺",
         "address_en": "Daci Temple, Dacisi Road, Jinjiang, Chengdu",
+        "address_source": null,
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3593,6 +3657,7 @@
         ],
         "address_zh": "成都市成华区熊猫大道1375号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3739,7 +3804,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "熊猫基地中英文官方购票页核对实名票、季节时段和熊猫大道1375号，高德精确。时段复核：基地官方开放时间明确分季处理入园截止和开始清园时间"
+      "review_note": "熊猫基地中英文官方购票页核对实名票、季节时段和熊猫大道1375号，高德精确。时段复核：基地官方开放时间明确分季处理入园截止和开始清园时间",
+      "address_evidence": [
+        {
+          "number": "1375",
+          "url": "https://m.panda.org.cn/cn/service/opentime/"
+        }
+      ]
     },
     {
       "id": "pl_cd_dior_cafe_taiguli",
@@ -3892,6 +3963,7 @@
         ],
         "address_zh": "成都市成华区建设南支路东郊记忆园区",
         "address_en": "Eastern Suburb Memory, Jianshe South Branch Road, Chenghua, Chengdu",
+        "address_source": null,
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4142,6 +4214,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区百日红西路318号",
         "address_en": "318 Bairihong West Road, Jinjiang District, Chengdu, China 610066",
+        "address_source": "map",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4217,7 +4290,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "318",
+          "amap_id": "B0M6DS6BGC"
+        }
+      ]
     },
     {
       "id": "pl_cd_dufu_caotang",
@@ -4245,6 +4324,7 @@
         ],
         "address_zh": "成都市青羊区青华路37号（杜甫草堂北门）",
         "address_en": "Du Fu Thatched Cottage North Gate, 37 Qinghua Road, Qingyang, Chengdu",
+        "address_source": "official",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4390,7 +4470,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方交通指引核对青华路37号北门及开放时间，官方票务确认标准票价，高德精确。时段复核：馆方公布常规开放及停售时段，延时与节假日依通告"
+      "review_note": "馆方交通指引核对青华路37号北门及开放时间，官方票务确认标准票价，高德精确。时段复核：馆方公布常规开放及停售时段，延时与节假日依通告",
+      "address_evidence": [
+        {
+          "number": "37",
+          "url": "https://www.cddfct.cn/"
+        }
+      ]
     },
     {
       "id": "pl_cd_dujiangyan",
@@ -4414,6 +4500,7 @@
         ],
         "address_zh": "成都市都江堰市公园路（离堆公园游客入口）",
         "address_en": "Lidui Park visitor entrance, Gongyuan Road, Dujiangyan, Chengdu",
+        "address_source": null,
         "district_zh": "都江堰市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4710,6 +4797,7 @@
         "aliases_en": [],
         "address_zh": "建设南支路4号东郊记忆南门27栋",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4785,7 +4873,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "4",
+          "amap_id": "B0IUL5RY71"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_cd_sichuan_cuisine_cook",
@@ -4802,6 +4896,7 @@
         "aliases_en": [],
         "address_zh": "成都市郫都区古城镇荣华北巷8号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "郫都区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4871,7 +4966,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.cmuseum.com/service.html?article_id=78"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_cdmuseum_shadow_activity",
@@ -4888,6 +4989,7 @@
         "aliases_en": [],
         "address_zh": "四川省成都市青羊区小河街1号成都博物馆5楼皮影展厅",
         "address_en": "Fifth-floor shadow puppet gallery, Chengdu Museum, 1 Xiaohe Street, Qingyang, Chengdu",
+        "address_source": "official",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4973,7 +5075,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.cdmuseum.com/zhinan/"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_chengdu_huajianwasi_market",
@@ -5374,6 +5482,7 @@
         "aliases_en": [],
         "address_zh": "崇州市道明镇重庆路竹艺村",
         "address_en": null,
+        "address_source": null,
         "district_zh": "崇州市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5663,6 +5772,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区指挥街108号四川省川剧院",
         "address_en": "Sichuan Opera Theatre, 108 Zhihui Street, Jinjiang, Chengdu",
+        "address_source": "map",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5747,7 +5857,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "108",
+          "amap_id": "B0G3KLMP9G"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_hetang_fuxing_teahouse",
@@ -5764,6 +5880,7 @@
         "aliases_en": [],
         "address_zh": "双流区黄龙溪古镇复兴街52号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "双流区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5837,7 +5954,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "52",
+          "amap_id": "B0FFKW00QJ"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_jinjiang_dongmen_night_cruise",
@@ -5854,6 +5977,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区天仙桥滨河路东门码头",
         "address_en": null,
+        "address_source": null,
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6055,6 +6179,7 @@
         "aliases_en": [],
         "address_zh": "四川省成都市双流区彭镇马市坝街64号",
         "address_en": "64 Mashiba Street, Pengzhen, Shuangliu, Chengdu",
+        "address_source": "official",
         "district_zh": "双流区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6129,7 +6254,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "64",
+          "url": "https://www.sc.gov.cn/10462/c108551/2021/12/24/8eceb42022834db6a494ed30f439a4a2/files/%E5%B8%82%E5%9F%9F%E5%8E%86%E5%8F%B2%E5%BB%BA%E7%AD%91%E5%90%8D%E5%BD%95.pdf"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_pengzhou_guihua_dragon_kiln",
@@ -6238,6 +6369,7 @@
         "aliases_en": [],
         "address_zh": "青羊区草堂东路18号锦绣工场古玩城3号楼",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6303,7 +6435,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "18",
+          "url": "https://www.gochengdu.cn/en/article/column_167084631172793/4690"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_shufeng_yayun_sichuan_revue",
@@ -6320,6 +6458,7 @@
         "aliases_en": [],
         "address_zh": "成都市青羊区琴台路73号文化公园东门内蜀风雅韵剧场",
         "address_en": "Shufeng Yayun Theatre, inside the east gate of Culture Park, 73 Qintai Road, Qingyang, Chengdu",
+        "address_source": "map",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6399,7 +6538,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "73",
+          "amap_id": "B001C7WA8H"
+        }
+      ]
     },
     {
       "id": "pl_cd_exp_yuelai_sichuan_operateahouse",
@@ -6418,6 +6563,7 @@
         "aliases_en": [],
         "address_zh": "四川省成都市锦江区华兴正街54号悦来茶园",
         "address_en": "Yuelai Tea Garden, 54 Huaxingzheng Street, Jinjiang, Chengdu",
+        "address_source": "map",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6499,7 +6645,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "54",
+          "amap_id": "B0MRHUE9Q8"
+        }
+      ]
     },
     {
       "id": "pl_cd_feidachu_wanxiang",
@@ -7091,6 +7243,7 @@
         "aliases_en": [],
         "address_zh": "成都市高新区吉龙路888号",
         "address_en": "888 Jilong Road, High-Tech Zone, Chengdu, China 610096",
+        "address_source": "map",
         "district_zh": "高新区",
         "nearest_metro": {
           "station_zh": "陆肖",
@@ -7187,7 +7340,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "888",
+          "amap_id": "B0KG2STZW1"
+        }
+      ]
     },
     {
       "id": "pl_cd_gaoxinwanhao",
@@ -7204,6 +7363,7 @@
         "aliases_en": [],
         "address_zh": "成都市高新区天府大道北段999号",
         "address_en": "999 Tianfu Avenue North, High-Tech Zone, Chengdu, China 610041",
+        "address_source": "map",
         "district_zh": "高新区",
         "nearest_metro": {
           "station_zh": "金融城",
@@ -7302,7 +7462,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪单店核对天府大道北段999号和外宾住宿，自营报价支持档位，高德精确"
+      "review_note": "万豪单店核对天府大道北段999号和外宾住宿，自营报价支持档位，高德精确",
+      "address_evidence": [
+        {
+          "number": "999",
+          "amap_id": "B0FFGCS07N"
+        }
+      ]
     },
     {
       "id": "pl_cd_global_center_napoleon",
@@ -7657,6 +7823,7 @@
         ],
         "address_zh": "成都市都江堰市灌口街道灌县古城",
         "address_en": "Guanxian Ancient Town, Guankou, Dujiangyan, Chengdu",
+        "address_source": null,
         "district_zh": "都江堰市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8125,6 +8292,7 @@
         "aliases_en": [],
         "address_zh": "成都市青羊区人民公园内鹤鸣茶社",
         "address_en": "Heming Teahouse, inside People's Park, Qingyang District, Chengdu",
+        "address_source": null,
         "district_zh": "青羊区",
         "nearest_metro": {
           "station_zh": "人民公园",
@@ -8958,6 +9126,7 @@
         "aliases_en": [],
         "address_zh": "成都市双流区黄龙溪镇",
         "address_en": null,
+        "address_source": null,
         "district_zh": "双流区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9140,6 +9309,7 @@
         "aliases_en": [],
         "address_zh": "成都市青羊区青华路浣花溪公园",
         "address_en": "Huanhuaxi Park, Qinghua Road, Qingyang, Chengdu",
+        "address_source": null,
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9638,6 +9808,7 @@
         ],
         "address_zh": "四川省成都市大邑县安仁镇迎宾路二段550号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "大邑县",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9748,7 +9919,13 @@
           "kind": "official"
         }
       ],
-      "review_note": "运营方和四川省景区名录核对安仁镇建川博物馆聚落，高德匹配同一建筑群。时段复核：建川博物馆官网票务页分别说明开馆、停售与最后入场"
+      "review_note": "运营方和四川省景区名录核对安仁镇建川博物馆聚落，高德匹配同一建筑群。时段复核：建川博物馆官网票务页分别说明开馆、停售与最后入场",
+      "address_evidence": [
+        {
+          "number": "550",
+          "url": "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
+        }
+      ]
     },
     {
       "id": "pl_cd_jiaozi_shuangta",
@@ -9998,6 +10175,7 @@
         ],
         "address_zh": "成都市武侯区武侯祠大街231号附1号",
         "address_en": "231-1 Wuhou Shrine Street, Wuhou District, Chengdu",
+        "address_source": "official",
         "district_zh": "武侯区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10117,7 +10295,17 @@
           "kind": "label"
         }
       ],
-      "review_note": "锦里经营方核对武侯祠大街231号附1号及街区，区分旁边武侯祠，高德精确。时段复核：营运方列08:00–22:30为建议游览时段，并公布商户参照时段；未将建议时段当作街区固定开闭时间"
+      "review_note": "锦里经营方核对武侯祠大街231号附1号及街区，区分旁边武侯祠，高德精确。时段复核：营运方列08:00–22:30为建议游览时段，并公布商户参照时段；未将建议时段当作街区固定开闭时间",
+      "address_evidence": [
+        {
+          "number": "231",
+          "url": "https://www.cdjinli.com/"
+        },
+        {
+          "number": "1",
+          "url": "https://www.cdjinli.com/"
+        }
+      ]
     },
     {
       "id": "pl_cd_jinsha_chunxi_gifts",
@@ -10661,6 +10849,7 @@
         ],
         "address_zh": "成都市青羊区宽巷子、窄巷子和井巷子",
         "address_en": "Kuan, Zhai and Jing alleys, Qingyang District, Chengdu",
+        "address_source": null,
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12109,6 +12298,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区东糠市街1号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12182,7 +12372,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "马旺子经营方官网列明东糠市街1号及川菜店，高德门牌一致。官网未见固定营业时间或外语服务，相关字段留空"
+      "review_note": "马旺子经营方官网列明东糠市街1号及川菜店，高德门牌一致。官网未见固定营业时间或外语服务，相关字段留空",
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B0FFGPRKKM"
+        }
+      ]
     },
     {
       "id": "pl_cd_mercure_shuawa_cd_extra",
@@ -12412,6 +12608,7 @@
         "aliases_en": [],
         "address_zh": "双庆路8号",
         "address_en": "8 Shuangqing Road, Chenghua District, Chengdu",
+        "address_source": "official",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12488,7 +12685,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "华润置地自有资料第8页确认购物中心，店铺自有门牌与高德核对双庆路到访点。商场当前官网及具体外语服务未确认"
+      "review_note": "华润置地自有资料第8页确认购物中心，店铺自有门牌与高德核对双庆路到访点。商场当前官网及具体外语服务未确认",
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.itotravel.com/zh-hk/pages/store-locations"
+        }
+      ]
     },
     {
       "id": "pl_cd_mixun_chashi",
@@ -12505,6 +12708,7 @@
         "aliases_en": [],
         "address_zh": "笔帖式街81号成都居舍内",
         "address_en": "Upper House Chengdu, 81 Bitieshi Street, Jinjiang District, Chengdu, China 610021",
+        "address_source": "official",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12556,7 +12760,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "成都居舍官网核对谧寻茶室及植物食材餐点。时段复核：居舍官网核对每日三档餐段及订位联系方式"
+      "review_note": "成都居舍官网核对谧寻茶室及植物食材餐点。时段复核：居舍官网核对每日三档餐段及订位联系方式",
+      "address_evidence": [
+        {
+          "number": "81",
+          "url": "https://www.upperhouse.com/sc/chengdu/restaurants-and-bars/mi-xun-teahouse/"
+        }
+      ]
     },
     {
       "id": "pl_cd_old_courtyard_37_wontons",
@@ -13257,6 +13467,7 @@
         ],
         "address_zh": "成都市青羊区一环路西二段青羊宫",
         "address_en": "Qingyang Palace, First Ring Road West Section 2, Qingyang, Chengdu",
+        "address_source": null,
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13385,6 +13596,7 @@
         "aliases_en": [],
         "address_zh": "人民南路四段3号",
         "address_en": "3 South Renmin Road Fourth Section, Wuhou District, Chengdu, Sichuan, China",
+        "address_source": "official",
         "district_zh": "武侯区",
         "nearest_metro": {
           "station_zh": "省体育馆",
@@ -13470,7 +13682,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "凯德自营物业页核对人民南路四段3号的来福士购物中心，高德精确"
+      "review_note": "凯德自营物业页核对人民南路四段3号的来福士购物中心，高德精确",
+      "address_evidence": [
+        {
+          "number": "3",
+          "url": "https://www.capitaland.com/en/find-a-property/global-property-listing/retail/raffles-city-chengdu.html"
+        }
+      ]
     },
     {
       "id": "pl_cd_ralph_taiguli",
@@ -13634,6 +13852,7 @@
         ],
         "address_zh": "成都市青羊区少城路与小南街一带人民公园",
         "address_en": "People's Park, around Shaocheng Road and Xiaonan Street, Qingyang, Chengdu",
+        "address_source": null,
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13927,6 +14146,7 @@
         "aliases_en": [],
         "address_zh": "通源街229号7层",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14005,7 +14225,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "凯悦经营方核对通源街229号七层餐厅与英文菜单，高德同址同店。时段复核：凯悦中文页分别核对七层东大333的每日午晚餐"
+      "review_note": "凯悦经营方核对通源街229号七层餐厅与英文菜单，高德同址同店。时段复核：凯悦中文页分别核对七层东大333的每日午晚餐",
+      "address_evidence": [
+        {
+          "number": "229",
+          "amap_id": "B0L02CO28H"
+        }
+      ]
     },
     {
       "id": "pl_cd_rongleyuan_wenshu",
@@ -14296,6 +14522,7 @@
         "aliases_en": [],
         "address_zh": "成都市东部新区天府国际机场 T1 到达大厅 E2506T1",
         "address_en": null,
+        "address_source": null,
         "district_zh": "东部新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14661,6 +14888,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区新光华街7号航天科技大厦",
         "address_en": null,
+        "address_source": null,
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14948,6 +15176,7 @@
         "aliases_en": [],
         "address_zh": "成都市东部新区天府国际机场 T1 四楼出发大厅",
         "address_en": null,
+        "address_source": null,
         "district_zh": "东部新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15141,6 +15370,7 @@
         "aliases_en": [],
         "address_zh": "成都市成华区成华大道新鸿路71、73、75号",
         "address_en": "71, 73 and 75 Xinhong Road, Chenghua, Chengdu",
+        "address_source": "official",
         "district_zh": "成华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15223,7 +15453,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "75",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_1.htm"
+        }
+      ]
     },
     {
       "id": "pl_cd_service_9b745abb1d20",
@@ -15778,6 +16014,7 @@
         "aliases_en": [],
         "address_zh": "成都市青羊区中同仁路8号",
         "address_en": "8 Middle Tongren Road, Qingyang, Chengdu",
+        "address_source": "official",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15852,7 +16089,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/778/779/index_124_2.htm"
+        }
+      ]
     },
     {
       "id": "pl_cd_service_cba513974053",
@@ -16515,6 +16758,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16705,6 +16949,7 @@
         "aliases_en": [],
         "address_zh": "成都市锦江区水井街19–21号",
         "address_en": "19–21 Shuijing Street, Jinjiang District, Chengdu",
+        "address_source": "official",
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16801,7 +17046,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "馆方确认水井街19–21号、遗址展览与官方预约页，高德命中同址馆区。时段复核：场馆官网核对开放、售票及最后入馆；官网列有恢复开放和参观预约入口"
+      "review_note": "馆方确认水井街19–21号、遗址展览与官方预约页，高德命中同址馆区。时段复核：场馆官网核对开放、售票及最后入馆；官网列有恢复开放和参观预约入口",
+      "address_evidence": [
+        {
+          "number": "21",
+          "url": "https://www.sjfmuseum.com/"
+        }
+      ]
     },
     {
       "id": "pl_cd_shujin",
@@ -16921,6 +17172,7 @@
         ],
         "address_zh": "成都市青羊区青华路5号",
         "address_en": "5 Qinghua Road, Qingyang, Chengdu",
+        "address_source": "official",
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17037,7 +17289,13 @@
           "kind": "wikidata"
         }
       ],
-      "review_note": "馆方核对青华路5号到访位置及参观预约入口，高德精确，区别旧稿园区另一地址。时段复核：查馆方参观指南的常规开闭馆和预约入口；入馆截止与暑期延时以场馆当期公告"
+      "review_note": "馆方核对青华路5号到访位置及参观预约入口，高德精确，区别旧稿园区另一地址。时段复核：查馆方参观指南的常规开闭馆和预约入口；入馆截止与暑期延时以场馆当期公告",
+      "address_evidence": [
+        {
+          "number": "5",
+          "url": "https://www.scmuseum.cn/"
+        }
+      ]
     },
     {
       "id": "pl_cd_sichuan_hangkong",
@@ -17623,6 +17881,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -17979,6 +18238,7 @@
         ],
         "address_zh": "成都市青羊区天府广场",
         "address_en": "Tianfu Square, Qingyang District, Chengdu",
+        "address_source": null,
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18299,6 +18559,7 @@
         "aliases_en": [],
         "address_zh": "成都市武侯区人民南路三段1号",
         "address_en": "1 Section 3 Renmin South Road, Wuhou District, Chengdu, China 610000",
+        "address_source": "map",
         "district_zh": "武侯区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18391,7 +18652,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪自营单店核对人民南路三段1号、外宾住宿及房价档，高德匹配同址"
+      "review_note": "万豪自营单店核对人民南路三段1号、外宾住宿及房价档，高德匹配同址",
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B0LR79IRN9"
+        }
+      ]
     },
     {
       "id": "pl_cd_tianfujichangzhan",
@@ -18408,6 +18675,7 @@
         "aliases_en": [],
         "address_zh": "成都天府国际机场综合交通换乘中心（国铁高铁站台在B2层）",
         "address_en": "Tianfu International Airport Ground Transportation Center (rail platforms on B2)",
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -18786,6 +19054,7 @@
         "aliases_en": [],
         "address_zh": "成都太古里一带",
         "address_en": "Basement Level 1, Upper House Chengdu, 81 Bitieshi Street, Jinjiang District, Chengdu, China 610021",
+        "address_source": null,
         "district_zh": "锦江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -19007,6 +19276,7 @@
         "aliases_en": [],
         "address_zh": "成都市武侯区望江路30号",
         "address_en": "30 Wangjiang Road, Wuhou, Chengdu",
+        "address_source": "official",
         "district_zh": "武侯区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -19093,7 +19363,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "公园官网和园林部门访客资料核对望江路30号、竹园及楼阁，高德精确。时段复核：公园管理方的文物区参观须知和公园导览区分开放园路与独立文物区，现行分区时刻未充分核实"
+      "review_note": "公园官网和园林部门访客资料核对望江路30号、竹园及楼阁，高德精确。时段复核：公园管理方的文物区参观须知和公园导览区分开放园路与独立文物区，现行分区时刻未充分核实",
+      "address_evidence": [
+        {
+          "number": "30",
+          "url": "https://chengdubg.org.cn/show-116-336-1.html"
+        }
+      ]
     },
     {
       "id": "pl_cd_wangpingjie",
@@ -19361,6 +19637,7 @@
         ],
         "address_zh": "成都市青羊区文殊院街文殊院",
         "address_en": "Wenshu Monastery, Wenshuyuan Street, Qingyang, Chengdu",
+        "address_source": null,
         "district_zh": "青羊区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -19643,6 +19920,7 @@
         ],
         "address_zh": "成都市武侯祠大街231号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "武侯区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -19777,7 +20055,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方官网、票务及导览核对武侯祠大街231号与三国祠院。时段复核：馆方现行票务页核对文物区时段、实名渠道与外籍访客凭护照或永居证预约"
+      "review_note": "馆方官网、票务及导览核对武侯祠大街231号与三国祠院。时段复核：馆方现行票务页核对文物区时段、实名渠道与外籍访客凭护照或永居证预约",
+      "address_evidence": [
+        {
+          "number": "231",
+          "url": "https://www.wuhouci.net.cn/pwxx"
+        }
+      ]
     },
     {
       "id": "pl_cd_xianggelila",

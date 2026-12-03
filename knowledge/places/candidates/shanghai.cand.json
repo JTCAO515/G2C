@@ -2463,6 +2463,7 @@
         "aliases_en": [],
         "address_zh": "上海市长宁区愚园路699号严家花园外的公共人行道（步行起点）",
         "address_en": "Public sidewalk by Yan’s Garden, 699 Yuyuan Road, Changning, Shanghai",
+        "address_source": "official",
         "district_zh": "长宁区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2529,7 +2530,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "699",
+          "url": "https://www.meet-in-shanghai.net/cn/news/this-23km-wutong-road-hides-a-movie-easter-egg-at-every-step-273038/"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_era_circus_shanghai",
@@ -2546,6 +2553,7 @@
         "aliases_en": [],
         "address_zh": "共和新路2266号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2631,7 +2639,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2266",
+          "url": "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_haishang_incense_workshop",
@@ -2648,6 +2662,7 @@
         "aliases_en": [],
         "address_zh": "七宝老街竹行弄3号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "闵行区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2729,7 +2744,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3",
+          "url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_huangpu_shiliupu_night_boat",
@@ -2751,6 +2772,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区中山东二路551号十六铺旅游码头2号码头",
         "address_en": "Shiliupu Pier 2, 551 Zhongshan East Second Road, Huangpu, Shanghai",
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2834,7 +2856,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "551",
+          "url": "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_huidong_gourd_carving",
@@ -2949,6 +2977,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区豫园商城九曲桥中心",
         "address_en": null,
+        "address_source": null,
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3138,6 +3167,7 @@
         "aliases_en": [],
         "address_zh": "七宝镇北西街95号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "闵行区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3219,7 +3249,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "95",
+          "url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_shanghai_film_park_new_world",
@@ -3337,6 +3373,7 @@
         "aliases_en": [],
         "address_zh": "宝山区沪太路2751号尊木汇园区内",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "宝山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3420,7 +3457,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2751",
+          "url": "https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_shcat_family_show",
@@ -3440,6 +3483,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区苗江路800号上海儿童艺术剧场",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3525,7 +3569,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "800",
+          "url": "https://www.shcat.com.cn/zh/programs"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_shenyuan_seasonal_night",
@@ -3636,6 +3686,7 @@
         "aliases_en": [],
         "address_zh": "上海市静安区光复路195号光二仓库外的苏州河步道（起点）",
         "address_en": "Waterfront path outside Guang’er Warehouse, 195 Guangfu Road, Jing’an, Shanghai",
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3719,7 +3770,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "195",
+          "url": "https://www.shanghai.gov.cn/nw17239/20260803/4c25cab1c69d491e8eea748b29d6be23.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_wisdom_bay_heritage_market",
@@ -3837,6 +3894,7 @@
         "aliases_en": [],
         "address_zh": "上海市徐汇区广元路190弄17号2楼",
         "address_en": "2F, No. 17, Lane 190, Guangyuan Road, Xuhui District, Shanghai",
+        "address_source": "map",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3904,7 +3962,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "17",
+          "amap_id": "B0KUO5XVJN"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_yuyuan_garden_night_project",
@@ -4005,6 +4069,7 @@
         "aliases_en": [],
         "address_zh": "鹤翔路40号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "闵行区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4086,7 +4151,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "40",
+          "url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_zhujiajiao_tea_boat",
@@ -4206,6 +4277,7 @@
         "aliases_en": [],
         "address_zh": "上海市青浦区朱家角镇北大街208、210、212号",
         "address_en": "208, 210 and 212 North Street, Zhujiajiao, Qingpu, Shanghai",
+        "address_source": "official",
         "district_zh": "青浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4289,7 +4361,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "212",
+          "url": "https://www.shqp.gov.cn/tv/wwgj/20211013/893773.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_fengjing",
@@ -4759,6 +4837,7 @@
         "aliases_en": [],
         "address_zh": "中山北路3300号",
         "address_en": "3300 North Zhongshan Road, Putuo District, Shanghai",
+        "address_source": "official",
         "district_zh": "普陀区",
         "nearest_metro": {
           "station_zh": "金沙江路",
@@ -4842,7 +4921,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3300",
+          "url": "https://www.shanghai.gov.cn/nw17239/20261109/dfa297c5611c4a22a83dbd713244d914.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_gongqing_senlin",
@@ -4950,6 +5035,7 @@
         "aliases_en": [],
         "address_zh": "虹桥路1号",
         "address_en": "1 Hongqiao Road, Xuhui District, Shanghai",
+        "address_source": "official",
         "district_zh": "徐汇区",
         "nearest_metro": {
           "station_zh": "徐家汇",
@@ -5033,7 +5119,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/shanghai/grand-gateway-66/"
+        }
+      ]
     },
     {
       "id": "pl_sh_green_vege_sh_extra",
@@ -5645,6 +5737,7 @@
         "aliases_en": [],
         "address_zh": "南京西路789号",
         "address_en": "789 Nanjing Road West, Jing'an District, Shanghai",
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": {
           "station_zh": "南京西路",
@@ -5731,7 +5824,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "789",
+          "url": "https://english.shanghai.gov.cn/en-ShoppingCenters/20231217/03a268a425a94adb8bfe521234f7f1f5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_homeinn_henan_bund_extra",
@@ -6404,6 +6503,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -8143,6 +8243,7 @@
         "aliases_en": [],
         "address_zh": "进贤路130号",
         "address_en": "130 Jinxian Road, Shanghai",
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8212,7 +8313,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "晚市开始时间和市政府英文页有冲突，先清除未经证实的营业时间"
+      "review_note": "晚市开始时间和市政府英文页有冲突，先清除未经证实的营业时间",
+      "address_evidence": [
+        {
+          "number": "130",
+          "url": "https://english.shanghai.gov.cn/en-GlobalTasteinShanghai2026-LocalFlavors/20260509/3cb184e834064f4cbb1af26cfc34dc1e.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_laodatong_jiangxi",
@@ -8740,6 +8847,7 @@
         ],
         "address_zh": "上海市金山区枫泾镇乐缤路999号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "金山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8840,7 +8948,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "按园方补上海市金山区枫泾镇乐缤路999号"
+      "review_note": "按园方补上海市金山区枫泾镇乐缤路999号",
+      "address_evidence": [
+        {
+          "number": "999",
+          "amap_id": "B0JBLMU234"
+        }
+      ]
     },
     {
       "id": "pl_sh_lenbach_xian",
@@ -11437,6 +11551,7 @@
         "aliases_en": [],
         "address_zh": "上海市普陀区澳门路409号",
         "address_en": "409 Aomen Road, Putuo District, Shanghai, China 200060",
+        "address_source": "map",
         "district_zh": "普陀区",
         "nearest_metro": {
           "station_zh": "江宁路",
@@ -11525,7 +11640,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "409",
+          "amap_id": "B0L6L1GXV6"
+        }
+      ]
     },
     {
       "id": "pl_sh_puxiwanyi",
@@ -11542,6 +11663,7 @@
         "aliases_en": [],
         "address_zh": "上海市恒丰路338号",
         "address_en": "338 Hengfeng Road, Shanghai, China 200070",
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": {
           "station_zh": "汉中路",
@@ -11638,7 +11760,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "338",
+          "amap_id": "B00155QBPQ"
+        }
+      ]
     },
     {
       "id": "pl_sh_pvg",
@@ -11655,6 +11783,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -12319,6 +12448,7 @@
         "aliases_en": [],
         "address_zh": "浦东新区世纪大道8号上海国金中心商场",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12400,7 +12530,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_2a57cbdf84dd",
@@ -12514,6 +12650,7 @@
         "aliases_en": [],
         "address_zh": "黄浦区中山东二路600号BFC外滩金融中心2号楼5层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12595,7 +12732,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "600",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_3c7e52fdc687",
@@ -12614,6 +12757,7 @@
         "aliases_en": [],
         "address_zh": "上海市浦东新区世纪大道1号东方明珠塔1号门游客中心内",
         "address_en": "Tourist Center at Gate 1, Oriental Pearl Tower, 1 Century Avenue, Pudong, Shanghai",
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12676,7 +12820,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_52e597a18b25",
@@ -12693,6 +12843,7 @@
         "aliases_en": [],
         "address_zh": "上海虹桥火车站 B1 到达层东 3 出入口",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12782,6 +12933,7 @@
         "aliases_en": [],
         "address_zh": "静安区南京西路1266号上海恒隆广场B2层HANDSFREE服务柜台",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12863,7 +13015,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1266",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_663f8ab4f99c",
@@ -12880,6 +13038,7 @@
         "aliases_en": [],
         "address_zh": "上海浦东国际机场 T1 国内到达区 6、7 号门之间",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12977,6 +13136,7 @@
         "aliases_en": [],
         "address_zh": "上海市徐汇区广元西路45号188部位",
         "address_en": "Unit 188, 45 West Guangyuan Road, Xuhui District, Shanghai",
+        "address_source": "official",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13058,7 +13218,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "45",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_79dbd7f375c2",
@@ -13077,6 +13243,7 @@
         "aliases_en": [],
         "address_zh": "浦东新区东育路500弄1—9号前滩太古里",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13158,7 +13325,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "9",
+          "url": "https://shanghai.chinatax.gov.cn/jatax/ztzl/yshj/ldjj/202401/P020240130577191318796.pdf"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_82e1b2c018b5",
@@ -13272,6 +13445,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区旧校场路123号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13334,7 +13508,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "123",
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_a52c04bb7c59",
@@ -13353,6 +13533,7 @@
         "aliases_en": [],
         "address_zh": "静安区南京西路789号兴业太古汇，石门一路288号亦可到达",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13434,7 +13615,17 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "789",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        },
+        {
+          "number": "288",
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/jckss/202407/t472732.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_a8370cb306da",
@@ -13645,6 +13836,7 @@
         "aliases_en": [],
         "address_zh": "徐汇区虹桥路1号港汇恒隆广场北座1楼游客服务中心",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13726,7 +13918,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_c37ff9cc9b29",
@@ -13935,6 +14133,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区新开河路16号B1层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14014,7 +14213,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_ff2cea1367b5",
@@ -14034,6 +14239,7 @@
         "aliases_en": [],
         "address_zh": "上海市徐汇区武康路393甲",
         "address_en": null,
+        "address_source": null,
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14255,6 +14461,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -14366,6 +14573,7 @@
         "aliases_en": [],
         "address_zh": "浦东新区世纪大道1952号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14464,7 +14672,13 @@
           "kind": "wikidata"
         }
       ],
-      "review_note": "以馆方公告补普通散客持证免预约、周二闭馆和个别展项需预约"
+      "review_note": "以馆方公告补普通散客持证免预约、周二闭馆和个别展项需预约",
+      "address_evidence": [
+        {
+          "number": "1952",
+          "url": "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_shangbo_renmin",
@@ -14483,6 +14697,7 @@
         ],
         "address_zh": "上海市黄浦区人民大道201号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14581,7 +14796,13 @@
           "kind": "manual"
         }
       ],
-      "review_note": "馆方确认专题展至2027-11-14，其他展览在东馆，已更新简介和购票说明"
+      "review_note": "馆方确认专题展至2027-11-14，其他展览在东馆，已更新简介和购票说明",
+      "address_evidence": [
+        {
+          "number": "201",
+          "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_guanfu",
@@ -14665,6 +14886,7 @@
         "aliases_en": [],
         "address_zh": "世纪大道8号",
         "address_en": "8 Century Avenue, Lujiazui, Pudong, Shanghai",
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": {
           "station_zh": "陆家嘴",
@@ -14750,7 +14972,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.shkp.com/zh-CN/our-business/mainland-and-other-properties/shanghai-ifc"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_keji",
@@ -15132,6 +15360,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15233,6 +15462,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15334,6 +15564,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16513,6 +16744,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16856,6 +17088,7 @@
         "aliases_en": [],
         "address_zh": "陆家嘴西路168号",
         "address_en": "168 West Lujiazui Road, Pudong New Area, Shanghai",
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": {
           "station_zh": "陆家嘴",
@@ -16938,7 +17171,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "168",
+          "url": "https://www.shanghai.gov.cn/nw17239/20260813/283e5f83f3654b088130e465229f991b.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_suzhouhe_youchuan",
@@ -20406,6 +20645,7 @@
         ],
         "address_zh": "上海市黄浦区福佑路168号（豫园北门）",
         "address_en": "Yu Garden North Gate, 168 Fuyou Road, Huangpu District, Shanghai",
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -20540,7 +20780,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "园方和市府确认散客白天可走福佑路168号北门，已更正中英文到访地址"
+      "review_note": "园方和市府确认散客白天可走福佑路168号北门，已更正中英文到访地址",
+      "address_evidence": [
+        {
+          "number": "168",
+          "url": "https://www.shanghai.gov.cn/huangpu/index.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_yuyuanlu",

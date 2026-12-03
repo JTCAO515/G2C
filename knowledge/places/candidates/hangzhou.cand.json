@@ -499,6 +499,7 @@
         "aliases_en": [],
         "address_zh": "上城区延安路217号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -568,7 +569,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "217",
+          "url": "https://www.hzarchives.org.cn/info/6876"
+        }
+      ]
     },
     {
       "id": "pl_hz_central_market_midtown",
@@ -844,6 +851,7 @@
         "aliases_en": [],
         "address_zh": "杭州市西湖区龙井路88号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -930,7 +938,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "88",
+          "url": "https://www.teamuseum.cn/mobile/basicIntroduction.htm"
+        }
+      ]
     },
     {
       "id": "pl_hz_chengxi_intime",
@@ -1360,6 +1374,7 @@
         "aliases_en": [],
         "address_zh": "上城区望江路228–264号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1447,7 +1462,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "264",
+          "amap_id": "B0HGNGK3FG"
+        }
+      ]
     },
     {
       "id": "pl_hz_dongwuyuan",
@@ -1851,6 +1872,7 @@
         "aliases_en": [],
         "address_zh": "上城区虎玉路9号中国杭帮菜博物馆",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1935,7 +1957,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "9",
+          "url": "https://ywhz.hangzhou.com.cn/scms/content/content_6218751.htm"
+        }
+      ]
     },
     {
       "id": "pl_hz_exp_hubin_music_fountain",
@@ -1957,6 +1985,7 @@
         ],
         "address_zh": "上城区西湖湖滨三公园",
         "address_en": "Hubin No. 3 Park, Shangcheng District",
+        "address_source": null,
         "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2142,6 +2171,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市西湖区之江路148号杭州宋城",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2225,7 +2255,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "148",
+          "url": "https://www.songcn.com/contact"
+        }
+      ]
     },
     {
       "id": "pl_hz_exp_hz_tea_museum_learning",
@@ -2242,6 +2278,7 @@
         "aliases_en": [],
         "address_zh": "西湖区龙井路88号中国茶叶博物馆双峰馆区",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2326,7 +2363,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "88",
+          "url": "https://www.teamuseum.cn/mobile/basicIntroduction.htm"
+        }
+      ]
     },
     {
       "id": "pl_hz_exp_hz_westlake_song_evening",
@@ -3034,6 +3077,7 @@
         ],
         "address_zh": "拱墅区桥弄街10-1号（拱宸桥西岸，正门）",
         "address_en": "Main entrance, 10-1 Qiaonong Street, Gongshu District",
+        "address_source": "official",
         "district_zh": "拱墅区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3117,7 +3161,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.hzlz.gov.cn/articles/29119.html"
+        }
+      ]
     },
     {
       "id": "pl_hz_exp_wangxingji_fan_painting",
@@ -4788,6 +4838,7 @@
         "aliases_en": [],
         "address_zh": "西湖街道圣塘景区2号-1",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5315,6 +5366,7 @@
         "aliases_en": [],
         "address_zh": "粮道山18号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5402,7 +5454,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "18",
+          "url": "https://www.ehangzhou.gov.cn/2020-08/12/c_271704.htm"
+        }
+      ]
     },
     {
       "id": "pl_hz_hangzhou_centre_wulin",
@@ -5710,6 +5768,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市上城区天城路杭州东站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -5912,6 +5971,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市萧山区站前路杭州南站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6012,6 +6072,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市余杭区仓前街道杭州西站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6113,6 +6174,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市上城区环城东路1号杭州站",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6196,7 +6258,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B023B07ERI"
+        }
+      ]
     },
     {
       "id": "pl_hz_hefangjie",
@@ -6314,6 +6382,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市萧山区杭州萧山国际机场",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -7703,6 +7772,7 @@
         "aliases_en": [],
         "address_zh": "拱墅区莫干山路813号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "拱墅区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7764,7 +7834,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "813",
+          "amap_id": "B0HG0SX6BO"
+        }
+      ]
     },
     {
       "id": "pl_hz_jw_wulin",
@@ -8087,6 +8163,7 @@
         "aliases_en": [],
         "address_zh": "上城区解放路154号",
         "address_en": "154 Jiefang Road, Hangzhou",
+        "address_source": "official",
         "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8163,7 +8240,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "154",
+          "url": "https://www.ehangzhou.gov.cn/2021-06/01/c_277278.htm"
+        }
+      ]
     },
     {
       "id": "pl_hz_laoniangjiu_hgh_t4",
@@ -8546,6 +8629,7 @@
         ],
         "address_zh": "南山路15号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "西湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8669,6 +8753,12 @@
           "url": "https://www.wikidata.org/wiki/Q1155765",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "15",
+          "amap_id": "B023B09LKR"
+        }
       ]
     },
     {
@@ -8771,6 +8861,7 @@
         ],
         "address_zh": "杭州市余杭区美丽洲路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "余杭区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8867,6 +8958,12 @@
           "url": "https://www.wikidata.org/wiki/Q11978829",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.lzmuseum.cn/LiangBoXinWen/2026695233690.html"
+        }
       ]
     },
     {
@@ -8884,6 +8981,7 @@
         "aliases_en": [],
         "address_zh": "杭州市余杭区瓶窑镇",
         "address_en": null,
+        "address_source": null,
         "district_zh": "余杭区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10206,6 +10304,7 @@
         "aliases_en": [],
         "address_zh": "拱墅区长寿路6号杭州嘉里中心",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "拱墅区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10296,7 +10395,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "6",
+          "amap_id": "B0FFGJJO9P"
+        }
+      ]
     },
     {
       "id": "pl_hz_mijia_xinhua",
@@ -10984,6 +11089,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市淳安县文昌镇文昌村北侧千岛湖站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -13586,6 +13692,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市上城区新风路619号汇和城一层1013室及二层2019-2021室",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "上城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13668,7 +13775,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "619",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/556/557/index_124_3.htm"
+        }
+      ]
     },
     {
       "id": "pl_hz_service_720b62ac76b8",
@@ -14803,6 +14916,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市西湖区玉皇山路73-1号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14890,7 +15004,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B023B09JLL"
+        }
+      ]
     },
     {
       "id": "pl_hz_song_four_seasons_centre",
@@ -17258,6 +17378,7 @@
         "aliases_en": [],
         "address_zh": "浙江省杭州市西湖区天目山路518号西溪国家湿地公园周家村入口",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17357,6 +17478,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q1089272",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "518",
+          "url": "https://www.eco.gov.cn/news_info/40310.html"
         }
       ]
     },

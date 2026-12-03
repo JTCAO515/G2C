@@ -613,6 +613,7 @@
         "aliases_en": [],
         "address_zh": "深圳市宝安区兴业路1088号",
         "address_en": "1088 Xingye Road, Bao’an District, Shenzhen, China 518101",
+        "address_source": "map",
         "district_zh": "宝安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -706,7 +707,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪英文单店核对宝安瑞吉、住宿和外宾依据，自营页面支持房价档，高德同址精确"
+      "review_note": "万豪英文单店核对宝安瑞吉、住宿和外宾依据，自营页面支持房价档，高德同址精确",
+      "address_evidence": [
+        {
+          "number": "1088",
+          "amap_id": "B0IRTZDSYA"
+        }
+      ]
     },
     {
       "id": "pl_sz_baofa_dapeng_extra",
@@ -790,6 +797,7 @@
         ],
         "address_zh": "深圳市福田区华富街道梅岗路26号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -882,6 +890,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q15898034",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "26",
+          "url": "https://cgj.sz.gov.cn/xsmh/gysz/csgy/content/post_10775283.html"
         }
       ]
     },
@@ -1247,6 +1261,7 @@
         "aliases_en": [],
         "address_zh": "文心五路33号",
         "address_en": "33 Wenxin Road 5, Nanshan District, Shenzhen",
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": {
           "station_zh": "后海",
@@ -1334,7 +1349,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "33",
+          "url": "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        }
+      ]
     },
     {
       "id": "pl_sz_coco_park_futian",
@@ -1351,6 +1372,7 @@
         "aliases_en": [],
         "address_zh": "福华三路购物公园片区",
         "address_en": "268 Fuhua Road 3, Futian District, Shenzhen",
+        "address_source": null,
         "district_zh": "福田区",
         "nearest_metro": {
           "station_zh": "购物公园",
@@ -1600,6 +1622,7 @@
         ],
         "address_zh": "深圳市龙岗区布吉街道大芬社区大芬油画村",
         "address_en": "Dafen Oil Painting Village, Dafen, Buji, Longgang, Shenzhen",
+        "address_source": null,
         "district_zh": "龙岗区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1811,6 +1834,7 @@
         ],
         "address_zh": "深圳市盐田区梅沙街道梅沙社区盐梅路东大梅沙海滨公园",
         "address_en": null,
+        "address_source": null,
         "district_zh": "盐田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1949,6 +1973,7 @@
         ],
         "address_zh": "深圳市福田区福中路184号",
         "address_en": "184 Fuzhong Road, Futian, Shenzhen",
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2051,7 +2076,13 @@
           "kind": "label"
         }
       ],
-      "review_note": "市地名志、文旅和场馆目录核对福中路184号，两类展览与馆舍同址，高德精确。时段复核：福田官方参观公告核对当代艺术与规划馆常规时段；特展和改革开放展览馆按本身公告"
+      "review_note": "市地名志、文旅和场馆目录核对福中路184号，两类展览与馆舍同址，高德精确。时段复核：福田官方参观公告核对当代艺术与规划馆常规时段；特展和改革开放展览馆按本身公告",
+      "address_evidence": [
+        {
+          "number": "184",
+          "url": "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/"
+        }
+      ]
     },
     {
       "id": "pl_sz_dapeng_dizhi",
@@ -2157,6 +2188,7 @@
         ],
         "address_zh": "深圳市大鹏新区鹏城村",
         "address_en": null,
+        "address_source": null,
         "district_zh": "大鹏新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2855,6 +2887,7 @@
         ],
         "address_zh": "深圳市罗湖区东门步行街",
         "address_en": "Dongmen Pedestrian Street, Luohu, Shenzhen",
+        "address_source": null,
         "district_zh": "罗湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3007,6 +3040,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区皇岗路5001号深圳文华东方酒店一楼",
         "address_en": "Level 1, Mandarin Oriental Shenzhen, 5001 Huanggang Road, Futian, Shenzhen",
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3086,7 +3120,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "文华东方单店核对东湾一楼、粤式点心与潮汕菜，高德匹配酒店内同店。时段复核：文华东方官网核对工作日与周末午餐、每日晚餐和订位入口"
+      "review_note": "文华东方单店核对东湾一楼、粤式点心与潮汕菜，高德匹配酒店内同店。时段复核：文华东方官网核对工作日与周末午餐、每日晚餐和订位入口",
+      "address_evidence": [
+        {
+          "number": "5001",
+          "url": "https://www.mandarinoriental.com/ar-ae/shenzhen/futian/dine/the-bay-by-chef-fei"
+        }
+      ]
     },
     {
       "id": "pl_sz_enriquetomas_jichang",
@@ -3170,6 +3210,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区益田路4088号福田香格里拉酒店40层",
         "address_en": "40F, Futian Shangri-La, 4088 Yitian Road, Futian, Shenzhen",
+        "address_source": "map",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3250,7 +3291,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "餐厅官网列福田香格里拉40层及岭南主题菜单，高德核对名称和益田路门牌。时段复核：餐厅官网联络页列出餐厅营业和订位渠道；同址酒吧另有时段"
+      "review_note": "餐厅官网列福田香格里拉40层及岭南主题菜单，高德核对名称和益田路门牌。时段复核：餐厅官网联络页列出餐厅营业和订位渠道；同址酒吧另有时段",
+      "address_evidence": [
+        {
+          "number": "4088",
+          "amap_id": "B0FFL7CW5F"
+        }
+      ]
     },
     {
       "id": "pl_sz_ertong_leyuan",
@@ -3435,6 +3482,7 @@
         "aliases_en": [],
         "address_zh": "盐田社区党群服务中心二楼",
         "address_en": null,
+        "address_source": null,
         "district_zh": "盐田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3739,6 +3787,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区福华路103号福田文体中心非遗主题馆三楼",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3823,7 +3872,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "103",
+          "url": "https://www.szft.gov.cn/bmxx/qwtzx/ggwt/whcg/content/post_11490569.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_exp_gankeng_hakka_mr",
@@ -4143,6 +4198,7 @@
         "aliases_en": [],
         "address_zh": "龙华区观澜街道牛湖社区裕新路125号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "龙华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4227,7 +4283,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "125",
+          "amap_id": "B0FFFTS6UN"
+        }
+      ]
     },
     {
       "id": "pl_sz_exp_minghua_the_deal",
@@ -4246,6 +4308,7 @@
         "aliases_en": [],
         "address_zh": "深圳市南山区蛇口太子路，海上世界明华轮《交易人生》剧场",
         "address_en": "The Deal Theatre aboard the Minghua Ship, Sea World, Taizi Road, Shekou, Nanshan, Shenzhen",
+        "address_source": null,
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4449,6 +4512,7 @@
         "aliases_en": [],
         "address_zh": "深圳市宝安区宝兴路8号欢乐港湾东端湾区之光摩天轮",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "宝安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4534,7 +4598,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://cgj.sz.gov.cn/xsmh/gysz/twf/etly/content/post_10841306.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_exp_oh_bay_folklore_market",
@@ -4655,6 +4725,7 @@
         "aliases_en": [],
         "address_zh": "深圳市南山区蛇口望海路1187号海上世界文化艺术中心",
         "address_en": "Sea World Culture and Arts Center, 1187 Wanghai Road, Shekou, Nanshan, Shenzhen",
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4738,7 +4809,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1187",
+          "url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_exp_shatoujiao_fish_lantern_gallery",
@@ -5141,6 +5218,7 @@
         "aliases_en": [],
         "address_zh": "盐田区梅沙街道盐梅路小梅沙海洋世界",
         "address_en": null,
+        "address_source": null,
         "district_zh": "盐田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5660,6 +5738,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区福华三路138号深圳四季酒店",
         "address_en": "Four Seasons Hotel Shenzhen, 138 Fuhua Third Road, Futian District, Shenzhen, China 518048",
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5739,7 +5818,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "四季经营方英文单店核对福田门店和自助餐。时段复核：四季酒店确认六楼餐厅早餐和自助餐时段，接待非住客"
+      "review_note": "四季经营方英文单店核对福田门店和自助餐。时段复核：四季酒店确认六楼餐厅早餐和自助餐时段，接待非住客",
+      "address_evidence": [
+        {
+          "number": "138",
+          "url": "https://www.fourseasons.com/shenzhen/getting-here/"
+        }
+      ]
     },
     {
       "id": "pl_sz_four_seasons_fuhua_extra",
@@ -5830,6 +5915,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6257,6 +6343,7 @@
         ],
         "address_zh": "深圳市龙岗区吉华街道甘坑社区甘李路18号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "龙岗区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6375,7 +6462,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市文旅专项名录核对甘李路18号与甘坑客家古镇，高德精确。时段复核：市文旅局确认古镇文化旅游区，未见全区现行时刻；书院、博物馆和活动分开查询"
+      "review_note": "市文旅专项名录核对甘李路18号与甘坑客家古镇，高德精确。时段复核：市文旅局确认古镇文化旅游区，未见全区现行时刻；书院、博物馆和活动分开查询",
+      "address_evidence": [
+        {
+          "number": "18",
+          "url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/content/post_11729434.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_gankeng_retail_extra",
@@ -6789,6 +6882,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6896,6 +6990,7 @@
         "aliases_en": [],
         "address_zh": "深圳市光明区聚丰路7号",
         "address_en": "7 Jufeng Road, Guangming District, Shenzhen, China 518107",
+        "address_source": "map",
         "district_zh": "光明区",
         "nearest_metro": {
           "station_zh": "凤凰城",
@@ -6994,7 +7089,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪自营单店和城市目录核对聚丰路7号、外宾依据及房价档，高德精确"
+      "review_note": "万豪自营单店和城市目录核对聚丰路7号、外宾依据及房价档，高德精确",
+      "address_evidence": [
+        {
+          "number": "7",
+          "amap_id": "B0KRRHYYGY"
+        }
+      ]
     },
     {
       "id": "pl_sz_guanlan_banhua",
@@ -7013,6 +7114,7 @@
         "aliases_en": [],
         "address_zh": "深圳市龙华区观澜街道裕新路大水田古村落",
         "address_en": "Dashuitian historic village, Yuxin Road, Guanlan, Longhua, Shenzhen",
+        "address_source": null,
         "district_zh": "龙华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7277,6 +7379,7 @@
         "aliases_en": [],
         "address_zh": "深圳市红荔路6026号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7378,7 +7481,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "深圳官方外语展讯确认关山月美术馆和红荔路6026号，高德精确。时段复核：市文旅局公告确认美术馆常规白天开放和免预约，夜间延时是活动安排"
+      "review_note": "深圳官方外语展讯确认关山月美术馆和红荔路6026号，高德精确。时段复核：市文旅局公告确认美术馆常规白天开放和免预约，夜间延时是活动安排",
+      "address_evidence": [
+        {
+          "number": "6026",
+          "url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Events/Whatshappening/content/post_12364031.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_guiyan_night_market",
@@ -7459,6 +7568,7 @@
         ],
         "address_zh": "深圳市南山区蛇口望海路1128号",
         "address_en": "1128 Wanghai Road, Shekou, Nanshan, Shenzhen",
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7566,7 +7676,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市政府中英文访客页核对明华轮广场、望海路1128号，高德同址。时段复核：市政府介绍核对明华轮周围公共活动区；船内、商户和邻近文化艺术中心各有时段"
+      "review_note": "市政府中英文访客页核对明华轮广场、望海路1128号，高德同址。时段复核：市政府介绍核对明华轮周围公共活动区；船内、商户和邻近文化艺术中心各有时段",
+      "address_evidence": [
+        {
+          "number": "1128",
+          "url": "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12494469.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_haishang_wenhua",
@@ -7586,6 +7702,7 @@
         ],
         "address_zh": "深圳市南山区蛇口望海路1187号",
         "address_en": "1187 Wanghai Road, Shekou, Nanshan, Shenzhen",
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7686,7 +7803,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "市政府场馆页核对望海路1187号艺术中心整体，高德精确，和海上世界广场区分。时段复核：市文体设施页分别确认中心和展馆的时间；特展票务按各场公告"
+      "review_note": "市政府场馆页核对望海路1187号艺术中心整体，高德精确，和海上世界广场区分。时段复核：市文体设施页分别确认中心和展馆的时间；特展票务按各场公告",
+      "address_evidence": [
+        {
+          "number": "1187",
+          "url": "https://www.sz.gov.cn/szzt2010/szwtt/wtcg/whcg/content/mpost_11131232.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_hampton_huaqiangbei_extra",
@@ -7778,6 +7901,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区益田路5023号深圳柏悦酒店47层",
         "address_en": "Level 47, Park Hyatt Shenzhen, 5023 Yi Tian Road, Futian District, Shenzhen, China 518033",
+        "address_source": "map",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7855,7 +7979,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "凯悦中英文餐厅页核对益田路5023号柏悦47层、玻璃穹顶和菜单，高德同名同址。时段复核：凯悦官网核对皓堂三类餐段及订位入口"
+      "review_note": "凯悦中英文餐厅页核对益田路5023号柏悦47层、玻璃穹顶和菜单，高德同名同址。时段复核：凯悦官网核对皓堂三类餐段及订位入口",
+      "address_evidence": [
+        {
+          "number": "5023",
+          "amap_id": "B0FFL7EC02"
+        }
+      ]
     },
     {
       "id": "pl_sz_hechenghao_baoan_store",
@@ -7933,6 +8063,7 @@
         "aliases_en": [],
         "address_zh": "南山区深南大道9013号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8021,7 +8152,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "馆方当期展讯和城市保护名录核对深南大道9013号美术馆，高德精确。时段复核：南山区转载馆方参观规则，确认末次入馆时间；20人及以上团体需预约"
+      "review_note": "馆方当期展讯和城市保护名录核对深南大道9013号美术馆，高德精确。时段复核：南山区转载馆方参观规则，确认末次入馆时间；20人及以上团体需预约",
+      "address_evidence": [
+        {
+          "number": "9013",
+          "url": "https://www.szns.gov.cn/mlns/whns/whcg/content/post_12588362.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_hiex_dongmen_sz_extra",
@@ -8966,6 +9103,7 @@
         ],
         "address_zh": "深圳市南山区沙河街道滨海大道2008号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9067,6 +9205,12 @@
           "url": "https://www.wikidata.org/wiki/Q25101738",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "2008",
+          "url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
+        }
       ]
     },
     {
@@ -9089,6 +9233,7 @@
         ],
         "address_zh": "深圳市宝安区新安街道海天路与宝华路交汇处",
         "address_en": null,
+        "address_source": null,
         "district_zh": "宝安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9219,6 +9364,7 @@
         ],
         "address_zh": "深圳市南山区侨城西街18号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9326,7 +9472,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "欢乐谷运营方和深圳文旅名录核对南山侨城区域乐园，高德精确到侨城西街18号。时段复核：园方官网标示当日开闭园而无可确认的固定时刻；夜场和项目按当天公告"
+      "review_note": "欢乐谷运营方和深圳文旅名录核对南山侨城区域乐园，高德精确到侨城西街18号。时段复核：园方官网标示当日开闭园而无可确认的固定时刻；夜场和项目按当天公告",
+      "address_evidence": [
+        {
+          "number": "18",
+          "url": "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/"
+        }
+      ]
     },
     {
       "id": "pl_sz_huaqiang_electronics_world",
@@ -9437,6 +9589,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区华强北步行街",
         "address_en": null,
+        "address_source": null,
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10970,6 +11123,7 @@
         "aliases_en": [],
         "address_zh": "蛇口太子湾",
         "address_en": "Prince Bay, Nanshan District, Shenzhen",
+        "address_source": null,
         "district_zh": "南山区",
         "nearest_metro": {
           "station_zh": "太子湾",
@@ -11533,6 +11687,7 @@
         ],
         "address_zh": "深圳市福田区红荔路6030号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": {
           "station_zh": "少年宫",
@@ -11657,7 +11812,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "深圳市公园主管部门核对莲花山地址和开放时间。时段复核：市城管局确认公园06:00–23:00开放，22:30停止入园"
+      "review_note": "深圳市公园主管部门核对莲花山地址和开放时间。时段复核：市城管局确认公园06:00–23:00开放，22:30停止入园",
+      "address_evidence": [
+        {
+          "number": "6030",
+          "url": "https://cgj.sz.gov.cn/xsmh/gysz/twf/dgwy/content/post_10841225.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_lisi",
@@ -11898,6 +12059,7 @@
         "aliases_en": [],
         "address_zh": "宝安南路1881号",
         "address_en": "1881 Bao’an Nan Road, Luohu District, Shenzhen",
+        "address_source": "official",
         "district_zh": "罗湖区",
         "nearest_metro": {
           "station_zh": "大剧院",
@@ -11983,7 +12145,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1881",
+          "url": "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        }
+      ]
     },
     {
       "id": "pl_sz_luohu_yitian",
@@ -12061,6 +12229,7 @@
         "aliases_en": [],
         "address_zh": "深圳市罗湖区深南东路5016号",
         "address_en": "5016 Shennan Road East, Luohu District, Shenzhen, China 518001",
+        "address_source": "map",
         "district_zh": "罗湖区",
         "nearest_metro": {
           "station_zh": "大剧院",
@@ -12158,7 +12327,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "5016",
+          "amap_id": "B02F38IYKF"
+        }
+      ]
     },
     {
       "id": "pl_sz_lwlup_shekou_extra",
@@ -12632,6 +12807,7 @@
         "aliases_en": [],
         "address_zh": "深南大道与沙河西路交汇处",
         "address_en": "9668 Shennan Avenue, Shenzhen",
+        "address_source": null,
         "district_zh": "南山区",
         "nearest_metro": {
           "station_zh": "高新园",
@@ -12905,6 +13081,7 @@
         "aliases_en": [],
         "address_zh": "深圳市南山区海德一道88号",
         "address_en": "88 Haide Yi Road, Nanshan District, Shenzhen, China 518054",
+        "address_source": "map",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12998,7 +13175,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪官方单店和自营报价支持海德一道88号、住宿外宾和房价档，高德同址精确"
+      "review_note": "万豪官方单店和自营报价支持海德一道88号、住宿外宾和房价档，高德同址精确",
+      "address_evidence": [
+        {
+          "number": "88",
+          "amap_id": "B0FFFCOQGT"
+        }
+      ]
     },
     {
       "id": "pl_sz_nanshanweisiting",
@@ -13205,6 +13388,7 @@
         ],
         "address_zh": "深圳市南山区南山大道与深南大道交叉口南头古城",
         "address_en": "Nantou City, junction of Nanshan and Shennan avenues, Nanshan, Shenzhen",
+        "address_source": null,
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13462,6 +13646,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区福华一路348号卓悦中心",
         "address_en": "One Avenue, 348 Fuhua 1st Road, Futian, Shenzhen",
+        "address_source": "map",
         "district_zh": "福田区",
         "nearest_metro": {
           "station_zh": "岗厦",
@@ -13550,7 +13735,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市、区商务资料核对卓悦中心和福华路348号门店，同高德购物中心实体一致"
+      "review_note": "市、区商务资料核对卓悦中心和福华路348号门店，同高德购物中心实体一致",
+      "address_evidence": [
+        {
+          "number": "348",
+          "amap_id": "B0FFL71RMY"
+        }
+      ]
     },
     {
       "id": "pl_sz_park_hyatt_futian_extra",
@@ -13645,6 +13836,7 @@
         ],
         "address_zh": "深圳市福田区益田路5033号",
         "address_en": "Ping An Finance Centre, 5033 Yitian Road, Futian District, Shenzhen",
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13748,7 +13940,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "深圳官方地名录和近期访客报道确认平安金融中心游客观景层，高德命中同址B1层入口。时段复核：观光层官网首页称周五至周日21:00闭馆但页脚统一写20:00；保留一致的周一至周四时段，周末与末次入场向运营方核对"
+      "review_note": "深圳官方地名录和近期访客报道确认平安金融中心游客观景层，高德命中同址B1层入口。时段复核：观光层官网首页称周五至周日21:00闭馆但页脚统一写20:00；保留一致的周一至周四时段，周末与末次入场向运营方核对",
+      "address_evidence": [
+        {
+          "number": "5033",
+          "url": "https://w000007.tabccc.com/home.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_pinghu",
@@ -13765,6 +13963,7 @@
         "aliases_en": [],
         "address_zh": "深圳市龙岗区平湖街道上大街119号",
         "address_en": "119 Shangdajie, Pinghu, Longgang District, Shenzhen",
+        "address_source": "official",
         "district_zh": "龙岗区",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -13854,7 +14053,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "市交通局核对运营的国铁平湖站、上大街119号和广深城际，高德精确"
+      "review_note": "市交通局核对运营的国铁平湖站、上大街119号和广深城际，高德精确",
+      "address_evidence": [
+        {
+          "number": "119",
+          "url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979899.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_pingshan_meishuguan",
@@ -14070,6 +14275,7 @@
         "aliases_en": [],
         "address_zh": "新湖路99号",
         "address_en": "99 Xinhu Road, Bao’an District, Shenzhen",
+        "address_source": "official",
         "district_zh": "宝安区",
         "nearest_metro": {
           "station_zh": "宝安中心",
@@ -14157,7 +14363,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "99",
+          "url": "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        }
+      ]
     },
     {
       "id": "pl_sz_qianhaiwanfeng",
@@ -14174,6 +14386,7 @@
         "aliases_en": [],
         "address_zh": "深圳市宝安区西乡金海路1233号",
         "address_en": "1233 Jinhai Road, Xixiang, Bao'an District, Shenzhen, China 518100",
+        "address_source": "map",
         "district_zh": "宝安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14251,7 +14464,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪单店和自营房价核对金海路1233号、外宾依据及档位，高德匹配同一万枫酒店"
+      "review_note": "万豪单店和自营房价核对金海路1233号、外宾依据及档位，高德匹配同一万枫酒店",
+      "address_evidence": [
+        {
+          "number": "1233",
+          "amap_id": "B0L0TXCALP"
+        }
+      ]
     },
     {
       "id": "pl_sz_qianhaixiaochu_jichang",
@@ -14777,6 +14996,7 @@
         ],
         "address_zh": "深圳市南山区粤海街道蔚蓝海岸社区科苑南路3329号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14881,7 +15101,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "南山区公园名录及市府访客指引核对科苑南路3329号和深圳湾环湖路径，高德精确。时段复核：南山区公园目录核对深圳人才公园06:00–23:00"
+      "review_note": "南山区公园名录及市府访客指引核对科苑南路3329号和深圳湾环湖路径，高德精确。时段复核：南山区公园目录核对深圳人才公园06:00–23:00",
+      "address_evidence": [
+        {
+          "number": "3329",
+          "url": "https://www.szns.gov.cn/mlns/stns/lc/csgy/content/post_12595660.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_romas_seaworld_extra",
@@ -15338,6 +15564,7 @@
         "aliases_en": [],
         "address_zh": "华强北路1002号赛格广场",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": {
           "station_zh": "华强路",
@@ -15423,7 +15650,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "深圳外语城市导览核对赛格市场和华强北路1002号，高德复查命中赛格广场主体"
+      "review_note": "深圳外语城市导览核对赛格市场和华强北路1002号，高德复查命中赛格广场主体",
+      "address_evidence": [
+        {
+          "number": "1002",
+          "url": "https://www.eyeshenzhen.com/content/2025-07/03/content_31595461.htm"
+        }
+      ]
     },
     {
       "id": "pl_sz_service_03accb87f80b",
@@ -16020,6 +16253,7 @@
         "aliases_en": [],
         "address_zh": "深圳市罗湖区南湖街道地铁1号线罗湖站 003B",
         "address_en": null,
+        "address_source": null,
         "district_zh": "罗湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16286,6 +16520,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区地铁11号线福田站便民服务点",
         "address_en": null,
+        "address_source": null,
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16373,6 +16608,7 @@
         "aliases_en": [],
         "address_zh": "海运路1号蛇口邮轮中心一楼大厅",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16453,7 +16689,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B0J2OUIRB6"
+        }
+      ]
     },
     {
       "id": "pl_sz_service_96e3345ef954",
@@ -16568,6 +16810,7 @@
         "aliases_en": [],
         "address_zh": "深圳市罗湖区南湖街道罗湖商业城 1F1101 号铺位",
         "address_en": null,
+        "address_source": null,
         "district_zh": "罗湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16655,6 +16898,7 @@
         "aliases_en": [],
         "address_zh": "深圳市南山区蛇口海运路1号蛇口太子湾邮轮中心 DP01",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16717,7 +16961,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://ka.sz.gov.cn/gkmlpt/content/11/11324/post_11324557.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_service_b33c2d0d8180",
@@ -16734,6 +16984,7 @@
         "aliases_en": [],
         "address_zh": "深圳市罗湖区罗沙路4089号莲塘口岸商业城一层 A-26",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "罗湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16796,7 +17047,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "4089",
+          "url": "https://ka.sz.gov.cn/gkmlpt/content/11/11324/post_11324557.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_service_c7a9b6f60d9a",
@@ -16813,6 +17070,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区地铁7号线皇岗口岸站 S07-HGKA-3-01",
         "address_en": null,
+        "address_source": null,
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17522,6 +17780,7 @@
         "aliases_en": [],
         "address_zh": "深圳市南山区科苑南路2888号",
         "address_en": "2888 Keyuan Road South, Nanshan District, Shenzhen",
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": {
           "station_zh": "后海",
@@ -17608,7 +17867,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "补主管部门确认的科苑南路门牌"
+      "review_note": "补主管部门确认的科苑南路门牌",
+      "address_evidence": [
+        {
+          "number": "2888",
+          "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tzgg/content/post_10670257.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_shenzhen_bowuguan",
@@ -17625,6 +17890,7 @@
         "aliases_en": [],
         "address_zh": "深圳市民中心A区",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17869,6 +18135,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -18057,6 +18324,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -18163,6 +18431,7 @@
         "aliases_en": [],
         "address_zh": "深圳市坪山区丹梓西路深圳坪山站",
         "address_en": "Shenzhen Pingshan Railway Station, Danzi West Road, Pingshan, Shenzhen",
+        "address_source": null,
         "district_zh": "坪山区",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -18271,6 +18540,7 @@
         "aliases_en": [],
         "address_zh": "深圳市西南部深圳湾沿岸",
         "address_en": null,
+        "address_source": null,
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18381,6 +18651,7 @@
         "aliases_en": [],
         "address_zh": "深圳市南山区科技南路16号",
         "address_en": "16 Keji South Road, Nanshan District, Shenzhen, China 518057",
+        "address_source": "map",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18473,7 +18744,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪单店和自营目录核对科技南路16号、外宾依据与房价档，高德精确"
+      "review_note": "万豪单店和自营目录核对科技南路16号、外宾依据与房价档，高德精确",
+      "address_evidence": [
+        {
+          "number": "16",
+          "amap_id": "B0FFJ6V7H2"
+        }
+      ]
     },
     {
       "id": "pl_sz_shenzhenzhan",
@@ -18490,6 +18767,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -18712,6 +18990,7 @@
         ],
         "address_zh": "深圳市南山区深南大道9037号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18825,7 +19104,13 @@
           "kind": "label"
         }
       ],
-      "review_note": "市地名志核对深南大道9037号，市文旅新公告确认景区运营，高德精确。时段复核：中旅国际核实常规开闭园、前广场售票及官方微信购票；政府当期报道显示夜间演艺随活动调整，未确认固定夜场开始时间"
+      "review_note": "市地名志核对深南大道9037号，市文旅新公告确认景区运营，高德精确。时段复核：中旅国际核实常规开闭园、前广场售票及官方微信购票；政府当期报道显示夜间演艺随活动调整，未确认固定夜场开始时间",
+      "address_evidence": [
+        {
+          "number": "9037",
+          "url": "https://www.ctgii.com/scenic/theme_park/62"
+        }
+      ]
     },
     {
       "id": "pl_sz_shimin_zhongxin",
@@ -18844,6 +19129,7 @@
         ],
         "address_zh": "深圳市福田区福中三路南侧市民中心广场",
         "address_en": "Civic Center Square, south of Fuzhong 3rd Road, Futian, Shenzhen",
+        "address_source": null,
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -19418,6 +19704,7 @@
         ],
         "address_zh": "深圳市光明区光辉大道8号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "光明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -19520,6 +19807,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q134578940",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://szjgdj.sz.gov.cn/home/ztzl/mxq/jmlb/content/post_1735653.html"
         }
       ]
     },
@@ -19672,6 +19965,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -20121,6 +20415,7 @@
         "aliases_en": [],
         "address_zh": "皇岗路5001号",
         "address_en": "5001 Huanggang Road, Futian District, Shenzhen",
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": {
           "station_zh": "冬瓜岭",
@@ -20211,7 +20506,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "经营方官网核对皇岗路5001号的购物中心和户外街区，高德匹配同址"
+      "review_note": "经营方官网核对皇岗路5001号的购物中心和户外街区，高德匹配同址",
+      "address_evidence": [
+        {
+          "number": "5001",
+          "url": "https://www.eyeshenzhen.com/content/2024-07/22/content_31098138.htm"
+        }
+      ]
     },
     {
       "id": "pl_sz_wenhuadongfang",
@@ -20527,6 +20828,7 @@
         "aliases_en": [],
         "address_zh": "建设路1002号二层",
         "address_en": "Level 2, Shangri-La Shenzhen, 1002 Jianshe Road, Shenzhen",
+        "address_source": "map",
         "district_zh": "罗湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -20605,7 +20907,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "香格里拉罗湖单店和高德均明确建设路1002号酒店二层，同福田香宫区分。时段复核：香格里拉官方订位页确认罗湖所在门店和三档餐时"
+      "review_note": "香格里拉罗湖单店和高德均明确建设路1002号酒店二层，同福田香宫区分。时段复核：香格里拉官方订位页确认罗湖所在门店和三档餐时",
+      "address_evidence": [
+        {
+          "number": "1002",
+          "amap_id": "B02F37WCAW"
+        }
+      ]
     },
     {
       "id": "pl_sz_xiangmi_gongyuan",
@@ -20696,6 +21004,7 @@
         ],
         "address_zh": "深圳市罗湖区莲塘仙湖路160号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "罗湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -20815,7 +21124,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "植物园运营方票务页确认仙湖路160号，高德精确，区分园区内独立场馆。时段复核：园方核实白天和晚间的票务；市城管与园方资料的清晨开园时间不一致，待园方明确"
+      "review_note": "植物园运营方票务页确认仙湖路160号，高德精确，区分园区内独立场馆。时段复核：园方核实白天和晚间的票务；市城管与园方资料的清晨开园时间不一致，待园方明确",
+      "address_evidence": [
+        {
+          "number": "160",
+          "url": "https://www.szbg.org/english/visitor_open.html"
+        }
+      ]
     },
     {
       "id": "pl_sz_xiaomeisha",
@@ -21752,6 +22067,7 @@
         ],
         "address_zh": "深圳市福田区深南大道竹子林四路（深南大道与侨城东路交会处）",
         "address_en": null,
+        "address_source": null,
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -22672,6 +22988,7 @@
         "aliases_en": [],
         "address_zh": "深圳市福田区福华三路138号深圳四季酒店",
         "address_en": "Four Seasons Hotel Shenzhen, 138 Fuhua Third Road, Futian District, Shenzhen, China 518048",
+        "address_source": "official",
         "district_zh": "福田区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -22744,7 +23061,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "四季英文单店核对粤式手作点心、福华三路138号，高德同址同店。时段复核：四季酒店中文官网核对工作日与周末午餐、晚餐及订位"
+      "review_note": "四季英文单店核对粤式手作点心、福华三路138号，高德同址同店。时段复核：四季酒店中文官网核对工作日与周末午餐、晚餐及订位",
+      "address_evidence": [
+        {
+          "number": "138",
+          "url": "https://www.fourseasons.com/shenzhen/getting-here/"
+        }
+      ]
     },
     {
       "id": "pl_sz_zhuxilou_yuefu",

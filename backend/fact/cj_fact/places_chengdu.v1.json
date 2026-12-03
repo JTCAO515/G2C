@@ -17,6 +17,7 @@
       ],
       "address_zh": "成都市大邑县安仁镇安仁古镇",
       "address_en": "Anren Ancient Town, Anren, Dayi County, Chengdu",
+      "address_source": null,
       "district_zh": "大邑县",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -79,6 +80,7 @@
       "aliases_en": [],
       "address_zh": "成都市安仁镇迎宾路198号",
       "address_en": "198 Ying Bin Road, Anren, Chengdu, China 611331",
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -149,6 +151,7 @@
       ],
       "address_zh": "成都市锦江区滨江东路安顺廊桥",
       "address_en": "Anshun Bridge, Binjiang East Road, Jinjiang, Chengdu",
+      "address_source": null,
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -211,6 +214,7 @@
       "aliases_en": [],
       "address_zh": "成都市成华区昭觉寺南路234号",
       "address_en": "234 Zhaojuesi South Road, Chenghua, Chengdu",
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -273,6 +277,7 @@
       "aliases_en": [],
       "address_zh": "大悦路518号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "武侯区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -328,6 +333,7 @@
       "aliases_en": [],
       "address_zh": "大慈寺与春熙路之间",
       "address_en": "8 Middle Shamao Street, Jinjiang District, Chengdu",
+      "address_source": null,
       "district_zh": "锦江区",
       "nearest_metro": {
         "station_zh": "春熙路",
@@ -388,6 +394,7 @@
       "aliases_en": [],
       "address_zh": "成都市金牛区蓉都大道天回路1116号",
       "address_en": "1116 Tianhui Road, Rongdu Avenue, Jinniu, Chengdu",
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -454,6 +461,7 @@
       "aliases_en": [],
       "address_zh": "成都市青羊区小河街1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -525,6 +533,7 @@
       ],
       "address_zh": "成都市金牛区西华大道16号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "金牛区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -596,6 +605,7 @@
       ],
       "address_zh": "成都市成华区成华大道十里店路88号",
       "address_en": "88 Shilidian Road, Chenghua Avenue, Chenghua District, Chengdu",
+      "address_source": "map",
       "district_zh": "成华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -658,6 +668,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -716,6 +727,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -779,6 +791,7 @@
       "aliases_en": [],
       "address_zh": "成都市郫都区古城镇荣华北巷8号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "郫都区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -847,6 +860,7 @@
       ],
       "address_zh": "成都市锦江区春熙路步行街",
       "address_en": "Chunxi Road Pedestrian Street, Jinjiang, Chengdu",
+      "address_source": null,
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -909,6 +923,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -980,6 +995,7 @@
       "aliases_en": [],
       "address_zh": "成都市锦江区大慈寺路大慈寺",
       "address_en": "Daci Temple, Dacisi Road, Jinjiang, Chengdu",
+      "address_source": null,
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1053,6 +1069,7 @@
       ],
       "address_zh": "成都市成华区熊猫大道1375号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "成华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1123,6 +1140,7 @@
       ],
       "address_zh": "成都市成华区建设南支路东郊记忆园区",
       "address_en": "Eastern Suburb Memory, Jianshe South Branch Road, Chenghua, Chengdu",
+      "address_source": null,
       "district_zh": "成华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1185,6 +1203,7 @@
       "aliases_en": [],
       "address_zh": "成都市锦江区百日红西路318号",
       "address_en": "318 Bairihong West Road, Jinjiang District, Chengdu, China 610066",
+      "address_source": "map",
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1264,6 +1283,7 @@
       ],
       "address_zh": "成都市青羊区青华路37号（杜甫草堂北门）",
       "address_en": "Du Fu Thatched Cottage North Gate, 37 Qinghua Road, Qingyang, Chengdu",
+      "address_source": "official",
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1336,6 +1356,7 @@
       ],
       "address_zh": "成都市都江堰市公园路（离堆公园游客入口）",
       "address_en": "Lidui Park visitor entrance, Gongyuan Road, Dujiangyan, Chengdu",
+      "address_source": null,
       "district_zh": "都江堰市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1399,6 +1420,7 @@
       "aliases_en": [],
       "address_zh": "建设南支路4号东郊记忆南门27栋",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "成华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1459,6 +1481,7 @@
       "aliases_en": [],
       "address_zh": "成都市郫都区古城镇荣华北巷8号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "郫都区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1521,6 +1544,7 @@
       "aliases_en": [],
       "address_zh": "四川省成都市青羊区小河街1号成都博物馆5楼皮影展厅",
       "address_en": "Fifth-floor shadow puppet gallery, Chengdu Museum, 1 Xiaohe Street, Qingyang, Chengdu",
+      "address_source": "official",
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1583,6 +1607,7 @@
       "aliases_en": [],
       "address_zh": "崇州市道明镇重庆路竹艺村",
       "address_en": null,
+      "address_source": null,
       "district_zh": "崇州市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1647,6 +1672,7 @@
       "aliases_en": [],
       "address_zh": "成都市锦江区指挥街108号四川省川剧院",
       "address_en": "Sichuan Opera Theatre, 108 Zhihui Street, Jinjiang, Chengdu",
+      "address_source": "map",
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1708,6 +1734,7 @@
       "aliases_en": [],
       "address_zh": "双流区黄龙溪古镇复兴街52号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "双流区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1766,6 +1793,7 @@
       "aliases_en": [],
       "address_zh": "成都市锦江区天仙桥滨河路东门码头",
       "address_en": null,
+      "address_source": null,
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1827,6 +1855,7 @@
       "aliases_en": [],
       "address_zh": "四川省成都市双流区彭镇马市坝街64号",
       "address_en": "64 Mashiba Street, Pengzhen, Shuangliu, Chengdu",
+      "address_source": "official",
       "district_zh": "双流区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1886,6 +1915,7 @@
       "aliases_en": [],
       "address_zh": "青羊区草堂东路18号锦绣工场古玩城3号楼",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1944,6 +1974,7 @@
       "aliases_en": [],
       "address_zh": "成都市青羊区琴台路73号文化公园东门内蜀风雅韵剧场",
       "address_en": "Shufeng Yayun Theatre, inside the east gate of Culture Park, 73 Qintai Road, Qingyang, Chengdu",
+      "address_source": "map",
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2002,6 +2033,7 @@
       "aliases_en": [],
       "address_zh": "四川省成都市锦江区华兴正街54号悦来茶园",
       "address_en": "Yuelai Tea Garden, 54 Huaxingzheng Street, Jinjiang, Chengdu",
+      "address_source": "map",
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2060,6 +2092,7 @@
       "aliases_en": [],
       "address_zh": "成都市高新区吉龙路888号",
       "address_en": "888 Jilong Road, High-Tech Zone, Chengdu, China 610096",
+      "address_source": "map",
       "district_zh": "高新区",
       "nearest_metro": {
         "station_zh": "陆肖",
@@ -2133,6 +2166,7 @@
       "aliases_en": [],
       "address_zh": "成都市高新区天府大道北段999号",
       "address_en": "999 Tianfu Avenue North, High-Tech Zone, Chengdu, China 610041",
+      "address_source": "map",
       "district_zh": "高新区",
       "nearest_metro": {
         "station_zh": "金融城",
@@ -2211,6 +2245,7 @@
       ],
       "address_zh": "成都市都江堰市灌口街道灌县古城",
       "address_en": "Guanxian Ancient Town, Guankou, Dujiangyan, Chengdu",
+      "address_source": null,
       "district_zh": "都江堰市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2272,6 +2307,7 @@
       "aliases_en": [],
       "address_zh": "成都市青羊区人民公园内鹤鸣茶社",
       "address_en": "Heming Teahouse, inside People's Park, Qingyang District, Chengdu",
+      "address_source": null,
       "district_zh": "青羊区",
       "nearest_metro": {
         "station_zh": "人民公园",
@@ -2337,6 +2373,7 @@
       "aliases_en": [],
       "address_zh": "成都市双流区黄龙溪镇",
       "address_en": null,
+      "address_source": null,
       "district_zh": "双流区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2399,6 +2436,7 @@
       "aliases_en": [],
       "address_zh": "成都市青羊区青华路浣花溪公园",
       "address_en": "Huanhuaxi Park, Qinghua Road, Qingyang, Chengdu",
+      "address_source": null,
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2467,6 +2505,7 @@
       ],
       "address_zh": "四川省成都市大邑县安仁镇迎宾路二段550号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "大邑县",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2538,6 +2577,7 @@
       ],
       "address_zh": "成都市武侯区武侯祠大街231号附1号",
       "address_en": "231-1 Wuhou Shrine Street, Wuhou District, Chengdu",
+      "address_source": "official",
       "district_zh": "武侯区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2604,6 +2644,7 @@
       ],
       "address_zh": "成都市青羊区宽巷子、窄巷子和井巷子",
       "address_en": "Kuan, Zhai and Jing alleys, Qingyang District, Chengdu",
+      "address_source": null,
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2667,6 +2708,7 @@
       "aliases_en": [],
       "address_zh": "成都市锦江区东糠市街1号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2724,6 +2766,7 @@
       "aliases_en": [],
       "address_zh": "双庆路8号",
       "address_en": "8 Shuangqing Road, Chenghua District, Chengdu",
+      "address_source": "official",
       "district_zh": "成华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2776,6 +2819,7 @@
       "aliases_en": [],
       "address_zh": "笔帖式街81号成都居舍内",
       "address_en": "Upper House Chengdu, 81 Bitieshi Street, Jinjiang District, Chengdu, China 610021",
+      "address_source": "official",
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2834,6 +2878,7 @@
       ],
       "address_zh": "成都市青羊区一环路西二段青羊宫",
       "address_en": "Qingyang Palace, First Ring Road West Section 2, Qingyang, Chengdu",
+      "address_source": null,
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2895,6 +2940,7 @@
       "aliases_en": [],
       "address_zh": "人民南路四段3号",
       "address_en": "3 South Renmin Road Fourth Section, Wuhou District, Chengdu, Sichuan, China",
+      "address_source": "official",
       "district_zh": "武侯区",
       "nearest_metro": {
         "station_zh": "省体育馆",
@@ -2964,6 +3010,7 @@
       ],
       "address_zh": "成都市青羊区少城路与小南街一带人民公园",
       "address_en": "People's Park, around Shaocheng Road and Xiaonan Street, Qingyang, Chengdu",
+      "address_source": null,
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3027,6 +3074,7 @@
       "aliases_en": [],
       "address_zh": "通源街229号7层",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3092,6 +3140,7 @@
       "aliases_en": [],
       "address_zh": "成都市东部新区天府国际机场 T1 到达大厅 E2506T1",
       "address_en": null,
+      "address_source": null,
       "district_zh": "东部新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3147,6 +3196,7 @@
       "aliases_en": [],
       "address_zh": "成都市锦江区新光华街7号航天科技大厦",
       "address_en": null,
+      "address_source": null,
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3207,6 +3257,7 @@
       "aliases_en": [],
       "address_zh": "成都市东部新区天府国际机场 T1 四楼出发大厅",
       "address_en": null,
+      "address_source": null,
       "district_zh": "东部新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3262,6 +3313,7 @@
       "aliases_en": [],
       "address_zh": "成都市成华区成华大道新鸿路71、73、75号",
       "address_en": "71, 73 and 75 Xinhong Road, Chenghua, Chengdu",
+      "address_source": "official",
       "district_zh": "成华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3321,6 +3373,7 @@
       "aliases_en": [],
       "address_zh": "成都市青羊区中同仁路8号",
       "address_en": "8 Middle Tongren Road, Qingyang, Chengdu",
+      "address_source": "official",
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3380,6 +3433,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -3444,6 +3498,7 @@
       "aliases_en": [],
       "address_zh": "成都市锦江区水井街19–21号",
       "address_en": "19–21 Shuijing Street, Jinjiang District, Chengdu",
+      "address_source": "official",
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3514,6 +3569,7 @@
       ],
       "address_zh": "成都市青羊区青华路5号",
       "address_en": "5 Qinghua Road, Qingyang, Chengdu",
+      "address_source": "official",
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3576,6 +3632,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -3644,6 +3701,7 @@
       ],
       "address_zh": "成都市青羊区天府广场",
       "address_en": "Tianfu Square, Qingyang District, Chengdu",
+      "address_source": null,
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3706,6 +3764,7 @@
       "aliases_en": [],
       "address_zh": "成都市武侯区人民南路三段1号",
       "address_en": "1 Section 3 Renmin South Road, Wuhou District, Chengdu, China 610000",
+      "address_source": "map",
       "district_zh": "武侯区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3774,6 +3833,7 @@
       "aliases_en": [],
       "address_zh": "成都天府国际机场综合交通换乘中心（国铁高铁站台在B2层）",
       "address_en": "Tianfu International Airport Ground Transportation Center (rail platforms on B2)",
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -3837,6 +3897,7 @@
       "aliases_en": [],
       "address_zh": "成都太古里一带",
       "address_en": "Basement Level 1, Upper House Chengdu, 81 Bitieshi Street, Jinjiang District, Chengdu, China 610021",
+      "address_source": null,
       "district_zh": "锦江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3900,6 +3961,7 @@
       "aliases_en": [],
       "address_zh": "成都市武侯区望江路30号",
       "address_en": "30 Wangjiang Road, Wuhou, Chengdu",
+      "address_source": "official",
       "district_zh": "武侯区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3966,6 +4028,7 @@
       ],
       "address_zh": "成都市青羊区文殊院街文殊院",
       "address_en": "Wenshu Monastery, Wenshuyuan Street, Qingyang, Chengdu",
+      "address_source": null,
       "district_zh": "青羊区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -4038,6 +4101,7 @@
       ],
       "address_zh": "成都市武侯祠大街231号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "武侯区",
       "nearest_metro": null,
       "foreigner_signals": {

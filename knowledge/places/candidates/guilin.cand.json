@@ -326,6 +326,7 @@
         "aliases_en": [],
         "address_zh": "阳朔县福利镇镇东街168号阳朔悦榕庄内",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "阳朔县",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -393,7 +394,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "168",
+          "url": "https://www.banyantree.com/china/yangshuo/dining/bai-yun"
+        }
+      ]
     },
     {
       "id": "pl_gl_bajiaozhai",
@@ -2180,6 +2187,7 @@
         "aliases_en": [],
         "address_zh": "秀峰区王城路1号",
         "address_en": "1 Wangcheng Road, Xiufeng District",
+        "address_source": "map",
         "district_zh": "秀峰区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2266,7 +2274,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B0305097KU"
+        }
+      ]
     },
     {
       "id": "pl_gl_east_west_lane_shops",
@@ -2475,6 +2489,7 @@
         "aliases_en": [],
         "address_zh": "阳朔县福利镇镇东街168号阳朔悦榕庄前台（集合点）",
         "address_en": "Meet at Banyan Tree Yangshuo reception, 168 Zhendong Street, Fuli",
+        "address_source": "official",
         "district_zh": "阳朔县",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2558,7 +2573,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "168",
+          "url": "https://www.banyantree.com/cn/china/yangshuo/heritage-fan-painting"
+        }
+      ]
     },
     {
       "id": "pl_gl_exp_gl_breeze_cooking_class",
@@ -3133,6 +3154,7 @@
         "aliases_en": [],
         "address_zh": "广西壮族自治区桂林市灵川县大圩镇桂磨路尽头磨盘山客运港",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3789,6 +3811,7 @@
         "aliases_en": [],
         "address_zh": "阳朔县千古情大道桂林千古情景区",
         "address_en": null,
+        "address_source": null,
         "district_zh": "阳朔县",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4844,6 +4867,7 @@
         ],
         "address_zh": "滨江路27号",
         "address_en": "27 Binjiang Road, Guilin",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4943,6 +4967,12 @@
           "lang": "en",
           "url": "https://www.glljsh.com/en",
           "kind": "official"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "27",
+          "url": "https://www.glljsh.com/page/youkezhongxin.html"
         }
       ]
     },
@@ -5996,6 +6026,7 @@
         "aliases_en": [],
         "address_zh": "广西壮族自治区桂林市叠彩区北辰路桂林北站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6097,6 +6128,7 @@
         "aliases_en": [],
         "address_zh": "广西壮族自治区桂林市象山区中山南路39号桂林站",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6178,7 +6210,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "39",
+          "amap_id": "B030506KOK"
+        }
+      ]
     },
     {
       "id": "pl_gl_guilin_west_railway",
@@ -6195,6 +6233,7 @@
         "aliases_en": [],
         "address_zh": "广西壮族自治区桂林市灵川县定江镇西站东路桂林西站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -8949,6 +8988,7 @@
         "aliases_en": [],
         "address_zh": "广西壮族自治区桂林市临桂区两江镇桂林两江国际机场",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -10531,6 +10571,7 @@
         "aliases_en": [],
         "address_zh": "七星区三里店骖鸾路2号金桂苑",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "七星区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10598,7 +10639,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "amap_id": "B030506OAS"
+        }
+      ]
     },
     {
       "id": "pl_gl_mingyue_yangshuo",
@@ -11549,6 +11596,7 @@
         ],
         "address_zh": "七星区七星路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "七星区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11674,6 +11722,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q6860293",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.glqxjq.cn/page/about.html"
         }
       ]
     },
@@ -13569,6 +13623,7 @@
         "aliases_en": [],
         "address_zh": "桂林市象山区中山中路2号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "象山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13652,7 +13707,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/700/703/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_gl_service_c1569348df4f",
@@ -14234,6 +14295,7 @@
         "aliases_en": [],
         "address_zh": "叠彩区环城北二路111号",
         "address_en": "111 Huan Cheng Bei Er Lu, Guilin",
+        "address_source": "map",
         "district_zh": "叠彩区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14326,7 +14388,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "111",
+          "amap_id": "B030507QH3"
+        }
+      ]
     },
     {
       "id": "pl_gl_sheraton_atrium_gl",
@@ -15588,6 +15656,7 @@
         ],
         "address_zh": "广西壮族自治区桂林市象山区民主路1号象鼻山景区",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "象山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15683,6 +15752,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q5359378",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B030506W0W"
         }
       ]
     },
@@ -16307,6 +16382,7 @@
         "aliases_en": [],
         "address_zh": "广西壮族自治区桂林市阳朔县兴坪镇阳朔站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,

@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "南京市广州路173号五台山体育馆地下车库",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -70,6 +71,7 @@
       ],
       "address_zh": "秦淮区朝天宫4号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -134,6 +136,7 @@
       "aliases_en": [],
       "address_zh": "秦淮区边营1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -200,6 +203,7 @@
       "aliases_en": [],
       "address_zh": "秦淮区中华门外雨花路1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -263,6 +267,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山路18号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -319,6 +324,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市玄武区中山路18号德基广场二期8楼",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -381,6 +387,7 @@
       "aliases_en": [],
       "address_zh": "高淳区汶溪路387号国瓷小镇",
       "address_en": "387 Wenxi Road, Gaochun Ceramics Town, Gaochun District",
+      "address_source": "official",
       "district_zh": "高淳区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -441,6 +448,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市秦淮区夫子庙大照壁北侧泮池码头",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -503,6 +511,7 @@
       "aliases_en": [],
       "address_zh": "雨花台区紫荆花路9号南京科技馆内",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "雨花台区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -566,6 +575,7 @@
       "aliases_en": [],
       "address_zh": "溧水区永阳街道金井路66号",
       "address_en": "66 Jinjing Road, Yongyang, Lishui District",
+      "address_source": "official",
       "district_zh": "溧水区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -629,6 +639,7 @@
       ],
       "address_zh": "玄武区长江路123号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -693,6 +704,7 @@
       "aliases_en": [],
       "address_zh": "溧水区东屏街道徐溪村",
       "address_en": null,
+      "address_source": null,
       "district_zh": "溧水区",
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -751,6 +763,7 @@
       "aliases_en": [],
       "address_zh": "玄武区长江路302号",
       "address_en": "302 Changjiang Road, Xuanwu District",
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -813,6 +826,7 @@
       "aliases_en": [],
       "address_zh": "鼓楼区汉中路2号金陵饭店金陵楼2层",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -880,6 +894,7 @@
       ],
       "address_zh": "石象路7号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -943,6 +958,7 @@
       "aliases_en": [],
       "address_zh": "中山东路321号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1011,6 +1027,7 @@
       ],
       "address_zh": "玄武区北京东路39号",
       "address_en": "39 Beijing East Road, Xuanwu District",
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1077,6 +1094,7 @@
       "aliases_en": [],
       "address_zh": "建邺区江东中路345号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1131,6 +1149,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市雨花台区玉兰路南京南站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1192,6 +1211,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市玄武区龙蟠路111号南京站",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1255,6 +1275,7 @@
       "aliases_en": [],
       "address_zh": "江宁区宁丹大道18号",
       "address_en": "18 Ningdan Avenue, Jiangning District",
+      "address_source": "map",
       "district_zh": "江宁区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1320,6 +1341,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市江宁区禄口街道南京禄口国际机场",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1388,6 +1410,7 @@
       "aliases_en": [],
       "address_zh": "玄武区四方城1号明孝陵博物馆内",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1446,6 +1469,7 @@
       "aliases_en": [],
       "address_zh": "南京市北京西路34号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "鼓楼区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1507,6 +1531,7 @@
       "aliases_en": [],
       "address_zh": "玄武区石象路7号明孝陵景区3号门售票处附近",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1568,6 +1593,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山陵商业街6号楼钟山风景名胜区游客中心",
       "address_en": null,
+      "address_source": null,
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1629,6 +1655,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山门大街与陵园路交会处，地铁2号线苜蓿园站1号口",
       "address_en": null,
+      "address_source": null,
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1691,6 +1718,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山门大街地铁2号线中山陵·下马坊站2号口",
       "address_en": null,
+      "address_source": null,
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1752,6 +1780,7 @@
       "aliases_en": [],
       "address_zh": "秦淮区中山东路378号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1809,6 +1838,7 @@
       "aliases_en": [],
       "address_zh": "玄武区蒋王庙街289号南京抗日航空烈士纪念馆",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1868,6 +1898,7 @@
       "aliases_en": [],
       "address_zh": "鼓楼区中央路329号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "鼓楼区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1937,6 +1968,7 @@
       "aliases_en": [],
       "address_zh": "玄武区玄武门路1号（玄武门）",
       "address_en": "1 Xuanwumen Road, Xuanwu District",
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1999,6 +2031,7 @@
       "aliases_en": [],
       "address_zh": "雨花路215号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "雨花台区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2067,6 +2100,7 @@
       ],
       "address_zh": "长江路292号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {

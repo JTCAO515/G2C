@@ -118,6 +118,7 @@
         "aliases_en": [],
         "address_zh": "南京市广州路173号五台山体育馆地下车库",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -178,7 +179,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "173",
+          "url": "https://ghj.nanjing.gov.cn/xwzx/tpxw/202604/t20260428_5831322.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_banyan_garden_expo",
@@ -590,6 +597,7 @@
         ],
         "address_zh": "秦淮区朝天宫4号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "秦淮区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -690,6 +698,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q9516518",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "4",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
         }
       ]
     },
@@ -802,6 +816,7 @@
         "aliases_en": [],
         "address_zh": "秦淮区边营1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "秦淮区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -888,7 +903,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://jw.nanjing.gov.cn/jzlj/zdxl/202611/t20261106_6034078.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_chenxiang_yaguan_nanjing",
@@ -1108,6 +1129,7 @@
         "aliases_en": [],
         "address_zh": "秦淮区中华门外雨花路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "秦淮区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1201,6 +1223,12 @@
           "lang": "zh",
           "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html",
           "kind": "official"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
         }
       ]
     },
@@ -1406,6 +1434,7 @@
         "aliases_en": [],
         "address_zh": "玄武区中山路18号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1485,7 +1514,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "18",
+          "url": "https://www.dejiart.com/visit/"
+        }
+      ]
     },
     {
       "id": "pl_nj_dujiang_jinianguan",
@@ -1804,6 +1839,7 @@
         "aliases_en": [],
         "address_zh": "江苏省南京市玄武区中山路18号德基广场二期8楼",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1879,7 +1915,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "18",
+          "url": "https://www.dejiart.com/en/exhibition/jinlingtushuziyishuzhan/"
+        }
+      ]
     },
     {
       "id": "pl_nj_exp_nj_ganxi_baiju",
@@ -2168,6 +2210,7 @@
         "aliases_en": [],
         "address_zh": "高淳区汶溪路387号国瓷小镇",
         "address_en": "387 Wenxi Road, Gaochun Ceramics Town, Gaochun District",
+        "address_source": "official",
         "district_zh": "高淳区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2235,7 +2278,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "387",
+          "url": "https://njstm.org.cn/html/cglm/lmcy/"
+        }
+      ]
     },
     {
       "id": "pl_nj_exp_nj_gu_yeliang_lanterns",
@@ -2738,6 +2787,7 @@
         "aliases_en": [],
         "address_zh": "江苏省南京市秦淮区夫子庙大照壁北侧泮池码头",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2832,6 +2882,7 @@
         "aliases_en": [],
         "address_zh": "雨花台区紫荆花路9号南京科技馆内",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "雨花台区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2908,7 +2959,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "9",
+          "url": "https://www.njstm.org.cn/html/kjyc/txyy/2845.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_exp_nj_shuangfan_gold_leaf",
@@ -3029,6 +3086,7 @@
         "aliases_en": [],
         "address_zh": "溧水区永阳街道金井路66号",
         "address_en": "66 Jinjing Road, Yongyang, Lishui District",
+        "address_source": "official",
         "district_zh": "溧水区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3095,7 +3153,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "66",
+          "url": "https://wlj.nanjing.gov.cn/whyw/202609/t20260910_5908113.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_exp_nj_xiangtang_huiyi",
@@ -6013,6 +6077,7 @@
         ],
         "address_zh": "玄武区长江路123号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6113,6 +6178,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q15911231",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "123",
+          "url": "https://njmuseumadmin.com/Stadium/index/id/3"
         }
       ]
     },
@@ -8424,6 +8495,7 @@
         "aliases_en": [],
         "address_zh": "溧水区东屏街道徐溪村",
         "address_en": null,
+        "address_source": null,
         "district_zh": "溧水区",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -8621,6 +8693,7 @@
         "aliases_en": [],
         "address_zh": "玄武区长江路302号",
         "address_en": "302 Changjiang Road, Xuanwu District",
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8706,7 +8779,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "302",
+          "url": "https://njmuseumadmin.com/Stadium/index/id/6"
+        }
+      ]
     },
     {
       "id": "pl_nj_lu_chao_jumeirah",
@@ -9552,6 +9631,7 @@
         "aliases_en": [],
         "address_zh": "鼓楼区汉中路2号金陵饭店金陵楼2层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9637,7 +9717,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202408/t20240819_4742106.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_meiyuan_xincun",
@@ -10076,6 +10162,7 @@
         ],
         "address_zh": "石象路7号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10187,6 +10274,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q28769",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "7",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
         }
       ]
     },
@@ -10507,6 +10600,7 @@
         "aliases_en": [],
         "address_zh": "中山东路321号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10596,7 +10690,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "321",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_nanjing_gushengwu",
@@ -10615,6 +10715,7 @@
         ],
         "address_zh": "玄武区北京东路39号",
         "address_en": "39 Beijing East Road, Xuanwu District",
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10711,6 +10812,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q10906673",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "39",
+          "url": "https://www.nmp.ac.cn/bwggk/cgzn/"
         }
       ]
     },
@@ -10830,6 +10937,7 @@
         "aliases_en": [],
         "address_zh": "建邺区江东中路345号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10907,7 +11015,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "345",
+          "url": "https://www.nanjingifcmall.com.cn/en"
+        }
+      ]
     },
     {
       "id": "pl_nj_nanjing_impressions_lead",
@@ -11318,6 +11432,7 @@
         "aliases_en": [],
         "address_zh": "江苏省南京市雨花台区玉兰路南京南站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -11520,6 +11635,7 @@
         "aliases_en": [],
         "address_zh": "江苏省南京市玄武区龙蟠路111号南京站",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -11604,7 +11720,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "111",
+          "amap_id": "B001905HYA"
+        }
+      ]
     },
     {
       "id": "pl_nj_nanyi_backstreet_market",
@@ -11716,6 +11838,7 @@
         "aliases_en": [],
         "address_zh": "江宁区宁丹大道18号",
         "address_en": "18 Ningdan Avenue, Jiangning District",
+        "address_source": "map",
         "district_zh": "江宁区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11804,7 +11927,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "18",
+          "amap_id": "B001908F04"
+        }
+      ]
     },
     {
       "id": "pl_nj_nkg",
@@ -11821,6 +11950,7 @@
         "aliases_en": [],
         "address_zh": "江苏省南京市江宁区禄口街道南京禄口国际机场",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -13385,6 +13515,7 @@
         "aliases_en": [],
         "address_zh": "玄武区四方城1号明孝陵博物馆内",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13466,7 +13597,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202504/t20250430_5140298.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_service_48bc08662c48",
@@ -13579,6 +13716,7 @@
         "aliases_en": [],
         "address_zh": "南京市北京西路34号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "鼓楼区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13661,7 +13799,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "34",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124_2.htm"
+        }
+      ]
     },
     {
       "id": "pl_nj_service_596e537fde15",
@@ -13948,6 +14092,7 @@
         "aliases_en": [],
         "address_zh": "玄武区石象路7号明孝陵景区3号门售票处附近",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14030,7 +14175,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "7",
+          "amap_id": "B0FFFTBCHL"
+        }
+      ]
     },
     {
       "id": "pl_nj_service_70f7458c61b8",
@@ -14147,6 +14298,7 @@
         "aliases_en": [],
         "address_zh": "玄武区中山陵商业街6号楼钟山风景名胜区游客中心",
         "address_en": null,
+        "address_source": null,
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14248,6 +14400,7 @@
         "aliases_en": [],
         "address_zh": "玄武区中山门大街与陵园路交会处，地铁2号线苜蓿园站1号口",
         "address_en": null,
+        "address_source": null,
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14518,6 +14671,7 @@
         "aliases_en": [],
         "address_zh": "玄武区中山门大街地铁2号线中山陵·下马坊站2号口",
         "address_en": null,
+        "address_source": null,
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14791,6 +14945,7 @@
         "aliases_en": [],
         "address_zh": "秦淮区中山东路378号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "秦淮区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14869,7 +15024,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "378",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/542/543/index_124_3.htm"
+        }
+      ]
     },
     {
       "id": "pl_nj_service_d580ab6bf438",
@@ -15064,6 +15225,7 @@
         "aliases_en": [],
         "address_zh": "玄武区蒋王庙街289号南京抗日航空烈士纪念馆",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15146,7 +15308,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "289",
+          "url": "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_shangrila_gulou",
@@ -15163,6 +15331,7 @@
         "aliases_en": [],
         "address_zh": "鼓楼区中央路329号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "鼓楼区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15253,7 +15422,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "329",
+          "amap_id": "B001911M8H"
+        }
+      ]
     },
     {
       "id": "pl_nj_shitou_cheng",
@@ -16388,6 +16563,7 @@
         "aliases_en": [],
         "address_zh": "玄武区玄武门路1号（玄武门）",
         "address_en": "1 Xuanwumen Road, Xuanwu District",
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16480,6 +16656,12 @@
           "lang": "zh",
           "url": "https://www.xuanwuhu.net/",
           "kind": "official"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.xuanwuhu.net/"
         }
       ]
     },
@@ -17276,6 +17458,7 @@
         "aliases_en": [],
         "address_zh": "雨花路215号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "雨花台区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17361,7 +17544,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "215",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
+        }
+      ]
     },
     {
       "id": "pl_nj_yunjin_jixiang_retail",
@@ -18472,6 +18661,7 @@
         ],
         "address_zh": "长江路292号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "玄武区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18585,6 +18775,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q1065016",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "292",
+          "url": "https://wlj.nanjing.gov.cn/zwfw/bszlxz/202601/t20260121_5773976.html"
         }
       ]
     }
