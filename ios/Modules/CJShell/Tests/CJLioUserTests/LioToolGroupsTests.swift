@@ -27,7 +27,7 @@ struct LioToolGroupsTests {
         let sections = LioToolCatalog.grouped(shown)
         #expect(LioToolCatalog.Group.allCases == [.transit, .eatStay, .talkPay, .help])
         #expect(sections.map(\.group) == [.transit, .eatStay, .talkPay, .help])
-        #expect(sections.map(\.tools) == [[.taxi, .metro, .transport], [.hotels, .eatPlay],
+        #expect(sections.map(\.tools) == [[.taxi, .metro, .transport, .returnHotel], [.hotels, .eatPlay],
                                           [.showCards, .translation, .money], [.convenience, .localSupport]])
         #expect(sections.map { $0.group.title(.chinese) } == ["出行", "吃住", "沟通与支付", "求助"])
         #expect(sections.map { $0.group.title(.english) } == ["Getting around", "Eat & stay", "Talk & pay", "Help"])
@@ -40,6 +40,19 @@ struct LioToolGroupsTests {
         }
         #expect(LioToolCatalog.badgeKeyByTool[.payment] == "钱", "not the bubbles of its group")
         #expect(LioToolCatalog.badgeKeyByTool[.hotels] == "住")
+    }
+
+    /// #2348 (JT 2026-12-03): Back to Hotel has a card in the grouped layout only, and only when the build opens it.
+    @Test func backToHotelHasAGroupedCardOnlyWhenTheBuildHasIt() {
+        for on in [true, false] {
+            let availability = LioToolCatalog.Availability(taxi: true, returnHotel: on)
+            let cards = LioToolCatalog.cards(availability)
+            #expect(!cards.contains(.returnHotel), "the plain grid is unchanged")
+            let shown = LioToolCatalog.groupedCards(cards, visible: LioToolCatalog.visible(availability))
+            #expect(shown.contains(.returnHotel) == on)
+            #expect(shown.filter { $0 == .returnHotel }.count <= 1)
+        }
+        #expect(LioToolCatalog.groupsByTool[.returnHotel] == .transit)
     }
 
     @Test func thePlainGridKeepsItsNineCardsAndLocalSupportIsAddedOnce() {
