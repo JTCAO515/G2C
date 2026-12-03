@@ -645,6 +645,11 @@ class RunWorker:
             else:
                 chunks = self.tools.answer(self, binding, inputs, lio_locale=locale, lio_question_day=original.question_day,**({'lio_layout':True} if getattr(self.tools,'commits_layout',False) else {}),**({'message_refs':message_refs} if message_refs else {}),
                                            **({'lio_city':self.lio_city_context} if self.lio_city_context is not None else {}))
+            if locale is not None:
+                # F8 (61): a leading self-introduction is dropped by code when CJ_LIO_OPENING_FILTER=on; off, untouched.
+                from cj_message.lio_opening import applies, opening_filter_enabled, without_opening_intro
+                if opening_filter_enabled() and applies(text):
+                    chunks = without_opening_intro(chunks)
             # W2-6 (#1733): read the safety-lines switch before any model call.
             from cj_message.lio_safety import safety_lines_enabled, supplement
             safety_lines = locale is not None and safety_lines_enabled()
