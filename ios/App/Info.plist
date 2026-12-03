@@ -58,6 +58,7 @@
 <key>G2CRDShareEnabled</key><string>$(G2C_RD_SHARE_ENABLED)</string>
 <key>G2CRDRecapEnabled</key><string>$(G2C_RD_RECAP_ENABLED)</string>
 <key>G2CRDNamingEnabled</key><string>$(G2C_RD_NAMING_ENABLED)</string>
+<key>G2CRDLionStatesEnabled</key><string>$(G2C_RD_LION_STATES_ENABLED)</string>
 <key>G2CAdaptivePollingEnabled</key><string>$(G2C_ADAPTIVE_POLLING_ENABLED)</string>
 <key>G2CTimelineProbeEnabled</key><string>$(G2C_TIMELINE_PROBE_ENABLED)</string>
 <key>G2CTripHomeServerTripsEnabled</key><string>$(G2C_TRIP_HOME_SERVER_TRIPS_ENABLED)</string>

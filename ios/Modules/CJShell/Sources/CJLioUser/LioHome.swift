@@ -625,7 +625,8 @@ public struct LioHome<MenuContent: View>: View {
                 .task(id: serverTripsRead) {
                     guard LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
                     await serverTripPlans.refresh(library: tripLibrary, localIDs: Set(serverTripsRead.local),
-                                                  recent: serverTripsRead.chatTrips, owner: serverTripsRead.session)
+                                                  recent: serverTripsRead.chatTrips, revision: serverTripsRead.revision,
+                                                  owner: serverTripsRead.session)
                 }
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,

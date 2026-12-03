@@ -72,6 +72,11 @@ class ConsentStore:
         change; a different change under an old request id is a Conflict; asking for the state the
         account is already in writes nothing."""
         with self._transaction(scope) as tx:
+            # #2068: the Lio dialogue repository never provisions the account's message scope, so a brand-new account
+            # that answers the consent question before its first message had no row to lock and got 503 forever. The
+            # boundary has already admitted this account; create its empty namespace row the way the travel and service
+            # paths do (no business rows; a retired account is still refused by the scope policies).
+            tx.cur.execute('INSERT INTO cj_message_scope(scope) VALUES(%s) ON CONFLICT DO NOTHING', (scope,))
             tx.lock_scope()
             old = tx.cur.execute('SELECT seq,state,consent_text_version FROM cj_lio_memory_consent '
                                  'WHERE scope=%s AND request_id=%s', (scope, request_id)).fetchone()
