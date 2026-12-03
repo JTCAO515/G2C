@@ -1,3 +1,6 @@
+# NOTE (#2345): this is the step-7 (schema 62) program. Its EXTENSION check is 62-only and would refuse the next
+# schema step (e.g. 0063); rewrite that part before any release that carries a migration. Plain L releases do
+# not use this file.
 """B-only single-step schema cutover after the 59 chain (S line, generalized from first59-release-program).
 
 Preflight is read-only; apply is one-shot. Runs on the Hong Kong host as root from
