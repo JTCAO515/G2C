@@ -877,66 +877,6 @@
       }
     },
     {
-      "id": "pl_km_service_a7f170d5d769",
-      "city": "kunming",
-      "category": "service",
-      "tier": "main",
-      "name_zh": "昆明长水国际机场（国际港澳台到达）境外来宾综合服务中心",
-      "name_en": "Kunming Airport International Visitor Service Center",
-      "aliases_zh": [
-        "昆明长水国际机场T1航站楼（国际港澳台到达）"
-      ],
-      "aliases_en": [],
-      "address_zh": "昆明长水国际机场T1航站楼B1国际到达大厅",
-      "address_en": null,
-      "district_zh": null,
-      "nearest_metro": null,
-      "foreigner_signals": {
-        "english_signage": null,
-        "english_service": null,
-        "foreign_cards": null,
-        "evidence": [
-          "https://hc.ynairport.com/news/2024-11-06/2701678.html",
-          "https://jtyst.yn.gov.cn/html/2025/xingyexinwen_1222/3135975.html"
-        ]
-      },
-      "official_url": "https://hc.ynairport.com/news/2024-11-06/2701678.html",
-      "sources": [
-        "https://hc.ynairport.com/news/2024-11-06/2701678.html",
-        "https://jtyst.yn.gov.cn/html/2025/xingyexinwen_1222/3135975.html"
-      ],
-      "checked_on": "2026-12-02",
-      "confidence": "high",
-      "notes": null,
-      "subcategory": "visitor_center",
-      "hours_zh": "机场运营方公布24小时提供多语种服务指引。兑换、办卡等具体业务看现场柜台安排。",
-      "hours_source": "https://hc.ynairport.com/news/2024-11-06/2701678.html",
-      "intro_short_zh": "在长水机场T1国际到达大厅B1层问交通、通信和支付",
-      "intro_short_en": "Ask about transport, mobile service and payments in T1 International Arrivals, B1",
-      "intro_long_zh": null,
-      "intro_long_en": null,
-      "services_zh": "境外来宾可询问交通、文旅、通信和支付，支持多语种指引。",
-      "needs_passport": null,
-      "english_support": null,
-      "location": {
-        "gcj02": {
-          "lat": 25.095147,
-          "lng": 102.928807
-        },
-        "amap_id": "B03670VZZY",
-        "amap_name": "昆明长水国际机场T1航站楼(国际港澳台到达)",
-        "method": "amap-poi-search",
-        "geocoded_on": "2026-12-02"
-      },
-      "rank": null,
-      "review": {
-        "status": "approved",
-        "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "运营方建成公告明确B1国际到达大厅及多语种服务，交通主管部门确认实际使用。高德定位到同航站楼国际到达区，进大厅后按标识找柜台。 运营方明确B1国际到达综合服务中心全天候提供多语种指引；省交通运输厅后续确认运营，未将该时段套给第三方柜台。"
-      }
-    },
-    {
       "id": "pl_km_service_e147618a56a5",
       "city": "kunming",
       "category": "service",
@@ -945,8 +885,8 @@
       "name_en": "Travelex at Kunming Airport International Arrivals",
       "aliases_zh": [],
       "aliases_en": [],
-      "address_zh": "昆明长水国际机场 B1 国际到达口旁 A013铺",
-      "address_en": null,
+      "address_zh": "昆明长水国际机场B1国际到达口旁B1A013铺",
+      "address_en": "Shop B1A013, B1 International Arrivals, Kunming Changshui International Airport",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -958,9 +898,10 @@
       "official_url": "https://www.travelex.com.cn/stores/",
       "sources": [
         "https://www.travelex.com.cn/stores/",
-        "https://km.ynairport.com/passenger06.jhtml"
+        "https://km.ynairport.com/passenger06.jhtml",
+        "https://www.safe.gov.cn/yunnan/2026/0121/1491.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": "营业时段及币种以当天柜台为准。",
       "subcategory": "exchange",
@@ -987,8 +928,8 @@
       "review": {
         "status": "approved",
         "reviewer": "codex-ai",
-        "reviewed_on": "2026-12-02",
-        "note": "经营方列长水机场 B1 A013；机场官网核对 B1 东侧国际到达口，排除同层其他货币兑换店。 运营商门店表列长水机场B1国际到达A013铺，营业06:00–24:00。"
+        "reviewed_on": "2026-12-03",
+        "note": "国家外汇管理局云南省分局2026年9月名录和运营商官网均确认B1A013，机场指南列迎客大厅东侧国际到达口，高德B0FFKTYOU0同店同位置。运营商列营业06:00–24:00。"
       }
     },
     {

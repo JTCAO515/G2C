@@ -12812,19 +12812,17 @@
     {
       "id": "pl_km_service_a7f170d5d769",
       "source_file": "C11/kunming-service.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_km_service_a7f170d5d769",
         "city": "kunming",
         "category": "service",
         "tier": "main",
-        "name_zh": "昆明长水国际机场（国际港澳台到达）境外来宾综合服务中心",
+        "name_zh": "昆明长水国际机场境外来宾综合服务中心",
         "name_en": "Kunming Airport International Visitor Service Center",
-        "aliases_zh": [
-          "昆明长水国际机场T1航站楼（国际港澳台到达）"
-        ],
+        "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "昆明长水国际机场T1航站楼B1国际到达大厅",
+        "address_zh": "昆明长水国际机场T1航站楼B1国际到达大厅，国际航班到达口对面",
         "address_en": null,
         "district_zh": null,
         "nearest_metro": null,
@@ -12840,11 +12838,12 @@
         "official_url": "https://hc.ynairport.com/news/2024-11-06/2701678.html",
         "sources": [
           "https://hc.ynairport.com/news/2024-11-06/2701678.html",
-          "https://jtyst.yn.gov.cn/html/2025/xingyexinwen_1222/3135975.html"
+          "https://jtyst.yn.gov.cn/html/2025/xingyexinwen_1222/3135975.html",
+          "https://www.kunming.cn/news/c/2024-11-01/13887474.shtml"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "high",
-        "notes": null,
+        "notes": "B1国际到达厅位置由机场确认，高德未核到该服务中心的独立坐标，保留待核。",
         "subcategory": "visitor_center",
         "hours_zh": "机场运营方公布24小时提供多语种服务指引。兑换、办卡等具体业务看现场柜台安排。",
         "hours_source": "https://hc.ynairport.com/news/2024-11-06/2701678.html",
@@ -12859,24 +12858,24 @@
       "external_signals": [],
       "location": {
         "gcj02": {
-          "lat": 25.095147,
-          "lng": 102.928807
+          "lat": 25.099565,
+          "lng": 102.935835
         },
-        "amap_id": "B03670VZZY",
-        "amap_name": "昆明长水国际机场T1航站楼(国际港澳台到达)",
+        "amap_id": "B03670W002",
+        "amap_name": "昆明长水国际机场",
         "method": "amap-poi-search",
         "geocoded_on": "2026-12-02"
       },
       "amap": {
-        "status": "exact",
+        "status": "weak",
         "alternatives": [
           {
-            "id": "B03670VZZY",
-            "name": "昆明长水国际机场T1航站楼(国际港澳台到达)",
-            "address": "昆明长水国际机场内",
-            "type": "交通设施服务;机场相关;机场出发/到达",
-            "lat": 25.095147,
-            "lng": 102.928807
+            "id": "B03670W002",
+            "name": "昆明长水国际机场",
+            "address": "大板桥街道长水社区",
+            "type": "交通设施服务;机场相关;飞机场",
+            "lat": 25.099565,
+            "lng": 102.935835
           },
           {
             "id": "B0M645J16E",
@@ -12887,23 +12886,23 @@
             "lng": 102.920865
           },
           {
-            "id": "B03670W005",
-            "name": "昆明长水国际机场T1航站楼(国际港澳台出发)",
-            "address": "长水社区附近",
-            "type": "交通设施服务;机场相关;机场出发/到达",
-            "lat": 25.095157,
-            "lng": 102.928786
+            "id": "B0JKOPHXY2",
+            "name": "昆明长水国际机场公务机楼",
+            "address": "机场西路",
+            "type": "交通设施服务;机场相关;机场相关",
+            "lat": 25.094802,
+            "lng": 102.920156
           }
         ]
       },
       "score": {
-        "total": 57,
+        "total": 41,
         "parts": {
           "foreigner": 0,
           "confidence": 20,
           "sources": 10,
           "complete": 7,
-          "amap": 20
+          "amap": 4
         },
         "external_used": false
       },
@@ -13004,8 +13003,8 @@
         "name_en": "Travelex at Kunming Airport International Arrivals",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "昆明长水国际机场 B1 国际到达口旁 A013铺",
-        "address_en": null,
+        "address_zh": "昆明长水国际机场B1国际到达口旁B1A013铺",
+        "address_en": "Shop B1A013, B1 International Arrivals, Kunming Changshui International Airport",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13017,9 +13016,10 @@
         "official_url": "https://www.travelex.com.cn/stores/",
         "sources": [
           "https://www.travelex.com.cn/stores/",
-          "https://km.ynairport.com/passenger06.jhtml"
+          "https://km.ynairport.com/passenger06.jhtml",
+          "https://www.safe.gov.cn/yunnan/2026/0121/1491.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "high",
         "notes": "营业时段及币种以当天柜台为准。",
         "subcategory": "exchange",

@@ -45,14 +45,6 @@
 - 来源：https://zhuanti.mct.gov.cn/xcszbwg2022/yunnan/detail/1993.html
 - [ ] accept　[ ] reject　[ ] edit：
 
-### 昆明长水国际机场（国际港澳台到达）境外来宾综合服务中心 · Kunming Airport International Visitor Service Center  `pl_km_service_a7f170d5d769`
-- service/visitor_center · main · 分数 57 · 区未知
-- 高德：名称一致（昆明长水国际机场T1航站楼(国际港澳台到达)，昆明长水国际机场内，25.095147,102.928807）
-- 简介：在长水机场T1国际到达大厅B1层问交通、通信和支付 / Ask about transport, mobile service and payments in T1 International Arrivals, B1
-- 开放时间：机场运营方公布24小时提供多语种服务指引。兑换、办卡等具体业务看现场柜台安排。
-- 来源：https://hc.ynairport.com/news/2024-11-06/2701678.html
-- [ ] accept　[ ] reject　[ ] edit：
-
 ### 昆明空港希尔顿逸林酒店 · DoubleTree by Hilton Kunming Airport  `pl_km_doubletree_airport_km`
 - hotel/international_brand · main · 分数 56 · 官渡区
 - 高德：名称一致（昆明空港希尔顿逸林酒店(昆明长水国际机场店)，空港大道12001-1号，25.06334,102.927934）
@@ -220,8 +212,6 @@
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
 
-## 第 2 批
-
 ### 云南民族博物馆 · Yunnan Nationalities Museum  `pl_km_yunnan_minzu_bowuguan`
 - attraction/museum · main · 分数 48 · 西山区
 - 高德：名称一致（云南民族博物馆，滇池路1503号，24.965068,102.6692）
@@ -230,6 +220,8 @@
 - 来源：https://www.ynnmuseum.cn/
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
+
+## 第 2 批
 
 ### 翠湖公园 · Green Lake Park  `pl_km_cuihu`
 - attraction/park · main · 分数 46 · 五华区
@@ -392,6 +384,14 @@
 - 简介：北京路震庄迎宾馆内的滇菜分店。 / A Beijing Road branch for a sit-down Yunnan meal.
 - 开放时间：—
 - 来源：https://www.kunming.cn/news/c/2026-02-05/14016276.shtml
+- [ ] accept　[ ] reject　[ ] edit：
+
+### 昆明长水国际机场境外来宾综合服务中心 · Kunming Airport International Visitor Service Center  `pl_km_service_a7f170d5d769`
+- service/visitor_center · main · 分数 41 · 区未知
+- 高德：只是第一条结果，请核对（昆明长水国际机场，大板桥街道长水社区，25.099565,102.935835）
+- 简介：在长水机场T1国际到达大厅B1层问交通、通信和支付 / Ask about transport, mobile service and payments in T1 International Arrivals, B1
+- 开放时间：机场运营方公布24小时提供多语种服务指引。兑换、办卡等具体业务看现场柜台安排。
+- 来源：https://hc.ynairport.com/news/2024-11-06/2701678.html
 - [ ] accept　[ ] reject　[ ] edit：
 
 ### 晨曦豆花米线 · Chenxi Tofu Pudding Rice Noodles  `pl_km_chenxi_douhua`
