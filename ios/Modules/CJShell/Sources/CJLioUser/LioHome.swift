@@ -1516,6 +1516,14 @@ public struct LioHome<MenuContent: View>: View {
             messageStatus(turn)
             if answerShown(turn) {
                 LioAnswerFooter(language: language, showsDisclosure: showsAIDisclosure, feedback: feedbackControl(turn))
+                    .onAppear {
+                        // Build 60 feedback (#2323): the footer appears after the answer has already been followed to
+                        // the bottom, so its own height stayed under the message box. Follow once more for it.
+                        guard LioAnswerFooterFollow.shouldFollow(follows: followsAnswer, isLatest: conversation.turns.last?.id == turn.id,
+                                                                 exploration: turn.exploration != nil, onChat: tab == .chat,
+                                                                 active: scenePhase == .active) else { return }
+                        scroll.scrollTo("lio.bottom", anchor: .bottom)
+                    }
             }
             if let memoryActions {
                 if memoryGate == .ask, turn.id == memoryAskTurnID {
