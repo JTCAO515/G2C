@@ -121,7 +121,7 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 
 - 圆形，描边 1.5。`filled` 时实底、图形用 `onVermilion`。
 - **徽标里画图形，不画汉字**（JT 2026-12-03，构建 60 反馈）。调用处仍然传原来的类别键，键只用来查图形，不显示：行 `tram.fill`、住 `bed.double.fill`、食 `fork.knife`、游 `binoculars.fill`、购 `bag.fill`、娱 `sparkles`、话 `bubble.left.and.bubble.right.fill`、钱 `creditcard.fill`、急 `cross.case.fill`；表里没有的键画 `mappin`。图形字号 = 直径 × 0.5，半粗，不随 Dynamic Type 变。
-- 两套键：站点类型 `食 住 行 游 购 娱`；工具分组 `行 住 食 话 钱 急`。「行」一律用 `porcelain`，其余 `vermilion`。
+- 两套键：站点类型 `食 住 行 游 购 娱`；工具分组 `行 食 话 急`（四组，见 7.11）。「行」一律用 `porcelain`，其余 `vermilion`。
 - 必须与文字标签成对出现；读屏只读英文或中文类别名，徽标隐藏。
 
 ## 6. 动效
@@ -230,16 +230,16 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 ### 7.11 工具页分组（开关 `RDToolsGroups`）
 
 - 页面顶部一排「此刻用得上」（同 7.9 的数据源）。
-- 下面按六组排列，每组一个标题行：`LioGlyphBadge.header` 加 `section` 标题，组内仍是现有的双列卡片。
+- 下面按四组排列（JT 2026-12-03，构建 60 反馈：原来六组里有三组只有一张卡，太散），每组一个标题行：`LioGlyphBadge.header` 加 `section` 标题，组内仍是现有的双列卡片。
 
-| 组 | 字 | 标题 | 归入（按现有工具，没开的不显示） |
+| 组 | 徽标键 | 标题 | 卡片（没开的不显示） |
 |---|---|---|---|
-| 行 | 行 | 出行 / Getting around | 打车、地铁、大交通、航班与火车查询、回酒店 |
-| 住 | 住 | 住宿 / Stay | 酒店、落地清单里的入住 |
-| 食 | 食 | 吃饭 / Eat | 点菜、附近（餐饮） |
-| 话 | 话 | 沟通 / Talk | 翻译、常用语、出示卡 |
-| 钱 | 钱 | 钱 / Money | 支付指南、汇率 |
-| 急 | 急 | 应急 / Urgent | 医疗卡、领事馆、本地协助、紧急求助 |
+| transit | 行 | 出行 / Getting around | 打车、地铁、大交通 |
+| eatStay | 食 | 吃住 / Eat & stay | 住、吃喝玩 |
+| talkPay | 话 | 沟通与支付 / Talk & pay | 出示卡、翻译、钱 |
+| help | 急 | 求助 / Help | 附近便利、本地协助 |
+
+「本地协助」只在分组布局里有卡（`LioToolCatalog.groupedOnlyCards`），平铺的九宫格不变；它仍然从 SOS 进入。不占卡的工具（回酒店、路书、落地模式、附近、点餐、景点预约、支付开通指南、汇率换算）各归一组。「此刻用得上」里每个工具的徽标按工具自己的用途画（`LioToolCatalog.badgeKeyByTool`，比如支付指南仍画卡片），不跟着所在的组。
 
 分组信息作为数据加在 `LioToolCatalog`（每个工具一个 `group` 字段），注册表只追加。空组不显示。
 
