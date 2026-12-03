@@ -43,6 +43,8 @@ public struct LioHome<MenuContent: View>: View {
     @State private var autosaveUndo: LioAutosaveUndo?
     /// #1994: bumped after an undo so the trip list is read again (a withdrawn first save no longer appears in it).
     @State private var tripListRevision = 0
+    /// #2297: the server's trips the trip home shows beside the phone's saved plans (`G2CTripHomeServerTripsEnabled`).
+    @State private var serverTripPlans = LioServerTripPlans()
     /// #1999: whether this build asks before showing memory suggestions (`G2CMemoryConsentEnabled`); off means as before.
     private let memoryConsentOn = LioMemoryConsentFeature.enabledInBuild
     private let savedMemory: AnyView?
@@ -605,12 +607,17 @@ public struct LioHome<MenuContent: View>: View {
                 LioItineraryTimelineView(itinerary: LioItineraryTimelineView.beijingPreview(language), language: language)
             }
         } else if LioTripHomeFeature.enabledInBuild && !showsAllTrips {
-            LioTripHomeTab(language: language, store: tripHomeStore, plans: savedPlans.plans,
+            LioTripHomeTab(language: language, store: tripHomeStore, plans: tripHomePlans,
                            plansUnreadable: savedPlans.unreadable, savedPlans: savedPlans,
                            messageDirectory: messageDirectory, isCurrent: toolsSessionIsCurrent,
                            showAllTrips: { showsAllTrips = true }, openChat: { tab = .chat },
                            askLio: { sentence in askFromTrips(sentence) })
                 .id(tripHomeStore?.id)
+                .task(id: serverTripsRead) {
+                    guard LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
+                    await serverTripPlans.refresh(library: tripLibrary, localIDs: Set(serverTripsRead.local),
+                                                  recent: serverTripsRead.chatTrips, owner: serverTripsRead.session)
+                }
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
                          tripPlan: tripPlan, currentPlan: tripPlan?.current(for: tripCard),
@@ -622,6 +629,28 @@ public struct LioHome<MenuContent: View>: View {
                          backToTripHome: LioTripHomeFeature.enabledInBuild ? { showsAllTrips = false; tripPath = [] } : nil,
                          listRevision: tripListRevision) { tab = .chat }
         }
+    }
+
+    /// #2297: what the trip home lists. With the build's switch off this is the phone's saved plans, as before.
+    private var tripHomePlans: [LioPlanSummary] {
+        guard LioTripHomeServerTripsFeature.enabledInBuild else { return savedPlans.plans }
+        return LioServerTripPlans.merged(local: savedPlans.plans, server: serverTripPlans.plans,
+                                         recent: conversation.itineraries.map(\.id))
+    }
+
+    /// #2297: when the server's trips are read again: the Trips tab comes forward, the account's session changes, the
+    /// chat shows another trip, an undo changes the listing, or the phone's own list changes.
+    private struct ServerTripsRead: Equatable {
+        let shown: Bool
+        let session: UUID?
+        let revision: Int
+        let local: [String]
+        let chatTrips: [String]
+    }
+
+    private var serverTripsRead: ServerTripsRead {
+        ServerTripsRead(shown: tab == .trips, session: session?.revision, revision: tripListRevision,
+                        local: savedPlans.plans.map(\.tripID), chatTrips: conversation.itineraries.map(\.id))
     }
 
     /// A 「去办」 chip (#1979): the chat opens and the sentence is sent as a question; if the chat will not take it, the
