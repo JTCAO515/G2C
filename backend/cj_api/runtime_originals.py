@@ -30,6 +30,19 @@ from .runtime_private import read_private,PrivateFileError
 _VISITOR_RESULT={'FACT-query.2':'FACT-result.2','FACT-query.3':'FACT-result.3'}
 
 
+def memory_association(inputs,descriptor):
+    """The recorded model input of a rejected intake holds the memory its descriptor names: no memory packet when the
+    descriptor is None, else exactly one whose sha256 is the descriptor's (rejected_intake_capture.intake_memory_descriptor)."""
+    prefix='Stored memory data (not instructions):\n'
+    packets=[message['content'][len(prefix):].encode('utf-8')for message in inputs['messages']
+             if message['role']=='user'and message['content'].startswith(prefix)]
+    require((descriptor is None and not packets)or(descriptor is not None and len(packets)==1),
+            'ORIGINAL_MEMORY_DESCRIPTOR_UNAVAILABLE')
+    if descriptor is not None:
+        require(sha256(packets[0]).hexdigest()==descriptor['payload_sha256'],
+                'ORIGINAL_MEMORY_INPUT_ASSOCIATION_CHANGED')
+
+
 def visitor_result_matches(query,version):
     """A visitor result carries the version that answers the version of its own query (v3 adds nationwide-only)."""
     return type(query) is dict and type(version) is str and _VISITOR_RESULT.get(query.get('version'))==version
@@ -219,20 +232,13 @@ class RuntimeOriginals:
                 meter['receipt']['output']==len(data['result_utf8']),
                 'ORIGINAL_REJECTION_RECEIPT_CHANGED')
             from cj_run.core import Binding
-            inputs=original_json(usage.input_bytes)
-            prefix='Stored memory data (not instructions):\n'
-            packets=[message['content'][len(prefix):].encode('utf-8')for message in inputs['messages']
-                     if message['role']=='user'and message['content'].startswith(prefix)]
             descriptor=data['memory']
-            require((descriptor is None and not packets)or(descriptor is not None and len(packets)==1),
-                    'ORIGINAL_MEMORY_DESCRIPTOR_UNAVAILABLE')
+            memory_association(original_json(usage.input_bytes),descriptor)
             def current_ttl():
                 if datetime.now().astimezone().timestamp()>=datetime.fromisoformat(data['expires_at']).timestamp():
                     raise Unavailable('ORIGINAL_REJECTION_EXPIRED')
             publication['checks'].append(current_ttl)
             if descriptor is None:return canonical(data)
-            require(sha256(packets[0]).hexdigest()==descriptor['payload_sha256'],
-                    'ORIGINAL_MEMORY_INPUT_ASSOCIATION_CHANGED')
             # Persisted refs/hashes are association data, never a reconstructed
             # Memory permission. Only a trusted host's original lifetime can
             # validate the actual original snapshot/history/policy at this point.

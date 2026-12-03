@@ -901,7 +901,7 @@ class RealTools:
                                 raise
                         stream=qualify_reply(stream)
                     if national_intake and intake_profile=='LIO-planning-intake.9':
-                        from .rejected_intake_capture import observe_stream
+                        from .rejected_intake_capture import intake_memory_descriptor,observe_stream
                         @contextmanager
                         def rejection_lifetime():
                             lease=rejection_memory.hold(operation.binding)if rejection_memory is not None else nullcontext(None)
@@ -910,15 +910,7 @@ class RealTools:
                                     if checked(memory_check=memory_check)is not True:
                                         raise BudgetUnknown('original rejection source authority changed')
                                 check();yield check;check()
-                        memory_descriptor=(dict(epoch=rejection_memory.snapshot.epoch,
-                            payload_sha256=hashlib.sha256(rejection_memory.payload).hexdigest())if rejection_memory is not None else None)
-                        from cj_message import lio_plan_memory
-                        if memory_descriptor is not None and lio_plan_memory.guard_enabled():
-                            # #2084: the intake got the guarded memory (filtered, or none). Describe what was sent, or the
-                            # read-back of this rejection finds a different packet (or none) in the recorded input.
-                            given=lio_plan_memory.given_payload(inputs['messages'])
-                            memory_descriptor=(None if given is None else
-                                dict(memory_descriptor,payload_sha256=hashlib.sha256(given).hexdigest()))
+                        memory_descriptor=intake_memory_descriptor(rejection_memory,inputs['messages'])
                         stream=observe_stream(operation,stream,metadata,rejection_lifetime,memory_descriptor)
                     if capture_model or capture_intake:
                         # Preserve streaming latency. A complete artifact is

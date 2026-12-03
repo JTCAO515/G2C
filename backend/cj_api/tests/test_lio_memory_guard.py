@@ -313,5 +313,54 @@ class RichSourceRead(Env):
                 source._read(worker, BINDING, stored)
 
 
+class IntakeRejectionDescriptor(Env):
+    """#2361 (review P2 of #2357): the intake.9 rejection capture records the memory the model was actually given, and
+    the read-back's own rule (runtime_originals.memory_association) accepts it, with the guard off and on."""
+    PAYLOAD = json.dumps(dict(version='MEMORY-RUN-CONSUME@1', items=[dict(text=t) for t in TEXTS]),
+                         ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+
+    def memory_run(self):
+        return SimpleNamespace(payload=self.PAYLOAD, snapshot=SimpleNamespace(epoch=4))
+
+    def messages(self):
+        return [dict(role='user', content=PREFIX + self.PAYLOAD.decode('utf-8')), dict(role='user', content='question')]
+
+    def check(self, messages):
+        from cj_api.rejected_intake_capture import intake_memory_descriptor
+        from cj_api.runtime_originals import memory_association
+        descriptor = intake_memory_descriptor(self.memory_run(), messages)
+        memory_association(dict(messages=messages), descriptor)
+        return descriptor
+
+    def test_off_the_run_payload_is_described_as_before(self):
+        import hashlib
+        self.assertEqual(self.check(self.messages()),
+                         dict(epoch=4, payload_sha256=hashlib.sha256(self.PAYLOAD).hexdigest()))
+
+    def test_on_a_filtered_packet_is_described_and_read_back(self):
+        self.guard()
+        kept, used = pm.shape(self.messages(), True)
+        self.assertTrue(used)
+        descriptor = self.check(kept)
+        self.assertEqual(descriptor['epoch'], 4)
+        # The run's own payload no longer matches what was sent: describing it would fail the read-back.
+        from cj_api.runtime_originals import memory_association
+        from runtime_adapter.contract import Invalid
+        import hashlib
+        with self.assertRaisesRegex(Invalid, 'ORIGINAL_MEMORY_INPUT_ASSOCIATION_CHANGED'):
+            memory_association(dict(messages=kept), dict(epoch=4, payload_sha256=hashlib.sha256(self.PAYLOAD).hexdigest()))
+
+    def test_on_no_memory_given_is_no_descriptor(self):
+        self.guard(consent=True)
+        removed, used = pm.shape(self.messages(), False)
+        self.assertFalse(used)
+        self.assertIsNone(self.check(removed))
+
+    def test_no_run_is_no_descriptor(self):
+        from cj_api.rejected_intake_capture import intake_memory_descriptor
+        self.guard()
+        self.assertIsNone(intake_memory_descriptor(None, self.messages()))
+
+
 if __name__ == '__main__':
     unittest.main()
