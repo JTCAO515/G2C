@@ -265,3 +265,148 @@ class LioMemoryPreferenceTest(unittest.TestCase):
                     entry('travel.budget', 'luxury travel experiences'), text))
                 self.assertFalse(supported_preference(
                     entry('travel.budget', '豪华旅行体验'), text))
+
+
+class MixedTurnTest(unittest.TestCase):
+    """#2065: one first-person preference clause plus a request yields that preference; nothing else is widened."""
+
+    def test_a_stated_preference_next_to_a_request_is_supported(self):
+        for slot, original, text, quote in (
+            ('diet.spicy', '我不吃辣，帮我规划北京三天行程', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '我不吃辣。帮我规划北京三天行程。', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '我平时不吃辣，帮我规划北京三天行程', '我平时不吃辣', '我平时不吃辣'),
+            ('diet.spicy', "I don't like spicy food, plan three days in Beijing for me.", "I don't like spicy food",
+             "I don't like spicy food"),
+            ('travel.pace', '我喜欢慢节奏的旅行，下个月去成都玩四天', '慢节奏的旅行', '我喜欢慢节奏的旅行'),
+            ('travel.pace', 'I prefer a slow pace, so plan Xi\'an for three days.', 'a slow pace', 'I prefer a slow pace'),
+            ('lodging.style', '我喜欢住精品酒店；推荐一下上海的住处', '住精品酒店', '我喜欢住精品酒店'),
+            ('travel.interests', '我喜欢博物馆，第一次来北京，怎么安排？', '博物馆', '我喜欢博物馆'),
+            ('travel.interests', 'I enjoy museums. What should I do in Shanghai for two days?', 'museums', 'I enjoy museums'),
+            ('travel.budget', 'I usually budget 500 yuan per day. Plan Hangzhou for two days.', 'I usually budget 500 yuan per day',
+             'I usually budget 500 yuan per day'),
+            ('travel.interests', '记住，我喜欢博物馆，第一次来北京', '博物馆', '我喜欢博物馆'),
+            ('travel.interests', '我喜欢博物馆，我不吃辣，帮我规划北京三天', '博物馆', '我喜欢博物馆'),
+            ('diet.spicy', '我不吃辣，成都有什么好吃的', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '你好，我不吃辣，北京三天', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '我第一次来北京，我不吃辣', '我不吃辣', '我不吃辣'),
+            ('travel.interests', 'Hi, I enjoy museums, any tips for Beijing?', 'museums', 'I enjoy museums'),
+            ('diet.spicy', '我不吃辣，北京有什么推荐', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '记住我不吃辣，下周去上海玩三天', '我不吃辣', '我不吃辣'),
+            ('travel.interests', "I enjoy museums. I'm going to Xi'an next week", 'museums', 'I enjoy museums'),
+            ('travel.interests', 'I enjoy museums, how do I get to Suzhou from Shanghai?', 'museums', 'I enjoy museums'),
+            ('diet.taste', '记住我喜欢川菜，晚上吃什么', '川菜', '记住我喜欢川菜'),
+        ):
+            with self.subTest(original=original):
+                self.assertIn(quote, original)
+                self.assertTrue(supported_preference(entry(slot, text, quote=quote), original))
+
+    def test_mixed_turns_never_widen_past_scope_quotes_questions_or_other_people(self):
+        for slot, original, text in (
+            ('lodging.style', '豪华酒店，三晚大概多少钱？', '豪华酒店'),        # bare topic, not a statement
+            ('lodging.style', '住豪华酒店，三晚多少钱', '豪华酒店'),
+            ('diet.spicy', '不吃辣的话，成都有什么好吃的', '不吃辣'),
+            ('travel.interests', '博物馆，美食，你推荐哪个', '博物馆'),
+            ('travel.interests', '我喜欢博物馆吗，帮我想想', '博物馆'),
+            ('travel.interests', '我喜欢博物馆？帮我规划', '博物馆'),
+            ('lodging.style', '我喜欢豪华酒店，但这次预算有限', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，这次而已', '豪华酒店'),
+            ('lodging.style', 'I prefer luxury hotels, for this trip only.', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, but plan a budget trip.', 'luxury hotels'),
+            ('lodging.style', '翻译：我喜欢豪华酒店，谢谢', '豪华酒店'),
+            ('lodging.style', 'Translate this, I prefer luxury hotels.', 'luxury hotels'),
+            ('lodging.style', '“我喜欢豪华酒店”，这句话英文怎么说', '豪华酒店'),
+            ('lodging.style', '我朋友说，我喜欢豪华酒店', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，我老婆喜欢民宿', '豪华酒店'),
+            ('lodging.style', '我以前，我喜欢豪华酒店', '豪华酒店'),
+            ('lodging.style', 'If I prefer luxury hotels, what changes?', 'luxury hotels'),
+            ('lodging.style', '我喜欢豪华酒店，我喜欢经济型酒店，帮我选', '豪华酒店'),
+            ('diet.spicy', '我不吃辣，因为胃病，帮我规划', '不吃辣'),               # sensitive anywhere
+            ('travel.pace', '我喜欢慢节奏的旅行，我在吃药，帮我规划', '慢节奏的旅行'),
+            ('travel.pace', '我喜欢慢节奏的旅行，带我妈去成都', '慢节奏的旅行'),
+            # review b5a207ef: reported speech, someone else, "don't remember", translation, correction, hypothesis,
+            # tag questions, a one-off scope, unlisted health or faith reasons, subjectless or budget-only statements
+            ('lodging.style', 'My boss, prefers luxury hotels, book something in Shanghai', 'luxury hotels'),
+            ('lodging.style', '他总是说，我喜欢豪华酒店', '豪华酒店'),
+            ('lodging.style', '她跟我说，我喜欢豪华酒店，帮我订', '豪华酒店'),
+            ('travel.interests', '我女儿说，我喜欢博物馆，帮我们规划', '博物馆'),
+            ('lodging.style', 'My son keeps saying, I prefer luxury hotels', 'luxury hotels'),
+            ('lodging.style', "He's like, I prefer luxury hotels", 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, my mom prefers B&Bs', 'luxury hotels'),
+            ('diet.spicy', '不要记住，我不吃辣', '我不吃辣'),
+            ('diet.spicy', '别记，我不吃辣，帮我规划', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，不用记', '我不吃辣'),
+            ('diet.spicy', "Forget this, I don't like spicy food", "I don't like spicy food"),
+            ('diet.spicy', "I don't like spicy food, no need to remember", "I don't like spicy food"),
+            ('diet.spicy', '我不吃辣，用英文怎么说', '我不吃辣'),
+            ('diet.spicy', '帮我写一句，我不吃辣', '我不吃辣'),
+            ('diet.spicy', "I don't like spicy food, how do you write that in Chinese", "I don't like spicy food"),
+            ('diet.spicy', "I don't like spicy food, how do I tell the waiter in Mandarin", "I don't like spicy food"),
+            ('diet.spicy', '我不吃辣，说错了', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，算了，其实能吃', '我不吃辣'),
+            ('lodging.style', 'I prefer luxury hotels, kidding.', 'luxury hotels'),
+            ('lodging.style', '比如，我喜欢豪华酒店，你会推荐哪家', '豪华酒店'),
+            ('lodging.style', 'Suppose, I prefer luxury hotels, what then', 'luxury hotels'),
+            ('travel.interests', '我喜欢博物馆，对吧？', '博物馆'),
+            ('travel.interests', 'I enjoy museums, right?', 'museums'),
+            ('diet.spicy', '我不吃辣，你知道吗', '我不吃辣'),
+            ('lodging.style', '我喜欢豪华酒店，这一次预算有限', '豪华酒店'),
+            ('lodging.style', 'I prefer luxury hotels, at least on this one', 'luxury hotels'),
+            ('diet.spicy', '我不吃辣，我是回民', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，刚拔了智齿', '我不吃辣'),
+            ('travel.pace', '我喜欢慢节奏的旅行，膝盖受过伤', '慢节奏的旅行'),
+            ('diet.spicy', 'no spicy food, plan Beijing', 'no spicy food'),
+            ('travel.budget', '旅行预算每天500元，帮我看看杭州这一趟', '旅行预算每天500元'),
+            ('travel.budget', '旅行预算一般是每天500元，帮我看看杭州两日游', '旅行预算一般是每天500元'),
+            # review ea063231: role-play, practice, drafting or wording; health or faith errands; a contradicting ask
+            ('lodging.style', 'Help me role-play a picky tourist, I prefer luxury hotels', 'luxury hotels'),
+            ('lodging.style', 'Make up a persona, I prefer luxury hotels', 'luxury hotels'),
+            ('diet.spicy', '帮我做个角色扮演，我不吃辣', '我不吃辣'),
+            ('diet.spicy', '帮我做个对话练习，我不吃辣', '我不吃辣'),
+            ('diet.spicy', "Help me practice a dialogue, I don't like spicy food", "I don't like spicy food"),
+            ('diet.spicy', "Help me draft a message, I don't like spicy food", "I don't like spicy food"),
+            ('lodging.style', 'Help me reply to my host, I prefer luxury hotels', 'luxury hotels'),
+            ('diet.spicy', '帮我看看这句，我不吃辣', '我不吃辣'),
+            ('diet.spicy', '哪个更自然，我不吃辣', '我不吃辣'),
+            ('lodging.style', 'Which sounds better, I prefer luxury hotels', 'luxury hotels'),
+            ('travel.pace', '我喜欢慢节奏的旅行，找一个膝盖受过伤也能走的路线', '慢节奏的旅行'),
+            ('diet.spicy', '我不吃辣，帮我找回民餐厅', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐几家回民馆子', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，帮我找附近的医院', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，帮我找附近的牙科诊所', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，帮我找个寺庙去烧香', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐点最辣的', '我不吃辣'),
+            # review 61a3c947: a travel word anywhere is not a request; the clause must be a plain one in full
+            ('diet.spicy', '我不吃辣，推荐几种日文表达', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐个粤语表达', '我不吃辣'),
+            ('diet.spicy', "I don't like spicy food, recommend how to express this in Cantonese", "I don't like spicy food"),
+            ('diet.spicy', "I don't like spicy food, suggest a Mandarin version", "I don't like spicy food"),
+            ('diet.spicy', "I don't like spicy food, any tips to express it in Chinese", "I don't like spicy food"),
+            ('lodging.style', '我喜欢豪华酒店，按这个设定出个3天行程', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，模拟一个游客的3天行程', '豪华酒店'),
+            ('lodging.style', '我喜欢豪华酒店，扮成游客推荐路线', '豪华酒店'),
+            ('lodging.style', 'I prefer luxury hotels, design an itinerary for this character', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, give a 3 day itinerary for a fictional traveler', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, test case: plan 3 days', 'luxury hotels'),
+            ('lodging.style', 'I prefer luxury hotels, in this scenario what to do in Beijing', 'luxury hotels'),
+            ('travel.pace', '我喜欢慢节奏的旅行，推荐术后恢复期的3天行程', '慢节奏的旅行'),
+            ('travel.pace', '我喜欢慢节奏的旅行，推荐适合腿脚不灵的路线', '慢节奏的旅行'),
+            ('travel.pace', 'I prefer a slow pace, plan 3 days with rests for my knee', 'a slow pace'),
+            ('diet.spicy', '我不吃辣，推荐清淡养胃的餐厅', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐几家素斋', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐不含猪肉的餐厅', '我不吃辣'),
+            ('lodging.style', '我喜欢豪华酒店，帮我推荐最便宜的青旅路线', '豪华酒店'),
+            ('lodging.style', 'I prefer luxury hotels, yet plan a cheap 3 day trip', 'luxury hotels'),
+            ('lodging.style', '我喜欢豪华酒店，那是三年前的行程', '豪华酒店'),
+            # a destination outside the closed list is only a missed button
+            ('diet.spicy', '我不吃辣，帮我规划遵义三天行程', '我不吃辣'),
+        ):
+            with self.subTest(original=original):
+                # the entry itself is well formed: said alone, it would be supported
+                self.assertTrue(supported_preference(entry(slot, text, quote=text), text))
+                self.assertFalse(supported_preference(entry(slot, text, quote=text), original))
+
+    def test_the_quote_must_still_carry_the_same_value(self):
+        original = '我喜欢慢节奏的旅行，帮我规划成都四天'
+        self.assertFalse(supported_preference(entry('travel.pace', '慢节奏的旅行', quote='快节奏的旅行'), original))
+        self.assertFalse(supported_preference(entry('travel.pace', '快节奏的旅行', quote='我喜欢慢节奏的旅行'), original))
+        self.assertFalse(supported_preference(entry('travel.pace', '慢节奏的旅行', quote=original), original))
