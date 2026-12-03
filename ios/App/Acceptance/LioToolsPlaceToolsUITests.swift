@@ -36,11 +36,14 @@ import XCTest
         for language in ["en", "zh-Hans"] {
             for appearance in ["light", "dark"] {
                 launch(enabled + ["-cj.ui.language.v1", language, "-lio.ui.appearance.v1", appearance])
-                XCTAssertEqual(Set(cards()), Set(original))
-                XCTAssertTrue(app.staticTexts["lio.tools.group.transit"].exists)
+                // #2311: the grouped layout has the same cards plus Local Support, in four groups.
+                XCTAssertEqual(Set(cards()), Set(original + ["lio.tools.local-support"]))
+                for group in ["transit", "eatStay", "talkPay", "help"] {
+                    XCTAssertTrue(app.staticTexts["lio.tools.group." + group].exists, group)
+                }
                 capture("ru-1-\(language)-\(appearance)")
                 if language == "en", appearance == "light" {
-                    for id in ids {
+                    for id in ids + ["local-support"] {
                         let card = app.buttons["lio.tools." + id]
                         for _ in 0..<8 where !card.isHittable { app.swipeUp() }
                         for _ in 0..<8 where !card.isHittable { app.swipeDown() }

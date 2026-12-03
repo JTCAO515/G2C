@@ -241,7 +241,7 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 
 「本地协助」只在分组布局里有卡（`LioToolCatalog.groupedOnlyCards`），平铺的九宫格不变；它仍然从 SOS 进入。不占卡的工具（回酒店、路书、落地模式、附近、点餐、景点预约、支付开通指南、汇率换算）各归一组。「此刻用得上」里每个工具的徽标按工具自己的用途画（`LioToolCatalog.badgeKeyByTool`，比如支付指南仍画卡片），不跟着所在的组。
 
-分组信息作为数据加在 `LioToolCatalog`（每个工具一个 `group` 字段），注册表只追加。空组不显示。
+分组信息作为数据放在 `LioToolCatalog.groupsByTool`（每个工具对应一组），注册表不动。空组不显示。
 
 ### 7.12 出示卡亮卡（开关 `RDShowCard`）
 
