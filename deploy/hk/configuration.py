@@ -60,6 +60,10 @@ QWEATHER_KEY='CJ_QWEATHER_KEY'
 VARIFLIGHT_MCP_KEY='CJ_VARIFLIGHT_MCP_KEY'
 ECB_INTERNAL_SUBJECTS='CJ_ECB_INTERNAL_SUBJECTS_JSON'
 ASSEMBLY_CLEANUP={'CJ_SUPABASE_CLEANUP_URI','CJ_BETA_CLEANUP_B64'}
+# JT 2026-12-03 (#2299): optional worker keys for Lio's model supplier. Absent means DashScope
+# (CJ_MODEL_API_KEY, unchanged); CJ_MODEL_PROVIDER=deepseek also needs CJ_DEEPSEEK_API_KEY, which only
+# JT writes. Registered before any value is written, so a rollback target already accepts them.
+MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 # 58.1 Lio switches (coord/58.1-flags-on.md, ADR-0012): optional keys of both api.env and worker.env so a
 # switch can be written to the process that reads it. Only the names are registered; absent means the
 # default (off). Each module validates its own value when it reads it. A rollback target must already
@@ -80,14 +84,18 @@ PERF_SWITCHES_API=frozenset({
     'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
     # #2196 later perf switches (#2224 #2225): names only.
     'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
-    'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER'})
+    'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER',
+    # #2239: the API sends an empty pg_notify with each committed delivery (no migration).
+    'CJ_MESSAGE_DELIVERY_NOTIFY'})
 PERF_SWITCHES_WORKER=frozenset({
     'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
     # #2196 later perf switches (#2222 #2226 and this change): names only, still optional and off by default.
     'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
-    'CJ_GUARD_AMAP_OPEN_SECONDS'})
+    'CJ_GUARD_AMAP_OPEN_SECONDS',
+    # #2239: the idle worker LISTENs for those notifications (30 s fallback scan kept).
+    'CJ_WORKER_DELIVERY_NOTIFY'})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -98,7 +106,7 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
                    QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
-                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES
+                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS
                   if role=='worker' and file=='worker' else set())
         perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
         allowed=names|optional|perf

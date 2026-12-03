@@ -117,6 +117,7 @@ struct LioTransportView: View {
             DatePicker(language.text("Date", "日期"), selection: $date,
                        in: LioTransportQuery.calendar.startOfDay(for: Date())...LioTransportQuery.lastBookableDay(),
                        displayedComponents: [.date])
+                .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
                 .frame(minHeight: 44)
                 .accessibilityIdentifier("lio.transport.date")
             ScrollView(.horizontal, showsIndicators: false) {
@@ -527,7 +528,7 @@ private struct LioTransportHubRow: View {
                 }
             }
             Spacer(minLength: LioTheme.Spacing.xs)
-            Button { driverHub = hub } label: { icon("character.bubble") }
+            Button { driverHub = hub } label: { icon("text.bubble") }
                 .buttonStyle(.plain)
                 .accessibilityLabel(language.text("Show the driver: \(hub.nameEN)", "给司机看：\(hub.nameZH)"))
                 .accessibilityIdentifier("lio.transport.driver.\(hub.id)")
@@ -566,7 +567,7 @@ private struct LioTransportHubActions: View {
                 .font(.headline)
             HStack(spacing: LioTheme.Spacing.xs) {
                 Button { driverHub = hub } label: {
-                    action(language.text("Show the driver", "给司机看"), symbol: "character.bubble")
+                    action(language.text("Show the driver", "给司机看"), symbol: "text.bubble")
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("lio.transport.detail.driver")

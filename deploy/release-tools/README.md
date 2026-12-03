@@ -33,6 +33,7 @@
   ```
   这类脚本包括 pre-cutover、batch smoke、drain、quick-restore、s55、verify。
 - 所有命令都在沙箱外运行，因为要用到 SSH 和本机状态目录。
+- `rel.sh`（#2318）把上面这段包装固化下来：`G2C_RELEASE_WORKTREE=<发布源检出> <工具检出>/deploy/release-tools/rel.sh <本目录里的工具名> 参数…`。它只跑**本目录里审过的工具**，不跑状态目录里的副本。它会检查工具检出和发布检出都是干净的 git 检出，要求 `G2C_RELEASE_STATE` 是绝对路径，去掉代理变量，最后一行固定打印 `EXIT <工具> <码>`。状态目录里还留着 #1950 之前的旧版脚本，不要再直接跑它们。
 - **工具检出必须干净，并且正好是 main 上已审的提交**：开跑前执行 `git -C <tools> status --porcelain`，输出必须为空；再确认 `git -C <tools> rev-parse HEAD` 是已合并的提交。脚本之间已经不再互相核对哈希，这一步就是对应的保证。
 - `G2C_RELEASE_STATE` 会解析成绝对路径，**不能放在任何 git 工作树里**，否则证据和令牌可能被误提交。
 - 通过 `s54-release-transport.py` 启动时，传给 relay 的哈希是当场从 relay 文件算出来的，所以 relay 的自校验在这条路径上只能保证「本次运行全程用的是同一份字节」。relay 的内容是否正确，靠上一条的干净检出来保证。
@@ -52,6 +53,10 @@
 | 9 drain | `s-build52-drain.py $R drain $S <新镜像 ID>` | |
 | 10 quick-restore | `s-build52-quick-restore.py $R` | |
 | 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
+
+s55 之后按需跑 @88 冒烟：`s60-lio-smoke.py $R plan3|plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。
+
+2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 
 读回检查：`cj_ops_console` 是 NOLOGIN；jt-workbench 是 healthy；告警 check 为 0；GC 日志正常。
 
@@ -89,3 +94,4 @@
 ## 迁移状态
 
 本目录在 #1950 中从本机原样搬入：先做一次逐字节复制的提交，再在单独的提交里改路径和去掉代码哈希互钉，方便对照审查。下一次香港发布前，本机已审版本仍然有效；正式改用仓库版本跑完整条链，是 #1950 的 L1 验收。
+- 读回（#2345 审查）：冒烟脚本对 worker 允许 `starting` 或 `healthy`，**不保证**它最后变成 healthy。切换后稳定期内要再读一次 `docker inspect` 的健康状态，确认 api、worker 都是 `healthy`。

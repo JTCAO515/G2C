@@ -40,7 +40,11 @@ import XCTest
         XCTAssertLessThanOrEqual(ask.frame.maxY, tools.frame.minY + 1)
         capture("tools")
         ask.tap()
-        checkDraft("About travel tools:")
+        // The list of tools adds nothing to the draft: the chat opens with the message box focused and empty.
+        XCTAssertTrue(composer.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["lio.send"].isEnabled, false)
+        XCTAssertFalse(app.staticTexts["About travel tools:"].exists)
         app.terminate()
 
         launch(enabled)

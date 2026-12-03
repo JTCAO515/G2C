@@ -199,7 +199,7 @@ enum LioToolRegistry {
                                  isCurrent: context.sessionIsCurrent, section: LioShowCardSection(route: route))
             #endif
         },
-        LioToolEntry(.translation, symbol: "character.bubble",
+        LioToolEntry(.translation, symbol: "bubble.left.and.text.bubble.right",
                      name: ("Translation", "翻译"), summary: ("Type, speak or snap a photo", "打字、说话或拍照翻译")) { context, _ in
             #if os(iOS)
             if context.aiProcessingAllowed {

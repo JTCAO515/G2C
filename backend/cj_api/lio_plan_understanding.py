@@ -595,7 +595,7 @@ def project_plan_fields(value):
         values={edge+'_'+part:data[edge+'_'+part]
                 for edge in ('start','end')for part in ('date','time','timezone','place')}
         values.update(locked=item.locked,booking_status=None if item.booking_evidence is None else item.booking_evidence.status)
-        observed=_observations(values,item.unknown_fields,item.uncertain_fields)
+        observed=_observations(values,item.unknown_fields,item.uncertain_fields,'fixed')
         primary=dict(source_index=item.source_index,quote=item.quote);primaries.append(primary)
         sources['fixed_items.'+str(index)]=[primary,*[ref.model_dump()for ref in item.detail_refs]]
         fixed.append(dict(item_id='fixed-'+sha256(item.quote.encode()).hexdigest()[:20],kind=item.kind,

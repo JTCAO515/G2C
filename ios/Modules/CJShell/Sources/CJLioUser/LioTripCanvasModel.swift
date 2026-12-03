@@ -135,7 +135,7 @@ enum LioTripCanvasFeature {
 final class LioTripCanvasModel {
     /// What the last change did, for the "· Undo" bar.
     struct Notice: Equatable {
-        enum Kind: Equatable { case added, moved, edited, removed, dayAdded }
+        enum Kind: Equatable { case added, moved, edited, removed, dayAdded, newerTaken, newerDeclined }
         let kind: Kind
         let nameZH: String
         let nameEN: String
@@ -148,6 +148,8 @@ final class LioTripCanvasModel {
             case .edited: return language.text("Changed “\(name)”", "已修改「\(name)」")
             case .removed: return language.text("Removed “\(name)”", "已删除「\(name)」")
             case .dayAdded: return language.text("Added a day", "已加一天")
+            case .newerTaken: return language.text("Switched to Lio’s new version", "已换成 Lio 的新版本")
+            case .newerDeclined: return language.text("Kept your version", "已保留你的版本")
             }
         }
     }
@@ -161,11 +163,14 @@ final class LioTripCanvasModel {
     /// Set when the last write did not reach the phone; cleared by the next one that does.
     private(set) var saveFailed = false
     private(set) var notice: Notice?
+    /// #2332: the newest copy of the plan this screen has seen.
+    private var latestPlan: LioPlanSummary?
 
     init(plan: LioPlanSummary?, store: LioTripCanvasStore?, lookup: any LioPlaceLookup = LioPlaceLookups.standard,
          makeID: @escaping @MainActor () -> String = { "p-" + UUID().uuidString }) {
         self.store = store
         self.makeID = makeID
+        latestPlan = plan
         let tripID = plan?.tripID ?? LioTripCanvas.standaloneID
         var stored: LioTripCanvas?
         var unreadable = false
@@ -193,6 +198,44 @@ final class LioTripCanvasModel {
     /// The phone is keeping what the traveller changes.
     var persists: Bool { store?.current == true && !unread }
     var canUndo: Bool { before != nil }
+
+    // MARK: - A newer version of the plan (#2332)
+
+    /// A newer version of this trip than the canvas was made from, held back because the traveller changed the canvas
+    /// here; nil when there is none, or once the traveller took it or kept their own.
+    var newerPlan: LioPlanSummary? { canvas.isOutdated(by: latestPlan) ? latestPlan : nil }
+
+    /// The plan the screen follows changed while it is open. A newer version replaces a canvas nobody changed here, as
+    /// reopening would; a changed canvas stays and the newer version is offered.
+    func receive(_ plan: LioPlanSummary?) {
+        guard let plan, plan.tripID == canvas.tripID, plan.tripVersion > (latestPlan?.tripVersion ?? Int64.min) else { return }
+        latestPlan = plan
+        guard plan.tripVersion > canvas.sourceVersion, !canvas.hasLocalChanges else { return }
+        canvas = LioTripCanvas(plan: plan)
+        before = nil
+        notice = nil
+    }
+
+    /// Replaces the changed canvas with the newer version. One step: Undo brings the traveller's canvas back.
+    func takeNewer() {
+        guard let plan = newerPlan else { return }
+        replace(with: LioTripCanvas(plan: plan), kind: .newerTaken)
+    }
+
+    /// Keeps the traveller's canvas and stops offering this version; a later one is offered again.
+    func keepMine() {
+        guard let plan = newerPlan else { return }
+        var kept = canvas
+        kept.sourceVersion = plan.tripVersion
+        replace(with: kept, kind: .newerDeclined)
+    }
+
+    private func replace(with next: LioTripCanvas, kind: Notice.Kind) {
+        before = canvas
+        canvas = next
+        notice = Notice(kind: kind, nameZH: "", nameEN: "")
+        write()
+    }
 
     // MARK: - Changes
 

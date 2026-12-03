@@ -63,7 +63,7 @@ enum LioMemoryCategory: String, CaseIterable, Hashable, Sendable {
         case .interests: "star"
         case .companions: "person.2"
         case .transport: "tram"
-        case .language: "character.bubble"
+        case .language: "text.bubble"
         case .other: "bookmark"
         }
     }

@@ -179,6 +179,7 @@ struct LioArrivalEntryView: View {
                 .accessibilityIdentifier("lio.arrival.nationality")
             }
             DatePicker(language.text("Arrival day", "入境日期"), selection: $arrival, displayedComponents: .date)
+                .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
                 .accessibilityIdentifier("lio.arrival.date")
             Stepper(value: $stayDays, in: LioArrivalTrip.formStayRange) {
                 Text(language.text("Days in China: \(stayDays)", "在华停留：\(stayDays) 天"))
