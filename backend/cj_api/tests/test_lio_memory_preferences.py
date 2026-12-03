@@ -286,6 +286,10 @@ class MixedTurnTest(unittest.TestCase):
              'I usually budget 500 yuan per day'),
             ('travel.interests', '记住，我喜欢博物馆，第一次来北京', '博物馆', '我喜欢博物馆'),
             ('travel.interests', '我喜欢博物馆，我不吃辣，帮我规划北京三天', '博物馆', '我喜欢博物馆'),
+            ('diet.spicy', '我不吃辣，成都有什么好吃的', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '你好，我不吃辣，北京三天', '我不吃辣', '我不吃辣'),
+            ('diet.spicy', '我第一次来北京，我不吃辣', '我不吃辣', '我不吃辣'),
+            ('travel.interests', 'Hi, I enjoy museums, any tips for Beijing?', 'museums', 'I enjoy museums'),
             ('diet.taste', '记住我喜欢川菜，晚上吃什么', '川菜', '记住我喜欢川菜'),
         ):
             with self.subTest(original=original):
@@ -349,6 +353,24 @@ class MixedTurnTest(unittest.TestCase):
             ('diet.spicy', 'no spicy food, plan Beijing', 'no spicy food'),
             ('travel.budget', '旅行预算每天500元，帮我看看杭州这一趟', '旅行预算每天500元'),
             ('travel.budget', '旅行预算一般是每天500元，帮我看看杭州两日游', '旅行预算一般是每天500元'),
+            # review ea063231: role-play, practice, drafting or wording; health or faith errands; a contradicting ask
+            ('lodging.style', 'Help me role-play a picky tourist, I prefer luxury hotels', 'luxury hotels'),
+            ('lodging.style', 'Make up a persona, I prefer luxury hotels', 'luxury hotels'),
+            ('diet.spicy', '帮我做个角色扮演，我不吃辣', '我不吃辣'),
+            ('diet.spicy', '帮我做个对话练习，我不吃辣', '我不吃辣'),
+            ('diet.spicy', "Help me practice a dialogue, I don't like spicy food", "I don't like spicy food"),
+            ('diet.spicy', "Help me draft a message, I don't like spicy food", "I don't like spicy food"),
+            ('lodging.style', 'Help me reply to my host, I prefer luxury hotels', 'luxury hotels'),
+            ('diet.spicy', '帮我看看这句，我不吃辣', '我不吃辣'),
+            ('diet.spicy', '哪个更自然，我不吃辣', '我不吃辣'),
+            ('lodging.style', 'Which sounds better, I prefer luxury hotels', 'luxury hotels'),
+            ('travel.pace', '我喜欢慢节奏的旅行，找一个膝盖受过伤也能走的路线', '慢节奏的旅行'),
+            ('diet.spicy', '我不吃辣，帮我找回民餐厅', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐几家回民馆子', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，帮我找附近的医院', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，帮我找附近的牙科诊所', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，帮我找个寺庙去烧香', '我不吃辣'),
+            ('diet.spicy', '我不吃辣，推荐点最辣的', '我不吃辣'),
         ):
             with self.subTest(original=original):
                 self.assertFalse(supported_preference(entry(slot, text, quote=text), original))

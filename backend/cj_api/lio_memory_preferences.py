@@ -157,40 +157,59 @@ def explicit_pilot_preferences(text, slots, *, max_entries):
 #     no subjectless "prefers …" / "no spicy food", no budget figure without 我;
 #   - optionally, right before it, a lone "记住" / "remember" clause;
 #   - other first-person statements of any slot (they must not conflict with this slot's value);
-#   - plain requests (`_REQUEST`: plan, recommend, how to get, what/where …) with none of `_QUALIFIER` in them.
+#   - plain requests (`_REQUEST_START` / `_REQUEST_ANY`: plan, recommend, how to get, what/where …) with none of
+#     `_QUALIFIER` in them, and greetings or thanks on their own (`_SMALL_TALK`).
 # Any other clause (他说, 比如, 别记, 用英文怎么说, 说错了, 对吧, 我是回民, 这一次预算有限 …) voids the mixed rule. The
 # forms and the sensitive gate are unchanged and still cover the whole turn.
 _CLAUSE = re.compile(r'((?:[^，,；;。！!？?\n.]|\.(?![\s]|$))+)((?:[，,；;。！!？?\n]|\.(?=\s|$)|\s)*)')
 _QUESTION_END = re.compile(r'(?:吗|呢|么|嘛)\s*$')
 _FIRST_PERSON = re.compile(r"(?:我(?!们)|I(?:'m|’m)?\s)", re.IGNORECASE)
 _REMEMBER_ALONE = re.compile(r'(?:(?:请(?:帮我)?)?记住|(?:please )?remember(?: that)?)', re.IGNORECASE)
-_REQUEST = re.compile(
+# A plain request clause: starts with a planning or asking verb, or (anywhere) carries a planning question word.
+_REQUEST_START = re.compile(
     r'(?:(?:所以|那|那么|然后|另外|顺便)\s*)?(?:'
     r'(?:请|麻烦|能不能|能否|可以|可不可以)?\s*(?:帮我们?|帮忙|给我们?|替我们?)?\s*'
-    r'(?:规划|安排|推荐|介绍|看看|看一下|找|查|排|设计|计划|做个|出个)|'
-    r'(?:我们?)?(?:想|打算|准备|计划|要)?(?:去|来|到)(?!了)|(?:下(?:个)?(?:周|月|星期)|明天|后天|周末|月底|月初)|'
-    r'(?:第一次|头一次)来|怎么(?:去|走|玩|安排|规划|逛)|(?:有|还有)(?:什么|哪些|啥)|哪(?:里|儿|些|个|家)|'
-    r'(?:晚上|中午|早上|今晚|早餐|午饭|晚饭)?吃(?:什么|啥)|几天|多少钱|多久|'
-    r'(?:so |and |then )?(?:please |can you |could you |would you )?(?:plan|help|recommend|suggest|find|book|show|give|'
-    r'make|arrange|organi[sz]e|tell me (?:what|where|how))|what (?:should|can|could|to|are|is (?:good|there))|'
-    r'where (?:should|can|to|is|are)|which|how (?:should|can I|do I get|to get|long|far|much|many)|'
+    r'(?:规划|安排|推荐|介绍|看看|看一下|找|查|排|设计|计划|做个(?:行程|计划|攻略))|'
+    r'(?:我们?)?(?:想|打算|准备|计划|要)?(?:去|来|到)(?!了|不及)|(?:下(?:个)?(?:周|月|星期)|明天|后天|周末|月底|月初)|'
+    r'(?:我们?)?(?:第一次|头一次)来|'
+    r'(?:so |and |then )?(?:please |can you |could you |would you )?(?:plan|recommend|suggest|find|book|show me|arrange|'
+    r'organi[sz]e|help (?:me |us )?(?:plan|find|choose|pick|book|arrange|organi[sz]e)|make (?:a |an |me a |us a )?'
+    r'(?:plan|itinerary|schedule)|tell me (?:what|where|how))|what (?:should|can|could|to|are|is (?:good|there))|'
+    r'where (?:should|can|to|is|are)|how (?:should|can I|do I get|to get|long|far|much|many)|'
     r'(?:i\'?m|we\'?re|i am|we are) (?:going|heading|visiting|travel)|(?:going|heading) to|(?:next|coming) (?:week|month)'
     r')', re.IGNORECASE)
-# Words that must not appear in a request clause of a mixed turn: someone else, reporting, translating or writing, a
-# memory instruction, a correction or joke, a tag question, a one-off scope or a hypothesis. Erring wide only costs
-# one missed "记住" button; the old whole-turn rule still applies.
+_REQUEST_ANY = re.compile(
+    r'有什么|有哪些|有啥|推荐|怎么(?:去|走|玩|安排|规划|逛)|吃什么|吃啥|几天|多少钱|多久|攻略|行程|路线|'
+    r'(?:[0-9]+|[一二三四五六七八九十两]+)\s*[天日晚]|'
+    r'(?<![A-Za-z])(?:plan|recommend\w*|suggest\w*|tips?|itinerary|what to|where to|how to get|any ideas|'
+    r'[0-9]+ (?:days?|nights?))(?![A-Za-z])', re.IGNORECASE)
+_SMALL_TALK = re.compile(r'(?:你好|您好|嗨|哈喽|谢谢|多谢|lio|hi|hello|hey|thanks|thank you)[啊呀呢哦~～]*', re.IGNORECASE)
+# Words that must not appear in a request clause of a mixed turn: someone else, reporting, translating, writing or
+# role-play, a memory instruction, a correction or joke, a tag question, a one-off scope, a hypothesis, or a health or
+# faith errand (the preference itself is not sensitive, but the turn is not a plain trip request). Erring wide only
+# costs one missed "记住" button; the old whole-turn rule still applies.
 _QUALIFIER = re.compile(
     r'但是|但|不过|可是|然而|除了|除非|只是|而已|仅限|这次|这一次|这趟|这回|这一回|本次|此行|今天|今晚|暂时|临时|偶尔|有时|'
     r'翻译|译|转述|引用|原话|说|讲|写|读|念|英文|英语|日语|韩语|中文|普通话|'
+    r'扮演|角色|练习|对话|这句|句子|自然|地道|回复|消息|草稿|改写|润色|'
     r'记|忘|别|不用|不要|算了|开玩笑|玩笑|说错|其实|对吧|是吧|对不对|是不是|你知道|'
-    r'他|她|别人|朋友|同事|室友|老板|客户|老婆|老公|太太|丈夫|妻子|爸|妈|父母|孩子|儿子|女儿|家人|男友|女友|'
-    r'不是|并不|没有|以前|过去|曾经|不再|假如|假设|比如|例如|如果|要是|万一|["“”‘’「」『』]|'
+    r'他|她|别人|朋友|闺蜜|对象|同事|室友|领导|老板|客户|老婆|老公|太太|丈夫|妻子|爸|妈|父母|孩子|儿子|女儿|家人|男友|女友|'
+    r'不是|并不|没有|以前|过去|曾经|不再|假如|假设|比如|例如|如果|要是|万一|'
+    r'医院|诊所|牙|伤|回民|回族|烧香|拜|辣|["“”‘’「」『』]|'
     r'(?<![A-Za-z])(?:but|however|though|although|except|unless|only|just|this (?:trip|time|one)|for now|today|tonight|'
     r'sometimes|occasionally|translat\w*|quote[sd]?|says?|saying|said|told|tell (?:the|them|him|her|my)|write|writing|'
+    r'role\w*|persona|practi[cs]e|dialog\w*|draft|repl(?:y|ies)|message|sounds?|phrase|sentence|grammar|rewrite|polish|'
     r'kidding|joke|joking|actually|forget|remember|no need|right|correct|isn\'?t it|friends?|wife|husband|partner|'
     r'parents?|mom|mum|dad|son|daughter|boss|client|roommate|boyfriend|girlfriend|kids?|children|family|colleagues?|'
-    r'he|she|they|his|her|their|not|never|no longer|anymore|used to|if|suppose|example|instead)(?![A-Za-z])',
+    r'he|she|they|his|her|their|not|never|no longer|anymore|used to|if|suppose|example|instead|'
+    r'hospital|clinic|dentist|doctor|pharmacy|spic\w*)(?![A-Za-z])',
     re.IGNORECASE)
+
+
+def _request(clause):
+    text = clause.strip()
+    return ((_REQUEST_START.match(text) is not None or _REQUEST_ANY.search(text) is not None)
+            and _QUALIFIER.search(text) is None)
 
 
 def _stated_value(form, clause):
@@ -226,7 +245,9 @@ def _mixed_values(form, original):
         elif _REMEMBER_ALONE.fullmatch(clause.strip()):
             if index + 1 >= len(clauses) or _stated_value(form, clauses[index + 1][0]) is None:
                 return None
-        elif _REQUEST.match(clause.strip()) is None or _QUALIFIER.search(clause):
+        elif _SMALL_TALK.fullmatch(clause.strip()):
+            continue
+        elif not _request(clause):
             return None
     return values or None
 
