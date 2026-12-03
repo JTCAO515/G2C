@@ -2734,7 +2734,6 @@
       },
       "official_url": null,
       "sources": [
-        "https://prepsite.crc.com.cn/site_39/upload/2020/06-23/11-46-160033-518820569.pdf",
         "https://www.itotravel.com/zh-hk/pages/store-locations",
         "https://hefang.net/zh/pages/%E7%BA%BF%E4%B8%8B%E9%97%A8%E5%BA%97"
       ],
@@ -3528,11 +3527,11 @@
         "https://www.scmuseum.cn/",
         "https://wwj.sc.gov.cn/scwwj/zcwjgk/2020/3/11/7f900c3044994f5186d48f4e2675ed66.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "low",
       "notes": "通过四川博物院官网的参观须知确认预约和有效证件。",
       "subcategory": "museum",
-      "hours_zh": "周二至周日09:00–17:00；周一闭馆（法定节假日除外）。",
+      "hours_zh": "周二至周日09:00–17:00，16:00 停止入馆；周一闭馆（法定节假日除外）。",
       "hours_source": "https://www.scmuseum.cn/",
       "ticket": {
         "booking": null,
@@ -3909,14 +3908,12 @@
         "english_service": null,
         "evidence": []
       },
-      "official_url": "https://www.wangjianglou.com/",
+      "official_url": null,
       "sources": [
-        "https://www.wangjianglou.com/wnotice/202512/391.html",
-        "https://www.wangjianglou.com/",
         "https://chengdubg.org.cn/show-116-336-1.html",
-        "https://www.wangjianglou.com/contact.html"
+        "https://www.sc.gov.cn/10462/10778/10876/2025/3/10/bba509783c2e4067a94900b3a08819cc.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": "公共公园与文物游览区可能使用不同开放和票务安排。",
       "subcategory": "history",

@@ -2040,12 +2040,12 @@
       "official_url": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
       "sources": [
         "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
-        "https://whlyw.cq.gov.cn/zwxx_221/wlyw/202407/t20240724_13410469.html",
         "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
         "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
-        "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta_205577/202601/t20260106_15295091.html"
+        "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta_205577/202601/t20260106_15295091.html",
+        "https://www.cq.gov.cn/ywdt/bmts/202407/t20240726_13434309.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": "通常免费免预约，节假日客流较大时按景区现场导向入园。",
       "subcategory": "landmark",
@@ -2437,8 +2437,7 @@
       "official_url": null,
       "sources": [
         "https://www.cqna.gov.cn/zjna/nbl/zbnb/nbzjxm/202210/t20221018_11197006.html",
-        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
-        "https://www.cqna.gov.cn/bm/qcgj/sy/dt_59966/202503/t20250317_14411210.html"
+        "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -2570,8 +2569,7 @@
         "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
         "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
         "https://help.marriott.com/s/article/Article-24483",
-        "https://www.marriott.com.cn/hotels/ckgox-moxy-chongqing/overview/",
-        "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
+        "https://www.marriott.com.cn/hotels/ckgox-moxy-chongqing/overview/"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -3887,8 +3885,7 @@
         "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
         "https://scjgj.cq.gov.cn/zz/ljxq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/sp/202607/t20260707_15804899.html",
         "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf",
-        "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202401/t20240124_12859925.html",
-        "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
+        "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202401/t20240124_12859925.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",
@@ -3944,8 +3941,7 @@
       },
       "official_url": "https://www.longfor.com/space/operations.html",
       "sources": [
-        "https://www.longfor.com/space/operations.html",
-        "https://zfcxjw.cq.gov.cn/zwxx_166/gsgg/202201/P020220126659119065139.pdf"
+        "https://www.longfor.com/space/operations.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "medium",

@@ -1611,7 +1611,6 @@
         "official_url": null,
         "sources": [
           "https://www.sz.gov.cn/en_szgov/aboutsz/photos/content/post_12264255.html",
-          "https://www.sz.gov.cn/attachment/1/1297/1297529/10591712.pdf",
           "https://www.sz.gov.cn/zfgb/2024/gb1349/content/post_11702444.html",
           "https://www.sz.gov.cn/attachment/1/1544/1544562/12044087.pdf"
         ],
@@ -1960,7 +1959,6 @@
         "official_url": null,
         "sources": [
           "https://www.szft.gov.cn/es/news/activity/content/post_12997515.html",
-          "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
           "https://wtl.sz.gov.cn/ggfw/whl/bwgylb/",
           "https://www.sz.gov.cn/en_szgov/life/cultural/galleries/index.html",
           "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Attractions/content/post_12404821.html"
@@ -4262,8 +4260,7 @@
         "sources": [
           "https://qh.sz.gov.cn/en/news/content/post_12990341.html",
           "https://qh.sz.gov.cn/en/news/content/post_12608482.html",
-          "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-20/96667cf1-b3a2-4d32-9648-a338002c048b.PDF",
-          "https://wjw.sz.gov.cn/attachment/1/1292/1292496/10569737.pdf"
+          "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-20/96667cf1-b3a2-4d32-9648-a338002c048b.PDF"
         ],
         "checked_on": "2026-12-03",
         "confidence": "medium",
@@ -4472,7 +4469,7 @@
         "confidence": "medium",
         "notes": null,
         "subcategory": "night_tour",
-        "hours_zh": "周一、三、四10:30–22:00；周五至周日10:30–22:30；节假日、检修及天气变动查当日票务；闭场前30分钟停检",
+        "hours_zh": "周一、三、四10:30–22:00；周二日间检修，14:00–22:00开放；周五至周日10:30–22:30；节假日、月检、年检及天气变动查当日票务；闭场前30分钟停检",
         "hours_source": "https://octb2b.smartoct.com/index.php/M/Index/showSets/id/19/share_key/1-718549-1781515270/_IS/1/huacheng_rid/718549.html",
         "intro_short_zh": "从欢乐港湾东端登摩天轮，看前海湾和海滨公园。",
         "intro_short_en": "Ride the wheel at the east end of OH Bay for views over Qianhai Bay.",
@@ -5157,8 +5154,7 @@
           "https://www.js.sdg.com.cn/col54/1834",
           "https://www.js.sdg.com.cn/col56/1745",
           "https://js.sdg.com.cn/col40/index",
-          "https://atrust.sdg.com.cn/col54/1834",
-          "https://www.yantian.gov.cn/cn/service/yhyshj/fwdt/content/post_12931327.html"
+          "https://atrust.sdg.com.cn/col54/1834"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -5838,7 +5834,6 @@
         "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
         "sources": [
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
           "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
@@ -6798,7 +6793,6 @@
         "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
         "sources": [
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
           "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
@@ -9233,7 +9227,6 @@
         },
         "official_url": "https://sz.happyvalley.cn/",
         "sources": [
-          "https://sz.happyvalley.cn/frmparkmap.aspx",
           "https://sz.happyvalley.cn/",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
@@ -13661,7 +13654,6 @@
         "official_url": "https://w000007.tabccc.com/",
         "sources": [
           "https://w000007.tabccc.com/home.html",
-          "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
           "https://tzb.sz.gov.cn/xwzx/gzdt/content/post_1985381.html",
           "https://w000007.tabccc.com/about-cn.html?id=6014",
           "https://w000007.tabccc.com/freeSky.html",
@@ -13780,7 +13772,6 @@
           "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://www.lg.gov.cn/lgphjdb/gkmlpt/content/12/12763/post_12763149.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
           "https://zwfw.jinan.gov.cn/col127369/art/2025/art_127369_4798602.html",
@@ -14798,12 +14789,12 @@
           "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10826592.html",
           "https://www.sz.gov.cn/en_szgov/news/infocus/park/csgy/content/post_10986925.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "low",
-        "notes": "官方目录沿用既有候选记录的核对日，晋级前应重读。",
+        "notes": null,
         "subcategory": "park",
         "hours_zh": "06:00–23:00。",
-        "hours_source": "https://www.szns.gov.cn/mlns/stns/lc/csgy/content/post_12595660.html",
+        "hours_source": "https://www.sz.gov.cn/szzt2010/gysz/csgy/content/mpost_10826592.html",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -17882,7 +17873,6 @@
         "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
         "sources": [
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
           "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
@@ -18071,7 +18061,6 @@
         "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
         "sources": [
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
           "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
@@ -18180,7 +18169,6 @@
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/content/post_9979919.html",
           "https://jtys.sz.gov.cn/gkmlpt/content/12/12916/post_12916205.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
           "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
@@ -18506,7 +18494,6 @@
         "official_url": "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
         "sources": [
           "https://jtys.sz.gov.cn/ydmh/jtcx/hccx/hczfb/",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://jtys.sz.gov.cn/ydmh/jtcx/dtcx_180970/dtxl/content/post_12601090.html",
           "https://www.sz.gov.cn/zfgb/2024/1348/content/post_11673966.html",
           "https://xxgk.mot.gov.cn/gz/202211/t20221128_3716160.html",
@@ -18734,7 +18721,6 @@
         "official_url": null,
         "sources": [
           "https://www.ctgii.com/scenic/theme_park/62",
-          "https://pnr.sz.gov.cn/attachment/1/1285/1285348/10537364.pdf",
           "https://wtl.sz.gov.cn/bsfw/mzwhhd/mzly/content/post_12876437.html",
           "https://wtl.sz.gov.cn/ggfw/lyl/jqjdylb/index.html"
         ],
@@ -19690,7 +19676,6 @@
         "official_url": "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html",
         "sources": [
           "https://www.sz.gov.cn/en_szgov/news/infocus/SZCitywalk/Explore/Plan/content/post_11908152.html",
-          "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12583635.html",
           "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/jc/",
           "https://www.sz.gov.cn/en_szgov/life/transport/metro/content/post_12870342.html"
         ],
