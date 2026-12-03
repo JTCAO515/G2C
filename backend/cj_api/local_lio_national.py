@@ -307,6 +307,10 @@ class NationalLioPlanning:
     def readonly_answer_context(self,binding,messages):
         current=PlanningTurn(messages[-1]['content'],datetime.now(ZoneInfo('Asia/Shanghai')).date())
         if standalone_question(current.text):return messages,()
+        # F1 (#2374): a stand-alone travel or payment question keeps none of the earlier plan's words when
+        # CJ_LIO_PRACTICAL_STANDALONE=on; off, the context below is unchanged.
+        from .lio_practical_question import practical_standalone
+        if practical_standalone(current.text):return messages,()
         texts,refs,_=self.context(binding,current,answer_only=True)
         if assistant_context_enabled():
             # W2-2 (#1728): replies to originals already referenced; refs are unchanged.

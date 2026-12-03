@@ -1,0 +1,122 @@
+"""F1 (#2374): behind CJ_LIO_PRACTICAL_STANDALONE a stand-alone travel or payment question is answered from itself
+alone; off (the default), the ordinary answer's context is exactly as before.
+
+The traveler wording below is constructed by C2 after the 12-02 seat report (no screenshot or original text exists)."""
+import os
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from cj_api.lio_practical_question import practical_question, practical_standalone, practical_standalone_enabled
+
+PRACTICAL = (
+    '从人民广场怎么去外滩？',
+    '浦东机场到市区坐地铁要多久？',
+    '去迪士尼坐几号线',
+    '上海打车用滴滴还是高德？',
+    '外国人怎么用支付宝付款？',
+    '虹桥火车站怎么去',
+    'How do I get to the Bund from People\'s Square?',
+    'Can I pay with Visa on the metro?',
+    'Is Didi available in English?',
+    'How long does it take from Pudong airport to downtown?',
+)
+KEEPS_CONTEXT = (
+    # names or leans on the plan
+    '第二天从酒店怎么去外滩？',
+    '行程里的景点之间怎么坐地铁？',
+    '那里怎么去？',
+    '你推荐的那家店怎么打车过去',
+    '从我的酒店去机场要多久',
+    '上海三天怎么坐地铁最方便',
+    'How do I get there by metro?',
+    'On day 2 how do I get to the Bund?',
+    'Is there a metro near the hotel you suggested?',
+    'Plan my metro route for the 3-day trip',
+    # a planning request, even with a transit word
+    '帮我规划一下坐地铁的上海一日游',
+    'Plan a trip with the metro',
+    # not about getting somewhere or paying
+    '外滩晚上几点亮灯？',
+    'What should I eat in Shanghai?',
+    '',
+    # long messages carry more than one ask
+    '从人民广场怎么去外滩？' + '另外想问问附近有什么好吃的，还有晚上几点亮灯，人多不多，要不要提前去占位置，' * 2,
+)
+
+
+class PracticalQuestion(unittest.TestCase):
+    def test_short_travel_and_payment_questions_stand_alone(self):
+        for text in PRACTICAL:
+            with self.subTest(text=text):
+                self.assertTrue(practical_question(text))
+
+    def test_anything_that_could_lean_on_earlier_words_keeps_its_context(self):
+        for text in KEEPS_CONTEXT:
+            with self.subTest(text=text):
+                self.assertFalse(practical_question(text))
+
+    def test_switch_is_off_by_default_and_rejects_bad_values(self):
+        with patch.dict(os.environ):
+            os.environ.pop('CJ_LIO_PRACTICAL_STANDALONE', None)
+            self.assertFalse(practical_standalone_enabled())
+            self.assertFalse(practical_standalone(PRACTICAL[0]))
+        with patch.dict(os.environ, {'CJ_LIO_PRACTICAL_STANDALONE': 'on'}):
+            self.assertTrue(practical_standalone(PRACTICAL[0]))
+            self.assertFalse(practical_standalone(KEEPS_CONTEXT[0]))
+        with patch.dict(os.environ, {'CJ_LIO_PRACTICAL_STANDALONE': '1'}), self.assertRaises(ValueError):
+            practical_standalone(PRACTICAL[0])
+
+
+def ref(mid):
+    return dict(conversation_id='c', generation='g', message_id=mid, sequence=int(mid[1:]), input_sha256='0' * 64)
+
+
+class NationalAnswerContext(unittest.TestCase):
+    """The ordinary answer's context after a planned "上海三日" (B2, B3) and a transit question (B4)."""
+
+    def planner(self):
+        from cj_api.local_lio_national import NationalLioPlanning
+        planner = NationalLioPlanning.__new__(NationalLioPlanning)
+        planner.database = object()
+        planner.calls = []
+
+        def context(binding, current, answer_only=False):
+            planner.calls.append(current.text)
+            return ('帮我规划上海三日游', '第二天想去迪士尼', current.text), (ref('m1'), ref('m2')), None
+        planner.context = context
+        return planner
+
+    def answer(self, question, env):
+        planner = self.planner()
+        binding = SimpleNamespace(scope='s', conversation_id='c', generation='g', message_sequence=3)
+        messages = [dict(role='system', content='MEMORY'), dict(role='user', content=question)]
+        with patch.dict(os.environ, env):
+            os.environ.pop('CJ_LIO_ASSISTANT_CONTEXT', None)
+            context, refs = planner.readonly_answer_context(binding, messages)
+        return messages, context, refs, planner.calls
+
+    def test_off_the_plan_turns_stay_in_the_context(self):
+        for env in ({}, {'CJ_LIO_PRACTICAL_STANDALONE': 'off'}):
+            with self.subTest(env=env), patch.dict(os.environ):
+                os.environ.pop('CJ_LIO_PRACTICAL_STANDALONE', None)
+                messages, context, refs, _ = self.answer('从人民广场怎么去外滩？', env)
+                self.assertEqual(context, [messages[0], dict(role='user', content='帮我规划上海三日游'),
+                                           dict(role='user', content='第二天想去迪士尼'), messages[1]])
+                self.assertEqual(refs, (ref('m1'), ref('m2')))
+
+    def test_on_a_stand_alone_transit_question_gets_only_itself(self):
+        messages, context, refs, calls = self.answer('从人民广场怎么去外滩？', {'CJ_LIO_PRACTICAL_STANDALONE': 'on'})
+        self.assertEqual(context, messages)   # memory and the question itself, nothing from the plan
+        self.assertEqual(refs, ())
+        self.assertEqual(calls, [])           # the earlier originals are not even read
+
+    def test_on_a_question_that_leans_on_the_plan_keeps_the_context(self):
+        messages, context, refs, _ = self.answer('第二天从酒店怎么去迪士尼？', {'CJ_LIO_PRACTICAL_STANDALONE': 'on'})
+        self.assertEqual(context[1:3], [dict(role='user', content='帮我规划上海三日游'),
+                                        dict(role='user', content='第二天想去迪士尼')])
+        self.assertEqual(refs, (ref('m1'), ref('m2')))
+
+
+if __name__ == '__main__':
+    unittest.main()
