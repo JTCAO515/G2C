@@ -13,6 +13,7 @@ RETIRE = "UPDATE cj_signin_pool SET state='retired' WHERE scope=%s AND state<>'r
 REMAINING = ('SELECT 1 FROM cj_signin_identity WHERE scope=%s LIMIT 1',
              'SELECT 1 FROM cj_signin_challenge WHERE link_scope=%s LIMIT 1')
 POOL_STATE = 'SELECT state FROM cj_signin_pool WHERE scope=%s'
+LOCK = 'LOCK TABLE cj_signin_identity, cj_signin_challenge IN SHARE MODE'
 
 
 class SigninIdentityHook:
@@ -34,6 +35,11 @@ class SigninIdentityHook:
                         (self.scope,))
             # Retire first: the row lock waits for a sign-in that is binding this account right now.
             cur.execute(RETIRE, (self.scope,))
+            # A binding or link code inserted concurrently saw the account still bound (its foreign key takes
+            # only KEY SHARE, which the retirement does not conflict with). SHARE waits for those inserters to
+            # commit, so the deletes below see their rows, and blocks new ones until this transaction ends,
+            # after which the insert triggers see the account retired and refuse.
+            cur.execute(LOCK)
             for statement in ERASE:
                 cur.execute(statement, (self.scope,))
             if any(cur.execute(query, (self.scope,)).fetchone() is not None for query in REMAINING):

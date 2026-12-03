@@ -503,7 +503,7 @@
       "version": 63,
       "name": "formal_signin",
       "file": "backend/migrations/0063_formal_signin.sql",
-      "sha256": "312dc16313640d21393eab3fbc411a0e91a6481d228ec8079fd5d27fc2c63a84",
+      "sha256": "98f3372f76ad5bbe8a4c7f3a7ee734e0e94ea4aa50ae1263751e3bdbf53097bf",
       "down": "backend/migrations/down/0063_formal_signin.down.sql",
       "down_sha256": "876539363822c1b1ea912bdf26e5333c1d8bfd11fdf8d0bdb57b8dc13404f046"
     }

@@ -165,6 +165,10 @@ BEGIN
         IF NEW.attempts<>0 OR NEW.consumed_at IS NOT NULL THEN
             RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='new challenge required';
         END IF;
+        IF NEW.link_scope IS NOT NULL
+           AND NOT EXISTS (SELECT 1 FROM public.cj_signin_pool WHERE scope=NEW.link_scope AND state='bound') THEN
+            RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='link code requires a bound pool account';
+        END IF;
         RETURN NEW;
     END IF;
     IF (NEW.challenge_id,NEW.kind,NEW.secret_digest,NEW.email_digest,NEW.link_provider,NEW.link_identity_digest,
@@ -174,7 +178,8 @@ BEGIN
        OR OLD.consumed_at IS NOT NULL
        OR NEW.attempts NOT IN (OLD.attempts, OLD.attempts+1)
        OR (NEW.attempts=OLD.attempts AND NEW.consumed_at IS NULL)
-       OR (NEW.consumed_at IS NOT NULL AND OLD.expires_at <= clock_timestamp()) THEN
+       OR (NEW.consumed_at IS NOT NULL AND OLD.expires_at <= clock_timestamp())
+       OR (NEW.consumed_at IS NOT NULL AND OLD.attempts >= 5) THEN
         RAISE EXCEPTION USING ERRCODE='42501', MESSAGE='challenge may only count an attempt or be consumed once';
     END IF;
     IF NEW.consumed_at IS NOT NULL THEN NEW.consumed_at := clock_timestamp(); END IF;

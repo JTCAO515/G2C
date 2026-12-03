@@ -183,6 +183,10 @@ def main(config):
         for _ in range(5):
             conn.execute('UPDATE cj_signin_challenge SET attempts=attempts+1 WHERE challenge_id=%s', (link,))
     assert refused(worker, 'UPDATE cj_signin_challenge SET attempts=attempts+1 WHERE challenge_id=%s', link)
+    assert refused(worker, 'UPDATE cj_signin_challenge SET consumed_at=now() WHERE challenge_id=%s', link)  # spent
+    assert refused(worker, "INSERT INTO cj_signin_challenge(challenge_id,kind,secret_digest,email_digest,link_provider,"
+                   "link_identity_digest,link_scope,expires_at) VALUES (%s,'link_code',%s,%s,'google',%s,%s,"
+                   "clock_timestamp()+interval '10 minutes')", cid(), h('l2'), email, h('g2'), scopes[1])  # unbound target
     with worker() as conn:
         assert conn.execute('UPDATE cj_signin_challenge SET consumed_at=now() WHERE challenge_id=%s', (nonce,)).rowcount == 1
         # Consumed: the policy hides it from any further UPDATE (a replayed nonce matches nothing).
@@ -191,7 +195,7 @@ def main(config):
     time.sleep(1.2)
     assert refused(worker, 'UPDATE cj_signin_challenge SET consumed_at=now() WHERE challenge_id=%s', code)
     print('PASS challenges: nonce/email/link shapes exact, <= 10 minutes, attempts only +1 and <= 5, consumed once '
-          '(replay matches nothing), never consumed after expiry, immutable otherwise, worker cannot delete')
+          '(replay matches nothing), never consumed after expiry or after 5 failed attempts, link codes only to bound accounts, immutable otherwise, worker cannot delete')
 
     # 7. Revocation staging: ciphertext only until done; then destroyed and frozen.
     rev = cid()
@@ -216,6 +220,41 @@ def main(config):
     for table in TABLES:
         assert refused(owner, f'TRUNCATE {table} CASCADE'), table
     print('PASS no TRUNCATE on any sign-in table (owner included)')
+
+    # 9a. Erasure racing a sign-in: a binding inserted (uncommitted) before the retirement is still erased.
+    import threading
+    with owner() as conn:
+        conn.execute('INSERT INTO cj_signin_pool(scope) VALUES (%s)', (PREFIX + '777777777777',))
+    racer = PREFIX + '777777777777'
+    with worker() as conn:
+        conn.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope=%s", (racer,))
+    subject_race = digest(b'synthetic racing subject')
+    store_race = Store(cleanup, subject_race, lambda stage: None)
+    target_race = 'business/signin-identities'
+    frozen_race = freeze(encode(dict(version='signin-local-race', stores=[dict(id='business', objects=[
+        dict(id='signin-identities', cleanup_protocol='CLEANUP@1.1')])])), (target_race,), versions=('CLEANUP@1.1',))
+    host_race = Coordinator(store_race, lambda: frozen_race, {target_race: SigninIdentityHook(store_race, racer)})
+    host_race.create('erase-race', digest(b'race'), 'account',
+                     {target_race: {'domain_scope': racer, 'selection': {'kind': 'account'}}})
+    race_request = host_race.request('erase-race', target_race, racer, Selection('account'))
+    outcome = {}
+    inserter = worker()
+    inserter.execute('INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
+                     ('google', h('google|racer'), racer))  # not yet committed
+    thread = threading.Thread(target=lambda: outcome.update(status=host_race.advance(race_request)['status']))
+    thread.start()
+    time.sleep(1.0)
+    assert thread.is_alive()  # the hook waits for the in-flight binding
+    inserter.commit()
+    inserter.close()
+    thread.join(30)
+    assert outcome.get('status') == 'complete', outcome
+    with owner() as conn:
+        assert conn.execute('SELECT count(*) FROM cj_signin_identity WHERE scope=%s', (racer,)).fetchone() == (0,)
+        assert conn.execute('SELECT state FROM cj_signin_pool WHERE scope=%s', (racer,)).fetchone() == ('retired',)
+    assert refused(worker, 'INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
+                   'apple', h('apple|racer'), racer)
+    print('PASS erasure racing a sign-in: an in-flight binding is waited for and erased; later bindings refused')
 
     # 9. Account erasure: identities and link codes deleted, pool row retired (never reused).
     subject = digest(b'synthetic formal sign-in subject')
