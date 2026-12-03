@@ -662,6 +662,14 @@ def group_hk_cloud_rehearsal():
 GROUPS.update(hk_cloud_rehearsal=group_hk_cloud_rehearsal)
 
 
+def group_hk_delivery_notify():
+    # #2239: CJ_MESSAGE_DELIVERY_NOTIFY sends an empty pg_notify at commit only; the idle worker's LISTEN wakes on it.
+    return script('scripts/hk_delivery_notify_local_check.py')
+
+
+GROUPS.update(hk_delivery_notify=group_hk_delivery_notify)
+
+
 def group_hk_typed_memory():
     return script('backend/cj_api/tests/hk_typed_memory_pg.py')
 

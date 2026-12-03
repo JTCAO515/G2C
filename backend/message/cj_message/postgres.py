@@ -1,7 +1,18 @@
 """PostgreSQL DB-API repository source. No connection creation, driver or auth."""
 from contextlib import contextmanager
 import logging
+import os
 from .domain import Chat, CommitUnknown, Receipt, Stored, Unavailable, ChatSummary, Draft
+
+
+def delivery_notify_enabled():
+    """CJ_MESSAGE_DELIVERY_NOTIFY=1 (#2239, default off): enqueue() also sends an empty notification on channel
+    cj_message_delivery in the same transaction, so an idle LISTENing worker wakes at COMMIT (never on rollback).
+    Absent or '0' keeps enqueue() byte-for-byte as before; any other value is refused."""
+    value = os.environ.get('CJ_MESSAGE_DELIVERY_NOTIFY', '0')
+    if value not in ('0', '1'):
+        raise ValueError('explicit_message_delivery_notify_0_or_1_required')
+    return value == '1'
 
 
 class Repository:
@@ -200,7 +211,11 @@ class Transaction:
             raise Unavailable()
 
     def enqueue(self, receipt):
+        notify = delivery_notify_enabled()
         self.cur.execute('INSERT INTO cj_message_delivery (scope, message_id, run_id) VALUES (%s,%s,%s)', (self.scope, receipt.message_id, receipt.run_id))
+        if notify:
+            # Empty payload: no scope, message, run or user content leaves the transaction.
+            self.cur.execute("SELECT pg_notify('cj_message_delivery', '')")
 
     def page(self, cid, generation, after, through, limit):
         self.cur.execute('SELECT message_id, conversation_id, generation, sequence, run_id, input_sha256 FROM cj_message_receipt WHERE scope = %s AND conversation_id = %s AND generation = %s AND sequence > %s AND sequence <= %s ORDER BY sequence LIMIT %s', (self.scope, cid, generation, after, through, limit))
