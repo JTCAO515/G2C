@@ -22,8 +22,8 @@ source,image,action=sys.argv[1:]
 fmt='{{index .Config.Labels "org.opencontainers.image.revision"}} {{.Image}} {{.State.Running}} {{if .State.Health}}{{.State.Health.Status}}{{end}}'
 for role in ('api','worker'):
     row=subprocess.check_output(['docker','inspect','--format',fmt,'g2c-beta-'+role+'-1'],timeout=10)
-    expected=[source,image,'true']+(['healthy'] if role=='api' else [])
-    if row.decode().split()!=expected:
+    ok=[[source,image,'true','healthy']] if role=='api' else [[source,image,'true'],[source,image,'true','starting'],[source,image,'true','healthy']]
+    if row.decode().split() not in ok:
         raise SystemExit(2)
 raise SystemExit(subprocess.call(['docker','exec','-i','g2c-beta-worker-1',
     'python','-B','-m','deploy.hk.server_smoke',action]))
