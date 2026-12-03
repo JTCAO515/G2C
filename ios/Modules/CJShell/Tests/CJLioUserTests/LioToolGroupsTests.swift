@@ -18,13 +18,16 @@ struct LioToolGroupsTests {
     }
 
     /// #2311 (build 60 feedback, JT 2026-12-03): four groups, and Local Support has a card in the grouped layout.
-    @Test func theNineCardsAndLocalSupportFallIntoFourGroups() {
+    /// #2348 (JT 2026-12-03): so does Back to Hotel.
+    @Test func theNineCardsPlusBackToHotelAndLocalSupportFallIntoFourGroups() {
         let availability = LioToolCatalog.Availability(
             taxi: true, currency: true, hotels: true, nearby: true, roadbook: true, transport: true, arrival: true,
             attractionBooking: true, menuOrder: true, returnHotel: true, convenience: true)
         let cards = LioToolCatalog.cards(availability)
         let shown = LioToolCatalog.groupedCards(cards, visible: LioToolCatalog.visible(availability))
         let sections = LioToolCatalog.grouped(shown)
+        #expect(cards.count == 9, "the plain grid keeps its nine cards")
+        #expect(shown.count == 11)
         #expect(LioToolCatalog.Group.allCases == [.transit, .eatStay, .talkPay, .help])
         #expect(sections.map(\.group) == [.transit, .eatStay, .talkPay, .help])
         #expect(sections.map(\.tools) == [[.taxi, .metro, .transport, .returnHotel], [.hotels, .eatPlay],
