@@ -1,70 +1,54 @@
-"""F1 (61, #2374): a stand-alone practical question gets only itself as answer context.
+"""F1 (61, #2374): a stand-alone route question gets only itself as answer context.
 
 The ordinary answer's context (`local_lio_national.readonly_answer_context`) carries every earlier user original of
 the conversation. After "上海三日" had been planned, a later "从人民广场怎么去外滩？" was answered by continuing the
-itinerary. Behind CJ_LIO_PRACTICAL_STANDALONE (off by default; off, the context is exactly as before), a question that
-is about getting somewhere or paying, names no plan and points at nothing said earlier, is answered from itself alone,
-like the questions `standalone_question` already covers.
+itinerary. Behind CJ_LIO_PRACTICAL_STANDALONE (off by default; off, the context is exactly as before), a route
+question that names BOTH ends itself is answered from itself alone, like the questions `standalone_question` covers.
 
-The rule is code, never the model's: it only ever drops earlier context for a short, self-contained question. Any word
-that could lean on what came before (a plan, a day of it, "there", "my hotel", "you suggested") keeps the context, and
-the question must carry its own names: a Chinese question has no 的 and no people in it; an English one has a proper
-name and no person word beyond the asking "I".
+First version, deliberately narrow (review of #2375: every rule that looked for words pointing back was incomplete).
+Only the shapes "从A怎么去B", "A到B怎么去/坐几号线/要多久", "how do I get from A to B" / "to B from A" count, and both
+A and B must be names the code can recognise: a known city, or a place name ending in a place suffix (站, 机场, 广场,
+路, 街, 门, 塔, 寺 …; Station, Airport, Square, Road …) that does not start with a pointing word (该, 此, 另, 那 …;
+the latter, final …). One named end, a city-level generic (火车站, 市中心), a payment or taxi question: context kept.
+Missing a stand-alone question costs nothing (the answer is as today); dropping context it needs does.
 """
 import os
 import re
 
 from .lio_planning_grounding import PLAN_REQUEST
+from .lio_positive_trip import known_city_term
 
 SWITCH = 'CJ_LIO_PRACTICAL_STANDALONE'
-# A longer message usually carries more than one ask; it keeps its context.
-MAX_LENGTH = 80
 
-# Only the shape of a "how do I get / pay" question counts; a bare 机场, 公交 or "pay" is not enough.
-_ROUTE = re.compile(
-    r'(?:怎么|如何|怎样)(?:去|走|到|过去|坐车|坐|乘|换乘)|(?:怎么|如何|怎样)从[^，,。？?！!]{1,20}(?:去|到)|坐(?:地铁|公交|高铁|火车|动车|轮渡|大巴|机场大巴)|几号线|'
-    r'(?:地铁|公交|高铁|火车|动车|大巴)(?:能到|可以到|怎么)|(?:去|到)[^，,。？?！!]{1,20}(?:多远|多久|要多长时间)|'
-    r'\bhow (?:do|can|should|would) (?:i|we) get (?:to|from)\b|\bhow to get (?:to|from)\b|'
-    r'\bby (?:metro|subway|bus|train|taxi)\b|\bhow long does it take to get\b|\bwhich (?:metro |subway )?line\b', re.I)
-_PAY = re.compile(
-    r'支付宝|微信支付|怎么付|如何支付|(?:能|可以)(?:用|刷)[^，,。？?]{0,8}(?:卡|支付|付)|'
-    r'\balipay\b|\bwechat\s*pay\b|\b(?:apple|google|samsung)\s*pay\b|\bpay (?:with|by|in cash)\b|\bpay for (?:the )?(?:metro|subway|bus|taxi|train|tickets?)\b', re.I)
-_TAXI = re.compile(r'打车|叫车|出租车|网约车|滴滴|\bdidi\b|\b(?:take|get|call|book|hail) (?:a )?(?:taxi|cab)\b|\btaxis?\b', re.I)
-# Anything that could lean on earlier words keeps the context: a plan or a day of it, any 这/那, an ordinal, a hotel,
-# "it", "there", "the <generic noun>". Missing a stand-alone question costs nothing; dropping context it needs does.
-_REFERS = re.compile(
-    r'行程|规划|计划|安排|攻略|这|那|它|他们|她们|刚|之前|前面|上面|上次|你说|你推荐|你提到|酒店|住的|朋友家|'
-    r'(?:订|约|定|选|去过|看中)(?:的|好的|了的)|的地方|吃饭|\b(?:dinner|lunch|breakfast)\b|'
-    r'\b(?:we|i|you)(?: just)? (?:booked|reserved|chose|picked|visited|saw|liked)\b|'
-    r'第[一二三四五六七八九十\d]+|[上下]一?个|[一二三四五六七八九十两\d]+\s*(?:天|日)|顺便|再去|'
-    r'\b(?:itinerary|plan|planned|schedule|trip|day\s*\d+|there|here|it|its|them|that|this|these|those|same|'
-    r'first|second|third|fourth|fifth|last|next|other|previous|earlier|above|again|hotel|you (?:mentioned|suggested|recommended|said))\b|'
-    r'\bthe (?:place|spot|restaurant|museum|shop|store|park|temple|station|area|one|ones|mall|bar|hospital|attraction|sight)\b|'
-    r'\b\d+[- ]?days?\b|\b(?:my|our) (?:place|room|stay)\b|\b(?:go|get|come|head)(?:ing)? back\b|\bback (?:to|there|home)\b|'
-    r'\b(?:to|from|at|near) (?:a |an )?(?:restaurant|museum|park|mall|bar|hospital|temple|station|attraction|sight|shop|store)s?\b|'
-    # 去/到/从 straight onto a generic place with no name in front ("去博物馆", "从景点"), and any 回 (going back)
-    r'(?:去|到|从)(?:一下|一趟)?(?:餐厅|饭店|饭馆|馆子|店|博物馆|美术馆|展览馆|景点|景区|商场|商店|超市|酒吧|医院|公园|寺庙|寺|庙|'
-    r'车站|地方|住处|民宿|宾馆|旅馆|市场)(?=$|怎么|如何|坐|乘|打车|要|多|吗|呢|[？?，,。！!\s])|回(?:去|来|到)?', re.I)
-
-
-# Beyond the words above, a question stands alone only when it carries its own names (review of #2375: listing the
-# words that point back is never complete, so the cue is required, not just the pointer word forbidden).
-_CJK = re.compile(r'[\u4e00-\u9fff]')
-# Chinese: no 的 (every "我想去的 / 朋友推荐的 / 市中心的" place leans on something) and no people in the question.
-_ZH_LEANS = re.compile(r'的|我们|咱们|我想|我要|我刚|朋友|别人|他|她|大家|一起')
-# English: the asking frame's own "I" is allowed; any other person word leans on the conversation.
-_EN_FRAME = re.compile(r'\b(?:how|where|what|which|when)\s+(?:do|can|should|would|could)\s+I\b|'
-                       r'\b(?:can|could|should|do|may)\s+I\b|^\s*I\s+(?:need|want) to (?:get|go|pay)\b', re.I)
-_EN_PERSON = re.compile(r"\b(?:I|I'm|I've|I'd|me|my|mine|we|we're|us|our|you|your|they|them|their|he|she|his|her)\b", re.I)
-# ...and a proper name somewhere after the first word ("the Bund", "People's Square", "Alipay", "Didi").
-_EN_NAME = re.compile(r"(?<!^)(?<![.?!]\s)\b(?!I\b)[A-Z][A-Za-z'’-]+")
-
-
-def _names_itself(text):
-    if _CJK.search(text):
-        return _ZH_LEANS.search(text) is None
-    rest = _EN_FRAME.sub(' ', text)
-    return _EN_PERSON.search(rest) is None and _EN_NAME.search(text.strip()) is not None
+_ZH_PLACE = r'[\u4e00-\u9fff]{2,12}'
+_ZH_ASK = r'(?:怎么(?:去|走|过去|坐车|坐地铁|坐)|坐几号线|坐地铁要多久|要多久|多远|坐什么车)'
+_ZH_SHAPES = (
+    re.compile(rf'从?(?P<a>{_ZH_PLACE}?)(?:到|去)(?P<b>{_ZH_PLACE}?){_ZH_ASK}'),
+    re.compile(rf'(?:怎么|如何)从(?P<a>{_ZH_PLACE}?)(?:去|到)(?P<b>{_ZH_PLACE})'),
+    re.compile(rf'从(?P<a>{_ZH_PLACE}?)(?:怎么|如何)(?:去|到)(?P<b>{_ZH_PLACE})'),
+)
+_EN_PLACE = r"(?:the )?(?:[A-Z][A-Za-z'’-]*)(?: [A-Z][A-Za-z'’-]*){0,4}"
+_EN_TAIL = r'(?i: by (?:metro|subway|bus|train|taxi))?'
+_EN_ASK = r'(?i:how (?:do|can|should) (?:i|we) get|how to get)'
+# Case matters for the place names (a capital starts every word), so only the asking words ignore case.
+_EN_SHAPES = (
+    re.compile(rf'{_EN_ASK} (?i:from) (?P<a>{_EN_PLACE}) (?i:to) (?P<b>{_EN_PLACE}){_EN_TAIL}'),
+    re.compile(rf'{_EN_ASK} (?i:to) (?P<b>{_EN_PLACE}) (?i:from) (?P<a>{_EN_PLACE}){_EN_TAIL}'),
+)
+_ZH_SUFFIX = ('站', '机场', '广场', '路', '街', '门', '塔', '寺', '公园', '大学', '医院', '博物馆', '古镇', '景区')
+# Well-known names too short for a suffix to show they are names.
+_ZH_LANDMARKS = {'外滩', '故宫', '长城', '豫园', '西湖', '迪士尼', '颐和园', '鸟巢', '兵马俑'}
+_EN_SUFFIX = ('station', 'airport', 'square', 'road', 'street', 'gate', 'tower', 'temple', 'park', 'university',
+              'museum', 'bund', 'palace')
+_ZH_POINTING = ('该', '此', '另', '其', '同', '上述', '最', '下', '前', '原', '那', '这', '它', '刚', '回', '我', '你',
+                '他', '她', '朋友', '酒店', '集合', '会场', '晚餐', '午餐', '早餐')
+_EN_POINTING = re.compile(r"\b(?:latter|former|final|last|first|second|next|other|remaining|same|previous|aforementioned|"
+                          r"hotel|airbnb|venue|day|my|our|your|their|it|there|here|this|that)\b", re.I)
+# Generic places a city has many of: never a name on their own.
+_ZH_GENERIC = {'火车站', '汽车站', '地铁站', '公交站', '高铁站', '机场', '市中心', '广场', '公园', '医院', '大学', '博物馆',
+               '景区', '古镇', '步行街', '老街'}
+_EN_GENERIC = re.compile(r'^(?:the )?(?:(?:train|bus|metro|subway|railway) )?(?:station|airport|square|park|museum|'
+                         r'hospital|university|temple|tower|gate|road|street)$', re.I)
 
 
 def practical_standalone_enabled():
@@ -74,16 +58,39 @@ def practical_standalone_enabled():
     return value == 'on'
 
 
+def _zh_name(place):
+    if not place or place in _ZH_GENERIC or place.startswith(_ZH_POINTING) or '的' in place:
+        return False
+    return (place in _ZH_LANDMARKS or known_city_term(place)
+            or any(place.endswith(suffix) and len(place) > len(suffix) for suffix in _ZH_SUFFIX))
+
+
+def _en_name(place):
+    if not place or _EN_GENERIC.fullmatch(place) or _EN_POINTING.search(place):
+        return False
+    words = place.removeprefix('the ').split()
+    if not all(word[:1].isupper() for word in words):
+        return False
+    last = words[-1].casefold()
+    return known_city_term(place.removeprefix('the ')) or (last in _EN_SUFFIX and len(words) > 1) or last == 'bund'
+
+
 def practical_question(text):
-    """A short question about getting somewhere, a taxi or paying that names no plan and points at nothing earlier."""
-    text = text.strip()
-    if not text or len(text) > MAX_LENGTH:
+    """A route question that names both ends itself: "从A怎么去B", "A到B坐几号线", "how do I get from A to B"."""
+    text = text.strip().rstrip('?？。.!！').strip()
+    if not text or PLAN_REQUEST.match(text):
         return False
-    if not (_ROUTE.search(text) or _TAXI.search(text) or _PAY.search(text)):
-        return False
-    return _REFERS.search(text) is None and PLAN_REQUEST.match(text) is None and _names_itself(text)
+    for shape in _ZH_SHAPES:
+        match = shape.fullmatch(text)
+        if match is not None and _zh_name(match['a']) and _zh_name(match['b']):
+            return True
+    for shape in _EN_SHAPES:
+        match = shape.fullmatch(text)
+        if match is not None and _en_name(match['a']) and _en_name(match['b']):
+            return True
+    return False
 
 
 def practical_standalone(text):
-    """True when CJ_LIO_PRACTICAL_STANDALONE=on and `text` is a stand-alone practical question."""
+    """True when CJ_LIO_PRACTICAL_STANDALONE=on and `text` is a stand-alone route question."""
     return practical_standalone_enabled() and practical_question(text)
