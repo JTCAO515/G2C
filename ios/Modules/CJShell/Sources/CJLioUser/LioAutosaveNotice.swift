@@ -125,14 +125,15 @@ final class LioAutosaveNotice {
     }
 }
 
-/// The wording. The one-time sentence is the coordinator's (issue #1994, ADR-0012) and is not in G4's `ui-copy.json` yet:
+/// The wording. The one-time sentence follows the privacy policy's {#trip-autosave} (#2334: undo within 24 hours, under
+/// the answer; editing the trip any time) and is not in G4's `ui-copy.json` yet:
 /// it and its button are placeholders until G4 adds keys. The headline lines and the undo's words are `ui-copy.json`
 /// (`trip.canvas.toast.*`, `common.retry.button`, `common.save_unknown.message`); the counts line, the reasons, "Withdrawn"
 /// and the time left are placeholders in the same voice.
 enum LioAutosaveCopy {
     static func notice(_ l: LioLanguage) -> String {
-        l.text("Trips from your chats are saved to your trip automatically; you can undo or change them any time.",
-               "对话里的行程会自动存进你的行程，可随时撤销或修改")
+        l.text("Trip suggestions from your chats are saved to your current trip automatically. Tap Undo under the answer within 24 hours, or edit the trip yourself any time.",
+               "和 Lio 聊到的行程建议会自动存进你当前的行程。24 小时内可在回答下点「撤销」；之后也能在行程里自己删改。")
     }
 
     static func gotIt(_ l: LioLanguage) -> String { l.text("Got it", "知道了") }
@@ -193,13 +194,15 @@ enum LioAutosaveCopy {
 
     static func expired(_ l: LioLanguage) -> String { l.text("It’s too late to undo this change.", "这次改动已超过撤销时间。") }
     static func superseded(_ l: LioLanguage) -> String {
-        l.text("The trip has changed since then, so this can’t be undone.", "行程有新改动，无法撤销这次。")
+        l.text("The trip has changed since then, so this can’t be undone. You can still edit the trip.",
+               "行程有新改动，无法撤销这次；可在行程里自己删改。")
     }
 
     /// A save that created the trip is undone by marking the trip withdrawn, not by restoring a version (ADR-0012,
-    /// revision 1). "Withdrawn" is a placeholder: `ui-copy.json` has no key for it yet (it has "Undone").
+    /// revision 1): the whole trip goes, so the line says so (#2334). "Trip withdrawn" is a placeholder: `ui-copy.json` has no
+    /// key for it yet (it has "Undone").
     static func undone(_ receipt: LioTimelineWire.TripReceipt, _ l: LioLanguage) -> String {
-        receipt.committedVersion == 1 ? l.text("Withdrawn", "已撤回") : l.text("Undone", "已撤销")
+        receipt.committedVersion == 1 ? l.text("Trip withdrawn", "行程已撤回") : l.text("Undone", "已撤销")
     }
 
     static func undoButton(_ l: LioLanguage) -> String { l.text("Undo", "撤销") }
@@ -208,8 +211,8 @@ enum LioAutosaveCopy {
     /// Placeholder (no key in `ui-copy.json`): how long the Undo button stays, to the hour.
     static func timeLeft(until: Date, now: Date, _ l: LioLanguage) -> String {
         let hours = Int((until.timeIntervalSince(now) / 3600).rounded(.up))
-        if hours <= 1 { return l.text("Undo for less than an hour more", "还可撤销不到 1 小时") }
-        return l.text("Undo for \(hours) more hours", "还可撤销约 \(hours) 小时")
+        if hours <= 1 { return l.text("Less than an hour left to undo", "还可撤销不到 1 小时") }
+        return l.text("\(hours) hours left to undo", "还可撤销约 \(hours) 小时")
     }
 
     static func counts(_ summary: LioTimelineWire.TripReceipt.Summary, _ l: LioLanguage) -> String? {

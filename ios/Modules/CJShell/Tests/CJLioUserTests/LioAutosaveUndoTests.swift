@@ -140,8 +140,8 @@ struct LioAutosaveUndoTests {
         await undo.undo(value, conversationID: conversation, at: deadline.addingTimeInterval(-60)) {}
         #expect(script.posts.map(\.version) == ["LIO-trip-undo.5"])
         #expect(undo.phase(of: value) == .undone)
-        #expect(LioAutosaveCopy.details(value, .chinese, phase: .undone).last == "已撤回")
-        #expect(LioAutosaveCopy.details(value, .english, phase: .undone).last == "Withdrawn")
+        #expect(LioAutosaveCopy.details(value, .chinese, phase: .undone).last == "行程已撤回")
+        #expect(LioAutosaveCopy.details(value, .english, phase: .undone).last == "Trip withdrawn")
     }
 
     @Test(arguments: [(LioTripUndoWire.Reply.changed, Phase.superseded), (.refused, .expired)])
@@ -245,10 +245,10 @@ struct LioAutosaveUndoTests {
         func note(_ receipt: Receipt, _ phase: Phase?) -> String? { LioAutosaveCopy.undoNote(receipt, phase: phase, .chinese) }
         #expect(note(receipt(), nil) == nil, "available and nothing happened: only the button")
         #expect(note(receipt(), .undone) == "已撤销", "committed, the reading not here yet")
-        #expect(note(receipt(), .superseded) == "行程有新改动，无法撤销这次。")
+        #expect(note(receipt(), .superseded) == "行程有新改动，无法撤销这次；可在行程里自己删改。")
         #expect(note(receipt(), .expired) == "这次改动已超过撤销时间。")
         #expect(note(receipt(state: .expired), .failed) == "这次改动已超过撤销时间。")
-        #expect(note(receipt(state: .superseded), .undoing) == "行程有新改动，无法撤销这次。")
+        #expect(note(receipt(state: .superseded), .undoing) == "行程有新改动，无法撤销这次；可在行程里自己删改。")
         #expect(note(receipt(state: .undone), nil) == "已撤销")
         #expect(note(receipt(state: .unavailable), .undone) == nil)
         #expect(LioAutosaveCopy.undoButton(.chinese) == "撤销" && LioAutosaveCopy.undoButton(.english) == "Undo")
@@ -260,7 +260,8 @@ struct LioAutosaveUndoTests {
         #expect(LioAutosaveCopy.timeLeft(until: end, now: end.addingTimeInterval(-23.5 * 3600), .chinese) == "还可撤销约 24 小时")
         #expect(LioAutosaveCopy.timeLeft(until: end, now: end.addingTimeInterval(-3 * 3600), .chinese) == "还可撤销约 3 小时")
         #expect(LioAutosaveCopy.timeLeft(until: end, now: end.addingTimeInterval(-600), .chinese) == "还可撤销不到 1 小时")
-        #expect(LioAutosaveCopy.timeLeft(until: end, now: end.addingTimeInterval(-3 * 3600), .english) == "Undo for 3 more hours")
+        #expect(LioAutosaveCopy.timeLeft(until: end, now: end.addingTimeInterval(-3 * 3600), .english) == "3 hours left to undo")
+        #expect(LioAutosaveCopy.timeLeft(until: end, now: end.addingTimeInterval(-600), .english) == "Less than an hour left to undo")
     }
 
     @Test func theDeadlineIsParsedFromTheServersTimestamp() {

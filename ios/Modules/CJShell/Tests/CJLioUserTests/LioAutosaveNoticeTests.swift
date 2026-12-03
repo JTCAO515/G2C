@@ -200,7 +200,9 @@ struct LioAutosaveNoticeTests {
     // MARK: Words
 
     @Test func theNoticeIsTheCoordinatorsSentenceAndHasAButton() {
-        #expect(LioAutosaveCopy.notice(.chinese) == "对话里的行程会自动存进你的行程，可随时撤销或修改")
+        #expect(LioAutosaveCopy.notice(.chinese) == "和 Lio 聊到的行程建议会自动存进你当前的行程。24 小时内可在回答下点「撤销」；之后也能在行程里自己删改。")
+        // #2334: the promise is the policy's ({#trip-autosave}): undo within 24 hours, not "any time".
+        #expect(LioAutosaveCopy.notice(.english).contains("within 24 hours") && !LioAutosaveCopy.notice(.chinese).contains("随时撤销"))
         #expect(LioAutosaveCopy.notice(.english).hasPrefix("Trips from your chats are saved to your trip automatically"))
         #expect(LioAutosaveCopy.gotIt(.chinese) == "知道了")
     }
@@ -232,7 +234,7 @@ struct LioAutosaveNoticeTests {
         }
         #expect(LioAutosaveCopy.details(saved(.available), .chinese) == ["新增 1 个地点"], "no Undo button and no promise of one")
         #expect(LioAutosaveCopy.details(saved(.expired), .chinese) == ["新增 1 个地点", "这次改动已超过撤销时间。"])
-        #expect(LioAutosaveCopy.details(saved(.superseded), .chinese).last == "行程有新改动，无法撤销这次。")
+        #expect(LioAutosaveCopy.details(saved(.superseded), .chinese).last == "行程有新改动，无法撤销这次；可在行程里自己删改。")
         #expect(LioAutosaveCopy.details(saved(.undone), .chinese).last == "已撤销")
         #expect(LioAutosaveCopy.details(saved(.unavailable), .chinese) == ["新增 1 个地点"])
         #expect(LioAutosaveCopy.details(receipt(status: .notSaved), .chinese) == ["行程刚有新改动。"])
