@@ -7,9 +7,8 @@ question that names BOTH ends itself is answered from itself alone, like the que
 
 First version, deliberately narrow (review of #2375: every rule that looked for words pointing back was incomplete).
 Only the shapes "从A怎么去B", "A到B怎么去/坐几号线/要多久", "how do I get from A to B" / "to B from A" count, and both
-A and B must be names the code can recognise: a known city, or a place name ending in a place suffix (站, 机场, 广场,
-路, 街, 门, 塔, 寺 …; Station, Airport, Square, Road …) that does not start with a pointing word (该, 此, 另, 那 …;
-the latter, final …). One named end, a city-level generic (火车站, 市中心), a payment or taxi question: context kept.
+A and B must be, whole, a known city or a name on the `_LANDMARKS` list. No suffix or capital letter is taken as a
+name. One named end, anything not on the list, a payment or taxi question: context kept.
 Missing a stand-alone question costs nothing (the answer is as today); dropping context it needs does.
 """
 import os
@@ -35,20 +34,25 @@ _EN_SHAPES = (
     re.compile(rf'{_EN_ASK} (?i:from) (?P<a>{_EN_PLACE}) (?i:to) (?P<b>{_EN_PLACE}){_EN_TAIL}'),
     re.compile(rf'{_EN_ASK} (?i:to) (?P<b>{_EN_PLACE}) (?i:from) (?P<a>{_EN_PLACE}){_EN_TAIL}'),
 )
-_ZH_SUFFIX = ('站', '机场', '广场', '路', '街', '门', '塔', '寺', '公园', '大学', '医院', '博物馆', '古镇', '景区')
-# Well-known names too short for a suffix to show they are names.
-_ZH_LANDMARKS = {'外滩', '故宫', '长城', '豫园', '西湖', '迪士尼', '颐和园', '鸟巢', '兵马俑'}
-_EN_SUFFIX = ('station', 'airport', 'square', 'road', 'street', 'gate', 'tower', 'temple', 'park', 'university',
-              'museum', 'bund', 'palace')
-_ZH_POINTING = ('该', '此', '另', '其', '同', '上述', '最', '下', '前', '原', '那', '这', '它', '刚', '回', '我', '你',
-                '他', '她', '朋友', '酒店', '集合', '会场', '晚餐', '午餐', '早餐')
-_EN_POINTING = re.compile(r"\b(?:latter|former|final|last|first|second|next|other|remaining|same|previous|aforementioned|"
-                          r"hotel|airbnb|venue|day|my|our|your|their|it|there|here|this|that)\b", re.I)
-# Generic places a city has many of: never a name on their own.
-_ZH_GENERIC = {'火车站', '汽车站', '地铁站', '公交站', '高铁站', '机场', '市中心', '广场', '公园', '医院', '大学', '博物馆',
-               '景区', '古镇', '步行街', '老街'}
-_EN_GENERIC = re.compile(r'^(?:the )?(?:(?:train|bus|metro|subway|railway) )?(?:station|airport|square|park|museum|'
-                         r'hospital|university|temple|tower|gate|road|street)$', re.I)
+# Both ends must be a known city or on this list, by name, nothing inferred (Opus review of #2375: a suffix such as
+# 站/门/Station only says "a place", not which one; 第二站, 东门, the Nearest Station all need the conversation).
+_LANDMARKS = frozenset(name.casefold() for name in (
+    '外滩', '人民广场', '浦东机场', '浦东国际机场', '虹桥机场', '虹桥火车站', '上海虹桥站', '上海站', '上海南站', '豫园',
+    '南京东路', '南京路步行街', '迪士尼', '上海迪士尼', '东方明珠', '陆家嘴', '新天地', '田子坊', '静安寺',
+    '故宫', '天安门', '天安门广场', '长城', '八达岭长城', '颐和园', '首都机场', '大兴机场', '北京站', '北京南站',
+    '北京西站', '王府井', '鸟巢', '西湖', '杭州东站', '成都东站', '春熙路', '宽窄巷子', '兵马俑', '广州塔',
+    'the Bund', "People's Square", 'Pudong Airport', 'Pudong International Airport', 'Hongqiao Airport',
+    'Hongqiao Railway Station', 'Yu Garden', 'Nanjing Road', 'Lujiazui', 'Xintiandi', 'Shanghai Disneyland',
+    'Disneyland Shanghai', 'Oriental Pearl Tower', 'Tiananmen Square', 'the Forbidden City', 'Forbidden City',
+    'the Great Wall', 'Great Wall', 'Summer Palace', 'Beijing Capital Airport', 'Beijing South Station',
+    'Beijing West Station', 'West Lake', 'Chengdu East Station', 'Canton Tower'))
+
+
+def _named(place):
+    """A known city or a listed landmark, compared whole; anything else keeps the conversation's context."""
+    if not place:
+        return False
+    return place.casefold() in _LANDMARKS or known_city_term(place.removeprefix('the '))
 
 
 def practical_standalone_enabled():
@@ -58,23 +62,6 @@ def practical_standalone_enabled():
     return value == 'on'
 
 
-def _zh_name(place):
-    if not place or place in _ZH_GENERIC or place.startswith(_ZH_POINTING) or '的' in place:
-        return False
-    return (place in _ZH_LANDMARKS or known_city_term(place)
-            or any(place.endswith(suffix) and len(place) > len(suffix) for suffix in _ZH_SUFFIX))
-
-
-def _en_name(place):
-    if not place or _EN_GENERIC.fullmatch(place) or _EN_POINTING.search(place):
-        return False
-    words = place.removeprefix('the ').split()
-    if not all(word[:1].isupper() for word in words):
-        return False
-    last = words[-1].casefold()
-    return known_city_term(place.removeprefix('the ')) or (last in _EN_SUFFIX and len(words) > 1) or last == 'bund'
-
-
 def practical_question(text):
     """A route question that names both ends itself: "从A怎么去B", "A到B坐几号线", "how do I get from A to B"."""
     text = text.strip().rstrip('?？。.!！').strip()
@@ -82,11 +69,11 @@ def practical_question(text):
         return False
     for shape in _ZH_SHAPES:
         match = shape.fullmatch(text)
-        if match is not None and _zh_name(match['a']) and _zh_name(match['b']):
+        if match is not None and _named(match['a']) and _named(match['b']):
             return True
     for shape in _EN_SHAPES:
         match = shape.fullmatch(text)
-        if match is not None and _en_name(match['a']) and _en_name(match['b']):
+        if match is not None and _named(match['a']) and _named(match['b']):
             return True
     return False
 
