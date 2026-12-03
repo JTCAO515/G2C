@@ -10,7 +10,9 @@ enum LioRoadbookPDF {
     private static let margin: CGFloat = 48
     private static let footerHeight: CGFloat = 28
 
-    static func data(for roadbook: LioRoadbook, language: LioLanguage) -> Data {
+    /// `bookingRules` adds the ticket-booking line to sights we have a rule for (#1592), as of `today`.
+    static func data(for roadbook: LioRoadbook, language: LioLanguage,
+                     bookingRules: Bool = LioAttractionBookingFeature.enabledInBuild, today: Date = .now) -> Data {
         let output = NSMutableData()
         var box = CGRect(origin: .zero, size: pageSize)
         let info = [kCGPDFContextTitle as String: roadbook.itinerary.title, kCGPDFContextCreator as String: "Go2China"]
@@ -18,7 +20,9 @@ enum LioRoadbookPDF {
               let context = CGContext(consumer: consumer, mediaBox: &box, info as CFDictionary) else { return Data() }
         var writer = Writer(context: context, footer: roadbook.coverTitle(language) + " · " + LioRoadbook.officialNotice(language))
         writer.chapter(cover(roadbook, language), accent: true)
-        for day in roadbook.itinerary.days { writer.chapter(dayPages(roadbook, day, language)) }
+        for day in roadbook.itinerary.days {
+            writer.chapter(dayPages(roadbook, day, language, bookingDate: bookingRules ? today : nil))
+        }
         writer.chapter(backMatter(roadbook, language))
         context.closePDF()
         return output as Data
@@ -84,7 +88,8 @@ enum LioRoadbookPDF {
         return text.value
     }
 
-    private static func dayPages(_ roadbook: LioRoadbook, _ day: LioRichItinerary.Day, _ language: LioLanguage) -> NSAttributedString {
+    private static func dayPages(_ roadbook: LioRoadbook, _ day: LioRichItinerary.Day, _ language: LioLanguage,
+                                 bookingDate: Date?) -> NSAttributedString {
         let text = Text()
         text.add(roadbook.dayTitle(day, language), .title)
         let summary = [day.theme, day.area].filter { !$0.isEmpty }.joined(separator: " · ")
@@ -106,6 +111,10 @@ enum LioRoadbookPDF {
                 }
                 if let tip = stop.tip, !tip.isEmpty {
                     text.add(language.text("Reminder: ", "提醒：") + tip + language.text(" (check official sources)", "（以官方为准）"), .accentBody)
+                }
+                if let bookingDate, let line = LioAttractionBookingRule.roadbookLine(for: stop.place, language: language,
+                                                                                    on: bookingDate) {
+                    text.add(line, .accentBody)
                 }
                 if let detail = roadbook.details[stop.id] {
                     for field in LioRoadbookDetail.Field.allCases {
