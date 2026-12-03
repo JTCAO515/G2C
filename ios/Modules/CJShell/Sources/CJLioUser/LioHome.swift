@@ -365,6 +365,7 @@ public struct LioHome<MenuContent: View>: View {
         let tripCard = latestTripCard
         let tripPlan = tripPlan
         let _ = LioLaunchMotion.skipOutsideChat(enabled: redesignLaunch, tab: tab)
+        let profilePlans = travelProfilePlans
         let tabs = LioTabContainer(language: language, router: router, prefillTripDraft: prefillTripDraft) {
             chat
         } trips: {
@@ -385,6 +386,11 @@ public struct LioHome<MenuContent: View>: View {
                       menu: menu)
         }
         .environment(\.lioAskLioDraft, askDraftHandler)
+        // #2305: the tools pick the current trip from the same list as the trip home (server trips included).
+        .transformEnvironment(\.lioToolServices) { services in
+            guard let profilePlans, let source = services.get(LioTravelProfileSource.self) else { return }
+            services = services.with(source.adjustingPlans(profilePlans))
+        }
         .environment(\.lioTaxiEntry, taxiEntry)
         .environment(\.lioLocationConsent, locationConsent)
         .environment(\.lioConsent, consent)
@@ -636,6 +642,15 @@ public struct LioHome<MenuContent: View>: View {
         guard LioTripHomeServerTripsFeature.enabledInBuild else { return savedPlans.plans }
         return LioServerTripPlans.merged(local: savedPlans.plans, server: serverTripPlans.plans,
                                          recent: conversation.itineraries.map(\.id))
+    }
+
+    /// #2305: how the tools' travel profile turns the phone's saved plans into the trip home's list; nil (switch off)
+    /// leaves the tools reading the phone's plans alone. The server's trips and the chat's are read here, in the body,
+    /// so the tools follow them as they change.
+    private var travelProfilePlans: LioTravelProfileSource.PlanAdjustment? {
+        guard LioTripHomeServerTripsFeature.enabledInBuild else { return nil }
+        let server = serverTripPlans.plans, recent = conversation.itineraries.map(\.id)
+        return { local in LioServerTripPlans.merged(local: local, server: server, recent: recent) }
     }
 
     /// #2297: when the server's trips are read again: the Trips tab comes forward, the account's session changes, the
@@ -1697,13 +1712,13 @@ public struct LioHome<MenuContent: View>: View {
     /// is on in this build (`G2CTripCanvasEnabled`) and the phone has a trip folder.
     private var placeAdder: (@MainActor @Sendable (LioPlace) -> LioPlaceTripAdd)? {
         LioPlaceTripAdd.adder(canvasOn: LioTripCanvasFeature.enabledInBuild, store: LioTripCanvasStore(tripHome: tripHomeStore),
-                              plans: savedPlans.plans)
+                              plans: tripHomePlans)
     }
 
     /// #2004, #2005: "Add to trip" in Stay and Explore, the same add as the place card's.
     private var toolsPlaceAdder: (@MainActor (LioPlace) -> Bool)? {
         LioPlaceTripAdd.toolAdder(canvasOn: LioTripCanvasFeature.enabledInBuild, store: LioTripCanvasStore(tripHome: tripHomeStore),
-                                  plans: savedPlans.plans)
+                                  plans: tripHomePlans)
     }
 
     private var tripSuggestionTools: (@MainActor () -> Set<LioTool>)? {

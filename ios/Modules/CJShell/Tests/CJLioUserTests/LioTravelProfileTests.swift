@@ -117,6 +117,30 @@ import Testing
         #expect(signedOut.read(today) == LioTravelProfile())
     }
 
+    /// #2305: with the trip home reading the server's trips, the tools pick the current trip from the same list.
+    @Test func anAdjustedSourcePicksTheCurrentTripFromTheTripHomesList() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("travel-profile-" + UUID().uuidString)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let plans = LioSavedPlans(directory: LioSavedPlans.storageDirectory(inMessageDirectory: root), isCurrent: { true })
+        let home = LioTripHomeStore(directory: LioTripHomeStore.storageDirectory(inMessageDirectory: root), isCurrent: { true })
+        let defaults = try #require(UserDefaults(suiteName: "travel-profile-" + UUID().uuidString))
+        let source = LioTravelProfileSource.device(messageDirectory: root, savedPlans: plans, tripHome: home,
+                                                   defaults: defaults, isCurrent: { true })
+        try plans.save(plan("phone", start: "2026-12-10", days: 4))
+        let server = plan("server", start: "2026-12-05", days: 2)
+
+        #expect(source.read(today).arrival == LioTripDay("2026-12-10"), "the phone's plans alone, as before")
+        let adjusted = source.adjustingPlans { local in [server] + local }
+        #expect(adjusted.read(today).arrival == LioTripDay("2026-12-05"))
+        #expect(adjusted.read(today).stayDays == 2)
+        #expect(source.read(today).arrival == LioTripDay("2026-12-10"), "adjusting returns a copy")
+
+        let signedOut = LioTravelProfileSource.device(messageDirectory: root, savedPlans: plans, tripHome: home,
+                                                      defaults: defaults, isCurrent: { false }).adjustingPlans { [server] + $0 }
+        #expect(signedOut.read(today) == LioTravelProfile(), "another account's session reads nothing")
+    }
+
     @Test func toolsReadTheProfileThroughTheirServices() {
         var context = LioToolContext(language: .english)
         #expect(context.travelProfile().profile == LioTravelProfile())
