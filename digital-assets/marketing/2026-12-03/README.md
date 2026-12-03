@@ -49,7 +49,7 @@
 | 1 | 聊天首页 | Tell Lio where you're headed | 告诉 Lio 你想去哪儿 |
 | 2 | 行程首页 · 出发前清单 | Ready before you land | 落地之前，样样备好 |
 | 3 | 行程首页 · 在华第 2 天 | Know what's next, every day | 今天下一站，一眼就知道 |
-| 4 | 工具页（按场景分组） | Get around, eat, talk and pay | 出行、吃饭、沟通、付款 |
+| 4 | 工具页（按场景分组） | Get around, talk and pay | 出行、沟通，付款都顺手 |
 
 - 6.9 英寸：[`app-store/6.9in/`](app-store/6.9in/)，1320 × 2868，直接用 iPhone 17 Pro Max 截图。
 - 6.5 英寸：[`app-store/6.5in/`](app-store/6.5in/)，1284 × 2778，由同一版式等比缩放，再上下各裁几像素。

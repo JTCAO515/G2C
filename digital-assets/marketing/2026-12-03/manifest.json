@@ -22,8 +22,8 @@
       "height": 2778
     },
     "app-store/6.5in/en/04-tools.jpg": {
-      "bytes": 243917,
-      "sha256": "b366d7d068142f13a8d699dada8ae78a35fd0994bc6aba834160305d94bed712",
+      "bytes": 239552,
+      "sha256": "e10fe01dedd33d339051e7080fcf6d7a0a92b3b8dfa68feb4024efd0dd710385",
       "width": 1284,
       "height": 2778
     },
@@ -46,8 +46,8 @@
       "height": 2778
     },
     "app-store/6.5in/zh/04-tools.jpg": {
-      "bytes": 229945,
-      "sha256": "b789b8c52490366c71a94a3874959f3287d1a1e712a595972cfa0dc153d493be",
+      "bytes": 232098,
+      "sha256": "fc13f2c10bc73a5c29a504ff99d527381653bc4e88ea8dc9f80d1ded65e49b42",
       "width": 1284,
       "height": 2778
     },
@@ -70,8 +70,8 @@
       "height": 2868
     },
     "app-store/6.9in/en/04-tools.jpg": {
-      "bytes": 253683,
-      "sha256": "c634e9dcc483aa1ee0bbe4748a131ea16e4a5dabcf7d7ee6878b8f449a2ae696",
+      "bytes": 248966,
+      "sha256": "da7eb69fa6b81ab11e09b15d1123dd400a8b5b2ed6a896e93ad7f61c40ae9f8f",
       "width": 1320,
       "height": 2868
     },
@@ -94,8 +94,8 @@
       "height": 2868
     },
     "app-store/6.9in/zh/04-tools.jpg": {
-      "bytes": 237464,
-      "sha256": "32b9f95ccd53775b667165e3e24db3f86401fe469b9d51b84b692527f8c3e3fb",
+      "bytes": 239807,
+      "sha256": "07828cb8cbb2e442cc758c708850e108443cc475c500e9b7c30e9e03580d4cd6",
       "width": 1320,
       "height": 2868
     },

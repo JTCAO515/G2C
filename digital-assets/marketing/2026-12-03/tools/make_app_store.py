@@ -12,8 +12,8 @@ FRAMES = [  # raw screen, English headline / sub, Chinese headline / sub
                   ("落地之前", "样样备好"), "签证、入境、酒店，一张清单跟着你走"),
     ("s3-china", ("Know what's next,", "every day"), "Your trip day by day, with the next stop on top.",
                  ("今天下一站", "一眼就知道"), "按天排好的行程，下一站放在最上面"),
-    ("s4-tools", ("Get around, eat,", "talk and pay"), "The tools you need in China, ready when you are.",
-                 ("出行、吃饭", "沟通、付款"), "在中国用得上的工具，按场景放好"),
+    ("s4-tools", ("Get around,", "talk and pay"), "The tools you need in China, ready when you are.",
+                 ("出行、沟通", "付款都顺手"), "在中国用得上的工具，按场景放好"),
 ]
 W, H = 1320, 2868
 def font(px): return ImageFont.truetype(FONT, px)
