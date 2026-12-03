@@ -333,3 +333,4 @@ LioGlyphBadge(_ glyph: Character, size: .compact(20) | .regular(24) | .header(32
 | RDShare | `G2C_RD_SHARE_ENABLED` | `G2CRDShareEnabled` | 海报、Lio 说、今天的一页、入境卡 |
 | RDRecap | `G2C_RD_RECAP_ENABLED` | `G2CRDRecapEnabled` | 旅行回顾 |
 | RDNaming | `G2C_RD_NAMING_ENABLED` | `G2CRDNamingEnabled` | 名词收敛 |
+| RDLionStates | `G2C_RD_LION_STATES_ENABLED` | `G2CRDLionStatesEnabled` | 工具页空状态、出错、离线用醒狮贴纸（#2330，61） |
