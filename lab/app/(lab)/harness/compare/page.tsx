@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { SCENARIOS } from '@/lib/config';
 import { q } from '@/lib/db';
+import { ANSWER_MODELS, canAnswer } from '@/lib/model-policy';
 import { harnessMap } from '@/lib/harness';
-import { readMatrix, recentMatrices } from '@/lib/matrix';
+import { DEPTH_SUITE_ID, PROMPT_SUITE_ID, readMatrix, recentMatrices } from '@/lib/matrix';
 import { MODEL_CATALOG, catalogModelStatus } from '@/lib/model-catalog';
 import { ACTIVE_PROVIDERS, PROVIDERS, splitModel } from '@/lib/providers';
 import { createMatrix } from '../../../actions';
@@ -40,12 +41,24 @@ export default async function ComparePage({ searchParams }: {
     `select id, scenario, locale, turns from questions where status = 'active'
      order by (id = $1) desc, priority desc, created_at desc limit 200`, [selectedQuestion],
   );
-  const defaults = ['hunyuan/hy4', 'hunyuan/hy4-flash'];
+  const defaults = ANSWER_MODELS;
   return (
     <>
       <p className="small"><Link href="/harness">← Harness 实验</Link></p>
       <h1>跨模型同题实测</h1>
       <p className="muted">同一道题、同一组裁判。每个模型分别跑基线和每条改法，便于确认效果是来自 Harness，还是只在某个模型上出现。</p>
+      <section className="card matrix-example">
+        <h2>三模型专测</h2>
+        <p className="small muted">固定 G2C 仓库提示词、题集和评委名单。先跑三款模型共十个思考配置，再用三款模型复验两条提示词改法。</p>
+        <div className="actions">
+          {matrices.some((matrix) => matrix.id === DEPTH_SUITE_ID)
+            ? <Link href={`/harness/compare/${DEPTH_SUITE_ID}`}>看思考档选型进度</Link>
+            : <span className="small muted">思考档等待下一次运行</span>}
+          {matrices.some((matrix) => matrix.id === PROMPT_SUITE_ID)
+            ? <Link href={`/harness/compare/${PROMPT_SUITE_ID}`}>看 G2C 系统提示词复验</Link>
+            : <span className="small muted">系统提示词复验在思考档测试后开始</span>}
+        </div>
+      </section>
       {params.error && <div className="notice" role="alert">{params.error}</div>}
       <form action={createMatrix} className="card grid">
         {base && prior && <>
@@ -62,12 +75,12 @@ export default async function ComparePage({ searchParams }: {
         <label className="field">要解决的具体问题<textarea name="hypothesis" maxLength={400} required
           placeholder="例如：问题只给出发地和目的地，回答却编造地铁出口。希望旅客先看到可验证的查询路径。" /></label>
         <fieldset className="experiment-variant">
-          <legend>参测模型，选 2–5 个</legend>
+          <legend>参测模型，选 2–3 个</legend>
           <div className="matrix-model-options">
-            {ACTIVE_PROVIDERS.map((providerId) => (
+            {ACTIVE_PROVIDERS.filter((id) => MODEL_CATALOG.some((entry) => canAnswer(entry.model) && splitModel(entry.model).provider?.id === id)).map((providerId) => (
               <div key={providerId}>
                 <strong>{PROVIDERS[providerId].name}</strong>
-                {MODEL_CATALOG.filter((entry) => splitModel(entry.model).provider?.id === providerId && !entry.model.endsWith('tongyi-intent-detect-v3')).map((entry) => {
+                {MODEL_CATALOG.filter((entry) => splitModel(entry.model).provider?.id === providerId && canAnswer(entry.model)).map((entry) => {
                   const unavailable = catalogModelStatus(entry);
                   return <label className="pick small" key={entry.model}>
                     <input type="checkbox" name="model" value={entry.model} disabled={!!unavailable}

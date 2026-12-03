@@ -186,7 +186,7 @@ export async function runPipelineRound(settings: DecisionSettings): Promise<stri
   const main = await getSettings();
   const answerVendor = vendorOf(settings.answerModel);
   const judges: string[] = [];
-  for (const model of shuffle(main.judges.filter((m) => available(m) && vendorOf(m) !== answerVendor))) {
+  for (const model of shuffle(main.judges.filter((m) => available(m, 'judge') && vendorOf(m) !== answerVendor))) {
     if (judges.length >= 3) break;
     if (!judges.some((j) => vendorOf(j) === vendorOf(model))) judges.push(model);
   }

@@ -1,12 +1,16 @@
+import { ANSWER_MODELS, BENCHMARK_VERSION, DEEPSEEK_FLASH, HY4_FLASH, JUDGE_MODELS, QWEN_FLASH, canAnswer } from './model-policy';
 import { LIVE_ID, PRODUCTION_MODEL } from './config';
 import { invariants, json, newId, one, q } from './db';
 import type { Question } from './engine';
-import { harnessMap } from './harness';
+import { harnessMap } from './harness-map';
 import { applyChange, type Change } from './harness-change';
 import { MODEL_CATALOG, catalogModelStatus } from './model-catalog';
 import { chinaDates, fakeMode, vendorOf } from './models';
-import { MATCHED_JURY, PAIRED_SCORES } from './paired-evidence';
-import type { Depth } from './providers';
+import { MATCHED_JURY, PAIRED_SCORES, QUALITY_PAIR_SCORES } from './paired-evidence';
+import { costCny } from './pricing';
+import { MODEL_WEIGHTS, SCORECARD_LIMITS, gradeLower, percentile95 } from './model-scorecard';
+import { thinkingMode, type Depth } from './providers';
+import snapshot from '../data/repo-snapshot.json';
 
 const KEY = 'matrix:';
 
@@ -19,6 +23,7 @@ export type Matrix = {
   id: string; createdAt: string; question: Question; hypothesis: string;
   minimumDelta: number; repeats: number; rounds: string[]; state: 'queued' | 'running' | 'done' | 'blocked' | 'unknown';
   message: string | null; variants: MatrixVariant[]; cells: MatrixCell[];
+  suite?: { kind: 'depth' | 'system_prompt'; version: string; questions: Question[] };
   jury: string[]; rules: string[]; today: string; tomorrow: string; sourceCommit: string; fake: boolean;
 };
 
@@ -49,8 +54,8 @@ type Draft = {
 };
 
 export async function queueMatrix(draft: Draft): Promise<{ id: string } | { error: string }> {
-  const selected = MODEL_CATALOG.filter((entry) => draft.models.includes(entry.model) && !entry.model.endsWith('tongyi-intent-detect-v3'));
-  if (selected.length < 2 || selected.length > 5 || selected.length !== draft.models.length) return { error: '请选择 2–5 个不同的问答模型' };
+  const selected = MODEL_CATALOG.filter((entry) => draft.models.includes(entry.model) && canAnswer(entry.model));
+  if (selected.length < 2 || selected.length > 3 || selected.length !== draft.models.length) return { error: '请选择 2–3 个不同的问答模型' };
   const missing = selected.map((entry) => ({ entry, reason: catalogModelStatus(entry) })).find((entry) => entry.reason);
   if (missing) return { error: `${missing.entry.name}：${missing.reason}` };
   if (new Set(draft.jury.map(vendorOf)).size < 3) return { error: '需要至少三家可用裁判，跨供应商的对照才有共同评分' };
@@ -105,32 +110,111 @@ export async function queueMatrix(draft: Draft): Promise<{ id: string } | { erro
     variants, cells, jury: draft.jury, rules: rules.map((rule) => rule.text), ...chinaDates(),
     sourceCommit: harnessMap.source_commit, fake: fakeMode(),
   };
+  await persistMatrix(plan, prompts);
+
+  return { id };
+}
+
+type StoredPrompt = { id: string; text_zh: string; text_en: string; title: string };
+
+async function persistMatrix(plan: Matrix, prompts: StoredPrompt[]) {
   await q(
-    `with generated_prompts as (
+    `with saved as (
+       insert into settings (key, value) values ($2, $5::jsonb) on conflict (key) do nothing returning key
+     ), generated_prompts as (
        insert into prompts (id, parent_id, text_zh, text_en, author, rationale)
-       select id, $1, text_zh, text_en, $2, title
-       from jsonb_to_recordset($3::jsonb) as p(id text, text_zh text, text_en text, title text)
-     ), contestants_created as (
-       insert into contestants (id, label, model, thinking, depth, prompt_id, grp, enabled)
-       select id, name, model, coalesce(depth <> 'off', true), depth, "promptId", 'matrix', false
-       from jsonb_to_recordset($4::jsonb) as c(id text, name text, model text, depth text, "promptId" text)
+       select p.id, $1, p.text_zh, p.text_en, saved.key, p.title
+       from jsonb_to_recordset($3::jsonb) as p(id text, text_zh text, text_en text, title text) cross join saved
      )
-     insert into settings (key, value) values ($2, $5::jsonb)`,
-    [base.id, KEY + id, json(prompts), json(cells.map((cell) => ({
-      ...cell, name: `${cell.name} · ${variants.find((variant) => variant.key === cell.variant)?.title}`,
+     insert into contestants (id, label, model, thinking, depth, prompt_id, grp, enabled)
+     select c.id, c.name, c.model, coalesce(c.depth <> 'off', true), c.depth, c."promptId", 'matrix', false
+     from jsonb_to_recordset($4::jsonb) as c(id text, name text, model text, depth text, "promptId" text) cross join saved`,
+    [plan.variants[0].promptId, KEY + plan.id, json(prompts), json(plan.cells.map((cell) => ({
+      ...cell, name: `${cell.name} · ${plan.variants.find((variant) => variant.key === cell.variant)?.title}`,
     }))), json(plan)],
   );
-  return { id };
+}
+
+export const DEPTH_SUITE_ID = 'mx-f13c71d0';
+export const PROMPT_SUITE_ID = 'mx-61cc7be4';
+
+const PROFILES: Record<string, Depth[]> = {
+  [DEEPSEEK_FLASH]: ['low', 'off', 'medium', 'high'],
+  [QWEN_FLASH]: ['off', 'low', 'medium', 'high'],
+  [HY4_FLASH]: ['off', 'high'],
+};
+
+const PROMPT_TRIALS = [
+  { key: 'a', title: '先给可执行答案，缺证据时指明核验路径', block: 'OPENING',
+    text: 'Give the first concrete action immediately. If the route, eligibility, opening time, or booking requirement cannot be verified, say which detail is uncertain and name the official channel or the exact next check. Never invent the missing detail.' },
+  { key: 'b', title: '复合提问逐项推进，多轮沿用已知约束', block: 'ANSWER',
+    text: 'When a message contains separate requests, answer each one in the order asked. In follow-ups, carry forward facts and constraints already settled, and give at most one short clarifying question only if it changes the next action.' },
+];
+
+export async function queueBenchmark(jury: string[], kind: 'depth' | 'system_prompt'): Promise<void> {
+  const id = kind === 'depth' ? DEPTH_SUITE_ID : PROMPT_SUITE_ID;
+  if (await readMatrix(id)) return;
+  if (jury.length < 3 || !jury.every((model) => JUDGE_MODELS.includes(model))) return;
+  const [base, rules, questions] = await Promise.all([
+    one<{ id: string; text_zh: string; text_en: string }>(`select id, text_zh, text_en from prompts
+      where author = 'repo' and text_zh = $1 and text_en = $2 order by created_at desc limit 1`,
+      [snapshot.prompts.zh_flat, snapshot.prompts.en_flat]),
+    q<{ text: string }>(`select text from rules where status = 'active' order by created_at`),
+    q<Question>(`with cohort as (
+        select *, row_number() over (partition by scenario, locale order by id) as sample_rank
+        from questions where id = any($1::text[]) and status = 'active'
+      ) select * from cohort order by sample_rank, scenario, locale, id limit $2`,
+      [snapshot.questions.map((question) => question.id), kind === 'depth' ? 20 : 16]),
+  ]);
+  if (!base || questions.length !== (kind === 'depth' ? 20 : 16)) return;
+  // Earlier Linux or production sessions may have a different pinned prompt.
+  // Each benchmark gives every contender the same sealed questions, clock, rules and prompt.
+  const generated: StoredPrompt[] = [];
+  const variants: MatrixVariant[] = [{ key: 'base', title: 'G2C 系统提示词基线', promptId: base.id, blockText: {} }];
+  if (kind === 'system_prompt') {
+    for (const entry of PROMPT_TRIALS) {
+      const change: Change = { kind: 'prompt_append', block: entry.block, new_text: entry.text };
+      const applied = applyChange(change, base, harnessMap.prompt_blocks, invariants);
+      if ('error' in applied) throw new Error(`预置系统提示词实验无法生成：${applied.error}`);
+      const before = harnessMap.prompt_blocks.find((block) => block.name === entry.block)?.text ?? '';
+      const promptId = newId('p');
+      generated.push({ id: promptId, text_zh: applied.zh, text_en: applied.en, title: entry.title });
+      variants.push({ key: entry.key, title: entry.title, promptId, before, change,
+        blockText: { [entry.block]: `${before} ${entry.text}` } });
+    }
+  } else {
+    for (const depth of ['off', 'low', 'medium', 'high'] as const) {
+      variants.push({ key: depth, title: '思考档对照', promptId: base.id, blockText: {} });
+    }
+  }
+  const cells = ANSWER_MODELS.flatMap((model) => {
+    const name = MODEL_CATALOG.find((entry) => entry.model === model)?.name ?? model;
+    if (kind === 'system_prompt') {
+      return variants.map((variant): MatrixCell => ({ id: newId('m'), model, name, depth: PROFILES[model][0], variant: variant.key, promptId: variant.promptId }));
+    }
+    return PROFILES[model].map((depth, index): MatrixCell => ({
+      id: newId('m'), model, name: `${name} · ${thinkingMode(model, depth !== 'off', depth)}`, depth,
+      variant: index === 0 ? 'base' : depth, promptId: base.id,
+    }));
+  });
+  const plan: Matrix = {
+    id, createdAt: new Date().toISOString(), question: questions[0], repeats: questions.length,
+    hypothesis: kind === 'depth' ? '三款模型全部官方思考档同题选型' : 'G2C 系统提示词与 Harness 两个具体改法复验',
+    minimumDelta: 3, rounds: [], state: 'queued', message: null, variants, cells, jury,
+    rules: rules.map((rule) => rule.text), ...chinaDates(), sourceCommit: harnessMap.source_commit, fake: fakeMode(),
+    suite: { kind, version: BENCHMARK_VERSION, questions },
+  };
+  await persistMatrix(plan, generated);
 }
 
 export type MatrixComparison = {
   cell_id: string; kind: 'harness' | 'model'; n: number; mean_delta: number | null; accuracy_delta: number | null;
-  wins: number; losses: number; red_lines: number;
+  wins: number; losses: number; red_lines: number; mean_quality: number | null; accurate: number;
 };
 type MatrixAnswer = {
   round_id: string; contestant_id: string; error: string | null; final_text: string | null;
-  rule_checks: { label: string; passed: boolean }[] | null; turn_ms: number | null;
-  first_token_ms: number | null; input_tokens: number | null; output_tokens: number | null; cached_tokens: number | null;
+  rule_checks: { label: string; passed: boolean; redLine?: boolean }[] | null; turn_ms: number | null;
+  first_token_ms: number | null; input_tokens: number | null; output_tokens: number | null; cached_tokens: number | null; turns: number | null;
 };
 
 export async function matrixEvidence(matrix: Matrix) {
@@ -138,31 +222,70 @@ export async function matrixEvidence(matrix: Matrix) {
   const [rounds, answers, pairs] = await Promise.all([
     q<{ id: string; status: string; error: string | null }>(`select id, status, error from rounds where id = any($1::text[])`, [matrix.rounds]),
     q<MatrixAnswer>(`select round_id, contestant_id, error, final_text, rule_checks, turn_ms, first_token_ms,
-      input_tokens, output_tokens, cached_tokens from answers where round_id = any($1::text[]) order by created_at, id`, [matrix.rounds]),
+      input_tokens, output_tokens, cached_tokens, turns from answers where round_id = any($1::text[]) order by created_at, id`, [matrix.rounds]),
     q<MatrixComparison>(
       `with cells as (
          select * from jsonb_to_recordset($2::jsonb) as cell(id text, model text, variant text)
        ), comparisons as (
-         select cell.id, base.kind, ${PAIRED_SCORES},
+         select cell.id, base.kind, ${matrix.suite ? QUALITY_PAIR_SCORES : PAIRED_SCORES},
+           (jury.tdims->>'accuracy')::double precision as accuracy,
            (jury.tdims->>'accuracy')::double precision - (jury.bdims->>'accuracy')::double precision as accuracy_delta,
            a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as red_line
          from cells cell
          join lateral (
            select id, 'harness' as kind from cells where model = cell.model and variant = 'base'
            union all
-           select id, 'model' as kind from cells where model = $3 and variant = cell.variant
+           select id, 'model' as kind from cells where model = $3 and variant = case when $4::boolean then 'base' else cell.variant end
          ) base on true
          join answers a on a.contestant_id = cell.id and a.round_id = any($1::text[])
          join rounds r on r.id = a.round_id and r.status = 'matrix_done'
          join answers b on b.round_id = a.round_id and b.contestant_id = base.id
          ${MATCHED_JURY}
          where a.error is null and b.error is null and a.rule_rate is not null and b.rule_rate is not null
+           and (not $5::boolean or jury.judge_count >= 2)
        )
-       select id as cell_id, kind, count(*)::int as n, avg(tc - bc) as mean_delta, avg(accuracy_delta) as accuracy_delta,
+       select id as cell_id, kind, count(*)::int as n, avg(tc) as mean_quality,
+         count(*) filter (where accuracy >= 3)::int as accurate, avg(tc - bc) as mean_delta, avg(accuracy_delta) as accuracy_delta,
          count(*) filter (where tc > bc)::int as wins, count(*) filter (where tc < bc)::int as losses,
-         count(*) filter (where red_line)::int as red_lines from comparisons group by id, kind`, [matrix.rounds, json(matrix.cells), anchorModel]),
+         count(*) filter (where red_line)::int as red_lines from comparisons where tc is not null and bc is not null group by id, kind`,
+       [matrix.rounds, json(matrix.cells), anchorModel, matrix.suite?.kind === 'depth', !!matrix.suite]),
   ]);
   return { rounds, answers, pairs, anchorModel };
+}
+
+export function benchmarkConclusion(matrix: Matrix, data: Awaited<ReturnType<typeof matrixEvidence>>) {
+  if (!matrix.suite) return null;
+  const rows = matrix.cells.map((cell) => {
+    const played = data.answers.filter((answer) => answer.contestant_id === cell.id);
+    const losses = played.filter((answer) => answer.error);
+    const scored = data.pairs.find((item) => item.kind === 'model' && item.cell_id === cell.id);
+    const severe = played.some((answer) => answer.rule_checks?.some((check) => check.redLine && !check.passed));
+    const errorRate = played.length ? losses.length / played.length : null;
+    const first = percentile95(played.flatMap((answer) => answer.first_token_ms === null ? [] : [answer.first_token_ms]));
+    const turn = percentile95(played.flatMap((answer) => answer.turn_ms === null ? [] : [answer.turn_ms]));
+    const costs = played.flatMap((answer) => {
+      if (!answer.input_tokens || !answer.output_tokens || !answer.turns) return [];
+      const estimate = costCny(cell.model, answer.input_tokens, answer.output_tokens, answer.cached_tokens ?? 0);
+      return estimate === null ? [] : [estimate / answer.turns];
+    });
+    const cost = costs.length ? costs.reduce((sum, value) => sum + value, 0) / costs.length : null;
+    const accuracy = scored?.n ? scored.accurate / scored.n : null;
+    const disqualified = severe || (errorRate !== null && errorRate > SCORECARD_LIMITS.maxErrorRate)
+      || (scored?.accuracy_delta != null && scored.accuracy_delta < -SCORECARD_LIMITS.maxAccuracyDrop);
+    const quality = scored?.mean_quality ?? null;
+    const ready = matrix.state === 'done' && played.length === matrix.repeats && scored?.n === matrix.repeats;
+    const score = ready && !disqualified && quality !== null && errorRate !== null && first !== null && turn !== null && cost !== null
+      ? (quality * MODEL_WEIGHTS.quality + (1 - errorRate) * 100 * MODEL_WEIGHTS.reliability
+        + (0.4 * gradeLower(first / 1000, SCORECARD_LIMITS.firstSeconds)
+          + 0.6 * gradeLower(turn / 1000, SCORECARD_LIMITS.completionSeconds)) * MODEL_WEIGHTS.speed
+        + gradeLower(cost, SCORECARD_LIMITS.perReplyCny) * MODEL_WEIGHTS.cost) / 100
+      : null;
+    return { cell, quality, accuracy, errorRate, first, turn, cost, score, paired: scored?.n ?? 0, disqualified };
+  });
+  const ranks = rows.filter((row) => row.score !== null).sort((a, b) =>
+    b.score! - a.score! || (b.quality ?? 0) - (a.quality ?? 0));
+  const settled = rows.every((row) => row.disqualified || row.score !== null);
+  return { rows, winner: settled && !matrix.fake ? ranks[0] ?? null : null, qualified: ranks.length, settled };
 }
 
 export function matrixVerdict(plan: Matrix, result: MatrixComparison | undefined, base = false): string {

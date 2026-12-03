@@ -50,14 +50,12 @@ export function trialSeeds(): TrialSeed[] {
     };
   });
   const referenceLevels: Record<string, Depth[]> = {
-    'ref-qwen-max': ['low', 'medium', 'high'],
-    'ref-doubao-pro': ['low', 'medium', 'high'],
+    'ref-qwen-flash': ['low', 'medium', 'high'],
     'ref-hunyuan-hy4-flash': ['high'],
-    'ref-kimi-k26': ['high'],
   };
   const references = DEFAULT_CONTESTANTS.flatMap((base) =>
     (referenceLevels[base.id] ?? []).map((depth): TrialSeed => ({
-      id: `trial-depth-v2-${base.id}-${depth}`,
+      id: `trial-depth-v3-${base.id}-${depth}`,
       label: `思考·${base.label} ${thinkingMode(base.model, true, depth)}`,
       model: base.model, thinking: true, depth, promptId: 'p-baseline', trial: 'depth', baseline: base.id,
       note: `同一模型、同一提示词，对照 ${thinkingMode(base.model, base.thinking, base.depth ?? null)}。`,

@@ -6,8 +6,10 @@ import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } 
 import type { Depth } from './providers';
 import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
-import { runTests } from './harness';
-import { nextMatrix, readMatrix, saveMatrix, type Matrix } from './matrix';
+import { requestHarnessReport, runTests } from './harness';
+import { DEPTH_SUITE_ID, nextMatrix, queueBenchmark, readMatrix, saveMatrix, type Matrix } from './matrix';
+import { answerQuality } from './model-scorecard';
+import { JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
 import { available, callModel, callsToday, chinaDates, fakeMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
@@ -29,7 +31,7 @@ const TRIAL_SHARE = 0.7;
 /** judgesPerRound judges from different vendors, drawn at random from the pool each round. */
 export function pickJudges(settings: Pick<Settings, 'judges' | 'judgesPerRound'>): string[] {
   const chosen: string[] = [];
-  const candidates = shuffle(settings.judges.filter(available));
+  const candidates = shuffle(settings.judges.filter((model) => available(model, 'judge')));
   const liveVendor = vendorOf(PRODUCTION_MODEL);
   const order = [...candidates.filter((model) => vendorOf(model) !== liveVendor),
     ...candidates.filter((model) => vendorOf(model) === liveVendor)];
@@ -63,7 +65,7 @@ async function counter(key: string, add = 0): Promise<number> {
 }
 
 async function rotate(key: string, all: string[]): Promise<string> {
-  const list = all.filter(available); // skip providers whose key is not set
+  const list = all.filter((model) => available(model)); // skip providers whose key is not set
   if (!list.length) throw new Error('没有配置好密钥的模型可用');
   const n = await counter(`rotate:${key}`, 1);
   return list[(n - 1) % list.length];
@@ -82,11 +84,25 @@ export async function tick(opts: { questionId?: string; matrixId?: string; force
   try {
     await publishWork('preparing');
     if (!opts.questionId) {
+      if (!opts.matrixId && (process.env.VERCEL || process.env.LAB_AUTO_BENCHMARK === '1')) {
+        const jury = JUDGE_MODELS.filter((model) => available(model, 'judge'));
+        await queueBenchmark(jury, 'depth');
+        if ((await readMatrix(DEPTH_SUITE_ID))?.state === 'done') await queueBenchmark(jury, 'system_prompt');
+      }
       const matrix = opts.matrixId ? await readMatrix(opts.matrixId) : await nextMatrix();
       if (matrix) {
         const outcome = await runMatrixRound(matrix, settings);
-        if ('round' in outcome) report.rounds.push(outcome.round);
-        else report.skipped = outcome.message;
+        if ('round' in outcome) {
+          report.rounds.push(outcome.round);
+          if (matrix.suite && !opts.matrixId && Date.now() - started < budget / 2) {
+            const updated = await readMatrix(matrix.id);
+            if (updated?.state === 'queued') {
+              const repeat = await runMatrixRound(updated, settings);
+              if ('round' in repeat) report.rounds.push(repeat.round);
+              else report.skipped = repeat.message;
+            }
+          }
+        } else report.skipped = outcome.message;
         return report;
       }
       if (opts.matrixId) return { ...report, skipped: '找不到对照实验' };
@@ -274,7 +290,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const contestants = playing.slice(0, LABELS.length);
   if (!contestants.length) throw new Error('没有启用的选手');
   // Paused judges and judges at their daily limit would only fail; the others are drawn from different providers.
-  const judges = pickJudges({ ...settings, judges: settings.judges.filter((m) => playable(m)) });
+  const judges = pickJudges({ ...settings, judges: settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m)) });
   return playEvaluationRound(question, settings, contestants, judges, newId('r'));
 }
 
@@ -295,6 +311,7 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
   if (plan.rounds.length >= plan.repeats) return { message: '没有剩余轮次' };
   if (plan.state === 'unknown') return { message: plan.message ?? '该实验需要复核' };
 
+  const question = plan.suite?.questions[plan.rounds.length] ?? plan.question;
   const [contestants, used, paused] = await Promise.all([
     q<Contestant>(`select * from contestants where id = any($1::text[]) order by id`,
       [plan.cells.map((cell) => cell.id)]),
@@ -302,25 +319,30 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
     pausedModels(),
   ]);
   const requested = new Map<string, number>();
-  for (const cell of plan.cells) requested.set(cell.model, (requested.get(cell.model) ?? 0) + plan.question.turns.length);
-  for (const judge of plan.jury) requested.set(judge, (requested.get(judge) ?? 0) + 1);
+  for (const cell of plan.cells) requested.set(cell.model, (requested.get(cell.model) ?? 0) + question.turns.length);
+  const judges = plan.jury.filter((model) => available(model, 'judge') && !paused.has(model)
+    && (used.get(model) ?? 0) < callLimit(model, settings));
   const unavailable = [...requested.entries()].find(([model, required]) =>
     !available(model) || paused.has(model) || (used.get(model) ?? 0) + required > callLimit(model, settings));
-  if (unavailable || contestants.length !== plan.cells.length || contestants.length > LABELS.length) {
-    const message = unavailable ? `${unavailable[0]} 当前不可用、已暂停或剩余额度不足` : '实验选手配置不完整';
-    await saveMatrix({ ...plan, state: 'blocked', message });
+  if (unavailable || judges.length < 3 || contestants.length !== plan.cells.length || contestants.length > LABELS.length) {
+    const message = unavailable
+      ? `${unavailable[0]} 当前不可用、已暂停或剩余额度不足`
+      : judges.length < 3 ? '可用裁判不足三家' : '实验选手配置不完整';
+    await saveMatrix({ ...plan, state: plan.suite ? 'queued' : 'blocked', message });
     return { message };
   }
   const round = newId('r');
   const running: Matrix = { ...plan, rounds: [...plan.rounds, round], state: 'running', message: null };
   await saveMatrix(running);
   try {
-    await playEvaluationRound(plan.question, settings, contestants, plan.jury, round, plan);
+    await playEvaluationRound(question, settings, contestants, judges, round, plan);
   } catch (error) {
     const state = await one<{ status: string }>(`select status from rounds where id = $1`, [round]);
     if (state?.status !== 'matrix_failed') throw error;
   }
-  await saveMatrix({ ...running, state: running.rounds.length >= running.repeats ? 'done' : 'queued' });
+  const complete = running.rounds.length >= running.repeats;
+  await saveMatrix({ ...running, state: complete ? 'done' : 'queued' });
+  if (complete && plan.suite?.kind === 'system_prompt') await requestHarnessReport();
   return { round };
 }
 
@@ -370,7 +392,7 @@ async function playEvaluationRound(
   await publishWork('judging', judges, roundId);
   const rules = matrix?.rules ?? await activeRules();
   const { today } = matrix ?? chinaDates();
-  const perAnswer = new Map<string, number[]>();
+  const perAnswer = new Map<string, { overall: number; dims: Record<string, number> }[]>();
   const scoringJudges = new Set<string>();
   await Promise.all(judges.map(async (judge) => {
     const visible = shuffle(answered.filter((a) => vendorOf(a.contestant.model) !== vendorOf(judge)));
@@ -378,48 +400,60 @@ async function playEvaluationRound(
     const judgmentId = newId('j');
     try {
       const reply = await callModel({
-        model: judge, purpose: 'judge', context: { labels: visible.map((v) => v.label) }, maxOutputTokens: 6000,
+        model: judge, purpose: 'judge', thinking: false, depth: 'off',
+        context: { labels: visible.map((v) => v.label) }, maxOutputTokens: 7000,
         system: judgeSystem(),
         messages: [{ role: 'user', content: judgeUser({ locale: question.locale, scenario: question.scenario, turns: question.turns, today, rules, reference: question.reference_answer, answers: visible }) }],
       });
       const parsed = parseJsonObject<{ answers: JudgeAnswer[]; ranking?: string[] }>(reply.text);
+      if (!Array.isArray(parsed.answers)) throw new Error('裁判未返回逐份评分');
+      const ranking = [...new Set(Array.isArray(parsed.ranking) ? parsed.ranking : [])]
+        .filter((label) => visible.some((v) => v.label === label));
       await q(`insert into judgments (id, round_id, judge_model, raw, ranking) values ($1,$2,$3,$4,$5::jsonb)`,
-        [judgmentId, roundId, judge, reply.text.slice(0, 20000), json(parsed.ranking ?? [])]);
-      for (const item of parsed.answers ?? []) {
+        [judgmentId, roundId, judge, reply.text.slice(0, 20000), json(ranking)]);
+      const seen = new Set<string>();
+      for (const item of parsed.answers) {
+        if (!item || typeof item.label !== 'string' || seen.has(item.label)) continue;
         const target = visible.find((v) => v.label === item.label);
         if (!target) continue;
         const scored = scoreDims(item);
         if (!scored) continue;
         const { dims, overall } = scored;
+        seen.add(item.label);
         await q(
           `insert into answer_scores (answer_id, judge_model, dims, verdict, reason, quote, fact_issue, overall) values ($1,$2,$3::jsonb,$4,$5,$6,$7,$8)
            on conflict (answer_id, judge_model) do nothing`,
           [target.id, judge, json(dims), item.verdict ?? null, item.reason ?? null, item.quote ?? null, item.fact_issue || null, overall],
         );
         scoringJudges.add(judge);
-        perAnswer.set(target.id, [...(perAnswer.get(target.id) ?? []), overall]);
+        perAnswer.set(target.id, [...(perAnswer.get(target.id) ?? []), { overall, dims }]);
       }
       // Pairwise wins from this judge's ranking.
-      const ranking = (parsed.ranking ?? []).filter((l) => visible.some((v) => v.label === l));
       for (let i = 0; i < ranking.length; i++) {
         const winner = visible.find((v) => v.label === ranking[i])!;
         await q(`update answers set wins = wins + $2, losses = losses + $3 where id = $1`, [winner.id, ranking.length - 1 - i, i]);
       }
     } catch (error) {
-      await q(`insert into judgments (id, round_id, judge_model, error) values ($1,$2,$3,$4)`,
+      await q(`insert into judgments (id, round_id, judge_model, error) values ($1,$2,$3,$4)
+         on conflict (id) do update set error = excluded.error`,
         [judgmentId, roundId, judge, String((error as Error).message ?? error).slice(0, 500)]);
     }
   }));
 
-  // Composite: code checks 25 %, jury 75 %; a red-line failure caps the answer at 30.
+  // Use the full rubric for quality. A missing or incomplete jury is
+  // unscored; rule checks remain inspectable as separate evidence.
   let spread = 0;
   for (const a of answered) {
-    const scores = perAnswer.get(a.id) ?? [];
-    const jury = scores.length ? scores.reduce((s, v) => s + v, 0) / scores.length : null;
+    const checks = ruleRate(a.checks);
+    const redLine = a.checks.some((check) => check.redLine && !check.passed);
+    const ratings = perAnswer.get(a.id) ?? [];
+    const scores = ratings.flatMap((rating) => {
+      const quality = answerQuality(rating.dims, checks, redLine);
+      return quality === null ? [] : [quality];
+    });
+    const jury = ratings.length ? ratings.reduce((sum, rating) => sum + rating.overall, 0) / ratings.length : null;
     if (scores.length > 1) spread = Math.max(spread, Math.max(...scores) - Math.min(...scores));
-    const rate = ruleRate(a.checks);
-    let composite = jury === null ? rate * 100 : 0.25 * rate * 100 + 0.75 * jury;
-    if (a.checks.some((c) => c.redLine && !c.passed)) composite = Math.min(composite, 30);
+    const composite = scores.length ? scores.reduce((sum, score) => sum + score, 0) / scores.length : null;
     await q(`update answers set jury_score = $2, composite = $3 where id = $1`, [a.id, jury, composite]);
   }
 
@@ -430,6 +464,7 @@ async function playEvaluationRound(
     if (question.priority > 0 && question.runs === 0) reasons.push('你出的题');
     if (spread >= settings.reviewDisagreement) reasons.push(`裁判分歧 ${Math.round(spread)} 分`);
     if (played.some((p) => !p.ok)) reasons.push('有选手出错');
+    if (answered.some((answer) => !perAnswer.get(answer.id)?.length)) reasons.push('有回答缺裁判评分');
     // Random spot checks only while the queue is short, so a backlog never buries the rounds that matter.
     const pending = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
     if (!reasons.length && (pending?.n ?? 0) < 20 && Math.random() < settings.reviewRandomRate) reasons.push('随机抽查');

@@ -1,13 +1,14 @@
 // Defaults for the first seed and the loop. Contestants and judges can be changed later on the pages;
 // these only fill an empty database.
 
+import { ANSWER_MODELS, DEEPSEEK_FLASH, HY4_FLASH, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
 import type { Depth } from './providers';
 
 // The live Lio. JT moved it from Qwen 3.8 Flash (no thinking) to DeepSeek Flash with thinking "low" on 2026-12-03:
 // the lab had it at 94 points against 79 for Qwen Flash, for 1.2 s and CNY 0.005 more a reply. The contestant id
 // stays 'lio-flash' (prompt variants and harness tests hang off it); the Qwen Flash history moved to OLD_LIVE_ID.
 export const LIVE_ID = 'lio-flash';
-export const PRODUCTION_MODEL = 'deepseek/deepseek-flash';
+export const PRODUCTION_MODEL = DEEPSEEK_FLASH;
 export const PRODUCTION_DEPTH: Depth = 'low';
 export const LIVE_LABEL = '现役 Lio（DeepSeek Flash，思考 low）';
 export const OLD_LIVE_ID = 'ref-qwen-flash';
@@ -28,23 +29,12 @@ export type ContestantSeed = {
   protected?: boolean;
 };
 
-export const HUNYUAN_MODEL = 'hunyuan/hy4-flash';
-export const KIMI_MODEL = 'moonshot/kimi-k2.6';
-const QWEN_MODEL = 'dashscope/qwen4-max';
-const DOUBAO_MODEL = 'volcengine/doubao-seed-2-1-pro';
-const DEEPSEEK_REVIEW_MODEL = 'deepseek/deepseek-v4-pro';
+export const HUNYUAN_MODEL = HY4_FLASH;
 
-// prod: the model Lio runs on today; its prompt is what the loop evolves.
-// ref: other models with the same baseline prompt, to show the ceiling and supply good examples.
-// Historical contestants remain visible; only the approved five vendors can run.
 export const DEFAULT_CONTESTANTS: ContestantSeed[] = [
   { id: LIVE_ID, label: LIVE_LABEL, model: PRODUCTION_MODEL, thinking: true, depth: PRODUCTION_DEPTH, grp: 'prod', protected: true },
-  { id: OLD_LIVE_ID, label: OLD_LIVE_LABEL, model: 'dashscope/qwen3.8-flash', thinking: false, grp: 'ref' },
-  { id: 'ref-qwen-max', label: '千问 4 Max', model: QWEN_MODEL, thinking: false, grp: 'ref' },
-  { id: 'ref-deepseek-pro', label: 'DeepSeek V4 Pro', model: 'deepseek/deepseek-v4-pro', thinking: false, grp: 'ref' },
-  { id: 'ref-doubao-pro', label: '豆包 Seed 2.1 Pro', model: DOUBAO_MODEL, thinking: false, grp: 'ref' },
+  { id: OLD_LIVE_ID, label: '千问 3.8 Flash（不思考）', model: QWEN_FLASH, thinking: false, grp: 'ref' },
   { id: 'ref-hunyuan-hy4-flash', label: '腾讯混元 Hy4 Flash', model: HUNYUAN_MODEL, thinking: false, depth: 'off', grp: 'ref' },
-  { id: 'ref-kimi-k26', label: 'Kimi K2.6', model: KIMI_MODEL, thinking: false, depth: 'off', grp: 'ref' },
 ];
 
 export const DEFAULT_SETTINGS = {
@@ -52,15 +42,15 @@ export const DEFAULT_SETTINGS = {
   // The jury pool. Each round draws judgesPerRound of them from different providers, and a judge never scores
   // an answer from its own provider, so every provider both answers and judges the others.
   // Prioritize judges that can score the live DeepSeek baseline. DeepSeek can still judge other vendors.
-  judges: [QWEN_MODEL, DOUBAO_MODEL, HUNYUAN_MODEL, KIMI_MODEL, DEEPSEEK_REVIEW_MODEL],
+  judges: [...JUDGE_MODELS],
   judgesPerRound: 3,
   // Reference contestants per round (the production group always plays); the ones that played least go first.
   refPerRound: 6,
   // Format and thinking-depth trials (lib/trials.ts) per round, least-played first; each brings its baseline along.
   trialPerRound: 3,
   // Who writes new questions and who proposes prompt changes; each call takes the next one in turn.
-  generators: [QWEN_MODEL, DOUBAO_MODEL, PRODUCTION_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
-  reflectors: [QWEN_MODEL, DEEPSEEK_REVIEW_MODEL, DOUBAO_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
+  generators: [...ANSWER_MODELS],
+  reflectors: [...ANSWER_MODELS],
   dailyCallLimit: 1000, // per model per day (Asia/Shanghai)
   // The production model plays every round with every production prompt variant and harness test (often ten or
   // more answers a round), so the shared limit ran out by early morning and the live Lio stopped playing for the
@@ -76,9 +66,9 @@ export const DEFAULT_SETTINGS = {
   reviewRandomRate: 0.1,
   // Harness reports: analysts (three from different vendors) each propose changes from the evidence pack;
   // one synthesizer, from another vendor when possible, merges them into the report.
-  analysts: [QWEN_MODEL, DEEPSEEK_REVIEW_MODEL, DOUBAO_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
+  analysts: [...ANSWER_MODELS],
   analystsPerReport: 3,
-  synthesizers: [QWEN_MODEL, DOUBAO_MODEL, DEEPSEEK_REVIEW_MODEL, HUNYUAN_MODEL, KIMI_MODEL],
+  synthesizers: [...ANSWER_MODELS],
   harnessEvery: 40, // write a harness report every N rounds
   harnessWindow: 150, // the evidence pack covers the last N finished rounds
   harnessTestRounds: 20, // a prompt-block test stops after this many rounds paired with the live prompt

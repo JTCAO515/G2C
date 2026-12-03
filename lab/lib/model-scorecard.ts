@@ -1,7 +1,9 @@
-export const JURY_WEIGHTS = { accuracy: 32, task: 24, concrete: 17, reading: 11, format: 10, followup: 6 };
-export const MODEL_WEIGHTS = { quality: 55, reliability: 20, speed: 15, cost: 10 };
+export const JURY_WEIGHTS = { accuracy: 45, task: 20, concrete: 13, reading: 8, format: 8, followup: 6 };
+export const MODEL_WEIGHTS = { quality: 75, reliability: 20, speed: 3, cost: 2 };
 export const SCORECARD_LIMITS = {
   independentQuestions: 20,
+  maxErrorRate: 0.05,
+  maxAccuracyDrop: 0.1,
   comparisonCoverage: 0.7,
   measurementCoverage: 0.7,
   firstSeconds: [1, 8],
@@ -33,7 +35,7 @@ export function answerQuality(dims: Record<string, number> | null, rules: number
   return redLine ? Math.min(30, quality) : quality;
 }
 
-function percentile95(values: number[]): number | null {
+export function percentile95(values: number[]): number | null {
   if (!values.length) return null;
   return [...values].sort((a, b) => a - b)[Math.ceil(values.length * 0.95) - 1];
 }
@@ -42,7 +44,7 @@ const sum = (values: number[]) => values.reduce((total, value) => total + value,
 const mean = (values: number[]) => values.length ? sum(values) / values.length : null;
 const present = (value: number | null): value is number => value !== null;
 
-function gradeLower(value: number, [best, worst]: readonly [number, number]) {
+export function gradeLower(value: number, [best, worst]: readonly [number, number]) {
   return Math.max(0, Math.min(100, 100 * (worst - value) / (worst - best)));
 }
 
@@ -92,6 +94,7 @@ export function summarizeModel(observations: Observation[]) {
   if (distinctSuccessful && comparisons.length / distinctSuccessful < SCORECARD_LIMITS.comparisonCoverage) reasons.push('配对覆盖不足');
   if (speed === null) reasons.push('耗时数据不足');
   if (costScore === null) reasons.push('费用数据不足');
+  if (attempts && failed / attempts > SCORECARD_LIMITS.maxErrorRate) reasons.push('错误率高于 5%');
   if (redLines > 0) reasons.push('存在红线失败');
   const score = !reasons.length && quality !== null && reliability !== null && speed !== null && costScore !== null
     ? (quality * MODEL_WEIGHTS.quality + reliability * MODEL_WEIGHTS.reliability

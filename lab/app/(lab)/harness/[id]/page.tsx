@@ -61,6 +61,12 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
         </div>
       )}
 
+      {report.evidence?.review && <section className="card matrix-example">
+        <h2>独立报告评审</h2>
+        <div className="small muted">{report.evidence.review.model} · {report.evidence.review.status === 'reviewed' ? '已取得评审回执' : '待复核'}</div>
+        <p>{report.evidence.review.summary}</p>
+      </section>}
+
       {report.summary && (
         <div className="card" style={{ fontSize: 15, lineHeight: 1.7 }}>{report.summary}</div>
       )}
@@ -97,6 +103,7 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
       {items.length > 0 && <h2>建议（{items.length} 条，采纳 {adopted}）</h2>}
       <div className="grid" style={{ gap: 14 }}>
         {items.map((item) => {
+          const independentReview = report.evidence?.review?.items.find((entry) => entry.id === item.id);
           const decision = DECISIONS.find((d) => d[0] === item.decision);
           const block = item.change?.block ? harnessMap.prompt_blocks.find((b) => b.name === item.change?.block) : undefined;
           return (
@@ -163,6 +170,10 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
                 </div>
               )}
               {item.expected && <div className="small"><span className="muted">预期　</span>{item.expected}</div>}
+              {independentReview && <div className="notice small">
+                <strong>{({ supported: '证据支持', needs_evidence: '需补证据', contradicted: '证据矛盾' })[independentReview.verdict]}</strong>
+                <div>{independentReview.finding}</div><div>评委建议复验　{independentReview.nextTest}</div>
+              </div>}
               {item.risk && <div className="small"><span className="muted">风险　</span>{item.risk}</div>}
               {item.test && <div className="small"><span className="muted">验证　</span>{item.test}</div>}
               <div className="small">

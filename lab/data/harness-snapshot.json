@@ -1,6 +1,6 @@
 {
- "source_commit": "55f04c7b7e8825be34ee877a9fa7ec805689e2a2",
- "map_commit": "55f04c7b7e8825be34ee877a9fa7ec805689e2a2",
+ "source_commit": "9964d47fed727bcc3a262f4261654199b77b9fad",
+ "map_commit": "9964d47fed727bcc3a262f4261654199b77b9fad",
  "prompt_file": "backend/message/cj_message/lio_prompt.py",
  "prompt_blocks": [
   {
@@ -312,7 +312,7 @@
   {
    "id": "model",
    "name": "模型与调用",
-   "what": "The production model (DashScope qwen flash, no thinking), its provider wrapper, timeouts and worker concurrency. Model routing would live here.",
+   "what": "The configurable G2C model, its provider wrapper, timeouts and worker concurrency. Model routing would live here.",
    "files": [
     "backend/agent/cj_agent/provider.py",
     "backend/agent/cj_agent/worker.py",

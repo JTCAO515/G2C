@@ -149,7 +149,7 @@ function llmClassifier(model: string) {
   return async (history: Turn[], message: string): Promise<Decision> => {
     const transcript = history.map((t) => `${t.role === 'user' ? 'Traveler' : 'Lio'}: ${t.content}`).join('\n');
     const reply = await callModel({
-      model, thinking: false, purpose: 'judge', maxOutputTokens: 200, timeoutMs: 60_000,
+      model, thinking: false, purpose: 'classify', maxOutputTokens: 200, timeoutMs: 60_000,
       system: llmSystem(),
       messages: [{ role: 'user', content: (transcript ? `Earlier turns:\n${transcript}\n\n` : '') + `Last traveler message:\n${message}` }],
     });
@@ -168,12 +168,12 @@ export const CLASSIFIERS: ClassifierDef[] = [
   {
     id: 'tongyi-intent', name: '通义意图理解 tongyi-intent-detect-v3', kind: 'decision', model: 'dashscope/tongyi-intent-detect-v3', vendor: 'dashscope',
     note: '百炼意图模型，单字母标签模式；北京端点，与 Lio 同一家',
-    ready: () => !!process.env.DASHSCOPE_API_KEY, run: (h, m) => runTongyi(h, m),
+    ready: () => false, run: (h, m) => runTongyi(h, m),
   },
   {
     id: 'qwen4-max', name: '千问 4 Max 当分类器', kind: 'llm', model: 'dashscope/qwen4-max', vendor: 'dashscope',
     note: '不用决策模型：主模型自己判，相当于产品现在的 intake 做法',
-    ready: () => !!process.env.DASHSCOPE_API_KEY, run: llmClassifier('dashscope/qwen4-max'),
+    ready: () => false, run: llmClassifier('dashscope/qwen4-max'),
   },
   {
     id: 'qwen-flash', name: '千问 3.8 Flash 当分类器', kind: 'llm', model: 'dashscope/qwen3.8-flash', vendor: 'dashscope',

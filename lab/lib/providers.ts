@@ -1,7 +1,10 @@
 // Provider adapters. The active roster is enforced before a model can be called.
 // A model is written "<provider>/<model id as that provider names it>", e.g. "deepseek/deepseek-v4-pro".
+import { createGoogleGenerativeAI } from '@ai-sdk/google';
+import { createOpenAI } from '@ai-sdk/openai';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import type { JSONValue, LanguageModel } from 'ai';
+import { QWEN_FLASH, canAnswer, canJudge } from './model-policy.ts';
 
 export type ProviderId = 'dashscope' | 'deepseek' | 'volcengine' | 'zhipu' | 'openai' | 'google' | 'hunyuan' | 'moonshot';
 
@@ -119,14 +122,14 @@ export function splitModel(model: string): { provider: Provider | undefined; id:
 }
 
 function key(p: Provider): string | undefined {
-  return process.env[p.keyEnv];
+  return process.env[p.keyEnv] || (p.id === 'google' ? process.env.GEMINI_API_KEY : undefined);
 }
 
-export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['dashscope', 'deepseek', 'volcengine', 'hunyuan', 'moonshot'];
+export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['dashscope', 'deepseek', 'hunyuan', 'moonshot', 'google', 'openai'];
 
 export function modelAllowed(model: string): boolean {
   const { provider, id } = splitModel(model);
-  return !!id && !!provider && ACTIVE_PROVIDERS.includes(provider.id);
+  return !!id && !!provider && (canAnswer(model) || canJudge(model));
 }
 
 export function providerReady(model: string): boolean {
@@ -143,8 +146,13 @@ type Reasoning = 'provider-default' | 'low' | 'medium' | 'high';
 /** The model object for one call, the shared reasoning option for providers that understand it, and how many extra
  * output tokens to allow for reasoning (OpenAI counts reasoning tokens against max_output_tokens). */
 /** The thinking fields an OpenAI-compatible provider gets in its request body, or none for the model default. */
-export function thinkingFields(providerId: ProviderId, thinking: boolean | undefined, depth?: Depth | null): Record<string, unknown> {
+export function thinkingFields(providerId: ProviderId, thinking: boolean | undefined, depth?: Depth | null, model?: string): Record<string, unknown> {
   const provider = PROVIDERS[providerId];
+  if (model === QWEN_FLASH) {
+    if (depth === 'off' || thinking === false && !depth) return { enable_thinking: false };
+    if (depth) return { enable_thinking: true, preserve_thinking: false, reasoning_effort: depth === 'high' ? 'xhigh' : depth };
+    if (thinking) return { enable_thinking: true, preserve_thinking: false };
+  }
   if (depth && provider.depthBody) return provider.depthBody(depth);
   const on = depth ? depth !== 'off' : thinking;
   return on === undefined || !provider.thinkingBody ? {} : provider.thinkingBody(on);
@@ -156,6 +164,7 @@ type Options = Record<string, Record<string, JSONValue>>;
 export function thinkingMode(model: string, thinking: boolean, depth: Depth | null): string {
   const { provider } = splitModel(model);
   if (!provider) return depth ? DEPTHS[depth] : thinking ? '思考' : '不思考';
+  if (model === QWEN_FLASH && depth && depth !== 'off') return `思考 ${depth === 'high' ? 'xhigh' : depth}`;
   if (depth) return provider.depthNames?.[depth] ?? DEPTHS[depth];
   if (thinking) return provider.id === 'openai' ? '推理 high' : '思考（默认档）';
   return provider.offMeans ?? '默认';
@@ -169,10 +178,36 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
   const apiKey = key(provider);
   if (!apiKey) throw new Error(`${provider.name} 没有配置 ${provider.keyEnv}`);
   const baseURL = process.env[provider.baseEnv] || provider.defaultBase;
+  if (provider.id === 'openai') {
+    // GPT-6.x always reasons (its lowest effort is "low"), and the reasoning tokens come out of the same output
+    // budget: with a 2,048-token answer budget the reasoning used it all and the reply came back empty. "Thinking
+    // off" is the lowest effort, and every call gets room for the reasoning on top of the answer.
+    // A depth wins over the on/off switch. GPT cannot switch reasoning off, so "off" is its lowest effort.
+    const reasoning: Reasoning = depth ? (depth === 'off' ? 'low' : depth)
+      : thinking === true ? 'high' : thinking === false ? 'low' : 'provider-default';
+    // With an effort set, the SDK also asks for "detailed" reasoning summaries, which OpenAI only gives verified
+    // organizations; the lab never shows them, so ask for none.
+    return {
+      model: createOpenAI({ apiKey, baseURL })(id), reasoning, providerOptions: { openai: { reasoningSummary: null } },
+      reasoningHeadroom: reasoning === 'high' ? 24_000 : reasoning === 'low' ? 6_000 : 12_000,
+    };
+  }
+  if (provider.id === 'google') {
+    // A depth is sent as Google's thinkingLevel (minimal / low / medium / high on 3.5 Flash and 4 Argon; minimal is
+    // its "no thinking", which may still reason a little on hard prompts). Without a depth the model keeps its
+    // default (3.5 Flash thinks about 1,000 tokens per reply), or "high" when thinking is on.
+    if (depth) {
+      return {
+        model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoningHeadroom: 0,
+        providerOptions: { google: { thinkingConfig: { thinkingLevel: depth === 'off' ? 'minimal' : depth } } },
+      };
+    }
+    return { model: createGoogleGenerativeAI({ apiKey, baseURL })(id), reasoning: thinking ? 'high' : 'provider-default', reasoningHeadroom: 0 };
+  }
   // K3 and the Code line use their model defaults in this Lab. K2.6
   // takes the legacy thinking toggle and is evaluated both ways.
   const fields = provider.id === 'moonshot' && id !== 'kimi-k2.6'
-    ? {} : thinkingFields(provider.id, thinking, depth);
+    ? {} : thinkingFields(provider.id, thinking, depth, model);
   const compatible = createOpenAICompatible({
     name: provider.id,
     baseURL,

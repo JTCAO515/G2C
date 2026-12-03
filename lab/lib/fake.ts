@@ -1,7 +1,7 @@
 // Stand-in models for LAB_FAKE_MODELS=1: they return replies of the right shape so the whole loop and every
 // page can be exercised without keys or cost. The content is filler and the scores are random; nothing
 // produced in this mode says anything about real model quality.
-export type Purpose = 'answer' | 'judge' | 'generate' | 'reflect' | 'analyze' | 'synthesize';
+export type Purpose = 'answer' | 'judge' | 'generate' | 'reflect' | 'analyze' | 'synthesize' | 'classify' | 'report_review';
 
 type AnswerContext = { locale: string; scenario: string; turns: string[]; turnIndex: number; checks: any; model: string };
 
@@ -68,6 +68,13 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
     });
   }
   if (input.purpose === 'analyze') return JSON.stringify(analyze(JSON.stringify(input.messages)));
+  if (input.purpose === 'report_review') return JSON.stringify({
+    summary: '（示意）逐条核对题目、改动和验收。去 G2C 复验工具证据和事实边界。',
+    items: (ctx.itemIds ?? []).map((id: string) => ({
+      id, verdict: 'needs_evidence', finding: '（示意）对照例说明问题，但尚无独立产品验收。',
+      nextTest: '（示意）同题盲评基线，再加一条事实缺失反例，逐项记录准确性。',
+    })),
+  });
   if (input.purpose === 'synthesize') {
     // Like the real synthesizer: cite proposals by id and leave change and target to the drafts.
     const proposals = (ctx.numbered ?? []).flatMap((d: { proposals: any[] }) => d.proposals);

@@ -1,5 +1,6 @@
 import { getSettings, q, sourceCommit } from '@/lib/db';
 import { LIVE_ID, callLimit } from '@/lib/config';
+import { canAnswer, canJudge, REPORT_REVIEWER } from '@/lib/model-policy';
 import { MODEL_CATALOG, catalogModelStatus } from '@/lib/model-catalog';
 import { runtimeStatus } from '@/lib/runtime-status';
 import { splitModel, thinkingMode, type Depth } from '@/lib/providers';
@@ -67,10 +68,11 @@ export default async function SettingsPage() {
                   ...(seats.some((seat) => seat.id === LIVE_ID) ? ['现役答题'] : []),
                   ...(seats.some((seat) => seat.grp === 'ref') ? ['参照答题'] : []),
                   ...(seats.some((seat) => seat.grp === 'trial') ? ['思考实测'] : []),
+                  ...(model === REPORT_REVIEWER ? ['独立报告评审'] : []),
                   ...roles.filter(([, models]) => models.includes(model)).map(([label]) => label),
                 ];
                 const configurations = [...new Set(seats.map((seat) => thinkingMode(model, seat.thinking, seat.depth)))];
-                const missing = entry ? catalogModelStatus(entry) : !provider.ready && !keys.fake ? '缺密钥' : null;
+                const missing = entry && canAnswer(model) ? catalogModelStatus(entry) : !provider.ready && !keys.fake ? '缺密钥' : null;
                 return (
                   <tr key={model}>
                     <td><strong>{entry?.name ?? splitModel(model).id}</strong><div className="small muted"><code>{model}</code></div></td>
@@ -78,7 +80,7 @@ export default async function SettingsPage() {
                     <td>
                       {active.active?.models.includes(model) && <span className="tag good">执行中</span>}
                       {missing && <span className="tag warn">{missing}</span>}
-                      <div className="small">{enabled.join(' · ') || (model.endsWith('tongyi-intent-detect-v3') ? '意图识别专用' : '实验候选')}</div>
+                      <div className="small">{enabled.join(' · ') || (canJudge(model) ? '仅裁判' : canAnswer(model) ? '实验候选' : '不参加本轮')}</div>
                     </td>
                     <td className="small">{configurations.join(' · ') ||
                       (entry?.depth ? thinkingMode(model, entry.depth !== 'off', entry.depth) : '供应商默认')}
@@ -94,7 +96,7 @@ export default async function SettingsPage() {
 
       <h2>运行参数</h2>
       <form action={updateSettings} className="card grid" style={{ gap: 10 }}>
-        <label className="field">裁判池（每行一个；每轮从不同厂商里随机抽几位，裁判不给同厂商的回答打分）<textarea name="judges" defaultValue={settings.judges.join('\n')} style={{ minHeight: 140 }} /></label>
+        <label className="field">裁判池（每行一个；每轮从不同厂商里随机抽几位，裁判不给同厂商的回答打分）<textarea name="judges" readOnly defaultValue={settings.judges.join('\n')} style={{ minHeight: 140 }} /></label>
         <label className="field">出题模型（轮流）<textarea name="generators" defaultValue={settings.generators.join('\n')} /></label>
         <label className="field">反思模型（改提示词，轮流）<textarea name="reflectors" defaultValue={settings.reflectors.join('\n')} /></label>
         <div className="row">

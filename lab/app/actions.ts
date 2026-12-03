@@ -10,7 +10,7 @@ import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/
 import { evolve, generateQuestions, pickJudges, tick } from '@/lib/engine';
 import { queueMatrix } from '@/lib/matrix';
 import { queueManualPrompt, requestHarnessReport } from '@/lib/harness';
-import { modelAllowed } from '@/lib/providers';
+import { canAnswer } from '@/lib/model-policy';
 import { BUILTIN_BATCHES, validateBatch } from '@/lib/question-import';
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim();
@@ -203,7 +203,7 @@ export async function recommendContestant(form: FormData) {
 export async function addContestant(form: FormData) {
   await requireAuth();
   const model = text(form, 'model');
-  if (!modelAllowed(model) || !/^[a-z0-9-]+\/[A-Za-z0-9._:-]+$/.test(model)) redirect('/contestants?error=model');
+  if (!canAnswer(model) || !/^[a-z0-9-]+\/[A-Za-z0-9._:-]+$/.test(model)) redirect('/contestants?error=model');
   const promptId = text(form, 'prompt_id') || 'p-baseline';
   await q(`insert into contestants (id, label, model, thinking, prompt_id, grp) values ($1,$2,$3,$4,$5,$6)`,
     [newId('c'), text(form, 'label') || model, model, form.get('thinking') === 'on', promptId, text(form, 'grp') === 'prod' ? 'prod' : 'ref']);

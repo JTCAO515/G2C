@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { matrixEvidence, matrixVerdict, readMatrix } from '@/lib/matrix';
+import { benchmarkConclusion, matrixEvidence, matrixVerdict, readMatrix } from '@/lib/matrix';
 import { costCny } from '@/lib/pricing';
 import { thinkingMode } from '@/lib/providers';
 import { runMatrixNow } from '../../../../actions';
@@ -16,7 +16,9 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
   const { id } = await params;
   const matrix = await readMatrix(id);
   if (!matrix) notFound();
-  const { rounds, answers, pairs, anchorModel } = await matrixEvidence(matrix);
+  const evidence = await matrixEvidence(matrix);
+  const { rounds, answers, pairs, anchorModel } = evidence;
+  const conclusion = benchmarkConclusion(matrix, evidence);
   const observed = new Map(pairs.map((pair) => [`${pair.cell_id}/${pair.kind}`, pair]));
   const byModel = [...new Set(matrix.cells.map((cell) => cell.model))];
   const finished = rounds.filter((round) => round.status === 'matrix_done' || round.status === 'matrix_failed').length;
@@ -28,7 +30,7 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
       <h1>同题 Harness 实测报告</h1>
       <div className="card">
         <strong>{matrix.hypothesis}</strong>
-        <p>{matrix.question.turns.join(' → ')}</p>
+        <p>{matrix.suite ? `固定题集 ${matrix.suite.questions.length} 道，中英和多轮分布已固定，提示词快照 ${matrix.sourceCommit.slice(0, 8)}。` : matrix.question.turns.join(' → ')}</p>
         <div className="actions">
           <span className="tag">{STATUS[matrix.state]} · {finished}/{matrix.repeats} 轮</span>
           <span className={`tag ${matrix.fake ? 'warn' : 'accent'}`}>{matrix.fake ? '假模型' : '真模型实验'}</span>
@@ -41,6 +43,33 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
         {matrix.message && <p className="small muted" role="status">{matrix.message}</p>}
         <p className="small muted">改善门槛 +{matrix.minimumDelta} 分，同时要求准确性平均下降不超过 0.1 分且无红线失败。结论覆盖本题和参测型号。</p>
       </div>
+
+      {conclusion && <section className="matrix-summary">
+        <h2>选型结论</h2>
+        <p className="small muted">
+          综合分为质量 75%、成功率 20%、响应 3%、费用 2%。质量优先准确性，配对至少要两位共同裁判。
+          共同裁判对准确性均分达到 3/4 的回答计入「评委判准确」。
+        </p>
+        <p>
+          {conclusion.winner ? `本轮推荐：${conclusion.winner.cell.name} · ${fmt(conclusion.winner.score, 1)} 分`
+            : matrix.state === 'done' ? '可比样本或护栏未全部通过，暂无最终推荐。' : '评测进行中，数据覆盖后再判定。'}
+        </p>
+        <table>
+          <thead><tr><th>配置</th><th className="num">完整配对</th><th className="num">质量分</th><th className="num">评委判准确</th>
+            <th className="num">错误率</th><th className="num">完成 P95</th><th className="num">单次费用</th><th className="num">综合分</th></tr></thead>
+          <tbody>{conclusion.rows.map((row) => (
+            <tr key={row.cell.id}>
+              <td>{row.cell.name} · {matrix.variants.find((variant) => variant.key === row.cell.variant)?.title}</td>
+              <td className="num">{row.paired}/{matrix.repeats}</td><td className="num">{fmt(row.quality, 1)}</td>
+              <td className="num">{row.accuracy === null ? '—' : `${fmt(row.accuracy * 100, 1)}%`}</td>
+              <td className="num">{row.errorRate === null ? '—' : `${fmt(row.errorRate * 100, 1)}%`}</td>
+              <td className="num">{row.turn === null ? '—' : `${fmt(row.turn / 1000, 1)} 秒`}</td>
+              <td className="num">{row.cost === null ? '—' : `¥${row.cost.toFixed(4)}`}</td>
+              <td className="num">{row.disqualified ? '未过护栏' : fmt(row.score, 1)}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+      </section>}
 
       <h2>各模型实测</h2>
       <p className="small muted">同模型分差测改法带来的变化。跨模型分差使用相同改法，并和 {anchorModel} 的共同裁判分对照。</p>
@@ -57,7 +86,7 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
               const costs = replies.flatMap((answer) => {
                 if (answer.input_tokens === null || answer.output_tokens === null) return [];
                 const price = costCny(cell.model, answer.input_tokens, answer.output_tokens, answer.cached_tokens ?? 0);
-                return price === null ? [] : [price / matrix.question.turns.length];
+                return price === null ? [] : [price / (answer.turns ?? matrix.question.turns.length)];
               });
               const mean = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
               const speed = mean(timings);
@@ -83,10 +112,12 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
       </div>
 
       {matrix.rounds.map((roundId, index) => {
+        const testedQuestion = matrix.suite?.questions[index] ?? matrix.question;
         const round = rounds.find((item) => item.id === roundId);
         return (
           <section className="matrix-example" key={roundId}>
             <h2>第 {index + 1} 轮原答</h2>
+            {matrix.suite && <p className="small">{testedQuestion.turns.join(' → ')}</p>}
             {round && <Link href={`/rounds/${roundId}?reveal=1`}>打开完整问答和裁判理由</Link>}
             {round?.error && <p className="notice">{round.error}</p>}
             {byModel.map((model) => (
@@ -118,7 +149,7 @@ export default async function MatrixReport({ params }: { params: Promise<{ id: s
           <span className="small muted">{variant.change?.block} · {variant.change?.kind === 'prompt_append' ? '追加' : '替换整块'}</span>
           <pre className="prompt">{variant.change?.new_text}</pre>
           {variant.before && <details><summary>修改前原文</summary><pre className="prompt">{variant.before}</pre></details>}
-          {matrix.state === 'done' && <p className="small">
+          {matrix.state === 'done' && !matrix.suite && <p className="small">
             <Link href={`/harness/compare?from=${id}&use=${variant.key}`}>以这条改法为基线开下一轮</Link>
           </p>}
         </section>

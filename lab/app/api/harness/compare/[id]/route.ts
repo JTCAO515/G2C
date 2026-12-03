@@ -1,6 +1,6 @@
 import { isSignedIn } from '@/lib/auth';
 import { harnessMap } from '@/lib/harness';
-import { matrixEvidence, matrixVerdict, readMatrix } from '@/lib/matrix';
+import { benchmarkConclusion, matrixEvidence, matrixVerdict, readMatrix } from '@/lib/matrix';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,7 +9,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const matrix = await readMatrix(id);
   if (!matrix) return new Response('not found', { status: 404 });
-  const { rounds, answers, pairs, anchorModel } = await matrixEvidence(matrix);
+  const evidence = await matrixEvidence(matrix);
+  const { rounds, answers, pairs, anchorModel } = evidence;
+  const conclusion = benchmarkConclusion(matrix, evidence);
   const observations = matrix.cells.map((cell) => {
     const comparison = pairs.find((pair) => pair.cell_id === cell.id && pair.kind === 'harness');
     const modelComparison = pairs.find((pair) => pair.cell_id === cell.id && pair.kind === 'model');
@@ -32,6 +34,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     answers,
     observations,
     crossModelAnchor: anchorModel,
+    conclusion,
     verification,
     productValidation: 'unrun',
   }, null, 2) : [
@@ -59,6 +62,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     '',
     '## 给 Codex / Claude Code 的复验说明',
     ...verification.map((line) => `- ${line}`),
+    ...(conclusion ? ['', '## 选型状态', conclusion.winner ? `推荐 ${conclusion.winner.cell.name}` : '暂无最终推荐。'] : []),
   ].join('\n');
   return new Response(body, {
     headers: { 'content-type': structured ? 'application/json; charset=utf-8' : 'text/markdown; charset=utf-8', 'cache-control': 'no-store' },

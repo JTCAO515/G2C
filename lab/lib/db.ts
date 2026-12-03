@@ -8,7 +8,7 @@ import {
   DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
 } from './config';
 import { formatVariants, trialSeeds } from './trials';
-import { ACTIVE_PROVIDERS, modelAllowed } from './providers';
+import { ANSWER_MODELS, JUDGE_MODELS, canAnswer } from './model-policy';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -183,7 +183,7 @@ async function seedCurrentRoster() {
     );
   }
   await raw(`update contestants set enabled = false where enabled
-    and split_part(model, '/', 1) <> all($1::text[])`, [ACTIVE_PROVIDERS]);
+    and model <> all($1::text[])`, [ANSWER_MODELS]);
 }
 
 async function seed() {
@@ -316,12 +316,10 @@ async function seedTrials() {
 export async function getSettings(): Promise<Settings> {
   const row = await one<{ value: Partial<Settings> }>(`select value from settings where key = 'main'`);
   const settings = { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
-  for (const role of ['judges', 'generators', 'reflectors', 'analysts', 'synthesizers'] as const) {
-    const configured = settings[role].filter(modelAllowed);
-    const newVendors = DEFAULT_SETTINGS[role].filter((model) =>
-      (role === 'judges' || model.startsWith('hunyuan/') || model.startsWith('moonshot/'))
-      && !configured.some((existing) => existing.split('/')[0] === model.split('/')[0]));
-    settings[role] = configured.length ? [...configured, ...newVendors] : DEFAULT_SETTINGS[role];
+  settings.judges = [...JUDGE_MODELS];
+  for (const role of ['generators', 'reflectors', 'analysts', 'synthesizers'] as const) {
+    const configured = settings[role].filter(canAnswer);
+    settings[role] = configured.length ? configured : DEFAULT_SETTINGS[role];
   }
   return settings;
 }

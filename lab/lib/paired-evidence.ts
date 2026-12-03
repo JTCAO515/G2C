@@ -1,3 +1,5 @@
+import { JURY_WEIGHTS } from './model-scorecard.ts';
+
 // Both queries bind a to the experiment answer and b to its same-round baseline.
 // Use only judges who scored both answers on the same dimensions. The round's
 // stored composites can have different juries, or consist of code checks alone.
@@ -14,7 +16,7 @@ export const MATCHED_JURY = `
       from shared s cross join lateral jsonb_each_text(s.tdims) d
       group by d.key
     )
-    select avg(trial) as tj, avg(baseline) as bj,
+    select avg(trial) as tj, avg(baseline) as bj, count(*)::int as judge_count,
       (select jsonb_object_agg(key, trial) from dimensions) as tdims,
       (select jsonb_object_agg(key, baseline) from dimensions) as bdims
     from shared
@@ -27,6 +29,17 @@ function pairedComposite(answer: 'a' | 'b', jury: 'tj' | 'bj') {
 }
 
 export const PAIRED_SCORES = `${pairedComposite('a', 'tj')} as tc, ${pairedComposite('b', 'bj')} as bc`;
+
+// Full-rubric quality, used by the versioned three-model benchmark.
+function weightedQuality(answer: 'a' | 'b', dims: 'tdims' | 'bdims') {
+  const weighted = Object.entries(JURY_WEIGHTS).map(([key, weight]) =>
+    `((jury.${dims}->>'${key}')::double precision - 1) / 3.0 * ${weight}`).join(' + ');
+  const score = `(0.8 * (${weighted}) + 20 * ${answer}.rule_rate)`;
+  return `case when ${score} is null then null
+    when ${answer}.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb then least(${score}, 30) else ${score} end`;
+}
+
+export const QUALITY_PAIR_SCORES = `${weightedQuality('a', 'tdims')} as tc, ${weightedQuality('b', 'bdims')} as bc`;
 
 export const FINISHED_PAIR = `r.status = 'done'
   and a.error is null and b.error is null
