@@ -264,7 +264,7 @@
 - attraction/history · main · 分数 48 · 思明区
 - 高德：名称一致（胡里山炮台，曾厝垵路2号，24.429475,118.106383）
 - 简介：走上胡里山的海边旧址，从石墙边看厦门海岸。 / Walk the coastal heritage site for views of the Xiamen waterfront.
-- 开放时间：冬令时10月8日至次年5月31日，日间08:00–17:30，17:15停售及停止入园。夜游按公告另购票。
+- 开放时间：—
 - 来源：https://zfgb.fujian.gov.cn/117
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：

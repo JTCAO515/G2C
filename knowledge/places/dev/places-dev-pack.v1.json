@@ -104435,6 +104435,70 @@
    }
   },
   {
+   "id": "pl_xm_gulong",
+   "city": "xiamen",
+   "category": "attraction",
+   "tier": "backup",
+   "name_zh": "古龙酱文化园",
+   "name_en": "Gulong Sauce Culture Park",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "同安区同集中路1666号古龙工业园内",
+   "address_en": "Gulong Industrial Park, 1666 Tongji Middle Road, Tong’an District",
+   "district_zh": "同安区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": []
+   },
+   "official_url": "https://gulongfoods.com/news_detail.aspx?CateID=20&NewsID=2025",
+   "sources": [
+    "https://gulongfoods.com/news_detail.aspx?CateID=20&NewsID=2025",
+    "https://www.gulongfoods.com/news_detail.aspx?CateID=20&NewsID=1538",
+    "https://jyt.fujian.gov.cn/xxgk/zfxxgkml/zcwj/202304/t20230406_6144849.htm",
+    "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx"
+   ],
+   "checked_on": "2026-12-03",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "experience",
+   "hours_zh": null,
+   "hours_source": null,
+   "ticket": {
+    "booking": null,
+    "passport_required": null,
+    "price_cny": null,
+    "closed_weekdays": null,
+    "booking_channel_zh": null,
+    "booking_url": null
+   },
+   "intro_short_zh": "在同安看晒场上的酱缸和闽南制酱工具。",
+   "intro_short_en": "See earthenware jars and traditional soy-sauce tools in Tong’an.",
+   "intro_long_zh": "从古龙酱文化园的展陈了解闽南传统制酱，再从木栈道看成排的晒酱缸。出发前问清当天展馆开放区域。",
+   "intro_long_en": "Learn how soy sauce was made in southern Fujian, then look out over rows of fermentation jars from the boardwalk. Check which areas are open that day.",
+   "visit_minutes": null,
+   "best_time_zh": null,
+   "location": {
+    "gcj02": {
+     "lat": 24.647071,
+     "lng": 118.142169
+    },
+    "amap_id": "B0FFFS32T3",
+    "amap_name": "古龙酱文化园",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_xm_hai_di_sm_tea",
    "city": "xiamen",
    "category": "shopping",
@@ -106231,6 +106295,66 @@
     },
     "amap_id": "B02500442P",
     "amap_name": "龙舟池",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_xm_lujiang_seaview",
+   "city": "xiamen",
+   "category": "food",
+   "tier": "main",
+   "name_zh": "鹭江宾馆观海餐厅",
+   "name_en": "Lujiang Harbourview Restaurant",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "鹭江道54号鹭江宾馆7层",
+   "address_en": null,
+   "district_zh": "思明区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": [
+     "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+    ]
+   },
+   "official_url": "https://www.lujiang-hotel.com/page-159544.html",
+   "sources": [
+    "https://www.lujiang-hotel.com/page-159544.html",
+    "https://www.fjdaily.com/app/content/2026-08/05/content_4308812.html"
+   ],
+   "checked_on": "2026-12-02",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "local_cuisine",
+   "hours_zh": null,
+   "hours_source": null,
+   "intro_short_zh": "在鹭江宾馆七楼吃闽菜，看对岸的鼓浪屿",
+   "intro_short_en": "Fujian cooking and views of Gulangyu from the seventh floor",
+   "intro_long_zh": "在鹭江宾馆七楼吃闽菜，看对岸的鼓浪屿。沿鹭江道走过来，进宾馆后上七楼即可到餐厅。",
+   "intro_long_en": "Take the lift to the seventh floor of Lujiang Hotel for a Fujian meal with a view across the water to Gulangyu.",
+   "cuisine_zh": "闽南菜",
+   "price_per_person_cny": null,
+   "english_menu": null,
+   "halal": null,
+   "vegetarian_friendly": null,
+   "reservation_needed": null,
+   "location": {
+    "gcj02": {
+     "lat": 24.453533,
+     "lng": 118.074674
+    },
+    "amap_id": "B0FFF67SE7",
+    "amap_name": "鹭江宾馆·观海餐厅",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },

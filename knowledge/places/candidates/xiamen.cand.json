@@ -2230,8 +2230,7 @@
         },
         "official_url": "https://www.glyylq.cn/article.php?id=1010",
         "sources": [
-          "https://www.glyylq.cn/article.php?id=1010",
-          "https://8gtower.glyylq.cn/article.php?id=1304"
+          "https://www.glyylq.cn/article.php?id=1010"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -2446,8 +2445,8 @@
         "intro_short_en": "Board at Heping Wharf for views of Kulangsu and Xiamen after dark.",
         "intro_long_zh": "从鹭江道的和平码头登船，沿水面看鼓浪屿、演武大桥和厦门岸线。票种会因船型和班次不同，认准船票上的码头和检票时间。",
         "intro_long_en": "Leave from Heping Wharf for views of Kulangsu and Yanwu Bridge. Check the pier and boarding time on your ticket, since sailings and boats vary.",
-        "booking": "required",
-        "booking_channel_zh": "屿见·厦门海上游官方渠道或和平码头",
+        "booking": null,
+        "booking_channel_zh": null,
         "duration_minutes": null,
         "language_support": null,
         "price_cny": null
@@ -4404,10 +4403,10 @@
           "Airport buses serve T3 and T4. Check the stop at the terminal you arrive at."
         ],
         "foreigner_tips_zh": [
-          "厦门计划转场至翔安机场。出发前向航司确认实际起降机场和航站楼，按电子机票上的机场名称导航。"
+          "翔安机场计划2026年底投用，届时高崎机场同步关闭。出发前向航司确认实际起降机场和航站楼，按电子机票上的机场名称导航。"
         ],
         "foreigner_tips_en": [
-          "Xiamen plans to switch to Xiang’an Airport. Confirm your airport and terminal with your airline and follow the airport name on your ticket."
+          "Xiang’an Airport is due to open at the end of 2026, when Gaoqi is set to close. Confirm your airport and terminal with your airline and follow the airport name on your ticket."
         ]
       },
       "external_signals": [],
@@ -4774,7 +4773,7 @@
     {
       "id": "pl_xm_gulong",
       "source_file": "C1/xiamen.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_xm_gulong",
         "city": "xiamen",
@@ -6265,15 +6264,14 @@
           "https://cif.mofcom.gov.cn/newsite/html/xiamen/html/24468935/2026/6/25/1782372232552.html",
           "https://zfgb.fj.gov.cn/10110",
           "https://wlt.fujian.gov.cn/zwgk/sjfb/cgcx/AJJQ/202601/P020260105588644254919.xlsx",
-          "https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf",
-          "https://weibo.com/2/detail/5352072477671482"
+          "https://www.xmta.org.cn/wp-content/uploads/2021/07/Guidelines-for-English-Translation-of-Public-Signs-Part-4-Tourist-Attractions.pdf"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
         "notes": null,
         "subcategory": "history",
-        "hours_zh": "冬令时10月8日至次年5月31日，日间08:00–17:30，17:15停售及停止入园。夜游按公告另购票。",
-        "hours_source": "https://weibo.com/2/detail/5352072477671482",
+        "hours_zh": null,
+        "hours_source": null,
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -8294,7 +8292,7 @@
     {
       "id": "pl_xm_lujiang_seaview",
       "source_file": "C8/xiamen-food.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_xm_lujiang_seaview",
         "city": "xiamen",
