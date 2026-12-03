@@ -239,6 +239,7 @@ class M4Supplier:
     reasoning_tokens:int
     wire_bound:int
     sse_bound:int
+    input_bound:int  # canonical request bytes; DeepSeek carries each tool round's thinking back
 
     def thinking(self):
         if self.strict_schema:return dict(enable_thinking=False)
@@ -247,10 +248,10 @@ class M4Supplier:
 
 M4_SUPPLIERS={
     'dashscope':M4Supplier('dashscope',M4_BASE,'dashscope.aliyuncs.com','/compatible-mode/v1/chat/completions',
-                           M4_MODEL,M4_REGION,True,0,327680,262144),
+                           M4_MODEL,M4_REGION,True,0,327680,262144,32768),
     # One SSE event per token, and thinking streams too: about 300 bytes per event.
     'deepseek':M4Supplier('deepseek',DEEPSEEK_BASE,'api.deepseek.com','/chat/completions',
-                          DEEPSEEK_MODEL,DEEPSEEK_REGION,False,DEEPSEEK_REASONING_TOKENS,4194304,4194304),
+                          DEEPSEEK_MODEL,DEEPSEEK_REGION,False,DEEPSEEK_REASONING_TOKENS,4194304,4194304,262144),
 }
 
 
@@ -316,8 +317,9 @@ def _deepseek_body(body,supplier):
     body.pop('parallel_tool_calls',None)
     messages=[dict(message) for message in body['messages']]
     for message in messages:
-        # DeepSeek returns 400 when a tool round's reasoning is missing.
-        if message.get('role')=='assistant' and message.get('tool_calls') and 'reasoning_content' not in message:
+        # With tools, DeepSeek wants reasoning_content on every earlier assistant message (400 otherwise);
+        # history answers and rounds without recorded thinking carry an empty one.
+        if message.get('role')=='assistant' and 'reasoning_content' not in message:
             message['reasoning_content']=''
     body['messages']=messages
     if 'tools' in body:
@@ -741,7 +743,7 @@ class MeteredDashScopeProvider:
                 raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
             body=_deepseek_body(body,self.supplier)
         raw=canonical(body)
-        if len(raw)>32768:raise ProviderFailed('bounded M4 model input required')
+        if len(raw)>self.supplier.input_bound:raise ProviderFailed('bounded M4 model input required')
         self.authorization.begin(attempt,'model',raw)
         # A durable INTENT remains after any crash/cancel/timeout, even before the
         # first byte. No implicit retry, alternate region or replacement attempt.

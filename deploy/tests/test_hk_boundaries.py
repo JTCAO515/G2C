@@ -221,7 +221,7 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
 
 
 def test_model_supplier_keys_are_optional_worker_only_secret_fields(tmp_path):
-    """#2299 option B: the DeepSeek switch and key enter only through the worker's owned secret file; absent
+    """#2299 option A: the DeepSeek switch and key enter only through the worker's owned secret file; absent
     stays DashScope; api.env refuses them; and neither may arrive through the container environment."""
     assert configuration.MODEL_SUPPLIER_KEYS=={'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'}
     for role in ('api','worker'):

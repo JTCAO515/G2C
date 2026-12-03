@@ -1,6 +1,7 @@
 """DeepSeek Flash for STREAM@2 answer turns only (#2299 option A), offline with synthetic SSE."""
 from contextlib import contextmanager
 from datetime import datetime, timezone
+import asyncio
 import json
 
 import pytest
@@ -8,8 +9,8 @@ import pytest
 from cj_agent.lio_intake_optional_schema import response_format as intake_format
 from cj_agent.provider import (
     DEEPSEEK_BASE, DEEPSEEK_MODEL, DEEPSEEK_REASONING_TOKENS, M4_BASE, M4_MODEL, M4_NATIVE_TURN_BUFFERED,
-    M4_NATIVE_TURN_PROFILE_V2, M4_NATIVE_TURN_STREAM, M4_TURN_FUNCTION_V2, _M4_REQUEST_SENT, DashScopeConfig,
-    MeteredDashScopeProvider, ProviderFailed, ProviderUnknown)
+    DEEPSEEK_REASONING_CHARS, M4_NATIVE_TURN_PROFILE_V2, M4_NATIVE_TURN_STREAM, M4_SUPPLIERS, M4_TURN_FUNCTION_V2,
+    _M4_REQUEST_SENT, DashScopeConfig, MeteredDashScopeProvider, ProviderFailed, ProviderUnknown, _m4_wire)
 from cj_usage.authorization_budget import AuthorizationBudget, _price_receipt, canonical
 
 QWEN_KEY = 'sk-synthetic-qwen-not-real'
@@ -214,7 +215,8 @@ def test_deepseek_identity_and_secret_echo_are_still_enforced(tmp_path, monkeypa
 
 def test_tool_rounds_return_reasoning_to_deepseek_only(tmp_path, monkeypatch):
     qwen, deepseek = models(budget(tmp_path))
-    history = [{'role': 'user', 'content': '北京天气？'},
+    history = [{'role': 'user', 'content': '你好'}, {'role': 'assistant', 'content': '你好，我是 Lio。'},
+               {'role': 'user', 'content': '北京天气？'},
                {'role': 'assistant', 'content': None, 'reasoning_content': '查天气',
                 'tool_calls': [{'id': 'a', 'type': 'function', 'function': {'name': 'fact', 'arguments': '{}'}}]},
                {'role': 'tool', 'tool_call_id': 'a', 'content': '晴'},
@@ -230,8 +232,8 @@ def test_tool_rounds_return_reasoning_to_deepseek_only(tmp_path, monkeypatch):
             native_turn_profile=profile, native_reply={})
         assistants = [m for m in sent[0]['messages'] if m['role'] == 'assistant']
         if model is deepseek:
-            # A round without recorded thinking still carries the field DeepSeek requires.
-            assert [m['reasoning_content'] for m in assistants] == ['查天气', '']
+            # Every earlier assistant message carries the field DeepSeek requires with tools.
+            assert [m['reasoning_content'] for m in assistants] == ['', '查天气', '']
         else:
             assert all('reasoning_content' not in m for m in assistants)
             assert sent[0]['parallel_tool_calls'] is True
@@ -253,3 +255,48 @@ def test_supplier_configuration_is_fixed(tmp_path):
         MeteredDashScopeProvider(DashScopeConfig(M4_BASE, M4_MODEL, QWEN_KEY), budget(tmp_path / 'other'),
                                  answer=deepseek)
     assert 'not-real' not in repr(deepseek.config)
+
+
+def test_reasoning_beyond_its_bound_is_rejected_unknown(tmp_path, monkeypatch):
+    journal = budget(tmp_path)
+    qwen, deepseek = models(journal)
+    half = 'x' * (DEEPSEEK_REASONING_CHARS // 2 + 1)
+    install(monkeypatch, deepseek, [], thinking_answer(thinking=(half, half)))
+    with pytest.raises(ProviderUnknown):
+        run(qwen, tools=TOOLS, native_turn_profile=M4_NATIVE_TURN_BUFFERED, native_reply={})
+    assert [row['state'] for row in journal.inspect()] == ['INTENT']
+
+
+def test_returned_thinking_fits_deepseek_input_bound_while_dashscope_keeps_32k(tmp_path, monkeypatch):
+    assert M4_SUPPLIERS['dashscope'].input_bound == 32768 and M4_SUPPLIERS['deepseek'].input_bound == 262144
+    qwen, deepseek = models(budget(tmp_path))
+    history = [{'role': 'user', 'content': '北京天气？'},
+               {'role': 'assistant', 'content': None, 'reasoning_content': '想' * 15000,
+                'tool_calls': [{'id': 'a', 'type': 'function', 'function': {'name': 'fact', 'arguments': '{}'}}]},
+               {'role': 'tool', 'tool_call_id': 'a', 'content': '晴'}]
+    sent = []
+    install(monkeypatch, deepseek, sent, thinking_answer())
+    run(qwen, messages=history, tools=TOOLS, native_turn_profile=M4_NATIVE_TURN_BUFFERED, native_reply={})
+    assert len(json.dumps(sent[0], ensure_ascii=False).encode()) > 32768
+    long_history = [dict(history[0], content='问' * 12000)]
+    with pytest.raises(ProviderFailed, match='bounded M4 model input'):
+        run(qwen, attempt='dashscope-long', messages=long_history, tools=TOOLS,
+            native_turn_profile=M4_NATIVE_TURN_STREAM, native_reply={})
+
+
+def test_deepseek_wire_dials_its_own_host(monkeypatch):
+    dialed = []
+
+    async def refuse(host, port, **options):
+        dialed.append((host, port, options['server_hostname']))
+        raise OSError('offline test')
+    monkeypatch.setattr(asyncio, 'open_connection', refuse)
+    config = DashScopeConfig(DEEPSEEK_BASE, DEEPSEEK_MODEL, DS_KEY, max_output_tokens=1536)
+    async def drain():
+        async for _ in _m4_wire(config, b'{}', lambda: True):
+            pass
+    with pytest.raises(Exception):
+        asyncio.run(drain())
+    assert dialed == [('api.deepseek.com', 443, 'api.deepseek.com')]
+    assert M4_SUPPLIERS['deepseek'].target == '/chat/completions'
+    assert M4_SUPPLIERS['dashscope'].target == '/compatible-mode/v1/chat/completions'

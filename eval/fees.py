@@ -29,7 +29,7 @@ def receipt_tokens(row):
 
 
 def token_estimate(attempts):
-    known=0;unknown=0;input_tokens=0;output_tokens=0;subtotal=Decimal(0);models=Counter()
+    known=0;unknown=0;input_tokens=0;output_tokens=0;models=Counter();tokens={}
     for row in attempts:
         if row['kind']!='model':continue
         receipt=row.get('receipt')
@@ -39,7 +39,12 @@ def token_estimate(attempts):
         if price is None:
             unknown+=1;continue
         known+=1;input_tokens+=usage['prompt_tokens'];output_tokens+=usage['completion_tokens'];models[supplier]+=1
-        subtotal+=(Decimal(usage['prompt_tokens'])*price[0]+Decimal(usage['completion_tokens'])*price[1])/Decimal(1000000)
+        prompt,completion=tokens.get(supplier,(0,0))
+        tokens[supplier]=(prompt+usage['prompt_tokens'],completion+usage['completion_tokens'])
+    # Per supplier as before (same digits for a qwen-only report), then summed across suppliers.
+    parts=[(Decimal(prompt)*PRICES[supplier][0]+Decimal(completion)*PRICES[supplier][1])/Decimal(1000000)
+           for supplier,(prompt,completion) in sorted(tokens.items())]
+    subtotal=sum(parts[1:],parts[0]) if parts else (Decimal(0)*INPUT+Decimal(0)*OUTPUT)/Decimal(1000000)
     prices={model+'@'+region:dict(input_per_million=str(PRICES[(model,region)][0]),output_per_million=str(PRICES[(model,region)][1]),
                                   source=PRICES[(model,region)][2],source_as_of=PRICES[(model,region)][3],receipts=count)
             for (model,region),count in sorted(models.items())}
