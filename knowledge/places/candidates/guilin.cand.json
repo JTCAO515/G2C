@@ -5311,7 +5311,7 @@
     {
       "id": "pl_gl_guihai_beilin",
       "source_file": "C1/guilin.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_gl_guihai_beilin",
         "city": "guilin",
@@ -5669,7 +5669,7 @@
     {
       "id": "pl_gl_guilin_bowuguan",
       "source_file": "C1/guilin.json",
-      "status": "accepted",
+      "status": "pending",
       "draft": {
         "id": "pl_gl_guilin_bowuguan",
         "city": "guilin",

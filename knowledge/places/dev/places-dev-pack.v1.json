@@ -35372,6 +35372,67 @@
    }
   },
   {
+   "id": "pl_gl_guihai_beilin",
+   "city": "guilin",
+   "category": "attraction",
+   "tier": "main",
+   "name_zh": "桂海碑林博物馆",
+   "name_en": "Guihai Forest of Steles Museum",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "七星区龙隐路1号",
+   "address_en": null,
+   "district_zh": "七星区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": []
+   },
+   "official_url": null,
+   "sources": [
+    "https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml"
+   ],
+   "checked_on": "2026-12-03",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "museum",
+   "hours_zh": null,
+   "hours_source": null,
+   "ticket": {
+    "booking": null,
+    "passport_required": null,
+    "price_cny": null,
+    "closed_weekdays": null,
+    "booking_channel_zh": null,
+    "booking_url": null
+   },
+   "intro_short_zh": "在龙隐路看岩壁刻字和馆藏碑石",
+   "intro_short_en": "See rock inscriptions and stone tablets on Longyin Road",
+   "intro_long_zh": "在龙隐路看岩壁刻字和馆藏碑石。洞里的题刻顺着石壁分布。开放时间和证件要求请出发前向馆方确认。",
+   "intro_long_en": "See rock inscriptions and stone tablets on Longyin Road. Follow the writing along the cave walls. Confirm opening hours and ID requirements with the museum before you go.",
+   "visit_minutes": null,
+   "best_time_zh": null,
+   "location": {
+    "gcj02": {
+     "lat": 25.270972,
+     "lng": 110.305448
+    },
+    "amap_id": "B030507UR6",
+    "amap_name": "桂海碑林博物馆",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
    "id": "pl_gl_guihai_qinglan",
    "city": "guilin",
    "category": "attraction",
@@ -35529,6 +35590,69 @@
     },
     "amap_id": "B0HKN7RLX9",
     "amap_name": "桂花公社景区",
+    "method": "amap-poi-search",
+    "geocoded_on": "2026-12-02"
+   },
+   "rank": null,
+   "review": {
+    "status": "unreviewed",
+    "reviewer": null,
+    "reviewed_on": null,
+    "note": null
+   }
+  },
+  {
+   "id": "pl_gl_guilin_bowuguan",
+   "city": "guilin",
+   "category": "attraction",
+   "tier": "main",
+   "name_zh": "桂林博物馆",
+   "name_en": "Guilin Museum",
+   "aliases_zh": [],
+   "aliases_en": [],
+   "address_zh": "临桂区平桂西路一院两馆",
+   "address_en": null,
+   "district_zh": "临桂区",
+   "nearest_metro": null,
+   "foreigner_signals": {
+    "english_signage": null,
+    "foreign_cards": null,
+    "english_service": null,
+    "evidence": []
+   },
+   "official_url": null,
+   "sources": [
+    "https://www.guilin.gov.cn/zfxxgk/fdzdgknr/shgysyjslyxxgk/ggwhtyfw/ggwhly/t26441037.shtml",
+    "https://www.gxgllib.org.cn/fwzn/show-178.html",
+    "https://www.mct.gov.cn/whzx/qgwhxxlb/gx/201705/t20170519_789965.htm"
+   ],
+   "checked_on": "2026-12-03",
+   "confidence": "medium",
+   "notes": null,
+   "subcategory": "museum",
+   "hours_zh": null,
+   "hours_source": null,
+   "ticket": {
+    "booking": null,
+    "passport_required": null,
+    "price_cny": null,
+    "closed_weekdays": null,
+    "booking_channel_zh": null,
+    "booking_url": null
+   },
+   "intro_short_zh": "到临桂区看桂林的器物和城市历史",
+   "intro_short_en": "Explore Guilin’s history and objects at the Lingui museum",
+   "intro_long_zh": "到临桂区看桂林的器物和城市历史。场馆在平桂西路，挨着桂林图书馆和大剧院。开放时间和预约要求请出发前向馆方确认。",
+   "intro_long_en": "Explore Guilin’s history and objects at the Lingui museum on Pinggui West Road near the library and theatre. Confirm opening hours and booking rules with the museum before you go.",
+   "visit_minutes": null,
+   "best_time_zh": null,
+   "location": {
+    "gcj02": {
+     "lat": 25.245323,
+     "lng": 110.164615
+    },
+    "amap_id": "B0FFHNK1MQ",
+    "amap_name": "桂林博物馆",
     "method": "amap-poi-search",
     "geocoded_on": "2026-12-02"
    },
