@@ -7,7 +7,8 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
-import { evolve, generateQuestions, tick } from '@/lib/engine';
+import { evolve, generateQuestions, pickJudges, tick } from '@/lib/engine';
+import { queueMatrix } from '@/lib/matrix';
 import { queueManualPrompt, requestHarnessReport } from '@/lib/harness';
 import { modelAllowed } from '@/lib/providers';
 import { BUILTIN_BATCHES, validateBatch } from '@/lib/question-import';
@@ -288,4 +289,47 @@ export async function decideHarnessItem(form: FormData) {
   }
   revalidatePath(`/harness/${item.report_id}`);
   redirect(`/harness/${item.report_id}#${id}`);
+}
+
+export async function createMatrix(form: FormData) {
+  await requireAuth();
+  const fail = (message: string) => redirect('/harness/compare?error=' + encodeURIComponent(message));
+  const questionId = text(form, 'question');
+  const hypothesis = text(form, 'hypothesis');
+  const repeats = Number(text(form, 'repeats'));
+  const minimumDelta = Number(text(form, 'minimum_delta'));
+  if (!questionId || !hypothesis || hypothesis.length > 400) fail('请选择固定题目，并写清正在修的回答问题');
+  if (![1, 2, 3].includes(repeats) || !Number.isFinite(minimumDelta) || minimumDelta < 1 || minimumDelta > 30) {
+    fail('重复次数限 1–3 轮，改善门槛限 1–30 分');
+  }
+  const variants = ['', '_b'].flatMap((suffix) => {
+    const title = text(form, `title${suffix}`);
+    const new_text = text(form, `new_text${suffix}`);
+    const block = text(form, `block${suffix}`);
+    const kind = text(form, `kind${suffix}`);
+    if (suffix && !title && !new_text) return [];
+    if (!title || title.length > 120 || !new_text || new_text.length > 4000 || !['prompt_append', 'prompt_replace'].includes(kind)) {
+      fail('请填写变体名称、提示词块及完整改动');
+    }
+    return [{ title, change: { kind, block, new_text } }];
+  });
+  const baseId = text(form, 'base_matrix');
+  const prior = baseId ? { id: baseId, variant: text(form, 'base_variant') } : undefined;
+  const result = await queueMatrix({
+    questionId, hypothesis, minimumDelta, repeats, variants,
+    models: form.getAll('model').map(String),
+    jury: pickJudges({ ...(await getSettings()), judgesPerRound: 3 }),
+    prior,
+  });
+  if ('error' in result) redirect('/harness/compare?error=' + encodeURIComponent(result.error));
+  revalidatePath('/harness/compare');
+  redirect(`/harness/compare/${result.id}`);
+}
+
+export async function runMatrixNow(form: FormData) {
+  await requireAuth();
+  const matrixId = text(form, 'id');
+  if (!/^mx-[0-9a-f]{8}$/.test(matrixId)) redirect('/harness/compare');
+  background(() => tick({ matrixId, force: true }), '跨模型对照');
+  revalidatePath(`/harness/compare/${matrixId}`);
 }

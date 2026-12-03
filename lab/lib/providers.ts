@@ -169,12 +169,16 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
   const apiKey = key(provider);
   if (!apiKey) throw new Error(`${provider.name} 没有配置 ${provider.keyEnv}`);
   const baseURL = process.env[provider.baseEnv] || provider.defaultBase;
+  // K3 and the Code line use their model defaults in this Lab. K2.6
+  // takes the legacy thinking toggle and is evaluated both ways.
+  const fields = provider.id === 'moonshot' && id !== 'kimi-k2.6'
+    ? {} : thinkingFields(provider.id, thinking, depth);
   const compatible = createOpenAICompatible({
     name: provider.id,
     baseURL,
     apiKey,
     includeUsage: true,
-    transformRequestBody: (body) => ({ ...body, ...thinkingFields(provider.id, thinking, depth) }),
+    transformRequestBody: (body) => ({ ...body, ...fields }),
   });
   const sent = provider.id === 'volcengine' ? arkEndpoints()[id] ?? id : id;
   // GLM always thinks and some DeepSeek models do too; their reasoning also counts against max_tokens (a 2,048-token

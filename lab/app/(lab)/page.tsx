@@ -1,22 +1,19 @@
 import Link from 'next/link';
 import { LIVE_ID } from '@/lib/config';
-import { getSettings, one, q } from '@/lib/db';
+import { getSettings, q } from '@/lib/db';
 import { HARNESS_AREAS } from '@/lib/prompts';
+import { RuntimePanel } from '../runtime-panel';
+import { runtimeStatus } from '@/lib/runtime-status';
+import { fakeMode } from '@/lib/models';
 import { leaderboard } from '@/lib/engine';
 import { harnessNow, runNow, setPaused } from '../actions';
 import { fmt, ScoreTag, when } from '../ui';
 
 export default async function Overview() {
   // All independent, so they run at once: one database round trip of wall time instead of seven.
-  const [settings, today, questions, queue, board, recent, events, directions] = await Promise.all([
+  const [settings, status, board, recent, events, directions] = await Promise.all([
     getSettings(),
-    one<{ rounds: number; answers: number }>(
-      `select (select count(*)::int from rounds where created_at > now() - interval '24 hours') as rounds,
-              (select count(*)::int from answers where created_at > now() - interval '24 hours') as answers`),
-    one<{ total: number; generated: number; manual: number }>(
-      `select count(*)::int as total, count(*) filter (where source = 'generated')::int as generated,
-              count(*) filter (where source = 'manual')::int as manual from questions where status = 'active'`),
-    one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`),
+    runtimeStatus(),
     leaderboard(),
     q<{ id: string; created_at: string; turns: string[]; best: number | null; base: number | null; review_reason: string | null }>(
       `select r.id, r.created_at, qn.turns, r.review_reason,
@@ -61,18 +58,14 @@ export default async function Overview() {
     <>
       <section className="workbench-hero" aria-labelledby="workbench-title">
         <div>
-          <h1 id="workbench-title">Harness 工作台</h1>
+          <h1 id="workbench-title">Lio Lab 实时工作台</h1>
           <p>用游客问答找出 Lio 的问题，试一条提示词，再用证据决定下一步该改哪里。</p>
           <div className="actions">
-            <Link href="/harness#prompt-trial" className="button workbench-primary">做 Harness 对照</Link>
+            <Link href="/harness/compare" className="button workbench-primary">做跨模型对照</Link>
             <form action={harnessNow}><button type="submit">生成改进报告</button></form>
           </div>
         </div>
-        <dl className="workbench-totals">
-          <div><dt>近 24 小时</dt><dd>{today?.rounds ?? 0} 轮</dd></div>
-          <div><dt>待人工抽查</dt><dd><Link href="/review">{queue?.n ?? 0} 轮</Link></dd></div>
-          <div><dt>题库</dt><dd><Link href="/questions">{questions?.total ?? 0} 道题</Link></dd></div>
-        </dl>
+        <RuntimePanel initial={status} fake={fakeMode()} />
       </section>
 
       <section className="workbench-directions" aria-labelledby="direction-title">

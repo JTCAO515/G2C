@@ -7,6 +7,8 @@ import type { Depth } from './providers';
 import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { runTests } from './harness';
+import { nextMatrix, readMatrix, saveMatrix, type Matrix } from './matrix';
+import { finishWork, publishWork } from './runtime-status';
 import { available, callModel, callsToday, chinaDates, fakeMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
@@ -69,7 +71,7 @@ async function rotate(key: string, all: string[]): Promise<string> {
 
 export type TickReport = { rounds: string[]; generated: number; evolved: string | null; skipped?: string; errors: string[] };
 
-export async function tick(opts: { questionId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
+export async function tick(opts: { questionId?: string; matrixId?: string; force?: boolean; budgetMs?: number } = {}): Promise<TickReport> {
   const report: TickReport = { rounds: [], generated: 0, evolved: null, errors: [] };
   const settings = await getSettings();
   if (settings.paused && !opts.force) return { ...report, skipped: '已暂停' };
@@ -78,12 +80,23 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
   if (!(await acquire(RUN_LIMIT_MS + 30_000))) return { ...report, skipped: '上一轮还在跑' };
   const started = Date.now();
   try {
+    await publishWork('preparing');
+    if (!opts.questionId) {
+      const matrix = opts.matrixId ? await readMatrix(opts.matrixId) : await nextMatrix();
+      if (matrix) {
+        const outcome = await runMatrixRound(matrix, settings);
+        if ('round' in outcome) report.rounds.push(outcome.round);
+        else report.skipped = outcome.message;
+        return report;
+      }
+      if (opts.matrixId) return { ...report, skipped: '找不到对照实验' };
+    }
     const roundsSoFar = await counter('rounds');
     await runTests(settings).catch((error) => report.errors.push(`harness 实测准备失败：${String((error as Error).message ?? error)}`));
     const pool = await one<{ n: number }>(`select count(*)::int as n from questions where source = 'generated' and status = 'active'`);
     if (!opts.questionId && ((pool?.n ?? 0) < settings.generatedPoolTarget / 4 || (roundsSoFar > 0 && roundsSoFar % settings.generateEvery === 0))) {
       try {
-        report.generated = await generateQuestions(settings, 5);
+        report.generated = await generateQuestions(settings, 5, true);
       } catch (error) {
         report.errors.push(`出题失败：${String((error as Error).message ?? error)}`);
       }
@@ -113,7 +126,11 @@ export async function tick(opts: { questionId?: string; force?: boolean; budgetM
       if (opts.questionId) break;
     }
   } finally {
-    await release();
+    try {
+      await finishWork(started);
+    } finally {
+      await release();
+    }
     // In finally, so a tick that stopped after harness work still records its errors.
     if (report.errors.length) await logEvent('error', report.errors.join('；'));
   }
@@ -150,7 +167,7 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   return one<Question>(`select * from questions where status = 'active' order by runs asc, random() limit 1`);
 }
 
-export async function generateQuestions(settings: Settings, count: number): Promise<number> {
+export async function generateQuestions(settings: Settings, count: number, trackWork = false): Promise<number> {
   const model = await rotate('generator', settings.generators);
   const weak = (await q<{ scenario: string; locale: string }>(
     `select scenario, locale from questions where avg_score is not null group by scenario, locale order by avg(avg_score) asc limit 3`,
@@ -159,6 +176,7 @@ export async function generateQuestions(settings: Settings, count: number): Prom
     `select scenario, locale, count(*)::int as n from questions where status = 'active' group by scenario, locale order by scenario, locale`,
   )).map((r) => `${r.scenario}/${r.locale} ${r.n}`).join('，');
   const examples = (await q<{ turns: string[] }>(`select turns from questions where status = 'active' order by random() limit 12`)).map((r) => r.turns.join(' → '));
+  if (trackWork) await publishWork('writing', [model]);
   const reply = await callModel({
     model, purpose: 'generate', context: { count },
     system: generatorSystem(),
@@ -187,8 +205,7 @@ export async function generateQuestions(settings: Settings, count: number): Prom
 }
 
 // ---------- one round ----------
-async function playOne(contestant: Contestant, prompt: Prompt, question: Question) {
-  const { today, tomorrow } = chinaDates();
+async function playOne(contestant: Contestant, prompt: Prompt, question: Question, { today, tomorrow } = chinaDates()) {
   const system = contestantSystem(question.locale === 'zh' ? prompt.text_zh : prompt.text_en, today, tomorrow);
   const transcript: { role: 'user' | 'assistant'; content: string }[] = [];
   let latency = 0, inTok = 0, outTok = 0, reasoning = 0, cached = 0;
@@ -258,17 +275,71 @@ export async function runRound(question: Question, settings: Settings): Promise<
   if (!contestants.length) throw new Error('没有启用的选手');
   // Paused judges and judges at their daily limit would only fail; the others are drawn from different providers.
   const judges = pickJudges({ ...settings, judges: settings.judges.filter((m) => playable(m)) });
-  const roundId = newId('r');
-  await q(`insert into rounds (id, question_id, status) values ($1, $2, 'running')`, [roundId, question.id]);
+  return playEvaluationRound(question, settings, contestants, judges, newId('r'));
+}
+
+async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round: string } | { message: string }> {
+  if (plan.state === 'done') return { message: '对照实验已完成' };
+  if (plan.state === 'running') {
+    const last = plan.rounds.at(-1);
+    const recovered = last ? await one<{ status: string }>(`select status from rounds where id = $1`, [last]) : undefined;
+    if (recovered?.status === 'matrix_done' || recovered?.status === 'matrix_failed') {
+      plan = { ...plan, state: plan.rounds.length >= plan.repeats ? 'done' : 'queued' };
+      await saveMatrix(plan);
+      return { round: last! };
+    }
+    const message = '上一轮已提交但没有完成回执，保留记录。请新建实验复测。';
+    await saveMatrix({ ...plan, state: 'unknown', message });
+    return { message };
+  }
+  if (plan.rounds.length >= plan.repeats) return { message: '没有剩余轮次' };
+  if (plan.state === 'unknown') return { message: plan.message ?? '该实验需要复核' };
+
+  const [contestants, used, paused] = await Promise.all([
+    q<Contestant>(`select * from contestants where id = any($1::text[]) order by id`,
+      [plan.cells.map((cell) => cell.id)]),
+    callsToday(),
+    pausedModels(),
+  ]);
+  const requested = new Map<string, number>();
+  for (const cell of plan.cells) requested.set(cell.model, (requested.get(cell.model) ?? 0) + plan.question.turns.length);
+  for (const judge of plan.jury) requested.set(judge, (requested.get(judge) ?? 0) + 1);
+  const unavailable = [...requested.entries()].find(([model, required]) =>
+    !available(model) || paused.has(model) || (used.get(model) ?? 0) + required > callLimit(model, settings));
+  if (unavailable || contestants.length !== plan.cells.length || contestants.length > LABELS.length) {
+    const message = unavailable ? `${unavailable[0]} 当前不可用、已暂停或剩余额度不足` : '实验选手配置不完整';
+    await saveMatrix({ ...plan, state: 'blocked', message });
+    return { message };
+  }
+  const round = newId('r');
+  const running: Matrix = { ...plan, rounds: [...plan.rounds, round], state: 'running', message: null };
+  await saveMatrix(running);
+  try {
+    await playEvaluationRound(plan.question, settings, contestants, plan.jury, round, plan);
+  } catch (error) {
+    const state = await one<{ status: string }>(`select status from rounds where id = $1`, [round]);
+    if (state?.status !== 'matrix_failed') throw error;
+  }
+  await saveMatrix({ ...running, state: running.rounds.length >= running.repeats ? 'done' : 'queued' });
+  return { round };
+}
+
+async function playEvaluationRound(
+  question: Question, settings: Settings, contestants: Contestant[], judges: string[], roundId: string, matrix?: Matrix,
+) {
+  await q(`insert into rounds (id, question_id, status) values ($1, $2, $3)`,
+    [roundId, question.id, matrix ? 'matrix_running' : 'running']);
+  await publishWork('answering', contestants.map((contestant) => contestant.model), roundId);
   const labels = shuffle(LABELS.slice(0, contestants.length));
-  const prompts = new Map((await q<Prompt>(`select id, text_zh, text_en from prompts`)).map((p) => [p.id, p]));
+  const prompts = new Map((await q<Prompt>(`select id, text_zh, text_en from prompts where id = any($1::text[])`,
+    [contestants.map((contestant) => contestant.prompt_id)])).map((prompt) => [prompt.id, prompt]));
 
   const played = await Promise.all(contestants.map(async (c, i) => {
     const answerId = newId('a');
     try {
       const prompt = prompts.get(c.prompt_id);
       if (!prompt) throw new Error(`缺少提示词 ${c.prompt_id}`);
-      const r = await playOne(c, prompt, question);
+      const r = await playOne(c, prompt, question, matrix);
       const finalText = r.transcript[r.transcript.length - 1].content;
       const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText,
         promptForbids(question.locale === 'zh' ? prompt.text_zh : prompt.text_en));
@@ -290,13 +361,15 @@ export async function runRound(question: Question, settings: Settings): Promise<
   }));
   const answered = played.filter((p) => p.ok);
   if (!answered.length) {
-    await q(`update rounds set status = 'failed', error = '所有选手都没有答出来' where id = $1`, [roundId]);
+    await q(`update rounds set status = $2, error = '所有选手都没有答出来' where id = $1`,
+      [roundId, matrix ? 'matrix_failed' : 'failed']);
     throw new Error('所有选手都没有答出来');
   }
 
   // Jury: each judge sees every answer not written by its own vendor, blind and in shuffled order.
-  const rules = await activeRules();
-  const { today } = chinaDates();
+  await publishWork('judging', judges, roundId);
+  const rules = matrix?.rules ?? await activeRules();
+  const { today } = matrix ?? chinaDates();
   const perAnswer = new Map<string, number[]>();
   const scoringJudges = new Set<string>();
   await Promise.all(judges.map(async (judge) => {
@@ -350,28 +423,33 @@ export async function runRound(question: Question, settings: Settings): Promise<
     await q(`update answers set jury_score = $2, composite = $3 where id = $1`, [a.id, jury, composite]);
   }
 
-  const reasons: string[] = [];
-  if (question.priority > 0 && question.runs === 0) reasons.push('你出的题');
-  if (spread >= settings.reviewDisagreement) reasons.push(`裁判分歧 ${Math.round(spread)} 分`);
-  if (played.some((p) => !p.ok)) reasons.push('有选手出错');
-  // Random spot checks only while the queue is short, so a backlog never buries the rounds that matter.
-  const pending = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
-  if (!reasons.length && (pending?.n ?? 0) < 20 && Math.random() < settings.reviewRandomRate) reasons.push('随机抽查');
-  await q(`update rounds set status = 'done', disagreement = $2, needs_review = $3, review_reason = $4 where id = $1`,
-    [roundId, spread, reasons.length > 0, reasons.join('、') || null]);
+  if (matrix) {
+    await q(`update rounds set status = 'matrix_done', disagreement = $2 where id = $1`, [roundId, spread]);
+  } else {
+    const reasons: string[] = [];
+    if (question.priority > 0 && question.runs === 0) reasons.push('你出的题');
+    if (spread >= settings.reviewDisagreement) reasons.push(`裁判分歧 ${Math.round(spread)} 分`);
+    if (played.some((p) => !p.ok)) reasons.push('有选手出错');
+    // Random spot checks only while the queue is short, so a backlog never buries the rounds that matter.
+    const pending = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
+    if (!reasons.length && (pending?.n ?? 0) < 20 && Math.random() < settings.reviewRandomRate) reasons.push('随机抽查');
+    await q(`update rounds set status = 'done', disagreement = $2, needs_review = $3, review_reason = $4 where id = $1`,
+      [roundId, spread, reasons.length > 0, reasons.join('、') || null]);
 
-  const baseline = await one<{ composite: number }>(
-    `select composite from answers where round_id = $1 and contestant_id = $2`, [roundId, LIVE_ID]);
-  await q(
-    `update questions set runs = runs + 1,
-       avg_score = case when $2::double precision is null then avg_score
-                        when avg_score is null then $2 else avg_score * 0.6 + $2 * 0.4 end where id = $1`,
-    [question.id, baseline?.composite ?? null],
-  );
+    const baseline = await one<{ composite: number }>(
+      `select composite from answers where round_id = $1 and contestant_id = $2`, [roundId, LIVE_ID]);
+    await q(
+      `update questions set runs = runs + 1,
+         avg_score = case when $2::double precision is null then avg_score
+                          when avg_score is null then $2 else avg_score * 0.6 + $2 * 0.4 end where id = $1`,
+      [question.id, baseline?.composite ?? null],
+    );
+  }
   if (!fakeMode()) {
     // A production smoke check needs to tell which providers returned, without recording any dialogue here.
     console.info('[lab-round]', JSON.stringify({
       roundId,
+      matrixId: matrix?.id,
       answeredModels: [...new Set(answered.map((answer) => answer.contestant.model))],
       scoringJudges: [...scoringJudges],
       failedModels: [...new Set(played.filter((answer) => !answer.ok).map((answer) => answer.contestant.model))],

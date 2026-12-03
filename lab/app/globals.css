@@ -216,3 +216,18 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
 .experiment-variant legend { padding-inline: 6px; font-weight: 600; }
 .model-total meter { width: 76px; height: 8px; margin-top: 4px; accent-color: var(--accent); }
 .model-breakdown { margin-top: 9px; }
+
+.runtime-panel { min-width: 0; padding: 13px 15px; border: 1px solid #608078; border-radius: 12px; background: #20433d; }
+.runtime-state { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.runtime-state span, .runtime-data dt, .runtime-data small, .runtime-models > span { font-size: 12px; color: #d5e7d9; }
+.runtime-data { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; padding: 10px 0; border-block: 1px solid #59756b; }
+.runtime-data dd { margin: 0; font-size: clamp(18px, 2vw, 23px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.runtime-models ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 0; padding: 0; list-style: none; }
+.runtime-models li { padding: 1px 5px; border: 1px solid #59756b; border-radius: 5px; font-size: 11px; overflow-wrap: anywhere; }
+.runtime-models > span + span { margin-inline-start: 8px; }
+.model-provider { margin: 10px 0; }
+.model-provider h3 { margin-top: 0; }
+.matrix-model-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px; }
+.matrix-model-options .pick { align-items: baseline; }
+.matrix-summary { overflow-x: auto; }
+.matrix-example { margin-block: 8px; }

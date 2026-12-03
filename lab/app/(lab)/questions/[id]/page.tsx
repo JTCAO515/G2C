@@ -46,7 +46,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
           {(checks.require ?? []).map((g: string[], i: number) => <div key={i}>要点 {i + 1}：{g.map((w) => w.replace(/\\/g, '')).join(' / ')}</div>)}
         </div>
         <div className="actions">
-          {question.status === 'active' && <Link href={`/harness?question=${id}#prompt-trial`} className="button">用这道题做 Harness 对照</Link>}
+          {question.status === 'active' && <Link href={`/harness/compare?question=${id}`} className="button">用这道题做 Harness 对照</Link>}
           <form action={runQuestion}><input type="hidden" name="id" value={id} /><button className="primary" type="submit">现在再答一次</button></form>
           <form action={setQuestionStatus}>
             <input type="hidden" name="id" value={id} />
