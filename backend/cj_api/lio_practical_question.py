@@ -12,26 +12,30 @@ word that could lean on what came before (a plan, a day of it, "there", "my hote
 import os
 import re
 
-from cj_message.lio_followups import _PAYMENT, _TAXI
-
 from .lio_planning_grounding import PLAN_REQUEST
 
 SWITCH = 'CJ_LIO_PRACTICAL_STANDALONE'
 # A longer message usually carries more than one ask; it keeps its context.
 MAX_LENGTH = 80
 
+# Only the shape of a "how do I get / pay" question counts; a bare 机场, 公交 or "pay" is not enough.
 _ROUTE = re.compile(
-    r'(?:怎么|如何|怎样)(?:去|走|到|过去|坐车|坐|乘|换乘)|坐(?:地铁|公交|高铁|火车|动车|轮渡|大巴|机场大巴)|'
-    r'地铁|公交|高铁站|火车站|机场|几号线|换乘|(?:去|到)[^，,。？?！!]{1,20}(?:多远|多久|要多长时间)|'
+    r'(?:怎么|如何|怎样)(?:去|走|到|过去|坐车|坐|乘|换乘)|坐(?:地铁|公交|高铁|火车|动车|轮渡|大巴|机场大巴)|几号线|'
+    r'(?:地铁|公交|高铁|火车|动车|大巴)(?:能到|可以到|怎么)|(?:去|到)[^，,。？?！!]{1,20}(?:多远|多久|要多长时间)|'
     r'\bhow (?:do|can|should|would) (?:i|we) get (?:to|from)\b|\bhow to get (?:to|from)\b|'
-    r'\b(?:metro|subway|bus|airport|train station|transfer)\b|\bhow long (?:does it take|to get)\b', re.I)
+    r'\bby (?:metro|subway|bus|train|taxi)\b|\bhow long does it take to get\b|\bwhich (?:metro |subway )?line\b', re.I)
+_PAY = re.compile(
+    r'支付宝|微信支付|怎么付|如何支付|(?:能|可以)(?:用|刷)[^，,。？?]{0,8}(?:卡|支付|付)|'
+    r'\balipay\b|\bwechat\s*pay\b|\bpay (?:with|by|in cash)\b|\bpay for (?:the )?(?:metro|subway|bus|taxi|train|tickets?)\b', re.I)
+_TAXI = re.compile(r'打车|叫车|出租车|网约车|滴滴|\bdidi\b|\b(?:take|get|call|book|hail) (?:a )?(?:taxi|cab)\b|\btaxis?\b', re.I)
+# Anything that could lean on earlier words keeps the context: a plan or a day of it, any 这/那, an ordinal, a hotel,
+# "it", "there", "the <generic noun>". Missing a stand-alone question costs nothing; dropping context it needs does.
 _REFERS = re.compile(
-    r'行程|规划|计划|安排|攻略|第[一二三四五六七八九十\d]+天|这几天|那天|这里|那里|那儿|这儿|这边|那边|上面|刚才|之前|前面|'
-    r'你说的|你推荐的|你提到的|这个(?:景点|地方|酒店)|那个(?:景点|地方|酒店)|这些|那些|我的酒店|我住的|我们住的|'
-    r'[一二三四五六七八九十两\d]+\s*(?:天|日)|'
-    r'\b(?:itinerary|plan|planned|schedule|trip)\b|\bday\s*(?:\d+|one|two|three|four|five)\b|\bthere\b|'
-    r'\b(?:that|this) (?:place|hotel|spot|area)\b|\bthose\b|\bthese\b|\byou (?:mentioned|suggested|recommended)\b|'
-    r'\bearlier\b|\babove\b|\bmy hotel\b|\bour hotel\b|\b\d+[- ]?days?\b', re.I)
+    r'行程|规划|计划|安排|攻略|这|那|刚才|之前|前面|上面|上次|你说|你推荐|你提到|酒店|住的|'
+    r'第[一二三四五六七八九十\d]+|[上下]一?个|[一二三四五六七八九十两\d]+\s*(?:天|日)|顺便|再去|'
+    r'\b(?:itinerary|plan|planned|schedule|trip|day\s*\d+|there|here|it|its|them|that|this|these|those|same|'
+    r'first|second|third|fourth|fifth|last|next|other|previous|earlier|above|again|hotel|you (?:mentioned|suggested|recommended|said))\b|'
+    r'\bthe (?:place|spot|restaurant|museum|shop|store|park|temple|station|area|one|ones)\b|\b\d+[- ]?days?\b', re.I)
 
 
 def practical_standalone_enabled():
@@ -46,7 +50,7 @@ def practical_question(text):
     text = text.strip()
     if not text or len(text) > MAX_LENGTH:
         return False
-    if not (_ROUTE.search(text) or _TAXI.search(text) or _PAYMENT.search(text)):
+    if not (_ROUTE.search(text) or _TAXI.search(text) or _PAY.search(text)):
         return False
     return _REFERS.search(text) is None and PLAN_REQUEST.match(text) is None
 

@@ -19,7 +19,11 @@ PRACTICAL = (
     'How do I get to the Bund from People\'s Square?',
     'Can I pay with Visa on the metro?',
     'Is Didi available in English?',
-    'How long does it take from Pudong airport to downtown?',
+    'How do I get from Pudong airport to downtown by metro?',
+    '去上海博物馆坐几号线',
+    '北京南站怎么打车',
+    'How do I get a taxi at Hongqiao airport?',
+    '外国人怎么用微信支付',
 )
 KEEPS_CONTEXT = (
     # names or leans on the plan
@@ -33,12 +37,37 @@ KEEPS_CONTEXT = (
     'On day 2 how do I get to the Bund?',
     'Is there a metro near the hotel you suggested?',
     'Plan my metro route for the 3-day trip',
+    # review of #2375: earlier places named only by 这/那, an ordinal, "the <noun>", or the hotel
+    'How do I get to the second place?',
+    'How do I get to the first one?',
+    'How do I get to the other one by subway?',
+    'Is it far to the second stop by bus?',
+    'how do I get to Tianzifang from the hotel',
+    '去那家馆子怎么走',
+    '到第二个地方怎么坐地铁',
+    '从酒店打车去那家店要多久',
+    '那家餐厅能用支付宝吗',
+    '从人民广场坐地铁去外滩，按这个顺序',
+    '去外滩怎么坐地铁，顺便把酒店也订了',
+    'How do I get to the restaurant by metro?',
+    'Can I pay with Alipay there?',
+    '下一个景点怎么去',
     # a planning request, even with a transit word
     '帮我规划一下坐地铁的上海一日游',
     'Plan a trip with the metro',
-    # not about getting somewhere or paying
+    # not about getting somewhere or paying, even with a transit or payment word in it (review of #2375)
     '外滩晚上几点亮灯？',
     'What should I eat in Shanghai?',
+    'Payment of tuition fees in China',
+    'How to pay my phone bill',
+    '银行卡怎么办理',
+    '扫码点餐是什么',
+    'pay attention to what?',
+    'Uber stock price',
+    'airport lounge reviews',
+    '机场附近有什么好吃的',
+    '公交卡怎么办',
+    'how to transfer money to my bank card',
     '',
     # long messages carry more than one ask
     '从人民广场怎么去外滩？' + '另外想问问附近有什么好吃的，还有晚上几点亮灯，人多不多，要不要提前去占位置，' * 2,
