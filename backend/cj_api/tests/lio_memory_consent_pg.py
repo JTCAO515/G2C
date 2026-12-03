@@ -63,7 +63,26 @@ def main(config, conninfo):
     assert scope_rows(carol) == 1 and [r[:2] for r in rows(carol)] == [(1, 'granted')]
     assert store.record(carol, 'granted', TEXT, 'n1')['state'] == 'granted' and len(rows(carol)) == 1   # retry
     assert store.record(carol, 'withdrawn', TEXT, 'n2')['state'] == 'withdrawn' and scope_rows(carol) == 1
-    print('PASS new account: the first consent change creates only the empty scope row, then appends as usual')
+    # A retired account that never had a scope row cannot create one through consent (0035 account_retired, review P3).
+    from hashlib import sha256
+    erin = scope_for(ISSUER, 'm4-synthetic-demo-eeeeeeeeeeee')
+    erin_digest, fence_subject = sha256(erin.encode()).hexdigest(), sha256(b'consent-2068-fence').hexdigest()
+    with owner() as conn:
+        conn.execute("INSERT INTO cj_cleanup_request(subject_digest,operation_id,action_id,input_digest,registry_bytes,"
+                     "inventory,plan_digest,binding_id,phase) VALUES(%s,'consent-2068-retire','consent-2068-action',%s,%s,"
+                     "'[]'::jsonb,%s,'consent-2068','confirmed')",
+                     (fence_subject, sha256(b'2068').hexdigest(), b'2068', sha256(b'2068').hexdigest()))
+        conn.execute("INSERT INTO cj_account_fence(subject_digest,owner_digest,operation_id,namespace_digests) "
+                     "VALUES(%s,%s,'consent-2068-retire',%s::jsonb)", (fence_subject, erin_digest, json.dumps([erin_digest])))
+    try:
+        store.record(erin, 'granted', TEXT, 'e1')
+    except Exception:
+        pass
+    else:
+        raise AssertionError('a retired account recorded consent')
+    assert scope_rows(erin) == 0 and rows(erin) == []
+    print('PASS new account: the first consent change creates only the empty scope row, then appends as usual; '
+          'a retired account creates nothing')
 
     # --- grant, repeat, withdraw, grant -------------------------------------------------------------------
     first = store.record(alice, 'granted', TEXT, 'r1')
