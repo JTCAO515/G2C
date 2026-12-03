@@ -508,6 +508,7 @@
         "aliases_en": [],
         "address_zh": "苏州工业园区唯亭阳澄环路969号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -588,7 +589,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "969",
+          "url": "https://sz.thebicestercollection.cn/contact-us"
+        }
+      ]
     },
     {
       "id": "pl_su_cafe_soo_shishan",
@@ -771,6 +778,7 @@
         ],
         "address_zh": "沧浪亭街3号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -888,6 +896,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q5600169",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "3",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201904/92cba6ca05a2451bb363c82895cc862e.shtml"
         }
       ]
     },
@@ -1360,6 +1374,7 @@
         "aliases_en": [],
         "address_zh": "苏州工业园区月廊街8号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1438,7 +1453,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.suzhou.gov.cn/szsrmzf/wtly/202604/ed452790d5d14467a8a7fbfbabbd4306.shtml"
+        }
+      ]
     },
     {
       "id": "pl_su_exp_jiangsu_kunqu_scene",
@@ -1559,6 +1580,7 @@
         "aliases_en": [],
         "address_zh": "昆山市前进中路321号昆山当代昆剧院",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "昆山市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1643,7 +1665,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "321",
+          "url": "https://www.ksrmtzx.com/news/detail/5266"
+        }
+      ]
     },
     {
       "id": "pl_su_exp_pingwang_sauce_making",
@@ -1761,6 +1789,7 @@
         "aliases_en": [],
         "address_zh": "吴中区金庭镇堂里村堂里198号，水月坞碧螺春茶文化园",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "吴中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1844,7 +1873,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "198",
+          "url": "https://ggzy.suzhou.gov.cn/jyxx/003034/003034003/20260909/b9b81238-3de6-4548-b121-b58a6fe671ba.html"
+        }
+      ]
     },
     {
       "id": "pl_su_exp_su_golden_rooster_lake_evening",
@@ -2473,6 +2508,7 @@
         "aliases_en": [],
         "address_zh": "江苏省苏州市姑苏区山塘街白居易码头（白公祠东侧）",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2775,6 +2811,7 @@
         "aliases_en": [],
         "address_zh": "吴江区震泽镇三扇村太湖雪蚕桑文化园",
         "address_en": "Taihuxue Silk and Mulberry Park, Sanshan Village, Zhenze, Wujiang District",
+        "address_source": null,
         "district_zh": "吴江区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4641,6 +4678,7 @@
         ],
         "address_zh": "姑苏区景德路274号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4741,6 +4779,12 @@
           "url": "https://www.wikidata.org/wiki/Q6925405",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "274",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/gzdt3/202412/88975005cd364db1a98dbcc0a44cc97d.shtml"
+        }
       ]
     },
     {
@@ -4758,6 +4802,7 @@
         "aliases_en": [],
         "address_zh": "苏州市姑苏区北局二弄20号",
         "address_en": "20 Beiju Ernong, Gusu District, Suzhou",
+        "address_source": "map",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4824,7 +4869,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "20",
+          "amap_id": "B0FFFCODIG"
+        }
+      ]
     },
     {
       "id": "pl_su_huixinglian_guangji_shopping",
@@ -4936,6 +4987,7 @@
         "aliases_en": [],
         "address_zh": "姑苏区虎丘山门内8号（南侧由山塘街前往）",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4948,9 +5000,10 @@
         "sources": [
           "https://ylj.suzhou.gov.cn/szsylj/fjmsq/201912/3ee3f5ee803240e0b2ae2feafa95173e.shtml",
           "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
-          "https://www.suzhou.gov.cn/szsrmzf/mszx/202606/595d9049563c41e290ceb8daac0aa903.shtml"
+          "https://www.suzhou.gov.cn/szsrmzf/mszx/202606/595d9049563c41e290ceb8daac0aa903.shtml",
+          "https://ylj.suzhou.gov.cn/szsylj/yljjgsz/202110/c349edcc89844cbea0da2a26cf88b9f0.shtml"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": "官方价目有旺季70元和淡季60元。",
         "subcategory": "history",
@@ -5022,7 +5075,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/yljjgsz/202110/c349edcc89844cbea0da2a26cf88b9f0.shtml"
+        }
+      ]
     },
     {
       "id": "pl_su_ibis_sanxiang",
@@ -5999,6 +6058,7 @@
         "aliases_en": [],
         "address_zh": "姑苏区人民路48号（近沧浪亭）",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6085,7 +6145,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "48",
+          "amap_id": "B02000JDWI"
+        }
+      ]
     },
     {
       "id": "pl_su_kitchen_table_w_suzhou",
@@ -6185,6 +6251,7 @@
         "aliases_en": [],
         "address_zh": "江苏省苏州市昆山市创业路南昆山南站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -6388,6 +6455,7 @@
         ],
         "address_zh": "苏州市姑苏区留园路338号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6489,6 +6557,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q6553852",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "338",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/b7c0f2058c75498c9ecbacf234e25b08.shtml"
         }
       ]
     },
@@ -7914,6 +7988,7 @@
         ],
         "address_zh": "姑苏区仓街小新桥巷6号",
         "address_en": "6 Xiaoxinqiao Lane, Gusu District",
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8013,6 +8088,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q3372384",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "6",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/202509/b6e90b58ee1947fe9282ad5d7ecdae08.shtml"
         }
       ]
     },
@@ -9818,6 +9899,7 @@
         "aliases_en": [],
         "address_zh": "苏州市公园路80号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9884,7 +9966,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "80",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/542/547/index_124_1.htm"
+        }
+      ]
     },
     {
       "id": "pl_su_service_2277b99a9e4f",
@@ -10363,6 +10451,7 @@
         "aliases_en": [],
         "address_zh": "苏州市昆山市玉山镇集街100号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "昆山市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10425,7 +10514,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "100",
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml"
+        }
+      ]
     },
     {
       "id": "pl_su_service_6344a9462b47",
@@ -10898,6 +10993,7 @@
         "aliases_en": [],
         "address_zh": "苏州市姑苏区凤凰街276号",
         "address_en": "276 Fenghuang Street, Gusu District",
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10976,7 +11072,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "276",
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml"
+        }
+      ]
     },
     {
       "id": "pl_su_service_bab167c20ba9",
@@ -10995,6 +11097,7 @@
         "aliases_en": [],
         "address_zh": "苏州市姑苏区东北街231号",
         "address_en": "231 Dongbei Street, Gusu District",
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11065,7 +11168,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "231",
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml"
+        }
+      ]
     },
     {
       "id": "pl_su_service_c6000e0a8ab8",
@@ -11164,6 +11273,7 @@
         "aliases_en": [],
         "address_zh": "苏州市姑苏区阔家头巷26号",
         "address_en": "26 Kuojiatou Lane, Gusu District",
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11245,7 +11355,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "26",
+          "url": "https://wglj.suzhou.gov.cn/szwhgdhlyj/lyzxfwd/202001/dc5e5f0399424a5aa7c4f67c8ef3aee4.shtml"
+        }
+      ]
     },
     {
       "id": "pl_su_service_cc9db5d04e02",
@@ -11737,6 +11853,7 @@
         "aliases_en": [],
         "address_zh": "苏州高新区塔园路168号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "虎丘区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11827,7 +11944,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "168",
+          "amap_id": "B020001UM1"
+        }
+      ]
     },
     {
       "id": "pl_su_shantang_street_shopping",
@@ -12226,6 +12349,7 @@
         ],
         "address_zh": "苏州市姑苏区园林路23号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12328,6 +12452,12 @@
           "url": "https://www.wikidata.org/wiki/Q6555424",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "23",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/767dcf47765b40549969f1a6989c689c.shtml"
+        }
       ]
     },
     {
@@ -12345,6 +12475,7 @@
         "aliases_en": [],
         "address_zh": "姑苏区定慧寺巷与石匠弄交叉口，石匠弄2号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12424,7 +12555,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "amap_id": "B0FFFCVMQA"
+        }
+      ]
     },
     {
       "id": "pl_su_sichou_bowuguan",
@@ -13804,6 +13941,7 @@
         "aliases_en": [],
         "address_zh": "苏州市姑苏区东北街204号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13894,7 +14032,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "204",
+          "url": "https://www.szmuseum.com/"
+        }
+      ]
     },
     {
       "id": "pl_su_suzhou_bowuguan_xi",
@@ -13913,6 +14057,7 @@
         ],
         "address_zh": "江苏省苏州市高新区长江路399号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14010,6 +14155,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q113905157",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "399",
+          "url": "https://www.suzhou.gov.cn/szsrmzf/mszx/202604/3c3c5288f66d4d91859d80abe1d6e30e.shtml"
         }
       ]
     },
@@ -14816,6 +14967,7 @@
         "aliases_en": [],
         "address_zh": "江苏省苏州市相城区城通路苏州北站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -14914,6 +15066,7 @@
         "aliases_en": [],
         "address_zh": "江苏省苏州市吴江区黎里镇黎川路苏州南站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15015,6 +15168,7 @@
         "aliases_en": [],
         "address_zh": "江苏省苏州市高新区城际路苏州新区站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15114,6 +15268,7 @@
         "aliases_en": [],
         "address_zh": "江苏省苏州工业园区唯亭街道至和西路苏州园区站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15212,6 +15367,7 @@
         "aliases_en": [],
         "address_zh": "江苏省苏州市姑苏区苏站路苏州站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16416,6 +16572,7 @@
         ],
         "address_zh": "澹台街9号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "吴中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16541,6 +16698,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q109413258",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "9",
+          "url": "https://www.wuzhongmuseum.com/en/"
         }
       ]
     },
@@ -17611,6 +17774,7 @@
         ],
         "address_zh": "姑苏区文衙弄5号",
         "address_en": "5 Wenya Lane, Gusu District",
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17710,6 +17874,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q5522381",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "5",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/40478a4c651f48088b8888dd8d9141f0.shtml"
         }
       ]
     },
@@ -18610,6 +18780,7 @@
         ],
         "address_zh": "苏州市姑苏区东北街178号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "姑苏区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18711,6 +18882,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q1076650",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "178",
+          "url": "https://ylj.suzhou.gov.cn/szsylj/sjyc/201905/c1df393edc8745abb20e8a9bd5525782.shtml"
         }
       ]
     }

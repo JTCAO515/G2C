@@ -20,6 +20,7 @@
       ],
       "address_zh": "重庆市涪陵区白鹤梁大道二段388号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "涪陵区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -86,6 +87,7 @@
       "aliases_en": [],
       "address_zh": "重庆市天宫殿街道香锦路28号",
       "address_en": "28 Xiangjin Road, Tiangongdian Subdistrict, Chongqing, China 401120",
+      "address_source": "map",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -157,6 +159,7 @@
       "aliases_en": [],
       "address_zh": "重庆市九龙坡区杨家坪西郊一村一号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "九龙坡区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -223,6 +226,7 @@
       "aliases_en": [],
       "address_zh": "重庆市两江新区金渝大道29号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -288,6 +292,7 @@
       ],
       "address_zh": "江北区江北城文星门街7号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "江北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -360,6 +365,7 @@
       ],
       "address_zh": "渝中区临江路1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -428,6 +434,7 @@
       "aliases_en": [],
       "address_zh": "重庆市两江新区龙景路1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -494,6 +501,7 @@
       ],
       "address_zh": "重庆市北碚区金华路398号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "北碚区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -561,6 +569,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -623,6 +632,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -686,6 +696,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -754,6 +765,7 @@
       ],
       "address_zh": "重庆市沙坪坝区磁南街1号磁器口古镇",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "沙坪坝区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -817,6 +829,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -888,6 +901,7 @@
       "aliases_en": [],
       "address_zh": "重庆市江北区文华街东路2号",
       "address_en": "2 Wenhuajie East Road, Jiangbei, Chongqing",
+      "address_source": "map",
       "district_zh": "江北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -953,6 +967,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区七星岗莲花池38号",
       "address_en": "38 Lianhuachi, Qixinggang, Yuzhong District, Chongqing",
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1019,6 +1034,7 @@
       "aliases_en": [],
       "address_zh": "重庆市同茂大道重庆中央公园",
       "address_en": "Chongqing Central Park, Tongmao Avenue, Chongqing",
+      "address_source": null,
       "district_zh": "渝北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1084,6 +1100,7 @@
       ],
       "address_zh": "重庆市南岸区南滨路弹子石老街",
       "address_en": null,
+      "address_source": null,
       "district_zh": "南岸区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1153,6 +1170,7 @@
       ],
       "address_zh": "重庆市渝中区鹅岭正街1号",
       "address_en": "1 Eling Main Street, Yuzhong, Chongqing",
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1218,6 +1236,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区鹅岭正街176号",
       "address_en": "176 Eling Main Street, Yuzhong, Chongqing",
+      "address_source": "map",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1281,6 +1300,7 @@
       "aliases_en": [],
       "address_zh": "重庆市沙坪坝区磁器口街道金碧正街999号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "沙坪坝区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1338,6 +1358,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区嘉陵江滨江路洪崖洞车库入口附近的戴家巷步道滨江入口",
       "address_en": null,
+      "address_source": null,
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1403,6 +1424,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区长滨路芭蕉园1号湖广会馆内齐安公所",
       "address_en": "Qi’an Hall inside Huguang Guild Hall, 1 Bajiaoyuan, Changbin Road, Yuzhong, Chongqing",
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1461,6 +1483,7 @@
       "aliases_en": [],
       "address_zh": "渝北区龙兴镇两江国际影视城",
       "address_en": null,
+      "address_source": null,
       "district_zh": "渝北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1521,6 +1544,7 @@
       "aliases_en": [],
       "address_zh": "重庆市南岸区南滨路龙门浩老街入口（步行起点）",
       "address_en": null,
+      "address_source": null,
       "district_zh": "南岸区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1582,6 +1606,7 @@
       "aliases_en": [],
       "address_zh": "重庆市荣昌区安富街道A108与陶都东路交叉口西侧安陶小镇",
       "address_en": null,
+      "address_source": null,
       "district_zh": "荣昌区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1644,6 +1669,7 @@
       "aliases_en": [],
       "address_zh": "昌州街道宝城东路155号夏布小镇",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "荣昌区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1706,6 +1732,7 @@
       "aliases_en": [],
       "address_zh": "南岸区南滨东路4号重庆国际马戏城",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "南岸区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1766,6 +1793,7 @@
       "aliases_en": [],
       "address_zh": "两江新区金山大道2号重庆川剧艺术中心小剧场",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1828,6 +1856,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区长江一路鹅颈巷佛图关公园",
       "address_en": "Fotuguan Park, Ejing Lane off Changjiang 1st Road, Yuzhong, Chongqing",
+      "address_source": null,
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1896,6 +1925,7 @@
       ],
       "address_zh": "重庆市江北区观音桥步行街",
       "address_en": "Guanyinqiao Pedestrian Street, Jiangbei, Chongqing",
+      "address_source": null,
       "district_zh": "江北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1960,6 +1990,7 @@
       "aliases_en": [],
       "address_zh": "重庆市江北区鸿恩路鸿恩寺公园",
       "address_en": null,
+      "address_source": null,
       "district_zh": "江北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2029,6 +2060,7 @@
       ],
       "address_zh": "重庆市渝中区嘉陵江滨江路88号",
       "address_en": "88 Jialing River Riverside Road, Yuzhong District, Chongqing",
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2100,6 +2132,7 @@
       ],
       "address_zh": "渝中区芭蕉园1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2163,6 +2196,7 @@
       "aliases_en": [],
       "address_zh": "庆云路1号",
       "address_en": "1 Qingyun Road, Liangjiang New Area, Chongqing, China",
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2227,6 +2261,7 @@
       ],
       "address_zh": "重庆市渝中区邹容路、民族路、民权路交汇处",
       "address_en": "Junction of Zourong, Minzu and Minquan roads, Yuzhong District, Chongqing",
+      "address_source": null,
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2291,6 +2326,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区新华路222号",
       "address_en": "222 Xin Hua Road, Yuzhong District, Chongqing, China 400010",
+      "address_source": "map",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2363,6 +2399,7 @@
       ],
       "address_zh": "重庆市渝中区李子坝正街观景平台",
       "address_en": "Liziba train viewing platform, Liziba Main Street, Yuzhong, Chongqing",
+      "address_source": null,
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2426,6 +2463,7 @@
       "aliases_en": [],
       "address_zh": "重庆市南岸区南滨路东水门长江大桥南侧龙门浩老街",
       "address_en": "Longmenhao Old Street, south of Dongshuimen Bridge on Nanbin Road, Nan’an, Chongqing",
+      "address_source": null,
       "district_zh": "南岸区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2488,6 +2526,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区罗汉寺街罗汉寺",
       "address_en": "Luohan Temple, Luohansi Street, Yuzhong, Chongqing",
+      "address_source": null,
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2549,6 +2588,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区八一路168号",
       "address_en": "168 Bayi Road, Yuzhong District, Chongqing, China 400010",
+      "address_source": "map",
       "district_zh": "渝中区",
       "nearest_metro": {
         "station_zh": "较场口",
@@ -2622,6 +2662,7 @@
       "aliases_en": [],
       "address_zh": "重庆市南岸区江南大道9号",
       "address_en": "9 Jiangnan Avenue, Nan’an District, Chongqing, China 400060",
+      "address_source": "map",
       "district_zh": "南岸区",
       "nearest_metro": {
         "station_zh": "工贸",
@@ -2696,6 +2737,7 @@
       "aliases_en": [],
       "address_zh": "重庆市南岸区烟雨路9号",
       "address_en": "9 Yan Yu Road, Nan’an District, Chongqing, China 400060",
+      "address_source": "map",
       "district_zh": "南岸区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2764,6 +2806,7 @@
       "aliases_en": [],
       "address_zh": "庆云路1号重庆尼依格罗酒店",
       "address_en": "Level 62, Tower 1, Chongqing IFS, 1 Qingyun Road, Liangjiang New Area, Chongqing, China 400023",
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2819,6 +2862,7 @@
       "aliases_en": [],
       "address_zh": "接圣街8号",
       "address_en": "8 Jiesheng Street, Yuzhong District, Chongqing, China",
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": {
         "station_zh": "朝天门",
@@ -2879,6 +2923,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区人民路173号",
       "address_en": "173 Renmin Road, Yuzhong, Chongqing",
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2943,6 +2988,7 @@
       "aliases_en": [],
       "address_zh": "金沙门路66号重庆丽晶酒店2楼",
       "address_en": "Level 2, Regent Chongqing, 66 Jinshamen Road, Liangjiang New District, Chongqing, China 400021",
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3009,6 +3055,7 @@
       ],
       "address_zh": "重庆市渝中区人民路236号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3078,6 +3125,7 @@
       "aliases_en": [],
       "address_zh": "重庆市江北区观音桥洋河一路星光68广场二期B区L1层总服务台区域",
       "address_en": "Main service desk area, Level 1, Zone B, Phase 2, Starlight 68, Guanyinqiao, Chongqing",
+      "address_source": null,
       "district_zh": "江北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3134,6 +3182,7 @@
       "aliases_en": [],
       "address_zh": "重庆市九龙坡区杨家坪西郊路29号附4号",
       "address_en": "Unit 4, 29 West Jiaochang Road, Yangjiaping, Jiulongpo, Chongqing",
+      "address_source": "official",
       "district_zh": "九龙坡区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3193,6 +3242,7 @@
       "aliases_en": [],
       "address_zh": "重庆市南岸区南坪西路29号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "南岸区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3253,6 +3303,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区中山三路182号附1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3315,6 +3366,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝中区民族路104号",
       "address_en": "104 Minzu Road, Yuzhong, Chongqing",
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3377,6 +3429,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝北区江北国际机场 T3A 1层国际到达区 T3A-L1GT01",
       "address_en": null,
+      "address_source": null,
       "district_zh": "渝北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3435,6 +3488,7 @@
       "aliases_en": [],
       "address_zh": "重庆市渝北区江北国际机场 T3A 4层出发大厅 T3A-L443",
       "address_en": null,
+      "address_source": null,
       "district_zh": "渝北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3493,6 +3547,7 @@
       "aliases_en": [],
       "address_zh": "渝中区民族路177号中国工商银行重庆解放碑支行",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3554,6 +3609,7 @@
       ],
       "address_zh": "重庆市渝中区山城巷（金汤街一带）",
       "address_en": "Shancheng Alley, around Jintang Street, Yuzhong, Chongqing",
+      "address_source": null,
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3615,6 +3671,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -3677,6 +3734,7 @@
       "aliases_en": [],
       "address_zh": "重庆市南岸区南滨路78号",
       "address_en": "78 Nanbin Road, Nan'an District, Chongqing",
+      "address_source": "map",
       "district_zh": "南岸区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3748,6 +3806,7 @@
       ],
       "address_zh": "重庆市渝中区中兴路十八梯传统风貌区",
       "address_en": "Shibati Historic District, Zhongxing Road, Yuzhong, Chongqing",
+      "address_source": null,
       "district_zh": "渝中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3811,6 +3870,7 @@
       "aliases_en": [],
       "address_zh": "红锦大道89号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3865,6 +3925,7 @@
       "aliases_en": [],
       "address_zh": "重庆市两江新区湖彩路118号",
       "address_en": "118 Hucai Road, Liangjiang New Area, Chongqing",
+      "address_source": "official",
       "district_zh": "两江新区",
       "nearest_metro": {
         "station_zh": "重光",
@@ -3926,6 +3987,7 @@
       "aliases_en": [],
       "address_zh": "长江二路174号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "渝中区",
       "nearest_metro": {
         "station_zh": "石油路",
@@ -3983,6 +4045,7 @@
       "aliases_en": [],
       "address_zh": "重庆市万州区高铁大道万州北站",
       "address_en": "Wanzhou North Railway Station, Gaotie Avenue, Wanzhou District, Chongqing",
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -4046,6 +4109,7 @@
       "aliases_en": [],
       "address_zh": "重庆市万州区机场路万州五桥机场",
       "address_en": "Wanzhou Wuqiao Airport, Jichang Road, Wanzhou District, Chongqing",
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,

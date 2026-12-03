@@ -805,6 +805,7 @@
         ],
         "address_zh": "灞桥区半坡路155号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "灞桥区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -920,6 +921,12 @@
           "url": "https://www.wikidata.org/wiki/Q8044016",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "155",
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+        }
       ]
     },
     {
@@ -941,6 +948,7 @@
         ],
         "address_zh": "碑林区三学街15号",
         "address_en": "15 Sanxue Street, Beilin District, Xi’an",
+        "address_source": "official",
         "district_zh": "碑林区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1039,6 +1047,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q10519071",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "15",
+          "url": "https://wwj.xa.gov.cn/xxgk/wbxx/62d8ba0ef8fd1c4c210ae016.html"
         }
       ]
     },
@@ -1158,6 +1172,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市曲江新区雁南一路15号",
         "address_en": "15 Yannan 1st Road, Qujiang New District, Xi'an, China 710061",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1248,7 +1263,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "15",
+          "url": "https://www.hilton.com/zh-hant/locations/china/xian/"
+        }
+      ]
     },
     {
       "id": "pl_xa_capitaland_xindicheng",
@@ -1460,6 +1481,7 @@
         "aliases_en": [],
         "address_zh": "西安市高新区锦业路12号",
         "address_en": "12 Jinye Road, Xi’an High Tech Zone",
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1527,7 +1549,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "12",
+          "amap_id": "B0FFJ6WK8U"
+        }
+      ]
     },
     {
       "id": "pl_xa_changan_wok_shangrila",
@@ -1745,6 +1773,7 @@
         "aliases_en": [],
         "address_zh": "新城区东新街138号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "新城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1812,7 +1841,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "138",
+          "amap_id": "B001D07FV0"
+        }
+      ]
     },
     {
       "id": "pl_xa_china_club_hilton_dongxin",
@@ -2230,6 +2265,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市自强东路585号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "未央区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2315,7 +2351,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "585",
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+        }
+      ]
     },
     {
       "id": "pl_xa_datang_buyecheng",
@@ -2334,6 +2376,7 @@
         ],
         "address_zh": "雁塔区曲江新区雁塔南路428号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "雁塔区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2428,6 +2471,12 @@
           "url": "https://www.wikidata.org/wiki/Q105535491",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "428",
+          "amap_id": "B001D0VWAX"
+        }
       ]
     },
     {
@@ -2447,6 +2496,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市雁塔区曲江新区芙蓉西路99号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2541,6 +2591,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q7682722",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "99",
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
         }
       ]
     },
@@ -4437,6 +4493,7 @@
         "aliases_en": [],
         "address_zh": "西安市碑林区南门盘道西安城墙永宁门（骑行起点）",
         "address_en": null,
+        "address_source": null,
         "district_zh": "碑林区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5407,6 +5464,7 @@
         "aliases_en": [],
         "address_zh": "碑林区竹笆市街53号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "碑林区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5474,7 +5532,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "53",
+          "amap_id": "B001D0890W"
+        }
+      ]
     },
     {
       "id": "pl_xa_five_zen_westin",
@@ -6102,6 +6166,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市北大街382号",
         "address_en": "382 North Street, Xi'an, China 710003",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6184,7 +6249,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "382",
+          "url": "https://www.hilton.com/zh-hans/locations/china/xian/"
+        }
+      ]
     },
     {
       "id": "pl_xa_hampton_dayanta",
@@ -6295,6 +6366,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市环城南路西段18号C座",
         "address_en": "Building C, 18 West Section, Huancheng South Road, Xi'an, China 710000",
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6386,7 +6458,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "18",
+          "amap_id": "B0KACC0XTS"
+        }
+      ]
     },
     {
       "id": "pl_xa_hampton_yongxingfang",
@@ -6403,6 +6481,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市环城东路中段1号",
         "address_en": "1 Middle Section of Huancheng East Road, Xi'an, China 710000",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6485,7 +6564,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.hilton.com/zh-hans/locations/china/xian/"
+        }
+      ]
     },
     {
       "id": "pl_xa_hanchenghu",
@@ -6603,6 +6688,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市碑林区粉巷路15号",
         "address_en": "15 Fenxiang Road, Beilin District, Xi'an, China 710000",
+        "address_source": "official",
         "district_zh": "碑林区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6695,7 +6781,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "15",
+          "url": "https://www.hilton.com/zh-hans/locations/china/xian/hilton-garden-inn/?cid=OM"
+        }
+      ]
     },
     {
       "id": "pl_xa_hgi_boshi",
@@ -6714,6 +6806,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市高新区博士路60号",
         "address_en": "60 Boshi Road, High-Tech Zone, Xi'an, China 710000",
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6805,7 +6898,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "60",
+          "url": "https://www.hilton.com/zh-hans/locations/china/xian/hilton-garden-inn/?cid=OM"
+        }
+      ]
     },
     {
       "id": "pl_xa_hilton_city_wall",
@@ -6822,6 +6921,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市新城区东新街199号",
         "address_en": "199 Dongxin Road, Xincheng District, Xi'an, China 710005",
+        "address_source": "official",
         "district_zh": "新城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6912,7 +7012,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "199",
+          "url": "https://www.hilton.com/zh-hans/locations/china/xian/"
+        }
+      ]
     },
     {
       "id": "pl_xa_huaqinggong",
@@ -6936,6 +7042,7 @@
         ],
         "address_zh": "陕西省西安市临潼区华清路38号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "临潼区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7055,6 +7162,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q4133842",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "38",
+          "url": "https://www.hqpalaceglobal.com/zh-CN/guide"
         }
       ]
     },
@@ -7922,6 +8035,7 @@
         "aliases_en": [],
         "address_zh": "西安市曲江新区慈恩路与慈恩西路交汇处",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9018,6 +9132,7 @@
         "aliases_en": [],
         "address_zh": "雁塔区西部大道与子午大道交叉口西北侧",
         "address_en": null,
+        "address_source": null,
         "district_zh": "雁塔区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10189,6 +10304,7 @@
         "aliases_en": [],
         "address_zh": "西安市临潼区秦陵北路",
         "address_en": null,
+        "address_source": null,
         "district_zh": "临潼区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10385,6 +10501,7 @@
         "aliases_en": [],
         "address_zh": "西安市雁塔区曲江二路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "雁塔区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10471,7 +10588,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+        }
+      ]
     },
     {
       "id": "pl_xa_qujiangchi",
@@ -11670,6 +11793,7 @@
         "aliases_en": [],
         "address_zh": "临潼区人民南路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "临潼区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11750,7 +11874,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_xa_service_2b2d4736c398",
@@ -12456,6 +12586,7 @@
         "aliases_en": [],
         "address_zh": "西安市碑林区和平路116号金鼎大厦一层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "新城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12531,7 +12662,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "116",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_xa_service_935b3e3e9886",
@@ -12548,6 +12685,7 @@
         "aliases_en": [],
         "address_zh": "莲湖区劳动南路178号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "莲湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12626,7 +12764,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "178",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/834/835/index_124_3.htm"
+        }
+      ]
     },
     {
       "id": "pl_xa_service_ab19541ff49a",
@@ -13361,6 +13505,7 @@
         ],
         "address_zh": "雁塔区小寨东路91号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "雁塔区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13463,6 +13608,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q1151210",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "91",
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
         }
       ]
     },
@@ -14861,6 +15012,7 @@
         "aliases_en": [],
         "address_zh": "莲湖区西大街5号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "莲湖区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14936,7 +15088,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "5",
+          "amap_id": "B001D03L3T"
+        }
+      ]
     },
     {
       "id": "pl_xa_w_qujiangchi",
@@ -15360,6 +15518,7 @@
         "aliases_en": [],
         "address_zh": "西安市雁塔区雁塔南路大雁塔南广场东南角",
         "address_en": null,
+        "address_source": null,
         "district_zh": "雁塔区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15971,6 +16130,7 @@
         ],
         "address_zh": "碑林区友谊西路72号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "碑林区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16070,6 +16230,12 @@
           "url": "https://www.wikidata.org/wiki/Q15928831",
           "kind": "wikidata"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "72",
+          "url": "https://wlj.xa.gov.cn/wlml/lyjq/1.html"
+        }
       ]
     },
     {
@@ -16089,6 +16255,7 @@
         "aliases_en": [],
         "address_zh": "碑林区东大街298号菊花园口",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "碑林区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16157,7 +16324,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "298",
+          "url": "https://www.xa.gov.cn/gk/wtly/ssml/1824366329290301442.html"
+        }
+      ]
     },
     {
       "id": "pl_xa_xian_fresh_kitchen_ritz",
@@ -16457,6 +16630,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市未央区元朔路西安北站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16560,6 +16734,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市灞桥区白鹿大道西安东站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16761,6 +16936,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市西咸新区沣东新城王寺街道西安西站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16860,6 +17036,7 @@
         "aliases_en": [],
         "address_zh": "陕西省西安市新城区环城北路48号西安站",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16943,7 +17120,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "48",
+          "url": "https://jtj.xa.gov.cn/zmhd/xxcx/hczxx/6502b33ff8fd1c1a7038fae1.html"
+        }
+      ]
     },
     {
       "id": "pl_xa_xiaonanmen_market",

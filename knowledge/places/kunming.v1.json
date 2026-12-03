@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "云南省昆明市官渡区大板桥街道长水社区昆明长水国际机场",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -86,6 +87,7 @@
       "aliases_en": [],
       "address_zh": "云南省昆明市五华区翠湖南路翠湖公园",
       "address_en": null,
+      "address_source": null,
       "district_zh": "五华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -149,6 +151,7 @@
       "aliases_en": [],
       "address_zh": "滇池路1505号滇池高尔夫球会二、三楼",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "西山区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -210,6 +213,7 @@
       "aliases_en": [],
       "address_zh": "呈贡区金桂街76号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "呈贡区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -265,6 +269,7 @@
       "aliases_en": [],
       "address_zh": "云南省昆明市五华区南强街60号南强街巷夜市",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -326,6 +331,7 @@
       "aliases_en": [],
       "address_zh": "官渡区云秀路官渡古镇E-3区1栋3号",
       "address_en": "No. 3, Building 1, Zone E-3, Guandu Old Town, Yunxiu Road",
+      "address_source": "official",
       "district_zh": "官渡区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -385,6 +391,7 @@
       "aliases_en": [],
       "address_zh": "五华区翠湖西路22号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "五华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -452,6 +459,7 @@
       ],
       "address_zh": "昆明市拓东路93号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -516,6 +524,7 @@
       "aliases_en": [],
       "address_zh": "云南省昆明市官渡区北京路1号昆明站",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -579,6 +588,7 @@
       "aliases_en": [],
       "address_zh": "云南省昆明市呈贡区联大街328号昆明南站",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -639,6 +649,7 @@
       "aliases_en": [],
       "address_zh": "官渡区环城南路1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "官渡区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -696,6 +707,7 @@
       "aliases_en": [],
       "address_zh": "呈贡雨花毓秀小区商业广场C幢105至107、112至113号商铺",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "呈贡区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -755,6 +767,7 @@
       "aliases_en": [],
       "address_zh": "昆明长水国际机场B1国际到达口旁B1A013铺",
       "address_en": "Shop B1A013, B1 International Arrivals, Kunming Changshui International Airport",
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -811,6 +824,7 @@
       "aliases_en": [],
       "address_zh": "石林彝族自治县板桥街道石林西站",
       "address_en": null,
+      "address_source": null,
       "district_zh": "石林彝族自治县",
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -868,6 +882,7 @@
       "aliases_en": [],
       "address_zh": "盘龙区东风东路21–23号恒隆广场购物商场",
       "address_en": "21–23 East Dongfeng Road, Panlong District, Kunming",
+      "address_source": "official",
       "district_zh": "盘龙区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -923,6 +938,7 @@
       "aliases_en": [],
       "address_zh": "祥云街43号附2号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "五华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -984,6 +1000,7 @@
       "aliases_en": [],
       "address_zh": "昆明市官渡区广福路6393号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "官渡区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1051,6 +1068,7 @@
       "aliases_en": [],
       "address_zh": "五华区五一路118号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "五华区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1113,6 +1131,7 @@
       "aliases_en": [],
       "address_zh": "西山区滇池路1503号",
       "address_en": "1503 Dianchi Road, Xishan District",
+      "address_source": "official",
       "district_zh": "西山区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1179,6 +1198,7 @@
       ],
       "address_zh": "云南省昆明市西山区滇池路1310号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {

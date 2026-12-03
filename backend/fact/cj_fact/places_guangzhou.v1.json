@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区东漖北路588号",
       "address_en": "588 Dongjiao North Road, Liwan District, Guangzhou, China 510000",
+      "address_source": "map",
       "district_zh": "荔湾区",
       "nearest_metro": {
         "station_zh": "花地湾",
@@ -86,6 +87,7 @@
       "aliases_en": [],
       "address_zh": "广州市白云区云城中二路6、8、10号",
       "address_en": "6, 8 and 10 Yuncheng Middle Second Road, Baiyun District, Guangzhou, China 510410",
+      "address_source": "map",
       "district_zh": "白云区",
       "nearest_metro": {
         "station_zh": "白云文化广场",
@@ -166,6 +168,7 @@
       ],
       "address_zh": "广州市番禺区沙湾镇紫坭村",
       "address_en": null,
+      "address_source": null,
       "district_zh": "番禺区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -229,6 +232,7 @@
       "aliases_en": [],
       "address_zh": "广州市越秀区北京路步行街",
       "address_en": "Beijing Road Pedestrian Street, Yuexiu, Guangzhou",
+      "address_source": null,
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -292,6 +296,7 @@
       "aliases_en": [],
       "address_zh": "小北路202号第一栋",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -351,6 +356,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -426,6 +432,7 @@
       "aliases_en": [],
       "address_zh": "广州市番禺区广州长隆旅游度假区内（长隆野生动物世界）",
       "address_en": "Chimelong Safari Park, Guangzhou Chimelong Tourist Resort, Panyu District, Guangzhou",
+      "address_source": null,
       "district_zh": "番禺区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -489,6 +496,7 @@
       "aliases_en": [],
       "address_zh": "广州市番禺区大石街道长隆飞鸟乐园",
       "address_en": "Chimelong Birds Park, Dashi, Panyu District, Guangzhou",
+      "address_source": null,
       "district_zh": "番禺区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -558,6 +566,7 @@
       ],
       "address_zh": "广州市番禺区广州长隆旅游度假区内（长隆欢乐世界）",
       "address_en": "Chimelong Paradise, Guangzhou Chimelong Tourist Resort, Panyu District, Guangzhou",
+      "address_source": null,
       "district_zh": "番禺区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -634,6 +643,7 @@
       ],
       "address_zh": "广州市荔湾区中山七路恩龙里34号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -700,6 +710,7 @@
       "aliases_en": [],
       "address_zh": "广州市越秀区惠福东路惠新中街21号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -762,6 +773,7 @@
       "aliases_en": [],
       "address_zh": "广州市小谷围街立德街66号",
       "address_en": "66 Li De Street, Xiaoguwei, Guangzhou, China 510006",
+      "address_source": "map",
       "district_zh": "番禺区",
       "nearest_metro": {
         "station_zh": "大学城南",
@@ -842,6 +854,7 @@
       ],
       "address_zh": "越秀区东湖路123号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -905,6 +918,7 @@
       "aliases_en": [],
       "address_zh": "广州市越秀区新河浦路及周边街巷",
       "address_en": "Xinhepu Road and surrounding lanes, Yuexiu, Guangzhou",
+      "address_source": null,
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -969,6 +983,7 @@
       "aliases_en": [],
       "address_zh": "白云区齐心路61号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "白云区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1033,6 +1048,7 @@
       "aliases_en": [],
       "address_zh": "海珠区阅江西路广州塔旁海心桥南端",
       "address_en": null,
+      "address_source": null,
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1094,6 +1110,7 @@
       "aliases_en": [],
       "address_zh": "广州市番禺区汉溪大道东299号长隆国际大马戏",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "番禺区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1158,6 +1175,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区白鹅潭南路19号之二广东省非物质文化遗产馆",
       "address_en": "Guangdong Intangible Cultural Heritage Museum, 19-2 Bai’etan South Road, Liwan, Guangzhou",
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1219,6 +1237,7 @@
       "aliases_en": [],
       "address_zh": "洪德路43–51号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1280,6 +1299,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区恩宁路127号粤剧艺术博物馆广福台",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1343,6 +1363,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区恩宁路121号101房，粤剧艺术博物馆西南门旁",
       "address_en": "Room 101, 121 Enning Road, beside the southwest entrance of the Cantonese Opera Art Museum, Liwan, Guangzhou",
+      "address_source": "map",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1402,6 +1423,7 @@
       "aliases_en": [],
       "address_zh": "广州市海珠区新滘中路288号广州市文化馆新馆",
       "address_en": "Guangzhou Cultural Centre, 288 Xinjiao Middle Road, Haizhu, Guangzhou",
+      "address_source": "official",
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1466,6 +1488,7 @@
       "aliases_en": [],
       "address_zh": "广州市黄埔区长洲岛金洲北路175号之四，隆平院士港二期",
       "address_en": "Longping Academician Port Phase II, 175-4 Jinzhou North Road, Changzhou Island, Huangpu, Guangzhou",
+      "address_source": "official",
       "district_zh": "黄埔区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1527,6 +1550,7 @@
       "aliases_en": [],
       "address_zh": "海珠区阅江西路广州塔东北侧珠江岸边，广州塔码头5号登船口",
       "address_en": null,
+      "address_source": null,
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1587,6 +1611,7 @@
       "aliases_en": [],
       "address_zh": "荔湾区恩宁路永庆坊二期码头",
       "address_en": null,
+      "address_source": null,
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1646,6 +1671,7 @@
       "aliases_en": [],
       "address_zh": "广州市越秀区沿江中路200号天字码头内",
       "address_en": "Inside Tianzi Pier, 200 Yanjiang Middle Road, Yuexiu, Guangzhou",
+      "address_source": "map",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1706,6 +1732,7 @@
       "aliases_en": [],
       "address_zh": "越秀区环市东路369号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1762,6 +1789,7 @@
       "aliases_en": [],
       "address_zh": "天河路228号",
       "address_en": "228 Tianhe Road, Tianhe District, Guangzhou",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1826,6 +1854,7 @@
       ],
       "address_zh": "广州市天河区珠江东路2号（散客走西门）",
       "address_en": "2 Zhujiang East Road, Tianhe District, Guangzhou (individual visitors use the West Gate)",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1892,6 +1921,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区白鹅潭南路19号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1957,6 +1987,7 @@
       "aliases_en": [],
       "address_zh": "天河区天河路123号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2013,6 +2044,7 @@
       "aliases_en": [],
       "address_zh": "广州市越秀区越秀公园内镇海楼",
       "address_en": "Zhenhai Tower, Yuexiu Park, Yuexiu District, Guangzhou",
+      "address_source": null,
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2081,6 +2113,7 @@
       "aliases_en": [],
       "address_zh": "广州市天河区珠江西路1号",
       "address_en": "1 Zhujiang West Road, Tianhe District, Guangzhou",
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2146,6 +2179,7 @@
       "aliases_en": [],
       "address_zh": "广州市海珠区新港东路1228号万胜广场C塔裙楼",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2213,6 +2247,7 @@
       "aliases_en": [],
       "address_zh": "广州市先烈中路120号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2280,6 +2315,7 @@
       "aliases_en": [],
       "address_zh": "海珠区艺苑路198号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2357,6 +2393,7 @@
       ],
       "address_zh": "广州市海珠区阅江西路222号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2425,6 +2462,7 @@
       ],
       "address_zh": "广州市海珠区新滘中路288号",
       "address_en": "288 Xinjiao Middle Road, Haizhu, Guangzhou",
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2491,6 +2529,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -2552,6 +2591,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -2615,6 +2655,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -2678,6 +2719,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -2741,6 +2783,7 @@
       "aliases_en": [],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -2805,6 +2848,7 @@
       "aliases_en": [],
       "address_zh": "天河路383号",
       "address_en": "383 Tianhe Road, Tianhe District, Guangzhou",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": {
         "station_zh": "石牌桥",
@@ -2869,6 +2913,7 @@
       ],
       "address_zh": "广州市天河区临江大道海心沙亚运公园",
       "address_en": "Haixinsha Asian Games Park, Linjiang Avenue, Tianhe, Guangzhou",
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2936,6 +2981,7 @@
       ],
       "address_zh": "广州市天河区珠江新城中轴线花城广场",
       "address_en": "Huacheng Square, Zhujiang New Town central axis, Tianhe, Guangzhou",
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3008,6 +3054,7 @@
       ],
       "address_zh": "广州市天河区天源路1190号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3072,6 +3119,7 @@
       "aliases_en": [],
       "address_zh": "珠江东路6号",
       "address_en": "6 Zhujiang Road East, Tianhe District, Guangzhou",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3139,6 +3187,7 @@
       ],
       "address_zh": "广州市越秀区中山四路316号（王宫展区东门）",
       "address_en": "East Gate, 316 Zhongshan 4th Road, Yuexiu District, Guangzhou",
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3220,6 +3269,7 @@
       ],
       "address_zh": "广州市越秀区解放北路867号",
       "address_en": "867 Jiefang North Road, Yuexiu District, Guangzhou",
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3288,6 +3338,7 @@
       "aliases_en": [],
       "address_zh": "龙津西路151号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3347,6 +3398,7 @@
       "aliases_en": [],
       "address_zh": "天河路218号",
       "address_en": "218 Tianhe Road, Tianhe District, Guangzhou",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": {
         "station_zh": "体育西路",
@@ -3411,6 +3463,7 @@
       "aliases_en": [],
       "address_zh": "珠江东路6号",
       "address_en": "6 East Zhujiang Road, Guangzhou, China 510623",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": {
         "station_zh": "花城大道",
@@ -3470,6 +3523,7 @@
       "aliases_en": [],
       "address_zh": "沙面南街52号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3529,6 +3583,7 @@
       "aliases_en": [],
       "address_zh": "广州市天河区天河路598号百脑汇一楼",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3589,6 +3644,7 @@
       "aliases_en": [],
       "address_zh": "广州市天河区林和西路1号国贸大厦首层",
       "address_en": "Ground floor, International Trade Building, 1 Linhe West Road, Tianhe, Guangzhou",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3651,6 +3707,7 @@
       "aliases_en": [],
       "address_zh": "机场大道东888号白云机场T3航站楼四层出发大厅D区后方，失物招领柜台旁",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3712,6 +3769,7 @@
       "aliases_en": [],
       "address_zh": "海珠区阅江西路222号广州塔东侧首层106B商铺",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3770,6 +3828,7 @@
       "aliases_en": [],
       "address_zh": "广州市海珠区阅江中路382号会展中心码头",
       "address_en": "Exhibition Center Wharf, 382 Yuejiang Middle Road, Haizhu, Guangzhou",
+      "address_source": "official",
       "district_zh": "海珠区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3831,6 +3890,7 @@
       "aliases_en": [],
       "address_zh": "广州市越秀区渔唱街5号101房",
       "address_en": "Unit 101, 5 Yuchang Street, Yuexiu, Guangzhou",
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3899,6 +3959,7 @@
       ],
       "address_zh": "广州市荔湾区沙面岛历史文化街区",
       "address_en": "Shamian Island historic district, Liwan, Guangzhou",
+      "address_source": null,
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -3968,6 +4029,7 @@
       ],
       "address_zh": "广州市荔湾区上下九商业步行街（下九路一带）",
       "address_en": "Shangxiajiu Pedestrian Street, around Xiajiu Road, Liwan, Guangzhou",
+      "address_source": null,
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -4037,6 +4099,7 @@
       ],
       "address_zh": "广州市越秀区一德路旧部前56号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -4099,6 +4162,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区第十甫路20号",
       "address_en": "20 Dishifu Road, Liwan District, Guangzhou",
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -4160,6 +4224,7 @@
       "aliases_en": [],
       "address_zh": "天河路208号",
       "address_en": "208 Tianhe Road, Tianhe District, Guangzhou",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": {
         "station_zh": "体育西路",
@@ -4223,6 +4288,7 @@
       "aliases_en": [],
       "address_zh": "广州市中山大道西277号",
       "address_en": "277 West Zhongshan Avenue, Guangzhou, China 510665",
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -4291,6 +4357,7 @@
       "aliases_en": [],
       "address_zh": "广州市天河区天河路228号",
       "address_en": "228 Tianhe Road, Tianhe District, Guangzhou, China 510620",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": {
         "station_zh": "体育中心",
@@ -4312,9 +4379,10 @@
         "https://www.marriott.com/en-us/destinations/china/guangzhou.mi",
         "https://help.marriott.com/s/article/Article-24483",
         "https://www.marriott.com.cn/hotels/canti-guangzhou-marriott-hotel-tianhe/overview/",
-        "https://www.marriott.com/hotels/hotel-rooms/canti-guangzhou-marriott-hotel-tianhe/"
+        "https://www.marriott.com/hotels/hotel-rooms/canti-guangzhou-marriott-hotel-tianhe/",
+        "https://www.thnet.gov.cn/attachment/7/7590/7590403/9606146.doc"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": "万豪目的地页所列 2026-12 的最低常规房价，页面入住和退房日为 Sun, Dec 27 - Mon, Dec 28。 官网样本为每房每晚人民币 ¥1,615。当前价以所选日期及房型的报价为准。 分档依据：万豪集团将此品牌列为 Premium。",
       "subcategory": "hotel",
@@ -4369,6 +4437,7 @@
       ],
       "address_zh": null,
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -4432,6 +4501,7 @@
       "aliases_en": [],
       "address_zh": "珠江西路5号72层",
       "address_en": "Level 72, 5 Zhujiang West Road, Zhujiang New Town, Tianhe District, Guangzhou, China 510623",
+      "address_source": "official",
       "district_zh": "天河区",
       "nearest_metro": {
         "station_zh": "珠江新城",
@@ -4505,6 +4575,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区恩宁路99号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -4570,6 +4641,7 @@
       "aliases_en": [],
       "address_zh": "广州市荔湾区恩宁路127号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "荔湾区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -4637,6 +4709,7 @@
       "aliases_en": [],
       "address_zh": "广州市解放北路988号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "越秀区",
       "nearest_metro": null,
       "foreigner_signals": {

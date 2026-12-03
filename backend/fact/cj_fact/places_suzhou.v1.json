@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "苏州工业园区唯亭阳澄环路969号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -76,6 +77,7 @@
       ],
       "address_zh": "沧浪亭街3号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -139,6 +141,7 @@
       "aliases_en": [],
       "address_zh": "苏州工业园区月廊街8号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -196,6 +199,7 @@
       "aliases_en": [],
       "address_zh": "昆山市前进中路321号昆山当代昆剧院",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "昆山市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -257,6 +261,7 @@
       "aliases_en": [],
       "address_zh": "吴中区金庭镇堂里村堂里198号，水月坞碧螺春茶文化园",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "吴中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -317,6 +322,7 @@
       "aliases_en": [],
       "address_zh": "江苏省苏州市姑苏区山塘街白居易码头（白公祠东侧）",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -379,6 +385,7 @@
       "aliases_en": [],
       "address_zh": "吴江区震泽镇三扇村太湖雪蚕桑文化园",
       "address_en": "Taihuxue Silk and Mulberry Park, Sanshan Village, Zhenze, Wujiang District",
+      "address_source": null,
       "district_zh": "吴江区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -443,6 +450,7 @@
       ],
       "address_zh": "姑苏区景德路274号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -506,6 +514,7 @@
       "aliases_en": [],
       "address_zh": "苏州市姑苏区北局二弄20号",
       "address_en": "20 Beiju Ernong, Gusu District, Suzhou",
+      "address_source": "map",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -567,6 +576,7 @@
       "aliases_en": [],
       "address_zh": "姑苏区虎丘山门内8号（南侧由山塘街前往）",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -579,9 +589,10 @@
       "sources": [
         "https://ylj.suzhou.gov.cn/szsylj/fjmsq/201912/3ee3f5ee803240e0b2ae2feafa95173e.shtml",
         "https://wglj.suzhou.gov.cn/szwhgdhlyj/Ajqq/list_tt.shtml",
-        "https://www.suzhou.gov.cn/szsrmzf/mszx/202606/595d9049563c41e290ceb8daac0aa903.shtml"
+        "https://www.suzhou.gov.cn/szsrmzf/mszx/202606/595d9049563c41e290ceb8daac0aa903.shtml",
+        "https://ylj.suzhou.gov.cn/szsylj/yljjgsz/202110/c349edcc89844cbea0da2a26cf88b9f0.shtml"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "medium",
       "notes": "官方价目有旺季70元和淡季60元。",
       "subcategory": "history",
@@ -630,6 +641,7 @@
       "aliases_en": [],
       "address_zh": "姑苏区人民路48号（近沧浪亭）",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -693,6 +705,7 @@
       "aliases_en": [],
       "address_zh": "江苏省苏州市昆山市创业路南昆山南站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -755,6 +768,7 @@
       ],
       "address_zh": "苏州市姑苏区留园路338号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -823,6 +837,7 @@
       ],
       "address_zh": "姑苏区仓街小新桥巷6号",
       "address_en": "6 Xiaoxinqiao Lane, Gusu District",
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -886,6 +901,7 @@
       "aliases_en": [],
       "address_zh": "苏州市公园路80号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -945,6 +961,7 @@
       "aliases_en": [],
       "address_zh": "苏州市昆山市玉山镇集街100号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "昆山市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1002,6 +1019,7 @@
       "aliases_en": [],
       "address_zh": "苏州市姑苏区凤凰街276号",
       "address_en": "276 Fenghuang Street, Gusu District",
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1059,6 +1077,7 @@
       "aliases_en": [],
       "address_zh": "苏州市姑苏区东北街231号",
       "address_en": "231 Dongbei Street, Gusu District",
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1116,6 +1135,7 @@
       "aliases_en": [],
       "address_zh": "苏州市姑苏区阔家头巷26号",
       "address_en": "26 Kuojiatou Lane, Gusu District",
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1174,6 +1194,7 @@
       "aliases_en": [],
       "address_zh": "苏州高新区塔园路168号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "虎丘区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1244,6 +1265,7 @@
       ],
       "address_zh": "苏州市姑苏区园林路23号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1309,6 +1331,7 @@
       "aliases_en": [],
       "address_zh": "姑苏区定慧寺巷与石匠弄交叉口，石匠弄2号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1365,6 +1388,7 @@
       "aliases_en": [],
       "address_zh": "苏州市姑苏区东北街204号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1434,6 +1458,7 @@
       ],
       "address_zh": "江苏省苏州市高新区长江路399号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1501,6 +1526,7 @@
       "aliases_en": [],
       "address_zh": "江苏省苏州市相城区城通路苏州北站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1559,6 +1585,7 @@
       "aliases_en": [],
       "address_zh": "江苏省苏州市吴江区黎里镇黎川路苏州南站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1620,6 +1647,7 @@
       "aliases_en": [],
       "address_zh": "江苏省苏州市高新区城际路苏州新区站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1679,6 +1707,7 @@
       "aliases_en": [],
       "address_zh": "江苏省苏州工业园区唯亭街道至和西路苏州园区站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1737,6 +1766,7 @@
       "aliases_en": [],
       "address_zh": "江苏省苏州市姑苏区苏站路苏州站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1805,6 +1835,7 @@
       ],
       "address_zh": "澹台街9号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "吴中区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1873,6 +1904,7 @@
       ],
       "address_zh": "姑苏区文衙弄5号",
       "address_en": "5 Wenya Lane, Gusu District",
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1940,6 +1972,7 @@
       ],
       "address_zh": "苏州市姑苏区东北街178号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "姑苏区",
       "nearest_metro": null,
       "foreigner_signals": {
