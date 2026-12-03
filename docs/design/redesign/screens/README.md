@@ -53,4 +53,10 @@ iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-quote-card <wa
 - [中深：挥手 · 吃 · 走 · 拍照 · 夜游](61-2340-quote-lion--zh-Hans-dark.png)
 - [英深「走」· 中浅「拍照」· 超过 280 字截断（英、中）](61-2340-quote-lion--mixed-and-long.png)
 
+### 61 · 「此刻用得上」汇率换兑换图标（#2347）
+
+iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-suggestions` 在组件画廊打开出发前的建议行（所有工具可用；App 里汇率要登录后的汇率服务才出现）。支付指南保持信用卡，汇率画双向箭头。
+
+- [建议行：英浅 · 英深 · 中浅 · 中深](61-2347-suggestion-currency-icon.png)
+
 [商店合成稿和分镜](../store/README.md) · [行为记录](../notes/RA-5.md)
