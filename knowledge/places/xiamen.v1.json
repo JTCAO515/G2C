@@ -153,8 +153,8 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "show",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "10月1日至次年5月31日 08:30–17:30；6月1日至9月30日 08:30–18:00。一馆讲解演示09:30、10:30、14:30、15:30、16:30；二馆现场演奏10:00、11:00、15:00、16:00、17:00。以现场安排为准。",
+      "hours_source": "https://www.glyylq.cn/article.php?id=157",
       "intro_short_zh": "在菽庄花园看古钢琴，按当天场次听演奏。",
       "intro_short_en": "See historic pianos in Shuzhuang Garden and check the day’s recital times.",
       "intro_long_zh": "一馆在讲解后有自动钢琴演示，二馆安排现场演奏。馆在菽庄花园内，抵达后到馆门口查当天场次。",
@@ -179,7 +179,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。鼓浪屿文旅发展中心列出钢琴两馆演示的区别和同园港后路7号。高德 B025002ZSJ 同名同址，和鼓新路的风琴博物馆不同；临时园区调整以运营方当天公告为准。"
+        "note": "2026-12-03 补核。鼓浪屿文旅发展中心列出钢琴两馆演示的区别和同园港后路7号。高德 B025002ZSJ 同名同址，和鼓新路的风琴博物馆不同；临时园区调整以运营方当天公告为准。2026-12-03 按运营方景点页补填开放时间（Claude Code 复核）。"
       }
     },
     {
@@ -896,8 +896,8 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "landmark",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "10月1日至次年5月31日 08:30–17:30；6月1日至9月30日 08:30–18:00。到点闭园清场。",
+      "hours_source": "https://www.glyylq.cn/article.php?id=158",
       "ticket": {
         "booking": null,
         "passport_required": null,
@@ -927,7 +927,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。鼓浪屿文旅发展中心确认晃岩路62号、石阶登顶观景和开放公告，高德 B0250045AI 同名同门牌。结构化时段与价格留待日期明确。"
+        "note": "2026-12-03 补核。鼓浪屿文旅发展中心确认晃岩路62号、石阶登顶观景和开放公告，高德 B0250045AI 同名同门牌。结构化时段与价格留待日期明确。2026-12-03 按运营方景点页补填开放时间（Claude Code 复核）。"
       }
     },
     {
@@ -1143,8 +1143,8 @@
       "confidence": "medium",
       "notes": null,
       "subcategory": "history",
-      "hours_zh": null,
-      "hours_source": null,
+      "hours_zh": "10月1日至次年5月31日 08:30–17:30；6月1日至9月30日 08:30–18:00。到点闭园清场。",
+      "hours_source": "https://www.glyylq.cn/article.php?id=157",
       "ticket": {
         "booking": null,
         "passport_required": null,
@@ -1174,7 +1174,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-03",
-        "note": "2026-12-03 补核。鼓浪屿文旅发展中心给出港后路7号与园内钢琴馆。高德 B0250043TN 同园，地图总景区道路描述用晃岩路；与港后路7号馆内钢琴点相距约87米，属同一园区。12月3日16时起临时关闭，官方公告明确次日复开。"
+        "note": "2026-12-03 补核。鼓浪屿文旅发展中心给出港后路7号与园内钢琴馆。高德 B0250043TN 同园，地图总景区道路描述用晃岩路；与港后路7号馆内钢琴点相距约87米，属同一园区。12月3日16时起临时关闭，官方公告明确次日复开。2026-12-03 按运营方景点页补填开放时间（Claude Code 复核）。"
       }
     },
     {

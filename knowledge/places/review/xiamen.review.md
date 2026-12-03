@@ -273,7 +273,7 @@
 - attraction/landmark · main · 分数 48 · 思明区
 - 高德：名称一致（日光岩，晃岩路62号，24.441312,118.064542）
 - 简介：沿鼓浪屿岛中石阶登顶，看岛上屋顶和海峡。 / Climb the stone steps for a view of Kulangsu’s roofs and the strait.
-- 开放时间：—
+- 开放时间：10月1日至次年5月31日 08:30–17:30；6月1日至9月30日 08:30–18:00。到点闭园清场。
 - 来源：https://www.glyylq.cn/article.php?id=158
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -282,7 +282,7 @@
 - attraction/history · main · 分数 48 · 思明区
 - 高德：名称一致（菽庄花园，晃岩路35-6号鼓浪屿风景名胜区(东南角)，24.439035,118.06952）
 - 简介：沿菽庄花园的低桥走到海边，再回山石小径。 / Follow low bridges to the sea and stone paths back through the garden.
-- 开放时间：—
+- 开放时间：10月1日至次年5月31日 08:30–17:30；6月1日至9月30日 08:30–18:00。到点闭园清场。
 - 来源：https://www.glyylq.cn/article.php?id=157
 - 示意图：有（AI 生成，须标「示意图」；预览见 --preview-dir 生成的页面）
 - [ ] accept　[ ] reject　[ ] edit：
@@ -342,7 +342,7 @@
 - experience/show · main · 分数 45 · 思明区
 - 高德：名称一致（鼓浪屿钢琴博物馆，港仔后路7号，24.4383,118.069799）
 - 简介：在菽庄花园看古钢琴，按当天场次听演奏。 / See historic pianos in Shuzhuang Garden and check the day’s recital times.
-- 开放时间：—
+- 开放时间：10月1日至次年5月31日 08:30–17:30；6月1日至9月30日 08:30–18:00。一馆讲解演示09:30、10:30、14:30、15:30、16:30；二馆现场演奏10:00、11:00、15:00、16:00、17:00。以现场安排为准。
 - 来源：https://www.glyylq.cn/article.php?id=157
 - [ ] accept　[ ] reject　[ ] edit：
 
