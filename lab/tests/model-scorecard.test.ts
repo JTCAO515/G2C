@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { answerQuality, JURY_WEIGHTS, summarizeModel, type Observation } from '../lib/model-scorecard.ts';
+import { answerQuality, generationDuration, JURY_WEIGHTS, MODEL_WEIGHTS, responseScore, summarizeModel, weightedModelScore, type Observation } from '../lib/model-scorecard.ts';
 
 const grade = (value: number) => Object.fromEntries(Object.keys(JURY_WEIGHTS).map((key) => [key, value]));
 
@@ -30,11 +30,25 @@ test('scorecards use a weighted score, count failures, and count repeated questi
   assert.equal(summarizeModel(Array.from({ length: 30 }, () => observed(0))).score, null);
 });
 
-test('missing metering or a recorded red line blocks the ranking while raw signals remain visible', () => {
+test('missing cost produces an explicit one-point score range and a red line blocks ranking', () => {
   const rows = Array.from({ length: 20 }, (_, i) => observed(i, { cost: null }));
-  assert.ok(summarizeModel(rows).reasons.includes('费用数据不足'));
+  const missing = summarizeModel(rows);
+  assert.equal(missing.costScore, null);
+  assert.equal(missing.scoreRange!.upper - missing.scoreRange!.lower, 1);
   const red = summarizeModel([...rows, observed(21, { redLine: true })]);
   assert.equal(red.score, null);
   assert.equal(red.redLines, 1);
   assert.ok(red.reasons.includes('存在红线失败'));
+});
+
+test('response scores non-overlapping waiting and generation, and cost can change the total by only one point', () => {
+  assert.deepEqual(MODEL_WEIGHTS, { quality: 65, reliability: 20, speed: 14, cost: 1 });
+  assert.equal(generationDuration(2000, 5500), 3500);
+  assert.equal(generationDuration(5000, 4900), null);
+  assert.equal(responseScore(1000, 22_000), 60);
+  assert.equal(responseScore(8000, 3000), 40);
+  const measured = weightedModelScore({ quality: 90, reliability: 100, speed: 80, cost: 100 });
+  const unknown = weightedModelScore({ quality: 90, reliability: 100, speed: 80, cost: null });
+  assert.equal(measured.lower, unknown.upper);
+  assert.equal(unknown.upper - unknown.lower, 1);
 });

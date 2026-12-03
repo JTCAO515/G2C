@@ -67,6 +67,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
       </p>
       <div className="actions" style={{ marginBottom: 12 }}>
         <Link className="button workbench-primary" href="/harness/compare">跨模型同题实测</Link>
+        <Link className="button" href="/harness/post-training">Harness 后训练</Link>
         <form action={harnessNow}><button className="primary" type="submit">立即生成报告</button></form>
         <span className="small muted">
           距上一份 {sinceLast} / {settings.harnessEvery} 轮。{requested ? '已排队，5 分钟内开始。' : ''}生成约需 3–10 分钟。提示词基线 {harnessMap.source_commit.slice(0, 8)}。

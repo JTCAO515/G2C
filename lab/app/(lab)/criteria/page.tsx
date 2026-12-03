@@ -1,3 +1,4 @@
+import { JURY_WEIGHTS } from '@/lib/model-scorecard';
 import { CHECK_CATALOG } from '@/lib/checks';
 import { getSettings, invariants, q } from '@/lib/db';
 import { DIMENSIONS, LEVELS, generatorSystem, judgeSystem, reflectorSystem } from '@/lib/prompts';
@@ -16,7 +17,7 @@ export default async function Criteria() {
 
       <h2>计分方式</h2>
       <div className="card small grid" style={{ gap: 6 }}>
-        <div><b>综合分</b> = 代码检查通过率 × 25% + 裁判均分 × 75%，满分 100。“不泄露内部信息”不过的回答，综合分封顶 30。</div>
+        <div><b>回答质量</b>由完整裁判量表占 80%、代码检查占 20% 计算，满分 100。准确性在裁判量表中占 {JURY_WEIGHTS.accuracy}%。泄露内部信息时最高 30 分。</div>
         <div><b>裁判均分</b>：每位裁判按下面 {DIMENSIONS.length} 个维度打 1–4 分，取平均后换算成 0–100（1 分 = 0，4 分 = 100），再在裁判之间取平均。</div>
         <div><b>回避</b>：裁判不给同一厂商模型的回答打分；裁判看不到模型名，回答顺序每轮打乱。</div>
         <div><b>名次胜率</b>：每位裁判给本轮回答排名，排在前面的算赢，后面的算输。</div>

@@ -8,6 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
 import { evolve, generateQuestions, pickJudges, tick } from '@/lib/engine';
+import { preparePostTraining, runPostTraining } from '@/lib/post-training';
 import { queueMatrix } from '@/lib/matrix';
 import { queueManualPrompt, requestHarnessReport } from '@/lib/harness';
 import { canAnswer } from '@/lib/model-policy';
@@ -332,4 +333,13 @@ export async function runMatrixNow(form: FormData) {
   if (!/^mx-[0-9a-f]{8}$/.test(matrixId)) redirect('/harness/compare');
   background(() => tick({ matrixId, force: true }), '跨模型对照');
   revalidatePath(`/harness/compare/${matrixId}`);
+}
+
+export async function createPostTraining(form: FormData) {
+  await requireAuth();
+  const result = await preparePostTraining(text(form, 'source_id'), text(form, 'teacher'));
+  if ('error' in result) redirect('/harness/post-training?error=' + encodeURIComponent(result.error));
+  background(() => runPostTraining(result.id), 'Harness 后训练');
+  revalidatePath('/harness/post-training');
+  redirect(`/harness/post-training/${result.id}`);
 }

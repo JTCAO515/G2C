@@ -1,7 +1,7 @@
 import { LIVE_ID, SCENARIOS } from '@/lib/config';
 import { q } from '@/lib/db';
 import { MODEL_EVIDENCE } from '@/lib/model-evidence';
-import { answerQuality, JURY_WEIGHTS, MODEL_WEIGHTS, SCORECARD_LIMITS, summarizeModel, type Observation } from '@/lib/model-scorecard';
+import { answerQuality, JURY_WEIGHTS, MODEL_WEIGHTS, SCORECARD_LIMITS, SPEED_WEIGHTS, summarizeModel, type Observation } from '@/lib/model-scorecard';
 import { costCny } from '@/lib/pricing';
 import { DIMENSIONS } from '@/lib/prompts';
 import { modelAllowed, thinkingMode, type Depth } from '@/lib/providers';
@@ -93,7 +93,8 @@ export default async function ModelScorecards({ searchParams }: { searchParams: 
           <article className="card model-scorecard" key={candidate.id}>
             <header>
               <div><h2>{candidate.label}</h2><div className="small muted">{candidate.model} · {thinkingMode(candidate.model, candidate.thinking, candidate.depth)}</div></div>
-              <div className="model-total"><strong>{fmt(m.score, 1)}</strong><span>综合分</span>{m.score !== null && <meter min={0} max={100} value={m.score} aria-label="综合分" />}</div>
+              <div className="model-total"><strong>{m.scoreRange && m.scoreRange.lower !== m.scoreRange.upper
+                ? `${fmt(m.scoreRange.lower, 1)}–${fmt(m.scoreRange.upper, 1)}` : fmt(m.score, 1)}</strong><span>综合分</span>{m.score !== null && <meter min={0} max={100} value={m.score} aria-label="综合分" />}</div>
             </header>
             <p className="small muted">{m.attempts} 次尝试 · {m.questions}/{m.distinctSuccessful} 道成功题有共同评分
               {!available(candidate.model) && ' · 未配置密钥'}
@@ -101,7 +102,7 @@ export default async function ModelScorecards({ searchParams }: { searchParams: 
             <dl className="model-metrics">
               <div><dt>回答质量</dt><dd>{fmt(m.quality, 1)}</dd><small>较对照 {signed(m.delta)} 分</small></div>
               <div><dt>错误率</dt><dd>{m.reliability === null ? '—' : `${fmt(100 - m.reliability, 1)}%`}</dd><small>{m.failed}/{m.attempts} 次 · 红线 {m.redLines} 次</small></div>
-              <div><dt>首字 / 完成 P95</dt><dd>{seconds(m.firstP95)} / {seconds(m.completionP95)}</dd><small>响应得分 {fmt(m.speed, 1)} · 记录 {m.firstSamples}/{m.completionSamples} 份</small></div>
+              <div><dt>首字 / 完成 P95</dt><dd>{seconds(m.firstP95)} / {seconds(m.completionP95)}</dd><small>响应得分 {fmt(m.speed, 1)} · 首字后 {seconds(m.generationP95)}</small></div>
               <div><dt>每千条成功回复</dt><dd>{m.cost === null ? '—' : `¥${fmt(m.cost * 1000, 2)}`}</dd><small>质量加权回复/元 {fmt(m.qualityPerYuan, 1)} · {m.costSamples} 份有计量</small></div>
             </dl>
             {(m.quality !== null || m.failed > 0) && (
@@ -120,9 +121,9 @@ export default async function ModelScorecards({ searchParams }: { searchParams: 
         <ul>
           <li>综合分权重为回答质量 {MODEL_WEIGHTS.quality}%、成功率 {MODEL_WEIGHTS.reliability}%、响应耗时 {MODEL_WEIGHTS.speed}%、刊例费用 {MODEL_WEIGHTS.cost}%。</li>
           <li>质量由裁判评分占 80%、代码检查占 20% 构成。裁判维度权重为 {DIMENSIONS.map((d) => `${d.name} ${JURY_WEIGHTS[d.key]}%`).join('、')}。同一道题重跑先取均值，红线失败的回答最高 30 分。</li>
-          <li>响应得分按首字 P95 占 40%、完成 P95 占 60% 计算。首字 {SCORECARD_LIMITS.firstSeconds.join('–')} 秒、完成 {SCORECARD_LIMITS.completionSeconds.join('–')} 秒，在区间内从 100 线性降到 0。多轮数据先取每轮平均。</li>
+          <li>响应分用首字等待 P95（{SPEED_WEIGHTS.first}%）和首字后耗时 P95（{SPEED_WEIGHTS.generation}%）。各自的计分区间为 {SCORECARD_LIMITS.firstSeconds.join('–')} 秒和 {SCORECARD_LIMITS.generationSeconds.join('–')} 秒，两段都从 100 线性降到 0。完成 P95 另外展示。</li>
           <li>费用按输入、输出及命中缓存 Token 和刊例价估算。每条成功回复从 ¥{SCORECARD_LIMITS.perReplyCny[0]} 到 ¥{SCORECARD_LIMITS.perReplyCny[1]}，得分从 100 线性降到 0。质量加权回复/元 = 质量分 ÷ 100 ÷ 每条回复估算价。失败尝试的费用可能缺失。</li>
-          <li>至少 {SCORECARD_LIMITS.independentQuestions} 道共同评分的题，配对、延迟、费用覆盖各达到 70%，且无红线失败时才参与综合排名。覆盖窗口最多取最近 1,500 轮。缺少密钥、限额或未上场的轮次不会计入尝试数。</li>
+          <li>至少 {SCORECARD_LIMITS.independentQuestions} 道共同评分的题，配对与延迟覆盖达到 70%，未触发红线且观察错误率不超过 5% 时才参与综合排名。覆盖窗口最多取最近 1,500 轮。价格证据不足时综合分显示区间，1 分宽度反映未知费用。因密钥、限额或未上场而跳过的轮次单独处理。</li>
         </ul>
       </details>
     </>

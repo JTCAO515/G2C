@@ -1,7 +1,7 @@
 // Stand-in models for LAB_FAKE_MODELS=1: they return replies of the right shape so the whole loop and every
 // page can be exercised without keys or cost. The content is filler and the scores are random; nothing
 // produced in this mode says anything about real model quality.
-export type Purpose = 'answer' | 'judge' | 'generate' | 'reflect' | 'analyze' | 'synthesize' | 'classify' | 'report_review';
+export type Purpose = 'answer' | 'judge' | 'generate' | 'reflect' | 'analyze' | 'synthesize' | 'classify' | 'report_review' | 'distill';
 
 type AnswerContext = { locale: string; scenario: string; turns: string[]; turnIndex: number; checks: any; model: string };
 
@@ -68,6 +68,17 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
     });
   }
   if (input.purpose === 'analyze') return JSON.stringify(analyze(JSON.stringify(input.messages)));
+  if (input.purpose === 'distill') return JSON.stringify({
+    title: '在缺事实时明确核验路径（示意）',
+    rationale: '（示意）从对照中提炼出：以可执行动作开头，对缺失的地点信息保持明确。',
+    change: { kind: 'prompt_append', block: 'OPENING', new_text: 'When a key travel detail is uncertain, name the exact official channel or check that resolves the uncertainty.' },
+    evidenceIds: (ctx.sampleIds ?? []).slice(0, 3),
+    verification: '（示意）留出题上检查事实准确、追问衔接和对照质量差。',
+  });
+  if (input.purpose === 'report_review' && ctx.postTraining) return JSON.stringify({
+    verdict: 'approve', finding: '（示意）限定在回答提示词，保留事实和安全底线。',
+    risks: '（示意）核验渠道可能仍不具体，需用留出题验。',
+  });
   if (input.purpose === 'report_review') return JSON.stringify({
     summary: '（示意）逐条核对题目、改动和验收。去 G2C 复验工具证据和事实边界。',
     items: (ctx.itemIds ?? []).map((id: string) => ({

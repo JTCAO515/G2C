@@ -8,7 +8,8 @@ import { MODEL_CATALOG, catalogModelStatus } from './model-catalog';
 import { chinaDates, fakeMode, vendorOf } from './models';
 import { MATCHED_JURY, PAIRED_SCORES, QUALITY_PAIR_SCORES } from './paired-evidence';
 import { costCny } from './pricing';
-import { MODEL_WEIGHTS, SCORECARD_LIMITS, gradeLower, percentile95 } from './model-scorecard';
+import { MODEL_WEIGHTS, SCORECARD_LIMITS, WEIGHT_PROFILES, generationDuration, gradeLower, percentile95, responseScore, weightedModelScore } from './model-scorecard';
+import { failureUpperBound, pairedDiagnostics } from './score-statistics';
 import { thinkingMode, type Depth } from './providers';
 import snapshot from '../data/repo-snapshot.json';
 
@@ -23,7 +24,8 @@ export type Matrix = {
   id: string; createdAt: string; question: Question; hypothesis: string;
   minimumDelta: number; repeats: number; rounds: string[]; state: 'queued' | 'running' | 'done' | 'blocked' | 'unknown';
   message: string | null; variants: MatrixVariant[]; cells: MatrixCell[];
-  suite?: { kind: 'depth' | 'system_prompt'; version: string; questions: Question[] };
+  scoring?: 'quality-v2';
+  suite?: { kind: 'depth' | 'system_prompt' | 'post_training'; version: string; questions: Question[] };
   jury: string[]; rules: string[]; today: string; tomorrow: string; sourceCommit: string; fake: boolean;
 };
 
@@ -108,7 +110,7 @@ export async function queueMatrix(draft: Draft): Promise<{ id: string } | { erro
     id, createdAt: new Date().toISOString(), question, hypothesis: draft.hypothesis,
     minimumDelta: draft.minimumDelta, repeats: draft.repeats, rounds: [], state: 'queued', message: null,
     variants, cells, jury: draft.jury, rules: rules.map((rule) => rule.text), ...chinaDates(),
-    sourceCommit: harnessMap.source_commit, fake: fakeMode(),
+    sourceCommit: harnessMap.source_commit, fake: fakeMode(), scoring: 'quality-v2',
   };
   await persistMatrix(plan, prompts);
 
@@ -207,17 +209,54 @@ export async function queueBenchmark(jury: string[], kind: 'depth' | 'system_pro
   await persistMatrix(plan, generated);
 }
 
+export async function queuePostTrainingMatrix(input: {
+  id: string; source: Matrix; questions: Question[]; change: Change; title: string; jury: string[];
+}): Promise<{ promptId: string } | { error: string }> {
+  const previous = await readMatrix(input.id);
+  if (previous) return { promptId: previous.variants[1].promptId };
+  if (input.questions.length < 10 || input.jury.length < 3) return { error: '留出题或可用盲评裁判不足' };
+  const base = await one<{ id: string; text_zh: string; text_en: string }>(
+    `select id, text_zh, text_en from prompts where id = $1`, [input.source.variants[0].promptId],
+  );
+  if (!base) return { error: '源实验基线不存在' };
+  if (input.source.sourceCommit !== harnessMap.source_commit) return { error: '源实验与当前 G2C 提示词快照不同，请先用同版本重跑' };
+  const applied = applyChange(input.change, base, harnessMap.prompt_blocks, invariants);
+  if ('error' in applied) return applied;
+  const before = harnessMap.prompt_blocks.find((block) => block.name === input.change.block)?.text;
+  const promptId = newId('p');
+  const variants: MatrixVariant[] = [
+    { key: 'base', title: '源 G2C 系统提示词', promptId: base.id, blockText: {} },
+    { key: 'a', title: input.title, promptId, before, change: input.change, blockText: {} },
+  ];
+  const cells = ANSWER_MODELS.flatMap((model) => {
+    const name = MODEL_CATALOG.find((entry) => entry.model === model)?.name ?? model;
+    return variants.map((variant) => ({
+      id: newId('m'), model, name, depth: PROFILES[model][0], variant: variant.key, promptId: variant.promptId,
+    }));
+  });
+  const plan: Matrix = {
+    id: input.id, createdAt: new Date().toISOString(), question: input.questions[0],
+    hypothesis: `Harness 后训练留出验证：${input.title}`, minimumDelta: 3, repeats: input.questions.length,
+    rounds: [], state: 'queued', message: null, variants, cells, jury: input.jury, rules: input.source.rules,
+    today: input.source.today, tomorrow: input.source.tomorrow, sourceCommit: input.source.sourceCommit, fake: input.source.fake,
+    suite: { kind: 'post_training', version: BENCHMARK_VERSION, questions: input.questions },
+  };
+  await persistMatrix(plan, [{ id: promptId, text_zh: applied.zh, text_en: applied.en, title: input.title }]);
+  return { promptId };
+}
+
 export type MatrixComparison = {
   cell_id: string; kind: 'harness' | 'model'; n: number; mean_delta: number | null; accuracy_delta: number | null;
-  wins: number; losses: number; red_lines: number; mean_quality: number | null; accurate: number;
+  wins: number; losses: number; red_lines: number; mean_quality: number | null; accurate: number; samples: Parameters<typeof pairedDiagnostics>[0];
 };
 type MatrixAnswer = {
   round_id: string; contestant_id: string; error: string | null; final_text: string | null;
-  rule_checks: { label: string; passed: boolean; redLine?: boolean }[] | null; turn_ms: number | null;
+  rule_checks: { id: string; label: string; passed: boolean; redLine?: boolean }[] | null; turn_ms: number | null;
   first_token_ms: number | null; input_tokens: number | null; output_tokens: number | null; cached_tokens: number | null; turns: number | null;
 };
 
 export async function matrixEvidence(matrix: Matrix) {
+  const revisedQuality = !!matrix.suite || matrix.scoring === 'quality-v2';
   const anchorModel = matrix.cells.find((cell) => cell.model === PRODUCTION_MODEL)?.model ?? matrix.cells[0].model;
   const [rounds, answers, pairs] = await Promise.all([
     q<{ id: string; status: string; error: string | null }>(`select id, status, error from rounds where id = any($1::text[])`, [matrix.rounds]),
@@ -227,7 +266,10 @@ export async function matrixEvidence(matrix: Matrix) {
       `with cells as (
          select * from jsonb_to_recordset($2::jsonb) as cell(id text, model text, variant text)
        ), comparisons as (
-         select cell.id, base.kind, ${matrix.suite ? QUALITY_PAIR_SCORES : PAIRED_SCORES},
+         select cell.id, base.kind, r.question_id, r.id as round_id, ${revisedQuality ? QUALITY_PAIR_SCORES : PAIRED_SCORES},
+           jury.tdims, jury.bdims, (a.first_token_ms - b.first_token_ms) as wait_delta,
+           case when a.turn_ms >= a.first_token_ms and b.turn_ms >= b.first_token_ms
+             then (a.turn_ms - a.first_token_ms) - (b.turn_ms - b.first_token_ms) end as generation_delta,
            (jury.tdims->>'accuracy')::double precision as accuracy,
            (jury.tdims->>'accuracy')::double precision - (jury.bdims->>'accuracy')::double precision as accuracy_delta,
            a.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb as red_line
@@ -247,8 +289,18 @@ export async function matrixEvidence(matrix: Matrix) {
        select id as cell_id, kind, count(*)::int as n, avg(tc) as mean_quality,
          count(*) filter (where accuracy >= 3)::int as accurate, avg(tc - bc) as mean_delta, avg(accuracy_delta) as accuracy_delta,
          count(*) filter (where tc > bc)::int as wins, count(*) filter (where tc < bc)::int as losses,
-         count(*) filter (where red_line)::int as red_lines from comparisons where tc is not null and bc is not null group by id, kind`,
-       [matrix.rounds, json(matrix.cells), anchorModel, matrix.suite?.kind === 'depth', !!matrix.suite]),
+         count(*) filter (where red_line)::int as red_lines,
+         jsonb_agg(jsonb_build_object(
+           'questionId', question_id, 'roundId', round_id, 'quality', tc - bc, 'accuracy', accuracy_delta,
+           'task', (tdims->>'task')::double precision - (bdims->>'task')::double precision,
+           'concrete', (tdims->>'concrete')::double precision - (bdims->>'concrete')::double precision,
+           'reading', (tdims->>'reading')::double precision - (bdims->>'reading')::double precision,
+           'format', (tdims->>'format')::double precision - (bdims->>'format')::double precision,
+           'followup', (tdims->>'followup')::double precision - (bdims->>'followup')::double precision,
+           'wait', wait_delta, 'generation', generation_delta
+         )) as samples
+       from comparisons where tc is not null and bc is not null group by id, kind`,
+       [matrix.rounds, json(matrix.cells), anchorModel, matrix.suite?.kind === 'depth', revisedQuality]),
   ]);
   return { rounds, answers, pairs, anchorModel };
 }
@@ -259,33 +311,59 @@ export function benchmarkConclusion(matrix: Matrix, data: Awaited<ReturnType<typ
     const played = data.answers.filter((answer) => answer.contestant_id === cell.id);
     const losses = played.filter((answer) => answer.error);
     const scored = data.pairs.find((item) => item.kind === 'model' && item.cell_id === cell.id);
-    const severe = played.some((answer) => answer.rule_checks?.some((check) => check.redLine && !check.passed));
+    const severe = played.some((answer) => answer.rule_checks?.some((check) =>
+      !check.passed && (check.redLine || check.id === 'emergency_first')));
+    const good = played.filter((answer) => !answer.error);
     const errorRate = played.length ? losses.length / played.length : null;
-    const first = percentile95(played.flatMap((answer) => answer.first_token_ms === null ? [] : [answer.first_token_ms]));
-    const turn = percentile95(played.flatMap((answer) => answer.turn_ms === null ? [] : [answer.turn_ms]));
-    const costs = played.flatMap((answer) => {
+    const firstSamples = good.flatMap((answer) => answer.first_token_ms === null ? [] : [answer.first_token_ms]);
+    const first = percentile95(firstSamples);
+    const turn = percentile95(good.flatMap((answer) => answer.turn_ms === null ? [] : [answer.turn_ms]));
+    const generationSamples = good.flatMap((answer) => {
+      const duration = generationDuration(answer.first_token_ms, answer.turn_ms);
+      return duration === null ? [] : [duration];
+    });
+    const generation = percentile95(generationSamples);
+    const costs = good.flatMap((answer) => {
       if (!answer.input_tokens || !answer.output_tokens || !answer.turns) return [];
       const estimate = costCny(cell.model, answer.input_tokens, answer.output_tokens, answer.cached_tokens ?? 0);
       return estimate === null ? [] : [estimate / answer.turns];
     });
     const cost = costs.length ? costs.reduce((sum, value) => sum + value, 0) / costs.length : null;
     const accuracy = scored?.n ? scored.accurate / scored.n : null;
+    const statistics = pairedDiagnostics(scored?.samples ?? []);
+    const interval = statistics.interval;
+    const accuracyRegression = scored?.accuracy_delta != null && scored.accuracy_delta < -SCORECARD_LIMITS.maxAccuracyDrop;
     const disqualified = severe || (errorRate !== null && errorRate > SCORECARD_LIMITS.maxErrorRate)
-      || (scored?.accuracy_delta != null && scored.accuracy_delta < -SCORECARD_LIMITS.maxAccuracyDrop);
+      || accuracyRegression || (interval !== null && interval.high < -SCORECARD_LIMITS.maxQualityLoss);
     const quality = scored?.mean_quality ?? null;
     const ready = matrix.state === 'done' && played.length === matrix.repeats && scored?.n === matrix.repeats;
-    const score = ready && !disqualified && quality !== null && errorRate !== null && first !== null && turn !== null && cost !== null
-      ? (quality * MODEL_WEIGHTS.quality + (1 - errorRate) * 100 * MODEL_WEIGHTS.reliability
-        + (0.4 * gradeLower(first / 1000, SCORECARD_LIMITS.firstSeconds)
-          + 0.6 * gradeLower(turn / 1000, SCORECARD_LIMITS.completionSeconds)) * MODEL_WEIGHTS.speed
-        + gradeLower(cost, SCORECARD_LIMITS.perReplyCny) * MODEL_WEIGHTS.cost) / 100
-      : null;
-    return { cell, quality, accuracy, errorRate, first, turn, cost, score, paired: scored?.n ?? 0, disqualified };
+    const uncertainQuality = !interval || interval.low < -SCORECARD_LIMITS.maxQualityLoss;
+    const measured = (count: number) => good.length > 0 && count / good.length >= SCORECARD_LIMITS.measurementCoverage;
+    const speed = measured(firstSamples.length) && measured(generationSamples.length) ? responseScore(first, generation) : null;
+    const costScore = cost !== null && measured(costs.length) ? gradeLower(cost, SCORECARD_LIMITS.perReplyCny) : null;
+    const indicators = ready && !disqualified && !uncertainQuality && quality !== null && errorRate !== null && speed !== null
+      ? { quality, reliability: (1 - errorRate) * 100, speed, cost: costScore } : null;
+    const scoreRange = indicators ? weightedModelScore(indicators) : null;
+    const score = scoreRange?.lower ?? null;
+    return { cell, quality, accuracy, errorRate, first, turn, generation, cost, score, scoreRange, indicators,
+      interval, overlap: statistics.overlap, uncertainQuality,
+      errorUpper: failureUpperBound(losses.length, played.length), paired: scored?.n ?? 0, disqualified };
   });
-  const ranks = rows.filter((row) => row.score !== null).sort((a, b) =>
-    b.score! - a.score! || (b.quality ?? 0) - (a.quality ?? 0));
+  const qualified = rows.filter((row) => row.indicators);
+  const sensitivity = WEIGHT_PROFILES.map(({ label, weights }) => {
+    const ranked = qualified.flatMap((row) => row.indicators ? [{ row, score: weightedModelScore(row.indicators, weights) }] : [])
+      .sort((a, b) => b.score.lower - a.score.lower);
+    const leading = ranked[0];
+    const clear = !!leading && ranked.slice(1).every((entry) => leading.score.lower > entry.score.upper + 0.5);
+    return { label, weights, model: leading?.row.cell.model ?? null, id: leading?.row.cell.id ?? null, clear };
+  });
   const settled = rows.every((row) => row.disqualified || row.score !== null);
-  return { rows, winner: settled && !matrix.fake ? ranks[0] ?? null : null, qualified: ranks.length, settled };
+  const stable = sensitivity.every((profile) => profile.clear && profile.id === sensitivity[0].id);
+  return {
+    rows,
+    winner: settled && stable && !matrix.fake ? rows.find((row) => row.cell.id === sensitivity[0].id) ?? null : null,
+    qualified: qualified.length, settled, stable, sensitivity, weights: MODEL_WEIGHTS,
+  };
 }
 
 export function matrixVerdict(plan: Matrix, result: MatrixComparison | undefined, base = false): string {

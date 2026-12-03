@@ -1,13 +1,20 @@
 export const JURY_WEIGHTS = { accuracy: 45, task: 20, concrete: 13, reading: 8, format: 8, followup: 6 };
-export const MODEL_WEIGHTS = { quality: 75, reliability: 20, speed: 3, cost: 2 };
+export const MODEL_WEIGHTS = { quality: 65, reliability: 20, speed: 14, cost: 1 };
+export const SPEED_WEIGHTS = { first: 60, generation: 40 };
+export const WEIGHT_PROFILES = [
+  { label: '默认', weights: MODEL_WEIGHTS },
+  { label: '质量偏重', weights: { quality: 70, reliability: 20, speed: 9, cost: 1 } },
+  { label: '响应偏重', weights: { quality: 60, reliability: 20, speed: 19, cost: 1 } },
+];
 export const SCORECARD_LIMITS = {
   independentQuestions: 20,
   maxErrorRate: 0.05,
   maxAccuracyDrop: 0.1,
+  maxQualityLoss: 2,
   comparisonCoverage: 0.7,
   measurementCoverage: 0.7,
   firstSeconds: [1, 8],
-  completionSeconds: [4, 30],
+  generationSeconds: [3, 22],
   perReplyCny: [0.005, 0.06],
 } as const;
 
@@ -48,6 +55,25 @@ export function gradeLower(value: number, [best, worst]: readonly [number, numbe
   return Math.max(0, Math.min(100, 100 * (worst - value) / (worst - best)));
 }
 
+export function generationDuration(firstMs: number | null, completionMs: number | null) {
+  return firstMs === null || completionMs === null || completionMs < firstMs ? null : completionMs - firstMs;
+}
+
+export function responseScore(firstP95: number | null, generationP95: number | null) {
+  if (firstP95 === null || generationP95 === null) return null;
+  return (SPEED_WEIGHTS.first * gradeLower(firstP95 / 1000, SCORECARD_LIMITS.firstSeconds)
+    + SPEED_WEIGHTS.generation * gradeLower(generationP95 / 1000, SCORECARD_LIMITS.generationSeconds)) / 100;
+}
+
+export function weightedModelScore(
+  inputs: { quality: number; reliability: number; speed: number; cost: number | null },
+  weights = MODEL_WEIGHTS,
+) {
+  const lower = (inputs.quality * weights.quality + inputs.reliability * weights.reliability
+    + inputs.speed * weights.speed + (inputs.cost ?? 0) * weights.cost) / 100;
+  return { lower, upper: inputs.cost === null ? lower + weights.cost : lower };
+}
+
 export function summarizeModel(observations: Observation[]) {
   const attempts = observations.length;
   const success = observations.filter((row) => row.error === null);
@@ -77,32 +103,29 @@ export function summarizeModel(observations: Observation[]) {
   ]));
   const first = success.map((row) => row.firstMs).filter(present);
   const completion = success.map((row) => row.turnMs).filter(present);
+  const generation = success.map((row) => generationDuration(row.firstMs, row.turnMs)).filter(present);
   const costs = success.map((row) => row.cost).filter(present);
   const firstP95 = percentile95(first);
   const completionP95 = percentile95(completion);
+  const generationP95 = percentile95(generation);
   const cost = mean(costs);
   const reliability = attempts ? 100 * success.length / attempts : null;
   const sufficient = (count: number) => success.length > 0 && count / success.length >= SCORECARD_LIMITS.measurementCoverage;
-  const speed = firstP95 !== null && completionP95 !== null && sufficient(first.length) && sufficient(completion.length)
-    ? 0.4 * gradeLower(firstP95 / 1000, SCORECARD_LIMITS.firstSeconds)
-      + 0.6 * gradeLower(completionP95 / 1000, SCORECARD_LIMITS.completionSeconds)
-    : null;
+  const speed = sufficient(first.length) && sufficient(generation.length) ? responseScore(firstP95, generationP95) : null;
   const costScore = cost !== null && sufficient(costs.length) ? gradeLower(cost, SCORECARD_LIMITS.perReplyCny) : null;
   const redLines = success.filter((row) => row.redLine).length;
   const reasons = [];
   if (comparisons.length < SCORECARD_LIMITS.independentQuestions) reasons.push('独立配对题不足');
   if (distinctSuccessful && comparisons.length / distinctSuccessful < SCORECARD_LIMITS.comparisonCoverage) reasons.push('配对覆盖不足');
   if (speed === null) reasons.push('耗时数据不足');
-  if (costScore === null) reasons.push('费用数据不足');
   if (attempts && failed / attempts > SCORECARD_LIMITS.maxErrorRate) reasons.push('错误率高于 5%');
   if (redLines > 0) reasons.push('存在红线失败');
-  const score = !reasons.length && quality !== null && reliability !== null && speed !== null && costScore !== null
-    ? (quality * MODEL_WEIGHTS.quality + reliability * MODEL_WEIGHTS.reliability
-      + speed * MODEL_WEIGHTS.speed + costScore * MODEL_WEIGHTS.cost) / 100
-    : null;
+  const scoreRange = !reasons.length && quality !== null && reliability !== null && speed !== null
+    ? weightedModelScore({ quality, reliability, speed, cost: costScore }) : null;
+  const score = scoreRange?.lower ?? null;
   return {
     attempts, failed, failureKinds, dimensions, successful: success.length, redLines, questions: comparisons.length, distinctSuccessful,
-    quality, delta, firstP95, completionP95, cost, reliability, speed, costScore, score, reasons,
+    quality, delta, firstP95, completionP95, generationP95, cost, reliability, speed, costScore, score, scoreRange, reasons,
     qualityPerYuan: cost && quality !== null ? quality / (100 * cost) : null,
     firstSamples: first.length, completionSamples: completion.length, costSamples: costs.length,
   };
