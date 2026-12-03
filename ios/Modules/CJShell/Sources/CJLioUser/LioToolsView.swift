@@ -114,7 +114,7 @@ struct LioToolsView: View {
                         .accessibilityAddTraits(.isHeader)
                     suggestions(context, visible: visible)
                     if redesignGroups {
-                        ForEach(LioToolCatalog.grouped(cards)) { section in
+                        ForEach(LioToolCatalog.grouped(LioToolCatalog.groupedCards(cards, visible: visible))) { section in
                             VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
                                 LioToolGroupHeading(group: section.group, language: language)
                                 grid(section.tools)

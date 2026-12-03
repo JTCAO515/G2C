@@ -35,14 +35,15 @@ struct LioToolSuggestionRow: View {
     }
 
     private func tile(_ tool: LioTool, route: LioRoute) -> some View {
-        let group = LioToolCatalog.groupsByTool[tool]
+        let badge = LioToolCatalog.badgeKeyByTool[tool]
         let size = typeSize.isAccessibilitySize ? accessibleTileSize : 72
         return Button {
             open(route)
         } label: {
             VStack(spacing: LioTheme.Spacing.xxs) {
-                if let group {
-                    LioGlyphBadge(group.glyph, size: .header, tint: group == .transit ? .porcelain : .vermilion)
+                if let badge {
+                    // `LioGlyphBadge` draws the getting-around key in porcelain by itself.
+                    LioGlyphBadge(badge, size: .header)
                 }
                 Text(tileTitle(tool))
                     .lioTypeface(.meta)
