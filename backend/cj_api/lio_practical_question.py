@@ -20,7 +20,7 @@ MAX_LENGTH = 80
 
 # Only the shape of a "how do I get / pay" question counts; a bare 机场, 公交 or "pay" is not enough.
 _ROUTE = re.compile(
-    r'(?:怎么|如何|怎样)(?:去|走|到|过去|坐车|坐|乘|换乘)|坐(?:地铁|公交|高铁|火车|动车|轮渡|大巴|机场大巴)|几号线|'
+    r'(?:怎么|如何|怎样)(?:去|走|到|过去|坐车|坐|乘|换乘)|(?:怎么|如何|怎样)从[^，,。？?！!]{1,20}(?:去|到)|坐(?:地铁|公交|高铁|火车|动车|轮渡|大巴|机场大巴)|几号线|'
     r'(?:地铁|公交|高铁|火车|动车|大巴)(?:能到|可以到|怎么)|(?:去|到)[^，,。？?！!]{1,20}(?:多远|多久|要多长时间)|'
     r'\bhow (?:do|can|should|would) (?:i|we) get (?:to|from)\b|\bhow to get (?:to|from)\b|'
     r'\bby (?:metro|subway|bus|train|taxi)\b|\bhow long does it take to get\b|\bwhich (?:metro |subway )?line\b', re.I)
@@ -35,7 +35,12 @@ _REFERS = re.compile(
     r'第[一二三四五六七八九十\d]+|[上下]一?个|[一二三四五六七八九十两\d]+\s*(?:天|日)|顺便|再去|'
     r'\b(?:itinerary|plan|planned|schedule|trip|day\s*\d+|there|here|it|its|them|that|this|these|those|same|'
     r'first|second|third|fourth|fifth|last|next|other|previous|earlier|above|again|hotel|you (?:mentioned|suggested|recommended|said))\b|'
-    r'\bthe (?:place|spot|restaurant|museum|shop|store|park|temple|station|area|one|ones)\b|\b\d+[- ]?days?\b', re.I)
+    r'\bthe (?:place|spot|restaurant|museum|shop|store|park|temple|station|area|one|ones|mall|bar|hospital|attraction|sight)\b|'
+    r'\b\d+[- ]?days?\b|\b(?:my|our) (?:place|room|stay)\b|\b(?:go|get|come|head)(?:ing)? back\b|\bback (?:to|there|home)\b|'
+    r'\b(?:to|from|at|near) (?:a |an )?(?:restaurant|museum|park|mall|bar|hospital|temple|station|attraction|sight|shop|store)s?\b|'
+    # 去/到/从 straight onto a generic place with no name in front ("去博物馆", "从景点"), and any 回 (going back)
+    r'(?:去|到|从)(?:一下|一趟)?(?:餐厅|饭店|饭馆|馆子|店|博物馆|美术馆|展览馆|景点|景区|商场|商店|超市|酒吧|医院|公园|寺庙|寺|庙|'
+    r'车站|地方|住处|民宿|宾馆|旅馆|市场)(?=$|怎么|如何|坐|乘|打车|要|多|吗|呢|[？?，,。！!\s])|回(?:去|来|到)?', re.I)
 
 
 def practical_standalone_enabled():

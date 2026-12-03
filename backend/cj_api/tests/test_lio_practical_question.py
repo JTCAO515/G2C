@@ -24,6 +24,10 @@ PRACTICAL = (
     '北京南站怎么打车',
     'How do I get a taxi at Hongqiao airport?',
     '外国人怎么用微信支付',
+    '怎么从浦东机场去市区',
+    'Which metro line goes to the Great Wall?',
+    '高铁从上海到杭州怎么坐',
+    'How do I get to the Louvre from Gare du Nord by metro?',
 )
 KEEPS_CONTEXT = (
     # names or leans on the plan
@@ -52,6 +56,20 @@ KEEPS_CONTEXT = (
     'How do I get to the restaurant by metro?',
     'Can I pay with Alipay there?',
     '下一个景点怎么去',
+    # second review of #2375: a generic place with no name, "my place", going back
+    '怎么去餐厅',
+    '去博物馆怎么走',
+    '从景点怎么去外滩',
+    '去博物馆坐几号线',
+    '打车去博物馆',
+    '怎么去商场',
+    '怎么去酒吧',
+    '怎么回去',
+    '坐地铁回酒店',
+    'How do I get to the Bund from my place?',
+    'How do I go back by metro?',
+    'How do I get to the hospital?',
+    'How do I get to a museum by subway?',
     # a planning request, even with a transit word
     '帮我规划一下坐地铁的上海一日游',
     'Plan a trip with the metro',
