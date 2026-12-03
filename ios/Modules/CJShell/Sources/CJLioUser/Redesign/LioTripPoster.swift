@@ -42,10 +42,12 @@ extension LioTheme {
 struct LioShareSignature: View {
     let language: LioLanguage
     var caption: LioTripText = LioShareCopy.plannedWithLio
+    /// Off where a full-body lion already stands on the same image: one lion per picture.
+    var showsPortrait = true
 
     var body: some View {
         HStack(spacing: LioTheme.Share.gap) {
-            LioPortrait(size: LioTheme.Share.portrait)
+            if showsPortrait { LioPortrait(size: LioTheme.Share.portrait) }
             VStack(alignment: .leading) {
                 Text(caption.text(language)).font(LioTheme.Share.Role.metadata.font)
                 Text(verbatim: "go2china.space").font(LioTheme.Share.Role.caption.font)

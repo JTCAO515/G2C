@@ -2231,7 +2231,7 @@ import CryptoKit
         continueAfterFailure = false
         let app = XCUIApplication(bundleIdentifier: "space.go2china.lio.acceptance")
         for (scenario, english, chinese) in [
-            ("--lio-accepted-failure-acceptance", "I couldn’t complete this request.", "这次没能完成你的请求。"),
+            ("--lio-accepted-failure-acceptance", "I couldn’t produce an answer this time. You can ask again.", "这次没能生成回答，可以再问一次。"),
             ("--lio-accepted-limit-acceptance", "Lio couldn’t finish this request within the current limit.", "这次没能在限额内答完。")
         ] {
             for language in ["en", "zh-Hans"] {
@@ -2253,6 +2253,8 @@ import CryptoKit
                 XCTAssertFalse(app.staticTexts["Amap Weather"].exists)
                 XCTAssertFalse(app.buttons["lio.resend"].exists)
                 XCTAssertFalse(app.buttons["lio.askAgain"].exists)
+                // #2317: an answer that did not come offers to put the question back in the box; a limit does not.
+                XCTAssertEqual(app.buttons["lio.failure.ask-again"].exists, scenario == "--lio-accepted-failure-acceptance")
                 let capture = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 capture.name = "Lio-final-failure-" + language + scenario
                 capture.lifetime = .keepAlways
