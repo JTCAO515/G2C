@@ -26,6 +26,7 @@ public enum LioTheme {
         Swatch(name: "gold", asset: "LioGold", light: 0x866116, dark: 0xD4AE5C),
         Swatch(name: "porcelain", asset: "LioPorcelain", light: 0x1F3A68, dark: 0x8FB0E8),
         Swatch(name: "seal", asset: "LioSeal", light: 0xC8281C, dark: 0xF06A55),
+        Swatch(name: "danger", asset: "LioDanger", light: 0xB3261E, dark: 0xFF8A80),
         Swatch(name: "wash", asset: nil, light: 0xC0352B, dark: 0xE86655,
                lightOpacity: washLightOpacity, darkOpacity: washDarkOpacity),
         Swatch(name: "onPhoto", asset: nil, light: 0xFFFFFF, dark: 0xFFFFFF)
@@ -67,8 +68,9 @@ public enum LioTheme {
         startPoint: .top, endPoint: .bottom
     )
 
-    /// Messages that couldn't be sent.
-    public static let danger = Color.red
+    /// Errors, messages that couldn't be sent and emergency help. Not the system red, which is under 4.5:1
+    /// as text on the light backgrounds.
+    public static let danger = Color("LioDanger", bundle: .module)
 
     /// Headline-level display text. New York for Latin text; Chinese falls back to the system font.
     /// Follows Dynamic Type through the text style.

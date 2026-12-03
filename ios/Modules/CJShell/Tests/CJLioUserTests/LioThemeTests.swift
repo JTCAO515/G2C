@@ -75,7 +75,7 @@ struct LioThemeTests {
 
     @Test func textColorsMeetFourAndAHalfToOneInBothAppearances() throws {
         let backgrounds = try ["paper", "surface", "surfaceSunken"].map(Self.swatch)
-        let texts = try ["ink", "inkSecondary", "vermilion", "jade", "gold", "porcelain"].map(Self.swatch)
+        let texts = try ["ink", "inkSecondary", "vermilion", "jade", "gold", "porcelain", "danger"].map(Self.swatch)
         for text in texts {
             for background in backgrounds {
                 let light = Self.contrast(text.light, background.light)
