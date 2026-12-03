@@ -1,0 +1,1957 @@
+{
+  "version": "g2c-places.1",
+  "city": "qingdao",
+  "places": [
+    {
+      "id": "pl_qd_aofan",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青岛奥林匹克帆船中心",
+      "name_en": "Qingdao Olympic Sailing Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区澳门路86号奥帆中心（滨海步道到访参考）",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202407/t20240730_8154070.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202407/t20240730_8154070.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202512/t20251208_10396255.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260924_10741357.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202408/t20240815_8180955.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿奥帆中心的滨海步道看码头和浮山湾",
+      "intro_short_en": "Walk the shoreline at the Olympic Sailing Center for marina and bay views",
+      "intro_long_zh": "沿奥帆中心的滨海步道看码头和浮山湾。可朝情人坝方向走，遇到天气不好时留意海边步道的开放提示。",
+      "intro_long_en": "Walk the shoreline at the Olympic Sailing Center for views of the marina and Fushan Bay. Head toward Lovers’ Dam and check path signs in rough weather.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.054584,
+          "lng": 120.398303
+        },
+        "amap_id": "B02140YYMW",
+        "amap_name": "青岛奥林匹克帆船中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅列滨海步道和澳门路86号到访参考，高德 exact 取奥帆中心东侧。公安市府公告核对越秀路至增城路4号门同属景区边界。"
+      }
+    },
+    {
+      "id": "pl_qd_badaguan",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "八大关风景区",
+      "name_en": "Badaguan Scenic Area",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区武胜关支路10号一带",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260904_10722423.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿八大关的武胜关路和韶关路看近代别墅。",
+      "intro_short_en": "Walk Badaguan’s leafy streets to see villas in different architectural styles.",
+      "intro_long_zh": "从武胜关路一带进入，沿街看红瓦屋顶和花木，往南可接海边步道。若想入内参观某幢建筑，另查该馆开放安排。",
+      "intro_long_en": "Start near Wushengguan Road and follow the lanes past red roofs and gardens toward the coast. Check opening details for any villa you want to enter.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.053625,
+          "lng": 120.350903
+        },
+        "amap_id": "B0214024B4",
+        "amap_name": "八大关风景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青岛市府景区资料与2026年运营指引确认公开街巷，真实高德精确为八大关风景区，武胜关支路与官方路线吻合。"
+      }
+    },
+    {
+      "id": "pl_qd_baodao_tangchu",
+      "city": "qingdao",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "鲍岛堂厨",
+      "name_en": "Baodao Tangchu",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市北区李村路芝罘路交叉口（中山路地铁站A口步行约210米）",
+      "address_en": null,
+      "district_zh": "市北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml"
+        ]
+      },
+      "official_url": "https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202511/t20251117_10368597.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到大鲍岛的鲍岛堂厨分尝青岛菜",
+      "intro_short_en": "Share Qingdao dishes at Baodao Tangchu in Dabaodao",
+      "intro_long_zh": "到大鲍岛的鲍岛堂厨分尝青岛菜。逛完街巷可以坐下，按菜单找几道青岛风味合点。",
+      "intro_long_en": "Share Qingdao dishes at Baodao Tangchu in Dabaodao. After a walk through the lanes, sit down and choose a few local dishes from the menu.",
+      "cuisine_zh": "青岛及山东风味",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.073025,
+          "lng": 120.321425
+        },
+        "amap_id": "B0LRRAK0ZZ",
+        "amap_name": "鲍岛堂厨",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青岛市府公开的大鲍岛街区资料列同名菜馆，实际高德同名餐饮主体位于芝罘路与李村路口。门牌作定位提示，未录营业时间。2026-12-03 门牌与“里院餐厅”没有出处；地址改用高德记录。"
+      }
+    },
+    {
+      "id": "pl_qd_chunhe_lou_zhongshan",
+      "city": "qingdao",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "春和楼（中山路总店）",
+      "name_en": "Chunhe Lou (Zhongshan Road Flagship)",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "中山路146号",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/ywdt/qsdt/202601/t20260123_10479467.shtml"
+        ]
+      },
+      "official_url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8c0b6dea41a34030b8808dcdfb39ce4c",
+      "sources": [
+        "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8c0b6dea41a34030b8808dcdfb39ce4c",
+        "https://www.qingdao.gov.cn/ywdt/qsdt/202601/t20260123_10479467.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "中山路老字号，适合尝香酥鸡和胶东海鲜。",
+      "intro_short_en": "A Zhongshan Road classic for crisp-skinned chicken and seafood.",
+      "intro_long_zh": "春和楼的香酥鸡和蒸饺有本地制作传统。结伴用餐时可多点几道鲁菜分尝。",
+      "intro_long_en": "Share a few Shandong dishes if you come with others. The crispy chicken and steamed dumplings are two ways into this longstanding menu.",
+      "cuisine_zh": "青岛及山东风味",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.070815,
+          "lng": 120.318405
+        },
+        "amap_id": "B0FFF9QE2G",
+        "amap_name": "春和楼(中山路总店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商务部老字号档案列中山路146号总店，市文旅列本地招牌菜，高德 exact 同址。"
+      }
+    },
+    {
+      "id": "pl_qd_dabaodao",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "大鲍岛文化休闲街区",
+      "name_en": "Dabaodao Cultural District",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市北区海泊路35号（街区到访参考）",
+      "address_en": null,
+      "district_zh": "市北区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/ywdt/bmdt/202604/t20260402_10552167.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202604/t20260402_10552167.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/xxgkml_551/gzxx/202508/t20250813_10023045.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿海泊路走进青岛老城的里院与小巷",
+      "intro_short_en": "Explore Qingdao’s old courtyard lanes from Haipo Road",
+      "intro_long_zh": "沿海泊路走进青岛老城的里院与小巷，再步行去四方路看看街巷的砖墙和店面。",
+      "intro_long_en": "Explore Qingdao’s old courtyard lanes from Haipo Road, then walk toward Sifang Road.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.071604,
+          "lng": 120.321162
+        },
+        "amap_id": "B0G3A66HEK",
+        "amap_name": "大鲍岛文化休闲街区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府资料确认大鲍岛里院和海泊路35号展馆。高德 exact 为街区入口参考点，同现行公开游览范围。2026-12-03 删去来源里没有的里院展览馆。"
+      }
+    },
+    {
+      "id": "pl_qd_diguo_zongdu",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青岛德国总督楼旧址博物馆",
+      "name_en": "Former German Governor's Residence Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区龙山路26号",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/jgxx/202112/t20211210_3982147.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/jgxx/202112/t20211210_3982147.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202405/t20240522_8030276.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在信号山脚看德国总督旧邸的室内陈设和建筑",
+      "intro_short_en": "Explore the rooms and architecture of the former governor’s house below Signal Hill",
+      "intro_long_zh": "在信号山脚看德国总督旧邸的室内陈设和建筑。沿展线可比较楼内房间用途与外立面的石木装饰。",
+      "intro_long_en": "Explore furnished rooms in the former governor’s house below Signal Hill. Compare how the rooms were used with the stone and timber details outside.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.064939,
+          "lng": 120.332953
+        },
+        "amap_id": "B0214017D2",
+        "amap_name": "青岛德国总督楼旧址博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅跟进的管理单位、馆址及公开陈列均可核，龙山路26号。同名高德 exact 选博物馆。 市府早期参观页和近期淡季通告转引的闭馆时间有分歧，待核馆方当期原始公告，不以机构办公时间代填参观。"
+      }
+    },
+    {
+      "id": "pl_qd_exp_qd_aquarium_live_show",
+      "city": "qingdao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "青岛海底世界水下表演",
+      "name_en": "Underwater Performances at Qingdao Underwater World",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "莱阳路2号",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml"
+        ]
+      },
+      "official_url": null,
+      "sources": [
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261002_10746304.shtml",
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202602/t20260228_10521279.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到青岛海底世界看水下演艺",
+      "intro_short_en": "Watch an underwater performance at Qingdao Underwater World",
+      "intro_long_zh": "到青岛海底世界看水下演艺。节目会随日期变化，进馆先看当天场次，再安排逛其他展馆。",
+      "intro_long_en": "Watch an underwater performance at Qingdao Underwater World. The programme changes by date, so check the show board when you arrive.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.057077,
+          "lng": 120.33602
+        },
+        "amap_id": "B0214082FI",
+        "amap_name": "青岛海底世界",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市政务旅游名录列莱阳路2号，高德 close 为海底世界。市府2026年多次记录场馆水下演出，简介按现场场次表说明。 市文旅资料证实莱阳路海底世界有水下演艺，节庆会临时加场，固定场次未核到现行官表。2026-12-03 删去没有出处的潜水员和水下剧场说法。"
+      }
+    },
+    {
+      "id": "pl_qd_exp_qd_dabaodao_courtyard_walk",
+      "city": "qingdao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "大鲍岛里院建筑文化步行",
+      "name_en": "Courtyard Architecture Walk through Dabaodao",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省青岛市市北区海泊路35号大鲍岛街区（步行起点）",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://qdwmsj.qingdao.gov.cn/html/shijianzixun/2026/1106/11821.html"
+        ]
+      },
+      "official_url": "https://qdwmsj.qingdao.gov.cn/html/shijianzixun/2026/1106/11821.html",
+      "sources": [
+        "https://qdwmsj.qingdao.gov.cn/html/shijianzixun/2026/1106/11821.html",
+        "https://www.qingdao.gov.cn/ywdt/qsdt/202609/t20260907_10723518.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "cultural_walk",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "从海泊路35号出发，沿大鲍岛街巷看里院外观。",
+      "intro_short_en": "Start at 35 Haipo Road and explore the streets around the historic courtyard buildings.",
+      "intro_long_zh": "沿海泊路一带走里院街巷，看看砖墙、拱门和沿街院落的布局。院里开放情况看现场指引。",
+      "intro_long_en": "Walk the lanes around Haipo Road. Look at the brickwork and archways from the street and follow posted signs for any courtyard that is open.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.071604,
+          "lng": 120.321162
+        },
+        "amap_id": "B0G3A66HEK",
+        "amap_name": "大鲍岛文化休闲街区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府里院线路资料确认海泊路35号起点。高德 weak 对应同门牌的大鲍岛文化休闲街区游客中心。2026-12-03 删去来源里没有的高密路走法。"
+      }
+    },
+    {
+      "id": "pl_qd_exp_qd_grand_theatre_show",
+      "city": "qingdao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "青岛大剧院现场演出",
+      "name_en": "Live Performances at Qingdao Grand Theatre",
+      "aliases_zh": [
+        "青岛大剧院"
+      ],
+      "aliases_en": [],
+      "address_zh": "崂山区云岭路5号",
+      "address_en": "5 Yunling Road, Laoshan District",
+      "district_zh": "崂山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260323_10542819.shtml"
+        ]
+      },
+      "official_url": "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260323_10542819.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260323_10542819.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml",
+        "https://qingdaograndtheatre.polyt.cn/"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在崂山看音乐会或舞剧，按票面找演出厅。",
+      "intro_short_en": "Choose a concert or dance show in Laoshan and check the hall on your ticket.",
+      "intro_long_zh": "剧院安排音乐会、舞剧及话剧等现场演出。先查当天节目单和演出语言，购票后按票面上的厅名入场。",
+      "intro_long_en": "The theatre hosts concerts, dance and plays. Check the programme and performance language before buying a ticket, then use the hall shown on the ticket.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.098895,
+          "lng": 120.474471
+        },
+        "amap_id": "B021409I60",
+        "amap_name": "青岛大剧院",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。市政府2026演出安排及文旅清单均明确青岛大剧院，同地址云岭路5号，高德 B021409I60 同场馆同门牌。没有填固定节目的场次及英语服务。"
+      }
+    },
+    {
+      "id": "pl_qd_exp_qd_silk_road_show",
+      "city": "qingdao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "胶州《丝路千古情》",
+      "name_en": "Romance of the Silk Road in Jiaozhou",
+      "aliases_zh": [
+        "青岛丝路千古情景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "胶州市上合示范区和谐大道1号",
+      "address_en": "1 Hexie Avenue, SCO Demonstration Zone, Jiaozhou",
+      "district_zh": "胶州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.songcn.com/park/27"
+        ]
+      },
+      "official_url": "https://www.songcn.com/park/27",
+      "sources": [
+        "https://www.songcn.com/park/27",
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "show",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在胶州看以青岛海运和丝路为主题的舞台演出。",
+      "intro_short_en": "See a stage show in Jiaozhou about Qingdao’s maritime Silk Road.",
+      "intro_long_zh": "演出在和谐大道的丝路千古情景区，内容从齐鲁风情讲到海上丝路。出发前核当日演出场次和入园票是否含演出。",
+      "intro_long_en": "The show at Silk Road Romance Park traces local traditions and maritime travel. Check the day’s showtimes and whether your admission includes a seat.",
+      "booking": "required",
+      "booking_channel_zh": "丝路千古情景区官方售票",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.16134,
+          "lng": 120.116071
+        },
+        "amap_id": "B0M6HM8K1M",
+        "amap_name": "青岛丝路千古情景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。宋城运营官网列和谐大道1号及核心演出，青岛政府确认2026年6月开园。高德 B0M6HM8K1M 同名同门牌，场次随时更新。"
+      }
+    },
+    {
+      "id": "pl_qd_exp_qd_tailiu_draft_beer_tour",
+      "city": "qingdao",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "台柳路青岛啤酒纯生之旅",
+      "name_en": "Tsingtao Draft Beer Industrial Tour on Tailiu Road",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省青岛市台柳路604号青岛啤酒纯生之旅",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail"
+        ]
+      },
+      "official_url": "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail",
+      "sources": [
+        "https://www.tsingtaomuseum.com/articleTitleCus/2122502967174803458?viewName=newDetail"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "与登州路博物馆分开。馆方确认登州路改造期间正常开放。",
+      "subcategory": "factory_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "去台柳路看纯生啤酒生产线，先预约。",
+      "intro_short_en": "Reserve a visit to see the draught beer production route on Tailiu Road.",
+      "intro_long_zh": "啤酒博物馆确认登州路闭馆期间台柳路纯生之旅正常开放。两处位置不同，按预约定位到台柳路。",
+      "intro_long_en": "Choose the Tailiu Road tour while the older museum site is being renovated. The operator confirms that this visit continues by online reservation.",
+      "booking": "required",
+      "booking_channel_zh": "线上预约参观，详情见青岛啤酒博物馆公告。",
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.138856,
+          "lng": 120.412129
+        },
+        "amap_id": "B0FFFRRIVY",
+        "amap_name": "青岛啤酒纯生之旅",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "博物馆的最新公告确认登州路馆闭馆期间台柳路纯生之旅仍对外预约，高德 close 对应同名称台柳路604号。 11月15日运营方公告说明登州路一期闭馆，台柳路纯生之旅正常开放且须线上预约。"
+      }
+    },
+    {
+      "id": "pl_qd_haitian_mall_qd",
+      "city": "qingdao",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "青岛海天MALL",
+      "name_en": "Qingdao Haitian Mall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区香港西路48号海天中心海天MALL",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/ywdt/zwyw/202606/t20260622_10639817.shtml"
+        ]
+      },
+      "official_url": "https://www.qdgxwl.com/about.html",
+      "sources": [
+        "https://www.qdgxwl.com/about.html",
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260312_10534667.shtml",
+        "https://www.inqingdao.com/zh/explore/shopping/qingdao-haitian-mall"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": "10:00–21:30，单店和活动以经营方通知为准。",
+      "hours_source": "https://www.inqingdao.com/zh/explore/shopping/qingdao-haitian-mall",
+      "intro_short_zh": "到香港西路海天MALL逛书店和餐饮商铺",
+      "intro_short_en": "Browse the bookshop and dining options at Haitian Mall on Hong Kong West Road",
+      "intro_long_zh": "到香港西路海天MALL逛书店和餐饮商铺。进海天中心后跟商场标识走，留时间去附近海岸散步。",
+      "intro_long_en": "Browse the bookshop and dining options at Haitian Mall on Hong Kong West Road. Follow the mall signs within Haitian Center, then leave time for a walk by the sea.",
+      "location": {
+        "gcj02": {
+          "lat": 36.057126,
+          "lng": 120.370097
+        },
+        "amap_id": "B0H10HVFY6",
+        "amap_name": "青岛海天MALL",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青岛国信文旅列海天MALL商业分区，市府资料、高德 exact 对应香港西路48号商场。 青岛游客服务页面按香港西路48号列海天MALL营业时段，商场与云上观光厅运营时间分别看。"
+      }
+    },
+    {
+      "id": "pl_qd_haixin_tansuo",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "海信探索中心",
+      "name_en": "Hisense Exploration Center",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区江西路11号",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202605/t20260511_10590418.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在江西路的科学馆做互动实验，看家用技术怎样工作",
+      "intro_short_en": "Try interactive exhibits about science and everyday technology on Jiangxi Road",
+      "intro_long_zh": "在江西路的科学馆做互动实验，看家用技术怎样工作。带孩子参观时可按兴趣选择科学实验和家庭科技展区。",
+      "intro_long_en": "Try interactive exhibits about science and everyday technology on Jiangxi Road. With children, choose between hands-on demonstrations and exhibits about technology at home.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.071157,
+          "lng": 120.371198
+        },
+        "amap_id": "B0FFKSTP2B",
+        "amap_name": "海信探索中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅2026旅游发布确认江西路11号和互动展。高德 exact 选科教场馆，排除塔楼办公室和停车场。 市府资料确认江西路11号和展项，场馆营业随活动调整，未核到可引用的当期运营方时段。"
+      }
+    },
+    {
+      "id": "pl_qd_hongdao_railway",
+      "city": "qingdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "红岛站",
+      "name_en": "Hongdao Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "城阳区河套街道慕海路红岛站",
+      "address_en": null,
+      "district_zh": "城阳区",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.qd-metro.com/informationInfo.php?id=4433",
+      "sources": [
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202409/t20240902_8218814.shtml",
+        "https://www.qd-metro.com/informationInfo.php?id=4433",
+        "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "跟「红岛火车站」标识换乘地铁8号线，可往胶东机场或青岛市区。"
+      ],
+      "to_city_en": [
+        "Follow signs for Metro Line 8 at Hongdao Railway Station toward the airport or central Qingdao."
+      ],
+      "foreigner_tips_zh": [
+        "到站前核对铁路票上的「红岛」和车站位置。"
+      ],
+      "foreigner_tips_en": [
+        "Check that your rail ticket and destination both say Hongdao."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 36.247186,
+          "lng": 120.19192
+        },
+        "amap_id": "B0FFHOU7QO",
+        "amap_name": "红岛站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府客运资料记录红岛铁路到发，地铁8号线运营方确认站名。高德 exact 在河套慕海路，排除地铁独立点。"
+      }
+    },
+    {
+      "id": "pl_qd_jiaodong_airport",
+      "city": "qingdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "青岛胶东国际机场",
+      "name_en": "Qingdao Jiaodong International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省青岛市胶州市胶东街道青岛胶东国际机场",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.qdairport.com/",
+      "sources": [
+        "https://www.qdairport.com/",
+        "https://www.qdairport.com/cms/front/articlePage/202/%E4%BA%A4%E9%80%9A",
+        "https://www.qdairport.com/cms/front/articlePage/14/%E4%BA%A4%E9%80%9A",
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202609/t20260923_10737936.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202107/t20210713_3172865.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202107/t20210716_3178527.shtml",
+        "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "TAO",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": null,
+          "note_en": null
+        }
+      ],
+      "to_city_zh": [
+        "跟随地铁标识到综合交通中心，可坐8号线直达五四广场，也可在青岛北站换乘。",
+        "机场巴士在综合交通中心按目的地选择，出租车按航站楼到达层标识排队。"
+      ],
+      "to_city_en": [
+        "Follow the metro signs to the Ground Transportation Center. Line 8 runs to May Fourth Square and stops at Qingdao North for transfers.",
+        "For coaches, check the destination list at the Ground Transportation Center. Follow the arrivals signs for the taxi queue."
+      ],
+      "foreigner_tips_zh": [
+        "商业航班使用胶东机场。旧旅行资料若写流亭机场，请向航司核对。",
+        "乘国铁时查「胶东机场站」，坐地铁则跟8号线「胶东机场」指引。"
+      ],
+      "foreigner_tips_en": [
+        "Scheduled flights use Jiaodong. If an older guide says Liuting, confirm the airport with your airline.",
+        "Use ‘Jiaodong Airport’ in 12306 for national rail. For the metro, follow the separate Line 8 signs."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 36.360083,
+          "lng": 120.093925
+        },
+        "amap_id": "B0FFFXRKUV",
+        "amap_name": "青岛胶东国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场官网和2026年轨道交通指南确认胶东国际机场。高德 exact 是胶州实际机场枢纽。"
+      }
+    },
+    {
+      "id": "pl_qd_jiaodong_airport_rail",
+      "city": "qingdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "青岛机场站",
+      "name_en": "Qingdao Airport Railway Station",
+      "aliases_zh": [
+        "胶东机场站"
+      ],
+      "aliases_en": [],
+      "address_zh": "胶东机场综合交通中心地下二层",
+      "address_en": null,
+      "district_zh": "胶州市",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.qingdao.gov.cn/ywdt/zwyw/202108/t20210810_3211704.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202108/t20210810_3211704.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/fgw/ywfl/zctz/202108/t20210827_3247161.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261020_10756617.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "从综合交通中心地下二层按标识进航站楼或换乘地铁8号线。",
+        "如果要坐铁路进市区，先在12306核对当天列车和到站。"
+      ],
+      "to_city_en": [
+        "Follow signs from Level B2 of the transport centre to the terminal or Metro Line 8.",
+        "For a national rail trip into town, check the day’s trains and destination stations in 12306."
+      ],
+      "foreigner_tips_zh": [
+        "铁路票上的「青岛机场」指这座高铁站，地铁8号线要另购地铁票。"
+      ],
+      "foreigner_tips_en": [
+        "Qingdao Airport on a train ticket refers to this rail station. Metro Line 8 uses a separate ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 36.359308,
+          "lng": 120.095348
+        },
+        "amap_id": "B0FFJUYQZL",
+        "amap_name": "青岛机场站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路开通公告用「青岛机场站」，市府交通指南确认机场综合交通中心地下二层。高德 exact 为高铁站，排除地铁和公交。"
+      }
+    },
+    {
+      "id": "pl_qd_jiaozhou_north_rail",
+      "city": "qingdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "胶州北站",
+      "name_en": "Jiaozhou North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "胶州市站前大道胶州北站",
+      "address_en": null,
+      "district_zh": "胶州市",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202605/t20260506_10584520.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202605/t20260506_10584520.shtml",
+        "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/fgw/ywfl/zctz/202108/t20210827_3247161.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "转胶东机场可按标志乘地铁8号线，核对列车方向。",
+        "地铁8号线也可前往青岛北站和五四广场一带。"
+      ],
+      "to_city_en": [
+        "For Jiaodong Airport, follow signs to Metro Line 8 and check which way the train is going.",
+        "Line 8 also runs toward Qingdao North and May Fourth Square."
+      ],
+      "foreigner_tips_zh": [
+        "胶州北站另有机场城市航站楼。若考虑在此办理航空手续，先查适用航班。",
+        "胶州北站和青岛北站不同，确认铁路车票上的站名。"
+      ],
+      "foreigner_tips_en": [
+        "The station has a city air terminal. Check whether your flight qualifies before planning to use it.",
+        "Jiaozhou North and Qingdao North are different stations. Read the entire name on your ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 36.396033,
+          "lng": 120.055737
+        },
+        "amap_id": "B02140VXZV",
+        "amap_name": "胶州北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅2026年列胶州北站城市航站楼于站前大道，官方地铁交通指南和高德 exact 均为胶州北铁路站。"
+      }
+    },
+    {
+      "id": "pl_qd_luxun_gongyuan",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鲁迅公园",
+      "name_en": "Lu Xun Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区琴屿路1号",
+      "address_en": "1 Qinyu Road, Shinan District",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml",
+        "https://www.qd-metro.com/news/view.php?id=4584"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从琴屿路走进松林，沿汇泉湾看礁石。",
+      "intro_short_en": "Walk through the pines from Qinyu Road to the rocks on Huiquan Bay.",
+      "intro_long_zh": "公园正门有鲁迅雕像，松林小径沿着汇泉湾。可以从琴屿路进园，在岸上看礁石和海湾，遇风浪按路口提示通行。",
+      "intro_long_en": "Look for the Lu Xun statue at the entrance, then follow the pine-shaded paths along Huiquan Bay. Stay on the paths by the rocks when the sea is rough.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.055007,
+          "lng": 120.333117
+        },
+        "amap_id": "B021406VEX",
+        "amap_name": "鲁迅公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。青岛市政府中英公共介绍和青岛地铁均列琴屿路1号。高德 B021406VEX 公园同名且同门牌，和23、26号周边地点区别。"
+      }
+    },
+    {
+      "id": "pl_qd_poli_fair_qd",
+      "city": "qingdao",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "泊里大集便民市场",
+      "name_en": "Poli Traditional Market",
+      "aliases_zh": [
+        "泊里大集"
+      ],
+      "aliases_en": [],
+      "address_zh": "西海岸新区泊里镇兴泊路52号",
+      "address_en": null,
+      "district_zh": "黄岛区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.qingdao.gov.cn/ywdt/bmdt/202602/t20260202_10498377.shtml"
+        ]
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202602/t20260202_10498377.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202602/t20260202_10498377.shtml",
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202602/t20260202_10498377.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "market",
+      "hours_zh": "农历每月初四、初九、十四、十九、廿四、廿九开集。当天收市时间看当地公告。",
+      "hours_source": "https://www.qingdao.gov.cn/ywdt/bmdt/202602/t20260202_10498377.shtml",
+      "intro_short_zh": "按农历逢四、逢九去泊里赶集，可找当地熟食和农货。",
+      "intro_short_en": "Browse cooked foods and produce at Poli Market on its lunar-calendar market days.",
+      "intro_long_zh": "市文旅列开集日为农历每月初四、初九、十四、十九、廿四、廿九。去西海岸兴泊路52号的便民市场，逢节日先查当地公告。",
+      "intro_long_en": "The city lists markets on lunar dates ending in four or nine. Go to 52 Xingbo Road and check local notices if your visit falls on a holiday.",
+      "location": {
+        "gcj02": {
+          "lat": 35.689775,
+          "lng": 119.778188
+        },
+        "amap_id": "B0M6GCOXCV",
+        "amap_name": "泊里大集便民市场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青岛市文旅局按农历逢四逢九公布兴泊路52号便民市场。按官方全名重查高德避开同名公交站。 市文旅资料公布农历逢四、九开集，不使用单个摊位或清晨采买时间当作统一时段。"
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_bowuguan",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青岛市博物馆",
+      "name_en": "Qingdao Municipal Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "崂山区梅岭东路51号",
+      "address_en": null,
+      "district_zh": "崂山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdaomuseum.cn/service/free",
+      "sources": [
+        "https://www.qingdaomuseum.cn/service/free",
+        "https://qingdaomuseum.cn/news/detail/8137",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/ywfl/202408/t20240828_8203870.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "5–10月 09:00–17:00，16:30 停止入场；11月至次年4月 09:00–16:30，16:00 停止入场；周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.qingdaomuseum.cn/service/free",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "团队提前3天电话预约：0532-88896286。",
+        "booking_url": "https://www.qingdaomuseum.cn/service/free"
+      },
+      "intro_short_zh": "地方文物和专题展可串成一段室内游览",
+      "intro_short_en": "Local artifacts and changing exhibitions make an indoor stop",
+      "intro_long_zh": "可先看青岛地方文物与常设展。散客参观基本陈列免预约，团队须提前三天电话联系；收费特展与临时开放查馆方公告。",
+      "intro_long_en": "Start with the permanent galleries on Qingdao’s history. Individual visitors can enter those galleries without a reservation. Groups should call three days ahead, and special exhibitions may have separate admission.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.101532,
+          "lng": 120.473116
+        },
+        "amap_id": "B021406HP0",
+        "amap_name": "青岛市博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。馆方免费实施办法明确梅岭东路51号、团队提前三天预约；2026年11月公告复核冬季最后入场，市文旅局明确散客免预约。特展以馆方另行公告为准；原高德点不变。"
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_haidishijie",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青岛海底世界",
+      "name_en": "Qingdao Underwater World",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区莱阳路2号",
+      "address_en": "2 Laiyang Road, Shinan District",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202512/t20251208_10396255.shtml",
+        "https://www.qdhdworld.com/"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在第一海水浴场旁看海洋生物大展缸。",
+      "intro_short_en": "See marine life in large tanks beside No. 1 Bathing Beach.",
+      "intro_long_zh": "青岛海底世界就在鲁迅公园与第一海水浴场之间。馆内有高大的圆柱展缸和可看鲨鱼的大面积观景墙，购票时核对所含场馆。",
+      "intro_long_en": "Between Lu Xun Park and No. 1 Bathing Beach, look for the tall cylindrical tank and the wide viewing wall with sharks. Check which halls your ticket covers.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.057077,
+          "lng": 120.33602
+        },
+        "amap_id": "B0214082FI",
+        "amap_name": "青岛海底世界",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。青岛市政府旅游介绍和2026访客公开信息明确莱阳路2号，高德 B0214082FI 同名同门牌。票价时段以当期官方为准。2026-12-03 删去来源里没有的水母和海底隧道。"
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_north_railway",
+      "city": "qingdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "青岛北站",
+      "name_en": "Qingdao North Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省青岛市李沧区静乐路1号青岛北站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202605/t20260509_10588170.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "从铁路站内按标志到地铁1号线、3号线或8号线。",
+        "前往胶东机场乘8号线机场方向，注意同线列车的目的地。"
+      ],
+      "to_city_en": [
+        "Follow the signs from the rail concourse to Metro Lines 1, 3 or 8.",
+        "For the airport, take Line 8 toward Jiaodong Airport. Check the destination before boarding."
+      ],
+      "foreigner_tips_zh": [
+        "接送时用完整站名「青岛北站」，以免和市南老城的青岛站混淆。",
+        "铁路换乘需要准备购票时登记的护照。"
+      ],
+      "foreigner_tips_en": [
+        "Use the full name Qingdao North when arranging a ride. Qingdao Railway Station is in the old town.",
+        "Have your booking passport ready when transferring to another train."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 36.168977,
+          "lng": 120.375693
+        },
+        "amap_id": "B0FFF6PXF2",
+        "amap_name": "青岛北站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府2026年轨道出行公告明确同站国铁客运和地铁换乘。高德 exact 是静乐路的青岛北铁路站。"
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_railway",
+      "city": "qingdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "青岛站",
+      "name_en": "Qingdao Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省青岛市市南区泰安路2号青岛站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://ggzy.qingdao.gov.cn/c/TradeDetals-ZtbShow/73155-5021-0-0-0/9f220314-e492-46f5-a876-73d5e5b7f555-B03CE5B6FC1D2D3C2D5FCEBC39AA2406.html",
+      "sources": [
+        "https://ggzy.qingdao.gov.cn/c/TradeDetals-ZtbShow/73155-5021-0-0-0/9f220314-e492-46f5-a876-73d5e5b7f555-B03CE5B6FC1D2D3C2D5FCEBC39AA2406.html",
+        "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/ggjt_208051/qddtyyyxgs/yyfw/202412/t20241218_8713602.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202605/t20260509_10588170.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202609/t20260923_10737936.shtml",
+        "https://www.12306.cn/en/faq.html?item=1",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202605/t20260513_10592338.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "出站跟随地铁标识可换乘1号线或3号线。",
+        "若前往胶东机场，可坐地铁至青岛北站转8号线。"
+      ],
+      "to_city_en": [
+        "Follow signs from the railway station to Metro Line 1 or Line 3.",
+        "For Jiaodong Airport, take the metro to Qingdao North to change to Line 8."
+      ],
+      "foreigner_tips_zh": [
+        "车票写「青岛」时请去青岛站。青岛北和青岛西是不同车站。",
+        "验票时带上购票使用的护照。"
+      ],
+      "foreigner_tips_en": [
+        "A train ticket saying ‘Qingdao’ means this station. Qingdao North and Qingdao West are elsewhere.",
+        "Keep the passport you used to book ready for the ticket check."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 36.064812,
+          "lng": 120.312786
+        },
+        "amap_id": "B0214082PH",
+        "amap_name": "青岛站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府铁路站相关资料与高德 exact 均指市南泰安路一带的铁路青岛站。"
+      }
+    },
+    {
+      "id": "pl_qd_qingdao_west_railway",
+      "city": "qingdao",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "青岛西站",
+      "name_en": "Qingdao West Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省青岛市黄岛区铁山街道海西三路青岛西站",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202107/t20210716_3178527.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/gaj/ywflxx_561/jtgl/202107/t20210716_3178527.shtml",
+        "https://www.qingdao.gov.cn/ywdt/qsdt/202207/t20220704_6227842.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "到西海岸新区其他地点，可先看站区公交或出租车指引。",
+        "若往胶东机场，可在12306查青岛西到胶东机场的当日铁路接驳。"
+      ],
+      "to_city_en": [
+        "For other West Coast destinations, check the bus and taxi signs at the station.",
+        "For Jiaodong Airport, look up day-of-travel trains from Qingdao West in 12306."
+      ],
+      "foreigner_tips_zh": [
+        "青岛西站服务西海岸方向。去市南老城时留出跨湾时间。",
+        "核对票面为「青岛西」，并备好购票使用的护照。"
+      ],
+      "foreigner_tips_en": [
+        "Qingdao West serves the West Coast area. Allow extra time to reach the old town across the bay.",
+        "Check that your ticket says Qingdao West and bring the passport you booked with."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 35.901455,
+          "lng": 119.956267
+        },
+        "amap_id": "B0FFJANJXQ",
+        "amap_name": "青岛西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青岛市府交通指引和高德 exact 对应西海岸新区铁山街道国铁青岛西站。"
+      }
+    },
+    {
+      "id": "pl_qd_service_0ee81e80c0e8",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行青岛五四广场支行",
+      "name_en": "Bank of China Qingdao May Fourth Square Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "青岛市市南区香港中路10号",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/608/610/index_124_2.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/608/610/index_124_2.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到香港中路10号中行柜台，带护照。",
+      "intro_short_en": "Bring your passport to the branch counter at 10 Hong Kong Middle Road.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换，币种先向网点核对。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.064343,
+          "lng": 120.382159
+        },
+        "amap_id": "B021406R9Q",
+        "amap_name": "中国银行(青岛五四广场支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "银行正常营业名录与高德 exact 均在香港中路10号；现钞指南确认外宾持本人护照可办。"
+      }
+    },
+    {
+      "id": "pl_qd_service_1efb43db0942",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "崂山风景区大河东游客中心",
+      "name_en": "Dahedong Visitor Center, Laoshan Scenic Area",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "崂山路大河东社区，地铁大河东站A口旁",
+      "address_en": null,
+      "district_zh": "崂山区",
+      "nearest_metro": {
+        "station_zh": "大河东",
+        "station_en": "Dahedong",
+        "line": "4",
+        "exit": "A"
+      },
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260914_10728885.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260914_10728885.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202508/t20250813_10020876.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202605/t20260522_10601132.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "青岛政务网确认游客服务中心及广场位置。",
+      "subcategory": "visitor_center",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "出大河东站A口问崂山游览路线、换乘景区车",
+      "intro_short_en": "Ask about Laoshan routes and park shuttles near Exit A of Dahedong Station",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "景区游览咨询及景区观光车换乘指引。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.132571,
+          "lng": 120.586939
+        },
+        "amap_id": "B0FFFFWVZ9",
+        "amap_name": "崂山风景区大河东游客中心",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市文旅确认地铁4号线大河东站A口进入客服中心及换乘景区车，高德 exact 选游客中心主体。 大河东A口是已核换乘入口，游客中心、景区观光车和文化展示厅分别营业；咨询柜台时段留空。"
+      }
+    },
+    {
+      "id": "pl_qd_service_34b1fcd50a7e",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "宇鑫货币兑换（青岛胶东国际机场店）",
+      "name_en": "Yuxin Currency Exchange, Qingdao Jiaodong Airport Arrivals",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "胶东国际机场航站楼一楼国际到达商铺L1L-S_9",
+      "address_en": null,
+      "district_zh": "胶州市",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.safe.gov.cn/qingdao/2025/1209/2835.html",
+      "sources": [
+        "https://www.safe.gov.cn/qingdao/2025/1209/2835.html",
+        "https://wap.exchangebank.cn/index.php?c=category&id=34"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": null,
+      "subcategory": "exchange",
+      "hours_zh": "每日07:00–23:30",
+      "hours_source": "https://wap.exchangebank.cn/index.php?c=category&id=34",
+      "intro_short_zh": "到胶东机场一楼国际到达区的宇鑫柜台兑换外币现钞",
+      "intro_short_en": "Exchange foreign cash at the Yuxin counter in International Arrivals on Level 1",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞兑换，营业时间和币种以柜台为准。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.361187,
+          "lng": 120.094714
+        },
+        "amap_id": "B0KK6RKF9B",
+        "amap_name": "宇鑫货币兑换(青岛胶东国际机场店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "国家外汇局青岛名录截至2026-09-30，列宇鑫国际到达L1L-S_9；高德同名机场店位于国际到达一楼。 外汇局截至2026年9月的名录确认国际到达商铺L1L-S_9，未公开兑换时段。 宇鑫官网列青岛唯一在营网点为机场国际到达层1号门旁，和外汇局一楼L1L-S_9登记相符，营业07:00–23:30。2026-12-03 按宇鑫官网“办理请携带本人有效身份证件”补证件要求。"
+      }
+    },
+    {
+      "id": "pl_qd_service_3c5dd9333f1b",
+      "city": "qingdao",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "通济隆外币兑换（青岛胶东机场店）",
+      "name_en": "Travelex at Qingdao Airport Transport Centre",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "胶州市青岛胶东机场交通中心（GTC）B1层 B1-S-7铺",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.travelex.com.cn/stores/",
+      "sources": [
+        "https://www.travelex.com.cn/stores/",
+        "https://www.safe.gov.cn/qingdao/2025/1209/2835.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": "营业时段及币种以当天柜台为准。",
+      "subcategory": "exchange",
+      "hours_zh": "05:30–23:00",
+      "hours_source": "https://www.travelex.com.cn/stores/",
+      "intro_short_zh": "到胶东机场交通中心负一层的通济隆办理现钞兑换。",
+      "intro_short_en": "Exchange foreign cash at the Travelex desk on B1 of the airport transport centre.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "在官方公布的点位兑换外币现钞。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.360148,
+          "lng": 120.09418
+        },
+        "amap_id": "B0LUVUDONT",
+        "amap_name": "Travelex通济隆外币兑换(青岛胶东机场店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "经营方和青岛外汇局均指向胶东机场交通中心 B1-S-7，与高德同名北侧地下交通中心的点位一致。 外汇局截至2026年9月的名录确认B1-S-7，未公开具体兑换柜台时间。 运营商门店表列胶东机场交通中心B1-S-7柜台，营业05:30–23:00。"
+      }
+    },
+    {
+      "id": "pl_qd_wusi_guangchang",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "五四广场",
+      "name_en": "May Fourth Square",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "山东省青岛市市南区东海西路五四广场",
+      "address_en": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520360.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202605/t20260526_10609084.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202504/t20250430_9400165.shtml",
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520360.shtml",
+        "https://www.qingdao.gov.cn/zwgk/zdgk/zdlyzt/zdly/gzgqxx/qyyy/202610/t20261013_10752263.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "“五月的风”雕塑面向新区天际线",
+      "intro_short_en": "The May Wind sculpture stands against the waterfront skyline",
+      "intro_long_zh": "“五月的风”雕塑面向新区天际线。广场临海侧较开阔，适合继续沿岸走向奥帆中心。",
+      "intro_long_en": "The May Wind sculpture stands against the waterfront skyline. Use the seaward side of the square to start a walk toward the sailing center.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.06274,
+          "lng": 120.384576
+        },
+        "amap_id": "B021402991",
+        "amap_name": "五四广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "市府游客资料确认滨海广场；现行轨道指南和高德 exact 都指东海路同一五四广场。2026-12-03 雕塑改用来源里的名称，删去颜色。"
+      }
+    },
+    {
+      "id": "pl_qd_xiaoqingdao",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "小青岛公园",
+      "name_en": "Little Qingdao Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区琴屿路26号",
+      "address_en": "26 Qinyu Road, Shinan District",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml",
+        "https://news.qtv.com.cn/system/2026/08/12/016165054.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到琴屿路的小青岛公园看青岛湾。",
+      "intro_short_en": "Visit Little Qingdao Park off Qinyu Road for a view of Qingdao Bay.",
+      "intro_long_zh": "从琴屿路去小青岛公园看海湾。遇强风浪时公园和通道可能临时关闭，出发前查公告。",
+      "intro_long_en": "Reach Little Qingdao Park from Qinyu Road for views of the bay. Rough seas can close access, so check notices before you go.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.053098,
+          "lng": 120.323783
+        },
+        "amap_id": "B0214069MY",
+        "amap_name": "小青岛公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。市园林部门公共游览设施信息、2026年公园复开公告同指琴屿路小青岛公园。高德 B0214069MY 同名同公园，列琴屿路26号。未把灯塔内部开放当作公园开放。2026-12-03 删去来源里没有的海堤和灯塔说法。"
+      }
+    },
+    {
+      "id": "pl_qd_xinhaoshan",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "信号山公园",
+      "name_en": "Signal Hill Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "市南区龙山路16号甲",
+      "address_en": "16A Longshan Road, Shinan District",
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml",
+        "https://www.qingdao.gov.cn/zwgk/xxgk/ylly/gkml/gwfg/202507/t20250718_9872267.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从龙山路上信号山，看青岛老城和海湾。",
+      "intro_short_en": "Climb Signal Hill from Longshan Road for views of the old town and bay.",
+      "intro_long_zh": "从龙山路沿山路上行，找红色圆顶附近的观景位置。从山上能看老城屋顶和港湾，观景楼当日是否开放另查。",
+      "intro_long_en": "Follow the path uphill from Longshan Road to the viewpoints near the red domes. Look out over the old town and bay, and check whether the viewing building is open.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.066446,
+          "lng": 120.331561
+        },
+        "amap_id": "B021401767",
+        "amap_name": "信号山公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。青岛市文化和旅游部门的冬季游览明确龙山路16号甲，旧通用介绍写17号。取近期运营活动地址，与高德 B021401767 公园主体一致。"
+      }
+    },
+    {
+      "id": "pl_qd_zhanqiao",
+      "city": "qingdao",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "青岛栈桥",
+      "name_en": "Zhanqiao Pier",
+      "aliases_zh": [
+        "栈桥",
+        "栈桥景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "市南区太平路12号",
+      "address_en": null,
+      "district_zh": "市南区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728219.shtml",
+      "sources": [
+        "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728219.shtml",
+        "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqhb/202009/t20200902_518755.shtml",
+        "https://www.qingdao.gov.cn/ywdt/zwyw/202610/t20261006_10746545.shtml",
+        "https://m.qdxin.cn/detail/397492.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿栈桥开放的前段看海湾与回澜阁。",
+      "intro_short_en": "Walk the open part of Zhanqiao Pier for bay and Huilan Pavilion views.",
+      "intro_long_zh": "从太平路12号的岸端步行到栈桥。回澜阁及周边自2026年10月13日起封闭修缮（公告预计12月中旬竣工），能走到哪里以现场指示为准。",
+      "intro_long_en": "Access the pier from Taiping Road. Huilan Pavilion and the area around it closed for repairs on 13 October 2026, with completion expected in mid-December. Follow the signs on site.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 36.061736,
+          "lng": 120.3193
+        },
+        "amap_id": "B0FFG19SSX",
+        "amap_name": "栈桥景区",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "青岛市文旅局近期游客路线涵盖栈桥和回澜阁。高德按已核别名精确命中太平路12号的景区入口，排除太平路8号的同名商场。 市府转载的管理方公告确认回澜阁及周边修缮封闭，11月25日现场报道确认桥前段仍可走。完工计划不代表已经恢复。2026-12-03 按10月6日公告写明封闭起始日和预计竣工时间。"
+      }
+    }
+  ]
+}
