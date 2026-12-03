@@ -478,10 +478,24 @@ export async function synthesize(settings: Settings, id: string): Promise<string
 /** Finish tests that have enough paired rounds and start queued ones while there is room. */
 export async function runTests(settings: Settings): Promise<string[]> {
   const notes: string[] = [];
+  const base = await one<{ model: string; thinking: boolean; depth: string | null; prompt_id: string; text_zh: string; text_en: string }>(
+    `select c.model, c.thinking, c.depth, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
+  if (!base) return notes;
   const running = await q<{ id: string; contestant_id: string; title: string }>(
     `select id, contestant_id, title from harness_items where test_status = 'running'`);
   let active = 0;
   for (const item of running) {
+    // The live prompt moved on (a new repo prompt, or the live model changed) since this test was built: its
+    // change sits on an old base, so pairing it with the live Lio would measure the wrong thing. Start it again.
+    const built = await one<{ parent_id: string | null; model: string; depth: string | null }>(
+      `select p.parent_id, c.model, c.depth from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [item.contestant_id]);
+    if (built && (built.parent_id !== base.prompt_id || built.model !== base.model || (built.depth ?? null) !== (base.depth ?? null))) {
+      await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
+      await q(`update harness_items set test_status = 'queued', contestant_id = null, prompt_id = null, test_result = null,
+                 test_note = '现役提示词或模型已更新，按新版重测' where id = $1`, [item.id]);
+      await logEvent('harness', `harness 实测重排：${item.title.slice(0, 60)}（现役已更新）`, item.id);
+      continue;
+    }
     const result = await paired(item.contestant_id);
     const contestant = await one<{ enabled: boolean }>(`select enabled from contestants where id = $1`, [item.contestant_id]);
     if (result.n >= settings.harnessTestRounds || !contestant?.enabled) {
@@ -496,9 +510,6 @@ export async function runTests(settings: Settings): Promise<string[]> {
     }
   }
   if (active >= settings.maxHarnessTests) return notes;
-  const base = await one<{ model: string; thinking: boolean; depth: string | null; prompt_id: string; text_zh: string; text_en: string }>(
-    `select c.model, c.thinking, c.depth, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
-  if (!base) return notes;
   const queued = await q<HarnessItem>(
     `select i.* from harness_items i join harness_reports r on r.id = i.report_id
      where i.test_status = 'queued' and i.decision <> 'reject' order by r.created_at desc, i.idx limit 20`);
