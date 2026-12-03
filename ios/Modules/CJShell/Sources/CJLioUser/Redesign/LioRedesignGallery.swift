@@ -63,6 +63,11 @@ public struct LioRedesignGallery: View {
                       let sample = LioArrivalStampCardData.gallerySample {
                 // #2339: the arrival card's sheet with a sample stamp, which otherwise needs a signed-in passport.
                 LioArrivalStampCardSheet(data: sample, language: language)
+            } else if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--lio-rd-gallery-quote-card") {
+                // #2340: the "Lio says" card's preview on a sample answer that reads as the named pose.
+                let arguments = ProcessInfo.processInfo.arguments
+                let name = index + 1 < arguments.count ? arguments[index + 1] : "wave"
+                LioQuoteCardSheet(text: LioQuoteLion.gallerySample(name, language: language), language: language)
             } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-wake") {
                 LioWakeCeremonyView(language: language) {}
             }
