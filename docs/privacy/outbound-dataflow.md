@@ -19,7 +19,7 @@
 | # | 供应商 | 方式 | 主机 | 触发 | 发出的个人信息类别 | 代码依据 |
 |---|---|---|---|---|---|---|
 | 1 | 阿里云百炼 DashScope | 服务端 API | `dashscope.aliyuncs.com`（北京） | Lio 对话/规划/记忆抽取（开关 `CJ_MODEL_PROVIDER=deepseek` 打开时，流式档 STREAM@2 的回答改发第 1e 行 DeepSeek） | 原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py:325-345, 570-600`；`backend/cj_api/real_services.py:658` |
-| 1e | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299 方案 A）：Lio 回答的流式档 STREAM@2 工具轮（Demo 名单账号的 Lio 回答）；意图收集、行程稿、探索、讨论预览、记忆等结构化调用仍只发第 1 行百炼 | 同第 1 行的 Lio 对话部分：原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`MeteredDashScopeProvider.invoke`）；`backend/cj_api/real_services.py`（`from_environment`） |
+| 1e | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299 方案 A）：Lio 回答的流式档 STREAM@2 工具轮（Demo 名单账号的 Lio 回答）；意图收集、行程稿、探索、讨论预览、记忆等结构化调用仍只发第 1 行百炼 | 同第 1 行的 Lio 对话部分：原文（对话）、行程内容、POI、日期、已记住的记忆（回答输入里的 `Stored memory data` 段；`CJ_LIO_MEMORY_GUARD=on` 时滤掉健康、宗教条目） | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`MeteredDashScopeProvider.invoke`）；`backend/cj_api/real_services.py`（`from_environment`）；`backend/agent/cj_agent/worker.py`（`_memory_messages`） |
 | 1a | 同上 | 服务端 API | 同上 + `dashscope-result-bj.oss-cn-beijing.aliyuncs.com`（TTS 结果下载） | 翻译插件（文字/语音/图片/TTS） | 原文、媒体（语音、照片，已去 EXIF） | `backend/cj_api/translation.py:30, 47-49, 304-421` |
 | 1b | 同上 | 服务端 API | 同上 | 点餐（OCR + 解释） | 媒体（菜单照片）、OCR 文字 | `backend/cj_api/lio_menu.py:298-330` |
 | 1c | 同上 | 服务端 API | 同上 | 路书 | 无（公开地点名/营业时间/地铁站） | `backend/cj_api/lio_roadbook.py:255-258, 343-380` |
