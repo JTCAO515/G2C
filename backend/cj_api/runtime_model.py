@@ -4,7 +4,7 @@ No expected pin descriptor is passed to this reader. Captured HTTP body bytes
 are authenticated against the original financial journal by RuntimeOriginals.
 """
 from cj_agent.provider import (M4_NATIVE_TURN_BUFFERED,M4_NATIVE_TURN_PROFILE_V2,
-                               M4_NATIVE_TURN_STREAM)
+                               M4_NATIVE_TURN_STREAM,m4_supplier)
 from runtime_adapter.contract import decode,Unavailable
 from cj_draft.grouped_plan import GENERATION_PROFILES
 from cj_draft.rich_schema import GENERATION_PROFILES as RICH_PROFILES
@@ -13,10 +13,17 @@ from cj_message.lio_plan_input_schema import PLAN_UNDERSTANDING
 from cj_message.lio_context import DISCUSSION_MAX_PREVIEW_DAYS,discussion_preview_format_sha256
 
 
+def _thinking(config):
+    supplier=m4_supplier(config)
+    return dict(enable_thinking=False) if supplier is None else supplier.thinking()
+
+
 def configured_model(provider,native_turn_profile):
     config=provider.config
+    # DashScope keeps enable_thinking=False; a DeepSeek provider describes its thinking
+    # instead, so a pinned DashScope card can never match it.
     return dict(endpoint=config.base_url,id=config.model_id,parameters=dict(stream=True,
-        stream_options={'include_usage':True},enable_thinking=False,
+        stream_options={'include_usage':True},**_thinking(config),
         max_tokens_by_profile=dict(answer=config.max_output_tokens,intake=config.max_output_tokens,
                                    reflection=min(1024,config.max_output_tokens),
                                    **{profile:config.max_output_tokens if profile in RICH_PROFILES
@@ -35,6 +42,12 @@ class RuntimeModel:
         body=decode(wire['wire_input_utf8'])
         logical=decode(self.originals.input(token,message_id,operation_id))
         config=self.provider.config
+        supplier=m4_supplier(config)
+        if (supplier is not None and not supplier.strict_schema
+                or getattr(self.provider,'answer',None) is not None):
+            # Captured-wire runtime hosts are pinned to DashScope (c0, runtime card); a provider that hands
+            # STREAM@2 turns to DeepSeek (#2299 option A) is never a pinned runtime model.
+            raise Unavailable('ACTUAL_MODEL_SUPPLIER_UNSUPPORTED')
         structured=logical.get('structured_profile')
         if isinstance(structured,str) and (structured.startswith('LIO-exploration-') or structured in EXPLORATION_PROFILES):
             if (structured not in EXPLORATION_PROFILES or
