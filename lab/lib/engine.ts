@@ -322,12 +322,15 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
   for (const cell of plan.cells) requested.set(cell.model, (requested.get(cell.model) ?? 0) + question.turns.length);
   const judges = plan.jury.filter((model) => available(model, 'judge') && !paused.has(model)
     && (used.get(model) ?? 0) < callLimit(model, settings));
-  const unavailable = [...requested.entries()].find(([model, required]) =>
-    !available(model) || paused.has(model) || (used.get(model) ?? 0) + required > callLimit(model, settings));
+  const unavailable = [...requested.entries()].map(([model, required]) => {
+    const remaining = Math.max(0, callLimit(model, settings) - (used.get(model) ?? 0));
+    if (!available(model)) return `${model} 未通过 Lab 角色或凭据校验`;
+    if (paused.has(model)) return `${model} 连续调用失败，Lab 暂停调用`;
+    if (remaining < required) return `${model} Lab 今日调用上限仅余 ${remaining} 次，本轮需 ${required} 次`;
+    return null;
+  }).find((reason) => reason !== null);
   if (unavailable || judges.length < 3 || contestants.length !== plan.cells.length || contestants.length > LABELS.length) {
-    const message = unavailable
-      ? `${unavailable[0]} 当前不可用、已暂停或剩余额度不足`
-      : judges.length < 3 ? '可用裁判不足三家' : '实验选手配置不完整';
+    const message = unavailable ?? (judges.length < 3 ? '可用裁判不足三家' : '实验选手配置不完整');
     await saveMatrix({ ...plan, state: plan.suite ? 'queued' : 'blocked', message });
     if (plan.suite && !fakeMode()) console.info('[lab-benchmark]', JSON.stringify({
       id: plan.id, suite: plan.suite.kind, status: 'waiting', completed: plan.rounds.length, required: plan.repeats, reason: message,
