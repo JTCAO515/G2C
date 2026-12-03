@@ -20,6 +20,7 @@ public struct LioRedesignFlags: Sendable {
         case recap = "G2CRDRecapEnabled"
         case naming = "G2CRDNamingEnabled"
         case lionStates = "G2CRDLionStatesEnabled"
+        case shareLion = "G2CRDShareLionEnabled"
     }
 
     public static let current = LioRedesignFlags(info: Bundle.main.infoDictionary ?? [:])
