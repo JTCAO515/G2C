@@ -63,6 +63,16 @@ public struct LioRedesignGallery: View {
                       let sample = LioArrivalStampCardData.gallerySample {
                 // #2339: the arrival card's sheet with a sample stamp, which otherwise needs a signed-in passport.
                 LioArrivalStampCardSheet(data: sample, language: language)
+            } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-suggestions") {
+                // #2347: the "Useful right now" row before the trip with every tool on, which in the app needs a
+                // signed-in exchange-rate service for Exchange rates to show beside the Payment guide.
+                VStack {
+                    LioToolSuggestionRow(stage: .beforeTrip, hour: 10, available: Set(LioTool.allCases),
+                                         language: language) { _ in }
+                    Spacer()
+                }
+                .padding(LioTheme.Spacing.md)
+                .background(LioTheme.paper)
             } else if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--lio-rd-gallery-quote-card") {
                 // #2340: the "Lio says" card's preview on a sample answer that reads as the named pose.
                 let arguments = ProcessInfo.processInfo.arguments

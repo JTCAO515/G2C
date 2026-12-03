@@ -1,4 +1,13 @@
 enum LioToolSuggestions {
+    /// #2347: the pictogram on a suggestion tile. Exchange rates shares the money key with the Payment guide, and the
+    /// two are suggested together before the trip, so it shows two arrows while the guide keeps the card.
+    static func symbol(for tool: LioTool) -> String? {
+        guard let key = LioToolCatalog.badgeKeyByTool[tool] else { return nil }
+        return tool == .currency ? currencySymbol : LioGlyphBadge.symbolName(for: key)
+    }
+
+    static let currencySymbol = "arrow.left.arrow.right"
+
     static func pick(stage: LioTripStage, hour: Int, available: Set<LioTool>) -> [LioTool] {
         let candidates: [LioTool]
         switch stage {
