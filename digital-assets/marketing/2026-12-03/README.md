@@ -1,6 +1,6 @@
-# 对外素材草稿：春节贺图、表情包（#2343）
+# 对外素材草稿：春节贺图、表情包、App Store 截图（#2343）
 
-**状态：草稿，未发布。** 发不发、什么时候发、发到哪里，都由 JT 本人决定。本线不登录任何平台，也不提交、不上传。App Store 截图草稿另开 PR。
+**状态：草稿，未发布。** 发不发、什么时候发、发到哪里，都由 JT 本人决定。本线不登录任何平台，也不提交、不上传。
 
 ## 来源和许可
 
@@ -8,6 +8,7 @@
 | --- | --- | --- |
 | 醒狮 | 随包贴纸（`ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign/RedesignAssets.xcassets/Lio/`），`assets.v1.json` 中 12 张姿势贴纸，加 `lio.eyes.smile` 作图标 | 2026-12-01 由 ChatGPT 内置图像生成；`approved_by: JT 2026-12-02`。没有新姿势，也没有改动画面 |
 | 文字 | 随包字体 `LioTravelSerifSC-Heavy.otf`（Adobe Source Han Serif 的子集） | SIL Open Font License 1.1，见 [`OFL.txt`](../../../ios/Modules/CJShell/Sources/CJLioUser/Resources/Redesign/Fonts/OFL.txt)；OFL 允许把字体用在图片里 |
+| App 画面 | 本仓库 App 在模拟器上的真实截图，全部是探针的本地样例数据（`--lio-preview`），不登录、不联网 | 本仓库原创 |
 | 回纹边框、底色渐变、纸色圆盘、福字印 | [`tools/`](tools/) 下的脚本用代码画的直线、圆和色块 | 本仓库原创，不含其他来源的图样 |
 
 没有使用其他品牌的元素，也没有来源不明的图片。城市封面插画没有 `approved_by`，所以不用。
@@ -39,11 +40,32 @@
 - 每个平台的规格是按目前已知的要求整理的。正式提交前，要在平台后台按当时的要求再核一遍；提交由 JT 本人做。
 - 微信表情的「含义」每张不超过 4 个字：你好、想想、找到了、盖章、哎呀、睡了、开吃、出发、拍一张、耶、夜游、下雨了。
 
+## App Store 截图草稿
+
+四屏，中英两种语言，6.9 英寸和 6.5 英寸各一套，共 16 张 JPEG（App Store 接受 JPEG，体积约为 PNG 的三分之一）。
+
+| 顺序 | 画面 | 英文标题 | 中文标题 |
+| --- | --- | --- | --- |
+| 1 | 聊天首页 | Tell Lio where you're headed | 告诉 Lio 你想去哪儿 |
+| 2 | 行程首页 · 出发前清单 | Ready before you land | 落地之前，样样备好 |
+| 3 | 行程首页 · 在华第 2 天 | Know what's next, every day | 今天下一站，一眼就知道 |
+| 4 | 工具页（按场景分组） | Get around, eat, talk and pay | 出行、吃饭、沟通、付款 |
+
+- 6.9 英寸：[`app-store/6.9in/`](app-store/6.9in/)，1320 × 2868，直接用 iPhone 17 Pro Max 截图。
+- 6.5 英寸：[`app-store/6.5in/`](app-store/6.5in/)，1284 × 2778，由同一版式等比缩放，再上下各裁几像素。
+- 只放 `tooling/release/app_flags.json` 里 `release.on` 已打开的功能：新版聊天首页、新版行程首页、工具分组。醒狮分享、醒狮状态的开关默认关，不放进截图。
+- 「回酒店」一屏会露出真实酒店的品牌名，所以没用。对话回答、亮卡要点进页面才看得到，本版没有截。
+- 待 JT 定：选哪几屏、标题文案。定稿前要换一份前后一致的样例：现在行程标题写 7 天，日程里写的是「北京五日」。
+
+原始截图（8 张，约 2.7 MB）不进 git，用 [`tools/capture_app_store.sh`](tools/capture_app_store.sh) 重新截。来源是 main `5d003543` 的本地 Debug 构建，构建参数是 `INFOPLIST_PREPROCESSOR_DEFINITIONS="G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"`，模拟器是 iPhone 17 Pro Max，iOS 27.2。每屏的启动参数写在脚本里，状态栏固定为 9:41、满电。用同一个构建重截，截图逐像素相同；再交给 `make_app_store.py`，输出的 JPEG 逐字节相同。
+
 ## 重新生成
 
-改了文案或尺寸以后，在仓库根目录运行下面两条命令，再更新 `manifest.json`（记录文件大小和 SHA-256）。
+改了文案或尺寸以后，在仓库根目录运行下面的命令，再更新 `manifest.json`（记录文件大小和 SHA-256）。App Store 截图要先用 `capture_app_store.sh` 截出原始画面。
 
 ```
 uv run --no-project --with pillow python -I digital-assets/marketing/2026-12-03/tools/make_spring_festival.py "$PWD" digital-assets/marketing/2026-12-03/spring-festival
 uv run --no-project --with pillow python -I digital-assets/marketing/2026-12-03/tools/make_stickers.py "$PWD" digital-assets/marketing/2026-12-03/stickers
+digital-assets/marketing/2026-12-03/tools/capture_app_store.sh <iPhone 17 Pro Max 的 UDID> <CJProbeApp.app> "$TMPDIR/g2c-store-raw"
+uv run --no-project --with pillow python -I digital-assets/marketing/2026-12-03/tools/make_app_store.py "$PWD" "$TMPDIR/g2c-store-raw" digital-assets/marketing/2026-12-03/app-store
 ```

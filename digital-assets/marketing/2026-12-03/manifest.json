@@ -1,8 +1,104 @@
 {
-  "asset": "C4 对外素材草稿（#2343）：2027 春节醒狮贺图、醒狮表情包",
+  "asset": "C4 对外素材草稿（#2343）：2027 春节醒狮贺图、醒狮表情包、App Store 截图",
   "status": "草稿，未发布；发不发、何时发由 JT 本人定",
-  "source": "醒狮均取自随包 assets.v1.json 中 approved_by=JT 2026-12-02 的贴纸（ChatGPT 内置图像生成，2026-12-01）；字体为随包 LioTravelSerifSC-Heavy（Source Han Serif 子集，SIL OFL 1.1）；回纹、底色、圆盘等由 tools/ 下脚本用代码绘制",
+  "source": "醒狮均取自随包 assets.v1.json 中 approved_by=JT 2026-12-02 的贴纸（ChatGPT 内置图像生成，2026-12-01）；字体为随包 LioTravelSerifSC-Heavy（Source Han Serif 子集，SIL OFL 1.1）；回纹、底色、圆盘等由 tools/ 下脚本用代码绘制；App Store 截图的画面是本仓库 App 在 iPhone 17 Pro Max 模拟器上的真实截图（本地样例数据），由 tools/capture_app_store.sh 截、tools/make_app_store.py 合成",
   "files": {
+    "app-store/6.5in/en/01-chat.jpg": {
+      "bytes": 207839,
+      "sha256": "9792647f1e968077fe1d7926701b3d03c38b58042e9dda8bd30a7bd334a162aa",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/en/02-before.jpg": {
+      "bytes": 237551,
+      "sha256": "2abe047f8b0ad2ab6c34af8dc2432c455ef4661df3b8f067e462c9fa5e7ad212",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/en/03-china.jpg": {
+      "bytes": 270917,
+      "sha256": "0a3b13dc3a593af271f3631016ba01dd1ad54b3a4bf46c32402b66bd04164e87",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/en/04-tools.jpg": {
+      "bytes": 243917,
+      "sha256": "b366d7d068142f13a8d699dada8ae78a35fd0994bc6aba834160305d94bed712",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/01-chat.jpg": {
+      "bytes": 189512,
+      "sha256": "0a9ef7c0a61bfb47b0941ac50c9e3d15d9a443a61b3b7c2ab6801112b0e77741",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/02-before.jpg": {
+      "bytes": 234057,
+      "sha256": "9b19c073d858af76e71b70498025ee558f86f21f9819423773bdeb0bbe71de4d",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/03-china.jpg": {
+      "bytes": 256829,
+      "sha256": "01fe6d5f3ffccac2999de304ddeb60d35fa283067f21d041a17ba7ace95eddc2",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/04-tools.jpg": {
+      "bytes": 229945,
+      "sha256": "b789b8c52490366c71a94a3874959f3287d1a1e712a595972cfa0dc153d493be",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.9in/en/01-chat.jpg": {
+      "bytes": 215911,
+      "sha256": "1569120c7f9c83136072dd841c6c1fb788641b33ed03bba778c5e1ed189bfe86",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/en/02-before.jpg": {
+      "bytes": 245719,
+      "sha256": "41fc6d183086bb4523e4e3a49e8fcf3af4a1bffea2b0df0ad2b239749dd789be",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/en/03-china.jpg": {
+      "bytes": 279315,
+      "sha256": "c3f9e6b35be54f999e2203a7203c8991f886fcb6058e6aca8282091c13dcefb4",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/en/04-tools.jpg": {
+      "bytes": 253683,
+      "sha256": "c634e9dcc483aa1ee0bbe4748a131ea16e4a5dabcf7d7ee6878b8f449a2ae696",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/01-chat.jpg": {
+      "bytes": 198219,
+      "sha256": "c0e31985ac8b51a8f0813c70bec7159e2e435d706761c32d583610bda139b2fb",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/02-before.jpg": {
+      "bytes": 240541,
+      "sha256": "9f03b6ff6d8a5ba626ad5fd99977d556f2af0ced13ad12e508f9f897bdc66211",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/03-china.jpg": {
+      "bytes": 264666,
+      "sha256": "12636412b57c73b6bcbed2430edeee51b5c73b414a8e046059d062e999cd679a",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/04-tools.jpg": {
+      "bytes": 237464,
+      "sha256": "32b9f95ccd53775b667165e3e24db3f86401fe469b9d51b84b692527f8c3e3fb",
+      "width": 1320,
+      "height": 2868
+    },
     "spring-festival/2027-spring-festival--en--1080x1080.png": {
       "bytes": 257503,
       "sha256": "e4290a4319906daa952e112575ea5dcb42b77388c51b31b4a0e432e5a7e63980",
