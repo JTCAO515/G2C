@@ -103,3 +103,11 @@ def kept_item(command):
     from cj_api.lio_memory_preferences import sensitive
     return not sensitive(command.text)
 
+
+def given_payload(messages):
+    """The memory payload bytes the model is actually given in `messages` (the first memory message), or None.
+    With the guard on this is the filtered payload, not the run's: provenance must describe what was sent."""
+    for message in messages:
+        if _is_memory(message) and type(message['content']) is str:
+            return message['content'][len(MEMORY_PREFIX):].encode('utf-8')
+    return None

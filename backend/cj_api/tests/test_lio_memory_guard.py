@@ -7,7 +7,10 @@ from types import SimpleNamespace
 import unittest
 from unittest import mock
 
-from cj_api.lio_exploration_profile import memory_prefill
+from contextlib import contextmanager
+from cj_api.lio_exploration_profile import memory_prefill, merge, snapshot
+from cj_api.local_lio_rich_source import RichProfileSource
+from cj_memory.runtime import RuntimeDenied
 from cj_api.lio_planning_grounding import PlanningTurn
 from cj_api.local_lio_exploration import ExplorationPlanning
 from cj_api.local_lio_exploration_profile import ProfileContext
@@ -48,6 +51,16 @@ class Env(unittest.TestCase):
 
 
 class Helpers(Env):
+    def test_given_payload_is_what_the_model_gets(self):
+        # #2084 review P2: the intake rejection capture describes the memory actually sent, filtered or absent.
+        payload = json.dumps(dict(version='MEMORY-RUN-CONSUME@1', items=[dict(text=t) for t in TEXTS]), ensure_ascii=False)
+        messages = [dict(role='user', content=PREFIX + payload), dict(role='user', content='question')]
+        self.assertEqual(pm.given_payload(messages), payload.encode('utf-8'))
+        kept, _ = pm.shape(messages, True)
+        self.assertEqual([i['text'] for i in json.loads(pm.given_payload(kept))['items']], CLEAN)
+        self.assertIsNone(pm.given_payload(pm.shape(messages, False)[0]))
+        self.assertIsNone(pm.given_payload([dict(role='user', content='question')]))
+
     def test_the_switch_is_off_by_default_and_strict(self):
         self.assertFalse(pm.guard_enabled())
         os.environ['CJ_LIO_MEMORY_GUARD'] = 'on'
@@ -152,11 +165,11 @@ def profile_run(*texts):
 class ProfilePrefill(Env):
     def facts(self, run, lio_memory=None):
         worker = SimpleNamespace(memory_run=run, lio_memory=lio_memory)
-        return memory_prefill(*ProfileContext._memory(worker, BINDING))
+        return memory_prefill(*ProfileContext.memory_source(worker, BINDING))
 
     def test_off_the_run_is_used_as_is(self):
         run = profile_run('I prefer a slow travel pace because of my bad knee')
-        self.assertEqual(ProfileContext._memory(SimpleNamespace(memory_run=run, lio_memory=None), BINDING), (run, None))
+        self.assertEqual(ProfileContext.memory_source(SimpleNamespace(memory_run=run, lio_memory=None), BINDING), (run, None))
         self.assertEqual(len(self.facts(run)), 1)
 
     def test_on_a_health_item_is_not_prefilled_and_a_clean_one_is(self):
@@ -171,7 +184,7 @@ class ProfilePrefill(Env):
 
     def test_no_run_stays_no_run(self):
         self.guard(consent=True)
-        self.assertEqual(ProfileContext._memory(SimpleNamespace(memory_run=None, lio_memory=granted(True)), BINDING), (None, None))
+        self.assertEqual(ProfileContext.memory_source(SimpleNamespace(memory_run=None, lio_memory=granted(True)), BINDING), (None, None))
 
 
 class Intake(Env):
@@ -219,6 +232,71 @@ class Intake(Env):
         self.assertEqual(memory_texts(messages), [])
         self.assertEqual(len(messages), 1)
         self.assertEqual(memory_texts(self.intake_messages(granted(True))), CLEAN)
+
+
+ORIGINAL = SimpleNamespace(message_id='message', sequence=1, text='Plan now.')
+
+
+class _Database:
+    """The one row RichProfileSource._read reads besides the committed context: the question day."""
+    @contextmanager
+    def connect(self, scope):
+        row = SimpleNamespace(fetchone=lambda: (date(2026, 12, 3),))
+        yield SimpleNamespace(cursor=lambda: None, execute=lambda *args: row)
+
+
+class RichSourceRead(Env):
+    """#2084 review P1: plan-now and the trip calendar source rebuild the accepted profile from memory and compare it
+    with what ProfileContext.accept committed. With the guard on, the rebuild must drop exactly what accept dropped,
+    or a withdrawn account or a health item stops every plan with 'actual accepted planning profile differs'."""
+    def read(self, text, lio_memory=None):
+        run = profile_run(text)
+        run.snapshot = SimpleNamespace(epoch=7)
+        worker = SimpleNamespace(memory_run=run, lio_memory=lio_memory)
+        accepted = merge({}, (), memory_prefill(*ProfileContext.memory_source(worker, BINDING)))
+        raw = json.dumps(snapshot(accepted, memory_epoch=7), ensure_ascii=False, separators=(',', ':')).encode()
+        source = RichProfileSource(_Database())
+        source._effect = lambda binding, prefix: raw
+        source.contexts = SimpleNamespace(read=lambda worker, binding: SimpleNamespace(originals=(ORIGINAL,), city_terms=()),
+                                          memory_source=ProfileContext.memory_source)
+        stored = SimpleNamespace(raw=json.dumps(dict(text='Plan now.')), receipt=SimpleNamespace(input_sha256='sha'))
+        with mock.patch('cj_api.local_lio_rich_source.exploration_original_protocol'), \
+                mock.patch('cj_api.local_lio_rich_source.plan_now_request', return_value=object()), \
+                mock.patch('cj_api.local_lio_rich_source.default_proposals', return_value=()):
+            _, rebuilt, context = source._read(worker, BINDING, stored)
+        self.assertEqual(context, raw)
+        return {key: fact.value for key, fact in rebuilt.items()}
+
+    def test_off_the_rebuild_keeps_every_item(self):
+        self.assertEqual(list(self.read('I prefer a slow travel pace because of my bad knee')), ['pace'])
+
+    def test_on_a_health_item_is_dropped_on_both_sides(self):
+        self.guard()
+        self.assertEqual(self.read('I prefer a slow travel pace because of my bad knee'), {})
+        self.assertEqual(self.read('I prefer a slow travel pace.'), {'pace': 'relaxed'})
+
+    def test_on_a_withdrawn_account_rebuilds_without_memory(self):
+        self.guard(consent=True)
+        self.assertEqual(self.read('I prefer a slow travel pace.', granted(False)), {})
+        self.assertEqual(self.read('I prefer a slow travel pace.', granted(True)), {'pace': 'relaxed'})
+
+    def test_a_mismatch_is_still_refused(self):
+        # The comparison itself is unchanged: an accepted profile the rebuild cannot reproduce is refused.
+        self.guard()
+        run = profile_run('I prefer a slow travel pace.')
+        run.snapshot = SimpleNamespace(epoch=7)
+        worker = SimpleNamespace(memory_run=run, lio_memory=None)
+        raw = json.dumps(snapshot({}, memory_epoch=7), ensure_ascii=False, separators=(',', ':')).encode()
+        source = RichProfileSource(_Database())
+        source._effect = lambda binding, prefix: raw
+        source.contexts = SimpleNamespace(read=lambda worker, binding: SimpleNamespace(originals=(ORIGINAL,), city_terms=()),
+                                          memory_source=ProfileContext.memory_source)
+        stored = SimpleNamespace(raw=json.dumps(dict(text='Plan now.')), receipt=SimpleNamespace(input_sha256='sha'))
+        with mock.patch('cj_api.local_lio_rich_source.exploration_original_protocol'), \
+                mock.patch('cj_api.local_lio_rich_source.plan_now_request', return_value=object()), \
+                mock.patch('cj_api.local_lio_rich_source.default_proposals', return_value=()):
+            with self.assertRaises(RuntimeDenied):
+                source._read(worker, BINDING, stored)
 
 
 if __name__ == '__main__':

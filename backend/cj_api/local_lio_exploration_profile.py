@@ -87,9 +87,10 @@ class ProfileContext:
         return tuple(originals),tuple(refs),stored
 
     @staticmethod
-    def _memory(worker,binding):
+    def memory_source(worker,binding):
         """`(run, keep)` for the profile's memory facts. CJ_LIO_MEMORY_GUARD off: the run as is. On (#2084): no run
-        for an account that may not use memory, and no health or religion item."""
+        for an account that may not use memory, and no health or religion item. Every reader that rebuilds the
+        profile (RichProfileSource._read included) must use this, or the rebuilt profile differs from the accepted one."""
         from cj_message import lio_plan_memory
         if worker.memory_run is None or not lio_plan_memory.guard_enabled():
             return worker.memory_run,None
@@ -101,7 +102,7 @@ class ProfileContext:
     def read(self,worker,binding):
         originals,refs,previous=self.capture(binding)
         cities=self._city_terms(binding)
-        run,keep=self._memory(worker,binding)
+        run,keep=self.memory_source(worker,binding)
         try:profile={} if previous is None else restore_context(previous,originals,run,registered_city_terms=cities,memory_keep=keep)
         except InvalidInput as error:raise RuntimeDenied('stored profile source unavailable') from error
         profile=merge(profile,(),memory_prefill(run,keep))
@@ -137,7 +138,7 @@ class ProfileContext:
             logging.getLogger('cj_usage.audit').info('LIO_PROFILE_UPDATE_DROPPED run_id=%s factor=%s reason=%s %s',
                 binding.run_id,drop_log_key(key),reason,
                 shapes.get(key,'shape=unavailable') if drop_log_key(key)!='unknown' else 'shape=unavailable')
-        profile = merge(profile,updates,memory_prefill(*self._memory(worker,binding)))
+        profile = merge(profile,updates,memory_prefill(*self.memory_source(worker,binding)))
         if plan_now:
             profile.update({fact.key:fact for fact in default_proposals(profile,originals[-1])})
 
