@@ -4244,8 +4244,8 @@
           "《交易人生》沉浸剧场"
         ],
         "aliases_en": [],
-        "address_zh": "深圳市南山区蛇口太子路32号，海上世界明华轮《交易人生》剧场",
-        "address_en": "The Deal Theatre aboard the Minghua Ship, 32 Taizi Road, Shekou, Nanshan, Shenzhen",
+        "address_zh": "深圳市南山区蛇口太子路，海上世界明华轮《交易人生》剧场",
+        "address_en": "The Deal Theatre aboard the Minghua Ship, Sea World, Taizi Road, Shekou, Nanshan, Shenzhen",
         "district_zh": "南山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4261,7 +4261,8 @@
         "sources": [
           "https://qh.sz.gov.cn/en/news/content/post_12990341.html",
           "https://qh.sz.gov.cn/en/news/content/post_12608482.html",
-          "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-20/96667cf1-b3a2-4d32-9648-a338002c048b.PDF"
+          "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-11-20/96667cf1-b3a2-4d32-9648-a338002c048b.PDF",
+          "https://wjw.sz.gov.cn/attachment/1/1434/1434097/11226079.pdf"
         ],
         "checked_on": "2026-12-03",
         "confidence": "medium",
