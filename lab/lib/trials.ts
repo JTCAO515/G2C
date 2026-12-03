@@ -5,6 +5,7 @@ import repo from '../data/repo-snapshot.json';
 import map from '../data/harness-snapshot.json';
 import { thinkingMode, type Depth } from './providers';
 import { buildFormatVariants, type FormatVariant } from './trial-prompts';
+import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL } from './config';
 
 export type { FormatVariant };
 export { TRIAL_RULES } from './trial-stats';
@@ -27,42 +28,25 @@ export function formatVariants(): FormatVariant[] {
   return buildFormatVariants(repo.prompts as Record<string, string>, map.prompt_blocks as { name: string; text: string }[]);
 }
 
-const MAX = 'dashscope/qwen4-max';
-const FLASH = 'dashscope/qwen3.8-flash';
-const GPT = 'openai/gpt-6.2-astra';
-
-// Every other model at each thinking level it offers, against its reference (which keeps the model's default):
-// [model, label, reference contestant, depths to try, what the reference's own setting is].
-const DEPTH_LADDERS: [string, string, string, Depth[], string][] = [
-  ['deepseek/deepseek-v4-pro', 'DeepSeek V4 Pro', 'ref-deepseek-pro', ['off', 'low', 'high'], '默认思考 high'],
-  ['deepseek/deepseek-flash', 'DeepSeek Flash', 'ref-deepseek-flash', ['off', 'low', 'high'], '默认思考 high'],
-  // 4 Argon rejects minimal ("Thinking level MINIMAL is not supported for this model", 2026-12-03); low is its floor.
-  ['google/gemini-4-argon', 'Gemini 4 Argon', 'ref-gemini', ['low', 'medium', 'high'], '默认思考'],
-  ['google/gemini-3.5-flash', 'Gemini 3.5 Flash', 'ref-gemini-flash', ['off', 'low', 'medium', 'high'], '默认思考'],
-  ['volcengine/doubao-seed-2-1-pro', '豆包 Seed 2.1 Pro', 'ref-doubao-pro', ['low', 'medium', 'high'], '不思考'],
-  ['zhipu/glm-5.3', '智谱 GLM-5.3', 'ref-glm', ['low', 'medium', 'high'], '默认思考（关不掉）'],
-  ['openai/gpt-6.2-sol', 'GPT-6.2 Sol', 'ref-gpt-sol', ['medium', 'high'], '最低推理 low'],
+// 2026-12-03 (JT): the live Lio is DeepSeek Flash at thinking "low", and only domestic models answer. The earlier
+// trials reached their conclusions and are switched off (their answers stay on the trials page):
+// - format variants on Qwen 4 Max: the one-screen version lost about 8 points, the others showed no clear difference;
+// - thinking depth on Qwen 4 Max, Qwen 3.8 Flash, DeepSeek V4 Pro, Doubao, GLM, Gemini and GPT: a little thinking
+//   (low) carried almost all of the gain, more only cost time.
+// What is left is the live model's own ladder: every other thinking level of DeepSeek Flash, paired with the live
+// Lio, so each level's score, time and cost difference is measured on the same questions.
+const LIVE_LADDER: [Depth, string][] = [
+  ['off', '不思考：最快最省，看丢多少分。'],
+  ['medium', 'DeepSeek 默认档（effort high）：看比 low 多花的时间换不换得来分。'],
+  ['high', '最深档（effort max）：上限参考。'],
 ];
 
 export function trialSeeds(): TrialSeed[] {
-  const formats: TrialSeed[] = formatVariants().map((f) => ({
-    id: f.contestantId, label: `格式·${f.label}（千问 4 Max）`, model: MAX, thinking: false, depth: null,
-    promptId: f.promptId, trial: 'format', baseline: 'ref-qwen-max', note: f.note,
-  }));
-  const depth = (id: string, label: string, model: string, d: Depth, baseline: string, note: string): TrialSeed =>
-    ({ id, label, model, thinking: d !== 'off', depth: d, promptId: 'p-baseline', trial: 'depth', baseline, note });
-  return [
-    ...formats,
-    depth('trial-max-think-low', '思考·千问 4 Max 浅（预算 1024）', MAX, 'low', 'ref-qwen-max', '开思考，思考预算 1024 token。'),
-    depth('trial-max-think-medium', '思考·千问 4 Max 中（预算 4096）', MAX, 'medium', 'ref-qwen-max', '开思考，思考预算 4096 token。'),
-    depth('trial-max-think-high', '思考·千问 4 Max 深（不限）', MAX, 'high', 'ref-qwen-max', '开思考，不限思考长度。'),
-    depth('trial-flash-think-low', '思考·千问 3.8 Flash 浅（预算 1024）', FLASH, 'low', 'lio-flash', '现役模型开思考，预算 1024 token；“深”档见已有选手“千问 3.8 Flash 开思考”。'),
-    depth('trial-flash-think-medium', '思考·千问 3.8 Flash 中（预算 4096）', FLASH, 'medium', 'lio-flash', '现役模型开思考，预算 4096 token。'),
-    depth('trial-gpt-medium', '思考·GPT-6.2 Astra 中', GPT, 'medium', 'ref-gpt-astra', '推理强度 medium（基线为最低档 low）。'),
-    depth('trial-gpt-high', '思考·GPT-6.2 Astra 高', GPT, 'high', 'ref-gpt-astra', '推理强度 high。'),
-    ...DEPTH_LADDERS.flatMap(([model, name, ref, depths, refMode]) => depths.map((d) => {
-      const mode = thinkingMode(model, d !== 'off', d);
-      return depth(`trial-${model.split('/')[1]}-${d}`, `${name}（${mode}）`, model, d, ref, `${mode}；基线为参照组（${refMode}）。`);
-    })),
-  ];
+  return LIVE_LADDER.filter(([d]) => d !== PRODUCTION_DEPTH).map(([d, note]) => {
+    const mode = thinkingMode(PRODUCTION_MODEL, d !== 'off', d);
+    return {
+      id: `trial-live-${d}`, label: `思考·现役 DeepSeek Flash ${mode}`, model: PRODUCTION_MODEL, thinking: d !== 'off', depth: d,
+      promptId: 'p-baseline', trial: 'depth', baseline: LIVE_ID, note: `${note}基线为现役（${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}）。`,
+    };
+  });
 }

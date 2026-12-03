@@ -4,14 +4,15 @@
 // Markdown brief Claude turns into a change to the G2C repository. Nothing here edits the product.
 import map from '../data/harness-snapshot.json';
 import { CHECK_CATALOG } from './checks';
-import { PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
+import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
 import { available, callModel, parseJsonObject, vendorOf } from './models';
 import { applyChange, isPromptChange, type Change } from './harness-change';
+import { thinkingMode } from './providers';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser, type HarnessMap } from './prompts';
 
 export const harnessMap = map as HarnessMap;
-const BASE = 'lio-flash';
+const BASE = LIVE_ID;
 export { isPromptChange, type Change };
 
 export type Metric = { name?: string; now?: string | number; target?: string | number; rounds?: string | number };
@@ -75,7 +76,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
      from contestants c join answers a on a.contestant_id = c.id and a.round_id in ${recent}
      group by c.id order by avg(a.composite) desc nulls last`,
   );
-  md.push(`# 证据包\n\n窗口：最近 ${roundCount} 轮（每轮一道题，所有选手同题作答）。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，不思考，现役提示词）。`);
+  md.push(`# 证据包\n\n窗口：最近 ${roundCount} 轮（每轮一道题，所有选手同题作答）。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
   md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 组 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
     board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 测试' : c.grp} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
 
@@ -214,7 +215,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   // Thinking on the same model, and the evolved prompt variants, each paired against the live Lio.
   const variants = await q<{ id: string; label: string; enabled: boolean; harness_item: string | null; rationale: string | null; changes: string[] | null; thinking: boolean }>(
     `select c.id, c.label, c.enabled, c.harness_item, c.thinking, p.rationale, p.changes from contestants c join prompts p on p.id = c.prompt_id
-     where c.id <> $1 and (c.grp = 'prod' or c.id = 'lio-flash-think') order by c.created_at desc limit 12`, [BASE]);
+     where c.id <> $1 and (c.grp = 'prod' or c.baseline = $1) order by c.created_at desc limit 12`, [BASE]);
   const variantLines: string[] = [];
   for (const v of variants) {
     const p = await paired(v.id);
@@ -495,8 +496,8 @@ export async function runTests(settings: Settings): Promise<string[]> {
     }
   }
   if (active >= settings.maxHarnessTests) return notes;
-  const base = await one<{ model: string; thinking: boolean; prompt_id: string; text_zh: string; text_en: string }>(
-    `select c.model, c.thinking, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
+  const base = await one<{ model: string; thinking: boolean; depth: string | null; prompt_id: string; text_zh: string; text_en: string }>(
+    `select c.model, c.thinking, c.depth, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
   if (!base) return notes;
   const queued = await q<HarnessItem>(
     `select i.* from harness_items i join harness_reports r on r.id = i.report_id
@@ -513,9 +514,9 @@ export async function runTests(settings: Settings): Promise<string[]> {
       [promptId, base.prompt_id, applied.zh, applied.en, `harness:${item.report_id}`, `harness 建议：${item.title}`, json([`${item.change?.kind} ${item.change?.block}`])]);
     const contestantId = newId('h');
     await q(
-      `insert into contestants (id, label, model, thinking, prompt_id, grp, generation, parent_id, harness_item)
-       values ($1,$2,$3,$4,$5,'prod',0,$6,$7)`,
-      [contestantId, `harness 实测：${item.title.slice(0, 40)}`, base.model, base.thinking, promptId, BASE, item.id],
+      `insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id, harness_item)
+       values ($1,$2,$3,$4,$5,$6,'prod',0,$7,$8)`,
+      [contestantId, `harness 实测：${item.title.slice(0, 40)}`, base.model, base.thinking, base.depth, promptId, BASE, item.id],
     );
     await q(`update harness_items set test_status = 'running', contestant_id = $2, prompt_id = $3 where id = $1`, [item.id, contestantId, promptId]);
     await logEvent('harness', `harness 实测开始：${item.title.slice(0, 60)}`, contestantId);

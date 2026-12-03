@@ -4,7 +4,7 @@
 import type { ModelMessage } from 'ai';
 import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
-import { callLimit, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
+import { callLimit, LIVE_ID, RUN_LIMIT_MS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { runTests } from './harness';
 import { available, callModel, callsToday, chinaDates, parseJsonObject, pausedModels, vendorOf } from './models';
@@ -207,7 +207,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
   )).filter((c) => playable(c.model)).slice(0, settings.refPerRound);
   // Trials (format / thinking depth) take turns the same way; each brings its baseline into the round, so every
   // trial answer has a same-question, same-jury baseline answer to be compared with. Trials share each model's
-  // daily call limit with the live Lio and the references (qwen3.8-flash is the live model), so they sit out once
+  // daily call limit with the live Lio and the references (the live model's depth trials share the live limit), so they sit out once
   // their model or their baseline's model has used TRIAL_SHARE of it: the rest of the day is kept for those.
   const underTrialShare = (model: string) => !paused.has(model) && (used.get(model) ?? 0) < callLimit(model, settings) * TRIAL_SHARE;
   const trials = (await q<Contestant>(
@@ -332,7 +332,7 @@ export async function runRound(question: Question, settings: Settings): Promise<
     [roundId, spread, reasons.length > 0, reasons.join('、') || null]);
 
   const baseline = await one<{ composite: number }>(
-    `select composite from answers where round_id = $1 and contestant_id = 'lio-flash'`, [roundId]);
+    `select composite from answers where round_id = $1 and contestant_id = $2`, [roundId, LIVE_ID]);
   await q(
     `update questions set runs = runs + 1,
        avg_score = case when $2::double precision is null then avg_score
@@ -411,8 +411,8 @@ export async function evolve(settings: Settings): Promise<string | null> {
   const generation = (parent?.generation ?? 0) + 1;
   const contestantId = newId('v');
   await q(
-    `insert into contestants (id, label, model, thinking, prompt_id, grp, generation, parent_id) values ($1,$2,$3,$4,$5,'prod',$6,$7)`,
-    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, champion.model, champion.thinking, promptId, generation, champion.id],
+    `insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id) values ($1,$2,$3,$4,$5,$6,'prod',$7,$8)`,
+    [contestantId, `第 ${generation} 代变体（${model.split('/')[1]} 提）`, champion.model, champion.thinking, parent?.depth ?? null, promptId, generation, champion.id],
   );
   // Keep at most maxProdVariants evolved prod contestants: retire the weakest one that has had a fair run.
   const variants = (await leaderboard()).filter((c) => c.grp === 'prod' && c.enabled && !c.protected && c.generation > 0);

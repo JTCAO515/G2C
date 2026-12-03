@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SUBJECTS } from '@/lib/config';
+import { LIVE_ID, SUBJECTS } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
 import { leaderboard } from '@/lib/engine';
 import { evolveNow, runNow, setPaused } from '../actions';
@@ -20,13 +20,13 @@ export default async function Overview() {
     q<{ id: string; created_at: string; turns: string[]; best: number | null; base: number | null; review_reason: string | null }>(
       `select r.id, r.created_at, qn.turns, r.review_reason,
          (select max(composite) from answers a where a.round_id = r.id) as best,
-         (select composite from answers a where a.round_id = r.id and a.contestant_id = 'lio-flash') as base
+         (select composite from answers a where a.round_id = r.id and a.contestant_id = '${LIVE_ID}') as base
        from rounds r join questions qn on qn.id = r.question_id order by r.created_at desc limit 12`),
     q<{ at: string; kind: string; message: string; ref: string | null }>(`select * from events order by id desc limit 15`),
   ]);
   const prod = board.filter((c) => c.grp === 'prod');
   const ref = board.filter((c) => c.grp === 'ref');
-  const baseline = board.find((c) => c.id === 'lio-flash');
+  const baseline = board.find((c) => c.id === LIVE_ID);
   const bestRef = ref.filter((c) => c.composite !== null).sort((a, b) => (b.composite ?? 0) - (a.composite ?? 0))[0];
 
   const Table = ({ rows }: { rows: typeof board }) => (

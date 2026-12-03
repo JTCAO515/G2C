@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { PRODUCTION_MODEL } from '@/lib/config';
+import { isLive } from '@/lib/config';
 import { q } from '@/lib/db';
 import { DEFAULT_WEIGHTS, MIN_SAMPLES, paretoFront, recommend, value, type Weights } from '@/lib/plan';
 import { costCny, PRICES, priceFor } from '@/lib/pricing';
@@ -86,7 +86,7 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
   // Options for the plan: every model × thinking level with a score and a time.
   const options = priced.filter((m) => m.score !== null && m.seconds !== null).map((m) => ({ ...m, score: m.score!, seconds: m.seconds! }));
   const front = paretoFront(options.filter((o) => o.n >= MIN_SAMPLES));
-  const live = options.find((o) => o.model === PRODUCTION_MODEL && !o.thinking && !o.depth);
+  const live = options.find((o) => isLive(o));
   const picks = recommend(options, live?.score ?? null, weights);
   const valueOf = new Map(options.map((o) => [o.key, value(o, weights)]));
   const rows = priced.sort((a, b) => (valueOf.get(b.key) ?? -Infinity) - (valueOf.get(a.key) ?? -Infinity));
@@ -150,7 +150,7 @@ export default async function SpeedPage({ searchParams }: { searchParams: Promis
               <tr key={m.key}>
                 <td>
                   {name(m)}
-                  {m.model === PRODUCTION_MODEL && !m.thinking && !m.depth && <span className="tag good" style={{ marginLeft: 6 }}>现役</span>}
+                  {isLive(m) && <span className="tag good" style={{ marginLeft: 6 }}>现役</span>}
                   {front.has(m.key) && <span className="tag" style={{ marginLeft: 6 }}>前沿</span>}
                   {priceFor(m.model)?.estimate && <span className="tag" style={{ marginLeft: 6 }} title="单价来自第三方">估价</span>}
                 </td>

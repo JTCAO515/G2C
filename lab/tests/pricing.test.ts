@@ -34,3 +34,17 @@ test('the production model has its own daily limit, never below the shared one',
   assert.equal(callLimit(PRODUCTION_MODEL, { dailyCallLimit: 1000, liveCallLimit: 500 }), 1000);
   assert.equal(callLimit('dashscope/qwen4-max', { dailyCallLimit: 1000, liveCallLimit: 5000 }), 1000);
 });
+
+test('the live Lio is DeepSeek Flash at thinking low, and only domestic models answer', async () => {
+  const { isLive, DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID } = await import('../lib/config.ts');
+  assert.ok(isLive({ model: 'deepseek/deepseek-flash', depth: 'low' }));
+  assert.ok(!isLive({ model: 'deepseek/deepseek-flash', depth: null }));
+  assert.ok(!isLive({ model: 'dashscope/qwen3.8-flash', depth: null }));
+  const live = DEFAULT_CONTESTANTS.find((c) => c.id === LIVE_ID);
+  assert.ok(live && isLive(live) && live.thinking);
+  for (const c of DEFAULT_CONTESTANTS) assert.ok(/^(dashscope|deepseek|volcengine)\//.test(c.model), c.model);
+  // A judge never scores its own vendor, so a DeepSeek judge could not score the live Lio.
+  assert.ok(!DEFAULT_SETTINGS.judges.some((m) => m.startsWith('deepseek/')));
+  const all = [DEFAULT_SETTINGS.judges, DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers].flat();
+  assert.ok(!all.some((m) => m.startsWith('zhipu/')));
+});

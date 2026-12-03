@@ -4,7 +4,9 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import snapshot from '../data/repo-snapshot.json';
-import { DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, type Settings } from './config';
+import {
+  DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
+} from './config';
 import { formatVariants, trialSeeds } from './trials';
 
 type Row = Record<string, any>;
@@ -156,6 +158,7 @@ function ready(): Promise<void> {
     if (current[0]?.value === SCHEMA_VERSION) return;
     for (const statement of SCHEMA) await raw(statement);
     await seed();
+    await moveLiveToDeepSeek();
     await seedTrials();
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
                on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
@@ -176,9 +179,9 @@ async function seed() {
   );
   for (const c of DEFAULT_CONTESTANTS) {
     await raw(
-      `insert into contestants (id, label, model, thinking, prompt_id, grp, protected) values ($1,$2,$3,$4,'p-baseline',$5,$6)
+      `insert into contestants (id, label, model, thinking, prompt_id, grp, protected, depth) values ($1,$2,$3,$4,'p-baseline',$5,$6,$7)
        on conflict (id) do nothing`,
-      [c.id, c.label, c.model, c.thinking, c.grp, !!c.protected],
+      [c.id, c.label, c.model, c.thinking, c.grp, !!c.protected, c.depth ?? null],
     );
   }
   for (const item of snapshot.questions) {
@@ -194,6 +197,66 @@ async function seed() {
   await raw(`insert into events (kind, message) values ('seed', $1)`, [
     `初始化：${snapshot.questions.length} 道题库题、${DEFAULT_CONTESTANTS.length} 个选手、现役提示词 ${snapshot.source_commit.slice(0, 8)}`,
   ]);
+}
+
+const MOVE_KEY = 'migration:live-deepseek-flash';
+// Answering models that leave the line-up on 2026-12-03 (JT): Gemini and ChatGPT only judge from now on, GLM is
+// retired, Doubao Lite was never activated, and the old live model's thinking variant and the DeepSeek Flash
+// reference duplicate the live model's own depth trials.
+const RETIRED_VENDORS = ['google', 'openai', 'zhipu'];
+const RETIRED_IDS = ['ref-doubao-lite', 'lio-flash-think', 'ref-deepseek-flash'];
+
+/**
+ * One time: the live Lio moves from Qwen 3.8 Flash to DeepSeek Flash (thinking low). Its answers so far move to
+ * a reference contestant of their own, so the new live scores start clean and the old ones stay comparable; the
+ * prompt variants and harness tests that ran on the old model stop, and harness tests still running start again
+ * on the new one. Answering models are cut to domestic ones and GLM leaves the settings.
+ */
+async function moveLiveToDeepSeek() {
+  if ((await raw(`select 1 from settings where key = $1`, [MOVE_KEY])).length) return;
+  const notes: string[] = [];
+  const live = (await raw(`select model, prompt_id from contestants where id = $1`, [LIVE_ID]))[0];
+  if (live && live.model !== PRODUCTION_MODEL) {
+    await raw(`insert into contestants (id, label, model, thinking, prompt_id, grp) select $2, $3, model, thinking, prompt_id, 'ref'
+               from contestants where id = $1 on conflict (id) do nothing`, [LIVE_ID, OLD_LIVE_ID, OLD_LIVE_LABEL]);
+    const [{ moved }] = await raw(`with m as (update answers set contestant_id = $2 where contestant_id = $1 returning 1)
+                                   select count(*)::int as moved from m`, [LIVE_ID, OLD_LIVE_ID]);
+    await raw(`update contestants set baseline = $2 where baseline = $1`, [LIVE_ID, OLD_LIVE_ID]);
+    await raw(`update contestants set baseline = $1 where id = 'lio-flash-think'`, [OLD_LIVE_ID]);
+    const requeued = await raw(
+      `update harness_items set test_status = 'queued', contestant_id = null, prompt_id = null, test_result = null,
+         test_note = '现役换成 DeepSeek Flash，重新排队实测' where test_status = 'running' returning id`);
+    const stopped = await raw(`update contestants set enabled = false where grp = 'prod' and id <> $1 and enabled returning id`, [LIVE_ID]);
+    await raw(`update contestants set model = $2, thinking = true, depth = $3, label = $4, enabled = true where id = $1`,
+      [LIVE_ID, PRODUCTION_MODEL, PRODUCTION_DEPTH, LIVE_LABEL]);
+    notes.push(`现役换成 ${PRODUCTION_MODEL}（思考 ${PRODUCTION_DEPTH}）；原现役 ${live.model} 的 ${moved} 条回答归到“${OLD_LIVE_LABEL}”`,
+      `停用旧模型上的提示词变体和 harness 实测选手 ${stopped.length} 个，${requeued.length} 条在测的 harness 建议重新排队`);
+  }
+  const off = await raw(
+    `update contestants set enabled = false where enabled and grp <> 'prod'
+       and (split_part(model, '/', 1) = any($1::text[]) or id = any($2::text[])) returning label`, [RETIRED_VENDORS, RETIRED_IDS]);
+  if (off.length) notes.push(`停用 ${off.length} 个选手：${off.map((r) => r.label).join('、')}`);
+  const row = (await raw(`select value from settings where key = 'main'`))[0];
+  if (row) {
+    const current = row.value as Settings;
+    const keep = (list: string[] | undefined, fallback: string[]) => {
+      const kept = (list ?? fallback).filter((m) => !m.startsWith('zhipu/'));
+      return kept.length ? kept : fallback;
+    };
+    const next: Settings = {
+      ...current,
+      judges: DEFAULT_SETTINGS.judges,
+      generators: keep(current.generators, DEFAULT_SETTINGS.generators),
+      reflectors: keep(current.reflectors, DEFAULT_SETTINGS.reflectors),
+      analysts: keep(current.analysts, DEFAULT_SETTINGS.analysts),
+      synthesizers: keep(current.synthesizers, DEFAULT_SETTINGS.synthesizers),
+      trialPerRound: Math.max(current.trialPerRound ?? 0, DEFAULT_SETTINGS.trialPerRound),
+    };
+    await raw(`update settings set value = $1::jsonb where key = 'main'`, [json(next)]);
+    notes.push(`裁判池改为 ${next.judges.join('、')}（不含 DeepSeek，才能给现役打分）；出题、提案、分析、汇总里去掉智谱`);
+  }
+  await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [MOVE_KEY]);
+  if (notes.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [notes.join('。')]);
 }
 
 /** Adds the trial prompts and contestants that are missing; never changes ones already there (JT may disable them). */

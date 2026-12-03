@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SCENARIOS } from '@/lib/config';
+import { LIVE_ID, SCENARIOS } from '@/lib/config';
 import { getSettings, q } from '@/lib/db';
 import { DIMENSIONS } from '@/lib/prompts';
 import { bucketLabels, bucketOf, summarize, TRIAL_RULES, VERDICT_TEXT, type Pair } from '@/lib/trial-stats';
@@ -17,7 +17,7 @@ export default async function TrialsPage() {
     getSettings(),
     q<{ id: string; label: string; model: string; depth: string | null; trial: string | null; baseline: string | null; enabled: boolean }>(
       `select id, label, model, depth, trial, baseline, enabled from contestants
-       where grp = 'trial' or id in ('lio-flash-think', 'lio-flash') or id in (select baseline from contestants where grp = 'trial')
+       where grp = 'trial' or id in ('lio-flash-think', '${LIVE_ID}') or id in (select baseline from contestants where grp = 'trial')
        order by trial, created_at`),
     q<PairRow>(
       `with pairs as (
@@ -26,7 +26,7 @@ export default async function TrialsPage() {
          from answers a
          join contestants c on c.id = a.contestant_id and (c.grp = 'trial' or c.id = 'lio-flash-think')
          join answers b on b.round_id = a.round_id
-           and b.contestant_id = case when c.id = 'lio-flash-think' then 'lio-flash' else c.baseline end
+           and b.contestant_id = c.baseline
          join rounds r on r.id = a.round_id
          join questions qn on qn.id = r.question_id
          where a.composite is not null and b.composite is not null and a.error is null and b.error is null)
@@ -97,11 +97,11 @@ export default async function TrialsPage() {
                 <tbody>
                   {rows.map((c) => {
                     const s = summarize(pairs.filter((p) => p.trial === c.id), dimKeys);
-                    const base = c.id === 'lio-flash-think' ? 'lio-flash' : c.baseline ?? '';
+                    const base = c.baseline ?? '';
                     const [vText, vTone] = VERDICT_TEXT[s.verdict];
                     return (
                       <tr key={c.id} style={{ opacity: c.enabled ? 1 : 0.5 }}>
-                        <td>{c.label}<div className="small muted">{notes.get(c.id) ?? (c.id === 'lio-flash-think' ? '现役模型开思考，不限长度（参照组已有选手）。' : '')}</div>
+                        <td>{c.label}<div className="small muted">{notes.get(c.id) ?? (c.id === 'lio-flash-think' ? '原现役千问 3.8 Flash 开思考，不限长度（参照组选手，已停用）。' : '')}</div>
                           {Object.keys(s.byScenario).length > 0 && (
                             <div className="small muted">按题型：{Object.entries(s.byScenario).map(([k, v]) => `${SCENARIOS[k] ?? k} ${signed(v.delta)}（${v.n}）`).join(' · ')}</div>
                           )}
