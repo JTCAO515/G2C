@@ -59,6 +59,10 @@ public struct LioRedesignGallery: View {
             #if os(iOS)
             if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-wake-frames") {
                 wakeFrames
+            } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-arrival-card"),
+                      let sample = LioArrivalStampCardData.gallerySample {
+                // #2339: the arrival card's sheet with a sample stamp, which otherwise needs a signed-in passport.
+                LioArrivalStampCardSheet(data: sample, language: language)
             } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-wake") {
                 LioWakeCeremonyView(language: language) {}
             }

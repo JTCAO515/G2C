@@ -468,6 +468,9 @@ public struct LioHome<MenuContent: View>: View {
         }
         .sheet(isPresented: $showsEmergencySupport) {
             LioEmergencySupportSheet(language: language, draftStorage: activeSupportDraft)
+                // #1260: "Where am I?" in SOS. Nil, as before, unless the build turns it on.
+                .environment(\.lioNearbyService, LioLocalAddressFeature.enabledInBuild ? nearbyService : nil)
+                .environment(\.lioLocationConsent, LioLocalAddressFeature.enabledInBuild ? locationConsent : nil)
         }
         .sheet(isPresented: $showsProblemNotes) { problemNotesSheet }
         .sheet(isPresented: $showsMemoryNotePage) {
@@ -622,7 +625,8 @@ public struct LioHome<MenuContent: View>: View {
                 .task(id: serverTripsRead) {
                     guard LioTripHomeServerTripsFeature.enabledInBuild, serverTripsRead.shown else { return }
                     await serverTripPlans.refresh(library: tripLibrary, localIDs: Set(serverTripsRead.local),
-                                                  recent: serverTripsRead.chatTrips, owner: serverTripsRead.session)
+                                                  recent: serverTripsRead.chatTrips, revision: serverTripsRead.revision,
+                                                  owner: serverTripsRead.session)
                 }
         } else {
             LioTripsView(itineraries: conversation.itineraries, language: language, library: tripLibrary,
