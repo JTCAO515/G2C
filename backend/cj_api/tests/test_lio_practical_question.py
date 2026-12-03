@@ -81,6 +81,16 @@ KEEPS_CONTEXT = (
     'How do I get to the museum I picked by metro?',
     '怎么去吃饭的地方',
     'How do I get to dinner by taxi?',
+    # fourth review of #2375: a place pinned down by a clause instead of a name
+    'How do I get to what you showed me?',
+    '怎么去我们说好的地点',
+    'How do I get to where we are meeting?',
+    '怎么去我想去的餐厅',
+    '我们要去的怎么走',
+    '怎么去朋友推荐的店',
+    'How do I get to the café we talked about?',
+    'How do I get to the zoo?',                       # no name at all
+    '怎么坐车去市中心的老街',
     # a planning request, even with a transit word
     '帮我规划一下坐地铁的上海一日游',
     'Plan a trip with the metro',
