@@ -15,8 +15,8 @@
 锚点按生成器写法写在对应行的行尾（生成器只给英文版写 id，所以第 12 节中英两条都写）：recipients（第 5 节，避免生成器按节号默认给第 5 节 cross-border）、cross-border（第 6 节）、in-person-services、website-requests（第 12 节）。
 -->
 
-- 版本：1.0　生效日期：2026 年 12 月 1 日
-- Version: 1.0　Effective date: 1 December 2026
+- 版本：1.1　生效日期：2026 年 12 月 7 日
+- Version: 1.1　Effective date: 7 December 2026
 - 中英文如有不一致，以中文版为准。/ If the Chinese and English versions differ, the Chinese version prevails.
 
 ## 1. 我们是谁 / Who we are
@@ -45,11 +45,11 @@ This policy covers the Go2China iOS app and the website go2china.space.
 |---|---|---|
 | 账号 | 邀请码、账号标识；登录凭据保存在你设备的钥匙串里 | 登录、区分账号 |
 | 和 Lio 对话、规划行程 | 你发送的文字；Lio 的回答；你保存的行程 | 生成回答、规划和保存行程 |
-| 记忆 | Lio 会根据对话提出可以记住的偏好与事实（为此对话内容会发给 AI 模型）。这些候选随你的账号保存在服务器上；你点「记住」后才成为记忆、用于以后的对话 | 跨对话记住你，你可以查看、修改和删除记忆 |
+| 记忆 | Lio 会根据对话提出可以记住的偏好与事实（为此对话内容会发给 AI 模型）。这些候选随你的账号保存在服务器上；你点「记住」后才成为记忆、用于以后的对话 | 跨对话记住你，你可以查看、修改和删除记忆；Lio 不会把健康、宗教方面的信息建议为记忆，已记住的这类内容也不会交给 AI 模型 |
 | 翻译 | 你输入的文字、录下的语音、拍摄或选择的图片（上传前去掉照片里的位置等元数据） | 翻译、朗读 |
 | 点餐 | 菜单照片（服务器不保存照片） | 识别并解释菜品 |
 | 打车 | 搜索词、上车点和目的地；选「当前位置」时为设备精确位置 | 查询地点、估价、生成滴滴叫车链接 |
-| 附近 | 设备位置（发给地图服务前降到约 100 米精度） | 查找附近的地点、「我在哪」 |
+| 附近 | 设备位置（发给地图服务前降到约 100 米精度） | 查找附近的地点 |
 | 其他工具 | 城市、地点名、酒店地标、航班号、出行日期等你输入的查询条件 | 查询地点、路线、天气、汇率、航班、火车、酒店 |
 | 景点预约提醒 | 你选的景点和日期 | 在你的设备上按时提醒（本机通知，不发给我们的服务器） |
 | 问题反馈 | App 内目前没有提交反馈的入口；受邀测试者在内部测试群里发截图、问题记录和发生时间 | 处理问题 |
@@ -61,11 +61,11 @@ This policy covers the Go2China iOS app and the website go2china.space.
 |---|---|---|
 | Account | Invite code, account identifier; sign-in credentials stay in your device keychain | Sign-in, keeping accounts apart |
 | Chatting with Lio, planning trips | Text you send; Lio's replies; trips you save | Replies, planning and saving trips |
-| Memory | Lio suggests preferences and facts it could remember from your chats (the chat content goes to the AI model for this). These suggestions are stored on our servers with your account; they become memories used in later chats only when you tap Remember | Remembering you across chats; you can view, edit and delete memories |
+| Memory | Lio suggests preferences and facts it could remember from your chats (the chat content goes to the AI model for this). These suggestions are stored on our servers with your account; they become memories used in later chats only when you tap Remember | Remembering you across chats; you can view, edit and delete memories. Lio does not suggest health or religious information as memories, and any such memory is not given to the AI model |
 | Translation | Text you type, voice you record, photos you take or choose (location and other metadata removed before upload) | Translating and reading aloud |
 | Menu | Menu photos (our server does not keep them) | Reading and explaining dishes |
 | Taxi | Search terms, pickup and destination; your precise device location when you choose "Current location" | Finding places, fare estimates, DiDi ride links |
-| Nearby | Your device location (reduced to about 100 m before it goes to the map service) | Finding places near you, "Where am I" |
+| Nearby | Your device location (reduced to about 100 m before it goes to the map service) | Finding places near you |
 | Other tools | City, place names, hotel landmarks, flight numbers, travel dates and other search terms you enter | Places, routes, weather, exchange rates, flights, trains, hotels |
 | Sight booking reminders | The sight and date you choose | Reminders on your device (local notifications, not sent to our servers) |
 | Feedback | There is no way to submit feedback in the app yet; invited testers share screenshots, the issue record and the time in the internal testing group | Handling the issue |
@@ -91,14 +91,15 @@ This policy covers the Go2China iOS app and the website go2china.space.
 
 ## 5. 我们与谁共享 / Who we share with {#recipients}
 
-我们只把完成你所用功能需要的信息发给下列接收方。发给阿里云百炼、高德、滴滴、飞常准的请求不带你的账号、邮箱或手机号。
+我们只把完成你所用功能需要的信息发给下列接收方。发给阿里云百炼、DeepSeek、高德、滴滴、飞常准的请求不带你的账号、邮箱或手机号。
 
-We send each recipient only what the feature you use needs. Requests to Alibaba Cloud Model Studio, AMap, DiDi and VariFlight do not include your account, email or phone number.
+We send each recipient only what the feature you use needs. Requests to Alibaba Cloud Model Studio, DeepSeek, AMap, DiDi and VariFlight do not include your account, email or phone number.
 
 | 接收方 / Recipient | 所在地 / Location | 收到什么 / What they receive | 用途 / Purpose |
 |---|---|---|---|
 | 阿里云（中国香港）/ Alibaba Cloud (Hong Kong) | 中国香港 / Hong Kong, China | 服务器与每日备份上的全部数据 / All data on our servers and daily backups | 代我们托管 / Hosting on our behalf |
 | 阿里云百炼（通义千问）/ Alibaba Cloud Model Studio (Qwen) | 中国大陆北京 / Beijing, mainland China | 对话文字和行程内容；翻译的文字、语音、图片；菜单照片；打车、酒店、地铁周边的搜索结果里的地点名和地址（用于生成英文名）；路书里的地点名、营业时间和地铁站名 / Chat text and trip content; text, voice and images for translation; menu photos; place names and addresses in taxi, hotel and metro-nearby search results (to produce English names); place names, opening hours and station names in roadbooks | 生成回答、翻译、识别菜单、生成地点英文名和路书地点说明 / Replies, translation, menu reading, English place names and roadbook place descriptions |
+| DeepSeek（杭州深度求索人工智能基础技术研究有限公司）/ DeepSeek (Hangzhou DeepSeek Artificial Intelligence Co., Ltd.) | 中国大陆 / Mainland China | 部分 Lio 聊天回答所需的对话文字、行程内容、地点和日期、你已记住的记忆，以及工具返回的公开信息 / For some Lio chat replies: chat text, trip content, places and dates, memories you saved, and public information returned by tools | 生成 Lio 的聊天回答 / Lio chat replies |
 | 高德地图开放平台 / AMap (Gaode) | 中国大陆 / Mainland China | 地点和路线查询词、城市、酒店地标、火车出发日期；附近功能降到约 100 米精度的设备位置 / Place and route queries, city, hotel landmarks, train departure dates; your device location reduced to about 100 m for Nearby | 地点、路线、天气、酒店、火车、附近 / Places, routes, weather, hotels, trains, Nearby |
 | 滴滴出行 / DiDi | 中国大陆 / Mainland China | 打车搜索词、上车点（可为设备精确位置）、目的地 / Taxi search terms, pickup (may be your precise device location), destination | 估价、生成叫车链接；你在滴滴 App 里下单付款 / Estimates and ride links; you book and pay in the DiDi app |
 | 飞常准 / VariFlight | 中国大陆 / Mainland China | 航班号、机场、日期 / Flight number, airports, date | 航班查询 / Flight lookup |
@@ -116,7 +117,7 @@ We send each recipient only what the feature you use needs. Requests to Alibaba 
 你的账号、对话、行程和记忆存放在我们位于中国香港的服务器，每日备份存放在中国香港的对象存储。你的信息会在中国大陆与境外之间传输：
 
 - 你在中国大陆使用 App 时，信息从大陆传到香港。
-- 生成回答、翻译、识别菜单、生成地点英文名和路书地点说明时，相关内容从香港发到北京的阿里云百炼；使用地点、路线、打车、附近、航班工具时，查询条件从香港发到位于中国大陆的高德、滴滴、飞常准。
+- 生成回答、翻译、识别菜单、生成地点英文名和路书地点说明时，相关内容从香港发到北京的阿里云百炼（部分 Lio 聊天回答发到位于中国大陆的 DeepSeek）；使用地点、路线、打车、附近、航班工具时，查询条件从香港发到位于中国大陆的高德、滴滴、飞常准。
 - 官网抢先体验申请先传到中国香港处理（官网接口由 Vercel 托管，运行在香港区域），再转给位于美国的 Jotform；你和我们的邮件由位于美国的 Spacemail 收发，可能存储在中国境外。
 - 提交抢先体验申请前，请你勾选「同意传到中国大陆以外（中国香港和美国）处理」；不勾选无法提交。
 
@@ -127,7 +128,7 @@ We send each recipient only what the feature you use needs. Requests to Alibaba 
 Your account, chats, trips and memories are stored on our servers in Hong Kong, China, with daily backups in object storage in Hong Kong. Your information moves between the Chinese mainland and places outside it:
 
 - When you use the app in mainland China, your information goes from the mainland to Hong Kong.
-- For replies, translation, menu reading, English place names and roadbook place descriptions, the relevant content goes from Hong Kong to Alibaba Cloud Model Studio in Beijing; for places, routes, taxi, nearby and flight tools, your search terms go from Hong Kong to AMap, DiDi and VariFlight in mainland China.
+- For replies, translation, menu reading, English place names and roadbook place descriptions, the relevant content goes from Hong Kong to Alibaba Cloud Model Studio in Beijing (some Lio chat replies go to DeepSeek in mainland China); for places, routes, taxi, nearby and flight tools, your search terms go from Hong Kong to AMap, DiDi and VariFlight in mainland China.
 - Website early access applications are first transferred to Hong Kong, China for processing (the website endpoint is hosted by Vercel and runs in its Hong Kong region), then go to Jotform in the United States; emails between you and us go through Spacemail, a provider in the United States, and may be stored outside China.
 - Before you submit an early access application, you tick "I agree to my information being processed outside mainland China (Hong Kong, China and the United States)". Without it, the application cannot be submitted.
 
@@ -158,14 +159,14 @@ Your account, chats, trips and memories are stored on our servers in Hong Kong, 
 你可以查阅、更正、删除你的信息，撤回同意，注销账号，并要求我们解释本政策。
 
 - 在 App 内：在「我的」里查看、修改和删除记忆，或注销账号。
-- 撤回 AI 处理（App 内同意界面开放后适用，见第 12 节）：在「我的」→「隐私」里关闭。关闭后，聊天、行程规划、翻译和点餐停用，不再向阿里云百炼发送新的内容，其他功能照常（打车、酒店、地铁周边的地点名只显示中文，路书不生成地点说明）；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
+- 撤回 AI 处理（App 内同意界面开放后适用，见第 12 节）：在「我的」→「隐私」里关闭。关闭后，聊天、行程规划、翻译和点餐停用，不再向阿里云百炼和 DeepSeek 发送新的内容，其他功能照常（打车、酒店、地铁周边的地点名只显示中文，路书不生成地点说明）；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
 - 其他请求（包括删除抢先体验申请、邮件往来）：发邮件到 hello@go2china.space。我们会先核对你就是当时提交信息时使用的邮箱或账号，在 15 个工作日内答复，最迟 30 天内处理完。
 - 撤回同意不影响撤回前已进行的处理；已经发出的请求无法在传输途中召回，但我们会依法协助删除。
 
 You can access, correct and delete your information, withdraw consent, close your account, and ask us to explain this policy.
 
 - In the app: under Me, view, edit and delete memories, or close your account.
-- Withdrawing AI processing (applies once the in-app consent screens launch, see section 12): turn it off under Me → Privacy. Once it is off, chat, trip planning, translation and the menu helper stop and no new content is sent to Alibaba Cloud Model Studio; everything else keeps working (place names in taxi, hotel and metro-nearby results show in Chinese only, and roadbooks have no generated place descriptions). Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
+- Withdrawing AI processing (applies once the in-app consent screens launch, see section 12): turn it off under Me → Privacy. Once it is off, chat, trip planning, translation and the menu helper stop and no new content is sent to Alibaba Cloud Model Studio or DeepSeek; everything else keeps working (place names in taxi, hotel and metro-nearby results show in Chinese only, and roadbooks have no generated place descriptions). Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
 - Other requests (including deleting an early access application or emails with us): email hello@go2china.space. We first check that you are using the same email address or account you used when you gave us the information, reply within 15 business days, and complete the request within 30 days at the latest.
 - Withdrawing consent does not affect processing before withdrawal. Requests already sent cannot be recalled in transit, but we will help delete them as the law requires.
 
@@ -193,7 +194,7 @@ We post new versions and their effective dates on this page. For material change
 
 - **真人服务**（首个是广州中英商务陪同）：由真人提供，提交前确认页会列出将与陪同人员共享的信息并分项征得同意；陪同人员受我们委托、只看到完成本次服务需要的信息；按次收费，在 App 外付款。 {#in-person-services}
 - **官网真人服务请求表**：在官网「广州中英商务陪同」表单提出请求，收集称呼、邮箱、日期和说明（选填），提交到我们自己的后端，由工作人员通过邮件跟进，不经过第三方表单服务；谈妥后再转成正式的服务请求。提交前请你确认已阅读本政策，并分三项征得你的同意：处理时间地点等行踪信息；提供给陪同人员；传到中国大陆以外（中国香港和美国）处理（官网接口由 Vercel 托管，运行在香港区域；App 服务在阿里云香港；回复邮件由美国的 Spacemail 收发）。具体时间、地点、会面对象和当天联系电话，我们在回复邮件里和你确认后再记录，在此之前陪同人员看不到你的任何联系方式。 {#website-requests}
-- **App 内同意界面与定位单独询问页**：首次启动时先请你同意把数据存放在我们位于中国香港的服务器，并由你选择是否开启 AI 处理（不开启也能使用 App，只是聊天、行程规划、翻译和点餐不可用，可随时在「我的」→「隐私」里开启或关闭）；第一次要生成记忆建议之前，以及使用位置之前，另行单独询问；位置可在「我的 → 位置」撤回。
+- **App 内同意界面与定位单独询问页**：首次启动时先请你同意把数据存放在我们位于中国香港的服务器，并由你选择是否开启 AI 处理（不开启也能使用 App，只是聊天、行程规划、翻译和点餐不可用，可随时在「我的」→「隐私」里开启或关闭）；第一次要生成记忆建议之前，以及使用位置之前，另行单独询问；位置可在「我的 → 位置」撤回。记忆建议的同意可以随时撤回：撤回后，Lio 不再生成新的记忆建议，也不再在回答和行程规划中使用你已记住的内容；已记住的内容不会因此删除，你仍可在「我的」里查看、修改或删除，重新同意后恢复使用。
 - **App 内问题反馈**：在 Lio 的回答下点「没帮上」并可选填补充说明，发到我们在香港的服务，按账号保存，注销账号时删除。开放前会先单独征得你的同意。
 - **对话中的行程建议自动保存**：你和 Lio 聊到行程时，和这一趟有关的建议（新加的地点、Lio 草拟的日程、想去的地方）会自动保存到你当前的行程，存放位置和其他行程内容一样，在我们位于中国香港的服务器。每次保存后，回答下面会出现「已加入 · 撤销」：在 24 小时内，并且这一趟在这次保存之后还没有新的改动（你自己改过，或 Lio 又保存、撤销过），可以一键撤销这次保存；有了新的改动之后，这一次就不能再撤销，但你仍可以随时在行程里删掉 Lio 加的内容。你自己加过、改过或删掉的地点，Lio 不会修改、移动或再加回。为此我们会记录：每次保存和撤销来自哪条对话、哪个账号、什么时间；行程里每个地点是你还是 Lio 加的或改的；你删掉了哪些地点（用来不再自动加回）。撤销或删掉地点不会删除这些记录，它们随你的账号保存，注销账号时一起删除。这项不另设同意：它属于第 3 节「和 Lio 对话、规划行程」里规划和保存行程的用途；第一次自动保存时，App 会提示你一次。 {#trip-autosave}
 
@@ -201,6 +202,6 @@ The following are not launched yet. Before launching any of them, we will update
 
 - **In-person services** (the first is an English–Chinese business companion in Guangzhou): provided by real people. Before you submit, a confirmation page lists the information to be shared with the companion and asks for separate consents. Companions act on our behalf and see only what this service needs. Paid per service, outside the app. {#in-person-services}
 - **Website in-person service request form**: request a companion through the "A business companion in Guangzhou" form on the website by giving your name, email, a date and an optional note. It goes to our own backend, where our staff follow up by email, not through any third-party form service; once details are agreed, it becomes a formal service request. Before you submit, the form asks you to confirm you have read this policy and to give three separate consents: processing time and place information; sharing it with the companion; and processing outside mainland China (Hong Kong, China and the United States) (the website endpoint is hosted by Vercel and runs in its Hong Kong region; the app service runs on Alibaba Cloud Hong Kong; reply emails go through Spacemail in the United States). We confirm the exact time, place, who you are meeting and a phone number for the day with you by email before recording them; until then the companion cannot see any of your contact details. {#website-requests}
-- **In-app consent screens and a separate location prompt**: at first launch we first ask you to agree to your data being stored on our servers in Hong Kong, China, and let you choose whether to turn on AI processing (you can use the app without it; chat, trip planning, translation and the menu helper will not be available; you can turn it on or off at any time under Me → Privacy). We ask separately before memory suggestions are first generated and before location is used; location can be withdrawn under Me → Location.
+- **In-app consent screens and a separate location prompt**: at first launch we first ask you to agree to your data being stored on our servers in Hong Kong, China, and let you choose whether to turn on AI processing (you can use the app without it; chat, trip planning, translation and the menu helper will not be available; you can turn it on or off at any time under Me → Privacy). We ask separately before memory suggestions are first generated and before location is used; location can be withdrawn under Me → Location. You can withdraw consent to memory suggestions at any time: Lio then stops making new memory suggestions and stops using what you asked it to remember in answers and trip plans. What it remembers is not deleted by this; you can still view, edit or delete it under Me, and it is used again if you consent again.
 - **In-app feedback**: tap "Didn't help" under a Lio answer and optionally add a note. It goes to our service in Hong Kong, is stored with your account and is deleted when you close your account. We will ask for your separate consent before it launches.
 - **Trip suggestions saved automatically from chat**: when you talk with Lio about a trip, suggestions for that trip (places it adds, days it drafts, places you want to visit) are saved to your current trip automatically, stored like the rest of your trips on our servers in Hong Kong, China. After each save, "Added · Undo" appears under the answer. You can undo that save with one tap within 24 hours, as long as the trip has not changed since (you edited it, or Lio saved or undid something); once it has, that save can no longer be undone, but you can still remove the items Lio added from the trip at any time. Lio does not change, move or bring back places you added, edited or removed yourself. To do this we record which chat, which account and what time each save and undo came from; whether each place in the trip was added or changed by you or by Lio; and which places you removed (so they are not added back automatically). Undoing a save or removing a place does not delete these records; they are kept with your account and deleted when you close your account. This needs no separate consent: it falls under planning and saving trips in "Chatting with Lio, planning trips" in section 3; the app tells you once, the first time a trip suggestion is saved automatically. {#trip-autosave}
