@@ -8,6 +8,13 @@ import UIKit
 /// Sliding up before release cancels; a tap shows how to use it. VoiceOver users
 /// activate once to start and again to translate.
 struct LioRelayVoiceInput: View {
+    /// How the control looks: the small round button beside the input bar, or (#1796) a wide button that fills a
+    /// panel, labelled with what holding it does.
+    enum Appearance: Equatable {
+        case compact
+        case panel(title: String)
+    }
+
     let language: LioLanguage
     let source: LioTranslationLanguage
     let enabled: Bool
@@ -16,6 +23,8 @@ struct LioRelayVoiceInput: View {
     /// Recording prompt shown above the input bar while the button is held.
     @Binding var prompt: LioVoicePrompt?
     @Binding var notice: LioTranslationInputNotice?
+    var appearance: Appearance = .compact
+    var identifier = "lio.translation.voice"
     @State private var recorder = LioRelayVoiceRecorder()
     @State private var pressed = false
     @State private var dragHeight: CGFloat = 0
@@ -24,24 +33,42 @@ struct LioRelayVoiceInput: View {
 
     private var cancelling: Bool { LioHoldToTalk.isCancelling(dragHeight: dragHeight) }
 
+    private var active: Bool { pressed || recorder.isBusy }
+
+    @ViewBuilder private var appearanceView: some View {
+        switch appearance {
+        case .compact:
+            Image(systemName: recorder.isBusy ? "waveform" : "mic.fill")
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(active ? LioTheme.onVermilion : LioTheme.vermilion)
+                .frame(width: 44, height: 44)
+                .background(active ? LioTheme.vermilion : LioTheme.surfaceSunken, in: Circle())
+                .scaleEffect(pressed && !reduceMotion ? 1.15 : 1)
+                .animation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion), value: pressed)
+                .contentShape(Circle())
+        case .panel(let title):
+            Label(title, systemImage: recorder.isBusy ? "waveform" : "mic.fill")
+                .font(.headline)
+                .foregroundStyle(active ? LioTheme.onVermilion : LioTheme.vermilion)
+                .frame(maxWidth: .infinity, minHeight: 64)
+                .background(active ? LioTheme.vermilion : LioTheme.surfaceSunken,
+                            in: RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+                .animation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion), value: pressed)
+                .contentShape(RoundedRectangle(cornerRadius: LioTheme.Radius.card))
+        }
+    }
+
     var body: some View {
-        Image(systemName: recorder.isBusy ? "waveform" : "mic.fill")
-            .font(.title3.weight(.semibold))
-            .foregroundStyle(pressed || recorder.isBusy ? LioTheme.onVermilion : LioTheme.vermilion)
-            .frame(width: 44, height: 44)
-            .background(pressed || recorder.isBusy ? LioTheme.vermilion : LioTheme.surfaceSunken, in: Circle())
-            .scaleEffect(pressed && !reduceMotion ? 1.15 : 1)
-            .animation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion), value: pressed)
+        appearanceView
             .opacity(enabled ? 1 : 0.5)
-            .contentShape(Circle())
             .gesture(holdGesture, including: enabled ? .all : .none)
             .accessibilityElement()
             .accessibilityLabel(recorder.isBusy ? language.text("Stop and translate", "停止并翻译")
-                                                : language.text("Hold to talk", "按住说话"))
+                                                : accessibilityTitle)
             .accessibilityHint(language.text("Release to translate.", "松开即翻译。"))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { toggleForAccessibility() }
-            .accessibilityIdentifier("lio.translation.voice")
+            .accessibilityIdentifier(identifier)
             .onChange(of: recorder.startedAt) { updatePrompt() }
             .onChange(of: dragHeight) { updatePrompt() }
             .onChange(of: recorder.failure) { _, failure in
@@ -58,6 +85,11 @@ struct LioRelayVoiceInput: View {
                 if phase == .background { retire() }
             }
             .onDisappear { retire() }
+    }
+
+    private var accessibilityTitle: String {
+        if case .panel(let title) = appearance { return title }
+        return language.text("Hold to talk", "按住说话")
     }
 
     private var holdGesture: some Gesture {

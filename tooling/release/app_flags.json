@@ -148,6 +148,8 @@
     { "setting": "G2C_TIMELINE_PROBE_ENABLED", "plist": "G2CTimelineProbeEnabled" },
     { "setting": "G2C_TRIP_HOME_SERVER_TRIPS_ENABLED", "plist": "G2CTripHomeServerTripsEnabled" },
     { "setting": "G2C_LOCAL_ADDRESS_ENABLED", "plist": "G2CLocalAddressEnabled" },
+    { "setting": "G2C_SHARED_PLACE_ENABLED", "plist": "G2CSharedPlaceEnabled" },
+    { "setting": "G2C_FACE_TO_FACE_ENABLED", "plist": "G2CFaceToFaceEnabled" },
     { "setting": "G2C_REMINDERS_ENABLED", "plist": "G2CRemindersEnabled" }
   ],
   "release": {

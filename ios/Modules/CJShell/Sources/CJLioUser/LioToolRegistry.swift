@@ -30,6 +30,8 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     static let metro = LioTool("metro-guide")
     static let payment = LioTool("payment-guide")
     static let translation = LioTool("translation")
+    /// #1796: behind `G2CFaceToFaceEnabled`, off unless the build says YES.
+    static let faceToFace = LioTool("face-to-face")
     static let reminders = LioTool("reminders")
     static let showCards = LioTool("show-cards")
     // #1980: three hubs and the essentials page. They are cards; the tools behind them stay routable.
@@ -206,6 +208,28 @@ enum LioToolRegistry {
             if context.aiProcessingAllowed {
                 LioTextTranslationView(language: context.language, history: context.translationHistory,
                                        enabled: context.enabled, isCurrent: {
+                    UIApplication.shared.applicationState != .background && context.sessionIsCurrent()
+                }, relay: context.translationRelay)
+            } else {
+                LioAIOffNotice(language: context.language)
+            }
+            #endif
+        },
+        // #1796: two people, one phone, each hearing the other in their own language.
+        LioToolEntry(.faceToFace, symbol: "person.2.wave.2",
+                     name: ("Face to Face", "面对面翻译"),
+                     summary: ("Take turns; each hears their own language", "轮流说话，各听各的语言"),
+                     gate: .build(infoKey: LioFaceToFaceFeature.infoKey, requires: { context in
+            #if os(iOS)
+            context.translationRelay != nil
+            #else
+            false
+            #endif
+        })) { context, _ in
+            #if os(iOS)
+            if context.aiProcessingAllowed {
+                LioFaceToFaceView(language: context.language, history: context.translationHistory,
+                                  enabled: context.enabled, isCurrent: {
                     UIApplication.shared.applicationState != .background && context.sessionIsCurrent()
                 }, relay: context.translationRelay)
             } else {

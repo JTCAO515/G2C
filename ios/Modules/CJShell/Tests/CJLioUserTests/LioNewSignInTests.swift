@@ -1,3 +1,5 @@
+import CoreText
+import CryptoKit
 import Foundation
 import Testing
 @testable import CJLioUser
@@ -102,6 +104,57 @@ struct LioNewSignInTests {
         }
         let (x, y) = (luminance(a), luminance(b))
         return (max(x, y) + 0.05) / (min(x, y) + 0.05)
+    }
+
+    /// #1934: the back button names itself in the App language, and the page no longer relies on the system one.
+    @Test func backButtonReadsInTheAppLanguage() throws {
+        #expect(LioSignInBack.label(.english) == "Back")
+        #expect(LioSignInBack.label(.chinese) == "返回")
+        let text = try String(contentsOf: Self.source, encoding: .utf8)
+        #expect(!text.contains(".toolbarRole(.editor)"))
+        #expect(text.contains(".lioSignInBackButton(language)") && text.contains(".navigationBarBackButtonHidden(true)"))
+    }
+
+    /// #1934 items 2 and 3: Google's 10 pt gap; Apple's own system button, which only reports a tap.
+    @Test func providerButtonsFollowTheProvidersRules() throws {
+        #expect(LioSignInChannelLayout.googleGap == 10)
+        let screen = try String(contentsOf: Self.source, encoding: .utf8)
+        #expect(screen.contains("LioAppleIDButton(") && !screen.contains("apple.logo"), "no drawn Apple logo")
+        let apple = try String(contentsOf: Self.shell.appendingPathComponent("Sources/CJLioUser/LioAppleIDButton.swift"),
+                               encoding: .utf8)
+        #expect(apple.contains("ASAuthorizationAppleIDButton(authorizationButtonType: .signIn"))
+        for forbidden in ["ASAuthorizationController", "ASAuthorizationAppleIDProvider", "performRequests", "URLSession",
+                          "URLRequest", "UserDefaults", "Keychain", "nonce"] {
+            #expect(!apple.contains(forbidden), "\(forbidden)")
+        }
+    }
+
+    /// #1934 item 2: the Google title is Roboto Medium from Google Fonts' variable Roboto, shipped with its licence and
+    /// the exact bytes recorded in NOTICE.md; only the sign-in screen uses it.
+    @Test func googleTitleUsesTheBundledRobotoMedium() throws {
+        #expect(LioSignInFont.available)
+        let url = try #require(LioSignInFont.fileURL)
+        let data = try Data(contentsOf: url)
+        #expect(data.count == 488_584)
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        #expect(digest == "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134")
+        let folder = Self.shell.appendingPathComponent("Sources/CJLioUser/Resources/SignInFonts")
+        let notice = try String(contentsOf: folder.appendingPathComponent("NOTICE.md"), encoding: .utf8)
+        #expect(notice.contains("`\(digest)`") && notice.contains("Open Font License"))
+        #expect(FileManager.default.fileExists(atPath: folder.appendingPathComponent("OFL.txt").path))
+        let font = CTFontCreateWithName(LioSignInFont.googleTitle as CFString, 17, nil)
+        let variation = CTFontCopyVariation(font) as? [NSNumber: NSNumber]
+        #expect(variation?[NSNumber(value: 0x7767_6874)] == 500, "wght 500")  // 'wght'
+        // Every Swift file under ios/ (App, modules, tests): only the font file and the sign-in buttons name it.
+        let ios = Self.shell.deletingLastPathComponent().deletingLastPathComponent()
+        let files = try #require(FileManager.default.enumerator(at: ios, includingPropertiesForKeys: nil))
+            .compactMap { $0 as? URL }
+            .filter { $0.pathExtension == "swift" && !$0.path.contains("/.build/") && $0.lastPathComponent != "LioNewSignInTests.swift" }
+        let users = try files.filter {
+            let text = try String(contentsOf: $0, encoding: .utf8)
+            return text.contains("LioSignInFont.") || text.contains("Roboto")
+        }.map(\.lastPathComponent).sorted()
+        #expect(users == ["LioSignInFont.swift", "LioSignInScreen.swift", "Package.swift"], "only the sign-in buttons use Roboto (Package.swift lists the file): \(users)")
     }
 
     /// The placeholders only show a message: the screen has no networking, no sign-in frameworks and no stored

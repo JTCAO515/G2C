@@ -72,7 +72,11 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON','CJ_LIO_TASKS',
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
     'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_MEMORY_GUARD',
-    'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE'})
+    'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE',
+    # #2436: the Lab answer prompt v-71470e56 (worker; opened with DeepSeek, JT 12-07).
+    'CJ_LIO_PROMPT_V2',
+    # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
+    'CJ_LIO_TARGETED_MAX'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no

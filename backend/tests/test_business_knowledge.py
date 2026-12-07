@@ -43,7 +43,7 @@ def _broken(tmp_path, change):
     lambda doc, entry: entry.update(source_urls=['https://www.cantonfair.org.cn/']),
     lambda doc, entry: entry.update(source_urls=['https://www.cantonfair.org.cn:8443/en-US/posts/1']),
     lambda doc, entry: entry.update(topic=['venue_transport']),
-    lambda doc, entry: entry.update(checked_on='2026-12-10'),
+    lambda doc, entry: entry.update(checked_on=entry['expires_on']),   # the review day must stay before the expiry day
     lambda doc, entry: entry.update(expires_on='2027-06-01'),
     lambda doc, entry: entry.update(checked_on='2026-02-30'),
     lambda doc, entry: entry.update(topic='visa_policy'),

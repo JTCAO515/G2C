@@ -766,6 +766,15 @@ def _lio_exploration_env():
     return dict(clean_env(),CJ_PG_BINDIR=str(pg),PATH=str(pg)+os.pathsep+os.environ['PATH'])
 
 
+# #2417: default generation v1 -> scoped v2 -> native4 undo/receipt/Card3 and a moved Trip
+# head, on the base production factory fixture (its own private cluster per language).
+def group_lio_pipeline_revision_undo():
+    return script('backend/cj_api/tests/lio_pipeline_revision_undo_pg.py',env=_lio_exploration_env())
+
+
+GROUPS.update(lio_pipeline_revision_undo=group_lio_pipeline_revision_undo)
+
+
 def _lio_exploration_parts():
     # Read the literal PARTS tuple without importing the suite (it imports this module).
     import ast
@@ -795,6 +804,34 @@ _LIO_EXPLORATION.update(lio_exploration_flow=group_lio_exploration_flow)
 if len(_LIO_EXPLORATION)!=len(_LIO_EXPLORATION_PARTS)+1 or set(_LIO_EXPLORATION)&set(GROUPS):
     raise SystemExit('lio exploration group names collide')
 GROUPS.update(_LIO_EXPLORATION)
+
+
+# #2422: plan-now on a saved Trip regenerates the plan (own items kept, others replaced),
+# on the base production factory fixture (its own private cluster per language).
+def group_lio_pipeline_replan():
+    return script('backend/cj_api/tests/lio_pipeline_replan_pg.py',env=_lio_exploration_env())
+
+
+GROUPS.update(lio_pipeline_replan=group_lio_pipeline_replan)
+
+
+# #2360: the C rich-publisher component harnesses run directly (each selects the old preview
+# host itself, as lio_rich_component_pg.py does for rich_selection*). Each builds its own
+# private cluster under a temporary directory.
+def group_lio_rich_publication():
+    return script('backend/draft/tests/rich_publication_pg.py',env=_lio_exploration_env())
+
+
+def group_lio_rich_undo():
+    return script('backend/draft/tests/rich_undo_pg.py',env=_lio_exploration_env())
+
+
+def group_lio_rich_cards():
+    return script('backend/cj_api/tests/lio_rich_cards_pg.py',env=_lio_exploration_env())
+
+
+GROUPS.update(lio_rich_publication=group_lio_rich_publication,lio_rich_undo=group_lio_rich_undo,
+              lio_rich_cards=group_lio_rich_cards)
 
 
 def group_runtime_actor():
@@ -898,6 +935,9 @@ GROUPS.update(service_ops=group_service_ops)
 # exactly one shard. Refresh from the "pg suite timings" lines each lane prints.
 MINUTES = {
     'e2e': 9.2, 'lio_exploration_qualified_production': 8.2, 'memory_run': 6.2,
+    # #2417: not yet measured on CI; one production case per language plus three extra RUNs,
+    # like lio_exploration_qualified_provider_unavailable. Refresh from CI.
+    'lio_pipeline_revision_undo': 4.0,
     'lio_exploration_qualified_duration5': 5.7, 'lio_exploration_qualified_natural': 5.6,
     'lio_exploration_qualified_wording': 4.4, 'scoped_runtime': 4.0, 'lio_calendar': 4.0,
     'real_services': 3.7, 'lio_exploration_qualified_provider_unavailable': 3.7,
@@ -917,6 +957,11 @@ MINUTES = {
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
     'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4,
+    # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
+    # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
+    'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
+    # #2422: not yet measured on CI; one named production case per language plus one extra plan-now RUN.
+    'lio_pipeline_replan': 4.0,
 }
 DEFAULT_MINUTES = 0.1
 

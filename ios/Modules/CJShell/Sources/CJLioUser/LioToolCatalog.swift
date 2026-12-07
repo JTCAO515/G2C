@@ -54,7 +54,7 @@ enum LioToolCatalog {
         .reminders: .transit,
         .hotels: .eatStay, .arrival: .eatStay, .eatPlay: .eatStay, .nearby: .eatStay, .menuOrder: .eatStay,
         .attractionBooking: .eatStay,
-        .translation: .talkPay, .showCards: .talkPay, .money: .talkPay, .payment: .talkPay, .currency: .talkPay,
+        .translation: .talkPay, .faceToFace: .talkPay, .showCards: .talkPay, .money: .talkPay, .payment: .talkPay, .currency: .talkPay,
         .convenience: .help, .localSupport: .help
     ]
 
@@ -64,7 +64,7 @@ enum LioToolCatalog {
         .taxi: "行", .metro: "行", .transport: "行", .returnHotel: "行", .roadbook: "行", .reminders: "行",
         .hotels: "住", .arrival: "住",
         .eatPlay: "食", .nearby: "食", .menuOrder: "食", .attractionBooking: "食",
-        .translation: "话", .showCards: "话",
+        .translation: "话", .faceToFace: "话", .showCards: "话",
         .money: "钱", .payment: "钱", .currency: "钱",
         .convenience: "急", .localSupport: "急"
     ]

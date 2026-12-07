@@ -68,7 +68,7 @@ struct LioTodoContentTests {
         #expect(Set(expiring.map(\.key)) == ["trip.todo.step1.item6.title", "trip.todo.step1.item6.body",
                                                    "trip.todo.step1.item6.button", "trip.todo.step1.item7.title",
                                                    "trip.todo.step1.item7.body", "trip.todo.step1.item7.button"])
-        #expect(Set(expiring.compactMap(\.expires)) == ["2026-12-31", "2027-12-31"])
+        #expect(Set(expiring.compactMap(\.expires)) == ["2028-12-31"])
     }
 
     @Test func todayTheReviewedItemsAreShownAndTheHeldOnesAreNot() throws {
@@ -151,9 +151,9 @@ struct LioTodoContentTests {
         let content = try Self.bundled()
         let item = try #require(content.steps[0].items.first { $0.number == 6 })
         #expect(item.entries.count == 3)
-        #expect(LioTodoContent.hidden(item, LioTodoContext(now: Self.at("2026-12-31 12:00"))) == nil)
-        #expect(LioTodoContent.hidden(item, LioTodoContext(now: Self.at("2027-01-01 12:00"))) == .expired)
-        let after = LioTodoContent.visibleItems(in: content.steps[0], LioTodoContext(now: Self.at("2027-01-01 12:00")))
+        #expect(LioTodoContent.hidden(item, LioTodoContext(now: Self.at("2028-12-31 12:00"))) == nil)
+        #expect(LioTodoContent.hidden(item, LioTodoContext(now: Self.at("2029-01-01 12:00"))) == .expired)
+        let after = LioTodoContent.visibleItems(in: content.steps[0], LioTodoContext(now: Self.at("2029-01-01 12:00")))
         #expect(Self.ids(after) == (1...5).map { "step1.item\($0)" })
     }
 

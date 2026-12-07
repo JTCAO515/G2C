@@ -496,4 +496,18 @@ def main():
     with patch.object(native,'exercise',exercise):native.main()
 
 
-if __name__=='__main__':main()
+@contextmanager
+def preview_host():
+    # #2360: this component supplies its own plan through the old preview hook
+    # (ExplorationPlanning._model, scene plan_now_preview), so select that host
+    # explicitly, as lio_rich_component_pg.py does for rich_selection_undo_pg.py.
+    # The production generation factory is proven by its own harnesses; no
+    # source, writer, receipt, undo or withdrawal assertion here is bypassed.
+    original=native.run_worker.run_once
+    def component(*args,**kwargs):
+        return original(*args,**kwargs,lio_generation_factory=lambda:None)
+    with patch.object(native.run_worker,'run_once',component):yield
+
+
+if __name__=='__main__':
+    with preview_host():main()
