@@ -50,13 +50,16 @@ def test_ordinary_questions_stay_low(text, switch):
     assert effort(user(text)) == 'low'
 
 
-def test_multi_turn_reasoning_needs_two_earlier_traveler_turns():
+def test_multi_turn_reasoning_needs_an_earlier_traveler_turn():
     follow_up = '如果下雨，那还是先去博物馆吗？'
     assert 'multi_turn' not in max_classes(user(follow_up))
-    assert 'multi_turn' not in max_classes(user('北京三天怎么玩？', follow_up))
+    assert 'multi_turn' in max_classes(user('北京三天怎么玩？', follow_up))
     assert 'multi_turn' in max_classes(user('北京三天怎么玩？', '我带老人', follow_up))
-    # A plain third turn with no reasoning wording is not multi-turn reasoning.
+    assert 'multi_turn' in max_classes(user('Two days in Beijing?', 'What if it rains, which museum instead?'))
+    # A plain follow-up with no reasoning wording is not multi-turn reasoning.
     assert max_classes(user('北京三天怎么玩？', '我带老人', '谢谢')) == ()
+    # Assistant and tool turns do not count as earlier traveler turns.
+    assert max_classes([{'role': 'assistant', 'content': '你好'}, *user(follow_up)]) == ()
 
 
 def test_rearrange_needs_a_schedule_word():

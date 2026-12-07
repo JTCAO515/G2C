@@ -41,8 +41,10 @@ _REASONING = re.compile(
     r'如果|假如|要是|那么|那样|还是|哪个|比较|对比|同时|顺便|再加|另外|而且|但是|不过'
     r'|\bif\b|what if|instead|or should|\bwhich\b|compare|versus|\bvs\.?\b|\bbut\b|\balso\b|\bboth\b',
     re.I)
-# Multi-turn reasoning: the third traveler turn or later that builds on what came before.
-_EARLIER_TURNS = 2
+# Multi-turn reasoning: a follow-up (the second traveler turn or later) that builds on what came before.
+# Rules v2 (12-07): v1 asked for two earlier turns and caught none of the Lab's 50 follow-ups (49 have two
+# turns); one earlier turn catches 26 of them at +3.95 against +2.67 for the questions left on low.
+_EARLIER_TURNS = 1
 
 
 def targeted_max_enabled():
