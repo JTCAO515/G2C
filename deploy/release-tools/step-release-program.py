@@ -45,6 +45,7 @@ SOURCE_CONTAINS={
     '#2460 red-line display filter':'59b745b582460b1405e121f68251e3515e21e2f3',
     '#2440 visa-free 2028':'4d05ab36d45581b8abebb4713f4522bd92d8eaf1',
     '#2463 red-line full-width prefix':'e9d669639b283123dd7e538c9ebd6206237d37ec',
+    '#2473 skip-intake names via common.env':'9b18b62ccf0a0969fb7e12820985da5b7d78e441',
 }
 FROM,TARGET=62,63
 FILES=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
