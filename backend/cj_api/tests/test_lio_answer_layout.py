@@ -127,7 +127,7 @@ class Actions(unittest.TestCase):
     def test_arrival_button_only_when_the_switch_is_on(self):
         # #1595: landing and border questions get the Arrival Mode button, only while CJ_LIO_ARRIVAL_BUTTON=on.
         questions = ('我是英国人，入境中国需要签证吗？', '入境卡在哪里填', '刚落地上海，接下来怎么办', '过边检要排多久', '入关要多久',
-                     '下周到达中国，落地要准备什么', 'I just landed in Shanghai, what now?', 'Where do I fill in the arrival card?',
+                     '下周到达中国，落地要准备什么', 'I just landed in China, what now?', 'Where do I fill in the arrival card?',
                      'How long does immigration take at Pudong?', 'What are the entry rules for China?',
                      'I arrive in China tomorrow, what should I prepare?', 'How long is the customs check at Pudong?')
         for question in questions:
@@ -150,6 +150,22 @@ class Actions(unittest.TestCase):
                          '入境香港要什么', 'Can I fly to Hong Kong from Shenzhen without immigration hassle?'):
             with self.subTest(question=question):
                 self.assertNotIn('arrival', [a.tool for a in followups.allowed_actions(question, 'zh', arrival=True)])
+
+    def test_word_list_follow_ups_from_the_second_review(self):
+        # #1595 follow-up (coordinator 12-07): 通关, "flew into China", "just landed" needs China, and a plan to go to
+        # Hong Kong after entering China is not leaving.
+        def tools(question):
+            return [a.tool for a in followups.allowed_actions(question, 'zh', arrival=True)]
+        for question in ('通关要多久', '通关需要什么材料', '浦东机场通关排队久吗', 'I flew into China via Hong Kong, what now?',
+                         'We flew to mainland China yesterday', 'I just landed in China, where do I get a SIM?',
+                         'Just arrived in mainland China', '入境以后去香港玩，需要注意什么', '入境之后去澳门方便吗'):
+            with self.subTest(question=question):
+                self.assertEqual(tools(question), ['arrival'])
+        for question in ('这个游戏怎么通关', 'I flew into Chengdu from Beijing', 'I flew to Hong Kong last week',
+                         'I just landed in Chengdu from Beijing', 'I just arrived at my hotel', 'Just landed, where is the taxi?',
+                         '从深圳去香港要过海关吗', '入境香港要什么', '入境以后可以退税吗'):
+            with self.subTest(question=question):
+                self.assertNotIn('arrival', tools(question))
 
     def test_arrival_switch_takes_only_off_and_on(self):
         question = '入境中国要注意什么'
