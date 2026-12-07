@@ -259,3 +259,30 @@ def test_a_request_id_that_is_not_text_is_an_invalid_request(ledger, request_id)
         TransitRailService(supplier, TransitBudget(ledger)).trains('owner', request_id, 'shanghai', 'beijing', DAY,
                                                                    lambda: None)
     assert (invalid.value.status, invalid.value.code) == (400, 'invalid_request') and supplier.calls == []
+
+
+@pytest.mark.parametrize('period, clock', [
+    (None, '08:00'), ('morning', '08:00'), ('midday', '13:00'), ('evening', '18:00'),
+])
+def test_depart_period_is_the_amap_time_of_one_metered_call(ledger, period, clock):
+    # #1657: morning, midday or evening chooses the AMap `time`; still one AMap call and one count per search.
+    supplier = Supplier()
+    service = TransitRailService(supplier, TransitBudget(ledger))
+    options = {} if period is None else dict(period=period)
+    items = service.trains('owner', str(uuid4()), 'shanghai', 'beijing', DAY, lambda: None, **options)
+    assert [item['number'] for item in items] == ['G2']
+    (operation, params), = supplier.calls
+    assert operation == 'transit' and params['time'] == clock and params['date'] == DAY
+    with ledger.connect() as db:
+        assert db.execute("SELECT count(*) FROM attempt WHERE id GLOB 'amap-transit.1:*'").fetchone()[0] == 1
+
+
+@pytest.mark.parametrize('period', ['night', '', 'Morning', '08:00', 7, None, ['morning']])
+def test_an_unknown_depart_period_never_reaches_amap_or_the_ledger(ledger, period):
+    supplier = Supplier()
+    with pytest.raises(PluginError) as invalid:
+        TransitRailService(supplier, TransitBudget(ledger)).trains('owner', str(uuid4()), 'shanghai', 'beijing', DAY,
+                                                                   lambda: None, period=period)
+    assert (invalid.value.status, invalid.value.code) == (400, 'invalid_request') and supplier.calls == []
+    with ledger.connect() as db:
+        assert db.execute("SELECT count(*) FROM attempt WHERE id GLOB 'amap-transit.1:*'").fetchone()[0] == 0
