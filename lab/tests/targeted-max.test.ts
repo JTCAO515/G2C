@@ -46,9 +46,12 @@ test('a rule trigger matches a question when any traveler turn hits, and parses 
 test('a whole G2C prompt as base: the experiment plays every question, the rule still picks max per turn', async () => {
   const { G2C_PROMPTS } = await import('../lib/g2c-prompts.ts');
   const { createHash } = await import('node:crypto');
-  const prompt = G2C_PROMPTS['g2c-2442'];
-  assert.equal(createHash('sha256').update(prompt.zh).digest('hex'), prompt.sha256.zh);
-  assert.equal(createHash('sha256').update(prompt.en).digest('hex'), prompt.sha256.en);
+  for (const prompt of Object.values(G2C_PROMPTS)) {
+    assert.equal(createHash('sha256').update(prompt.zh).digest('hex'), prompt.sha256.zh);
+    assert.equal(createHash('sha256').update(prompt.en).digest('hex'), prompt.sha256.en);
+  }
+  assert.match(G2C_PROMPTS['g2c-v2-800'].zh, /up to 800 characters or 500 words in total/);
+  assert.match(G2C_PROMPTS['g2c-2442'].zh, /up to 1000 characters or 600 words in total/);
   const parsed = parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'c2-max-v3' }, base: 'g2c-2442' }, ['practical']);
   assert.deepEqual(parsed, { when: { rule: 'c2-max-v3', all: true }, text: null, depth: 'high' });
   if ('error' in parsed) return;

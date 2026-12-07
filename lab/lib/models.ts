@@ -21,6 +21,7 @@ export type CallInput = {
   maxOutputTokens?: number;
   maxTotalTokens?: number; // the whole max_tokens, thinking included, with no reasoning headroom added (product parity)
   timeoutMs?: number; // default 150 s; harness analysis gets longer, it runs in its own 800 s function
+  allowEmpty?: boolean; // return an empty reply instead of throwing, so the caller can apply G2C's max-turn retry
   purpose: Purpose;
   context?: unknown; // only read by the fake models
 };
@@ -167,7 +168,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         const response = await generateText(request);
         text = response.text; usage = response.usage; finish = response.finishReason;
       }
-      if (!text.trim()) {
+      if (!text.trim() && !input.allowEmpty) {
         throw new Error(`empty reply (finish: ${finish}, ${usage.outputTokens ?? '?'} of ${maxOutputTokens} output tokens)`);
       }
       result = {
@@ -181,7 +182,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         cachedTokens: usage.inputTokenDetails?.cacheReadTokens ?? 0,
       };
     }
-    if (!result.text.trim()) throw new Error('empty reply');
+    if (!result.text.trim() && !input.allowEmpty) throw new Error('empty reply');
     await record(input.model, true, result.inputTokens, result.outputTokens);
     return result;
   } catch (error) {
