@@ -28,7 +28,7 @@ tree=ast.parse(open(sys.argv[1]).read())
 for k,v in ast.literal_eval(value).items():print(v,k.replace(' ','_'))
 PY
 )
-[[ $(wc -l <<<"$LIST") -eq 10 ]] || { echo "S16 list must have 10 merges" >&2; exit 2; }
+[[ $(wc -l <<<"$LIST") -eq 11 ]] || { echo "S16 list must have 11 merges" >&2; exit 2; }
 git -C "$REPO" cat-file -e "$SOURCE^{commit}" || { echo "SOURCE $SOURCE not in $REPO (fetch first)" >&2; exit 2; }
 while read -r c name; do
   if [[ $c == "$CONTENT_B" ]]; then echo "CONTENT_B repeats $name" >&2; exit 2; fi
@@ -37,6 +37,15 @@ while read -r c name; do
 done <<<"$LIST"
 git -C "$REPO" merge-base --is-ancestor "$CONTENT_B" "$SOURCE" || { echo "NOT IN SOURCE: content_b $CONTENT_B" >&2; exit 2; }
 echo "in source: content_b $CONTENT_B"
+# Images built from #2466 (f0fdb46c) up to its fix #2473 (9b18b62c) refuse to start in HK (common.env carries the
+# skip-intake names that #2466 registered in LIO_SWITCHES). SOURCE is covered by the list above (it must contain
+# 9b18b62c); the two running identities must not be in that range either, since a failed step rolls back to them.
+BROKEN_FROM=f0fdb46ce26098df1abdc6898f4ca3446d39f05e FIXED_BY=9b18b62ccf0a0969fb7e12820985da5b7d78e441
+for x in "$OLD" "$OLD_OPERATOR"; do
+  git -C "$REPO" cat-file -e "$x^{commit}" || { echo "previous identity $x not in $REPO (fetch first)" >&2; exit 2; }
+  if git -C "$REPO" merge-base --is-ancestor "$BROKEN_FROM" "$x" && ! git -C "$REPO" merge-base --is-ancestor "$FIXED_BY" "$x"; then
+    echo "previous identity $x is built from #2466 without #2473: it refuses to start in HK" >&2; exit 2; fi
+done
 timeout 30 "${SSH[@]}" "test -d $DIR || mkdir -m 0700 $DIR; test -e $DIR/step-release-program.py || cat > $DIR/step-release-program.py; chmod 0600 $DIR/step-release-program.py; sha256sum $DIR/step-release-program.py | cut -d' ' -f1" < "$P" | grep -qx "$H"
 # All values travel as one base64 JSON argument, so audit text needs no shell quoting on either side.
 ARGS=$(python3 -c 'import base64,json,sys;print(base64.b64encode(json.dumps(sys.argv[1:]).encode()).decode())' \
