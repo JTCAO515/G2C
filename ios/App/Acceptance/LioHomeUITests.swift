@@ -4151,23 +4151,29 @@ extension XCUIApplication {
                                      _ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)? = nil) throws {
         let progress = descendants(matching: .any).matching(identifier: "lio.progress").firstMatch
         XCTAssertTrue(progress.waitForNonExistence(timeout: 20), "Lio was still replying, so the audit would sample its indicator")
-        var firstContrast = Set<String>()
+        // Element details and screenshots are read after each audit: reading them inside the handler breaks the audit.
+        var firstSample: [XCUIAccessibilityAuditIssue] = []
         try performAccessibilityAudit(for: types) { issue in
             if try issueHandler?(issue) == true { return true }
             guard issue.auditType == .contrast else { return false }
-            firstContrast.insert(Self.auditKey(issue))
-            Self.keepEvidence(issue, of: self, name: "contrast-first-sample")
+            firstSample.append(issue)
             return true
         }
-        guard !firstContrast.isEmpty else { return }
+        guard !firstSample.isEmpty else { return }
+        let firstKeys = Set(firstSample.map(Self.auditKey))
+        Self.keepEvidence(firstSample, of: self, name: "contrast-first-sample")
         Thread.sleep(forTimeInterval: 1)
+        var secondSample: [XCUIAccessibilityAuditIssue] = []
         try performAccessibilityAudit(for: .contrast) { issue in
             if try issueHandler?(issue) == true { return true }
-            guard firstContrast.contains(Self.auditKey(issue)) else {
-                Self.keepEvidence(issue, of: self, name: "contrast-second-sample-only")
-                return true
-            }
-            return false
+            secondSample.append(issue)
+            return true
+        }
+        let confirmed = secondSample.filter { firstKeys.contains(Self.auditKey($0)) }
+        let secondOnly = secondSample.filter { !firstKeys.contains(Self.auditKey($0)) }
+        if !secondOnly.isEmpty { Self.keepEvidence(secondOnly, of: self, name: "contrast-second-sample-only") }
+        for issue in confirmed {
+            XCTFail("Contrast reported twice, one second apart: \(issue.compactDescription): \(issue.detailedDescription) — \(Self.auditKey(issue))")
         }
     }
 
@@ -4177,10 +4183,12 @@ extension XCUIApplication {
         return "\(element.elementType.rawValue)|\(element.identifier)|\(element.label)"
     }
 
-    @MainActor private static func keepEvidence(_ issue: XCUIAccessibilityAuditIssue, of app: XCUIApplication, name: String) {
+    @MainActor private static func keepEvidence(_ issues: [XCUIAccessibilityAuditIssue], of app: XCUIApplication, name: String) {
         XCTContext.runActivity(named: name) { activity in
-            let text = XCTAttachment(string: issue.compactDescription + "\n" + issue.detailedDescription + "\n"
-                                     + (issue.element?.debugDescription ?? "No element supplied"))
+            let text = XCTAttachment(string: issues.map {
+                $0.compactDescription + "\n" + $0.detailedDescription + "\n" + auditKey($0)
+                    + "\n" + ($0.element?.debugDescription ?? "No element supplied")
+            }.joined(separator: "\n\n"))
             text.name = name
             text.lifetime = .keepAlways
             activity.add(text)
