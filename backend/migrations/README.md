@@ -61,6 +61,7 @@ refuses any file whose bytes differ from the manifest.
 | 60 | lio_memory_consent | `backend/migrations/0060_lio_memory_consent.sql` (append-only per-account record of consent to Lio memory suggestions, RLS by message scope, SELECT/INSERT only, ordered by trigger; #1970) |
 | 61 | trip_autosave | `backend/migrations/0061_trip_autosave.sql` (new tables only: per-version item origin lio/user with a monotonic user trigger, tombstones of items a person removed, database commit time of each accepted receipt with an autosave flag, the withdrawal mark of a Trip whose creating autosave was undone (ADR-0012 revision 1); RLS by Trip scope, SELECT/INSERT only, UPDATE/TRUNCATE refused, account cleanup deletes; #1994, ADR-0012) |
 | 62 | demo_invitation_extension | `backend/migrations/0062_demo_invitation_extension.sql` (raises the upper bound of the Demo invitation constraint `cj_demo_invitation_shape` from 2027-01-01 to 2027-02-01 00:00 Asia/Shanghai, the Demo end, same instant as `authorization_deadlines.json` `hk_demo`; every other part of the constraint unchanged; down refuses while an invitation ends after 2027-01-01) |
+| 63 | formal_signin | `backend/migrations/0063_formal_signin.sql` (formal sign-in, ADR-0011: account pool, identity bindings by provider HMAC, one-time nonce/email/link challenges, staged Apple revocation; worker-only LOGIN role `cj_signin_worker` with no business-table privilege and no DELETE, Hong Kong NOLOGIN until JT provisions it; `cj_demo_invitation_shape` also accepts operator-written pool accounts without an invitation digest, and the runtime may insert only rows with every Demo column NULL; account cleanup deletes identities/link codes and retires the pool row, retention deletes expired challenges and done revocations; #1883) |
 
 Domain SQL stays in each domain directory so tests and the chain use the same bytes.
 Changing a registered file requires updating its manifest sha256 in the same PR; once a
@@ -82,7 +83,8 @@ Known limits (decisions still open, not solved by this chain):
 - Runtime access goes through the local-only role `cj_m1_runtime` (v11 onward: minimal
   grants plus ENABLE/FORCE RLS per table) and, for the #26/#27 cleanup paths only, the
   local-only `cj_local_cleanup` role (v32); the operations console API path alone logs in as
-  the local-only `cj_ops_console` role (v58). None is a production provisioning decision.
+  the local-only `cj_ops_console` role (v58); the Demo signing worker alone logs in as the
+  local-only `cj_signin_worker` role for formal sign-in (v63). None is a production provisioning decision.
 - `down` files for versions 1–12 and 15 drop tables and their data unconditionally; later
   versions refuse to go down while data they introduced exists (ADR-0007). Use any down only on
   disposable databases; a rollback on a database holding user data needs explicit operator

@@ -2,7 +2,7 @@
 import { isCronOrSignedIn } from '@/lib/auth';
 import { tick } from '@/lib/engine';
 
-export const maxDuration = 300;
+export const maxDuration = 800;
 export const dynamic = 'force-dynamic';
 
 async function handle(request: Request) {

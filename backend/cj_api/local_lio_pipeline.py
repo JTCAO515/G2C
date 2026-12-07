@@ -14,6 +14,7 @@ from cj_place.models import Coordinate
 from cj_feasibility.rich_assembly import assemble,assemble_unconfirmed
 from cj_feasibility.rich_solver import Limits,Window
 from cj_agent.draft import DraftRejected
+from cj_draft.rich_replan import replan_view
 from cj_needs.domain import InvalidInput
 from cj_trip.domain import packed
 from cj_trip.rich_reasons import brief
@@ -84,7 +85,8 @@ def prepare_generation(host,worker,binding,view,*,locale,effective,prior_model_c
     prefix='p4-'+binding.run_id[:12]
     skeleton=parse_skeleton(raw.encode(),expected,id_prefix=prefix)
     current=host.current(binding)
-    retained=None if current is None else json.loads(current.trip.content)
+    # #2422: a plan-now on a saved Trip keeps only the traveler's own items; the rest is replanned.
+    retained=None if current is None else replan_view(json.loads(current.trip.content))
     require_start_not_inherited(constraints.unconfirmed,retained)
     size,resolution=admit_city_lookup(skeleton,projected,edges,calls,id_prefix=prefix,locale=locale,retained=retained,
         query=dict(query=effective['city'],normalized_name=None,province=None))
@@ -160,7 +162,7 @@ def compile_retrieved_plan(prepared,places,hotel_places,capture,*,checks,subject
         with bundle.source.hold_for_publication(binding):
             bundle.source.check(binding,capture)
             current=bundle.source.contexts[binding]
-            retained=None if current is None else json.loads(current.trip.content)
+            retained=None if current is None else replan_view(json.loads(current.trip.content))
             return compile_retrieved(prepared,places,hotel_places,checks=checks,subjects=subjects,
                 locale=locale,retained=retained)
     _,result=worker._step(binding,compile)

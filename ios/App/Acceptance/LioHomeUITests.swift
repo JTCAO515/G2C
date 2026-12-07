@@ -2688,7 +2688,8 @@ import CryptoKit
 
     /// #1747: with `G2CConsentEnabled` (Debug: `--lio-consent-preview`) the first page comes before anything else: three
     /// answers, none preselected; declining stays on the page and offers the policy and Leave; "keep AI processing off"
-    /// goes in with the AI features stopped (the notice shows, Send is disabled); Me → Privacy turns it back on.
+    /// goes in with the AI features stopped (the notice shows, Send is disabled); Me → Privacy turns it back on; turning
+    /// it off again (confirmed) stops the AI features once more and Privacy reads "off" back before it is turned on again.
     /// Without the flag no page appears.
     func testFirstLaunchConsentAndTheAIProcessingChoiceInBothLanguages() throws {
         continueAfterFailure = false
@@ -2763,6 +2764,40 @@ import CryptoKit
             app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
             XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
             XCTAssertFalse(app.descendants(matching: .any)["lio.consent.ai-off"].exists, "the notice is gone")
+
+            // Withdrawing (#1747 L1): confirm off, read the state back in Chat and in Privacy, then turn it on again.
+            let openPrivacy = {
+                app.tabBars.buttons[en ? "Me" : "我的"].tap()
+                if !toggle.waitForExistence(timeout: 2) {
+                    XCTAssertTrue(privacy.waitForExistence(timeout: 6))
+                    privacy.tap()
+                }
+                XCTAssertTrue(toggle.waitForExistence(timeout: 6))
+            }
+            openPrivacy()
+            toggle.tap()
+            let offAlert = app.alerts.firstMatch
+            XCTAssertTrue(offAlert.waitForExistence(timeout: 4))
+            XCTAssertTrue(offAlert.label.hasPrefix(en ? "Chat, trip planning, translation and the menu helper will stop"
+                                                      : "关闭后，聊天、行程规划、翻译和点餐会停用"), offAlert.label)
+            offAlert.buttons[en ? "Turn off AI processing" : "关闭 AI 处理"].tap()
+            expectation(for: NSPredicate(format: "label == %@", en ? "Turn on" : "开启"), evaluatedWith: toggle)
+            waitForExpectations(timeout: 6)
+            app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
+            XCTAssertTrue(off.waitForExistence(timeout: 6), "the notice is back after withdrawing")
+            XCTAssertFalse(app.buttons["lio.send"].isEnabled, "Send is stopped again")
+            let withdrawn = XCTAttachment(screenshot: app.screenshot()); withdrawn.name = "ai-withdrawn-\(language)"
+            withdrawn.lifetime = .keepAlways; add(withdrawn)
+            openPrivacy()
+            XCTAssertEqual(toggle.label, en ? "Turn on" : "开启", "Privacy reads the withdrawn state back")
+            toggle.tap()
+            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 4))
+            app.alerts.firstMatch.buttons[en ? "Turn on" : "开启"].tap()
+            expectation(for: NSPredicate(format: "label == %@", en ? "Turn off AI processing" : "关闭 AI 处理"), evaluatedWith: toggle)
+            waitForExpectations(timeout: 6)
+            app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
+            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
+            XCTAssertFalse(off.exists, "on again: the notice is gone")
         }
     }
 
@@ -2838,7 +2873,8 @@ import CryptoKit
 
     /// #1991: with `G2CAnswerRichEnabled` (Debug: `--lio-answer-rich-preview`, a fixture that sends nothing) the places an
     /// answer names are tappable words in either bubble. A tap opens a card in place (a popover, not a full screen) with
-    /// the names, the one-line intro and the buttons that can work; "See more" opens the place page.
+    /// the names, the one-line intro and the buttons that can work; "See more" opens the place page. The suite runs on
+    /// iOS 26 or later (#1894), where XCUITest exposes the place words as Link elements.
     func testPlaceWordsOpenACardInPlaceAndSeeMoreOpensThePlacePage() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {

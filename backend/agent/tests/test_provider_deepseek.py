@@ -47,13 +47,16 @@ def event(delta, finish=None, usage=None, model=DEEPSEEK_MODEL, rid='ds-original
                 choices=[dict(index=0, delta=delta, finish_reason=finish)], usage=usage)
 
 
-def install(monkeypatch, model, sent, *replies):
-    """Replace the socket with canned SSE. Each call takes the next reply and records the body."""
+def install(monkeypatch, model, sent, *replies, deadlines=None):
+    """Replace the socket with canned SSE. Each call takes the next reply and records the body (and any per-call
+    deadline that replaces the configured one)."""
     queue = list(replies)
+    deadlines = [] if deadlines is None else deadlines
 
     @contextmanager
-    def chunks(raw, guard, observation, guarded_connect=False):
+    def chunks(raw, guard, observation, guarded_connect=False, config=None):
         sent.append(json.loads(raw))
+        deadlines.append(None if config is None else config.timeout_seconds)
         assert guard() is True
         yield iter((_M4_REQUEST_SENT, queue.pop(0)))
     monkeypatch.setattr(model, '_chunks', chunks)

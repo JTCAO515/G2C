@@ -289,20 +289,18 @@ def _normalize_city_phrase(city,turns):
 _WHEN_WHERE=('start_date','start_time','start_timezone','start_place','end_date','end_time','end_timezone','end_place')
 # Anything that says an item is fixed, booked or timed keeps it out of the wish rule (red-line review of #2123: the shared FIXED words are
 # narrow, so 「已经订好票」「booked」 and a clock or date in the quote are added here; a larger set only drops fewer items).
-_FIXED_HINT=re.compile(r'订好|订了|买好|买了|订票|订位|订房|预订|预约|预定|已定|定好|锁定|固定|(?<!还没)(?<!没)(?<!未)(?<!不)确定|票|门票|'
-                       # #2124: arranged by someone else, a tour, a guide, a chartered car, a team event
-                       r'约好|说好|已安排|已经安排|已经安排好|安排好了|跟团|参团|团队|团建|团体|导游|领队|包车|接送|'
-                       r'reserv|booked|booking|ticket|confirmed|fixed|locked|arranged|tour group|group tour|guided|guide|charter|'
+_FIXED_HINT=re.compile(r'订好|订了|买好|买了|已定|定好|锁定|固定|'
+                       # #2124: arranged by someone else, a tour, a team event
+                       r'约好|说好|已安排|已经安排|已经安排好|安排好了|团队|团建|团体|'
+                       r'booked|confirmed|fixed|locked|arranged|tour group|group tour|'
                        # paid, signed up, a slot, a session, a meeting (red-line review of #2125)
-                       r'付款|付了|已付|交了|定金|订金|押金|paid|deposit|payment|报名|报了名|signed up|登记|名额|\bslot|讲解员|搞定|会议|meeting|'
+                       r'付了|已付|交了|定金|订金|押金|paid|deposit|报了名|signed up|名额|\bslot|搞定|会议|meeting|'
                        r'上午场|下午场|晚场|'
-                       # bought, paid, ordered, appointment, weekday and day words (third review round)
-                       r'付过|已支付|支付|买单|下单|订单|已约|约了|预留|订上|订到|买到|到手|核销|入场券|purchas|bought|\border|\bpass\b|appointment|scheduled|all set|'
-                       r'周[一二三四五六日天末]|星期|礼拜|周末|下周|本周|明天|后天|今天|today|tomorrow|weekend|'
+                       # bought, paid, ordered, appointment (third review round)
+                       r'付过|已支付|订单|已约|约了|预留|订上|订到|买到|到手|核销|入场券|purchas|bought|\bpass\b|scheduled|all set|'
                        # the word-only round (statement 2026-11-28: no number rule, a number would also keep 「2天」 of a whole-sentence quote)
-                       r'下个月|下月|明年|春节|国庆|元旦|中秋|五一|月底|今晚|傍晚|开馆|next month|christmas|new year|end of month|tonight|dawn|opening time|'
-                       r'已经确认|已确认|确认了|落实|敲定|定下来|办好|留了位|留好|留位|掏了钱|secured|settled|registered|enrolled|rsvp|got entry|on the list|invited|受邀|admission|comped|'
-                       r'monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|'
+                       r'开馆|opening time|'
+                       r'已经确认|已确认|确认了|落实|敲定|定下来|办好|留了位|留好|留位|掏了钱|secured|settled|registered|enrolled|rsvp|got entry|on the list|invited|受邀|comped|'
                        # a clock or a date written another way: 「at 9」「nine am」「12/1」「十二月一号」「Dec 1」
                        r'\bat\s+[0-9]{1,2}\b|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*(?:am|pm|a\.m\.|p\.m\.)|'
                        r'[0-9]{1,2}\s+in\s+the\s+(?:morning|afternoon|evening)|[0-9]{1,2}\s*/\s*[0-9]{1,2}\b|'
@@ -310,6 +308,62 @@ _FIXED_HINT=re.compile(r'订好|订了|买好|买了|订票|订位|订房|预订
                        r'[0-9]{1,2}\s*[:：点时]|[0-9]{1,2}\s*(?:am|pm)\b|[0-9]{4}[-/.][0-9]{1,2}[-/.][0-9]{1,2}|[0-9]{1,2}\s*月\s*[0-9]{1,2}\s*[日号]|'
                        # clocks spelled out: 「下午两点」「早上八点半」「十点」, noon, o'clock
                        r'[一二三四五六七八九十两]{1,3}\s*[点时]|\bnoon\b|midnight|o.?clock|中午|正午|午夜',re.I)
+# #2126 (red-line review of #2125, P2): the words below are also how a traveler ASKS for something. In a whole-sentence quote
+# 「需要预约吗」「能帮我订票吗」「要不要包车」「should I book tickets?」 kept a sightseeing wish and the plan stopped to ask about it.
+# They keep an item only from a clause that does not ask or request; the completion forms above (「已经订好」「booked」, a clock,
+# a date) keep it from anywhere, question or not, so a booking mentioned next to a question is still kept.
+_REQUEST_HINT=re.compile(r'订票|订位|订房|预订|预约|预定|(?<!还没)(?<!没)(?<!未)(?<!不)确定|票|门票|跟团|参团|导游|领队|讲解员|包车|接送|'
+                         r'付款|支付|买单|下单|报名|登记|reserv|booking|ticket|payment|appointment|charter|admission|guide',re.I)
+# Day and date words and `order`: these keep an item only from the item's own clause (a clause that names it), and only
+# when that clause does not ask; 「明天出发，第一天故宫」 says nothing fixed about 故宫. 「in order to」 is not an order.
+_CLAUSE_HINT=re.compile(r'周[一二三四五六日天末]|星期|礼拜|周末|下周|本周|明天|后天|今天|下个月|下月|明年|春节|国庆|元旦|中秋|五一|月底|今晚|傍晚|'
+                        r'today|tomorrow|weekend|next month|christmas|new year|end of month|tonight|dawn|'
+                        r'monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|'
+                        r'(?<!in )\border',re.I)
+# Only an unmistakable question or request makes a clause ask (#2126 item 1; narrowed after Opus reviews of #2400): a question
+# mark or 吗, a choice question (要不要, 能不能), or a request form glued to a booking verb (想预约, 订一下, 怎么买, and 帮我订 at
+# the start of the clause with no 的/了/过 after it; 不/没 想/需要 is a statement). A question word or a request word anywhere else
+# is left alone, so a statement such as 「导游会告诉我们在哪里集合」「导游现场帮我们买票」「接送需要提前确认」 keeps its item
+# exactly as on main. Requests outside these forms
+# (「建议包车去长城」「告诉我怎么订」) are kept as on main too: the conservative side.
+_BOOK=r'(?:预约|预订|预定|订|买|包车|跟团|参团|报名)'
+_ASKING=re.compile(r'吗|？|\?|要不要|需不需要|用不用|能不能|可不可以|该不该|'
+                   r'(?<![不没])(?:想|打算|需要)\s*(?:先|提前|去|再)?\s*(?:'+_BOOK+r'|(?:请|找)(?:个|一个|位|一位)?导游)|'
+                   r'(?:预约|预订|预定|订|买)一下(?![午子])|(?:怎么|如何|哪里|哪儿|在哪)\s*'+_BOOK+'|'
+                   r'^\s*(?:请|麻烦你?|你|您|能|可以|再|顺便|也|先)?\s*帮我们?\s*(?:'+_BOOK+r'|安排|找|请)(?![^，,。；;！!\n]*[的了过])|'
+                   r'^\s*(?:should|shall|do|does|can|could|would|will|is|are)\s+(?:i|we|you|they|it|there)\b|'
+                   r'\b(?:help me|can you|could you|can i|can we|do i need|do we need|should i|should we)\b|'
+                   r'\b(?:want to|wanna|would like to|need to|planning to|thinking of|please)\s+(?:book|reserve|buy|hire|order|arrange|join|'
+                   r'get\s+(?:(?:us|me)\s+)?(?:a|an|the|some|two|three|four|[0-9]+)?\s*(?:tickets?|guides?|tours?|reservations?|cars?|drivers?|transfers?|passes))\b',re.I)
+# A clause asks only through its own sentence: 「Our guide meets us at the gate. Should we bring passports?」 still keeps the guide.
+# Only for asking: which clause names the item stays as before, so 「Saturday. Palace Museum」 keeps its day.
+_SENTENCE=re.compile(r'(?<=\.)(?=\s+[A-Z])')
+
+
+def _asks(clause):
+    return _ASKING.search(clause) is not None
+
+
+# Not at a colon: 「周六：故宫」 is one clause, the day heads the item's own words.
+_CLAUSE_END=re.compile(r'(?<=[，,。；;！!？?\n])')
+
+
+def _fixed_hint(item):
+    """True when the item's quote or label says it is fixed, booked or timed: a completion form anywhere; a booking or payment
+    word in a clause that does not ask or request; a day word, `order` or `guide` in the item's own clause that does not ask."""
+    quote,label=str(item.get('quote')),str(item.get('label'))
+    if _FIXED_HINT.search(quote+' '+label):
+        return True
+    clauses=[clause for clause in _CLAUSE_END.split(quote)if clause.strip()]
+    name=re.sub(r'[（(][^）)]*[）)]','',label).strip().casefold()
+    own=[index for index,clause in enumerate(clauses)if name and name in clause.casefold()]or range(len(clauses))
+    for index,clause in enumerate([*clauses,label]):
+        for sentence in _SENTENCE.split(clause):
+            if _asks(sentence):
+                continue
+            if _REQUEST_HINT.search(sentence)or((index in own or index==len(clauses))and _CLAUSE_HINT.search(sentence)):
+                return True
+    return False
 
 
 def _booking_mark(item):
@@ -333,7 +387,7 @@ def fixed_items_structure(items):
         rows.append('%s|lock=%s|book=%s|when=%s|where=%s|detail=%d|q=%d|l=%d|mark=%d|hint=%d|unk=%d|unc=%d|wish=%d'%(
             item.get('kind'),{True:'T',False:'F',None:'N'}.get(item.get('locked'),'?'),_booking_mark(item),','.join(when)or'-',
             ','.join(where)or'-',len(item.get('detail_refs')or()),len(str(item.get('quote'))),len(str(item.get('label'))),
-            int(_FIXED_MARK.search(text)is not None),int(_FIXED_HINT.search(text)is not None),len(item.get('unknown_fields')or()),
+            int(_FIXED_MARK.search(text)is not None),int(_fixed_hint(item)),len(item.get('unknown_fields')or()),
             len(item.get('uncertain_fields')or{}),_drop_wish_items([dict(item)])))
     return rows
 
@@ -348,7 +402,7 @@ def _drop_wish_items(items):
         return (type(item)is dict and item.get('kind')=='intent' and item.get('locked')is not True and item.get('booking_status')is None and item.get('booking_evidence')is None
                 and not item.get('detail_refs')and all(item.get(key)is None for key in _WHEN_WHERE)
                 and not _FIXED_MARK.search(str(item.get('quote'))+' '+str(item.get('label')))
-                and not _FIXED_HINT.search(str(item.get('quote'))+' '+str(item.get('label'))))
+                and not _fixed_hint(item))
     kept=[item for item in items if not wish(item)]
     dropped=len(items)-len(kept)
     items[:]=kept

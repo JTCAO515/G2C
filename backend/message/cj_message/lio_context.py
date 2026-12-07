@@ -133,8 +133,8 @@ ANSWER_DETAIL = (
     'Practical questions such as transport, payment, internet, visas, food and etiquette: usually '
     '120–300 Chinese characters or 80–180 English words, with 3–6 numbered steps or bullet points '
     'when there is a procedure. Recommendations and comparisons: up to 500 characters or 300 words. '
-    'A day-by-day plan: one short section per day with morning, afternoon and evening, up to 1000 '
-    'characters or 600 words in total; for more than three days keep each day to two bullet lines. '
+    'A day-by-day plan: one short section per day with morning, afternoon and evening, up to 800 '
+    'characters or 500 words in total; for more than three days keep each day to two bullet lines. '
     'Use bold short headings, numbered steps and bullet lists when they make the answer easier to scan. '
     'Where it helps, name the metro line or station, the rough walking or ride time, and one or two '
     'practical tips such as passport reservations, a cash backup or busy hours. '
@@ -371,11 +371,18 @@ def _drop_save_button_sentences(text):
     return result if result else text
 
 
+def _shows_internal(text):
+    return bool(_INTERNAL_ANSWER.search(text) or _LABELLED_COORDINATES.search(text)
+                or any((abs(float(x)) <= 90 and abs(float(y)) <= 180)
+                       or (abs(float(x)) <= 180 and abs(float(y)) <= 90)
+                       for x, y in _COORDINATE_PAIR.findall(text)))
+
+
 def display_answer(text, locale):
-    if (_INTERNAL_ANSWER.search(text) or _LABELLED_COORDINATES.search(text)
-            or any((abs(float(x)) <= 90 and abs(float(y)) <= 180)
-                   or (abs(float(x)) <= 180 and abs(float(y)) <= 90)
-                   for x, y in _COORDINATE_PAIR.findall(text))):
+    # #1483: a supplier host glued to an internal token ("restapi.amap.comrun_id") hid the token from the word
+    # boundary checks, and rewriting the host to a word kept it hidden ("the service providerrun_id"). Check
+    # again with every host cut out as a word break, and once more on the text that would be shown.
+    if _shows_internal(text) or _shows_internal(_TECHNICAL_ADDRESS.sub(' ', text)):
         return None
     chinese = locale == 'zh'
     text = _TECHNICAL_ADDRESS.sub('服务方' if chinese else 'the service provider', text)
@@ -383,7 +390,8 @@ def display_answer(text, locale):
     text = _MEMORY_CLAIM_ZH.sub('我了解了', text)
     text = _MEMORY_CLAIM_EN.sub('I understand', text)
     text = _drop_save_button_sentences(text)
-    return text.replace('查询', '查看').replace('核实', '确认')
+    text = text.replace('查询', '查看').replace('核实', '确认')
+    return None if _shows_internal(text) else text
 
 
 @dataclass(frozen=True)

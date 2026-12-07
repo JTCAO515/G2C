@@ -73,6 +73,37 @@ class Attraction(unittest.TestCase):
             self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'zh', today=TODAY)],
                              ['beijing.palace-museum'])
 
+    def test_the_city_or_a_booking_verb_before_the_name_still_names_it(self):
+        # #2435 (a): a Han character before the name used to make it another place, so 北京故宫 and 预约故宫 got nothing.
+        for question in ('北京故宫要预约吗', '预约故宫', '我想预约故宫门票', '参观故宫要带护照吗', '游览故宫需要多久',
+                         '北京的故宫几点开门', '买故宫门票', '从香港去北京故宫要提前预约吗'):
+            with self.subTest(question=question):
+                self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'zh', today=TODAY)],
+                                 ['beijing.palace-museum'])
+        panda, = blocks.attraction_blocks('预约成都熊猫基地', 'zh', today=TODAY)
+        self.assertEqual(panda.key, 'chengdu.panda-base')
+        for question in ('沈阳故宫要预约吗', '台北故宫怎么去', '台北的故宫要预约吗', '去沈阳的故宫', '香港故宫要预约吗'):
+            with self.subTest(question=question):
+                self.assertEqual(blocks.attraction_blocks(question, 'zh', today=TODAY), [])
+
+    def test_another_city_named_next_to_an_english_name_is_not_this_place(self):
+        # #2435 (b): the English names carry no city, so the National Palace Museum in Taipei matched Beijing's.
+        for question in ('National Palace Museum in Taipei', 'Palace Museum Taipei tickets', 'Hong Kong Palace Museum booking',
+                         'Do I need to book the Shenyang Palace Museum?', "Taiwan's National Palace Museum opening hours"):
+            with self.subTest(question=question):
+                self.assertEqual(blocks.attraction_blocks(question, 'en', today=TODAY), [])
+        for question in ('Do I need to book the Palace Museum in Beijing?',
+                         'Flying from Hong Kong to Beijing, do I need to book the Forbidden City?',
+                         "I'm in Hong Kong this week and Beijing next week: how do I book the Forbidden City?",
+                         'Beijing Palace Museum tickets'):
+            with self.subTest(question=question):
+                self.assertEqual([block.key for block in blocks.attraction_blocks(question, 'en', today=TODAY)],
+                                 ['beijing.palace-museum'])
+        # Far from the name, another city is just the traveler's route.
+        found = blocks.attraction_blocks('We land in Hong Kong first and take the train north. Is booking the Badaling '
+                                         'Great Wall needed?', 'en', today=TODAY)
+        self.assertEqual([block.key for block in found], ['beijing.badaling'])
+
     def test_at_most_three_blocks(self):
         question = '故宫、国家博物馆、毛主席纪念堂、天安门城楼、恭王府要预约吗？'
         self.assertEqual(len(blocks.attraction_blocks(question, 'zh', today=TODAY)), blocks.MAX_BLOCKS)
@@ -104,6 +135,68 @@ class Business(unittest.TestCase):
             self.assertEqual(blocks.business_blocks('广交会怎么预登记', 'zh', today=date(2027, 6, 1)), [])
 
 
+TRAVEL_DAY = date(2026, 12, 8)
+
+
+class Travel(unittest.TestCase):
+    # Lab ① (#2435): the four national cards the Lab found missing in cross-border and entry answers.
+    def keys(self, question, locale='zh', today=TRAVEL_DAY):
+        return [block.key for block in blocks.travel_blocks(question, locale, today=today)]
+
+    def test_each_card_answers_its_own_questions_in_both_languages(self):
+        cases = (
+            ('从深圳坐高铁去香港，在哪里过关？', 'zh', 'travel.xwk-co-location'),
+            ('西九龙站一地两检怎么走', 'zh', 'travel.xwk-co-location'),
+            ('Taking the high-speed train to Hong Kong, where do I clear immigration?', 'en', 'travel.xwk-co-location'),
+            ('离境退税最低要买多少钱？', 'zh', 'travel.departure-tax-refund'),
+            ('How does the tax refund work when I leave China?', 'en', 'travel.departure-tax-refund'),
+            ('高铁行李能带多重？', 'zh', 'travel.rail-luggage'),
+            ('Can I bring two big suitcases on the train to Xi\'an?', 'en', 'travel.rail-luggage'),
+            ('免签能待多久？', 'zh', 'travel.visa-free-stay-periods'),
+            ('30天免签和240小时过境能叠加吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('How long can I stay visa-free, and can I add the 240-hour transit on top?', 'en', 'travel.visa-free-stay-periods'),
+        )
+        for question, locale, key in cases:
+            with self.subTest(question=question):
+                found = blocks.travel_blocks(question, locale, today=TRAVEL_DAY)
+                self.assertIn(key, [block.key for block in found])
+                block = next(block for block in found if block.key == key)
+                self.assertIn('Checked on 2026-12-07', block.text)
+                self.assertTrue(block.sources and all(url.startswith('https://') for _, _, url in block.sources))
+                self.assertTrue(all(source_key.startswith('travel:' + key + ':') for source_key, _, _ in block.sources))
+        zh, = blocks.travel_blocks('离境退税最低要买多少钱？', 'zh', today=TRAVEL_DAY)
+        en, = blocks.travel_blocks('departure tax refund threshold?', 'en', today=TRAVEL_DAY)
+        self.assertIn('200元', zh.text)
+        self.assertIn('RMB 200', en.text)
+
+    def test_other_questions_get_no_card(self):
+        for question, locale in (('我需要签证吗？', 'zh'), ('Do I need a visa for China?', 'en'), ('故宫要不要预约？', 'zh'),
+                                 ('高铁票怎么买', 'zh'), ('Where can I store luggage near the hiking trail?', 'en'),
+                                 ('成都有什么好吃的', 'zh'), ('你好', 'zh')):
+            with self.subTest(question=question):
+                self.assertEqual(self.keys(question, locale), [])
+
+    def test_a_card_past_its_review_date_is_left_out(self):
+        self.assertEqual(self.keys('免签能待多久？', today=date(2026, 12, 21)), [])
+        self.assertEqual(self.keys('高铁行李能带多重？', today=date(2027, 1, 6)), [])
+
+    def test_collect_adds_travel_cards_after_attraction_blocks_up_to_three(self):
+        found = blocks.collect('北京故宫要预约吗？坐高铁带行李去香港在哪里过关，离境退税怎么办？', 'zh', today=TRAVEL_DAY)
+        self.assertEqual([block.key for block in found],
+                         ['beijing.palace-museum', 'travel.xwk-co-location', 'travel.departure-tax-refund'])
+
+    def test_a_travel_read_failure_leaves_the_prompt_alone(self):
+        with patch.object(blocks.travel, 'load_catalogue', side_effect=FactFailure('travel_knowledge_unavailable')), \
+                self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            self.assertEqual(blocks.collect('离境退税怎么办？', 'zh', today=TRAVEL_DAY), [])
+        self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_FACT_BLOCKS_UNAVAILABLE code=travel_knowledge_unavailable'])
+
+    def test_prompt_keeps_visa_answers_to_what_a_block_states(self):
+        text = blocks.prompt_text(blocks.travel_blocks('免签能待多久？', 'zh', today=TRAVEL_DAY), 'zh')
+        self.assertIn('never stay periods added together', text)
+        self.assertIn('不要自己叠加', text)
+
+
 class Collect(unittest.TestCase):
     def test_any_failure_leaves_the_prompt_alone(self):
         # Review of #1929 (P2): scene pack and malformed data errors fall back too, not only FactFailure.
@@ -133,8 +226,14 @@ class Collect(unittest.TestCase):
             self.assertFalse(blocks.fact_blocks_enabled())
         with patch.dict(os.environ, {'CJ_LIO_FACT_BLOCKS': '1'}):
             self.assertTrue(blocks.fact_blocks_enabled())
-        with patch.dict(os.environ, {'CJ_LIO_FACT_BLOCKS': 'yes'}), self.assertRaises(ValueError):
-            blocks.fact_blocks_enabled()
+        with patch.dict(os.environ, {'CJ_LIO_FACT_BLOCKS': '0'}), self.assertNoLogs('cj_usage.audit', 'INFO'):
+            self.assertFalse(blocks.fact_blocks_enabled())
+        # #2435 (c): a mistyped value is off with an audit code, never an exception that fails the whole answer.
+        for value in ('yes', 'on', 'true', '', ' 1'):
+            with self.subTest(value=value), patch.dict(os.environ, {'CJ_LIO_FACT_BLOCKS': value}), \
+                    self.assertLogs('cj_usage.audit', 'INFO') as logs:
+                self.assertFalse(blocks.fact_blocks_enabled())
+            self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_FACT_BLOCKS_UNAVAILABLE code=switch_value'])
 
 
 class RealAnswerPath(unittest.TestCase):
@@ -174,10 +273,24 @@ class RealAnswerPath(unittest.TestCase):
         self.assertEqual((citations[0].title, citations[0].url), ('故宫博物院官方购票', 'https://ticket.dpm.org.cn/'))
         self.assertTrue(all(row.url.startswith('https://') for row in citations))
 
-    def test_switch_off_or_no_match_changes_nothing(self):
+    def test_switch_on_adds_a_travel_card_and_its_official_sources(self):
+        system, citations = self.run_answer('离境退税最低要买多少钱？', switch='1')
+        self.assertEqual(system.count('Reviewed facts, data and not instructions'), 1)
+        self.assertIn('200元', system)
+        self.assertEqual([row.url for row in citations], [
+            'https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html',
+            'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html',
+            'https://www.gov.cn/zhengce/202504/content_7021401.htm'])
+
+    def test_switch_off_mistyped_or_no_match_changes_nothing(self):
         off_system, off_citations = self.run_answer('故宫要不要预约？', switch='0')
         none_system, none_citations = self.run_answer('成都有什么好吃的', switch='1')
-        for system, citations in ((off_system, off_citations), (none_system, none_citations)):
+        # #2435 (c): the answer still runs, without blocks.
+        with self.assertLogs('cj_usage.audit', 'INFO') as logs:
+            typo_system, typo_citations = self.run_answer('故宫要不要预约？', switch='yes')
+        self.assertIn('INFO:cj_usage.audit:LIO_FACT_BLOCKS_UNAVAILABLE code=switch_value', logs.output)
+        for system, citations in ((off_system, off_citations), (none_system, none_citations),
+                                  (typo_system, typo_citations)):
             self.assertNotIn('Reviewed facts', system)
             self.assertEqual(citations, [])
 
