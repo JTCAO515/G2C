@@ -6,7 +6,7 @@
     {
       "id": "pl_bj_aolinpike",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_aolinpike",
         "city": "beijing",
@@ -22,7 +22,7 @@
         "aliases_en": [
           "Olympic Green"
         ],
-        "address_zh": null,
+        "address_zh": "北京市朝阳区北辰东路15号",
         "address_en": null,
         "district_zh": "朝阳区",
         "nearest_metro": null,
@@ -56,7 +56,8 @@
         "intro_long_zh": "步行看鸟巢与水立方的外观。比较体育场交错的钢构与游泳中心的泡泡形立面。",
         "intro_long_en": "See the Bird's Nest and Water Cube from the Olympic Green. Compare the stadium's woven steel exterior with the aquatic center's rounded, bubble-like facade.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -100,6 +101,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q912817",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "15",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -180,7 +187,7 @@
     {
       "id": "pl_bj_badachu",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_badachu",
         "city": "beijing",
@@ -190,7 +197,7 @@
         "name_en": "Badachu Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市石景山区八大处路3号",
         "address_en": null,
         "district_zh": "石景山区",
         "nearest_metro": null,
@@ -202,7 +209,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -223,7 +231,8 @@
         "intro_long_zh": "京西山坡上分布多处寺院。坡度会随线路改变，先看低处寺院，再决定登高距离。",
         "intro_long_en": "Temple courtyards sit at different heights on western Beijing's hills. Start at the lower temples and choose how far to climb.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -242,7 +251,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_badaling",
@@ -929,7 +944,7 @@
     {
       "id": "pl_bj_beihai",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_beihai",
         "city": "beijing",
@@ -946,7 +961,7 @@
           "Beihai gongyuan",
           "Běihǎi Gōngyuán"
         ],
-        "address_zh": null,
+        "address_zh": "北京市西城区文津街1号",
         "address_en": null,
         "district_zh": "西城区",
         "nearest_metro": null,
@@ -980,7 +995,8 @@
         "intro_long_zh": "隔湖看北海白塔与琼华岛。先从岸边看白塔倒影，再换到更近的角度欣赏岛上的建筑。",
         "intro_long_en": "See Beihai's white dagoba above the lake. Start on the shore for the island's outline and reflection, then approach for a closer look at its buildings.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -1030,6 +1046,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q133650",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -1274,7 +1296,7 @@
     {
       "id": "pl_bj_beijing_qiche",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_beijing_qiche",
         "city": "beijing",
@@ -1284,7 +1306,7 @@
         "name_en": "Beijing Auto Museum",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市丰台区南四环西路126号",
         "address_en": null,
         "district_zh": "丰台区",
         "nearest_metro": null,
@@ -1296,7 +1318,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -1317,7 +1340,8 @@
         "intro_long_zh": "从不同年代的车辆看汽车技术与设计。先选自己想看的车型或技术，再决定展层参观顺序。",
         "intro_long_en": "Vehicles from several eras illustrate changes in design and engineering. Choose an era or type of vehicle before deciding which floors to visit.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -1336,7 +1360,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "126",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_beijing_shiyuan",
@@ -2688,7 +2718,7 @@
     {
       "id": "pl_bj_chaoyang_gongyuan",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_chaoyang_gongyuan",
         "city": "beijing",
@@ -2698,7 +2728,7 @@
         "name_en": "Chaoyang Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市朝阳区朝阳公园南路1号",
         "address_en": null,
         "district_zh": "朝阳区",
         "nearest_metro": null,
@@ -2710,7 +2740,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -2731,7 +2762,8 @@
         "intro_long_zh": "城区东北一大片水边绿地。按想走的距离选入口，在湖边或林荫道折返即可。",
         "intro_long_en": "A broad area of waterfront parkland lies in northeastern Beijing. Pick an entrance for the length of walk you want and turn back by the lake.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -2750,7 +2782,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_chenji_luzhu",
@@ -3257,7 +3295,7 @@
     {
       "id": "pl_bj_dajuesi",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_dajuesi",
         "city": "beijing",
@@ -3267,7 +3305,7 @@
         "name_en": "Dajue Temple",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市海淀区苏家坨镇大觉寺路9号",
         "address_en": null,
         "district_zh": "海淀区",
         "nearest_metro": null,
@@ -3279,7 +3317,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -3300,7 +3339,8 @@
         "intro_long_zh": "京西山脚的古寺以树木和院落见长。可先走低处庭院，雨天留意石阶。",
         "intro_long_en": "Old trees and courtyards frame a temple at the foot of the hills. Start with the lower courts and watch for slippery steps after rain.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -3319,7 +3359,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "9",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_dashilan",
@@ -7468,7 +7514,7 @@
     {
       "id": "pl_bj_haiyangguan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_haiyangguan",
         "city": "beijing",
@@ -7509,10 +7555,11 @@
         },
         "intro_short_zh": "从鱼群到海洋动物安排室内半天",
         "intro_short_en": "See fish and other aquatic animals indoors.",
-        "intro_long_zh": "从鱼群到海洋动物安排室内半天。按同行小朋友的兴趣挑展区，想看演出时预留转场时间。",
-        "intro_long_en": "See fish and other aquatic animals indoors. Pick a few areas based on children's interests and leave time to change halls if you are attending a presentation.",
+        "intro_long_zh": "从鱼群到海洋动物安排室内半天。按同行小朋友的兴趣挑展区，并留出往返时间。",
+        "intro_long_en": "See fish and other aquatic animals indoors. Pick a few areas based on children's interests and allow time to get there and back.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -7531,7 +7578,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "137",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_hangkong",
@@ -8974,7 +9027,7 @@
     {
       "id": "pl_bj_huanghuacheng",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_huanghuacheng",
         "city": "beijing",
@@ -8984,7 +9037,7 @@
         "name_en": "Huanghuacheng Lakeside Great Wall",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市怀柔区九渡河镇西水峪村16号",
         "address_en": null,
         "district_zh": "怀柔区",
         "nearest_metro": null,
@@ -8996,7 +9049,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -9017,7 +9071,8 @@
         "intro_long_zh": "山脊的城墙在水库边折向湖湾。可选湖边一段先走，登墙或高处步道按允许路线安排。",
         "intro_long_en": "The Great Wall follows ridges beside a reservoir. Start beside the reservoir and use the routes marked open for higher sections.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -9036,7 +9091,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_huanlegu",
@@ -10419,7 +10480,7 @@
     {
       "id": "pl_bj_kongmiao_guozijian",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_kongmiao_guozijian",
         "city": "beijing",
@@ -10465,7 +10526,8 @@
         "intro_long_zh": "把孔庙和国子监放在一起看。石碑与礼仪殿堂在一侧，古代学府的院落在另一侧。",
         "intro_long_en": "Pair the Confucius Temple with the Imperial College. Stone inscriptions help tell the temple's story, while adjacent courtyards show how a historic school was organized.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -10491,6 +10553,16 @@
           "lang": "zh",
           "url": "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
           "kind": "discovery"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "13",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        },
+        {
+          "number": "15",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -11367,7 +11439,7 @@
     {
       "id": "pl_bj_longtan",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_longtan",
         "city": "beijing",
@@ -11377,7 +11449,7 @@
         "name_en": "Longtan Park, Beijing",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市东城区龙潭路16号",
         "address_en": null,
         "district_zh": "东城区",
         "nearest_metro": null,
@@ -11389,7 +11461,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -11410,7 +11483,8 @@
         "intro_long_zh": "东城水面较开阔的环湖公园。挑一段岸边走就能看水上桥亭，适合排行程的休息段。",
         "intro_long_en": "A spacious lake makes for an easy park walk in Dongcheng. A short shoreline walk passes waterside bridges and pavilions.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -11429,7 +11503,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_lugouqiao",
@@ -11990,7 +12070,7 @@
     {
       "id": "pl_bj_mingchengqiang",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_mingchengqiang",
         "city": "beijing",
@@ -12033,10 +12113,11 @@
         },
         "intro_short_zh": "沿明城墙遗址看旧城防轮廓",
         "intro_short_en": "Trace a surviving stretch of Beijing's Ming city wall.",
-        "intro_long_zh": "沿明城墙遗址看旧城防轮廓。残存的墙段与东南角楼相接，适合观察城墙转角的尺度。",
-        "intro_long_en": "Trace a surviving stretch of Beijing's Ming city wall. Follow the brick wall toward the southeastern corner tower to see how the fortifications turned at the edge of the old city.",
+        "intro_long_zh": "沿明城墙遗址看旧城防轮廓。残存的墙段适合观察城墙的尺度。",
+        "intro_long_en": "Trace a surviving stretch of Beijing's Ming city wall. The remaining wall is a good place to see the scale of the old city's fortifications.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -12062,6 +12143,12 @@
           "lang": "en",
           "url": "https://en.wikipedia.org/wiki/Beijing_Ming_City_Wall_Ruins_Park",
           "kind": "manual"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "9",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -12709,7 +12796,7 @@
     {
       "id": "pl_bj_nanhai_elu",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_nanhai_elu",
         "city": "beijing",
@@ -12719,7 +12806,7 @@
         "name_en": "Beijing Nanhaizi Milu Deer Park Museum",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市大兴区南海子麋鹿苑",
         "address_en": null,
         "district_zh": "大兴区",
         "nearest_metro": null,
@@ -12731,7 +12818,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -12752,7 +12840,8 @@
         "intro_long_zh": "在大兴湿地环境里了解麋鹿保护。沿公开路线远观动物，给观察与往返交通留出时间。",
         "intro_long_en": "Wetland paths introduce deer conservation in Daxing. Watch animals from public paths and allow time to travel to Daxing.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": null
       },
       "external_signals": [],
       "location": null,
@@ -13653,7 +13742,7 @@
     {
       "id": "pl_bj_qianmen",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_qianmen",
         "city": "beijing",
@@ -13668,7 +13757,7 @@
         "aliases_en": [
           "Qianmen Dajie Pedestrian Street"
         ],
-        "address_zh": "北京市东城区珠市口东大街与珠市口西大街交叉口北50 米",
+        "address_zh": "北京市东城区珠市口东大街与珠市口西大街交叉口北50米",
         "address_en": null,
         "district_zh": "东城区",
         "nearest_metro": null,
@@ -13699,10 +13788,11 @@
         },
         "intro_short_zh": "沿前门大街看老字号和街道立面",
         "intro_short_en": "Walk Qianmen Street for old shopfronts and Beijing lanes.",
-        "intro_long_zh": "沿前门大街看老字号和街道立面。从正阳门方向往南走，可把主街与两侧胡同接成一段短漫步。",
-        "intro_long_en": "Walk Qianmen Street for old shopfronts and Beijing lanes. Start near Zhengyangmen and head south, taking a short detour into the lanes off the main street.",
+        "intro_long_zh": "沿前门大街看街道立面。可把主街与两侧胡同接成一段短漫步。",
+        "intro_long_en": "Walk Qianmen Street for its street frontages. Join the main street and the lanes off it into a short stroll.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": null
       },
       "external_signals": [],
       "location": null,
@@ -17569,7 +17659,7 @@
     {
       "id": "pl_bj_simatai",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_simatai",
         "city": "beijing",
@@ -17615,10 +17705,11 @@
         },
         "intro_short_zh": "看司马台城墙贴着陡坡延伸",
         "intro_short_en": "Watch the Simatai Great Wall follow steep ridgelines.",
-        "intro_long_zh": "看司马台城墙贴着陡坡延伸。山脊上的敌楼彼此呼应，适合观察这一段长城与地形的关系。",
-        "intro_long_en": "Watch the Simatai Great Wall follow steep ridgelines. Look from tower to tower to see how the wall threads the high points of the terrain.",
+        "intro_long_zh": "看司马台城墙贴着陡坡延伸。适合观察这一段长城与地形的关系。",
+        "intro_long_en": "Watch the Simatai Great Wall follow steep ridgelines. A good place to see how this stretch of wall meets the terrain.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": null
       },
       "external_signals": [],
       "location": null,
@@ -18272,7 +18363,7 @@
     {
       "id": "pl_bj_taoranting",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_taoranting",
         "city": "beijing",
@@ -18282,7 +18373,7 @@
         "name_en": "Taoranting Park",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市西城区太平街19号",
         "address_en": null,
         "district_zh": "西城区",
         "nearest_metro": null,
@@ -18294,7 +18385,8 @@
         },
         "official_url": null,
         "sources": [
-          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html"
+          "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -18315,7 +18407,8 @@
         "intro_long_zh": "亭榭布局在湖面和园路之间。可以先沿岸线行走，再选开放的园内亭廊看布局。",
         "intro_long_en": "Pavilions sit between the lake and garden paths. Follow the shoreline before choosing a pavilion or covered path to explore.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -18334,7 +18427,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "19",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_tiananmen_guangchang",
@@ -18431,7 +18530,7 @@
     {
       "id": "pl_bj_tiantan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_tiantan",
         "city": "beijing",
@@ -18449,7 +18548,7 @@
         "aliases_en": [
           "Imperial temple of heaven"
         ],
-        "address_zh": null,
+        "address_zh": "北京市东城区天坛内东里7号",
         "address_en": null,
         "district_zh": "东城区",
         "nearest_metro": null,
@@ -18485,7 +18584,8 @@
         "intro_long_zh": "在祈年殿看层层蓝瓦圆顶。把祈年殿与圜丘放在同一条路线，留意两处台基和空间尺度的差异。",
         "intro_long_en": "See the Temple of Heaven's tiers of blue roof tiles. Pair the Hall of Prayer for Good Harvests with the Circular Mound to see how differently the two ritual spaces are laid out.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -18541,6 +18641,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q125445",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "7",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -20766,7 +20872,7 @@
     {
       "id": "pl_bj_yiheyuan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_yiheyuan",
         "city": "beijing",
@@ -20820,7 +20926,8 @@
         "intro_long_zh": "沿昆明湖看皇家园林的山水布局。从湖岸望向万寿山，再到长廊近看彩画和木构。",
         "intro_long_en": "Follow Kunming Lake through a former imperial garden. Look up to Longevity Hill from the waterfront, then see the painted beams of the Long Corridor up close.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -20882,6 +20989,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q4132",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "23",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -21155,7 +21268,7 @@
     {
       "id": "pl_bj_yuanboyuan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_yuanboyuan",
         "city": "beijing",
@@ -21204,7 +21317,8 @@
         "intro_long_zh": "在园博园比较不同地方的园林做法。可从几个风格不同的展园入手，留意水、石和建筑怎么组合。",
         "intro_long_en": "Compare regional garden designs at the Beijing Garden Expo Park. Choose a few display gardens and see how each uses water, stone and small buildings.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -21243,12 +21357,18 @@
           "url": "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
           "kind": "discovery"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "15",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
       ]
     },
     {
       "id": "pl_bj_yuanlin_bowuguan",
       "source_file": "C1/beijing-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_yuanlin_bowuguan",
         "city": "beijing",
@@ -21258,7 +21378,7 @@
         "name_en": "Museum of Chinese Gardens and Landscape Architecture",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "北京市丰台区射击场路15号",
         "address_en": null,
         "district_zh": "丰台区",
         "nearest_metro": null,
@@ -21271,7 +21391,8 @@
         "official_url": "https://www.gardensmuseum.cn/web/cgzn",
         "sources": [
           "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
-          "https://www.gardensmuseum.cn/web/cgzn"
+          "https://www.gardensmuseum.cn/web/cgzn",
+          "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -21292,7 +21413,8 @@
         "intro_long_zh": "室内展陈和室外园子便于对照观看。看完一种传统布局后，可以在开放园地里寻找相似的窗、廊与水面。",
         "intro_long_en": "Indoor displays complement outdoor gardens. After seeing the models, look for related features in an open garden.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -21311,12 +21433,18 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "15",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_yuanmingyuan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_yuanmingyuan",
         "city": "beijing",
@@ -21376,7 +21504,8 @@
         "intro_long_zh": "在圆明园从湖岸走到宫苑遗址。把水面、园路和西洋楼的残石结合起来看，比只到一个拍照点更能理解园址。",
         "intro_long_en": "Walk from lakes to palace ruins at the Old Summer Palace. The broad paths and water give a sense of the old grounds before the remains of the Western Mansions come into view.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -21480,6 +21609,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q907894",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "28",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -21685,7 +21820,7 @@
     {
       "id": "pl_bj_yuyuantan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_yuyuantan",
         "city": "beijing",
@@ -21732,10 +21867,11 @@
         },
         "intro_short_zh": "沿玉渊潭湖岸散步看水面与树影",
         "intro_short_en": "Walk lakeside paths at Yuyuantan Park.",
-        "intro_long_zh": "沿玉渊潭湖岸散步看水面与树影。春天可把樱花作为一站，其余季节可沿湖慢走。",
-        "intro_long_en": "Walk lakeside paths at Yuyuantan Park. Come for the cherry trees in spring or take a quieter walk around the water in another season.",
+        "intro_long_zh": "沿玉渊潭湖岸散步看水面与树影。可沿湖慢走，按当时人流选一小段。",
+        "intro_long_en": "Walk lakeside paths at Yuyuantan Park. Take a slow walk around the water and pick a short stretch to suit the crowds.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -21779,6 +21915,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q12011122",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "10",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -22259,7 +22401,7 @@
     {
       "id": "pl_bj_zhongshan_gongyuan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_zhongshan_gongyuan",
         "city": "beijing",
@@ -22307,7 +22449,8 @@
         "intro_long_zh": "从中山公园古树走到社稷坛。这座园林适合与中轴线景点连走，既能看祭坛，也有林荫可以停留。",
         "intro_long_en": "See old trees and a ritual altar at Zhongshan Park. Combine a walk under the trees with a look at the Altar of Land and Grain near the central axis.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -22340,12 +22483,18 @@
           "url": "https://en.wikipedia.org/wiki/Zhongshan_Park_(Beijing)",
           "kind": "manual"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "4",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
       ]
     },
     {
       "id": "pl_bj_zhongyang_dianshita",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_zhongyang_dianshita",
         "city": "beijing",
@@ -22393,10 +22542,11 @@
         },
         "intro_short_zh": "从高处找北京西部的城市轮廓",
         "intro_short_en": "Look across western Beijing from the Central Radio and TV Tower.",
-        "intro_long_zh": "从高处找北京西部的城市轮廓。展望方向不同，看到的湖面和街区布局也不同。",
-        "intro_long_en": "Look across western Beijing from the Central Radio and TV Tower. Compare the lake and the built-up blocks from different sides of the tower when visibility is good.",
+        "intro_long_zh": "从高处找北京西部的城市轮廓。出发前先确认当天是否开放登塔。",
+        "intro_long_en": "Look across western Beijing from the Central Radio and TV Tower. Check before you go whether the tower is open to visitors that day.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -22447,12 +22597,18 @@
           "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%A4%AE%E5%BB%A3%E6%92%AD%E9%9B%BB%E8%A6%96%E5%A1%94?redirect=no",
           "kind": "published_traditional"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "11",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
       ]
     },
     {
       "id": "pl_bj_zhoukoudian",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_zhoukoudian",
         "city": "beijing",
@@ -22500,10 +22656,11 @@
         },
         "intro_short_zh": "到周口店从遗址认识史前北京",
         "intro_short_en": "Explore early human history at Zhoukoudian.",
-        "intro_long_zh": "到周口店从遗址认识史前北京。在遗址与展馆之间对照，理解洞穴地层为什么能留下古人类线索。",
-        "intro_long_en": "Explore early human history at Zhoukoudian. Use the site and its exhibits together to see how cave deposits preserve clues about people and animals.",
+        "intro_long_zh": "到周口店从遗址认识史前北京。适合先了解遗址，再决定看哪些展示。",
+        "intro_long_en": "Explore early human history at Zhoukoudian. Start with the site, then decide which exhibits to see.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -22553,6 +22710,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q499552",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -22738,7 +22901,7 @@
     {
       "id": "pl_bj_zizhuyuan",
       "source_file": "C1/beijing.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_bj_zizhuyuan",
         "city": "beijing",
@@ -22788,7 +22951,8 @@
         "intro_long_zh": "在紫竹院沿水散步看竹林。竹径与湖岸彼此交错，可按当时人流随意选择一小段走。",
         "intro_long_en": "Follow bamboo-lined paths by the water at Zizhuyuan. Choose a short loop between bamboo groves and lakeside paths at your own pace.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -22832,6 +22996,12 @@
           "lang": "en",
           "url": "https://en.wikipedia.org/wiki/Zizhuyuan?redirect=no",
           "kind": "redirect"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "35",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
