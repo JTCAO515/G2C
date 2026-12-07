@@ -6,7 +6,11 @@ whole plan stopped. With the switch on and the account named in CJ_LIO_FIXED_PAR
 own: a complete one stays a locked arrangement exactly as before; an incomplete or unbindable one is NOT put into the saved itinerary
 (nothing is invented, nothing is dropped silently) and the answer ends with one fixed question naming it in the traveler's own words.
 
-The list is required (not set, empty or unreadable: off for everybody), the same as the autosave list.
+The list is required (not set, empty or unreadable: off for everybody), the same as the autosave list. The exact value `all`
+(#2510, coordinator 12-08: the App still sends LIO-message.2, so real travelers hit this path) turns it on for every signed-in
+account. It must be written out: a missing, empty or broken list still means off. A release before this change reads `all` as an
+unreadable list (off for everybody, one LIO_FIXED_PARTIAL_SAVE_SUBJECTS_UNREADABLE warning per planning turn; it does not refuse
+start-up).
 """
 import json
 import logging
@@ -15,6 +19,7 @@ import re
 
 SWITCH = 'CJ_LIO_FIXED_PARTIAL_SAVE'
 SUBJECTS = 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON'
+EVERYONE = 'all'   # the list's one non-JSON value: every signed-in account (#2510)
 MAX_NAMES = 8   # every incomplete item is named; with more than this the plan is not saved partially (nameable() is False)
 MAX_NAME_CHARS = 60   # names are shown whole (never cut: a cut could hide a booked arrangement); longer: no partial save
 _audit = logging.getLogger('cj_usage.audit')
@@ -30,6 +35,8 @@ def partial_save_enabled(scope):
     raw = os.environ.get(SUBJECTS)
     if raw is None or not raw.strip():
         return False
+    if raw == EVERYONE:
+        return True
     try:
         subjects = json.loads(raw)
         if type(subjects) is not list or len(set(subjects)) != len(subjects) or any(type(s) is not str or not s for s in subjects):
