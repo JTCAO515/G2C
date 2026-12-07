@@ -7,7 +7,9 @@ is enabled; --real refuses before reading credentials. Interrupted work is queri
 by its original identity and never automatically resent.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing, contextmanager, nullcontext
+import contextvars
 from functools import cache
 import json
 import os
@@ -79,9 +81,71 @@ def scopes(database, auth_dir):
     for subject in sorted(invited_subjects(auth_dir)):
         scope = scope_for(ISSUER, subject)
         with database.connect(scope) as conn:
-            if conn.execute('SELECT 1 FROM cj_message_delivery WHERE NOT acknowledged LIMIT 1').fetchone():
+            if conn.execute(PENDING_QUERY).fetchone():
                 result.append(scope)
     return result
+
+
+PENDING_QUERY = 'SELECT 1 FROM cj_message_delivery WHERE NOT acknowledged LIMIT 1'
+SCAN_CONNECTIONS = 6
+RECENT_SCOPES = 16
+
+
+def _pending(database, scope):
+    with database.connect(scope) as conn:
+        return conn.execute(PENDING_QUERY).fetchone() is not None
+
+
+class DeliveryScan:
+    """Find the scopes with pending deliveries faster, for a worker woken by delivery notifications (#2486).
+
+    `scopes` checks every invited account one after another; with a couple of hundred accounts that alone is about
+    0.5 s before the first pick-up, which is most of the delay #2239's notification was meant to remove. This is
+    used only with CJ_WORKER_DELIVERY_NOTIFY=1 (the entrypoint makes one only when it has a listener); without it
+    the worker keeps `scopes` exactly as before.
+
+    - Accounts are checked on up to SCAN_CONNECTIONS connections at once, taken from the worker's own bounded pool,
+      so the process never holds more physical connections than its pool already allows. Without a pool (local
+      runs) the check stays one account at a time.
+    - After `woken()` (the idle wait ended on a notification), the next pass first checks only the accounts that had
+      pending deliveries recently in this process. If any of them has one, that pass picks those up without checking
+      everybody else; the pass after it is a full check, because a pass with work never ends in a notified wait.
+      Otherwise it falls through to the full check.
+    - What counts as recent lives only in this object (worker memory): it is not sent in any notification and not
+      stored anywhere. The notification itself still carries nothing.
+    The result is in the same order as `scopes` (sorted by subject)."""
+
+    def __init__(self, width=SCAN_CONNECTIONS, keep=RECENT_SCOPES):
+        self.width, self.keep = width, keep
+        self._recent, self._woken = [], False
+
+    def woken(self):
+        self._woken = True
+
+    def pending(self, database, auth_dir):
+        invited = [scope_for(ISSUER, subject) for subject in sorted(invited_subjects(auth_dir))]
+        pool = getattr(database, 'pool_max_size', None)
+        width = 1 if pool is None else max(1, min(self.width, pool))
+        woken, self._woken = self._woken, False
+        if woken:
+            recent = set(self._recent)
+            found = self._check(database, [scope for scope in invited if scope in recent], width)
+            if found:
+                return self._remember(found)
+        return self._remember(self._check(database, invited, width))
+
+    def _check(self, database, candidates, width):
+        if width == 1 or len(candidates) < 2:
+            return [scope for scope in candidates if _pending(database, scope)]
+        # Each check runs in a copy of the caller's context, as worker_concurrency.run_scopes does.
+        with ThreadPoolExecutor(max_workers=min(width, len(candidates)), thread_name_prefix='cj-scan') as pool:
+            futures = [pool.submit(contextvars.copy_context().run, _pending, database, scope) for scope in candidates]
+            flags = [future.result() for future in futures]
+        return [scope for scope, flag in zip(candidates, flags) if flag]
+
+    def _remember(self, found):
+        self._recent = (found + [scope for scope in self._recent if scope not in found])[:self.keep]
+        return found
 
 
 class InvitedProvider:
@@ -391,7 +455,7 @@ def _worker_for_scope(database,model,auth_dir,scope,checker, *, memory_configura
                                        registrations_for_run=runtime_registrations_for_run,exit_observer_for_run=runtime_exit_observer_for_run)))
 
 
-def run_once(database, model, auth_dir, *, memory_configuration=None,memory_configuration_for_scope=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,background_jobs=None,formal_memory_configuration=None,real_services=None,account_admission=False,hk_beta_b_run_credential=False,hk_assembly_scopes=frozenset(),hk_assembly_run_credential_scopes=frozenset(),hk_demo_scopes=frozenset(),lio_confirmation=None,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation):
+def run_once(database, model, auth_dir, *, memory_configuration=None,memory_configuration_for_scope=None,tools_configuration=None,draft_profile=None,place_draft_configuration=None,background_jobs=None,formal_memory_configuration=None,real_services=None,account_admission=False,hk_beta_b_run_credential=False,hk_assembly_scopes=frozenset(),hk_assembly_run_credential_scopes=frozenset(),hk_demo_scopes=frozenset(),lio_confirmation=None,runtime_registrations_for_run=None,runtime_reflection=None,runtime_exit_observer_for_run=None,lio_generation_factory=_lio_generation,delivery_scan=None):
     if memory_configuration_for_scope is not None and (memory_configuration is not None or formal_memory_configuration is not None):
         raise ValueError('select one explicit Memory configuration source')
     if runtime_registrations_for_run is not None and (tools_configuration is None or real_services is None):
@@ -412,7 +476,7 @@ def run_once(database, model, auth_dir, *, memory_configuration=None,memory_conf
         formal_memory_configuration=configuration(formal_memory_configuration)
         if not database.travel_context or not database.trip_context or database.edit_configuration is not None:
             raise CompositionUnavailable('explicit formal/travel worker required, separate from scoped edit')
-    pending_scopes=scopes(database,auth_dir)
+    pending_scopes=scopes(database,auth_dir) if delivery_scan is None else delivery_scan.pending(database,auth_dir)
     if not pending_scopes and background_jobs is None: return []
     if database.run_context is None:
         raise CompositionUnavailable('explicit run context required before execution')

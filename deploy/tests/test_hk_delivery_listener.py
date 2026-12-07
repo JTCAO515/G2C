@@ -191,8 +191,11 @@ def test_a_stop_request_ends_the_wait_between_slices():
 class EndLoop(Exception):pass
 
 
-def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True):
-    """One _worker_loop pass with fakes; returns how it waited afterwards."""
+def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True, waited=None, scans=None):
+    """One _worker_loop pass with fakes; returns how it waited afterwards.
+
+    With ``waited``, the idle wait ends that way and the loop stops at the next pass; ``scans`` collects the
+    delivery_scan each run_once got."""
     from cj_api import rejected_intake_capture
     events = []
 
@@ -208,7 +211,15 @@ def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True):
         def __init__(self, conninfo):events.append(('listener', conninfo))
 
     def idle_wait(listener, pause, *, beat, stop):
-        events.append(('idle_wait', pause, beat is entrypoint._beat_ready, stop()));raise EndLoop()
+        events.append(('idle_wait', pause, beat is entrypoint._beat_ready, stop()))
+        if waited is None:raise EndLoop()
+        return waited
+
+    def run_once(*a, **kw):
+        if scans is not None:
+            scans.append(kw['delivery_scan'])
+            if len(scans) > 1:raise EndLoop()
+        return outcomes
 
     if switch is None:monkeypatch.delenv('CJ_WORKER_DELIVERY_NOTIFY', raising=False)
     else:monkeypatch.setenv('CJ_WORKER_DELIVERY_NOTIFY', switch)
@@ -221,7 +232,7 @@ def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True):
     monkeypatch.setattr(entrypoint.time, 'sleep', lambda seconds: (events.append(('sleep', seconds)), (_ for _ in ()).throw(EndLoop()))[1])
     monkeypatch.setattr(dl, 'DeliveryListener', FakeListener)
     monkeypatch.setattr(dl, 'idle_wait', idle_wait)
-    monkeypatch.setattr(entrypoint.run_worker, 'run_once', lambda *a, **kw: outcomes)
+    monkeypatch.setattr(entrypoint.run_worker, 'run_once', run_once)
     runtime = SimpleNamespace(auth='auth', assembly_subjects=frozenset(), demo_subjects=frozenset(),
                               assembly_run_credential_subjects=frozenset(), memory_runtime=None)
     database = (SimpleNamespace(conninfo={'host': '/run/g2c-pg', 'user': 'cj_m1_runtime'}) if conninfo else
@@ -290,3 +301,23 @@ def test_worker_loop_without_connection_details_alerts_once_instead_of_staying_s
     # sleep (no refusal to start), but says so once.
     assert run_loop(monkeypatch, tmp_path, switch=switch, outcomes=[], conninfo=False) == [('sleep', 1)]
     assert capsys.readouterr().err.count('ALERT delivery_listener_unavailable') == (1 if alerted else 0)
+
+
+@pytest.mark.parametrize('switch', [None, '0'])
+def test_worker_loop_off_keeps_the_old_scan(monkeypatch, tmp_path, switch):
+    # #2486: without the switch run_once gets no delivery scan, so it checks accounts exactly as before.
+    scans = []
+    run_loop(monkeypatch, tmp_path, switch=switch, outcomes=[], scans=scans)
+    assert scans == [None]
+
+
+@pytest.mark.parametrize('waited, woken', [('notified', True), ('fallback', False), ('failed', False),
+                                           ('fresh', False), ('paced', False), ('stop', False)])
+def test_worker_loop_on_checks_recent_accounts_first_only_after_a_notification(monkeypatch, tmp_path, waited, woken):
+    scans = []
+    events = run_loop(monkeypatch, tmp_path, switch='1', outcomes=[], waited=waited, scans=scans)
+    assert [name for name, *_ in events] == ['listener', 'idle_wait']
+    scan, again = scans
+    assert type(scan) is entrypoint.run_worker.DeliveryScan and again is scan   # one scan for the worker's life
+    assert scan._woken is woken
+
