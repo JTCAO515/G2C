@@ -437,6 +437,8 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
         if target>=60:assert 'from_version' not in checkpoint.verified(marker)
         if target>=59:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_ops_console'").fetchall()==[(False,)]
+        if target>=demo_schema.SIGNIN_SCHEMA:
+            assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'").fetchall()==[(False,)]
     print(f'PASS original schema{target} rollback/export/latest/release/marker interruptions reconciled without replay')
 
 
