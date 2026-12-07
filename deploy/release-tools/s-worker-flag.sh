@@ -62,10 +62,13 @@
 # CJ_LIO_ARRIVAL_BUTTON (#1595, coordinator 12-07; not on yet): the Arrival Mode button under entry/landing answers.
 #   `set CJ_LIO_ARRIVAL_BUTTON=on` / `unset CJ_LIO_ARRIVAL_BUTTON <sha256|unchecked>`, worker.env only, one recreate each.
 #   Only `on` is written: the reader takes only off/on and reads it after the answer is made (worker.py, no try), so a
-#   wrong value would fail entry answers alone and quietly. Never in common.env or api.env (#2466: a LIO_SWITCHES name
-#   there makes the loader refuse to start); `set` refuses while either file holds the name. The image must register it
-#   (bdbb25ca, LIO_SWITCHES, worker only); 86effffb and older do not, so rollback-check counts it in worker.env, api.env
-#   and common.env. No order with any other key; `lab-off` leaves it. Turn it on only after the App build with
+#   wrong value would fail entry answers alone and quietly. Never in common.env (#2466: a LIO_SWITCHES name already in
+#   the environment makes the loader refuse to start) or api.env (the API does not read it, and an image older than
+#   bdbb25ca refuses it there); `set` refuses while either file holds the name. The image must register it (first in
+#   bdbb25ca, LIO_SWITCHES, worker only); every image older than bdbb25ca (8c80b542 of step 16 included) does not, so
+#   rollback-check counts it in worker.env, api.env and common.env. rollback-check does not know the target image, so
+#   it refuses while the line is there even when the target registers it: unset it before every image rollback or
+#   quick-restore. No order with any other key; `lab-off` leaves it. Turn it on only after the App build with
 #   G2CArrivalModeEnabled is out and the rollback target registers it (#1595 comment 7486696403).
 # usage: s-worker-flag.sh set KEY=on                       (the three Lio switches and the two memory switches)
 #        s-worker-flag.sh set CJ_LIO_PLAN_MEMORY=on --unset CJ_LIO_TRIP_AUTOSAVE
@@ -229,7 +232,7 @@ if mode=='rollback-check':
     print(json.dumps(dict(sha256=digest(raw),present=present,rollback_ready=ready,
                           older_than_d3422fb3_also_needs_removed={k:count(raw,k) for k in (PROVIDER,SECRET)}),sort_keys=True))
     if not ready:raise SystemExit('a name newer than 86effffb is still in worker.env, api.env or common.env: unset '+MAX+', then '+PROMPT+
-                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1')
+                                  ', and '+FACT+' (this script, worker.env) and '+ARRIVAL+' (this script, worker.env) before rolling back to 86effffb or 7c355eb1 ('+ARRIVAL+': to any image older than bdbb25ca)')
     sys.exit(0)
 # One api/worker change at a time: the same lock as s-common-flag.sh, which also recreates the worker.
 lockfile=open(str(R/'probes/common-flag.lock'),'a')
@@ -242,7 +245,7 @@ for k in KEYS+(AUTOSAVE,):assert count(raw,k)<=1,'a switch appears twice in work
 touched=LABOFF if mode=='lab-off' else (key,AUTOSAVE) if pair else (key,)
 for k in touched:assert k.encode() not in names(COMMON.read_bytes()),'key is in common.env; the worker would refuse to start'
 if mode=='set' and key==ARRIVAL:
-    # #1595: worker only (unset is never refused for this, so it can always be undone). In api.env it is not this script's to remove, and the api loader would refuse it (#2466).
+    # #1595: worker only (unset is never refused for this, so it can always be undone). In api.env it is not this script's to remove; the API does not read it and an image older than bdbb25ca refuses it there.
     assert ARRIVAL.encode() not in names((R/'api.env').read_bytes()),ARRIVAL+' is in api.env: it belongs in worker.env only; nothing written'
 if mode=='set' and key==PROVIDER:
     # s-step67 ②/③: the key JT wrote, exactly once, and neither name anywhere the loader would refuse (names only).
