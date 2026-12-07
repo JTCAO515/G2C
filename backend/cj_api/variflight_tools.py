@@ -25,6 +25,7 @@ MAX_FLIGHTS = 100
 PROTOCOLS = ('2025-11-25', '2025-06-18', '2025-03-26')
 SESSION = re.compile(r'[\x21-\x7e]{1,256}')
 NUMBER = r'[A-Z0-9]{2,3}[0-9]{1,4}[A-Z]?'
+IATA_NUMBER = re.compile(r'[A-Z0-9]{2}[0-9]{1,4}[A-Z]?')
 AIRPORT = r'[A-Z]{3}'
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
 # #1657: English carrier names by IATA airline code, for when VariFlight gives none or only Chinese.
@@ -194,8 +195,10 @@ def _flight(row):
             # #1651 review P3-1: getFlightList's `airlineName` is often Chinese; never pass that off as English.
             if not field.endswith('_en') or text.isascii():
                 result[field] = text
-    # Only translate a carrier the supplier named: a row with no airline name stays without one.
-    if 'airline_name_zh' in result and 'airline_name_en' not in result and identifier[:2] in AIRLINES_EN:
+    # Only translate a carrier the supplier named: a row with no airline name stays without one. Only a two-character
+    # (IATA) prefix is looked up; an ICAO-style three-letter one (KNA, CES, ...) is never cut down to a guess.
+    if ('airline_name_zh' in result and 'airline_name_en' not in result and IATA_NUMBER.fullmatch(identifier)
+            and identifier[:2] in AIRLINES_EN):
         result['airline_name_en'] = AIRLINES_EN[identifier[:2]]
     return result
 
