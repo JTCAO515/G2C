@@ -241,3 +241,204 @@ def test_plan3status_is_status_after_plan3_with_the_same_one_foreign_argument():
     assert "status=lambda:status(plan3() if packet.get('plan_first') else None)" in SOURCE
     readme = (Path(__file__).resolve().parents[2] / 'deploy/release-tools/README.md').read_text()
     assert '`s60-lio-smoke.py $R plan3status lio-dialogue-<' in readme
+
+
+# s-step68 step 2 (api: CJ_LIO_ANSWER_RICH=on and CJ_LIO_TRIP_AUTOSAVE unset): richpre before the switch, richpost after it.
+# pre keeps only the sha256 and length of @88's v2 timeline read without accepts; post reads it again and compares the bytes.
+# Both phases check the accepts answers (rich.1 200; rich.2, a comma list and a repeated parameter 400) and that the rich.1
+# page carries no trip_receipt key anywhere.
+from hashlib import sha256
+from urllib.parse import urlencode
+from uuid import uuid4
+
+RICH1 = 'LIO-answer-rich.1'
+ANSWER = '秘密回答正文'
+ROW = dict(message_id='m1', status='completed', text='外国游客怎么用支付宝', answer=ANSWER, sources=[])
+QUERIES = ['?accepts=LIO-answer-rich.1', '?accepts=LIO-answer-rich.2', '?accepts=LIO-answer-followups.1%2CLIO-answer-rich.1',
+           '?accepts=LIO-answer-rich.1&accepts=LIO-answer-rich.1']
+
+
+def page(rows):
+    return json.dumps(dict(version='LIO-timeline.2', conversation_id=OWN, messages=rows, next_before=None),
+                      ensure_ascii=False).encode()
+
+
+def rich_with(capsys, phase, plain, *, codes=None, rich_page=None, expect=None):
+    functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
+    calls, sent = [], []
+    plain = list(plain)
+    codes = dict({QUERIES[0]: 200}, **(codes or {}))
+
+    def timeline_raw(query):
+        calls.append(query)
+        if query == '':
+            item = plain.pop(0)
+            return item if isinstance(item, tuple) else (200, item)
+        code = codes.get(query, 400)
+        return code, (rich_page if rich_page is not None else page([dict(ROW)])) if code == 200 else b''
+
+    def post(route, body):
+        sent.append((route, body))
+        return dict(version='LIO-message-receipt.2', conversation_id=OWN, message_id=body['message_id'])
+
+    namespace = dict(json=json, sha256=sha256, urlencode=urlencode, uuid4=uuid4, timeline_raw=timeline_raw, post=post,
+                     settle=lambda conversation, message, v=2: sent.append(('settle', conversation, message, v)) or dict(ROW),
+                     packet=dict(credential='bearer-secret', **({} if expect is None else dict(expect=expect))))
+    exec(compile(ast.Module(body=[functions['has_key'], functions['rich']], type_ignores=[]), 's60-rich', 'exec'), namespace)
+    code = None
+    try:
+        namespace['rich'](phase)
+    except SystemExit as exit_:
+        code = exit_.code
+    out = capsys.readouterr().out
+    assert ANSWER not in out and 'bearer-secret' not in out and OWN not in out and 'cccc' not in out
+    return code, [json.loads(line) for line in out.splitlines()], calls, sent
+
+
+def test_richpre_seeds_the_empty_default_conversation_once_and_keeps_only_the_digest(capsys):
+    full = page([dict(ROW)])
+    code, rows, calls, sent = rich_with(capsys, 'pre', [page([]), full])
+    assert code is None and rows[-1] == dict(kind='rich_pre', status='PASS', seeded=True, rows=1,
+                                             sha256=sha256(full).hexdigest(), bytes=len(full))
+    # one ordinary question to the default conversation: neither conversation field, then wait for it to settle
+    (route, body), settled = sent
+    assert route == '/v2/lio/messages' and set(body) == {'version', 'message_id', 'text', 'locale'}
+    assert body['version'] == 'LIO-message.2' and settled == ('settle', OWN, body['message_id'], 2)
+    assert calls == ['', ''] + QUERIES
+    assert dict(kind='rich_accepts', status='PASS', codes={'rich.1': 200, 'rich.2': 400, 'comma': 400, 'repeated': 400}) in rows
+    assert dict(kind='rich_receipt', status='PASS', trip_receipt=False, rows_with_rich=0) in rows
+
+
+def test_richpre_does_not_send_when_the_default_conversation_already_has_rows(capsys):
+    full = page([dict(ROW), dict(ROW, message_id='m2', status='failed', answer=None)])
+    code, rows, calls, sent = rich_with(capsys, 'pre', [full])
+    assert code is None and sent == [] and calls == [''] + QUERIES
+    assert rows[-1] == dict(kind='rich_pre', status='PASS', seeded=False, rows=2, sha256=sha256(full).hexdigest(), bytes=len(full))
+
+
+@pytest.mark.parametrize('plain', [
+    [page([dict(ROW, status='answering')])], [page([dict(ROW, status='sending')])], [page([]), page([])],
+    [(400, b'')], [(503, b'')], [(200, b'[]')]])
+def test_richpre_fails_without_a_settled_row_to_compare(capsys, plain):
+    code, rows, _, _ = rich_with(capsys, 'pre', plain)
+    assert code == 3 and rows[-1]['kind'] == 'rich_pre' and rows[-1]['status'] == 'FAIL'
+
+
+@pytest.mark.parametrize('codes', [{QUERIES[0]: 400}, {QUERIES[1]: 200}, {QUERIES[2]: 200}, {QUERIES[3]: 200}, {QUERIES[1]: 500}])
+@pytest.mark.parametrize('phase', ['pre', 'post'])
+def test_rich_fails_unless_rich1_is_200_and_the_other_three_are_400(capsys, codes, phase):
+    full = page([dict(ROW)])
+    expect = dict(sha256=sha256(full).hexdigest(), bytes=len(full))
+    code, rows, _, _ = rich_with(capsys, phase, [full], codes=codes, expect=expect)
+    assert code == 3 and rows[-1]['status'] == 'FAIL'
+    assert next(row for row in rows if row['kind'] == 'rich_accepts')['status'] == 'FAIL'
+
+
+@pytest.mark.parametrize('rich', [
+    dict(version=RICH1, trip_receipt=dict(state='saved')),
+    dict(version=RICH1, cards=[dict(kind='x', data=dict(trip_receipt=None))])])
+@pytest.mark.parametrize('phase', ['pre', 'post'])
+def test_rich_fails_when_the_rich1_page_carries_trip_receipt_anywhere(capsys, rich, phase):
+    full = page([dict(ROW)])
+    expect = dict(sha256=sha256(full).hexdigest(), bytes=len(full))
+    code, rows, _, _ = rich_with(capsys, phase, [full], rich_page=page([dict(ROW, rich=rich)]), expect=expect)
+    assert code == 3 and rows[-1]['status'] == 'FAIL'
+    assert dict(kind='rich_receipt', status='FAIL', trip_receipt=True, rows_with_rich=1) in rows
+
+
+def test_rich_does_not_mistake_the_words_in_an_answer_for_the_key(capsys):
+    full = page([dict(ROW)])
+    code, rows, _, _ = rich_with(capsys, 'pre', [full], rich_page=page([dict(ROW, answer='trip_receipt 是字段名')]))
+    assert code is None and rows[-1]['status'] == 'PASS'
+
+
+def test_richpost_passes_on_the_same_bytes_with_rich_on_and_sends_nothing(capsys):
+    full = page([dict(ROW)])
+    rich_page = page([dict(ROW, rich=dict(version=RICH1, entities=[dict(id='e1')]))])
+    code, rows, calls, sent = rich_with(capsys, 'post', [full], rich_page=rich_page,
+                                        expect=dict(sha256=sha256(full).hexdigest(), bytes=len(full)))
+    assert code is None and sent == [] and calls == [''] + QUERIES
+    assert rows[-1] == dict(kind='rich_post', status='PASS', same_bytes=True, rows=1, sha256=sha256(full).hexdigest(), bytes=len(full))
+    assert dict(kind='rich_receipt', status='PASS', trip_receipt=False, rows_with_rich=1) in rows
+
+
+@pytest.mark.parametrize('after', [
+    page([dict(ROW, answer='秘密回答正文。')]), page([dict(ROW, answer='秘密回答正文', followups=dict(chips=[]))]),
+    page([dict(ROW, answer='秘密回答正X')])])
+def test_richpost_fails_when_one_byte_differs(capsys, after):
+    before = page([dict(ROW)])
+    code, rows, _, _ = rich_with(capsys, 'post', [after], expect=dict(sha256=sha256(before).hexdigest(), bytes=len(before)))
+    assert code == 3 and rows[-1]['kind'] == 'rich_post' and rows[-1]['status'] == 'FAIL' and rows[-1]['same_bytes'] is False
+
+
+def test_richpost_fails_when_the_plain_read_is_not_200(capsys):
+    code, rows, _, _ = rich_with(capsys, 'post', [(503, b'')], expect=dict(sha256=sha256(b'').hexdigest(), bytes=0))
+    assert code == 3 and rows[-1]['status'] == 'FAIL'
+
+
+def test_timeline_raw_returns_the_exact_bytes_and_every_status_without_following_redirects(monkeypatch):
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    import deploy.hk.server_smoke as server_smoke
+    from deploy.hk.server_smoke import SmokeResult
+    seen = []
+    body = '{"b": "字节",  "a": 1}'.encode()
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            seen.append((self.path, self.headers.get('Authorization')))
+            code = 200 if self.path.endswith('ok') else 302 if self.path.endswith('moved') else 400
+            self.send_response(code)
+            if code == 302:
+                self.send_header('Location', '/v2/lio/timeline?ok')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(('127.0.0.1', 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    monkeypatch.setattr(server_smoke, 'ORIGIN', 'http://127.0.0.1:%d' % server.server_port)
+    functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
+    namespace = dict(left=lambda: 500, packet=dict(credential='bearer-secret'), SmokeResult=SmokeResult)
+    exec(compile(ast.Module(body=[functions['timeline_raw']], type_ignores=[]), 's60-raw', 'exec'), namespace)
+    try:
+        assert namespace['timeline_raw']('?ok') == (200, body)
+        assert namespace['timeline_raw']('?bad') == (400, b'')
+        assert namespace['timeline_raw']('?moved') == (302, b'')
+    finally:
+        server.shutdown()
+    assert seen == [(f'/v2/lio/timeline?{q}', 'Bearer bearer-secret') for q in ('ok', 'bad', 'moved')]
+    monkeypatch.setattr(server_smoke, 'ORIGIN', 'http://127.0.0.1:%d' % server.server_port)
+    server.server_close()
+    with pytest.raises(SmokeResult):
+        namespace['timeline_raw']('?ok')
+
+
+def smoke_module():
+    import runpy
+    return runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s60-lio-smoke.py'))
+
+
+def test_richpost_takes_the_digest_only_from_a_passing_richpre_evidence_file():
+    digest = smoke_module()['pre_digest']
+    good = dict(kind='rich_pre', status='PASS', seeded=False, rows=1, sha256='a' * 64, bytes=120)
+    lines = [json.dumps(dict(kind='rich_accepts', status='PASS')), json.dumps(good)]
+    assert digest(('\n'.join(lines) + '\n').encode()) == dict(sha256='a' * 64, bytes=120)
+    for bad in (dict(good, status='FAIL'), dict(good, kind='rich_post'), dict(good, sha256='A' * 64), dict(good, sha256='a' * 63),
+                dict(good, bytes=0), dict(good, bytes='120'), dict(good, bytes=True)):
+        with pytest.raises((AssertionError, KeyError, ValueError)):
+            digest((json.dumps(bad) + '\n').encode())
+    with pytest.raises((AssertionError, KeyError, ValueError, IndexError)):
+        digest(b'')
+
+
+def test_rich_modes_take_no_argument_and_keep_the_pinned_checks():
+    assert "rich=feature if feature in ('richpre','richpost') else None" in SOURCE
+    assert "if rich:feature=rich" in SOURCE
+    assert "extra['expect']=pre_digest(private(STATE/(run+'-s60lio12-richpre.stdout')))" in SOURCE
+    assert "richpre=lambda:rich('pre'),richpost=lambda:rich('post')" in SOURCE
+    readme = (Path(__file__).resolve().parents[2] / 'deploy/release-tools/README.md').read_text()
+    assert '`s60-lio-smoke.py $R richpre`' in readme and '`s60-lio-smoke.py $R richpost`' in readme
