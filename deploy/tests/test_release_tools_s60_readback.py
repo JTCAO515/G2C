@@ -263,16 +263,18 @@ def page(rows):
                       ensure_ascii=False).encode()
 
 
-def rich_with(capsys, phase, plain, *, codes=None, rich_page=None, expect=None):
+def rich_with(capsys, phase, plain, *, codes=None, rich_page=None, expect=None, slept=None):
+    import types
     functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
     calls, sent = [], []
     plain = list(plain)
+    slept = [] if slept is None else slept
     codes = dict({QUERIES[0]: 200}, **(codes or {}))
 
     def timeline_raw(query):
         calls.append(query)
         if query == '':
-            item = plain.pop(0)
+            item = plain.pop(0) if len(plain) > 1 else plain[0]   # the last read repeats
             return item if isinstance(item, tuple) else (200, item)
         code = codes.get(query, 400)
         return code, (rich_page if rich_page is not None else page([dict(ROW)])) if code == 200 else b''
@@ -282,6 +284,7 @@ def rich_with(capsys, phase, plain, *, codes=None, rich_page=None, expect=None):
         return dict(version='LIO-message-receipt.2', conversation_id=OWN, message_id=body['message_id'])
 
     namespace = dict(json=json, sha256=sha256, urlencode=urlencode, uuid4=uuid4, timeline_raw=timeline_raw, post=post,
+                     time=types.SimpleNamespace(sleep=slept.append),
                      settle=lambda conversation, message, v=2: sent.append(('settle', conversation, message, v)) or dict(ROW),
                      packet=dict(credential='bearer-secret', **({} if expect is None else dict(expect=expect))))
     exec(compile(ast.Module(body=[functions['has_key'], functions['rich']], type_ignores=[]), 's60-rich', 'exec'), namespace)
@@ -297,14 +300,16 @@ def rich_with(capsys, phase, plain, *, codes=None, rich_page=None, expect=None):
 
 def test_richpre_seeds_the_empty_default_conversation_once_and_keeps_only_the_digest(capsys):
     full = page([dict(ROW)])
-    code, rows, calls, sent = rich_with(capsys, 'pre', [page([]), full])
-    assert code is None and rows[-1] == dict(kind='rich_pre', status='PASS', seeded=True, rows=1,
-                                             sha256=sha256(full).hexdigest(), bytes=len(full))
+    slept = []
+    code, rows, calls, sent = rich_with(capsys, 'pre', [page([]), full, full], slept=slept)
+    assert code is None and rows[-1] == dict(kind='rich_pre', status='PASS', seeded=True, stable=True, rows=1,
+                                             rows_with_memory=0, sha256=sha256(full).hexdigest(), bytes=len(full))
+    assert slept == [15]
     # one ordinary question to the default conversation: neither conversation field, then wait for it to settle
     (route, body), settled = sent
     assert route == '/v2/lio/messages' and set(body) == {'version', 'message_id', 'text', 'locale'}
     assert body['version'] == 'LIO-message.2' and settled == ('settle', OWN, body['message_id'], 2)
-    assert calls == ['', ''] + QUERIES
+    assert calls == ['', '', ''] + QUERIES
     assert dict(kind='rich_accepts', status='PASS', codes={'rich.1': 200, 'rich.2': 400, 'comma': 400, 'repeated': 400}) in rows
     assert dict(kind='rich_receipt', status='PASS', trip_receipt=False, rows_with_rich=0) in rows
 
@@ -312,8 +317,9 @@ def test_richpre_seeds_the_empty_default_conversation_once_and_keeps_only_the_di
 def test_richpre_does_not_send_when_the_default_conversation_already_has_rows(capsys):
     full = page([dict(ROW), dict(ROW, message_id='m2', status='failed', answer=None)])
     code, rows, calls, sent = rich_with(capsys, 'pre', [full])
-    assert code is None and sent == [] and calls == [''] + QUERIES
-    assert rows[-1] == dict(kind='rich_pre', status='PASS', seeded=False, rows=2, sha256=sha256(full).hexdigest(), bytes=len(full))
+    assert code is None and sent == [] and calls == ['', ''] + QUERIES
+    assert rows[-1] == dict(kind='rich_pre', status='PASS', seeded=False, stable=True, rows=2, rows_with_memory=0,
+                            sha256=sha256(full).hexdigest(), bytes=len(full))
 
 
 @pytest.mark.parametrize('plain', [
@@ -355,10 +361,12 @@ def test_rich_does_not_mistake_the_words_in_an_answer_for_the_key(capsys):
 def test_richpost_passes_on_the_same_bytes_with_rich_on_and_sends_nothing(capsys):
     full = page([dict(ROW)])
     rich_page = page([dict(ROW, rich=dict(version=RICH1, entities=[dict(id='e1')]))])
-    code, rows, calls, sent = rich_with(capsys, 'post', [full], rich_page=rich_page,
+    slept = []
+    code, rows, calls, sent = rich_with(capsys, 'post', [full], rich_page=rich_page, slept=slept,
                                         expect=dict(sha256=sha256(full).hexdigest(), bytes=len(full)))
-    assert code is None and sent == [] and calls == [''] + QUERIES
-    assert rows[-1] == dict(kind='rich_post', status='PASS', same_bytes=True, rows=1, sha256=sha256(full).hexdigest(), bytes=len(full))
+    assert code is None and sent == [] and calls == [''] + QUERIES and slept == []
+    assert rows[-1] == dict(kind='rich_post', status='PASS', same_bytes=True, rows=1, rows_with_memory=0,
+                            sha256=sha256(full).hexdigest(), bytes=len(full))
     assert dict(kind='rich_receipt', status='PASS', trip_receipt=False, rows_with_rich=1) in rows
 
 
@@ -369,6 +377,25 @@ def test_richpost_fails_when_one_byte_differs(capsys, after):
     before = page([dict(ROW)])
     code, rows, _, _ = rich_with(capsys, 'post', [after], expect=dict(sha256=sha256(before).hexdigest(), bytes=len(before)))
     assert code == 3 and rows[-1]['kind'] == 'rich_post' and rows[-1]['status'] == 'FAIL' and rows[-1]['same_bytes'] is False
+
+
+@pytest.mark.parametrize('second', [page([dict(ROW, memory=dict(tags=[dict(id='t1')]))]), (503, b'')])
+def test_richpre_fails_when_a_second_read_15_seconds_later_differs(capsys, second):
+    # the memory jobs may still be writing a row's `memory` part just after the answer settled
+    code, rows, _, _ = rich_with(capsys, 'pre', [page([dict(ROW)]), second])
+    assert code == 3 and rows[-1]['kind'] == 'rich_pre' and rows[-1]['status'] == 'FAIL' and rows[-1]['stable'] is False
+
+
+def test_rich_counts_rows_that_carry_memory_without_printing_it(capsys):
+    full = page([dict(ROW, memory=dict(tags=[dict(id='secret-tag')])), dict(ROW, message_id='m2')])
+    code, rows, _, _ = rich_with(capsys, 'pre', [full])
+    assert code is None and rows[-1]['rows_with_memory'] == 1 and 'secret-tag' not in json.dumps(rows)
+
+
+def test_richpost_never_sends_even_when_the_default_conversation_is_empty(capsys):
+    empty = page([])
+    code, rows, _, sent = rich_with(capsys, 'post', [empty], expect=dict(sha256=sha256(b'x').hexdigest(), bytes=1))
+    assert sent == [] and code == 3 and rows[-1]['status'] == 'FAIL'
 
 
 def test_richpost_fails_when_the_plain_read_is_not_200(capsys):
@@ -417,6 +444,33 @@ def test_timeline_raw_returns_the_exact_bytes_and_every_status_without_following
         namespace['timeline_raw']('?ok')
 
 
+def test_timeline_raw_turns_a_short_body_into_a_transport_failure(monkeypatch):
+    import socket
+    import threading
+    import deploy.hk.server_smoke as server_smoke
+    from deploy.hk.server_smoke import SmokeResult
+    listener = socket.socket()
+    listener.bind(('127.0.0.1', 0))
+    listener.listen(1)
+
+    def serve():
+        connection, _ = listener.accept()
+        connection.recv(65536)
+        connection.sendall(b'HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\nshort')
+        connection.close()
+
+    threading.Thread(target=serve, daemon=True).start()
+    monkeypatch.setattr(server_smoke, 'ORIGIN', 'http://127.0.0.1:%d' % listener.getsockname()[1])
+    functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
+    namespace = dict(left=lambda: 500, packet=dict(credential='bearer-secret'), SmokeResult=SmokeResult)
+    exec(compile(ast.Module(body=[functions['timeline_raw']], type_ignores=[]), 's60-raw', 'exec'), namespace)
+    try:
+        with pytest.raises(SmokeResult):
+            namespace['timeline_raw']('')
+    finally:
+        listener.close()
+
+
 def smoke_module():
     import runpy
     return runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s60-lio-smoke.py'))
@@ -429,16 +483,35 @@ def test_richpost_takes_the_digest_only_from_a_passing_richpre_evidence_file():
     assert digest(('\n'.join(lines) + '\n').encode()) == dict(sha256='a' * 64, bytes=120)
     for bad in (dict(good, status='FAIL'), dict(good, kind='rich_post'), dict(good, sha256='A' * 64), dict(good, sha256='a' * 63),
                 dict(good, bytes=0), dict(good, bytes='120'), dict(good, bytes=True)):
-        with pytest.raises((AssertionError, KeyError, ValueError)):
+        with pytest.raises((KeyError, ValueError)):
             digest((json.dumps(bad) + '\n').encode())
-    with pytest.raises((AssertionError, KeyError, ValueError, IndexError)):
+    with pytest.raises((KeyError, ValueError, IndexError)):
         digest(b'')
 
 
+def test_pre_digest_does_not_rest_on_assert_statements():
+    tree = ast.parse(SOURCE)
+    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'pre_digest')
+    assert not any(isinstance(node, ast.Assert) for node in ast.walk(function))   # python -O would drop them
+
+
+def test_richpost_reads_the_last_richpre_attempt_of_the_run(tmp_path):
+    latest = smoke_module()['latest_pre']
+    run = 'b-smoke-20261118-76'
+    with pytest.raises(ValueError):
+        latest(tmp_path, run)
+    for name in ('richpre', 'richpre3', 'richpre2'):
+        (tmp_path / (run + '-s60lio12-' + name + '.stdout')).write_bytes(b'')
+    (tmp_path / ('b-smoke-20261118-77-s60lio12-richpre5.stdout')).write_bytes(b'')   # another run
+    assert latest(tmp_path, run) == tmp_path / (run + '-s60lio12-richpre3.stdout')
+
+
 def test_rich_modes_take_no_argument_and_keep_the_pinned_checks():
-    assert "rich=feature if feature in ('richpre','richpost') else None" in SOURCE
+    assert "rich=feature if re.fullmatch(r'rich(pre|post)[2-5]?',feature) else None" in SOURCE
     assert "if rich:feature=rich" in SOURCE
-    assert "extra['expect']=pre_digest(private(STATE/(run+'-s60lio12-richpre.stdout')))" in SOURCE
+    assert "if feature.startswith('richpost'):extra['expect']=pre_digest(private(latest_pre(STATE,run)))" in SOURCE
     assert "richpre=lambda:rich('pre'),richpost=lambda:rich('post')" in SOURCE
+    assert "if feature.startswith('rich'):feature=feature.rstrip('2345')" in SOURCE
     readme = (Path(__file__).resolve().parents[2] / 'deploy/release-tools/README.md').read_text()
     assert '`s60-lio-smoke.py $R richpre`' in readme and '`s60-lio-smoke.py $R richpost`' in readme
+    assert '`richpost2`' in readme
