@@ -1,0 +1,63 @@
+"""National travel fact cards (Lab ①, #2435): official sources on approved hosts, a check day and a review deadline."""
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+_spec = importlib.util.spec_from_file_location('travel_knowledge', ROOT / 'knowledge/travel/validate.py')
+knowledge = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(knowledge)
+CATALOGUE = ROOT / 'knowledge/travel/national.v1.json'
+
+
+def test_catalogue_is_valid_and_has_one_card_per_topic():
+    doc = knowledge.load(CATALOGUE)
+    assert sorted(entry['topic'] for entry in doc['entries']) == sorted(knowledge.TOPICS)
+    for entry in doc['entries']:
+        assert entry['source_urls'] and entry['checked_on'] < entry['expires_on'], entry['id']
+
+
+def test_visa_free_card_never_adds_stay_periods_together_or_judges_who_qualifies():
+    doc = knowledge.load(CATALOGUE)
+    card, = (entry for entry in doc['entries'] if entry['topic'] == 'visa_free_stay_period')
+    assert '不要自己叠加' in card['text_zh'] and 'do not combine them yourself' in card['text_en']
+    assert 'www.nia.gov.cn' in {url.split('/')[2] for url in card['source_urls']}
+
+
+def test_tax_refund_card_uses_the_current_threshold():
+    doc = knowledge.load(CATALOGUE)
+    card, = (entry for entry in doc['entries'] if entry['topic'] == 'departure_tax_refund')
+    assert '200元' in card['text_zh'] and 'RMB 200' in card['text_en']
+
+
+def _broken(tmp_path, change):
+    doc = json.loads(CATALOGUE.read_text(encoding='utf-8'))
+    change(doc, doc['entries'][0])
+    path = tmp_path / 'catalogue.json'
+    path.write_text(json.dumps(doc, ensure_ascii=False), encoding='utf-8')
+    return path
+
+
+@pytest.mark.parametrize('change', [
+    lambda doc, entry: entry.update(source_urls=[]),
+    lambda doc, entry: entry.update(source_urls=['https://www.trip.com/travel-guide/hong-kong/west-kowloon']),
+    lambda doc, entry: entry.update(source_urls=['http://szs.mof.gov.cn/zhengcefabu/201501/t20150116_1181116.htm']),
+    lambda doc, entry: entry.update(source_urls=['https://www.gov.cn/']),
+    lambda doc, entry: entry.update(source_urls=['https://www.gov.cn:8443/a.htm']),
+    lambda doc, entry: entry.update(topic='visa_policy'),
+    lambda doc, entry: entry.update(checked_on=entry['expires_on']),
+    lambda doc, entry: entry.update(expires_on='2027-06-01'),
+    lambda doc, entry: entry.update(checked_on='2026-02-30'),
+    lambda doc, entry: entry.update(text_en=''),
+    lambda doc, entry: entry.update(text_zh='第一行\n第二行'),
+    lambda doc, entry: entry['title'].pop('en'),
+    lambda doc, entry: entry.update(extra=True),
+    lambda doc, entry: entry.update(id='business.guangzhou.west-kowloon'),
+    lambda doc, entry: doc['entries'].append(dict(entry)),
+    lambda doc, entry: doc.update(city='guangzhou'),
+])
+def test_invalid_catalogue_is_rejected(tmp_path, change):
+    with pytest.raises(knowledge.Invalid):
+        knowledge.load(_broken(tmp_path, change))
