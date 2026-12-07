@@ -806,6 +806,25 @@ if len(_LIO_EXPLORATION)!=len(_LIO_EXPLORATION_PARTS)+1 or set(_LIO_EXPLORATION)
 GROUPS.update(_LIO_EXPLORATION)
 
 
+# #2360: the C rich-publisher component harnesses run directly (each selects the old preview
+# host itself, as lio_rich_component_pg.py does for rich_selection*). Each builds its own
+# private cluster under a temporary directory.
+def group_lio_rich_publication():
+    return script('backend/draft/tests/rich_publication_pg.py',env=_lio_exploration_env())
+
+
+def group_lio_rich_undo():
+    return script('backend/draft/tests/rich_undo_pg.py',env=_lio_exploration_env())
+
+
+def group_lio_rich_cards():
+    return script('backend/cj_api/tests/lio_rich_cards_pg.py',env=_lio_exploration_env())
+
+
+GROUPS.update(lio_rich_publication=group_lio_rich_publication,lio_rich_undo=group_lio_rich_undo,
+              lio_rich_cards=group_lio_rich_cards)
+
+
 def group_runtime_actor():
     results = [script('backend/cj_api/tests/' + name) for name in (
         'runtime_actor_pg.py', 'runtime_simulator_dut_pg.py', 'runtime_simulator_requests_pg.py',
@@ -929,6 +948,9 @@ MINUTES = {
     'background_limits': 0.3, 'runtime_fixture_boundary': 0.2, 'memory_payload': 0.2,
     'local_budget_exit': 0.2, 'domain_runners': 0.2, 'deploy_recovery': 0.2,
     'background_jobs': 0.2, 'lio_chip': 0.8, 'lio_memory_consent': 0.4,
+    # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
+    # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
+    'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
 }
 DEFAULT_MINUTES = 0.1
 
