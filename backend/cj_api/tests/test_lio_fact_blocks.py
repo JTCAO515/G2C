@@ -26,7 +26,9 @@ class Attraction(unittest.TestCase):
                 found, = blocks.attraction_blocks(question, locale, today=TODAY)
                 self.assertEqual(found.key, 'beijing.palace-museum')
                 self.assertIn('https://ticket.dpm.org.cn/', found.text)
-                self.assertIn('Checked on 2026-12-07', found.text)
+                # said as G2C's own check, not a date on the official page (replay fc-2454-1207)
+                self.assertIn('G2C checked this source on 2026-12-07.', found.text)
+                self.assertNotIn('Checked on', found.text)
                 self.assertEqual(found.sources[0][2], 'https://ticket.dpm.org.cn/')  # the official channel comes first
 
     def test_landmark_mentions_and_unknown_places_get_nothing(self):
@@ -130,6 +132,8 @@ class Business(unittest.TestCase):
                     self.assertTrue(all(url in block.text for block in found for _, _, url in block.sources))
             visa, = blocks.business_blocks('去广州要签证吗', 'zh', today=TODAY)
             self.assertIn('免签以官方为准', visa.text)
+            self.assertIn('G2C checked these sources on', visa.text)   # two sources
+            self.assertNotIn('Checked on', visa.text)
             self.assertEqual({title.split('（')[1] for _, title, _ in visa.sources}, {'hk.cantonfair.org.cn）', 'www.nia.gov.cn）'})
 
     def test_an_expired_entry_is_not_returned(self):
@@ -172,11 +176,12 @@ class Travel(unittest.TestCase):
                 found = blocks.travel_blocks(question, locale, today=TRAVEL_DAY)
                 self.assertIn(key, [block.key for block in found])
                 block = next(block for block in found if block.key == key)
-                self.assertIn('Checked on 2026-12-07', block.text)
+                self.assertRegex(block.text, r'G2C checked (this source|these sources) on 2026-12-07; next G2C review by \d{4}-\d{2}-\d{2}\.')
+                self.assertNotIn('Checked on', block.text)
                 self.assertTrue(block.sources and all(url.startswith('https://') for _, _, url in block.sources))
                 self.assertTrue(all(source_key.startswith('travel:' + key + ':') for source_key, _, _ in block.sources))
                 self.assertTrue(all(url in block.text for _, _, url in block.sources))
-                self.assertLess(block.text.index('Official sources: https://'), block.text.index('Checked on'))
+                self.assertLess(block.text.index('Official sources: https://'), block.text.index('G2C checked'))
         zh, = blocks.travel_blocks('离境退税最低要买多少钱？', 'zh', today=TRAVEL_DAY)
         en, = blocks.travel_blocks('departure tax refund threshold?', 'en', today=TRAVEL_DAY)
         self.assertIn('200元', zh.text)

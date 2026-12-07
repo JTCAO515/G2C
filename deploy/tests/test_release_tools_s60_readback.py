@@ -140,3 +140,104 @@ def test_status_takes_exactly_one_well_formed_foreign_identifier():
 def test_status_stops_with_a_reason_when_the_window_is_nearly_spent(monkeypatch, capsys):
     code, rows, seen = status_with(monkeypatch, capsys, left=60)
     assert code == 2 and rows == [dict(kind='status', status='FAIL', reason='AssertionError')] and seen == {}
+
+
+# #2230 plan3status: every smoke starts a new conversation, so the seat's default conversation stays empty and the probe's
+# own_explicit has nothing to read (12-08 step 16: own_default 200 with conversation_id null, own_explicit FAIL). plan3status
+# plans first and reads the conversation it planned in.
+OWN = 'lio-dialogue-' + 'c' * 32
+
+
+def test_plan3_returns_the_conversation_it_planned_in(capsys):
+    functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
+    namespace = dict(json=json, send=lambda text, conversation, v=2: dict(conversation_id=OWN, message_id='m1'),
+                     settle=lambda conversation, message, v=2: dict(status='completed', answer='好的', trip=dict(TRIP), failure=None),
+                     get=lambda route, query: dict(version='LIO-trip-history.3', current=current()))
+    exec(compile(ast.Module(body=[functions['keys'], functions['plan3']], type_ignores=[]), 's60-plan3', 'exec'), namespace)
+    assert namespace['plan3']() == OWN
+    assert OWN not in capsys.readouterr().out
+
+
+def planned_status(monkeypatch, capsys, probe_lines, *, planned=(200, OWN), result=False):
+    import sys
+    import types
+    import deploy.hk
+    calls = []
+
+    def get(query, token):
+        calls.append((query, token))
+        status, cid = planned
+        body = json.dumps(dict(version='LIO-timeline-status.1', conversation_id=cid, latest=None)).encode()
+        return status, body, {'cache-control': 'no-store'}
+
+    def run(get_, token, foreign, *, out):
+        assert get_ is get and token == 'bearer-secret' and foreign == 'lio-dialogue-' + 'a' * 32
+        calls.append(('run',))
+        for line in probe_lines:
+            out(line)
+        return result
+
+    def own_ok(status, body, headers):
+        value = json.loads(body)
+        return status == 200 and headers.get('cache-control') == 'no-store' and set(value) == {'conversation_id', 'latest', 'version'}
+
+    fake = types.SimpleNamespace(run=run, http_get=lambda origin: get, _json=lambda body: json.loads(body), _own_ok=own_ok,
+                                 _shape=lambda value: sorted(value) if isinstance(value, dict) else type(value).__name__)
+    monkeypatch.setitem(sys.modules, 'deploy.hk.lio_status_smoke', fake)
+    monkeypatch.setattr(deploy.hk, 'lio_status_smoke', fake, raising=False)
+    functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
+    namespace = dict(json=json, left=lambda: 500, packet=dict(credential='bearer-secret', foreign='lio-dialogue-' + 'a' * 32))
+    exec(compile(ast.Module(body=[functions['status']], type_ignores=[]), 's60-status', 'exec'), namespace)
+    code = None
+    try:
+        namespace['status'](OWN)
+    except SystemExit as exit_:
+        code = exit_.code
+    out = capsys.readouterr().out
+    assert OWN not in out and 'cccc' not in out and 'bearer-secret' not in out
+    return code, [json.loads(line) for line in out.splitlines()], calls
+
+
+EMPTY_DEFAULT = ['PASS no_token status=401', 'PASS own_default status=200 shape={"conversation_id":"NoneType"}',
+                 'FAIL own_explicit reason="no conversation yet: send one Lio message with this account first"',
+                 'PASS foreign status=400', 'PASS burst requests=80']
+
+
+def test_plan3status_reads_the_planned_conversation_in_place_of_the_empty_default(monkeypatch, capsys):
+    code, rows, calls = planned_status(monkeypatch, capsys, EMPTY_DEFAULT)
+    assert code is None and rows[-1] == dict(kind='status', status='PASS')
+    assert calls[0] == ('?conversation_id=' + OWN, 'bearer-secret') and calls[1] == ('run',)  # before the burst empties the bucket
+    assert rows[0]['kind'] == 'status_check' and rows[0]['line'].startswith('PASS own_planned status=200 ')
+    assert 'same_conversation=true' in rows[0]['line']
+    assert [row['line'] for row in rows[1:-1]] == EMPTY_DEFAULT  # the probe's own lines are shown unchanged
+
+
+@pytest.mark.parametrize('planned', [(200, 'lio-dialogue-' + 'd' * 32), (400, OWN), (404, None)])
+def test_plan3status_fails_when_the_planned_conversation_does_not_read_back(monkeypatch, capsys, planned):
+    code, rows, _ = planned_status(monkeypatch, capsys, EMPTY_DEFAULT, planned=planned)
+    assert code == 3 and rows[-1] == dict(kind='status', status='FAIL') and rows[0]['line'].startswith('FAIL own_planned ')
+
+
+@pytest.mark.parametrize('failed', [
+    'FAIL no_token status=200', 'FAIL own_default status=200 shape={}', 'FAIL foreign status=200', 'FAIL burst requests=80',
+    'FAIL own_explicit reason="the server returned a malformed conversation identifier"'])
+def test_plan3status_excuses_only_the_empty_default_never_another_failure(monkeypatch, capsys, failed):
+    name = failed.split()[1]
+    lines = [failed if line.split()[1] == name else line for line in EMPTY_DEFAULT]
+    code, rows, _ = planned_status(monkeypatch, capsys, lines)
+    assert code == 3 and rows[-1] == dict(kind='status', status='FAIL')
+
+
+def test_plan3status_keeps_a_passing_default_read_when_the_default_has_a_conversation(monkeypatch, capsys):
+    lines = [line if not line.startswith('FAIL own_explicit') else 'PASS own_explicit status=200 same_conversation=true'
+             for line in EMPTY_DEFAULT]
+    code, rows, _ = planned_status(monkeypatch, capsys, lines, result=True)
+    assert code is None and rows[-1] == dict(kind='status', status='PASS')
+
+
+def test_plan3status_is_status_after_plan3_with_the_same_one_foreign_argument():
+    assert "plan_first=feature=='plan3status'" in SOURCE and "if plan_first:feature='status'" in SOURCE
+    assert "extra['plan_first']=True" in SOURCE
+    assert "status=lambda:status(plan3() if packet.get('plan_first') else None)" in SOURCE
+    readme = (Path(__file__).resolve().parents[2] / 'deploy/release-tools/README.md').read_text()
+    assert '`s60-lio-smoke.py $R plan3status lio-dialogue-<' in readme

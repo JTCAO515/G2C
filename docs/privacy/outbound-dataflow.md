@@ -277,7 +277,7 @@
 
 #### 2.8 城际火车（TRANSPORT.1 rail）
 
-- `/v3/direction/transit/integrated`（跨城），参数 `origin/destination` = 代码内置的**城市中心坐标**、`city/cityd` = 城市中文名、`date` = 用户选的出发日期、`time=08:00`（`backend/cj_api/lio_transport_rail.py:34-50`；城市表 `lio_transport.py:65-77`）。无用户位置、无标识。每人每天 30 次、总计 1500 次（`lio_transport.py` 文件头常量）。授权：M4.md 条目 12 ④。
+- `/v3/direction/transit/integrated`（跨城），参数 `origin/destination` = 代码内置的**城市中心坐标**、`city/cityd` = 城市中文名、`date` = 用户选的出发日期、`time` = 用户选的时段对应的固定值 08:00、13:00 或 18:00（#1657，不传为 08:00；`backend/cj_api/lio_transport_rail.py:34-50`；城市表 `lio_transport.py:68-80`）。无用户位置、无标识。每人每天 30 次、总计 1500 次（`lio_transport.py` 文件头常量）。授权：M4.md 条目 12 ④。
 
 ### 4. 和风天气 QWeather（项目专属主机 `*.qweatherapi.com`）
 

@@ -101,6 +101,7 @@ def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山
         current=keys(current),same_trip=same,days=len(days) if isinstance(days,list) else None)),flush=True)
     print(json.dumps(dict(kind='plan3',status='PASS' if saved and read else 'FAIL',trip_saved=saved,trip_read=read)),flush=True)
     if not (saved and read):raise SystemExit(3)
+    return conversation   # plan3status reads this conversation's status next; never printed
 
 def lio():
     sent=send('帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。',None)
@@ -123,16 +124,38 @@ def lio():
     print(json.dumps(dict(kind='lio',status='PASS' if saved and asked else 'FAIL',trip_saved=saved,followups=asked)),flush=True)
     if not (saved and asked):raise SystemExit(3)
 
-def status():
+def status(own=None):
     # #2230: the signed-in checks of LIO-timeline-status.1 (deploy/hk/lio_status_smoke.py: own 200 with the contract
     # fields and no-store, another account's conversation 400, a burst 429 quota), with this seat's credential; about
     # 85 read-only GETs, no message. Each check line holds status codes, field names and types only.
+    # `own` (plan3status) is the conversation plan3 just planned in. Every smoke starts a new conversation, so the seat's
+    # default conversation stays empty (the contract answers null) and the probe's own_explicit has nothing to read: the
+    # planned conversation is read first (own_planned, before the burst empties the bucket), and only that one probe
+    # failure, "no conversation yet", is excused. Works with the probe module of any image from 12-02 on.
+    def show(line):print(json.dumps(dict(kind='status_check',line=line)),flush=True)
     try:
         from deploy.hk import lio_status_smoke as probe   # in images from 12-02 (cbd2cd11) on
         from deploy.hk.server_smoke import ORIGIN
         assert left()>120,'too little of the window left for the status smoke'
-        ok=probe.run(probe.http_get(ORIGIN),packet['credential'],packet['foreign'],
-                     out=lambda line:print(json.dumps(dict(kind='status_check',line=line)),flush=True))
+        get=probe.http_get(ORIGIN)
+        planned=True
+        if own is not None:
+            code,body,headers=get('?conversation_id='+own,packet['credential'])
+            value=probe._json(body)
+            same=isinstance(value,dict) and value.get('conversation_id')==own
+            planned=probe._own_ok(code,body,headers) and same
+            show(' '.join(['PASS' if planned else 'FAIL','own_planned','status='+json.dumps(code),
+                           'shape='+json.dumps(probe._shape(value),sort_keys=True,separators=(',',':')),
+                           'same_conversation='+json.dumps(same)]))
+        lines=[]
+        def out(line):
+            lines.append(line)
+            show(line)
+        ok=probe.run(get,packet['credential'],packet['foreign'],out=out)
+        if own is not None and not ok:
+            rest=[line for line in lines if not (line.startswith('FAIL own_explicit ') and 'no conversation yet' in line)]
+            ok=len(rest)==len(lines)-1 and all(line.startswith('PASS ') for line in rest)
+        ok=ok and planned
     except Exception as error:   # network or protocol: its type only (a message could carry the request path)
         print(json.dumps(dict(kind='status',status='FAIL',reason=type(error).__name__)),flush=True)
         raise SystemExit(2) from None
@@ -140,7 +163,7 @@ def status():
     if not ok:raise SystemExit(3)
 
 try:
-    dict(lio=lio,plan3=plan3,ask=ask,plan2d=plan2d,status=status,
+    dict(lio=lio,plan3=plan3,ask=ask,plan2d=plan2d,status=lambda:status(plan3() if packet.get('plan_first') else None),
          plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'))[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
@@ -153,10 +176,14 @@ except (AssertionError,KeyError,TypeError,ValueError) as error:
 
 def main():
     run,feature,*rest=sys.argv[1:]
+    # #2230 plan3status: plan3, then status on the conversation it planned in (same single foreign argument as status).
+    plan_first=feature=='plan3status'
+    if plan_first:feature='status'
     assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain','status')
     # status (#2230) takes one more argument: another account's conversation identifier (expected 400), never printed.
     assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)
     extra=dict(foreign=rest[0]) if rest else {}
+    if plan_first:extra['plan_first']=True
     quick=runpy.run_path(str(CODE / 's-build52-quick.py'))
     private=quick['private']
     auth=runpy.run_path(str(quick['ORIGINAL']))
@@ -176,7 +203,7 @@ def main():
     envelope=dict(source=source,image=image,starts_at=now.isoformat(),
                   ends_at=(now+timedelta(minutes=9)).isoformat())
     grant=login(auth['SAMPLES']/'group-g2c.invite',envelope,ops,expected_member=True)
-    name=run+'-s60lio12-'+feature
+    name=run+'-s60lio12-'+('plan3status' if plan_first else feature)
     ops['save'](STATE/(name+'-intent.json'),compact(envelope))
     output=ops['captured'](['flock','-n',ops['LOCK'],'python3','-I','-B','-c',auth['ROLES'],source,image,PROGRAM],
                            compact(dict(feature=feature,ends_at=envelope['ends_at'],**extra,**grant)),name=name,timeout=560)

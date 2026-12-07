@@ -42,6 +42,12 @@ Contrast is audited first, on its own, and the other types follow in one audit: 
 resize the text to check it, which on iOS 27.2 sometimes moved a scrolled page back to
 the top, and contrast was then sampled on timeline text under the translucent tab bar
 (12-07 L1 runs 2 and 3).
+At the largest text size, `testExplorationQuestionsLargeText` must scroll to the bottom to reach the submit
+button, and there the question's title sits half under the status bar. The items are 24-30 pt apart, so no scroll
+position shows the whole button with every text clear of the status bar, and the contrast audit samples the blurred
+half unsteadily (12-08 L1 run 1). So that case audits every type at the top first, where the title is whole and fails
+at once, then again at the bottom, where only a contrast issue on an element reaching into the status bar (its height
+read at run time) is kept as evidence instead of failing (stop point 6, approved A+B, 12-08).
 The Me page builds its rows lazily on iOS 27, so the
 chat-recovery cases scroll to the fixture's "Recreate client" button before tapping.
 
