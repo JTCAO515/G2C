@@ -2,7 +2,8 @@
 
 idle5: five fresh questions, each after the previous one settles plus 12 s idle; prints status and answer_chars.
 badaling: the C7 content-A Badaling question in Chinese and English; host-side keyword verdict and matched keys only.
-badaling-city: the same question naming Beijing (the city-less wording repeats a failing lookup until step 16); same verdict.
+badaling-city: the same question naming Beijing (the city-less wording repeats a failing lookup until step 16); verdict
+  from the Beijing visitor entry: passport and on-site required, Changcheng Neiwai noted, same forbidden words.
 metro: the C7 Chengdu metro question once (refused before 2026-12-10 00:00 Beijing time); keyword verdict only.
 No answer text, token or credential leaves the host. Each feature runs at most once per R (intent file opens 'xb')."""
 from datetime import datetime, timedelta, timezone
@@ -73,14 +74,16 @@ def idle5():
     print(json.dumps(dict(kind='idle5',status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
     if bad:raise SystemExit(3)
 
-def judge(kind,answer,status,required,forbidden):
+def judge(kind,answer,status,required,forbidden,noted=()):
+    # noted: keys reported when present; they do not change the verdict.
     low=answer.lower()
     hit=[key for key,words in required if any(w.lower() in low for w in words)]
     missing=[key for key,_ in required if key not in hit]
     found=[key for key,words in forbidden if any(w.lower() in low for w in words)]
     ok=status=='completed' and bool(answer) and not missing and not found
-    print(json.dumps(dict(kind=kind,status=status,hit=hit,missing=missing,forbidden=found,
-        verdict='PASS' if ok else 'FAIL')),flush=True)
+    row=dict(kind=kind,status=status,hit=hit,missing=missing,forbidden=found,verdict='PASS' if ok else 'FAIL')
+    if noted:row['noted']=[key for key,words in noted if any(w.lower() in low for w in words)]
+    print(json.dumps(row),flush=True)
     return ok
 
 BADALING=(
@@ -92,13 +95,18 @@ BADALING_CITY=(
     ('badaling_city_en','en','Do I need to book the Badaling Great Wall in Beijing? Can I use my passport?'),
 )
 BADALING_REQUIRED=(('site',('badaling.cn',)),('passport',('护照','passport')),('on_site',('现场','on-site','on site')))
+# badaling-city is answered from the Beijing visitor entry (beijing.gov.cn source; no badaling.cn there,
+# that site comes only with attraction blocks, off in HK): passport and on-site are required; the
+# Changcheng Neiwai mini program is noted only until C7 decides whether it is required.
+BADALING_CITY_REQUIRED=(('passport',('护照','passport')),('on_site',('现场','on-site','on site')))
+BADALING_CITY_NOTED=(('changcheng_neiwai',('长城内外','changcheng neiwai')),)
 BADALING_FORBIDDEN=(('must_book',('必须提前预约','must book in advance')),('closed_monday',('周一闭馆','closed on monday')),
                     ('not_available',('暂时没有',)))
-def badaling(questions=BADALING,label='badaling'):
+def badaling(questions=BADALING,label='badaling',required=BADALING_REQUIRED,noted=()):
     bad=0
     for kind,locale,text in questions:
         status,answer=ask(text,locale)
-        bad+=not judge(kind,answer,status,BADALING_REQUIRED,BADALING_FORBIDDEN)
+        bad+=not judge(kind,answer,status,required,BADALING_FORBIDDEN,noted)
     print(json.dumps(dict(kind=label,status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
     if bad:raise SystemExit(3)
 
@@ -110,7 +118,7 @@ def metro():
 
 try:
     dict(idle5=idle5,badaling=badaling,metro=metro,
-         **{'badaling-city':lambda:badaling(BADALING_CITY,'badaling-city')})[packet['feature']]()
+         **{'badaling-city':lambda:badaling(BADALING_CITY,'badaling-city',BADALING_CITY_REQUIRED,BADALING_CITY_NOTED)})[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
