@@ -11,7 +11,7 @@ from cj_fact.attraction import load_rules
 from cj_fact.business import load_catalogue
 from cj_fact.policy import FactFailure
 
-TODAY = date(2026, 11, 26)
+TODAY = date(2026, 12, 7)
 ON = Switches(scene_packs={'travel': True, 'business': True}, cities={'business': {'guangzhou': True}},
               human_service=False, payments=False, medical=False)
 OFF = Switches(scene_packs={'travel': True, 'business': False}, cities={'business': {'guangzhou': False}},
@@ -26,7 +26,7 @@ class Attraction(unittest.TestCase):
                 found, = blocks.attraction_blocks(question, locale, today=TODAY)
                 self.assertEqual(found.key, 'beijing.palace-museum')
                 self.assertIn('https://ticket.dpm.org.cn/', found.text)
-                self.assertIn('Checked on 2026-11-26', found.text)
+                self.assertIn('Checked on 2026-12-07', found.text)
                 self.assertEqual(found.sources[0][2], 'https://ticket.dpm.org.cn/')  # the official channel comes first
 
     def test_landmark_mentions_and_unknown_places_get_nothing(self):
@@ -36,7 +36,7 @@ class Attraction(unittest.TestCase):
 
     def test_a_rule_past_its_review_date_is_left_out(self):
         doc = load_rules()
-        late = date.fromisoformat('2026-11-26').fromordinal(date(2026, 11, 26).toordinal() + doc['review_days'] + 1)
+        late = date.fromisoformat('2026-12-07').fromordinal(date(2026, 12, 7).toordinal() + doc['review_days'] + 1)
         self.assertEqual(blocks.attraction_blocks('故宫要不要预约？', 'zh', today=late), [])
 
     def test_every_reviewed_rule_renders_without_a_crash_or_a_null(self):
@@ -190,7 +190,7 @@ class Travel(unittest.TestCase):
                 self.assertEqual(self.keys(question, locale), [])
 
     def test_a_card_past_its_review_date_is_left_out(self):
-        self.assertEqual(self.keys('免签能待多久？', today=date(2026, 12, 21)), [])
+        self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 6)), [])
         self.assertEqual(self.keys('高铁行李能带多重？', today=date(2027, 1, 6)), [])
 
     def test_collect_adds_travel_cards_after_attraction_blocks_up_to_three(self):

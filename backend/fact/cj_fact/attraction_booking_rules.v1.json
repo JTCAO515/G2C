@@ -60,7 +60,7 @@
         "https://ticket.dpm.org.cn/",
         "https://www.dpm.org.cn/Visit.html"
       ],
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "beijing.national-museum",
@@ -120,7 +120,7 @@
       "sources": [
         "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "beijing.mao-mausoleum",
@@ -176,7 +176,7 @@
         "https://cpc.people.com.cn/GB/143527/143528/index.html",
         "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "beijing.tiananmen-rostrum",
@@ -230,7 +230,7 @@
       "sources": [
         "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "beijing.tiananmen-square",
@@ -278,7 +278,7 @@
       "sources": [
         "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "beijing.prince-gong-mansion",
@@ -336,7 +336,7 @@
         "https://www.pgm.org.cn/",
         "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "beijing.mutianyu",
@@ -389,7 +389,7 @@
         "https://www.mutianyugreatwall.com/cnInformation",
         "https://www.mutianyugreatwall.com/cndetailcon3450"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "beijing.badaling",
@@ -497,7 +497,7 @@
         "https://www.bmy.com.cn/guide.html",
         "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html"
       ],
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "xian.shaanxi-history-museum",
@@ -559,7 +559,7 @@
         "https://www.sxhm.com/",
         "https://www.sxhm.com/guide.html"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "xian.beilin-museum",
@@ -586,12 +586,8 @@
       "closed_weekdays": [],
       "open_on_public_holidays": true,
       "limits": {
-        "en": [
-          "Timed entry slots"
-        ],
-        "zh": [
-          "分时预约、错峰参观"
-        ]
+        "en": [],
+        "zh": []
       },
       "notes": {
         "en": [
@@ -615,7 +611,7 @@
         "http://www.beilin-museum.com/",
         "https://www.beilin-museum.com/index.php?m=home&c=Lists&a=index&tid=68"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "chengdu.panda-base",
@@ -676,7 +672,7 @@
         "https://www.panda.org.cn/cn/service/ticket/",
         "https://www.panda.org.cn/cn/service/notice/"
       ],
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "chengdu.museum",
@@ -736,7 +732,7 @@
         "https://www.cdmuseum.com/xinwen/202407/3690.html",
         "https://www.cdmuseum.com/xinwen/202602/4250.html"
       ],
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "shanghai.museum-peoples-square",
@@ -794,7 +790,7 @@
       "sources": [
         "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     },
     {
       "id": "shanghai.museum-east",
@@ -847,7 +843,7 @@
         "https://reservation.shanghaimuseum.net/",
         "https://www.shanghaimuseum.net/"
       ],
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-07"
     }
   ]
 }
