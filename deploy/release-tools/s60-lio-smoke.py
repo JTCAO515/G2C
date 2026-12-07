@@ -66,15 +66,24 @@ def ask():
 def plan2d():
     # A dated plan on the v2 route. Day-by-day sights come back as incomplete fixed items, so the trip is saved only for an
     # account on the CJ_LIO_FIXED_PARTIAL_SAVE list (#2212, #2510); other accounts get a question and no trip.
-    sent=send('帮我规划一个北京2天的行程，12月5日出发，1个人：第一天故宫和景山，第二天颐和园。',None)
+    # The start date is one week ahead in Beijing time (#2510): the fixed 「12月5日」 became 2027-12-05 after that day, the
+    # model wrote 2026 and the intake refused it (12-07 20:58Z, LIO_INTAKE_REJECTED code=date_notation), so no trip.
+    from datetime import timedelta
+    start=(datetime.now(timezone(timedelta(hours=8)))+timedelta(days=7)).date()
+    sent=send('帮我规划一个北京2天的行程，%d月%d日出发，1个人：第一天故宫和景山，第二天颐和园。'%(start.month,start.day),None)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'])
     trip=plan.get('trip')
     print(json.dumps(dict(kind='plan_v2_dated',status=plan['status'],answer_chars=len(plan['answer']),
         trip=keys(trip),trip_state=trip.get('state') if isinstance(trip,dict) else None)),flush=True)
     saved=plan['status']=='completed' and isinstance(trip,dict)
-    print(json.dumps(dict(kind='trip_save',status='PASS' if saved else 'FAIL',trip_saved=saved)),flush=True)
-    if not saved:raise SystemExit(3)
+    # Read the saved trip back on its own v2 route (structure only: the number of versions).
+    history=get('/v2/lio/trip',dict(conversation_id=conversation)) if saved else None
+    versions=history.get('versions') if isinstance(history,dict) else None
+    read=isinstance(versions,list) and len(versions)>=1
+    print(json.dumps(dict(kind='trip_save',status='PASS' if saved and read else 'FAIL',trip_saved=saved,trip_read=read,
+        versions=len(versions) if isinstance(versions,list) else None)),flush=True)
+    if not (saved and read):raise SystemExit(3)
 
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):
     # The calendar route (LIO-message.3 / v3 timeline): the plan is saved to the trip there. The release gate judges the trip
