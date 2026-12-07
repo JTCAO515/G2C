@@ -126,9 +126,10 @@ class Actions(unittest.TestCase):
 
     def test_arrival_button_only_when_the_switch_is_on(self):
         # #1595: landing and border questions get the Arrival Mode button, only while CJ_LIO_ARRIVAL_BUTTON=on.
-        questions = ('落地以后第一件事做什么？', '我是英国人，入境中国需要签证吗？', '入境卡在哪里填', '刚到北京首都机场，接下来怎么办',
-                     '过边检要排多久', 'I just landed in Shanghai, what now?', 'Where do I fill in the arrival card?',
-                     'How long does immigration take at Pudong?', 'What are the entry rules for China?')
+        questions = ('我是英国人，入境中国需要签证吗？', '入境卡在哪里填', '刚落地上海，接下来怎么办', '过边检要排多久', '入关要多久',
+                     '下周到达中国，落地要准备什么', 'I just landed in Shanghai, what now?', 'Where do I fill in the arrival card?',
+                     'How long does immigration take at Pudong?', 'What are the entry rules for China?',
+                     'I arrive in China tomorrow, what should I prepare?', 'How long is the customs check at Pudong?')
         for question in questions:
             locale = 'zh' if re.search(r'[\u4e00-\u9fff]', question) else 'en'
             with self.subTest(question=question):
@@ -142,7 +143,11 @@ class Actions(unittest.TestCase):
         for question in ('签证怎么办', '免签可以待几天', 'Is visa-free entry available for me?', 'Do I need a visa for Chengdu?',
                          '离境退税要海关盖章吗', 'Can I get a tax refund at customs when I leave?', '出境的时候要注意什么',
                          '成都有什么必吃的？', 'Can I use my Visa card in China?', 'What is the arrival time of train G1?',
-                         'What is the weather in Beijing?', 'My brand plan is customised'):
+                         'What is the weather in Beijing?', 'My brand plan is customised',
+                         # Opus review of cd04642d: manners, domestic arrivals and crossing to Hong Kong are not arriving.
+                         'What are the local customs in Tibet?', 'Chinese dining customs?', '高铁几点抵达成都',
+                         '我刚到酒店，附近有什么吃的', 'My flight lands in Chengdu from Beijing', '从深圳过关到香港',
+                         '入境香港要什么', 'Can I fly to Hong Kong from Shenzhen without immigration hassle?'):
             with self.subTest(question=question):
                 self.assertNotIn('arrival', [a.tool for a in followups.allowed_actions(question, 'zh', arrival=True)])
 
