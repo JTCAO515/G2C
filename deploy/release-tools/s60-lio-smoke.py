@@ -96,6 +96,72 @@ def plan2d():
         days=len(days) if isinstance(days,list) else None,sights=sights)),flush=True)
     if not (saved and read):raise SystemExit(3)
 
+def memories():
+    # Every memory of the seat on /v2/memories (all states, item_id order; paged by the last item_id).
+    items,after=[],None
+    for _ in range(20):
+        query=dict(limit=100)
+        if after is not None:query['after']=after
+        page=get('/v2/memories',query)['items']
+        items+=page
+        if len(page)<100:return items
+        after=page[-1]['command']['item_id']
+    raise AssertionError('more than 2000 memories')
+
+def memplan():
+    # s-step68 step 3 spot check of M-5 (CJ_LIO_PLAN_MEMORY=on): with a remembered slow travel pace, an undated v2 plan
+    # (a discussion reply: not saved, by design) should say in one sentence that it follows that preference. A spot check,
+    # not a proof: the model may still leave it unsaid. Only counts and booleans are printed, never a memory or the answer.
+    # The seat's memories end as they began: a slow pace memory it already had is only read; one this check adds is paused
+    # right after the plan (it stays listed as disabled), and the line says so. No health or religion memory is ever written:
+    # that check runs only when the seat already holds such a memory (counted with the server's own `sensitive`).
+    import re
+    SLOW=re.compile(r'慢节奏|轻松|悠闲|slow|relaxed|leisurely',re.I)
+    SAID=re.compile(r'慢节奏|节奏(?:慢|放慢|轻松|舒缓|宽松|不紧)|轻松|悠闲|从容|不赶|慢慢|慢一点')
+    from cj_api.lio_memory_preferences import sensitive   # PROGRAM runs in the worker container: the server's own rule
+    def active(item):return item['status']=='active'
+    before=memories()
+    pace=[item for item in before if active(item) and item['command']['slot']=='travel.pace']
+    held=sum(1 for item in before if active(item) and sensitive(item['command']['text']))
+    origin=created=result=None;state='unchanged';answer=''
+    try:
+        if any(SLOW.search(item['command']['text']) for item in pace):
+            origin='existing'
+        elif pace:
+            origin='slot_holds_another_pace'   # never overwritten: no plan is asked
+        else:
+            origin='created'
+            created='s68-memplan-'+uuid4().hex
+            post('/v2/memories',dict(version='MEMORY-manual.2',operation_id=str(uuid4()),item_id=created,subject='self',
+                slot='travel.pace',kind='preference',text='我喜欢慢节奏的旅行',extent='long_term',
+                occurred_at='date unknown',context=None))
+            state='added'
+        if origin!='slot_holds_another_pace':
+            sent=send('帮我规划北京两天',None)
+            row=settle(sent['conversation_id'],sent['message_id'])
+            answer=row.get('answer') or ''
+            result=dict(completed=row['status']=='completed',trip_saved=isinstance(row.get('trip'),dict),
+                        mentions_pace=bool(SAID.search(answer)),answer_chars=len(answer))
+    finally:
+        if created is not None:
+            try:   # the save may have landed even when its answer was lost: look for it either way
+                mine=[item for item in memories() if item['command']['item_id']==created]
+                if len(mine)==1 and active(mine[0]):
+                    post('/v2/memory-management-actions',dict(version='MEMORY-management.2',
+                        action_id='s68-memplan-'+uuid4().hex,operation='pause',item_id=created,
+                        expected_version=mine[0]['version'],expected_source_version=mine[0]['command']['source_version']))
+                mine=[item for item in memories() if item['command']['item_id']==created]
+                state=('added_then_paused' if len(mine)==1 and mine[0]['status']=='disabled'
+                       else 'not_added' if not mine else 'added_not_paused')
+            except (SmokeResult,AssertionError,KeyError,TypeError,ValueError):
+                state='unknown_check_by_hand'   # printed below: C9 checks the seat's memories and pauses it by hand
+        print(json.dumps(dict(kind='memplan_state',pace_memory=origin,seat_memory=state,sensitive_held=held)),flush=True)
+    check='not_applicable' if held==0 else (None if result is None else not sensitive(answer))
+    ok=(result is not None and result['completed'] and not result['trip_saved'] and result['mentions_pace']
+        and check in ('not_applicable',True) and state in ('unchanged','added_then_paused'))
+    print(json.dumps(dict(kind='memplan',status='PASS' if ok else 'FAIL',**(result or {}),sensitive_absent=check)),flush=True)
+    if not ok:raise SystemExit(3)
+
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):
     # The calendar route (LIO-message.3 / v3 timeline): the plan is saved to the trip there. The release gate judges the trip
     # save here. The App still sends LIO-message.2 (v2) until #2510 fix A ships.
@@ -272,7 +338,7 @@ try:
     if feature.startswith('rich'):feature=feature.rstrip('2345')   # richpre2..5, richpost2..5: another attempt, same phase
     dict(lio=lio,plan3=plan3,ask=ask,plan2d=plan2d,status=lambda:status(plan3() if packet.get('plan_first') else None),
          richpre=lambda:rich('pre'),richpost=lambda:rich('post'),
-         plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'))[feature]()
+         plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'),memplan=memplan)[feature]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
@@ -324,7 +390,7 @@ def main():
     # attempt is run again as richpre2..5 / richpost2..5 with the same $R.
     rich=feature if re.fullmatch(r'rich(pre|post)[2-5]?',feature) else None
     if rich:feature='plan3'
-    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain','status')
+    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain','status','memplan')
     # status (#2230) takes one more argument: another account's conversation identifier (expected 400), never printed.
     assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)
     extra=dict(foreign=rest[0]) if rest else {}
