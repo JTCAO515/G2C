@@ -86,3 +86,52 @@ def test_plan3_does_not_read_back_an_unsaved_plan(capsys):
 def test_readme_makes_plan3_a_required_release_step():
     readme = (Path(__file__).resolve().parents[2] / 'deploy/release-tools/README.md').read_text()
     assert '| 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` |' in readme
+
+
+def status_with(monkeypatch, capsys, result=True, error=None):
+    """#2230: run the PROGRAM's status() with a stub lio_status_smoke; returns (exit code, printed rows, run arguments)."""
+    import sys
+    import types
+    import deploy.hk
+    seen = {}
+
+    def run(get, token, foreign, *, out):
+        seen.update(get=get, token=token, foreign=foreign)
+        if error is not None:
+            raise error
+        out('PASS own_default status=200 shape={"conversation_id":"str"}')
+        out('FAIL burst requests=80')
+        return result
+
+    fake = types.SimpleNamespace(run=run, http_get=lambda origin: ('get', origin))
+    monkeypatch.setitem(sys.modules, 'deploy.hk.lio_status_smoke', fake)
+    monkeypatch.setattr(deploy.hk, 'lio_status_smoke', fake, raising=False)
+    functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
+    namespace = dict(json=json, packet=dict(credential='bearer-secret', foreign='lio-dialogue-' + 'a' * 32))
+    exec(compile(ast.Module(body=[functions['status']], type_ignores=[]), 's60-status', 'exec'), namespace)
+    code = None
+    try:
+        namespace['status']()
+    except SystemExit as exit_:
+        code = exit_.code
+    return code, [json.loads(line) for line in capsys.readouterr().out.splitlines()], seen
+
+
+def test_status_runs_the_probe_smoke_with_the_seat_credential(monkeypatch, capsys):
+    code, rows, seen = status_with(monkeypatch, capsys)
+    assert code is None and rows[-1] == dict(kind='status', status='PASS')
+    assert seen == dict(get=('get', 'https://api-beta.go2china.space'), token='bearer-secret', foreign='lio-dialogue-' + 'a' * 32)
+    assert [row['kind'] for row in rows[:-1]] == ['status_check', 'status_check']
+    assert 'bearer-secret' not in json.dumps(rows) and 'aaaa' not in json.dumps(rows)
+
+
+def test_status_fails_on_a_failed_check_or_an_error_type_only(monkeypatch, capsys):
+    code, rows, _ = status_with(monkeypatch, capsys, result=False)
+    assert code == 3 and rows[-1] == dict(kind='status', status='FAIL')
+    code, rows, _ = status_with(monkeypatch, capsys, error=ConnectionRefusedError('GET /v4/lio/timeline/status?conversation_id=x'))
+    assert code == 2 and rows == [dict(kind='status', status='FAIL', reason='ConnectionRefusedError')]
+
+
+def test_status_takes_exactly_one_well_formed_foreign_identifier():
+    assert "assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)" in SOURCE
+    assert "'plan3plain','status')" in SOURCE and 'compact(dict(feature=feature,ends_at=envelope[\'ends_at\'],**extra,**grant))' in SOURCE
