@@ -126,8 +126,9 @@ enum AccountSignIn {
     }
 
     static func verifySession(_ bytes: Data, status: Int, contentType: String?, now: Date) throws -> DemoInviteGrant {
-        _ = try answer(bytes, status: status, contentType: contentType, expected: 200)  // throws every refusal
-        guard let grant = try? DemoInviteGrant.decode(bytes, now: now), grant.version == sessionVersion else {
+        let object = try answer(bytes, status: status, contentType: contentType, expected: 200)  // throws every refusal
+        guard Set(object.keys) == ["version", "access_token", "subject", "expires_at"],  // exactly four fields
+              let grant = try? DemoInviteGrant.decode(bytes, now: now), grant.version == sessionVersion else {
             throw Failure.invalidResponse
         }
         return grant

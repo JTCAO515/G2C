@@ -138,19 +138,21 @@ final class AccountSignInClient: NSObject {
             return Data(bytes)
         }
         guard attempt.verifier.count == 43, attempt.state.count == 22 else { throw AccountSignIn.Failure.unavailable }
+        defer { web = nil }
         let callback: URL = try await withCheckedThrowingContinuation { continuation in
+            // start() can return false and still call the handler (e.g. presentationContextInvalid); resume once only.
+            let once = ResumeOnce(continuation)
             let session = ASWebAuthenticationSession(url: attempt.url, callbackURLScheme: attempt.callbackScheme) { url, error in
-                if let url { continuation.resume(returning: url) }
+                if let url { once.resume(.success(url)) }
                 else if (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin {
-                    continuation.resume(throwing: AccountSignIn.Failure.cancelled)
-                } else { continuation.resume(throwing: GoogleUnreachable.network) }
+                    once.resume(.failure(AccountSignIn.Failure.cancelled))
+                } else { once.resume(.failure(GoogleUnreachable.network)) }
             }
             session.prefersEphemeralWebBrowserSession = true
             session.presentationContextProvider = self
             web = session
-            if !session.start() { continuation.resume(throwing: GoogleUnreachable.network) }
+            if !session.start() { once.resume(.failure(GoogleUnreachable.network)) }
         }
-        web = nil
         let code = try GoogleAuthorization.code(from: callback, attempt: attempt)
         let exchange = GoogleAuthorization.tokenRequest(code: code, clientID: client, attempt: attempt)
         let answer: (Data, HTTPURLResponse)
@@ -199,13 +201,17 @@ extension AccountSignInClient: ASWebAuthenticationPresentationContextProviding {
 private final class AppleAuthorization: NSObject, ASAuthorizationControllerDelegate,
                                         ASAuthorizationControllerPresentationContextProviding {
     private var continuation: CheckedContinuation<String, any Error>?
+    /// Held until the sheet answers, so the delegate callback cannot be lost with the controller.
+    private var controller: ASAuthorizationController?
 
     func run(_ request: ASAuthorizationAppleIDRequest) async throws -> String {
-        try await withCheckedThrowingContinuation { continuation in
+        defer { controller = nil }
+        return try await withCheckedThrowingContinuation { continuation in
             self.continuation = continuation
             let controller = ASAuthorizationController(authorizationRequests: [request])
             controller.delegate = self
             controller.presentationContextProvider = self
+            self.controller = controller
             controller.performRequests()
         }
     }
@@ -233,6 +239,21 @@ private final class AppleAuthorization: NSObject, ASAuthorizationControllerDeleg
     private func finish(_ result: Result<String, any Error>) {
         continuation?.resume(with: result)
         continuation = nil
+    }
+}
+/// Resumes a continuation at most once, whichever of several callbacks arrives first.
+private final class ResumeOnce<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Value, any Error>?
+
+    init(_ continuation: CheckedContinuation<Value, any Error>) { self.continuation = continuation }
+
+    func resume(_ result: Result<Value, any Error>) {
+        lock.lock()
+        let pending = continuation
+        continuation = nil
+        lock.unlock()
+        pending?.resume(with: result)
     }
 }
 #endif

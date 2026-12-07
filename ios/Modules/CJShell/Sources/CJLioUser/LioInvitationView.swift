@@ -75,7 +75,7 @@ public struct LioInvitationView<Settings: View>: View {
                                  formalFailure = nil
                                  consent = Consent(rawValue: channel.rawValue)
                              },
-                             busy: isBusy || formalBusy)
+                             busy: formal == nil ? false : (isBusy || formalBusy))  // off: buttons behave as before #1883
                 .task {
                     // Formal sign-in (#1883): only the methods the server lists; none while it is off or unreachable.
                     guard let formal, formalMethods == nil else { return }

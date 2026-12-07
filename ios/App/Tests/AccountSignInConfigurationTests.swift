@@ -133,6 +133,12 @@ struct AccountSignInConfigurationTests {
         #expect(throws: AccountSignIn.Failure.invalidResponse) {
             try AccountSignIn.verifySession(grant(lifetime: -1), status: 200, contentType: json, now: now)
         }
+        var extra = try #require(JSONSerialization.jsonObject(with: grant()) as? [String: Any])
+        extra["refresh_token"] = "x"
+        let padded = try data(extra)
+        #expect(throws: AccountSignIn.Failure.invalidResponse) {  // exactly four fields (ACCOUNT-SIGNIN@1)
+            try AccountSignIn.verifySession(padded, status: 200, contentType: json, now: now)
+        }
         let session = DemoInviteSession.lio(grant: formal)
         let renewed = try DemoBetaConfiguration.verifyRenewalResponse(grant(lifetime: 604800), status: 200, contentType: json,
                                                                       previous: session, now: now)
