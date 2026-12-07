@@ -74,7 +74,7 @@
 
 s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTOSAVE`）的功能读回分两次跑，都不带参数、用同一个 `$R`：
 - **开关之前**跑 `s60-lio-smoke.py $R richpre`：不带 accepts、不带 conversation_id 读 @88 的 v2 时间线（默认会话），只留原始字节的 sha256 和长度（`rich_pre` 行），正文不进输出和证据文件。默认会话为空时（每次冒烟都开新会话，所以通常是空的），先往默认会话发一条普通问题（两个会话字段都不写），等它答完再读；代价是一次普通回答。要求每一行都已结束（completed 或 failed）。
-- **开关之后**（脚本 ok、进程读到 RICH=on、AUTOSAVE=null 之后）跑 `s60-lio-smoke.py $R richpost`：从同一个 `$R` 的 `-s60lio12-richpre.stdout` 证据文件取 pre 的 sha256 和长度（pre 没有 PASS 就在登录前拒绝），再用同样的请求读一次，逐字节相同才 PASS（`rich_post` 行 `same_bytes`）。不发消息。
+- **开关之后**（脚本 ok、进程读到 RICH=on、AUTOSAVE=null 之后）跑 `s60-lio-smoke.py $R richpost`：从这个 `$R` 最后一次 richpre（`richpre`，重跑过就是编号最大的 `richpreN`）的证据文件取 sha256 和长度（那次没有 PASS 就在登录前拒绝，见下面重跑一条），再用同样的请求读一次，逐字节相同才 PASS（`rich_post` 行 `same_bytes`）。不发消息。
 - 两次都检查：`accepts=LIO-answer-rich.1` 返回 200；`LIO-answer-rich.2`、逗号列表、重复的 accepts 参数都返回 400（`rich_accepts` 行列出 4 个状态码）；rich.1 那一页任何深度都没有 `trip_receipt` 键（`rich_receipt` 行，`rows_with_rich` 只是参考：开关后带 `rich` 的行数）。RICH 关着时 rich.1 也返回 200（读起来和 followups.1 一样），所以 pre 也必须全过。
 - pre 在读到之后等 15 秒再读一次，两次字节相同才 PASS（`stable`）：回答刚结束时记忆任务可能还在写这一行的 `memory`。`rows_with_memory` 是带 `memory` 的行数，只供判断失败原因。
 - 每个证据文件名只能用一次。某次失败（网络抖动、503、429 等）要重跑同一阶段时，用同一个 `$R` 跑 `richpre2`…`richpre5` 或 `richpost2`…`richpost5`（例如 `s60-lio-smoke.py $R richpost2`）。post 只认这个 `$R` 编号最大的那次 pre，它必须是 PASS，并且有输出（那次 ssh 断掉没留下输出时 post 拒绝，不回落到更早的 pre）；开关之后不能再补 pre，这个 `$R` 已经跑过任何一次 richpost 时 richpre 在登录前就拒绝。post 因记忆在 15 秒之后才写入而字节不同（`rows_with_memory` 变了）时，按执行单撤回该步。
