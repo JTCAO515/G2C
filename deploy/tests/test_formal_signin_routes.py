@@ -270,6 +270,53 @@ def test_load_worker_refuses_test_providers_and_log_mailer_on_hk():
         formal_signin.load_worker(local)
 
 
+DIRECTMAIL=dict(CJ_DIRECTMAIL_ACCESS_KEY_ID='fixtureKeyId0001',CJ_DIRECTMAIL_ACCESS_KEY_SECRET='fixtureSecretValue0000000000001',
+                CJ_DIRECTMAIL_ACCOUNT_NAME='no-reply@mail.example.test')
+
+
+def test_directmail_is_built_only_behind_its_own_switch():
+    """#1883: real mail is a worker switch, off by default; the test mailer and DirectMail never mix."""
+    from cj_auth.directmail import DirectMail
+    connect=lambda:None
+    hk=keys_env(CJ_FORMAL_SIGNIN_METHODS='email',CJ_DEPLOY_TARGET='hk-beta')
+    with pytest.raises(ValueError):  # credentials alone send nothing: the switch is off
+        formal_signin.load_worker(dict(hk,**DIRECTMAIL),connect=connect)
+    signin=formal_signin.load_worker(dict(hk,CJ_FORMAL_SIGNIN_MAILER='directmail',**DIRECTMAIL),connect=connect)
+    assert type(signin.mailer) is DirectMail
+    local=keys_env(CJ_FORMAL_SIGNIN_METHODS='email')
+    assert type(formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_MAILER='directmail',**DIRECTMAIL),
+                                          connect=connect).mailer) is DirectMail
+    assert type(formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_TEST_MAILER='log'),connect=connect).mailer) \
+        is formal_signin.LogMailer
+    for name in DIRECTMAIL:  # every credential is required
+        environ=dict(hk,CJ_FORMAL_SIGNIN_MAILER='directmail',**DIRECTMAIL);del environ[name]
+        with pytest.raises(ValueError) as caught:
+            formal_signin.load_worker(environ,connect=connect)
+        assert not any(value in str(caught.value) for value in DIRECTMAIL.values())
+    for value in ('log','DirectMail','directmail ','smtp',' '):
+        with pytest.raises(ValueError):
+            formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_MAILER=value,CJ_FORMAL_SIGNIN_TEST_MAILER='log',
+                                           **DIRECTMAIL),connect=connect)
+    with pytest.raises(ValueError):  # one mailer only
+        formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_MAILER='directmail',CJ_FORMAL_SIGNIN_TEST_MAILER='log',
+                                       **DIRECTMAIL),connect=connect)
+    with pytest.raises(ValueError) as caught:  # a bad credential shape is refused without echoing it
+        formal_signin.load_worker(dict(hk,CJ_FORMAL_SIGNIN_MAILER='directmail',
+                                       **dict(DIRECTMAIL,CJ_DIRECTMAIL_ACCESS_KEY_SECRET='bad secret 0000000')),connect=connect)
+    assert 'bad secret' not in str(caught.value)
+    # Email not enabled: no mailer is built even with the switch on.
+    apple=keys_env(CJ_FORMAL_SIGNIN_METHODS='apple',CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
+    assert formal_signin.load_worker(dict(apple,CJ_FORMAL_SIGNIN_MAILER='directmail'),connect=connect).mailer is None
+
+
+def test_directmail_names_are_worker_only_registered_keys():
+    from deploy.hk import configuration
+    names={'CJ_FORMAL_SIGNIN_MAILER',*DIRECTMAIL}
+    assert names<=configuration.FORMAL_SIGNIN_WORKER
+    assert not names&configuration.FORMAL_SIGNIN_API and not names&configuration.COMMON_ENV_NAMES
+    assert formal_signin.MAILER_ENV=='CJ_FORMAL_SIGNIN_MAILER' and set(formal_signin.DIRECTMAIL_ENV)==set(DIRECTMAIL)
+
+
 def test_worker_answer_shape_is_exact(world):
     with patch.object(formal_signin,'command',lambda runtime,formal,value:dict(outcome='link')):
         response=post(world.api,'/v2/account-sessions',dict(version='ACCOUNT-signin.1',method='apple',nonce_id=NONCE_ID,
