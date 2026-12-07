@@ -736,6 +736,29 @@ import CryptoKit
 }
 
 @MainActor final class LioHomeUITests: XCTestCase {
+    /// #1894: the accessibility audits sample contrast from the rendered screen. Lio's breathing reply indicator and
+    /// views still moving in produce in-between frames, which the audit reported on iOS 27.2 as low contrast ("Lio is
+    /// replying…", the "Lio" byline). Reduce Motion stays on for the whole suite so those animations stand still;
+    /// the cases that check normal motion switch it off themselves. Contrast thresholds are unchanged.
+    private static var reduceMotionBeforeSuite: Bool?
+
+    nonisolated override func setUpWithError() throws {
+        try super.setUpWithError()
+        MainActor.assumeIsolated {
+            if Self.reduceMotionBeforeSuite == nil { Self.reduceMotionBeforeSuite = setSimulatorReduceMotion(true) }
+        }
+    }
+
+    nonisolated override class func tearDown() {
+        MainActor.assumeIsolated {
+            if let original = reduceMotionBeforeSuite {
+                _ = setSimulatorReduceMotion(original)
+                reduceMotionBeforeSuite = nil
+            }
+        }
+        super.tearDown()
+    }
+
     func testUnsentOriginalAndDifferentDraftStayVisibleAcrossRelaunchInBothLanguages() throws {
         continueAfterFailure = false
         for chinese in [false, true] {
@@ -754,7 +777,7 @@ import CryptoKit
                     XCTAssertFalse(app.staticTexts["lio.question"].exists)
                     XCTAssertFalse(app.staticTexts["lio.answer"].exists)
                     XCTAssertFalse(app.staticTexts["lio.opening"].exists)
-                    try app.performAccessibilityAudit(for: .all)
+                    try app.auditOnceSettled(for: .all)
                     let shot = XCTAttachment(screenshot: app.screenshot())
                     shot.name = "retained-unsent-\(chinese ? "zh" : "en")-\(appearance)"
                     shot.lifetime = .keepAlways; add(shot)
@@ -781,7 +804,7 @@ import CryptoKit
             retry.tap()
             XCTAssertEqual(field.value as? String, retained)
             XCTAssertTrue(app.staticTexts["lio.position.notice"].exists)
-            try app.performAccessibilityAudit(for: .all) { issue in
+            try app.auditOnceSettled(for: .all) { issue in
                 let detail = XCTAttachment(string: issue.compactDescription + "\n" + (issue.element?.debugDescription ?? "No element") + "\n" + app.debugDescription)
                 detail.name = "position-audit"; detail.lifetime = .keepAlways; self.add(detail)
                 return false
@@ -819,7 +842,7 @@ import CryptoKit
             XCTAssertFalse(app.staticTexts["lio.opening"].exists)
             XCTAssertEqual(field.value as? String, value)
             XCTAssertFalse(app.staticTexts["fixture.position.setup-failure"].exists)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let shot = XCTAttachment(screenshot: app.screenshot()); shot.name = "cold-position-\(chinese ? "zh" : "en")"; shot.lifetime = .keepAlways; add(shot)
             app.terminate()
         }
@@ -840,7 +863,7 @@ import CryptoKit
             XCTAssertTrue(app.staticTexts["lio.session.notice"].label.contains(chinese ? "重新连接" : "Reconnect"))
             XCTAssertFalse(app.progressIndicators.firstMatch.exists)
             XCTAssertFalse(app.staticTexts["fixture.activation.invitation"].exists)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             retry.tap()
             let second = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == '2'"), object: attempts)
             XCTAssertEqual(XCTWaiter.wait(for: [second], timeout: 5), .completed)
@@ -865,7 +888,7 @@ import CryptoKit
             app.activate()
             XCTAssertTrue(app.staticTexts["lio.read.failure"].waitForExistence(timeout: 5))
             XCTAssertTrue(oldAnswer.label.contains("Your earlier answer is still here."))
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             app.terminate()
         }
     }
@@ -883,7 +906,7 @@ import CryptoKit
                 XCTAssertTrue(failure.label.contains(chinese ? chineseText : english))
                 XCTAssertTrue(app.buttons["lio.read.retry"].isEnabled)
                 XCTAssertFalse(app.progressIndicators.firstMatch.exists)
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 showLioMe(app)
                 app.buttons["fixture.read.restore"].tap()
                 showLioChat(app)
@@ -917,7 +940,7 @@ import CryptoKit
         XCTAssertEqual(count.label, "1")
         XCTAssertTrue(card.exists)
         waitForStillScreen(app)
-        try app.performAccessibilityAudit(for: .all)
+        try app.auditOnceSettled(for: .all)
         app.terminate()
     }
 
@@ -942,12 +965,14 @@ import CryptoKit
             XCTAssertEqual(XCTWaiter.wait(for: [final], timeout: 8), .completed)
             XCTAssertFalse(answer.label.contains("**"))
             XCTAssertFalse(answer.label.contains("["))
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             app.terminate()
         }
     }
 
     func testStreamingMarkdownAndAdmissionInBothLanguages() throws {
+        let original = setSimulatorReduceMotion(false)
+        defer { _ = setSimulatorReduceMotion(original) }
         try exerciseStreamingMarkdown(reduceMotion: false)
     }
 
@@ -988,7 +1013,7 @@ import CryptoKit
                 XCTAssertFalse(answer.label.contains("#"))
                 XCTAssertFalse(answer.label.contains("**"))
                 XCTAssertFalse(answer.label.contains("https://"))
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let image = XCTAttachment(screenshot: app.screenshot())
                 image.name = "streaming-\(chinese ? "zh" : "en")-\(dark ? "dark" : "light")-\(reduceMotion ? "reduced" : "normal")"
                 image.lifetime = .keepAlways; add(image)
@@ -1101,7 +1126,7 @@ import CryptoKit
             // Same chat-page audit as before #1452; wait for the tab switch to settle before sampling (#1501).
             XCTAssertTrue(app.staticTexts["Here are some travel ideas."].waitForExistence(timeout: 8))
             _ = XCTWaiter.wait(for: [XCTestExpectation(description: "settle after tab switch")], timeout: 1.5)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let image = XCTAttachment(screenshot: app.screenshot())
             image.name = "retry-timing-" + language
             image.lifetime = .keepAlways
@@ -1111,6 +1136,8 @@ import CryptoKit
     }
 
     func testThinkingIndicatorStagesAndLineLProgress() {
+        let original = setSimulatorReduceMotion(false)
+        defer { _ = setSimulatorReduceMotion(original) }
         exerciseThinkingIndicator(reduceMotion: false)
     }
 
@@ -1121,41 +1148,6 @@ import CryptoKit
         exerciseThinkingIndicator(reduceMotion: true)
     }
 
-    private func setSimulatorReduceMotion(_ enabled: Bool) -> Bool {
-        let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
-        settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-        settings.launch()
-        // iOS 18 Settings labels the root row's button (identifier com.apple.settings.accessibility) and leaves
-        // its cell unlabelled, so `cells["Accessibility"]` never matched and the loop scrolled past the row (#1843).
-        // Earlier runtimes label the cell itself; both name exactly the Accessibility row.
-        let accessibility = settings.descendants(matching: .any).matching(NSPredicate(
-            format: "(elementType == %d AND identifier == %@) OR (elementType == %d AND label == %@)",
-            XCUIElement.ElementType.button.rawValue, "com.apple.settings.accessibility",
-            XCUIElement.ElementType.cell.rawValue, "Accessibility")).firstMatch
-        XCTAssertTrue(accessibility.waitForExistence(timeout: 8), settings.debugDescription)
-        for _ in 0..<8 {
-            if accessibility.isHittable { break }
-            settings.swipeUp()
-        }
-        XCTAssertTrue(accessibility.isHittable, settings.debugDescription)
-        accessibility.tap()
-        let motion = settings.cells["Motion"]
-        XCTAssertTrue(motion.waitForExistence(timeout: 8), settings.debugDescription)
-        motion.tap()
-        let reduceMotion = settings.switches["Reduce Motion"]
-        XCTAssertTrue(reduceMotion.waitForExistence(timeout: 8), settings.debugDescription)
-        let original = reduceMotion.value as! String
-        XCTAssertTrue(["0", "1"].contains(original))
-        if (original == "1") != enabled {
-            // Settings may expose the whole labeled row as the switch on a recent iOS simulator.
-            reduceMotion.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
-        }
-        let setting = NSPredicate(format: "value == %@", enabled ? "1" : "0")
-        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: setting, object: reduceMotion)],
-                                      timeout: 5), .completed)
-        settings.terminate()
-        return original == "1"
-    }
 
     func testRedesignEyesPreservesProgressAccessibility() {
         for language in ["zh-Hans", "en"] {
@@ -1266,7 +1258,7 @@ import CryptoKit
                 XCTAssertFalse(app.textFields["privacy.root.draft"].exists)
                 XCTAssertFalse(app.buttons["privacy.root.action"].exists)
                 app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: hit.midX, dy: hit.midY)).tap()
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let image = XCTAttachment(screenshot: app.screenshot())
                 image.name = "scene-private-\(scope)-\(appearance)"
                 image.lifetime = .keepAlways
@@ -1302,7 +1294,7 @@ import CryptoKit
                 XCTAssertFalse(app.secureTextFields["demo.invite.code"].exists)
                 XCTAssertFalse(app.textViews["lio.question"].exists)
                 XCTAssertFalse(app.staticTexts["lio.answer"].exists)
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let loading = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 loading.name = "Lio-session-loading-" + language + "-" + appearance
                 loading.lifetime = .keepAlways
@@ -1315,7 +1307,7 @@ import CryptoKit
                 XCTAssertEqual(app.staticTexts["lio.session.notice"].label,
                                chinese ? "暂时连接不上，登录信息仍已保留。"
                                    : "Couldn’t connect. Your sign-in is still saved.")
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let offline = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
                 offline.name = "Lio-session-offline-" + language + "-" + appearance
                 offline.lifetime = .keepAlways
@@ -1464,14 +1456,14 @@ import CryptoKit
         enterSampleQuestion(in: app, index: 0); app.buttons["lio.send"].tap()
         XCTAssertTrue(app.staticTexts["A separate reply."].waitForExistence(timeout: 12))
         composer.tap(); composer.typeText("My unsent follow-up")
-        showLioMe(app); app.buttons["synthetic.chat.recreate"].tap(); showLioChat(app)
+        showLioMe(app); tapRecreateClient(app); showLioChat(app)
         XCTAssertTrue(app.staticTexts["A separate reply."].waitForExistence(timeout: 12), app.debugDescription)
         XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
         XCTAssertEqual(composer.value as? String, "My unsent follow-up")
         XCTAssertFalse(app.otherElements["lio.chat.recovery"].exists)
         XCTAssertFalse(app.staticTexts["lio.opening"].exists)
         if unrelatedRecovery {
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let shot = XCTAttachment(screenshot: app.screenshot())
             shot.name = "restored-chat-\(language)-\(appearance)"
             shot.lifetime = .keepAlways; add(shot)
@@ -1500,7 +1492,7 @@ import CryptoKit
         menu.tap(); app.buttons["lio.chat.new"].tap()
         XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
         enterSampleQuestion(in: app, index: 0); app.buttons["lio.send"].tap()
-        showLioMe(app); app.buttons["synthetic.chat.recreate"].tap(); showLioChat(app)
+        showLioMe(app); tapRecreateClient(app); showLioChat(app)
         let service = english ? "Our service is having a problem or is under maintenance. This isn’t your connection."
                               : "服务暂时出错或正在维护，不是你的网络问题。"
         XCTAssertTrue(app.staticTexts[service].waitForExistence(timeout: 12), app.debugDescription)
@@ -1508,7 +1500,7 @@ import CryptoKit
                                                : "暂时无法打开对话，请联网后重试。"].exists)
         XCTAssertTrue(app.staticTexts[english ? "Please try again later. Your messages and draft stay on this device."
                                               : "请稍后再试。你的消息和草稿仍保留在本机。"].exists)
-        try app.performAccessibilityAudit(for: .all)
+        try app.auditOnceSettled(for: .all)
         attach(app, "restore-service-\(language)-\(appearance)")
         app.buttons[english ? "View problem notes" : "查看问题记录"].tap()
         let list = app.descendants(matching: .any).matching(identifier: "lio.problems.list").firstMatch
@@ -1516,7 +1508,7 @@ import CryptoKit
         let notes = (list.value as? String) ?? list.label
         XCTAssertTrue(notes.contains("service · firstSendLookup · first-send-lookup · HTTP 503"), notes)
         XCTAssertFalse(notes.contains("SYNTHETIC"))
-        try app.performAccessibilityAudit(for: .all)
+        try app.auditOnceSettled(for: .all)
         attach(app, "restore-notes-\(language)-\(appearance)")
         app.buttons["lio.problems.done"].tap()
         // Retrying shows the same cause again; the uncertain first send is never posted twice.
@@ -1637,7 +1629,7 @@ import CryptoKit
         field.typeText("D1-aaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbb")
         proceed.tap()
         XCTAssertTrue(consent.waitForExistence(timeout: 8))
-        try app.performAccessibilityAudit(for: .all)
+        try app.auditOnceSettled(for: .all)
         app.buttons["lio.invite.back"].tap()
         XCTAssertTrue(proceed.waitForExistence(timeout: 8))
         XCTAssertTrue(proceed.isEnabled)
@@ -1836,7 +1828,7 @@ import CryptoKit
             XCTAssertTrue(app.staticTexts[chinese ? "还没有行程" : "No trips yet"].waitForExistence(timeout: 8))
             let chat = app.buttons[chinese ? "和 Lio 聊聊" : "Chat with Lio"]
             XCTAssertTrue(chat.isHittable)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let attachment = XCTAttachment(screenshot: app.screenshot())
             attachment.name = "trip-empty-\(language)"
             attachment.lifetime = .keepAlways
@@ -1875,7 +1867,7 @@ import CryptoKit
                 XCTAssertTrue(card.waitForExistence(timeout: 8))
                 XCTAssertEqual(card.label, "Draft")
                 XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "lio.trip.route-map").firstMatch.exists)
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let attachment = XCTAttachment(screenshot: app.screenshot())
                 attachment.name = "trip-list-\(language)-\(appearance)"
                 attachment.lifetime = .keepAlways
@@ -1914,7 +1906,7 @@ import CryptoKit
                     XCTAssertEqual(museum.value as? String, chinese ? "你喜欢参观美术馆" : "You enjoy art museums")
                     XCTAssertTrue(app.buttons["lio.memory.card.city-walks"].label.contains(chinese ? "已停用" : "Deactivated"))
                 }
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let capture = XCTAttachment(screenshot: app.screenshot())
                 capture.name = "memory-titles-\(language)-\(style)"
                 capture.lifetime = .keepAlways
@@ -1958,7 +1950,7 @@ import CryptoKit
                 XCTAssertTrue(app.staticTexts[original].exists)
                 XCTAssertEqual(app.staticTexts[chinese ? "Lio 暂时不用这条记忆。"
                     : "Lio isn’t using this memory."].exists, deactivated)
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 if deactivated {
                     let image = XCTAttachment(screenshot: app.screenshot())
                     image.name = "memory-control-\(language)-\(appearance)"
@@ -1969,7 +1961,7 @@ import CryptoKit
                 XCTAssertTrue(card.waitForExistence(timeout: 8))
                 XCTAssertEqual(card.value as? String, original)
                 XCTAssertEqual(card.label.contains(chinese ? "已停用" : "Deactivated"), deactivated)
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
             }
             app.terminate()
         }
@@ -1988,7 +1980,7 @@ import CryptoKit
             XCTAssertTrue(app.staticTexts[chinese ? "暂时看不到你的记忆，下拉再试一次。"
                 : "Couldn’t show your memories. Pull down to try again."].waitForExistence(timeout: 8))
             XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "lio.memory.card.")).count, 0)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             app.terminate()
         }
     }
@@ -2017,7 +2009,7 @@ import CryptoKit
                     XCTAssertGreaterThanOrEqual(card.frame.height, 44)
                 }
                 XCTAssertGreaterThan(second.frame.minY, first.frame.minY)
-                try app.performAccessibilityAudit(for: .all) { issue in
+                try app.auditOnceSettled(for: .all) { issue in
                     let detail = XCTAttachment(string: String(describing: issue.auditType) + "\n" +
                                                (issue.element?.debugDescription ?? "No element supplied by audit") + "\n" + app.debugDescription)
                     detail.name = "Memory grid AX diagnostic"
@@ -2187,7 +2179,7 @@ import CryptoKit
         XCTAssertTrue(fixedStatus.isHittable)
         XCTAssertLessThanOrEqual(fixedStatus.frame.maxY, app.tabBars.firstMatch.frame.minY)
         waitForStillScreen(app)
-        try app.performAccessibilityAudit(for: .all)
+        try app.auditOnceSettled(for: .all)
         let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = "trip-timeline-\(language)-\(appearance)-\(largest ? "largest" : "normal")"
         attachment.lifetime = .keepAlways
@@ -2366,7 +2358,7 @@ import CryptoKit
                     XCTAssertGreaterThanOrEqual(button.frame.width, 44)
                     XCTAssertGreaterThanOrEqual(button.frame.height, 44)
                 }
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let image = XCTAttachment(screenshot: app.screenshot())
                 image.name = "floating-controls-\(language)-\(appearance)"
                 image.lifetime = .keepAlways
@@ -2374,7 +2366,7 @@ import CryptoKit
                 newChat.tap()
                 XCTAssertTrue(app.buttons["lio.example.0"].waitForExistence(timeout: 8))
                 XCTAssertFalse(app.staticTexts["An earlier reply."].exists)
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
                 composer.tap()
                 let draft = language == "en" ? "My draft" : "我的草稿"
@@ -2406,7 +2398,7 @@ import CryptoKit
         XCTAssertEqual(shortcut.label, "New chat")
         // Audit only the top controls; other elements are covered by testEnglish/testChinese.
         let controls: Set<String> = ["lio.name", "lio.chat.newShortcut", "lio.menu"]
-        try app.performAccessibilityAudit(for: [.contrast, .hitRegion]) { issue in
+        try app.auditOnceSettled(for: [.contrast, .hitRegion]) { issue in
             !controls.contains(issue.element?.identifier ?? "")
         }
 
@@ -2642,7 +2634,7 @@ import CryptoKit
     }
 
     private func auditMemoryConfirmation(in app: XCUIApplication) throws {
-        try app.performAccessibilityAudit(for: .all) { issue in
+        try app.auditOnceSettled(for: .all) { issue in
             let detail = XCTAttachment(string: String(describing: issue.auditType) + "\n" +
                                        (issue.element?.debugDescription ?? "No element supplied by audit"))
             detail.name = "Card and memory AX issue"
@@ -2674,7 +2666,7 @@ import CryptoKit
                                    ? "AI-generated and may be wrong. Double-check anything important."
                                    : "由 AI 生成，可能有误，重要信息请自行确认。")
                     XCTAssertGreaterThanOrEqual(line.frame.minY, answer.frame.maxY)
-                    try app.performAccessibilityAudit(for: .all)
+                    try app.auditOnceSettled(for: .all)
                     let shot = XCTAttachment(screenshot: app.screenshot())
                     shot.name = "ai-disclosure-\(language)"; shot.lifetime = .keepAlways; add(shot)
                 } else {
@@ -3001,7 +2993,7 @@ import CryptoKit
                 let details = app.buttons["lio.answer.feedback.details"]
                 XCTAssertTrue(details.waitForExistence(timeout: 4))
                 XCTAssertEqual(details.label, en ? "Add details" : "补充说明")
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 details.tap()
                 let field = app.descendants(matching: .any)["lio.answer.feedback.details.text"]
                 XCTAssertTrue(field.waitForExistence(timeout: 8))
@@ -3043,7 +3035,7 @@ import CryptoKit
             let retry = app.buttons["lio.answer.feedback.retry"]
             XCTAssertTrue(retry.waitForExistence(timeout: 8))
             XCTAssertEqual(retry.label, en ? "Not sent. Tap to try again." : "没发出去，点此重试。")
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let failed = XCTAttachment(screenshot: app.screenshot())
             failed.name = "answer-feedback-not-sent-\(language)"; failed.lifetime = .keepAlways; add(failed)
             retry.tap()
@@ -3078,7 +3070,7 @@ import CryptoKit
                 // At the largest sizes the answer is taller than the room above the composer: bring it fully into view.
                 let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
                 for _ in 0..<6 where answer.frame.maxY > composer.frame.minY { app.swipeUp() }
-                try app.performAccessibilityAudit(for: .textClipped)
+                try app.auditOnceSettled(for: .textClipped)
                 let shot = XCTAttachment(screenshot: app.screenshot())
                 shot.name = "answer-\(language)-\(size)"; shot.lifetime = .keepAlways; add(shot)
             }
@@ -3105,7 +3097,7 @@ import CryptoKit
 
         let sample = app.buttons["lio.example.0"]
         XCTAssertTrue(sample.isHittable)
-        try app.performAccessibilityAudit(for: .all)
+        try app.auditOnceSettled(for: .all)
 
         enterSampleQuestion(in: app, index: 0)
         let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
@@ -3150,7 +3142,7 @@ import CryptoKit
             app.buttons["fixture.refresh"].tap()
             XCTAssertTrue(food.isSelected)
             XCTAssertTrue(history.isSelected)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let image = XCTAttachment(screenshot: app.screenshot())
             image.name = "questions-\(chinese ? "zh" : "en")-\(dark ? "dark" : "light")"
             image.lifetime = .keepAlways
@@ -3193,7 +3185,7 @@ import CryptoKit
             }
             XCTAssertTrue(submit.isHittable)
             XCTAssertTrue(submit.isEnabled)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let image = XCTAttachment(screenshot: app.screenshot())
             image.name = "questions-large-\(chinese ? "zh" : "en")"
             image.lifetime = .keepAlways
@@ -3239,7 +3231,7 @@ import CryptoKit
                 return previousFrames == frames
             }
             XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: settled, object: nil)], timeout: 12), .completed)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             showLioMe(app)
             let stored = app.staticTexts["fixture.finished-timings"]
             XCTAssertTrue(stored.waitForExistence(timeout: 5))
@@ -3334,7 +3326,7 @@ import CryptoKit
             XCTAssertEqual(app.textViews.matching(identifier: "lio.question").count, 1)
             XCTAssertFalse(app.buttons["lio.questions.continue"].exists)
             XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "lio.segment.0").firstMatch.exists)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let image = XCTAttachment(screenshot: app.screenshot())
             image.name = "ordinary-legacy\(version)-\(chinese ? "zh" : "en")"; image.lifetime = .keepAlways; add(image)
             app.terminate()
@@ -3370,7 +3362,7 @@ import CryptoKit
             // and each one is recorded. Every other audit type, and contrast on visible text, must pass.
             let viewport = app.scrollViews.firstMatch.frame
             var setAside: [String] = []
-            try app.performAccessibilityAudit(for: .all) { issue in
+            try app.auditOnceSettled(for: .all) { issue in
                 if issue.auditType == .contrast, let element = issue.element, !viewport.contains(element.frame) {
                     setAside.append("\(element.frame) \(element.label)")
                     return true
@@ -3506,7 +3498,7 @@ import CryptoKit
             // A summary has no confirmed address: no taxi, map or driver actions, and no day map.
             XCTAssertFalse(app.staticTexts[chinese ? "司机卡" : "Driver"].exists)
             XCTAssertFalse(app.maps.firstMatch.exists)
-            try app.performAccessibilityAudit(for: .all) { issue in
+            try app.auditOnceSettled(for: .all) { issue in
                 let detail = XCTAttachment(string: issue.compactDescription + "\n" + issue.detailedDescription + "\n"
                     + (issue.element?.debugDescription ?? "No element supplied"))
                 detail.name = "plan-page-audit"; detail.lifetime = .keepAlways; self.add(detail)
@@ -3574,7 +3566,7 @@ import CryptoKit
         }
         func audit() throws {
             waitForStillScreen(app)
-            try app.performAccessibilityAudit(for: .all) { issue in
+            try app.auditOnceSettled(for: .all) { issue in
                 let detail = XCTAttachment(string: issue.compactDescription + "\n" + issue.detailedDescription + "\n"
                     + (issue.element?.debugDescription ?? "No element supplied") + "\n" + app.debugDescription)
                 detail.name = "exploration-home-audit"
@@ -3736,7 +3728,7 @@ import CryptoKit
             field.tap()
             let old = field.value as! String
             field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count) + (chinese ? "节奏改为轻松" : "Pace: relaxed"))
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let sheet = XCTAttachment(screenshot: app.screenshot())
             sheet.name = "profile-edit-\(chinese ? "zh" : "en")-\(dark ? "dark" : "light")"
             sheet.lifetime = .keepAlways
@@ -3753,7 +3745,7 @@ import CryptoKit
             XCTAssertFalse(plan.exists)
             XCTAssertEqual(app.staticTexts["fixture.count"].label, "3")
             XCTAssertEqual(app.staticTexts["fixture.sent"].label, chinese ? "直接给我一个方案。" : "Please make a plan now.")
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let image = XCTAttachment(screenshot: app.screenshot())
             image.name = "exploration-\(chinese ? "zh" : "en")-\(dark ? "dark" : "light")"
             image.lifetime = .keepAlways
@@ -3812,7 +3804,7 @@ import CryptoKit
                 XCTAssertFalse(app.buttons["lio.questions.continue"].exists)
                 XCTAssertFalse(app.buttons["lio.exit.plan_now"].exists)
                 XCTAssertEqual(app.buttons["lio.profile.pace"].exists, mode == "--lio-exploration-profile-only-acceptance")
-                try app.performAccessibilityAudit(for: .all)
+                try app.auditOnceSettled(for: .all)
                 app.terminate()
             }
         }
@@ -3911,17 +3903,17 @@ import CryptoKit
   }
   let first=app.buttons["lio.rich.stop.sight"]
   XCTAssertTrue(first.waitForExistence(timeout:10))
-  try app.performAccessibilityAudit(for:.all)
+  try app.auditOnceSettled(for:.all)
   captureRichItinerary(app,"rich-day",chinese,dark)
   first.tap()
   let driver=app.buttons["lio.rich.driver"]
   XCTAssertTrue(driver.waitForExistence(timeout:5));XCTAssertTrue(driver.isEnabled)
-  try app.performAccessibilityAudit(for:.all)
+  try app.auditOnceSettled(for:.all)
   driver.tap()
   let name=app.staticTexts["lio.rich.driver.name"]
   XCTAssertTrue(name.waitForExistence(timeout:5));XCTAssertEqual(name.label,"示例花园")
   XCTAssertEqual(app.staticTexts["lio.rich.driver.address"].label,"演示市示例路 1 号")
-  try app.performAccessibilityAudit(for:.all)
+  try app.auditOnceSettled(for:.all)
   captureRichItinerary(app,"driver-card",chinese,dark)
   app.buttons["lio.rich.driver.done"].tap();app.buttons["lio.rich.detail.done"].tap()
   app.buttons["lio.rich.show-map"].tap()
@@ -3930,22 +3922,22 @@ import CryptoKit
   let second=app.buttons["lio.rich.stop.meal"]
   reveal(second);second.tap()
   XCTAssertTrue(driver.waitForExistence(timeout:5));XCTAssertFalse(driver.isEnabled)
-  try app.performAccessibilityAudit(for:.all)
+  try app.auditOnceSettled(for:.all)
   app.buttons["lio.rich.detail.done"].tap()
   let hotel=app.staticTexts[chinese ? "示例酒店甲":"Sample stay A"]
   reveal(hotel)
-  try app.performAccessibilityAudit(for:.all)
+  try app.auditOnceSettled(for:.all)
   captureRichItinerary(app,"lodging",chinese,dark)
   for _ in 0..<8 { if app.buttons["lio.rich.day.2"].isHittable {break};app.swipeDown() }
   app.buttons["lio.rich.day.2"].tap()
   XCTAssertTrue(app.buttons["lio.rich.stop.transport"].exists)
   XCTAssertTrue(app.buttons["lio.rich.stop.free"].exists)
-  try app.performAccessibilityAudit(for:.all)
+  try app.auditOnceSettled(for:.all)
   captureRichItinerary(app,"transport",chinese,dark)
   app.buttons["lio.rich.day.3"].tap()
   XCTAssertTrue(app.staticTexts[chinese ? "这一天还没有安排。":"No activities planned for this day yet."].exists)
   XCTAssertFalse(app.buttons["lio.rich.show-map"].exists)
-  try app.performAccessibilityAudit(for:.all)
+  try app.auditOnceSettled(for:.all)
  }
  private func captureRichItinerary(_ app:XCUIApplication,_ label:String,_ chinese:Bool,_ dark:Bool) {
   let a=XCTAttachment(screenshot:app.screenshot());a.name=label+(chinese ? "-zh":"-en")+(dark ? "-dark":"-light");a.lifetime = .keepAlways;add(a)
@@ -3965,7 +3957,7 @@ import CryptoKit
             XCTAssertTrue(first.waitForExistence(timeout: 10), app.debugDescription)
             XCTAssertFalse(app.staticTexts["lio.exploration.fixture.unavailable"].exists)
             XCTAssertEqual(app.staticTexts["lio.exploration.send-count"].label, "0")
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             first.tap()
             app.buttons[prefix + "interests.nature"].tap()
             let submit = app.buttons["lio.questions.continue"]
@@ -3977,7 +3969,7 @@ import CryptoKit
             let rain = app.staticTexts[chinese ? "带一件雨衣。" : "Bring a raincoat."]
             for _ in 0..<6 { if rain.isHittable { break }; app.swipeUp() }
             XCTAssertTrue(rain.exists)
-            try app.performAccessibilityAudit(for: .all)
+            try app.auditOnceSettled(for: .all)
             let attachment = XCTAttachment(screenshot: app.screenshot())
             attachment.name = "decoded-exploration-" + (chinese ? "zh" : "en") + (dark ? "-dark" : "-light")
             attachment.lifetime = .keepAlways; add(attachment)
@@ -4004,7 +3996,7 @@ import CryptoKit
   }
   func audit() throws {
    waitForStillScreen(app)
-   try app.performAccessibilityAudit(for: .all) { issue in
+   try app.auditOnceSettled(for: .all) { issue in
     let detail = XCTAttachment(string: issue.compactDescription + "\n" + issue.detailedDescription + "\n" + (issue.element?.debugDescription ?? "No element supplied") + "\n" + app.debugDescription)
     detail.name = "calendar-wire-audit"; detail.lifetime = .keepAlways; self.add(detail)
     return false
@@ -4100,4 +4092,60 @@ import CryptoKit
     let chat = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Chat", "聊天"])).firstMatch
     XCTAssertTrue(chat.waitForExistence(timeout: 12), app.debugDescription)
     chat.tap()
+}
+
+/// The fixture's "Recreate client" button sits below the settings rows on the Me page. iOS 27 builds that list
+/// lazily, so a row below the screen does not exist until it is scrolled into view (#1894).
+@MainActor private func tapRecreateClient(_ app: XCUIApplication) {
+    let recreate = app.buttons["synthetic.chat.recreate"]
+    for _ in 0..<6 where !(recreate.exists && recreate.isHittable) { app.swipeUp() }
+    XCTAssertTrue(recreate.isHittable, app.debugDescription)
+    recreate.tap()
+}
+
+@MainActor private func setSimulatorReduceMotion(_ enabled: Bool) -> Bool {
+    let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+    settings.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+    settings.launch()
+    // iOS 18 Settings labels the root row's button (identifier com.apple.settings.accessibility) and leaves
+    // its cell unlabelled, so `cells["Accessibility"]` never matched and the loop scrolled past the row (#1843).
+    // Earlier runtimes label the cell itself; both name exactly the Accessibility row.
+    let accessibility = settings.descendants(matching: .any).matching(NSPredicate(
+        format: "(elementType == %d AND identifier == %@) OR (elementType == %d AND label == %@)",
+        XCUIElement.ElementType.button.rawValue, "com.apple.settings.accessibility",
+        XCUIElement.ElementType.cell.rawValue, "Accessibility")).firstMatch
+    XCTAssertTrue(accessibility.waitForExistence(timeout: 8), settings.debugDescription)
+    for _ in 0..<8 {
+        if accessibility.isHittable { break }
+        settings.swipeUp()
+    }
+    XCTAssertTrue(accessibility.isHittable, settings.debugDescription)
+    accessibility.tap()
+    let motion = settings.cells["Motion"]
+    XCTAssertTrue(motion.waitForExistence(timeout: 8), settings.debugDescription)
+    motion.tap()
+    let reduceMotion = settings.switches["Reduce Motion"]
+    XCTAssertTrue(reduceMotion.waitForExistence(timeout: 8), settings.debugDescription)
+    let original = reduceMotion.value as! String
+    XCTAssertTrue(["0", "1"].contains(original))
+    if (original == "1") != enabled {
+        // Settings may expose the whole labeled row as the switch on a recent iOS simulator.
+        reduceMotion.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+    }
+    let setting = NSPredicate(format: "value == %@", enabled ? "1" : "0")
+    XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: setting, object: reduceMotion)],
+                                  timeout: 5), .completed)
+    settings.terminate()
+    return original == "1"
+}
+
+extension XCUIApplication {
+    /// #1894: audit only once Lio's reply indicator has gone. While it shows, it breathes, and the contrast audit
+    /// sampled it mid-animation on iOS 27.2.
+    @MainActor func auditOnceSettled(for types: XCUIAccessibilityAuditType = .all,
+                                     _ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)? = nil) throws {
+        let progress = descendants(matching: .any).matching(identifier: "lio.progress").firstMatch
+        XCTAssertTrue(progress.waitForNonExistence(timeout: 20), "Lio was still replying, so the audit would sample its indicator")
+        try performAccessibilityAudit(for: types, issueHandler)
+    }
 }

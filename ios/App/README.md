@@ -28,6 +28,14 @@ threshold is not relaxed. The App's minimum iOS and the other suites' simulators
 (`--tools`, `--trip-canvas`, the iOS 17/18 coverage elsewhere) are unchanged.
 `--voiceover` still needs iOS 27.
 
+A busy machine also made iOS 27.2 report contrast mid-animation: Lio's breathing
+"Lio is replying…" indicator and the "Lio" byline (three full runs on 12-07). So the
+suite turns on the simulator's Reduce Motion before its first case and restores it
+afterwards, and every audit waits until `lio.progress` is gone. The two cases that
+check normal motion turn Reduce Motion off for themselves. Thresholds and
+assertions are unchanged. The Me page builds its rows lazily on iOS 27, so the
+chat-recovery cases scroll to the fixture's "Recreate client" button before tapping.
+
 The regular CJShell package test job runs the user copy scan alongside the
 existing engineering tests.
 
