@@ -7,7 +7,7 @@ import { q } from '@/lib/db';
 export const dynamic = 'force-dynamic';
 
 type Call = { ms: number; depth: string | null; targeted: boolean; cut: boolean; injected?: boolean; triggered?: boolean;
-  retry?: { reason: 'length' | 'empty'; ms: number; ok: boolean } };
+  retry?: { reason: 'length' | 'empty'; ms: number } };
 type FlatCall = Call & { question_id: string; answer_id: string; turn: number; empty: boolean };
 type Row = {
   item_id: string; title: string; contestant_id: string; answer_id: string; question_id: string; locale: string;

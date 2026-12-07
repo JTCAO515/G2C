@@ -291,8 +291,9 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
     const injectedText = applies ? inject?.text : null;
     const system = withInjection(baseSystem, injectedText);
     const depth = inject?.depth && !applies ? PRODUCTION_DEPTH : contestant.depth;
-    // A targeted turn at max ('high' is DeepSeek's reasoning_effort max) gets G2C's 90 s limit and empty-reply retry.
-    const maxCall = targeted && depth === 'high';
+    // A targeted turn at max gets G2C's 90 s limit and empty-reply retry. Depth 'high' is reasoning_effort max only on
+    // DeepSeek (the product's model); other vendors map it differently, so they keep the old path.
+    const maxCall = targeted && depth === 'high' && vendorOf(contestant.model) === 'deepseek';
     const request = {
       model: contestant.model, thinking: contestant.thinking, purpose: 'answer' as const, maxOutputTokens: 2048,
       system, messages: transcript as ModelMessage[],
@@ -316,13 +317,14 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
       } catch (error) {
         throw fail(`low 重答失败：${error instanceof Error ? error.message : String(error)}`);
       }
+      // The product rejects any reply that does not end in stop (provider.py), so a cut low retry is no answer either.
       if (!reply.text.trim() || reply.finishReason === 'length') {
         throw fail(`low 重答仍未答出（finish: ${reply.finishReason}，${reply.text.trim() ? '正文被截断' : '正文为空'}）`);
       }
-      retry = { reason, ms: Date.now() - retryStarted, ok: true };
+      retry = { reason, ms: Date.now() - retryStarted };
       inTok += first.inputTokens; outTok += first.outputTokens; reasoning += first.reasoningTokens; cached += first.cachedTokens;
     } else if (maxCall && !first.text.trim()) {
-      throw new Error(`第 ${i + 1} 条命中轮 max 回答为空（finish: ${first.finishReason}），不符合重答条件`);
+      throw new Error(`第 ${i + 1} 条命中轮 max 返回空正文（finish: ${first.finishReason}），不在重答条件内`);
     }
     // Under the product's cap a cut reply is what the traveler would get, so it is judged as it is; elsewhere it is a Lab fault.
     if (reply.finishReason === 'length' && !targeted) throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
@@ -332,6 +334,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
     transcript.push({ role: 'assistant', content: reply.text });
     latency += turnMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
     reasoning += reply.reasoningTokens; cached += reply.cachedTokens;
+    // After a retry the traveler's first character comes at (time before the retry) + the retry's own first token.
     if (reply.firstTokenMs !== null) firsts.push(retry ? turnMs - retry.ms + reply.firstTokenMs : reply.firstTokenMs);
   }
   // latency is the whole conversation; per turn is what one reply takes, comparable across one- and multi-turn questions.

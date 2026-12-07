@@ -10,7 +10,7 @@ export const RETRY_MIN_MS = 15_000;
 export const RETRY_MAX_TOKENS = 1536 + 4096;
 
 export type RetryReason = 'length' | 'empty';
-export type TurnRetry = { reason: RetryReason; ms: number; ok: boolean };
+export type TurnRetry = { reason: RetryReason; ms: number }; // only retries that answered; a failed one fails the question
 
 /** Why a max reply gets the low retry, or null when it does not (it has text, or ended some other way). */
 export function retryReason(reply: { text: string; finishReason: string | null }): RetryReason | null {
