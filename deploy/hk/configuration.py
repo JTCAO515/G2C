@@ -78,7 +78,10 @@ LIO_SWITCHES=frozenset({
     # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_TARGETED_MAX',
     # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
-    'CJ_LIO_FACT_BLOCKS'})
+    'CJ_LIO_FACT_BLOCKS',
+    # #2229 / #1729 c-1 (#2462): skip the planning-intake model call for surely-generic questions (worker; account
+    # list in the _SUBJECTS_JSON; the _LATER sub-switch only acts while the account switch is on). Registered only.
+    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
