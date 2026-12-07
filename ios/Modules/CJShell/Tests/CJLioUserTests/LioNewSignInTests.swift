@@ -145,12 +145,16 @@ struct LioNewSignInTests {
         let font = CTFontCreateWithName(LioSignInFont.googleTitle as CFString, 17, nil)
         let variation = CTFontCopyVariation(font) as? [NSNumber: NSNumber]
         #expect(variation?[NSNumber(value: 0x7767_6874)] == 500, "wght 500")  // 'wght'
-        let sources = Self.shell.appendingPathComponent("Sources/CJLioUser")
-        let users = try FileManager.default.contentsOfDirectory(at: sources, includingPropertiesForKeys: nil)
-            .filter { $0.pathExtension == "swift" && $0.lastPathComponent != "LioSignInFont.swift" }
-            .filter { try String(contentsOf: $0, encoding: .utf8).contains("LioSignInFont.") }
-            .map(\.lastPathComponent)
-        #expect(users == ["LioSignInScreen.swift"], "only the sign-in buttons use Roboto")
+        // Every Swift file under ios/ (App, modules, tests): only the font file and the sign-in buttons name it.
+        let ios = Self.shell.deletingLastPathComponent().deletingLastPathComponent()
+        let files = try #require(FileManager.default.enumerator(at: ios, includingPropertiesForKeys: nil))
+            .compactMap { $0 as? URL }
+            .filter { $0.pathExtension == "swift" && !$0.path.contains("/.build/") && $0.lastPathComponent != "LioNewSignInTests.swift" }
+        let users = try files.filter {
+            let text = try String(contentsOf: $0, encoding: .utf8)
+            return text.contains("LioSignInFont.") || text.contains("Roboto")
+        }.map(\.lastPathComponent).sorted()
+        #expect(users == ["LioSignInFont.swift", "LioSignInScreen.swift", "Package.swift"], "only the sign-in buttons use Roboto (Package.swift lists the file): \(users)")
     }
 
     /// The placeholders only show a message: the screen has no networking, no sign-in frameworks and no stored
