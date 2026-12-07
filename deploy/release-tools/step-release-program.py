@@ -28,6 +28,21 @@ ROOT=Path('/srv/g2c-beta')
 # #2338; OLD is the running app (step 15's source); OLD_OPERATOR the running operator (backup.image). Every image
 # is still checked by id and by its revision label against them below, and the new operator must know exactly 63.
 SOURCE=OLD=OLD_OPERATOR=None
+# The S16 gate list (coord/reminders.md, 12-16 line; coordinator 12-07): the step-16 source must contain each of
+# these merges, and content B (C7, merged 12-16; its merge is named in the gate as 'content_b'). HK has no git:
+# step-gate.sh checks every one with `git merge-base --is-ancestor` before it writes the gate and records the
+# list there; this program refuses a gate whose list is not exactly this one plus content_b.
+SOURCE_CONTAINS={
+    '#2338 0063_formal_signin':'b61b19dc90f32d4da0d05ed13d6ae5ae2b2730e5',
+    '#2442 CJ_LIO_PROMPT_V2':'6c05238c1dbe667fadcef10d0d63a900cb111c1e',
+    '#2445 CJ_LIO_TARGETED_MAX':'96051f3e2da242b1b3aaf884bf8adc151825d38f',
+    '#2434 tool-loop degrade':'782e2583a82eb2bdf702ed3f2b235ccdada7a9a6',
+    '#2450 FACT_BLOCKS prerequisites':'7aaeed02e68ad427561f7fe4bd287ba35d55c9bc',
+    '#2454 travel fact cards':'58dc93fbd7b87d3be7da099c300807fd87297fc3',
+    '#2457 answer length 800/500':'8da95a6130b3962c9bb99c9cafada9bad8ae47ec',
+    '#2460 red-line display filter':'59b745b582460b1405e121f68251e3515e21e2f3',
+    '#2440 visa-free 2028':'4d05ab36d45581b8abebb4713f4522bd92d8eaf1',
+}
 FROM,TARGET=62,63
 FILES=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
 # 0063 adds no column to an existing table, and writes no row: it creates cj_signin_worker and four new tables,
@@ -110,6 +125,14 @@ EXPECT=PREFIX+(
     "  print(json.dumps(dict(pool_rows=db.execute("+repr(POOL_ROWS)+").fetchone()[0],"
     "signin_role=db.execute(\"SELECT count(*) FROM pg_roles WHERE rolname='cj_signin_worker'\").fetchone()[0])))")
 EXPECTED=dict(pool_rows=0,signin_role=0)
+# The reviewed 0063 text (#2338 b61b19dc). SOURCE comes from the gate, so the new operator must also carry exactly
+# this migration and its down; read from inside the image before anything stops (Opus P2 on ccd5a402).
+MIGRATION_SHA256={'backend/migrations/0063_formal_signin.sql':
+                      '98f3372f76ad5bbe8a4c7f3a7ee734e0e94ea4aa50ae1263751e3bdbf53097bf',
+                  'backend/migrations/down/0063_formal_signin.down.sql':
+                      '876539363822c1b1ea912bdf26e5333c1d8bfd11fdf8d0bdb57b8dc13404f046'}
+MIGRATION_PROGRAM=("import hashlib,json,migrate;print(json.dumps({n:hashlib.sha256((migrate.ROOT/n).read_bytes()).hexdigest()"
+                   "for n in "+repr(sorted(MIGRATION_SHA256))+"}))")
 IDENTITY=re.compile('[0-9a-f]{40}')
 
 def main(arguments=None):
@@ -121,6 +144,11 @@ def main(arguments=None):
     if not all(type(x)is str and IDENTITY.fullmatch(x)for x in identities)or gate['source']in identities[1:]:
         raise ValueError('three exact release identities required, the new source differing from both')
     SOURCE,OLD,OLD_OPERATOR=identities
+    contains=gate.get('source_contains')
+    if(type(contains)is not dict or {k:v for k,v in contains.items()if k!='content_b'}!=SOURCE_CONTAINS or
+            type(contains.get('content_b'))is not str or IDENTITY.fullmatch(contains['content_b'])is None or
+            contains['content_b']in SOURCE_CONTAINS.values()):
+        raise ValueError('gate must record the exact S16 source list and content B (step-gate.sh)')
     directory=gate_path.parent
     if re.fullmatch(r'step'+str(TARGET)+r'-release-20261[12][0-9]{2}',directory.name)is None or directory.parent!=ROOT/'probes':
         raise ValueError('fixed private release directory required')
@@ -197,6 +225,8 @@ def main(arguments=None):
     pinned_versions=int(run(gate['operator_image_id'],
         "from deploy.hk import checkpoint;print(len(checkpoint.versions()))").decode().strip())
     if pinned_versions!=TARGET:raise ValueError('new operator image must know exactly schema %d'%TARGET)
+    if json.loads(run(gate['operator_image_id'],MIGRATION_PROGRAM))!=MIGRATION_SHA256:
+        raise ValueError('new operator image must carry the reviewed 0063 migration')
     def backup_idle():
         state=subprocess.run(['systemctl','is-active','g2c-beta-backup.service'],stdout=subprocess.PIPE,
             universal_newlines=True).stdout.strip()
@@ -208,7 +238,7 @@ def main(arguments=None):
     expected=json.loads(run(gate['previous_operator_image_id'],EXPECT))
     if expected!=EXPECTED:raise ValueError('schema%d with no pool account and no sign-in role required'%FROM)
     print(json.dumps(dict(stage='STEP%d_PREFLIGHT_PASS'%TARGET,ledger=before['ledger'],source=SOURCE,
-        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected)),flush=True)
+        previous_source=OLD,previous_operator_source=OLD_OPERATOR,content_b=contains['content_b'],schema=expected)),flush=True)
     if '--apply'not in args:return
     save('intent.json',dict(source=SOURCE,gate_sha256=digest(gate_path),ledger=before['ledger'],
         original_selector_sha256=hashlib.sha256(selector).hexdigest(),configuration_sha256=static))
