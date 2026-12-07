@@ -76,6 +76,20 @@ def sign(params, secret):
     return base64.b64encode(hmac.new((secret + '&').encode('utf-8'), string.encode('utf-8'), hashlib.sha1).digest()).decode()
 
 
+def _run(coroutine):
+    """Like asyncio.run, but never waits for the default executor on the way out: a name lookup stuck in the
+    system resolver keeps its own thread until the resolver gives up, while the send returns at the deadline.
+    Callers are worker threads (background mail, the signer's request thread), which have no running loop."""
+    loop = asyncio.new_event_loop()
+    try:
+        return loop.run_until_complete(coroutine)
+    finally:
+        try:
+            loop.run_until_complete(loop.shutdown_asyncgens())
+        finally:
+            loop.close()  # shuts the default executor down with wait=False
+
+
 class DirectMail:
     """FormalSignin mailer. `transport` is for tests only (an httpx transport); production uses httpx defaults with TLS
     verification on, no proxy from the environment and no redirects."""
@@ -123,9 +137,9 @@ class DirectMail:
             'Timestamp': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         }
         body = ('Signature=' + percent_encode(sign(params, self.__secret)) + '&' + _canonical(params)).encode('ascii')
-        try:  # callers are worker threads (background mail, signer request): no running event loop there
-            status, raw = asyncio.run(self._post(body))
-        except (httpx.HTTPError, TimeoutError, RuntimeError):
+        try:
+            status, raw = _run(self._post(body))
+        except (httpx.HTTPError, TimeoutError):
             raise MailTransportFailed('DirectMail unreachable') from None
         if status != 200:
             raise MailRejected('DirectMail refused the message') from None
