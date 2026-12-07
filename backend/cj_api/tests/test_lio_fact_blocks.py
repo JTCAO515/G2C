@@ -334,7 +334,9 @@ class SourceKeys(unittest.TestCase):
     def test_no_card_source_host_is_one_swapped_suffix_from_another_site_named_in_the_repository(self):
         # #2493 review of 288045c8: a link is only replaced by a card source when the two hosts are one organisation's
         # own domains. Every card source host (attraction rules, business and travel catalogues) is paired with every
-        # host named in the repository's JSON data; the rule accepts only the Shanghai Museum's .cn / .net.
+        # host named in the repository's JSON data. Review of aa9f0c4f: www.shanghaimuseum.cn (west) and .net (east) are
+        # two museums' sites, so a different last label never counts. If this fails after adding data, look at each
+        # pair: two hosts of one organisation's same site may be added here; two different sites need a narrower rule.
         import re
         from pathlib import Path
         from urllib.parse import urlsplit
@@ -373,8 +375,7 @@ class SourceKeys(unittest.TestCase):
             if '.venv' not in path.parts and 'node_modules' not in path.parts:
                 named |= hosts_in(path.read_text(encoding='utf-8', errors='replace'))
         pairs = {(host, card) for card in cards for host in named if host != card and _suffix_swapped(host, card)}
-        self.assertEqual(pairs, {('www.shanghaimuseum.cn', 'www.shanghaimuseum.net'),
-                                 ('www.shanghaimuseum.net', 'www.shanghaimuseum.cn')})
+        self.assertEqual(pairs, set(), 'card source hosts the link check would substitute for another named host')
 
 if __name__ == '__main__':
     unittest.main()

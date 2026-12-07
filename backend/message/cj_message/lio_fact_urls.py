@@ -9,12 +9,13 @@ before any answer text. Without such a citation (CJ_LIO_FACT_BLOCKS off, or no c
 untouched, chunk for chunk. With one, every http(s) link in the answer text is sorted by its host:
 
 - the host is exactly a source's host: kept as written;
-- the host is a source's host with one generic suffix label swapped for another (gov / org / com / net / edu / cn,
-  as in ticket.dpm.gov.cn against ticket.dpm.org.cn) while every other label, including a distinctive name such as
-  dpm, is the same: the link is replaced by that source's URL. Any other difference is a different site (www.12306.cn
-  against www.badaling.cn, www.gov.cn against www.badaling.cn, english.cq.gov.cn against english.beijing.gov.cn) and is
-  left alone. When several sources qualify, the one with the same path wins; if that still leaves more than one, the
-  link is left alone;
+- the host is a source's host with the second-to-last label, a generic one (gov / org / com / net / edu), swapped
+  for another, as in ticket.dpm.gov.cn against ticket.dpm.org.cn, while every other label, including a distinctive
+  name such as dpm, is the same: the link is replaced by that source's URL. Any other difference is a different site
+  and is left alone: www.12306.cn or www.gov.cn against www.badaling.cn, english.cq.gov.cn against
+  english.beijing.gov.cn, and also a different last label, since www.shanghaimuseum.cn and www.shanghaimuseum.net are
+  the museum's two sites (west and east). When several sources qualify, the one with the same path wins; if that
+  still leaves more than one, the link is left alone;
 - anything else (links from other tools, or the model's own): left untouched and only counted.
 
 One audit line per such answer gives the counts, never the links: LIO_FACT_URLS run_id=… kept=… replaced=… other=….
@@ -42,21 +43,22 @@ def _host(url):
         return None
 
 
-# Labels that say what kind of site it is, not which one; a model may swap one for another when copying a host.
-GENERIC = frozenset(('gov', 'org', 'com', 'net', 'edu', 'cn'))
-# Labels that never tell two sites apart on their own.
-_NOT_A_NAME = GENERIC | {'www'}
+# Second-level labels that say what kind of site it is, not which one; a model may swap one for another when copying
+# a host such as ticket.dpm.org.cn.
+GENERIC = frozenset(('gov', 'org', 'com', 'net', 'edu'))
+# Labels that never tell two sites apart on their own: the suffixes and the usual host prefixes.
+_NOT_A_NAME = GENERIC | {'cn', 'www', 'm', 'en', 'english', 'wap'}
 
 
 def _suffix_swapped(host, source):
-    """True when the two hosts differ in exactly one label, both of those labels are generic suffixes, and they share
-    a distinctive label (a name, not www or a suffix): ticket.dpm.gov.cn vs ticket.dpm.org.cn, not www.gov.cn vs
-    www.org.cn or www.12306.cn vs www.badaling.cn."""
+    """True when the two hosts differ only in the second-to-last label, both of those labels are generic, and they
+    share a distinctive label (a name, not www or a suffix): ticket.dpm.gov.cn vs ticket.dpm.org.cn; not www.gov.cn vs
+    www.org.cn, www.12306.cn vs www.badaling.cn, or www.shanghaimuseum.cn vs www.shanghaimuseum.net."""
     a, b = host.split('.'), source.split('.')
     if len(a) != len(b) or len(a) < 3:
         return False
     different = [index for index, (x, y) in enumerate(zip(a, b)) if x != y]
-    if len(different) != 1 or a[different[0]] not in GENERIC or b[different[0]] not in GENERIC:
+    if different != [len(a) - 2] or a[different[0]] not in GENERIC or b[different[0]] not in GENERIC:
         return False
     return any(label not in _NOT_A_NAME for index, label in enumerate(a) if index != different[0])
 

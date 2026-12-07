@@ -83,6 +83,8 @@ def test_other_links_are_untouched_and_only_counted(link):
 BADALING = (LioCitation('attraction:beijing.badaling:0', '八达岭长城', 'https://www.badaling.cn/', None),
             LioCitation('attraction:beijing.badaling:1', '八达岭长城（www.beijing.gov.cn）',
                         'https://www.beijing.gov.cn/fuwu/lqfw/ztzl/jrfw/shrl/202407/t20240725_3758812.html', None))
+WEST = (LioCitation('attraction:shanghai.museum-west:0', '上海博物馆', 'https://www.shanghaimuseum.cn/', None),)
+EAST = (LioCitation('attraction:shanghai.museum-east:0', '上海博物馆东馆', 'https://www.shanghaimuseum.net/', None),)
 MUSEUM = (LioCitation('attraction:beijing.national-museum:0', '国家博物馆', 'https://www.chnmuseum.cn/', None),)
 RAIL = (LioCitation('travel:wkl:0', '西九龙（www.gov.cn）', 'https://www.gov.cn/xinwen/2017-12/28/content_5251070.htm', None),
         LioCitation('travel:wkl:1', '西九龙（kyfw.12306.cn）', 'https://kyfw.12306.cn/otn/gonggao/gsgcc.html', None))
@@ -100,6 +102,10 @@ RAIL = (LioCitation('travel:wkl:0', '西九龙（www.gov.cn）', 'https://www.go
     (RAIL, 'https://www.org.cn/'),              # only generic labels in common: not the same site
     (PALACE, 'https://ticket.dpm.gov.com/'),     # two labels differ
     (PALACE, 'https://ticket.abc.gov.cn/'),      # the name differs
+    (PALACE, 'https://ticket.dpm.org.net/'),     # the last label differs
+    (WEST, 'https://www.shanghaimuseum.net/mu/frontend/pg/m/en/service/visit-east'),   # review of aa9f0c4f
+    (EAST, 'https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west'),
+    (BADALING, 'https://m.badaling.com/'),       # a host prefix is not a name
 ])
 def test_a_different_site_is_never_turned_into_a_card_source(cards, link):
     answer = f'另见 {link} 。'
