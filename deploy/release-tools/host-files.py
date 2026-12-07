@@ -132,7 +132,10 @@ def put_back(entries):
     restored,failed=[],[]
     for entry in entries:
         try:
-            if entry['existed']:put(entry['host'],read(entry['saved']),entry['mode'],entry['uid'],entry['gid'],entry.get('inplace',False))
+            if entry['existed']:
+                now=facts(entry['host'])
+                if not (now and now['sha256']==entry['from']):   # a file still as it was is left alone
+                    put(entry['host'],read(entry['saved']),entry['mode'],entry['uid'],entry['gid'],entry.get('inplace',False))
             elif os.path.lexists(entry['host']):
                 os.rename(entry['host'],entry['saved']+'.applied');fsync_dir(os.path.dirname(entry['host']))
             restored.append(entry['repo'])

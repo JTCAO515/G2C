@@ -288,7 +288,7 @@ def test_a_symlinked_host_file_is_refused_not_followed(world, tmp_path):
     (host.root / 'deploy/hk/compose.yaml').unlink()
     (host.root / 'deploy/hk/compose.yaml').symlink_to(target)
     request['files'][0]['from'] = None
-    with pytest.raises(SystemExit, match='host step failed'):
+    with pytest.raises(SystemExit, match='not a regular file'):
         tool['host'](host.remote, request)
     assert (host.root / 'deploy/hk/compose.yaml').is_symlink() and target.read_bytes().startswith(b'services:\n  api')
 
@@ -376,3 +376,38 @@ def test_restore_refuses_before_writing_anything(world, tamper):
     with pytest.raises(SystemExit):
         lines_of(tool['restore'], backup, remote=host.remote)
     assert snapshot(host.root.parent) == before
+
+
+def test_a_corrupted_temporary_file_is_caught_before_the_rename(world):
+    tool, host, repo, source, state = world
+    compose = host.root / 'deploy/hk/compose.yaml'
+    inode, old = compose.stat().st_ino, compose.read_bytes()
+    # The first write into a temporary file is corrupted: the host file must never be renamed over.
+    host.prelude = ('import os\n_o,_w=os.open,os.write\n_t=set()\n_n=[0]\n'
+                    'def op(p,*a,**k):\n'
+                    '    fd=_o(p,*a,**k)\n'
+                    '    if str(p).endswith(".host-files.tmp"):_t.add(fd)\n'
+                    '    return fd\n'
+                    'def wr(fd,data):\n'
+                    '    if fd in _t and not _n[0]:\n'
+                    '        _n[0]=1;return _w(fd,b"#"+bytes(data[1:]))\n'
+                    '    return _w(fd,data)\n'
+                    'os.open,os.write=op,wr\n')
+    lines_of(tool['diff'], source, remote=host.remote, cwd=repo, state=state)
+    with pytest.raises(SystemExit, match='host step failed'):
+        lines_of(tool['apply'], source, template(state), remote=host.remote, cwd=repo)
+    assert compose.read_bytes() == old and compose.stat().st_ino == inode
+
+
+def test_restore_reports_fail_and_names_a_file_it_could_not_put_back(world):
+    tool, host, repo, source, state = world
+    backup = applied(world)   # x.service is new: restore moves it into the backup directory
+    directory = host.root / 'probes' / backup
+    directory.chmod(0o500)
+    try:
+        with pytest.raises(SystemExit, match='host step failed') as failed:
+            lines_of(tool['restore'], backup, remote=host.remote)
+    finally:
+        directory.chmod(0o700)
+    report = json.loads(str(failed.value)[str(failed.value).index('{'):])
+    assert report['status'] == 'FAIL' and report['not_restored'] == ['deploy/hk/x.service']
