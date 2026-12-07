@@ -34,11 +34,20 @@ KEY, OTHER = (rsa.generate_private_key(public_exponent=65537, key_size=2048) for
 
 
 class Mail:
+    """Email codes are sent off the request path (timing, P2 review P2-4): wait() for the expected count."""
     def __init__(self):
-        self.sent = []
+        self.sent, self.changed = [], threading.Condition()
 
     def send_code(self, email, code, language):
-        self.sent.append((email, code, language))
+        with self.changed:
+            self.sent.append((email, code, language))
+            self.changed.notify_all()
+
+    def wait(self, count, timeout=5):
+        with self.changed:
+            assert self.changed.wait_for(lambda: len(self.sent) >= count, timeout), (count, self.sent)
+        time.sleep(0.2)  # and no more than that
+        return self.sent
 
 
 def token(provider, sub, nonce, *, key=KEY, kid='k1', email=None, verified=True, aud=None, iss=None, exp=600,
@@ -97,6 +106,7 @@ def main(config):
     closed = service('closed')
     assert denied(apple, closed, 'apple-1', kind=NotOpen)
     challenge = closed.email_challenge('Nobody@Example.invalid', 'en')
+    time.sleep(0.3)
     assert mail.sent == [] and set(challenge) == {'challenge_id', 'expires_at'}
     assert denied(closed.sign_in_code, 'email', challenge['challenge_id'], '000000')
     with owner() as conn:
@@ -175,20 +185,22 @@ def main(config):
     # 6. Email code: holder signs in; wrong code counts; 5 wrong spends it; rate limit per email.
     mail.sent.clear()
     ch = svc.email_challenge('TRIP@gmail.com ', 'zh')
-    (to, code, language), = mail.sent
+    (to, code, language), = mail.wait(1)
     assert (to, language) == ('trip@gmail.com', 'zh')
     assert svc.sign_in_code('email', ch['challenge_id'], code) == b
     assert denied(svc.sign_in_code, 'email', ch['challenge_id'], code)  # replay
     ch = svc.email_challenge('trip@gmail.com', 'en')
-    code = mail.sent[-1][1]
+    code = mail.wait(2)[-1][1]
     wrong = '000000' if code != '000000' else '111111'
     for _ in range(5):
         assert denied(svc.sign_in_code, 'email', ch['challenge_id'], wrong)
     assert denied(svc.sign_in_code, 'email', ch['challenge_id'], code)  # spent by 5 failures
+    before = len(mail.sent)
     for _ in range(5):
         svc.email_challenge('limit@example.invalid', 'en')
-    sent = len(mail.sent)
+    sent = len(mail.wait(before + 5))
     svc.email_challenge('limit@example.invalid', 'en')
+    time.sleep(0.3)
     assert len(mail.sent) == sent  # 6th in the hour silently not sent
     print('PASS email code: holder signs in, replay refused, 5 wrong attempts spend it, 6th code per hour not sent')
 
@@ -240,7 +252,7 @@ def main(config):
                               (held,)).fetchone()[0]
     mail.sent.clear()
     ch = svc.email_challenge('trip@gmail.com', 'en')
-    code = mail.sent[-1][1]
+    code = mail.wait(1)[-1][1]
     paused, release = threading.Event(), threading.Event()
 
     class Pausing:
@@ -292,6 +304,72 @@ def main(config):
     assert not svc.account_active(victim)
     print(f'PASS erasure racing a paused sign-in completes without deadlock (sign-in outcome: {outcome["r"]}); '
           'account retired, identities gone, renewal refused')
+
+    # 11. Erasure racing a link sign-in paused after its identity insert, before consuming the code (P2 review P2-1).
+    pool('900000000002', '900000000003')
+    c = google(svc, 'g-20', email='race@gmail.com')
+    try:
+        apple(svc, 'apple-20', email='race@gmail.com')
+    except LinkRequired as link:
+        racing_link = link
+    else:
+        raise AssertionError('held email merged silently')
+    code = mail.sent[-1][1]
+    paused, release = threading.Event(), threading.Event()
+    outcome = {}
+    signer = threading.Thread(target=lambda: outcome.update(
+        r=_try(racing.sign_in_code, 'link', racing_link.challenge_id, code)))
+    signer.start()
+    assert paused.wait(10), outcome
+    store_c = Store(cleanup, digest(b'race erasure linked'), lambda stage: None)
+    host_c = Coordinator(store_c, lambda: frozen, {target: SigninIdentityHook(store_c, c)})
+    host_c.create('erase-linked', digest(b'linked'), 'account', {target: {'domain_scope': c, 'selection': {'kind': 'account'}}})
+    request = host_c.request('erase-linked', target, c, Selection('account'))
+    erased = {}
+    eraser = threading.Thread(target=lambda: erased.update(status=host_c.advance(request)['status']))
+    eraser.start()
+    time.sleep(1.0)
+    release.set()
+    signer.join(30)
+    eraser.join(30)
+    assert not signer.is_alive() and not eraser.is_alive()
+    assert erased.get('status') == 'complete', (erased, outcome)
+    assert outcome['r'] in (c, 'Denied', 'Unavailable'), outcome
+    with owner() as conn:
+        assert conn.execute('SELECT count(*) FROM cj_signin_identity WHERE scope=%s', (c,)).fetchone() == (0,)
+        assert conn.execute('SELECT count(*) FROM cj_signin_challenge WHERE link_scope=%s', (c,)).fetchone() == (0,)
+    print(f'PASS erasure racing a paused link sign-in: no deadlock (sign-in outcome: {outcome["r"]}), identities and '
+          'link codes gone')
+
+    # 12. An account retired by the operator (revoked) keeps its identities but never signs in or opens another.
+    pool('900000000004', '900000000005')
+    d = google(svc, 'g-30', email='ret@gmail.com')
+    with owner() as conn:
+        conn.execute("UPDATE cj_signin_pool SET state='retired' WHERE scope=%s", (d,))
+    assert denied(lambda: google(svc, 'g-30', email='ret@gmail.com'))
+    assert denied(lambda: apple(svc, 'apple-30', email='ret@gmail.com'))  # email held by a retired account: no link, no account
+    before = len(mail.sent)
+    ch = svc.email_challenge('ret@gmail.com', 'en')
+    code = mail.wait(before + 1)[-1][1]
+    assert denied(svc.sign_in_code, 'email', ch['challenge_id'], code)
+    with owner() as conn:
+        assert conn.execute("SELECT count(*) FROM cj_signin_pool WHERE state='bound' AND scope IN (%s,%s)",
+                            (PREFIX + '900000000004', PREFIX + '900000000005')).fetchone() == (0,), 'no second account'
+    # link codes obey the per-address limits (P2 review P2-5)
+    pool('900000000006')
+    e = google(svc, 'g-40', email='flood@gmail.com')
+    sends = 0
+    for n in range(7):
+        before = len(mail.sent)
+        try:
+            apple(svc, f'apple-4{n}', email='flood@gmail.com')
+        except LinkRequired:
+            pass
+        sends += len(mail.sent) - before
+    assert sends == 5, sends
+    assert e.startswith(PREFIX)
+    print('PASS retired account: its identities and email are refused and open no second account; link codes are '
+          'limited per address like email codes')
 
 
 def _try(fn, *args):

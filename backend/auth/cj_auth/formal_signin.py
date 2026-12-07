@@ -4,8 +4,10 @@ Only the Demo signing worker constructs FormalSignin: it alone holds the cj_sign
 two HMAC keys. The API process reaches it through the private signer socket. Nothing here signs a session:
 callers get an account scope back and sign with the existing worker key and Demo rules.
 
-Write order: inside one transaction, identity rows are written before any challenge row is updated (the
-account-erasure hook retires the pool row, then locks identity before challenge; 0063 review P2-4).
+Write order: inside one transaction, identity rows are written before any challenge row is locked or updated
+(the account-erasure hook retires the pool row, then takes SHARE on identity and challenge; 0063 review P2-4).
+Codes are therefore read without FOR UPDATE and consumed by a conditional UPDATE whose row count decides
+(P2 review P2-1); a nonce is never touched by erasure and keeps its row lock.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -14,6 +16,7 @@ import hashlib
 import hmac
 import re
 import secrets
+import threading
 import unicodedata
 
 import jwt
@@ -220,11 +223,7 @@ class FormalSignin:
             cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (digest,))
             held = cur.execute("SELECT 1 FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s",
                                (digest,)).fetchone() is not None
-            hour, day = cur.execute(
-                "SELECT count(*) FILTER (WHERE created_at > clock_timestamp()-interval '1 hour'),count(*) "
-                "FROM cj_signin_challenge WHERE email_digest=%s AND created_at > clock_timestamp()-interval '1 day'",
-                (digest,)).fetchone()
-            send = (held or self._admitted(digest)) and hour < EMAIL_PER_HOUR and day < EMAIL_PER_DAY
+            send = (held or self._admitted(digest)) and self._under_limit(cur, digest)
             if send:
                 expires = cur.execute(
                     "INSERT INTO cj_signin_challenge(challenge_id,kind,secret_digest,email_digest,expires_at) "
@@ -232,9 +231,15 @@ class FormalSignin:
                     (challenge_id, self._secret('code', challenge_id, code), digest, VALIDITY)).fetchone()[0]
             else:  # same answer, no row: the id matches nothing, so any code for it is denied
                 expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
-        if send:
-            self.mailer.send_code(normalized, code, language)
+        if send:  # off the request path: the answer time must not say whether a code was sent (P2 review P2-4)
+            threading.Thread(target=self._send, args=(normalized, code, language), daemon=True).start()
         return dict(challenge_id=challenge_id, expires_at=_iso(expires))
+
+    def _send(self, email, code, language):
+        try:
+            self.mailer.send_code(email, code, language)
+        except Exception as exc:  # noqa: BLE001 - logged by kind only, never the address or code
+            self.log('ACCOUNT_SIGNIN_MAIL_FAILED ' + type(exc).__name__)
 
     # Sign-in --------------------------------------------------------------------------------
     def sign_in_token(self, method, nonce_id, nonce, token):
@@ -262,7 +267,8 @@ class FormalSignin:
                                 'WHERE challenge_id=%s', (nonce_id,))
                 if type(outcome) is tuple:  # committed link code: send it to the verified email, then 409
                     link, code = outcome
-                    self.mailer.send_code(claims.email, code, 'en')
+                    if code is not None:
+                        self._send(claims.email, code, 'en')
                     raise link
                 return outcome
             except psycopg.errors.UniqueViolation:
@@ -274,13 +280,20 @@ class FormalSignin:
                             "WHERE i.provider=%s AND i.identity_digest=%s AND p.state='bound'",
                             (provider, identity)).fetchone()
         if bound is not None:
-            cur.execute('UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() '
-                        'WHERE provider=%s AND identity_digest=%s', (provider, identity))
+            # An erasure that committed after the read leaves nothing to touch: no session (P2 review P2-2).
+            if cur.execute('UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() '
+                           'WHERE provider=%s AND identity_digest=%s', (provider, identity)).rowcount != 1:
+                raise Denied('identity gone')
             return bound[0]
+        if cur.execute('SELECT 1 FROM cj_signin_identity WHERE provider=%s AND identity_digest=%s',
+                       (provider, identity)).fetchone() is not None:
+            raise Denied('account retired')  # bound to a revoked account: never a second account
         if email_digest is not None:
-            holder = cur.execute("SELECT scope FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s",
-                                 (email_digest,)).fetchone()
+            holder = cur.execute('SELECT i.scope,p.state FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) '
+                                 "WHERE i.provider='email' AND i.identity_digest=%s", (email_digest,)).fetchone()
             if holder is not None:
+                if holder[1] != 'bound':
+                    raise Denied('account retired')
                 return self._link_code(cur, provider, identity, email_digest, holder[0])
         if not self._admitted(email_digest):
             raise NotOpen()
@@ -295,6 +308,10 @@ class FormalSignin:
     def _link_code(self, cur, provider, identity, email_digest, scope):
         """Never merges automatically: the caller sends the code to the verified email the account holds."""
         challenge_id, code = secrets.token_urlsafe(16), f'{secrets.randbelow(10**6):06d}'
+        cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (email_digest,))
+        if not self._under_limit(cur, email_digest):  # same per-address limits as email codes (P2 review P2-5)
+            expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
+            return LinkRequired(challenge_id, _iso(expires)), None
         expires = cur.execute(
             "INSERT INTO cj_signin_challenge(challenge_id,kind,secret_digest,email_digest,link_provider,"
             "link_identity_digest,link_scope,expires_at) VALUES (%s,'link_code',%s,%s,%s,%s,%s,clock_timestamp()+%s) "
@@ -302,6 +319,14 @@ class FormalSignin:
             (challenge_id, self._secret('code', challenge_id, code), email_digest, provider, identity, scope,
              VALIDITY)).fetchone()[0]
         return LinkRequired(challenge_id, _iso(expires)), code
+
+    @staticmethod
+    def _under_limit(cur, email_digest):
+        hour, day = cur.execute(
+            "SELECT count(*) FILTER (WHERE created_at > clock_timestamp()-interval '1 hour'),count(*) "
+            "FROM cj_signin_challenge WHERE email_digest=%s AND created_at > clock_timestamp()-interval '1 day'",
+            (email_digest,)).fetchone()
+        return hour < EMAIL_PER_HOUR and day < EMAIL_PER_DAY
 
     def _claim(self, cur):
         row = cur.execute("SELECT scope FROM cj_signin_pool WHERE state='unbound' ORDER BY created_at "
@@ -323,15 +348,16 @@ class FormalSignin:
         for attempt in (0, 1):
             try:
                 with self._tx() as cur:
+                    # No row lock here: erasure locks identity before challenge (module docstring).
                     row = cur.execute(
                         'SELECT secret_digest,expires_at>clock_timestamp(),attempts,email_digest,link_provider,'
                         'link_identity_digest,link_scope FROM cj_signin_challenge '
-                        'WHERE challenge_id=%s AND kind=%s FOR UPDATE', (challenge_id, kind)).fetchone()
+                        'WHERE challenge_id=%s AND kind=%s', (challenge_id, kind)).fetchone()
                     if row is None or not row[1] or row[2] >= MAX_ATTEMPTS or row[3] is None:
                         raise Denied('challenge')
                     if not hmac.compare_digest(row[0], self._secret('code', challenge_id, code)):
-                        cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1 WHERE challenge_id=%s',
-                                    (challenge_id,))
+                        cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1 '
+                                    'WHERE challenge_id=%s AND attempts<%s', (challenge_id, MAX_ATTEMPTS))
                         wrong = True
                     else:
                         wrong = False
@@ -339,8 +365,12 @@ class FormalSignin:
                             scope = self._resolve_email(cur, row[3])
                         else:
                             scope = self._bind_link(cur, row[4], row[5], row[6])
-                        cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at=clock_timestamp() '
-                                    'WHERE challenge_id=%s', (challenge_id,))
+                        # Exactly one request consumes the code; a concurrent twin rolls back its writes.
+                        if cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at=clock_timestamp() '
+                                       'WHERE challenge_id=%s AND consumed_at IS NULL AND attempts<%s '
+                                       'AND expires_at>clock_timestamp()',
+                                       (challenge_id, MAX_ATTEMPTS)).rowcount != 1:
+                            raise Denied('challenge spent')
                 if wrong:
                     raise Denied('code')
                 return scope
@@ -353,9 +383,13 @@ class FormalSignin:
                            "WHERE i.provider='email' AND i.identity_digest=%s AND p.state='bound'",
                            (email_digest,)).fetchone()
         if held is not None:
-            cur.execute("UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() "
-                        "WHERE provider='email' AND identity_digest=%s", (email_digest,))
+            if cur.execute("UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() "
+                           "WHERE provider='email' AND identity_digest=%s", (email_digest,)).rowcount != 1:
+                raise Denied('identity gone')
             return held[0]
+        if cur.execute("SELECT 1 FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s",
+                       (email_digest,)).fetchone() is not None:
+            raise Denied('account retired')
         if not self._admitted(email_digest):
             raise NotOpen()
         scope = self._claim(cur)

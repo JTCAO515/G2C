@@ -15,7 +15,8 @@ the HMAC keys). Invitation sign-in (`/v2/demo-invite-sessions`) is unchanged.
 All requests: `Content-Type: application/json`, identity encoding, no query string, at most 4096
 bytes, duplicate keys refused, exact key sets. All responses carry `Cache-Control: no-store`. Error
 bodies use the existing API error envelope (`code`, `category`, `outcome`, `retry`, bilingual message).
-Every POST is counted by the existing per-client login throttle; refusal is 503 with `Retry-After`.
+Every POST is counted by a per-client sign-in throttle of the same shape as the invitation one (a separate
+budget, so formal traffic never spends the invitation budget); refusal is 503 with `Retry-After`.
 
 ## GET /v2/account-signin-options
 200 `{"version":"ACCOUNT-signin-options.1","methods":[...]}` — the enabled methods in the fixed order
@@ -30,9 +31,10 @@ Valid 10 minutes, usable once. The App passes `hex(SHA-256(nonce))` to the provi
 ## POST /v2/account-email-challenges
 Request `{"version":"ACCOUNT-email-challenge.1","email":"<1..254>","language":"en"|"zh"}`.
 Always 202 `{"version":"ACCOUNT-email-challenge.1","challenge_id":"...","expires_at":"..."}` once the
-shape is valid, whether or not a code is sent: no code is sent when the address is not admitted
+shape is valid (an address that does not normalize to one `@` and a dotted domain is 400), whether or not a code is sent: no code is sent when the address is not admitted
 (closed/allowlist) and holds no account, or when the address exceeded 5 codes per hour or 10 per day.
-The code is 6 digits, valid 10 minutes, at most 5 attempts. The response never says which case applied.
+The code is 6 digits, valid 10 minutes, at most 5 attempts. The response never says which case applied, also
+not by its timing (the mail is sent after the answer).
 
 ## POST /v2/account-sessions
 One of:
@@ -49,7 +51,7 @@ Refusals (no detail beyond the code):
 | Status | code | When |
 |---|---|---|
 | 400 | `INVALID_INPUT` | shape |
-| 401 | `ACCOUNT_SIGNIN_DENIED` | token invalid (signature, iss, aud, azp, time, nonce), nonce unknown/used/expired, wrong/expired/spent code |
+| 401 | `ACCOUNT_SIGNIN_DENIED` | token invalid (signature, iss, aud, azp, time, nonce), nonce unknown/used/expired, wrong/expired/spent code, identity or verified email belongs to a retired (revoked) account |
 | 403 | `ACCOUNT_SIGNIN_NOT_OPEN` | identity unknown and not admitted |
 | 409 | `ACCOUNT_LINK_REQUIRED` | Apple/Google identity unknown, its verified email E is held by another account: a link code was sent to E. Body adds `challenge_id`, `expires_at`; the App then posts `method":"link"` |
 | 503 | `ACCOUNT_SIGNIN_UNAVAILABLE` | dependency failure, pool exhausted (also alerted), throttle |
@@ -62,7 +64,8 @@ Refusals (no detail beyond the code):
   emails take part in nothing.
 - Identity unknown, verified E held by no account → admitted? take a pool account and bind the identity
   **and** `(email, HMAC(E))` in one transaction; not admitted → 403. Held by account A → email code: sign
-  in to A; Apple/Google: 409 and link code to E, never automatic.
+  in to A; Apple/Google: 409 and link code to E, never automatic. Link codes count toward the same per-address
+limits as email codes (over the limit: still 409, no code sent).
 - Write order inside the worker: identity rows before any challenge row (the account-erasure hook locks
   in the other order only after retiring; see 0063 review P2-4).
 - Pool exhausted → 503 and an `ACCOUNT_POOL_EXHAUSTED` log line; never a bound account.

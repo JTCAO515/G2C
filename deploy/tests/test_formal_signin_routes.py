@@ -131,6 +131,8 @@ def test_nonce_and_email_challenge_shapes(world):
     assert ('email','Ünïcode@Example.com','zh') in world.core.calls
     for bad in (dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language='fr'),
                 dict(version='ACCOUNT-email-challenge.1',email='',language='en'),
+                dict(version='ACCOUNT-email-challenge.1',email='no-at-sign',language='en'),
+                dict(version='ACCOUNT-email-challenge.1',email='a@b@c.d',language='en'),
                 dict(version='ACCOUNT-email-challenge.1',email='a@b.c',language='en',extra=1)):
         assert post(world.api,'/v2/account-email-challenges',bad).status_code==400
     duplicate=world.api.post('/v2/account-signin-nonces',content='{"version":"ACCOUNT-signin-nonce.1","method":"apple","method":"apple"}',
@@ -260,3 +262,21 @@ def test_load_worker_refuses_test_providers_and_log_mailer_on_hk():
         formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_ALLOWLIST_JSON='["not-hex"]'),connect=connect)
     with pytest.raises(ValueError):  # no connection configured
         formal_signin.load_worker(local)
+
+
+def test_worker_answer_shape_is_exact(world):
+    with patch.object(formal_signin,'command',lambda runtime,formal,value:dict(outcome='link')):
+        response=post(world.api,'/v2/account-sessions',dict(version='ACCOUNT-signin.1',method='apple',nonce_id=NONCE_ID,
+                                                           nonce=NONCE,id_token=TOKEN))
+    assert response.status_code==503 and response.json()['error']['code']=='ACCOUNT_SIGNIN_UNAVAILABLE'
+    with patch.object(formal_signin,'command',lambda runtime,formal,value:dict(outcome='denied',extra='x')):
+        assert post(world.api,'/v2/account-sessions',dict(version='ACCOUNT-signin.1',method='email',
+            challenge_id=CHALLENGE,code='123456')).status_code==503
+
+
+def test_test_providers_refused_on_any_deployment_target():
+    jwks=json.dumps(dict(keys=[]))
+    env=keys_env(CJ_FORMAL_SIGNIN_METHODS='apple',CJ_FORMAL_SIGNIN_TEST_JWKS_JSON=jwks,
+                 CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app',CJ_DEPLOY_TARGET='staging-somewhere')
+    with pytest.raises(ValueError):
+        formal_signin.load_worker(env,connect=lambda:None)

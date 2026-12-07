@@ -47,7 +47,10 @@ ID=re.compile(r'[A-Za-z0-9_-]{22,64}')
 NONCE=re.compile(r'[A-Za-z0-9_-]{43}')
 CODE=re.compile(r'[0-9]{6}')
 JWT=re.compile(r'[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.][A-Za-z0-9_-]+')
-_OUTCOMES=frozenset({'grant','nonce','challenge','denied','not_open','link','unavailable'})
+# Exact answer shapes from the worker (P2 review P3-2).
+_ANSWER_KEYS={'grant':{'outcome','grant'},'nonce':{'outcome','nonce_id','nonce','expires_at'},
+              'challenge':{'outcome','challenge_id','expires_at'},'link':{'outcome','challenge_id','expires_at'},
+              'denied':{'outcome'},'not_open':{'outcome'},'unavailable':{'outcome'}}
 
 
 def enabled_methods(environ=os.environ):
@@ -92,7 +95,8 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
     from cj_auth import formal_signin as core
     methods=enabled_methods(environ)
     if not methods:return None
-    hk=environ.get('CJ_DEPLOY_TARGET')=='hk-beta'
+    # Test providers only on a plain local process: any deployment target refuses them (P2 review P3-3).
+    hk=environ.get('CJ_DEPLOY_TARGET','')!=''
     admission=environ.get(ADMISSION_ENV,'closed')
     allowlist=json.loads(environ.get(ALLOWLIST_ENV,'[]'),
                          object_pairs_hook=reject_duplicates(ValueError,'duplicate allowlist field'))
@@ -113,7 +117,9 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
     if connect is None:
         uri=environ.get(DATABASE_ENV)
         if not uri:raise ValueError('explicit signin worker database required')
-        connect=lambda:psycopg.connect(uri,autocommit=False)
+        # Bounded waits: the signer socket serves one request at a time (P2 review P2-3).
+        connect=lambda:psycopg.connect(uri,autocommit=False,connect_timeout=3,
+                                       options='-c lock_timeout=3000 -c statement_timeout=5000')
     configuration=core.Configuration(methods,admission,frozenset(allowlist),
                                      _key(environ,IDENTITY_KEY_ENV),_key(environ,CODE_KEY_ENV),profiles)
     log=lambda line:print(line,file=sys.stderr,flush=True)
@@ -195,7 +201,8 @@ def _ask(line):
     if type(value) is not dict or set(value)!={'formal'} or type(value['formal']) is not dict:
         raise ValueError('formal signer unavailable')
     answer=value['formal']
-    if answer.get('outcome') not in _OUTCOMES or any(type(v) is not str for k,v in answer.items() if k!='grant'):
+    if (answer.get('outcome') not in _ANSWER_KEYS or set(answer)!=_ANSWER_KEYS[answer['outcome']]
+            or any(type(v) is not str for k,v in answer.items() if k!='grant')):
         raise ValueError('formal signer unavailable')
     if answer['outcome']=='grant':
         grant=answer.get('grant')
@@ -273,7 +280,8 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
             if ('email' not in methods or type(value['email']) is not str or not 1<=len(value['email'])<=254
                     or value['language'] not in ('en','zh')):
                 raise ValueError
-            value['email'].encode('utf-8')
+            from cj_auth.formal_signin import normalize_email
+            normalize_email(value['email'])  # an address shape is 400 here, never 503 (P2 review P3-1)
         except (BodyError,ValueError,UnicodeError,KeyError,TypeError):return invalid(request)
         return await forward(request,value,granted={'challenge'})
 
