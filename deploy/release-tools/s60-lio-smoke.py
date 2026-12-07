@@ -64,7 +64,8 @@ def ask():
     if not ok:raise SystemExit(3)
 
 def plan2d():
-    # A plan that names the start date and party size is saved to the trip on the v2 route.
+    # A dated plan on the v2 route. Day-by-day sights come back as incomplete fixed items, so the trip is saved only for an
+    # account on the CJ_LIO_FIXED_PARTIAL_SAVE list (#2212, #2510); other accounts get a question and no trip.
     sent=send('帮我规划一个北京2天的行程，12月5日出发，1个人：第一天故宫和景山，第二天颐和园。',None)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'])
@@ -76,7 +77,8 @@ def plan2d():
     if not saved:raise SystemExit(3)
 
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):
-    # The App plans on the calendar route (LIO-message.3 / v3 timeline); the plan is saved to the trip there.
+    # The calendar route (LIO-message.3 / v3 timeline): the plan is saved to the trip there. The release gate judges the trip
+    # save here. The App still sends LIO-message.2 (v2) until #2510 fix A ships.
     sent=send(text,None,3)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'],3)
@@ -104,6 +106,8 @@ def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山
     return conversation   # plan3status reads this conversation's status next; never printed
 
 def lio():
+    # v2 route. An undated plan on v2 is a plan_preview (text only, never saved, by design), so until #2510 fix A ships
+    # this smoke's trip_saved is not a release judgement; use plan3 for the trip save.
     sent=send('帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。',None)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'])
