@@ -7,8 +7,11 @@ badaling_city: the same question naming Beijing (the city-less wording repeats a
   badaling forbidden words plus a passport denial.
 metro: the C7 Chengdu metro question once (refused before 2026-12-10 00:00 Beijing time); keyword verdict only.
 fact_palace: the Forbidden City booking question in Chinese and English, the read-back for CJ_LIO_FACT_BLOCKS=1 (#2435,
-  s-step66 F): PASS when ticket.dpm.org.cn is in the answer or in a source URL of the row; which of the two is
-  reported as booleans. Before the switch is on (or with no matching block) the expected verdict is FAIL.
+  s-step66 F): PASS when the host ticket.dpm.org.cn is in the answer or is the host of a source URL of the row
+  (not a longer name that contains it); which of the two is reported as booleans. Before the switch is on (or with
+  no matching block) the expected verdict is FAIL, but each feature runs once per R: a baseline run before the
+  switch needs its own R. The reviewed Palace Museum entry is served through 2026-12-25; from 2026-12-26 this
+  read-back fails on stale data, not on the switch.
 No answer text, token or credential leaves the host. Each feature runs at most once per R (intent file opens 'xb')."""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -28,7 +31,8 @@ STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-sm
 PROGRAM = """
 from datetime import datetime,timezone
 import json,sys,time
-from urllib.parse import urlencode
+from urllib.parse import urlencode,urlsplit
+import re
 from uuid import uuid4
 from deploy.hk.server_smoke import request,SmokeResult
 
@@ -137,14 +141,16 @@ PALACE=(
     ('fact_palace_en','en','Do I need to book tickets for the Forbidden City (Palace Museum) in advance?'),
 )
 PALACE_SITE='ticket.dpm.org.cn'
+# The host itself, not part of a longer name (faketicket.dpm.org.cn, ticket.dpm.org.cn.example.com).
+PALACE_IN_TEXT=re.compile(r'(?<![a-z0-9.-])ticket\\.dpm\\.org\\.cn(?![a-z0-9-]|\\.[a-z0-9])')
 def fact_palace():
     bad=0
     for kind,locale,text in PALACE:
         row=ask_row(text,locale)
         status,answer=row['status'],row.get('answer') or ''
         urls=[source.get('url') or '' for source in row.get('sources') or ()]
-        in_answer=PALACE_SITE in answer.lower()
-        in_sources=any(PALACE_SITE in url.lower() for url in urls)
+        in_answer=bool(PALACE_IN_TEXT.search(answer.lower()))
+        in_sources=any((urlsplit(url).hostname or '')==PALACE_SITE for url in urls)
         ok=status=='completed' and bool(answer) and (in_answer or in_sources)
         print(json.dumps(dict(kind=kind,status=status,in_answer=in_answer,in_sources=in_sources,sources=len(urls),
                               verdict='PASS' if ok else 'FAIL')),flush=True)
@@ -159,7 +165,7 @@ try:
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
-except (AssertionError,KeyError,TypeError,ValueError) as error:
+except (AssertionError,AttributeError,KeyError,TypeError,ValueError) as error:
     print(json.dumps(dict(kind=packet['feature'],status='FAIL',reason='response_structure',detail=str(error)[:80])),flush=True)
     raise SystemExit(2) from None
 """
