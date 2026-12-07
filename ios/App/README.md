@@ -38,9 +38,10 @@ white bubble ("Here is a three-day outline."). So the contrast check alone is
 sampled twice: a contrast issue from the first audit is attached as evidence, the
 screen is left alone for a second, and the contrast check runs again; an element
 reported both times fails. Every other audit type still fails on its first report.
-The Dynamic Type check runs last, in an audit of its own: it shrinks and regrows the
-text, which on iOS 27.2 sometimes moved a scrolled page back to the top, and contrast
-was then sampled on timeline text under the translucent tab bar (12-07 L1, run 2).
+Contrast is audited first, on its own, and the other types follow in one audit: they
+resize the text to check it, which on iOS 27.2 sometimes moved a scrolled page back to
+the top, and contrast was then sampled on timeline text under the translucent tab bar
+(12-07 L1 runs 2 and 3).
 The Me page builds its rows lazily on iOS 27, so the
 chat-recovery cases scroll to the fixture's "Recreate client" button before tapping.
 
