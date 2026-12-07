@@ -21,7 +21,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://ticket.dpm.org.cn/")!),
               partnerLinks: false,
               sources: [URL(string: "https://ticket.dpm.org.cn/")!, URL(string: "https://www.dpm.org.cn/Visit.html")!],
-              checkedOn: "2026-11-26"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "beijing.national-museum",
               nameEN: "National Museum of China", nameZH: "中国国家博物馆",
@@ -37,7 +37,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.chnmuseum.cn/")!),
               partnerLinks: false,
               sources: [URL(string: "https://www.chnmuseum.cn/gbgg/202507/t20250725_272247.shtml")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "beijing.mao-mausoleum",
               nameEN: "Chairman Mao Memorial Hall", nameZH: "毛主席纪念堂",
@@ -53,7 +53,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://cpc.people.com.cn/GB/143527/143528/index.html")!),
               partnerLinks: false,
               sources: [URL(string: "https://cpc.people.com.cn/GB/143527/143528/index.html")!, URL(string: "http://cpc.people.com.cn/n1/2023/1118/c143528-40121116.html")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "beijing.tiananmen-rostrum",
               nameEN: "Tian'anmen Rostrum", nameZH: "天安门城楼",
@@ -69,7 +69,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.tiananmenchenglou.com/")!),
               partnerLinks: false,
               sources: [URL(string: "https://english.beijing.gov.cn/latest/news/202509/t20250906_4192380.html")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "beijing.tiananmen-square",
               nameEN: "Tian'anmen Square", nameZH: "天安门广场",
@@ -85,7 +85,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html")!),
               partnerLinks: false,
               sources: [URL(string: "https://english.beijing.gov.cn/latest/news/202409/t20240923_3903395.html")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "beijing.prince-gong-mansion",
               nameEN: "Prince Gong's Mansion", nameZH: "恭王府博物馆",
@@ -101,7 +101,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.pgm.org.cn/")!),
               partnerLinks: false,
               sources: [URL(string: "https://www.pgm.org.cn/")!, URL(string: "https://www.pgm.org.cn/pgm/pwfw/202307/3cbdbeee2c9d4c6584c6a8afbab7b21a.shtml")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "beijing.mutianyu",
               nameEN: "Mutianyu Great Wall", nameZH: "慕田峪长城",
@@ -117,7 +117,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.mutianyugreatwall.com/")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.mutianyugreatwall.com/")!, URL(string: "https://www.mutianyugreatwall.com/cnInformation")!, URL(string: "https://www.mutianyugreatwall.com/cndetailcon3450")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "beijing.badaling",
               nameEN: "Badaling Great Wall", nameZH: "八达岭长城",
@@ -149,7 +149,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.bmy.com.cn/guide.html")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.bmy.com.cn/guide.html")!, URL(string: "https://www.bmy.com.cn/jingtai/bmyweb/ticketing.html")!],
-              checkedOn: "2026-11-26"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "xian.shaanxi-history-museum",
               nameEN: "Shaanxi History Museum", nameZH: "陕西历史博物馆",
@@ -165,7 +165,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.sxhm.com/guide.html")!),
               partnerLinks: false,
               sources: [URL(string: "https://www.sxhm.com/")!, URL(string: "https://www.sxhm.com/guide.html")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "xian.beilin-museum",
               nameEN: "Xi'an Beilin Museum", nameZH: "西安碑林博物馆",
@@ -173,15 +173,15 @@ extension LioAttractionBookingRule {
               aliases: ["碑林", "西安碑林", "碑林博物馆", "Beilin Museum", "Forest of Stone Steles", "Forest of Steles"],
               requirement: .required, windowDays: 5, releaseTime: nil,
               passport: .notStated, closedWeekdays: [], openOnPublicHolidays: true,
-              limitsEN: ["Timed entry slots"],
-              limitsZH: ["分时预约、错峰参观"],
+              limitsEN: [],
+              limitsZH: [],
               notesEN: ["The booking page mentions only Chinese ID cards; a passport is listed for entry", "The museum's pages give two different daily capacities, so none is shown here"],
               notesZH: ["预约页只写身份证，入馆证件含护照", "官网两处写的日承载量不一致，这里不写人数"],
               officialChannel: .init(nameEN: "Xi'an Beilin Museum", nameZH: "西安碑林博物馆官网",
                                      url: URL(string: "https://www.beilin-museum.com/")!),
               partnerLinks: false,
               sources: [URL(string: "http://www.beilin-museum.com/")!, URL(string: "https://www.beilin-museum.com/index.php?m=home&c=Lists&a=index&tid=68")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "chengdu.panda-base",
               nameEN: "Chengdu Research Base of Giant Panda Breeding", nameZH: "成都大熊猫繁育研究基地",
@@ -197,7 +197,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.panda.org.cn/")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.panda.org.cn/cn/service/ticket/")!, URL(string: "https://www.panda.org.cn/cn/service/notice/")!],
-              checkedOn: "2026-11-26"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "chengdu.museum",
               nameEN: "Chengdu Museum", nameZH: "成都博物馆",
@@ -213,7 +213,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.cdmuseum.com/zhinan/")!),
               partnerLinks: false,
               sources: [URL(string: "https://www.cdmuseum.com/zhinan/")!, URL(string: "https://www.cdmuseum.com/xinwen/202407/3690.html")!, URL(string: "https://www.cdmuseum.com/xinwen/202602/4250.html")!],
-              checkedOn: "2026-11-26"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "shanghai.museum-peoples-square",
               nameEN: "Shanghai Museum (People's Square)", nameZH: "上海博物馆人民广场馆",
@@ -229,7 +229,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "shanghai.museum-east",
               nameEN: "Shanghai Museum East", nameZH: "上海博物馆东馆",
@@ -245,6 +245,6 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://reservation.shanghaimuseum.net/")!),
               partnerLinks: false,
               sources: [URL(string: "https://reservation.shanghaimuseum.net/")!, URL(string: "https://www.shanghaimuseum.net/")!],
-              checkedOn: "2026-11-25"),
+              checkedOn: "2026-12-07"),
     ]
 }
