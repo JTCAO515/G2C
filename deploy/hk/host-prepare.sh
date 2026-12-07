@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Specified trial host only. No uninstall, billing, security-group or account changes.
+# The operator names the host (CJ_PREPARE_HOSTNAME, #1752 G1): the original instance or a new one being rebuilt.
 set -euo pipefail
 umask 077
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=C
-[[ $(id -u) == 0 && $(hostname) == iZj6c3ldt64bg18flzpr7hZ && $(uname -m) == x86_64 ]]
+[[ $(id -u) == 0 && $(hostname) == "${CJ_PREPARE_HOSTNAME:?expected host name required}" && $(uname -m) == x86_64 ]]
 [[ ${CJ_TRIAL_ZERO_CONFIRMED:-} == 1 ]]
 trial_end=$(date -u -d "${CJ_TRIAL_VALID_UNTIL:?verified trial expiry required}" +%s)
 now=$(date -u +%s)
-[[ "$now" -lt 1796054400 && "$now" -lt "$trial_end" ]]
+# Ceiling = hk_demo in backend/usage/cj_usage/authorization_deadlines.json (2027-02-01 00:00 Asia/Shanghai);
+# deploy/tests/test_host_prepare.py keeps the two equal, so an extension moves both together.
+[[ "$now" -lt 1801411200 && "$now" -lt "$trial_end" ]]
 grep -q '^NAME="Alibaba Cloud Linux"' /etc/os-release
 [[ ! -e /etc/docker/daemon.json && ! -e /etc/systemd/system/docker.service ]]
 if compgen -G '/etc/yum.repos.d/*docker*.repo' >/dev/null; then
