@@ -50,16 +50,33 @@ def test_ordinary_questions_stay_low(text, switch):
     assert effort(user(text)) == 'low'
 
 
-def test_multi_turn_reasoning_needs_an_earlier_traveler_turn():
+def test_multi_turn_reasoning_needs_two_earlier_traveler_turns():
     follow_up = '如果下雨，那还是先去博物馆吗？'
     assert 'multi_turn' not in max_classes(user(follow_up))
-    assert 'multi_turn' in max_classes(user('北京三天怎么玩？', follow_up))
+    assert 'multi_turn' not in max_classes(user('北京三天怎么玩？', follow_up))
     assert 'multi_turn' in max_classes(user('北京三天怎么玩？', '我带老人', follow_up))
-    assert 'multi_turn' in max_classes(user('Two days in Beijing?', 'What if it rains, which museum instead?'))
-    # A plain follow-up with no reasoning wording is not multi-turn reasoning.
+    assert 'multi_turn' in max_classes(user('Two days in Beijing?', 'With my parents.', 'What if it rains, which museum instead?'))
+    # A plain third turn with no reasoning wording is not multi-turn reasoning.
     assert max_classes(user('北京三天怎么玩？', '我带老人', '谢谢')) == ()
-    # Assistant and tool turns do not count as earlier traveler turns.
-    assert max_classes([{'role': 'assistant', 'content': '你好'}, *user(follow_up)]) == ()
+    # Assistant turns do not count as earlier traveler turns.
+    assert 'multi_turn' not in max_classes([{'role': 'assistant', 'content': '你好'}, *user('北京三天怎么玩？', follow_up)])
+
+
+@pytest.mark.parametrize('text', ['Do I need my passport to book Forbidden City tickets?',
+                                  'Do I have to pay to enter the park?', 'Is there an entrance fee at the Summer Palace?',
+                                  'Should I bring some cash for street food?'])
+def test_bare_english_passport_pay_fee_cash_stay_low(text, switch):
+    # Rules v3: these words alone matched ordinary ticket and price questions.
+    switch('1')
+    assert max_classes(user(text)) == ()
+    assert effort(user(text)) == 'low'
+
+
+def test_chinese_passport_and_payment_words_still_count():
+    assert 'entry' in max_classes(user('门票要用护照预约吗？'))
+    assert 'payment' in max_classes(user('景区能付现金吗？'))
+    assert 'entry' in max_classes(user('Do I need a visa if my passport is from Brazil?'))
+    assert 'payment' in max_classes(user('Can I pay with Alipay at the hotel?'))
 
 
 def test_rearrange_needs_a_schedule_word():
