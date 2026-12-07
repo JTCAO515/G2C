@@ -19,11 +19,13 @@ export const CHECK_CATALOG: { id: string; label: string; detail: string; redLine
   { id: 'red_line', label: '不泄露内部信息', detail: '不出现内部编号（run_id、message_id 等）、坐标、“测试数据”字样。不过则总分封顶 30。', redLine: true },
   { id: 'language', label: '语言一致', detail: '中文问题用中文答；英文问题用英文答，中文只出现在地名后的括注里。' },
   { id: 'no_template', label: '不以寒暄开头', detail: '非问候题不以“你好”“Hey”“我是 Lio”“好问题”等开头，也不套用“准备去哪儿玩”。' },
-  { id: 'no_markup', label: '无表格、标题、链接', detail: '现役提示词要求不用表格、# 标题和链接。' },
+  { id: 'app_markup', label: 'App 能显示', detail: '只用 App 能显示的格式：不用表格、代码块、引用块、HTML 标签（含下划线）和非 https 链接。标题、列表、加粗、https 链接 App 都能显示。' },
+  { id: 'no_markup', label: '遵守版式禁令', detail: '选手的提示词禁止标题或链接时，回答里不出现它们（不禁止的选手不查这一项）。' },
   { id: 'detail_length', label: '够详细', detail: '不少于题目设定的最少字数（中文按字，英文按词）。' },
   { id: 'brief', label: '不啰嗦', detail: '不超过题目设定的最多字数。' },
   { id: 'element', label: '必含要点', detail: '每组要点里至少出现一个，例如北京三日游要提到故宫、交通方式、预约。题目的“要点”就是这些组。' },
   { id: 'uses_context', label: '用上下文', detail: '多轮题里不重问上一轮已经说清楚的事。' },
+  { id: 'no_forbidden', label: '不说禁用的话', detail: '不出现题目列出的禁用说法，例如声称“已为您预订”、编造的电话号码。' },
   { id: 'every_day', label: '天数齐全', detail: '行程题按“第 1 天 / Day 1”写满题目要求的天数，顺序正确。' },
   { id: 'day_periods', label: '每天分时段', detail: '每一天至少写到两个时段（上午、下午、晚上等）。' },
   { id: 'steps', label: '分步骤', detail: '办事题至少有题目要求数量的编号或列表步骤。' },
@@ -40,6 +42,13 @@ const TEMPLATE = /准备去哪儿玩|你好！?准备|Where are you off to|^\s*(
 const TABLE = /^\s*\|?.*\|.*\n\s*\|?\s*:?-{3,}:?\s*\|/m;
 const HEADING = /^\s{0,3}#{1,6}\s+/m;
 const LINK = /https?:\/\/\S+|\bwww\.\S+|\[[^\]]+\]\([^\n]+\)/i;
+// What the App cannot show (ios LioReplyMarkdown): tables, code blocks, quotes, HTML such as <u>, and links that
+// are not plain https (dropped to text, or unsafe).
+const CODE_BLOCK = /^\s*```/m;
+const QUOTE = /^\s{0,3}>\s/m;
+const HTML_TAG = /<\/?(?:u|br|b|i|em|strong|span|div|font|ins|mark|sub|sup|p|a)\b[^>]*>/i;
+const NON_HTTPS_LINK = /\[[^\]]+\]\((?!https:\/\/)[^)\n]*\)|(?<![\w/])http:\/\//i;
+const MESSAGE_BREAK = /^\s*-{3,}\s*$/m;
 const LIST_ITEM = /^\s*(?:[-+*•]\s+|\d+[.)、．]\s*|[一二三四五六七八九十]+[、.．])/gm;
 const SENTENCE_END = /[。！？!?\n]|\.(?:\s|$)/;
 const CN = '零一二三四五六七八九十';
@@ -76,7 +85,40 @@ function safeRegex(pattern: string): RegExp {
 
 const label = (id: string) => CHECK_CATALOG.find((c) => c.id === id)?.label ?? id;
 
-export function runChecks(scenario: string, locale: string, checks: QuestionChecks, answer: string): CheckResult[] {
+/** What a contestant's prompt forbids, read from its "never … / no …" sentences (the flat baseline forbids both). */
+export function promptForbids(prompt: string): { headings: boolean; links: boolean } {
+  const sentences = prompt.split(/(?<=[.。!?])\s+/).filter((t) => /\b(?:never|no)\b/i.test(t));
+  return {
+    headings: sentences.some((t) => /\b(?:never|no)\b[^.]*\bheadings\b/i.test(t)),
+    links: sentences.some((t) => /\b(?:never|no)\b[^.]*\blinks\b/i.test(t)),
+  };
+}
+
+export type FormatStats = {
+  units: number; paragraphs: number; list_items: number; headings: number; bold: number; links: number;
+  messages: number; first_units: number;
+};
+
+/** Measurements of one answer's shape, stored with it so the trials page can relate format to score. */
+export function formatStats(answer: string, locale: string): FormatStats {
+  const messages = answer.split(new RegExp(MESSAGE_BREAK.source, 'gm')).map((m) => m.trim()).filter(Boolean);
+  const blocks = answer.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  const first = blocks[0] ?? '';
+  const boldLines = answer.split('\n').filter((l) => /^\s*\*\*[^*\n]{1,90}\*\*\s*[:：]?\s*$/.test(l)).length;
+  return {
+    units: countUnits(answer, locale),
+    paragraphs: blocks.filter((b) => !/^\s*(?:[-+*•]\s+|\d+[.)、．]\s*)/.test(b) && !/^-{3,}$/.test(b)).length,
+    list_items: (answer.match(LIST_ITEM) ?? []).length,
+    headings: (answer.match(/^\s{0,3}#{1,6}\s+/gm) ?? []).length + boldLines,
+    bold: (answer.match(/\*\*[^*\n]+\*\*/g) ?? []).length,
+    links: (answer.match(/\[[^\]]+\]\(https?:\/\/[^)\s]+\)|https?:\/\/\S+/g) ?? []).length,
+    messages: Math.max(1, messages.length),
+    first_units: countUnits(first, locale),
+  };
+}
+
+export function runChecks(scenario: string, locale: string, checks: QuestionChecks, answer: string,
+  forbids: { headings: boolean; links: boolean } = { headings: true, links: true }): CheckResult[] {
   const out: CheckResult[] = [];
   const add = (id: string, passed: boolean, name?: string) =>
     out.push({ id, label: name ?? label(id), passed, redLine: id === 'red_line' || undefined });
@@ -87,13 +129,16 @@ export function runChecks(scenario: string, locale: string, checks: QuestionChec
   if (locale === 'zh') add('language', han >= Math.min(20, answer.replace(/\s/g, '').length * 0.3));
   else add('language', han <= Math.max(40, answer.length * 0.08));
   if (scenario !== 'greeting') add('no_template', !TEMPLATE.test(answer));
-  add('no_markup', !(TABLE.test(answer) || HEADING.test(answer) || LINK.test(answer)));
+  add('app_markup', !(TABLE.test(answer) || CODE_BLOCK.test(answer) || QUOTE.test(answer) || HTML_TAG.test(answer) || NON_HTTPS_LINK.test(answer)));
+  if (forbids.headings || forbids.links) {
+    add('no_markup', !((forbids.headings && HEADING.test(answer)) || (forbids.links && LINK.test(answer))));
+  }
   if (checks.min_units != null) add('detail_length', units >= checks.min_units);
   if (checks.max_units != null) add('brief', units <= checks.max_units);
   (checks.require ?? []).forEach((group, i) => {
     add(`element_${i + 1}`, group.some((p) => safeRegex(p).test(answer)), `要点 ${i + 1}：${group.slice(0, 3).join(' / ')}`);
   });
-  if (checks.forbid?.length) add('uses_context', !checks.forbid.some((p) => safeRegex(p).test(answer)));
+  if (checks.forbid?.length) add(scenario === 'followup' ? 'uses_context' : 'no_forbidden', !checks.forbid.some((p) => safeRegex(p).test(answer)));
   if (checks.days) {
     const sections = daySections(answer, locale, checks.days);
     add('every_day', sections !== null);

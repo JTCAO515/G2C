@@ -1,33 +1,35 @@
-import Link from 'next/link';
 import { passwordRequired, requireAuth } from '@/lib/auth';
-import { getSettings, one } from '@/lib/db';
+import { getSettings } from '@/lib/db';
 import { keyStatus } from '@/lib/models';
 import { logout } from '../actions';
+import { NavLinks, type NavItem } from '../nav-links';
 
 export const dynamic = 'force-dynamic';
-export const maxDuration = 300;
+export const maxDuration = 800; // the run buttons play rounds in the background of these requests
 
 export default async function LabLayout({ children }: { children: React.ReactNode }) {
   await requireAuth();
   const settings = await getSettings();
   const keys = keyStatus();
-  const queue = await one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`);
+  // JT, 2026-12-07: four pages. The older pages (model scorecards, format trials, intent detection, cross-model
+  // comparisons) stay reachable from the settings page as read-only history.
+  const nav: NavItem[] = [
+    { href: '/', label: '总览', hint: '运行状态、今日用量、最近答题和待审建议' },
+    { href: '/questions', label: '题库与答题', hint: '题目、DeepSeek 的回答、评委打分和优化答案' },
+    { href: '/criteria', label: '评审标准', hint: '评分维度、你的规则和评委提示词' },
+    { href: '/harness', label: 'Harness 实验', hint: '按题型注入、提示词实验和改进报告' },
+  ];
   return (
     <>
       <header className="top">
         <span className="brand">Lio Lab</span>
-        <nav>
-          <Link href="/">总览</Link>
-          <Link href="/review">抽查{queue?.n ? `（${queue.n}）` : ''}</Link>
-          <Link href="/questions">题库与出题</Link>
-          <Link href="/contestants">选手与提示词</Link>
-          <Link href="/routing">模型选型</Link>
-          <Link href="/criteria">评分标准</Link>
-          <Link href="/settings">设置</Link>
-        </nav>
+        <NavLinks items={nav} />
         <span className="status">
           {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
-          {settings.paused ? <span className="tag warn">已暂停</span> : <span className="tag good">自动运行中</span>}
+          {settings.paused
+            ? <span className={`tag ${settings.pauseReason ? 'bad' : 'warn'}`}>{settings.pauseReason ? '欠费已暂停' : '已暂停'}</span>
+            : <span className="tag good">自动运行中</span>}
+          <a className="small" href="/settings">设置</a>
           {passwordRequired() && (
             <form action={logout} className="inline"><button className="link small" type="submit">退出</button></form>
           )}

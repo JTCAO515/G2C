@@ -7,7 +7,12 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { checkPassword, COOKIE, requireAuth } from '@/lib/auth';
 import { getSettings, json, logEvent, newId, one, q, saveSettings } from '@/lib/db';
-import { evolve, generateQuestions, tick } from '@/lib/engine';
+import { evolve, generateQuestions, pickJudges, tick } from '@/lib/engine';
+import { preparePostTraining, runPostTraining } from '@/lib/post-training';
+import { queueMatrix } from '@/lib/matrix';
+import { queueManualPrompt, requestHarnessReport } from '@/lib/harness';
+import { canAnswer } from '@/lib/model-policy';
+import { BUILTIN_BATCHES, validateBatch } from '@/lib/question-import';
 
 const text = (form: FormData, key: string) => String(form.get(key) ?? '').trim();
 const lines = (value: string) => value.split('\n').map((l) => l.trim()).filter(Boolean);
@@ -44,7 +49,7 @@ export async function runNow() {
 export async function setPaused(form: FormData) {
   await requireAuth();
   const paused = text(form, 'paused') === '1';
-  await saveSettings({ paused });
+  await saveSettings({ paused, pauseReason: null });
   await logEvent('manual', paused ? '已暂停自动运行' : '已恢复自动运行');
   revalidatePath('/');
 }
@@ -85,6 +90,46 @@ export async function addQuestion(form: FormData) {
   redirect(`/questions/${id}`);
 }
 
+/** Imports a batch of hand-written questions (built-in file or pasted JSON). They count as JT's own questions:
+ * high priority, played first, and each one's first round goes to the review queue for a spot check. */
+export async function importQuestions(form: FormData) {
+  await requireAuth();
+  const builtin = text(form, 'builtin');
+  let raw: unknown;
+  if (builtin) {
+    raw = BUILTIN_BATCHES.find((b) => b.batch === builtin);
+    if (!raw) redirect('/questions?import_error=' + encodeURIComponent('找不到这个内置题集'));
+  } else {
+    try {
+      raw = JSON.parse(text(form, 'json'));
+    } catch (error) {
+      redirect('/questions?import_error=' + encodeURIComponent(`不是合法的 JSON：${String((error as Error).message).slice(0, 120)}`));
+    }
+  }
+  const { name, author, questions, errors } = validateBatch(raw);
+  if (errors.length || !questions.length) {
+    redirect('/questions?import_error=' + encodeURIComponent((errors.length ? errors : ['没有题目']).slice(0, 8).join('；')));
+  }
+  const batch = name || `import-${new Date().toISOString().slice(0, 10)}`;
+  const by = text(form, 'author') || author || 'JT';
+  let added = 0, skipped = 0;
+  for (const item of questions) {
+    // Same id, or the same words in the same order, is the same question: imported once.
+    const dup = await one(`select id from questions where id = $1 or turns = $2::jsonb limit 1`, [item.id ?? '', json(item.turns)]);
+    if (dup) { skipped++; continue; }
+    await q(
+      `insert into questions (id, source, author, locale, scenario, turns, checks, why, reference_answer, priority, tags, batch, origin)
+       values ($1,'manual',$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8,10,$9::jsonb,$10,$11)`,
+      [item.id ?? newId('q'), by, item.locale, item.scenario, json(item.turns), json(item.checks), item.why, item.reference,
+        json(item.tags), batch, `import:${batch}`],
+    );
+    added++;
+  }
+  await logEvent('question', `导入题集 ${batch}：新增 ${added} 道${skipped ? `，${skipped} 道已存在跳过` : ''}（出题人 ${by}）`);
+  revalidatePath('/questions');
+  redirect(`/questions?source=manual&imported=${added}&skipped=${skipped}&batch=${encodeURIComponent(batch)}`);
+}
+
 export async function runQuestion(form: FormData) {
   await requireAuth();
   const id = text(form, 'id');
@@ -103,8 +148,15 @@ export async function setQuestionStatus(form: FormData) {
 export async function setReference(form: FormData) {
   await requireAuth();
   const id = text(form, 'id');
-  await q(`update questions set reference_answer = $2 where id = $1`, [id, text(form, 'reference') || null]);
+  const reference = text(form, 'reference');
+  await q(`update questions set reference_answer = $2 where id = $1`, [id, reference || null]);
+  if (reference) await logEvent('question', `存了标准答案：${reference.slice(0, 60)}`, id);
   revalidatePath(`/questions/${id}`);
+  const back = text(form, 'back');
+  if (back.startsWith('/rounds/') || back.startsWith('/questions/')) {
+    revalidatePath(back.split('?')[0]);
+    redirect(`${back}${back.includes('?') ? '&' : '?'}saved=1`);
+  }
 }
 
 // ---------- review ----------
@@ -159,7 +211,7 @@ export async function recommendContestant(form: FormData) {
 export async function addContestant(form: FormData) {
   await requireAuth();
   const model = text(form, 'model');
-  if (!/^[a-z0-9-]+\/[A-Za-z0-9._:-]+$/.test(model)) redirect('/contestants?error=model');
+  if (!canAnswer(model) || !/^[a-z0-9-]+\/[A-Za-z0-9._:-]+$/.test(model)) redirect('/contestants?error=model');
   const promptId = text(form, 'prompt_id') || 'p-baseline';
   await q(`insert into contestants (id, label, model, thinking, prompt_id, grp) values ($1,$2,$3,$4,$5,$6)`,
     [newId('c'), text(form, 'label') || model, model, form.get('thinking') === 'on', promptId, text(form, 'grp') === 'prod' ? 'prod' : 'ref']);
@@ -169,24 +221,152 @@ export async function addContestant(form: FormData) {
 // ---------- settings ----------
 export async function updateSettings(form: FormData) {
   await requireAuth();
-  const models = (key: string) => lines(text(form, key).replace(/[,，]/g, '\n'));
-  const num = (key: string, min: number, max: number, fallback: number) => {
+  const num = <T extends number | null>(key: string, min: number, max: number, fallback: T): number | T => {
     const n = Number(text(form, key));
     return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : fallback;
   };
   const current = await getSettings();
   await saveSettings({
-    judges: models('judges').length ? models('judges') : current.judges,
-    generators: models('generators').length ? models('generators') : current.generators,
-    reflectors: models('reflectors').length ? models('reflectors') : current.reflectors,
+    dailyRounds: num('dailyRounds', 0, 2000, current.dailyRounds),
     dailyCallLimit: num('dailyCallLimit', 1, 100000, current.dailyCallLimit),
+    liveCallLimit: num('liveCallLimit', 1, 100000, current.liveCallLimit),
     evolveEvery: num('evolveEvery', 1, 1000, current.evolveEvery),
     generateEvery: num('generateEvery', 1, 1000, current.generateEvery),
     generatedPoolTarget: num('generatedPoolTarget', 0, 5000, current.generatedPoolTarget),
-    maxProdVariants: num('maxProdVariants', 1, 10, current.maxProdVariants),
-    judgesPerRound: num('judgesPerRound', 1, 7, current.judgesPerRound),
-    refPerRound: num('refPerRound', 0, 12, current.refPerRound),
+    maxProdVariants: num('maxProdVariants', 0, 10, current.maxProdVariants),
+    harnessEvery: num('harnessEvery', 5, 10000, current.harnessEvery),
+    harnessWindow: num('harnessWindow', 10, 2000, current.harnessWindow),
+    harnessTestRounds: num('harnessTestRounds', 3, 500, current.harnessTestRounds),
+    maxHarnessTests: num('maxHarnessTests', 0, 6, current.maxHarnessTests),
   });
   await logEvent('settings', '更新了设置');
   revalidatePath('/settings');
+}
+
+// ---------- harness reports ----------
+export async function harnessNow() {
+  await requireAuth();
+  // The next run of /api/harness/run (cron, every 5 minutes, 800 s limit) picks the request up. A server action
+  // cannot hold a report: its function stops at 300 s, and analysis plus synthesis can take longer.
+  await requestHarnessReport();
+  await logEvent('manual', '手动要求生成 harness 报告');
+  revalidatePath('/harness');
+  redirect('/harness');
+}
+
+export async function queuePromptTrial(form: FormData) {
+  await requireAuth();
+  const variants = [];
+  for (const suffix of ['', '_b']) {
+    const title = text(form, `title${suffix}`);
+    const new_text = text(form, `new_text${suffix}`);
+    const kind = text(form, `kind${suffix}`);
+    const block = text(form, `block${suffix}`);
+    if (suffix && !title && !new_text) continue;
+    if (!title || title.length > 120 || !new_text || new_text.length > 4000 || !['prompt_append', 'prompt_replace'].includes(kind)) {
+      redirect('/harness?prompt_error=' + encodeURIComponent('请填实验名称和内容，选择追加或替换。'));
+    }
+    variants.push({ title, change: { kind, block, new_text } });
+  }
+  const result = await queueManualPrompt(variants, text(form, 'question_id') || null);
+  if ('error' in result) redirect('/harness?prompt_error=' + encodeURIComponent(result.error));
+  revalidatePath('/harness');
+  redirect(`/harness/${result.id}`);
+}
+
+/** An injection experiment: for the questions a trigger matches (question types and/or keywords), the live Lio
+ * answers with an extra context block and/or another thinking depth, paired against the live Lio on the same round. */
+export async function queueInjection(form: FormData) {
+  await requireAuth();
+  const fail = (message: string) => redirect('/harness?inject_error=' + encodeURIComponent(message) + '#inject');
+  const scenarios = form.getAll('scenarios').map(String).filter(Boolean);
+  const keywords = text(form, 'keywords').split(/[,，、\n]/).map((w) => w.trim()).filter(Boolean);
+  const rule = text(form, 'rule') || undefined;
+  const variants = [];
+  for (const suffix of ['', '_b']) {
+    const title = text(form, `title${suffix}`);
+    const new_text = text(form, `new_text${suffix}`);
+    const depth = text(form, `depth${suffix}`);
+    const base = text(form, `base${suffix}`) || undefined;
+    if (suffix && !title && !new_text && !depth && !base) continue;
+    if (!title || title.length > 120) fail('请填实验名称（120 字以内）');
+    if (!new_text && !depth && !base) fail(`${title}：注入内容、思考档和底稿提示词至少填一项`);
+    if (new_text.length > 2400) fail(`${title}：注入内容超过 2400 字符`);
+    variants.push({ title, change: { kind: new_text ? 'inject' : 'depth', when: { scenarios, keywords, rule }, base, new_text: new_text || undefined, depth: depth || undefined } });
+  }
+  const result = await queueManualPrompt(variants, null);
+  if ('error' in result) fail(result.error);
+  else {
+    await logEvent('harness', `新建注入实验：${variants.map((v) => v.title).join('、')}`, result.id);
+    revalidatePath('/harness');
+    redirect(`/harness/${result.id}`);
+  }
+}
+
+export async function decideHarnessItem(form: FormData) {
+  await requireAuth();
+  const id = text(form, 'id');
+  const decision = ['adopt', 'reject', 'later', 'pending'].includes(text(form, 'decision')) ? text(form, 'decision') : 'pending';
+  const item = await one<{ report_id: string; contestant_id: string | null; test_status: string }>(
+    `update harness_items set decision = $2, note = $3, decided_at = now() where id = $1 returning report_id, contestant_id, test_status`,
+    [id, decision, text(form, 'note') || null]);
+  if (!item) redirect('/harness');
+  // A rejected item stops its lab test so it does not keep using rounds.
+  if (decision === 'reject' && item.contestant_id && item.test_status === 'running') {
+    await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
+  }
+  revalidatePath(`/harness/${item.report_id}`);
+  redirect(`/harness/${item.report_id}#${id}`);
+}
+
+export async function createMatrix(form: FormData) {
+  await requireAuth();
+  const fail = (message: string) => redirect('/harness/compare?error=' + encodeURIComponent(message));
+  const questionId = text(form, 'question');
+  const hypothesis = text(form, 'hypothesis');
+  const repeats = Number(text(form, 'repeats'));
+  const minimumDelta = Number(text(form, 'minimum_delta'));
+  if (!questionId || !hypothesis || hypothesis.length > 400) fail('请选择固定题目，并写清正在修的回答问题');
+  if (![1, 2, 3].includes(repeats) || !Number.isFinite(minimumDelta) || minimumDelta < 1 || minimumDelta > 30) {
+    fail('重复次数限 1–3 轮，改善门槛限 1–30 分');
+  }
+  const variants = ['', '_b'].flatMap((suffix) => {
+    const title = text(form, `title${suffix}`);
+    const new_text = text(form, `new_text${suffix}`);
+    const block = text(form, `block${suffix}`);
+    const kind = text(form, `kind${suffix}`);
+    if (suffix && !title && !new_text) return [];
+    if (!title || title.length > 120 || !new_text || new_text.length > 4000 || !['prompt_append', 'prompt_replace'].includes(kind)) {
+      fail('请填写变体名称、提示词块及完整改动');
+    }
+    return [{ title, change: { kind, block, new_text } }];
+  });
+  const baseId = text(form, 'base_matrix');
+  const prior = baseId ? { id: baseId, variant: text(form, 'base_variant') } : undefined;
+  const result = await queueMatrix({
+    questionId, hypothesis, minimumDelta, repeats, variants,
+    models: form.getAll('model').map(String),
+    jury: pickJudges({ ...(await getSettings()), judgesPerRound: 4 }),
+    prior,
+  });
+  if ('error' in result) redirect('/harness/compare?error=' + encodeURIComponent(result.error));
+  revalidatePath('/harness/compare');
+  redirect(`/harness/compare/${result.id}`);
+}
+
+export async function runMatrixNow(form: FormData) {
+  await requireAuth();
+  const matrixId = text(form, 'id');
+  if (!/^mx-[0-9a-f]{8}$/.test(matrixId)) redirect('/harness/compare');
+  background(() => tick({ matrixId, force: true }), '跨模型对照');
+  revalidatePath(`/harness/compare/${matrixId}`);
+}
+
+export async function createPostTraining(form: FormData) {
+  await requireAuth();
+  const result = await preparePostTraining(text(form, 'source_id'), text(form, 'teacher'));
+  if ('error' in result) redirect('/harness/post-training?error=' + encodeURIComponent(result.error));
+  background(() => runPostTraining(result.id), 'Harness 后训练');
+  revalidatePath('/harness/post-training');
+  redirect(`/harness/post-training/${result.id}`);
 }

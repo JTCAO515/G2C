@@ -32,6 +32,7 @@ header.top .brand { font-weight: 600; }
 header.top nav { display: flex; gap: 16px; flex-wrap: wrap; }
 header.top nav a { color: var(--muted); }
 header.top nav a:hover { color: var(--text); }
+header.top nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 header.top .status { margin-left: auto; font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
 main { max-width: 1180px; margin: 0 auto; padding: 20px 24px 60px; }
 h1 { font-size: 22px; font-weight: 600; margin: 4px 0 16px; }
@@ -45,7 +46,7 @@ h3 { font-size: 15px; font-weight: 600; margin: 16px 0 6px; }
 .metric { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
 .metric .k { font-size: 13px; color: var(--muted); }
 .metric .v { font-size: 22px; font-weight: 600; }
-.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 12px; }
 .answer { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .answer .head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
 .answer .body { white-space: pre-wrap; word-break: break-word; font-size: 14px; }
@@ -56,6 +57,8 @@ h3 { font-size: 15px; font-weight: 600; margin: 16px 0 6px; }
 .tag.warn { background: var(--warn-bg); color: var(--warn); }
 .tag.bad { background: var(--bad-bg); color: var(--bad); }
 .tag.accent { background: var(--accent-bg); color: var(--accent); }
+.tag.wrap { white-space: normal; }
+.trial-table th:first-child { min-width: 260px; }
 table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 500; color: var(--muted); font-size: 13px; background: var(--bg); }
@@ -79,3 +82,152 @@ pre.prompt { white-space: pre-wrap; word-break: break-word; background: var(--bg
 .turn { font-size: 13px; padding: 6px 8px; border-radius: 6px; background: var(--bg); white-space: pre-wrap; }
 .pick { display: flex; gap: 6px; align-items: center; font-size: 14px; }
 .event { font-size: 13px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+
+/* Loading skeleton (app/(lab)/loading.tsx) */
+.loading { display: grid; gap: 12px; padding-top: 4px; }
+.skeleton { border-radius: var(--radius); background: linear-gradient(90deg, var(--line) 25%, var(--bg) 50%, var(--line) 75%); background-size: 200% 100%; animation: shimmer 1.2s ease-in-out infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* A Lio reply as the iOS App shows it (app/app-reply.tsx): system body size, two heading sizes, chat bubbles. */
+.app-phone { display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+.app-bubble { background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 10px 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; font-size: 16px; line-height: 1.45;
+  word-break: break-word; }
+.app-bubble p { margin: 0 0 10px; }
+.app-bubble p:last-child, .app-bubble .app-list:last-child { margin-bottom: 0; }
+.app-title2 { font-size: 21px; font-weight: 600; margin: 4px 0 8px; }
+.app-title3 { font-size: 19px; font-weight: 600; margin: 4px 0 6px; }
+.app-list { margin: 0 0 10px; display: flex; flex-direction: column; gap: 2px; }
+.app-marker { display: inline-block; min-width: 1.4em; color: var(--muted); }
+.app-bubble a { color: #0a84ff; text-decoration: none; }
+.app-nolink { border-bottom: 1px dashed var(--warn, #c80); }
+.app-raw { margin: 0 0 10px; white-space: pre-wrap; font-size: 14px; }
+
+/* Phones held upright. The menu becomes one row you swipe sideways under the name, wide tables scroll sideways
+   inside themselves with the first column kept in view, tap targets get bigger, and inputs use 16px text so
+   iOS Safari does not zoom in when you tap one. */
+@media (max-width: 640px) {
+  body { font-size: 15px; -webkit-text-size-adjust: 100%; }
+  header.top { position: static; gap: 6px 10px; padding: 8px 12px 0; padding-top: max(8px, env(safe-area-inset-top)); }
+  header.top .brand { order: 1; }
+  header.top .status { order: 2; gap: 6px; font-size: 12px; }
+  header.top nav { order: 3; flex: 1 0 100%; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none;
+    margin: 0 -12px; padding: 2px 12px 0; -webkit-overflow-scrolling: touch; scroll-behavior: smooth;
+    mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%); }
+  header.top nav::-webkit-scrollbar { display: none; }
+  header.top nav a { flex: none; white-space: nowrap; padding: 8px 8px 10px; border-bottom: 2px solid transparent; }
+  header.top nav a[aria-current="page"] { border-bottom-color: var(--text); }
+  main { padding: 14px 12px 48px; padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
+    padding-bottom: max(48px, env(safe-area-inset-bottom)); }
+  h1 { font-size: 20px; margin: 2px 0 12px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  .card { padding: 12px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .metric { padding: 10px 12px; }
+  .metric .v { font-size: 20px; }
+  .answer { padding: 12px; }
+
+  /* Tables scroll sideways on their own; the first column stays put so you know which row you are on. */
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 13px; }
+  th, td { padding: 7px 8px; }
+  th { white-space: nowrap; }
+  th:first-child, td:first-child { position: sticky; left: 0; z-index: 1; min-width: 7.5em; max-width: 11em; }
+  td:first-child { background: var(--card); }
+  th:first-child { background: var(--bg); }
+  tbody, thead { min-width: 100%; }
+  .hide-sm { display: none; }
+  /* A table that is its own sideways scroller keeps the first column pinned; a fixed min-width would make the
+     outer box scroll instead and unpin it. */
+  main table[style] { min-width: 0 !important; }
+  .trial-table th:first-child { min-width: 9.5em; }
+  .answer .tag, .card .tag { white-space: normal; }
+  td .tag { white-space: nowrap; }
+
+  button, .button { min-height: 40px; padding: 8px 14px; }
+  button.link { min-height: 0; }
+  input[type=text], input[type=password], input[type=number], textarea, select { padding: 9px 10px; }
+  /* !important also beats inline sizes (the JSON box, the decision page's fields): below 16px iOS zooms in on tap. */
+  input:not([type=checkbox]):not([type=radio]), textarea, select { font-size: 16px !important; }
+  .row > * { flex-basis: 100%; }
+  .actions > form { flex: 1 1 auto; }
+  .actions > form > button { width: 100%; }
+  .actions > .small { flex-basis: 100%; }
+  pre.prompt { font-size: 12px; max-height: 360px; }
+  .app-phone { max-width: 100%; }
+}
+
+.workbench-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(220px, 1fr);
+  gap: clamp(24px, 6vw, 72px);
+  margin-block: 8px 28px;
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid #314e49;
+  border-radius: 18px;
+  background: #163633;
+  color: #f4f4e9;
+}
+.workbench-hero h1 { font-size: clamp(28px, 4vw, 46px); font-weight: 650; margin-block: 0 10px; }
+.workbench-hero p { max-width: 37ch; color: #dae9dd; margin-block: 0 22px; }
+.workbench-hero .button, .workbench-hero button { background: #2a4944; border-color: #739188; color: #fff; }
+.workbench-hero .workbench-primary { background: #d6eed7; color: #153a31; border-color: #d6eed7; font-weight: 650; }
+.workbench-totals { display: grid; margin: 0; align-content: center; }
+.workbench-totals div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid #527169; }
+.workbench-totals dt { font-size: 13px; color: #dae9dd; }
+.workbench-totals dd { margin: 0; font-size: 20px; font-variant-numeric: tabular-nums; }
+.workbench-totals dd a { color: #d6eed7; }
+.workbench-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 10px; }
+.workbench-section-heading h2, .workbench-prompt h2 { margin: 0; }
+.workbench-list { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.workbench-list li { display: grid; grid-template-columns: 10em minmax(0, 1fr) auto; align-items: baseline; gap: 12px; padding: 14px 16px; }
+.workbench-list li + li { border-top: 1px solid var(--line); }
+.workbench-list .tag { justify-self: start; max-width: 100%; white-space: normal; }
+.workbench-direction-title { color: var(--text); font-weight: 650; }
+.workbench-diagnostics, .workbench-prompt { margin-block: 20px; }
+.workbench-diagnostics .actions { margin-top: 12px; }
+.workbench-prompt { scroll-margin-top: 100px; }
+.skill-draft { display: grid; grid-template-columns: minmax(7em, auto) minmax(0, 1fr); gap: 6px 12px; margin: 0; }
+.skill-draft dt { color: var(--muted); }
+.skill-draft dd { margin: 0; white-space: pre-wrap; }
+@media (max-width: 640px) {
+  .workbench-hero { grid-template-columns: 1fr; }
+  .workbench-list li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; }
+  .workbench-list li > div { grid-column: 1 / -1; grid-row: 2; }
+  .workbench-prompt { scroll-margin-top: 10px; }
+}
+
+.scorecard-filters { margin-block: 16px; }
+.scorecard-filters > .field { flex-basis: 120px; }
+.scorecard-filters > div { flex: 0 0 auto; }
+.model-scorecards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(365px, 100%), 1fr)); gap: 14px; }
+.model-scorecard > header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.model-scorecard h2 { margin-block: 0 4px; }
+.model-total { display: grid; justify-items: end; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.model-total strong { font-size: 29px; line-height: 1.1; }
+.model-total span { font-size: 12px; color: var(--muted); }
+.model-metrics { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid var(--line); }
+.model-metrics div { padding: 10px 5px 8px 0; border-bottom: 1px solid var(--line); }
+.model-metrics dt, .model-metrics small { font-size: 12px; color: var(--muted); }
+.model-metrics dd { margin: 0; font-weight: 600; font-size: 17px; font-variant-numeric: tabular-nums; }
+
+.experiment-variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 12px; }
+.experiment-variant { min-width: 0; margin: 0; padding: 12px; display: grid; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius); }
+.experiment-variant legend { padding-inline: 6px; font-weight: 600; }
+.model-total meter { width: 76px; height: 8px; margin-top: 4px; accent-color: var(--accent); }
+.model-breakdown { margin-top: 9px; }
+
+.runtime-panel { min-width: 0; padding: 13px 15px; border: 1px solid #608078; border-radius: 12px; background: #20433d; }
+.runtime-state { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.runtime-state span, .runtime-data dt, .runtime-data small, .runtime-models > span { font-size: 12px; color: #d5e7d9; }
+.runtime-data { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; padding: 10px 0; border-block: 1px solid #59756b; }
+.runtime-data dd { margin: 0; font-size: clamp(18px, 2vw, 23px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.runtime-models ul { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 0; padding: 0; list-style: none; }
+.runtime-models li { padding: 1px 5px; border: 1px solid #59756b; border-radius: 5px; font-size: 11px; overflow-wrap: anywhere; }
+.runtime-models > span + span { margin-inline-start: 8px; }
+.model-provider { margin: 10px 0; }
+.model-provider h3 { margin-top: 0; }
+.matrix-model-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px; }
+.matrix-model-options .pick { align-items: baseline; }
+.matrix-summary { overflow-x: auto; }
+.matrix-example { margin-block: 8px; }
