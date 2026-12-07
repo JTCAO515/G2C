@@ -13,6 +13,7 @@ from jt.workbench.store import Account, AuditAction, MemoryStore, Role
 
 
 ORIGIN = 'https://127.0.0.1:8443'
+BETA_ORIGIN = 'https://beta-admin.go2china.space'
 PASSWORD = 'synthetic beta workbench password'
 SUBJECT = 'm4-synthetic-demo-0123456789ab'
 EMAIL = 'traveller@example.test'
@@ -107,6 +108,50 @@ def test_unconfigured_workbench_disables_intake(workspace):
         assert '配置后可录入邮箱' in browser.get('/admin/beta-users').text
         assert browser.post('/admin/beta-users/intake', headers={'Origin': ORIGIN},
                             data={'csrf': csrf, 'emails': EMAIL}).status_code == 503
+
+
+def test_vercel_frontend_uses_existing_admin_session_and_exact_origin(workspace):
+    auth, path = workspace
+    app = create_app(auth, beta_snapshot=path, beta_frontend_origin=BETA_ORIGIN)
+    fragment = '/admin/beta-users/fragment'
+    with TestClient(app, base_url=ORIGIN, follow_redirects=False) as browser:
+        anonymous = browser.get(fragment, headers={'Origin': BETA_ORIGIN})
+        assert anonymous.status_code == 401 and SUBJECT not in anonymous.text
+        assert anonymous.headers['access-control-allow-origin'] == BETA_ORIGIN
+        assert anonymous.headers['access-control-allow-credentials'] == 'true'
+        authenticate(browser, auth, 'operator')
+        assert browser.get(fragment, headers={'Origin': BETA_ORIGIN}).status_code == 403
+
+        csrf = authenticate(browser, auth)
+        elsewhere = browser.get(fragment, headers={'Origin': 'https://elsewhere.go2china.space'})
+        assert elsewhere.status_code == 404 and 'access-control-allow-origin' not in elsewhere.headers
+        result = browser.get(fragment, headers={'Origin': BETA_ORIGIN})
+        assert result.status_code == 200 and SUBJECT in result.text and EMAIL not in result.text
+        assert result.headers['vary'] == 'Origin' and result.headers['cache-control'] == 'no-store'
+        assert f'action="{ORIGIN}/admin/beta-users/intake"' in result.text
+        assert 'action="/admin/beta-users/intake"' not in result.text
+
+        intake = '/admin/beta-users/intake'
+        assert browser.post(intake, headers={'Origin': BETA_ORIGIN},
+                            data={'csrf': 'invalid', 'emails': EMAIL}).status_code == 403
+        assert browser.post(intake, headers={'Origin': 'https://elsewhere.go2china.space'},
+                            data={'csrf': csrf, 'emails': EMAIL}).status_code == 403
+        download = browser.post(intake, headers={'Origin': BETA_ORIGIN},
+                                data={'csrf': csrf, 'emails': EMAIL})
+        assert download.status_code == 200 and download.json()['emails'] == [EMAIL]
+        assert browser.post('/admin/accounts/create', headers={'Origin': BETA_ORIGIN},
+                            data={'csrf': csrf, 'username': 'unwanted', 'role': 'admin',
+                                  'password': PASSWORD, 'confirm': PASSWORD}).status_code == 403
+
+
+def test_vercel_fragment_stays_disabled_without_an_approved_origin(workspace):
+    auth, path = workspace
+    with TestClient(create_app(auth, beta_snapshot=path), base_url=ORIGIN) as browser:
+        authenticate(browser, auth)
+        response = browser.get('/admin/beta-users/fragment', headers={'Origin': BETA_ORIGIN})
+        assert response.status_code == 404 and 'access-control-allow-origin' not in response.headers
+    with pytest.raises(ValueError, match='same-site'):
+        create_app(auth, beta_snapshot=path, beta_frontend_origin='https://beta-admin.vercel.app')
 
 
 def test_prepared_batch_uses_the_same_digest_as_actual_signin():

@@ -28,6 +28,17 @@ def user_management(
     session: Session, snapshot: BetaSnapshot | None, *, state: str = '', configured: bool,
     now: datetime, invalid_batch: bool = False,
 ):
+    content = user_management_content(session, snapshot, state=state, configured=configured,
+                                      now=now, invalid_batch=invalid_batch)
+    return pages.page('外测用户', content, session=session, status=400 if invalid_batch else 200)
+
+
+def user_management_content(
+    session: Session, snapshot: BetaSnapshot | None, *, state: str = '', configured: bool,
+    now: datetime, invalid_batch: bool = False, workbench_origin: str = '',
+) -> str:
+    filter_action = '/' if workbench_origin else '/admin/beta-users'
+    intake_action = escape(workbench_origin + '/admin/beta-users/intake', quote=True)
     if snapshot is None:
         roster = '<div class="panel"><p class="muted">登录库快照暂不可用。接入快照后显示真实账号状态。</p></div>'
     else:
@@ -48,7 +59,7 @@ def user_management(
           <div class="panel beta-roster">
             <div class="beta-roster-heading">
               <div><h2 id="beta-roster">账号池</h2><p class="muted">快照更新于 <time>{_time(snapshot.captured_at)}</time> 北京时间{stale}</p></div>
-              <form method="get" action="/admin/beta-users" class="beta-filter">
+              <form method="get" action="{filter_action}" class="beta-filter">
                 <label>绑定状态<select name="state"><option value="">全部</option>{pages.select_options(STATES, state)}</select></label>
                 <button class="secondary">筛选</button>
               </form>
@@ -62,7 +73,7 @@ def user_management(
     error = '<p class="error" role="alert">请检查邮箱格式，每批填写 1 至 50 个邮箱。</p>' if invalid_batch else ''
     if configured:
         intake = f'''
-          {error}<form method="post" action="/admin/beta-users/intake" autocomplete="off">
+          {error}<form method="post" action="{intake_action}" autocomplete="off">
             {pages.csrf_field(session.csrf)}
             <label>测试者邮箱
               <textarea name="emails" rows="7" maxlength="6144" spellcheck="false" required
@@ -75,7 +86,7 @@ def user_management(
         '''
     else:
         intake = '<p class="muted">接入外测名单配置后可录入邮箱。</p>'
-    return pages.page('外测用户', f'''
+    return f'''
       <section class="beta-heading">
         <h1>外测用户</h1>
         <p class="muted">核对 Go2China 账号与登录方式，为下一批 TestFlight 测试者准备准入名单。</p>
@@ -87,4 +98,4 @@ def user_management(
           {intake}
         </section>
       </div>
-    ''', session=session, status=400 if invalid_batch else 200)
+    '''

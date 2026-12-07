@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import json
 import os
+import re
 import stat
 from typing import TYPE_CHECKING
 
@@ -13,6 +14,14 @@ if TYPE_CHECKING:
 
 
 SNAPSHOT_FILE = 'JT_WORKBENCH_BETA_SNAPSHOT_FILE'
+FRONTEND_ORIGIN = 'JT_WORKBENCH_BETA_FRONTEND_ORIGIN'
+_STAFF_SITE = re.compile(r'https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.go2china\.space')
+
+
+def validate_frontend_origin(value: str, workbench_origin: str) -> str:
+    if not _STAFF_SITE.fullmatch(value) or value == workbench_origin:
+        raise ValueError('explicit same-site beta frontend origin required')
+    return value
 
 
 def read_snapshot(path: Path) -> BetaSnapshot:
