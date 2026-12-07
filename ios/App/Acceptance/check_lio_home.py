@@ -64,9 +64,13 @@ def main():
     parser.add_argument("--voiceover", action="store_true", help="Run the separate real VoiceOver engine walk; requires Xcode/iOS 27. The normal audit suite is unchanged.")
     parser.add_argument("--rd-launch", action="store_true", help="Build the R1 launch seal and animation enabled.")
     parser.add_argument("--tools", action="store_true", help="Select one or more OS-specific Tools cases.")
+    parser.add_argument("--trip-canvas", action="store_true",
+                        help="Run LioTripCanvasUITests with the trip home, canvas and roadbook switches on (#1995/#1996/#1997).")
     args = parser.parse_args()
     if args.tools and (args.voiceover or not args.case):
         parser.error("--tools requires explicit --case selections and cannot be combined with --voiceover")
+    if args.trip_canvas and (args.tools or args.voiceover or args.rd_launch):
+        parser.error("--trip-canvas runs its own suite and cannot be combined with --tools, --voiceover or --rd-launch")
     output, build = args.output.resolve(), args.build_dir.resolve()
     if output.is_relative_to(ROOT):
         parser.error("Keep evidence outside the repository")
@@ -103,6 +107,8 @@ def main():
             if len(number) != 11 or not number.isascii() or not number.isdecimal():
                 parser.error("Supply the designated local telephone fixture in G2C_LOCAL_SUPPORT_TEST_PHONE")
             tests = tests.replace('"__LOCAL_SUPPORT_TEST_PHONE__"', json.dumps(number))
+    if args.trip_canvas:
+        tests += "\n" + (HERE / "LioTripCanvasUITests.swift").read_text()
     (output / "G2CControl.swift").write_text(tests.replace("__LIO_RECORDED_TRIP_FIXTURE__", recorded_trip_fixture()))
     project = output / "G2CAcceptance.xcodeproj"
     settings = project / "project.pbxproj"
@@ -202,6 +208,18 @@ private struct LioRootFailureView: View {
             flag = "<key>G2CRDLaunchEnabled</key><string>$(G2C_RD_LAUNCH_ENABLED)</string>\n"
             test_plist.write_text(original[:end] + flag + original[end:])
             project_text = project_text.replace(json.dumps(str(source_plist)), json.dumps(str(test_plist)))
+    if args.trip_canvas:
+        # The canvas lives in the trip home, and its popular routes come from the trip home's Offline & export (the
+        # Roadbook switch, #1997). The three keys are only in the Beta plist branch (all three are in release.on as of
+        # build 60); the synthetic Debug app gets them the same way as --rd-launch.
+        source_plist = ROOT / "ios/App/Info.plist"
+        test_plist = output / source_plist.name
+        original = source_plist.read_text()
+        end = original.rindex("</dict>")
+        test_plist.write_text(original[:end] + "<key>G2CTripHomeEnabled</key><string>YES</string>\n"
+                              "<key>G2CTripCanvasEnabled</key><string>YES</string>\n"
+                              "<key>G2CRoadbookEnabled</key><string>YES</string>\n" + original[end:])
+        project_text = project_text.replace(json.dumps(str(source_plist)), json.dumps(str(test_plist)))
     if args.tools:
         project_text = project_text.replace('G2C_DEBUG_LOCAL_NETWORK=1"', 'G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"')
     # PBX strings support literal Unicode paths. JSON's \u escapes are interpreted as text by Xcode.
@@ -229,6 +247,8 @@ private struct LioRootFailureView: View {
     suite = "G2CControl/LioVoiceOverUITests" if args.voiceover else "G2CControl/LioHomeUITests"
     if args.tools:
         suite = "G2CControl/LioToolsUITests"
+    elif args.trip_canvas:
+        suite = "G2CControl/LioTripCanvasUITests"
     elif args.case == ["testColdLaunchKeepsComposerAvailable"]:
         suite = "G2CControl/LioLaunchUITests"
     selectors = [f"-only-testing:{suite}/{case}" for case in args.case] if args.case else [f"-only-testing:{suite}"]
@@ -245,7 +265,7 @@ private struct LioRootFailureView: View {
         subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)
     summary = subprocess.check_output(["xcrun", "xcresulttool", "get", "test-results", "summary", "--path", str(result)])
     (output / "summary.json").write_bytes(summary)
-    expected = 1 if args.voiceover else 99
+    expected = 1 if args.voiceover else 4 if args.trip_canvas else 99
     assert json.loads(summary)["passedTests"] == (len(args.case) if args.case else expected), summary
 
 
