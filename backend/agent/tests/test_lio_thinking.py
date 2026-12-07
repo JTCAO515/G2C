@@ -5,8 +5,8 @@ import pytest
 
 from cj_agent import lio_thinking
 from cj_agent.lio_thinking import effort, max_classes, targeted_max_enabled
-from cj_agent.provider import (DEEPSEEK_REASONING_TOKENS, DEEPSEEK_REASONING_TOKENS_MAX, M4_NATIVE_TURN_BUFFERED,
-                               M4_SUPPLIERS)
+from cj_agent.provider import (DEEPSEEK_REASONING_TOKENS, DEEPSEEK_REASONING_TOKENS_MAX,
+                               DEEPSEEK_TARGETED_TIMEOUT_SECONDS, M4_NATIVE_TURN_BUFFERED, M4_SUPPLIERS)
 from test_provider_deepseek import TOOLS, budget, install, models, run, thinking_answer
 
 
@@ -163,3 +163,48 @@ def test_dashscope_and_the_configured_descriptor_keep_their_thinking(switch):
     assert M4_SUPPLIERS['dashscope'].thinking(user('能用支付宝吗？')) == {'enable_thinking': False}
     # The configuration descriptor (runtime_model) passes no messages: it still describes low.
     assert M4_SUPPLIERS['deepseek'].thinking() == {'thinking': {'type': 'enabled'}, 'reasoning_effort': 'low'}
+
+
+def test_only_a_targeted_turn_gets_the_longer_deadline_on_both_clocks(tmp_path, monkeypatch, switch):
+    from cj_agent import provider
+    streamed = []
+    bounded = provider._bounded_sse_lines
+
+    def recording(chunks, seconds, bound=262144):
+        streamed.append(seconds)
+        return bounded(chunks, seconds, bound)
+    monkeypatch.setattr(provider, '_bounded_sse_lines', recording)
+    targeted = [{'role': 'user', 'content': 'Can I pay with a foreign credit card at the metro?'}]
+    plain = [{'role': 'user', 'content': '北京两天怎么玩？'}]
+    for index, (value, messages, wire_deadline, stream_deadline) in enumerate((
+            (None, targeted, None, 60.0), ('0', targeted, None, 60.0), ('1', plain, None, 60.0),
+            ('1', targeted, DEEPSEEK_TARGETED_TIMEOUT_SECONDS, DEEPSEEK_TARGETED_TIMEOUT_SECONDS))):
+        switch(value)
+        qwen, deepseek = models(budget(tmp_path / str(index)))
+        sent, deadlines = [], []
+        install(monkeypatch, deepseek, sent, thinking_answer(), deadlines=deadlines)
+        streamed.clear()
+        run(qwen, messages=messages, tools=TOOLS, native_turn_profile=M4_NATIVE_TURN_BUFFERED, native_reply={})
+        assert deadlines == [wire_deadline]
+        assert streamed == [stream_deadline]
+        # The provider's own configuration is never changed.
+        assert deepseek.config.timeout_seconds == 60.0
+    assert DEEPSEEK_TARGETED_TIMEOUT_SECONDS == 90.0
+
+
+def test_the_wire_takes_the_per_call_deadline(tmp_path, monkeypatch):
+    from dataclasses import replace
+
+    from cj_agent import provider
+    _, deepseek = models(budget(tmp_path))
+    seen = []
+
+    async def wire(config, raw, guard, observation=None, **options):
+        seen.append(config.timeout_seconds)
+        yield provider._M4_REQUEST_SENT
+    monkeypatch.setattr(provider, '_m4_wire', wire)
+    for config, expected in ((None, 60.0), (replace(deepseek.config, timeout_seconds=90.0), 90.0)):
+        options = {} if config is None else {'config': config}
+        with deepseek._chunks(b'{}', lambda: True, {}, **options) as chunks:
+            assert list(chunks) == [provider._M4_REQUEST_SENT]
+    assert seen == [60.0, 90.0]

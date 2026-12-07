@@ -4,7 +4,7 @@ The provider never retries: once a request may have reached the model, its cost 
 result are unknown to us, so the caller records `unknown` instead of resending
 (ADR-0003). Keys come from the host only and never appear in errors or logs.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from contextlib import contextmanager
 import asyncio
 import json
@@ -226,6 +226,10 @@ DEEPSEEK_REASONING_TOKENS=4096
 # Lab ③ (#2439): a max-thinking turn (CJ_LIO_TARGETED_MAX) gets this much on top instead. The Lab's max runs
 # averaged 2441 output tokens; (8192+1536) tokens at about 300 SSE bytes each stays inside sse_bound.
 DEEPSEEK_REASONING_TOKENS_MAX=8192
+# A targeted turn's single call gets this total deadline instead of the configured 60 s (#2439): the Lab's
+# slowest single max calls took 60.9 s and 73.4 s. 90 is the constructor's bound; the run Meter (600 s), the
+# API and the proxy have no limit between 60 and 90 s.
+DEEPSEEK_TARGETED_TIMEOUT_SECONDS=90.0
 DEEPSEEK_REASONING_CHARS=65536
 
 
@@ -540,11 +544,12 @@ class MeteredDashScopeProvider:
         raise ProviderFailed('original registered Meter operation required')
 
     @contextmanager
-    def _chunks(self,raw,guard,observation,*,guarded_connect=False):
+    def _chunks(self,raw,guard,observation,*,guarded_connect=False,config=None):
+        config=self.config if config is None else config
         if self.transport is not None:
             # Explicit offline HTTP fixture only; installed environment profiles
             # cannot select a transport. iter_raw never decompresses before bounds.
-            with httpx.Client(transport=self.transport,timeout=self.config.timeout_seconds,follow_redirects=False,trust_env=False) as client:
+            with httpx.Client(transport=self.transport,timeout=config.timeout_seconds,follow_redirects=False,trust_env=False) as client:
                 if guard() is not True:raise ProviderUnknown('original M4 authority no longer valid')
                 with client.stream('POST',self.supplier.base_url+'/chat/completions',content=raw,headers={
                         'Authorization':'Bearer '+self.config.api_key,'Content-Type':'application/json'}) as response:
@@ -566,7 +571,7 @@ class MeteredDashScopeProvider:
                 # Keep a single task alive across every yielded chunk. An async
                 # generator entered by separate __anext__ tasks would leave its
                 # timeout bound to the already completed first task.
-                source=_m4_wire(self.config,raw,guard,observation,
+                source=_m4_wire(config,raw,guard,observation,
                                 **({'send_under_fence':send_under_fence} if guarded_connect else {}))
                 try:
                     try:
@@ -748,6 +753,9 @@ class MeteredDashScopeProvider:
                 # Structured calls and captured-wire hosts are pinned to DashScope.
                 raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
             body=_deepseek_body(body,self.supplier)
+        # Only a targeted (not low) thinking turn gets the longer deadline, on both wire and stream clocks.
+        call_config=(self.config if self.supplier.strict_schema or body.get('reasoning_effort')=='low'
+                     else replace(self.config,timeout_seconds=DEEPSEEK_TARGETED_TIMEOUT_SECONDS))
         raw=canonical(body)
         if len(raw)>self.supplier.input_bound:raise ProviderFailed('bounded M4 model input required')
         self.authorization.begin(attempt,'model',raw)
@@ -768,6 +776,7 @@ class MeteredDashScopeProvider:
             wire_options={'guarded_connect':True} if guarded_connect and self.transport is None else {}
             if wire_options:
                 yield UNLOCKED_WIRE_START
+            if call_config is not self.config:wire_options['config']=call_config
             with self._chunks(raw,guard,observation,**wire_options) as chunks:
                 if self.transport is None:
                     first=next(chunks,None)
@@ -782,7 +791,7 @@ class MeteredDashScopeProvider:
                         # Release it after the one send and before reading the
                         # structured reply. This carries no display text.
                         yield ''
-                for line in _bounded_sse_lines(chunks,self.config.timeout_seconds,self.supplier.sse_bound):
+                for line in _bounded_sse_lines(chunks,call_config.timeout_seconds,self.supplier.sse_bound):
                     self.authorization.check_date()
                     if done:
                         if line.strip() and not line.startswith(':'):raise ProviderUnknown('M4 data after stream terminator')
