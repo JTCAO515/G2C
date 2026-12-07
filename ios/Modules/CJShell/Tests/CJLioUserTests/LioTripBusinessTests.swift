@@ -156,6 +156,9 @@ struct LioTripBusinessTests {
         let list = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide))
         let topics: [LioTripBusinessTask.Item: String] = [.registration: "trade_fair_registration", .visa: "visa_channel",
                                                           .venue: "venue_transport"]
+        // Each entry's own review day: the pre-registration entry was re-checked on 7 Dec (content A), the others on 26 Nov.
+        let checkedText: [LioTripBusinessTask.Item: String] = [.registration: "核对于 12月7日", .visa: "核对于 11月26日",
+                                                              .venue: "核对于 11月26日"]
         for (item, topic) in topics {
             let entry = try #require(guide.catalogue.entry(topic: topic))
             let task = try Self.task(item, list)
@@ -164,7 +167,8 @@ struct LioTripBusinessTests {
             #expect(source.urls.allSatisfy { $0.scheme == "https" })
             #expect(source.checkedOn == entry.checkedOn && !source.officialOnly)
             #expect(task.text == entry.text, "the entry's own words, not new ones")
-            #expect(LioTripHomeCopy.businessSource(source, .chinese).contains("核对于 11月26日"))
+            let expectedDay = try #require(checkedText[item])
+            #expect(LioTripHomeCopy.businessSource(source, .chinese).contains(expectedDay))
             #expect(LioTripHomeCopy.detail(LioTripTask(key: item.key, stage: .beforeTrip, kind: .business(task),
                                                        done: .open, tick: .manual), .english) == entry.textEN)
         }
@@ -176,11 +180,17 @@ struct LioTripBusinessTests {
 
     @Test func fromItsReviewDayAnEntryOnlySaysGoByTheOfficialNotice() throws {
         let guide = try Self.guide()
-        // 9 Dec 23:59 in Beijing: still within review. 10 Dec 00:00 Beijing: registration and venue are due.
-        let before = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide, now: Self.at("2026-12-09 23:59")))
+        let registration = try #require(guide.catalogue.entry(topic: "trade_fair_registration"))
+        let venue = try #require(guide.catalogue.entry(topic: "venue_transport"))
+        // The review day is read from each entry. The minute before Beijing's midnight of that day the entry still
+        // speaks; from the midnight on, only the official notice (10 Dec for the venue entry; the registration entry was
+        // re-checked on 7 Dec and is due on its own later day).
+        let before = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide,
+                                                 now: registration.expiresOn.start(in: Self.shanghai).addingTimeInterval(-60)))
         #expect(try Self.task(.registration, before).source?.officialOnly == false)
-        let due = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide, now: Self.at("2026-12-10 00:00")))
-        for item in [LioTripBusinessTask.Item.registration, .venue] {
+        for (item, entry) in [(LioTripBusinessTask.Item.registration, registration), (.venue, venue)] {
+            let due = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide,
+                                                  now: entry.expiresOn.start(in: Self.shanghai)))
             let task = try Self.task(item, due)
             #expect(task.source?.officialOnly == true)
             #expect(task.text == nil, "no facts once it is due for review")
@@ -188,10 +198,13 @@ struct LioTripBusinessTests {
             let words = LioTripHomeCopy.businessDetail(task, .chinese)
             #expect(words.contains("以官方最新通知为准"))
         }
-        #expect(try Self.task(.visa, due).source?.officialOnly == false, "the visa entry is reviewed by 26 Dec")
-        // The day is Beijing's, from the checklist's own clock: 9 Dec 08:00 in Los Angeles is already 10 Dec in Beijing.
+        let venueDue = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide,
+                                                   now: venue.expiresOn.start(in: Self.shanghai)))
+        #expect(try Self.task(.visa, venueDue).source?.officialOnly == false, "the visa entry is reviewed by 26 Dec")
+        // The day is Beijing's, from the checklist's own clock: Beijing's midnight is still the day before in Los Angeles.
         let losAngeles = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide,
-                                                     now: Self.at("2026-12-09 08:00", Self.losAngeles), timeZone: Self.losAngeles))
+                                                     now: registration.expiresOn.start(in: Self.shanghai),
+                                                     timeZone: Self.losAngeles))
         #expect(try Self.task(.registration, losAngeles).source?.officialOnly == true)
         let visaDue = LioTripChecklist(Self.input(Self.profile(purpose: .business), business: guide, now: Self.at("2026-12-26 09:00")))
         #expect(try Self.task(.visa, visaDue).text == nil)
