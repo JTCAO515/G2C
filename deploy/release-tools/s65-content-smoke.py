@@ -2,7 +2,7 @@
 
 idle5: five fresh questions, each after the previous one settles plus 12 s idle; prints status and answer_chars.
 badaling: the C7 content-A Badaling question in Chinese and English; host-side keyword verdict and matched keys only.
-badaling-city: the same question naming Beijing (the city-less wording repeats a failing lookup until step 16); verdict
+badaling_city: the same question naming Beijing (the city-less wording repeats a failing lookup until step 16); verdict
   from the Beijing visitor entry: passport and on-site required, Changcheng Neiwai noted, same forbidden words.
 metro: the C7 Chengdu metro question once (refused before 2026-12-10 00:00 Beijing time); keyword verdict only.
 No answer text, token or credential leaves the host. Each feature runs at most once per R (intent file opens 'xb')."""
@@ -95,7 +95,7 @@ BADALING_CITY=(
     ('badaling_city_en','en','Do I need to book the Badaling Great Wall in Beijing? Can I use my passport?'),
 )
 BADALING_REQUIRED=(('site',('badaling.cn',)),('passport',('护照','passport')),('on_site',('现场','on-site','on site')))
-# badaling-city is answered from the Beijing visitor entry (beijing.gov.cn source; no badaling.cn there,
+# badaling_city is answered from the Beijing visitor entry (beijing.gov.cn source; no badaling.cn there,
 # that site comes only with attraction blocks, off in HK): passport and on-site are required; the
 # Changcheng Neiwai mini program is noted only until C7 decides whether it is required.
 BADALING_CITY_REQUIRED=(('passport',('护照','passport')),('on_site',('现场','on-site','on site')))
@@ -118,7 +118,7 @@ def metro():
 
 try:
     dict(idle5=idle5,badaling=badaling,metro=metro,
-         **{'badaling-city':lambda:badaling(BADALING_CITY,'badaling-city',BADALING_CITY_REQUIRED,BADALING_CITY_NOTED)})[packet['feature']]()
+         **{'badaling_city':lambda:badaling(BADALING_CITY,'badaling_city',BADALING_CITY_REQUIRED,BADALING_CITY_NOTED)})[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
@@ -128,7 +128,7 @@ except (AssertionError,KeyError,TypeError,ValueError) as error:
 """
 
 # idle5 needs five settled answers plus 12 s gaps; the deployment smoke window allows up to 30 minutes.
-MINUTES={'idle5':14,'badaling':9,'badaling-city':9,'metro':9}
+MINUTES={'idle5':14,'badaling':9,'badaling_city':9,'metro':9}
 # The Chengdu metro rule takes effect at 2026-12-10 00:00 Beijing time; earlier answers cannot show it.
 METRO_FROM=datetime(2026,12,10,tzinfo=timezone(timedelta(hours=8)))
 
