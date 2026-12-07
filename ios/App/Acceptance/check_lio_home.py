@@ -55,6 +55,24 @@ try bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWi
     subprocess.run(["xcrun", "simctl", "addmedia", simulator, str(image)], check=True)
 
 
+# #1894: the full LioHomeUITests audit runs on iOS 26 or later. On iOS 18.6 XCUITest's contrast audit samples
+# unsteadily: the same build and screen failed "Contrast failed" 3 times in 15 repeats there (dark text on a light
+# ground, plainly readable) and passed 15 of 15 on iOS 27.2. Other suites keep their own simulators; the App's
+# minimum iOS is unchanged. Evidence: the 61 notes, c1-1843-1894-findings-1207.md.
+MINIMUM_AUDIT_IOS = 26
+
+
+def simulator_ios_major(simulator):
+    """The iOS major version of the simulator with this UDID, or None if simctl does not list it."""
+    listing = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "--json"]))
+    for runtime, devices in listing.get("devices", {}).items():
+        if any(device.get("udid") == simulator for device in devices):
+            version = runtime.rsplit(".", 1)[-1]
+            if version.startswith("iOS-"):
+                return int(version.split("-")[1])
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--simulator", required=True)
@@ -71,6 +89,12 @@ def main():
         parser.error("--tools requires explicit --case selections and cannot be combined with --voiceover")
     if args.trip_canvas and (args.tools or args.voiceover or args.rd_launch):
         parser.error("--trip-canvas runs its own suite and cannot be combined with --tools, --voiceover or --rd-launch")
+    audit_suite = not (args.voiceover or args.tools or args.trip_canvas) and args.case != ["testColdLaunchKeepsComposerAvailable"]
+    if audit_suite:
+        major = simulator_ios_major(args.simulator)
+        if major is None or major < MINIMUM_AUDIT_IOS:
+            parser.error(f"The LioHomeUITests audit suite runs on an iOS {MINIMUM_AUDIT_IOS} or later simulator "
+                         f"(this one: {'not found' if major is None else f'iOS {major}'}); iOS 18 samples contrast unsteadily (#1894)")
     output, build = args.output.resolve(), args.build_dir.resolve()
     if output.is_relative_to(ROOT):
         parser.error("Keep evidence outside the repository")

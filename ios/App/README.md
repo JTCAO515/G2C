@@ -17,6 +17,17 @@ python3 -B ios/App/Acceptance/check_lio_home.py \
   --build-dir '<external-derived-data-directory>'
 ```
 
+The simulator must run iOS 26 or later for this suite (the script refuses an older
+one; #1894). On iOS 18.6, XCUITest's contrast audit samples unsteadily. The same
+build and screen failed "Contrast failed" in 3 of 15 repeats there: dark text on a
+light ground, plainly readable. On iOS 27.2 it passed 15 of 15. The repeats ran
+`testExplorationHomeEnglish`, `testExplorationHomeProgressInBothLanguages` and
+`testTripTimelineDarkAndLargestTypeInBothLanguages` five times each on both systems.
+The evidence is in the 61 coordination notes, `c1-1843-1894-findings-1207.md`. The
+threshold is not relaxed. The App's minimum iOS and the other suites' simulators
+(`--tools`, `--trip-canvas`, the iOS 17/18 coverage elsewhere) are unchanged.
+`--voiceover` still needs iOS 27.
+
 The regular CJShell package test job runs the user copy scan alongside the
 existing engineering tests.
 
