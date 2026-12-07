@@ -158,13 +158,13 @@ public struct LioTripLibrary {
     init(entries: @escaping @MainActor () async throws -> [Entry],
          record: @escaping @MainActor (String) async throws -> Record?) {
         list = entries
-        detail = record
+        detail = Self.readOnce(record)
     }
 
     public init(list: @escaping @MainActor () async throws -> [StructuredTripSummary],
                 detail: @escaping @MainActor (String) async throws -> StructuredTripRecord?) {
         self.list = { try await list().map { Entry(tripID: $0.tripID, title: $0.title, calendar: nil, dayCount: nil, version: $0.version) } }
-        self.detail = { try await detail($0).map(Record.legacy) }
+        self.detail = Self.readOnce { try await detail($0).map(Record.legacy) }
     }
 
     public init(calendarList: @escaping @MainActor () async throws -> [CalendarStructuredTripSummary],
@@ -180,7 +180,51 @@ public struct LioTripLibrary {
                 return Entry(tripID: $0.tripID, title: $0.title, calendar: calendar, dayCount: $0.dayCount, version: $0.version)
             }
         }
-        detail = { try await calendarDetail($0).map(Record.calendar) }
+        detail = Self.readOnce { try await calendarDetail($0).map(Record.calendar) }
+    }
+
+    /// #2468: one read per trip at a time. On iOS 27 opening a trip from Chat a second time builds the trip page twice,
+    /// and each copy asked the server for the same trip. A read that is already under way is shared; once it ends, the
+    /// next read goes to the server again, so nothing is cached.
+    private static func readOnce(_ read: @escaping @MainActor (String) async throws -> Record?)
+        -> @MainActor (String) async throws -> Record? {
+        let reads = SharedReads()
+        return { tripID in try await reads.value(for: tripID, read) }
+    }
+
+    @MainActor private final class SharedReads {
+        private var running: [String: (id: UUID, task: Task<Record?, any Error>, waiting: Int)] = [:]
+
+        func value(for tripID: String, _ read: @escaping @MainActor (String) async throws -> Record?) async throws -> Record? {
+            let id: UUID, task: Task<Record?, any Error>
+            if let shared = running[tripID] {
+                (id, task) = (shared.id, shared.task)
+                running[tripID]?.waiting += 1
+            } else {
+                id = UUID()
+                task = Task { [weak self] in
+                    defer { if self?.running[tripID]?.id == id { self?.running[tripID] = nil } }
+                    return try await read(tripID)
+                }
+                running[tripID] = (id, task, 1)
+            }
+            // A page that goes away stops waiting; the read itself stops only when nobody waits for it any more.
+            return try await withTaskCancellationHandler {
+                try await task.value
+            } onCancel: {
+                Task { @MainActor [weak self] in self?.leave(tripID, id) }
+            }
+        }
+
+        private func leave(_ tripID: String, _ id: UUID) {
+            guard let shared = running[tripID], shared.id == id else { return }
+            if shared.waiting <= 1 {
+                shared.task.cancel()
+                running[tripID] = nil
+            } else {
+                running[tripID]?.waiting -= 1
+            }
+        }
     }
 }
 
