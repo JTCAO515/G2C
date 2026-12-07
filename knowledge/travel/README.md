@@ -33,4 +33,4 @@ Lab ①（#2435）：Lab 实测跨境、入境类问题的低分题缺的是事�
 | www.highspeed.mtr.com.hk | 港铁高速铁路 | 跨境高铁行李规章 |
 | se.china-embassy.gov.cn | 中国驻瑞典使馆 | 单方面免签常见问题 |
 
-批准出处：APPROVAL_PENDING
+批准出处：总控「G2C - 61」2026-12-07 按 JT 预授权批准（参照 2026-11-26 统筹批商务目录 4 个 hostname 的先例）；只收 https，`szs.mof.gov.cn`（只有 http 版本）不收；`www.nia.gov.cn` 沿用原批准（#843）。允许的 hostname 清单写在 `validate.py` 的 `HOSTS`，不扩展到子域。`knowledge/visitor/SOURCES.md` 由内容线补一行引用指向本节。
