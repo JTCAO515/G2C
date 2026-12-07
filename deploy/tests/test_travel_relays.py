@@ -2,6 +2,7 @@ from contextlib import contextmanager
 from datetime import datetime
 import json
 import os
+import re
 
 import httpx
 from fastapi import FastAPI
@@ -10,8 +11,6 @@ import pytest
 
 from cj_api.plugin_tools import PluginCalls, SHANGHAI
 from cj_api.qweather_tools import QWeather, ROUTE as WEATHER, register_weather
-import re
-
 from cj_api.variflight_tools import AIRLINES_EN, VariFlight, ROUTE as FLIGHTS, register_flights
 from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus, TrustedPrincipal
 from deploy.hk import travel_runtime
@@ -243,13 +242,15 @@ def test_airline_table_fills_only_a_missing_or_non_english_name(tmp_path):
             dict(base, flightNo='3U8888', airlineCnName='四川航空'),
             dict(base, flightNo='3U8889'),
             dict(base, flightNo='ZZ123', airlineCnName='某某航空', airlineName='某某航空'),
-            dict(base, flightNo='ZZ124', airlineName='Some Air')]
+            dict(base, flightNo='ZZ124', airlineName='Some Air'),
+            # A three-letter (ICAO-style) prefix: KNA is Kunming Airlines, not KN China United; never guess.
+            dict(base, flightNo='KNA1234', airlineCnName='昆明航空')]
     provider = VariFlight(KEY, client=fixture_transport(_flight_mcp({'structuredContent': {'flights': rows}})))
     with route_client(tmp_path, register_flights, provider) as client:
         response = client.post(FLIGHTS, json=FLIGHT_BODY, headers=HEADERS)
     assert response.status_code == 200, response.text
     assert [item.get('airline_name_en') for item in response.json()['items']] == [
-        'China Eastern Airlines', 'Air China Limited', 'Sichuan Airlines', None, None, 'Some Air']
+        'China Eastern Airlines', 'Air China Limited', 'Sichuan Airlines', None, None, 'Some Air', None]
 
 
 def test_flight_number_status_with_no_usable_rows_is_supplier_unavailable(tmp_path):
