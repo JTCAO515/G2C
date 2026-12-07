@@ -335,6 +335,88 @@ class WishItems(unittest.TestCase):
         self.assertEqual([item['kind'] for item in mixed], ['hotel'])
 
 
+    def test_a_request_or_question_with_a_booking_word_does_not_keep_a_wish(self):
+        # #2126 (red-line review of #2125, P2): the booking, payment and tour words are also how a traveler asks. In a whole-sentence
+        # quote they kept a sightseeing wish and the plan stopped to ask about it.
+        from cj_api.lio_flow_intake import _drop_wish_items
+        for quote in ('预订一下酒店，第一天故宫和景山', '需要预约吗？第一天故宫', '想预约故宫', '要不要买票，第一天故宫', '故宫门票怎么买', '能帮我订票吗，第一天故宫',
+                      '要不要包车，第一天故宫', '需要接送吗，第一天故宫', '周末人多吗，第一天故宫', '故宫周末人多吗', '明天出发，第一天故宫和景山',
+                      '行程确定了吗，第一天故宫', '要付款吗，第一天故宫', '帮我预订北京两天：第一天故宫，第二天颐和园'):
+            with self.subTest(quote=quote):
+                self.assertEqual(_drop_wish_items([wish('故宫', quote)]), 1)
+        for quote in ('Should I book tickets? Day 1 Palace Museum', 'Palace Museum. Should I book tickets?',
+                      'Do I need a reservation for the Palace Museum?',
+                      'Day 1 Palace Museum in order to avoid crowds', 'Can you recommend a guide, Day 1 Palace Museum', 'Leaving tomorrow, Day 1 Palace Museum'):
+            with self.subTest(quote=quote):
+                self.assertEqual(_drop_wish_items([wish('Palace Museum', quote)]), 1)
+
+    def test_a_completed_booking_a_clock_or_the_items_own_day_still_keeps_it_next_to_a_question(self):
+        # #2126: only the words that also ask moved; a completion form, a clock or a date keeps the item from anywhere, question or
+        # not, and a day word in the item's own clause still keeps it.
+        from cj_api.lio_flow_intake import _drop_wish_items
+        keep = [wish('故宫', '我已经预约了故宫，需要带护照吗'), wish('故宫', '门票已经买了，第一天故宫怎么走？'), wish('故宫', '明天上午9点故宫，要带什么吗'),
+                wish('故宫', '故宫订好了吗？订好了'), wish('故宫', '第一天故宫，导游在东门等'), wish('故宫', '第一天故宫，预约的是上午'),
+                wish('故宫', '明天出发，周六故宫'), wish('Palace Museum', 'I booked tickets, how do I get there?'),
+                wish('Palace Museum', 'Day 1 Palace Museum on Saturday, what should I wear?'), wish('Palace Museum', 'We ordered a guide for the Palace Museum'),
+                wish('故宫（门票）', '想去故宫'), wish('故宫', '要不要早点去？已经付款了')]
+        items = [dict(item) for item in keep]
+        self.assertEqual(_drop_wish_items(items), 0)
+        self.assertEqual(items, keep)
+
+    def test_a_statement_that_merely_contains_a_request_word_still_keeps_a_fixed_arrangement(self):
+        # Opus review of #2400: 需要, 一下, 什么, 建议, 推荐, 想, a colon-headed day, an English `guide` outside the item's clause, a
+        # leading will/do with no subject and need to / please without a booking verb are statements, not requests. main keeps them.
+        from cj_api.lio_flow_intake import _drop_wish_items
+        keep = [wish('故宫', quote) for quote in (
+            '门票什么的都弄好了', '门票需要在门口出示护照', '第一天故宫，门票需要身份证', '故宫门票我们一下子就抢到了', '导游建议我们早到，第一天故宫',
+            '导游推荐的路线，第一天故宫', '我想门票已经在手机里了', '周六：故宫', '明天：故宫', '下周一：故宫和景山', '门票在手机上', '我们预约的是上午',
+            '导游明天来接', '接送已经约了', '包车师傅会来', '我们需要九点前到', '想好了，跟团')]
+        keep += [wish('Palace Museum', quote) for quote in (
+            'Saturday: Palace Museum', 'Tomorrow: Palace Museum', 'Day 1 Palace Museum, our guide will meet us at the gate',
+            'Palace Museum, guide meets us at the gate', 'Will meet the guide at gate', 'Do have tickets', 'We need to show our tickets at the gate',
+            'I have tickets', 'reservation under my name', 'Are booked', 'Our guide will take us to the Palace Museum')]
+        # Second Opus review of #2400: a bare 要, a question word after a third party, 什么都, 多少张, recommend/suggest/how to after
+        # the guide, `in order to` and `whether` are statements too.
+        keep += [wish('故宫', quote) for quote in (
+            '导游要去买票', '第一天故宫，导游说要先确认人数', '导游要安排车', '导游要请我们吃饭', '包车师傅要先确认路线', '门票要找前台拿',
+            '故宫的票要再确认身份证', '接送要提前确认', '导游需要确认人数', '导游建议先预约', '门票什么都准备好了', '导游什么都安排妥当了',
+            '不管什么天气导游都在', '导游会告诉我们在哪里集合', '门票多少张都订齐了')]
+        keep += [wish('Palace Museum', quote) for quote in (
+            'The guide will recommend restaurants', 'Our guide will suggest a route', 'The guide knows how to get in',
+            'Our guide will show us how to use the tickets', 'We have tickets in order to skip the line',
+            'Whether it rains or not our guide meets us')]
+        # Third Opus review: a question word before the third party who states it, after 知道/告诉, before 都/也, a heading.
+        keep += [wish('故宫', quote) for quote in (
+            '几点集合导游说了', '在哪里集合导游会告诉我们', '几点出发由导游决定', '多少钱导游已经说了', '哪个门进导游带', '在哪儿上车导游会说',
+            '怎么去故宫包车师傅知道', '我们知道门票在哪里取', '门票我们知道怎么取', '门票怎么用我们知道', '接送的车在哪儿等我们知道',
+            '门票哪个门都能进', '门票在哪儿都能取', '我们的门票几点都能用', '凭门票什么时候都能进', '门票有没有带都可以')]
+        keep += [wish('Palace Museum', 'How to get in: tickets on my phone')]
+        # Fourth Opus review: 帮我 after a person or business or in a done statement, a question word followed by what was settled,
+        # 确认 as a verb, a colon heading. The rule now only knows unmistakable questions and requests glued to a booking verb.
+        keep += [wish('故宫', quote) for quote in (
+            '门票是朋友帮我们订的', '朋友帮我们订的门票', '门票朋友帮我买的', '票是导游帮我们买的', '导游帮我们买的票', '旅行社帮我们订的票', '公司帮我们订的票', '前台帮我们订的包车', '酒店帮我们安排了接送',
+            '接送是酒店帮我约的', '同事帮我预约的故宫', '酒店会帮我们安排接送', '导游会帮我们取票', '包车师傅会帮我们拿行李', '前台可以帮忙取票', '酒店可以帮忙接送', '包车多少钱已经谈好了',
+            '包车几点出发已经定了', '包车几点出发我们定了', '门票在哪里取已经发短信了', '门票在哪儿取短信里写了', '门票怎么取短信里有', '接送在哪里上车公司会通知', '接送几点到会提前通知', '门票怎么取到时候会通知',
+            '门票多少钱我们已经交过了', '门票在哪个窗口取已经问清了', '门票怎么用已经弄明白了', '门票什么时候用已经确定了', '接送几点来已经说定了', '包车怎么走已经规划好了', '几点进场门票上写着',
+            '门票几点能进上面写了', '门票怎么取客服说了', '门票哪里取主办方会通知', '包车几点来我老公联系的', '接送几点到同事安排的', '接送需要提前确认', '门票需要提前确认', '门票需要再确认一下',
+            '接送需要再确认航班', '预约需要提前确认身份证', '包车要确认一下路线', '门票到了确认一下就行', '接送的车到了会打电话确认一下', '门票需要找前台拿', '怎么去：包车', '交通怎么安排：酒店接送',
+            '怎么进：刷门票', '门票怎么取：身份证刷', '几点出发：看导游', '朋友帮我们订票', '导游帮我们买门票', '老公帮我买票',
+        )]
+        # Fifth Opus review: an English question in a later sentence, 帮我 after its subject, 不需要 + a booking verb, `get there`.
+        keep += [wish('故宫', quote) for quote in (
+            '导游现场帮我们买票', '导游到时候帮我们买票', '导游直接帮我们买票', '导游在门口帮我们买票', '第一天故宫，门票导游现场帮我们买',
+            '酒店那边帮我们安排接送', '接送酒店那边帮我们安排', '旅行社统一帮我们订票', '妈妈帮我们订票', '门票我女儿帮我们买',
+            '朋友已经帮我们订票', '导游已经帮我们买票', '导游带着不需要买票', '门票不需要买导游带', '接送不需要预约酒店包含')]
+        keep += [wish('Palace Museum', quote) for quote in (
+            'Our guide meets us at the gate. Should we bring passports?', 'I have a reservation for the Palace Museum. Is there a dress code?',
+            'Tickets are on my phone. Do I need to print them?', 'Day 1 Palace Museum on Saturday. What should I wear?',
+            'Our tour guide will pick us up. How long does it take?', 'We have tickets. Any tips?', 'Saturday. Palace Museum',
+            'We have tickets and want to get there early', 'Our guide meets us at the gate so we need to get there early',
+            'We have tickets so we need to get to the gate by eight')]
+        items = [dict(item) for item in keep]
+        self.assertEqual(_drop_wish_items(items), 0)
+        self.assertEqual(items, keep)
+
 class BookingEvidenceKey(unittest.TestCase):
     """Red-line review of #2129: parse_flow dumps by alias, so a booking sits under `booking_evidence` (an object), never under
     `booking_status`; the wish rule has to read that key or a real booking with no fixed word in its quote is dropped as a wish."""
