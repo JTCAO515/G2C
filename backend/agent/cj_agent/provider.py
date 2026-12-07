@@ -223,6 +223,9 @@ DEEPSEEK_REGION='cn-mainland'
 # Reasoning shares max_tokens (DeepSeek's thinking default is 64K against 8K without it); the visible
 # answer keeps the DashScope limit and thinking gets this much on top. Confirm on the first keyed check.
 DEEPSEEK_REASONING_TOKENS=4096
+# Lab ③ (#2439): a max-thinking turn (CJ_LIO_TARGETED_MAX) gets this much on top instead. The Lab's max runs
+# averaged 2441 output tokens; (8192+1536) tokens at about 300 SSE bytes each stays inside sse_bound.
+DEEPSEEK_REASONING_TOKENS_MAX=8192
 DEEPSEEK_REASONING_CHARS=65536
 
 
@@ -241,9 +244,11 @@ class M4Supplier:
     sse_bound:int
     input_bound:int  # canonical request bytes; DeepSeek carries each tool round's thinking back
 
-    def thinking(self):
+    def thinking(self,messages=()):
         if self.strict_schema:return dict(enable_thinking=False)
-        return dict(thinking=dict(type='enabled'),reasoning_effort='low')
+        # Low unless CJ_LIO_TARGETED_MAX is on and the latest traveler message is a targeted class (#2439).
+        from .lio_thinking import effort
+        return dict(thinking=dict(type='enabled'),reasoning_effort=effort(messages))
 
 
 M4_SUPPLIERS={
@@ -312,8 +317,9 @@ def _deepseek_body(body,supplier):
         raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
     body=dict(body)
     del body['enable_thinking']
-    body.update(supplier.thinking())
-    body['max_tokens']+=supplier.reasoning_tokens
+    thinking=supplier.thinking(body['messages'])
+    body.update(thinking)
+    body['max_tokens']+=(DEEPSEEK_REASONING_TOKENS_MAX if thinking['reasoning_effort']=='max' else supplier.reasoning_tokens)
     body.pop('parallel_tool_calls',None)
     messages=[dict(message) for message in body['messages']]
     for message in messages:
