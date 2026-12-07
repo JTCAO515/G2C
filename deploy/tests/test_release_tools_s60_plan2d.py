@@ -52,13 +52,19 @@ def plan2d_with(history, row=None, *, capsys, now=None):
     return code, lines, sent, calls
 
 
+def history(**extra):
+    return dict(version='LIO-trip-history.2', conversation_id='c1', history=[], undo_target=None, next_before=None,
+                current=dict(trip_id='trip-secret-id', title='北京两日',   # lio_trip_cards._card (v2, not rich)
+                             days=[dict(date='2026-12-15', items=[]), dict(date='2026-12-16', items=[])]), **extra)
+
+
 @pytest.mark.parametrize('now,expected', [
     (datetime(2026, 12, 7, 20, 58, tzinfo=timezone.utc), '12月15日'),     # 12-08 04:58 in Beijing: one week ahead
     (datetime(2026, 12, 7, 15, 59, tzinfo=timezone.utc), '12月14日'),     # still 12-07 in Beijing
     (datetime(2026, 12, 28, 12, 0, tzinfo=timezone.utc), '1月4日'),       # across the year end, a future date
 ])
 def test_plan2d_names_a_start_one_week_ahead_in_beijing_time(now, expected, capsys):
-    code, _, sent, _ = plan2d_with(dict(versions=[dict(version=1)]), capsys=capsys, now=now)
+    code, _, sent, _ = plan2d_with(history(), capsys=capsys, now=now)
     assert code is None
     (text, conversation, version), = sent
     assert (conversation, version) == (None, 2)
@@ -66,16 +72,30 @@ def test_plan2d_names_a_start_one_week_ahead_in_beijing_time(now, expected, caps
 
 
 def test_plan2d_passes_when_the_saved_trip_reads_back_on_v2(capsys):
-    code, lines, _, calls = plan2d_with(dict(versions=[dict(version=1), dict(version=2)]), capsys=capsys)
+    code, lines, _, calls = plan2d_with(history(), capsys=capsys)
     assert code is None
     assert calls == [('/v2/lio/trip', dict(conversation_id='c1'))]
-    assert lines[-1] == dict(kind='trip_save', status='PASS', trip_saved=True, trip_read=True, versions=2)
+    assert lines[-1] == dict(kind='trip_save', status='PASS', trip_saved=True, trip_read=True, version='LIO-trip-history.2',
+                             current=['days', 'title', 'trip_id'], same_trip=True, days=2)
     assert 'trip-secret-id' not in json.dumps(lines) and '北京两日' not in json.dumps(lines)   # structure only
 
 
-@pytest.mark.parametrize('history', [None, {}, dict(versions=[]), dict(versions=None), [], dict(current=dict(TRIP))])
-def test_plan2d_fails_when_the_trip_does_not_read_back(history, capsys):
-    code, lines, _, _ = plan2d_with(history, capsys=capsys)
+def other_trip():
+    value = history()
+    value['current'] = dict(value['current'], trip_id='another-trip')
+    return value
+
+
+def no_days():
+    value = history()
+    value['current'] = dict(value['current'], days=[])
+    return value
+
+
+@pytest.mark.parametrize('reply', [None, {}, [], dict(history(), current=None), dict(history(), version='LIO-trip-history.1'),
+                                   dict(history(), version='LIO-trip-history.3'), other_trip(), no_days()])
+def test_plan2d_fails_when_the_trip_does_not_read_back(reply, capsys):
+    code, lines, _, _ = plan2d_with(reply, capsys=capsys)
     assert code == 3
     assert lines[-1]['status'] == 'FAIL' and lines[-1]['trip_saved'] is True and lines[-1]['trip_read'] is False
 
@@ -83,7 +103,8 @@ def test_plan2d_fails_when_the_trip_does_not_read_back(history, capsys):
 @pytest.mark.parametrize('row', [dict(status='completed', answer='请问固定安排的时间？', trip=None, failure=None),
                                  dict(status='failed', answer='', trip=dict(TRIP), failure='x')])
 def test_plan2d_does_not_read_back_an_unsaved_plan(row, capsys):
-    code, lines, _, calls = plan2d_with(dict(versions=[dict(version=1)]), row, capsys=capsys)
+    code, lines, _, calls = plan2d_with(history(), row, capsys=capsys)
     assert code == 3 and calls == []
-    assert lines[-1] == dict(kind='trip_save', status='FAIL', trip_saved=False, trip_read=False, versions=None)
+    assert lines[-1] == dict(kind='trip_save', status='FAIL', trip_saved=False, trip_read=False, version=None,
+                             current='NoneType', same_trip=False, days=None)
     assert re.fullmatch(r'\d+', str(lines[0]['answer_chars']))

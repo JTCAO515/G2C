@@ -77,12 +77,17 @@ def plan2d():
     print(json.dumps(dict(kind='plan_v2_dated',status=plan['status'],answer_chars=len(plan['answer']),
         trip=keys(trip),trip_state=trip.get('state') if isinstance(trip,dict) else None)),flush=True)
     saved=plan['status']=='completed' and isinstance(trip,dict)
-    # Read the saved trip back on its own v2 route (structure only: the number of versions).
+    # Read the saved trip back on its own v2 route (LIO-trip-history.2), as plan3 does on v3. Structure only: version,
+    # whether current is the same trip, day count.
     history=get('/v2/lio/trip',dict(conversation_id=conversation)) if saved else None
-    versions=history.get('versions') if isinstance(history,dict) else None
-    read=isinstance(versions,list) and len(versions)>=1
+    current=history.get('current') if isinstance(history,dict) else None
+    days=current.get('days') if isinstance(current,dict) else None
+    same=isinstance(current,dict) and bool(trip.get('trip_id')) and current.get('trip_id')==trip.get('trip_id')
+    read=(isinstance(history,dict) and history.get('version')=='LIO-trip-history.2' and same
+          and isinstance(days,list) and len(days)>0)
     print(json.dumps(dict(kind='trip_save',status='PASS' if saved and read else 'FAIL',trip_saved=saved,trip_read=read,
-        versions=len(versions) if isinstance(versions,list) else None)),flush=True)
+        version=history.get('version') if isinstance(history,dict) else None,current=keys(current),same_trip=same,
+        days=len(days) if isinstance(days,list) else None)),flush=True)
     if not (saved and read):raise SystemExit(3)
 
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):

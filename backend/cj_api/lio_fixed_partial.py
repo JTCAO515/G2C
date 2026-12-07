@@ -9,7 +9,7 @@ own: a complete one stays a locked arrangement exactly as before; an incomplete 
 The list is required (not set, empty or unreadable: off for everybody), the same as the autosave list. The exact value `all`
 (#2510, coordinator 12-08: the App still sends LIO-message.2, so real travelers hit this path) turns it on for every signed-in
 account. It must be written out: a missing, empty or broken list still means off. A release before this change reads `all` as an
-unreadable list (off for everybody, one LIO_FIXED_PARTIAL_SAVE_SUBJECTS_UNREADABLE warning per planning turn; it does not refuse
+unreadable list (off for everybody, a LIO_FIXED_PARTIAL_SAVE_SUBJECTS_UNREADABLE warning at each check; it does not refuse
 start-up).
 """
 import json
