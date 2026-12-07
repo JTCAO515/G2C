@@ -109,6 +109,7 @@ const SCHEMA = [
 ];
 
 const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
+const CLEAR_FAILURES_KEY = 'migration:clear-billing-failures-2026-12-07';
 
 // Changes whenever SCHEMA or the list of trial contestants changes, so a new deployment applies new statements and
 // adds new trials once, and every later cold start costs one query instead of one round trip per statement.
@@ -118,6 +119,7 @@ const SCHEMA_VERSION = createHash('sha1')
   .update(trialSeeds().map((t) => t.id).join(','))
   .update(snapshot.source_commit)
   .update(OPENAI_CREDIT_REFRESH)
+  .update(CLEAR_FAILURES_KEY)
   .digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
@@ -174,6 +176,7 @@ function ready(): Promise<void> {
     await followRepoPrompt();
     await refreshOpenAICredit();
     await simplifyLab();
+    await clearFailures();
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
                on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
@@ -212,6 +215,39 @@ async function simplifyLab() {
   await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [SIMPLE_KEY]);
   await raw(`insert into events (kind, message) values ('seed', $1)`, [
     `Lab 精简：只由 DeepSeek Flash 答题，Claude Opus 5.5 和千问 4 Max 评审并给优化答案；停用参照和实验选手 ${off.length} 个，历史回答保留`,
+  ]);
+}
+
+/**
+ * One time (JT, 2026-12-07): every failure so far came from empty provider accounts (402, arrears), not from the models,
+ * yet it filled the score windows, the call caps and the daily round count. Remove the failed records only: answers and
+ * judgments that errored, rounds nobody answered, failed harness reports, error events, failure counters and model
+ * pauses. Successful answers, scores and reports stay. Failed calls no longer count against the daily call caps.
+ */
+async function clearFailures() {
+  if ((await raw(`select 1 from settings where key = $1`, [CLEAR_FAILURES_KEY])).length) return;
+  const count = async (text: string, params: unknown[] = []) => (await raw(text, params)).length;
+  // Rounds with no successful answer: failed ones, and running ones a crashed tick left behind.
+  const deadRounds = `select r.id from rounds r where (r.status in ('failed', 'matrix_failed')
+      or (r.status = 'running' and r.created_at < now() - interval '30 minutes'))
+      and not exists (select 1 from answers a where a.round_id = r.id and a.error is null)`;
+  await raw(`delete from answer_scores where answer_id in (select id from answers where error is not null or round_id in (${deadRounds}))`);
+  await raw(`delete from judgments where round_id in (${deadRounds})`);
+  await raw(`delete from reviews where round_id in (${deadRounds})`);
+  const answers = await count(`delete from answers where error is not null or round_id in (${deadRounds}) returning id`);
+  const rounds = await count(`delete from rounds r where (r.status in ('failed', 'matrix_failed')
+      or (r.status = 'running' and r.created_at < now() - interval '30 minutes'))
+      and not exists (select 1 from answers a where a.round_id = r.id) returning id`);
+  const judgments = await count(`delete from judgments where error is not null returning id`);
+  await raw(`delete from harness_items where report_id in (select id from harness_reports where status = 'failed')`);
+  const reports = await count(`delete from harness_reports where status = 'failed' returning id`);
+  const calls = await raw(`select coalesce(sum(failures), 0)::int as n from usage`);
+  await raw(`update usage set calls = greatest(calls - failures, 0), failures = 0 where failures > 0`);
+  await raw(`delete from model_health`);
+  await raw(`delete from events where kind = 'error'`);
+  await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [CLEAR_FAILURES_KEY]);
+  await raw(`insert into events (kind, message) values ('seed', $1)`, [
+    `清除欠费造成的失败记录：失败回答 ${answers} 份、无人答出的轮 ${rounds} 轮、失败评审 ${judgments} 份、失败报告 ${reports} 份、失败调用 ${calls[0]?.n ?? 0} 次；成功的回答和评分都保留`,
   ]);
 }
 

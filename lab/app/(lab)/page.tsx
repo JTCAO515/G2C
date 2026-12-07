@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { callLimit, LIVE_ID } from '@/lib/config';
-import { getSettings, q } from '@/lib/db';
+import { getSettings, one, q } from '@/lib/db';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
@@ -13,7 +13,7 @@ import { fmt, ScoreTag, when } from '../ui';
 
 export default async function Overview() {
   // All independent, so they run at once: one database round trip of wall time.
-  const [settings, status, board, today, usage, recent, events, directions] = await Promise.all([
+  const [settings, status, board, today, usage, recent, events, directions, totalUsage, totals] = await Promise.all([
     getSettings(),
     runtimeStatus(),
     leaderboard(),
@@ -32,10 +32,31 @@ export default async function Overview() {
        from harness_items i join harness_reports r on r.id = i.report_id
        where r.status = 'ready' and r.trigger <> 'manual_prompt' and i.decision in ('pending', 'later')
        order by r.created_at desc, i.idx limit 5`),
+    q<{ model: string; calls: number; input_tokens: string; output_tokens: string }>(
+      `select model, sum(calls)::int as calls, sum(input_tokens)::text as input_tokens, sum(output_tokens)::text as output_tokens
+       from usage group by model`),
+    one<{ first: string | null; rounds: number; today_done: number; questions: number; refs: number; prompts: number;
+      reports: number; tests_done: number; tests_running: number; better: number }>(
+      `select (select min(created_at) from rounds) as first,
+         (select count(*)::int from rounds where status = 'done') as rounds,
+         (select count(*)::int from rounds where status = 'done'
+            and created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')) as today_done,
+         (select count(*)::int from questions) as questions,
+         (select count(*)::int from questions where reference_answer is not null) as refs,
+         (select count(*)::int from prompts) as prompts,
+         (select count(*)::int from harness_reports where status = 'ready') as reports,
+         (select count(*)::int from harness_items where test_status = 'done') as tests_done,
+         (select count(*)::int from harness_items where test_status = 'running') as tests_running,
+         (select count(*)::int from judgments where better_answer is not null) as better`),
   ]);
   const prod = board.filter((c) => c.grp === 'prod' && c.enabled);
   const models = [...ANSWER_MODELS, ...JUDGE_MODELS];
-  const spent = usage.reduce((sum, u) => sum + (costCny(u.model, Number(u.input_tokens), Number(u.output_tokens)) ?? 0), 0);
+  const cost = (u: { model: string; input_tokens: string; output_tokens: string }) => costCny(u.model, Number(u.input_tokens), Number(u.output_tokens)) ?? 0;
+  const spent = usage.reduce((sum, u) => sum + cost(u), 0);
+  const spentAll = totalUsage.reduce((sum, u) => sum + cost(u), 0);
+  const perRound = (yuan: number, rounds: number) => rounds ? `约 ¥${fmt(yuan / rounds, 2)}` : '—';
+  // Every model that ever ran, current roster first, so the history of retired ones stays visible.
+  const tableModels = [...models, ...totalUsage.map((u) => u.model).filter((m) => !models.includes(m))];
 
   return (
     <>
@@ -68,31 +89,50 @@ export default async function Overview() {
         <RuntimePanel initial={status} fake={fakeMode()} />
       </section>
 
-      <h2>今天（中国时间）</h2>
-      <div className="card grid" style={{ gap: 8 }}>
-        <div>已跑 <b>{today}</b> / {settings.dailyRounds} 轮 · 估算费用约 ¥{fmt(spent, 1)}（按刊例价）</div>
-        <table>
-          <thead><tr><th>模型</th><th className="num">调用 / 上限</th><th className="num">失败</th></tr></thead>
-          <tbody>
-            {models.map((model) => {
-              const u = usage.find((row) => row.model === model);
-              return (
-                <tr key={model}>
-                  <td>{model}</td>
-                  <td className="num">{u?.calls ?? 0} / {callLimit(model, settings)}</td>
-                  <td className="num">{u?.failures ? <span className="tag bad">{u.failures}</span> : 0}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        <div className="actions">
-          <form action={runNow}><button type="submit">立即跑一轮</button></form>
-          {!settings.paused && (
-            <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
-          )}
+      <h2>花费与进度</h2>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+        <div className="card">
+          <div className="small muted">累计（自 {totals?.first ? when(totals.first) : '—'} Lab 设立起）</div>
+          <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spentAll, 1)}</div>
+          <div>完成 <b>{totals?.rounds ?? 0}</b> 轮 · 平均每轮 {perRound(spentAll, totals?.rounds ?? 0)}</div>
+          <div className="small muted" style={{ marginTop: 6 }}>
+            题库 {totals?.questions ?? 0} 道 · 标准答案 {totals?.refs ?? 0} 道 · 评委优化答案 {totals?.better ?? 0} 份<br />
+            提示词版本 {totals?.prompts ?? 0} 个 · Harness 报告 {totals?.reports ?? 0} 份 · 实验已测完 {totals?.tests_done ?? 0} 条、在测 {totals?.tests_running ?? 0} 条
+          </div>
+        </div>
+        <div className="card">
+          <div className="small muted">今天（中国时间）</div>
+          <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spent, 1)}</div>
+          <div>已跑 <b>{today}</b> / {settings.dailyRounds} 轮（完成 {totals?.today_done ?? 0}）· 平均每轮 {perRound(spent, totals?.today_done ?? 0)}</div>
+          <div className="actions" style={{ marginTop: 8 }}>
+            <form action={runNow}><button type="submit">立即跑一轮</button></form>
+            {!settings.paused && (
+              <form action={setPaused}><input type="hidden" name="paused" value="1" /><button type="submit">暂停自动运行</button></form>
+            )}
+          </div>
         </div>
       </div>
+      <table style={{ marginTop: 12 }}>
+        <thead><tr><th>模型</th><th className="num">今天调用 / 上限</th><th className="num">今天失败</th><th className="num">今天费用</th><th className="num">累计调用</th><th className="num">累计费用</th></tr></thead>
+        <tbody>
+          {tableModels.map((model) => {
+            const u = usage.find((row) => row.model === model);
+            const t = totalUsage.find((row) => row.model === model);
+            const active = models.includes(model);
+            return (
+              <tr key={model} className={active ? undefined : 'muted'}>
+                <td>{model}{active ? '' : '（已停用）'}</td>
+                <td className="num">{active ? `${u?.calls ?? 0} / ${callLimit(model, settings)}` : u?.calls ?? 0}</td>
+                <td className="num">{u?.failures ? <span className="tag bad">{u.failures}</span> : 0}</td>
+                <td className="num">{u ? `¥${fmt(cost(u), 1)}` : '—'}</td>
+                <td className="num">{t?.calls ?? 0}</td>
+                <td className="num">{t ? `¥${fmt(cost(t), 1)}` : '—'}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="small muted">费用按各家刊例价和记录的 token 估算，不含缓存折扣；平均每轮把出题、改提示词和写报告的花费也摊进去了。</p>
 
       <h2>最近答题</h2>
       <table>
