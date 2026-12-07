@@ -78,11 +78,13 @@ def travel_month_text(month):
 
 
 def fact_blocks_enabled():
-    """Server switch; off unless explicitly set to 1."""
+    """Server switch; off unless exactly 1. Any other value is off and leaves an audit code, so a mistyped
+    worker.env line never fails the answer (#2435): it is read outside collect()'s fallback."""
     value = os.environ.get('CJ_LIO_FACT_BLOCKS', '0')
-    if value not in ('0', '1'):
-        raise ValueError('explicit fact blocks switch value required')
-    return value == '1'
+    if value in ('0', '1'):
+        return value == '1'
+    logging.getLogger('cj_usage.audit').info('LIO_FACT_BLOCKS_UNAVAILABLE code=switch_value')
+    return False
 
 
 @dataclass(frozen=True)
@@ -103,28 +105,45 @@ def _names(rule):
 
 _NEAR = re.compile(r'(?:旁边|附近|周边|周围|对面|隔壁|边上)|(?:near|next to|around|close to|opposite|beside)\s*$', re.I)
 _NEAR_BEFORE = re.compile(r'(?:near|next to|around|close to|opposite|beside)\s+(?:the\s+)?$', re.I)
+_HAN = re.compile(r'[\u4e00-\u9fff]')
+# Words that may sit right before a Han name and still mean this place: 去故宫, 北京的故宫, 预约故宫, 买故宫门票.
+_LEAD_INS = ('预约', '预订', '参观', '游览', '买票', '订票', '门票', '去', '到', '逛', '看', '游', '玩', '的', '和', '及',
+             '与', '在', '或', '跟', '订', '买', '约', '、', '，', ',', '：', ':', '“', '「', '《')
+# Places with a namesake of a reviewed attraction (台北故宫, 沈阳故宫, Hong Kong Palace Museum). Named close to the
+# attraction's name, and with the attraction's own city nowhere in the question, they make it somebody else's.
+_OTHER_PLACES = re.compile(r'台北|臺北|台湾|臺灣|沈阳|瀋陽|香港|九龙|澳门|taipei|taiwan|shenyang|mukden|hong ?kong'
+                           r'|kowloon|maca[uo]', re.I)
+_OTHER_PLACE_REACH = 20
 
 
-def _names_the_place(folded, name):
+def _names_the_place(folded, name, city=()):
     """Length of the name when the question names this place, else 0.
 
     Not a landmark mention (故宫旁边, near the museum), and not part of another place's name:
     a Han character right before a Han name (沈阳故宫, 台北故宫) or a letter before a Latin name
-    makes it somebody else's.
+    makes it somebody else's, unless what comes before is the attraction's own city (北京故宫) or a
+    lead-in word (预约故宫, 去故宫). Another place named within _OTHER_PLACE_REACH characters
+    (National Palace Museum in Taipei) does too, unless the question also names the attraction's city.
+    `city` is the rule's city names, casefolded.
     """
     if len(name) < 2:
         return 0
-    han = re.compile(r'[\u4e00-\u9fff]')
+    own_city = any(place and place in folded for place in city)
     start = folded.find(name)
     while start >= 0:
         end = start + len(name)
         before = folded[start - 1] if start else ''
-        if han.match(name[0]):
-            part_of_other = bool(before) and bool(han.match(before)) and before not in '去到逛看游玩的和及与、，,'
+        if _HAN.match(name[0]):
+            lead = folded[:start]
+            part_of_other = (bool(before) and bool(_HAN.match(before))
+                             and not lead.endswith(_LEAD_INS) and not any(place and lead.endswith(place) for place in city))
         else:
             part_of_other = bool(before) and before.isalpha()
         near = _NEAR.match(folded[end:end + 4]) or _NEAR_BEFORE.search(folded[max(0, start - 14):start])
-        if not part_of_other and not near:
+        elsewhere = not own_city and bool(
+            _OTHER_PLACES.search(folded[max(0, start - _OTHER_PLACE_REACH):start])
+            or _OTHER_PLACES.search(folded[end:end + _OTHER_PLACE_REACH]))
+        if not part_of_other and not near and not elsewhere:
             return len(name)
         start = folded.find(name, end)
     return 0
@@ -137,7 +156,9 @@ def attraction_blocks(question, locale, *, today=None, doc=None):
     folded = question.casefold()
     hits = []
     for rule in doc['rules']:
-        best = max(((_names_the_place(folded, normalized(name)), normalized(name)) for name in _names(rule)), default=(0, ''))
+        city = tuple(normalized(rule['city'][locale_key]) for locale_key in ('zh', 'en'))
+        best = max(((_names_the_place(folded, normalized(name), city), normalized(name)) for name in _names(rule)),
+                   default=(0, ''))
         if best[0]:
             hits.append((best[1], rule))
     # One building can answer to a shorter alias of another (上海博物馆 / 上海博物馆东馆): drop a hit
