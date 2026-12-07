@@ -7,7 +7,7 @@ is enabled; --real refuses before reading credentials. Interrupted work is queri
 by its original identity and never automatically resent.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_EXCEPTION, ThreadPoolExecutor, wait
 from contextlib import closing, contextmanager, nullcontext
 import contextvars
 from functools import cache
@@ -109,15 +109,18 @@ class DeliveryScan:
       runs) the check stays one account at a time.
     - After `woken()` (the idle wait ended on a notification), the next pass first checks only the accounts that had
       pending deliveries recently in this process. If any of them has one, that pass picks those up without checking
-      everybody else; the pass after it is a full check, because a pass with work never ends in a notified wait.
-      Otherwise it falls through to the full check.
+      everybody else, and the pass after it is a full check whatever ended the wait in between: a recent account
+      whose delivery is never picked up (filtered out, failing, inactive conversation) must not keep everybody else
+      waiting. Otherwise it falls through to the full check.
+    - The first failed check cancels the ones not started yet and is raised, as the one-at-a-time loop stopped at
+      the first failure; a database outage is not reported only after every account timed out.
     - What counts as recent lives only in this object (worker memory): it is not sent in any notification and not
       stored anywhere. The notification itself still carries nothing.
     The result is in the same order as `scopes` (sorted by subject)."""
 
     def __init__(self, width=SCAN_CONNECTIONS, keep=RECENT_SCOPES):
         self.width, self.keep = width, keep
-        self._recent, self._woken = [], False
+        self._recent, self._woken, self._full_next = [], False, False
 
     def woken(self):
         self._woken = True
@@ -126,22 +129,30 @@ class DeliveryScan:
         invited = [scope_for(ISSUER, subject) for subject in sorted(invited_subjects(auth_dir))]
         pool = getattr(database, 'pool_max_size', None)
         width = 1 if pool is None else max(1, min(self.width, pool))
-        woken, self._woken = self._woken, False
-        if woken:
+        recent_first = self._woken and not self._full_next
+        self._woken = self._full_next = False
+        if recent_first:
             recent = set(self._recent)
             found = self._check(database, [scope for scope in invited if scope in recent], width)
             if found:
+                self._full_next = True
                 return self._remember(found)
         return self._remember(self._check(database, invited, width))
 
     def _check(self, database, candidates, width):
         if width == 1 or len(candidates) < 2:
             return [scope for scope in candidates if _pending(database, scope)]
-        # Each check runs in a copy of the caller's context, as worker_concurrency.run_scopes does.
-        with ThreadPoolExecutor(max_workers=min(width, len(candidates)), thread_name_prefix='cj-scan') as pool:
+        pool = ThreadPoolExecutor(max_workers=min(width, len(candidates)), thread_name_prefix='cj-scan')
+        try:
+            # Each check runs in a copy of the caller's context, as worker_concurrency.run_scopes does.
             futures = [pool.submit(contextvars.copy_context().run, _pending, database, scope) for scope in candidates]
-            flags = [future.result() for future in futures]
-        return [scope for scope, flag in zip(candidates, flags) if flag]
+            done, _ = wait(futures, return_when=FIRST_EXCEPTION)
+            for future in futures:
+                if future in done and future.exception() is not None:
+                    raise future.exception()
+            return [scope for scope, future in zip(candidates, futures) if future.result()]
+        finally:
+            pool.shutdown(wait=False, cancel_futures=True)
 
     def _remember(self, found):
         self._recent = (found + [scope for scope in self._recent if scope not in found])[:self.keep]

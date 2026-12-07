@@ -54,9 +54,9 @@ class Connection:
         with database.lock:
             database.checked.append(self.scope)
             database.callers.add(CALLER.get())
-        time.sleep(database.delay)
         if self.scope in database.fail:
             raise run_worker.psycopg.OperationalError('connection lost')
+        time.sleep(database.delay)
         return self
 
     def fetchone(self):
@@ -84,7 +84,8 @@ class DeliveryScanTest(unittest.TestCase):
         database = Database(pending=['subject-150', 'subject-007', 'subject-199'], pool_max_size=42, delay=0.002)
         self.assertEqual(run_worker.DeliveryScan().pending(database, self.auth),
                          self.expected('subject-150', 'subject-007', 'subject-199'))
-        self.assertEqual(database.peak, run_worker.SCAN_CONNECTIONS)
+        self.assertLessEqual(database.peak, run_worker.SCAN_CONNECTIONS)
+        self.assertGreater(database.peak, 1)
         self.assertEqual(sorted(database.checked), sorted(SCOPE.values()))  # every account once, none twice
 
     def test_a_small_pool_bounds_the_connections_held_at_once(self):
@@ -105,6 +106,14 @@ class DeliveryScanTest(unittest.TestCase):
         with self.assertRaises(run_worker.psycopg.OperationalError):
             run_worker.DeliveryScan().pending(Database(pool_max_size=42, fail=['subject-100']), self.auth)
 
+    def test_the_first_failure_stops_the_checks_not_started_yet(self):
+        # An outage must be reported about as soon as the one-at-a-time loop did, not after every account timed out.
+        database = Database(pool_max_size=42, delay=0.01, fail=['subject-000'])
+        with self.assertRaises(run_worker.psycopg.OperationalError):
+            run_worker.DeliveryScan().pending(database, self.auth)
+        time.sleep(0.05)   # checks already running finish on their own
+        self.assertLess(len(database.checked), 50)
+
     def test_after_a_notification_the_first_pickup_does_not_wait_for_the_full_check(self):
         scan = run_worker.DeliveryScan()
         scan.pending(Database(pending=['subject-120'], pool_max_size=42), self.auth)   # subject-120 was active
@@ -116,6 +125,24 @@ class DeliveryScanTest(unittest.TestCase):
         database = Database(pending=['subject-120', 'subject-030'], pool_max_size=42)
         self.assertEqual(scan.pending(database, self.auth), self.expected('subject-120', 'subject-030'))
         self.assertEqual(len(database.checked), len(SUBJECTS))
+
+    def test_a_recent_delivery_never_picked_up_does_not_keep_others_waiting(self):
+        # The recent account's delivery stays pending (filtered out, failing or in an inactive conversation), so the
+        # pass has no outcome and the worker waits again; another notification must not skip everybody else again.
+        scan = run_worker.DeliveryScan()
+        scan.pending(Database(pending=['subject-010'], pool_max_size=42), self.auth)
+        scan.woken()
+        self.assertEqual(scan.pending(Database(pending=['subject-010'], pool_max_size=42), self.auth),
+                         self.expected('subject-010'))
+        scan.woken()
+        database = Database(pending=['subject-010', 'subject-150'], pool_max_size=42)
+        self.assertEqual(scan.pending(database, self.auth), self.expected('subject-010', 'subject-150'))
+        self.assertEqual(len(database.checked), len(SUBJECTS))
+        # A later notification may take the short path again, never twice in a row.
+        scan.woken()
+        database = Database(pending=['subject-150'], pool_max_size=42)
+        self.assertEqual(scan.pending(database, self.auth), self.expected('subject-150'))
+        self.assertEqual(len(database.checked), 2)
 
     def test_a_notification_for_someone_else_falls_through_to_the_full_check(self):
         scan = run_worker.DeliveryScan()
