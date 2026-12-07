@@ -114,10 +114,29 @@ def main():
                 target['place']=deepcopy(old['place'])
                 stayed=deepcopy(document);stayed['items'].append(deepcopy(old))
                 for candidate in (moved,stayed):
-                    try:evidence_original(context,candidate,current_records,message)
-                    except DraftRejected as error:probes.append((old['id'],str(error)))
-                    else:raise AssertionError(('replaced v1 observation admitted',old['id']))
+                    refused(context,candidate,current_records,message,'item',old['id'])
+                name=old['place']['name_en_source']
+                if name is not None and _key(name)not in run_keys:
+                    renamed=deepcopy(document);target=next(item for item in renamed['items']if item['id']==new['id'])
+                    target['place']['name_en_source']=deepcopy(name)
+                    refused(context,renamed,current_records,message,'name',old['id'])
+            # v1 routes and lodging recommendations are never kept either.
+            for kind,refs in (('route',[leg['source']for leg in before['legs']]),
+                              ('lodging',[hotel['place']['source']for hotel in before['lodging']['recommendations']])):
+                if not (document['legs']if kind=='route'else document['lodging']['recommendations']):continue
+                for old in refs:
+                    if old is None or _key(old)in run_keys:continue
+                    changed=deepcopy(document)
+                    if kind=='route':changed['legs'][0]['source']=deepcopy(old)
+                    else:changed['lodging']['recommendations'][0]['place']['source']=deepcopy(old)
+                    refused(context,changed,current_records,message,kind,old['reference'])
+                    break
             return result
+
+        def refused(context,candidate,current_records,message,kind,what):
+            try:evidence_original(context,candidate,current_records,message)
+            except DraftRejected as error:probes.append((kind,str(error)))
+            else:raise AssertionError(('replaced v1 observation admitted',kind,what))
 
         fixture=httpx.MockTransport.handle_request
         wires=_cell(fixture,'wires');counted=len(wires)
@@ -145,7 +164,13 @@ def main():
         card(answer,trip_id,2,v2)
         # Only the kept items' own v1 observations rejoined; replaced ones were refused.
         assert joined and set(joined)<=own_keys(mine) and own_keys(sourced)<=set(joined),joined
-        assert probes and all(reason=='replanned item needs current original evidence'for _,reason in probes),probes
+        reasons={'item':'replanned item needs current original evidence','name':'replanned item needs current original evidence',
+                 'route':'replanned route or lodging needs current original evidence',
+                 'lodging':'replanned route or lodging needs current original evidence'}
+        # This fixture's replaced names come from the current RUN or are absent; a moved v1 name
+        # source alone is covered by backend/draft/tests/test_rich_replan.py.
+        assert {kind for kind,_ in probes}>={'item','route','lodging'},sorted({kind for kind,_ in probes})
+        assert all(reason==reasons[kind]for kind,reason in probes),probes
         with database.connect(owner)as db:
             committed,=db.execute('SELECT committed_version FROM cj_trip_receipt WHERE action_id=%s',
                                   (plan_action_id(outcome.run_id),)).fetchone()

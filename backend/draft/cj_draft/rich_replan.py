@@ -47,10 +47,15 @@ def replan_evidence(context, document, current_records, message):
     Returns (records joined to the validation source, the current Trip's referenced
     records kept in the new basis, their originals to recheck before publication).
     """
-    before = parse(context.trip.content)
+    # A structured.3 current Trip carries no provider references: nothing of it can rejoin,
+    # and every reference in the new plan must come from the current RUN.
+    before = None
+    if json.loads(context.trip.content)['content_version'] == 'structured.4':
+        before = parse(context.trip.content)
     current_keys = {_key(record) for record in current_records}
-    own = {item['id']: {_key(ref) for ref in _item_refs(item) if ref is not None}
-           for item in before['items'] if kept(item)}
+    own = {} if before is None else {
+        item['id']: {_key(ref) for ref in _item_refs(item) if ref is not None}
+        for item in before['items'] if kept(item)}
     needed = []
     for item in document['items']:
         for ref in _item_refs(item):
@@ -65,6 +70,8 @@ def replan_evidence(context, document, current_records, message):
     if any(ref is not None and _key(ref) not in current_keys for ref in (*routes, *lodging)):
         raise DraftRejected('replanned route or lodging needs current original evidence')
 
+    if before is None:
+        return [], [], ()
     basis = json.loads(context.needs_source)
     if basis['version'] != PLAN_SOURCE:
         if needed:

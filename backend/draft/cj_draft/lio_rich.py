@@ -36,12 +36,16 @@ def protected_records(capture, current, checks, *, replan=False):
     retained = None
     if current is not None:
         retained = json.loads(current.trip.content)
-        if replan:
-            retained = replan_view(retained)
         if retained['content_version'] == 'structured.4':
             retained = calendar_validation_view(retained)
         elif retained['content_version'] != 'structured.3':
             raise SourceRejected('current_trip', 'legacy calendar conversion requires its explicit source bridge')
+        if replan:
+            retained = replan_view(retained)
+            if not retained['items']:
+                # Nothing of the traveler's own is kept: only NEEDS fixed items are
+                # protected, exactly as for a plan without a current Trip.
+                retained = None
     if retained is None and not snapshot.fields.get('fixed_items'):
         return []
     model = dict(version=FIRST_PLAN if retained is None else REPLAN_DELTA, items=[], proposed_subjects={})
