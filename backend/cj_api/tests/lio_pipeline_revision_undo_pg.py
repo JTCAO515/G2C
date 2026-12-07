@@ -14,9 +14,9 @@ refusal by the original check alone happens before the writer as well (it raises
 _require_adjustment and is checked again in the commit's final callback); this test
 calls that check directly with other heads rather than through a separate RUN.
 
-A second plain plan-now on a saved Trip is refused by the current pipeline (#2422),
-so the scoped adjustment is the pipeline's own v2 path covered here. HTTP suppliers
-and models are fixtures; nothing real is called.
+The v2 here comes from a scoped adjustment; a second plain plan-now on a saved Trip
+(regenerate, keeping the traveller's own items, #2422) is covered by
+lio_pipeline_replan_pg.py. HTTP suppliers and models are fixtures; nothing real is called.
 """
 from dataclasses import replace
 from hashlib import sha256
