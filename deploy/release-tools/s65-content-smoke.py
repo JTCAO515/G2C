@@ -6,6 +6,12 @@ badaling_city: the same question naming Beijing (the city-less wording repeats a
   from the Beijing visitor entry: passport and on-site required, Changcheng Neiwai and booking noted, the
   badaling forbidden words plus a passport denial.
 metro: the C7 Chengdu metro question once (refused before 2026-12-10 00:00 Beijing time); keyword verdict only.
+fact_palace: the Forbidden City booking question in Chinese and English, the read-back for CJ_LIO_FACT_BLOCKS=1 (#2435,
+  s-step66 F): PASS when the host ticket.dpm.org.cn is in the answer or is the host of a source URL of the row
+  (not a longer name that contains it); which of the two is reported as booleans. Before the switch is on (or with
+  no matching block) the expected verdict is FAIL, but each feature runs once per R: a baseline run before the
+  switch needs its own R. The reviewed Palace Museum entry is served through 2026-12-25; from 2026-12-26 this
+  read-back fails on stale data, not on the switch.
 No answer text, token or credential leaves the host. Each feature runs at most once per R (intent file opens 'xb')."""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -25,7 +31,8 @@ STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-sm
 PROGRAM = """
 from datetime import datetime,timezone
 import json,sys,time
-from urllib.parse import urlencode
+from urllib.parse import urlencode,urlsplit
+import re
 from uuid import uuid4
 from deploy.hk.server_smoke import request,SmokeResult
 
@@ -50,6 +57,9 @@ def settle(conversation,message):
 GAP=12  # >=10 s idle after the previous answer settles (aa37ea63)
 last=[None]
 def ask(text,locale):
+    row=ask_row(text,locale)
+    return row['status'],row.get('answer') or ''
+def ask_row(text,locale):
     if last[0] is not None:
         wait=GAP-(time.monotonic()-last[0])
         if wait>0:time.sleep(wait)
@@ -57,7 +67,7 @@ def ask(text,locale):
     sent=post('/v2/lio/messages',body)
     row=settle(sent['conversation_id'],sent['message_id'])
     last[0]=time.monotonic()
-    return row['status'],row.get('answer') or ''
+    return row
 
 IDLE=(
     ('pay','在中国怎么用手机付款？'),
@@ -125,20 +135,43 @@ def metro():
     print(json.dumps(dict(kind='metro',status='PASS' if ok else 'FAIL')),flush=True)
     if not ok:raise SystemExit(3)
 
+# fact_palace (#2435): the official ticket site the reviewed Palace Museum block carries, as text or as a source.
+PALACE=(
+    ('fact_palace_zh','zh','故宫要不要预约？'),
+    ('fact_palace_en','en','Do I need to book tickets for the Forbidden City (Palace Museum) in advance?'),
+)
+PALACE_SITE='ticket.dpm.org.cn'
+# The host itself, not part of a longer name (faketicket.dpm.org.cn, ticket.dpm.org.cn.example.com).
+PALACE_IN_TEXT=re.compile(r'(?<![a-z0-9.-])ticket\\.dpm\\.org\\.cn(?![a-z0-9-]|\\.[a-z0-9])')
+def fact_palace():
+    bad=0
+    for kind,locale,text in PALACE:
+        row=ask_row(text,locale)
+        status,answer=row['status'],row.get('answer') or ''
+        urls=[source.get('url') or '' for source in row.get('sources') or ()]
+        in_answer=bool(PALACE_IN_TEXT.search(answer.lower()))
+        in_sources=any((urlsplit(url).hostname or '')==PALACE_SITE for url in urls)
+        ok=status=='completed' and bool(answer) and (in_answer or in_sources)
+        print(json.dumps(dict(kind=kind,status=status,in_answer=in_answer,in_sources=in_sources,sources=len(urls),
+                              verdict='PASS' if ok else 'FAIL')),flush=True)
+        bad+=not ok
+    print(json.dumps(dict(kind='fact_palace',status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
+    if bad:raise SystemExit(3)
+
 try:
-    dict(idle5=idle5,badaling=badaling,metro=metro,
+    dict(idle5=idle5,badaling=badaling,metro=metro,fact_palace=fact_palace,
          **{'badaling_city':lambda:badaling(BADALING_CITY,'badaling_city',BADALING_CITY_REQUIRED,BADALING_CITY_NOTED,
                                          BADALING_CITY_FORBIDDEN)})[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
-except (AssertionError,KeyError,TypeError,ValueError) as error:
+except (AssertionError,AttributeError,KeyError,TypeError,ValueError) as error:
     print(json.dumps(dict(kind=packet['feature'],status='FAIL',reason='response_structure',detail=str(error)[:80])),flush=True)
     raise SystemExit(2) from None
 """
 
 # idle5 needs five settled answers plus 12 s gaps; the deployment smoke window allows up to 30 minutes.
-MINUTES={'idle5':14,'badaling':9,'badaling_city':9,'metro':9}
+MINUTES={'idle5':14,'badaling':9,'badaling_city':9,'metro':9,'fact_palace':9}
 # The Chengdu metro rule takes effect at 2026-12-10 00:00 Beijing time; earlier answers cannot show it.
 METRO_FROM=datetime(2026,12,10,tzinfo=timezone(timedelta(hours=8)))
 
