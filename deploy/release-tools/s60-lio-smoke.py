@@ -65,19 +65,35 @@ def ask():
     if not ok:raise SystemExit(3)
 
 def plan2d():
-    # A plan that names the start date and party size is saved to the trip on the v2 route.
-    sent=send('帮我规划一个北京2天的行程，12月5日出发，1个人：第一天故宫和景山，第二天颐和园。',None)
+    # A dated plan on the v2 route. Day-by-day sights come back as incomplete fixed items, so the trip is saved only for an
+    # account on the CJ_LIO_FIXED_PARTIAL_SAVE list (#2212, #2510); other accounts get a question and no trip.
+    # The start date is one week ahead in Beijing time (#2510): the fixed 「12月5日」 became 2027-12-05 after that day, the
+    # model wrote 2026 and the intake refused it (12-07 20:58Z, LIO_INTAKE_REJECTED code=date_notation), so no trip.
+    from datetime import timedelta
+    start=(datetime.now(timezone(timedelta(hours=8)))+timedelta(days=7)).date()
+    sent=send('帮我规划一个北京2天的行程，%d月%d日出发，1个人：第一天故宫和景山，第二天颐和园。'%(start.month,start.day),None)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'])
     trip=plan.get('trip')
     print(json.dumps(dict(kind='plan_v2_dated',status=plan['status'],answer_chars=len(plan['answer']),
         trip=keys(trip),trip_state=trip.get('state') if isinstance(trip,dict) else None)),flush=True)
     saved=plan['status']=='completed' and isinstance(trip,dict)
-    print(json.dumps(dict(kind='trip_save',status='PASS' if saved else 'FAIL',trip_saved=saved)),flush=True)
-    if not saved:raise SystemExit(3)
+    # Read the saved trip back on its own v2 route (LIO-trip-history.2), as plan3 does on v3. Structure only: version,
+    # whether current is the same trip, day count.
+    history=get('/v2/lio/trip',dict(conversation_id=conversation)) if saved else None
+    current=history.get('current') if isinstance(history,dict) else None
+    days=current.get('days') if isinstance(current,dict) else None
+    same=isinstance(current,dict) and bool(trip.get('trip_id')) and current.get('trip_id')==trip.get('trip_id')
+    read=(isinstance(history,dict) and history.get('version')=='LIO-trip-history.2' and same
+          and isinstance(days,list) and len(days)>0)
+    print(json.dumps(dict(kind='trip_save',status='PASS' if saved and read else 'FAIL',trip_saved=saved,trip_read=read,
+        version=history.get('version') if isinstance(history,dict) else None,current=keys(current),same_trip=same,
+        days=len(days) if isinstance(days,list) else None)),flush=True)
+    if not (saved and read):raise SystemExit(3)
 
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):
-    # The App plans on the calendar route (LIO-message.3 / v3 timeline); the plan is saved to the trip there.
+    # The calendar route (LIO-message.3 / v3 timeline): the plan is saved to the trip there. The release gate judges the trip
+    # save here. The App still sends LIO-message.2 (v2) until #2510 fix A ships.
     sent=send(text,None,3)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'],3)
@@ -105,6 +121,8 @@ def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山
     return conversation   # plan3status reads this conversation's status next; never printed
 
 def lio():
+    # v2 route. An undated plan on v2 is a plan_preview (text only, never saved, by design), so until #2510 fix A ships
+    # this smoke's trip_saved is not a release judgement; use plan3 for the trip save.
     sent=send('帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。',None)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'])
