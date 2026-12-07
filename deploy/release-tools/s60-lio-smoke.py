@@ -17,6 +17,7 @@ CODE = Path(__file__).resolve().parent
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
 PROGRAM = """
 from datetime import datetime,timezone
+from hashlib import sha256
 import json,sys,time
 from urllib.parse import urlencode
 from uuid import uuid4
@@ -162,8 +163,77 @@ def status(own=None):
     print(json.dumps(dict(kind='status',status='PASS' if ok else 'FAIL')),flush=True)
     if not ok:raise SystemExit(3)
 
+def timeline_raw(query):
+    # One GET of the v2 timeline exactly as the server sent it: (status, bytes). An error status is a value, not an
+    # exception, and a redirect is not followed (its status is returned). Only the transport failing raises.
+    from urllib.error import HTTPError
+    from urllib.request import Request,build_opener
+    from deploy.hk.server_smoke import ORIGIN,NoRedirect   # in every image that has request()
+    assert left()>20
+    headers={'Authorization':'Bearer '+packet['credential'],'Accept':'application/json'}
+    try:
+        with build_opener(NoRedirect()).open(Request(ORIGIN+'/v2/lio/timeline'+query,headers=headers),timeout=25) as response:
+            return response.status,response.read(4_500_001)
+    except HTTPError as error:
+        code=error.code
+        error.close()
+        return code,b''
+    except OSError:
+        raise SmokeResult('FAIL','transport_unavailable') from None
+
+def has_key(value,name):
+    if isinstance(value,dict):return name in value or any(has_key(item,name) for item in value.values())
+    if isinstance(value,list):return any(has_key(item,name) for item in value)
+    return False
+
+def rich(phase):
+    # s-step68 step 2 (api: CJ_LIO_ANSWER_RICH=on and CJ_LIO_TRIP_AUTOSAVE unset). richpre runs before the switch,
+    # richpost after it. The plain read (no accepts, no conversation_id: the seat's default conversation) is kept only as
+    # sha256 and length; post must read the same bytes. Both phases check the accepts answers and that the rich.1 page
+    # has no trip_receipt key at any depth (a key, not the words: an answer may mention them). Nothing else is printed.
+    RICH='LIO-answer-rich.1'
+    def plain():
+        code,body=timeline_raw('')
+        value=json.loads(body) if code==200 else None
+        return code,body,(value.get('messages') if isinstance(value,dict) else None)
+    code,body,rows=plain()
+    seeded=False
+    if phase=='pre' and code==200 and rows==[]:
+        # Every smoke opens a new conversation, so the default one is empty: one ordinary question (neither conversation
+        # field: LIO-CONVERSATIONS-V2 sends it to the default conversation) gives it a row to compare. One Lio answer.
+        sent=post('/v2/lio/messages',dict(version='LIO-message.2',message_id=str(uuid4()),text='外国游客怎么用支付宝',locale='zh'))
+        settle(sent['conversation_id'],sent['message_id'])
+        seeded=True
+        code,body,rows=plain()
+    settled=(isinstance(rows,list) and len(rows)>0
+             and all(isinstance(row,dict) and row.get('status') in ('completed','failed') for row in rows))
+    codes={}
+    for name,query in (('rich.1',[('accepts',RICH)]),('rich.2',[('accepts','LIO-answer-rich.2')]),
+                       ('comma',[('accepts','LIO-answer-followups.1,'+RICH)]),('repeated',[('accepts',RICH),('accepts',RICH)])):
+        codes[name],raw=timeline_raw('?'+urlencode(query))
+        if name=='rich.1':rich_raw=raw
+    accepted=codes=={'rich.1':200,'rich.2':400,'comma':400,'repeated':400}
+    print(json.dumps(dict(kind='rich_accepts',status='PASS' if accepted else 'FAIL',codes=codes)),flush=True)
+    value=json.loads(rich_raw) if codes['rich.1']==200 else None
+    messages=value.get('messages') if isinstance(value,dict) else None
+    receipt=not isinstance(messages,list) or has_key(value,'trip_receipt')
+    with_rich=sum(1 for row in messages if isinstance(row,dict) and 'rich' in row) if isinstance(messages,list) else None
+    print(json.dumps(dict(kind='rich_receipt',status='FAIL' if receipt else 'PASS',trip_receipt=receipt,
+                          rows_with_rich=with_rich)),flush=True)
+    digest=dict(sha256=sha256(body).hexdigest(),bytes=len(body))
+    count=len(rows) if isinstance(rows,list) else None
+    if phase=='pre':
+        ok=code==200 and settled and accepted and not receipt
+        print(json.dumps(dict(kind='rich_pre',status='PASS' if ok else 'FAIL',seeded=seeded,rows=count,**digest)),flush=True)
+    else:
+        same=code==200 and digest==packet['expect']
+        ok=same and accepted and not receipt
+        print(json.dumps(dict(kind='rich_post',status='PASS' if ok else 'FAIL',same_bytes=same,rows=count,**digest)),flush=True)
+    if not ok:raise SystemExit(3)
+
 try:
     dict(lio=lio,plan3=plan3,ask=ask,plan2d=plan2d,status=lambda:status(plan3() if packet.get('plan_first') else None),
+         richpre=lambda:rich('pre'),richpost=lambda:rich('post'),
          plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'))[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
@@ -174,18 +244,34 @@ except (AssertionError,KeyError,TypeError,ValueError) as error:
 """
 
 
+def pre_digest(raw):
+    """The sha256 and length richpre kept, from the last line of its private evidence file; only a PASS line counts."""
+    last=json.loads(raw.decode('utf-8').splitlines()[-1])
+    assert last['kind']=='rich_pre' and last['status']=='PASS', 'richpre did not pass'
+    assert type(last['sha256']) is str and re.fullmatch(r'[0-9a-f]{64}',last['sha256'])
+    assert type(last['bytes']) is int and last['bytes']>0
+    return dict(sha256=last['sha256'],bytes=last['bytes'])
+
+
 def main():
     run,feature,*rest=sys.argv[1:]
     # #2230 plan3status: plan3, then status on the conversation it planned in (same single foreign argument as status).
     plan_first=feature=='plan3status'
     if plan_first:feature='status'
+    # s-step68 step 2: richpre (before the api switch) and richpost (after it) take no argument, like plan3; they pass the
+    # unchanged checks below as plan3 and get their own name right after them.
+    rich=feature if feature in ('richpre','richpost') else None
+    if rich:feature='plan3'
     assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain','status')
     # status (#2230) takes one more argument: another account's conversation identifier (expected 400), never printed.
     assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)
     extra=dict(foreign=rest[0]) if rest else {}
     if plan_first:extra['plan_first']=True
+    if rich:feature=rich
     quick=runpy.run_path(str(CODE / 's-build52-quick.py'))
     private=quick['private']
+    # richpost compares with what richpre of the same run kept (read before logging in: no pre, no post)
+    if feature=='richpost':extra['expect']=pre_digest(private(STATE/(run+'-s60lio12-richpre.stdout')))
     auth=runpy.run_path(str(quick['ORIGINAL']))
     ops=runpy.run_path(str(quick['OPERATOR']))
     gate=json.loads(private(STATE/(run+'-forward-gate.json')))
