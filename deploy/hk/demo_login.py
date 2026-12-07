@@ -28,6 +28,7 @@ from cj_api.message_routes import BodyError,_error,_stream_octets,_token
 from cj_auth.interfaces import AdmissionStatus
 from cj_strict_json import reject_duplicates
 
+from . import formal_signin
 from .login_throttle import Throttle,client_key,CLIENT_WINDOW
 
 VERSION='DEMO-invite-session.1'
@@ -105,7 +106,7 @@ def exchange(runtime,code,*,version=VERSION):
         return _grant(runtime,subject,row,version)
 
 
-def renew(runtime,token):
+def renew(runtime,token,formal=None):
     decision=checker_for(runtime.auth).check(token)
     if decision.status is AdmissionStatus.UNKNOWN:
         raise ValueError('original session identity unavailable')
@@ -117,22 +118,30 @@ def renew(runtime,token):
     scope=scope_for(ISSUER,principal.subject)
     with runtime.database().connect(scope) as connection:
         row=connection.execute(_QUALIFIED_INVITATION,(scope,)).fetchone()
-        if row is None or row[0] is None or principal.issued_at<row[2]:
+        if row is None or principal.issued_at<row[2]:
             return None
+        if row[0] is None:  # a formal account (pool row without an invitation digest, migration 0063)
+            return formal_signin.renew_account(runtime,formal,principal,row)
         return _grant(runtime,principal.subject,row,ROLLING_VERSION,parent_expires_at=principal.expires_at)
 
 
-def _sign_request(runtime,raw):
+def _sign_request(runtime,raw,formal=None):
     if not raw.startswith('{'):
         return exchange(runtime,raw)
     value=json.loads(raw,object_pairs_hook=reject_duplicates(ValueError,'duplicate signer request field'))
+    if formal_signin.is_command(value):
+        return _Formal(formal_signin.command(runtime,formal,value))
     if (type(value) is dict and value.keys()=={'version','invite_code'}
             and value['version']==ROLLING_VERSION and type(value['invite_code']) is str):
         return exchange(runtime,value['invite_code'],version=ROLLING_VERSION)
     if (type(value) is dict and value.keys()=={'version','access_token'}
             and value['version']==RENEW_VERSION and _valid_token(value['access_token'])):
-        return renew(runtime,value['access_token'])
+        return renew(runtime,value['access_token'],formal)
     raise ValueError('explicit signer operation required')
+
+
+class _Formal(dict):
+    """A formal sign-in answer: written as {"formal": ...} instead of {"result": ...}."""
 
 
 def _valid_token(token):
@@ -144,6 +153,7 @@ def signing_socket(runtime):
     if not runtime.demo_subjects:
         yield
         return
+    formal=formal_signin.load_worker()  # None while CJ_FORMAL_SIGNIN_METHODS is empty
     root=SOCKET.parent
     info=root.lstat()
     if not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.getuid() or stat.S_IMODE(info.st_mode)!=0o700:
@@ -154,10 +164,10 @@ def signing_socket(runtime):
             self.request.settimeout(4)
             try:
                 raw=self.rfile.readline(MAX_SOCKET_REQUEST+1)
-                result=(_sign_request(runtime,raw[:-1].decode('ascii'))
+                result=(_sign_request(runtime,raw[:-1].decode('ascii'),formal)
                         if raw.endswith(b'\n') and len(raw)<=MAX_SOCKET_REQUEST else None)
-                answer=dict(result=result)
-            except (OSError,ValueError,CompositionUnavailable,psycopg.Error):
+                answer=dict(formal=dict(result)) if isinstance(result,_Formal) else dict(result=result)
+            except (OSError,ValueError,UnicodeError,CompositionUnavailable,psycopg.Error):
                 answer=dict(unavailable=True)
             try:self.wfile.write(json.dumps(answer,separators=(',',':')).encode('ascii')+b'\n')
             except OSError:pass
@@ -181,7 +191,7 @@ def signing_socket(runtime):
                 SOCKET.unlink()
 
 
-def _socket_request(command,version):
+def _socket_request(command,version,*,also=None):
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as channel:
         channel.settimeout(5)
         channel.connect(str(SOCKET))
@@ -195,7 +205,7 @@ def _socket_request(command,version):
             raise ValueError('demo signer unavailable')
         result=value['result']
         if result is not None and (type(result) is not dict or set(result)!={'version','access_token','subject','expires_at'}
-                or result['version']!=version or any(type(field) is not str for field in result.values())):
+                or result['version'] not in (version,also) or any(type(field) is not str for field in result.values())):
             raise ValueError('explicit demo session required')
         return result
 
@@ -208,7 +218,8 @@ def socket_exchange(code,*,version=VERSION):
 
 def socket_renew(token):
     command=json.dumps(dict(version=RENEW_VERSION,access_token=token),separators=(',',':'))
-    return _socket_request(command,ROLLING_VERSION)
+    # A formal account renews as ACCOUNT-session.1 (contract ACCOUNT-SIGNIN@1).
+    return _socket_request(command,ROLLING_VERSION,also=formal_signin.SESSION_VERSION)
 
 
 def register_demo_login(app,*,throttle=None):
@@ -221,15 +232,16 @@ def register_demo_login(app,*,throttle=None):
         response.headers['Cache-Control']='no-store'
         return response
 
-    async def command(request,version,fields):
+    async def command(request,version,fields,limit=MAX_REQUEST):
         media=request.headers.getlist('content-type')
         if (len(media)!=1 or media[0].split(';',1)[0].strip().lower()!='application/json'
                 or request.headers.get('content-encoding','identity').lower()!='identity'
                 or request.scope['query_string']):
             raise ValueError('explicit demo request required')
-        raw=await _stream_octets(request,MAX_REQUEST)
+        raw=await _stream_octets(request,limit)
         value=json.loads(raw,object_pairs_hook=reject_duplicates(ValueError,'duplicate demo field'))
-        if type(value) is not dict or value.keys()!=fields or value['version']!=version:
+        if (type(value) is not dict or fields is not None and value.keys()!=fields
+                or value.get('version')!=version):
             raise ValueError('explicit demo request required')
         return value
 
@@ -260,6 +272,9 @@ def register_demo_login(app,*,throttle=None):
             return failure(request,401,'DEMO_INVITE_DENIED','Invite code unavailable','邀请码不可用')
         throttle.release(ticket)
         return JSONResponse(result,headers={'Cache-Control':'no-store'})
+
+    # Its own failure budget: formal sign-in traffic never spends the invitation sign-in budget (P2 review P2-3).
+    formal_signin.register_formal_signin(app,throttle=Throttle(),failure=failure,read_command=command)
 
     @app.post('/v1/demo-invite-sessions')
     async def login(request:Request):
