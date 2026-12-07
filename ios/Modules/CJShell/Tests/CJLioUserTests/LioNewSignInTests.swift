@@ -104,6 +104,15 @@ struct LioNewSignInTests {
         return (max(x, y) + 0.05) / (min(x, y) + 0.05)
     }
 
+    /// #1934: the back button names itself in the App language, and the page no longer relies on the system one.
+    @Test func backButtonReadsInTheAppLanguage() throws {
+        #expect(LioSignInBack.label(.english) == "Back")
+        #expect(LioSignInBack.label(.chinese) == "返回")
+        let text = try String(contentsOf: Self.source, encoding: .utf8)
+        #expect(!text.contains(".toolbarRole(.editor)"))
+        #expect(text.contains(".lioSignInBackButton(language)") && text.contains(".navigationBarBackButtonHidden(true)"))
+    }
+
     /// The placeholders only show a message: the screen has no networking, no sign-in frameworks and no stored
     /// input of its own.
     @Test func placeholdersSendAndKeepNothing() throws {
