@@ -26,7 +26,9 @@ class Attraction(unittest.TestCase):
                 found, = blocks.attraction_blocks(question, locale, today=TODAY)
                 self.assertEqual(found.key, 'beijing.palace-museum')
                 self.assertIn('https://ticket.dpm.org.cn/', found.text)
-                self.assertIn('Checked on 2026-12-07', found.text)
+                # said as G2C's own check, not a date on the official page (replay fc-2454-1207)
+                self.assertIn('G2C checked this source on 2026-12-07.', found.text)
+                self.assertNotIn('Checked on', found.text)
                 self.assertEqual(found.sources[0][2], 'https://ticket.dpm.org.cn/')  # the official channel comes first
 
     def test_landmark_mentions_and_unknown_places_get_nothing(self):
@@ -130,6 +132,8 @@ class Business(unittest.TestCase):
                     self.assertTrue(all(url in block.text for block in found for _, _, url in block.sources))
             visa, = blocks.business_blocks('去广州要签证吗', 'zh', today=TODAY)
             self.assertIn('免签以官方为准', visa.text)
+            self.assertIn('G2C checked these sources on', visa.text)   # two sources
+            self.assertNotIn('Checked on', visa.text)
             self.assertEqual({title.split('（')[1] for _, title, _ in visa.sources}, {'hk.cantonfair.org.cn）', 'www.nia.gov.cn）'})
 
     def test_an_expired_entry_is_not_returned(self):
@@ -172,11 +176,12 @@ class Travel(unittest.TestCase):
                 found = blocks.travel_blocks(question, locale, today=TRAVEL_DAY)
                 self.assertIn(key, [block.key for block in found])
                 block = next(block for block in found if block.key == key)
-                self.assertIn('Checked on 2026-12-07', block.text)
+                self.assertRegex(block.text, r'G2C checked (this source|these sources) on 2026-12-07; next G2C review by \d{4}-\d{2}-\d{2}\.')
+                self.assertNotIn('Checked on', block.text)
                 self.assertTrue(block.sources and all(url.startswith('https://') for _, _, url in block.sources))
                 self.assertTrue(all(source_key.startswith('travel:' + key + ':') for source_key, _, _ in block.sources))
                 self.assertTrue(all(url in block.text for _, _, url in block.sources))
-                self.assertLess(block.text.index('Official sources: https://'), block.text.index('Checked on'))
+                self.assertLess(block.text.index('Official sources: https://'), block.text.index('G2C checked'))
         zh, = blocks.travel_blocks('离境退税最低要买多少钱？', 'zh', today=TRAVEL_DAY)
         en, = blocks.travel_blocks('departure tax refund threshold?', 'en', today=TRAVEL_DAY)
         self.assertIn('200元', zh.text)
@@ -311,6 +316,71 @@ class RealAnswerPath(unittest.TestCase):
             self.assertNotIn('Reviewed facts', system)
             self.assertEqual(citations, [])
 
+
+
+class SourceKeys(unittest.TestCase):
+    def test_every_card_source_key_turns_on_the_link_check_of_the_answer(self):
+        # #2493: cj_message.lio_fact_urls recognises this turn's fact cards by these key prefixes.
+        from cj_message.lio_context import LioCitation
+        from cj_message.lio_fact_urls import FACT_SOURCE_PREFIXES, FactUrls
+        with patch.object(blocks, 'load_switches', return_value=ON):
+            found = [*blocks.collect('故宫要不要预约？', 'zh', today=TODAY),
+                     *blocks.collect('西九龙高铁在哪里过关？', 'zh', today=TODAY)]
+        self.assertEqual({block.kind for block in found}, {'attraction', 'travel'})
+        for block in found:
+            for key, title, url in block.sources:
+                self.assertTrue(key.startswith(FACT_SOURCE_PREFIXES), key)
+        urls = FactUrls('r')
+        chunks = [LioCitation(key, title, url, None) for block in found for key, title, url in block.sources]
+        text = ''.join(c for c in urls.wrap(iter([*chunks, '购票请上 https://ticket.dpm.gov.cn/ 。'])) if isinstance(c, str))
+        self.assertEqual(text, '购票请上 https://ticket.dpm.org.cn/ 。')
+
+
+    def test_no_card_source_host_is_one_swapped_suffix_from_another_site_named_in_the_repository(self):
+        # #2493 review of 288045c8: a link is only replaced by a card source when the two hosts are one organisation's
+        # own domains. Every card source host (attraction rules, business and travel catalogues) is paired with every
+        # host named in the repository's JSON data. Review of aa9f0c4f: www.shanghaimuseum.cn (west) and .net (east) are
+        # two museums' sites, so a different last label never counts. If this fails after adding data, look at each
+        # pair: two hosts of one organisation's same site may be added here; two different sites need a narrower rule.
+        import re
+        from pathlib import Path
+        from urllib.parse import urlsplit
+        from cj_fact import travel
+        from cj_message.lio_fact_urls import _suffix_swapped
+
+        def hosts_in(text):
+            found = set()
+            for url in re.findall(r'https?://[^\s"\'<>)\]]+', text):
+                try:
+                    host = urlsplit(url).hostname
+                except ValueError:
+                    continue
+                if host:
+                    found.add(host)
+            return found
+
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, (list, tuple)):
+                for item in value:
+                    yield from strings(item)
+
+        cards = set()
+        for doc in (load_rules(), load_catalogue(), travel.load_catalogue()):
+            for text in strings(doc):
+                cards |= hosts_in(text)
+        self.assertIn('ticket.dpm.org.cn', cards)
+        root = Path(__file__).resolve().parents[3]
+        named = set()
+        for path in [*root.glob('knowledge/**/*.json'), *root.glob('backend/**/*.json')]:
+            if '.venv' not in path.parts and 'node_modules' not in path.parts:
+                named |= hosts_in(path.read_text(encoding='utf-8', errors='replace'))
+        pairs = {(host, card) for card in cards for host in named if host != card and _suffix_swapped(host, card)}
+        self.assertEqual(pairs, set(), 'card source hosts the link check would substitute for another named host')
 
 if __name__ == '__main__':
     unittest.main()

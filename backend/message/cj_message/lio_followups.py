@@ -76,13 +76,20 @@ _PAYMENT = re.compile(r'支付宝|微信支付|alipay|wechat\s*pay|weixin\s*pay|
 # not by this checklist. A domestic arrival (a train reaching Chengdu, back at the hotel), "local customs" (manners)
 # and leaving the mainland (出境, a tax refund at customs, crossing to Hong Kong) are not arriving in China.
 _ARRIVAL = re.compile(r'入境|入关|边检|海关|刚落地|刚下飞机|(?:落地|抵达|到达|飞到|来到|到了)\s*(?:中国|大陆|内地)|'
-                      r'\barrival (?:card|hall|form)\b|\b(?:on|upon|after) arrival\b|\bjust (?:landed|arrived)\b|'
-                      r'\b(?:land(?:s|ed|ing)?|arriv(?:e|es|ed|ing)|fly(?:ing)?|flown) (?:in|into|to|at) (?:mainland )?china\b|'
+                      r'通关(?:要|需要|手续|时间|排队|流程|多久|快|慢|吗|材料)|(?:机场|入境|口岸)通关|'
+                      r'\barrival (?:card|hall|form)\b|\b(?:on|upon|after) arrival\b|'
+                      r'\bjust (?:landed|arrived)(?: (?:in|at|into))? (?:mainland )?china\b|'
+                      r'\b(?:land(?:s|ed|ing)?|arriv(?:e|es|ed|ing)|fl(?:y|ying|ew|own)) (?:in|into|to|at) (?:mainland )?china\b|'
                       r'\bimmigration\b|\bcustoms (?:check|control|clearance|declaration|form|line|queue)s?\b|'
                       r'\b(?:through|clear(?:ing)?|pass(?:ing)?) customs\b|\bpassport control\b|\bborder control\b|'
                       r'\bentry (?:card|rules?|requirements?)\b', re.I)
-_LEAVING = re.compile(r'退税|离境|出境|回国|离开(?:中国|大陆|内地)|(?:入境|到|去|回|往)(?:香港|澳门|台湾)|'
-                      r'tax[- ]?(?:refund|free)|\bleav(?:e|ing) china\b|\bdepart|\bto (?:hong kong|macau|macao|taiwan)\b', re.I)
+_LEAVING = re.compile(r'退税|离境|出境|回国|离开(?:中国|大陆|内地)|'
+                      r'tax[- ]?(?:refund|free)|\bleav(?:e|ing) china\b|\bdepart', re.I)
+# Crossing to Hong Kong, Macau or Taiwan is leaving the mainland, unless it is the plan for after entering China
+# ("入境以后去香港玩"); entering one of them (入境香港) is never arriving in China.
+_TO_HKMT = re.compile(r'(?:入境|到|去|回|往)(?:香港|澳门|台湾)|\bto (?:hong kong|macau|macao|taiwan)\b', re.I)
+_ENTER_HKMT = re.compile(r'入境(?:香港|澳门|台湾)|\benter(?:ing)? (?:hong kong|macau|macao|taiwan)\b', re.I)
+_AFTER_ENTRY = re.compile(r'入境(?:中国|大陆|内地)?(?:以后|之后|后)|\bafter (?:entering|arriving in|landing in) china\b', re.I)
 _TAXI = re.compile(r'打车|打的|叫车|叫个车|出租车|网约车|滴滴|\bdidi\b|\btaxis?\b|\bcabs?\b|\buber\b|\bride[- ]?hail', re.I)
 
 
@@ -156,7 +163,9 @@ def checked_parameters(tool, parameters):
 def topics(question):
     """Which button topics a question is about: payment, taxi, arrival."""
     found = [name for name, pattern in (('payment', _PAYMENT), ('taxi', _TAXI)) if pattern.search(question)]
-    if _ARRIVAL.search(question) and not _LEAVING.search(question):
+    leaving = _LEAVING.search(question) or _ENTER_HKMT.search(question) or (
+        _TO_HKMT.search(question) and not _AFTER_ENTRY.search(question))
+    if _ARRIVAL.search(question) and not leaving:
         found.append('arrival')
     return found
 
