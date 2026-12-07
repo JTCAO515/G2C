@@ -47,6 +47,7 @@
 | 3 stage-permanent | `s-build53-batch-stage.py stage-permanent $S $P $R` | 香港上 `probes/$R` 必须还不存在：每个 run 号只能用一次。 |
 | 4 write-gate | `s-build53-batch-stage.py write-gate $S $P $R` | 窗口 29 分钟，从写入时刻算起；香港端用 `xb` 方式写入，**只能写一次**。要在 apply 前约 8 分钟写，让窗口盖住 apply 之后的读回和冒烟。 |
 | 5 pre-cutover | `s-build52-pre-cutover-preflight.py $R` | 在旧服务上用 C 会话和 G2C 组合成会话各登录一次，provider 调用为 0；需要上面的邀请码文件。 |
+| 5b 主机文件（#2243） | `host-files.py diff $S`；有差异时 `host-files.py apply $S <accept.json>` | 只读的 diff 列出主机上 deploy/hk 文件（compose、Caddyfile、日备脚本、ops_alerts.py、systemd 单元，清单见脚本 `MANIFEST`）与源提交的每处差异，退出码 0 表示一致、3 表示有差异；完整 diff 和接受模板写在状态目录。有差异时，执行单要逐个列出接受文件：同步写 `{"from","to"}`，有意保留主机版写 `{"from","keep":true}`，必须正好覆盖全部差异，否则拒绝。**涉及隐私的变化**（新的日志落盘、新挂载）要先经总控单独确认，没确认就用 keep。apply 要求日备不在运行、发布锁空闲；先备份到 `probes/host-files-…/`，再原子替换并读回，不重启任何东西。报告里的 `needs` 说明生效方式：compose 随第 6 步的 up 生效；systemd 单元要 C9 在执行单里单独 `daemon-reload`；Caddyfile 要单独重启 caddy。发布回滚时，同时跑 `host-files.py restore <报告里的 backup>`。 |
 | 6 apply | `python3 -I -B s54-release-transport.py apply $S <launcher sha256> $R`（GH_HOST=github.com） | **不能重跑**。失败就保持现状，对账后换新的 run 号。 |
 | 7 readback | `s-build53-batch-stage.py readback $S $P $R` | |
 | 8 batch smoke | `s-build53-batch-smoke.py $R` | 窗口剩余不到 145 秒时，改用 `s-build53-batch-smoke-late.py`。 |
