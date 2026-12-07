@@ -17,6 +17,30 @@ python3 -B ios/App/Acceptance/check_lio_home.py \
   --build-dir '<external-derived-data-directory>'
 ```
 
+The simulator must run iOS 26 or later for this suite (the script refuses an older
+one; #1894). On iOS 18.6, XCUITest's contrast audit samples unsteadily. The same
+build and screen failed "Contrast failed" in 3 of 15 repeats there: dark text on a
+light ground, plainly readable. On iOS 27.2 it passed 15 of 15. The repeats ran
+`testExplorationHomeEnglish`, `testExplorationHomeProgressInBothLanguages` and
+`testTripTimelineDarkAndLargestTypeInBothLanguages` five times each on both systems.
+The evidence is in the 61 coordination notes, `c1-1843-1894-findings-1207.md`. The
+threshold is not relaxed. The App's minimum iOS and the other suites' simulators
+(`--tools`, `--trip-canvas`, the iOS 17/18 coverage elsewhere) are unchanged.
+`--voiceover` still needs iOS 27.
+
+A busy machine also made iOS 27.2 report contrast mid-animation: Lio's breathing
+"Lio is replying…" indicator and the "Lio" byline (three full runs on 12-07). So the
+suite turns on the simulator's Reduce Motion before its first case and restores it
+afterwards, and every audit waits until `lio.progress` is gone. The two cases that
+check normal motion turn Reduce Motion off for themselves. Thresholds and
+assertions are unchanged. Even so, one later run reported plain dark text on a
+white bubble ("Here is a three-day outline."). So the contrast check alone is
+sampled twice: a contrast issue from the first audit is attached as evidence, the
+screen is left alone for a second, and the contrast check runs again; an element
+reported both times fails. Every other audit type still fails on its first report.
+The Me page builds its rows lazily on iOS 27, so the
+chat-recovery cases scroll to the fixture's "Recreate client" button before tapping.
+
 The regular CJShell package test job runs the user copy scan alongside the
 existing engineering tests.
 

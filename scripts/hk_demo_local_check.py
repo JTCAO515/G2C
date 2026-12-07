@@ -26,7 +26,7 @@ from cj_agent.provider import FakeProvider, ProviderFailed, ProviderUnknown
 from cj_api.local_run_context import load_run_context
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 from cj_message.travel import ABI
-from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,schema,staging
+from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,formal_signin,schema,staging
 from deploy.hk.configuration import Runtime,beta_subjects,demo_chain,demo_later_periods,demo_periods
 from cj_run.step_usage import ledger_scope_for
 from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
@@ -275,6 +275,20 @@ def clear_autosave_audit(db):
     2026-11-27: clearing must not hide the new protection), then clears them so the older down scripts
     below it reach their own original-data refusal, which is what these checks assert."""
     db.execute("UPDATE public.cj_message_scope SET demo_invite_expires_at='2027-01-01T00:00:00+08:00'::timestamptz WHERE demo_invite_expires_at>'2027-01-01T00:00:00+08:00'::timestamptz")  # 0062 down refuses an invitation ending after the old 2027-01-01 bound
+    if db.execute("SELECT to_regclass('public.cj_signin_pool')").fetchone()[0] is not None:
+        signin=('cj_signin_revocation','cj_signin_challenge','cj_signin_identity','cj_signin_pool')
+        if any(db.execute(f'SELECT count(*) FROM public.{table}').fetchone()[0] for table in signin):
+            try:  # same rule as 0061 below: prove 0063 down refuses before clearing (#1883)
+                with db.transaction():migrate.down(db,migrate.load(),62)
+            except psycopg.errors.RaiseException as exc:
+                assert 'formal_signin down refused' in str(exc)
+            else:raise AssertionError('0063 down dropped formal sign-in records or pool accounts')
+            assert migrate.applied(db)[-1]>=63
+            for table in signin:
+                db.execute(f'DELETE FROM public.{table}')
+            # pool accounts carry no invitation digest; older down scripts expect one on every Demo row
+            db.execute("UPDATE public.cj_message_scope SET demo_invite_digest=encode(sha256(convert_to(scope,'UTF8')),'hex') "
+                       "WHERE demo_invite_digest IS NULL AND demo_invite_expires_at IS NOT NULL")
     if db.execute("SELECT to_regclass('public.cj_trip_commit_time')").fetchone()[0] is not None:
         tables=('cj_trip_withdrawal','cj_trip_commit_time','cj_trip_item_tombstone','cj_trip_item_origin')
         if any(db.execute(f'SELECT count(*) FROM public.{table}').fetchone()[0] for table in tables):
@@ -437,6 +451,8 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
         if target>=60:assert 'from_version' not in checkpoint.verified(marker)
         if target>=59:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_ops_console'").fetchall()==[(False,)]
+        if target>=demo_schema.SIGNIN_SCHEMA:
+            assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'").fetchall()==[(False,)]
     print(f'PASS original schema{target} rollback/export/latest/release/marker interruptions reconciled without replay')
 
 
@@ -2195,6 +2211,72 @@ def check_rolling_sessions(api,runtime,database,auth,context,control,operation,a
     print('PASS signed v1 compatibility, seven-day sliding renewal, old credential upgrade, invitation cap, serialized revoke/rotation and zero MESSAGE/RUN/Meter writes')
 
 
+FORMAL_KEY=None
+
+
+def formal_service(conninfo):
+    """The real worker core over the cj_signin_worker role, with a locally generated provider key (#1883)."""
+    global FORMAL_KEY
+    from cryptography.hazmat.primitives.asymmetric import rsa
+    from cj_auth.formal_signin import Configuration,FormalSignin,ProviderProfile
+    FORMAL_KEY=rsa.generate_private_key(public_exponent=65537,key_size=2048)
+    profile=ProviderProfile('apple','space.go2china.app',lambda kid:FORMAL_KEY.public_key() if kid=='k1' else None)
+    mail=[]
+    mailer=SimpleNamespace(send_code=lambda email,code,language:mail.append((email,code)))
+    configuration=Configuration(('apple','email'),'open',frozenset(),b'i'*32,b'c'*32,dict(apple=profile))
+    connect=lambda:psycopg.connect(**dict(conninfo,user='cj_signin_worker'))
+    return FormalSignin(configuration,connect,mailer),mail
+
+
+def check_formal_sessions(api,runtime,conninfo,mail,control,operation,actor,invite_code):
+    import jwt
+    from cj_auth.formal_signin import nonce_hash
+
+    def apple(sub,email='pool-user@example.com'):
+        nonce=api.post('/v2/account-signin-nonces',json=dict(version='ACCOUNT-signin-nonce.1',method='apple'))
+        assert nonce.status_code==200,nonce.text
+        value=nonce.json();now=int(time.time())
+        token=jwt.encode(dict(iss='https://appleid.apple.com',aud='space.go2china.app',sub=sub,iat=now-5,exp=now+600,
+            nonce=nonce_hash(value['nonce']),email=email,email_verified='true'),FORMAL_KEY,algorithm='RS256',headers={'kid':'k1'})
+        return api.post('/v2/account-sessions',json=dict(version='ACCOUNT-signin.1',method='apple',
+            nonce_id=value['nonce_id'],nonce=value['nonce'],id_token=token))
+
+    def renew(token):
+        return api.post('/v2/demo-session-renewals',json=dict(version=demo_login.RENEW_VERSION),
+                        headers={'Authorization':'Bearer '+token})
+
+    assert api.get('/v2/account-signin-options').json()['methods']==['apple','email']
+    first=apple('apple-sub-1')
+    assert first.status_code==200,first.text
+    grant=first.json()
+    assert grant['version']=='ACCOUNT-session.1' and grant['subject']==actor
+    headers={'Authorization':'Bearer '+grant['access_token'],'Content-Type':'application/octet-stream'}
+    assert api.put('/v1/conversations',params={'conversation_id':'formal-original'},headers=headers).status_code==200
+    again=apple('apple-sub-1')
+    assert again.status_code==200 and again.json()['subject']==actor
+    # the same verified email from another Apple identity: never merged, a link code goes to that email
+    linked=apple('apple-sub-2')
+    assert linked.status_code==409 and linked.json()['error']['code']=='ACCOUNT_LINK_REQUIRED',linked.text
+    assert mail and mail[-1][0]=='pool-user@example.com'
+    renewed=renew(grant['access_token'])
+    assert renewed.status_code==200 and renewed.json()['version']=='ACCOUNT-session.1',renewed.text
+    # the pool account is never reachable by an invitation code
+    assert api.post('/v2/demo-invite-sessions',json=dict(version=demo_login.ROLLING_VERSION,
+        invite_code='D1-222222222222.'+'p'*22,consent=True)).status_code==401
+    # no pool account left: the next new identity is refused, nobody is put into a bound account
+    nobody=apple('apple-sub-3','someone-else@example.com')
+    assert nobody.status_code==503 and nobody.json()['error']['code']=='ACCOUNT_SIGNIN_UNAVAILABLE',nobody.text
+    assert demo_accounts.manage(runtime,'revoke',actor,control,operation)=='revoked'
+    assert renew(renewed.json()['access_token']).status_code==401
+    with psycopg.connect(**conninfo) as db:
+        assert db.execute('SELECT state FROM cj_signin_pool WHERE scope=%s',(scope_for(ISSUER,actor),)).fetchone()==('retired',)
+    refused=apple('apple-sub-1')
+    assert refused.status_code==401,refused.text  # retired identity: refused, never a new account
+    print('PASS formal sign-in on the HK path: pool bootstrap, Apple first sign-in signs ACCOUNT-session.1 through the '
+          'Demo row, API admits it, renewal, link required for a held email, pool exhausted 503, operator revoke '
+          'retires the account and ends renewal')
+
+
 def exercise(root,conninfo):
     auth=root/'auth'
     other='other-dialogue-owner'
@@ -2202,7 +2284,9 @@ def exercise(root,conninfo):
     planning_actor='m4-synthetic-lio-planning'
     auth_actor='m4-synthetic-demo-111111111111'
     auth_code='D1-111111111111.'+'r'*22
-    dev_auth.init(auth,[SUBJECT,other,'invited-outside-dialogue','legacy-dialogue-only',memory_actor,planning_actor,auth_actor])
+    pool_actor='m4-synthetic-demo-222222222222'  # formal sign-in pool account (#1883): no invitation digest
+    dev_auth.init(auth,[SUBJECT,other,'invited-outside-dialogue','legacy-dialogue-only',memory_actor,planning_actor,auth_actor,
+                        pool_actor])
     path=root/'conn.json'
     path.write_text(json.dumps(conninfo))
     now=ORIGINAL_NOW
@@ -2224,20 +2308,21 @@ def exercise(root,conninfo):
         semantic_resolved=True)},extents=['long_term'],context_ids=[])
     collection=dict(version='local-memory-typed.1',collection=dict(version='local-memory-policy.1',
         expires_at=(datetime.now(timezone.utc)+timedelta(hours=2)).isoformat(),profiles={
-            subject:profile for subject in (SUBJECT,other,memory_actor,auth_actor)}),
-        travel_contexts={subject:[] for subject in (SUBJECT,other,memory_actor,auth_actor)})
+            subject:profile for subject in (SUBJECT,other,memory_actor,auth_actor,pool_actor)}),
+        travel_contexts={subject:[] for subject in (SUBJECT,other,memory_actor,auth_actor,pool_actor)})
     memory=TypedRuntimeConfiguration.from_bytes(json.dumps(dict(version='local-memory-run.2',collection=collection,
         selections={subject:dict(subject='self',slots=['quiet.entrance'],max_bytes=1000)
-                    for subject in (SUBJECT,other,memory_actor,auth_actor)})).encode())
+                    for subject in (SUBJECT,other,memory_actor,auth_actor,pool_actor)})).encode())
     # The roster provisions both periods' ledgers from the original context + its Demo successor, as before the hand-over.
-    runtime=Runtime(auth,original,context_path,[],memory_runtime=memory,subjects=frozenset({SUBJECT,auth_actor}),
-        demo_subjects=frozenset({SUBJECT,auth_actor}),demo_next_context=following,demo_later_contexts=(extension,))
+    runtime=Runtime(auth,original,context_path,[],memory_runtime=memory,subjects=frozenset({SUBJECT,auth_actor,pool_actor}),
+        demo_subjects=frozenset({SUBJECT,auth_actor,pool_actor}),demo_next_context=following,demo_later_contexts=(extension,))
     runtime._database=database
     control=root/'control';operation=root/'operation';operation.mkdir(mode=0o700)
     endpoint=root/'signer';endpoint.mkdir(mode=0o700)
     key=Ed25519PrivateKey.generate()
     env=dict(CJ_DEPLOY_TARGET='hk-beta',CJ_M4_SYNTHETIC_ONLY='1',CJ_BETA_DB_TARGET='hk-local',
-        CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT,auth_actor]),
+        CJ_TRIAL_VALID_UNTIL=DEMO_DEADLINE.astimezone(timezone.utc).isoformat(),CJ_BETA_DEMO_SUBJECTS_JSON=json.dumps([SUBJECT,auth_actor,pool_actor]),
+        CJ_FORMAL_SIGNIN_METHODS='apple,email',
         CJ_BETA_RECOVERY_PRIVATE_B64=base64.b64encode(key.private_bytes(Encoding.Raw,PrivateFormat.Raw,NoEncryption())).decode(),
         CJ_BETA_RECOVERY_PUBLIC_B64=base64.b64encode(key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw)).decode())
 
@@ -2255,6 +2340,7 @@ def exercise(root,conninfo):
         assert demo_accounts.manage(runtime,'bootstrap',auth_actor,control,operation,
             (digest(auth_code),datetime.now(timezone.utc)+timedelta(days=10)))=='bootstrapped'
         assert demo_accounts.manage(runtime,'insert',auth_actor,control,operation)=='activated'
+        signin,mail=formal_service(conninfo)
         local_run_context.provision_budget(path,context,other)
         dev_auth.activate_travel(path,other,context,ABI)
         local_run_context.provision_budget(path,context,planning_actor)
@@ -2264,8 +2350,10 @@ def exercise(root,conninfo):
             confirmation_signer=load_confirmation_signer(auth),
             demo_dialogue_subjects=frozenset({SUBJECT,other,'legacy-dialogue-only',planning_actor}),
             lio_dialogue_subjects=frozenset({SUBJECT,other,planning_actor}))
-        demo_login.register_demo_login(app)
-        with demo_login.signing_socket(runtime),TestClient(app) as api:
+        invite_throttle=demo_login.Throttle()
+        demo_login.register_demo_login(app,throttle=invite_throttle)
+        with patch.object(formal_signin,'load_worker',lambda *a,**k:signin), \
+                demo_login.signing_socket(runtime),TestClient(app) as api:
             check_rolling_sessions(api,runtime,database,auth,context,control,operation,auth_actor,auth_code)
             def login(code,consent=True):
                 return api.post('/v1/demo-invite-sessions',json=dict(version=demo_login.VERSION,invite_code=code,consent=consent))
@@ -2339,6 +2427,13 @@ def exercise(root,conninfo):
             with psycopg.connect(**conninfo) as db:
                 assert db.execute('SELECT count(*) FROM cj_message_delivery WHERE scope=%s AND acknowledged',
                     (scope_for(ISSUER,SUBJECT),)).fetchone()==(4,)
+            # After the down probe above: 0063's down guard refuses first once pool accounts exist.
+            pool_expiry=datetime.now(timezone.utc)+timedelta(days=10)
+            assert demo_accounts.manage(runtime,'pool',pool_actor,control,operation,(None,pool_expiry))=='bootstrapped'
+            assert demo_accounts.manage(runtime,'insert',pool_actor,control,operation)=='activated'
+            assert demo_accounts.manage(runtime,'inspect',pool_actor,control,operation)=='active'
+            check_formal_sessions(api,runtime,conninfo,mail,control,operation,pool_actor,auth_code)
+            invite_throttle.__init__()  # its one wrong invitation probe must not spend the budget the checks below count on
             check_lio(api, database, auth, other, old, conninfo, memory)
             check_lio_short_planning(api, database, auth, planning_actor, old)
             memory_app, memory_choice = check_lio_memory(root, database, auth, path, context, old, memory_actor, other)

@@ -71,7 +71,9 @@ enum DemoBetaConfiguration {
         }
         if status == 200 {
             let grant = try DemoInviteGrant.decode(bytes, now: now)
-            guard grant.version == inviteVersion, grant.subject == previous.grant.subject else { throw Failure.invalidResponse }
+            // A formal account renews as a formal account (ACCOUNT-SIGNIN@1); an invitation one as before.
+            let expected = previous.grant.version == AccountSignIn.sessionVersion ? AccountSignIn.sessionVersion : inviteVersion
+            guard grant.version == expected, grant.subject == previous.grant.subject else { throw Failure.invalidResponse }
             return previous.renewed(grant: grant)
         }
         struct Envelope: Decodable {
@@ -207,7 +209,8 @@ struct DemoInviteGrant: Codable, CustomStringConvertible, CustomDebugStringConve
         let maximum: TimeInterval
         switch version {
         case "DEMO-invite-session.1": maximum = 2 * 60 * 60
-        case DemoBetaConfiguration.inviteVersion: maximum = DemoBetaConfiguration.maximumSessionDuration
+        case DemoBetaConfiguration.inviteVersion, AccountSignIn.sessionVersion:
+            maximum = DemoBetaConfiguration.maximumSessionDuration
         default: throw DemoBetaConfiguration.Failure.invalidResponse
         }
         guard subject.hasPrefix(prefix), identifier.count == 12,

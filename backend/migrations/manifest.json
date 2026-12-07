@@ -498,6 +498,14 @@
       "sha256": "25691f6acc5a1790e11c7eab0c5e715385d4f581ecb8eb9705659239dcf88fa8",
       "down": "backend/migrations/down/0062_demo_invitation_extension.down.sql",
       "down_sha256": "cd9b9d42d90072693c110b02888c26275cd83d96cf0814df2870fdabce8bee67"
+    },
+    {
+      "version": 63,
+      "name": "formal_signin",
+      "file": "backend/migrations/0063_formal_signin.sql",
+      "sha256": "98f3372f76ad5bbe8a4c7f3a7ee734e0e94ea4aa50ae1263751e3bdbf53097bf",
+      "down": "backend/migrations/down/0063_formal_signin.down.sql",
+      "down_sha256": "876539363822c1b1ea912bdf26e5333c1d8bfd11fdf8d0bdb57b8dc13404f046"
     }
   ]
 }

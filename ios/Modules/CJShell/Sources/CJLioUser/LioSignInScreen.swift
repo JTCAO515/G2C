@@ -18,10 +18,10 @@ enum LioNewSignInFeature {
     }
 }
 
-/// The sign-in channels shown as placeholders in build 58.
-enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
+/// The sign-in channels: placeholders in build 58; with formal sign-in on (#1883), only those the server lists.
+public enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
     case apple, google, email
-    var id: Self { self }
+    public var id: Self { self }
 
     /// Titles follow Apple's and Google's own button wording.
     func title(_ language: LioLanguage) -> String {
@@ -42,6 +42,17 @@ enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
                                    "邮箱登录即将开放，请先使用内部测试邀请码。")
         }
     }
+}
+
+/// #1934: the sign-in buttons follow the providers' own rules. Google: Roboto Medium title, 10 pt between the "G" and
+/// the title. Apple: its own system button (HIG, LioAppleIDButton), not a drawn copy.
+enum LioSignInChannelLayout {
+    static let googleGap: CGFloat = 10
+}
+
+/// #1934: the spoken name of the sign-in pages' back button, in the App language (not the device language).
+enum LioSignInBack {
+    static func label(_ language: LioLanguage) -> String { language.text("Back", "返回") }
 }
 
 /// Colours of the sign-in screen as numbers, so a host test can check contrast in both appearances. Apple's and
@@ -252,17 +263,39 @@ struct LioSignInPressStyle: ButtonStyle {
 struct LioSignInChannelButton: View {
     let channel: LioSignInChannel
     let language: LioLanguage
+    var placeholder = true
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 52
     @ScaledMetric(relativeTo: .body) private var logo: CGFloat = 19
     private let strokeWidth: CGFloat = 1
 
     var body: some View {
+        if channel == .apple {
+            // #1934: Apple's own button (HIG, Sign in with Apple). Its title follows the device language; the spoken
+            // name below follows the App language.
+            LioAppleIDButton(height: height, action: action)
+                .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
+                .accessibilityElement()
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel(channel.title(language))
+                .accessibilityHint(hint)
+                .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
+                .accessibilityAction { if isEnabled { action() } }
+        } else {
+            drawn
+        }
+    }
+
+    /// Google's branding: 10 pt between the "G" and the title (#1934).
+    private var gap: CGFloat { channel == .google ? LioSignInChannelLayout.googleGap : LioTheme.Spacing.xs }
+
+    private var drawn: some View {
         Button(action: action) {
-            HStack(spacing: LioTheme.Spacing.xs) {
+            HStack(spacing: gap) {
                 mark
                 Text(channel.title(language))
-                    .font(.body.weight(.semibold))
+                    .font(titleFont)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -276,14 +309,25 @@ struct LioSignInChannelButton: View {
         }
         .buttonStyle(LioSignInPressStyle())
         .accessibilityLabel(channel.title(language))
-        .accessibilityHint(language.text("Coming soon", "即将开放"))
+        .accessibilityHint(hint)
         .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
+    }
+
+    /// "Coming soon" only while the channels are placeholders; a working channel needs no hint (#1883).
+    private var hint: String { placeholder ? language.text("Coming soon", "即将开放") : "" }
+
+    /// Google: Roboto Medium (its branding), scaled with Dynamic Type like the others. Everyone else: the system font.
+    private var titleFont: Font {
+        if channel == .google, LioSignInFont.available {
+            return .custom(LioSignInFont.googleTitle, size: 17, relativeTo: .body)
+        }
+        return .body.weight(.semibold)
     }
 
     @ViewBuilder private var mark: some View {
         switch channel {
         case .apple:
-            Image(systemName: "apple.logo").font(.system(size: logo, weight: .medium)).accessibilityHidden(true)
+            EmptyView()  // Apple's own button draws its logo (LioAppleIDButton)
         case .google:
             Image("GoogleG", bundle: .module).resizable().scaledToFit()
                 .frame(width: logo, height: logo).accessibilityHidden(true)
@@ -347,6 +391,10 @@ struct LioSignInWelcome<Settings: View>: View {
     let notice: String?
     let settings: Settings
     let onInvite: () -> Void
+    /// Formal sign-in (#1883): the channels to show and what a tap does. nil keeps the placeholders.
+    var channels: [LioSignInChannel]? = nil
+    var onChannel: ((LioSignInChannel) -> Void)? = nil
+    var busy = false
     @State private var comingSoon: LioSignInChannel?
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -430,8 +478,11 @@ struct LioSignInWelcome<Settings: View>: View {
                 LioSignInMessage(text: notice, symbol: "info.circle", identifier: "lio.signin.status")
                     .padding(.bottom, LioTheme.Spacing.xxs)
             }
-            ForEach(LioSignInChannel.allCases) { channel in
-                LioSignInChannelButton(channel: channel, language: language) { comingSoon = channel }
+            ForEach(channels ?? LioSignInChannel.allCases) { channel in
+                LioSignInChannelButton(channel: channel, language: language, placeholder: onChannel == nil) {
+                    if let onChannel { onChannel(channel) } else { comingSoon = channel }
+                }
+                .disabled(busy)
             }
             HStack(spacing: LioTheme.Spacing.sm) {
                 rule
@@ -528,8 +579,9 @@ struct LioInternalTestPage<Settings: View>: View {
         .background(LioSignInBackdrop(quiet: true))
         .navigationTitle(language.text("Internal testing", "内部测试"))
         .navigationBarTitleDisplayMode(.inline)
-        // A chevron-only back button: the sign-in page has no title, and the system's own "Back" is English only.
-        .toolbarRole(.editor)
+        // A chevron-only back button whose spoken name follows the App language (#1934); the system one follows
+        // the device language.
+        .lioSignInBackButton(language)
         // A solid bar in the page colour, as on the existing page, so the title never sits on the glow.
         .toolbarBackground(LioSignInPalette.base, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -649,5 +701,60 @@ struct LioInternalTestPage<Settings: View>: View {
                     .stroke(LioSignInPalette.line, lineWidth: LioTheme.outlineWidth).accessibilityHidden(true)
             }
     }
+}
+
+/// #1934: the back button of the sign-in pages. The system back button names itself in the device language, so a
+/// Chinese screen on an English phone would read "Back"; this one reads in the App language. Hiding the system
+/// button also turns off the edge swipe, so the page re-enables it while it is on screen.
+struct LioSignInBackButton: ViewModifier {
+    let language: LioLanguage
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content
+            .navigationBarBackButtonHidden(true)
+            .background(LioSwipeBackEnabler().frame(width: 0, height: 0).accessibilityHidden(true))
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.backward").font(.body.weight(.semibold))
+                    }
+                    .accessibilityLabel(LioSignInBack.label(language))
+                    .accessibilityIdentifier("lio.signin.back")
+                }
+            }
+    }
+
+}
+
+extension View {
+    func lioSignInBackButton(_ language: LioLanguage) -> some View { modifier(LioSignInBackButton(language: language)) }
+}
+
+/// Keeps the edge swipe back working while the system back button is hidden: the navigation controller's pop
+/// gesture refuses to begin without its default delegate, so this clears it on appear and puts it back on leave.
+private struct LioSwipeBackEnabler: UIViewControllerRepresentable {
+    final class Controller: UIViewController {
+        private weak var saved: (any UIGestureRecognizerDelegate)?
+        private var replaced = false
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            guard !replaced, let gesture = navigationController?.interactivePopGestureRecognizer else { return }
+            saved = gesture.delegate
+            replaced = true
+            gesture.delegate = nil
+        }
+
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            guard replaced, let gesture = navigationController?.interactivePopGestureRecognizer else { return }
+            gesture.delegate = saved
+            replaced = false
+        }
+    }
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) {}
 }
 #endif

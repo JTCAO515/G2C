@@ -202,6 +202,7 @@
         "aliases_en": [],
         "address_zh": "云南省昆明市官渡区大板桥街道长水社区昆明长水国际机场",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -722,6 +723,7 @@
         "aliases_en": [],
         "address_zh": "云南省昆明市五华区翠湖南路翠湖公园",
         "address_en": null,
+        "address_source": null,
         "district_zh": "五华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1579,6 +1581,7 @@
         "aliases_en": [],
         "address_zh": "滇池路1505号滇池高尔夫球会二、三楼",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1647,7 +1650,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1505",
+          "url": "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html"
+        }
+      ]
     },
     {
       "id": "pl_km_dongfang_bookstore_km",
@@ -2063,6 +2072,7 @@
         "aliases_en": [],
         "address_zh": "呈贡区金桂街76号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "呈贡区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2141,7 +2151,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "76",
+          "amap_id": "B0FFGF6XB3"
+        }
+      ]
     },
     {
       "id": "pl_km_even_dianchi_km",
@@ -3339,6 +3355,7 @@
         "aliases_en": [],
         "address_zh": "云南省昆明市五华区南强街60号南强街巷夜市",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3421,7 +3438,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "60",
+          "amap_id": "B0HB24TY18"
+        }
+      ]
     },
     {
       "id": "pl_km_exp_km_qibuchang_tofu_event",
@@ -3724,6 +3747,7 @@
         "aliases_en": [],
         "address_zh": "官渡区云秀路官渡古镇E-3区1栋3号",
         "address_en": "No. 3, Building 1, Zone E-3, Guandu Old Town, Yunxiu Road",
+        "address_source": "official",
         "district_zh": "官渡区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3790,7 +3814,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3",
+          "url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html"
+        }
+      ]
     },
     {
       "id": "pl_km_exp_km_xiongda_puer_tea",
@@ -6708,6 +6738,7 @@
         "aliases_en": [],
         "address_zh": "五华区翠湖西路22号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "五华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6796,7 +6827,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "22",
+          "url": "https://www.yunnanmilitaryacademymuseum.com/intro/open_time"
+        }
+      ]
     },
     {
       "id": "pl_km_jianshouqing_km",
@@ -7941,9 +7978,12 @@
         "name_zh": "昆明市博物馆",
         "name_en": "Kunming Museum",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Kunming City Museum"
+        ],
         "address_zh": "昆明市拓东路93号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8031,7 +8071,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Kunming City Museum",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q6444888",
+          "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "93",
+          "url": "https://kmmuseum.com/wap/zl_info.asp?id=21"
+        }
+      ]
     },
     {
       "id": "pl_km_kunming_dongwuyuan",
@@ -8250,6 +8304,7 @@
         "aliases_en": [],
         "address_zh": "云南省昆明市官渡区北京路1号昆明站",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -8336,7 +8391,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B036705IZ2"
+        }
+      ]
     },
     {
       "id": "pl_km_kunming_south_railway",
@@ -8353,6 +8414,7 @@
         "aliases_en": [],
         "address_zh": "云南省昆明市呈贡区联大街328号昆明南站",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -8436,7 +8498,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "328",
+          "amap_id": "B0FFGCHXOL"
+        }
+      ]
     },
     {
       "id": "pl_km_kunming_zhiwuyuan",
@@ -9488,6 +9556,7 @@
         "aliases_en": [],
         "address_zh": "官渡区环城南路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "官渡区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9568,7 +9637,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.kunming.cn/news/c/2023-12-22/13791222.shtml"
+        }
+      ]
     },
     {
       "id": "pl_km_naigu_shilin",
@@ -11828,6 +11903,7 @@
         "aliases_en": [],
         "address_zh": "呈贡雨花毓秀小区商业广场C幢105至107、112至113号商铺",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "呈贡区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11902,7 +11978,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "113",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/810/811/index_124_3.htm"
+        }
+      ]
     },
     {
       "id": "pl_km_service_1a6f432ffa78",
@@ -13004,6 +13086,7 @@
         "aliases_en": [],
         "address_zh": "昆明长水国际机场B1国际到达口旁B1A013铺",
         "address_en": "Shop B1A013, B1 International Arrivals, Kunming Changshui International Airport",
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14110,6 +14193,7 @@
         "aliases_en": [],
         "address_zh": "石林彝族自治县板桥街道石林西站",
         "address_en": null,
+        "address_source": null,
         "district_zh": "石林彝族自治县",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -14513,6 +14597,7 @@
         "aliases_en": [],
         "address_zh": "盘龙区东风东路21–23号恒隆广场购物商场",
         "address_en": "21–23 East Dongfeng Road, Panlong District, Kunming",
+        "address_source": "official",
         "district_zh": "盘龙区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14591,7 +14676,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "23",
+          "url": "https://www.hanglung.com/zh-cn/group/media/connections/our-stories/corporate/2017/201806_sc66"
+        }
+      ]
     },
     {
       "id": "pl_km_tianlong_yunnan_bai",
@@ -15277,6 +15368,7 @@
         "aliases_en": [],
         "address_zh": "祥云街43号附2号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "五华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15353,7 +15445,17 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "43",
+          "url": "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html"
+        },
+        {
+          "number": "2",
+          "url": "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html"
+        }
+      ]
     },
     {
       "id": "pl_km_xihua",
@@ -16634,6 +16736,7 @@
         "aliases_en": [],
         "address_zh": "昆明市官渡区广福路6393号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "官渡区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16722,7 +16825,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "6393",
+          "amap_id": "B03670312C"
+        }
+      ]
     },
     {
       "id": "pl_km_yunnan_daxue",
@@ -16836,10 +16945,13 @@
         "tier": "main",
         "name_zh": "云南美术馆",
         "name_en": "Yunnan Art Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "云南美术馆（云南画院）"
+        ],
         "aliases_en": [],
         "address_zh": "五华区五一路118号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "五华区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16917,7 +17029,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "云南美术馆（云南画院）",
+          "lang": "zh",
+          "url": "https://www.ynmsg.cn/",
+          "kind": "official"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "118",
+          "url": "https://www.ynmsg.cn/"
+        }
+      ]
     },
     {
       "id": "pl_km_yunnan_minzu_bowuguan",
@@ -16934,6 +17060,7 @@
         "aliases_en": [],
         "address_zh": "西山区滇池路1503号",
         "address_en": "1503 Dianchi Road, Xishan District",
+        "address_source": "official",
         "district_zh": "西山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17021,7 +17148,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1503",
+          "url": "https://www.ynnmuseum.cn/"
+        }
+      ]
     },
     {
       "id": "pl_km_yunnan_minzucun",
@@ -17035,9 +17168,12 @@
         "name_zh": "云南民族村",
         "name_en": "Yunnan Nationalities Village",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Yunnan Ethnic Village"
+        ],
         "address_zh": "云南省昆明市西山区滇池路1310号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17124,7 +17260,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Yunnan Ethnic Village",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q9384908",
+          "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1310",
+          "url": "https://www.highspeed.mtr.com.hk/res/pdf/Attraction-Guide-Kunming_sc.pdf"
+        }
+      ]
     },
     {
       "id": "pl_km_yunnan_shangye_daguan",

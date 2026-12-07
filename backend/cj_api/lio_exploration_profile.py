@@ -522,8 +522,10 @@ def decode_context(raw):
     return stored
 
 
-def restore(raw, originals, memory_run=None):
-    return restore_context(decode_context(raw),originals,memory_run)
+def restore(raw, originals, memory_run=None, *, memory_keep=None):
+    """Tests' shortcut for restore_context. A caller rebuilding a profile that reaches a model must pass the keep of
+    ProfileContext.memory_source (#2084): without it, health or religion items come back."""
+    return restore_context(decode_context(raw),originals,memory_run,memory_keep=memory_keep)
 
 
 def restore_context(stored, originals, memory_run=None,*,registered_city_terms=(),memory_keep=None):

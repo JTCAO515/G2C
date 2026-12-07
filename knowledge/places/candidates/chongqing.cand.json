@@ -245,6 +245,7 @@
         ],
         "address_zh": "重庆市涪陵区白鹤梁大道二段388号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "涪陵区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -367,7 +368,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "市文旅博物馆目录核对常规时段，馆方公告核对免预约及东侧门388号，沿用高德同一博物馆点位"
+      "review_note": "市文旅博物馆目录核对常规时段，馆方公告核对免预约及东侧门388号，沿用高德同一博物馆点位",
+      "address_evidence": [
+        {
+          "number": "388",
+          "url": "https://www.3gmuseum.cn/web/article/1480535899476484096/web/content_1480535899476484096.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_baishiyi_preserved_duck_first",
@@ -698,6 +705,7 @@
         "aliases_en": [],
         "address_zh": "重庆市天宫殿街道香锦路28号",
         "address_en": "28 Xiangjin Road, Tiangongdian Subdistrict, Chongqing, China 401120",
+        "address_source": "map",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -783,7 +791,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪自营页核对香锦路28号、外宾依据和价格档，高德匹配同店"
+      "review_note": "万豪自营页核对香锦路28号、外宾依据和价格档，高德匹配同店",
+      "address_evidence": [
+        {
+          "number": "28",
+          "amap_id": "B0KAUHH7K1"
+        }
+      ]
     },
     {
       "id": "pl_cq_bishan_qingzhen_biquan",
@@ -1707,6 +1721,7 @@
         "aliases_en": [],
         "address_zh": "重庆市九龙坡区杨家坪西郊一村一号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "九龙坡区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1806,7 +1821,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "市城管局核对西郊一村1号动物园，市文旅名录确认对客景区，高德精确。时段复核：九龙坡区现行公共文化服务目录核对08:00–17:30和16:30停止检票"
+      "review_note": "市城管局核对西郊一村1号动物园，市文旅名录确认对客景区，高德精确。时段复核：九龙坡区现行公共文化服务目录核对08:00–17:30和16:30停止检票",
+      "address_evidence": [
+        {
+          "number": "一",
+          "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_chongqing_huanlegu",
@@ -1825,6 +1846,7 @@
         "aliases_en": [],
         "address_zh": "重庆市两江新区金渝大道29号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1924,7 +1946,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市政府游客名录核对礼嘉金渝大道29号、高德精确，按园方公告确认日夜场。时段复核：两江街道公示明确常态日场口径；记录明确要求夜场及当日安排查园方"
+      "review_note": "市政府游客名录核对礼嘉金渝大道29号、高德精确，按园方公告确认日夜场。时段复核：两江街道公示明确常态日场口径；记录明确要求夜场及当日安排查园方",
+      "address_evidence": [
+        {
+          "number": "29",
+          "url": "https://cq.gov.cn/zjcq/cycq/zmjd/zqajjq/"
+        }
+      ]
     },
     {
       "id": "pl_cq_chongqing_kejiguan",
@@ -1943,6 +1971,7 @@
         ],
         "address_zh": "江北区江北城文星门街7号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2042,7 +2071,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方取消预约公告、市文旅馆址资料和高德一致，文星门街7号。时段复核：运营方官网核对常规开馆和闭馆日，馆方现行公告确认普通参观免预约"
+      "review_note": "馆方取消预约公告、市文旅馆址资料和高德一致，文星门街7号。时段复核：运营方官网核对常规开馆和闭馆日，馆方现行公告确认普通参观免预约",
+      "address_evidence": [
+        {
+          "number": "7",
+          "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260115_15320860.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_chongqing_meishuguan",
@@ -2064,6 +2099,7 @@
         ],
         "address_zh": "渝中区临江路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2176,7 +2212,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "馆方资料与高德核对临江路1号的重庆美术馆，按当期展览安排参观。时段复核：美术馆官网现行参观须知核对开放与末次入场"
+      "review_note": "馆方资料与高德核对临江路1号的重庆美术馆，按当期展览安排参观。时段复核：美术馆官网现行参观须知核对开放与末次入场",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.cqartmuseum.cn/"
+        }
+      ]
     },
     {
       "id": "pl_cq_chongqing_radisson_river_cafe",
@@ -2455,6 +2497,7 @@
         "aliases_en": [],
         "address_zh": "重庆市两江新区龙景路1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2553,7 +2596,13 @@
           "kind": "manual"
         }
       ],
-      "review_note": "市园博园管理处官方资料核对公园和免费开放。未找到可用的现行统一时段原文，晨练与灯会公告仅适用特定活动，开放时间留空"
+      "review_note": "市园博园管理处官方资料核对公园和免费开放。未找到可用的现行统一时段原文，晨练与灯会公告仅适用特定活动，开放时间留空",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_chongqing_ziran",
@@ -2572,6 +2621,7 @@
         ],
         "address_zh": "重庆市北碚区金华路398号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "北碚区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2671,7 +2721,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "自然博物馆官网核对北碚金华路398号及当前16:30停止入馆，高德精确。时段复核：场馆官网确认常规开放及停止入馆，节假日另查"
+      "review_note": "自然博物馆官网核对北碚金华路398号及当前16:30停止入馆，高德精确。时段复核：场馆官网确认常规开放及停止入馆，节假日另查",
+      "address_evidence": [
+        {
+          "number": "398",
+          "url": "https://www.cmnh.org.cn/"
+        }
+      ]
     },
     {
       "id": "pl_cq_chongqingbei",
@@ -2688,6 +2744,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -2791,6 +2848,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -2895,6 +2953,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -3068,6 +3127,7 @@
         ],
         "address_zh": "重庆市沙坪坝区磁南街1号磁器口古镇",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "沙坪坝区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3186,7 +3246,13 @@
           "kind": "discovery"
         }
       ],
-      "review_note": "市文旅景区名录确认沙坪坝磁器口古镇与公众游览，高德精确命中磁南街1号。时段复核：市政府只为磁器口后街明确全天开放；本条收录整个古镇，店铺、后街和剧院各有时段"
+      "review_note": "市文旅景区名录确认沙坪坝磁器口古镇与公众游览，高德精确命中磁南街1号。时段复核：市政府只为磁器口后街明确全天开放；本条收录整个古镇，店铺、后街和剧院各有时段",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_ciqikou_heritage_retail_lanes",
@@ -3414,6 +3480,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -3661,6 +3728,7 @@
         "aliases_en": [],
         "address_zh": "重庆市江北区文华街东路2号",
         "address_en": "2 Wenhuajie East Road, Jiangbei, Chongqing",
+        "address_source": "map",
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3747,7 +3815,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "剧院管理方及主管集团核对江北嘴剧院和演出用途。外部观景区域与按场次对外的内场没有统一营业时段"
+      "review_note": "剧院管理方及主管集团核对江北嘴剧院和演出用途。外部观景区域与按场次对外的内场没有统一营业时段",
+      "address_evidence": [
+        {
+          "number": "2",
+          "amap_id": "B0017876A0"
+        }
+      ]
     },
     {
       "id": "pl_cq_cq_guoji_maxi",
@@ -3827,10 +3901,14 @@
         "tier": "main",
         "name_zh": "重庆大韩民国临时政府旧址陈列馆",
         "name_en": "Provisional Government of Korea Site Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "大韩民国临时政府旧址陈列馆",
+          "重庆大韩民国临时政府旧址"
+        ],
         "aliases_en": [],
         "address_zh": "重庆市渝中区七星岗莲花池38号",
         "address_en": "38 Lianhuachi, Qixinggang, Yuzhong District, Chongqing",
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3905,7 +3983,27 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "馆方和文旅委确认莲花池38号及免费开放，高德精确。时段复核：市文化旅游委博物馆开放目录核对陈列馆常规时段，假日另查"
+      "review_note": "馆方和文旅委确认莲花池38号及免费开放，高德精确。时段复核：市文化旅游委博物馆开放目录核对陈列馆常规时段，假日另查",
+      "alias_evidence": [
+        {
+          "alias": "大韩民国临时政府旧址陈列馆",
+          "lang": "zh",
+          "url": "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
+          "kind": "official"
+        },
+        {
+          "alias": "重庆大韩民国临时政府旧址",
+          "lang": "zh",
+          "url": "https://www.hanguoguancq.cn/index.html",
+          "kind": "official"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "38",
+          "url": "https://www.hanguoguancq.cn/web/column/col5000830.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_cq_kangzhan_yizhi",
@@ -4083,6 +4181,7 @@
         "aliases_en": [],
         "address_zh": "重庆市同茂大道重庆中央公园",
         "address_en": "Chongqing Central Park, Tongmao Avenue, Chongqing",
+        "address_source": null,
         "district_zh": "渝北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4383,6 +4482,7 @@
         ],
         "address_zh": "重庆市南岸区南滨路弹子石老街",
         "address_en": null,
+        "address_source": null,
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4915,6 +5015,7 @@
         ],
         "address_zh": "重庆市渝中区鹅岭正街1号",
         "address_en": "1 Eling Main Street, Yuzhong, Chongqing",
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5022,7 +5123,13 @@
           "kind": "manual"
         }
       ],
-      "review_note": "民政局核对鹅岭正街1号贰厂文创公园，原高德返回同址园区主体。时段复核：市民政部门确认文创园主体；天台和商户独立安排，未找到园区通用开闭时刻"
+      "review_note": "民政局核对鹅岭正街1号贰厂文创公园，原高德返回同址园区主体。时段复核：市民政部门确认文创园主体；天台和商户独立安排，未找到园区通用开闭时刻",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://mzj.cq.gov.cn/sy_218/bmdt/mzyw/t_14266579.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_eling_gongyuan",
@@ -5041,6 +5148,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区鹅岭正街176号",
         "address_en": "176 Eling Main Street, Yuzhong, Chongqing",
+        "address_source": "map",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5136,7 +5244,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "渝中公园规划和民政资料确认鹅岭凭栏观景和鹅岭正街176号，高德精确。时段复核：区规划列开放型公园；鹅岭栈桥有单独开门和每周一维保，时段不能用于整个公园"
+      "review_note": "渝中公园规划和民政资料确认鹅岭凭栏观景和鹅岭正街176号，高德精确。时段复核：区规划列开放型公园；鹅岭栈桥有单独开门和每周一维保，时段不能用于整个公园",
+      "address_evidence": [
+        {
+          "number": "176",
+          "amap_id": "B001701EF7"
+        }
+      ]
     },
     {
       "id": "pl_cq_erchang_design_retail",
@@ -5297,6 +5411,7 @@
         "aliases_en": [],
         "address_zh": "重庆市沙坪坝区磁器口街道金碧正街999号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "沙坪坝区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5377,7 +5492,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "999",
+          "url": "https://www.cqspb.gov.cn/bm/qwhlyw_64124/zwgk_64128/fdzdgknr_64130/xzxk_64138/xzxk/bljg/202606/t20260610_15743714.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_exp_cq_360_food_street_immersive",
@@ -5778,6 +5899,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区嘉陵江滨江路洪崖洞车库入口附近的戴家巷步道滨江入口",
         "address_en": null,
+        "address_source": null,
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5875,6 +5997,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区长滨路芭蕉园1号湖广会馆内齐安公所",
         "address_en": "Qi’an Hall inside Huguang Guild Hall, 1 Bajiaoyuan, Changbin Road, Yuzhong, Chongqing",
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5948,7 +6071,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510896.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_exp_jiangji_distillery_tradition",
@@ -6165,6 +6294,7 @@
         "aliases_en": [],
         "address_zh": "渝北区龙兴镇两江国际影视城",
         "address_en": null,
+        "address_source": null,
         "district_zh": "渝北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6249,6 +6379,7 @@
         "aliases_en": [],
         "address_zh": "重庆市南岸区南滨路龙门浩老街入口（步行起点）",
         "address_en": null,
+        "address_source": null,
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6350,6 +6481,7 @@
         "aliases_en": [],
         "address_zh": "重庆市荣昌区安富街道A108与陶都东路交叉口西侧安陶小镇",
         "address_en": null,
+        "address_source": null,
         "district_zh": "荣昌区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6452,6 +6584,7 @@
         "aliases_en": [],
         "address_zh": "昌州街道宝城东路155号夏布小镇",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "荣昌区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6537,7 +6670,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "155",
+          "amap_id": "B0FFIFQCJD"
+        }
+      ]
     },
     {
       "id": "pl_cq_exp_shibati_shancheng_night",
@@ -6722,6 +6861,7 @@
         "aliases_en": [],
         "address_zh": "南岸区南滨东路4号重庆国际马戏城",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6789,7 +6929,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "4",
+          "url": "https://www.cqna.gov.cn/bm/qwhlyw/zwgk_59968/fdzdgknr_59970/xzxk/bljg/202608/t20260817_15940153.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_exp_yingxiang_shancheng",
@@ -6990,6 +7136,7 @@
         "aliases_en": [],
         "address_zh": "两江新区金山大道2号重庆川剧艺术中心小剧场",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7065,7 +7212,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://whlyw.cq.gov.cn/zwgk_221/fdzdgknr/jgzn/xsjg/202408/t20240815_13503967.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_fengdu_mingshan",
@@ -7307,10 +7460,13 @@
         "tier": "main",
         "name_zh": "佛图关公园",
         "name_en": "Fotuguan Park",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "佛图关森林公园"
+        ],
         "aliases_en": [],
         "address_zh": "重庆市渝中区长江一路鹅颈巷佛图关公园",
         "address_en": "Fotuguan Park, Ejing Lane off Changjiang 1st Road, Yuzhong, Chongqing",
+        "address_source": null,
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7399,7 +7555,15 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确。时段复核：区规划列开放型公园；公园南门旁的鹅岭栈桥9:00–18:00只属于栈桥，不能覆盖公园"
+      "review_note": "渝中公园规划和市府步道资料确认佛图关公开公园，与鹅岭入口区分，高德精确。时段复核：区规划列开放型公园；公园南门旁的鹅岭栈桥9:00–18:00只属于栈桥，不能覆盖公园",
+      "alias_evidence": [
+        {
+          "alias": "佛图关森林公园",
+          "lang": "zh",
+          "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202403/t20240306_13008109.html",
+          "kind": "official"
+        }
+      ]
     },
     {
       "id": "pl_cq_ganpopo_laoxao",
@@ -7768,6 +7932,7 @@
         ],
         "address_zh": "重庆市江北区观音桥步行街",
         "address_en": "Guanyinqiao Pedestrian Street, Jiangbei, Chongqing",
+        "address_source": null,
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8713,6 +8878,7 @@
         "aliases_en": [],
         "address_zh": "重庆市江北区鸿恩路鸿恩寺公园",
         "address_en": null,
+        "address_source": null,
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8836,6 +9002,7 @@
         ],
         "address_zh": "重庆市渝中区嘉陵江滨江路88号",
         "address_en": "88 Jialing River Riverside Road, Yuzhong District, Chongqing",
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8847,12 +9014,12 @@
         "official_url": "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
         "sources": [
           "https://www.cqyz.gov.cn/bm_229/qwhlyw/zwgk_97157/jczwgk/xxgk/ggfw_122762/ggwljg_122627/202508/t20250819_14915593.html",
-          "https://whlyw.cq.gov.cn/zwxx_221/wlyw/202407/t20240724_13410469.html",
           "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html",
           "https://whlyw.cq.gov.cn/hdjl_221/xzzq/202601/t20260106_15295212.html",
-          "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta_205577/202601/t20260106_15295091.html"
+          "https://whlyw.cq.gov.cn/zwgk_221/zfxxgkml/jyta_205577/202601/t20260106_15295091.html",
+          "https://www.cq.gov.cn/ywdt/bmts/202407/t20240726_13434309.html"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "medium",
         "notes": "通常免费免预约，节假日客流较大时按景区现场导向入园。",
         "subcategory": "landmark",
@@ -8957,7 +9124,13 @@
           "kind": "ticketing"
         }
       ],
-      "review_note": "渝中区现行景区表核对嘉滨路88号和开放时间，市文旅委确认免预约，高德精确。时段复核：渝中区文旅场馆公示核对民俗风貌区营业时间；楼内商户和夜间亮灯另查"
+      "review_note": "渝中区现行景区表核对嘉滨路88号和开放时间，市文旅委确认免预约，高德精确。时段复核：渝中区文旅场馆公示核对民俗风貌区营业时间；楼内商户和夜间亮灯另查",
+      "address_evidence": [
+        {
+          "number": "88",
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982330.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_hongyan",
@@ -9603,6 +9776,7 @@
         ],
         "address_zh": "渝中区芭蕉园1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9720,7 +9894,13 @@
           "kind": "redirect"
         }
       ],
-      "review_note": "市地方志与文旅景区名录核对芭蕉园1号湖广会馆，高德精确。时段复核：渝中区公共服务条目核对会馆开放、停售；活动按经营方当期公告"
+      "review_note": "市地方志与文旅景区名录核对芭蕉园1号湖广会馆，高德精确。时段复核：渝中区公共服务条目核对会馆开放、停售；活动按经营方当期公告",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510896.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_ifs_chongqing_retail",
@@ -9737,6 +9917,7 @@
         "aliases_en": [],
         "address_zh": "庆云路1号",
         "address_en": "1 Qingyun Road, Liangjiang New Area, Chongqing, China",
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9813,7 +9994,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "九龙仓自有投资物业及项目资料确认独立商场和营业主体，高德商场点位核对通过。单独酒店资料及未证实外语服务移除"
+      "review_note": "九龙仓自有投资物业及项目资料确认独立商场和营业主体，高德商场点位核对通过。单独酒店资料及未证实外语服务移除",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.wharfholdings.com/storage/fm/PresentationAndOther/2018-08/post-demerger-wharf-presentation.pdf"
+        }
+      ]
     },
     {
       "id": "pl_cq_jiahe_xiabu_store",
@@ -10272,6 +10459,7 @@
         ],
         "address_zh": "重庆市渝中区邹容路、民族路、民权路交汇处",
         "address_en": "Junction of Zourong, Minzu and Minquan roads, Yuzhong District, Chongqing",
+        "address_source": null,
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10515,6 +10703,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区新华路222号",
         "address_en": "222 Xin Hua Road, Yuzhong District, Chongqing, China 400010",
+        "address_source": "map",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10607,7 +10796,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪官网核对新华路222号、英语服务和自营房价档，高德精确"
+      "review_note": "万豪官网核对新华路222号、英语服务和自营房价档，高德精确",
+      "address_evidence": [
+        {
+          "number": "222",
+          "amap_id": "B001790EYW"
+        }
+      ]
     },
     {
       "id": "pl_cq_jindaoxia",
@@ -12287,6 +12482,7 @@
         ],
         "address_zh": "重庆市渝中区李子坝正街观景平台",
         "address_en": "Liziba train viewing platform, Liziba Main Street, Yuzhong, Chongqing",
+        "address_source": null,
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12389,6 +12585,7 @@
         "aliases_en": [],
         "address_zh": "重庆市南岸区南滨路东水门长江大桥南侧龙门浩老街",
         "address_en": "Longmenhao Old Street, south of Dongshuimen Bridge on Nanbin Road, Nan’an, Chongqing",
+        "address_source": null,
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12400,8 +12597,7 @@
         "official_url": null,
         "sources": [
           "https://www.cqna.gov.cn/zjna/nbl/zbnb/nbzjxm/202210/t20221018_11197006.html",
-          "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html",
-          "https://www.cqna.gov.cn/bm/qcgj/sy/dt_59966/202503/t20250317_14411210.html"
+          "https://wap.cq.gov.cn/ywdt/bmts/202408/t20240816_13513731.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -12807,6 +13003,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区罗汉寺街罗汉寺",
         "address_en": "Luohan Temple, Luohansi Street, Yuzhong, Chongqing",
+        "address_source": null,
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13431,6 +13628,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区八一路168号",
         "address_en": "168 Bayi Road, Yuzhong District, Chongqing, China 400010",
+        "address_source": "map",
         "district_zh": "渝中区",
         "nearest_metro": {
           "station_zh": "较场口",
@@ -13451,8 +13649,7 @@
           "https://www.marriott.com/en-us/destinations/china/chongqing.mi",
           "https://www.marriott.com/en-us/hotels/ckgox-moxy-chongqing/overview/",
           "https://help.marriott.com/s/article/Article-24483",
-          "https://www.marriott.com.cn/hotels/ckgox-moxy-chongqing/overview/",
-          "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
+          "https://www.marriott.com.cn/hotels/ckgox-moxy-chongqing/overview/"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -13529,7 +13726,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪自营费率和英文单店资料核对住宿与外宾依据，高德复查匹配八一路168号酒店"
+      "review_note": "万豪自营费率和英文单店资料核对住宿与外宾依据，高德复查匹配八一路168号酒店",
+      "address_evidence": [
+        {
+          "number": "168",
+          "amap_id": "B0KGHC3XAK"
+        }
+      ]
     },
     {
       "id": "pl_cq_mudong",
@@ -13692,6 +13895,7 @@
         "aliases_en": [],
         "address_zh": "重庆市南岸区江南大道9号",
         "address_en": "9 Jiangnan Avenue, Nan’an District, Chongqing, China 400060",
+        "address_source": "map",
         "district_zh": "南岸区",
         "nearest_metro": {
           "station_zh": "工贸",
@@ -13773,7 +13977,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "9",
+          "amap_id": "B0M61SFUM9"
+        }
+      ]
     },
     {
       "id": "pl_cq_nanbinlu",
@@ -13883,6 +14093,7 @@
         "aliases_en": [],
         "address_zh": "重庆市南岸区烟雨路9号",
         "address_en": "9 Yan Yu Road, Nan’an District, Chongqing, China 400060",
+        "address_source": "map",
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13975,7 +14186,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪英文单店核对南岸烟雨路9号和外宾依据，官方价档匹配，高德精确"
+      "review_note": "万豪英文单店核对南岸烟雨路9号和外宾依据，官方价档匹配，高德精确",
+      "address_evidence": [
+        {
+          "number": "9",
+          "amap_id": "B0FFFWEFEB"
+        }
+      ]
     },
     {
       "id": "pl_cq_nanchuan_laostreet_douhua",
@@ -14362,6 +14579,7 @@
         "aliases_en": [],
         "address_zh": "庆云路1号重庆尼依格罗酒店",
         "address_en": "Level 62, Tower 1, Chongqing IFS, 1 Qingyun Road, Liangjiang New Area, Chongqing, China 400023",
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14416,7 +14634,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "经营方单店核对托斯卡纳菜单、午晚餐时段、外卡及位置。时段复核：重庆尼依格罗官网核对欣厨午餐和晚餐，时段属于单店"
+      "review_note": "经营方单店核对托斯卡纳菜单、午晚餐时段、外卡及位置。时段复核：重庆尼依格罗官网核对欣厨午餐和晚餐，时段属于单店",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.niccolohotels.com/en/niccolo-chongqing/dining/niccolo-kitchen"
+        }
+      ]
     },
     {
       "id": "pl_cq_ning_tangyuan",
@@ -15297,6 +15521,7 @@
         "aliases_en": [],
         "address_zh": "接圣街8号",
         "address_en": "8 Jiesheng Street, Yuzhong District, Chongqing, China",
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": {
           "station_zh": "朝天门",
@@ -15379,7 +15604,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "凯德商场项目页和重庆市建设公示核对朝天门来福士商业主体及到访点；外语服务未确认"
+      "review_note": "凯德商场项目页和重庆市建设公示核对朝天门来福士商业主体及到访点；外语服务未确认",
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.capitaland.com/sg/en/lease/businesspark-industrial-logistics/campaign/global-property-listing/retail/raffles-city-chongqing.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_renmin_dalitang",
@@ -15398,6 +15629,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区人民路173号",
         "address_en": "173 Renmin Road, Yuzhong, Chongqing",
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15497,7 +15729,13 @@
           "kind": "manual"
         }
       ],
-      "review_note": "市政府确认人民路173号的大礼堂和广场，复查高德精确命中大礼堂主体。时段复核：市政府明确礼堂参观及最后入场；没有把礼堂时间用于外侧公共广场"
+      "review_note": "市政府确认人民路173号的大礼堂和广场，复查高德精确命中大礼堂主体。时段复核：市政府明确礼堂参观及最后入场；没有把礼堂时间用于外侧公共广场",
+      "address_evidence": [
+        {
+          "number": "173",
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982334.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_robins_grill_cq",
@@ -15514,6 +15752,7 @@
         "aliases_en": [],
         "address_zh": "金沙门路66号重庆丽晶酒店2楼",
         "address_en": "Level 2, Regent Chongqing, 66 Jinshamen Road, Liangjiang New District, Chongqing, China 400021",
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15591,7 +15830,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "丽晶直接餐厅页与高德核对金沙门路66号酒店二楼牛排与铁板烧餐厅。时段复核：洲际酒店集团餐饮页核对本门店各餐段及最后点单"
+      "review_note": "丽晶直接餐厅页与高德核对金沙门路66号酒店二楼牛排与铁板烧餐厅。时段复核：洲际酒店集团餐饮页核对本门店各餐段及最后点单",
+      "address_evidence": [
+        {
+          "number": "66",
+          "url": "https://www.ihg.com/regent/hotels/us/en/chongqing/ckgrh/hoteldetail"
+        }
+      ]
     },
     {
       "id": "pl_cq_rongchang_folding_fans",
@@ -15825,10 +16070,12 @@
           "三峡博物馆"
         ],
         "aliases_en": [
-          "Three Gorges Museum"
+          "Three Gorges Museum",
+          "Chongqing China Three Gorges Museum"
         ],
         "address_zh": "重庆市渝中区人民路236号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15932,9 +16179,21 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q10872783",
           "kind": "manual"
+        },
+        {
+          "alias": "Chongqing China Three Gorges Museum",
+          "lang": "en",
+          "url": "https://www.3gmuseum.cn/web/column/col5009448.html",
+          "kind": "official"
         }
       ],
-      "review_note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放。时段复核：市政府最新指南与馆方英文须知核对主馆时段；按馆方取消预约公告凭有效证件入馆"
+      "review_note": "重庆市政府及文旅委核对三峡博物馆的人民路236号主馆与对公众开放。时段复核：市政府最新指南与馆方英文须知核对主馆时段；按馆方取消预约公告凭有效证件入馆",
+      "address_evidence": [
+        {
+          "number": "236",
+          "url": "https://www.cq.gov.cn/zjcq/cycq/jplyxl/dsy/dsjp/202608/t20260826_15982331.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_sanxia_chuanshuo_nanan",
@@ -16077,6 +16336,7 @@
         "aliases_en": [],
         "address_zh": "重庆市江北区观音桥洋河一路星光68广场二期B区L1层总服务台区域",
         "address_en": "Main service desk area, Level 1, Zone B, Phase 2, Starlight 68, Guanyinqiao, Chongqing",
+        "address_source": null,
         "district_zh": "江北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16157,6 +16417,7 @@
         "aliases_en": [],
         "address_zh": "重庆市九龙坡区杨家坪西郊路29号附4号",
         "address_en": "Unit 4, 29 West Jiaochang Road, Yangjiaping, Jiulongpo, Chongqing",
+        "address_source": "official",
         "district_zh": "九龙坡区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16231,7 +16492,17 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "29",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/737/745/index_124.htm"
+        },
+        {
+          "number": "4",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/737/745/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_cq_service_124b3845bbe3",
@@ -16248,6 +16519,7 @@
         "aliases_en": [],
         "address_zh": "重庆市南岸区南坪西路29号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16331,7 +16603,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "29",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/737/746/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_cq_service_133af9a72bc0",
@@ -16348,6 +16626,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区中山三路182号附1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16415,7 +16694,17 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "182",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm"
+        },
+        {
+          "number": "1",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_cq_service_29c654cb798d",
@@ -16524,6 +16813,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝中区民族路104号",
         "address_en": "104 Minzu Road, Yuzhong, Chongqing",
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16606,7 +16896,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "104",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/737/741/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_cq_service_41b0368f21a2",
@@ -16722,6 +17018,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝北区江北国际机场 T3A 1层国际到达区 T3A-L1GT01",
         "address_en": null,
+        "address_source": null,
         "district_zh": "渝北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17102,6 +17399,7 @@
         "aliases_en": [],
         "address_zh": "重庆市渝北区江北国际机场 T3A 4层出发大厅 T3A-L443",
         "address_en": null,
+        "address_source": null,
         "district_zh": "渝北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17742,6 +18040,7 @@
         "aliases_en": [],
         "address_zh": "渝中区民族路177号中国工商银行重庆解放碑支行",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17821,7 +18120,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "177",
+          "url": "https://rlsbj.cq.gov.cn/bmfw/ywml/202506/t20250618_14722273.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_service_d9c66db4e222",
@@ -18063,6 +18368,7 @@
         ],
         "address_zh": "重庆市渝中区山城巷（金汤街一带）",
         "address_en": "Shancheng Alley, around Jintang Street, Yuzhong, Chongqing",
+        "address_source": null,
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18185,6 +18491,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -18288,6 +18595,7 @@
         "aliases_en": [],
         "address_zh": "重庆市南岸区南滨路78号",
         "address_en": "78 Nanbin Road, Nan'an District, Chongqing",
+        "address_source": "map",
         "district_zh": "南岸区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18379,7 +18687,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "万豪单店与自营目录核对南滨路78号、外宾依据和价格档，高德精确"
+      "review_note": "万豪单店与自营目录核对南滨路78号、外宾依据和价格档，高德精确",
+      "address_evidence": [
+        {
+          "number": "78",
+          "amap_id": "B001785FH4"
+        }
+      ]
     },
     {
       "id": "pl_cq_shi_diwei",
@@ -18531,6 +18845,7 @@
         ],
         "address_zh": "重庆市渝中区中兴路十八梯传统风貌区",
         "address_en": "Shibati Historic District, Zhongxing Road, Yuzhong, Chongqing",
+        "address_source": null,
         "district_zh": "渝中区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18883,6 +19198,7 @@
         "aliases_en": [],
         "address_zh": "红锦大道89号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18961,7 +19277,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "两江新区商务主管部门和商圈公示核对商场本体，门店自有地址与高德红锦大道89号一致；外语服务留空"
+      "review_note": "两江新区商务主管部门和商圈公示核对商场本体，门店自有地址与高德红锦大道89号一致；外语服务留空",
+      "address_evidence": [
+        {
+          "number": "89",
+          "url": "https://www.lecreuset.com.cn/stores.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_small_yutuo_rice",
@@ -19336,6 +19658,7 @@
         "aliases_en": [],
         "address_zh": "重庆市两江新区湖彩路118号",
         "address_en": "118 Hucai Road, Liangjiang New Area, Chongqing",
+        "address_source": "official",
         "district_zh": "两江新区",
         "nearest_metro": {
           "station_zh": "重光",
@@ -19356,8 +19679,7 @@
           "https://www.cq.gov.cn/ywdt/zwhd/qxdt/202604/t20260430_15647790.html",
           "https://scjgj.cq.gov.cn/zz/ljxq/zwgk/fdzdgknr_146781/xzxk_146787/xzspjg/sp/202607/t20260707_15804899.html",
           "https://webfile.hkland.com/assets/financial-reports-and-results/2024/en/ar2023.pdf",
-          "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202401/t20240124_12859925.html",
-          "https://www.cq.gov.cn/ywdt/bmts/202607/t20260708_15806324.html"
+          "https://www.cq.gov.cn/zwgk/zfxxgkzl/fdzdgknr/zdxm/dtxx/202401/t20240124_12859925.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -19422,7 +19744,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "香港置地自有资料、重庆市政府及市监部门核对光环购物公园、湖彩路门牌和沐光森林；外语服务留空"
+      "review_note": "香港置地自有资料、重庆市政府及市监部门核对光环购物公园、湖彩路门牌和沐光森林；外语服务留空",
+      "address_evidence": [
+        {
+          "number": "118",
+          "url": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgfw/tcsfbz/202104/t20210428_9226913_wap.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_tiangui_douhua_fuling",
@@ -19576,6 +19904,7 @@
         "aliases_en": [],
         "address_zh": "长江二路174号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "渝中区",
         "nearest_metro": {
           "station_zh": "石油路",
@@ -19592,7 +19921,7 @@
         "official_url": "https://www.longfor.com/space/operations.html",
         "sources": [
           "https://www.longfor.com/space/operations.html",
-          "https://zfcxjw.cq.gov.cn/zwxx_166/gsgg/202201/P020220126659119065139.pdf"
+          "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgfw/tcsfbz/202003/t20200304_5578204.html"
         ],
         "checked_on": "2026-12-02",
         "confidence": "medium",
@@ -19657,7 +19986,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "龙湖商业运营方及住建部门核对大坪时代天街和到访地址；保留高德同名商场，外语服务留空"
+      "review_note": "龙湖商业运营方及住建部门核对大坪时代天街和到访地址；保留高德同名商场，外语服务留空",
+      "address_evidence": [
+        {
+          "number": "174",
+          "url": "https://fzggw.cq.gov.cn/zwgk/zfxxgkml/jgxx/jgfw/tcsfbz/202003/t20200304_5578204.html"
+        }
+      ]
     },
     {
       "id": "pl_cq_tongliang_bowuguan",
@@ -19933,6 +20268,7 @@
         "aliases_en": [],
         "address_zh": "重庆市万州区高铁大道万州北站",
         "address_en": "Wanzhou North Railway Station, Gaotie Avenue, Wanzhou District, Chongqing",
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -20442,6 +20778,7 @@
         "aliases_en": [],
         "address_zh": "重庆市万州区机场路万州五桥机场",
         "address_en": "Wanzhou Wuqiao Airport, Jichang Road, Wanzhou District, Chongqing",
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,

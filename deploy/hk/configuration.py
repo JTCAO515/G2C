@@ -71,7 +71,21 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 LIO_SWITCHES=frozenset({
     'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON','CJ_LIO_TASKS',
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
-    'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_MEMORY_GUARD'})
+    'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_MEMORY_GUARD',
+    'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE',
+    # #2436: the Lab answer prompt v-71470e56 (worker; opened with DeepSeek, JT 12-07).
+    'CJ_LIO_PROMPT_V2',
+    # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
+    'CJ_LIO_TARGETED_MAX',
+    # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
+    'CJ_LIO_FACT_BLOCKS'})
+# #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
+# only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
+# the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
+FORMAL_SIGNIN_API=frozenset({'CJ_FORMAL_SIGNIN_METHODS'})
+FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADMISSION','CJ_FORMAL_SIGNIN_ALLOWLIST_JSON',
+    'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
+    'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -86,7 +100,12 @@ PERF_SWITCHES_API=frozenset({
     'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
     'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER',
     # #2239: the API sends an empty pg_notify with each committed delivery (no migration).
-    'CJ_MESSAGE_DELIVERY_NOTIFY'})
+    'CJ_MESSAGE_DELIVERY_NOTIFY',
+    # #2229 / #1729 c-1 (#2462): skip the planning-intake model call for surely-generic questions (account list in the
+    # _SUBJECTS_JSON; the _LATER sub-switch only acts while the account switch is on). Hong Kong has carried
+    # CJ_LIO_SKIP_INTAKE and its list in common.env since 12-03, so these are perf switches, never LIO_SWITCHES
+    # (#2466 put them there, which refused start-up while common.env carries them).
+    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
 PERF_SWITCHES_WORKER=frozenset({
     'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
@@ -95,7 +114,28 @@ PERF_SWITCHES_WORKER=frozenset({
     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
     'CJ_GUARD_AMAP_OPEN_SECONDS',
     # #2239: the idle worker LISTENs for those notifications (30 s fallback scan kept).
-    'CJ_WORKER_DELIVERY_NOTIFY'})
+    'CJ_WORKER_DELIVERY_NOTIFY',
+    # #2229 / #1729 c-1: see PERF_SWITCHES_API (common.env carries them in Hong Kong).
+    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
+# Names Hong Kong's common.env carries or may carry: what secret_setup.py writes, CJ_HOT_SWITCHES, four names set by hand, and every key the
+# operator script s-common-flag.sh may set (its ALLOWED table, coord/notes/s-step61-scripts). common.env reaches both
+# containers as an env_file, so none of these may be in a set the loader refuses when already in os.environ
+# (LIO_SWITCHES, the secret names and the other optional keys): that would stop api or worker from starting. Add a
+# name here before it is first written to common.env.
+COMMON_ENV_NAMES=frozenset({
+    'CJ_ENV','CJ_DEPLOY_TARGET','CJ_M4_SYNTHETIC_ONLY','CJ_TRIAL_VALID_UNTIL','CJ_SUPABASE_CA_FILE','CJ_DEPLOY_CONTROL',
+    'CJ_DEPLOY_HEARTBEAT','CJ_BETA_SUBJECTS_JSON','CJ_BETA_SIGNING_PUBLIC_B64','CJ_BETA_RECOVERY_PUBLIC_B64',
+    'CJ_BETA_RUN_CONTEXT_JSON','CJ_HOT_SWITCHES',
+    # Also in Hong Kong's common.env (C9 read the names, not the values, 12-07); written there by hand before these tools.
+    'CJ_BETA_ASSEMBLY_SUBJECTS_JSON','CJ_BETA_DB_TARGET','CJ_BETA_DEMO_SUBJECTS_JSON','CJ_LOCAL_NEEDS_PROFILE',
+    'CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER','CJ_API_MAX_INFLIGHT','CJ_API_PROCESSES','CJ_BACKUP_ONLINE',
+    'CJ_BETA_DB_POOL_LARGE','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
+    'CJ_CACHE_MIGRATION_VERSIONS','CJ_EXTERNAL_CACHE','CJ_LIO_FIXED_PARTIAL_SAVE','CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON',
+    'CJ_LIO_MEMORY_EXTRACT_GATE','CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON','CJ_LIO_MEMORY_PREFILTER','CJ_LIO_PERF_STREAM',
+    'CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_LIO_PROMPT_TEMPLATE','CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON',
+    'CJ_LIO_TIMELINE_STATUS','CJ_LIO_TRIP_FACTS','CJ_LIO_USER_MAX_PENDING','CJ_MESSAGE_DELIVERY_NOTIFY',
+    'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
+    'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY'})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -103,10 +143,10 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
-                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS
+                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER
                   if role=='worker' and file=='worker' else set())
         perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
         allowed=names|optional|perf
@@ -521,7 +561,7 @@ def assembly_cleanup(database):
     key_id='hk-beta-assembly'
     inventory=('business/message','business/usage','business/memory-authoritative','business/trip-authoritative',
         'business/needs-current-planning','business/feedback-private-actions','business/cleanup-metadata',
-        'business/memory-management-actions','business/service-requests','business/service-sessions','business/service-staff-audit','checkpoints/run','memory-derived',*TARGETS,'external-processing')
+        'business/memory-management-actions','business/service-requests','business/service-sessions','business/service-staff-audit','business/signin-identities','checkpoints/run','memory-derived',*TARGETS,'external-processing')
     config=Configuration({key_id:decoded('CJ_BETA_CLEANUP_B64',length=32)},key_id,3600,inventory,
         Path(__file__).resolve().parents[2]/'backend/storage-registry.json',extra_hooks=account_hooks,control_records=True)
     local=local_database_target()

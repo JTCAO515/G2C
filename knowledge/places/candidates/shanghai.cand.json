@@ -369,7 +369,7 @@
     {
       "id": "pl_sh_boli_bowuguan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_boli_bowuguan",
         "city": "shanghai",
@@ -412,7 +412,8 @@
         "intro_long_zh": "在上海玻璃博物馆看材料怎样成形。可同时留意工艺过程和玻璃作品对颜色、光线的利用。",
         "intro_long_en": "See how glass is shaped and used at the Shanghai Museum of Glass. Look for both the making processes and the ways artists use color, reflections and transparency.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -431,7 +432,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "685",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_botemanlisi",
@@ -584,7 +591,7 @@
     {
       "id": "pl_sh_changfeng_gongyuan",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_changfeng_gongyuan",
         "city": "shanghai",
@@ -627,7 +634,8 @@
         "intro_long_zh": "普陀水边园路适合放松散步。可只走公共园路。水族馆另有自己的入场安排。",
         "intro_long_en": "Paths around the water make a relaxed walk in Putuo. Stay on the public paths for a short visit. Check the separate aquarium arrangements if needed.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -646,7 +654,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "189",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_changfengwanyi",
@@ -845,7 +859,7 @@
     {
       "id": "pl_sh_chengshi_guihua",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_chengshi_guihua",
         "city": "shanghai",
@@ -895,7 +909,8 @@
         "intro_long_zh": "用城市模型对照走过的上海街区。可先找外滩和陆家嘴的位置，再观察不同方向的城区结构。",
         "intro_long_en": "Find familiar neighborhoods at Shanghai's planning exhibition hall. Locate the Bund and Lujiazui first, then compare these parts of the city with the wider street network.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -946,12 +961,18 @@
           "url": "https://www.wikidata.org/wiki/Q713922",
           "kind": "published_traditional"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "100",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        }
       ]
     },
     {
       "id": "pl_sh_chenshan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_chenshan",
         "city": "shanghai",
@@ -998,7 +1019,8 @@
         "intro_long_zh": "在辰山植物园看旧采石地与园景。可把矿坑花园和其他植物展区搭配，看园艺如何利用原来的地形。",
         "intro_long_en": "See how Chenshan Botanical Garden reuses a former quarry. Pair the quarry garden with another collection to see how the landscaping responds to the site's different levels.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -1030,6 +1052,12 @@
           "lang": "en",
           "url": "https://www.wikidata.org/wiki/Q894641",
           "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "3888",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
         }
       ]
     },
@@ -1298,7 +1326,7 @@
     {
       "id": "pl_sh_dangdai_yishu",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_dangdai_yishu",
         "city": "shanghai",
@@ -1343,7 +1371,8 @@
         "intro_long_zh": "在改造的电厂空间看当代艺术。留意展览怎样利用挑高的工业建筑，参观项目以当前展讯为准。",
         "intro_long_en": "See contemporary art in a former power station. Notice how installations use the tall industrial interior, and check the current exhibitions before visiting.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -1369,6 +1398,12 @@
           "lang": "en",
           "url": "https://english.shanghai.gov.cn/en-FirstStores/20251126/eceaf1169f0a4fc08b92b7de6dbc48e0.html",
           "kind": "manual"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "678",
+          "url": "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
         }
       ]
     },
@@ -1570,7 +1605,7 @@
     {
       "id": "pl_sh_dianying_bowuguan",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_dianying_bowuguan",
         "city": "shanghai",
@@ -1613,7 +1648,8 @@
         "intro_long_zh": "服装、片段和设备串起电影制作过程。从展厅中选自己熟悉的片种或年代开始看。",
         "intro_long_en": "Costumes, footage and equipment introduce filmmaking. Start with a genre or period you recognize and follow it through the galleries.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -1632,7 +1668,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "595",
+          "url": "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_dishinileyuan",
@@ -1750,7 +1792,7 @@
     {
       "id": "pl_sh_dongfang_mingzhu",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_dongfang_mingzhu",
         "city": "shanghai",
@@ -1810,7 +1852,8 @@
         "intro_long_zh": "从东方明珠的球形观景层看上海。从江对岸先认出塔的轮廓，再到陆家嘴用高处视角辨认河道。",
         "intro_long_en": "See Shanghai from the Oriental Pearl Tower's round decks. Spot the tower's spheres from across the river first, then use the higher view to trace the Huangpu's bends.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -1920,6 +1963,12 @@
           "lang": "en",
           "url": "https://www.trip.com/travel-guide/attraction/shanghai/oriental-pearl-radio-and-television-tower-75627",
           "kind": "ticketing"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://whlyj.sh.gov.cn/5ajjq/20191008/0022-29706.html"
         }
       ]
     },
@@ -2133,7 +2182,7 @@
     {
       "id": "pl_sh_dongwuyuan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_dongwuyuan",
         "city": "shanghai",
@@ -2180,7 +2229,8 @@
         "intro_long_zh": "按动物展区规划上海动物园步行。园区路程可以自己掌握，先选重点再看相邻展区。",
         "intro_long_en": "Choose a few animal habitats at Shanghai Zoo. Group nearby enclosures into a route that suits the time and walking pace of your group.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -2218,6 +2268,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q3182046",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "2381",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
         }
       ]
     },
@@ -2463,6 +2519,7 @@
         "aliases_en": [],
         "address_zh": "上海市长宁区愚园路699号严家花园外的公共人行道（步行起点）",
         "address_en": "Public sidewalk by Yan’s Garden, 699 Yuyuan Road, Changning, Shanghai",
+        "address_source": "official",
         "district_zh": "长宁区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2529,7 +2586,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "699",
+          "url": "https://www.meet-in-shanghai.net/cn/news/this-23km-wutong-road-hides-a-movie-easter-egg-at-every-step-273038/"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_era_circus_shanghai",
@@ -2546,6 +2609,7 @@
         "aliases_en": [],
         "address_zh": "共和新路2266号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2631,7 +2695,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2266",
+          "url": "https://whlyj.sh.gov.cn/jyjc/20250924/65721fbdbbf0423fa4fdec4a7c86e1c6.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_haishang_incense_workshop",
@@ -2648,6 +2718,7 @@
         "aliases_en": [],
         "address_zh": "七宝老街竹行弄3号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "闵行区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2729,7 +2800,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3",
+          "url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_huangpu_shiliupu_night_boat",
@@ -2751,6 +2828,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区中山东二路551号十六铺旅游码头2号码头",
         "address_en": "Shiliupu Pier 2, 551 Zhongshan East Second Road, Huangpu, Shanghai",
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2834,7 +2912,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "551",
+          "url": "https://www.meet-in-shanghai.net/cn/huangpu-river-cruise-terminal/pier-2-of-the-16shop-tourist-pier-713698/"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_huidong_gourd_carving",
@@ -2949,6 +3033,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区豫园商城九曲桥中心",
         "address_en": null,
+        "address_source": null,
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3138,6 +3223,7 @@
         "aliases_en": [],
         "address_zh": "七宝镇北西街95号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "闵行区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3219,7 +3305,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "95",
+          "url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_shanghai_film_park_new_world",
@@ -3337,6 +3429,7 @@
         "aliases_en": [],
         "address_zh": "宝山区沪太路2751号尊木汇园区内",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "宝山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3420,7 +3513,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2751",
+          "url": "https://www.shanghai.gov.cn/nw17239/20260813/58edef2f62f941bc88f78f5c2d8c0bde.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_shcat_family_show",
@@ -3440,6 +3539,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区苗江路800号上海儿童艺术剧场",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3525,7 +3625,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "800",
+          "url": "https://www.shcat.com.cn/zh/programs"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_shenyuan_seasonal_night",
@@ -3636,6 +3742,7 @@
         "aliases_en": [],
         "address_zh": "上海市静安区光复路195号光二仓库外的苏州河步道（起点）",
         "address_en": "Waterfront path outside Guang’er Warehouse, 195 Guangfu Road, Jing’an, Shanghai",
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3719,7 +3826,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "195",
+          "url": "https://www.shanghai.gov.cn/nw17239/20260803/4c25cab1c69d491e8eea748b29d6be23.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_wisdom_bay_heritage_market",
@@ -3837,6 +3950,7 @@
         "aliases_en": [],
         "address_zh": "上海市徐汇区广元路190弄17号2楼",
         "address_en": "2F, No. 17, Lane 190, Guangyuan Road, Xuhui District, Shanghai",
+        "address_source": "map",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3904,7 +4018,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "17",
+          "amap_id": "B0KUO5XVJN"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_yuyuan_garden_night_project",
@@ -4005,6 +4125,7 @@
         "aliases_en": [],
         "address_zh": "鹤翔路40号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "闵行区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4086,7 +4207,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "40",
+          "url": "https://english.shanghai.gov.cn/en-UniqueExperience-travelinshanghai/20251225/68bb5db6b154434fad688114203e876f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_exp_zhujiajiao_tea_boat",
@@ -4206,6 +4333,7 @@
         "aliases_en": [],
         "address_zh": "上海市青浦区朱家角镇北大街208、210、212号",
         "address_en": "208, 210 and 212 North Street, Zhujiajiao, Qingpu, Shanghai",
+        "address_source": "official",
         "district_zh": "青浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4289,12 +4417,18 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "212",
+          "url": "https://www.shqp.gov.cn/tv/wwgj/20211013/893773.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_fengjing",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_fengjing",
         "city": "shanghai",
@@ -4337,7 +4471,8 @@
         "intro_long_zh": "从枫泾石桥走进河边老街。可多过几次桥，比较水面两侧街房与巷口的布局。",
         "intro_long_en": "Cross stone bridges and explore canalside Fengjing. Try more than one crossing to see how the lanes and buildings meet the water on either side.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -4356,7 +4491,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "28",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_fortunate_vegan_wukang_extra",
@@ -4759,6 +4900,7 @@
         "aliases_en": [],
         "address_zh": "中山北路3300号",
         "address_en": "3300 North Zhongshan Road, Putuo District, Shanghai",
+        "address_source": "official",
         "district_zh": "普陀区",
         "nearest_metro": {
           "station_zh": "金沙江路",
@@ -4842,12 +4984,18 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3300",
+          "url": "https://www.shanghai.gov.cn/nw17239/20261109/dfa297c5611c4a22a83dbd713244d914.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_gongqing_senlin",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_gongqing_senlin",
         "city": "shanghai",
@@ -4894,7 +5042,8 @@
         "intro_long_zh": "走进共青森林公园的树林与草地。适合给城区行程留一段慢走时间，可把林间路和草地边连起来。",
         "intro_long_en": "Trade busy streets for woodland paths at Gongqing Forest Park. Link a shaded trail with a stretch beside the lawns for a slower outing within the city.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -4933,6 +5082,12 @@
           "url": "https://www.wikidata.org/wiki/Q3274653",
           "kind": "published_traditional"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "2000",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        }
       ]
     },
     {
@@ -4950,6 +5105,7 @@
         "aliases_en": [],
         "address_zh": "虹桥路1号",
         "address_en": "1 Hongqiao Road, Xuhui District, Shanghai",
+        "address_source": "official",
         "district_zh": "徐汇区",
         "nearest_metro": {
           "station_zh": "徐家汇",
@@ -5033,7 +5189,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.hanglung.com/zh-cn/properties/mainland-properties/shanghai/grand-gateway-66/"
+        }
+      ]
     },
     {
       "id": "pl_sh_green_vege_sh_extra",
@@ -5415,7 +5577,7 @@
     {
       "id": "pl_sh_haiyang_shuizuguan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_haiyang_shuizuguan",
         "city": "shanghai",
@@ -5460,7 +5622,8 @@
         "intro_long_zh": "在陆家嘴看水下隧道和鱼群。可把隧道作为亲子参观的重点，再选几个想看的水域主题展区。",
         "intro_long_en": "Walk beneath fish at the Shanghai Ocean Aquarium. Make the underwater tunnel your family highlight and choose a few aquatic habitats to see along the way.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -5486,6 +5649,12 @@
           "lang": "zh",
           "url": "https://ticket.sh-aquarium.com/BpsWebSale/",
           "kind": "manual"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "1388",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
         }
       ]
     },
@@ -5566,7 +5735,7 @@
     {
       "id": "pl_sh_hanghai_bowuguan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_hanghai_bowuguan",
         "city": "shanghai",
@@ -5609,7 +5778,8 @@
         "intro_long_zh": "从船模和航海器物认识海上交通。按船舶、航行工具等主题挑展，适合对船和航运有兴趣的家庭。",
         "intro_long_en": "Explore ships and navigation at the China Maritime Museum. Choose a theme such as ship design or navigation tools and compare objects as you go.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -5628,7 +5798,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "197",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_hkri_taikoo_hui",
@@ -5645,6 +5821,7 @@
         "aliases_en": [],
         "address_zh": "南京西路789号",
         "address_en": "789 Nanjing Road West, Jing'an District, Shanghai",
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": {
           "station_zh": "南京西路",
@@ -5731,7 +5908,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "789",
+          "url": "https://english.shanghai.gov.cn/en-ShoppingCenters/20231217/03a268a425a94adb8bfe521234f7f1f5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_homeinn_henan_bund_extra",
@@ -6404,6 +6587,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -8143,6 +8327,7 @@
         "aliases_en": [],
         "address_zh": "进贤路130号",
         "address_en": "130 Jinxian Road, Shanghai",
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8212,7 +8397,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "晚市开始时间和市政府英文页有冲突，先清除未经证实的营业时间"
+      "review_note": "晚市开始时间和市政府英文页有冲突，先清除未经证实的营业时间",
+      "address_evidence": [
+        {
+          "number": "130",
+          "url": "https://english.shanghai.gov.cn/en-GlobalTasteinShanghai2026-LocalFlavors/20260509/3cb184e834064f4cbb1af26cfc34dc1e.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_laodatong_jiangxi",
@@ -8740,6 +8931,7 @@
         ],
         "address_zh": "上海市金山区枫泾镇乐缤路999号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "金山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8840,7 +9032,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "按园方补上海市金山区枫泾镇乐缤路999号"
+      "review_note": "按园方补上海市金山区枫泾镇乐缤路999号",
+      "address_evidence": [
+        {
+          "number": "999",
+          "amap_id": "B0JBLMU234"
+        }
+      ]
     },
     {
       "id": "pl_sh_lenbach_xian",
@@ -9042,7 +9240,7 @@
     {
       "id": "pl_sh_long_meishuguan",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_long_meishuguan",
         "city": "shanghai",
@@ -9085,7 +9283,8 @@
         "intro_long_zh": "滨江混凝土馆舍承载轮换艺术展。看展前先查该馆当期开放与展讯，再沿岸步行。",
         "intro_long_en": "A concrete museum by the river houses changing exhibitions. Confirm opening and exhibition information before combining it with a river walk.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -9104,7 +9303,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3398",
+          "url": "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_longhua_susu",
@@ -9500,7 +9705,7 @@
     {
       "id": "pl_sh_luxun_gongyuan",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_luxun_gongyuan",
         "city": "shanghai",
@@ -9510,7 +9715,7 @@
         "name_en": "Lu Xun Park, Shanghai",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": null,
+        "address_zh": "虹口区四川北路2288号",
         "address_en": null,
         "district_zh": "虹口区",
         "nearest_metro": null,
@@ -9523,7 +9728,8 @@
         "official_url": null,
         "sources": [
           "https://ghzyj.sh.gov.cn/cmsres/32/3204f707ae2140a7834cae44ec0ae1b2/cec9365a6bcdccd91f134a14968b1858.pdf",
-          "https://www.shanghai.gov.cn/gwk/search/content/cfa0770c-00d3-4733-ae5a-93ec852c1541"
+          "https://www.shanghai.gov.cn/gwk/search/content/cfa0770c-00d3-4733-ae5a-93ec852c1541",
+          "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
         ],
         "checked_on": "2026-11-28",
         "confidence": "medium",
@@ -9544,7 +9750,8 @@
         "intro_long_zh": "虹口老公园以环水步道串起绿地。走到较开阔的园地可休息，园内场馆开放另查。",
         "intro_long_en": "Paths beside the water connect areas of greenery in Hongkou. Pause in an open part of the park and check separate access for indoor visits.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -9563,7 +9770,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2288",
+          "url": "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_lvbolang_yuyuan_extra",
@@ -10067,7 +10280,7 @@
     {
       "id": "pl_sh_moganshan_chuangyi",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_moganshan_chuangyi",
         "city": "shanghai",
@@ -10115,7 +10328,8 @@
         "intro_long_zh": "在莫干山路旧工业楼里找画廊。可挑几处感兴趣的展览，边走边看工作室如何使用原来的厂房。",
         "intro_long_en": "Browse galleries in former factory buildings at M50. Choose a few spaces from the current listings and notice how the studios occupy the old industrial site.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -10153,6 +10367,12 @@
           "lang": "zh",
           "url": "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html",
           "kind": "discovery"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "50",
+          "url": "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
         }
       ]
     },
@@ -11037,7 +11257,7 @@
     {
       "id": "pl_sh_pudong_meishuguan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_pudong_meishuguan",
         "city": "shanghai",
@@ -11084,7 +11304,8 @@
         "intro_long_zh": "在黄浦江边把展览和城市视野串起来。可先看馆内展览，再从滨江步道看对岸外滩。",
         "intro_long_en": "Pair an exhibition with river views at Museum of Art Pudong. Visit the galleries and then walk along the waterfront for another angle on the Bund.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -11122,6 +11343,12 @@
           "lang": "zh",
           "url": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E6%B5%B7%E6%B5%A6%E6%9D%B1%E7%BE%8E%E8%A1%93%E9%A4%A8?redirect=no",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "2777",
+          "url": "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
         }
       ]
     },
@@ -11437,6 +11664,7 @@
         "aliases_en": [],
         "address_zh": "上海市普陀区澳门路409号",
         "address_en": "409 Aomen Road, Putuo District, Shanghai, China 200060",
+        "address_source": "map",
         "district_zh": "普陀区",
         "nearest_metro": {
           "station_zh": "江宁路",
@@ -11525,7 +11753,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "409",
+          "amap_id": "B0L6L1GXV6"
+        }
+      ]
     },
     {
       "id": "pl_sh_puxiwanyi",
@@ -11542,6 +11776,7 @@
         "aliases_en": [],
         "address_zh": "上海市恒丰路338号",
         "address_en": "338 Hengfeng Road, Shanghai, China 200070",
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": {
           "station_zh": "汉中路",
@@ -11638,7 +11873,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "338",
+          "amap_id": "B00155QBPQ"
+        }
+      ]
     },
     {
       "id": "pl_sh_pvg",
@@ -11655,6 +11896,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -11752,7 +11994,7 @@
     {
       "id": "pl_sh_qibao",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_qibao",
         "city": "shanghai",
@@ -11797,7 +12039,8 @@
         "intro_long_zh": "沿七宝老街看河埠、桥和巷道。可先走上跨河桥，再进两岸较窄的街巷感受水镇尺度。",
         "intro_long_en": "Explore bridges and canal lanes in Qibao Old Town. Start at a river crossing and continue into the narrower streets on either bank.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -11823,6 +12066,12 @@
           "lang": "en",
           "url": "https://www.tripadvisor.com/Attraction_Review-g308272-d1979462-Reviews-Shanghai_Qibao_Town-Shanghai.html",
           "kind": "manual"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "108",
+          "url": "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
         }
       ]
     },
@@ -12319,6 +12568,7 @@
         "aliases_en": [],
         "address_zh": "浦东新区世纪大道8号上海国金中心商场",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12400,7 +12650,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_2a57cbdf84dd",
@@ -12514,6 +12770,7 @@
         "aliases_en": [],
         "address_zh": "黄浦区中山东二路600号BFC外滩金融中心2号楼5层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12595,7 +12852,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "600",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_3c7e52fdc687",
@@ -12614,6 +12877,7 @@
         "aliases_en": [],
         "address_zh": "上海市浦东新区世纪大道1号东方明珠塔1号门游客中心内",
         "address_en": "Tourist Center at Gate 1, Oriental Pearl Tower, 1 Century Avenue, Pudong, Shanghai",
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12676,7 +12940,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_52e597a18b25",
@@ -12693,6 +12963,7 @@
         "aliases_en": [],
         "address_zh": "上海虹桥火车站 B1 到达层东 3 出入口",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12782,6 +13053,7 @@
         "aliases_en": [],
         "address_zh": "静安区南京西路1266号上海恒隆广场B2层HANDSFREE服务柜台",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12863,7 +13135,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1266",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_663f8ab4f99c",
@@ -12880,6 +13158,7 @@
         "aliases_en": [],
         "address_zh": "上海浦东国际机场 T1 国内到达区 6、7 号门之间",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12977,6 +13256,7 @@
         "aliases_en": [],
         "address_zh": "上海市徐汇区广元西路45号188部位",
         "address_en": "Unit 188, 45 West Guangyuan Road, Xuhui District, Shanghai",
+        "address_source": "official",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13058,7 +13338,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "45",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/522/index_124_4.htm"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_79dbd7f375c2",
@@ -13077,6 +13363,7 @@
         "aliases_en": [],
         "address_zh": "浦东新区东育路500弄1—9号前滩太古里",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13158,7 +13445,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "9",
+          "url": "https://shanghai.chinatax.gov.cn/jatax/ztzl/yshj/ldjj/202401/P020240130577191318796.pdf"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_82e1b2c018b5",
@@ -13272,6 +13565,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区旧校场路123号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13334,7 +13628,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "123",
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_a52c04bb7c59",
@@ -13353,6 +13653,7 @@
         "aliases_en": [],
         "address_zh": "静安区南京西路789号兴业太古汇，石门一路288号亦可到达",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "静安区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13434,7 +13735,17 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "789",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        },
+        {
+          "number": "288",
+          "url": "https://shanghai.chinatax.gov.cn/zcfw/zcfgk/jckss/202407/t472732.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_a8370cb306da",
@@ -13645,6 +13956,7 @@
         "aliases_en": [],
         "address_zh": "徐汇区虹桥路1号港汇恒隆广场北座1楼游客服务中心",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13726,7 +14038,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://english.shanghai.gov.cn/en-TaxRefundandDutyFree/20261029/072dd12ff3b545dfb530a19fd8ecded5.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_c37ff9cc9b29",
@@ -13935,6 +14253,7 @@
         "aliases_en": [],
         "address_zh": "上海市黄浦区新开河路16号B1层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14014,7 +14333,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://english.shanghai.gov.cn/en-Individuals-Tourism-Servicecenters/20260813/0e823371f2384a3e9552dacda2bb216f.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_service_ff2cea1367b5",
@@ -14034,6 +14359,7 @@
         "aliases_en": [],
         "address_zh": "上海市徐汇区武康路393甲",
         "address_en": null,
+        "address_source": null,
         "district_zh": "徐汇区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14255,6 +14581,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -14366,6 +14693,7 @@
         "aliases_en": [],
         "address_zh": "浦东新区世纪大道1952号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14464,7 +14792,13 @@
           "kind": "wikidata"
         }
       ],
-      "review_note": "以馆方公告补普通散客持证免预约、周二闭馆和个别展项需预约"
+      "review_note": "以馆方公告补普通散客持证免预约、周二闭馆和个别展项需预约",
+      "address_evidence": [
+        {
+          "number": "1952",
+          "url": "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_shangbo_renmin",
@@ -14483,6 +14817,7 @@
         ],
         "address_zh": "上海市黄浦区人民大道201号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14581,12 +14916,18 @@
           "kind": "manual"
         }
       ],
-      "review_note": "馆方确认专题展至2027-11-14，其他展览在东馆，已更新简介和购票说明"
+      "review_note": "馆方确认专题展至2027-11-14，其他展览在东馆，已更新简介和购票说明",
+      "address_evidence": [
+        {
+          "number": "201",
+          "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/service/visit-west"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_guanfu",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghai_guanfu",
         "city": "shanghai",
@@ -14629,7 +14970,8 @@
         "intro_long_zh": "高层展馆以传统工艺和器物为主题。请认准博物馆入口及票务，可按工艺类别浏览展厅。",
         "intro_long_en": "Traditional crafts and objects are displayed in a tower museum. Check the museum entrance and ticket terms, then browse by craft or material.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -14648,7 +14990,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "501",
+          "url": "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_ifc_retail",
@@ -14665,6 +15013,7 @@
         "aliases_en": [],
         "address_zh": "世纪大道8号",
         "address_en": "8 Century Avenue, Lujiazui, Pudong, Shanghai",
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": {
           "station_zh": "陆家嘴",
@@ -14750,12 +15099,18 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://www.shkp.com/zh-CN/our-business/mainland-and-other-properties/shanghai-ifc"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_keji",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghai_keji",
         "city": "shanghai",
@@ -14801,7 +15156,8 @@
         "intro_long_zh": "浦东科技展馆有多层互动展项。按个人兴趣选展区，热门体验项目查看当天是否需另约。",
         "intro_long_en": "Several floors of interactive science exhibits fill this Pudong museum. Choose exhibits by interest and check whether individual activities need separate reservations.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -14820,12 +15176,18 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2000",
+          "url": "https://whlyj.sh.gov.cn/5ajjq/20191008/0022-29706.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_lishi",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghai_lishi",
         "city": "shanghai",
@@ -14868,7 +15230,8 @@
         "intro_long_zh": "市中心展馆讲述城市形成和生活变化。可以按时间顺序看一部分常设展，再决定是否看专题。",
         "intro_long_en": "A central museum traces how the city developed and changed. Follow a section of the permanent display before choosing any temporary show.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -14887,12 +15250,18 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "325",
+          "url": "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_qiche",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_shanghai_qiche",
         "city": "shanghai",
@@ -14938,7 +15307,8 @@
         "intro_long_zh": "安亭的主题展展示不同年代车辆。留出停车和换乘时间，到馆后按车型或技术路线参观。",
         "intro_long_en": "Vehicles from different eras fill a museum in Anting. Allow for travel to Anting and choose galleries by vehicle type or engineering theme.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -14957,7 +15327,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "7565",
+          "url": "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_shanghai_yingshi",
@@ -15132,6 +15508,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15233,6 +15610,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15334,6 +15712,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -15675,7 +16054,7 @@
     {
       "id": "pl_sh_sheshan_tianwen",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_sheshan_tianwen",
         "city": "shanghai",
@@ -15719,7 +16098,8 @@
         "intro_long_zh": "佘山上的旧天文台展示早期观测历史。上山与入馆分别预留步行时间，留意当天开放安排。",
         "intro_long_en": "A historic Sheshan observatory presents the history of sky observation. Allow time for the uphill walk and check the observatory's opening notices.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": null
       },
       "external_signals": [],
       "location": null,
@@ -16513,6 +16893,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -16856,6 +17237,7 @@
         "aliases_en": [],
         "address_zh": "陆家嘴西路168号",
         "address_en": "168 West Lujiazui Road, Pudong New Area, Shanghai",
+        "address_source": "official",
         "district_zh": "浦东新区",
         "nearest_metro": {
           "station_zh": "陆家嘴",
@@ -16938,7 +17320,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "168",
+          "url": "https://www.shanghai.gov.cn/nw17239/20260813/283e5f83f3654b088130e465229f991b.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_suzhouhe_youchuan",
@@ -17412,7 +17800,7 @@
     {
       "id": "pl_sh_tianzifang",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_tianzifang",
         "city": "shanghai",
@@ -17460,7 +17848,8 @@
         "intro_long_zh": "在田子坊从弄堂穿进小店和工作室。巷子较窄，适合慢走，留意老房子怎样容纳新的店面。",
         "intro_long_en": "Wander through Tianzifang's small lanes and shops. Slow down in the narrower alleys and see how studios and stores fit inside the older buildings.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -17492,6 +17881,12 @@
           "lang": "zh",
           "url": "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html",
           "kind": "discovery"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "210",
+          "url": "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
         }
       ]
     },
@@ -17624,7 +18019,7 @@
     {
       "id": "pl_sh_waitan",
       "source_file": "C1/shanghai.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_waitan",
         "city": "shanghai",
@@ -17644,7 +18039,7 @@
           "Bund (Shanghai)",
           "The Bund (Shanghai)"
         ],
-        "address_zh": null,
+        "address_zh": "黄浦区中山东一路",
         "address_en": null,
         "district_zh": "黄浦区",
         "nearest_metro": null,
@@ -17657,14 +18052,15 @@
         "official_url": null,
         "sources": [
           "https://english.shanghai.gov.cn/en-144-hourtransfer-stayinShanghai/20240104/d25575598d6444e49dc75f7a23b985d2.html",
-          "https://ghzyj.sh.gov.cn/cmsres/32/3204f707ae2140a7834cae44ec0ae1b2/cec9365a6bcdccd91f134a14968b1858.pdf"
+          "https://ghzyj.sh.gov.cn/cmsres/32/3204f707ae2140a7834cae44ec0ae1b2/cec9365a6bcdccd91f134a14968b1858.pdf",
+          "https://www.meet-in-shanghai.net/en/nighttime-culture/bund-sightseeing-area-026252/"
         ],
         "checked_on": "2026-11-27",
         "confidence": "medium",
         "notes": null,
         "subcategory": "landmark",
-        "hours_zh": null,
-        "hours_source": null,
+        "hours_zh": "全天开放",
+        "hours_source": "https://www.meet-in-shanghai.net/en/nighttime-culture/bund-sightseeing-area-026252/",
         "ticket": {
           "booking": null,
           "passport_required": null,
@@ -17678,7 +18074,8 @@
         "intro_long_zh": "沿外滩看浦江两岸的城市轮廓。从黄浦江边对照老楼和陆家嘴高楼，光线变化时两岸的层次也不同。",
         "intro_long_en": "See both sides of the Huangpu River from the Bund. Compare the older masonry buildings behind the promenade with the taller Pudong skyline across the water.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": null
       },
       "external_signals": [],
       "location": null,
@@ -20084,7 +20481,7 @@
     {
       "id": "pl_sh_youzheng_bowuguan",
       "source_file": "C1/shanghai-extra.json",
-      "status": "pending",
+      "status": "accepted",
       "draft": {
         "id": "pl_sh_youzheng_bowuguan",
         "city": "shanghai",
@@ -20130,7 +20527,8 @@
         "intro_long_zh": "老邮政建筑里有器具、邮票和历史展。可以先从桥或街头看大楼，再入内了解邮政运作。",
         "intro_long_en": "A historic post office houses stamps, equipment and exhibitions. Look at the building from the street before exploring how the post office worked.",
         "visit_minutes": null,
-        "best_time_zh": null
+        "best_time_zh": null,
+        "address_source": "official"
       },
       "external_signals": [],
       "location": null,
@@ -20149,7 +20547,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "395",
+          "url": "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_yuanyuan_lippo",
@@ -20406,6 +20810,7 @@
         ],
         "address_zh": "上海市黄浦区福佑路168号（豫园北门）",
         "address_en": "Yu Garden North Gate, 168 Fuyou Road, Huangpu District, Shanghai",
+        "address_source": "official",
         "district_zh": "黄浦区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -20540,7 +20945,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "园方和市府确认散客白天可走福佑路168号北门，已更正中英文到访地址"
+      "review_note": "园方和市府确认散客白天可走福佑路168号北门，已更正中英文到访地址",
+      "address_evidence": [
+        {
+          "number": "168",
+          "url": "https://www.shanghai.gov.cn/huangpu/index.html"
+        }
+      ]
     },
     {
       "id": "pl_sh_yuyuanlu",

@@ -54,7 +54,7 @@ import XCTest
                 XCTAssertTrue(alert.waitForNonExistence(timeout: 5), id)
                 XCTAssertTrue(app.staticTexts["lio.signin.heading"].exists, id)
             } else {
-                alert.buttons["lio.signin.soon.invite"].tap()
+                alert.buttons["lio.signin.soon.invite"].firstMatch.tap()  // iOS 27 lists the alert button twice
             }
         }
         XCTAssertTrue(app.secureTextFields["demo.invite.code"].waitForExistence(timeout: 10))

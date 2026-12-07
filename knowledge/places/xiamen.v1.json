@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "福建省厦门市思明区演武西路186号厦门康莱德酒店",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -73,6 +74,7 @@
       "aliases_en": [],
       "address_zh": "鼓浪屿三明路4号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -133,6 +135,7 @@
       "aliases_en": [],
       "address_zh": "思明区鼓浪屿港后路7号菽庄花园内",
       "address_en": "Inside Shuzhuang Garden, 7 Ganghou Road, Kulangsu",
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -194,6 +197,7 @@
       "aliases_en": [],
       "address_zh": "思明区鹭江道3号和平码头",
       "address_en": "Heping Wharf, 3 Lujiang Road, Siming District",
+      "address_source": "map",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -254,6 +258,7 @@
       "aliases_en": [],
       "address_zh": "思明区中山路217号人民剧场二楼",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -313,6 +318,7 @@
       "aliases_en": [],
       "address_zh": "福建省厦门市湖里区吕岭路忠仑社148号惠和石文化园",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -372,6 +378,7 @@
       "aliases_en": [],
       "address_zh": "湖里区翔云一路121号厦门高崎国际机场",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "湖里区",
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -437,10 +444,16 @@
       "tier": "main",
       "name_zh": "鼓浪屿",
       "name_en": "Kulangsu",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "鼓浪嶼"
+      ],
+      "aliases_en": [
+        "Gulangyu",
+        "Kou-lang-se"
+      ],
       "address_zh": "思明区鼓浪屿，可从三丘田或内厝澳码头登岛",
       "address_en": null,
+      "address_source": null,
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -507,6 +520,7 @@
       "aliases_en": [],
       "address_zh": "思明区中山路22号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -568,6 +582,7 @@
       "aliases_en": [],
       "address_zh": "思明区思明南路493号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -630,9 +645,13 @@
       "name_zh": "胡里山炮台",
       "name_en": "Hulishan Fortress",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Hulishan Fort",
+        "Battery at Hulishan"
+      ],
       "address_zh": "思明区曾厝垵路2号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -698,6 +717,7 @@
       "aliases_en": [],
       "address_zh": "湖里区顶石路6号K11 Select购物艺术中心",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "湖里区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -753,6 +773,7 @@
       "aliases_en": [],
       "address_zh": "思明区鼓浪屿晃岩路62号",
       "address_en": "62 Huangyan Road, Kulangsu, Siming District",
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -815,6 +836,7 @@
       "aliases_en": [],
       "address_zh": "湖里区远航路77号，东渡邮轮母港片区",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "湖里区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -872,6 +894,7 @@
       "aliases_en": [],
       "address_zh": "厦门市思明区公园西路2号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -931,6 +954,7 @@
       "aliases_en": [],
       "address_zh": "思明区台东路168号观音山国际商务中心",
       "address_en": "168 Taidong Road, Siming District, Xiamen",
+      "address_source": "map",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1000,6 +1024,7 @@
       "aliases_en": [],
       "address_zh": "思明区鼓浪屿港后路7号",
       "address_en": "7 Ganghou Road, Kulangsu, Siming District",
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1062,6 +1087,7 @@
       "aliases_en": [],
       "address_zh": "厦门市思明区体育路95号文化艺术中心",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1127,6 +1153,7 @@
       "aliases_en": [],
       "address_zh": "福建省厦门市集美区珩圣路厦门北站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1188,6 +1215,7 @@
       "aliases_en": [],
       "address_zh": "福建省厦门市思明区厦禾路900号厦门站",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1249,6 +1277,7 @@
       "aliases_en": [],
       "address_zh": "福建省厦门市思明区虎园路25号厦门园林植物园西门",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "思明区",
       "nearest_metro": null,
       "foreigner_signals": {

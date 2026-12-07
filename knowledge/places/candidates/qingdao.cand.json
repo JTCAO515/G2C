@@ -15,9 +15,12 @@
         "name_zh": "青岛奥林匹克帆船中心",
         "name_en": "Qingdao Olympic Sailing Center",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Qingdao International Sailing Centre"
+        ],
         "address_zh": "市南区澳门路86号奥帆中心（滨海步道到访参考）",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -105,7 +108,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Qingdao International Sailing Centre",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1252041",
+          "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "86",
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202512/t20251208_10396255.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_aofan_bowuguan",
@@ -220,10 +237,15 @@
         "tier": "main",
         "name_zh": "八大关风景区",
         "name_en": "Badaguan Scenic Area",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "八大关"
+        ],
+        "aliases_en": [
+          "Eight Great Passes"
+        ],
         "address_zh": "市南区武胜关支路10号一带",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -309,7 +331,27 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "八大关",
+          "lang": "zh",
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml",
+          "kind": "official"
+        },
+        {
+          "alias": "Eight Great Passes",
+          "lang": "en",
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521991.shtml",
+          "kind": "official"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "10",
+          "amap_id": "B0214024B4"
+        }
+      ]
     },
     {
       "id": "pl_qd_bakery_1903_dengzhou",
@@ -410,6 +452,7 @@
         "aliases_en": [],
         "address_zh": "市北区李村路芝罘路交叉口（中山路地铁站A口步行约210米）",
         "address_en": null,
+        "address_source": null,
         "district_zh": "市北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -943,6 +986,7 @@
         "aliases_en": [],
         "address_zh": "中山路146号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1018,7 +1062,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "146",
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/8c0b6dea41a34030b8808dcdfb39ce4c"
+        }
+      ]
     },
     {
       "id": "pl_qd_crowne_qingdao_city",
@@ -1145,6 +1195,7 @@
         "aliases_en": [],
         "address_zh": "市北区海泊路35号（街区到访参考）",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市北区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1231,7 +1282,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "35",
+          "url": "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf"
+        }
+      ]
     },
     {
       "id": "pl_qd_dabaodao_jimo_shopping",
@@ -1620,6 +1677,7 @@
         "aliases_en": [],
         "address_zh": "市南区龙山路26号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1697,7 +1755,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "26",
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/jgxx/202112/t20211210_3982147.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_disanhaiyu",
@@ -2232,6 +2296,7 @@
         "aliases_en": [],
         "address_zh": "莱阳路2号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2299,7 +2364,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_exp_qd_brewery_museum_renovation",
@@ -2401,6 +2472,7 @@
         "aliases_en": [],
         "address_zh": "山东省青岛市市北区海泊路35号大鲍岛街区（步行起点）",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2484,7 +2556,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "35",
+          "url": "https://www.qingdao.gov.cn/ywdt/zwzl/ggqsydwgk/jy_208048/ptzxx/qdyxzx/tymy/mypj/202310/P020231025641131912572.pdf"
+        }
+      ]
     },
     {
       "id": "pl_qd_exp_qd_dream_ocean_stage",
@@ -2604,6 +2682,7 @@
         "aliases_en": [],
         "address_zh": "崂山区云岭路5号",
         "address_en": "5 Yunling Road, Laoshan District",
+        "address_source": "official",
         "district_zh": "崂山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2687,7 +2766,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "5",
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_exp_qd_laokuang_play_tea",
@@ -3484,6 +3569,7 @@
         "aliases_en": [],
         "address_zh": "胶州市上合示范区和谐大道1号",
         "address_en": "1 Hexie Avenue, SCO Demonstration Zone, Jiaozhou",
+        "address_source": "official",
         "district_zh": "胶州市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3497,7 +3583,8 @@
         "official_url": "https://www.songcn.com/park/27",
         "sources": [
           "https://www.songcn.com/park/27",
-          "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml"
+          "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml",
+          "https://www.songcn.com/contact"
         ],
         "checked_on": "2026-12-03",
         "confidence": "medium",
@@ -3566,7 +3653,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.songcn.com/contact"
+        }
+      ]
     },
     {
       "id": "pl_qd_exp_qd_sugar_ball_fair",
@@ -3667,6 +3760,7 @@
         "aliases_en": [],
         "address_zh": "山东省青岛市台柳路604号青岛啤酒纯生之旅",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3740,7 +3834,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "604",
+          "amap_id": "B0FFFRRIVY"
+        }
+      ]
     },
     {
       "id": "pl_qd_exp_qd_wanggezhuang_mantou_workshop",
@@ -5131,6 +5231,7 @@
         "aliases_en": [],
         "address_zh": "市南区香港西路48号海天中心海天MALL",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5209,7 +5310,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "48",
+          "url": "https://www.qingdao.gov.cn/ywdt/bmdt/202603/t20260312_10534667.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_haixin_tansuo",
@@ -5226,6 +5333,7 @@
         "aliases_en": [],
         "address_zh": "市南区江西路11号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5311,7 +5419,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "11",
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202609/t20260911_10728230.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_hampton_beach_qd",
@@ -6233,6 +6347,7 @@
         "aliases_en": [],
         "address_zh": "城阳区河套街道慕海路红岛站",
         "address_en": null,
+        "address_source": null,
         "district_zh": "城阳区",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -7022,6 +7137,7 @@
         "aliases_en": [],
         "address_zh": "山东省青岛市胶州市胶东街道青岛胶东国际机场",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -7134,6 +7250,7 @@
         "aliases_en": [],
         "address_zh": "胶东机场综合交通中心地下二层",
         "address_en": null,
+        "address_source": null,
         "district_zh": "胶州市",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -7233,6 +7350,7 @@
         "aliases_en": [],
         "address_zh": "胶州市站前大道胶州北站",
         "address_en": null,
+        "address_source": null,
         "district_zh": "胶州市",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -8798,6 +8916,7 @@
         "aliases_en": [],
         "address_zh": "市南区琴屿路1号",
         "address_en": "1 Qinyu Road, Shinan District",
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8883,7 +9002,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqgy/202009/t20200903_520363.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_lvshi_seafood_noodle_qd",
@@ -10418,6 +10543,7 @@
         "aliases_en": [],
         "address_zh": "西海岸新区泊里镇兴泊路52号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "黄岛区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10479,7 +10605,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "52",
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202602/t20260202_10498377.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_qiaojiyuzhuang_qd",
@@ -10781,6 +10913,7 @@
         "aliases_en": [],
         "address_zh": "崂山区梅岭东路51号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "崂山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10869,7 +11002,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "51",
+          "url": "https://www.qingdaomuseum.cn/service/free"
+        }
+      ]
     },
     {
       "id": "pl_qd_qingdao_dianying",
@@ -11090,6 +11229,7 @@
         "aliases_en": [],
         "address_zh": "市南区莱阳路2号",
         "address_en": "2 Laiyang Road, Shinan District",
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11176,7 +11316,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://www.qingdao.gov.cn/yfqd/qdwl/cjfw/wyqtsjd/202009/t20200910_521986.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_qingdao_jidi",
@@ -11396,6 +11542,7 @@
         "aliases_en": [],
         "address_zh": "山东省青岛市李沧区静乐路1号青岛北站",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -11479,7 +11626,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "amap_id": "B0FFF6PXF2"
+        }
+      ]
     },
     {
       "id": "pl_qd_qingdao_pijiu",
@@ -11600,6 +11753,7 @@
         "aliases_en": [],
         "address_zh": "山东省青岛市市南区泰安路2号青岛站",
         "address_en": null,
+        "address_source": "official",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -11686,7 +11840,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202605/t20260513_10592338.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_qingdao_shan_paotai",
@@ -11906,6 +12066,7 @@
         "aliases_en": [],
         "address_zh": "山东省青岛市黄岛区铁山街道海西三路青岛西站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -12573,6 +12734,7 @@
         "aliases_en": [],
         "address_zh": "青岛市市南区香港中路10号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12639,7 +12801,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "10",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/608/610/index_124_2.htm"
+        }
+      ]
     },
     {
       "id": "pl_qd_service_11ed4f96b594",
@@ -12826,6 +12994,7 @@
         "aliases_en": [],
         "address_zh": "崂山路大河东社区，地铁大河东站A口旁",
         "address_en": null,
+        "address_source": null,
         "district_zh": "崂山区",
         "nearest_metro": {
           "station_zh": "大河东",
@@ -13025,6 +13194,7 @@
         "aliases_en": [],
         "address_zh": "胶东国际机场航站楼一楼国际到达商铺L1L-S_9",
         "address_en": null,
+        "address_source": null,
         "district_zh": "胶州市",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13194,6 +13364,7 @@
         "aliases_en": [],
         "address_zh": "胶州市青岛胶东机场交通中心（GTC）B1层 B1-S-7铺",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16543,6 +16714,7 @@
         "aliases_en": [],
         "address_zh": "山东省青岛市市南区东海西路五四广场",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16849,6 +17021,7 @@
         "aliases_en": [],
         "address_zh": "市南区琴屿路26号",
         "address_en": "26 Qinyu Road, Shinan District",
+        "address_source": "map",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16934,7 +17107,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "26",
+          "amap_id": "B0214069MY"
+        }
+      ]
     },
     {
       "id": "pl_qd_xiaoyushan",
@@ -17144,6 +17323,7 @@
         "aliases_en": [],
         "address_zh": "市南区龙山路16号甲",
         "address_en": "16A Longshan Road, Shinan District",
+        "address_source": "official",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17229,7 +17409,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202601/t20260104_10431978.shtml"
+        }
+      ]
     },
     {
       "id": "pl_qd_yanerdao",
@@ -18029,9 +18215,12 @@
           "栈桥",
           "栈桥景区"
         ],
-        "aliases_en": [],
+        "aliases_en": [
+          "Zhan Qiao"
+        ],
         "address_zh": "市南区太平路12号",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "市南区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18119,7 +18308,21 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Zhan Qiao",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q8070114",
+          "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "12",
+          "amap_id": "B0FFG19SSX"
+        }
+      ]
     },
     {
       "id": "pl_qd_zhongshan_gongyuan",

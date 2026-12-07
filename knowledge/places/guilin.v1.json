@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "阳朔县福利镇镇东街168号阳朔悦榕庄内",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "阳朔县",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -73,6 +74,7 @@
       "aliases_en": [],
       "address_zh": "秀峰区王城路1号",
       "address_en": "1 Wangcheng Road, Xiufeng District",
+      "address_source": "map",
       "district_zh": "秀峰区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -136,6 +138,7 @@
       "aliases_en": [],
       "address_zh": "阳朔县福利镇镇东街168号阳朔悦榕庄前台（集合点）",
       "address_en": "Meet at Banyan Tree Yangshuo reception, 168 Zhendong Street, Fuli",
+      "address_source": "official",
       "district_zh": "阳朔县",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -199,6 +202,7 @@
       "aliases_en": [],
       "address_zh": "广西壮族自治区桂林市灵川县大圩镇桂磨路尽头磨盘山客运港",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -263,6 +267,7 @@
       "aliases_en": [],
       "address_zh": "阳朔县千古情大道桂林千古情景区",
       "address_en": null,
+      "address_source": null,
       "district_zh": "阳朔县",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -320,9 +325,13 @@
       "name_zh": "伏波山景区",
       "name_en": "Fubo Hill",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Fubo Hill Scenic Area",
+        "Fubo Mountain Scenic Area"
+      ],
       "address_zh": "滨江路27号",
       "address_en": "27 Binjiang Road, Guilin",
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -386,6 +395,7 @@
       "aliases_en": [],
       "address_zh": "广西壮族自治区桂林市叠彩区北辰路桂林北站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -447,6 +457,7 @@
       "aliases_en": [],
       "address_zh": "广西壮族自治区桂林市象山区中山南路39号桂林站",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -505,6 +516,7 @@
       "aliases_en": [],
       "address_zh": "广西壮族自治区桂林市灵川县定江镇西站东路桂林西站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -565,6 +577,7 @@
       "aliases_en": [],
       "address_zh": "广西壮族自治区桂林市临桂区两江镇桂林两江国际机场",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -632,6 +645,7 @@
       "aliases_en": [],
       "address_zh": "七星区三里店骖鸾路2号金桂苑",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "七星区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -688,10 +702,19 @@
       "tier": "main",
       "name_zh": "七星景区",
       "name_en": "Seven Star Scenic Area",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "七星景區"
+      ],
+      "aliases_en": [
+        "Qixing Park",
+        "Seven Star Park",
+        "Seven-Star Park",
+        "Qixing Gongyuan",
+        "Qi Xing Park"
+      ],
       "address_zh": "七星区七星路1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "七星区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -757,6 +780,7 @@
       "aliases_en": [],
       "address_zh": "桂林市象山区中山中路2号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "象山区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -817,6 +841,7 @@
       "aliases_en": [],
       "address_zh": "叠彩区环城北二路111号",
       "address_en": "111 Huan Cheng Bei Er Lu, Guilin",
+      "address_source": "map",
       "district_zh": "叠彩区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -883,9 +908,12 @@
       "name_zh": "象鼻山",
       "name_en": "Elephant Trunk Hill",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Elephant Hill"
+      ],
       "address_zh": "广西壮族自治区桂林市象山区民主路1号象鼻山景区",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "象山区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -951,6 +979,7 @@
       "aliases_en": [],
       "address_zh": "广西壮族自治区桂林市阳朔县兴坪镇阳朔站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,

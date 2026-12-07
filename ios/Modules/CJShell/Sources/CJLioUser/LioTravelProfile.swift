@@ -24,6 +24,18 @@ struct LioTravelProfile: Equatable, Sendable {
     var hotel: LioStayHotel?
     /// Food allergies typed on the show cards. Saved memory is on the server and is not read here.
     var dietary: [LioDietaryNeed] = []
+    /// Whether the traveller flies on to a third country (the transit rules depend on it); trip home's answer.
+    var onwardToThirdCountry = false
+    /// #1790: the current plan's places that have a day and a start time, for "time to leave" reminders.
+    var stops: [Stop] = []
+
+    struct Stop: Equatable, Sendable {
+        let day: LioTripDay
+        /// `HH:mm`, local time in China.
+        let time: String
+        let nameZH: String
+        let nameEN: String?
+    }
 
     var lastDay: LioTripDay? {
         guard let arrival, let stayDays else { return nil }
@@ -51,7 +63,23 @@ struct LioTravelProfile: Equatable, Sendable {
         result.nationality = code.isEmpty ? nil : code
         result.hotel = hotel
         result.dietary = (showCard?.foodAllergies ?? []).map(\.dietaryNeed)
+        result.onwardToThirdCountry = profile?.onwardToThirdCountry ?? false
+        result.stops = stops(of: plan, arrival: result.arrival)
         return result
+    }
+
+    /// The plan's places with a date and a start time. A day with no date of its own counts from the plan's start
+    /// day, else from the trip's arrival day; a plan with neither has no stops to remind about.
+    private static func stops(of plan: LioPlanSummary?, arrival: LioTripDay?) -> [Stop] {
+        guard let plan else { return [] }
+        let start = plan.startDate.flatMap(LioTripDay.init) ?? arrival
+        return plan.days.flatMap { day -> [Stop] in
+            guard let date = day.date.flatMap(LioTripDay.init) ?? start?.tripDay(day.number) else { return [] }
+            return day.items.compactMap { item in
+                guard let time = item.startTime.flatMap(LioReminderPlanner.clock) else { return nil }
+                return Stop(day: date, time: time, nameZH: item.label, nameEN: item.labelEN)
+            }
+        }
     }
 
     // MARK: - What each tool fills

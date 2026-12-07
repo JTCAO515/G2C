@@ -9,6 +9,22 @@ public struct LioRedesignGallery: View {
         self.language = language
     }
 
+    /// `--lio-rd-gallery-suggestions [china]`: one row per stage and time of day that `LioToolSuggestions.pick` tells
+    /// apart; `china` keeps the four in China, which fit on one screen.
+    private static func suggestionSamples(inChinaOnly: Bool) -> [(label: String, stage: LioTripStage, hour: Int)] {
+        let samples: [(label: String, stage: LioTripStage, hour: Int)] = [
+            ("before trip", .beforeTrip, 10), ("arrival day", .arrivalDay, 10),
+            ("in China 08:00", .inChina, 8), ("in China 12:00", .inChina, 12),
+            ("in China 15:00", .inChina, 15), ("in China 21:00", .inChina, 21)
+        ]
+        return inChinaOnly ? samples.filter { $0.stage == .inChina } : samples
+    }
+
+    private static func argument(after index: Int) -> String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        return index + 1 < arguments.count ? arguments[index + 1] : nil
+    }
+
     /// `--lio-rd-gallery-wake-frames`: the lion's four frames with the two eye targets outlined, to check that the
     /// targets sit on the eyes in every frame.
     private var wakeFrames: some View {
@@ -63,6 +79,42 @@ public struct LioRedesignGallery: View {
                       let sample = LioArrivalStampCardData.gallerySample {
                 // #2339: the arrival card's sheet with a sample stamp, which otherwise needs a signed-in passport.
                 LioArrivalStampCardSheet(data: sample, language: language)
+            } else if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--lio-rd-gallery-poster"),
+                      let qr = LioShareRenderer.siteQRCode() {
+                // #2341: one poster template at export size, scaled to the screen, on a sample Beijing trip.
+                let arguments = ProcessInfo.processInfo.arguments
+                let name = index + 1 < arguments.count ? arguments[index + 1] : ""
+                GeometryReader { proxy in
+                    let size = LioTheme.Share.poster
+                    let scale = min(proxy.size.width / size.width, proxy.size.height / size.height)
+                    LioTripPoster(data: LioTripPosterData(gallery: language),
+                                  template: LioTripPoster.Template(rawValue: name) ?? .illustrated,
+                                  language: language, qr: qr)
+                        .scaleEffect(scale, anchor: .topLeading)
+                        .frame(width: size.width * scale, height: size.height * scale, alignment: .topLeading)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .background(LioTheme.paper)
+            } else if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--lio-rd-gallery-suggestions") {
+                // #2347, #2377: the "Useful right now" row before the trip and at each time of day in China, with every
+                // tool on (in the app Exchange rates needs a signed-in exchange-rate service to show).
+                ScrollView {
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
+                        ForEach(Self.suggestionSamples(inChinaOnly: Self.argument(after: index) == "china"),
+                                id: \.label) { sample in
+                            Text(verbatim: sample.label).font(.caption.monospaced()).foregroundStyle(LioTheme.inkSecondary)
+                            LioToolSuggestionRow(stage: sample.stage, hour: sample.hour,
+                                                 available: Set(LioTool.allCases), language: language) { _ in }
+                        }
+                    }
+                }
+                .padding(LioTheme.Spacing.md)
+                .background(LioTheme.paper)
+            } else if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--lio-rd-gallery-quote-card") {
+                // #2340: the "Lio says" card's preview on a sample answer that reads as the named pose.
+                let arguments = ProcessInfo.processInfo.arguments
+                let name = index + 1 < arguments.count ? arguments[index + 1] : "wave"
+                LioQuoteCardSheet(text: LioQuoteLion.gallerySample(name, language: language), language: language)
             } else if ProcessInfo.processInfo.arguments.contains("--lio-rd-gallery-wake") {
                 LioWakeCeremonyView(language: language) {}
             }

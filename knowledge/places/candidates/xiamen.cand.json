@@ -1916,6 +1916,7 @@
         "aliases_en": [],
         "address_zh": "福建省厦门市思明区演武西路186号厦门康莱德酒店",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -1999,7 +2000,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "186",
+          "amap_id": "B0FFH2U8I7"
+        }
+      ]
     },
     {
       "id": "pl_xm_exp_xm_bobing_midautumn_game",
@@ -2218,6 +2225,7 @@
         "aliases_en": [],
         "address_zh": "鼓浪屿三明路4号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2299,7 +2307,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "4",
+          "url": "https://www.glyylq.cn/article.php?id=1010"
+        }
+      ]
     },
     {
       "id": "pl_xm_exp_xm_gulangyu_piano_recitals",
@@ -2318,6 +2332,7 @@
         "aliases_en": [],
         "address_zh": "思明区鼓浪屿港后路7号菽庄花园内",
         "address_en": "Inside Shuzhuang Garden, 7 Ganghou Road, Kulangsu",
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2400,7 +2415,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "7",
+          "url": "https://www.glyylq.cn/article.php?id=157"
+        }
+      ]
     },
     {
       "id": "pl_xm_exp_xm_heping_lujiang_night",
@@ -2419,6 +2440,7 @@
         "aliases_en": [],
         "address_zh": "思明区鹭江道3号和平码头",
         "address_en": "Heping Wharf, 3 Lujiang Road, Siming District",
+        "address_source": "map",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2502,7 +2524,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "3",
+          "amap_id": "B02500USLM"
+        }
+      ]
     },
     {
       "id": "pl_xm_exp_xm_hongyanzhuang_puppet",
@@ -2519,6 +2547,7 @@
         "aliases_en": [],
         "address_zh": "思明区中山路217号人民剧场二楼",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2585,7 +2614,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "217",
+          "amap_id": "B0L0THB0HG"
+        }
+      ]
     },
     {
       "id": "pl_xm_exp_xm_huihe_glove_puppet",
@@ -2688,6 +2723,7 @@
         "aliases_en": [],
         "address_zh": "福建省厦门市湖里区吕岭路忠仑社148号惠和石文化园",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2754,7 +2790,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "148",
+          "amap_id": "B025004995"
+        }
+      ]
     },
     {
       "id": "pl_xm_exp_xm_kaiyuan_tea_tables",
@@ -4368,6 +4410,7 @@
         "aliases_en": [],
         "address_zh": "湖里区翔云一路121号厦门高崎国际机场",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "湖里区",
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -4460,7 +4503,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "121",
+          "amap_id": "B0FFFPLSSI"
+        }
+      ]
     },
     {
       "id": "pl_xm_grand_mercure_paragon",
@@ -4581,10 +4630,16 @@
         "tier": "main",
         "name_zh": "鼓浪屿",
         "name_en": "Kulangsu",
-        "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_zh": [
+          "鼓浪嶼"
+        ],
+        "aliases_en": [
+          "Gulangyu",
+          "Kou-lang-se"
+        ],
         "address_zh": "思明区鼓浪屿，可从三丘田或内厝澳码头登岛",
         "address_en": null,
+        "address_source": null,
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4674,7 +4729,27 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "鼓浪嶼",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1025339",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Gulangyu",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1025339",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Kou-lang-se",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q1025339",
+          "kind": "wikidata"
+        }
+      ]
     },
     {
       "id": "pl_xm_gulangyu_waiguo_wenwu",
@@ -5958,6 +6033,7 @@
         "aliases_en": [],
         "address_zh": "思明区中山路22号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6026,7 +6102,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "22",
+          "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/a634f3024bde409cbfcbcee9cda674a6"
+        }
+      ]
     },
     {
       "id": "pl_xm_huaqiao_bowuyuan",
@@ -6043,6 +6125,7 @@
         "aliases_en": [],
         "address_zh": "思明区思明南路493号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6131,7 +6214,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "493",
+          "url": "https://www.fujian.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777612.htm"
+        }
+      ]
     },
     {
       "id": "pl_xm_huli_shiwenhua",
@@ -6247,9 +6336,13 @@
         "name_zh": "胡里山炮台",
         "name_en": "Hulishan Fortress",
         "aliases_zh": [],
-        "aliases_en": [],
+        "aliases_en": [
+          "Hulishan Fort",
+          "Battery at Hulishan"
+        ],
         "address_zh": "思明区曾厝垵路2号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6338,7 +6431,27 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "alias_evidence": [
+        {
+          "alias": "Hulishan Fort",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q15903382",
+          "kind": "wikidata"
+        },
+        {
+          "alias": "Battery at Hulishan",
+          "lang": "en",
+          "url": "https://www.wikidata.org/wiki/Q15903382",
+          "kind": "wikidata"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://zfgb.fujian.gov.cn/117"
+        }
+      ]
     },
     {
       "id": "pl_xm_huweishan",
@@ -7741,6 +7854,7 @@
         "aliases_en": [],
         "address_zh": "湖里区顶石路6号K11 Select购物艺术中心",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "湖里区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7819,7 +7933,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "6",
+          "amap_id": "B0I1NUA4ZX"
+        }
+      ]
     },
     {
       "id": "pl_xm_kaiyuan_tea",
@@ -9966,6 +10086,7 @@
         "aliases_en": [],
         "address_zh": "思明区鼓浪屿晃岩路62号",
         "address_en": "62 Huangyan Road, Kulangsu, Siming District",
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10051,7 +10172,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "62",
+          "url": "https://www.glyylq.cn/article.php?id=158"
+        }
+      ]
     },
     {
       "id": "pl_xm_riyuegu",
@@ -10678,6 +10805,7 @@
         "aliases_en": [],
         "address_zh": "湖里区远航路77号，东渡邮轮母港片区",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "湖里区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -10758,7 +10886,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "77",
+          "url": "https://etp.dfmc.com.cn/jyxx/004002/004002003/20260323/49b0ccaf-fd94-4860-919d-3eadefec6ba7.html"
+        }
+      ]
     },
     {
       "id": "pl_xm_service_1052a4c797b7",
@@ -11633,6 +11767,7 @@
         "aliases_en": [],
         "address_zh": "厦门市思明区公园西路2号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -11715,7 +11850,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://www.bankofchina.com/sourcedb/operations2021/406/586/588/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_xm_service_6f82bdc45b18",
@@ -12870,6 +13011,7 @@
         "aliases_en": [],
         "address_zh": "思明区台东路168号观音山国际商务中心",
         "address_en": "168 Taidong Road, Siming District, Xiamen",
+        "address_source": "map",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12962,7 +13104,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "168",
+          "amap_id": "B0FFGZZIYJ"
+        }
+      ]
     },
     {
       "id": "pl_xm_shanhai_budao",
@@ -14140,6 +14288,7 @@
         "aliases_en": [],
         "address_zh": "思明区鼓浪屿港后路7号",
         "address_en": "7 Ganghou Road, Kulangsu, Siming District",
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14225,7 +14374,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "7",
+          "url": "https://www.glyylq.cn/article.php?id=157"
+        }
+      ]
     },
     {
       "id": "pl_xm_sibei_peanut",
@@ -16698,6 +16853,7 @@
         "aliases_en": [],
         "address_zh": "厦门市思明区体育路95号文化艺术中心",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16786,7 +16942,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "95",
+          "url": "https://www.fj.gov.cn/english/cultureandtravel/attractions/202503/t20250311_6777625.htm"
+        }
+      ]
     },
     {
       "id": "pl_xm_xiamen_daxue",
@@ -17005,6 +17167,7 @@
         "aliases_en": [],
         "address_zh": "福建省厦门市集美区珩圣路厦门北站",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -17106,6 +17269,7 @@
         "aliases_en": [],
         "address_zh": "福建省厦门市思明区厦禾路900号厦门站",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -17190,7 +17354,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "900",
+          "amap_id": "B0250043J1"
+        }
+      ]
     },
     {
       "id": "pl_xm_xiamen_zhiwu",
@@ -17207,6 +17377,7 @@
         "aliases_en": [],
         "address_zh": "福建省厦门市思明区虎园路25号厦门园林植物园西门",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "思明区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17294,7 +17465,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "25",
+          "url": "https://www.xiamenbg.cn/Home/yyzn2"
+        }
+      ]
     },
     {
       "id": "pl_xm_xiamenly_zhenhai",

@@ -45,6 +45,7 @@ class RichPlaceSelectionContextSource(RichProviderContextSource):
 class LioSelectedRichPublisher(LioRichPublisher):
     publication_policy = 'LIO-rich-selection-pipeline.1'
     plan_source_version = PLAN_SOURCE
+    replaces_unkept = True
 
     def __init__(self, original, confirmation, source, check_lio_original, code_checks, *, adjustment_authority=None):
         if type(source) is not RichPlaceSelectionContextSource:

@@ -19,6 +19,13 @@ extension LioTheme {
         static let cityTracking: CGFloat = 8
         static let labelTracking: CGFloat = 2
         static let quoteLeading: CGFloat = 22
+        /// #2341: the walking lion that signs the poster in place of the round portrait.
+        static let signatureLion: CGFloat = 240
+        /// The walking sticker is square with the lion in its middle 53% (alpha bounds x 224…768 of 1024): this much
+        /// clear canvas each side, at 240pt, is pulled back so the lion lines up with the poster's text.
+        static let signatureLionMargin: CGFloat = 52
+        /// #2341: the soft shadow that keeps the day list legible over the tall cover.
+        static let dayListShadow: CGFloat = 10
 
         static func cityFont(_ city: String, enlarged: Bool) -> Font {
             .custom(LioRedesignFont.fontName(for: city), fixedSize: enlarged ? 320 : 200)
@@ -44,10 +51,19 @@ struct LioShareSignature: View {
     var caption: LioTripText = LioShareCopy.plannedWithLio
     /// Off where a full-body lion already stands on the same image: one lion per picture.
     var showsPortrait = true
+    /// #2341: a full-body lion sticker drawn where the round portrait would be; nil keeps the portrait.
+    var lion: String? = nil
 
     var body: some View {
         HStack(spacing: LioTheme.Share.gap) {
-            if showsPortrait { LioPortrait(size: LioTheme.Share.portrait) }
+            if let lion, let image = LioRedesignAssets.image(id: lion) {
+                image.resizable().scaledToFit()
+                    .frame(width: LioTheme.Share.signatureLion, height: LioTheme.Share.signatureLion)
+                    .padding(.horizontal, -LioTheme.Share.signatureLionMargin)
+                    .accessibilityHidden(true)
+            } else if showsPortrait {
+                LioPortrait(size: LioTheme.Share.portrait)
+            }
             VStack(alignment: .leading) {
                 Text(caption.text(language)).font(LioTheme.Share.Role.metadata.font)
                 Text(verbatim: "go2china.space").font(LioTheme.Share.Role.caption.font)
@@ -74,11 +90,13 @@ struct LioTripPoster: View {
     let template: Template
     let language: LioLanguage
     let qr: CGImage
+    /// #2341: the walking lion signs the poster and the illustrated template takes the tall cover.
+    var shareLion = LioShareLion.enabled
 
     private var cover: Image? {
-        guard template == .illustrated, let cityID = data.cityID,
-              let entry = LioRedesignAssets.assets(city: cityID, kind: .cover).first else { return nil }
-        return LioRedesignAssets.image(id: entry.id)
+        guard template == .illustrated,
+              let id = LioPosterLion.coverID(city: data.cityID, prefersTall: shareLion) else { return nil }
+        return LioRedesignAssets.image(id: id)
     }
 
     private var city: String { data.city?.nameZH ?? LioShareCopy.china.zh }
@@ -121,9 +139,12 @@ struct LioTripPoster: View {
                     dayList(limit: 8)
                     dayList(limit: 5)
                 }
+                // The tall cover is busiest mid-height, where neither half of the scrim reaches the day list.
+                .shadow(color: .black.opacity(shareLion && cover != nil ? 0.6 : 0),
+                        radius: shareLion && cover != nil ? LioTheme.Share.dayListShadow : 0)
                 Spacer(minLength: 0)
-                HStack {
-                    LioShareSignature(language: language)
+                HStack(alignment: shareLion ? .bottom : .center) {
+                    LioShareSignature(language: language, lion: shareLion ? LioPosterLion.signatureID : nil)
                     Spacer()
                     Image(decorative: qr, scale: 1)
                         .interpolation(.none)

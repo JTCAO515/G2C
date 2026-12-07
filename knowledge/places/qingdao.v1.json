@@ -10,9 +10,12 @@
       "name_zh": "青岛奥林匹克帆船中心",
       "name_en": "Qingdao Olympic Sailing Center",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Qingdao International Sailing Centre"
+      ],
       "address_zh": "市南区澳门路86号奥帆中心（滨海步道到访参考）",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -73,10 +76,15 @@
       "tier": "main",
       "name_zh": "八大关风景区",
       "name_en": "Badaguan Scenic Area",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "八大关"
+      ],
+      "aliases_en": [
+        "Eight Great Passes"
+      ],
       "address_zh": "市南区武胜关支路10号一带",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -139,6 +147,7 @@
       "aliases_en": [],
       "address_zh": "市北区李村路芝罘路交叉口（中山路地铁站A口步行约210米）",
       "address_en": null,
+      "address_source": null,
       "district_zh": "市北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -198,6 +207,7 @@
       "aliases_en": [],
       "address_zh": "中山路146号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -258,6 +268,7 @@
       "aliases_en": [],
       "address_zh": "市北区海泊路35号（街区到访参考）",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市北区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -321,6 +332,7 @@
       "aliases_en": [],
       "address_zh": "市南区龙山路26号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -383,6 +395,7 @@
       "aliases_en": [],
       "address_zh": "莱阳路2号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -443,6 +456,7 @@
       "aliases_en": [],
       "address_zh": "山东省青岛市市北区海泊路35号大鲍岛街区（步行起点）",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -505,6 +519,7 @@
       "aliases_en": [],
       "address_zh": "崂山区云岭路5号",
       "address_en": "5 Yunling Road, Laoshan District",
+      "address_source": "official",
       "district_zh": "崂山区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -567,6 +582,7 @@
       "aliases_en": [],
       "address_zh": "胶州市上合示范区和谐大道1号",
       "address_en": "1 Hexie Avenue, SCO Demonstration Zone, Jiaozhou",
+      "address_source": "official",
       "district_zh": "胶州市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -580,7 +596,8 @@
       "official_url": "https://www.songcn.com/park/27",
       "sources": [
         "https://www.songcn.com/park/27",
-        "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml"
+        "https://www.qingdao.gov.cn/ywdt/bmdt/202606/t20260626_10644152.shtml",
+        "https://www.songcn.com/contact"
       ],
       "checked_on": "2026-12-03",
       "confidence": "medium",
@@ -626,6 +643,7 @@
       "aliases_en": [],
       "address_zh": "山东省青岛市台柳路604号青岛啤酒纯生之旅",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -684,6 +702,7 @@
       "aliases_en": [],
       "address_zh": "市南区香港西路48号海天中心海天MALL",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -739,6 +758,7 @@
       "aliases_en": [],
       "address_zh": "市南区江西路11号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -801,6 +821,7 @@
       "aliases_en": [],
       "address_zh": "城阳区河套街道慕海路红岛站",
       "address_en": null,
+      "address_source": null,
       "district_zh": "城阳区",
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -858,6 +879,7 @@
       "aliases_en": [],
       "address_zh": "山东省青岛市胶州市胶东街道青岛胶东国际机场",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -930,6 +952,7 @@
       "aliases_en": [],
       "address_zh": "胶东机场综合交通中心地下二层",
       "address_en": null,
+      "address_source": null,
       "district_zh": "胶州市",
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -989,6 +1012,7 @@
       "aliases_en": [],
       "address_zh": "胶州市站前大道胶州北站",
       "address_en": null,
+      "address_source": null,
       "district_zh": "胶州市",
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1050,6 +1074,7 @@
       "aliases_en": [],
       "address_zh": "市南区琴屿路1号",
       "address_en": "1 Qinyu Road, Shinan District",
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1114,6 +1139,7 @@
       "aliases_en": [],
       "address_zh": "西海岸新区泊里镇兴泊路52号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "黄岛区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1168,6 +1194,7 @@
       "aliases_en": [],
       "address_zh": "崂山区梅岭东路51号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "崂山区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1233,6 +1260,7 @@
       "aliases_en": [],
       "address_zh": "市南区莱阳路2号",
       "address_en": "2 Laiyang Road, Shinan District",
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1296,6 +1324,7 @@
       "aliases_en": [],
       "address_zh": "山东省青岛市李沧区静乐路1号青岛北站",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1356,6 +1385,7 @@
       "aliases_en": [],
       "address_zh": "山东省青岛市市南区泰安路2号青岛站",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1419,6 +1449,7 @@
       "aliases_en": [],
       "address_zh": "山东省青岛市黄岛区铁山街道海西三路青岛西站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1479,6 +1510,7 @@
       "aliases_en": [],
       "address_zh": "青岛市市南区香港中路10号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1538,6 +1570,7 @@
       "aliases_en": [],
       "address_zh": "崂山路大河东社区，地铁大河东站A口旁",
       "address_en": null,
+      "address_source": null,
       "district_zh": "崂山区",
       "nearest_metro": {
         "station_zh": "大河东",
@@ -1599,6 +1632,7 @@
       "aliases_en": [],
       "address_zh": "胶东国际机场航站楼一楼国际到达商铺L1L-S_9",
       "address_en": null,
+      "address_source": null,
       "district_zh": "胶州市",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1654,6 +1688,7 @@
       "aliases_en": [],
       "address_zh": "胶州市青岛胶东机场交通中心（GTC）B1层 B1-S-7铺",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1709,6 +1744,7 @@
       "aliases_en": [],
       "address_zh": "山东省青岛市市南区东海西路五四广场",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1773,6 +1809,7 @@
       "aliases_en": [],
       "address_zh": "市南区琴屿路26号",
       "address_en": "26 Qinyu Road, Shinan District",
+      "address_source": "map",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1835,6 +1872,7 @@
       "aliases_en": [],
       "address_zh": "市南区龙山路16号甲",
       "address_en": "16A Longshan Road, Shinan District",
+      "address_source": "official",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1897,9 +1935,12 @@
         "栈桥",
         "栈桥景区"
       ],
-      "aliases_en": [],
+      "aliases_en": [
+        "Zhan Qiao"
+      ],
       "address_zh": "市南区太平路12号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "市南区",
       "nearest_metro": null,
       "foreigner_signals": {

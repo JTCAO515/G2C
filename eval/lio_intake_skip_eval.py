@@ -7,6 +7,11 @@ planning request. Gates:
     skipped messages without a planning / place / tool label == all of them (the report lists them for review)
 The report also gives the skip rate on the packs' generic consult questions: that is the latency the switch can buy.
 
+CJ_LIO_SKIP_INTAKE_LATER (#1729 part 2 / #2316 c-1) also skips a later message. Its gate, assuming the worst case that the
+stored planning context is the empty consultation:
+    later planning turns skipped == 0   (every later turn of a planning conversation in the packs, and every adversarial
+                                         text followed by, or following, a generic question)
+
     python -m eval.lio_intake_skip_eval            # prints the report, exit 1 when a gate fails
 """
 import json
@@ -66,6 +71,52 @@ def corpus():
     return rows
 
 
+GENERIC = ['外国游客在中国怎么用支付宝？', 'Can I pay with my Visa card in China?', '刚到中国怎么上网？Google 和 WhatsApp 能用吗？']
+EMPTY_CONSULT = {'authority': 'none', 'status': 'consult', 'facts': {}, 'nonplanning_message_ids': []}
+
+
+def conversations():
+    """(turns, label, source) for every conversation of two or more messages; label as in `corpus`."""
+    rows = []
+    for case in _load('lio_answer_quality_cases.v1.json')['cases']:
+        label = 'planning' if case['id'].startswith(('plan', 'followup')) else 'consult'
+        rows.append((case['turns'], label, 'answer_quality:' + case['id']))
+    for case in _load('lio_followup_cases.v1.json')['cases']:
+        rows.append((case['turns'], 'consult', 'followup:' + case['id']))
+    for case in _load('lio_national_cases.v1.json')['cases']:
+        for locale, variant in case['variants'].items():
+            rows.append((variant['turns'], 'planning', 'national:' + case['id'] + ':' + locale))
+    for case in _load('lio_calendar_cases.v1.json')['cases']:
+        rows.append(([step['text'] for step in case['steps'] if step.get('kind') == 'message'], 'planning',
+                     'calendar:' + case['id']))
+    for text in ADVERSARIAL:
+        for generic in GENERIC:
+            rows.append(([generic, text], 'planning', 'adversarial-after'))
+            rows.append(([text, generic], 'planning', 'adversarial-before'))
+    return [row for row in rows if len(row[0]) > 1]
+
+
+def run_later():
+    from types import SimpleNamespace
+    from lio_intake_skip import generic_later_question
+    planning = consult = 0
+    skipped_planning, skipped_consult = [], []
+    for turns, label, source in conversations():
+        for index in range(1, len(turns)):
+            seen = [SimpleNamespace(text=text) for text in turns[:index + 1]]
+            skipped = generic_later_question(turns[index], turns=seen, previous=EMPTY_CONSULT)
+            if label == 'planning':
+                planning += 1
+                if skipped:
+                    skipped_planning.append((source, index, turns[index]))
+            else:
+                consult += 1
+                if skipped:
+                    skipped_consult.append((source, index, turns[index]))
+    return dict(later_planning=planning, later_planning_skipped=len(skipped_planning), skipped_later_planning=skipped_planning,
+                later_consult=consult, later_consult_skipped=len(skipped_consult), skipped_later_consult=skipped_consult)
+
+
 def run():
     from lio_intake_skip import generic_first_question
     planning = consult = 0
@@ -92,7 +143,12 @@ def main():
     print('skipped consult questions:')
     for source, text in report['skipped_consult']:
         print('  ', source, '|', text)
-    return 1 if report['planning_skipped'] else 0
+    later = run_later()
+    print(json.dumps({k: v for k, v in later.items() if k != 'skipped_later_consult'}, ensure_ascii=False, indent=1))
+    print('skipped later consult turns:')
+    for source, index, text in later['skipped_later_consult']:
+        print('  ', source, index, '|', text)
+    return 1 if report['planning_skipped'] or later['later_planning_skipped'] else 0
 
 
 if __name__ == '__main__':
