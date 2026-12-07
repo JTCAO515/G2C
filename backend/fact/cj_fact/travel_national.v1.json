@@ -1,0 +1,72 @@
+{
+  "version": "g2c-travel-knowledge.1",
+  "entries": [
+    {
+      "id": "travel.xwk-co-location",
+      "topic": "cross_border_rail_immigration",
+      "title": {
+        "zh": "乘高铁往返香港：出入境手续在西九龙站办",
+        "en": "High-speed train to and from Hong Kong: immigration is handled at West Kowloon"
+      },
+      "text_zh": "乘广深港高铁往返香港，出入境手续都在香港西九龙站办，不在内地出发站办：站内分内地口岸区和香港口岸区，内地的出境或入境检查在内地口岸区进行，香港的检查在香港口岸区进行。去香港时，到站后先在内地口岸区办完内地出境检查；去内地时，进入内地口岸区后办内地入境检查。香港境内行驶或停靠中的列车车厢也算内地口岸区。无法完成内地出境或香港入境手续时，车站工作人员协助旅客乘就近列车返回内地车站。外国人是否需要签证，以官方渠道为准。",
+      "text_en": "On the Guangzhou–Shenzhen–Hong Kong high-speed train, immigration for both sides is handled at Hong Kong West Kowloon Station, not at the mainland departure station. The station has a Mainland Port Area and a Hong Kong Port Area: mainland exit and entry checks take place in the Mainland Port Area and Hong Kong checks in the Hong Kong Port Area. Going to Hong Kong, you complete mainland exit control in the Mainland Port Area after arriving at West Kowloon; going to the mainland, mainland entry control starts once you enter the Mainland Port Area. Train carriages running or stopped inside Hong Kong also count as part of the Mainland Port Area. If you cannot complete mainland exit or Hong Kong entry, station staff help you take the nearest train back to a mainland station. Whether a foreign visitor needs a visa is a matter for the official channels.",
+      "source_urls": [
+        "https://www.gov.cn/xinwen/2017-12/28/content_5251070.htm",
+        "https://kyfw.12306.cn/otn/gonggao/gsgcc.html"
+      ],
+      "checked_on": "2026-12-07",
+      "expires_on": "2027-01-06"
+    },
+    {
+      "id": "travel.departure-tax-refund",
+      "topic": "departure_tax_refund",
+      "title": {
+        "zh": "离境退税：起退金额、时限和办理地点",
+        "en": "Departure tax refund: threshold, time limit and where to claim"
+      },
+      "text_zh": "境外旅客（在中国境内连续居住不超过183天的外国人和港澳台同胞）在备案的退税商店购物，同一天在同一家退税商店购买的退税物品合计达到200元人民币才能申请离境退税（2025年4月26日起；此前是500元）。物品要未启用、未消费，购买日到离境日不超过90天，并由本人随身携带或随行托运出境。办理方式：购物时向商店索取退税申请单和发票；离境时在离境口岸先向海关出示物品、申请单和发票，由海关验核签章；再到口岸隔离区内的退税代理机构凭护照等本人有效证件、签章的申请单和发票领取退税，代理机构可扣除必要的手续费。退税用人民币，现金退税最多2万元，超过2万元用银行转账。部分商店提供“即买即退”，离境时仍要海关验核；退税商店和口岸名单以当地税务部门公告为准。",
+      "text_en": "Overseas visitors (foreigners and Hong Kong, Macao and Taiwan compatriots who have lived in mainland China for no more than 183 consecutive days) can claim a departure tax refund on goods bought at a registered tax-refund shop when they spend RMB 200 or more in a single day at the same shop (since 26 April 2025; it was RMB 500 before). Goods must be unused, you must leave within 90 days of purchase, and you must carry the goods out yourself or as accompanied baggage. How: ask the shop for a tax-refund application form and an invoice; at your departure port, show the goods, form and invoice to Customs for verification and a stamp; then claim the refund from the refund agency inside the port restricted area with your passport or other personal ID, the stamped form and the invoice; the agency may deduct a necessary handling fee. Refunds are paid in RMB: cash up to RMB 20,000, and bank transfer above that. Some shops offer refund on the spot at purchase, and Customs verification at departure is still required; the lists of shops and ports are published by local tax authorities.",
+      "source_urls": [
+        "https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html",
+        "https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html",
+        "https://www.gov.cn/zhengce/202504/content_7021401.htm"
+      ],
+      "checked_on": "2026-12-07",
+      "expires_on": "2027-01-06"
+    },
+    {
+      "id": "travel.rail-luggage",
+      "topic": "rail_luggage",
+      "title": {
+        "zh": "高铁行李：免费重量、尺寸和托运",
+        "en": "High-speed rail luggage: free allowance, size and checked baggage"
+      },
+      "text_zh": "内地动车组：每人免费携带物品重量成人20千克、儿童10千克、外交人员35千克；每件物品长、宽、高之和不超过130厘米，每件重量不超过20千克（普通旅客列车每件不超过160厘米，杆状物品不超过200厘米）。折叠式轮椅和婴儿折叠推车可免费携带，不计入限额。广深港跨境高铁往返香港：同样成人20千克、儿童10千克、外交人员35千克，每件长、宽、高之和不超过130厘米，并且不办理行李托运；超出免费重量的部分按每千克20元收运费。违反规定的物品可能被拒绝进站上车，禁止和限制携带的物品以国家铁路局、公安部公布的目录为准。",
+      "text_en": "Mainland high-speed (EMU) trains: the free carry-on allowance per person is 20 kg for adults, 10 kg for children and 35 kg for diplomats; each item must not exceed 130 cm in length plus width plus height, and 20 kg in weight (on conventional trains each item may be up to 160 cm, rod-shaped items up to 200 cm). Folding wheelchairs and folding baby strollers are carried free and do not count against the allowance. Cross-border high-speed trains to and from Hong Kong: the same 20 kg adult, 10 kg child and 35 kg diplomat allowance and 130 cm per item, with no checked baggage service; weight above the free allowance is charged RMB 20 per kg. Items that break the rules can be refused at the station, and prohibited or restricted items are listed in the notice published by the National Railway Administration and the Ministry of Public Security.",
+      "source_urls": [
+        "https://kyfw.12306.cn/otn/gonggao/luggage.html",
+        "https://kyfw.12306.cn/otn/gonggao/gsgxdp.html",
+        "https://www.highspeed.mtr.com.hk/tc/guide/carriage-of-luggage.html"
+      ],
+      "checked_on": "2026-12-07",
+      "expires_on": "2027-01-06"
+    },
+    {
+      "id": "travel.visa-free-stay-periods",
+      "topic": "visa_free_stay_period",
+      "title": {
+        "zh": "免签停留期怎么算",
+        "en": "How visa-free stay periods are counted"
+      },
+      "text_zh": "来华免签有两项不同的政策，停留期各自计算：单方面免签每次最长30天，自入境次日起算；240小时过境免签最长240小时，自入境次日零时起算，并且只能在规定区域内停留。官方文件没有写这两项的天数可以相加，不要自己叠加；官方对同时符合其他免签政策的人只说“可从其规定”。确需超期停留，要事先办理相应签证，或向公安机关出入境管理机构申请停留证件。谁适用、哪些口岸和最新名单，以国家移民管理局公告为准，出发前也可拨打12367咨询。",
+      "text_en": "China has two separate visa-free policies and each counts its own stay period: the unilateral visa-free policy allows up to 30 days per entry, counted from the day after entry; the 240-hour visa-free transit policy allows up to 240 hours, counted from 00:00 the day after entry, and only within the designated regions. Official documents do not say the two periods can be added together, so do not combine them yourself; for people who also qualify for another visa-free policy the official wording is only that they may follow that policy’s rules. If you need to stay longer, get the appropriate visa in advance or apply to the public security exit-entry administration for a stay permit. Who is eligible, the ports and the current list of countries are set out in National Immigration Administration notices, and you can call 12367 before you travel.",
+      "source_urls": [
+        "https://www.nia.gov.cn/n741440/n741577/c1829757/content.html",
+        "https://se.china-embassy.gov.cn/lstz/202511/t20251110_11750027.htm",
+        "https://www.gov.cn/zhengce/zhengceku/202511/content_7046910.htm"
+      ],
+      "checked_on": "2026-12-07",
+      "expires_on": "2026-12-21"
+    }
+  ]
+}

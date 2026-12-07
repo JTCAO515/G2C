@@ -101,7 +101,8 @@ class RichProfileSource:
         if saved.memory_epoch!=memory.snapshot.epoch:
             raise RuntimeDenied('profile and Memory scope versions differ')
         view=self.contexts.read(worker,binding)
-        profile=restore_context(saved,view.originals,memory,registered_city_terms=view.city_terms)
+        run,keep=self.contexts.memory_source(worker,binding)
+        profile=restore_context(saved,view.originals,run,registered_city_terms=view.city_terms,memory_keep=keep)
         if self.adjustment is None:
             profile.update({fact.key:fact for fact in default_proposals(profile,view.originals[-1])})
         if packed(snapshot(profile,memory_epoch=memory.snapshot.epoch))!=packed(decode(raw)):

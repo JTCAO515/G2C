@@ -20,7 +20,7 @@ _spec.loader.exec_module(validate)
 C1 = {
     'id': 'pl_bj_gugong', 'city': 'beijing', 'category': 'attraction', 'subcategory': 'history', 'tier': 'main',
     'name_zh': '故宫博物院', 'name_en': 'The Palace Museum (Forbidden City)', 'aliases_zh': ['故宫', '紫禁城'],
-    'aliases_en': ['Forbidden City'], 'address_zh': '北京市东城区景山前街4号', 'address_en': None,
+    'aliases_en': ['Forbidden City'], 'address_zh': '北京市东城区景山前街4号', 'address_en': None, 'address_source': 'official',
     'district_zh': '东城区',
     'nearest_metro': {'station_zh': '天安门东', 'station_en': "Tian'anmen East", 'line': '1号线', 'exit': None},
     'hours_zh': '8:30–17:00（旺季），周一闭馆', 'hours_source': 'https://www.dpm.org.cn/tickets.html',
@@ -49,7 +49,7 @@ C7 = {
 C8_HOTEL = {
     'id': 'pl_bj_hotel_demo', 'city': 'beijing', 'category': 'hotel', 'subcategory': 'international_brand',
     'tier': 'main', 'name_zh': '北京示例酒店', 'name_en': 'Beijing Demo Hotel', 'aliases_zh': [], 'aliases_en': [],
-    'address_zh': '北京市朝阳区示例路1号', 'star': 5, 'price_band': '>2000', 'accepts_foreigners': True,
+    'address_zh': '北京市朝阳区示例路1号', 'address_source': 'official', 'star': 5, 'price_band': '>2000', 'accepts_foreigners': True,
     'foreign_service': {'english_front_desk': True, 'foreign_guest_share': None, 'foreign_guest_experience': '长期接待外籍客人',
                         'international_brand': None, 'evidence_zh': '官网英文页列出英文前台。', 'evidence': ['https://www.example-hotel.com.cn/en/']},
     'foreigner_signals': {'english_signage': True, 'foreign_cards': True, 'english_service': True,
@@ -529,7 +529,7 @@ def test_the_app_package_declares_the_copy_once_it_exists():
 def test_new_categories_go_to_the_server_and_require_complete_visitor_information(tmp_path):
     experience = library_entry({
         'id': 'pl_bj_exp', 'city': 'beijing', 'category': 'experience', 'subcategory': 'craft',
-        **{k: C1[k] for k in (*placelib.INTRO, 'address_zh', 'sources', 'checked_on', 'confidence')},
+        **{k: C1[k] for k in (*placelib.INTRO, 'address_zh', 'address_source', 'sources', 'checked_on', 'confidence')},
         'name_zh': '工艺体验', 'name_en': 'Craft Experience', 'booking': 'recommended',
     })
     service = library_entry({
@@ -557,3 +557,35 @@ def test_new_city_coordinate_validation_requires_its_generated_box(monkeypatch):
     spot = library_entry({**C1, 'city': 'xian', 'id': 'pl_xa_demo'})
     with pytest.raises(placelib.Invalid, match='box for xian has not been generated'):
         placelib.check_library_entry(spot, 'xian')
+
+
+@pytest.mark.parametrize('address, expected', [
+    ('北京市东城区景山前街4号', True), ('虹桥路一号', True), ('朝阳公园路6号蓝色港湾', True), ('成都市锦江区水井街19–21号', True),
+    ('北京首都国际机场T2航站楼一层7号门内', False), ('福田区地铁7号线皇岗口岸站', False), ('广州塔码头5号登船口', False),
+    ('东方新天地首层SS02号', False), ('南京市栖霞区南京东站', False), (None, False),
+    ('成都市锦江区新光华街7号航天科技大厦', True), ('西湖街道圣塘景区2号-1', True), ('建设路8号站前广场', True),
+    ('白云机场2号航站楼', False), ('前门西大街正阳市场3号楼', False), ('罗湖站2号出口', False),
+])
+def test_which_addresses_count_as_having_a_door_number(address, expected):
+    assert placelib.has_door_number(address) is expected
+
+
+def test_a_door_number_needs_a_stated_source_level():
+    entry = library_entry(C1)
+    for level in ('official', 'map'):
+        placelib.check_library_entry({**entry, 'address_source': level}, 'beijing')
+    with pytest.raises(placelib.Invalid, match='address_source: address_zh has a door number'):
+        placelib.check_library_entry({**entry, 'address_source': None}, 'beijing')
+    with pytest.raises(placelib.Invalid, match='address_source: one of'):
+        placelib.check_library_entry({**entry, 'address_source': 'amap'}, 'beijing')
+    with pytest.raises(placelib.Invalid, match='matched amap_id'):
+        placelib.check_library_entry({**entry, 'address_source': 'map', 'location': {**entry['location'], 'amap_id': None,
+                                                                                     'method': 'manual'}}, 'beijing')
+
+
+def test_no_source_level_without_a_door_number():
+    entry = {**library_entry(C1), 'address_zh': '北京市东城区景山前街'}
+    placelib.check_library_entry({**entry, 'address_source': None}, 'beijing')
+    with pytest.raises(placelib.Invalid, match='null when address_zh has no door number'):
+        placelib.check_library_entry({**entry, 'address_source': 'official'}, 'beijing')
+

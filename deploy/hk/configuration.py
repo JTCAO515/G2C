@@ -71,7 +71,14 @@ MODEL_SUPPLIER_KEYS=frozenset({'CJ_MODEL_PROVIDER','CJ_DEEPSEEK_API_KEY'})
 LIO_SWITCHES=frozenset({
     'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON','CJ_LIO_TASKS',
     'CJ_LIO_ANSWER_RICH','CJ_LIO_ENTITIES','CJ_LIO_CARDS','CJ_LIO_MEMORY_CONSENT_REQUIRED','CJ_LIO_MEMORY_USED',
-    'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON'})
+    'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_MEMORY_GUARD',
+    'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE',
+    # #2436: the Lab answer prompt v-71470e56 (worker; opened with DeepSeek, JT 12-07).
+    'CJ_LIO_PROMPT_V2',
+    # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
+    'CJ_LIO_TARGETED_MAX',
+    # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
+    'CJ_LIO_FACT_BLOCKS'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -84,14 +91,18 @@ PERF_SWITCHES_API=frozenset({
     'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
     # #2196 later perf switches (#2224 #2225): names only.
     'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
-    'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER'})
+    'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER',
+    # #2239: the API sends an empty pg_notify with each committed delivery (no migration).
+    'CJ_MESSAGE_DELIVERY_NOTIFY'})
 PERF_SWITCHES_WORKER=frozenset({
     'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
     # #2196 later perf switches (#2222 #2226 and this change): names only, still optional and off by default.
     'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
-    'CJ_GUARD_AMAP_OPEN_SECONDS'})
+    'CJ_GUARD_AMAP_OPEN_SECONDS',
+    # #2239: the idle worker LISTENs for those notifications (30 s fallback scan kept).
+    'CJ_WORKER_DELIVERY_NOTIFY'})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):

@@ -356,7 +356,8 @@ struct LioTaxiView: View {
     }
 
     private func message(_ error: Error) -> String {
-        switch error as? LioTaxiFailure {
+        if LioToolOffline.matches(error) { return LioToolOffline.message(language) }
+        return switch error as? LioTaxiFailure {
         case .locationDenied:
             language.text("Location is unavailable. Choose a pickup point.", "无法使用定位，请手动选择起点。")
         case .outOfService:
@@ -463,6 +464,23 @@ private struct LioTaxiPlacePicker: View {
                     .accessibilityIdentifier("lio.taxi.search-field")
                 Button(language.text("Search", "搜索"), action: submit)
                     .disabled(query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearching)
+                // #1789: a place shared from a map or social app; LioSharedPlace reads it before searching.
+                if LioSharedPlace.enabledInBuild {
+                    HStack {
+                        Text(language.text("Shared a place from a map app? Paste it here.", "从地图 App 分享了地点？粘贴到这里。"))
+                            .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
+                        Spacer()
+                        PasteButton(payloadType: String.self) { strings in
+                            Task { @MainActor in
+                                guard let shared = strings.first, !isSearching else { return }
+                                query = shared
+                                submit()
+                            }
+                        }
+                        .labelStyle(.iconOnly)
+                        .accessibilityIdentifier("lio.taxi.paste-share")
+                    }
+                }
                 if isSearching { ProgressView(language.text("Searching…", "正在搜索…")) }
                 if let searchNotice {
                     if LioStateKind.redesignEnabled {
@@ -533,9 +551,21 @@ private struct LioTaxiPlacePicker: View {
     }
 
     private func submit() {
-        // Bias results towards the pickup only when it lies in the chosen city.
-        let bias = near.flatMap { LioTaxiCity.nearest(to: $0) == selectedCity ? $0 : nil }
-        let value = LioTaxiSearchQuery(text: query, city: selectedCity, near: bias, english: language == .english)
+        guard !isSearching else { return }
+        var target = selectedCity, place: LioTaxiPlace.Coordinate?
+        switch LioSharedPlace.enabledInBuild ? LioSharedPlace.read(query) : nil {
+        case .place(let shared)?:
+            query = shared.name
+            if let named = shared.city, named != target { target = named; city = named; storedCity = named.rawValue }
+            place = shared.coordinate
+        case .unreadable(let source)?:
+            searchNotice = SearchNotice(kind: .empty, text: LioSharedPlace.unreadableNotice(source, language: language))
+            return
+        case nil:
+            break
+        }
+        let bias = LioSharedPlace.searchBias(shared: place, pickup: near, city: target)
+        let value = LioTaxiSearchQuery(text: query, city: target, near: bias, english: language == .english)
         guard !value.text.isEmpty, !isSearching else { return }
         submittedQuery = value
     }

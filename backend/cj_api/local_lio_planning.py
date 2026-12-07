@@ -288,6 +288,9 @@ def discuss(worker, binding, state, locale, turns, references, *, day_count=None
                 allowed = False   # no memory is better than unchecked memory; the reply is still made
             current_messages, remembered = lio_plan_memory.shape(current[:-1], allowed)
             current = [*current_messages, current[-1]]
+        else:
+            # #2084: with M-5 off the discussion still gets only memory this account may use (no guidance, no label).
+            current, _ = lio_plan_memory.guarded(worker, binding, current)
         messages = [*current[:-1], *messages]
     if worker.message_context is not None:
         messages = worker.message_context.answer_messages(binding, messages)

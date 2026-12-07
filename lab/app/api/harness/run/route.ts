@@ -1,0 +1,20 @@
+// Harness reports run here, apart from the tick: Vercel Cron calls it every 5 minutes. A report is a few long
+// model calls (analysts in parallel, then the synthesizer), so this function gets the 800 s Pro limit.
+import { isCronOrSignedIn } from '@/lib/auth';
+import { getSettings } from '@/lib/db';
+import { harnessRun } from '@/lib/harness';
+
+export const maxDuration = 800;
+export const dynamic = 'force-dynamic';
+
+async function handle() {
+  if (!(await isCronOrSignedIn())) return Response.json({ error: 'unauthorized' }, { status: 401 });
+  try {
+    return Response.json({ result: await harnessRun(await getSettings()) });
+  } catch (error) {
+    return Response.json({ error: String((error as Error).message ?? error) }, { status: 500 });
+  }
+}
+
+export const GET = handle;
+export const POST = handle;

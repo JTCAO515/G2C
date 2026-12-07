@@ -27,17 +27,20 @@ public struct LioSavedMemoryView: View {
     public var body: some View {
         let listSurface = path.isEmpty ? surface : nil
         NavigationStack(path: $path) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(LioMemoryCopy.pageTitle(language))
-                    .font(LioTheme.display(.largeTitle))
-                    .foregroundStyle(LioTheme.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("lio.memory.title")
-                    .padding(.horizontal, 16)
-                    .padding(.top, 12)
-                    .padding(.bottom, 8)
-                ScrollView {
+            // One scroll view for the whole page, title included, running under the home indicator. Clipped below
+            // a pinned title, it cut the last visible card in two at the bottom safe area, leaving that card's
+            // lower text over a plain background (contrast audit).
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(LioMemoryCopy.pageTitle(language))
+                        .font(LioTheme.display(.largeTitle))
+                        .foregroundStyle(LioTheme.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("lio.memory.title")
+                        .padding(.horizontal, 16)
+                        .padding(.top, 12)
+                        .padding(.bottom, 8)
                     VStack(alignment: .leading, spacing: 20) {
                         switch host.items {
                         case .unconfigured, .loading:
@@ -57,46 +60,20 @@ public struct LioSavedMemoryView: View {
                             ForEach(LioMemoryGrouping.groups(saved) { $0.item.value.command.slot }) { group in
                                 memoryGroup(group)
                             }
+                            if host.hasMore { moreMemories }
+                        }
+                        // Below the cards rather than pinned under the scroll view, where they covered the last card.
+                        if let model = host.erasurePresentation, model.original != nil || !model.originals.isEmpty {
+                            memoryDeletions(busy: model.state.isBusy)
                         }
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 16)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .clipped()
-                .refreshable { await host.loadItems(surface: surface) }
-                if case .loaded = host.items, host.hasMore {
-                    Button {
-                        let current = surface
-                        Task { await host.loadItems(surface: current, more: true) }
-                    } label: {
-                        Text(language.text("More memories", "更多记忆"))
-                            .font(.headline)
-                            .foregroundStyle(LioTheme.ink)
-                            .padding(.horizontal, LioTheme.Spacing.sm)
-                            .frame(minHeight: 44)
-                            .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                }
-                if let model = host.erasurePresentation, model.original != nil || !model.originals.isEmpty {
-                    Button {
-                        deletion = .history
-                    } label: {
-                        Text(language.text("Memory deletions", "记忆删除记录"))
-                            .foregroundStyle(LioTheme.ink)
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                            .contentShape(Rectangle())
-                    }
-                    .disabled(model.state.isBusy)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .refreshable { await host.loadItems(surface: surface) }
             .lioPage()
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
@@ -163,6 +140,35 @@ public struct LioSavedMemoryView: View {
         if case .item(let id) = LioMemoryOpening.target(itemID: requestedItem, loaded: loaded) {
             path = [Data(id.utf8)]
         }
+    }
+
+    private var moreMemories: some View {
+        Button {
+            let current = surface
+            Task { await host.loadItems(surface: current, more: true) }
+        } label: {
+            Text(language.text("More memories", "更多记忆"))
+                .font(.headline)
+                .foregroundStyle(LioTheme.ink)
+                .padding(.horizontal, LioTheme.Spacing.sm)
+                .frame(minHeight: 44)
+                .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func memoryDeletions(busy: Bool) -> some View {
+        Button {
+            deletion = .history
+        } label: {
+            Text(language.text("Memory deletions", "记忆删除记录"))
+                .foregroundStyle(LioTheme.ink)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .disabled(busy)
     }
 
     /// What the page is for, and the note that answers say when they use a memory. Text only.
@@ -371,10 +377,10 @@ private struct LioMemoryRowLabel: View {
                 .font(LioTheme.display(.headline))
                 .frame(maxWidth: .infinity, alignment: .leading)
             if heading != text {
+                // The whole body, at every text size: a cut-off memory is clipped text to VoiceOver users too.
                 Text(text)
                     .font(.subheadline)
                     .foregroundStyle(LioTheme.inkSecondary)
-                    .lineLimit(3)
             }
             Text(summary)
                 .font(.footnote)
@@ -488,8 +494,9 @@ private struct LioSavedMemoryDetail: View {
                     .foregroundStyle(LioTheme.ink)
                     .textCase(nil)
                     .accessibilityAddTraits(.isHeader)
+            } footer: {
+                provenance
             }
-            provenance
         }
         .scrollDismissesKeyboard(.interactively)
         .lioPage()
@@ -518,24 +525,21 @@ private struct LioSavedMemoryDetail: View {
     }
 
     /// Where this memory came from and how answers mention it. Text only; nothing is read from the service.
+    /// A footer under the memory, not rows of their own: as rows low on the page, the Dynamic Type audit
+    /// reported them as only partly scaling (rows pushed below the screen at larger sizes).
     @ViewBuilder private var provenance: some View {
         if draft == nil, case .loaded(let entry) = host.detail, let entry, isSaved(entry) {
-            Section {
-                provenanceLines(entry)
-                    .font(.footnote)
-                    .foregroundStyle(LioTheme.inkSecondary)
-                    .lioRow()
+            VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
+                Text(LioMemoryCopy.summary(recordedAt: entry.item.value.recorded_at,
+                                           longTerm: entry.item.scope == .longTerm, language: language))
+                    .accessibilityIdentifier("lio.memory.detail.source")
+                Text(LioMemoryCopy.usageNote(language))
+                    .accessibilityIdentifier("lio.memory.detail.usage-note")
             }
-        }
-    }
-
-    private func provenanceLines(_ entry: TypedMemoryRead) -> some View {
-        Group {
-            Text(LioMemoryCopy.summary(recordedAt: entry.item.value.recorded_at,
-                                       longTerm: entry.item.scope == .longTerm, language: language))
-                .accessibilityIdentifier("lio.memory.detail.source")
-            Text(LioMemoryCopy.usageNote(language))
-                .accessibilityIdentifier("lio.memory.detail.usage-note")
+            .font(.footnote)
+            .foregroundStyle(LioTheme.inkSecondary)
+            .textCase(nil)
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 

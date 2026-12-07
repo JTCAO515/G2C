@@ -307,6 +307,10 @@ class NationalLioPlanning:
     def readonly_answer_context(self,binding,messages):
         current=PlanningTurn(messages[-1]['content'],datetime.now(ZoneInfo('Asia/Shanghai')).date())
         if standalone_question(current.text):return messages,()
+        # F1 (#2374): a stand-alone travel or payment question keeps none of the earlier plan's words when
+        # CJ_LIO_PRACTICAL_STANDALONE=on; off, the context below is unchanged.
+        from .lio_practical_question import practical_standalone
+        if practical_standalone(current.text):return messages,()
         texts,refs,_=self.context(binding,current,answer_only=True)
         if assistant_context_enabled():
             # W2-2 (#1728): replies to originals already referenced; refs are unchanged.
@@ -361,7 +365,9 @@ class NationalLioPlanning:
             ' (quote only the following original text):\n'+turn.text)for index,turn in enumerate(turns)]
         memory_offset=0
         if worker.memory_run is not None:
-            memory_messages=worker.memory_run.messages(text)
+            # #2084: through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on; off, unchanged.
+            from cj_message.lio_plan_memory import guarded
+            memory_messages=guarded(worker,binding,worker.memory_run.messages(text))[0]
             messages=[*memory_messages[:-1],*messages]
             # Code-owned Memory user slots precede the indexed originals; the
             # model may count them, so source locators are corrected by quote.
