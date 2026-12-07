@@ -16,7 +16,7 @@ from pydantic import ValidationError
 from cj_message.lio_plan_input_schema import PLAN_FIELDS,PlanUnderstanding
 from cj_needs.domain import InvalidInput,decode,validate_fields,money
 from .lio_flat_intake import _observations
-from .lio_national_intake import _current_date_source,_current_date_value,_current_date_anchors,_WEEK_SOURCE,ZONE_LITERAL,fields_for,fixed_sources_complete
+from .lio_national_intake import _current_date_value,_current_date_anchors,_WEEK_SOURCE,ZONE_LITERAL,fields_for,fixed_sources_complete
 from .lio_national_intake import fixed_detail_indexes
 from .lio_sourced_intake import _booking_source
 from .lio_planning_grounding import PlanningTurn

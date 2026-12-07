@@ -88,6 +88,26 @@ class YearSlip(unittest.TestCase):
             with self.subTest(quote=quote, later=True), self.assertRaises(InvalidInput):
                 _current_date_value('2027-01-04', reference, turns)
 
+    def test_other_date_notations_without_and_with_a_year(self):
+        # 27.1.4 names next year itself; 26.12.01 / 2026/12/01 / Jan 4, 25 name a past year: never moved.
+        turns = lambda text: (PlanningTurn(text, DECEMBER),)
+        self.assertEqual(_current_date_value('2026-01-04', [dict(source_index=0, quote='27.1.4')], turns('27.1.4出发去成都')),
+                         '2027-01-04')
+        for quote, written in (('26.12.01', '2025-12-01'), ('2026/12/01', '2025-12-01'), ('Jan 4, 25', '2024-01-04')):
+            with self.subTest(quote=quote), self.assertRaises(InvalidInput):
+                _current_date_value(written, [dict(source_index=0, quote=quote)], turns(quote + ' Chengdu 4 days'))
+
+    def test_a_range_corrects_its_departure_and_logs_it(self):
+        text = '12月30日到1月2日去成都，玩四天'
+        turns = (PlanningTurn(text, DECEMBER),)
+        reference = [dict(source_index=0, quote='12月30日到1月2日')]
+        self.assertEqual(_current_date_value('2026-12-30', reference, turns), '2026-12-30')
+        with self.assertLogs('cj_usage.audit', level='INFO') as logs:
+            self.assertEqual(_current_date_value('2026-01-02', reference, turns, departure=True), '2027-01-02')
+        self.assertEqual(logs.output, ['INFO:cj_usage.audit:LIO_DATE_YEAR_ROLLED departure=True'])
+        with self.assertRaises(InvalidInput):
+            _current_date_value('2027-01-03', reference, turns, departure=True)
+
     def test_slip_rule_alone(self):
         days = [DECEMBER]
         self.assertEqual(_year_slip('2026-01-04', {'2027-01-04'}, days), '2027-01-04')
