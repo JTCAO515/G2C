@@ -9,22 +9,33 @@ test('the five classes of G2C rule v1', () => {
   assert.deepEqual(targetedMaxClasses('Can I pay with Mastercard at the station?', 0), ['payment']);
   assert.deepEqual(targetedMaxClasses('那如果下雨呢，还是去颐和园吗', 2), ['multi_turn']);
   assert.deepEqual(targetedMaxClasses('那如果下雨呢', 1, 'c2-max-v1'), [], 'v1: reasoning words only count from the third traveler turn');
-  assert.deepEqual(targetedMaxClasses('那如果下雨呢', 1), ['multi_turn'], 'v2: from the second');
+  assert.deepEqual(targetedMaxClasses('那如果下雨呢', 1, 'c2-max-v2'), ['multi_turn'], 'v2: from the second');
+  assert.deepEqual(targetedMaxClasses('那如果下雨呢', 1), [], 'v3: back to the third');
   assert.deepEqual(targetedMaxClasses('那如果下雨呢', 0), []);
   assert.deepEqual(targetedMaxClasses('能把长城挪到第三天上午吗', 0), ['rearrange']);
   assert.deepEqual(targetedMaxClasses('能把长城挪到别的地方吗', 0), [], 'a rearrange verb alone is not enough');
   assert.deepEqual(targetedMaxClasses('故宫怎么去', 0), []);
 });
 
+test('v3 drops bare English passport, pay, fee and cash but keeps the Chinese words', () => {
+  assert.deepEqual(targetedMaxClasses('Do I need my passport for the museum?', 0, 'c2-max-v1'), ['entry']);
+  assert.deepEqual(targetedMaxClasses('Do I need my passport for the museum?', 0), []);
+  assert.deepEqual(targetedMaxClasses('Is there a fee, or can I pay cash?', 0, 'c2-max-v1'), ['payment']);
+  assert.deepEqual(targetedMaxClasses('Is there a fee, or can I pay cash?', 0), []);
+  assert.deepEqual(targetedMaxClasses('Can I use WeChat Pay or a credit card?', 0), ['payment']);
+  assert.deepEqual(targetedMaxClasses('Do I need a visa?', 0), ['entry']);
+  assert.deepEqual(targetedMaxClasses('要带护照吗，能付现金吗', 0), ['entry', 'payment']);
+});
+
 test('word boundaries follow Python: a Chinese character is a word character', () => {
   assert.deepEqual(targetedMaxClasses('I need a visa', 0), ['entry']);
   assert.deepEqual(targetedMaxClasses('办visa签', 0), []);
-  assert.deepEqual(targetedMaxClasses('payday loans', 0), []);
+  assert.deepEqual(targetedMaxClasses('payday loans', 0, 'c2-max-v1'), []);
 });
 
 test('a rule trigger matches a question when any traveler turn hits, and parses without scenarios or keywords', () => {
-  const parsed = parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'c2-max-v2' } }, ['practical']);
-  assert.deepEqual(parsed, { when: { rule: 'c2-max-v2' }, text: null, depth: 'high' });
+  const parsed = parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'c2-max-v3' } }, ['practical']);
+  assert.deepEqual(parsed, { when: { rule: 'c2-max-v3' }, text: null, depth: 'high' });
   assert.equal(injectionApplies({ rule: 'c2-max-v1' }, { scenario: 'practical', turns: ['故宫怎么去', '要带护照吗'] }), true);
   assert.equal(injectionApplies({ rule: 'c2-max-v1' }, { scenario: 'practical', turns: ['故宫怎么去'] }), false);
   assert.equal(turnHitsTargetedMax(['故宫怎么去', '要带护照吗'], 0), false);
