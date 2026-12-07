@@ -113,6 +113,20 @@ struct LioNewSignInTests {
         #expect(text.contains(".lioSignInBackButton(language)") && text.contains(".navigationBarBackButtonHidden(true)"))
     }
 
+    /// #1934 items 2 and 3: Google's 10 pt gap; Apple's own system button, which only reports a tap.
+    @Test func providerButtonsFollowTheProvidersRules() throws {
+        #expect(LioSignInChannelLayout.googleGap == 10)
+        let screen = try String(contentsOf: Self.source, encoding: .utf8)
+        #expect(screen.contains("LioAppleIDButton(") && !screen.contains("apple.logo"), "no drawn Apple logo")
+        let apple = try String(contentsOf: Self.shell.appendingPathComponent("Sources/CJLioUser/LioAppleIDButton.swift"),
+                               encoding: .utf8)
+        #expect(apple.contains("ASAuthorizationAppleIDButton(authorizationButtonType: .signIn"))
+        for forbidden in ["ASAuthorizationController", "ASAuthorizationAppleIDProvider", "performRequests", "URLSession",
+                          "URLRequest", "UserDefaults", "Keychain", "nonce"] {
+            #expect(!apple.contains(forbidden), "\(forbidden)")
+        }
+    }
+
     /// The placeholders only show a message: the screen has no networking, no sign-in frameworks and no stored
     /// input of its own.
     @Test func placeholdersSendAndKeepNothing() throws {
