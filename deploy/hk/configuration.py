@@ -74,7 +74,9 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_PLAN_MEMORY','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_MEMORY_GUARD',
     'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE',
     # #2436: the Lab answer prompt v-71470e56 (worker; opened with DeepSeek, JT 12-07).
-    'CJ_LIO_PROMPT_V2'})
+    'CJ_LIO_PROMPT_V2',
+    # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
+    'CJ_LIO_FACT_BLOCKS'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
