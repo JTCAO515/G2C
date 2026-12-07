@@ -194,8 +194,8 @@ enum LioAutosaveCopy {
 
     static func expired(_ l: LioLanguage) -> String { l.text("It’s too late to undo this change.", "这次改动已超过撤销时间。") }
     static func superseded(_ l: LioLanguage) -> String {
-        l.text("The trip has changed since then, so this can’t be undone. You can still edit the trip.",
-               "行程有新改动，无法撤销这次；可在行程里自己删改。")
+        l.text("The trip has changed since then, so this can’t be undone. You can still remove what Lio added from the trip.",
+               "行程有新改动，无法撤销这次；你仍可以在行程里删掉 Lio 加的内容。")
     }
 
     /// A save that created the trip is undone by marking the trip withdrawn, not by restoring a version (ADR-0012,

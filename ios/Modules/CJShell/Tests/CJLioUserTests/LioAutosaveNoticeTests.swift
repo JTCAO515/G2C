@@ -234,7 +234,7 @@ struct LioAutosaveNoticeTests {
         }
         #expect(LioAutosaveCopy.details(saved(.available), .chinese) == ["新增 1 个地点"], "no Undo button and no promise of one")
         #expect(LioAutosaveCopy.details(saved(.expired), .chinese) == ["新增 1 个地点", "这次改动已超过撤销时间。"])
-        #expect(LioAutosaveCopy.details(saved(.superseded), .chinese).last == "行程有新改动，无法撤销这次；可在行程里自己删改。")
+        #expect(LioAutosaveCopy.details(saved(.superseded), .chinese).last == "行程有新改动，无法撤销这次；你仍可以在行程里删掉 Lio 加的内容。")
         #expect(LioAutosaveCopy.details(saved(.undone), .chinese).last == "已撤销")
         #expect(LioAutosaveCopy.details(saved(.unavailable), .chinese) == ["新增 1 个地点"])
         #expect(LioAutosaveCopy.details(receipt(status: .notSaved), .chinese) == ["行程刚有新改动。"])

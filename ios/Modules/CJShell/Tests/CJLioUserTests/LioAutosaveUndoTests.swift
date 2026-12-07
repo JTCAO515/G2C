@@ -245,10 +245,10 @@ struct LioAutosaveUndoTests {
         func note(_ receipt: Receipt, _ phase: Phase?) -> String? { LioAutosaveCopy.undoNote(receipt, phase: phase, .chinese) }
         #expect(note(receipt(), nil) == nil, "available and nothing happened: only the button")
         #expect(note(receipt(), .undone) == "已撤销", "committed, the reading not here yet")
-        #expect(note(receipt(), .superseded) == "行程有新改动，无法撤销这次；可在行程里自己删改。")
+        #expect(note(receipt(), .superseded) == "行程有新改动，无法撤销这次；你仍可以在行程里删掉 Lio 加的内容。")
         #expect(note(receipt(), .expired) == "这次改动已超过撤销时间。")
         #expect(note(receipt(state: .expired), .failed) == "这次改动已超过撤销时间。")
-        #expect(note(receipt(state: .superseded), .undoing) == "行程有新改动，无法撤销这次；可在行程里自己删改。")
+        #expect(note(receipt(state: .superseded), .undoing) == "行程有新改动，无法撤销这次；你仍可以在行程里删掉 Lio 加的内容。")
         #expect(note(receipt(state: .undone), nil) == "已撤销")
         #expect(note(receipt(state: .unavailable), .undone) == nil)
         #expect(LioAutosaveCopy.undoButton(.chinese) == "撤销" && LioAutosaveCopy.undoButton(.english) == "Undo")
