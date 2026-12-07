@@ -210,7 +210,7 @@ def attraction_blocks(question, locale, *, today=None, doc=None):
                 + field('release time', current['release_time']) + field('passport', current['passport']) + closing
                 + field('open on public holidays', current['open_on_public_holidays'])
                 + f"Limits: {limits}. Notes: {notes}. "
-                f"Official channel: {channel['name']['zh' if zh else 'en']} {channel['url']}. Checked on {current['checked_on']}.")
+                f"Official channel: {channel['name']['zh' if zh else 'en']} {channel['url']}. " + _checked([channel['url']], current['checked_on']))
         name = channel['name']['zh' if zh else 'en']
         urls = [channel['url'], *[url for url in current['sources'] if isinstance(url, str) and url != channel['url']]]
         sources = tuple((f"attraction:{current['id']}:{index}", name if index == 0 else f"{name}（{urlsplit(url).hostname}）", url)
@@ -236,6 +236,14 @@ def _official(urls):
     return f" Official sources: {'; '.join(links)}." if links else ''
 
 
+def _checked(urls, checked_on, expires_on=None):
+    """When G2C itself last checked the card's sources. Said as G2C's check: replay fc-2454-1207 (#2454) showed a
+    bare "Checked on <date>" read by the model as a date printed on the official page."""
+    what = 'this source' if len([url for url in urls if url.startswith('https://')]) <= 1 else 'these sources'
+    review = f"; next G2C review by {expires_on}" if expires_on else ''
+    return f"G2C checked {what} on {checked_on}{review}."
+
+
 def business_blocks(question, locale, *, today=None, catalogue=None):
     today = _today(today)
     topics = [topic for topic, pattern in _TOPIC_WORDS if pattern.search(question)]
@@ -250,7 +258,7 @@ def business_blocks(question, locale, *, today=None, catalogue=None):
             if topic == 'visa_channel':
                 body = body + ' ' + _VISA_FREE[0 if zh else 1] + '.'
             text = (f"[{entry['title']['zh' if zh else 'en']}] {body}{_official(entry['source_urls'])} "
-                    f"Checked on {entry['checked_on']}, review by {entry['expires_on']}.")
+                    + _checked(entry['source_urls'], entry['checked_on'], entry['expires_on']))
             sources = tuple((f"business:{entry['id']}:{index}",
                              f"{entry['title']['zh' if zh else 'en']}（{urlsplit(url).hostname}）", url)
                             for index, url in enumerate(entry['source_urls']))
@@ -270,7 +278,7 @@ def travel_blocks(question, locale, *, today=None, catalogue=None):
     for topic in topics:
         for entry in travel.by_topic(catalogue, topic, today=today):
             text = (f"[{entry['title']['zh' if zh else 'en']}] {entry['text_zh' if zh else 'text_en']}"
-                    f"{_official(entry['source_urls'])} Checked on {entry['checked_on']}, review by {entry['expires_on']}.")
+                    f"{_official(entry['source_urls'])} " + _checked(entry['source_urls'], entry['checked_on'], entry['expires_on']))
             sources = tuple((f"travel:{entry['id']}:{index}", f"{entry['title']['zh' if zh else 'en']}（{urlsplit(url).hostname}）", url)
                             for index, url in enumerate(entry['source_urls']))
             blocks.append(FactBlock('travel', entry['id'], text, sources))
