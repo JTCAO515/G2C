@@ -515,3 +515,33 @@ def test_rich_modes_take_no_argument_and_keep_the_pinned_checks():
     readme = (Path(__file__).resolve().parents[2] / 'deploy/release-tools/README.md').read_text()
     assert '`s60-lio-smoke.py $R richpre`' in readme and '`s60-lio-smoke.py $R richpost`' in readme
     assert '`richpost2`' in readme
+
+
+def test_richpost_refuses_when_the_last_richpre_attempt_left_no_output(tmp_path):
+    # an attempt whose ssh died before its stdout was saved must not fall back to an earlier pre
+    latest = smoke_module()['latest_pre']
+    run = 'b-smoke-20261118-76'
+    (tmp_path / (run + '-s60lio12-richpre.stdout')).write_bytes(b'')
+    (tmp_path / (run + '-s60lio12-richpre2-intent.json')).write_bytes(b'{}')
+    with pytest.raises(ValueError):
+        latest(tmp_path, run)
+    (tmp_path / (run + '-s60lio12-richpre2.stdout')).write_bytes(b'')
+    assert latest(tmp_path, run) == tmp_path / (run + '-s60lio12-richpre2.stdout')
+
+
+def test_richpre_is_refused_once_any_richpost_of_the_run_exists(tmp_path):
+    # a pre after a post would read bytes from after the switch, and post would then compare after with after
+    no_pre_after_post = smoke_module()['no_pre_after_post']
+    run = 'b-smoke-20261118-76'
+    no_pre_after_post(tmp_path, run)
+    (tmp_path / ('b-smoke-20261118-77-s60lio12-richpost.stdout')).write_bytes(b'')   # another run
+    no_pre_after_post(tmp_path, run)
+    (tmp_path / (run + '-s60lio12-richpost2-intent.json')).write_bytes(b'{}')
+    with pytest.raises(ValueError):
+        no_pre_after_post(tmp_path, run)
+
+
+def test_main_checks_the_pre_post_order_before_logging_in():
+    assert "if feature.startswith('richpre'):no_pre_after_post(STATE,run)" in SOURCE
+    assert SOURCE.index("no_pre_after_post(STATE,run)") < SOURCE.index("grant=login(")
+    assert SOURCE.index("pre_digest(private(latest_pre(STATE,run)))") < SOURCE.index("grant=login(")
