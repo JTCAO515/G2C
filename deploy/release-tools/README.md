@@ -54,6 +54,7 @@
 | 9 drain | `s-build52-drain.py $R drain $S <新镜像 ID>` | |
 | 10 quick-restore | `s-build52-quick-restore.py $R` | |
 | 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
+| 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` | 接在 s55 后面。期望最后一行 `{"kind":"plan3","status":"PASS","trip_saved":true,"trip_read":true}`：@88 在日历路由规划北京 2 天，时间线报告已存入行程，再用 `GET /v3/lio/trip` 独立读回同一个行程（`trip_readback` 行只有版本、是否同一行程、天数）。FAIL 按冒烟失败处理；结果原样贴进本次发布记录。 |
 
 ### 第 5b 步细则（host-files.py，#2243）
 - **接受文件**：执行单逐个列出差异文件。同步写 `{"from","to"}`，有意保留主机版写 `{"from","keep":true}`；必须正好覆盖全部差异，否则整个拒绝。**涉及隐私的变化**（新的日志落盘、新挂载）先经总控单独确认，没确认就用 keep。
@@ -69,7 +70,7 @@
 - **restore**：只在每个文件仍是 apply 写入的版本、且备份副本 sha256 等于原文件时才动手，否则什么都不写。apply 新建的文件移进备份目录，不删除。报告同样带 `needs`，按上面的办法执行（compose 改回后要 `compose up` 才生效）。发布回滚时一起跑。
 - **apply 报 FAIL**：工具已把动过的文件放回原样，报告里 `restored` 是放回的，`not_restored` 是没放回的。`not_restored` 里的文件按备份目录 `manifest.json` 手工放回：内容用备份副本，权限、属主照 manifest，读回 sha256 等于 `from`；新建的文件移走。restore 报 FAIL 时同样看 `not_restored`；这时报告里没有 `needs`，已放回的文件照上面的生效方式逐项处理（compose 放回后要 `compose up`）。**Caddyfile 在 `not_restored` 里，或 apply、restore 被中途打断时**，先不要 reload 或重启 caddy（磁盘上的文件可能是空的或半截），按备份放回、读回 sha256 后再处理。处理完先跑一次 `diff` 确认状态，再报总控。
 
-s55 之后按需跑 @88 冒烟：`s60-lio-smoke.py $R plan3|plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。
+第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
 
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 

@@ -1,6 +1,6 @@
-# 对外素材草稿：春节贺图、表情包、App Store 截图（#2343）
+# 对外素材：春节贺图、表情包、App Store 截图（#2343）
 
-**状态：草稿，未发布。** 发不发、什么时候发、发到哪里，都由 JT 本人决定。本线不登录任何平台，也不提交、不上传。
+**状态：定稿，未发布。** JT 2026-12-07 回复五项「全部按推荐」：贺图保持现稿、印章用「福」、春节用「举手欢呼」醒狮（元宵小图不做）、表情包先上 iMessage（#2406，M5）、App Store 截图 4 屏全用。发布、上传、提交都由 JT 本人做，本线不登录任何平台。
 
 ## 来源和许可
 
@@ -26,7 +26,7 @@
 
 - 中文文案：新春快乐 / 丁未羊年 · 2027 年 2 月 6 日 / 和 Lio 一起，在中国过个年 / go2china.space
 - 英文文案：Happy Lunar New Year / Year of the Goat · 6 February 2027 / Celebrate it in China with Lio / go2china.space
-- 待 JT 定：文案用哪一句；印章用「福」还是别的字；要不要换成「提灯笼」醒狮（偏元宵节）。
+- 已定（JT 12-07）：文案用上面两句；印章「福」；用「举手欢呼」醒狮。元宵节「提灯笼」小图本次不做。
 
 ## 醒狮表情包草稿
 
@@ -37,6 +37,7 @@
 | 微信表情开放平台 | [`stickers/wechat/main/`](stickers/wechat/main/)（12 张）、[`thumb/`](stickers/wechat/thumb/)（12 张）、[封面](stickers/wechat/cover-240.png)、[图标](stickers/wechat/icon-50.png)、[横幅](stickers/wechat/banner-750x400.png) | 主图 240 × 240，缩略图 120 × 120，封面 240 × 240，图标 50 × 50，横幅 750 × 400；PNG 透明底（横幅除外），每张小于 500 KB |
 | iMessage 贴纸包 | [`stickers/imessage/`](stickers/imessage/)（12 张） | 408 × 408 PNG 透明底，每张小于 500 KB |
 
+- 已定（JT 12-07）：先上 iMessage，做成 App 的贴纸包扩展，见 #2406（M5）；微信放后面。
 - 每个平台的规格是按目前已知的要求整理的。正式提交前，要在平台后台按当时的要求再核一遍；提交由 JT 本人做。
 - 微信表情的「含义」每张不超过 4 个字：你好、想想、找到了、盖章、哎呀、睡了、开吃、出发、拍一张、耶、夜游、下雨了。
 
@@ -55,10 +56,20 @@
 - 6.5 英寸：[`app-store/6.5in/`](app-store/6.5in/)，1284 × 2778，由同一版式等比缩放，再上下各裁几像素。
 - 只放 `tooling/release/app_flags.json` 里 `release.on` 已打开的功能：新版聊天首页、新版行程首页、工具分组。醒狮分享、醒狮状态的开关默认关，不放进截图。
 - 「回酒店」一屏会露出真实酒店的品牌名，所以没用。对话回答、亮卡要点进页面才看得到，本版没有截。
-- 待 JT 定：选哪几屏、标题文案。
-- 样例原来写停留 7 天，日程却是「北京五日」，前后对不上。#2388 已把样例的停留天数改成直接取计划天数（5 天）。本目录的 JPEG 还是修正前截的；等 JT 定了选屏和标题，按定稿只重新出一次图。
+- 已定（JT 12-07）：4 屏都用，顺序和标题按上表；6.9 英寸、6.5 英寸都交。
+- 本目录的 JPEG 是定稿：#2388 修正样例天数（5 天，和「北京五日」一致）之后重截的。JPEG 比同规格 PNG 小，所以交 JPEG。
 
-原始截图（8 张，约 2.7 MB）不进 git，用 [`tools/capture_app_store.sh`](tools/capture_app_store.sh) 重新截。来源是 main `5d003543` 的本地 Debug 构建，构建参数是 `INFOPLIST_PREPROCESSOR_DEFINITIONS="G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"`，模拟器是 iPhone 17 Pro Max，iOS 27.2。每屏的启动参数写在脚本里，状态栏固定为 9:41、满电。用同一个构建重截，截图逐像素相同；再交给 `make_app_store.py`，输出的 JPEG 逐字节相同。
+原始截图（8 张，约 2.7 MB）不进 git，用 [`tools/capture_app_store.sh`](tools/capture_app_store.sh) 重新截。定稿来源是 main `54a84105` 的本地 Debug 构建，构建参数是 `INFOPLIST_PREPROCESSOR_DEFINITIONS="G2C_DEBUG_LOCAL_NETWORK=1 G2C_TOOLS_PREVIEW_PLIST=1"`，模拟器是 iPhone 17 Pro Max，iOS 27.2。每屏的启动参数写在脚本里，状态栏固定为 9:41、满电。用同一个构建重截，截图逐像素相同；再交给 `make_app_store.py`，输出的 JPEG 逐字节相同。
+
+## JT 上传清单（App Store Connect，JT 本人做）
+
+1. 登录 App Store Connect → 「App」→ Go2China → 左侧「iOS App」下选准备提交的版本。
+2. 页面顶部语言选 **English (U.S.)**。在「App 预览和截图」里：
+   1. 选「iPhone 6.9 英寸显示屏」，把 `app-store/6.9in/en/` 的 4 张按 01 → 04 拖进去，顺序要和文件名一致。
+   2. 选「iPhone 6.5 英寸显示屏」，同样拖入 `app-store/6.5in/en/` 的 4 张。
+3. 语言切到 **简体中文**（没有这个语言的话，先在「App 信息」→「本地化」里添加简体中文），用 `6.9in/zh/`、`6.5in/zh/` 重复第 2 步。
+4. 点「存储」。截图里的标题已经画在图上，不用另填文字。截图不单独审核，随版本一起提交。
+5. 只上 iPhone：总控 12-07 定首发不支持 iPad（#2407），首次提审前把工程设备族从 `1,2` 改为 `1`，所以不需要 iPad 截图。上传前先确认 #2407 已完成；如果提审版本还支持 iPad，App Store Connect 会要求 iPad 13 英寸截图，本目录没有。
 
 ## 重新生成
 

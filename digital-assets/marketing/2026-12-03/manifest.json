@@ -1,6 +1,6 @@
 {
-  "asset": "C4 对外素材草稿（#2343）：2027 春节醒狮贺图、醒狮表情包、App Store 截图",
-  "status": "草稿，未发布；发不发、何时发由 JT 本人定",
+  "asset": "C4 对外素材定稿（#2343）：2027 春节醒狮贺图、醒狮表情包、App Store 截图",
+  "status": "定稿，未发布（JT 2026-12-07「全部按推荐」）；上传、提交由 JT 本人做",
   "source": "醒狮均取自随包 assets.v1.json 中 approved_by=JT 2026-12-02 的贴纸（ChatGPT 内置图像生成，2026-12-01）；字体为随包 LioTravelSerifSC-Heavy（Source Han Serif 子集，SIL OFL 1.1）；回纹、底色、圆盘等由 tools/ 下脚本用代码绘制；App Store 截图的画面是本仓库 App 在 iPhone 17 Pro Max 模拟器上的真实截图（本地样例数据），由 tools/capture_app_store.sh 截、tools/make_app_store.py 合成",
   "files": {
     "app-store/6.5in/en/01-chat.jpg": {
@@ -10,14 +10,14 @@
       "height": 2778
     },
     "app-store/6.5in/en/02-before.jpg": {
-      "bytes": 237551,
-      "sha256": "2abe047f8b0ad2ab6c34af8dc2432c455ef4661df3b8f067e462c9fa5e7ad212",
+      "bytes": 237636,
+      "sha256": "7b267d63180d5b456c091dae4b5f1faf9e798a72fd6a09b312fdb90de1aa46f8",
       "width": 1284,
       "height": 2778
     },
     "app-store/6.5in/en/03-china.jpg": {
-      "bytes": 270917,
-      "sha256": "0a3b13dc3a593af271f3631016ba01dd1ad54b3a4bf46c32402b66bd04164e87",
+      "bytes": 270991,
+      "sha256": "a6919d42d1704b93047cfd2a3fc814e2ceea035aa9d1c7432d82466986240355",
       "width": 1284,
       "height": 2778
     },
@@ -34,14 +34,14 @@
       "height": 2778
     },
     "app-store/6.5in/zh/02-before.jpg": {
-      "bytes": 234057,
-      "sha256": "9b19c073d858af76e71b70498025ee558f86f21f9819423773bdeb0bbe71de4d",
+      "bytes": 234323,
+      "sha256": "059a21c4958f77a66083bde49c6385f5ba361318939a360880e34e7b485882bd",
       "width": 1284,
       "height": 2778
     },
     "app-store/6.5in/zh/03-china.jpg": {
-      "bytes": 256829,
-      "sha256": "01fe6d5f3ffccac2999de304ddeb60d35fa283067f21d041a17ba7ace95eddc2",
+      "bytes": 257017,
+      "sha256": "d320c2cd3e36158c3e4c91b0d57534efbe10f07dbf439a7aeb7db0433fdf64e4",
       "width": 1284,
       "height": 2778
     },
@@ -58,14 +58,14 @@
       "height": 2868
     },
     "app-store/6.9in/en/02-before.jpg": {
-      "bytes": 245719,
-      "sha256": "41fc6d183086bb4523e4e3a49e8fcf3af4a1bffea2b0df0ad2b239749dd789be",
+      "bytes": 245888,
+      "sha256": "d5c75c3bacda43d673348db0b2845fa316346216a8922555fd2c07b717edf7ec",
       "width": 1320,
       "height": 2868
     },
     "app-store/6.9in/en/03-china.jpg": {
-      "bytes": 279315,
-      "sha256": "c3f9e6b35be54f999e2203a7203c8991f886fcb6058e6aca8282091c13dcefb4",
+      "bytes": 279642,
+      "sha256": "56c88d86fce67b018da67d05b022986a9fdd117b6dd6d8e0935501b8addaef2e",
       "width": 1320,
       "height": 2868
     },
@@ -82,14 +82,14 @@
       "height": 2868
     },
     "app-store/6.9in/zh/02-before.jpg": {
-      "bytes": 240541,
-      "sha256": "9f03b6ff6d8a5ba626ad5fd99977d556f2af0ced13ad12e508f9f897bdc66211",
+      "bytes": 240676,
+      "sha256": "49bfac8a909a20a324e462b9668e1fa375ae59f2b6f5a938bdd37522144ca745",
       "width": 1320,
       "height": 2868
     },
     "app-store/6.9in/zh/03-china.jpg": {
-      "bytes": 264666,
-      "sha256": "12636412b57c73b6bcbed2430edeee51b5c73b414a8e046059d062e999cd679a",
+      "bytes": 264706,
+      "sha256": "375bb2d97262f0ef5e3cf01ebc57ff3d268b834702af6a3d18853bf12701fe86",
       "width": 1320,
       "height": 2868
     },

@@ -3,8 +3,8 @@
     "format_version": "visitor-entry.3",
     "entry_kind": "fact",
     "topic": "passport_booking",
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-10",
+    "checked_on": "2026-12-07",
+    "expires_on": "2026-12-21",
     "id": "visitor.v3.chengdu.du-fu-thatched-cottage",
     "cities": [
       "chengdu"
@@ -59,8 +59,8 @@
       "https://www.panda.org.cn/cn/service/notice/",
       "https://www.panda.org.cn/en/service/notice/"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-10"
+    "checked_on": "2026-12-07",
+    "expires_on": "2026-12-21"
   },
   {
     "format_version": "visitor-entry.3",
@@ -91,7 +91,7 @@
       "https://www.panda.org.cn/cn/service/notice/",
       "https://www.panda.org.cn/en/service/notice/"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-10"
+    "checked_on": "2026-12-07",
+    "expires_on": "2026-12-21"
   }
 ]
