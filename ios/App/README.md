@@ -116,6 +116,65 @@ CJ_PG_BINDIR='<PG17>/bin' uv run --locked python -B \
   --simulator '<iOS-17.5-UDID>' --output '<external-output-directory>'
 ```
 
+## Formal sign-in, local L1/L0 (#1883)
+
+`check_formal_signin.py` runs Apple, Google and email sign-in once each, then signs
+out from the Me tab, on a simulator. Each case checks the Lio home, a saved
+session and a pool-account subject. After sign-out it checks the sign-in screen
+again and the Keychain session slot. The slot must hold only the non-secret
+block marker that `KeychainSessionStore.clearAndBlock` writes, with no session
+bytes and no subject. It also checks that a cold start restores nothing. The three
+subjects must differ.
+
+Server side, everything runs in one local process. It starts a private PG 17 with
+every migration, opens six pool accounts through `demo_accounts.manage(..., 'pool')`
+and loads the real `cj_auth` worker core with `formal_signin.load_worker`. Local
+test providers stand in for Apple and Google: a test JWKS from locally generated RSA
+keys, passed in `CJ_FORMAL_SIGNIN_TEST_JWKS_JSON`. The real API and signer socket
+are served on 127.0.0.1. Email codes stay in the process. The UI test reads them
+from the test-only route `/__fixture/email-code`.
+
+App side, only the generated copy is changed. A fixture `URLProtocol` forwards every
+Beta-origin request to the loopback server. **The system Sign in with Apple sheet is
+replaced**: `appleToken(_:)` asks the local provider for an Apple-shaped token,
+carrying the nonce the sheet would have received. Google gets a synthetic client ID.
+Its authorization page and token endpoint are local. The App's own PKCE, state and
+nonce code is unchanged, and the local token endpoint checks the PKCE verifier.
+`G2CNewSignInScreenEnabled` and `G2CFormalSignInEnabled` are set to `YES` in the
+copy's Info.plist only.
+
+Before the UI, the script runs the L0 negatives over HTTP against the same API:
+
+- Apple and Google: tampered signature or claims, expired, unknown kid, wrong key,
+  wrong aud, wrong iss, nonce mismatch, nonce replay, and a token sent for the
+  other provider.
+- Email: wrong code, unknown challenge, another challenge's code, replay, expired
+  code, and the link method used on an email challenge.
+- Isolation between accounts.
+
+Each case asserts its exact status and error code, for example
+`401 ACCOUNT_SIGNIN_DENIED`. `report.json` records
+`layer: local formal sign-in: real worker core + private PG + local test providers`
+and `real_providers: NOT EXERCISED`.
+
+This proves the App flow and the server's checks only. It does **not** prove that the
+real Apple, Google or email providers work. That needs the real client IDs, keys
+and mail on Beta.
+
+Run it from a copy outside iCloud: xcodebuild stalls under `~/Documents`. Use a
+simulator you created and will delete. PostgreSQL needs to run outside the
+sandbox.
+
+```sh
+CJ_PG_BINDIR=/opt/homebrew/opt/postgresql@17/bin uv run --locked python -B \
+  ios/App/Acceptance/check_formal_signin.py \
+  --owned-simulator '<iOS-27.2-UDID>' --output '<new-external-output-directory>' \
+  --build-dir '<external-derived-data-directory>'
+```
+
+`--l0-only` runs only the negatives, in about 15 s with no Xcode. `--build-only` also
+compiles the generated App.
+
 ## Reproduce on iOS 17.5
 
 Choose an available iOS 17.5 simulator UDID and a build/evidence directory outside
