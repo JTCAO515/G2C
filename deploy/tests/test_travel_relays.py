@@ -204,6 +204,22 @@ def test_live_flight_status_row_maps_its_pascal_case_fields(tmp_path):
             'departure_airport_name_zh': '虹桥机场', 'arrival_airport_name_zh': '首都机场'}]
 
 
+def test_flights_plugin_never_returns_chinese_text_as_an_english_name(tmp_path):
+    """#1651 review P3-1 (#1657): getFlightList's `airlineName` is often Chinese; like TRANSPORT.1, the FLIGHTS.1
+    exit only keeps an `*_en` name that is ASCII, so the client never shows Chinese text as the English name."""
+    base = {'flightNo': 'MU5102', 'flightDepcode': 'SHA', 'flightArrcode': 'PEK', 'airlineCnName': '东方航空'}
+    rows = [dict(base, airlineName='东方航空', departureAirportNameEn='上海虹桥', arrivalAirportNameEn='Beijing Capital'),
+            dict(base, flightNo='CA1501', airlineNameEn='Air China', airlineName='中国国际航空')]
+    provider = VariFlight(KEY, client=fixture_transport(_flight_mcp({'structuredContent': {'flights': rows}})))
+    with route_client(tmp_path, register_flights, provider) as client:
+        response = client.post(FLIGHTS, json=FLIGHT_BODY, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    first, second = response.json()['items']
+    assert 'airline_name_en' not in first and 'departure_airport_name_en' not in first
+    assert first['arrival_airport_name_en'] == 'Beijing Capital' and first['airline_name_zh'] == '东方航空'
+    assert second['airline_name_en'] == 'Air China'
+
+
 def test_flight_number_status_with_no_usable_rows_is_supplier_unavailable(tmp_path):
     provider = VariFlight(KEY, client=fixture_transport(_flight_mcp(
         {'structuredContent': {'flights': [{'flightNo': 'bad number'}]}})))
