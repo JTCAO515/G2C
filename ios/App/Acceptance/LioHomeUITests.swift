@@ -2022,7 +2022,8 @@ import CryptoKit
                 attachment.lifetime = .keepAlways
                 add(attachment)
                 let disabled = app.buttons["lio.memory.card.city-walks"]
-                if !disabled.isHittable { app.swipeUp() }
+                // The Dynamic Type audit can leave the list back at the top (iOS 27.2), so one swipe may not reach it.
+                for _ in 0..<6 where !disabled.isHittable { app.swipeUp() }
                 XCTAssertTrue(disabled.isHittable)
                 let body = try XCTUnwrap(disabled.value as? String)
                 XCTAssertTrue(body.contains(chinese ? "当地小店" : "local shops"))
@@ -4147,10 +4148,24 @@ extension XCUIApplication {
     /// reported plain dark text on a white bubble ("Here is a three-day outline."). So a contrast issue from the first
     /// audit is kept as evidence, the screen is left alone for a second, and only the contrast check runs again: an
     /// element it reports both times fails. Thresholds are unchanged, and every other audit type still fails at once.
+    ///
+    /// The Dynamic Type check runs last, on its own. It shrinks the text and grows it back, and on iOS 27.2 that
+    /// sometimes put a scrolled page back at the top. Run in one audit with the rest, contrast was then sampled on the
+    /// moved page: timeline text sitting under the translucent tab bar. Every type is still audited, at the position
+    /// the case set up.
     @MainActor func auditOnceSettled(for types: XCUIAccessibilityAuditType = .all,
                                      _ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)? = nil) throws {
         let progress = descendants(matching: .any).matching(identifier: "lio.progress").firstMatch
         XCTAssertTrue(progress.waitForNonExistence(timeout: 20), "Lio was still replying, so the audit would sample its indicator")
+        let inPlace = types.subtracting(.dynamicType)
+        if !inPlace.isEmpty { try auditInPlace(for: inPlace, issueHandler) }
+        if types.contains(.dynamicType) {
+            try performAccessibilityAudit(for: .dynamicType) { issue in try issueHandler?(issue) ?? false }
+        }
+    }
+
+    @MainActor private func auditInPlace(for types: XCUIAccessibilityAuditType,
+                                         _ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)?) throws {
         // Element details and screenshots are read after each audit: reading them inside the handler breaks the audit.
         var firstSample: [XCUIAccessibilityAuditIssue] = []
         try performAccessibilityAudit(for: types) { issue in
