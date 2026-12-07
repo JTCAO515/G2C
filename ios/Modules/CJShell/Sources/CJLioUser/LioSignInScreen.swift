@@ -278,7 +278,7 @@ struct LioSignInChannelButton: View {
                 .accessibilityElement()
                 .accessibilityAddTraits(.isButton)
                 .accessibilityLabel(channel.title(language))
-                .accessibilityHint(language.text("Coming soon", "即将开放"))
+                .accessibilityHint(hint)
                 .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
                 .accessibilityAction { action() }
         } else {
@@ -308,9 +308,12 @@ struct LioSignInChannelButton: View {
         }
         .buttonStyle(LioSignInPressStyle())
         .accessibilityLabel(channel.title(language))
-        .accessibilityHint(placeholder ? language.text("Coming soon", "即将开放") : "")
+        .accessibilityHint(hint)
         .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
     }
+
+    /// "Coming soon" only while the channels are placeholders; a working channel needs no hint (#1883).
+    private var hint: String { placeholder ? language.text("Coming soon", "即将开放") : "" }
 
     /// Google: Roboto Medium (its branding), scaled with Dynamic Type like the others. Everyone else: the system font.
     private var titleFont: Font {

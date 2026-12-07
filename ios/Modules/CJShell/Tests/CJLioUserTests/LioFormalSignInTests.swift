@@ -47,6 +47,19 @@ struct LioFormalSignInTests {
         }
     }
 
+    /// Both button kinds (Apple's system button and the drawn Google / email ones, #1934) say "Coming soon" only
+    /// while they are placeholders: a working formal channel must not announce itself as not open yet.
+    @Test func comingSoonHintOnlyOnPlaceholderButtons() throws {
+        let url = Self.ios.appendingPathComponent("Modules/CJShell/Sources/CJLioUser/LioSignInScreen.swift")
+        let text = try String(contentsOf: url, encoding: .utf8)
+        let start = try #require(text.range(of: "struct LioSignInChannelButton: View {"))
+        let end = try #require(text.range(of: "@ViewBuilder private var mark", range: start.upperBound..<text.endIndex))
+        let button = String(text[start.lowerBound..<end.lowerBound])
+        #expect(button.components(separatedBy: ".accessibilityHint(hint)").count - 1 == 2, "Apple and drawn branches")
+        #expect(button.components(separatedBy: ".accessibilityHint(").count - 1 == 2)
+        #expect(button.contains(#"private var hint: String { placeholder ? language.text("Coming soon", "即将开放") : "" }"#))
+    }
+
     /// Tokens, nonces and network calls belong to the App target; this module only shows pages and calls back.
     @Test func screenModuleHoldsNoNetworkOrProviderCode() throws {
         let sources = Self.ios.appendingPathComponent("Modules/CJShell/Sources/CJLioUser")
