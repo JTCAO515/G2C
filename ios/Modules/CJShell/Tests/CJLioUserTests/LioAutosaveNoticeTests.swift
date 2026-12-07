@@ -200,10 +200,10 @@ struct LioAutosaveNoticeTests {
     // MARK: Words
 
     @Test func theNoticeIsTheCoordinatorsSentenceAndHasAButton() {
-        #expect(LioAutosaveCopy.notice(.chinese) == "和 Lio 聊到的行程建议会自动存进你当前的行程。24 小时内可在回答下点「撤销」；之后也能在行程里自己删改。")
+        #expect(LioAutosaveCopy.notice(.chinese) == "和 Lio 聊到的行程建议会自动存进你当前的行程。24 小时内、这一趟没有新改动时，可在回答下点「撤销」；你也随时可以在行程里删掉 Lio 加的内容。")
         // #2334: the promise is the policy's ({#trip-autosave}): undo within 24 hours, not "any time".
         #expect(LioAutosaveCopy.notice(.english).contains("within 24 hours") && !LioAutosaveCopy.notice(.chinese).contains("随时撤销"))
-        #expect(LioAutosaveCopy.notice(.english).hasPrefix("Trips from your chats are saved to your trip automatically"))
+        #expect(LioAutosaveCopy.notice(.english) == "Trip suggestions from your chats are saved to your current trip automatically. Tap Undo under the answer within 24 hours, as long as the trip hasn’t changed since; you can always remove what Lio added from the trip.")
         #expect(LioAutosaveCopy.gotIt(.chinese) == "知道了")
     }
 

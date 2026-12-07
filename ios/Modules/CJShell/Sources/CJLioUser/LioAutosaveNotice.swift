@@ -132,8 +132,8 @@ final class LioAutosaveNotice {
 /// and the time left are placeholders in the same voice.
 enum LioAutosaveCopy {
     static func notice(_ l: LioLanguage) -> String {
-        l.text("Trip suggestions from your chats are saved to your current trip automatically. Tap Undo under the answer within 24 hours, or edit the trip yourself any time.",
-               "和 Lio 聊到的行程建议会自动存进你当前的行程。24 小时内可在回答下点「撤销」；之后也能在行程里自己删改。")
+        l.text("Trip suggestions from your chats are saved to your current trip automatically. Tap Undo under the answer within 24 hours, as long as the trip hasn’t changed since; you can always remove what Lio added from the trip.",
+               "和 Lio 聊到的行程建议会自动存进你当前的行程。24 小时内、这一趟没有新改动时，可在回答下点「撤销」；你也随时可以在行程里删掉 Lio 加的内容。")
     }
 
     static func gotIt(_ l: LioLanguage) -> String { l.text("Got it", "知道了") }
