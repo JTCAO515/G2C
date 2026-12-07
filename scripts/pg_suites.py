@@ -766,6 +766,15 @@ def _lio_exploration_env():
     return dict(clean_env(),CJ_PG_BINDIR=str(pg),PATH=str(pg)+os.pathsep+os.environ['PATH'])
 
 
+# #2417: default generation v1 -> scoped v2 -> native4 undo/receipt/Card3 and a moved Trip
+# head, on the base production factory fixture (its own private cluster per language).
+def group_lio_pipeline_revision_undo():
+    return script('backend/cj_api/tests/lio_pipeline_revision_undo_pg.py',env=_lio_exploration_env())
+
+
+GROUPS.update(lio_pipeline_revision_undo=group_lio_pipeline_revision_undo)
+
+
 def _lio_exploration_parts():
     # Read the literal PARTS tuple without importing the suite (it imports this module).
     import ast
@@ -926,6 +935,9 @@ GROUPS.update(service_ops=group_service_ops)
 # exactly one shard. Refresh from the "pg suite timings" lines each lane prints.
 MINUTES = {
     'e2e': 9.2, 'lio_exploration_qualified_production': 8.2, 'memory_run': 6.2,
+    # #2417: not yet measured on CI; one production case per language plus three extra RUNs,
+    # like lio_exploration_qualified_provider_unavailable. Refresh from CI.
+    'lio_pipeline_revision_undo': 4.0,
     'lio_exploration_qualified_duration5': 5.7, 'lio_exploration_qualified_natural': 5.6,
     'lio_exploration_qualified_wording': 4.4, 'scoped_runtime': 4.0, 'lio_calendar': 4.0,
     'real_services': 3.7, 'lio_exploration_qualified_provider_unavailable': 3.7,

@@ -16,6 +16,7 @@ struct LioPlaceActionRow: View {
     @Environment(\.lioTaxiEntry) private var taxiEntry
     @State private var showingDriver = false
     @State private var mapsUnavailable = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var actions: LioPlaceActions {
         var context = LioToolContext(language: language)
@@ -28,9 +29,18 @@ struct LioPlaceActionRow: View {
     var body: some View {
         let actions = actions
         if !actions.actions.isEmpty {
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: LioTheme.Spacing.xs) { buttons(actions) }
-                VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { buttons(actions) }
+            Group {
+                // Above Large the buttons always stack, like the plan page's own buttons (675c5916): measured with
+                // ViewThatFits, the row kept its default-size layout when larger text was asked for, so the
+                // accessibility audit found labels that neither grew nor fit (#1843).
+                if typeSize > .large {
+                    VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { buttons(actions) }
+                } else {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: LioTheme.Spacing.xs) { buttons(actions) }
+                        VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) { buttons(actions) }
+                    }
+                }
             }
             .buttonStyle(LioSecondaryButtonStyle(fullWidth: false))
             .fullScreenCover(isPresented: $showingDriver) {
