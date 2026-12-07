@@ -89,8 +89,18 @@ def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山
     print(json.dumps(dict(kind='plan_v3_shape',message_id=sent['message_id'],row_keys=keys(plan),effects=effects,
         trip_id=bool(isinstance(trip,dict) and trip.get('trip_id')))),flush=True)
     saved=plan['status']=='completed' and isinstance(trip,dict)
-    print(json.dumps(dict(kind='plan3',status='PASS' if saved else 'FAIL',trip_saved=saved)),flush=True)
-    if not saved:raise SystemExit(3)
+    # #1726 readback: the saved plan is read back on its own route (the App's calendar history), not only from the
+    # timeline row that announced it. Structure only: version, whether current is the same trip, day count.
+    history=get('/v3/lio/trip',dict(conversation_id=conversation)) if saved else None
+    current=history.get('current') if isinstance(history,dict) else None
+    days=current.get('days') if isinstance(current,dict) else None
+    same=isinstance(current,dict) and (not trip.get('trip_id') or current.get('trip_id')==trip.get('trip_id'))
+    read=(isinstance(history,dict) and history.get('version')=='LIO-trip-history.3' and same
+          and isinstance(days,list) and len(days)>0)
+    print(json.dumps(dict(kind='trip_readback',version=history.get('version') if isinstance(history,dict) else None,
+        current=keys(current),same_trip=same,days=len(days) if isinstance(days,list) else None)),flush=True)
+    print(json.dumps(dict(kind='plan3',status='PASS' if saved and read else 'FAIL',trip_saved=saved,trip_read=read)),flush=True)
+    if not (saved and read):raise SystemExit(3)
 
 def lio():
     sent=send('帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。',None)
