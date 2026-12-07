@@ -27,6 +27,24 @@ SESSION = re.compile(r'[\x21-\x7e]{1,256}')
 NUMBER = r'[A-Z0-9]{2,3}[0-9]{1,4}[A-Z]?'
 AIRPORT = r'[A-Z]{3}'
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
+# #1657: English carrier names by IATA airline code, for when VariFlight gives none or only Chinese.
+# Source: IATA airline code search (iata.org/en/publications/directories/code-search/, read 2026-12-08), the
+# registered company name with its legal suffix (Co., Ltd, Limited, ...) removed and `dba` resolved; spelling
+# otherwise as registered. Mainland carriers only; a code outside the table keeps the supplier-only behaviour.
+# Used only when the row has a Chinese airline name and no ASCII English one.
+AIRLINES_EN = {
+    '3U': 'Sichuan Airlines', '8L': 'Lucky Air', '9C': 'Spring Airlines', '9H': 'Air Changan', 'A6': 'Air Travel',
+    'AQ': '9 Air', 'BK': 'Okay Airways', 'CA': 'Air China', 'CN': 'Grand China Air',
+    'CZ': 'China Southern Airlines', 'DR': 'Ruili Airlines', 'DZ': 'Donghai Airlines', 'EU': 'Chengdu Airlines',
+    'FM': 'Shanghai Airlines', 'G5': 'China Express Airlines', 'GJ': 'Zhejiang Loong Airlines',
+    'GS': 'TianJin Airlines', 'GT': 'Air Guilin', 'GX': 'Guangxi Beibu Gulf Airlines',
+    'GY': 'Colorful GuiZhou Airlines', 'HO': 'Juneyao Airlines', 'HU': 'Hainan Airlines',
+    'JD': 'Beijing Capital Airlines', 'KN': 'China United Airlines', 'KY': 'Kunming Airlines',
+    'LT': 'LongJiang Airlines', 'MF': 'Xiamen Airlines', 'MU': 'China Eastern Airlines', 'NS': 'Hebei Airlines',
+    'OQ': 'Chongqing Airlines', 'PN': 'West Air', 'QW': 'Qingdao Airlines', 'RY': 'Jiangxi Air',
+    'SC': 'Shandong Airlines', 'TV': 'Xizang Airlines', 'UQ': 'Urumqi Air', 'Y8': 'Suparna Airlines',
+    'ZH': 'Shenzhen Airlines',
+}
 
 
 class FlightInput(WireModel):
@@ -176,6 +194,9 @@ def _flight(row):
             # #1651 review P3-1: getFlightList's `airlineName` is often Chinese; never pass that off as English.
             if not field.endswith('_en') or text.isascii():
                 result[field] = text
+    # Only translate a carrier the supplier named: a row with no airline name stays without one.
+    if 'airline_name_zh' in result and 'airline_name_en' not in result and identifier[:2] in AIRLINES_EN:
+        result['airline_name_en'] = AIRLINES_EN[identifier[:2]]
     return result
 
 

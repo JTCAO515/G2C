@@ -29,7 +29,7 @@
             "planned_departure": "…", "planned_arrival": "…", "departure_terminal": "T2", "gate": "B2"}]}
 ```
 
-- 每条只有 `flight_number` 必有，其余字段**有才给**，客户端对缺失一律显示「暂无」，不得猜测：`departure`、`arrival`（机场代码）、`codeshare`（布尔）、`status`、`planned_departure`、`planned_arrival`、`actual_departure`、`actual_arrival`、`departure_terminal`、`arrival_terminal`、`gate`、`check_in_counter`、`baggage_carousel`、`airline_name_zh`、`airline_name_en`、`departure_airport_name_zh/en`、`arrival_airport_name_zh/en`。所有 `*_en` 名称只在供应商给的是纯 ASCII 文字时才返回；飞常准 `airlineName` 常是中文，这时不返回 `airline_name_en`，客户端退回显示中文名（#1651 复审 P3-1，与 TRANSPORT.1 一致）。
+- 每条只有 `flight_number` 必有，其余字段**有才给**，客户端对缺失一律显示「暂无」，不得猜测：`departure`、`arrival`（机场代码）、`codeshare`（布尔）、`status`、`planned_departure`、`planned_arrival`、`actual_departure`、`actual_arrival`、`departure_terminal`、`arrival_terminal`、`gate`、`check_in_counter`、`baggage_carousel`、`airline_name_zh`、`airline_name_en`、`departure_airport_name_zh/en`、`arrival_airport_name_zh/en`。所有 `*_en` 名称只在供应商给的是纯 ASCII 文字时才返回；飞常准 `airlineName` 常是中文，这时不把它当 `airline_name_en`（#1651 复审 P3-1，与 TRANSPORT.1 一致）。该条有 `airline_name_zh`、没有可用英文名时，服务端按航班号前两位的航司二字码查静态表补 `airline_name_en`（来源为 IATA 航司代码查询的登记名去掉公司后缀，只收内地航司，#1657）；表里没有的代码不补，客户端退回显示中文名。
 - 时间和状态文字**原样转发供应商给的字符串**（长度上限 120，无控制字符）；服务端不换算时区，不翻译。客户端展示时间时应能容忍「完整日期时间」和「只有时分」两种写法，认不出就原文显示。
 - `more` 为 `true` 表示供应商给了超过 100 条，只返回前 100 条。单条无法校验的航班被跳过；整个应答有行但一条都不可用时按供应商不可用（`502`）处理；供应商返回 0 行时是 `200` 加空 `items`，不是错误。
 - 同一查询 60 秒内走服务端缓存，不再调用供应商，也不再计供应商调用次数，但仍计账号的每日路由次数。
