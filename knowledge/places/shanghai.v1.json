@@ -3444,7 +3444,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
-        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+        "note": "市文旅局名录核对名称和地址；开放时间见 hours_source 并已核对；票价未核，留空"
       }
     },
     {
@@ -3553,7 +3553,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
-        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+        "note": "市文旅局名录核对名称和地址；开放时间见 hours_source 并已核对；票价未核，留空"
       }
     },
     {
@@ -4034,7 +4034,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
-        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+        "note": "市文旅局名录核对名称和地址；开放时间见 hours_source 并已核对；票价未核，留空"
       }
     },
     {
@@ -4090,7 +4090,7 @@
         "status": "approved",
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-07",
-        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+        "note": "市文旅局名录核对名称和地址；开放时间见 hours_source 并已核对；票价未核，留空"
       }
     },
     {
