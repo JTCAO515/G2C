@@ -33,7 +33,12 @@ A busy machine also made iOS 27.2 report contrast mid-animation: Lio's breathing
 suite turns on the simulator's Reduce Motion before its first case and restores it
 afterwards, and every audit waits until `lio.progress` is gone. The two cases that
 check normal motion turn Reduce Motion off for themselves. Thresholds and
-assertions are unchanged. The Me page builds its rows lazily on iOS 27, so the
+assertions are unchanged. Even so, one later run reported plain dark text on a
+white bubble ("Here is a three-day outline."). So the contrast check alone is
+sampled twice: a contrast issue from the first audit is attached as evidence, the
+screen is left alone for a second, and the contrast check runs again; an element
+reported both times fails. Every other audit type still fails on its first report.
+The Me page builds its rows lazily on iOS 27, so the
 chat-recovery cases scroll to the fixture's "Recreate client" button before tapping.
 
 The regular CJShell package test job runs the user copy scan alongside the
