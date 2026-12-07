@@ -111,7 +111,7 @@ private struct LioRedesignLaunchModifier: ViewModifier {
                 .opacity(lifting ? 0 : 1)
                 .animation(.easeOut(duration: LioTheme.Motion.launchLiftEnd - LioTheme.Motion.launchHold), value: lifting)
             if let portrait {
-                LioPortrait(size: portrait.width)
+                LioHeadImage(size: portrait.width)
                     .scaleEffect(lifting ? 1 : 2)
                     .position(lifting ? CGPoint(x: portrait.midX, y: portrait.midY) : origin)
                     .opacity(lifting ? 1 : 0)
@@ -207,7 +207,7 @@ private struct LioLaunchPortrait: View {
     @Environment(\.lioLaunchNod) private var nod
 
     var body: some View {
-        LioPortrait(size: 44)
+        LioHeadImage(size: LioGlassMetrics.portrait)
             .opacity(stage == .finished ? 1 : 0)
             .scaleEffect(nod ? 0.96 : 1)
             .animation(.easeInOut(duration: LioTheme.Motion.returnNod / 2), value: nod)
@@ -234,7 +234,7 @@ extension View {
     if redesigned {
         LioLaunchPortrait()
     } else {
-        LioPortrait(size: 44)
+        LioHeadImage(size: LioGlassMetrics.portrait)
             .lioEntrance(.launch, active: !LioLaunchMotion.played) { LioLaunchMotion.played = true }
     }
 }

@@ -168,8 +168,7 @@ public struct LioInvitationView<Settings: View>: View {
             .lioPage()
             .navigationTitle(language.text("Internal demo", "内部演示"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(LioTheme.paper, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .lioNavigationBarBackground()
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .principal) {

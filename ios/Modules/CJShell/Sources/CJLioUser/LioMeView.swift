@@ -105,14 +105,16 @@ struct LioMeView<Menu: View>: View {
                     .accessibilityIdentifier("lio.me.subscription")
                 }
                 .lioRow()
-                Section(language.text("Settings and account", "设置与账号")) {
+                Section {
                     menu
+                } header: {
+                    LioSectionHeader(language.text("Settings and account", "设置与账号"))
                 }
                 .lioRow()
                 if LioRedesignFlags.current[.share], !LioRedesignFlags.current[.passport] {
                     inviteSection
                 }
-                Section(language.text("Help and feedback", "帮助与反馈")) {
+                Section {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(language.text("Report a problem", "反馈问题")).font(.body)
                         Text(language.text("Share a screenshot, the copied issue record and the time in the internal testing group.",
@@ -120,12 +122,14 @@ struct LioMeView<Menu: View>: View {
                             .font(.subheadline).foregroundStyle(LioTheme.inkSecondary)
                     }
                     .padding(.vertical, 4)
+                } header: {
+                    LioSectionHeader(language.text("Help and feedback", "帮助与反馈"))
                 }
                 .lioRow()
             }
             .lioPage()
             .navigationTitle(language.text("Me", "我的"))
-            .toolbarBackground(LioTheme.paper, for: .navigationBar)
+            .lioNavigationBarBackground(alwaysVisible: false)
         }
         .tint(LioTheme.vermilion)
         .sheet(isPresented: $showingMemory, onDismiss: { memoryItem = nil }) { memorySheet }
@@ -194,7 +198,7 @@ struct LioMeView<Menu: View>: View {
         Text(language.text("Nothing saved yet.", "还没有记住的内容。"))
             .foregroundStyle(LioTheme.inkSecondary)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(LioTheme.paper)
+            .lioPageCanvas()
     }
 
     private func row(_ title: String, symbol: String, detail: String) -> some View {
@@ -267,7 +271,7 @@ struct LioSubscriptionView: View {
             }
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(language.text("Go2China plans", "Go2China 会员"))
         .navigationBarTitleDisplayMode(.inline)
     }

@@ -57,11 +57,10 @@ struct LioMetroMapScreen: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(city.name(in: language) + language.text(" Metro Map", "地铁线路图"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -578,7 +577,7 @@ struct LioMetroStationSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
             }
-            .background(LioTheme.paper)
+            .lioPageCanvas()
             .foregroundStyle(LioTheme.ink)
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 LioAskLioBar(context: language.text("About \(station.nameEN) station on the \(map.city.nameEN) metro:",

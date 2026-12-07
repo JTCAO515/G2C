@@ -134,8 +134,7 @@ struct LioTripHome: View {
             .lioPage()
             .navigationTitle(language.text("Trips", "行程"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(LioTheme.paper, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .lioNavigationBarBackground()
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar { toolbar }
             .navigationDestination(for: Page.self) { page in destination(page) }

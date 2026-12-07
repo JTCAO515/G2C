@@ -1,35 +1,37 @@
 import XCTest
 
 @MainActor final class LioTabBarUITests: XCTestCase {
+    /// The floating bar (2026-12-07): Trip, Tools and Me in the pill, then Ask Lio in its own circle.
     func testFourTabsAppearInOrderAndToolsStaysSelectedOnReturn() throws {
         continueAfterFailure = false
-        for (language, labels) in [("en", ["Chat", "Trips", "Tools", "Me"]),
-                                  ("zh-Hans", ["聊天", "行程", "工具", "我的"])] {
+        for (language, labels) in [("en", ["Trip", "Tools", "Me", "Ask Lio"]),
+                                  ("zh-Hans", ["行程", "工具", "我的", "问 Lio"])] {
             let app = XCUIApplication(bundleIdentifier: "space.go2china.tab.acceptance")
             app.launchArguments = ["--lio-preview", "--lio-tab-order-acceptance", "-cj.ui.language.v1", language]
             app.launch()
             defer { app.terminate() }
             let tabs = labels.map { app.tabBars.buttons[$0] }
-            XCTAssertTrue(tabs[0].waitForExistence(timeout: 10))
+            let (trip, tools, me, chat) = (tabs[0], tabs[1], tabs[2], tabs[3])
+            XCTAssertTrue(chat.waitForExistence(timeout: 10))
             XCTAssertEqual(app.tabBars.buttons.count, 4)
             for pair in zip(tabs, tabs.dropFirst()) {
                 XCTAssertLessThan(pair.0.frame.midX, pair.1.frame.midX)
             }
-            XCTAssertTrue(tabs[0].isSelected)
+            XCTAssertTrue(chat.isSelected)
             try audit(app, name: "four-tabs-\(language)")
-            tabs[2].tap()
+            tools.tap()
             XCTAssertTrue(app.buttons["lio.tools.translation"].waitForExistence(timeout: 5))
             XCUIDevice.shared.press(.home)
             app.activate()
-            XCTAssertTrue(tabs[2].isSelected)
-            let tripsAvailable = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in tabs[1].isHittable }, object: nil)
+            XCTAssertTrue(tools.isSelected)
+            let tripsAvailable = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in trip.isHittable }, object: nil)
             XCTAssertEqual(XCTWaiter.wait(for: [tripsAvailable], timeout: 8), .completed)
-            tabs[1].tap()
-            XCTAssertTrue(tabs[1].isSelected)
-            tabs[3].tap()
-            XCTAssertTrue(tabs[3].isSelected)
-            tabs[0].tap()
-            XCTAssertTrue(tabs[0].isSelected)
+            trip.tap()
+            XCTAssertTrue(trip.isSelected)
+            me.tap()
+            XCTAssertTrue(me.isSelected)
+            chat.tap()
+            XCTAssertTrue(chat.isSelected)
         }
     }
     func testEnglishLightHomeAndHistoryTabs() throws { try exercise(chinese: false, appearance: "light") }
@@ -47,8 +49,8 @@ import XCTest
             if history { app.launchArguments.append("--lio-tab-history-acceptance") }
             app.launch()
             defer { app.terminate() }
-            let chat = app.tabBars.buttons[chinese ? "聊天" : "Chat"]
-            let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+            let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
+            let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
             XCTAssertTrue(chat.waitForExistence(timeout: 12))
             XCTAssertTrue(chat.isSelected)
             XCTAssertTrue(trips.isEnabled)
@@ -115,8 +117,8 @@ import XCTest
                 app.launch()
                 defer { app.terminate() }
 
-                let chat = app.tabBars.buttons[chinese ? "聊天" : "Chat"]
-                let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+                let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
+                let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
                 XCTAssertTrue(chat.waitForExistence(timeout: 10))
                 let landsOnTrip = redesign && phase == "china"
                 XCTAssertEqual(trips.isSelected, landsOnTrip)

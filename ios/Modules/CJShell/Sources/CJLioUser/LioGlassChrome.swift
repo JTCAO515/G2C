@@ -1,0 +1,561 @@
+#if os(iOS)
+import SwiftUI
+import UIKit
+
+/// The Ask Lio chrome (2026-12-07 design): the off-white page with a red and a violet glow, and one clear glass for the floating controls
+/// (header circles, composer, the two tab bar pieces, the attachment menu). The glass differs only slightly from the
+/// page behind it; a thin bright rim, a light blur and a soft shadow lift it.
+enum LioGlassPalette {
+    /// Everyday icons and text on the glass.
+    static let ink = dynamic(light: 0x544459, dark: 0xEDE2F0)
+    /// Unselected tab icons and labels, and placeholders. A shade deeper than the design's #6A5869: the 11pt labels
+    /// must keep 4.5:1 on the glass as the iOS 26 accessibility audit measures it.
+    static let muted = dynamic(light: 0x5E4D60, dark: 0xCDBDD2)
+    /// The selected tab, a little darker than the rest (design #514055).
+    static let selected = dynamic(light: 0x463549, dark: 0xFFFFFF)
+    /// SOS. Slightly deeper than the design's #D9384D so the small "SOS" letters keep a 4.5:1 contrast on the glass.
+    static let sos = dynamic(light: 0xBF2C42, dark: 0xFF7385)
+    /// The thin rings around the composer's plus and microphone.
+    static let ring = dynamic(light: 0x6A5869, dark: 0xCDBDD2, alpha: 0.42)
+    /// The plus ring's fill while the attachment menu is open.
+    static let ringActive = dynamic(light: 0xB9A2D0, dark: 0x8A73A0, alpha: 0.32)
+    /// The selected-tab short line: white, edged with a hairline of grey-purple so it stays visible on light glass.
+    static let marker = Color.white
+    static let markerEdge = dynamic(light: 0x6A5869, dark: 0x2A2030, alpha: 0.35)
+
+    /// The glass's own tint: pale pink-lavender, close to the page.
+    static let tint = dynamic(light: 0xF6EDF6, dark: 0x3B2E42, alpha: 0.28)
+    /// The glass fill on systems without Liquid Glass, over a thin material.
+    static let fill = dynamic(light: 0xF7EFF7, dark: 0x352A3B, alpha: 0.52)
+    /// Reduce Transparency: an opaque fill of the same colour.
+    static let solid = dynamic(light: 0xF3E8F2, dark: 0x30263A)
+    static let rimTop = dynamic(light: 0xFFFFFF, dark: 0xFFFFFF, alpha: 0.9, darkAlpha: 0.28)
+    static let rimBottom = dynamic(light: 0xFFFFFF, dark: 0xFFFFFF, alpha: 0.32, darkAlpha: 0.08)
+    static let shadow = dynamic(light: 0x5B3F66, dark: 0x000000, alpha: 0.09, darkAlpha: 0.35)
+
+    /// The page background (see `LioAskLioBackground`): its base, and the colour of its two glows at their fullest.
+    /// Light is the warm off-white of option 6 (JT 2026-12-08); dark is D1 "deep violet night" (JT 2026-12-08). Only
+    /// the colours differ between the two: the glows move the same way in both.
+    static let canvasBase = dynamic(light: 0xF7F2F1, dark: 0x1A1420)
+    static let canvasRedGlow = dynamic(light: 0xE0505E, dark: 0xE0505E, alpha: 0.58, darkAlpha: 0.38)
+    static let canvasVioletGlow = dynamic(light: 0x9466D6, dark: 0x9466D6, alpha: 0.56, darkAlpha: 0.44)
+
+    private static func dynamic(light: UInt32, dark: UInt32, alpha: CGFloat = 1, darkAlpha: CGFloat? = nil) -> Color {
+        Color(uiColor: UIColor { traits in
+            let isDark = traits.userInterfaceStyle == .dark
+            return color(isDark ? dark : light, alpha: isDark ? (darkAlpha ?? alpha) : alpha)
+        })
+    }
+
+    private static func color(_ hex: UInt32, alpha: CGFloat) -> UIColor {
+        UIColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
+                blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
+    }
+}
+
+/// Shared geometry: the composer and the tab bar share their outer edges.
+enum LioGlassMetrics {
+    /// Screen edge to the composer, the tab bar and the header circles.
+    static let edge: CGFloat = 29
+    /// Widest the composer and the tab bar grow (iPad, landscape).
+    static let maxBarWidth: CGFloat = 560
+    static let headerCircle: CGFloat = 48
+    static let portrait: CGFloat = 64
+    static let tabHeight: CGFloat = 66
+    static let tabGap: CGFloat = 13
+    /// The tab bar sits this far into the home-indicator area, as in the design (bottom edge 21pt above the screen's).
+    static let tabIntoHomeArea: CGFloat = 13
+    static let composerHeight: CGFloat = 47
+    static let composerToTabs: CGFloat = 12
+    static let ring: CGFloat = 31
+    static let ringLine: CGFloat = 0.9
+    static let ringInset: CGFloat = 24
+}
+
+/// The page background (JT 2026-12-08): option 6 "left and right lights" with motion G2 "drift and breathe". A red
+/// glow on the left edge and a violet glow on the right edge, each an ellipse 70% of the screen wide and 45% tall that
+/// fades out by 70% of its radius. Light and dark mode share one shape and one movement; only the colours in
+/// `LioGlassPalette` (`canvasBase`, `canvasRedGlow`, `canvasVioletGlow`) differ, so switching appearance changes the
+/// colours and never where a glow is or how it moves.
+///
+/// The movement (`Motion`): the glows drift up and down their edges, swelling and fading as they go, in turn. The red
+/// one rises, grows and fades while the violet one sinks, shrinks and brightens, then back. Red takes 9 s for a round
+/// trip, violet 11 s, so they never fall into step. With Reduce Motion, or while the app is not active, both rest
+/// halfway, where they look like the still design. Every copy of the background reads the same clock, so a pushed
+/// page's background matches the one behind it. Drawn, not a picture, so it fits every screen size from the top of the
+/// screen to behind the home indicator.
+struct LioAskLioBackground: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// Where a glow is in its movement. The offset is in fractions of the screen; opacity scales the glow's colour.
+    struct Pose: Equatable {
+        var x: CGFloat, y: CGFloat, scale: CGFloat, opacity: Double
+
+        static func between(_ a: Pose, _ b: Pose, _ t: CGFloat) -> Pose {
+            Pose(x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t,
+                 scale: a.scale + (b.scale - a.scale) * t, opacity: a.opacity + (b.opacity - a.opacity) * Double(t))
+        }
+    }
+
+    /// The one movement both appearances use. Each glow eases from `from` to `to` in a half cycle and back in the next.
+    enum Motion {
+        /// Red, anchored on the left edge 35% down: from low, full and a little small to high, large and faint.
+        static let redAnchor = UnitPoint(x: 0, y: 0.35)
+        static let redFrom = Pose(x: -20 / 390, y: 220 / 844, scale: 0.9, opacity: 1)
+        static let redTo = Pose(x: 60 / 390, y: -290 / 844, scale: 1.2, opacity: 0.15)
+        static let redHalfCycle: TimeInterval = 4.5
+        /// Violet, anchored on the right edge 68% down: the reverse, from high, large and faint to low and full.
+        static let violetAnchor = UnitPoint(x: 1, y: 0.68)
+        static let violetFrom = Pose(x: 20 / 390, y: -250 / 844, scale: 1.2, opacity: 0.15)
+        static let violetTo = Pose(x: -60 / 390, y: 260 / 844, scale: 0.9, opacity: 1)
+        static let violetHalfCycle: TimeInterval = 5.5
+
+        /// 0 → 1 → 0 over two half cycles, easing in and out at both ends. A nil time is the resting point, 0.5.
+        static func progress(_ time: TimeInterval?, halfCycle: TimeInterval) -> CGFloat {
+            guard let time else { return 0.5 }
+            return CGFloat((1 - cos(.pi * time / halfCycle)) / 2)
+        }
+
+        static func red(at time: TimeInterval?) -> Pose {
+            .between(redFrom, redTo, progress(time, halfCycle: redHalfCycle))
+        }
+
+        static func violet(at time: TimeInterval?) -> Pose {
+            .between(violetFrom, violetTo, progress(time, halfCycle: violetHalfCycle))
+        }
+    }
+
+    var body: some View {
+        let still = reduceMotion || scenePhase != .active
+        TimelineView(.animation(minimumInterval: 1 / 30, paused: still)) { context in
+            let time = still ? nil : context.date.timeIntervalSinceReferenceDate
+            GeometryReader { proxy in
+                ZStack {
+                    LioGlassPalette.canvasBase
+                    Self.glow(LioGlassPalette.canvasRedGlow, pose: Motion.red(at: time), anchor: Motion.redAnchor,
+                              in: proxy.size)
+                    Self.glow(LioGlassPalette.canvasVioletGlow, pose: Motion.violet(at: time),
+                              anchor: Motion.violetAnchor, in: proxy.size)
+                }
+            }
+        }
+        .ignoresSafeArea()
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+
+    private static func glow(_ color: Color, pose: Pose, anchor: UnitPoint, in size: CGSize) -> some View {
+        let radiusX = size.width * 0.7
+        let radiusY = size.height * 0.45
+        return RadialGradient(colors: [color, color.opacity(0)], center: .center,
+                              startRadius: 0, endRadius: radiusX * 0.7)
+            .frame(width: radiusX * 2, height: radiusX * 2)
+            .scaleEffect(x: pose.scale, y: pose.scale * radiusY / radiusX)
+            .opacity(pose.opacity)
+            .position(x: (anchor.x + pose.x) * size.width, y: (anchor.y + pose.y) * size.height)
+    }
+}
+
+// MARK: - Page canvas
+
+extension EnvironmentValues {
+    /// Set by the floating-tab-bar app: every page in it, not only Ask Lio, sits on the Ask Lio background (JT 2026-12-08).
+    /// Pages shown anywhere else keep `paper`.
+    @Entry public var lioAskLioCanvas = false
+    /// The floating tab bar's top edge in global (window) coordinates while the bar shows, else nil. Set by the tab app.
+    @Entry public var lioTabBarTop: CGFloat? = nil
+}
+
+/// Keeps a page's content clear of the floating tab bar. The tab app reserves the band above the bar with a bottom
+/// `safeAreaInset`, which reaches each tab's root page but not the pages pushed onto its NavigationStack: those kept
+/// only the home indicator's inset, so their last lines stayed under the bar. Here a page compares where its own
+/// frame ends with the bar's top edge and adds only the overlap, so a root page (already clear) gets nothing. The
+/// frame is read outside the added inset, which does not change it, so the two never feed each other. Sheets start
+/// below the top of the screen and are left alone: the bar is never over them.
+private struct LioTabBarClearanceInset: ViewModifier {
+    @Environment(\.lioTabBarTop) private var barTop
+    @State private var missing: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if missing > 0 {
+                    Color.clear.frame(height: missing).allowsHitTesting(false).accessibilityHidden(true)
+                }
+            }
+            .background {
+                GeometryReader { proxy in
+                    let frame = proxy.frame(in: .global)
+                    let fromScreenTop = frame.minY - proxy.safeAreaInsets.top < 1
+                    let overlap = barTop.map { (frame.maxY - $0).rounded() } ?? 0
+                    let need = fromScreenTop && overlap >= 1 ? overlap : 0
+                    // A reported zero keeps the inset while the bar shows: should the frame ever be read inside the
+                    // inset, it would end at the bar and report nothing missing, and dropping the inset would bounce.
+                    Color.clear.onChange(of: need, initial: true) { _, value in
+                        if value > 0 || barTop == nil { missing = value }
+                    }
+                }
+                .accessibilityHidden(true)
+            }
+    }
+}
+
+/// The page background: the Ask Lio background inside the tab app, `paper` elsewhere. Both reach the screen edges.
+struct LioPageCanvas: View {
+    @Environment(\.lioAskLioCanvas) private var askLioCanvas
+
+    var body: some View {
+        if askLioCanvas {
+            LioAskLioBackground()
+        } else {
+            LioTheme.paper.ignoresSafeArea().accessibilityHidden(true)
+        }
+    }
+}
+
+/// On `paper`, the navigation bar is `paper` too. On the Ask Lio background it is the system bar, clear at the top of the page
+/// and frosted once content scrolls under it, so no flat band covers the picture.
+private struct LioNavigationBarBackground: ViewModifier {
+    @Environment(\.lioAskLioCanvas) private var askLioCanvas
+    let alwaysVisible: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .toolbarBackground(askLioCanvas ? AnyShapeStyle(.bar) : AnyShapeStyle(LioTheme.paper), for: .navigationBar)
+            .toolbarBackground(alwaysVisible && !askLioCanvas ? .visible : .automatic, for: .navigationBar)
+    }
+}
+
+/// A `paper` patch behind a piece of text, dropped on the Ask Lio background where it would show as a block.
+private struct LioPaperPatch: ViewModifier {
+    @Environment(\.lioAskLioCanvas) private var askLioCanvas
+
+    func body(content: Content) -> some View {
+        content.background(askLioCanvas ? Color.clear : LioTheme.paper)
+    }
+}
+
+public extension View {
+    /// The page background (`LioPageCanvas`) behind a whole page.
+    func lioPageCanvas() -> some View {
+        background { LioPageCanvas() }.modifier(LioTabBarClearanceInset())
+    }
+
+    /// The navigation bar background that goes with `lioPageCanvas()`. `alwaysVisible` keeps a `paper` bar shown
+    /// before anything scrolls under it; on the Ask Lio background the bar always follows the system.
+    func lioNavigationBarBackground(alwaysVisible: Bool = true) -> some View {
+        modifier(LioNavigationBarBackground(alwaysVisible: alwaysVisible))
+    }
+
+    func lioPaperPatch() -> some View {
+        modifier(LioPaperPatch())
+    }
+
+    /// Text that would sit straight on the Ask Lio background in the middle of a page (an empty state) goes on a `surface`
+    /// card there, like the rows and cards around it; on `paper` the content is left as it is.
+    func lioCanvasCard() -> some View {
+        modifier(LioCanvasCard())
+    }
+}
+
+private struct LioCanvasCard: ViewModifier {
+    @Environment(\.lioAskLioCanvas) private var askLioCanvas
+
+    func body(content: Content) -> some View {
+        if askLioCanvas {
+            content
+                .lioCard(RoundedRectangle(cornerRadius: LioTheme.Radius.card, style: .continuous))
+                .padding(.horizontal, LioTheme.Spacing.md)
+        } else {
+            content
+        }
+    }
+}
+
+/// A list section title. On the Ask Lio background the system's grey is too light, so it takes the glass chrome's ink.
+struct LioSectionHeader: View {
+    let title: String
+    @Environment(\.lioAskLioCanvas) private var askLioCanvas
+
+    init(_ title: String) { self.title = title }
+
+    var body: some View {
+        Text(title)
+            .foregroundStyle(askLioCanvas ? AnyShapeStyle(LioGlassPalette.ink) : AnyShapeStyle(.secondary))
+    }
+}
+
+/// The transparent Lio head (2026-11-25 master), with no circle behind it.
+struct LioHeadImage: View {
+    let size: CGFloat
+
+    var body: some View {
+        Image("LioHead", bundle: .module)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+/// A fixed design size that still follows Dynamic Type, relative to a text style.
+private struct LioScaledSystemFont: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    let weight: Font.Weight
+
+    init(size: CGFloat, weight: Font.Weight, relativeTo style: Font.TextStyle) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: style)
+        self.weight = weight
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: size, weight: weight))
+    }
+}
+
+extension View {
+    func lioScaledFont(_ size: CGFloat, weight: Font.Weight = .regular, relativeTo style: Font.TextStyle = .body) -> some View {
+        modifier(LioScaledSystemFont(size: size, weight: weight, relativeTo: style))
+    }
+}
+
+// MARK: - Tab bar visibility
+
+/// Pages that need the whole screen (show cards, SOS) hide the floating tab bar while they are shown.
+@MainActor @Observable
+final class LioTabBarVisibility {
+    private(set) var hiders: Set<UUID> = []
+    var hidden: Bool { !hiders.isEmpty }
+
+    func hide(_ id: UUID) { hiders.insert(id) }
+    func show(_ id: UUID) { hiders.remove(id) }
+}
+
+extension EnvironmentValues {
+    @Entry var lioTabBarVisibility: LioTabBarVisibility?
+}
+
+private struct LioHidesTabBar: ViewModifier {
+    @Environment(\.lioTabBarVisibility) private var visibility
+    @State private var id = UUID()
+
+    func body(content: Content) -> some View {
+        content
+            .toolbar(.hidden, for: .tabBar)
+            .onAppear { visibility?.hide(id) }
+            .onDisappear { visibility?.show(id) }
+    }
+}
+
+extension View {
+    /// Hides the floating tab bar while this page is on screen.
+    func lioHidesTabBar() -> some View { modifier(LioHidesTabBar()) }
+}
+
+// MARK: - Floating tab bar
+
+/// A tab's caption. Like a system tab item, each tab is one accessibility element: the button carries the name and
+/// the large content viewer, so the caption is drawn rather than exposed as a second text node. It follows Dynamic
+/// Type up to the bar's cap and shrinks a little rather than wrap.
+private struct LioTabCaption: View {
+    let title: String
+    let selected: Bool
+    let color: Color
+    @ScaledMetric(relativeTo: .caption2) private var size: CGFloat = 11
+
+    var body: some View {
+        Canvas { context, canvas in
+            var text = context.resolve(Text(title).font(.system(size: size, weight: selected ? .semibold : .medium)))
+            text.shading = .color(color)
+            let measured = text.measure(in: CGSize(width: .greatestFiniteMagnitude, height: canvas.height))
+            let scale = measured.width > canvas.width ? max(canvas.width / measured.width, 0.75) : 1
+            context.translateBy(x: canvas.width / 2, y: canvas.height / 2)
+            context.scaleBy(x: scale, y: scale)
+            context.draw(text, at: .zero, anchor: .center)
+        }
+        .frame(height: max(13, size * 1.2))
+        .padding(.horizontal, 2)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Hosts the floating bar in a UIKit view with the tab bar trait, so VoiceOver and UI tests find it as a tab bar
+/// (`app.tabBars`), as they did the system one. The hosting view takes no safe area: the bar is placed by its parent.
+struct LioTabBarHost: UIViewRepresentable {
+    let language: LioLanguage
+    let toolsShown: Bool
+    @Binding var selection: LioTab
+
+    private var bar: LioFloatingTabBar {
+        LioFloatingTabBar(language: language, toolsShown: toolsShown, selection: $selection)
+    }
+
+    func makeUIView(context: Context) -> Container { Container(rootView: bar) }
+    func updateUIView(_ view: Container, context: Context) { view.hosting.rootView = bar }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: Container, context: Context) -> CGSize? {
+        CGSize(width: proposal.width ?? LioGlassMetrics.maxBarWidth, height: LioGlassMetrics.tabHeight)
+    }
+
+    /// An empty, transparent `UITabBar`: it draws nothing itself and only gives the hosted bar its tab bar role.
+    final class Container: UITabBar {
+        let hosting: UIHostingController<LioFloatingTabBar>
+
+        init(rootView: LioFloatingTabBar) {
+            hosting = UIHostingController(rootView: rootView)
+            super.init(frame: .zero)
+            hosting.safeAreaRegions = []
+            hosting.view.backgroundColor = .clear
+            hosting.view.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(hosting.view)
+            NSLayoutConstraint.activate([
+                hosting.view.leadingAnchor.constraint(equalTo: leadingAnchor),
+                hosting.view.trailingAnchor.constraint(equalTo: trailingAnchor),
+                hosting.view.topAnchor.constraint(equalTo: topAnchor),
+                hosting.view.bottomAnchor.constraint(equalTo: bottomAnchor),
+            ])
+            let clear = UITabBarAppearance()
+            clear.configureWithTransparentBackground()
+            clear.shadowColor = .clear
+            clear.backgroundEffect = nil
+            standardAppearance = clear
+            scrollEdgeAppearance = clear
+            items = []
+            backgroundColor = .clear
+            isAccessibilityElement = false
+            accessibilityIdentifier = "lio.tabBar"
+        }
+
+        override var accessibilityElements: [Any]? {
+            get { [hosting.view as Any] }
+            set {}
+        }
+
+        override func sizeThatFits(_ size: CGSize) -> CGSize {
+            CGSize(width: size.width, height: LioGlassMetrics.tabHeight)
+        }
+
+        @available(*, unavailable)
+        required init?(coder: NSCoder) { fatalError() }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            // Keep the hosting controller in the view-controller tree so its SwiftUI content updates normally.
+            guard window != nil, hosting.parent == nil, let parent = nearestController else { return }
+            parent.addChild(hosting)
+            hosting.didMove(toParent: parent)
+        }
+
+        private var nearestController: UIViewController? {
+            var responder: UIResponder? = next
+            while let current = responder {
+                if let controller = current as? UIViewController { return controller }
+                responder = current.next
+            }
+            return nil
+        }
+    }
+}
+
+/// Trip, Tools and Me in one glass pill, Ask Lio in its own glass circle. Both are 66pt high with the same 33pt
+/// curve; the router's selected tab drives the look.
+struct LioFloatingTabBar: View {
+    let language: LioLanguage
+    let toolsShown: Bool
+    @Binding var selection: LioTab
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: LioGlassMetrics.tabGap) {
+            HStack(spacing: 0) {
+                item(.trips, title: language.text("Trip", "行程"), symbol: "calendar")
+                if toolsShown {
+                    item(.tools, title: LioToolCatalog.title(language), symbol: "circle.grid.2x2")
+                }
+                item(.me, title: language.text("Me", "我的"), symbol: "person.crop.circle")
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: LioGlassMetrics.tabHeight)
+            .lioFloatingSurface(Capsule(), interactive: true, style: .clear)
+            askLio
+                .frame(width: LioGlassMetrics.tabHeight, height: LioGlassMetrics.tabHeight)
+                .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+        }
+        .lioFloatingGroup()
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    }
+
+    private func select(_ tab: LioTab) {
+        guard selection != tab else { return }
+        withAnimation(LioTheme.Motion.animation(LioTheme.Motion.micro, reduceMotion: reduceMotion)) { selection = tab }
+    }
+
+    private func item(_ tab: LioTab, title: String, symbol: String) -> some View {
+        let selected = selection == tab
+        let color = selected ? LioGlassPalette.selected : LioGlassPalette.muted
+        return Button { select(tab) } label: {
+            VStack(spacing: 0) {
+                Image(systemName: symbol)
+                    .font(.system(size: 22, weight: selected ? .semibold : .regular))
+                    .accessibilityHidden(true)
+                    .frame(height: 26)
+                    .padding(.top, 10)
+                LioTabCaption(title: title, selected: selected, color: color)
+                    .padding(.top, 5)
+                Capsule()
+                    .fill(LioGlassPalette.marker)
+                    .overlay { Capsule().stroke(LioGlassPalette.markerEdge, lineWidth: 0.5) }
+                    .frame(width: 19, height: 1.7)
+                    .padding(.top, 3)
+                    .opacity(selected ? 1 : 0)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(color)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityShowsLargeContentViewer()
+        .accessibilityIdentifier("lio.tab.\(identifier(tab))")
+    }
+
+    private var askLio: some View {
+        let selected = selection == .chat
+        let title = language.text("Ask Lio", "问 Lio")
+        return Button { select(.chat) } label: {
+            VStack(spacing: 0) {
+                LioPortrait(size: 32)
+                    .padding(2)
+                    .overlay { Circle().stroke(Color.white, lineWidth: 2).opacity(selected ? 1 : 0) }
+                    .shadow(color: LioGlassPalette.shadow.opacity(selected ? 1 : 0), radius: 2, y: 1)
+                    .frame(height: 36)
+                    .padding(.top, 4)
+                LioTabCaption(title: title, selected: selected,
+                              color: selected ? LioGlassPalette.selected : LioGlassPalette.muted)
+                    .padding(.top, 1)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(selected ? LioGlassPalette.selected : LioGlassPalette.muted)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityShowsLargeContentViewer()
+        .accessibilityIdentifier("lio.tab.chat")
+    }
+
+    private func identifier(_ tab: LioTab) -> String {
+        switch tab {
+        case .chat: "chat"
+        case .trips: "trips"
+        case .tools: "tools"
+        case .me: "me"
+        }
+    }
+}
+#endif

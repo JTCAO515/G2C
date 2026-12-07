@@ -69,6 +69,10 @@ public struct LioHome<MenuContent: View>: View {
     @State private var savedPlans: LioSavedPlansModel
     @State private var planFollowUp: String?
     @State private var menuOpen = false
+    /// The composer's attachment menu (plus button).
+    @State private var attachmentsOpen = false
+    /// The composer's current height (it grows with multi-line text), so the attachment menu can sit above it.
+    @State private var composerHeight = LioGlassMetrics.composerHeight
     @State private var followsAnswer = true
     @State private var opening = Opening.beforeNext
     @Environment(\.lioChatHomeEnabled) private var redesignChatHome
@@ -450,20 +454,11 @@ public struct LioHome<MenuContent: View>: View {
         }
         .overlay(alignment: .topTrailing) {
             if showsTools && tab == .chat && chatControlsSuspended {
-                ZStack {
-                    if !chatMasked {
-                        VStack(spacing: LioTheme.Spacing.xxs) {
-                            Color.clear.frame(width: 44, height: 44)
-                            Text("Lio").font(.subheadline.weight(.semibold)).hidden()
-                        }
-                        .accessibilityHidden(true)
-                    }
-                    LioEmergencySupportButton(language: language, standalone: chatMasked) {
-                        showsEmergencySupport = true
-                    }
+                LioEmergencySupportButton(language: language, headerCircle: true) {
+                    showsEmergencySupport = true
                 }
-                .padding(.top, LioTheme.Spacing.xxs)
-                .padding(.trailing, LioTheme.Spacing.md + (!chatMasked && chatLibrary != nil ? 44 : 0))
+                .frame(height: LioGlassMetrics.portrait)
+                .padding(.trailing, LioGlassMetrics.edge)
             }
         }
         .sheet(isPresented: $showsEmergencySupport) {
@@ -868,6 +863,14 @@ public struct LioHome<MenuContent: View>: View {
                     }
                 }
                 .lioRedesignLaunchBlock(1, enabled: redesignLaunch)
+                .overlay {
+                    if attachmentsOpen {
+                        Color.clear
+                            .contentShape(Rectangle())
+                            .onTapGesture { attachmentsOpen = false }
+                            .accessibilityHidden(true)
+                    }
+                }
                 if let continuity = chatLibrary?.continuity, continuity.positionIssue != nil {
                     positionSaveNotice(continuity).lioRedesignLaunchBlock(2, enabled: redesignLaunch)
                 }
@@ -875,7 +878,6 @@ public struct LioHome<MenuContent: View>: View {
                 composer
             }
         }
-        .background(LioTheme.paper)
         .lioRedesignLaunch(enabled: redesignLaunch, language: language, tripHome: tripHomeStore)
         .fullScreenCover(isPresented: Binding(get: { consent.map { !$0.storageAgreed } ?? false }, set: { _ in })) {
             if let consent {
@@ -910,8 +912,7 @@ public struct LioHome<MenuContent: View>: View {
                     }
                 }
                 .lioPage()
-                .toolbarBackground(LioTheme.paper, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
+                .lioNavigationBarBackground()
                 .toolbarColorScheme(colorScheme, for: .navigationBar)
                 .navigationTitle(language.text("Menu", "菜单"))
                 .navigationBarTitleDisplayMode(.inline)
@@ -1052,67 +1053,57 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var chatMasked: Bool { restoringChat && !warmRestoration }
-    private var chatControlWidth: CGFloat { showsTools && chatLibrary != nil ? 88 : 44 }
-
+    /// The Ask Lio header (2026-12-07): the menu and SOS as two 48pt clear-glass circles at equal distances from the
+    /// screen edges, centred on the transparent Lio head, with the name below it. New chat is in the menu.
     private var floatingControls: some View {
-        HStack(alignment: .top, spacing: LioTheme.Spacing.xs) {
-            Button {
-                typing = false
-                menuOpen = true
-            } label: {
-                controlIcon("line.3.horizontal")
-            }
-            .buttonStyle(.plain)
-            .lioFloatingSurface(Circle(), interactive: true)
-            .accessibilityLabel(language.text("Menu", "菜单"))
-            .accessibilityIdentifier("lio.menu")
-            .frame(width: chatControlWidth, alignment: .leading)
-            Spacer(minLength: 0)
-            VStack(spacing: LioTheme.Spacing.xxs) {
+        ZStack(alignment: .top) {
+            VStack(spacing: 0) {
                 lioLaunchPortrait(redesigned: redesignLaunch)
                 // The identifier sits on the name alone so the accessibility frame doesn't include the avatar.
                 Text("Lio")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(LioTheme.ink)
+                    .lioScaledFont(18.5, weight: .semibold, relativeTo: .headline)
+                    .foregroundStyle(LioGlassPalette.ink)
                     .accessibilityIdentifier("lio.name")
             }
-            Spacer(minLength: 0)
-            chatRightControls
-                .frame(width: chatControlWidth, alignment: .trailing)
+            HStack(spacing: 0) {
+                Button {
+                    typing = false
+                    attachmentsOpen = false
+                    menuOpen = true
+                } label: {
+                    Image(systemName: "line.3.horizontal")
+                        .font(.system(size: 19, weight: .medium))
+                        .foregroundStyle(LioGlassPalette.ink)
+                        .frame(width: LioGlassMetrics.headerCircle, height: LioGlassMetrics.headerCircle)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .lioFloatingSurface(Circle(), interactive: true, style: .clear)
+                .accessibilityLabel(language.text("Menu", "菜单"))
+                .accessibilityIdentifier("lio.menu")
+                Spacer(minLength: 0)
+                chatRightControls
+            }
+            .frame(height: LioGlassMetrics.portrait)
         }
-        .padding(.horizontal, LioTheme.Spacing.md)
-        .padding(.top, LioTheme.Spacing.xxs)
+        .padding(.horizontal, LioGlassMetrics.edge)
         .padding(.bottom, LioTheme.Spacing.xs)
         .lioFloatingGroup()
     }
 
+    /// SOS keeps its rule: shown when the build has tools, and while the chat is suspended it is drawn above the page
+    /// instead (see `body`), so the header keeps an empty place of the same size.
     @ViewBuilder private var chatRightControls: some View {
-        if showsTools {
-            HStack(spacing: 0) {
-                if chatControlsSuspended {
-                    Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
-                } else {
-                    LioEmergencySupportButton(language: language, standalone: false) {
-                        showsEmergencySupport = true
-                    }
-                }
-                if let chatLibrary { newChatControl(chatLibrary) }
+        if showsTools && !chatControlsSuspended {
+            LioEmergencySupportButton(language: language, headerCircle: true) {
+                typing = false
+                showsEmergencySupport = true
             }
-            .lioFloatingSurface(Capsule(), interactive: true)
-        } else if let chatLibrary {
-            newChatControl(chatLibrary)
-                .lioFloatingSurface(Circle(), interactive: true)
         } else {
-            Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+            Color.clear
+                .frame(width: LioGlassMetrics.headerCircle, height: LioGlassMetrics.headerCircle)
+                .accessibilityHidden(true)
         }
-    }
-
-    private func newChatControl(_ library: LioChatLibrary) -> some View {
-        Button { startNewChat(library) } label: { controlIcon("square.and.pencil") }
-            .buttonStyle(.plain)
-            .disabled(!canSwitchChat)
-            .accessibilityLabel(language.text("New chat", "新对话"))
-            .accessibilityIdentifier("lio.chat.newShortcut")
     }
 
     /// A 44pt round control. The symbol stops growing at xxxLarge so it stays inside the circle;
@@ -1277,18 +1268,31 @@ public struct LioHome<MenuContent: View>: View {
         .padding(.vertical, 4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(LioTheme.surfaceSunken)
+        // A gap above the glass composer: flush against it, Retry's 44pt target touched the glass and the contrast
+        // audit measured it there (it is 14:1 on screen).
+        .padding(.bottom, 8)
     }
 
+    /// The Ask Lio composer (2026-12-07): one flat clear-glass capsule above the tab bar, with the same outer edges.
+    /// Plus on the left, the microphone on the right while the box is empty and Send once there is text; the plus and
+    /// the microphone sit in the same thin rings, 24pt in from each end.
     private var composer: some View {
-        let placeholder = language.text("Start chatting", "开始聊天")
-        let canSend = !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && conversation.pending == nil
-            && !chatFading && consent.allowsAIProcessing
+        let placeholder = language.text("Ask Lio…", "问 Lio…")
+        let empty = draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        let canSend = !empty && conversation.pending == nil && !chatFading && consent.allowsAIProcessing
         let showsJump = !followsAnswer && !conversation.turns.isEmpty
-        return HStack(alignment: .center, spacing: 10) {
-            TextField(placeholder, text: Binding(get: { draft }, set: { setDraft($0) }), prompt: Text(placeholder).foregroundStyle(LioTheme.inkSecondary), axis: .vertical)
+        return HStack(alignment: .bottom, spacing: 0) {
+            attachmentButton
+            TextField(placeholder, text: Binding(get: { draft }, set: { setDraft($0) }),
+                      prompt: Text(placeholder).foregroundStyle(LioGlassPalette.muted), axis: .vertical)
                 .font(.body)
+                .foregroundStyle(LioTheme.ink)
+                .tint(LioGlassPalette.selected)
                 .lineLimit(1...5)
+                .padding(.vertical, 11)
                 .frame(minHeight: 44)
+                .padding(.leading, 6)
+                .padding(.trailing, 4)
                 .contentShape(Rectangle())
                 .focused($typing)
                 .task(id: focusesAskedDraft) {
@@ -1299,33 +1303,56 @@ public struct LioHome<MenuContent: View>: View {
                     focusesAskedDraft = false
                 }
                 .accessibilityIdentifier("lio.composer")
-            Button {
-                if let continuity = chatLibrary?.continuity {
-                    continuity.withPositionChange {
-                        if sendQuestion(draft) { setDraft("") }
+            if empty {
+                voiceButton
+            } else {
+                Button {
+                    if let continuity = chatLibrary?.continuity {
+                        continuity.withPositionChange {
+                            if sendQuestion(draft) { setDraft("") }
+                        }
+                    } else if sendQuestion(draft) { setDraft("") }
+                } label: {
+                    composerRing(filled: canSend) {
+                        Image(systemName: "arrow.up")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(canSend ? Color.white : LioGlassPalette.muted)
                     }
-                } else if sendQuestion(draft) { setDraft("") }
-            } label: {
-                Image(systemName: "arrow.up")
-                    .font(.body.weight(.semibold))
-                    .frame(width: 44, height: 44)
-                    .foregroundStyle(canSend ? LioTheme.onVermilion : LioTheme.inkSecondary)
-                    .background(canSend ? LioTheme.vermilion : LioTheme.surfaceSunken, in: Circle())
+                }
+                .disabled(!canSend)
+                .buttonStyle(.plain)
+                .sensoryFeedback(.impact(weight: .light), trigger: sendCount)
+                .accessibilityLabel(language.text("Send", "发送"))
+                .accessibilityIdentifier("lio.send")
             }
-            .disabled(!canSend)
-            .buttonStyle(.plain)
-            .sensoryFeedback(.impact(weight: .light), trigger: sendCount)
-            .accessibilityLabel(language.text("Send", "发送"))
-            .accessibilityIdentifier("lio.send")
         }
-        .padding(.leading, 16)
-        .padding(5)
-        .lioFloatingSurface(Capsule())
+        .padding(.horizontal, LioGlassMetrics.ringInset - 22)
+        .padding(.vertical, (LioGlassMetrics.composerHeight - 44) / 2)
+        .lioFloatingSurface(RoundedRectangle(cornerRadius: LioGlassMetrics.composerHeight / 2, style: .continuous),
+                            style: .clear)
+        .background {
+            GeometryReader { proxy in
+                Color.clear
+                    .onAppear { composerHeight = proxy.size.height }
+                    .onChange(of: proxy.size.height) { _, height in composerHeight = height }
+            }
+            .accessibilityHidden(true)
+        }
+        // The overlay offers the menu only the composer's size, so the menu keeps its own height, lines up with the
+        // composer's bottom edge and is lifted by the composer's height: it opens upwards from the plus button.
+        .overlay(alignment: .bottomLeading) {
+            if attachmentsOpen {
+                attachmentMenu
+                    .fixedSize(horizontal: false, vertical: true)
+                    .offset(y: -(composerHeight + LioTheme.Spacing.sm))
+                    .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .bottomLeading)))
+            }
+        }
         .overlay(alignment: .top) {
-            if showsJump {
+            if showsJump && !attachmentsOpen {
                 Button { jumpRequest += 1 } label: { controlIcon("arrow.down") }
                     .buttonStyle(.plain)
-                    .lioFloatingSurface(Circle(), interactive: true)
+                    .lioFloatingSurface(Circle(), interactive: true, style: .clear)
                     .accessibilityLabel(language.text("Jump to latest", "回到最新"))
                     .accessibilityIdentifier("lio.jumpToLatest")
                     .offset(y: -(44 + LioTheme.Spacing.sm))
@@ -1333,15 +1360,112 @@ public struct LioHome<MenuContent: View>: View {
             }
         }
         .animation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion), value: showsJump)
-        .frame(maxWidth: 680)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        .animation(LioTheme.Motion.animation(LioTheme.Motion.change, reduceMotion: reduceMotion), value: attachmentsOpen)
+        .frame(maxWidth: LioGlassMetrics.maxBarWidth)
+        .padding(.horizontal, LioGlassMetrics.edge)
+        .padding(.top, LioTheme.Spacing.xs)
+        .padding(.bottom, typing ? LioTheme.Spacing.xs : LioGlassMetrics.composerToTabs)
         .frame(maxWidth: .infinity)
-        .background {
-            LioTheme.paper
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
+        .onChange(of: typing) { _, focused in if focused { attachmentsOpen = false } }
+        .onChange(of: tab) { _, _ in attachmentsOpen = false }
+    }
+
+    /// A 31pt thin ring (or a filled circle, for Send) inside a 44pt touch target.
+    private func composerRing<Content: View>(filled: Bool = false, active: Bool = false,
+                                            @ViewBuilder content: () -> Content) -> some View {
+        content()
+            .frame(width: LioGlassMetrics.ring, height: LioGlassMetrics.ring)
+            .background {
+                Circle().fill(filled ? LioGlassPalette.selected : active ? LioGlassPalette.ringActive : .clear)
+            }
+            .overlay {
+                Circle().stroke(LioGlassPalette.ring, lineWidth: LioGlassMetrics.ringLine).opacity(filled ? 0 : 1)
+            }
+            .frame(width: 44, height: 44)
+            .contentShape(Circle())
+    }
+
+    private var attachmentButton: some View {
+        Button {
+            typing = false
+            attachmentsOpen.toggle()
+        } label: {
+            composerRing(active: attachmentsOpen) {
+                Image(systemName: "plus")
+                    .font(.system(size: 17, weight: .regular))
+                    .foregroundStyle(LioGlassPalette.ink)
+            }
         }
+        .buttonStyle(.plain)
+        .accessibilityLabel(language.text("Add attachment", "添加附件"))
+        .accessibilityValue(attachmentsOpen ? language.text("Open", "已展开") : "")
+        .accessibilityIdentifier("lio.attach")
+    }
+
+    /// Ask Lio has no voice input of its own yet (the relay's hold-to-talk records for translation). The microphone
+    /// opens the keyboard, whose dictation key fills the box on the device.
+    private var voiceButton: some View {
+        Button {
+            attachmentsOpen = false
+            typing = true
+        } label: {
+            composerRing {
+                Image(systemName: "mic")
+                    .font(.system(size: 16, weight: .regular))
+                    .foregroundStyle(LioGlassPalette.ink)
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(!consent.allowsAIProcessing || chatFading)
+        .accessibilityLabel(language.text("Voice input", "语音输入"))
+        .accessibilityHint(language.text("Opens the keyboard. Use its dictation key to speak.",
+                                         "打开键盘，可用键盘上的听写键说话。"))
+        .accessibilityIdentifier("lio.voice")
+    }
+
+    /// The attachment menu in the design's order. Ask Lio sends text only, so the three items are shown but not
+    /// offered: none of them has a path into the conversation yet.
+    private var attachmentMenu: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            attachmentRow(language.text("Take Photo", "拍照"), symbol: "camera", id: "camera")
+            Divider().padding(.leading, 46)
+            attachmentRow(language.text("Photo Library", "从相册选择"), symbol: "photo.on.rectangle", id: "photos")
+            Divider().padding(.leading, 46)
+            attachmentRow(language.text("Choose File", "选择文件"), symbol: "doc", id: "file")
+            Text(language.text("Ask Lio can’t take attachments yet.", "Ask Lio 暂时还不能发送附件。"))
+                .font(.footnote)
+                .foregroundStyle(LioGlassPalette.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 16)
+                .padding(.top, 6)
+                .padding(.bottom, 12)
+                .accessibilityIdentifier("lio.attach.unavailable")
+        }
+        .frame(width: 236, alignment: .leading)
+        .lioFloatingSurface(RoundedRectangle(cornerRadius: 22, style: .continuous), style: .clear)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("lio.attach.menu")
+        .accessibilityAction(.escape) { attachmentsOpen = false }
+    }
+
+    private func attachmentRow(_ title: String, symbol: String, id: String) -> some View {
+        Button {} label: {
+            HStack(spacing: 14) {
+                Image(systemName: symbol)
+                    .font(.system(size: 17))
+                    .frame(width: 22)
+                Text(title).font(.body)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(LioGlassPalette.ink)
+            .padding(.horizontal, 16)
+            .frame(minHeight: 46)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(true)
+        .opacity(0.55)
+        .accessibilityIdentifier("lio.attach.\(id)")
     }
 
     private func chooseMemory(_ choice: LioMemoryWire.Choice, tag: LioMemoryWire.Tag, turnID: Data,

@@ -68,7 +68,7 @@ import XCTest
         app.launchArguments = ["--lio-preview", "--lio-trip-home-preview", scene, "-cj.ui.language.v1", "en",
                                "-lio.ui.appearance.v1", "light", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryL"]
         app.launch()
-        let tab = app.tabBars.buttons["Trips"]
+        let tab = app.tabBars.buttons["Trip"]
         XCTAssertTrue(tab.waitForExistence(timeout: 12))
         tab.tap()
         XCTAssertTrue(app.scrollViews["lio.trip-home"].waitForExistence(timeout: 8))

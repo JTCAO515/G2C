@@ -18,7 +18,7 @@ class PagedCapture(Capture):
         raw = self.raw()
         view = projection.ingest(raw['nodes'])
         composers = [node for node in raw['nodes'] if node['identifier'] == 'lio.composer']
-        shortcuts = [node for node in raw['nodes'] if node['identifier'] == 'lio.chat.newShortcut']
+        shortcuts = [node for node in raw['nodes'] if node['identifier'] == 'lio.menu']
         view['draft'] = composers[0]['value'] if len(composers) == 1 else None
         view['greeting_count'] = sum(node['identifier'] == 'lio.opening' for node in raw['nodes'])
         page_ready = (len(composers) == 1 and bool(shortcuts) and all(node['enabled'] for node in shortcuts)

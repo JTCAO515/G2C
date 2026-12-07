@@ -18,11 +18,11 @@ public enum LioTheme {
         Swatch(name: "surface", asset: "LioSurface", light: 0xFFFFFF, dark: 0x211D18),
         Swatch(name: "surfaceSunken", asset: "LioSurfaceSunken", light: 0xF1EADF, dark: 0x2B2620),
         Swatch(name: "ink", asset: "LioInk", light: 0x1F1A15, dark: 0xF3EDE4),
-        Swatch(name: "inkSecondary", asset: "LioInkSecondary", light: 0x6B6157, dark: 0xA89E92),
+        Swatch(name: "inkSecondary", asset: "LioInkSecondary", light: 0x564E47, dark: 0xA89E92),
         Swatch(name: "hairline", asset: "LioHairline", light: 0xE4DACB, dark: 0x3A332B),
         Swatch(name: "vermilion", asset: "LioVermilion", light: 0xC0352B, dark: 0xE86655),
         Swatch(name: "onVermilion", asset: "LioOnVermilion", light: 0xFFFFFF, dark: 0x16130F),
-        Swatch(name: "jade", asset: "LioJade", light: 0x1D7556, dark: 0x4FB893),
+        Swatch(name: "jade", asset: "LioJade", light: 0x145C42, dark: 0x4FB893),
         Swatch(name: "gold", asset: "LioGold", light: 0x866116, dark: 0xD4AE5C),
         Swatch(name: "porcelain", asset: "LioPorcelain", light: 0x1F3A68, dark: 0x8FB0E8),
         Swatch(name: "seal", asset: "LioSeal", light: 0xC8281C, dark: 0xF06A55),
@@ -207,9 +207,10 @@ extension View {
             }
     }
 
-    /// Lists and forms on the `paper` page colour; pair with `lioRow()` on their rows.
+    /// Lists and forms on the page background (`paper`, or the Ask Lio background inside the tab app); pair with `lioRow()`
+    /// on their rows.
     public func lioPage() -> some View {
-        scrollContentBackground(.hidden).background(LioTheme.paper)
+        scrollContentBackground(.hidden).lioPageCanvas()
     }
 
     /// A list or form row on `surface`.

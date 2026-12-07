@@ -127,7 +127,7 @@ struct LioToolsView: View {
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, 18)
             }
-            .background(LioTheme.paper)
+            .lioPageCanvas()
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 // Build 60 feedback (JT 2026-12-03): the list of tools has nothing specific to ask about, and a fixed
                 // "About travel tools:" in front of the traveller's question only made Lio's answer worse. The chat
@@ -198,7 +198,7 @@ struct LioToolUnavailableView: View {
             .multilineTextAlignment(.center)
             .padding(LioTheme.Spacing.md)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(LioTheme.paper)
+            .lioPageCanvas()
             .accessibilityIdentifier("lio.tools.unavailable")
     }
 }

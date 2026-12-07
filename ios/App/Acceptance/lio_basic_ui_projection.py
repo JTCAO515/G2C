@@ -53,7 +53,7 @@ def project(nodes):
             if composer_seen:
                 raise EvidenceUnknown('Actual composer is ambiguous')
             composer_seen, draft = True, node['value']
-        elif identifier == 'lio.chat.newShortcut':
+        elif identifier == 'lio.menu':
             ready = node['enabled']
         elif identifier == 'lio.progress':
             progress = True
