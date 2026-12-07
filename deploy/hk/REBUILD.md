@@ -59,11 +59,11 @@
 ## 2. 步骤
 
 ### 步骤 1 主机准备
-- 现有 `host-prepare.sh` 只认旧机：root、旧机 hostname、x86_64。<!-- 出处: deploy/hk/host-prepare.sh:6 -->
-  它还要求 `CJ_TRIAL_ZERO_CONFIRMED=1`、当前时间早于写死的 1796054400（2026-11-30 16:00 UTC，已过）。<!-- 出处: deploy/hk/host-prepare.sh:7-10 -->
-  所以新机上**不能原样运行**，要先有一个改主机名和截止的 PR（G1）。
-- 可照搬的前提：Alibaba Cloud Linux；无 `/etc/docker/daemon.json`、无已装容器包；`/srv/g2c-beta` 与 `host-prepare` 子目录为 root `0700`。<!-- 出处: deploy/hk/host-prepare.sh:11-21 -->
-- 装 Docker CE、compose 插件、buildx，`systemctl enable --now docker`；记录实际版本（旧机文档写兼容 Compose 2.27）。<!-- 出处: deploy/hk/host-prepare.sh:55-59; deploy/hk/README.md:230 -->
+- `host-prepare.sh` 只在操作员用 `CJ_PREPARE_HOSTNAME` 指定的主机上运行（要求 root、x86_64）；新机上把它设成新机 hostname。<!-- 出处: deploy/hk/host-prepare.sh:7 -->
+  它还要求 `CJ_TRIAL_ZERO_CONFIRMED=1`，当前时间早于 `CJ_TRIAL_VALID_UNTIL` 和硬上限 1801411200（= `authorization_deadlines.json` 的 hk_demo，2027-02-01 00:00 北京时间，由测试锁住两者相等）。<!-- 出处: deploy/hk/host-prepare.sh:8-13; deploy/tests/test_host_prepare.py -->
+  G1 已修（原来写死旧机 hostname 和已过期的 1796054400）。
+- 可照搬的前提：Alibaba Cloud Linux；无 `/etc/docker/daemon.json`、无已装容器包；`/srv/g2c-beta` 与 `host-prepare` 子目录为 root `0700`。<!-- 出处: deploy/hk/host-prepare.sh:14-24 -->
+- 装 Docker CE、compose 插件、buildx，`systemctl enable --now docker`；记录实际版本（旧机文档写兼容 Compose 2.27）。<!-- 出处: deploy/hk/host-prepare.sh:58-62; deploy/hk/README.md:230 -->
 - 宿主还要 `python3`（仓库写 3.6、仅标准库）、`/usr/lib/systemd/systemd-socket-proxyd`、`/usr/bin/setpriv`。<!-- 出处: deploy/hk/README.md:368; deploy/hk/daily-backup.sh:15; deploy/hk/jt-workbench/install.sh:30 -->
 
 ### 步骤 2 目录与属主权限
@@ -71,7 +71,7 @@
 
 | 宿主路径 | 属主:模式 | 出处 |
 |---|---|---|
-| `/srv/g2c-beta` | root:0700 | <!-- 出处: deploy/hk/host-prepare.sh:21; deploy/hk/README.md:228 --> |
+| `/srv/g2c-beta` | root:0700 | <!-- 出处: deploy/hk/host-prepare.sh:24; deploy/hk/README.md:228 --> |
 | `control` | 0755，属主待演练时补 | <!-- 出处: deploy/hk/README.md:304 --> |
 | `heartbeat`、`budget` | 10001 | <!-- 出处: deploy/hk/README.md:304 --> |
 | `backups` | 0700，属主待演练时补 | <!-- 出处: deploy/hk/README.md:304 --> |
@@ -251,7 +251,7 @@ systemctl is-active --quiet g2c-beta-backup.timer
 
 ## 3. 已知缺口
 
-- G1 `host-prepare.sh` 写死旧机 hostname，且截止时间 1796054400（2026-11-30 16:00 UTC）已过；新机不能原样运行，要先改脚本；它装的 Docker/Compose 也未钉版本，文档只写兼容 Compose 2.27。<!-- 出处: deploy/hk/host-prepare.sh:6-10,55; deploy/hk/README.md:230 -->
+- G1（已修）`host-prepare.sh` 原来写死旧机 hostname 和已过期的截止 1796054400；现在由 `CJ_PREPARE_HOSTNAME` 指定主机，上限跟 hk_demo 授权截止。它装的 Docker/Compose 仍未钉版本，文档只写兼容 Compose 2.27。<!-- 出处: deploy/hk/host-prepare.sh:7-13,58-62; deploy/hk/README.md:230 -->
 - G2 没有「从旧机搬 `/srv/g2c-beta` 状态到新机」的流程：搬哪些目录、用什么命令、如何保持属主/权限/inode、谁执行，都没写。
 - G3 OSS 日备只含 CJ 业务库；`control`（release、latest、oss-quota、budget 锚）、`budget` SQLite、`plugin-state`、TLS、`demo-batches`、工作台库都不在异地。旧机丢失时这些无法恢复；工作台异地备份写明「待单独落实」。<!-- 出处: deploy/hk/README.md:328,331-332; deploy/hk/compose.yaml:35,70-71; deploy/hk/jt-workbench/README.md:7 -->
 - G4 没有命令行入口把 OSS 日备下载到新机；`download_package` 还要求本地已有原包的 `manifest.json`；OSS 只走香港内网端点，新机地域/VPC 要求未写进开机清单。<!-- 出处: deploy/hk/oss_backup.py:19,126-136 -->
