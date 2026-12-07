@@ -335,6 +335,33 @@ class WishItems(unittest.TestCase):
         self.assertEqual([item['kind'] for item in mixed], ['hotel'])
 
 
+    def test_a_request_or_question_with_a_booking_word_does_not_keep_a_wish(self):
+        # #2126 (red-line review of #2125, P2): the booking, payment and tour words are also how a traveler asks. In a whole-sentence
+        # quote they kept a sightseeing wish and the plan stopped to ask about it.
+        from cj_api.lio_flow_intake import _drop_wish_items
+        for quote in ('预订一下酒店，第一天故宫和景山', '需要预约吗？第一天故宫', '想预约故宫', '要不要买票，第一天故宫', '故宫门票怎么买', '能帮我订票吗，第一天故宫',
+                      '要不要包车，第一天故宫', '需要接送吗，第一天故宫', '周末人多吗，第一天故宫', '故宫周末人多吗', '明天出发，第一天故宫和景山',
+                      '行程确定了吗，第一天故宫', '要付款吗，第一天故宫', '帮我预订北京两天：第一天故宫，第二天颐和园'):
+            with self.subTest(quote=quote):
+                self.assertEqual(_drop_wish_items([wish('故宫', quote)]), 1)
+        for quote in ('Should I book tickets? Day 1 Palace Museum', 'Do I need a reservation for the Palace Museum?',
+                      'Day 1 Palace Museum in order to avoid crowds', 'Can you recommend a guide, Day 1 Palace Museum', 'Leaving tomorrow, Day 1 Palace Museum'):
+            with self.subTest(quote=quote):
+                self.assertEqual(_drop_wish_items([wish('Palace Museum', quote)]), 1)
+
+    def test_a_completed_booking_a_clock_or_the_items_own_day_still_keeps_it_next_to_a_question(self):
+        # #2126: only the words that also ask moved; a completion form, a clock or a date keeps the item from anywhere, question or
+        # not, and a day word in the item's own clause still keeps it.
+        from cj_api.lio_flow_intake import _drop_wish_items
+        keep = [wish('故宫', '我已经预约了故宫，需要带护照吗'), wish('故宫', '门票已经买了，第一天故宫怎么走？'), wish('故宫', '明天上午9点故宫，要带什么吗'),
+                wish('故宫', '故宫订好了吗？订好了'), wish('故宫', '第一天故宫，导游在东门等'), wish('故宫', '第一天故宫，预约的是上午'),
+                wish('故宫', '明天出发，周六故宫'), wish('Palace Museum', 'I booked tickets, how do I get there?'),
+                wish('Palace Museum', 'Day 1 Palace Museum on Saturday, what should I wear?'), wish('Palace Museum', 'We ordered a guide for the Palace Museum'),
+                wish('故宫（门票）', '想去故宫'), wish('故宫', '要不要早点去？已经付款了')]
+        items = [dict(item) for item in keep]
+        self.assertEqual(_drop_wish_items(items), 0)
+        self.assertEqual(items, keep)
+
 class BookingEvidenceKey(unittest.TestCase):
     """Red-line review of #2129: parse_flow dumps by alias, so a booking sits under `booking_evidence` (an object), never under
     `booking_status`; the wish rule has to read that key or a real booking with no fixed word in its quote is dropped as a wish."""
