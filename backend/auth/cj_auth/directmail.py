@@ -9,6 +9,7 @@ Only the recipient address, a fixed subject and a fixed text body with the code 
 no HTML, no tag. Nothing is retried and no redirect is followed; a failure raises a MailFailure subclass whose type
 name is the only thing FormalSignin logs (never the address, the code, the key or the response body).
 """
+import asyncio
 import base64
 from datetime import datetime, timezone
 import hashlib
@@ -26,8 +27,9 @@ VERSION = '2015-11-23'
 FROM_ALIAS = 'Go2China'
 MAX_RESPONSE = 16 * 1024
 # A link code is mailed on the signer request path (the API waits at most 15 s for the single-threaded signer), so
-# every phase is short: about 10 s in the worst case.
+# every phase is short and one overall deadline covers the whole send, DNS included (review P2).
 TIMEOUT = httpx.Timeout(connect=2.0, read=4.0, write=2.0, pool=2.0)
+TOTAL_SECONDS = 6.0
 KEY_ID = re.compile(r'[A-Za-z0-9]{8,64}')
 KEY_SECRET = re.compile(r'[A-Za-z0-9]{16,128}')
 SENDER = re.compile(r'[a-z0-9][a-z0-9._-]{0,63}@[a-z0-9-]+(?:[.][a-z0-9-]+)+')
@@ -56,7 +58,7 @@ class MailBadResponse(MailFailure):
 
 
 class MailTransportFailed(MailFailure):
-    """Connection, TLS or timeout failure before an answer."""
+    """Connection, TLS or timeout failure (including the overall deadline) before an answer."""
 
 
 def percent_encode(value):
@@ -92,7 +94,21 @@ class DirectMail:
         return f'DirectMail(region={REGION!r}, sender={self.account_name!r})'
 
     def _client(self):
-        return httpx.Client(transport=self._transport, timeout=TIMEOUT, follow_redirects=False, trust_env=False)
+        return httpx.AsyncClient(transport=self._transport, timeout=TIMEOUT, follow_redirects=False, trust_env=False)
+
+    async def _post(self, body):
+        async with asyncio.timeout(TOTAL_SECONDS):
+            async with self._client() as client:
+                async with client.stream('POST', URL, content=body, headers={
+                        'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json',
+                        'Accept-Encoding': 'identity'}) as response:
+                    raw = b''
+                    if response.status_code == 200:  # a refusal's body is never read
+                        async for chunk in response.aiter_bytes():
+                            raw += chunk
+                            if len(raw) > MAX_RESPONSE:
+                                break
+                    return response.status_code, raw
 
     def send_code(self, email, code, language):
         if (type(email) is not str or len(email) > 254 or RECIPIENT.fullmatch(email) is None
@@ -107,19 +123,9 @@ class DirectMail:
             'Timestamp': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         }
         body = ('Signature=' + percent_encode(sign(params, self.__secret)) + '&' + _canonical(params)).encode('ascii')
-        try:
-            with self._client() as client:
-                with client.stream('POST', URL, content=body, headers={
-                        'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json',
-                        'Accept-Encoding': 'identity'}) as response:
-                    status = response.status_code
-                    raw = b''
-                    if status == 200:
-                        for chunk in response.iter_bytes():
-                            raw += chunk
-                            if len(raw) > MAX_RESPONSE:
-                                break
-        except httpx.HTTPError:
+        try:  # callers are worker threads (background mail, signer request): no running event loop there
+            status, raw = asyncio.run(self._post(body))
+        except (httpx.HTTPError, TimeoutError, RuntimeError):
             raise MailTransportFailed('DirectMail unreachable') from None
         if status != 200:
             raise MailRejected('DirectMail refused the message') from None
