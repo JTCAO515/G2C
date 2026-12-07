@@ -127,9 +127,10 @@ def status():
     # #2230: the signed-in checks of LIO-timeline-status.1 (deploy/hk/lio_status_smoke.py: own 200 with the contract
     # fields and no-store, another account's conversation 400, a burst 429 quota), with this seat's credential; about
     # 85 read-only GETs, no message. Each check line holds status codes, field names and types only.
-    from deploy.hk import lio_status_smoke as probe
-    from deploy.hk.server_smoke import ORIGIN
     try:
+        from deploy.hk import lio_status_smoke as probe   # in images from 12-02 (cbd2cd11) on
+        from deploy.hk.server_smoke import ORIGIN
+        assert left()>120,'too little of the window left for the status smoke'
         ok=probe.run(probe.http_get(ORIGIN),packet['credential'],packet['foreign'],
                      out=lambda line:print(json.dumps(dict(kind='status_check',line=line)),flush=True))
     except Exception as error:   # network or protocol: its type only (a message could carry the request path)

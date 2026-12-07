@@ -88,7 +88,7 @@ def test_readme_makes_plan3_a_required_release_step():
     assert '| 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` |' in readme
 
 
-def status_with(monkeypatch, capsys, result=True, error=None):
+def status_with(monkeypatch, capsys, result=True, error=None, left=500):
     """#2230: run the PROGRAM's status() with a stub lio_status_smoke; returns (exit code, printed rows, run arguments)."""
     import sys
     import types
@@ -107,7 +107,7 @@ def status_with(monkeypatch, capsys, result=True, error=None):
     monkeypatch.setitem(sys.modules, 'deploy.hk.lio_status_smoke', fake)
     monkeypatch.setattr(deploy.hk, 'lio_status_smoke', fake, raising=False)
     functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
-    namespace = dict(json=json, packet=dict(credential='bearer-secret', foreign='lio-dialogue-' + 'a' * 32))
+    namespace = dict(json=json, left=lambda: left, packet=dict(credential='bearer-secret', foreign='lio-dialogue-' + 'a' * 32))
     exec(compile(ast.Module(body=[functions['status']], type_ignores=[]), 's60-status', 'exec'), namespace)
     code = None
     try:
@@ -135,3 +135,8 @@ def test_status_fails_on_a_failed_check_or_an_error_type_only(monkeypatch, capsy
 def test_status_takes_exactly_one_well_formed_foreign_identifier():
     assert "assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)" in SOURCE
     assert "'plan3plain','status')" in SOURCE and 'compact(dict(feature=feature,ends_at=envelope[\'ends_at\'],**extra,**grant))' in SOURCE
+
+
+def test_status_stops_with_a_reason_when_the_window_is_nearly_spent(monkeypatch, capsys):
+    code, rows, seen = status_with(monkeypatch, capsys, left=60)
+    assert code == 2 and rows == [dict(kind='status', status='FAIL', reason='AssertionError')] and seen == {}
