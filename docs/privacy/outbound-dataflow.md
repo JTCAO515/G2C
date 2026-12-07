@@ -47,7 +47,7 @@
 | 21 | Jotform Inc. | 服务端 API（由 Vercel 函数调用） | `api.jotform.com`（美国；Vercel 未设 `JOTFORM_API_BASE`，JT 2026-11-26 核对） | 官网「抢先体验」申请 | **称呼、邮箱**、得知渠道、所在国家、计划出行时间、目的地（含自填）、需求、备注 | `web/api/early-access.js:7-9, 19, 53-65, 135-160` |
 | 22 | Spacemail（Spaceship 旗下邮箱服务） | 邮箱 `hello@go2china.space`（MX `mx1/mx2.spacemail.com`，SPF `include:spf.spacemail.com`） | `spacemail.com` | 用户来信；人工回复抢先体验与（开放后）官网服务请求 | **邮箱地址**与邮件内容；官网服务请求开放后可能含时间、地点、电话 | DNS 记录（2026-11-26 查询）；JT 2026-11-26 定回复用该邮箱 |
 | — | Airalo | 无 | — | eSIM 预览（无链接） | 无 | `LioESIMPreviewView.swift:64-70` |
-| — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API | 新加坡（ap-southeast-1）；发信域名 `mail.go2china.space` 已建、未验证 | 59 正式登录的邮箱验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码 | **未上线（#1883，59）**；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。上线前同 PR 补代码依据，并在隐私政策接收方表与跨境一节加入（与 Apple、Google 登录一起） |
+| — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API（香港 worker） | `dm.ap-southeast-1.aliyuncs.com`（新加坡，ap-southeast-1）；发信域名 `mail.go2china.space` 已建、未验证 | 59 正式登录的邮箱验证码、关联验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码（固定模板纯文本，不开点击跟踪） | **未上线（#1883，59）**：代码 `backend/auth/cj_auth/directmail.py`、`deploy/hk/formal_signin.py`（`load_worker`）；只有 worker.env 写 `CJ_FORMAL_SIGNIN_MAILER=directmail` 且开了邮箱登录才发信，默认关；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。上线前同 PR 补代码依据，并在隐私政策接收方表与跨境一节加入（与 Apple、Google 登录一起） |
 
 ## 2. 定位字段去向
 

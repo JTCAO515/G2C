@@ -11,6 +11,13 @@ the HMAC keys). Invitation sign-in (`/v2/demo-invite-sessions`) is unchanged.
   **new** account may be taken from the pool; an identity already bound always signs in.
 - `allowlist` admits an identity only when its verified email HMAC is listed
   (`CJ_FORMAL_SIGNIN_ALLOWLIST_JSON`, list of 64-hex HMACs under the worker identity key).
+- Email codes are mailed by the worker only. `CJ_FORMAL_SIGNIN_MAILER` (worker.env): absent (default) means
+  no real mail; with `email` enabled the worker then refuses to start on hk-beta, and locally needs
+  `CJ_FORMAL_SIGNIN_TEST_MAILER=log`. `directmail` sends through Aliyun DirectMail, Singapore
+  (`cj_auth.directmail`), with `CJ_DIRECTMAIL_ACCESS_KEY_ID`, `CJ_DIRECTMAIL_ACCESS_KEY_SECRET` and
+  `CJ_DIRECTMAIL_ACCOUNT_NAME` (the sender address registered in DirectMail). Any other value, a missing
+  credential, or both mailers at once refuse start-up. The mail is plain text from a fixed template
+  (`Go2China` sender name, the code, its 10-minute validity), no click tracking.
 
 All requests: `Content-Type: application/json`, identity encoding, no query string, at most 4096
 bytes, duplicate keys refused, exact key sets. All responses carry `Cache-Control: no-store`. Error

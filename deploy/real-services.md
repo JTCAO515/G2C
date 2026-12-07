@@ -167,3 +167,20 @@ runtime 卡片、c0 固定与取证宿主仍只接受 DashScope；装了 DeepSee
 生产打开开关的前提：M4 授权条目 20（DeepSeek，单独 PR）已由 JT 明确同意并合并，JT 本人已填好密钥并确认打开。
 
 回滚：从 `worker.env` 删掉这两行（或改回 `dashscope`）后重启 worker。回滚目标镜像必须已经认识这两个键（即包含本改动），否则旧镜像会因未注册字段拒绝启动——先回滚配置，再回滚镜像。
+
+## 正式登录邮箱验证码发信（#1883，阿里云邮件推送，默认关闭）
+
+邮箱验证码和关联验证码只由香港 **worker** 发出，所以下面 4 个键**只写进 `worker.env`**，不能写进 `api.env`、`common.env` 或容器环境（`api.env` 不认识这些键，启动即拒绝；容器环境里已有这些名字时也拒绝启动）。
+
+| 键 | 取值 | 谁写 |
+|---|---|---|
+| `CJ_FORMAL_SIGNIN_MAILER` | 开关。不写 = 关（默认）；只认 `directmail`，其他值拒绝启动 | C9 按发布单写 |
+| `CJ_DIRECTMAIL_ACCESS_KEY_ID` | 阿里云 AccessKey ID（建议只授权邮件推送的 RAM 用户） | **JT 本人** |
+| `CJ_DIRECTMAIL_ACCESS_KEY_SECRET` | 对应的 AccessKey Secret | **JT 本人** |
+| `CJ_DIRECTMAIL_ACCOUNT_NAME` | 邮件推送控制台里登记的发信地址（小写，例如 `mail.go2china.space` 下的地址） | JT 定，C9 可写 |
+
+- 只有 `CJ_FORMAL_SIGNIN_METHODS` 含 `email` **且** 开关为 `directmail` 时才会发信；开关开着、三个凭据缺任何一个或格式不对，worker 拒绝启动，报错里不带键值。开关和测试发信 `CJ_FORMAL_SIGNIN_TEST_MAILER=log` 不能同时写。
+- 发信：`https://dm.ap-southeast-1.aliyuncs.com/`，`SingleSendMail`（版本 2015-11-23，HMAC-SHA1 签名），每个验证码 1 次请求，不重试、不跟随跳转；收件人只有用户填的那 1 个地址，正文是固定模板（发信人名 `Go2China`、验证码、10 分钟有效），纯文本，不开点击跟踪。代码：`backend/auth/cj_auth/directmail.py`。
+- 失败只记 `ACCOUNT_SIGNIN_MAIL_FAILED <类型>`（`MailRejected` / `MailBadResponse` / `MailTransportFailed`），不记邮箱、验证码、密钥或响应正文。
+- 跟其他新键一样，先让香港跑上含本改动的镜像（回滚目标也认识这些键），再写值；开关打开前，发信域名要在邮件推送控制台验证通过。
+- 文档核对日期 2026-12-08：[SingleSendMail](https://www.alibabacloud.com/help/en/direct-mail/api-dm-2015-11-23-singlesendmail)、[服务接入点](https://help.aliyun.com/en/direct-mail/api-endpoints)、[签名](https://www.alibabacloud.com/help/en/direct-mail/signature)。
