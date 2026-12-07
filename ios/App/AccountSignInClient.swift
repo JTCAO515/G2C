@@ -28,6 +28,9 @@ final class AccountSignInClient: NSObject {
     private let language: @MainActor () -> LioLanguage
     private var apple: AppleAuthorization?
     private var web: ASWebAuthenticationSession?
+    /// One Apple / Google attempt at a time: a second tap while one runs is ignored (defence in depth; the screen
+    /// also blocks it).
+    private var providerRunning = false
 
     init(accounts: DevelopmentAccountHost, language: @escaping @MainActor () -> LioLanguage) {
         self.accounts = accounts
@@ -56,6 +59,9 @@ final class AccountSignInClient: NSObject {
 
     private func provider(_ channel: LioSignInChannel) async -> LioFormalOutcome {
         guard let method = AccountSignIn.Method(rawValue: channel.rawValue), method != .email else { return .cancelled }
+        guard !providerRunning else { return .cancelled }
+        providerRunning = true
+        defer { providerRunning = false }
         do {
             let (body, http) = try await read(AccountSignIn.nonceRequest(method))
             let nonce = try AccountSignIn.verifyNonce(body, status: http.statusCode, contentType: contentType(http))

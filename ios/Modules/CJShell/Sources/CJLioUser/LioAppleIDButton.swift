@@ -34,13 +34,17 @@ struct LioAppleIDButton: View {
 
         func updateUIView(_ button: ASAuthorizationAppleIDButton, context: Context) {
             button.cornerRadius = height / 2
+            // SwiftUI's .disabled only changes the environment; the UIKit control has to be told itself.
+            button.isEnabled = context.environment.isEnabled
             context.coordinator.action = action
+            context.coordinator.enabled = context.environment.isEnabled
         }
 
         final class Coordinator: NSObject {
             var action: () -> Void
+            var enabled = true
             init(action: @escaping () -> Void) { self.action = action }
-            @objc func tapped() { action() }
+            @objc func tapped() { if enabled { action() } }
         }
     }
 }

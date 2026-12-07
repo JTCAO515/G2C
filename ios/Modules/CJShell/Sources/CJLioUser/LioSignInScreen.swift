@@ -265,6 +265,7 @@ struct LioSignInChannelButton: View {
     let language: LioLanguage
     var placeholder = true
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 52
     @ScaledMetric(relativeTo: .body) private var logo: CGFloat = 19
     private let strokeWidth: CGFloat = 1
@@ -280,7 +281,7 @@ struct LioSignInChannelButton: View {
                 .accessibilityLabel(channel.title(language))
                 .accessibilityHint(hint)
                 .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
-                .accessibilityAction { action() }
+                .accessibilityAction { if isEnabled { action() } }
         } else {
             drawn
         }

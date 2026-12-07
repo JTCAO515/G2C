@@ -232,7 +232,7 @@ public struct LioInvitationView<Settings: View>: View {
     }
 
     private func agree(to action: Consent) {
-        guard consent == action, !isBusy else { return }
+        guard consent == action, !isBusy, !formalBusy else { return }
         consent = nil
         switch action {
         case .invite:
