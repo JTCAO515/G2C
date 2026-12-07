@@ -3,11 +3,13 @@
 No real credentials and no network: every request goes to an httpx.MockTransport. The key id and secret below are
 fixture strings, not Aliyun keys.
 """
+import asyncio
 import base64
 import hashlib
 import hmac
 import json
 import re
+import time
 from urllib.parse import parse_qsl, quote
 
 import httpx
@@ -166,4 +168,23 @@ def test_the_secret_never_shows_in_repr_and_the_client_keeps_its_defaults():
         assert client.follow_redirects is False and client.trust_env is False
         assert client.timeout.connect <= 3 and client.timeout.read <= 5
     finally:
-        client.close()
+        asyncio.run(client.aclose())
+
+
+def test_one_overall_deadline_covers_the_whole_send(monkeypatch):
+    """Opus review P2: per-phase timeouts do not bound DNS or a slow trickle; the signer path needs one deadline."""
+    monkeypatch.setattr(directmail, 'TOTAL_SECONDS', 0.2)
+    calls = []
+
+    async def slow(request):
+        calls.append(request)
+        await asyncio.sleep(5)
+        return httpx.Response(200, json={'EnvId': '1', 'RequestId': 'r'})
+
+    started = time.monotonic()
+    with pytest.raises(MailTransportFailed) as caught:
+        DirectMail(KEY_ID, SECRET, SENDER, transport=httpx.MockTransport(slow)).send_code(EMAIL, CODE, 'en')
+    assert time.monotonic() - started < 2 and len(calls) == 1
+    assert caught.value.__cause__ is None and caught.value.__suppress_context__
+    monkeypatch.undo()
+    assert 0 < directmail.TOTAL_SECONDS <= 8  # well inside the API's 15 s wait for the signer
