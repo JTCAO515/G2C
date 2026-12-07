@@ -2022,7 +2022,8 @@ import CryptoKit
                 attachment.lifetime = .keepAlways
                 add(attachment)
                 let disabled = app.buttons["lio.memory.card.city-walks"]
-                if !disabled.isHittable { app.swipeUp() }
+                // The Dynamic Type audit can leave the list back at the top (iOS 27.2), so one swipe may not reach it.
+                for _ in 0..<6 where !disabled.isHittable { app.swipeUp() }
                 XCTAssertTrue(disabled.isHittable)
                 let body = try XCTUnwrap(disabled.value as? String)
                 XCTAssertTrue(body.contains(chinese ? "当地小店" : "local shops"))
@@ -4147,15 +4148,25 @@ extension XCUIApplication {
     /// reported plain dark text on a white bubble ("Here is a three-day outline."). So a contrast issue from the first
     /// audit is kept as evidence, the screen is left alone for a second, and only the contrast check runs again: an
     /// element it reports both times fails. Thresholds are unchanged, and every other audit type still fails at once.
+    ///
+    /// Contrast is audited first, on its own; the other types follow in one audit. Those resize the text to check
+    /// it, and on iOS 27.2 that sometimes put a scrolled page back at the top. Audited together, contrast was then
+    /// sampled on the moved page: timeline text sitting under the translucent tab bar (screen recordings, 12-07 L1).
+    /// Every type is still audited.
     @MainActor func auditOnceSettled(for types: XCUIAccessibilityAuditType = .all,
                                      _ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)? = nil) throws {
         let progress = descendants(matching: .any).matching(identifier: "lio.progress").firstMatch
         XCTAssertTrue(progress.waitForNonExistence(timeout: 20), "Lio was still replying, so the audit would sample its indicator")
+        if types.contains(.contrast) { try auditContrastTwice(issueHandler) }
+        let rest = types.subtracting(.contrast)
+        if !rest.isEmpty { try performAccessibilityAudit(for: rest) { issue in try issueHandler?(issue) ?? false } }
+    }
+
+    @MainActor private func auditContrastTwice(_ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)?) throws {
         // Element details and screenshots are read after each audit: reading them inside the handler breaks the audit.
         var firstSample: [XCUIAccessibilityAuditIssue] = []
-        try performAccessibilityAudit(for: types) { issue in
+        try performAccessibilityAudit(for: .contrast) { issue in
             if try issueHandler?(issue) == true { return true }
-            guard issue.auditType == .contrast else { return false }
             firstSample.append(issue)
             return true
         }
