@@ -117,7 +117,7 @@ PERF_SWITCHES_WORKER=frozenset({
     'CJ_WORKER_DELIVERY_NOTIFY',
     # #2229 / #1729 c-1: see PERF_SWITCHES_API (common.env carries them in Hong Kong).
     'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
-# Names Hong Kong's common.env carries or may carry: what secret_setup.py writes, CJ_HOT_SWITCHES, and every key the
+# Names Hong Kong's common.env carries or may carry: what secret_setup.py writes, CJ_HOT_SWITCHES, four names set by hand, and every key the
 # operator script s-common-flag.sh may set (its ALLOWED table, coord/notes/s-step61-scripts). common.env reaches both
 # containers as an env_file, so none of these may be in a set the loader refuses when already in os.environ
 # (LIO_SWITCHES, the secret names and the other optional keys): that would stop api or worker from starting. Add a
@@ -126,6 +126,8 @@ COMMON_ENV_NAMES=frozenset({
     'CJ_ENV','CJ_DEPLOY_TARGET','CJ_M4_SYNTHETIC_ONLY','CJ_TRIAL_VALID_UNTIL','CJ_SUPABASE_CA_FILE','CJ_DEPLOY_CONTROL',
     'CJ_DEPLOY_HEARTBEAT','CJ_BETA_SUBJECTS_JSON','CJ_BETA_SIGNING_PUBLIC_B64','CJ_BETA_RECOVERY_PUBLIC_B64',
     'CJ_BETA_RUN_CONTEXT_JSON','CJ_HOT_SWITCHES',
+    # Also in Hong Kong's common.env (C9 read the names, not the values, 12-07); written there by hand before these tools.
+    'CJ_BETA_ASSEMBLY_SUBJECTS_JSON','CJ_BETA_DB_TARGET','CJ_BETA_DEMO_SUBJECTS_JSON','CJ_LOCAL_NEEDS_PROFILE',
     'CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER','CJ_API_MAX_INFLIGHT','CJ_API_PROCESSES','CJ_BACKUP_ONLINE',
     'CJ_BETA_DB_POOL_LARGE','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
     'CJ_CACHE_MIGRATION_VERSIONS','CJ_EXTERNAL_CACHE','CJ_LIO_FIXED_PARTIAL_SAVE','CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON',

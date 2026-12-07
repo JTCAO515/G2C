@@ -252,21 +252,30 @@ def test_no_common_env_name_is_refused_by_the_api_or_worker_loader(tmp_path):
     be in a set the loader refuses when it is already in the environment. #2466 registered the CJ_LIO_SKIP_INTAKE
     names in LIO_SWITCHES while common.env carried them, and the next image would not have started."""
     common=configuration.COMMON_ENV_NAMES
-    assert {'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_PERF_STREAM','CJ_HOT_SWITCHES'}<=common
+    assert {'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_PERF_STREAM','CJ_HOT_SWITCHES',
+            'CJ_BETA_DB_TARGET','CJ_LOCAL_NEEDS_PROFILE'}<=common
     refused_anywhere=(configuration.LIO_SWITCHES|configuration.MODEL_SUPPLIER_KEYS|configuration.FORMAL_SIGNIN_API
                       |configuration.FORMAL_SIGNIN_WORKER|configuration.ASSEMBLY_CLEANUP)
     assert not common&refused_anywhere
-    for role in ('api','worker'):
-        assert not common&set(configuration.SECRET_FILES[role][role])
-        base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
-        path=tmp_path/(role+'.env');path.write_text(base);path.chmod(0o600)
+    # Every role, not only api and worker: the operator containers (migrate, recovery, rehearsal, backup) also get
+    # --env-file common.env.
+    assert set(configuration.SECRET_FILES)=={'api','worker','migrate','recovery','rehearsal','backup'}
+    for role,files in configuration.SECRET_FILES.items():
+        root=tmp_path/role;root.mkdir()
+        for file,names in files.items():
+            assert not common&set(names)
+            path=root/(file+'.env');path.write_text(''.join(name+'=fixture-only\n'for name in sorted(names)));path.chmod(0o600)
         # Every common.env name present at once, as the container sees it: start-up still works.
         with patch.dict(os.environ,{name:'from-common-env' for name in common},clear=True):
-            configuration.load_secret_environment(role,root=tmp_path)
-        # The check is real: one LIO switch in the environment is still refused.
-        with patch.dict(os.environ,{'CJ_LIO_FACT_BLOCKS':'1'},clear=True),\
+            configuration.load_secret_environment(role,root=root)
+        # The check is real: one of the role's own secret names in the environment is still refused.
+        with patch.dict(os.environ,{sorted(next(iter(files.values())))[0]:'leak'},clear=True),\
                 pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
-            configuration.load_secret_environment(role,root=tmp_path)
+            configuration.load_secret_environment(role,root=root)
+        if role in ('api','worker'):
+            with patch.dict(os.environ,{'CJ_LIO_FACT_BLOCKS':'1'},clear=True),\
+                    pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
+                configuration.load_secret_environment(role,root=root)
 
 
 def test_perf_switches_are_registered_per_reading_role_without_breaking_common_env(tmp_path):
