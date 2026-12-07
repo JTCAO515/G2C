@@ -3,6 +3,464 @@
   "city": "shanghai",
   "places": [
     {
+      "id": "pl_sh_boli_bowuguan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "上海玻璃博物馆",
+      "name_en": "Shanghai Museum of Glass",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "宝山区长江西路685号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "宝山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在上海玻璃博物馆看材料怎样成形",
+      "intro_short_en": "See how glass is shaped and used at the Shanghai Museum of Glass.",
+      "intro_long_zh": "在上海玻璃博物馆看材料怎样成形。可同时留意工艺过程和玻璃作品对颜色、光线的利用。",
+      "intro_long_en": "See how glass is shaped and used at the Shanghai Museum of Glass. Look for both the making processes and the ways artists use color, reflections and transparency.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_changfeng_gongyuan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "长风公园",
+      "name_en": "Changfeng Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "普陀区大渡河路189号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "普陀水边园路适合放松散步",
+      "intro_short_en": "Paths around the water make a relaxed walk in Putuo",
+      "intro_long_zh": "普陀水边园路适合放松散步。可只走公共园路。水族馆另有自己的入场安排。",
+      "intro_long_en": "Paths around the water make a relaxed walk in Putuo. Stay on the public paths for a short visit. Check the separate aquarium arrangements if needed.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_chengshi_guihua",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海城市规划展示馆",
+      "name_en": "Shanghai Urban Planning Exhibition Hall",
+      "aliases_zh": [
+        "上海城市规划馆",
+        "上海都市計畫展示館",
+        "上海城市規劃展示館"
+      ],
+      "aliases_en": [
+        "Shanghai Urban Planning Exhibition Center",
+        "Shanghai Urban Planning Museum"
+      ],
+      "address_zh": "黄浦区人民大道100号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "用城市模型对照走过的上海街区",
+      "intro_short_en": "Find familiar neighborhoods at Shanghai's planning exhibition hall.",
+      "intro_long_zh": "用城市模型对照走过的上海街区。可先找外滩和陆家嘴的位置，再观察不同方向的城区结构。",
+      "intro_long_en": "Find familiar neighborhoods at Shanghai's planning exhibition hall. Locate the Bund and Lujiazui first, then compare these parts of the city with the wider street network.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_chenshan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海辰山植物园",
+      "name_en": "Shanghai Chenshan Botanical Garden",
+      "aliases_zh": [
+        "辰山植物园"
+      ],
+      "aliases_en": [
+        "Chenshan Botanical Garden"
+      ],
+      "address_zh": "松江区辰花公路3888号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "松江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在辰山植物园看旧采石地与园景",
+      "intro_short_en": "See how Chenshan Botanical Garden reuses a former quarry.",
+      "intro_long_zh": "在辰山植物园看旧采石地与园景。可把矿坑花园和其他植物展区搭配，看园艺如何利用原来的地形。",
+      "intro_long_en": "See how Chenshan Botanical Garden reuses a former quarry. Pair the quarry garden with another collection to see how the landscaping responds to the site's different levels.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_dangdai_yishu",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海当代艺术博物馆",
+      "name_en": "Power Station of Art",
+      "aliases_zh": [],
+      "aliases_en": [
+        "PSA"
+      ],
+      "address_zh": "黄浦区苗江路678号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在改造的电厂空间看当代艺术",
+      "intro_short_en": "See contemporary art in a former power station.",
+      "intro_long_zh": "在改造的电厂空间看当代艺术。留意展览怎样利用挑高的工业建筑，参观项目以当前展讯为准。",
+      "intro_long_en": "See contemporary art in a former power station. Notice how installations use the tall industrial interior, and check the current exhibitions before visiting.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_dianying_bowuguan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海电影博物馆",
+      "name_en": "Shanghai Film Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "徐汇区漕溪北路595号A座1至4楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "徐汇区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "服装、片段和设备串起电影制作过程",
+      "intro_short_en": "Costumes, footage and equipment introduce filmmaking",
+      "intro_long_zh": "服装、片段和设备串起电影制作过程。从展厅中选自己熟悉的片种或年代开始看。",
+      "intro_long_en": "Costumes, footage and equipment introduce filmmaking. Start with a genre or period you recognize and follow it through the galleries.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_dongfang_mingzhu",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "东方明珠广播电视塔",
+      "name_en": "Oriental Pearl Tower",
+      "aliases_zh": [
+        "东方明珠",
+        "东方明珠塔",
+        "东方明珠电视塔",
+        "上海广播电视塔",
+        "上海东方明珠电视塔",
+        "東方明珠廣播電視塔",
+        "東方明珠",
+        "東方明珠塔",
+        "上海廣播電視塔",
+        "東方明珠電視塔"
+      ],
+      "aliases_en": [
+        "Oriental Pearl TV Tower",
+        "Dongfang Mingzhu",
+        "Dōngfāng Míngzhūtǎ",
+        "Tower of Oriental Pearl",
+        "Oriental Pearl Radio & Television Tower"
+      ],
+      "address_zh": "浦东新区世纪大道1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/5ajjq/20191008/0022-29706.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从东方明珠的球形观景层看上海",
+      "intro_short_en": "See Shanghai from the Oriental Pearl Tower's round decks.",
+      "intro_long_zh": "从东方明珠的球形观景层看上海。从江对岸先认出塔的轮廓，再到陆家嘴用高处视角辨认河道。",
+      "intro_long_en": "See Shanghai from the Oriental Pearl Tower's round decks. Spot the tower's spheres from across the river first, then use the higher view to trace the Huangpu's bends.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_dongwuyuan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海动物园",
+      "name_en": "Shanghai Zoo",
+      "aliases_zh": [
+        "上海西郊公园",
+        "西郊公园",
+        "上海動物園"
+      ],
+      "aliases_en": [],
+      "address_zh": "长宁区虹桥路2381号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "长宁区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "按动物展区规划上海动物园步行",
+      "intro_short_en": "Choose a few animal habitats at Shanghai Zoo.",
+      "intro_long_zh": "按动物展区规划上海动物园步行。园区路程可以自己掌握，先选重点再看相邻展区。",
+      "intro_long_en": "Choose a few animal habitats at Shanghai Zoo. Group nearby enclosures into a route that suits the time and walking pace of your group.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_sh_exp_changning_cinema_walk",
       "city": "shanghai",
       "category": "experience",
@@ -748,6 +1206,59 @@
       }
     },
     {
+      "id": "pl_sh_fengjing",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "枫泾古镇",
+      "name_en": "Fengjing Ancient Town",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "金山区亭枫公路8588弄28号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "金山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从枫泾石桥走进河边老街",
+      "intro_short_en": "Cross stone bridges and explore canalside Fengjing.",
+      "intro_long_zh": "从枫泾石桥走进河边老街。可多过几次桥，比较水面两侧街房与巷口的布局。",
+      "intro_long_en": "Cross stone bridges and explore canalside Fengjing. Try more than one crossing to see how the lanes and buildings meet the water on either side.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_sh_global_harbor_shop",
       "city": "shanghai",
       "category": "shopping",
@@ -809,6 +1320,63 @@
       }
     },
     {
+      "id": "pl_sh_gongqing_senlin",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海共青森林公园",
+      "name_en": "Gongqing Forest Park",
+      "aliases_zh": [
+        "上海共青国家森林公园",
+        "共青森林公园",
+        "上海共青國家森林公園"
+      ],
+      "aliases_en": [],
+      "address_zh": "杨浦区军工路2000号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "杨浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "走进共青森林公园的树林与草地",
+      "intro_short_en": "Trade busy streets for woodland paths at Gongqing Forest Park.",
+      "intro_long_zh": "走进共青森林公园的树林与草地。适合给城区行程留一段慢走时间，可把林间路和草地边连起来。",
+      "intro_long_en": "Trade busy streets for woodland paths at Gongqing Forest Park. Link a shaded trail with a stretch beside the lawns for a slower outing within the city.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_sh_grand_gateway_retail",
       "city": "shanghai",
       "category": "shopping",
@@ -867,6 +1435,114 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "恒隆官方物业和联络页核对虹桥路1号和零售业态"
+      }
+    },
+    {
+      "id": "pl_sh_haiyang_shuizuguan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海海洋水族馆",
+      "name_en": "Shanghai Ocean Aquarium",
+      "aliases_zh": [
+        "上海水族馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "浦东新区陆家嘴环路1388号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在陆家嘴看水下隧道和鱼群",
+      "intro_short_en": "Walk beneath fish at the Shanghai Ocean Aquarium.",
+      "intro_long_zh": "在陆家嘴看水下隧道和鱼群。可把隧道作为亲子参观的重点，再选几个想看的水域主题展区。",
+      "intro_long_en": "Walk beneath fish at the Shanghai Ocean Aquarium. Make the underwater tunnel your family highlight and choose a few aquatic habitats to see along the way.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_hanghai_bowuguan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "中国航海博物馆",
+      "name_en": "China Maritime Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浦东新区临港新城申港大道197号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从船模和航海器物认识海上交通",
+      "intro_short_en": "Explore ships and navigation at the China Maritime Museum.",
+      "intro_long_zh": "从船模和航海器物认识海上交通。按船舶、航行工具等主题挑展，适合对船和航运有兴趣的家庭。",
+      "intro_long_en": "Explore ships and navigation at the China Maritime Museum. Choose a theme such as ship design or navigation tools and compare objects as you go.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -1124,6 +1800,229 @@
       }
     },
     {
+      "id": "pl_sh_long_meishuguan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龙美术馆（西岸馆）",
+      "name_en": "Long Museum, West Bund",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "徐汇区龙腾大道3398号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "徐汇区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "滨江混凝土馆舍承载轮换艺术展",
+      "intro_short_en": "A concrete museum by the river houses changing exhibitions",
+      "intro_long_zh": "滨江混凝土馆舍承载轮换艺术展。看展前先查该馆当期开放与展讯，再沿岸步行。",
+      "intro_long_en": "A concrete museum by the river houses changing exhibitions. Confirm opening and exhibition information before combining it with a river walk.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_luxun_gongyuan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "鲁迅公园",
+      "name_en": "Lu Xun Park, Shanghai",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "虹口区四川北路2288号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "虹口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://ghzyj.sh.gov.cn/cmsres/32/3204f707ae2140a7834cae44ec0ae1b2/cec9365a6bcdccd91f134a14968b1858.pdf",
+        "https://www.shanghai.gov.cn/gwk/search/content/cfa0770c-00d3-4733-ae5a-93ec852c1541",
+        "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "虹口老公园以环水步道串起绿地",
+      "intro_short_en": "Paths beside the water connect areas of greenery in Hongkou",
+      "intro_long_zh": "虹口老公园以环水步道串起绿地。走到较开阔的园地可休息，园内场馆开放另查。",
+      "intro_long_en": "Paths beside the water connect areas of greenery in Hongkou. Pause in an open part of the park and check separate access for indoor visits.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_moganshan_chuangyi",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "M50创意园",
+      "name_en": "M50 Creative Park",
+      "aliases_zh": [
+        "M50创意园区",
+        "上海M50创意园"
+      ],
+      "aliases_en": [
+        "M50 Art District"
+      ],
+      "address_zh": "普陀区莫干山路50号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "普陀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在莫干山路旧工业楼里找画廊",
+      "intro_short_en": "Browse galleries in former factory buildings at M50.",
+      "intro_long_zh": "在莫干山路旧工业楼里找画廊。可挑几处感兴趣的展览，边走边看工作室如何使用原来的厂房。",
+      "intro_long_en": "Browse galleries in former factory buildings at M50. Choose a few spaces from the current listings and notice how the studios occupy the old industrial site.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_pudong_meishuguan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "浦东美术馆",
+      "name_en": "Museum of Art Pudong",
+      "aliases_zh": [
+        "上海浦东美术馆",
+        "浦東美術館",
+        "上海浦東美術館"
+      ],
+      "aliases_en": [],
+      "address_zh": "浦东新区滨江大道2777号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/msg/20250928/db0cbc0a1edf478f99c4900522a56e3b.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在黄浦江边把展览和城市视野串起来",
+      "intro_short_en": "Pair an exhibition with river views at Museum of Art Pudong.",
+      "intro_long_zh": "在黄浦江边把展览和城市视野串起来。可先看馆内展览，再从滨江步道看对岸外滩。",
+      "intro_long_en": "Pair an exhibition with river views at Museum of Art Pudong. Visit the galleries and then walk along the waterfront for another angle on the Bund.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_sh_putuomoxy",
       "city": "shanghai",
       "category": "hotel",
@@ -1339,6 +2238,61 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "机场集团交通页核对浦东机场 T1、T2、地铁与机场联络线"
+      }
+    },
+    {
+      "id": "pl_sh_qibao",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海七宝古镇",
+      "name_en": "Qibao Ancient Town",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Shanghai Qibao Town"
+      ],
+      "address_zh": "闵行区七宝镇横沥路108号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "闵行区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/4ajjq/20191008/0022-28627.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿七宝老街看河埠、桥和巷道",
+      "intro_short_en": "Explore bridges and canal lanes in Qibao Old Town.",
+      "intro_long_zh": "沿七宝老街看河埠、桥和巷道。可先走上跨河桥，再进两岸较窄的街巷感受水镇尺度。",
+      "intro_long_en": "Explore bridges and canal lanes in Qibao Old Town. Start at a river crossing and continue into the narrower streets on either bank.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -2322,6 +3276,59 @@
       }
     },
     {
+      "id": "pl_sh_shanghai_guanfu",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海观复博物馆",
+      "name_en": "Shanghai Guanfu Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浦东新区银城中路501号上海中心大厦37层",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "高层展馆以传统工艺和器物为主题",
+      "intro_short_en": "Traditional crafts and objects are displayed in a tower museum",
+      "intro_long_zh": "高层展馆以传统工艺和器物为主题。请认准博物馆入口及票务，可按工艺类别浏览展厅。",
+      "intro_long_en": "Traditional crafts and objects are displayed in a tower museum. Check the museum entrance and ticket terms, then browse by craft or material.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_sh_shanghai_ifc_retail",
       "city": "shanghai",
       "category": "shopping",
@@ -2382,6 +3389,171 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "新鸿基地产的项目页核对世纪大道8号和商场部分"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_keji",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海科技馆",
+      "name_en": "Shanghai Science and Technology Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "浦东新区世纪大道2000号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "浦东新区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sstm.org.cn/",
+      "sources": [
+        "https://whlyj.sh.gov.cn/5ajjq/20191008/0022-29706.html",
+        "https://www.shanghai.gov.cn/pdwl/20260615/4d4dd42ce4ae46949b6ad49b651700cc.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": "馆方焕新后已开放；部分展项和影院需单独核对。",
+      "subcategory": "experience",
+      "hours_zh": "09:00–17:00，16:00 停止检票；周一休馆，国定节假日除外。",
+      "hours_source": "https://www.shanghai.gov.cn/pdwl/20260615/4d4dd42ce4ae46949b6ad49b651700cc.html",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "上海科技馆官方微信公众号购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "浦东科技展馆有多层互动展项",
+      "intro_short_en": "Several floors of interactive science exhibits fill this Pudong museum",
+      "intro_long_zh": "浦东科技展馆有多层互动展项。按个人兴趣选展区，热门体验项目查看当天是否需另约。",
+      "intro_long_en": "Several floors of interactive science exhibits fill this Pudong museum. Choose exhibits by interest and check whether individual activities need separate reservations.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_lishi",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海市历史博物馆",
+      "name_en": "Shanghai History Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "黄浦区南京西路325号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "市中心展馆讲述城市形成和生活变化",
+      "intro_short_en": "A central museum traces how the city developed and changed",
+      "intro_long_zh": "市中心展馆讲述城市形成和生活变化。可以按时间顺序看一部分常设展，再决定是否看专题。",
+      "intro_long_en": "A central museum traces how the city developed and changed. Follow a section of the permanent display before choosing any temporary show.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_shanghai_qiche",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海汽车博物馆",
+      "name_en": "Shanghai Auto Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "嘉定区博园路7565号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "嘉定区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.shautomuseum.com/venues/notice",
+      "sources": [
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html",
+        "https://www.shautomuseum.com/venues/notice"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": "两种常规购票方式均可；特殊活动以开放公告为准。",
+      "subcategory": "museum",
+      "hours_zh": "09:30–16:30，16:00 停止入场；周一闭馆，国定节假日除外。",
+      "hours_source": "https://www.shautomuseum.com/venues/notice",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "上海汽车博物馆官方微信公众号或现场购票",
+        "booking_url": null
+      },
+      "intro_short_zh": "安亭的主题展展示不同年代车辆",
+      "intro_short_en": "Vehicles from different eras fill a museum in Anting",
+      "intro_long_zh": "安亭的主题展展示不同年代车辆。留出停车和换乘时间，到馆后按车型或技术路线参观。",
+      "intro_long_en": "Vehicles from different eras fill a museum in Anting. Allow for travel to Anting and choose galleries by vehicle type or engineering theme.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -2568,6 +3740,60 @@
       }
     },
     {
+      "id": "pl_sh_sheshan_tianwen",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海天文博物馆",
+      "name_en": "Shanghai Astronomical Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "松江区西佘山顶",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "松江区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.sham.ac.cn/",
+      "sources": [
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html",
+        "https://www.sham.ac.cn/"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "佘山上的旧天文台展示早期观测历史",
+      "intro_short_en": "A historic Sheshan observatory presents the history of sky observation",
+      "intro_long_zh": "佘山上的旧天文台展示早期观测历史。上山与入馆分别预留步行时间，留意当天开放安排。",
+      "intro_long_en": "A historic Sheshan observatory presents the history of sky observation. Allow time for the uphill walk and check the observatory's opening notices.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_sh_songjiang",
       "city": "shanghai",
       "category": "hub",
@@ -2686,6 +3912,185 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "市政府游客指南核对陆家嘴西路168号、购物与亲子设施"
+      }
+    },
+    {
+      "id": "pl_sh_tianzifang",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "田子坊",
+      "name_en": "Tianzifang",
+      "aliases_zh": [
+        "上海田子坊景区"
+      ],
+      "aliases_en": [
+        "Tian Zi Fang"
+      ],
+      "address_zh": "黄浦区泰康路210号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-144-hourtransfer-stayinShanghai/20240104/d25575598d6444e49dc75f7a23b985d2.html",
+        "https://whlyj.sh.gov.cn/3ajjq/20191008/0022-29707.html"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在田子坊从弄堂穿进小店和工作室",
+      "intro_short_en": "Wander through Tianzifang's small lanes and shops.",
+      "intro_long_zh": "在田子坊从弄堂穿进小店和工作室。巷子较窄，适合慢走，留意老房子怎样容纳新的店面。",
+      "intro_long_en": "Wander through Tianzifang's small lanes and shops. Slow down in the narrower alleys and see how studios and stores fit inside the older buildings.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_waitan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "外滩",
+      "name_en": "The Bund",
+      "aliases_zh": [
+        "外滩历史文化街区",
+        "上海外滩",
+        "外灘",
+        "上海外灘"
+      ],
+      "aliases_en": [
+        "Waitan",
+        "Bund of Shanghai",
+        "Bund (Shanghai)",
+        "The Bund (Shanghai)"
+      ],
+      "address_zh": "黄浦区中山东一路",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "黄浦区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.shanghai.gov.cn/en-144-hourtransfer-stayinShanghai/20240104/d25575598d6444e49dc75f7a23b985d2.html",
+        "https://ghzyj.sh.gov.cn/cmsres/32/3204f707ae2140a7834cae44ec0ae1b2/cec9365a6bcdccd91f134a14968b1858.pdf",
+        "https://www.meet-in-shanghai.net/en/nighttime-culture/bund-sightseeing-area-026252/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": "全天开放",
+      "hours_source": "https://www.meet-in-shanghai.net/en/nighttime-culture/bund-sightseeing-area-026252/",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿外滩看浦江两岸的城市轮廓",
+      "intro_short_en": "See both sides of the Huangpu River from the Bund.",
+      "intro_long_zh": "沿外滩看浦江两岸的城市轮廓。从黄浦江边对照老楼和陆家嘴高楼，光线变化时两岸的层次也不同。",
+      "intro_long_en": "See both sides of the Huangpu River from the Bund. Compare the older masonry buildings behind the promenade with the taller Pudong skyline across the water.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_sh_youzheng_bowuguan",
+      "city": "shanghai",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "上海邮政博物馆",
+      "name_en": "Shanghai Postal Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "虹口区天潼路395号2楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "虹口区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://shanghai.chinapost.com.cn/sh/report/2507/9131-1.htm",
+      "sources": [
+        "https://whlyj.sh.gov.cn/bwg/20260106/265b828de4394054bdc2e61e1599ed4c.html",
+        "https://shanghai.chinapost.com.cn/sh/report/2507/9131-1.htm"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00–17:00，16:00 停止入馆；周一闭馆。",
+      "hours_source": "https://shanghai.chinapost.com.cn/sh/report/2507/9131-1.htm",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "老邮政建筑里有器具、邮票和历史展",
+      "intro_short_en": "A historic post office houses stamps, equipment and exhibitions",
+      "intro_long_zh": "老邮政建筑里有器具、邮票和历史展。可以先从桥或街头看大楼，再入内了解邮政运作。",
+      "intro_long_en": "A historic post office houses stamps, equipment and exhibitions. Look at the building from the street before exploring how the post office worked.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局名录核对名称和地址；开放时间、票价未核，留空"
       }
     },
     {
