@@ -123,8 +123,25 @@ def lio():
     print(json.dumps(dict(kind='lio',status='PASS' if saved and asked else 'FAIL',trip_saved=saved,followups=asked)),flush=True)
     if not (saved and asked):raise SystemExit(3)
 
+def status():
+    # #2230: the signed-in checks of LIO-timeline-status.1 (deploy/hk/lio_status_smoke.py: own 200 with the contract
+    # fields and no-store, another account's conversation 400, a burst 429 quota), with this seat's credential; about
+    # 85 read-only GETs, no message. Each check line holds status codes, field names and types only.
+    try:
+        from deploy.hk import lio_status_smoke as probe   # in images from 12-02 (cbd2cd11) on
+        from deploy.hk.server_smoke import ORIGIN
+        assert left()>120,'too little of the window left for the status smoke'
+        ok=probe.run(probe.http_get(ORIGIN),packet['credential'],packet['foreign'],
+                     out=lambda line:print(json.dumps(dict(kind='status_check',line=line)),flush=True))
+    except Exception as error:   # network or protocol: its type only (a message could carry the request path)
+        print(json.dumps(dict(kind='status',status='FAIL',reason=type(error).__name__)),flush=True)
+        raise SystemExit(2) from None
+    print(json.dumps(dict(kind='status',status='PASS' if ok else 'FAIL')),flush=True)
+    if not ok:raise SystemExit(3)
+
 try:
-    dict(lio=lio,plan3=plan3,ask=ask,plan2d=plan2d,plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'))[packet['feature']]()
+    dict(lio=lio,plan3=plan3,ask=ask,plan2d=plan2d,status=status,
+         plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'))[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
@@ -135,8 +152,11 @@ except (AssertionError,KeyError,TypeError,ValueError) as error:
 
 
 def main():
-    run,feature=sys.argv[1:]
-    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain')
+    run,feature,*rest=sys.argv[1:]
+    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain','status')
+    # status (#2230) takes one more argument: another account's conversation identifier (expected 400), never printed.
+    assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)
+    extra=dict(foreign=rest[0]) if rest else {}
     quick=runpy.run_path(str(CODE / 's-build52-quick.py'))
     private=quick['private']
     auth=runpy.run_path(str(quick['ORIGINAL']))
@@ -159,7 +179,7 @@ def main():
     name=run+'-s60lio12-'+feature
     ops['save'](STATE/(name+'-intent.json'),compact(envelope))
     output=ops['captured'](['flock','-n',ops['LOCK'],'python3','-I','-B','-c',auth['ROLES'],source,image,PROGRAM],
-                           compact(dict(feature=feature,ends_at=envelope['ends_at'],**grant)),name=name,timeout=560)
+                           compact(dict(feature=feature,ends_at=envelope['ends_at'],**extra,**grant)),name=name,timeout=560)
     for line in output.stdout.splitlines():
         print(json.dumps(json.loads(line),ensure_ascii=False))
     return output.returncode
