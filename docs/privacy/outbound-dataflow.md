@@ -190,7 +190,7 @@
 
 #### 1.3 「工具 → 点餐」菜单解释（MENU.1）
 
-1. 接入：服务端 HTTPS → `dashscope.aliyuncs.com`。两步：①`qwen-vl-ocr` 识别照片（复用 1.2 的 `DashScopeTranslation`，计入翻译图片额度）；②`qwen3.8-flash` 经 `/compatible-mode/v1/chat/completions` 解释菜品，每份菜单最多 2 次、每次 15 行（`backend/cj_api/lio_menu.py:39-52, 298-330`；模型 `backend/usage/cj_usage/menu_budget.py:30`）。
+1. 接入：服务端 HTTPS → `dashscope.aliyuncs.com`。两步：①`qwen-vl-ocr` 识别照片（复用 1.2 的 `DashScopeTranslation.recognize_image_layout`，即图片原位翻译的版面识别，返回每行文字和位置框，位置只用于在本地把价格配给菜名，#1691；计入翻译图片额度）；②`qwen3.8-flash` 经 `/compatible-mode/v1/chat/completions` 解释菜品，每份菜单最多 2 次、每次 15 行（`backend/cj_api/lio_menu.py:39-52, 298-330`；模型 `backend/usage/cj_usage/menu_budget.py:30`）。
 2. 触发：App「工具 → 点餐」拍照或从相册选图，路由 `/v1/tools/menu/explain`；香港中继 `deploy/hk/menu_relay.py`。
 3. 发出字段：
    - 第一步：**用户拍摄/相册菜单照片**（App 端已重编码为 ≤2048 px 的 JPEG、不带 EXIF/GPS，见 1.2；服务端转 data URI，`lio_menu.py:107-124`）；

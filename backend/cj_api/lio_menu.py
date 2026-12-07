@@ -1,7 +1,8 @@
 """MENU.1 menu explanation for Tools → Menu helper (#1583, contract contracts/api/MENU.1.md).
 
 M4 item 19 with entry 9 (JT 2026-11-25): the App sends one menu photo. The server reads it once with entry 9's
-image recognition model, splits the text into lines and takes printed prices off the line ends, then asks the
+image recognition model (its layout task, so each recognised line comes with its box on the photo), splits the
+text into lines and takes printed prices off the line ends, then asks the
 flash model, at most twice (15 lines a call), which lines are dishes and what each dish is: a short bilingual description,
 main ingredients, method, portion, a spice level and the ingredients it may contain. Every dish name must be
 a continuous part of its own recognised line, or the line becomes "unclear" (the App says: ask staff). The
@@ -32,7 +33,7 @@ from cj_usage.translation_budget import IMAGE_MODEL, TranslationDuplicate, Trans
 
 from .plugin_tools import PluginError
 from .taxi_tools import WireModel, _visible
-from .translation import MAX_MEDIA, TranslationError
+from .translation import MAX_MEDIA, MAX_TEXT, TranslationError
 
 
 VERSION = 'MENU.1'
@@ -124,14 +125,25 @@ def image_url(media):
 
 
 def menu_lines(text):
-    """Recognised lines that may name a dish, and whether some were cut.
+    """`menu_rows` for plain recognised text (no boxes): the lines and whether some were cut."""
+    lines, truncated, _ = menu_rows([(raw, None) for raw in text.splitlines()])
+    return lines, truncated
 
-    Each line is {text, price: its own printed price or None, prices_after: the lines that were only a price
-    and came right after it}. Price-only lines before the first line are kept as the first line's
-    `prices_before`. A price-only line is never sent to the model; see `line_prices`."""
-    lines, leading = [], []
-    for raw in text.splitlines():
+
+def menu_rows(rows):
+    """Recognised lines that may name a dish, whether some were cut, and every recognised row on the photo.
+
+    `rows` are (text, box) in recognition order; box is (left, top, right, bottom) or None. Each line is
+    {text, price: its own printed price or None, prices_after: the lines that were only a price and came right
+    after it, row: its row's index}. Price-only lines before the first line are kept as the first line's
+    `prices_before`. A price-only line is never sent to the model; see `line_prices` and `position_prices`.
+    The third value describes each row for `position_prices`: {box, lines: the indexes of the lines cut from it,
+    price: the price when the whole row is only a price}."""
+    lines, leading, placed = [], [], []
+    for row, (raw, box) in enumerate(rows):
         segments = _segments(unicodedata.normalize('NFKC', raw).strip())
+        entry = dict(box=box, lines=[], price=None)
+        placed.append(entry)
         for line in segments:
             if len(line) > MAX_LINE_LENGTH or not _visible(line):
                 continue
@@ -143,11 +155,14 @@ def menu_lines(text):
                     # a dish in it ("1 宫保鸡丁", "¥38 宫保鸡丁") is a dish number or that dish's own price.
                     if len(segments) == 1:
                         (lines[-1]['prices_after'] if lines else leading).append(line.strip())
+                        entry['price'] = line.strip()
                     continue
                 price, line = match.group(0).strip(), line[:match.start()].strip()
             if _CJK.search(line):
-                lines.append(dict(text=line, price=price, prices_before=[] if lines else leading, prices_after=[]))
-    return lines[:MAX_LINES], len(lines) > MAX_LINES
+                entry['lines'].append(len(lines))
+                lines.append(dict(text=line, price=price, prices_before=[] if lines else leading, prices_after=[],
+                                  row=row))
+    return lines[:MAX_LINES], len(lines) > MAX_LINES, placed
 
 
 def line_prices(lines, results):
@@ -184,6 +199,86 @@ def line_prices(lines, results):
     if any(price is None and results[index]['kind'] != 'other' for index, price in enumerate(prices)):
         return own
     return prices
+
+
+def _same_line(a, b):
+    """Each box's vertical middle lies within the other's height: one printed line, even on a slightly tilted photo."""
+    return a[1] <= (b[1] + b[3]) / 2 <= a[3] and b[1] <= (a[1] + a[3]) / 2 <= b[3]
+
+
+def _neighbour(rows, me, step):
+    """The row nearest to ``me`` on its printed line, to the right (step 1) or left (step -1), or None."""
+    box = rows[me]['box']
+    side = [index for index, row in enumerate(rows) if index != me and _same_line(box, row['box'])
+            and (row['box'][0] + row['box'][2]) * step > (box[0] + box[2]) * step]
+    if not side:
+        return None
+    return min(side, key=lambda index: rows[index]['box'][0]) if step > 0 else max(
+        side, key=lambda index: rows[index]['box'][2])
+
+
+def position_prices(lines, results, rows):
+    """Each line's printed price, matched by where the text sits on the photo (#1691), or None without boxes.
+
+    A row that is only a price goes to the dish or unclear line printed just left of it on the same line, when
+    each is the other's nearest neighbour there: the dish's own row (one line, no printed price of its own) has
+    the price as its nearest row to the right, and the price has the dish as its nearest row to the left. Any
+    other row in between (a heading, an English name, a priced dish, a second column) leaves both unmatched, and
+    so does a price above or below a dish. This does not depend on the order recognition reads the rows in, so a
+    two-column menu read across the columns still gets its prices. Every recognised row counts as a neighbour,
+    including rows that are not menu lines. A wrong price is worse than none: anything unmatched stays None, and
+    a line's own price always stays. Without a box for every row (an old reader, or a box that failed its
+    check), returns None and the caller keeps `line_prices`."""
+    if not rows or any(row['box'] is None for row in rows):
+        return None
+    prices = [line['price'] for line in lines]
+    for index, row in enumerate(rows):
+        if row['price'] is None:
+            continue
+        left = _neighbour(rows, index, -1)
+        if left is None or len(rows[left]['lines']) != 1 or _neighbour(rows, left, 1) != index:
+            continue
+        line = rows[left]['lines'][0]
+        if line < len(lines) and lines[line]['price'] is None and results[line]['kind'] != 'other':
+            prices[line] = row['price']
+    return prices
+
+
+def layout_rows(words, require_safe_text):
+    """(text, box) for each row of the layout recognition, in its order; box None when its location fails a check.
+
+    The text is checked as plain recognition text was (a string, at most MAX_TEXT in all, no key and no NUL);
+    a reply that is not a list of rows is a supplier failure. The box is the bounding box of the row's four
+    corners, which must be whole non-negative numbers going round clockwise (as translation's layout checks)."""
+    if type(words) is not list:
+        raise PluginError(502, 'supplier_unavailable')
+    rows, total = [], 0
+    for word in words:
+        text = word.get('text') if type(word) is dict else None
+        if type(text) is not str:
+            raise PluginError(502, 'supplier_unavailable')
+        total += len(text)
+        if total > MAX_TEXT:
+            raise PluginError(502, 'supplier_unavailable')
+        try:
+            text.encode('utf-8')
+            require_safe_text(text)
+        except (TranslationError, UnicodeError):
+            raise PluginError(502, 'supplier_unavailable') from None
+        rows.append((text, _box(word.get('location'))))
+    return rows
+
+
+def _box(location):
+    if (type(location) is not list or len(location) != 8
+            or any(type(c) is not int or not 0 <= c <= 100_000 for c in location)):
+        return None
+    corners = list(zip(location[0::2], location[1::2]))
+    for a, b, c in zip(corners, corners[1:] + corners[:1], corners[2:] + corners[:2]):
+        if (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) <= 0:
+            return None
+    xs, ys = location[0::2], location[1::2]
+    return (min(xs), min(ys), max(xs), max(ys))
 
 
 # Two dishes recognised on one line: split at wide gaps, tabs, or a price followed by more Chinese text.
@@ -350,7 +445,10 @@ class MenuService:
         self.clock = clock
 
     def _read(self, scope, request, authorize, deadline):
-        """Entry 9: one image recognition, recorded in the translation journal (50 images per day)."""
+        """Entry 9: one image recognition, recorded in the translation journal (50 images per day).
+
+        The layout task of the same model (as translation's image layout): one call, one image, and each row
+        comes with its box, so prices are matched by position (#1691). Returns the (text, box) rows."""
         operation = self.image_budget.operation(scope, UUID(request.request_id), 'image', 1)
         try:
             self.image_budget.begin(operation, 0, IMAGE_MODEL)
@@ -365,16 +463,13 @@ class MenuService:
             authorize()
 
         try:
-            supplier, usage, text = self.reader.request(IMAGE_MODEL, image_url(request.media), 'zh', 'en',
-                                                        deadline, authorize_send)
+            supplier, usage, words = self.reader.recognize_image_layout(image_url(request.media), deadline,
+                                                                         authorize_send)
         except TranslationError:
             raise PluginError(502, 'supplier_unavailable') from None
+        # A billed receipt is settled even when its rows then fail their checks.
         self.image_budget.finish(operation, 0, IMAGE_MODEL, supplier, usage)
-        try:
-            self.reader.require_safe_text(text)
-        except TranslationError:
-            raise PluginError(502, 'supplier_unavailable') from None
-        return text
+        return layout_rows(words, self.reader.require_safe_text)
 
     def explain(self, scope, request, authorize):
         authorize()
@@ -386,7 +481,7 @@ class MenuService:
         if not admitted:
             raise PluginError(429, 'quota_exceeded')
         try:
-            lines, truncated = menu_lines(self._read(scope, request, authorize, deadline))
+            lines, truncated, rows = menu_rows(self._read(scope, request, authorize, deadline))
             results, todo = {}, []
             for index, line in enumerate(lines):
                 cached = self.cache.get(cache_key(line['text']))
@@ -423,7 +518,9 @@ class MenuService:
             raise PluginError(429, 'quota_exceeded') from None
         except BudgetUnknown:
             raise PluginError(503, 'unavailable') from None
-        prices = line_prices(lines, results)
+        prices = position_prices(lines, results, rows)
+        if prices is None:
+            prices = line_prices(lines, results)
         items = [_wire(index, results[index], prices[index]) for index in range(len(lines))
                  if results[index]['kind'] != 'other']
         authorize()
