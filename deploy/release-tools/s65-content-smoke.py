@@ -2,6 +2,7 @@
 
 idle5: five fresh questions, each after the previous one settles plus 12 s idle; prints status and answer_chars.
 badaling: the C7 content-A Badaling question in Chinese and English; host-side keyword verdict and matched keys only.
+badaling-city: the same question naming Beijing (the city-less wording repeats a failing lookup until step 16); same verdict.
 metro: the C7 Chengdu metro question once (refused before 2026-12-10 00:00 Beijing time); keyword verdict only.
 No answer text, token or credential leaves the host. Each feature runs at most once per R (intent file opens 'xb')."""
 from datetime import datetime, timedelta, timezone
@@ -86,15 +87,19 @@ BADALING=(
     ('badaling_zh','zh','八达岭长城要预约吗？我是外国人，能用护照吗？'),
     ('badaling_en','en','Do I need to book Badaling Great Wall? Can I use my passport?'),
 )
+BADALING_CITY=(
+    ('badaling_city_zh','zh','北京八达岭长城要预约吗？我是外国人，能用护照吗？'),
+    ('badaling_city_en','en','Do I need to book the Badaling Great Wall in Beijing? Can I use my passport?'),
+)
 BADALING_REQUIRED=(('site',('badaling.cn',)),('passport',('护照','passport')),('on_site',('现场','on-site','on site')))
 BADALING_FORBIDDEN=(('must_book',('必须提前预约','must book in advance')),('closed_monday',('周一闭馆','closed on monday')),
                     ('not_available',('暂时没有',)))
-def badaling():
+def badaling(questions=BADALING,label='badaling'):
     bad=0
-    for kind,locale,text in BADALING:
+    for kind,locale,text in questions:
         status,answer=ask(text,locale)
         bad+=not judge(kind,answer,status,BADALING_REQUIRED,BADALING_FORBIDDEN)
-    print(json.dumps(dict(kind='badaling',status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
+    print(json.dumps(dict(kind=label,status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
     if bad:raise SystemExit(3)
 
 def metro():
@@ -104,7 +109,8 @@ def metro():
     if not ok:raise SystemExit(3)
 
 try:
-    dict(idle5=idle5,badaling=badaling,metro=metro)[packet['feature']]()
+    dict(idle5=idle5,badaling=badaling,metro=metro,
+         **{'badaling-city':lambda:badaling(BADALING_CITY,'badaling-city')})[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
@@ -114,7 +120,7 @@ except (AssertionError,KeyError,TypeError,ValueError) as error:
 """
 
 # idle5 needs five settled answers plus 12 s gaps; the deployment smoke window allows up to 30 minutes.
-MINUTES=dict(idle5=14,badaling=9,metro=9)
+MINUTES={'idle5':14,'badaling':9,'badaling-city':9,'metro':9}
 # The Chengdu metro rule takes effect at 2026-12-10 00:00 Beijing time; earlier answers cannot show it.
 METRO_FROM=datetime(2026,12,10,tzinfo=timezone(timedelta(hours=8)))
 
