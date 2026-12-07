@@ -371,11 +371,18 @@ def _drop_save_button_sentences(text):
     return result if result else text
 
 
+def _shows_internal(text):
+    return bool(_INTERNAL_ANSWER.search(text) or _LABELLED_COORDINATES.search(text)
+                or any((abs(float(x)) <= 90 and abs(float(y)) <= 180)
+                       or (abs(float(x)) <= 180 and abs(float(y)) <= 90)
+                       for x, y in _COORDINATE_PAIR.findall(text)))
+
+
 def display_answer(text, locale):
-    if (_INTERNAL_ANSWER.search(text) or _LABELLED_COORDINATES.search(text)
-            or any((abs(float(x)) <= 90 and abs(float(y)) <= 180)
-                   or (abs(float(x)) <= 180 and abs(float(y)) <= 90)
-                   for x, y in _COORDINATE_PAIR.findall(text))):
+    # #1483: a supplier host glued to an internal token ("restapi.amap.comrun_id") hid the token from the word
+    # boundary checks, and rewriting the host to a word kept it hidden ("the service providerrun_id"). Check
+    # again with every host cut out as a word break, and once more on the text that would be shown.
+    if _shows_internal(text) or _shows_internal(_TECHNICAL_ADDRESS.sub(' ', text)):
         return None
     chinese = locale == 'zh'
     text = _TECHNICAL_ADDRESS.sub('服务方' if chinese else 'the service provider', text)
@@ -383,7 +390,8 @@ def display_answer(text, locale):
     text = _MEMORY_CLAIM_ZH.sub('我了解了', text)
     text = _MEMORY_CLAIM_EN.sub('I understand', text)
     text = _drop_save_button_sentences(text)
-    return text.replace('查询', '查看').replace('核实', '确认')
+    text = text.replace('查询', '查看').replace('核实', '确认')
+    return None if _shows_internal(text) else text
 
 
 @dataclass(frozen=True)

@@ -139,6 +139,30 @@ class LioVoice(unittest.TestCase):
                     self.assertEqual(display_answer('Read ' + address + ' please', locale),
                                      'Read ' + replacement + ' please')
 
+    def test_an_internal_token_glued_to_a_supplier_host_is_never_shown(self):
+        # #1483: the host is rewritten to a word, so a token glued to it lost its word break and slipped past
+        # the boundary checks ("the service providerrun_id").
+        uuid = '550e8400-e29b-41d4-a716-446655440000'
+        for host in ('restapi.amap.com', 'https://dashscope.aliyuncs.com', 'api-beta.go2china.space:443'):
+            for glued in (host + 'run_id', host + 'RUN', host + 'message_id is 7', 'trip_id' + host,
+                          host + 'NEEDS' + host, host + uuid, '39.9042,116.4074' + host) + (
+                          # A port swallows the digits that follow it, so the coordinate case uses bare hosts.
+                          () if host.endswith(':443') else (host + '39.9042,116.4074',)):
+                for locale in ('zh', 'en'):
+                    with self.subTest(glued=glued, locale=locale):
+                        self.assertIsNone(display_answer('Ask ' + glued + ' today.', locale))
+                        self.assertIsNone(display_answer('请问' + glued + '。', locale))
+
+    def test_what_display_answer_returns_passes_display_answer_again(self):
+        for text in ('Read https://restapi.amap.com/v3?key=synthetic please', '请看 restapi.amap.com 的说明。',
+                     'Route from restapi.amap.com to dashscope.aliyuncs.com is UNKNOWN.',
+                     'The alternatives cost 39.90 and 116.40 yuan.'):
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    shown = display_answer(text, locale)
+                    self.assertIsNotNone(shown)
+                    self.assertEqual(display_answer(shown, locale), shown)
+
     def test_normal_travel_text_and_existing_memory_filters_are_preserved(self):
         for text in (
             '交通工具可以选地铁，坐地铁 2 号线。', 'Metro lines 2, 3 and 4 are options.',
