@@ -39,7 +39,8 @@ class ProviderKeys:
         key = self.provider.resolve(kid)
         if key is not None:
             return key.load()
-        # No key: either an unknown kid against a fresh key set (Denied by the caller) or no key set at all.
-        if not self.provider._cache:
+        # No key: an unknown kid against a fresh key set (Denied by the caller), or no fresh key set at all --
+        # never fetched, or expired with the refresh failing -- which is a dependency failure (503).
+        if not self.provider.has_fresh_keys():
             raise Unavailable('provider key set')
         return None

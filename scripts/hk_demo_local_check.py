@@ -283,6 +283,7 @@ def clear_autosave_audit(db):
             except psycopg.errors.RaiseException as exc:
                 assert 'formal_signin down refused' in str(exc)
             else:raise AssertionError('0063 down dropped formal sign-in records or pool accounts')
+            assert migrate.applied(db)[-1]>=63
             for table in signin:
                 db.execute(f'DELETE FROM public.{table}')
             # pool accounts carry no invitation digest; older down scripts expect one on every Demo row
@@ -2259,7 +2260,7 @@ def check_formal_sessions(api,runtime,conninfo,mail,control,operation,actor,invi
     assert mail and mail[-1][0]=='pool-user@example.com'
     renewed=renew(grant['access_token'])
     assert renewed.status_code==200 and renewed.json()['version']=='ACCOUNT-session.1',renewed.text
-    # the pool account is never reachable by invitation code, and an invitation account never renews as formal
+    # the pool account is never reachable by an invitation code
     assert api.post('/v2/demo-invite-sessions',json=dict(version=demo_login.ROLLING_VERSION,
         invite_code='D1-222222222222.'+'p'*22,consent=True)).status_code==401
     # no pool account left: the next new identity is refused, nobody is put into a bound account
@@ -2270,7 +2271,7 @@ def check_formal_sessions(api,runtime,conninfo,mail,control,operation,actor,invi
     with psycopg.connect(**conninfo) as db:
         assert db.execute('SELECT state FROM cj_signin_pool WHERE scope=%s',(scope_for(ISSUER,actor),)).fetchone()==('retired',)
     refused=apple('apple-sub-1')
-    assert refused.status_code in (401,503),refused.text
+    assert refused.status_code==401,refused.text  # retired identity: refused, never a new account
     print('PASS formal sign-in on the HK path: pool bootstrap, Apple first sign-in signs ACCOUNT-session.1 through the '
           'Demo row, API admits it, renewal, link required for a held email, pool exhausted 503, operator revoke '
           'retires the account and ends renewal')

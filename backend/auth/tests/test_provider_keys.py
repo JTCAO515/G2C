@@ -78,3 +78,16 @@ def test_no_key_set_is_unavailable_not_denied():
 
 def test_only_https_provider_endpoints():
     assert all(url.startswith('https://') and issuer.startswith('https://') for issuer, url in ENDPOINTS.values())
+
+
+def test_expired_key_set_with_failing_refresh_is_unavailable_not_denied():
+    transport, clock = Transport('apple'), Clock()
+    keys = ProviderKeys('apple', 'space.go2china.app', transport=transport, clock=clock)
+    assert keys('k1') is not None and transport.calls == 1
+    clock.now += 3601  # past the key set TTL
+    transport.fail = True
+    with pytest.raises(Unavailable):
+        keys('k1')
+    with pytest.raises(Unavailable):  # cool-down: still 503, no new request
+        keys('k1')
+    assert transport.calls == 2

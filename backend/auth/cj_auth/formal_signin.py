@@ -236,7 +236,11 @@ class FormalSignin:
                 expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
         if send:  # off the request path: the answer time must not say whether a code was sent (P2 review P2-4)
             if MAIL_SLOTS.acquire(blocking=False):
-                threading.Thread(target=self._send_slot, args=(normalized, code, language), daemon=True).start()
+                try:
+                    threading.Thread(target=self._send_slot, args=(normalized, code, language), daemon=True).start()
+                except Exception:  # noqa: BLE001 - never leak a slot
+                    MAIL_SLOTS.release()
+                    self.log('ACCOUNT_SIGNIN_MAIL_BUSY')
             else:  # bounded: a slow mailer never piles up threads; the code row simply expires unused
                 self.log('ACCOUNT_SIGNIN_MAIL_BUSY')
         return dict(challenge_id=challenge_id, expires_at=_iso(expires))
@@ -288,18 +292,18 @@ class FormalSignin:
                     raise Unavailable('identity race')  # the second read finds the winner's binding
 
     def _resolve(self, cur, provider, identity, email_digest):
-        bound = cur.execute('SELECT i.scope FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) '
-                            "WHERE i.provider=%s AND i.identity_digest=%s AND p.state='bound'",
-                            (provider, identity)).fetchone()
+        # One statement reads the identity and its account state together: two separate reads could straddle a
+        # concurrent first sign-in's commit and take a fresh binding for a retired one.
+        bound = cur.execute('SELECT i.scope,p.state FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) '
+                            'WHERE i.provider=%s AND i.identity_digest=%s', (provider, identity)).fetchone()
+        if bound is not None and bound[1] != 'bound':
+            raise Denied('account retired')  # bound to a revoked account: never a second account
         if bound is not None:
             # An erasure that committed after the read leaves nothing to touch: no session (P2 review P2-2).
             if cur.execute('UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() '
                            'WHERE provider=%s AND identity_digest=%s', (provider, identity)).rowcount != 1:
                 raise Denied('identity gone')
             return bound[0]
-        if cur.execute('SELECT 1 FROM cj_signin_identity WHERE provider=%s AND identity_digest=%s',
-                       (provider, identity)).fetchone() is not None:
-            raise Denied('account retired')  # bound to a revoked account: never a second account
         if email_digest is not None:
             holder = cur.execute('SELECT i.scope,p.state FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) '
                                  "WHERE i.provider='email' AND i.identity_digest=%s", (email_digest,)).fetchone()
@@ -391,17 +395,15 @@ class FormalSignin:
                     raise Unavailable('identity race')
 
     def _resolve_email(self, cur, email_digest):
-        held = cur.execute("SELECT i.scope FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) "
-                           "WHERE i.provider='email' AND i.identity_digest=%s AND p.state='bound'",
-                           (email_digest,)).fetchone()
+        held = cur.execute("SELECT i.scope,p.state FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) "
+                           "WHERE i.provider='email' AND i.identity_digest=%s", (email_digest,)).fetchone()
+        if held is not None and held[1] != 'bound':
+            raise Denied('account retired')  # one statement: see _resolve
         if held is not None:
             if cur.execute("UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() "
                            "WHERE provider='email' AND identity_digest=%s", (email_digest,)).rowcount != 1:
                 raise Denied('identity gone')
             return held[0]
-        if cur.execute("SELECT 1 FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s",
-                       (email_digest,)).fetchone() is not None:
-            raise Denied('account retired')
         if not self._admitted(email_digest):
             raise NotOpen()
         scope = self._claim(cur)
