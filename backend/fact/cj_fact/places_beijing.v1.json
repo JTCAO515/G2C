@@ -3,6 +3,120 @@
   "city": "beijing",
   "places": [
     {
+      "id": "pl_bj_aolinpike",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北京奥林匹克公园",
+      "name_en": "Beijing Olympic Park",
+      "aliases_zh": [
+        "奥林匹克公园 (北京)",
+        "北京奥林匹克公园景区",
+        "北京奧林匹克公園"
+      ],
+      "aliases_en": [
+        "Olympic Green"
+      ],
+      "address_zh": "北京市朝阳区北辰东路15号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "步行看鸟巢与水立方的外观",
+      "intro_short_en": "See the Bird's Nest and Water Cube from the Olympic Green.",
+      "intro_long_zh": "步行看鸟巢与水立方的外观。比较体育场交错的钢构与游泳中心的泡泡形立面。",
+      "intro_long_en": "See the Bird's Nest and Water Cube from the Olympic Green. Compare the stadium's woven steel exterior with the aquatic center's rounded, bubble-like facade.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_badachu",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "八大处公园",
+      "name_en": "Badachu Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市石景山区八大处路3号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "石景山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "京西山坡上分布多处寺院",
+      "intro_short_en": "Temple courtyards sit at different heights on western Beijing's hills",
+      "intro_long_zh": "京西山坡上分布多处寺院。坡度会随线路改变，先看低处寺院，再决定登高距离。",
+      "intro_long_en": "Temple courtyards sit at different heights on western Beijing's hills. Start at the lower temples and choose how far to climb.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_badaling",
       "city": "beijing",
       "category": "attraction",
@@ -137,6 +251,121 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "北京政府外语老字号页核对交道口门店及清真菜"
+      }
+    },
+    {
+      "id": "pl_bj_beihai",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北海公园",
+      "name_en": "Beihai Park",
+      "aliases_zh": [
+        "北海公园 (北京)",
+        "北京市北海公园旅游区",
+        "北海公園"
+      ],
+      "aliases_en": [
+        "Beihai gongyuan",
+        "Běihǎi Gōngyuán"
+      ],
+      "address_zh": "北京市西城区文津街1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "隔湖看北海白塔与琼华岛",
+      "intro_short_en": "See Beihai's white dagoba above the lake.",
+      "intro_long_zh": "隔湖看北海白塔与琼华岛。先从岸边看白塔倒影，再换到更近的角度欣赏岛上的建筑。",
+      "intro_long_en": "See Beihai's white dagoba above the lake. Start on the shore for the island's outline and reflection, then approach for a closer look at its buildings.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_beijing_qiche",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北京汽车博物馆",
+      "name_en": "Beijing Auto Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市丰台区南四环西路126号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "丰台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从不同年代的车辆看汽车技术与设计",
+      "intro_short_en": "Vehicles from several eras illustrate changes in design and engineering",
+      "intro_long_zh": "从不同年代的车辆看汽车技术与设计。先选自己想看的车型或技术，再决定展层参观顺序。",
+      "intro_long_en": "Vehicles from several eras illustrate changes in design and engineering. Choose an era or type of vehicle before deciding which floors to visit.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -647,6 +876,60 @@
       }
     },
     {
+      "id": "pl_bj_chaoyang_gongyuan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "朝阳公园",
+      "name_en": "Chaoyang Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市朝阳区朝阳公园南路1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "朝阳区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "城区东北一大片水边绿地",
+      "intro_short_en": "A broad area of waterfront parkland lies in northeastern Beijing",
+      "intro_long_zh": "城区东北一大片水边绿地。按想走的距离选入口，在湖边或林荫道折返即可。",
+      "intro_long_en": "A broad area of waterfront parkland lies in northeastern Beijing. Pick an entrance for the length of walk you want and turn back by the lake.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_china_world_mall",
       "city": "beijing",
       "category": "shopping",
@@ -775,6 +1058,60 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "中国科技馆官方票务与北京市英文介绍核对场馆和地址"
+      }
+    },
+    {
+      "id": "pl_bj_dajuesi",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "大觉寺",
+      "name_en": "Dajue Temple",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市海淀区苏家坨镇大觉寺路9号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海淀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "京西山脚的古寺以树木和院落见长",
+      "intro_short_en": "Old trees and courtyards frame a temple at the foot of the hills",
+      "intro_long_zh": "京西山脚的古寺以树木和院落见长。可先走低处庭院，雨天留意石阶。",
+      "intro_long_en": "Old trees and courtyards frame a temple at the foot of the hills. Start with the lower courts and watch for slippery steps after rain.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -2156,6 +2493,60 @@
       }
     },
     {
+      "id": "pl_bj_haiyangguan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北京海洋馆",
+      "name_en": "Beijing Aquarium",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区西直门外大街137号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从鱼群到海洋动物安排室内半天",
+      "intro_short_en": "See fish and other aquatic animals indoors.",
+      "intro_long_zh": "从鱼群到海洋动物安排室内半天。按同行小朋友的兴趣挑展区，并留出往返时间。",
+      "intro_long_en": "See fish and other aquatic animals indoors. Pick a few areas based on children's interests and allow time to get there and back.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址（表中为137号49幢平房第一间，库内只取到门牌137号）；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_honglupisa_citywalk",
       "city": "beijing",
       "category": "food",
@@ -2364,6 +2755,60 @@
       }
     },
     {
+      "id": "pl_bj_huanghuacheng",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "黄花城水长城旅游区",
+      "name_en": "Huanghuacheng Lakeside Great Wall",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市怀柔区九渡河镇西水峪村16号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "怀柔区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "山脊的城墙在水库边折向湖湾",
+      "intro_short_en": "The Great Wall follows ridges beside a reservoir",
+      "intro_long_zh": "山脊的城墙在水库边折向湖湾。可选湖边一段先走，登墙或高处步道按允许路线安排。",
+      "intro_long_en": "The Great Wall follows ridges beside a reservoir. Start beside the reservoir and use the routes marked open for higher sections.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_huguosi_huguosijie",
       "city": "beijing",
       "category": "food",
@@ -2563,6 +3008,62 @@
       }
     },
     {
+      "id": "pl_bj_kongmiao_guozijian",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "孔庙和国子监博物馆",
+      "name_en": "Confucius Temple and Guozijian Museum",
+      "aliases_zh": [
+        "孔庙和国子监博物馆景区"
+      ],
+      "aliases_en": [],
+      "address_zh": "北京市东城区国子监街13号-15号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "把孔庙和国子监放在一起看",
+      "intro_short_en": "Pair the Confucius Temple with the Imperial College.",
+      "intro_long_zh": "把孔庙和国子监放在一起看。石碑与礼仪殿堂在一侧，古代学府的院落在另一侧。",
+      "intro_long_en": "Pair the Confucius Temple with the Imperial College. Stone inscriptions help tell the temple's story, while adjacent courtyards show how a historic school was organized.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_kuqiao_citywalk",
       "city": "beijing",
       "category": "food",
@@ -2703,6 +3204,116 @@
       }
     },
     {
+      "id": "pl_bj_longtan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "龙潭公园",
+      "name_en": "Longtan Park, Beijing",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市东城区龙潭路16号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "东城水面较开阔的环湖公园",
+      "intro_short_en": "A spacious lake makes for an easy park walk in Dongcheng",
+      "intro_long_zh": "东城水面较开阔的环湖公园。挑一段岸边走就能看水上桥亭，适合排行程的休息段。",
+      "intro_long_en": "A spacious lake makes for an easy park walk in Dongcheng. A short shoreline walk passes waterside bridges and pavilions.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_mingchengqiang",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "明城墙遗址公园",
+      "name_en": "Ming City Wall Ruins Park",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Beijing Ming City Wall Ruins Park"
+      ],
+      "address_zh": "北京市东城区崇文门东大街9号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿明城墙遗址看旧城防轮廓",
+      "intro_short_en": "Trace a surviving stretch of Beijing's Ming city wall.",
+      "intro_long_zh": "沿明城墙遗址看旧城防轮廓。残存的墙段适合观察城墙的尺度。",
+      "intro_long_en": "Trace a surviving stretch of Beijing's Ming city wall. The remaining wall is a good place to see the scale of the old city's fortifications.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_mutianyu",
       "city": "beijing",
       "category": "attraction",
@@ -2770,6 +3381,60 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "景区官网与怀柔文旅核对长城段及渤海镇地址"
+      }
+    },
+    {
+      "id": "pl_bj_nanhai_elu",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "北京南海子麋鹿苑博物馆",
+      "name_en": "Beijing Nanhaizi Milu Deer Park Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市大兴区南海子麋鹿苑",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "大兴区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在大兴湿地环境里了解麋鹿保护",
+      "intro_short_en": "Wetland paths introduce deer conservation in Daxing",
+      "intro_long_zh": "在大兴湿地环境里了解麋鹿保护。沿公开路线远观动物，给观察与往返交通留出时间。",
+      "intro_long_en": "Wetland paths introduce deer conservation in Daxing. Watch animals from public paths and allow time to travel to Daxing.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -2902,6 +3567,65 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "机场官网确认航站楼快线至草桥，市政府英文页核对机场"
+      }
+    },
+    {
+      "id": "pl_bj_qianmen",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "前门大街",
+      "name_en": "Qianmen Street",
+      "aliases_zh": [
+        "前门大街景区",
+        "前門大街"
+      ],
+      "aliases_en": [
+        "Qianmen Dajie Pedestrian Street"
+      ],
+      "address_zh": "北京市东城区珠市口东大街与珠市口西大街交叉口北50米",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "street",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿前门大街看老字号和街道立面",
+      "intro_short_en": "Walk Qianmen Street for old shopfronts and Beijing lanes.",
+      "intro_long_zh": "沿前门大街看街道立面。可把主街与两侧胡同接成一段短漫步。",
+      "intro_long_en": "Walk Qianmen Street for its street frontages. Join the main street and the lanes off it into a short stroll.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -3592,6 +4316,65 @@
       }
     },
     {
+      "id": "pl_bj_simatai",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "司马台长城",
+      "name_en": "Simatai Great Wall",
+      "aliases_zh": [
+        "司马台",
+        "司馬台長城"
+      ],
+      "aliases_en": [
+        "Simatai"
+      ],
+      "address_zh": "北京市密云区古北口镇司马台村",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "密云区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "看司马台城墙贴着陡坡延伸",
+      "intro_short_en": "Watch the Simatai Great Wall follow steep ridgelines.",
+      "intro_long_zh": "看司马台城墙贴着陡坡延伸。适合观察这一段长城与地形的关系。",
+      "intro_long_en": "Watch the Simatai Great Wall follow steep ridgelines. A good place to see how this stretch of wall meets the terrain.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_solana_liangma",
       "city": "beijing",
       "category": "shopping",
@@ -3709,6 +4492,124 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "太古地产物业页核对商场位置与开放式街区"
+      }
+    },
+    {
+      "id": "pl_bj_taoranting",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "陶然亭公园",
+      "name_en": "Taoranting Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市西城区太平街19号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "西城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "亭榭布局在湖面和园路之间",
+      "intro_short_en": "Pavilions sit between the lake and garden paths",
+      "intro_long_zh": "亭榭布局在湖面和园路之间。可以先沿岸线行走，再选开放的园内亭廊看布局。",
+      "intro_long_en": "Pavilions sit between the lake and garden paths. Follow the shoreline before choosing a pavilion or covered path to explore.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_tiantan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "天坛公园",
+      "name_en": "Temple of Heaven",
+      "aliases_zh": [
+        "天坛",
+        "北京天坛",
+        "天坛公园景区",
+        "天壇公園",
+        "天壇"
+      ],
+      "aliases_en": [
+        "Imperial temple of heaven"
+      ],
+      "address_zh": "北京市东城区天坛内东里7号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://english.beijing.gov.cn/specials/centralaxis/landmarksalongthecentralaxis/index.html",
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
+        "https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在祈年殿看层层蓝瓦圆顶",
+      "intro_short_en": "See the Temple of Heaven's tiers of blue roof tiles.",
+      "intro_long_zh": "在祈年殿看层层蓝瓦圆顶。把祈年殿与圜丘放在同一条路线，留意两处台基和空间尺度的差异。",
+      "intro_long_en": "See the Temple of Heaven's tiers of blue roof tiles. Pair the Hall of Prayer for Good Harvests with the Circular Mound to see how differently the two ritual spaces are laid out.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
       }
     },
     {
@@ -3911,6 +4812,314 @@
       }
     },
     {
+      "id": "pl_bj_yiheyuan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "颐和园",
+      "name_en": "Summer Palace",
+      "aliases_zh": [
+        "清漪园",
+        "颐和园景区",
+        "頤和園",
+        "清漪園"
+      ],
+      "aliases_en": [
+        "Yiheyuan",
+        "Yi He Yuan",
+        "New Summer Palace"
+      ],
+      "address_zh": "北京市海淀区宫门前街甲23号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海淀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf",
+        "https://english.beijing.gov.cn/quickguideservices/purchaseparktickets/"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿昆明湖看皇家园林的山水布局",
+      "intro_short_en": "Follow Kunming Lake through a former imperial garden.",
+      "intro_long_zh": "沿昆明湖看皇家园林的山水布局。从湖岸望向万寿山，再到长廊近看彩画和木构。",
+      "intro_long_en": "Follow Kunming Lake through a former imperial garden. Look up to Longevity Hill from the waterfront, then see the painted beams of the Long Corridor up close.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_yuanboyuan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "北京园博园",
+      "name_en": "Beijing Garden Expo Park",
+      "aliases_zh": [
+        "北京园博园景区"
+      ],
+      "aliases_en": [
+        "Beijing Garden Expo",
+        "Beijing Expo Park"
+      ],
+      "address_zh": "北京市丰台区射击场路15号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "丰台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在园博园比较不同地方的园林做法",
+      "intro_short_en": "Compare regional garden designs at the Beijing Garden Expo Park.",
+      "intro_long_zh": "在园博园比较不同地方的园林做法。可从几个风格不同的展园入手，留意水、石和建筑怎么组合。",
+      "intro_long_en": "Compare regional garden designs at the Beijing Garden Expo Park. Choose a few display gardens and see how each uses water, stone and small buildings.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_yuanlin_bowuguan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中国园林博物馆",
+      "name_en": "Museum of Chinese Gardens and Landscape Architecture",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "北京市丰台区射击场路15号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "丰台区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.gardensmuseum.cn/web/cgzn",
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://www.gardensmuseum.cn/web/cgzn",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-28",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "室内展陈和室外园子便于对照观看",
+      "intro_short_en": "Indoor displays complement outdoor gardens",
+      "intro_long_zh": "室内展陈和室外园子便于对照观看。看完一种传统布局后，可以在开放园地里寻找相似的窗、廊与水面。",
+      "intro_long_en": "Indoor displays complement outdoor gardens. After seeing one traditional layout, look for related features in an open garden.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_yuanmingyuan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "圆明园遗址公园",
+      "name_en": "Old Summer Palace (Yuanmingyuan)",
+      "aliases_zh": [
+        "圆明园",
+        "圆明园遗址",
+        "圆明园遗址公园景区",
+        "圓明園遺址公園",
+        "圓明園"
+      ],
+      "aliases_en": [
+        "Old Summer Palace",
+        "Yuanmingyuan",
+        "Yuan Ming Yuan",
+        "Yuanmingyuan Palace",
+        "Site of the Old Summer Palace",
+        "Yuanming Yuan",
+        "Gardens of Perfect Brightness",
+        "Yuan Ming Yuan Park",
+        "Yuanmingyuan Park"
+      ],
+      "address_zh": "北京市海淀区清华西路28号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海淀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在圆明园从湖岸走到宫苑遗址",
+      "intro_short_en": "Walk from lakes to palace ruins at the Old Summer Palace.",
+      "intro_long_zh": "在圆明园从湖岸走到宫苑遗址。把水面、园路和西洋楼的残石结合起来看，比只到一个拍照点更能理解园址。",
+      "intro_long_en": "Walk from lakes to palace ruins at the Old Summer Palace. The broad paths and water give a sense of the old grounds before the remains of the Western Mansions come into view.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_yuyuantan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北京市玉渊潭公园景区",
+      "name_en": "Yuyuantan Park",
+      "aliases_zh": [
+        "玉渊潭公园",
+        "北京玉渊潭公园",
+        "玉淵潭公園"
+      ],
+      "aliases_en": [
+        "Yuyuantan"
+      ],
+      "address_zh": "北京市海淀区西三环中路10号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海淀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "沿玉渊潭湖岸散步看水面与树影",
+      "intro_short_en": "Walk lakeside paths at Yuyuantan Park.",
+      "intro_long_zh": "沿玉渊潭湖岸散步看水面与树影。可沿湖慢走，按当时人流选一小段。",
+      "intro_long_en": "Walk lakeside paths at Yuyuantan Park. Take a slow walk around the water and pick a short stretch to suit the crowds.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
       "id": "pl_bj_zhangyiyuan_dashilan_shop",
       "city": "beijing",
       "category": "shopping",
@@ -3973,6 +5182,246 @@
         "reviewer": "codex-ai",
         "reviewed_on": "2026-12-02",
         "note": "官方旅游条目和西城区资料同指大栅栏总店及花茶"
+      }
+    },
+    {
+      "id": "pl_bj_zhongshan_gongyuan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "北京市中山公园景区",
+      "name_en": "Zhongshan Park",
+      "aliases_zh": [
+        "中山公园（北京）"
+      ],
+      "aliases_en": [
+        "Zhongshan Park (Beijing)"
+      ],
+      "address_zh": "北京市东城区中华路4号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "东城区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从中山公园古树走到社稷坛",
+      "intro_short_en": "See old trees and a ritual altar at Zhongshan Park.",
+      "intro_long_zh": "从中山公园古树走到社稷坛。这座园林适合与中轴线景点连走，既能看祭坛，也有林荫可以停留。",
+      "intro_long_en": "See old trees and a ritual altar at Zhongshan Park. Combine a walk under the trees with a look at the Altar of Land and Grain near the central axis.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_zhongyang_dianshita",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "中央广播电视塔",
+      "name_en": "Central Radio and TV Tower",
+      "aliases_zh": [
+        "中央电视塔",
+        "中央廣播電視塔"
+      ],
+      "aliases_en": [
+        "Central Radio & TV Tower",
+        "China Central Television Tower",
+        "Central tv tower"
+      ],
+      "address_zh": "北京市海淀区西三环中路11号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海淀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "landmark",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "从高处找北京西部的城市轮廓",
+      "intro_short_en": "Look across western Beijing from the Central Radio and TV Tower.",
+      "intro_long_zh": "从高处找北京西部的城市轮廓。出发前先确认当天是否开放登塔。",
+      "intro_long_en": "Look across western Beijing from the Central Radio and TV Tower. Check before you go whether the tower is open to visitors that day.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_zhoukoudian",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "北京市房山区周口店遗址景区",
+      "name_en": "Zhoukoudian Peking Man Site",
+      "aliases_zh": [
+        "周口店北京人遗址",
+        "周口店遗址",
+        "周口店古人类遗址",
+        "周口店北京人遺址"
+      ],
+      "aliases_en": [
+        "Zhoukoudian Site"
+      ],
+      "address_zh": "北京市房山区周口店大街1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "房山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "history",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到周口店从遗址认识史前北京",
+      "intro_short_en": "Explore early human history at Zhoukoudian.",
+      "intro_long_zh": "到周口店从遗址认识史前北京。适合先了解遗址，再决定看哪些展示。",
+      "intro_long_en": "Explore early human history at Zhoukoudian. Start with the site, then decide which exhibits to see.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
+      }
+    },
+    {
+      "id": "pl_bj_zizhuyuan",
+      "city": "beijing",
+      "category": "attraction",
+      "tier": "backup",
+      "name_zh": "紫竹院公园景区",
+      "name_en": "Purple Bamboo Park",
+      "aliases_zh": [
+        "紫竹院公园",
+        "紫竹院"
+      ],
+      "aliases_en": [
+        "Zizhuyuan Park",
+        "Zizhuyuan"
+      ],
+      "address_zh": "北京市海淀区中关村南大街35号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "海淀区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://whlyj.beijing.gov.cn/ggfw/ly/202511/t20251119_4287815.html",
+        "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+      ],
+      "checked_on": "2026-11-27",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在紫竹院沿水散步看竹林",
+      "intro_short_en": "Follow bamboo-lined paths by the water at Zizhuyuan.",
+      "intro_long_zh": "在紫竹院沿水散步看竹林。竹径与湖岸彼此交错，可按当时人流随意选择一小段走。",
+      "intro_long_en": "Follow bamboo-lined paths by the water at Zizhuyuan. Choose a short loop between bamboo groves and lakeside paths at your own pace.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": null,
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-07",
+        "note": "市文旅局招标文件景区表核对名称和办公地址；开放时间、票价未核，留空"
       }
     }
   ]

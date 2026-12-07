@@ -401,14 +401,17 @@ class RunWorker:
         return Outcome(receipt.message_id, receipt.run_id, state.status, proposal_id)
 
     def _budget_rejection(self, binding, step):
+        events=[('budget_denied',step),('failed','') if step=='answer' else ('draft_outcome','budget_exhausted')]
         with self.runs.repository.transaction() as tx:
             state=tx.get(binding)
             if state.status in TERMINAL: raise _Stopped(state)
-            for kind,value in [('budget_denied',step),
-                               ('failed','') if step=='answer' else ('draft_outcome','budget_exhausted')]:
+            for kind,value in events:
                 sequence=state.sequence+1
                 state=advance(state,Event(binding,sequence,f'{binding.run_id}:{sequence}',kind,value),self.runs.valid)
                 tx.put(state)
+        # #1729: these events bypass _event, so the timing line saw no terminal ('-'); observe them after COMMIT.
+        if self.run_timing is not None:
+            for kind,value in events:self.run_timing.observe(kind,value)
         return state
 
     def _memory_messages(self, binding, text):
