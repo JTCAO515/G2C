@@ -806,6 +806,15 @@ if len(_LIO_EXPLORATION)!=len(_LIO_EXPLORATION_PARTS)+1 or set(_LIO_EXPLORATION)
 GROUPS.update(_LIO_EXPLORATION)
 
 
+# #2422: plan-now on a saved Trip regenerates the plan (own items kept, others replaced),
+# on the base production factory fixture (its own private cluster per language).
+def group_lio_pipeline_replan():
+    return script('backend/cj_api/tests/lio_pipeline_replan_pg.py',env=_lio_exploration_env())
+
+
+GROUPS.update(lio_pipeline_replan=group_lio_pipeline_replan)
+
+
 # #2360: the C rich-publisher component harnesses run directly (each selects the old preview
 # host itself, as lio_rich_component_pg.py does for rich_selection*). Each builds its own
 # private cluster under a temporary directory.
@@ -951,6 +960,8 @@ MINUTES = {
     # #2360: not yet measured on CI; taken from the CI-measured siblings that run the same
     # harnesses (lio_exploration_rich_selection / _rich_selection_undo). Refresh from CI.
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
+    # #2422: not yet measured on CI; one named production case per language plus one extra plan-now RUN.
+    'lio_pipeline_replan': 4.0,
 }
 DEFAULT_MINUTES = 0.1
 
