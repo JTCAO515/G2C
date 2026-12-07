@@ -297,7 +297,8 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         temporary.write_text(json.dumps(dict(at=time.time(),component=component,status=status)));temporary.replace(path)
         pause=idle_sleep(pause,bool(outcomes),idle_cap) if status=='ready' else 1
         if _WORKER_REEXEC.is_set():_worker_reexec_if_valid()
-        if listener is not None and status=='ready' and not outcomes:
+        # #2486: after a recent-accounts-first pass the next one must check everybody; do not wait for a notification.
+        if listener is not None and status=='ready' and not outcomes and not scan.full_next:
             if delivery_listener.idle_wait(listener,pause,beat=_beat_ready,stop=_WORKER_REEXEC.is_set)=='notified':
                 scan.woken()
         else:time.sleep(pause)

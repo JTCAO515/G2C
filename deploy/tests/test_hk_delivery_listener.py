@@ -191,7 +191,7 @@ def test_a_stop_request_ends_the_wait_between_slices():
 class EndLoop(Exception):pass
 
 
-def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True, waited=None, scans=None):
+def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True, waited=None, scans=None, recent_first=False):
     """One _worker_loop pass with fakes; returns how it waited afterwards.
 
     With ``waited``, the idle wait ends that way and the loop stops at the next pass; ``scans`` collects the
@@ -216,6 +216,7 @@ def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True, waited=N
         return waited
 
     def run_once(*a, **kw):
+        if recent_first:kw['delivery_scan']._full_next = True   # this pass took the recent-accounts-first path
         if scans is not None:
             scans.append(kw['delivery_scan'])
             if len(scans) > 1:raise EndLoop()
@@ -320,4 +321,11 @@ def test_worker_loop_on_checks_recent_accounts_first_only_after_a_notification(m
     scan, again = scans
     assert type(scan) is entrypoint.run_worker.DeliveryScan and again is scan   # one scan for the worker's life
     assert scan._woken is woken
+
+
+def test_worker_loop_after_a_recent_first_pass_without_outcomes_sleeps_instead_of_waiting(monkeypatch, tmp_path):
+    # The recent account's delivery was not picked up and the notification that woke the worker is used up: waiting
+    # for another one could hold every other account back until the fallback, so the full check follows the paced sleep.
+    assert run_loop(monkeypatch, tmp_path, switch='1', outcomes=[], recent_first=True) == [
+        ('listener', {'host': '/run/g2c-pg', 'user': 'cj_m1_runtime'}), ('sleep', 1)]
 

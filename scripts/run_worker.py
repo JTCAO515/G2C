@@ -109,9 +109,10 @@ class DeliveryScan:
       runs) the check stays one account at a time.
     - After `woken()` (the idle wait ended on a notification), the next pass first checks only the accounts that had
       pending deliveries recently in this process. If any of them has one, that pass picks those up without checking
-      everybody else, and the pass after it is a full check whatever ended the wait in between: a recent account
-      whose delivery is never picked up (filtered out, failing, inactive conversation) must not keep everybody else
-      waiting. Otherwise it falls through to the full check.
+      everybody else, and the pass after it is a full check: a recent account whose delivery is never picked up
+      (filtered out, failing, inactive conversation) must not keep everybody else waiting. While `full_next` is
+      true the entrypoint does not wait for a notification (the one that woke it is used up), so that full check
+      comes after the paced sleep, not after the fallback. Otherwise it falls through to the full check.
     - The first failed check cancels the ones not started yet and is raised, as the one-at-a-time loop stopped at
       the first failure; a database outage is not reported only after every account timed out.
     - What counts as recent lives only in this object (worker memory): it is not sent in any notification and not
@@ -124,6 +125,10 @@ class DeliveryScan:
 
     def woken(self):
         self._woken = True
+
+    @property
+    def full_next(self):
+        return self._full_next
 
     def pending(self, database, auth_dir):
         invited = [scope_for(ISSUER, subject) for subject in sorted(invited_subjects(auth_dir))]

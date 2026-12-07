@@ -134,10 +134,12 @@ class DeliveryScanTest(unittest.TestCase):
         scan.woken()
         self.assertEqual(scan.pending(Database(pending=['subject-010'], pool_max_size=42), self.auth),
                          self.expected('subject-010'))
+        self.assertTrue(scan.full_next)   # the entrypoint then sleeps instead of waiting for a notification
         scan.woken()
         database = Database(pending=['subject-010', 'subject-150'], pool_max_size=42)
         self.assertEqual(scan.pending(database, self.auth), self.expected('subject-010', 'subject-150'))
         self.assertEqual(len(database.checked), len(SUBJECTS))
+        self.assertFalse(scan.full_next)
         # A later notification may take the short path again, never twice in a row.
         scan.woken()
         database = Database(pending=['subject-150'], pool_max_size=42)
