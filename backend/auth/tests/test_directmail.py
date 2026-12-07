@@ -188,3 +188,15 @@ def test_one_overall_deadline_covers_the_whole_send(monkeypatch):
     assert caught.value.__cause__ is None and caught.value.__suppress_context__
     monkeypatch.undo()
     assert 0 < directmail.TOTAL_SECONDS <= 8  # well inside the API's 15 s wait for the signer
+
+
+def test_a_stuck_name_lookup_does_not_outlive_the_deadline(monkeypatch):
+    """Incremental review P2: the lookup runs in a worker thread; the send must not wait for it after the deadline.
+    No network: the lookup itself is replaced and never returns an address within the test."""
+    import socket
+    monkeypatch.setattr(directmail, 'TOTAL_SECONDS', 0.3)
+    monkeypatch.setattr(socket, 'getaddrinfo', lambda *args, **kwargs: time.sleep(3) or [])
+    started = time.monotonic()
+    with pytest.raises(MailTransportFailed):
+        DirectMail(KEY_ID, SECRET, SENDER).send_code(EMAIL, CODE, 'en')
+    assert time.monotonic() - started < 1.5
