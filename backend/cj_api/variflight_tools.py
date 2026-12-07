@@ -172,7 +172,10 @@ def _flight(row):
         ('arrival_airport_name_en', ('arrivalAirportNameEn',)),
     ):
         if (value := _take(row, aliases)) is not None:
-            result[field] = _public_text(value)
+            text = _public_text(value)
+            # #1651 review P3-1: getFlightList's `airlineName` is often Chinese; never pass that off as English.
+            if not field.endswith('_en') or text.isascii():
+                result[field] = text
     return result
 
 
