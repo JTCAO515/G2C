@@ -44,6 +44,11 @@ enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+/// #1934: the spoken name of the sign-in pages' back button, in the App language (not the device language).
+enum LioSignInBack {
+    static func label(_ language: LioLanguage) -> String { language.text("Back", "返回") }
+}
+
 /// Colours of the sign-in screen as numbers, so a host test can check contrast in both appearances. Apple's and
 /// Google's button colours come from their brand guidelines and do not follow the Lio theme.
 enum LioSignInColors {
@@ -528,8 +533,9 @@ struct LioInternalTestPage<Settings: View>: View {
         .background(LioSignInBackdrop(quiet: true))
         .navigationTitle(language.text("Internal testing", "内部测试"))
         .navigationBarTitleDisplayMode(.inline)
-        // A chevron-only back button: the sign-in page has no title, and the system's own "Back" is English only.
-        .toolbarRole(.editor)
+        // A chevron-only back button whose spoken name follows the App language (#1934); the system one follows
+        // the device language.
+        .lioSignInBackButton(language)
         // A solid bar in the page colour, as on the existing page, so the title never sits on the glow.
         .toolbarBackground(LioSignInPalette.base, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
@@ -649,5 +655,60 @@ struct LioInternalTestPage<Settings: View>: View {
                     .stroke(LioSignInPalette.line, lineWidth: LioTheme.outlineWidth).accessibilityHidden(true)
             }
     }
+}
+
+/// #1934: the back button of the sign-in pages. The system back button names itself in the device language, so a
+/// Chinese screen on an English phone would read "Back"; this one reads in the App language. Hiding the system
+/// button also turns off the edge swipe, so the page re-enables it while it is on screen.
+struct LioSignInBackButton: ViewModifier {
+    let language: LioLanguage
+    @Environment(\.dismiss) private var dismiss
+
+    func body(content: Content) -> some View {
+        content
+            .navigationBarBackButtonHidden(true)
+            .background(LioSwipeBackEnabler().frame(width: 0, height: 0).accessibilityHidden(true))
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "chevron.backward").font(.body.weight(.semibold))
+                    }
+                    .accessibilityLabel(LioSignInBack.label(language))
+                    .accessibilityIdentifier("lio.signin.back")
+                }
+            }
+    }
+
+}
+
+extension View {
+    func lioSignInBackButton(_ language: LioLanguage) -> some View { modifier(LioSignInBackButton(language: language)) }
+}
+
+/// Keeps the edge swipe back working while the system back button is hidden: the navigation controller's pop
+/// gesture refuses to begin without its default delegate, so this clears it on appear and puts it back on leave.
+private struct LioSwipeBackEnabler: UIViewControllerRepresentable {
+    final class Controller: UIViewController {
+        private weak var saved: (any UIGestureRecognizerDelegate)?
+        private var replaced = false
+
+        override func viewDidAppear(_ animated: Bool) {
+            super.viewDidAppear(animated)
+            guard !replaced, let gesture = navigationController?.interactivePopGestureRecognizer else { return }
+            saved = gesture.delegate
+            replaced = true
+            gesture.delegate = nil
+        }
+
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            guard replaced, let gesture = navigationController?.interactivePopGestureRecognizer else { return }
+            gesture.delegate = saved
+            replaced = false
+        }
+    }
+
+    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func updateUIViewController(_ controller: Controller, context: Context) {}
 }
 #endif
