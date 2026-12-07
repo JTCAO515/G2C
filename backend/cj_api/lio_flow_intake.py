@@ -313,19 +313,27 @@ _FIXED_HINT=re.compile(r'订好|订了|买好|买了|已定|定好|锁定|固定
 # They keep an item only from a clause that does not ask or request; the completion forms above (「已经订好」「booked」, a clock,
 # a date) keep it from anywhere, question or not, so a booking mentioned next to a question is still kept.
 _REQUEST_HINT=re.compile(r'订票|订位|订房|预订|预约|预定|(?<!还没)(?<!没)(?<!未)(?<!不)确定|票|门票|跟团|参团|导游|领队|讲解员|包车|接送|'
-                         r'付款|支付|买单|下单|报名|登记|reserv|booking|ticket|payment|appointment|charter|admission',re.I)
-# Day and date words, `order` and `guide`: these keep an item only from the item's own clause (a clause that names it), and only
+                         r'付款|支付|买单|下单|报名|登记|reserv|booking|ticket|payment|appointment|charter|admission|guide',re.I)
+# Day and date words and `order`: these keep an item only from the item's own clause (a clause that names it), and only
 # when that clause does not ask; 「明天出发，第一天故宫」 says nothing fixed about 故宫. 「in order to」 is not an order.
 _CLAUSE_HINT=re.compile(r'周[一二三四五六日天末]|星期|礼拜|周末|下周|本周|明天|后天|今天|下个月|下月|明年|春节|国庆|元旦|中秋|五一|月底|今晚|傍晚|'
                         r'today|tomorrow|weekend|next month|christmas|new year|end of month|tonight|dawn|'
                         r'monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|'
-                        r'(?<!in )\border|guide',re.I)
-_ASKING=re.compile(r'吗|？|\?|要不要|需不需要|用不用|能不能|可不可以|可以帮|帮我|帮忙|请帮|麻烦|一下|怎么|怎样|如何|是否|有没有|多少|哪里|哪儿|哪个|几点|什么|'
-                   r'想|打算|需要|该不该|建议|推荐|'
-                   r'^\s*(?:should|shall|do|does|can|could|would|will|is|are|how|what|where|when|which)\b|'
-                   r'\b(?:please|help me|can you|could you|can i|can we|do i need|do we need|should i|should we|how (?:to|do|can|much|many)|whether|'
-                   r'want to|wanna|would like|need to|planning to|thinking of|in order to|recommend|suggest)\b',re.I)
-_CLAUSE_END=re.compile(r'(?<=[，,。；;！!？?\n：:])')
+                        r'(?<!in )\border',re.I)
+# Only a question or a request makes a clause ask (Opus review of #2400): 想, 打算, 需要, 要, 帮忙, 建议, 推荐 and 一下 only right
+# before a booking verb (「需要预约」, 「预订一下」), never in a statement (「门票需要身份证」, 「导游建议我们早到」, 「一下子就抢到了」);
+# 什么 not before 的 (「门票什么的都弄好了」); an English auxiliary only when a subject follows it; want to / need to / please only
+# before a booking verb.
+_BOOKING_VERB=r'(?:预约|预订|预定|订|约|买|包车|跟团|参团|报名|付款|支付|接送|请|找|安排|确认)'
+_ASKING=re.compile(r'吗|？|\?|要不要|需不需要|用不用|能不能|可不可以|可以帮|帮我|请帮|麻烦(?:你|您)|怎么|怎样|如何|是否|有没有|多少|哪里|哪儿|哪个|'
+                   r'几点|什么(?!的)|该不该|'
+                   r'(?:想|打算|需要|要|帮忙|建议|推荐)\s*(?:先|提前|去|再)?\s*'+_BOOKING_VERB+'|'+_BOOKING_VERB+r'\s*一下|'
+                   r'^\s*(?:should|shall|do|does|can|could|would|will|is|are)\s+(?:i|we|you|they|it|there)\b|^\s*(?:how|what|where|when|which)\b|'
+                   r'\b(?:help me|can you|could you|can i|can we|do i need|do we need|should i|should we|how (?:to|do|can|much|many)|whether|'
+                   r'in order to|recommend|suggest)\b|'
+                   r'\b(?:want to|wanna|would like to|need to|planning to|thinking of|please)\s+(?:book|reserve|buy|get|hire|order|arrange|join)\b',re.I)
+# Not at a colon: 「周六：故宫」 is one clause, the day heads the item's own words.
+_CLAUSE_END=re.compile(r'(?<=[，,。；;！!？?\n])')
 
 
 def _fixed_hint(item):

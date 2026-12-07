@@ -362,6 +362,22 @@ class WishItems(unittest.TestCase):
         self.assertEqual(_drop_wish_items(items), 0)
         self.assertEqual(items, keep)
 
+    def test_a_statement_that_merely_contains_a_request_word_still_keeps_a_fixed_arrangement(self):
+        # Opus review of #2400: 需要, 一下, 什么, 建议, 推荐, 想, a colon-headed day, an English `guide` outside the item's clause, a
+        # leading will/do with no subject and need to / please without a booking verb are statements, not requests. main keeps them.
+        from cj_api.lio_flow_intake import _drop_wish_items
+        keep = [wish('故宫', quote) for quote in (
+            '门票什么的都弄好了', '门票需要在门口出示护照', '第一天故宫，门票需要身份证', '故宫门票我们一下子就抢到了', '导游建议我们早到，第一天故宫',
+            '导游推荐的路线，第一天故宫', '我想门票已经在手机里了', '周六：故宫', '明天：故宫', '下周一：故宫和景山', '门票在手机上', '我们预约的是上午',
+            '导游明天来接', '接送已经约了', '包车师傅会来', '我们需要九点前到', '想好了，跟团')]
+        keep += [wish('Palace Museum', quote) for quote in (
+            'Saturday: Palace Museum', 'Tomorrow: Palace Museum', 'Day 1 Palace Museum, our guide will meet us at the gate',
+            'Palace Museum, guide meets us at the gate', 'Will meet the guide at gate', 'Do have tickets', 'We need to show our tickets at the gate',
+            'I have tickets', 'reservation under my name', 'Are booked', 'Our guide will take us to the Palace Museum')]
+        items = [dict(item) for item in keep]
+        self.assertEqual(_drop_wish_items(items), 0)
+        self.assertEqual(items, keep)
+
 class BookingEvidenceKey(unittest.TestCase):
     """Red-line review of #2129: parse_flow dumps by alias, so a booking sits under `booking_evidence` (an object), never under
     `booking_status`; the wish rule has to read that key or a real booking with no fixed word in its quote is dropped as a wish."""
