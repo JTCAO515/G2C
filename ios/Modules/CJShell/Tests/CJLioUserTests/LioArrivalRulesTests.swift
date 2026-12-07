@@ -4,9 +4,9 @@ import Testing
 
 struct LioArrivalRulesTests {
     private static func day(_ text: String) -> LioArrivalDay { LioArrivalDay(text)! }
-    private static let today = day("2026-11-25")
+    private static let today = day("2026-12-07")
 
-    private func trip(_ code: String, arrive: String = "2026-12-01", days: Int = 7, onward: Bool = false)
+    private func trip(_ code: String, arrive: String = "2026-12-10", days: Int = 7, onward: Bool = false)
         -> LioArrivalTrip {
         LioArrivalTrip(countryCode: code, arrival: Self.day(arrive), stayDays: days, onwardToThirdCountry: onward)
     }
@@ -118,7 +118,7 @@ struct LioArrivalRulesTests {
         #expect(policy.id == "unilateral-visa-free-2026")
         #expect(policy.maxStayDays == 30)
         #expect(result.sources == policy.sources)
-        #expect(result.checkedAt == Self.day("2026-11-25"))
+        #expect(result.checkedAt == Self.day("2026-12-07"))
     }
 
     @Test func ukAndCanadaUseTheirOwnNotice() throws {
@@ -134,12 +134,12 @@ struct LioArrivalRulesTests {
 
     @Test func aTripThatEndsAfterThePolicyEndsSaysCheckOfficial() throws {
         let rules = try LioArrivalRules.bundled()
-        let crossing = rules.evaluate(trip("FR", arrive: "2026-12-28", days: 7), today: Self.today)
+        let crossing = rules.evaluate(trip("FR", arrive: "2028-12-28", days: 7), today: Self.today)
         #expect(crossing.outcome == .checkOfficial(.policyMayEndDuringTrip))
-        let after = rules.evaluate(trip("FR", arrive: "2027-01-05", days: 7), today: Self.today)
+        let after = rules.evaluate(trip("FR", arrive: "2029-01-05", days: 7), today: Self.today)
         #expect(after.outcome == .checkOfficial(.policyEnded))
         // The last day itself is still inside the published window.
-        let lastDay = rules.evaluate(trip("FR", arrive: "2026-12-25", days: 6), today: Self.today)
+        let lastDay = rules.evaluate(trip("FR", arrive: "2028-12-25", days: 6), today: Self.today)
         guard case .visaFree = lastDay.outcome else { Issue.record("\(lastDay.outcome)"); return }
     }
 
@@ -167,7 +167,7 @@ struct LioArrivalRulesTests {
     @Test func longStaysFallBackToTransitOrVisa() throws {
         let rules = try LioArrivalRules.bundled()
         #expect(rules.evaluate(trip("JP", days: 32), today: Self.today).outcome == .visaRequired)
-        guard case .transit = rules.evaluate(trip("JP", arrive: "2027-02-01", days: 5, onward: true),
+        guard case .transit = rules.evaluate(trip("JP", arrive: "2029-02-01", days: 5, onward: true),
                                              today: Self.today).outcome
         else { Issue.record("an open-ended transit rule still applies"); return }
     }
@@ -184,9 +184,9 @@ struct LioArrivalRulesTests {
 
     @Test func overdueRulesAreNotShownAsAnswers() throws {
         let rules = try LioArrivalRules.bundled()
-        #expect(rules.reviewDue == Self.day("2026-12-25"))
-        #expect(!rules.isOverdue(today: Self.day("2026-12-25")))
-        let late = Self.day("2026-12-26")
+        #expect(rules.reviewDue == Self.day("2027-01-06"))
+        #expect(!rules.isOverdue(today: Self.day("2027-01-06")))
+        let late = Self.day("2027-01-07")
         #expect(rules.isOverdue(today: late))
         #expect(rules.evaluate(trip("DE"), today: late).outcome == .checkOfficial(.overdueForReview))
     }
@@ -195,16 +195,16 @@ struct LioArrivalRulesTests {
         let tokyoZone = try #require(TimeZone(identifier: "Asia/Tokyo"))
         var tokyo = Calendar(identifier: .gregorian)
         tokyo.timeZone = tokyoZone
-        // 00:30 on 1 January 2027 in Tokyo is still 31 December in Beijing.
-        let picked = try #require(tokyo.date(from: DateComponents(year: 2027, month: 1, day: 1, hour: 0, minute: 30)))
-        #expect(LioArrivalDay(picked: picked, timeZone: tokyoZone) == Self.day("2027-01-01"))
-        #expect(LioArrivalDay(date: picked) == Self.day("2026-12-31"))
+        // 00:30 on 1 January 2029 in Tokyo is still 31 December in Beijing.
+        let picked = try #require(tokyo.date(from: DateComponents(year: 2029, month: 1, day: 1, hour: 0, minute: 30)))
+        #expect(LioArrivalDay(picked: picked, timeZone: tokyoZone) == Self.day("2029-01-01"))
+        #expect(LioArrivalDay(date: picked) == Self.day("2028-12-31"))
         let rules = try LioArrivalRules.bundled()
         let trip = LioArrivalTrip(countryCode: "JP", arrival: LioArrivalDay(picked: picked, timeZone: tokyoZone),
                                   stayDays: 5, onwardToThirdCountry: false)
         #expect(rules.evaluate(trip, today: Self.today).outcome == .checkOfficial(.policyEnded))
-        #expect(Self.day("2027-01-01").pickerDate(timeZone: tokyoZone)
-            == tokyo.date(from: DateComponents(year: 2027, month: 1, day: 1)))
+        #expect(Self.day("2029-01-01").pickerDate(timeZone: tokyoZone)
+            == tokyo.date(from: DateComponents(year: 2029, month: 1, day: 1)))
     }
 
     /// A phone set to the Japanese or Buddhist calendar still picks Gregorian days.
@@ -215,10 +215,10 @@ struct LioArrivalRulesTests {
         device.timeZone = tokyoZone
         var gregorian = Calendar(identifier: .gregorian)
         gregorian.timeZone = tokyoZone
-        let picked = try #require(gregorian.date(from: DateComponents(year: 2027, month: 1, day: 5, hour: 9)))
-        #expect(device.component(.year, from: picked) != 2027, "the device calendar numbers years differently")
+        let picked = try #require(gregorian.date(from: DateComponents(year: 2029, month: 1, day: 5, hour: 9)))
+        #expect(device.component(.year, from: picked) != 2029, "the device calendar numbers years differently")
         let day = LioArrivalDay(picked: picked, timeZone: tokyoZone)
-        #expect(day == Self.day("2027-01-05"))
+        #expect(day == Self.day("2029-01-05"))
         #expect(day.pickerDate(timeZone: tokyoZone) == gregorian.startOfDay(for: picked))
         let trip = LioArrivalTrip(countryCode: "JP", arrival: day, stayDays: 5, onwardToThirdCountry: false)
         #expect(try LioArrivalRules.bundled().evaluate(trip, today: Self.today).outcome == .checkOfficial(.policyEnded))
