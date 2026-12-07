@@ -64,6 +64,7 @@
 <key>G2CTimelineProbeEnabled</key><string>$(G2C_TIMELINE_PROBE_ENABLED)</string>
 <key>G2CTripHomeServerTripsEnabled</key><string>$(G2C_TRIP_HOME_SERVER_TRIPS_ENABLED)</string>
 <key>G2CLocalAddressEnabled</key><string>$(G2C_LOCAL_ADDRESS_ENABLED)</string>
+<key>G2CSharedPlaceEnabled</key><string>$(G2C_SHARED_PLACE_ENABLED)</string>
 <key>G2CFaceToFaceEnabled</key><string>$(G2C_FACE_TO_FACE_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>

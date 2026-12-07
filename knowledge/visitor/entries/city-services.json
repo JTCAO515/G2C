@@ -24,8 +24,8 @@
     "source_urls": [
       "https://www.sc.gov.cn/10462/c105710n/2025/1/14/f0abd0aee8264f0b803e710bcf753628.shtml"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-10"
+    "checked_on": "2026-12-07",
+    "expires_on": "2026-12-21"
   },
   {
     "id": "visitor.shanghai.metro-service-center",
@@ -80,8 +80,8 @@
     "source_urls": [
       "https://www.beijing.gov.cn/fuwu/lqfw/ztzl/jrfw/shrl/202407/t20240725_3758812.html"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-10"
+    "checked_on": "2026-12-07",
+    "expires_on": "2026-12-21"
   },
   {
     "id": "visitor.chongqing.three-gorges-passport",
@@ -94,7 +94,7 @@
     "source_urls": [
       "https://www.cq.gov.cn/ywdt/jrcq/202605/t20260517_15681262_app.html"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-10"
+    "checked_on": "2026-12-07",
+    "expires_on": "2026-12-21"
   }
 ]
