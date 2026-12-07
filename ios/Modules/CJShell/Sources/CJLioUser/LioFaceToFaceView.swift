@@ -158,18 +158,15 @@ struct LioFaceToFaceView: View {
         if let attempt, attempt.speaker.opposite == side {
             ProgressView(LioFaceToFaceCopy.translating(spokenLanguage))
                 .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").busy")
-        } else if let problem, problemSide == side {
-            Text(LioFaceToFaceCopy.problem(problem, spokenLanguage))
-                .font(.footnote)
-                .foregroundStyle(LioTheme.danger)
-                .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").problem")
         } else if let notice = notices[side] {
+            // What the talk button says about the press in progress comes before an old problem, so a retry after a
+            // failed recording shows "release to cancel" and the microphone notice, not the old line.
             VStack(alignment: .leading, spacing: 4) {
                 Text(notice.text)
                     .font(.footnote)
                     .foregroundStyle(LioTheme.inkSecondary)
                 if notice.opensSettings {
-                    Button(language.text("Open Settings", "打开设置")) {
+                    Button(spokenLanguage.text("Open Settings", "打开设置")) {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
                     .font(.footnote.weight(.semibold))
@@ -181,6 +178,11 @@ struct LioFaceToFaceView: View {
             Text(prompt.text)
                 .font(.footnote)
                 .foregroundStyle(prompt.cancelling ? LioTheme.danger : LioTheme.inkSecondary)
+        } else if let problem, problemSide == side {
+            Text(LioFaceToFaceCopy.problem(problem, spokenLanguage))
+                .font(.footnote)
+                .foregroundStyle(LioTheme.danger)
+                .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").problem")
         }
     }
 
