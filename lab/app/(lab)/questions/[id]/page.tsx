@@ -46,7 +46,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
           {(checks.require ?? []).map((g: string[], i: number) => <div key={i}>要点 {i + 1}：{g.map((w) => w.replace(/\\/g, '')).join(' / ')}</div>)}
         </div>
         <div className="actions">
-          {question.status === 'active' && <Link href={`/harness/compare?question=${id}`} className="button">用这道题做 Harness 对照</Link>}
+          {question.status === 'active' && <Link href={`/harness?question=${id}#inject`} className="button">用这道题做 Harness 实验</Link>}
           <form action={runQuestion}><input type="hidden" name="id" value={id} /><button className="primary" type="submit">现在再答一次</button></form>
           <form action={setQuestionStatus}>
             <input type="hidden" name="id" value={id} />
@@ -58,13 +58,14 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
 
       <form action={setReference} className="card grid" style={{ gap: 8, marginTop: 12 }}>
         <input type="hidden" name="id" value={id} />
-        <label className="field">标准答案（你写的或改写的；裁判打分和改提示词时都会参考）
+        {rounds[0] && !question.reference_answer && <div className="small"><Link href={`/rounds/${rounds[0].id}?reveal=1#better`}>看最近一轮评委写的优化答案 →</Link></div>}
+        <label className="field">标准答案（你写的或从评委优化答案改来的；评委打分和改提示词时都会参考）
           <textarea name="reference" defaultValue={question.reference_answer ?? ''} />
         </label>
         <div><button type="submit">保存标准答案</button></div>
       </form>
 
-      <h2>历次对战</h2>
+      <h2>历次答题</h2>
       {rounds.length === 0 && <p className="muted">还没跑过。刚保存的题一般 1–3 分钟后出结果，刷新即可。</p>}
       <table>
         <tbody>

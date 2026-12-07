@@ -1,5 +1,5 @@
 import { passwordRequired, requireAuth } from '@/lib/auth';
-import { getSettings, one } from '@/lib/db';
+import { getSettings } from '@/lib/db';
 import { keyStatus } from '@/lib/models';
 import { logout } from '../actions';
 import { NavLinks, type NavItem } from '../nav-links';
@@ -9,23 +9,15 @@ export const maxDuration = 800; // the run buttons play rounds in the background
 
 export default async function LabLayout({ children }: { children: React.ReactNode }) {
   await requireAuth();
-  const [settings, queue] = await Promise.all([
-    getSettings(),
-    one<{ n: number }>(`select count(*)::int as n from rounds where needs_review and not reviewed`),
-  ]);
+  const settings = await getSettings();
   const keys = keyStatus();
+  // JT, 2026-12-07: four pages. The older pages (model scorecards, format trials, intent detection, cross-model
+  // comparisons) stay reachable from the settings page as read-only history.
   const nav: NavItem[] = [
-    { href: '/', label: '工作台', hint: 'Harness 改进与待审核建议' },
-    { href: '/harness', label: 'Harness 实验', hint: '提示词实验、Skill 候选与改进报告' },
-    { href: '/review', label: `抽查${queue?.n ? `（${queue.n}）` : ''}`, hint: '待人工复核的对战' },
-    { href: '/questions', label: '题库', hint: '题目、出题与批量导入' },
-    { href: '/contestants', label: '选手', hint: '选手配置与提示词版本' },
-    { href: '/routing', label: '模型评分卡', hint: '质量、稳定性、速度和费用对比' },
-    { href: '/speed', label: '速度与费用', hint: '各模型的首字、单轮耗时与单次费用' },
-    { href: '/trials', label: '回答格式', hint: '格式与思考深度的配对实验' },
-    { href: '/decision', label: '意图识别', hint: '意图识别对照与历史实验' },
-    { href: '/criteria', label: '评分', hint: '评分规则与裁判提示词' },
-    { href: '/settings', label: '设置', hint: '密钥、额度与运行参数' },
+    { href: '/', label: '总览', hint: '运行状态、今日用量、最近答题和待审建议' },
+    { href: '/questions', label: '题库与答题', hint: '题目、DeepSeek 的回答、评委打分和优化答案' },
+    { href: '/criteria', label: '评审标准', hint: '评分维度、你的规则和评委提示词' },
+    { href: '/harness', label: 'Harness 实验', hint: '按题型注入、提示词实验和改进报告' },
   ];
   return (
     <>
@@ -34,7 +26,10 @@ export default async function LabLayout({ children }: { children: React.ReactNod
         <NavLinks items={nav} />
         <span className="status">
           {keys.fake ? <span className="tag warn">假模型模式</span> : !keys.anyReady ? <span className="tag bad">未配置模型密钥</span> : null}
-          {settings.paused ? <span className="tag warn">已暂停</span> : <span className="tag good">自动运行中</span>}
+          {settings.paused
+            ? <span className={`tag ${settings.pauseReason ? 'bad' : 'warn'}`}>{settings.pauseReason ? '欠费已暂停' : '已暂停'}</span>
+            : <span className="tag good">自动运行中</span>}
+          <a className="small" href="/settings">设置</a>
           {passwordRequired() && (
             <form action={logout} className="inline"><button className="link small" type="submit">退出</button></form>
           )}

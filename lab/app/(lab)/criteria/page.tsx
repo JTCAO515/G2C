@@ -19,11 +19,11 @@ export default async function Criteria() {
       <div className="card small grid" style={{ gap: 6 }}>
         <div><b>回答质量</b>由完整裁判量表占 80%、代码检查占 20% 计算，满分 100。准确性在裁判量表中占 {JURY_WEIGHTS.accuracy}%。泄露内部信息时最高 30 分。</div>
         <div><b>裁判均分</b>：每位裁判按下面 {DIMENSIONS.length} 个维度打 1–4 分，取平均后换算成 0–100（1 分 = 0，4 分 = 100），再在裁判之间取平均。</div>
-        <div><b>回避</b>：裁判不给同一厂商模型的回答打分；裁判看不到模型名，回答顺序每轮打乱。</div>
-        <div><b>名次胜率</b>：每位裁判给本轮回答排名，排在前面的算赢，后面的算输。</div>
-        <div><b>进抽查队列</b>：你出的题第一次作答；裁判给同一份回答的分数相差 ≥ {settings.reviewDisagreement} 分；有选手出错；其他轮次按 {Math.round(settings.reviewRandomRate * 100)}% 随机抽。</div>
-        <div><b>裁判</b>：每轮从裁判池里抽 {settings.judgesPerRound} 位不同厂商的模型。答题的模型也当裁判，互相评，但不评自家。裁判池：{settings.judges.join('、')}（在“设置”里改）</div>
-        <div><b>选手</b>：上线组每轮都上；参照组每轮上 {settings.refPerRound} 个，近 24 小时答得最少的优先，所以各家轮流出场。</div>
+        <div><b>盲评</b>：评委看不到是哪个配置写的，回答顺序每轮打乱。</div>
+        <div><b>评委</b>：{settings.judges.join('、')}，两位都评每一份回答。答题的只有 DeepSeek Flash（现役、提示词变体和 Harness 实验），评委都来自其他厂商。</div>
+        <div><b>优化答案</b>：每位评委打完分再写一份它认为最好的回答。你在答题页改好一份存成标准答案后，评委就对照它打分，不再为这道题写新的。</div>
+        <div><b>配对实验</b>：Harness 实验和现役在同一轮答同一道题，只比两位评委都打过分的维度，分差取平均。</div>
+        <div><b>每轮谁答</b>：现役每轮都答；提示词变体每轮都答；Harness 实验只在命中它触发条件的题上答。</div>
       </div>
 
       <h2>代码检查</h2>

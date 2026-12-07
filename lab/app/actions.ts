@@ -49,7 +49,7 @@ export async function runNow() {
 export async function setPaused(form: FormData) {
   await requireAuth();
   const paused = text(form, 'paused') === '1';
-  await saveSettings({ paused });
+  await saveSettings({ paused, pauseReason: null });
   await logEvent('manual', paused ? '已暂停自动运行' : '已恢复自动运行');
   revalidatePath('/');
 }
@@ -148,8 +148,15 @@ export async function setQuestionStatus(form: FormData) {
 export async function setReference(form: FormData) {
   await requireAuth();
   const id = text(form, 'id');
-  await q(`update questions set reference_answer = $2 where id = $1`, [id, text(form, 'reference') || null]);
+  const reference = text(form, 'reference');
+  await q(`update questions set reference_answer = $2 where id = $1`, [id, reference || null]);
+  if (reference) await logEvent('question', `存了标准答案：${reference.slice(0, 60)}`, id);
   revalidatePath(`/questions/${id}`);
+  const back = text(form, 'back');
+  if (back.startsWith('/rounds/') || back.startsWith('/questions/')) {
+    revalidatePath(back.split('?')[0]);
+    redirect(`${back}${back.includes('?') ? '&' : '?'}saved=1`);
+  }
 }
 
 // ---------- review ----------
@@ -214,30 +221,19 @@ export async function addContestant(form: FormData) {
 // ---------- settings ----------
 export async function updateSettings(form: FormData) {
   await requireAuth();
-  const models = (key: string) => lines(text(form, key).replace(/[,，]/g, '\n'));
   const num = <T extends number | null>(key: string, min: number, max: number, fallback: T): number | T => {
     const n = Number(text(form, key));
     return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : fallback;
   };
   const current = await getSettings();
   await saveSettings({
-    judges: models('judges').length ? models('judges') : current.judges,
-    generators: models('generators').length ? models('generators') : current.generators,
-    reflectors: models('reflectors').length ? models('reflectors') : current.reflectors,
+    dailyRounds: num('dailyRounds', 0, 2000, current.dailyRounds),
     dailyCallLimit: num('dailyCallLimit', 1, 100000, current.dailyCallLimit),
-    qwenFlashDailyCallLimit: form.has('qwenFlashDailyCallLimit') && !text(form, 'qwenFlashDailyCallLimit')
-      ? null : num('qwenFlashDailyCallLimit', 1, 100000, current.qwenFlashDailyCallLimit),
     liveCallLimit: num('liveCallLimit', 1, 100000, current.liveCallLimit),
     evolveEvery: num('evolveEvery', 1, 1000, current.evolveEvery),
     generateEvery: num('generateEvery', 1, 1000, current.generateEvery),
     generatedPoolTarget: num('generatedPoolTarget', 0, 5000, current.generatedPoolTarget),
-    maxProdVariants: num('maxProdVariants', 1, 10, current.maxProdVariants),
-    judgesPerRound: num('judgesPerRound', 1, 7, current.judgesPerRound),
-    refPerRound: num('refPerRound', 0, 12, current.refPerRound),
-    trialPerRound: num('trialPerRound', 0, 6, current.trialPerRound),
-    analysts: models('analysts').length ? models('analysts') : current.analysts,
-    synthesizers: models('synthesizers').length ? models('synthesizers') : current.synthesizers,
-    analystsPerReport: num('analystsPerReport', 1, 6, current.analystsPerReport),
+    maxProdVariants: num('maxProdVariants', 0, 10, current.maxProdVariants),
     harnessEvery: num('harnessEvery', 5, 10000, current.harnessEvery),
     harnessWindow: num('harnessWindow', 10, 2000, current.harnessWindow),
     harnessTestRounds: num('harnessTestRounds', 3, 500, current.harnessTestRounds),
@@ -276,6 +272,33 @@ export async function queuePromptTrial(form: FormData) {
   if ('error' in result) redirect('/harness?prompt_error=' + encodeURIComponent(result.error));
   revalidatePath('/harness');
   redirect(`/harness/${result.id}`);
+}
+
+/** An injection experiment: for the questions a trigger matches (question types and/or keywords), the live Lio
+ * answers with an extra context block and/or another thinking depth, paired against the live Lio on the same round. */
+export async function queueInjection(form: FormData) {
+  await requireAuth();
+  const fail = (message: string) => redirect('/harness?inject_error=' + encodeURIComponent(message) + '#inject');
+  const scenarios = form.getAll('scenarios').map(String).filter(Boolean);
+  const keywords = text(form, 'keywords').split(/[,，、\n]/).map((w) => w.trim()).filter(Boolean);
+  const variants = [];
+  for (const suffix of ['', '_b']) {
+    const title = text(form, `title${suffix}`);
+    const new_text = text(form, `new_text${suffix}`);
+    const depth = text(form, `depth${suffix}`);
+    if (suffix && !title && !new_text && !depth) continue;
+    if (!title || title.length > 120) fail('请填实验名称（120 字以内）');
+    if (!new_text && !depth) fail(`${title}：注入内容和思考档至少填一项`);
+    if (new_text.length > 2400) fail(`${title}：注入内容超过 2400 字符`);
+    variants.push({ title, change: { kind: new_text ? 'inject' : 'depth', when: { scenarios, keywords }, new_text: new_text || undefined, depth: depth || undefined } });
+  }
+  const result = await queueManualPrompt(variants, null);
+  if ('error' in result) fail(result.error);
+  else {
+    await logEvent('harness', `新建注入实验：${variants.map((v) => v.title).join('、')}`, result.id);
+    revalidatePath('/harness');
+    redirect(`/harness/${result.id}`);
+  }
 }
 
 export async function decideHarnessItem(form: FormData) {

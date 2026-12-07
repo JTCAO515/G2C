@@ -1,12 +1,16 @@
 // Every model call goes through here: the daily cap, the failure breaker and the usage counter apply to all
 // of them. Models are "<provider>/<model id>" and go straight to that provider with its own key (providers.ts).
+import Anthropic from '@anthropic-ai/sdk';
 import { APICallError, generateText, streamText, type LanguageModelUsage, type ModelMessage } from 'ai';
 import { modelRole, permitted, REPORT_REVIEWERS, type ModelRole } from './model-policy';
 import { callLimit, envFlag } from './config';
-import { languageModel, modelAllowed, providerReady, providerStatus, type Depth } from './providers';
-import { getSettings, q } from './db';
+import { languageModel, modelAllowed, providerReady, providerStatus, splitModel, type Depth } from './providers';
+import { getSettings, logEvent, q, saveSettings } from './db';
 import { fakeReply, type Purpose } from './fake';
 import { repairJson } from './json-repair';
+import { billingBlocked } from './billing';
+
+export { billingBlocked };
 
 export type CallInput = {
   model: string;
@@ -81,6 +85,15 @@ async function admit(model: string) {
   if ((used?.calls ?? 0) >= limit) throw new ModelUnavailable(`${model} 今天已达 ${limit} 次上限`);
 }
 
+/** JT, 2026-12-07: when any provider runs out of money the whole lab stops, and the overview says why. Rounds that
+ * kept playing against an empty account only filled the score windows with failures (2026-12-05 to 12-07). */
+async function pauseForBilling(model: string, error: string) {
+  const settings = await getSettings();
+  if (settings.paused) return;
+  await saveSettings({ paused: true, pauseReason: { model, error: error.slice(0, 300), at: new Date().toISOString() } });
+  await logEvent('error', `${model} 余额不足或欠费，Lab 已自动暂停：${error.slice(0, 200)}`);
+}
+
 async function record(model: string, ok: boolean, inputTokens = 0, outputTokens = 0, error?: string) {
   await q(
     `insert into usage (day, model, calls, failures, input_tokens, output_tokens) values ($1,$2,1,$3,$4,$5)
@@ -93,14 +106,15 @@ async function record(model: string, ok: boolean, inputTokens = 0, outputTokens 
              on conflict (model) do update set consecutive_failures = 0, disabled_until = null`, [model]);
   } else {
     // A provider-confirmed billing interruption cannot recover through immediate reruns.
-    const billingBlocked = /no credits remaining|insufficient_quota|billing_hard_limit_reached/i.test(error ?? '');
+    const blocked = billingBlocked(error);
+    if (blocked) await pauseForBilling(model, error ?? '');
     await q(
       `insert into model_health (model, consecutive_failures, last_error, disabled_until)
        values ($1, 1, $2, case when $3::boolean then now() + interval '1 hour' end)
        on conflict (model) do update set consecutive_failures = model_health.consecutive_failures + 1, last_error = $2,
          disabled_until = case when $3::boolean or model_health.consecutive_failures + 1 >= 5
            then now() + interval '1 hour' else model_health.disabled_until end`,
-      [model, (error ?? '').slice(0, 500), billingBlocked],
+      [model, (error ?? '').slice(0, 500), blocked],
     );
   }
 }
@@ -120,6 +134,8 @@ export async function callModel(input: CallInput): Promise<CallResult> {
         outputTokens: Math.round(text.length / 2), latencyMs, reasoningTokens: 0, cachedTokens: 0, finishReason: null,
         firstTokenMs: input.purpose === 'answer' ? Math.round(latencyMs * 0.3) : null,
       };
+    } else if (splitModel(input.model).provider?.id === 'anthropic') {
+      result = await callClaude(input, started);
     } else {
       const chosen = languageModel(input.model, input.thinking, input.depth);
       const maxOutputTokens = (input.maxOutputTokens ?? 4096) + chosen.reasoningHeadroom;
@@ -175,10 +191,64 @@ export async function callModel(input: CallInput): Promise<CallResult> {
   }
 }
 
+// ---------- Claude ----------
+let claudeClient: Anthropic | undefined;
+function claude(): Anthropic {
+  // Reads ANTHROPIC_API_KEY; the SDK retries 429 and 5xx itself.
+  claudeClient ??= new Anthropic({ baseURL: process.env.ANTHROPIC_BASE_URL || undefined, maxRetries: 2 });
+  return claudeClient;
+}
+
+// Claude Opus 5.5 always thinks; effort is the only control (its default is medium). Analysis and synthesis get more.
+const CLAUDE_EFFORT: Partial<Record<Purpose, 'low' | 'medium' | 'high'>> = {
+  judge: 'medium', generate: 'medium', report_review: 'medium', reflect: 'high', analyze: 'high', synthesize: 'high',
+};
+// Thinking tokens count against max_tokens, so every call gets this much room on top of the visible reply.
+const CLAUDE_THINKING_ROOM = 16_000;
+
+async function callClaude(input: CallInput, started: number): Promise<CallResult> {
+  const { id } = splitModel(input.model);
+  const maxTokens = (input.maxOutputTokens ?? 4096) + CLAUDE_THINKING_ROOM;
+  // Streamed, so a long analysis never hits the HTTP timeout; finalMessage() collects the whole reply.
+  // Refusal fallbacks (beta): a request a safety classifier declines is retried server-side on the model
+  // Anthropic recommends for that category, instead of failing the judgment.
+  const stream = claude().beta.messages.stream({
+    model: id,
+    max_tokens: maxTokens,
+    system: input.system,
+    messages: input.messages.map((m) => ({
+      role: m.role === 'assistant' ? 'assistant' as const : 'user' as const,
+      content: typeof m.content === 'string' ? m.content : JSON.stringify(m.content),
+    })),
+    thinking: { type: 'adaptive' },
+    output_config: { effort: CLAUDE_EFFORT[input.purpose] ?? 'medium' },
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+  }, { timeout: input.timeoutMs ?? 150_000 });
+  const message = await stream.finalMessage();
+  if (message.stop_reason === 'refusal') throw new Error('Claude 拒绝回答（refusal），兜底模型也没有接手');
+  const text = message.content.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('');
+  const usage = message.usage;
+  const cached = usage.cache_read_input_tokens ?? 0;
+  return {
+    text,
+    inputTokens: usage.input_tokens + cached + (usage.cache_creation_input_tokens ?? 0),
+    outputTokens: usage.output_tokens,
+    latencyMs: Date.now() - started,
+    firstTokenMs: null,
+    reasoningTokens: 0,
+    cachedTokens: cached,
+    finishReason: message.stop_reason === 'max_tokens' ? 'length' : message.stop_reason,
+  };
+}
+
 /** The HTTP status and the provider's own error code, so a failure says why (bad key, no access, quota, region…). */
 export function describeError(error: unknown): string {
   let message = error instanceof Error ? error.message : String(error);
-  if (APICallError.isInstance(error)) {
+  if (error instanceof Anthropic.APIError) {
+    const body = error.error as { error?: { type?: string } } | undefined;
+    message = `HTTP ${error.status ?? '?'}${body?.error?.type ? ` ${body.error.type}` : ''}: ${message}`;
+  } else if (APICallError.isInstance(error)) {
     let code = '';
     try {
       // Google sends a numeric code with a status string ({code: 400, status: 'INVALID_ARGUMENT'}).

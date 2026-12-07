@@ -3,12 +3,11 @@
 // and try every prompt-block item in the lab against the live prompt. JT decides each item; the export is a
 // Markdown brief Claude turns into a change to the G2C repository. Nothing here edits the product.
 import { harnessMap } from './harness-map';
-import { DEPTH_SUITE_ID, PROMPT_SUITE_ID, benchmarkConclusion, matrixEvidence, readMatrix } from './matrix';
 import { CHECK_CATALOG } from './checks';
 import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, type Settings } from './config';
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
 import { available, callModel, fakeMode, parseJsonObject, pausedModels, pickReportReviewer, vendorOf } from './models';
-import { applyChange, isPromptChange, parseSkillDraft, type Change, type SkillDraft } from './harness-change';
+import { applyChange, describeInjection, isInjectChange, isPromptChange, parseInjection, parseSkillDraft, type Change, type Injection, type SkillDraft } from './harness-change';
 import { HARNESS_PAIRS } from './paired-evidence';
 import { REPORT_REVIEWERS } from './model-policy';
 import { thinkingMode } from './providers';
@@ -16,7 +15,10 @@ import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSyste
 
 export { harnessMap };
 const BASE = LIVE_ID;
-export { isPromptChange, type Change };
+export { isInjectChange, isPromptChange, type Change };
+const SCENARIO_IDS = Object.keys(SCENARIOS);
+/** Changes the lab can try itself: a prompt block, or an injection for the questions a trigger matches. */
+export const isTestable = (change: Change | null | undefined) => isPromptChange(change) || isInjectChange(change);
 
 export type Metric = { name?: string; now?: string | number; target?: string | number; rounds?: string | number };
 export type Proposal = {
@@ -29,6 +31,7 @@ export type ItemExample = {
   round: string; note: string; found: boolean; questionId?: string; scenario?: string; locale?: string; turns?: string[];
   live?: { composite: number | null; text: string; failed: string[] };
   best?: { label: string; composite: number; text: string } | null;
+  better?: { judge: string; text: string } | null; // the improved answer a judge wrote in that round
   judges?: { model: string; reason: string; fact?: string }[];
 };
 /** What makes an item concrete: where it applies, real examples, how to build it, how to accept it. */
@@ -94,105 +97,46 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
      from contestants c join answers a on a.contestant_id = c.id and a.round_id in ${recent}
      group by c.id order by composite desc nulls last`,
   );
-  md.push(`# 证据包\n\n窗口：最近 ${roundCount} 轮（每轮一道题，所有选手同题作答）。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
-  md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 组 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
-    board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 测试' : c.grp} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
+  md.push(`# 证据包\n\n窗口：最近 ${roundCount} 轮（每轮一道题；现役必答，提示词变体和命中条件的 harness 实验同题作答）。评委：Claude Opus 5.5、千问 4 Max，两位都评每份回答。分数 0–100；“现役”指 ${BASE}（${PRODUCTION_MODEL}，${thinkingMode(PRODUCTION_MODEL, true, PRODUCTION_DEPTH)}，现役提示词）。`);
+  md.push('## 1. 选手总表（窗口内）\n\n| 选手 | 模型 | 类型 | 轮数 | 出错 | 综合 | 评审 | 代码检查通过率 | 平均延迟 s | 平均输出 token |\n|---|---|---|---|---|---|---|---|---|---|\n' +
+    board.map((c) => `| ${c.label} (${c.id}) | ${c.model}${c.thinking ? ' 思考' : ''} | ${c.harness_item ? 'harness 实验' : c.id === BASE ? '现役' : c.grp === 'prod' ? '提示词变体' : `历史 ${c.grp}`} | ${c.n} | ${c.errors} | ${r1(n0(c.composite))} | ${r1(n0(c.jury))} | ${c.rules === null ? '—' : `${Math.round(Number(c.rules) * 100)}%`} | ${c.latency === null ? '—' : r1(Number(c.latency) / 1000)} | ${c.out_tok === null ? '—' : Math.round(Number(c.out_tok))} |`).join('\n'));
 
-  // Gap by scenario and locale: the live Lio against the best reference model with at least two answers there.
-  const cells = await q<{ scenario: string; locale: string; id: string; label: string; grp: string; n: number; composite: number }>(
-    `select qn.scenario, qn.locale, c.id, c.label, c.grp, count(*)::int as n, avg(a.composite) as composite
-     from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id join contestants c on c.id = a.contestant_id
-     where a.round_id in ${recent} and a.jury_score is not null and c.harness_item is null group by 1, 2, 3, 4, 5`,
-  );
-  const gaps: { key: string; base: number; n: number; best: string; bestScore: number; gap: number }[] = [];
-  for (const key of [...new Set(cells.map((c) => `${c.scenario}/${c.locale}`))]) {
-    const here = cells.filter((c) => `${c.scenario}/${c.locale}` === key);
-    const base = here.find((c) => c.id === BASE);
-    const best = here.filter((c) => c.grp === 'ref' && c.n >= 2).sort((a, b) => Number(b.composite) - Number(a.composite))[0];
-    if (!base) continue;
-    gaps.push({ key, base: Number(base.composite), n: base.n, best: best ? `${best.label}` : '—', bestScore: best ? Number(best.composite) : NaN, gap: best ? Number(best.composite) - Number(base.composite) : NaN });
-  }
-  gaps.sort((a, b) => (Number.isNaN(b.gap) ? -1 : b.gap) - (Number.isNaN(a.gap) ? -1 : a.gap));
-  md.push('## 2. 按题型和语言：现役与参照的观察分差（各自样本）\n\n| 题型/语言 | 现役轮数 | 现役 | 最强参照 | 参照分 | 差距 |\n|---|---|---|---|---|---|\n' +
-    gaps.map((g) => `| ${SCENARIOS[g.key.split('/')[0]] ?? g.key.split('/')[0]}/${g.key.split('/')[1]} | ${g.n} | ${r1(g.base)} | ${g.best} | ${r1(g.bestScore)} | ${r1(g.gap)} |`).join('\n'));
-
-  // Per-dimension averages (1–4) for the live Lio, the reference group, and the best reference.
+  // The live Lio by question type and language: score and every judged dimension (1–4).
   const dimSql = DIMENSIONS.map((d) => `avg((s.dims->>'${d.key}')::float) as ${d.key}`).join(', ');
-  const dims = await q<Record<string, any>>(
-    `select a.contestant_id as id, ${dimSql} from answer_scores s join answers a on a.id = s.answer_id
-     where a.round_id in ${recent} group by a.contestant_id`,
-  );
-  const refIds = new Set(board.filter((c) => c.grp === 'ref').map((c) => c.id));
-  const bestRef = board.find((c) => c.grp === 'ref' && c.n >= 5);
-  const dimRow = (rows: Record<string, any>[], key: string) => {
-    const vals = rows.flatMap((r) => r[key] == null ? [] : [Number(r[key])]);
-    return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : NaN;
-  };
-  const baseDims = dims.filter((d) => d.id === BASE);
-  const refDims = dims.filter((d) => refIds.has(d.id));
-  const bestDims = dims.filter((d) => d.id === bestRef?.id);
-  md.push(`## 3. ${DIMENSIONS.length} 个评审维度（1–4 分）\n\n| 维度 | 现役 | 参照组平均 | 最强参照（${bestRef?.label ?? '—'}） |\n|---|---|---|---|\n` +
-    DIMENSIONS.map((d) => `| ${d.name}（${d.key}） | ${r1(dimRow(baseDims, d.key))} | ${r1(dimRow(refDims, d.key))} | ${r1(dimRow(bestDims, d.key))} |`).join('\n'));
+  const cells = await q<Record<string, any>>(
+    `select qn.scenario, qn.locale, count(distinct a.id)::int as n, avg(a.composite) as composite, ${dimSql}
+     from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
+     left join answer_scores s on s.answer_id = a.id
+     where a.round_id in ${recent} and a.contestant_id = $1 and a.jury_score is not null group by 1, 2 order by avg(a.composite) asc`, [BASE]);
+  md.push(`## 2. 现役按题型和语言（综合分升序；后面 ${DIMENSIONS.length} 列是评审维度均分，1–4）\n\n| 题型/语言 | 回答数 | 综合 | ${DIMENSIONS.map((d) => d.name).join(' | ')} |\n|${'---|'.repeat(DIMENSIONS.length + 3)}\n` +
+    (cells.map((c) => `| ${SCENARIOS[c.scenario] ?? c.scenario}/${c.locale} | ${c.n} | ${r1(n0(c.composite))} | ${DIMENSIONS.map((d) => r1(n0(c[d.key]))).join(' | ')} |`).join('\n') || '暂无数据'));
 
-  // Where in each question type the live Lio loses: dimension gaps against the best reference, per scenario.
-  if (bestRef) {
-    const scen = await q<Record<string, any>>(
-      `select qn.scenario, a.contestant_id as id, count(distinct a.id)::int as n, ${dimSql}
-       from answer_scores s join answers a on a.id = s.answer_id join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-       where a.round_id in ${recent} and a.contestant_id in ($1, $2) group by 1, 2`, [BASE, bestRef.id]);
-    const rows = [...new Set(scen.map((r) => r.scenario as string))].map((sc) => {
-      const b = scen.find((r) => r.scenario === sc && r.id === BASE), t = scen.find((r) => r.scenario === sc && r.id === bestRef.id);
-      if (!b || !t) return null;
-      const cellsTxt = DIMENSIONS.map((d) => {
-        const gap = Number(b[d.key]) - Number(t[d.key]);
-        return Number.isNaN(gap) ? '—' : `${r1(Number(b[d.key]))}（${gap >= 0 ? '+' : ''}${(Math.round(gap * 100) / 100).toFixed(2)}）`;
-      });
-      return `| ${SCENARIOS[sc] ?? sc} | ${b.n} | ${cellsTxt.join(' | ')} |`;
-    }).filter(Boolean);
-    md.push(`## 3.1 按题型的维度差（现役均分，括号里是减去 ${bestRef.label} 的差，负数表示现役落后）\n\n| 题型 | 现役回答数 | ${DIMENSIONS.map((d) => d.name).join(' | ')} |\n|${'---|'.repeat(DIMENSIONS.length + 2)}\n${rows.join('\n') || '暂无数据'}`);
+  // Length and layout of the live answers, per question type.
+  const fmtRows = await q<{ scenario: string; locale: string; n: number; units: number; first: number; lists: number; headings: number; messages: number; links: number; bold: number; composite: number }>(
+    `select qn.scenario, qn.locale, count(*)::int as n, avg((a.format_stats->>'units')::float) as units,
+       avg((a.format_stats->>'first_units')::float) as first, avg((a.format_stats->>'list_items')::float) as lists,
+       avg((a.format_stats->>'headings')::float) as headings, avg((a.format_stats->>'messages')::float) as messages,
+       avg((a.format_stats->>'links')::float) as links, avg((a.format_stats->>'bold')::float) as bold, avg(a.composite) as composite
+     from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
+     where a.round_id in ${recent} and a.format_stats is not null and a.contestant_id = $1 group by 1, 2`, [BASE]);
+  md.push('## 3. 现役的长度和版式（平均：全文字数或词数 / 第一句 / 列表项 / 标题 / 加粗 / 消息条数 / 链接）\n\n'
+    + (fmtRows.length
+      ? '| 题型/语言 | 回答数 | 版式 | 综合 |\n|---|---|---|---|\n' + fmtRows.map((r) =>
+        `| ${SCENARIOS[r.scenario] ?? r.scenario}/${r.locale} | ${r.n} | ${Math.round(Number(r.units))} / ${Math.round(Number(r.first))} / ${r1(Number(r.lists))} / ${r1(Number(r.headings))} / ${r1(Number(r.bold))} / ${r1(Number(r.messages))} / ${r1(Number(r.links))} | ${r1(n0(r.composite))} |`).join('\n')
+      : '窗口内还没有版式统计。'));
 
-    // Length and layout: how long the answers are and which structures they use, per question type.
-    const fmtRows = await q<{ scenario: string; locale: string; id: string; n: number; units: number; first: number; lists: number; headings: number; messages: number; links: number; bold: number }>(
-      `select qn.scenario, qn.locale, a.contestant_id as id, count(*)::int as n, avg((a.format_stats->>'units')::float) as units,
-         avg((a.format_stats->>'first_units')::float) as first, avg((a.format_stats->>'list_items')::float) as lists,
-         avg((a.format_stats->>'headings')::float) as headings, avg((a.format_stats->>'messages')::float) as messages,
-         avg((a.format_stats->>'links')::float) as links, avg((a.format_stats->>'bold')::float) as bold
-       from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-       where a.round_id in ${recent} and a.format_stats is not null and a.contestant_id in ($1, $2) group by 1, 2, 3`, [BASE, bestRef.id]);
-    const keys = [...new Set(fmtRows.map((r) => `${r.scenario}/${r.locale}`))];
-    const show = (r: (typeof fmtRows)[number] | undefined) => r
-      ? `${Math.round(Number(r.units))} / ${Math.round(Number(r.first))} / ${r1(Number(r.lists))} / ${r1(Number(r.headings))} / ${r1(Number(r.bold))} / ${r1(Number(r.messages))} / ${r1(Number(r.links))}`
-      : '—';
-    md.push('## 3.2 长度和版式（平均：全文字数或词数 / 第一句 / 列表项 / 标题 / 加粗 / 消息条数 / 链接）\n\n'
-      + (keys.length
-        ? `| 题型/语言 | 现役 | ${bestRef.label} |\n|---|---|---|\n` + keys.map((k) => {
-          const [sc, lo] = k.split('/');
-          const b = fmtRows.find((r) => r.scenario === sc && r.locale === lo && r.id === BASE);
-          const t = fmtRows.find((r) => r.scenario === sc && r.locale === lo && r.id === bestRef.id);
-          return `| ${SCENARIOS[sc] ?? sc}/${lo} | ${show(b)}${b ? `（${b.n}）` : ''} | ${show(t)}${t ? `（${t.n}）` : ''} |`;
-        }).join('\n')
-        : '窗口内还没有版式统计（新统计从这次部署后的回答开始记录）。'));
-  }
-
-  // Code checks: failure rates for the live Lio and the reference group.
-  // Grouped by check kind: key points are element_1, element_2… per question, counted together as one row.
-  const checks = await q<{ grp: string; id: string; n: number; failed: number }>(
-    `select case when a.contestant_id = $1 then 'base' else c.grp end as grp, regexp_replace(e->>'id', '_[0-9]+$', '') as id,
-       count(*)::int as n, sum(case when (e->>'passed')::boolean then 0 else 1 end)::int as failed
-     from answers a join contestants c on c.id = a.contestant_id, jsonb_array_elements(a.rule_checks) e
-     where a.round_id in ${recent} and a.rule_checks is not null and c.harness_item is null
-       and (a.contestant_id = $1 or c.grp = 'ref') group by 1, 2`,
+  // Code checks: failure rates for the live Lio, grouped by check kind (key points element_1, element_2… count as one row).
+  const checks = await q<{ id: string; n: number; failed: number }>(
+    `select regexp_replace(e->>'id', '_[0-9]+$', '') as id, count(*)::int as n,
+       sum(case when (e->>'passed')::boolean then 0 else 1 end)::int as failed
+     from answers a, jsonb_array_elements(a.rule_checks) e
+     where a.round_id in ${recent} and a.rule_checks is not null and a.contestant_id = $1 group by 1 order by 1`,
     [BASE],
   );
-  const checkIds = [...new Set(checks.map((c) => c.id))];
-  const rate = (grp: string, id: string) => {
-    const c = checks.find((x) => x.grp === grp && x.id === id);
-    return c && c.n ? `${Math.round((c.failed / c.n) * 100)}%（${c.failed}/${c.n}）` : '—';
-  };
-  md.push('## 4. 代码检查失败率\n\n| 检查 | 现役 | 参照组 |\n|---|---|---|\n' +
-    checkIds.map((id) => `| ${CHECK_CATALOG.find((c) => c.id === id)?.label ?? id} | ${rate('base', id)} | ${rate('ref', id)} |`).join('\n'));
+  md.push('## 4. 现役的代码检查失败率\n\n| 检查 | 失败率 |\n|---|---|\n' +
+    checks.map((c) => `| ${CHECK_CATALOG.find((x) => x.id === c.id)?.label ?? c.id} | ${c.n ? `${Math.round((c.failed / c.n) * 100)}%（${c.failed}/${c.n}）` : '—'} |`).join('\n'));
 
-  // The lowest-scored live answers with what the judges said and the best answer to the same question.
+  // The lowest-scored live answers with what the judges said and the improved answer a judge wrote for that round.
   const worst = await q<{ id: string; round_id: string; final_text: string | null; composite: number; turns: string[]; scenario: string; locale: string; rule_checks: { label: string; passed: boolean }[] | null }>(
     `select a.id, a.round_id, a.final_text, a.composite, qn.turns, qn.scenario, qn.locale, a.rule_checks from answers a
      join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
@@ -203,9 +147,9 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
   for (const w of worst) {
     const reasons = await q<{ judge_model: string; verdict: string | null; reason: string | null; fact_issue: string | null }>(
       `select judge_model, verdict, reason, fact_issue from answer_scores where answer_id = $1`, [w.id]);
-    const best = await one<{ label: string; model: string; final_text: string; composite: number }>(
-      `select c.label, c.model, a.final_text, a.composite from answers a join contestants c on c.id = a.contestant_id
-       where a.round_id = $1 and a.jury_score is not null and c.harness_item is null order by a.composite desc limit 1`, [w.round_id]);
+    const better = await one<{ judge_model: string; better_answer: string; better_note: string | null }>(
+      `select judge_model, better_answer, better_note from judgments where round_id = $1 and better_answer is not null
+       order by judge_model limit 1`, [w.round_id]);
     const failed = (w.rule_checks ?? []).filter((c) => !c.passed).map((c) => c.label);
     lows.push([
       `### 轮次 ${w.round_id}（${SCENARIOS[w.scenario] ?? w.scenario}/${w.locale}，现役 ${r1(Number(w.composite))} 分）`,
@@ -213,7 +157,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
       `现役回答：${cut(w.final_text, 900)}`,
       failed.length ? `没过的代码检查：${failed.join('、')}` : '',
       `评审：${reasons.map((r) => `${r.judge_model.split('/')[0]}：${r.reason ?? ''}${r.fact_issue ? `（事实存疑：${r.fact_issue}）` : ''}`).join('；')}`,
-      best && Number(best.composite) > Number(w.composite) ? `同题最高分（${best.label}，${r1(Number(best.composite))} 分）：${cut(best.final_text, 900)}` : '',
+      better ? `评委 ${better.judge_model.split('/')[0]} 的优化答案${better.better_note ? `（${cut(better.better_note, 160)}）` : ''}：${cut(better.better_answer, 900)}` : '',
     ].filter(Boolean).join('\n'));
   }
   md.push(`## 5. 现役得分最低的 ${lows.length} 题\n\n${lows.join('\n\n')}`);
@@ -255,7 +199,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     if (!p.n) continue;
     variantLines.push(`- ${v.label}（${v.id}${v.enabled ? '' : '，已停用'}）：配对 ${p.n} 轮，综合 ${p.delta! >= 0 ? '+' : ''}${r1(p.delta)}，评审 ${p.jury_delta! >= 0 ? '+' : ''}${r1(p.jury_delta)}，延迟 ${p.latency_delta === null ? '—' : `${p.latency_delta >= 0 ? '+' : ''}${r1(p.latency_delta / 1000)} s`}。${v.harness_item ? '' : v.rationale ? `改动理由：${cut(v.rationale, 300)}` : ''}`);
   }
-  md.push(`## 7. 同模型的其他配置（同轮、同裁判、同评分维度的平均差）\n\n${variantLines.join('\n') || '暂无足够数据。'}`);
+  md.push(`## 7. 提示词变体和 harness 实验（同轮、同裁判、同评分维度，与现役的平均差）\n\n${variantLines.join('\n') || '暂无足够数据。'}`);
 
   // What JT said.
   const rules = await q<{ text: string }>(`select text from rules where status = 'active' order by created_at`);
@@ -277,17 +221,7 @@ export async function buildEvidence(windowRounds: number): Promise<{ data: Recor
     ? past.map((p) => `- [${decided[p.decision] ?? p.decision}] ${p.title}${p.test_result?.n ? `（${p.test_result.sample_rounds ? '同裁判配对' : '历史配对'} ${p.test_result.n} 轮，${p.test_result.delta! >= 0 ? '+' : ''}${r1(p.test_result.delta)}）` : ''}${p.note ? `；JT：${p.note}` : ''}`).join('\n')
     : '这是第一份。'));
 
-  const sealedSuites = (await Promise.all([readMatrix(DEPTH_SUITE_ID), readMatrix(PROMPT_SUITE_ID)]))
-    .filter((suite) => suite?.state === 'done');
-  for (const suite of sealedSuites) {
-    if (!suite) continue;
-    const evidence = await matrixEvidence(suite);
-    const decision = benchmarkConclusion(suite, evidence);
-    const summaries = decision?.rows.map((row) =>
-      `- ${row.cell.name} / ${suite.variants.find((variant) => variant.key === row.cell.variant)?.title}：配对 ${row.paired}/${suite.repeats}，质量 ${r1(row.quality)}，评委判准确 ${row.accuracy === null ? '—' : Math.round(100 * row.accuracy) + '%'}，错误率 ${row.errorRate === null ? '—' : Math.round(100 * row.errorRate) + '%'}，综合 ${r1(row.score)}`).join('\n');
-    md.push(`## 固定 G2C 题集专项：${suite.hypothesis}\n\n模式：${suite.fake ? '假模型流程证据' : '真模型'}。快照 ${suite.sourceCommit}，有效配对至少两位共同裁判。\n${summaries ?? ''}\n逐轮编号：${suite.rounds.join('、')}。${decision?.winner ? `本轮推荐：${decision.winner.cell.name}` : '本轮暂无最终推荐。'}`);
-  }
-  const data = { data_mode: fakeMode() ? 'fake' : 'real', source_commit: harnessMap.source_commit, rounds: roundCount, board, gaps, checks, worst: worst.map((w) => w.round_id) };
+  const data = { data_mode: fakeMode() ? 'fake' : 'real', source_commit: harnessMap.source_commit, rounds: roundCount, board, cells, checks, worst: worst.map((w) => w.round_id) };
   return { data, markdown: md.join('\n\n'), rounds: roundCount };
 }
 
@@ -328,12 +262,15 @@ export async function lookupExamples(cited: { round?: string; note?: string }[],
     const best = await one<{ label: string; final_text: string; composite: number }>(
       `select c.label, a.final_text, a.composite from answers a join contestants c on c.id = a.contestant_id
        where a.round_id = $1 and a.composite is not null and a.contestant_id <> $2 and c.harness_item is null order by a.composite desc limit 1`, [round, BASE]);
+    const better = await one<{ judge_model: string; better_answer: string }>(
+      `select judge_model, better_answer from judgments where round_id = $1 and better_answer is not null order by judge_model limit 1`, [round]);
     const judges = live ? await q<{ judge_model: string; reason: string | null; fact_issue: string | null }>(
       `select judge_model, reason, fact_issue from answer_scores where answer_id = $1`, [live.id]) : [];
     out.push({
       round, note: String(c.note ?? ''), found: true, questionId: qn.id, scenario: qn.scenario, locale: qn.locale, turns: qn.turns,
       live: live ? { composite: n0(live.composite), text: cut(live.final_text, 600), failed: (live.rule_checks ?? []).filter((x) => !x.passed).map((x) => x.label) } : undefined,
       best: best ? { label: best.label, composite: Number(best.composite), text: cut(best.final_text, 600) } : null,
+      better: better ? { judge: better.judge_model.split('/')[0], text: cut(better.better_answer, 600) } : null,
       judges: judges.map((j) => ({ model: j.judge_model.split('/')[0], reason: cut(j.reason, 240), fact: j.fact_issue ? cut(j.fact_issue, 160) : undefined })),
     });
     if (out.filter((e) => e.found).length >= max) break;
@@ -374,6 +311,7 @@ export function detailsMarkdown(d: ItemDetails | null): string[] {
       `  - 游客：${(e.turns ?? []).join(' → ')}`,
       e.live ? `  - 现役（${r1(e.live.composite)} 分${e.live.failed.length ? `，没过：${e.live.failed.join('、')}` : ''}）：${e.live.text.replace(/\n+/g, ' ⏎ ')}` : '  - 现役：这一轮没有现役回答',
       e.best ? `  - 同题最高（${e.best.label}，${r1(e.best.composite)} 分）：${e.best.text.replace(/\n+/g, ' ⏎ ')}` : '',
+      e.better ? `  - 评委 ${e.better.judge} 的优化答案：${e.better.text.replace(/\n+/g, ' ⏎ ')}` : '',
       e.judges?.length ? `  - 评审：${e.judges.map((j) => `${j.model}：${j.reason}${j.fact ? `（事实存疑：${j.fact}）` : ''}`).join('；')}` : '',
     ].filter(Boolean).join('\n'));
   }
@@ -527,7 +465,7 @@ export async function synthesize(settings: Settings, id: string): Promise<string
       const fromSources = sources.map((s) => byId.get(s)!);
       const item: Proposal = {
         ...raw,
-        change: raw.change && (isPromptChange(raw.change) || raw.change.detail || parseSkillDraft(raw.change.skill)) ? raw.change : first?.change,
+        change: raw.change && (isTestable(raw.change) || raw.change.detail || parseSkillDraft(raw.change.skill)) ? raw.change : first?.change,
         target: raw.target && (!Array.isArray(raw.target) || raw.target.length) ? raw.target : first?.target,
         supported_by: [...new Set(sources.map((s) => byId.get(s)!.model))],
         scope: raw.scope || first?.scope,
@@ -546,7 +484,8 @@ export async function synthesize(settings: Settings, id: string): Promise<string
         if (!details.skill || distinct.size < 2 || !item.test) continue;
       }
       const target = Array.isArray(item.target) ? item.target.map(String) : item.target ? [String(item.target)] : [];
-      const testable = isPromptChange(item.change);
+      const testable = isTestable(item.change);
+      if (isInjectChange(item.change)) item.area = 'inject';
       await q(
         `insert into harness_items (id, report_id, idx, area, title, problem, evidence, change, target, expected, risk, priority,
            confidence, test, supported_by, test_status, details)
@@ -584,7 +523,19 @@ export async function synthesize(settings: Settings, id: string): Promise<string
   }
 }
 
-// ---------- lab tests of prompt-block items ----------
+// ---------- lab tests of prompt-block and injection items ----------
+/** What a test contestant runs: the live prompt with one block changed, or the live prompt as it is plus an
+ * injection that applies to the questions its trigger matches. */
+export function prepareChange(change: Change, base: { text_zh: string; text_en: string }):
+  { zh: string; en: string; inject: Injection | null } | { error: string } {
+  if (isInjectChange(change)) {
+    const inject = parseInjection(change, SCENARIO_IDS);
+    return 'error' in inject ? inject : { zh: base.text_zh, en: base.text_en, inject };
+  }
+  const applied = applyChange(change, base, harnessMap.prompt_blocks, invariants);
+  return 'error' in applied ? applied : { ...applied, inject: null };
+}
+
 /** Finish tests that have enough paired rounds and start queued ones while there is room. */
 export async function runTests(settings: Settings): Promise<string[]> {
   const key = 'harness-test-lease';
@@ -609,9 +560,10 @@ async function updateTests(settings: Settings): Promise<string[]> {
   for (const item of running) {
     // The live prompt moved on (a new repo prompt, or the live model changed) since this test was built: its
     // change sits on an old base, so pairing it with the live Lio would measure the wrong thing. Start it again.
-    const built = await one<{ parent_id: string | null; model: string; depth: string | null }>(
-      `select p.parent_id, c.model, c.depth from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [item.contestant_id]);
-    if (built && (built.parent_id !== base.prompt_id || built.model !== base.model || (built.depth ?? null) !== (base.depth ?? null))) {
+    const built = await one<{ parent_id: string | null; model: string; depth: string | null; inject: Injection | null }>(
+      `select p.parent_id, c.model, c.depth, c.inject from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [item.contestant_id]);
+    const expectedDepth = built?.inject?.depth ?? base.depth ?? null;
+    if (built && (built.parent_id !== base.prompt_id || built.model !== base.model || (built.depth ?? null) !== expectedDepth)) {
       await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
       await q(`update harness_items set test_status = 'queued', contestant_id = null, prompt_id = null, test_result = null,
                  test_note = '现役提示词或模型已更新，按新版重测' where id = $1`, [item.id]);
@@ -652,7 +604,7 @@ async function updateTests(settings: Settings): Promise<string[]> {
     if (active + related.length > settings.maxHarnessTests) continue;
     const prepared = related.map((candidate) => ({
       candidate,
-      applied: applyChange(candidate.change ?? { kind: '' }, base, harnessMap.prompt_blocks, invariants),
+      applied: prepareChange(candidate.change ?? { kind: '' }, base),
     }));
     const invalid = prepared.find((entry) => 'error' in entry.applied);
     if (invalid && 'error' in invalid.applied) {
@@ -667,14 +619,16 @@ async function updateTests(settings: Settings): Promise<string[]> {
         item_id: candidate.id, prompt_id: newId('p'), contestant_id: newId('h'),
         text_zh: applied.zh, text_en: applied.en, prompt_author: `harness:${candidate.report_id}`,
         label: `harness 实测：${candidate.title.slice(0, 40)}`,
-        changes: [`${candidate.change?.kind} ${candidate.change?.block}`],
+        changes: [applied.inject ? describeInjection(candidate.change ?? { kind: '' }, SCENARIOS) : `${candidate.change?.kind} ${candidate.change?.block}`],
+        inject: applied.inject, depth: applied.inject?.depth ?? null,
       }];
     });
     // Make every variant visible together. A simultaneous tick cannot see half of a manual A/B test.
     const started = await q<{ id: string }>(
       `with proposed as (
          select v.* from jsonb_to_recordset($1::jsonb) as v(
-           item_id text, prompt_id text, contestant_id text, text_zh text, text_en text, prompt_author text, label text, changes jsonb)
+           item_id text, prompt_id text, contestant_id text, text_zh text, text_en text, prompt_author text, label text, changes jsonb,
+           inject jsonb, depth text)
        ), eligible as (
          select p.* from proposed p join harness_items i on i.id = p.item_id
          where i.test_status = 'queued' and i.decision <> 'reject' for update of i
@@ -684,8 +638,8 @@ async function updateTests(settings: Settings): Promise<string[]> {
          from eligible where (select count(*) from eligible) = (select count(*) from proposed)
          returning id
        ), seats as (
-         insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id, harness_item)
-         select e.contestant_id, e.label, $3, $4, $5, p.id, 'prod', 0, $6, e.item_id
+         insert into contestants (id, label, model, thinking, depth, prompt_id, grp, generation, parent_id, harness_item, inject)
+         select e.contestant_id, e.label, $3, $4, coalesce(e.depth, $5), p.id, 'prod', 0, $6, e.item_id, e.inject
          from eligible e join prompts_created p on p.id = e.prompt_id returning id, prompt_id, harness_item
        )
        update harness_items i set test_status = 'running', contestant_id = s.id, prompt_id = s.prompt_id
@@ -706,6 +660,8 @@ async function updateTests(settings: Settings): Promise<string[]> {
  * enough rounds have passed. Runs apart from the tick, so rounds keep playing while a report is written.
  */
 export async function harnessRun(settings: Settings): Promise<string | null> {
+  // Paused (by JT, or by itself when a provider ran out of money): no reports and no test bookkeeping either.
+  if (settings.paused) return '已暂停';
   if (!(await acquire(RUN_LIMIT_MS + 30_000, 'harness-lease'))) return '上一次 harness 运行还没结束';
   try {
     await runTests(settings);
@@ -744,7 +700,7 @@ export async function queueManualPrompt(
   if (variants.length > settings.maxHarnessTests) return { error: '设置中的同时实测名额不足，请增加名额后提交。' };
   const seen = new Set<string>();
   for (const variant of variants) {
-    const applied = applyChange(variant.change, base, harnessMap.prompt_blocks, invariants);
+    const applied = prepareChange(variant.change, base);
     if ('error' in applied) return { error: `${variant.title}：${applied.error}` };
     const rendered = json(applied);
     if (seen.has(rendered)) return { error: '两个变体生成了相同的提示词，请修改其中一个。' };
@@ -752,7 +708,7 @@ export async function queueManualPrompt(
   }
   const id = newId('hr');
   const items = await Promise.all(variants.map(async ({ title, change }, index) => ({
-    id: newId('hi'), idx: index + 1, title, change,
+    id: newId('hi'), idx: index + 1, title, change, area: isInjectChange(change) ? 'inject' : 'prompt',
     details: { ...await itemDetails({ area: 'prompt', title, change }), question_id: questionId ?? undefined },
   })));
   await q(
@@ -761,8 +717,8 @@ export async function queueManualPrompt(
        values ($1, 'ready', 'manual_prompt', '手动 Harness 对照', now(), $3::jsonb) returning id
      )
      insert into harness_items (id, report_id, idx, area, title, change, test_status, details, target)
-     select item.id, report.id, item.idx, 'prompt', item.title, item.change, 'queued', item.details, $4::jsonb
-     from report cross join jsonb_to_recordset($2::jsonb) as item(id text, idx int, title text, change jsonb, details jsonb)`,
+     select item.id, report.id, item.idx, item.area, item.title, item.change, 'queued', item.details, $4::jsonb
+     from report cross join jsonb_to_recordset($2::jsonb) as item(id text, idx int, area text, title text, change jsonb, details jsonb)`,
     [id, json(items), json({ data_mode: fakeMode() ? 'fake' : 'real', source_commit: harnessMap.source_commit }), json([harnessMap.prompt_file])],
   );
   return { id };
@@ -783,7 +739,7 @@ export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | '
     case 'running': return `工作台实测中（目标 ${rounds} 轮）${delta ? `：${delta}` : ''}`;
     case 'done': return `工作台实测完成：${delta || '没有配对数据'}${item.test_note ? `（${item.test_note}）` : ''}`;
     case 'invalid': return `工作台测不了：${item.test_note ?? ''}`;
-    default: return '不是提示词块改动，工作台不实测';
+    default: return '工作台不实测这类改动（只测提示词块和注入）';
   }
 }
 
@@ -845,7 +801,8 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
       '- 以条目的决定为准，实施范围限 JT 已采纳的建议。读取当前 G2C 的 AGENTS.md、最新 main 和目标文件，记录实际基线 SHA；评测计划与生产发布按现行仓库门禁处理。',
       '- 先核对每条的“目标文件”和现在 main 上的代码是否还对得上；提示词块的文字以 main 为准，如果块已被改过，按这条的意图重新落到现在的文字上。',
       '- 提示词块在 `backend/message/cj_message/lio_prompt.py`，块名就是模块里的常量名（带 .zh/.en、.flat/.one-screen 的是 dict 的键）。改完跑相关测试（`backend/message/tests`、`backend/cj_api/tests` 里以 lio_ 开头的），再运行 `python3 -B lab/scripts/sync_repo.py` 和 `python3 -B lab/scripts/sync_harness.py` 更新工作台快照，让工作台下一轮用上新基线。',
-      '- 工作台实测覆盖回答提示词。新配对结果使用同轮、同裁判、同评分维度，基线固定为实验创建时的提示词。历史配对采用当时的评分口径。',
+      '- 工作台实测覆盖回答提示词和按题型的注入（只在命中条件的题上和现役配对）。新配对结果使用同轮、同裁判、同评分维度，基线固定为实验创建时的提示词。历史配对采用当时的评分口径。',
+      '- 注入里的事实卡由模型起草、评委无法上网核实：落进产品前逐条对官方来源核对，核对不了的删掉或改成核验路径。',
       '- 先复现问题和核对目标文件，再落最小改动。以相同的题保留原失败和改后证据，另挑几道相似和边界题验证。回报实际差值、失败和未验证项。',
       `- Lab 本报告的数据来源：${report.evidence?.data_mode ?? '历史报告未记录'}。G2C 工具、真实数据和端到端验收需要在实现后执行。`,
     ].join('\n'),
@@ -861,7 +818,9 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
     const changeText = !change ? '（没有给出具体改动）'
       : isPromptChange(change)
         ? `${change.kind === 'prompt_replace' ? '替换' : '追加到'}提示词块 \`${change.block}\`${change.kind === 'prompt_replace' ? '，新文字' : '之后'}：\n\n\`\`\`text\n${change.new_text}\n\`\`\`${change.kind === 'prompt_replace' ? `\n\n现在的文字（仓库 ${harnessMap.source_commit.slice(0, 8)}）：\n\n\`\`\`text\n${harnessMap.prompt_blocks.find((b) => b.name === change.block)?.text ?? '（快照里没有这个块）'}\n\`\`\`` : ''}`
-        : change.kind === 'skill' ? 'Skill 候选，按上面的触发条件、输入、流程、输出和边界核对。' : `${change.kind}：${change.detail ?? ''}`;
+        : isInjectChange(change)
+          ? `按题型注入（${describeInjection(change, SCENARIOS)}）。在 Lio 回答链路里，命中条件的提问额外带上下面的内容${change.depth ? `，并把思考档调到 ${change.depth}` : ''}；实现位置按 main 现状决定（建议放在组装 system prompt 的地方，按题型和关键词选择注入块）。${change.new_text ? `\n\n\`\`\`text\n${change.new_text}\n\`\`\`` : ''}`
+          : change.kind === 'skill' ? 'Skill 候选，按上面的触发条件、输入、流程、输出和边界核对。' : `${change.kind}：${change.detail ?? ''}`;
     const appendBefore = change && isPromptChange(change) && change.kind === 'prompt_append' && item.details?.before
       ? `\n\n追加位置之前的现有文字（仓库 ${harnessMap.source_commit.slice(0, 8)}）：\n\n\`\`\`text\n${item.details.before}\n\`\`\`` : '';
     out.push([

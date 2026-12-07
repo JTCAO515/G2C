@@ -6,7 +6,7 @@ import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
 import type { JSONValue, LanguageModel } from 'ai';
 import { GEMINI_ARGON, GEMINI_CARBON, QWEN_FLASH, canAnswer, canJudge } from './model-policy.ts';
 
-export type ProviderId = 'dashscope' | 'deepseek' | 'volcengine' | 'zhipu' | 'openai' | 'google' | 'hunyuan' | 'moonshot';
+export type ProviderId = 'dashscope' | 'deepseek' | 'anthropic' | 'volcengine' | 'zhipu' | 'openai' | 'google' | 'hunyuan' | 'moonshot';
 
 type Provider = {
   id: ProviderId;
@@ -53,6 +53,14 @@ export const PROVIDERS: Record<ProviderId, Provider> = {
       : { thinking: { type: 'enabled' }, reasoning_effort: { low: 'low', medium: 'high', high: 'max' }[depth] },
     depthNames: { off: '不思考', low: '思考 low', medium: '思考 high（默认）', high: '思考 max' },
     offMeans: '默认思考（high）',
+  },
+  anthropic: {
+    // Called with @anthropic-ai/sdk (lib/models.ts), not through the AI SDK adapters below. Claude Opus 5.5 always
+    // thinks; output_config.effort sets how much, so the depth names are its effort levels.
+    id: 'anthropic', name: 'Anthropic（Claude）', keyEnv: 'ANTHROPIC_API_KEY', baseEnv: 'ANTHROPIC_BASE_URL',
+    defaultBase: 'https://api.anthropic.com', console: 'https://platform.claude.com/',
+    depthNames: { low: 'effort low', medium: 'effort medium', high: 'effort high' },
+    offMeans: 'effort medium（默认）',
   },
   volcengine: {
     id: 'volcengine', name: '火山方舟（豆包）', keyEnv: 'ARK_API_KEY', baseEnv: 'ARK_BASE_URL',
@@ -125,7 +133,7 @@ function key(p: Provider): string | undefined {
   return process.env[p.keyEnv] || (p.id === 'google' ? process.env.GEMINI_API_KEY : undefined);
 }
 
-export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['dashscope', 'deepseek', 'hunyuan', 'moonshot', 'google', 'openai'];
+export const ACTIVE_PROVIDERS: readonly ProviderId[] = ['deepseek', 'anthropic', 'dashscope'];
 
 export function modelAllowed(model: string): boolean {
   const { provider, id } = splitModel(model);
@@ -181,6 +189,7 @@ export function languageModel(model: string, thinking: boolean | undefined, dept
 } {
   const { provider, id } = splitModel(model);
   if (!provider || !modelAllowed(model)) throw new Error(`模型不在 Lab 的运行名单：${model}`);
+  if (provider.id === 'anthropic') throw new Error('Claude 走 @anthropic-ai/sdk，不走 AI SDK 适配器');
   const apiKey = key(provider);
   if (!apiKey) throw new Error(`${provider.name} 没有配置 ${provider.keyEnv}`);
   const baseURL = process.env[provider.baseEnv] || provider.defaultBase;

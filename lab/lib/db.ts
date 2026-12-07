@@ -7,8 +7,8 @@ import snapshot from '../data/repo-snapshot.json';
 import {
   DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID, LIVE_LABEL, OLD_LIVE_ID, OLD_LIVE_LABEL, PRODUCTION_DEPTH, PRODUCTION_MODEL, type Settings,
 } from './config';
-import { formatVariants, trialSeeds } from './trials';
-import { ANSWER_MODELS, AUTHOR_MODELS, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, canAuthor } from './model-policy';
+import { trialSeeds } from './trials';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, DEEPSEEK_FLASH, EVALUATOR_POLICY, GPT_ASTRA, JUDGE_MODELS, QWEN_MAX, canAuthor } from './model-policy';
 
 type Row = Record<string, any>;
 type Runner = (text: string, params?: unknown[]) => Promise<Row[]>;
@@ -101,6 +101,11 @@ const SCHEMA = [
   `alter table answers add column if not exists first_token_ms int`,
   `alter table answers add column if not exists reasoning_tokens int`,
   `alter table answers add column if not exists cached_tokens int`,
+  // Each judge writes the answer it would give (JT edits one and saves it as the question's reference answer), and
+  // a harness experiment can inject a context block or a thinking depth for the questions it targets.
+  `alter table judgments add column if not exists better_answer text`,
+  `alter table judgments add column if not exists better_note text`,
+  `alter table contestants add column if not exists inject jsonb`,
 ];
 
 const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
@@ -166,9 +171,9 @@ function ready(): Promise<void> {
     await seed();
     await moveLiveToDeepSeek();
     await seedCurrentRoster();
-    await seedTrials();
     await followRepoPrompt();
     await refreshOpenAICredit();
+    await simplifyLab();
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
                on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
@@ -176,6 +181,38 @@ function ready(): Promise<void> {
     throw error;
   });
   return g.__labReady;
+}
+
+const SIMPLE_KEY = 'migration:simple-lab-2026-12-07';
+
+/**
+ * One time (JT, 2026-12-07): the lab narrows to two jobs. DeepSeek Flash answers the question bank and Claude Opus 5.5
+ * plus Qwen 4 Max judge it and write improved answers; harness experiments test what to inject per question type.
+ * Reference models and format/depth trials stop (their answers stay), the saved settings take the new defaults, and the
+ * three providers JT topped up start with a clean failure record. The pause state is left as it is.
+ */
+async function simplifyLab() {
+  if ((await raw(`select 1 from settings where key = $1`, [SIMPLE_KEY])).length) return;
+  const off = await raw(`update contestants set enabled = false where enabled and grp in ('ref', 'trial') returning label`);
+  const row = (await raw(`select value from settings where key = 'main'`))[0];
+  if (row) {
+    const current = row.value as Partial<Settings>;
+    const next = {
+      ...DEFAULT_SETTINGS, ...current,
+      evaluatorPolicy: EVALUATOR_POLICY, judges: [...JUDGE_MODELS], judgesPerRound: JUDGE_MODELS.length,
+      refPerRound: 0, trialPerRound: 0, generators: [...AUTHOR_MODELS], reflectors: [...AUTHOR_MODELS],
+      analysts: [...AUTHOR_MODELS], synthesizers: [...AUTHOR_MODELS], analystsPerReport: AUTHOR_MODELS.length,
+      dailyRounds: DEFAULT_SETTINGS.dailyRounds, dailyCallLimit: DEFAULT_SETTINGS.dailyCallLimit, liveCallLimit: DEFAULT_SETTINGS.liveCallLimit,
+      generateEvery: DEFAULT_SETTINGS.generateEvery, evolveEvery: DEFAULT_SETTINGS.evolveEvery, maxProdVariants: DEFAULT_SETTINGS.maxProdVariants,
+    };
+    await raw(`update settings set value = $1::jsonb where key = 'main'`, [json(next)]);
+  }
+  await raw(`update model_health set consecutive_failures = 0, disabled_until = null where model = any($1::text[])`,
+    [[DEEPSEEK_FLASH, QWEN_MAX, CLAUDE_OPUS]]);
+  await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [SIMPLE_KEY]);
+  await raw(`insert into events (kind, message) values ('seed', $1)`, [
+    `Lab 精简：只由 DeepSeek Flash 答题，Claude Opus 5.5 和千问 4 Max 评审并给优化答案；停用参照和实验选手 ${off.length} 个，历史回答保留`,
+  ]);
 }
 
 /** JT confirmed the refill. Recheck Astra on its next scheduled call while preserving its last error. */
@@ -309,34 +346,13 @@ async function followRepoPrompt() {
     [`现役提示词更新为仓库 ${snapshot.source_commit.slice(0, 8)}（${id}）：${moved.length} 个选手改用新版（${moved.map((r) => r.label).join('、')}）`]);
 }
 
-/** Adds the trial prompts and contestants that are missing; never changes ones already there (JT may disable them). */
-async function seedTrials() {
-  const added: string[] = [];
-  for (const f of formatVariants()) {
-    await raw(`insert into prompts (id, text_zh, text_en, author, rationale) values ($1,$2,$3,'trial',$4) on conflict (id) do nothing`,
-      [f.promptId, f.zh, f.en, `格式实验：${f.label}。${f.note}`]);
-  }
-  for (const t of trialSeeds()) {
-    const rows = await raw(
-      `insert into contestants (id, label, model, thinking, prompt_id, grp, depth, trial, baseline)
-       values ($1,$2,$3,$4,$5,'trial',$6,$7,$8) on conflict (id) do nothing returning id`,
-      [t.id, t.label, t.model, t.thinking, t.promptId, t.depth, t.trial, t.baseline]);
-    if (rows.length) added.push(t.label);
-  }
-  if (added.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [`新增实验选手 ${added.length} 个：${added.join('、')}`]);
-  // A trial taken out of lib/trials.ts (for example a level the model rejects) stops playing; its answers stay.
-  const dropped = await raw(`update contestants set enabled = false where grp = 'trial' and enabled and not (id = any($1::text[])) returning label`,
-    [trialSeeds().map((t) => t.id)]);
-  if (dropped.length) await raw(`insert into events (kind, message) values ('seed', $1)`, [`停用已移除的实验选手：${dropped.map((r) => r.label).join('、')}`]);
-}
-
 export async function getSettings(): Promise<Settings> {
   const row = await one<{ value: Partial<Settings> }>(`select value from settings where key = 'main'`);
   const settings = { ...DEFAULT_SETTINGS, ...(row?.value ?? {}) };
   const legacy = row?.value?.evaluatorPolicy !== EVALUATOR_POLICY;
   settings.evaluatorPolicy = EVALUATOR_POLICY;
   settings.judges = [...JUDGE_MODELS];
-  if (legacy) settings.judgesPerRound = Math.max(4, settings.judgesPerRound);
+  if (legacy) settings.judgesPerRound = JUDGE_MODELS.length;
   for (const role of ['generators', 'reflectors', 'analysts', 'synthesizers'] as const) {
     const configured = settings[role].filter(canAuthor);
     settings[role] = legacy || !configured.length ? [...AUTHOR_MODELS] : configured;

@@ -26,7 +26,7 @@ function answer(ctx: AnswerContext): string {
   return Math.random() < 0.15 ? body.slice(0, 40) : body;
 }
 
-function judge(labels: string[]): string {
+function judge(labels: string[], turns: string[] = []): string {
   const scored = labels.map((label) => {
     const base = 1 + Math.floor(Math.random() * 4);
     const dim = () => Math.max(1, Math.min(4, base + Math.round(Math.random() * 2 - 1)));
@@ -40,7 +40,11 @@ function judge(labels: string[]): string {
     };
   });
   const ranking = [...scored].sort((a, b) => b.task + b.concrete - (a.task + a.concrete)).map((s) => s.label);
-  return JSON.stringify({ answers: scored, ranking });
+  const zh = /[\u4e00-\u9fff]/.test(turns.join(''));
+  const better_answer = zh
+    ? '（示意优化答案）先说结论：可以，但要先准备好护照。\n\n1. 打开支付宝，绑定国际信用卡。\n2. 进站时出示乘车码。\n3. 票价以官方为准。\n\n你今天从哪个站出发？'
+    : '(Sample improved answer) Short answer: yes, with your passport ready.\n\n1. Link your card in Alipay.\n2. Scan the metro QR code at the gate.\n3. Fares vary; check the official app.\n\nWhich station are you starting from?';
+  return JSON.stringify({ answers: scored, ranking, better_answer, better_note: '（示意）把结论提前，补上核验路径。' });
 }
 
 const SAMPLE_QUESTIONS = [
@@ -56,7 +60,7 @@ export async function fakeReply(input: { purpose: Purpose; context?: unknown; me
   await new Promise((r) => setTimeout(r, 30 + Math.random() * 120));
   const ctx = (input.context ?? {}) as any;
   if (input.purpose === 'answer') return answer(ctx as AnswerContext);
-  if (input.purpose === 'judge') return judge(ctx.labels ?? ['A']);
+  if (input.purpose === 'judge') return judge(ctx.labels ?? ['A'], ctx.turns ?? []);
   if (input.purpose === 'generate') {
     const count = ctx.count ?? 4;
     const tag = Date.now().toString(36).slice(-4);
@@ -127,6 +131,9 @@ function analyze(evidence: string) {
     { area: 'prompt', title: '回应游客的约束', problem: '（示意）提到老人、行李时路线没有调整。', evidence: '（示意）practical/zh 差距 25 分。',
       change: { kind: 'prompt_append', block: 'ANSWER', new_text: 'When the traveler mentions luggage, children, elderly people or a budget, adapt the route and say how.' },
       target: ['backend/message/cj_message/lio_prompt.py'], expected: '具体可用 +0.3', risk: '回答变长', priority: 'P0', confidence: 0.7, test: '工作台配对 20 轮' },
+    { area: 'inject', title: '实用题注入核验指引（示意）', problem: '（示意）实用办事题常把需要核实的细节说死。', evidence: '（示意）实用/zh 准确靠谱 2.4。',
+      change: { kind: 'inject', when: { scenarios: ['practical'], keywords: [] }, new_text: '(Sample) When a fee, hour or rule may change, give a range and name the official place to check.', depth: 'max' },
+      target: ['backend/message/cj_message/lio_prompt.py'], expected: '准确靠谱 +0.3', risk: '回答变长', priority: 'P1', confidence: 0.5, test: '工作台注入配对 20 轮' },
     { area: 'flow', title: '缺关键条件时任务理解只问一个问题', problem: '（示意）没有日期时回答猜了日期。', evidence: '（示意）planning/en 低分题 3 道都缺日期。',
       change: { kind: 'code', detail: '在任务理解里把缺日期列为必须追问的条件。' },
       target: ['backend/cj_api/lio_tasks.py'], expected: '规划题追问价值提高', risk: '多一次来回', priority: 'P2', confidence: 0.4, test: 'backend/cj_api/tests/test_lio_tasks.py' },

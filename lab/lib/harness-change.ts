@@ -1,6 +1,71 @@
 // Applying a harness item's prompt-block change to the live prompt. Pure, so tests run without a database.
 export type SkillDraft = { trigger: string; inputs: string; procedure: string; output: string; boundary: string };
-export type Change = { kind: string; block?: string; new_text?: string; detail?: string; skill?: SkillDraft };
+export type InjectWhen = { scenarios?: string[]; keywords?: string[] };
+export type Change = {
+  kind: string; block?: string; new_text?: string; detail?: string; skill?: SkillDraft;
+  when?: InjectWhen; depth?: string; // injection: which questions it applies to, and an optional thinking depth
+};
+/** What a harness experiment adds on top of the live prompt for the questions it targets. */
+export type Injection = { when: InjectWhen; text: string | null; depth: InjectDepth | null };
+export type InjectDepth = 'off' | 'low' | 'medium' | 'high';
+
+// The provider-neutral depths (lib/providers.ts): for DeepSeek, low → low, medium → high, high → max.
+const DEPTH_WORDS: Record<string, InjectDepth> = { max: 'high', high: 'medium', medium: 'medium', low: 'low', off: 'off' };
+const MAX_INJECT_CHARS = 2400;
+
+export function isInjectChange(change: Change | null | undefined): boolean {
+  return !!change && (change.kind === 'inject' || change.kind === 'depth');
+}
+
+const words = (v: unknown): string[] => (Array.isArray(v) ? v : typeof v === 'string' ? v.split(/[,，、\n]/) : [])
+  .map((w) => String(w).trim()).filter((w) => w.length > 0 && w.length <= 40).slice(0, 20);
+
+/** A checked injection, or an error naming why it cannot be tried. */
+export function parseInjection(change: Change, scenarios: string[]): Injection | { error: string } {
+  if (!isInjectChange(change)) return { error: '不是注入改动' };
+  const when: InjectWhen = {
+    scenarios: words(change.when?.scenarios).filter((s) => scenarios.includes(s)),
+    keywords: words(change.when?.keywords),
+  };
+  if (!when.scenarios!.length && !when.keywords!.length) return { error: '注入要写触发条件：题型或关键词至少一项' };
+  const text = change.kind === 'inject' ? (change.new_text ?? '').trim() : '';
+  if (change.kind === 'inject' && !text) return { error: '注入内容是空的' };
+  if (text.length > MAX_INJECT_CHARS) return { error: `注入内容太长（${text.length} 字符，上限 ${MAX_INJECT_CHARS}）` };
+  const depth = change.depth ? DEPTH_WORDS[String(change.depth).toLowerCase()] : undefined;
+  if (change.depth && !depth) return { error: `不认识的思考深度：${change.depth}` };
+  if (change.kind === 'depth' && !depth) return { error: '思考深度改动要写 depth' };
+  return { when, text: text || null, depth: depth ?? null };
+}
+
+/** True when an injection's trigger matches a question: every condition given must hold. */
+export function injectionApplies(when: InjectWhen | null | undefined, question: { scenario: string; turns: string[] }): boolean {
+  if (!when) return true;
+  const scenarios = when.scenarios ?? [];
+  const keywords = when.keywords ?? [];
+  if (!scenarios.length && !keywords.length) return false;
+  if (scenarios.length && !scenarios.includes(question.scenario)) return false;
+  if (keywords.length) {
+    const said = question.turns.join('\n').toLowerCase();
+    if (!keywords.some((k) => said.includes(k.toLowerCase()))) return false;
+  }
+  return true;
+}
+
+/** The system prompt with an injected block, the way the product would add context for a matched question. */
+export function withInjection(system: string, text: string | null | undefined): string {
+  return text ? `${system}\n\nContext for this question (added by the harness for questions of this kind):\n${text}` : system;
+}
+
+/** One line for pages and exports: which questions, what is added. */
+export function describeInjection(change: Change, scenarioNames: Record<string, string> = {}): string {
+  const parts: string[] = [];
+  const sc = words(change.when?.scenarios);
+  const kw = words(change.when?.keywords);
+  if (sc.length) parts.push(`题型 ${sc.map((s) => scenarioNames[s] ?? s).join('/')}`);
+  if (kw.length) parts.push(`含关键词 ${kw.join('、')}`);
+  const what = [change.kind === 'inject' ? '注入一段上下文' : '', change.depth ? `思考 ${change.depth}` : ''].filter(Boolean).join('，');
+  return `命中${parts.join(' 且 ') || '（未写条件）'}时：${what || '无改动'}`;
+}
 
 const SKILL_FIELDS = ['trigger', 'inputs', 'procedure', 'output', 'boundary'] as const;
 

@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSettings, one, q } from '@/lib/db';
-import { exportMarkdown, harnessMap, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
+import { exportMarkdown, harnessMap, isInjectChange, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
+import { describeInjection } from '@/lib/harness-change';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { LIVE_ID, SCENARIOS } from '@/lib/config';
 import { parseJsonObject } from '@/lib/models';
@@ -158,6 +159,11 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
                     {block && (
                       <details><summary>{item.change.kind === 'prompt_replace' ? '现在的文字（改前）' : '追加位置之前的现有文字'}</summary><pre className="prompt">{block.text}</pre></details>
                     )}
+                  </div>
+                ) : isInjectChange(item.change) ? (
+                  <div className="grid" style={{ gap: 4 }}>
+                    <div className="small muted">注入：{describeInjection(item.change, SCENARIOS)}</div>
+                    {item.change.new_text && <pre className="prompt">{item.change.new_text}</pre>}
                   </div>
                 ) : (
                   <div><span className="muted small">改动（{item.change.kind}）　</span>{item.change.detail}</div>

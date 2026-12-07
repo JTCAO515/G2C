@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ANSWER_MODELS, AUTHOR_MODELS, GEMINI_ARGON, GEMINI_CARBON, JUDGE_MODELS, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
+import { ANSWER_MODELS, AUTHOR_MODELS, CLAUDE_OPUS, GEMINI_ARGON, GEMINI_CARBON, JUDGE_MODELS, QWEN_MAX, REPORT_REVIEWERS, modelRole, permitted } from '../lib/model-policy.ts';
 import { arkEndpoints, googleThinkingLevel, languageModel, modelAllowed, providerReady, thinkingFields, thinkingMode } from '../lib/providers.ts';
 
 test('ARK_ENDPOINTS maps model names to endpoints', () => {
@@ -31,13 +31,15 @@ test('retired providers cannot construct clients or enter the runtime roster', (
   }
 });
 
-test('Hy4 Flash and Kimi K2.6 use their documented on/off parameters', () => {
-  assert.equal(modelAllowed('hunyuan/hy4-flash'), true);
-  assert.equal(modelAllowed('moonshot/kimi-k2.6'), true);
+test('models that left the line-up on 2026-12-07 cannot be called; Claude goes through its own SDK', () => {
+  for (const model of ['hunyuan/hy4-flash', 'moonshot/kimi-k2.6', 'dashscope/qwen3.8-flash', GEMINI_CARBON, 'openai/gpt-6.2-astra']) {
+    assert.equal(modelAllowed(model), false, model);
+  }
+  assert.equal(modelAllowed(CLAUDE_OPUS), true);
+  assert.equal(modelAllowed(QWEN_MAX), true);
+  assert.equal(modelAllowed('deepseek/deepseek-flash'), true);
+  assert.throws(() => languageModel(CLAUDE_OPUS, false), /anthropic-ai\/sdk/);
   assert.deepEqual(thinkingFields('hunyuan', false, 'off'), { reasoning_effort: 'no_think' });
-  assert.deepEqual(thinkingFields('hunyuan', true, 'high'), { reasoning_effort: 'high' });
-  assert.deepEqual(thinkingFields('moonshot', false, 'off'), { thinking: { type: 'disabled' } });
-  assert.deepEqual(thinkingFields('moonshot', true, 'high'), { thinking: { type: 'enabled' } });
 });
 
 test('evaluation roles are disjoint and Qwen Flash uses its three native reasoning levels', () => {
@@ -68,15 +70,16 @@ test('the thinking mode label says what the provider really does', () => {
   assert.equal(thinkingMode('zhipu/glm-5.3', false, null), '默认思考（关不掉）');
 });
 
-test('flagship workflow roles remain separate, and Gemini judges use a supported minimum', () => {
+test('Claude Opus 5.5 and Qwen 4 Max hold every evaluator role; Gemini no longer judges', () => {
   for (const purpose of ['generate', 'reflect', 'analyze', 'synthesize']) {
     assert.equal(modelRole(purpose), 'author');
-    assert.ok(permitted(GEMINI_CARBON, modelRole(purpose)));
+    assert.ok(permitted(CLAUDE_OPUS, modelRole(purpose)));
+    assert.ok(permitted(QWEN_MAX, modelRole(purpose)));
+    assert.equal(permitted(GEMINI_CARBON, modelRole(purpose)), false);
   }
   assert.equal(modelRole('distill'), 'answer');
-  assert.equal(permitted(GEMINI_ARGON, 'judge'), true);
-  assert.equal(permitted(GEMINI_ARGON, 'author'), false);
-  assert.equal(googleThinkingLevel(GEMINI_ARGON, 'off'), 'low');
+  assert.equal(permitted(GEMINI_ARGON, 'judge'), false);
+  assert.ok(permitted(CLAUDE_OPUS, 'judge') && permitted(QWEN_MAX, 'judge'));
+  assert.ok(permitted(CLAUDE_OPUS, 'report_review') && permitted(QWEN_MAX, 'report_review'));
   assert.equal(googleThinkingLevel(GEMINI_CARBON, 'off'), 'low');
-  assert.equal(googleThinkingLevel(GEMINI_CARBON, 'high'), 'high');
 });

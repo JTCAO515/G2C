@@ -44,15 +44,17 @@ test('Qwen 3.8 Flash has no default Lab daily cap, with a model-specific finite 
   assert.equal(callLimit(PRODUCTION_MODEL, settings), 5000);
 });
 
-test('the live Lio is DeepSeek Flash at thinking low, and only domestic models answer', async () => {
+test('the live Lio is DeepSeek Flash at thinking low, the only model that answers; Claude and Qwen judge', async () => {
   const { isLive, DEFAULT_CONTESTANTS, DEFAULT_SETTINGS, LIVE_ID } = await import('../lib/config.ts');
   assert.ok(isLive({ model: 'deepseek/deepseek-flash', depth: 'low' }));
   assert.ok(!isLive({ model: 'deepseek/deepseek-flash', depth: null }));
   assert.ok(!isLive({ model: 'dashscope/qwen3.8-flash', depth: null }));
   const live = DEFAULT_CONTESTANTS.find((c) => c.id === LIVE_ID);
   assert.ok(live && isLive(live) && live.thinking);
-  for (const c of DEFAULT_CONTESTANTS) assert.ok(/^(dashscope|deepseek|volcengine|hunyuan|moonshot)\//.test(c.model), c.model);
-  assert.equal(new Set(DEFAULT_SETTINGS.judges.map((m) => m.split('/')[0])).size, 5);
-  const all = [DEFAULT_SETTINGS.judges, DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers].flat();
-  assert.ok(!all.some((m) => m.startsWith('zhipu/')));
+  assert.deepEqual(DEFAULT_CONTESTANTS.map((c) => c.model), ['deepseek/deepseek-flash']);
+  assert.deepEqual([...DEFAULT_SETTINGS.judges].sort(), ['anthropic/claude-opus-5-5', 'dashscope/qwen4-max']);
+  assert.equal(DEFAULT_SETTINGS.judgesPerRound, 2);
+  const all = [DEFAULT_SETTINGS.generators, DEFAULT_SETTINGS.reflectors, DEFAULT_SETTINGS.analysts, DEFAULT_SETTINGS.synthesizers].flat();
+  assert.ok(all.every((m) => m === 'anthropic/claude-opus-5-5' || m === 'dashscope/qwen4-max'), all.join(','));
+  assert.equal(DEFAULT_SETTINGS.dailyRounds, 100);
 });

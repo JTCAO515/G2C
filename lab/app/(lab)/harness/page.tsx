@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { SCENARIOS } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
 import { harnessMap, type PairedResult } from '@/lib/harness';
-import { harnessNow, queuePromptTrial } from '../../actions';
+import { harnessNow, queueInjection, queuePromptTrial } from '../../actions';
 import { fmt, when } from '../../ui';
 
 const blocks = harnessMap.prompt_blocks.filter((block) => block.in_lab_zh || block.in_lab_en);
@@ -28,6 +28,27 @@ function ExperimentVariant({ alternate = false }: { alternate?: boolean }) {
   );
 }
 
+function InjectionVariant({ alternate = false }: { alternate?: boolean }) {
+  const suffix = alternate ? '_b' : '';
+  return (
+    <fieldset className="experiment-variant">
+      <legend>{alternate ? '方案 B（可选，同一触发条件）' : '方案 A'}</legend>
+      <label className="field">名称<input name={`title${suffix}`} type="text" maxLength={120} required={!alternate} placeholder={alternate ? '例如：事实卡 + 思考 max' : '例如：离境退税事实卡'} /></label>
+      <label className="field">注入内容（英文为宜；事实卡只写有把握的稳定规则，并注明以官方为准）
+        <textarea name={`new_text${suffix}`} maxLength={2400} placeholder="一张事实卡或一段回答指引。只写有官方出处的稳定规则，写明以官方为准；拿不准的数字改写成去哪里核实。" />
+      </label>
+      <label className="field">思考档
+        <select name={`depth${suffix}`} defaultValue="">
+          <option value="">不变（现役 low）</option>
+          <option value="max">max</option>
+          <option value="high">high</option>
+          <option value="off">关闭思考</option>
+        </select>
+      </label>
+    </fieldset>
+  );
+}
+
 const STATUS: Record<string, [string, string]> = {
   analyzing: ['分析中', 'warn'],
   synthesizing: ['等待汇总', 'warn'],
@@ -35,7 +56,7 @@ const STATUS: Record<string, [string, string]> = {
   failed: ['失败', 'bad'],
 };
 
-export default async function HarnessPage({ searchParams }: { searchParams: Promise<{ prompt_error?: string; question?: string }> }) {
+export default async function HarnessPage({ searchParams }: { searchParams: Promise<{ prompt_error?: string; inject_error?: string; question?: string }> }) {
   const params = await searchParams;
   const [settings, reports, tests, rounds, requested, lastMark, questions] = await Promise.all([
     getSettings(),
@@ -59,24 +80,42 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <h1>Harness 诊断</h1>
+      <h1>Harness 实验</h1>
       <p className="small muted">
-        每 {settings.harnessEvery} 轮基于最近 {settings.harnessWindow} 轮数据生成一份报告：{settings.analystsPerReport} 家模型独立分析，另一家汇总。
-        覆盖提示词、工具调用、回答结构、流程、路由、记忆与安全。提示词实测目标为 {settings.harnessTestRounds} 轮同裁判配对。
-        采纳的条目导出给 Claude 实施，工作台不改产品代码。
+        研究每次提问时该给 DeepSeek 注入什么：哪类问题加哪张事实卡或回答指引、要不要提高思考档、提示词块怎么改。每个实验只在命中的题上和现役同轮作答，
+        由同两位评委打分，配对 {settings.harnessTestRounds} 轮后给出分差。每 {settings.harnessEvery} 轮 Claude 和千问还会根据最近 {settings.harnessWindow} 轮写一份改进报告。
+        采纳的条目导出给 Claude Code 在 G2C 里实现，工作台不改产品代码。
       </p>
       <div className="actions" style={{ marginBottom: 12 }}>
-        <Link className="button workbench-primary" href="/harness/compare">跨模型同题实测</Link>
-        <Link className="button" href="/harness/post-training">Harness 后训练</Link>
         <form action={harnessNow}><button className="primary" type="submit">立即生成报告</button></form>
         <span className="small muted">
           距上一份 {sinceLast} / {settings.harnessEvery} 轮。{requested ? '已排队，5 分钟内开始。' : ''}生成约需 3–10 分钟。提示词基线 {harnessMap.source_commit.slice(0, 8)}。
         </span>
       </div>
 
+      <section className="card workbench-prompt" id="inject" aria-labelledby="inject-title">
+        <h2 id="inject-title">按题型注入</h2>
+        <p className="small muted">选触发条件（题型、关键词，都填则同时满足），写要注入的内容或选思考档。命中的题优先出给实验；题库里没有命中的题时，出题模型会补几道。</p>
+        {params.inject_error && <div className="notice" role="alert">{params.inject_error}</div>}
+        <form action={queueInjection} className="grid">
+          <div className="field">题型
+            <div className="actions">
+              {Object.entries(SCENARIOS).map(([id, name]) => (
+                <label className="pick" key={id}><input type="checkbox" name="scenarios" value={id} /> {name}</label>
+              ))}
+            </div>
+          </div>
+          <label className="field">关键词（游客原话里出现任一个即命中；中英文都写，逗号分隔）
+            <input name="keywords" type="text" placeholder="退税, tax refund, VAT refund" />
+          </label>
+          <div className="experiment-variants"><InjectionVariant /><InjectionVariant alternate /></div>
+          <div><button type="submit" className="primary">开始注入实验</button></div>
+        </form>
+      </section>
+
       <section className="card workbench-prompt" id="prompt-trial" aria-labelledby="prompt-trial-title">
-        <h2 id="prompt-trial-title">做一次 Harness 对照</h2>
-        <p className="small muted">现役为基线。A、B 各改一个块，可以比较提示词、回答结构或 Skill 指令。涉及真实工具和事实注入的方案交给 G2C 实现验收。</p>
+        <h2 id="prompt-trial-title">改一个提示词块</h2>
+        <p className="small muted">现役为基线，对所有题生效。A、B 各改一个块，可以比较提示词、回答结构或 Skill 指令。</p>
         {params.prompt_error && <div className="notice" role="alert">{params.prompt_error}</div>}
         <form action={queuePromptTrial} className="grid">
           <label className="field">对照题目
@@ -96,7 +135,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
 
       {tests.length > 0 && (
         <>
-          <h2>提示词实测</h2>
+          <h2>正在跑的实验</h2>
           <table>
             <thead><tr><th>建议</th><th>状态</th><th className="num">配对轮数</th><th className="num">较现役</th><th className="num">评审差</th></tr></thead>
             <tbody>

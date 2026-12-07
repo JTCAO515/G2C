@@ -5,6 +5,7 @@ import type { CheckResult, FormatStats } from '@/lib/checks';
 import { DEPTHS, type Depth } from '@/lib/providers';
 import { AppReply } from './app-reply';
 import { submitReview } from './actions';
+import { BetterAnswers } from './better-answers';
 import { fmt, ScoreTag, Scenario, SOURCE, Turns, when } from './ui';
 
 type AnswerRow = {
@@ -121,6 +122,10 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
       </div>
       {judgeErrors.length > 0 && <div className="small muted">裁判出错：{judgeErrors.map((j) => `${j.judge_model}（${j.error}）`).join('；')}</div>}
 
+      {question && round.status !== 'running' && (
+        <BetterAnswers roundId={roundId} questionId={question.id} reference={question.reference_answer} back={`/rounds/${roundId}?reveal=1`} />
+      )}
+
       {reviews.length > 0 && (
         <div className="card small grid" style={{ gap: 4 }}>
           <b>你的抽查记录</b>
@@ -139,17 +144,15 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
       <form action={submitReview} className="card grid" style={{ gap: 10 }}>
         <input type="hidden" name="round_id" value={roundId} />
         <input type="hidden" name="next" value={reviewMode ? 'queue' : 'stay'} />
-        <b>你的判断</b>
-        <div className="actions">
-          {answers.filter((a) => !a.error).map((a) => (
-            <label className="pick" key={a.id}><input type="radio" name="pick" value={a.id} /> {reveal ? a.label : a.blind_label} 最好</label>
-          ))}
-          <label className="pick"><input type="radio" name="pick" value="tie" /> 差不多</label>
-        </div>
-        <label className="field">
-          改写成我要的答案（保存为这道题的标准答案，裁判和提示词优化都会参考）
-          <textarea name="rewrite" defaultValue={question?.reference_answer ?? ''} placeholder="留空就不改" />
-        </label>
+        <b>你的意见</b>
+        {answers.filter((a) => !a.error).length > 1 && (
+          <div className="actions">
+            {answers.filter((a) => !a.error).map((a) => (
+              <label className="pick" key={a.id}><input type="radio" name="pick" value={a.id} /> {reveal ? a.label : a.blind_label} 最好</label>
+            ))}
+            <label className="pick"><input type="radio" name="pick" value="tie" /> 差不多</label>
+          </div>
+        )}
         <label className="field">
           一句意见（会变成一条规则，裁判打分和改提示词时都要遵守）
           <input type="text" name="note" placeholder="例如：带行李的问题要先说换乘有没有电梯" />

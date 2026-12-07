@@ -1,7 +1,7 @@
 // Defaults for the first seed and the loop. Contestants and judges can be changed later on the pages;
 // these only fill an empty database.
 
-import { AUTHOR_MODELS, DEEPSEEK_FLASH, EVALUATOR_POLICY, HY4_FLASH, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
+import { AUTHOR_MODELS, DEEPSEEK_FLASH, EVALUATOR_POLICY, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
 import type { Depth } from './providers';
 
 // The live Lio. JT moved it from Qwen 3.8 Flash (no thinking) to DeepSeek Flash with thinking "low" on 2026-12-03:
@@ -29,52 +29,49 @@ export type ContestantSeed = {
   protected?: boolean;
 };
 
-export const HUNYUAN_MODEL = HY4_FLASH;
-
+// JT, 2026-12-07: only the live Lio answers. Prompt variants and harness experiments run on the same model and
+// prompt family; the reference models and the format and depth trials stopped, their answers stay in the history.
 export const DEFAULT_CONTESTANTS: ContestantSeed[] = [
   { id: LIVE_ID, label: LIVE_LABEL, model: PRODUCTION_MODEL, thinking: true, depth: PRODUCTION_DEPTH, grp: 'prod', protected: true },
-  { id: OLD_LIVE_ID, label: '千问 3.8 Flash（不思考）', model: QWEN_FLASH, thinking: false, grp: 'ref' },
-  { id: 'ref-hunyuan-hy4-flash', label: '腾讯混元 Hy4 Flash', model: HUNYUAN_MODEL, thinking: false, depth: 'off', grp: 'ref' },
 ];
+
+export type PauseReason = { model: string; error: string; at: string };
 
 export const DEFAULT_SETTINGS = {
   paused: false,
+  // Set when the lab paused itself because a provider ran out of money; cleared when JT resumes.
+  pauseReason: null as PauseReason | null,
   evaluatorPolicy: EVALUATOR_POLICY,
-  // The jury pool. Each round draws judgesPerRound of them from different providers, and a judge never scores
-  // an answer from its own provider, so every provider both answers and judges the others.
-  // Four flagship judges, with Kimi available as an additional neutral judge.
+  // Both judges score every answer: Claude Opus 5.5 and Qwen 4 Max. Each also writes an improved answer.
   judges: [...JUDGE_MODELS],
-  judgesPerRound: 4,
-  // Reference contestants per round (the production group always plays); the ones that played least go first.
-  refPerRound: 6,
-  // Format and thinking-depth trials (lib/trials.ts) per round, least-played first; each brings its baseline along.
-  trialPerRound: 3,
+  judgesPerRound: 2,
+  // Kept at zero: reference models and format/depth trials no longer play (fields stay for old saved settings).
+  refPerRound: 0,
+  trialPerRound: 0,
   // Who writes new questions and who proposes prompt changes; each call takes the next one in turn.
   generators: [...AUTHOR_MODELS],
   reflectors: [...AUTHOR_MODELS],
-  dailyCallLimit: 1000, // per model per day (Asia/Shanghai)
-  qwenFlashDailyCallLimit: null as number | null, // null leaves Qwen 3.8 Flash without a Lab daily cap
-  // The production model plays every round with every production prompt variant and harness test (often ten or
-  // more answers a round), so the shared limit ran out by early morning and the live Lio stopped playing for the
-  // rest of the day. It is also cheap (DeepSeek Flash low, about CNY 0.006 a reply), so it gets its own, larger limit;
-  // its thinking-depth trials and the evolved variants count against it too.
-  liveCallLimit: 5000,
+  dailyRounds: 100, // rounds (questions answered and judged) per day, Asia/Shanghai
+  dailyCallLimit: 400, // per model per day: each judge scores every round and writes reports and questions
+  qwenFlashDailyCallLimit: null as number | null, // unused since Qwen 3.8 Flash stopped answering
+  // The live model answers every round with every prompt variant and harness experiment (up to five answers a
+  // round, more for multi-turn questions), so it gets its own, larger limit.
+  liveCallLimit: 1500,
   generatedPoolTarget: 80, // keep about this many active model-written questions
-  generateEvery: 6, // write new questions every N rounds
-  evolveEvery: 8, // propose a new prompt every N rounds
+  generateEvery: 10, // write new questions every N rounds
+  evolveEvery: 20, // propose a new whole prompt every N rounds
   minRoundsForChampion: 5,
-  maxProdVariants: 3,
+  maxProdVariants: 2,
   reviewDisagreement: 18, // judge spread (0–100 points) above which a round goes to the review queue
   reviewRandomRate: 0.1,
-  // Harness reports: analysts (three from different vendors) each propose changes from the evidence pack;
-  // one synthesizer, from another vendor when possible, merges them into the report.
+  // Harness reports: both authors analyse the evidence pack, one of them merges the two drafts.
   analysts: [...AUTHOR_MODELS],
-  analystsPerReport: 3,
+  analystsPerReport: 2,
   synthesizers: [...AUTHOR_MODELS],
   harnessEvery: 40, // write a harness report every N rounds
   harnessWindow: 150, // the evidence pack covers the last N finished rounds
-  harnessTestRounds: 20, // a prompt-block test stops after this many rounds paired with the live prompt
-  maxHarnessTests: 3, // prompt-block tests playing at the same time
+  harnessTestRounds: 20, // a harness experiment stops after this many rounds paired with the live prompt
+  maxHarnessTests: 3, // harness experiments playing at the same time
 };
 export type Settings = typeof DEFAULT_SETTINGS;
 
