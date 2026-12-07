@@ -167,8 +167,9 @@ def main():
         reasons={'item':'replanned item needs current original evidence','name':'replanned item needs current original evidence',
                  'route':'replanned route or lodging needs current original evidence',
                  'lodging':'replanned route or lodging needs current original evidence'}
-        # This fixture's replaced names come from the current RUN or are absent; a moved v1 name
-        # source alone is covered by backend/draft/tests/test_rich_replan.py.
+        # This fixture's replaced names come from the current RUN or are absent, so no 'name' probe
+        # fires here. Names and tips go through the same _item_refs check as place sources; the unit
+        # tests in backend/draft/tests/test_rich_replan.py cover them on a structured.3 Trip only.
         assert {kind for kind,_ in probes}>={'item','route','lodging'},sorted({kind for kind,_ in probes})
         assert all(reason==reasons[kind]for kind,reason in probes),probes
         with database.connect(owner)as db:
