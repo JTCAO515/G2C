@@ -320,19 +320,24 @@ _CLAUSE_HINT=re.compile(r'周[一二三四五六日天末]|星期|礼拜|周末|
                         r'today|tomorrow|weekend|next month|christmas|new year|end of month|tonight|dawn|'
                         r'monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|'
                         r'(?<!in )\border',re.I)
-# Only an unmistakable question or request makes a clause ask (#2126 item 1; narrowed after four Opus reviews of #2400): a
-# question mark or 吗, a choice question (要不要, 能不能), or a request form glued to a booking verb (想预约, 订一下, 怎么买, 帮我订
-# with no 的/了/过 after it, and neither 会/已/是/可以 nor a person or business (朋友, 导游, 酒店...) before it). A question word or a request word anywhere else is left alone, so a statement such as 「导游会告诉我们在
-# 哪里集合」「门票是朋友帮我们订的」「接送需要提前确认」 keeps its item exactly as on main. Requests outside these forms
+# Only an unmistakable question or request makes a clause ask (#2126 item 1; narrowed after Opus reviews of #2400): a question
+# mark or 吗, a choice question (要不要, 能不能), or a request form glued to a booking verb (想预约, 订一下, 怎么买, and 帮我订 at
+# the start of the clause with no 的/了/过 after it; 不/没 想/需要 is a statement). A question word or a request word anywhere else
+# is left alone, so a statement such as 「导游会告诉我们在哪里集合」「导游现场帮我们买票」「接送需要提前确认」 keeps its item
+# exactly as on main. Requests outside these forms
 # (「建议包车去长城」「告诉我怎么订」) are kept as on main too: the conservative side.
 _BOOK=r'(?:预约|预订|预定|订|买|包车|跟团|参团|报名)'
 _ASKING=re.compile(r'吗|？|\?|要不要|需不需要|用不用|能不能|可不可以|该不该|'
-                   r'(?:想|打算|需要)\s*(?:先|提前|去|再)?\s*(?:'+_BOOK+r'|(?:请|找)(?:个|一个|位|一位)?导游)|'
-                   r'(?:预约|预订|预定|订|买)一下|(?:怎么|如何|哪里|哪儿|在哪)\s*'+_BOOK+'|'
-                   r'(?<!会)(?<!已)(?<!都)(?<!也)(?<!是)(?<!以)(?<!能)(?<!友)(?<!游)(?<!店)(?<!台)(?<!社)(?<!司)(?<!事)(?<!傅)(?<!机)(?<!公)(?<!婆)(?<!人)(?<!他)(?<!她)帮我们?\s*(?:'+_BOOK+r'|安排|找|请)(?![^，,。；;！!\n]*[的了过])|'
+                   r'(?<![不没])(?:想|打算|需要)\s*(?:先|提前|去|再)?\s*(?:'+_BOOK+r'|(?:请|找)(?:个|一个|位|一位)?导游)|'
+                   r'(?:预约|预订|预定|订|买)一下(?![午子])|(?:怎么|如何|哪里|哪儿|在哪)\s*'+_BOOK+'|'
+                   r'^\s*(?:请|麻烦你?|你|您|能|可以|再|顺便|也|先)?\s*帮我们?\s*(?:'+_BOOK+r'|安排|找|请)(?![^，,。；;！!\n]*[的了过])|'
                    r'^\s*(?:should|shall|do|does|can|could|would|will|is|are)\s+(?:i|we|you|they|it|there)\b|'
                    r'\b(?:help me|can you|could you|can i|can we|do i need|do we need|should i|should we)\b|'
-                   r'\b(?:want to|wanna|would like to|need to|planning to|thinking of|please)\s+(?:book|reserve|buy|get|hire|order|arrange|join)\b',re.I)
+                   r'\b(?:want to|wanna|would like to|need to|planning to|thinking of|please)\s+(?:book|reserve|buy|hire|order|arrange|join|'
+                   r'get\s+(?:(?:us|me)\s+)?(?:a|an|the|some|two|three|four|[0-9]+)?\s*(?:tickets?|guides?|tours?|reservations?|cars?|drivers?|transfers?|passes))\b',re.I)
+# A clause asks only through its own sentence: 「Our guide meets us at the gate. Should we bring passports?」 still keeps the guide.
+# Only for asking: which clause names the item stays as before, so 「Saturday. Palace Museum」 keeps its day.
+_SENTENCE=re.compile(r'(?<=\.)(?=\s+[A-Z])')
 
 
 def _asks(clause):
@@ -353,10 +358,11 @@ def _fixed_hint(item):
     name=re.sub(r'[（(][^）)]*[）)]','',label).strip().casefold()
     own=[index for index,clause in enumerate(clauses)if name and name in clause.casefold()]or range(len(clauses))
     for index,clause in enumerate([*clauses,label]):
-        if _asks(clause):
-            continue
-        if _REQUEST_HINT.search(clause)or((index in own or index==len(clauses))and _CLAUSE_HINT.search(clause)):
-            return True
+        for sentence in _SENTENCE.split(clause):
+            if _asks(sentence):
+                continue
+            if _REQUEST_HINT.search(sentence)or((index in own or index==len(clauses))and _CLAUSE_HINT.search(sentence)):
+                return True
     return False
 
 

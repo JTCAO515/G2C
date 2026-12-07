@@ -344,7 +344,8 @@ class WishItems(unittest.TestCase):
                       '行程确定了吗，第一天故宫', '要付款吗，第一天故宫', '帮我预订北京两天：第一天故宫，第二天颐和园'):
             with self.subTest(quote=quote):
                 self.assertEqual(_drop_wish_items([wish('故宫', quote)]), 1)
-        for quote in ('Should I book tickets? Day 1 Palace Museum', 'Do I need a reservation for the Palace Museum?',
+        for quote in ('Should I book tickets? Day 1 Palace Museum', 'Palace Museum. Should I book tickets?',
+                      'Do I need a reservation for the Palace Museum?',
                       'Day 1 Palace Museum in order to avoid crowds', 'Can you recommend a guide, Day 1 Palace Museum', 'Leaving tomorrow, Day 1 Palace Museum'):
             with self.subTest(quote=quote):
                 self.assertEqual(_drop_wish_items([wish('Palace Museum', quote)]), 1)
@@ -401,6 +402,17 @@ class WishItems(unittest.TestCase):
             '接送需要再确认航班', '预约需要提前确认身份证', '包车要确认一下路线', '门票到了确认一下就行', '接送的车到了会打电话确认一下', '门票需要找前台拿', '怎么去：包车', '交通怎么安排：酒店接送',
             '怎么进：刷门票', '门票怎么取：身份证刷', '几点出发：看导游', '朋友帮我们订票', '导游帮我们买门票', '老公帮我买票',
         )]
+        # Fifth Opus review: an English question in a later sentence, 帮我 after its subject, 不需要 + a booking verb, `get there`.
+        keep += [wish('故宫', quote) for quote in (
+            '导游现场帮我们买票', '导游到时候帮我们买票', '导游直接帮我们买票', '导游在门口帮我们买票', '第一天故宫，门票导游现场帮我们买',
+            '酒店那边帮我们安排接送', '接送酒店那边帮我们安排', '旅行社统一帮我们订票', '妈妈帮我们订票', '门票我女儿帮我们买',
+            '朋友已经帮我们订票', '导游已经帮我们买票', '导游带着不需要买票', '门票不需要买导游带', '接送不需要预约酒店包含')]
+        keep += [wish('Palace Museum', quote) for quote in (
+            'Our guide meets us at the gate. Should we bring passports?', 'I have a reservation for the Palace Museum. Is there a dress code?',
+            'Tickets are on my phone. Do I need to print them?', 'Day 1 Palace Museum on Saturday. What should I wear?',
+            'Our tour guide will pick us up. How long does it take?', 'We have tickets. Any tips?', 'Saturday. Palace Museum',
+            'We have tickets and want to get there early', 'Our guide meets us at the gate so we need to get there early',
+            'We have tickets so we need to get to the gate by eight')]
         items = [dict(item) for item in keep]
         self.assertEqual(_drop_wish_items(items), 0)
         self.assertEqual(items, keep)
