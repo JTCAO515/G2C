@@ -7524,7 +7524,7 @@
         "name_en": "Beijing Aquarium",
         "aliases_zh": [],
         "aliases_en": [],
-        "address_zh": "北京市西城区西直门外大街137号49幢平房第一间",
+        "address_zh": "北京市西城区西直门外大街137号",
         "address_en": null,
         "district_zh": "西城区",
         "nearest_metro": null,
@@ -18572,11 +18572,11 @@
         "hours_zh": null,
         "hours_source": null,
         "ticket": {
-          "booking": "none",
+          "booking": null,
           "passport_required": null,
           "price_cny": null,
           "closed_weekdays": null,
-          "booking_channel_zh": "公园现场或北京市公园官方票务渠道",
+          "booking_channel_zh": null,
           "booking_url": null
         },
         "intro_short_zh": "在祈年殿看层层蓝瓦圆顶",
@@ -20914,11 +20914,11 @@
         "hours_zh": null,
         "hours_source": null,
         "ticket": {
-          "booking": "none",
+          "booking": null,
           "passport_required": null,
           "price_cny": null,
           "closed_weekdays": null,
-          "booking_channel_zh": "公园现场或北京市公园官方票务渠道",
+          "booking_channel_zh": null,
           "booking_url": null
         },
         "intro_short_zh": "沿昆明湖看皇家园林的山水布局",
@@ -21411,7 +21411,7 @@
         "intro_short_zh": "室内展陈和室外园子便于对照观看",
         "intro_short_en": "Indoor displays complement outdoor gardens",
         "intro_long_zh": "室内展陈和室外园子便于对照观看。看完一种传统布局后，可以在开放园地里寻找相似的窗、廊与水面。",
-        "intro_long_en": "Indoor displays complement outdoor gardens. After seeing the models, look for related features in an open garden.",
+        "intro_long_en": "Indoor displays complement outdoor gardens. After seeing one traditional layout, look for related features in an open garden.",
         "visit_minutes": null,
         "best_time_zh": null,
         "address_source": "official"
