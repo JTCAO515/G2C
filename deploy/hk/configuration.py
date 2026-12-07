@@ -78,7 +78,10 @@ LIO_SWITCHES=frozenset({
     # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_TARGETED_MAX',
     # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
-    'CJ_LIO_FACT_BLOCKS'})
+    'CJ_LIO_FACT_BLOCKS',
+    # #1595: the Arrival Mode button under entry and landing answers (worker; only 'off' or 'on'). Turn it on only
+    # after an App build with G2CArrivalModeEnabled on is out, or the button says "not available in this version".
+    'CJ_LIO_ARRIVAL_BUTTON'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.

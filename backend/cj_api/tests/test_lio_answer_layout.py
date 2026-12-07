@@ -1,6 +1,7 @@
 """One-screen layout switch, per-answer layout and fixed follow-up actions (W2-1, #1727). No wire, no model."""
 import json
 import os
+import re
 import unittest
 from unittest import mock
 
@@ -123,14 +124,58 @@ class Actions(unittest.TestCase):
             for label in followups.LABELS.values():
                 self.assertLessEqual(len(label[0 if locale == 'zh' else 1]), cap)
 
+    def test_arrival_button_only_when_the_switch_is_on(self):
+        # #1595: landing and border questions get the Arrival Mode button, only while CJ_LIO_ARRIVAL_BUTTON=on.
+        questions = ('落地以后第一件事做什么？', '我是英国人，入境中国需要签证吗？', '入境卡在哪里填', '刚到北京首都机场，接下来怎么办',
+                     '过边检要排多久', 'I just landed in Shanghai, what now?', 'Where do I fill in the arrival card?',
+                     'How long does immigration take at Pudong?', 'What are the entry rules for China?')
+        for question in questions:
+            locale = 'zh' if re.search(r'[\u4e00-\u9fff]', question) else 'en'
+            with self.subTest(question=question):
+                self.assertEqual(followups.allowed_actions(question, locale, arrival=False), [])
+                self.assertEqual([a.wire() for a in followups.allowed_actions(question, locale, arrival=True)],
+                                 [dict(tool='arrival', parameters={}, label='打开落地模式' if locale == 'zh' else 'Arrival Mode')])
+
+    def test_visa_questions_leaving_china_and_look_alikes_get_no_arrival_button(self):
+        # A visa or visa-free question on its own is answered by the facts; leaving China and a tax refund at customs
+        # are not arriving (C2 review).
+        for question in ('签证怎么办', '免签可以待几天', 'Is visa-free entry available for me?', 'Do I need a visa for Chengdu?',
+                         '离境退税要海关盖章吗', 'Can I get a tax refund at customs when I leave?', '出境的时候要注意什么',
+                         '成都有什么必吃的？', 'Can I use my Visa card in China?', 'What is the arrival time of train G1?',
+                         'What is the weather in Beijing?', 'My brand plan is customised'):
+            with self.subTest(question=question):
+                self.assertNotIn('arrival', [a.tool for a in followups.allowed_actions(question, 'zh', arrival=True)])
+
+    def test_arrival_switch_takes_only_off_and_on(self):
+        question = '入境中国要注意什么'
+        for value, expected in ((None, []), ('off', []), ('on', ['arrival'])):
+            with self.subTest(value=value), mock.patch.dict(os.environ, {} if value is None else {followups.ARRIVAL_SWITCH: value}):
+                if value is None:
+                    os.environ.pop(followups.ARRIVAL_SWITCH, None)
+                self.assertEqual([a.tool for a in followups.allowed_actions(question, 'zh')], expected)
+        for value in ('ON', '1', 'true', ''):
+            with self.subTest(value=value), mock.patch.dict(os.environ, {followups.ARRIVAL_SWITCH: value}):
+                with self.assertRaises(ValueError):
+                    followups.allowed_actions(question, 'zh')
+        # A question without the arrival topic does not read the switch at all.
+        with mock.patch.dict(os.environ, {followups.ARRIVAL_SWITCH: 'bad'}):
+            self.assertEqual(followups.allowed_actions('成都有什么必吃的？', 'zh'), [])
+
+    def test_arrival_comes_after_payment_and_taxi_and_the_cap_still_holds(self):
+        actions = followups.allowed_actions('刚落地，怎么打车去酒店？', 'zh', arrival=True)
+        self.assertEqual([a.tool for a in actions], ['taxi', 'arrival'])
+        actions = followups.allowed_actions('刚入境，支付宝付不了，怎么打车？', 'zh', arrival=True)
+        self.assertEqual([a.tool for a in actions], ['payment-guide', 'taxi'])
+
     def test_parameter_rules_match_the_app_registry(self):
         check = followups.checked_parameters
         place = {'destination': '故宫', 'lat': '39.9', 'lng': '116.4'}
         self.assertEqual(check('payment-guide', {}), {})
+        self.assertEqual(check('arrival', {}), {})
         self.assertEqual(check('taxi', {}), {})
         self.assertEqual(check('taxi', {'destination': ' 故宫 ', 'lat': '39.9', 'lng': '116.4'}), place)
         for tool, parameters in (
-                ('payment-guide', {'section': 'troubleshooting'}), ('payment-guide', {'x': 'y'}), ('unknown', {}), ('trip', {'trip_id': 'a'}),
+                ('payment-guide', {'section': 'troubleshooting'}), ('payment-guide', {'x': 'y'}), ('arrival', {'step': 'entry'}), ('unknown', {}), ('trip', {'trip_id': 'a'}),
                 ('taxi', {'destination': '故宫'}), ('taxi', {'lat': '39.9', 'lng': '116.4'}),            # half a destination
                 ('taxi', {**place, 'lat': 'bad'}), ('taxi', {**place, 'lng': '200'}), ('taxi', {**place, 'lat': '39.1234567'}),
                 ('taxi', {**place, 'destination': '故宫\n'}), ('taxi', {**place, 'destination': 'x' * 201}),

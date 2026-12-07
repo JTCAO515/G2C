@@ -25,6 +25,9 @@ The server chooses the buttons from this fixed table, from the traveler's questi
 | Payment setup guide | `payment-guide` | `{}` | 打开支付开通指南 / Payment setup guide |
 | Taxi | `taxi` | `{}` | 打车 / Get a taxi |
 | Taxi to a place | `taxi` | `destination` (Chinese name), `lat`, `lng` (decimal degrees, GCJ-02, at most 6 decimals, inside China), and optionally `address`, `destinationEN` | 打车去这里 / Taxi there |
+| Arrival Mode (#1595) | `arrival` | `{}` | 打开落地模式 / Arrival Mode |
+
+The Arrival Mode button is for questions about entry rules, the arrival card, landing and the first hours in China. The server sends it only while its switch `CJ_LIO_ARRIVAL_BUTTON` is on (off by default), so a build that does not show Arrival Mode (`G2CArrivalModeEnabled`) is not offered it.
 
 Parameter values are strings, stripped, non-empty, at most 200 characters, with no control, separator, zero-width or bidirectional-format characters; at most 8 parameters, and at most 600 bytes of compact JSON in all. A taxi destination needs `destination`, `lat` and `lng` together, never part of them. A destination comes only from the map tool's own result in this answer: when every map result in the answer is that one place (the provider reports exactly one match and it has a coordinate), that place is the destination; if any map result in the answer has no place, several places, a cut-off list, no coordinate or is a route, there is no destination and the plain taxi button is sent, whatever the other results said. The model never writes it.
 

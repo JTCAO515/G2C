@@ -12,10 +12,16 @@ saved trip) is added together with the App, as a table row and a test, not befor
 
     {"tool": "payment-guide", "parameters": {}, "label": "打开支付开通指南"}
     {"tool": "taxi", "parameters": {} | {"destination", "lat", "lng", ...}, "label": "打车" | "打车去这里"}
+    {"tool": "arrival", "parameters": {}, "label": "打开落地模式"}
+
+`arrival` (#1595) opens Arrival Mode, which the App shows only when `G2CArrivalModeEnabled` is on; the
+server sends it only while `CJ_LIO_ARRIVAL_BUTTON=on` (off by default), so a build without Arrival Mode
+does not get a button it cannot open.
 """
 from dataclasses import dataclass
 from hashlib import sha256
 import json
+import os
 import re
 import secrets
 import time
@@ -41,6 +47,7 @@ _CHINA_LNG, _CHINA_LAT = (73.0, 136.0), (3.0, 54.0)
 # tool -> {parameter name: required}; the App's route declares the same names and drops any other key.
 _PARAMETER_NAMES = {
     'payment-guide': {},
+    'arrival': {},
     'taxi': {'destination': False, 'destinationEN': False, 'address': False, 'lat': False, 'lng': False},
 }
 
@@ -48,10 +55,30 @@ LABELS = {
     'payment_setup': ('打开支付开通指南', 'Payment setup guide'),
     'taxi_to': ('打车去这里', 'Taxi there'),
     'taxi': ('打车', 'Get a taxi'),
+    'arrival': ('打开落地模式', 'Arrival Mode'),
 }
+
+# #1595: the Arrival Mode button, off unless CJ_LIO_ARRIVAL_BUTTON=on (worker.env). Only 'off' and 'on' are values,
+# as for the other CJ_LIO_* switches.
+ARRIVAL_SWITCH = 'CJ_LIO_ARRIVAL_BUTTON'
+
+
+def arrival_button_enabled():
+    value = os.environ.get(ARRIVAL_SWITCH, 'off')
+    if value not in ('off', 'on'):
+        raise ValueError('explicit ' + ARRIVAL_SWITCH + ' value required')
+    return value == 'on'
 
 _PAYMENT = re.compile(r'支付宝|微信支付|alipay|wechat\s*pay|weixin\s*pay|付款|移动支付|扫码|银行卡|信用卡|'
                       r'visa\s+(?:card|credit|debit)|mastercard|pay(?:ing)?\s+with\b|\bpay(?:ing|ment)?\b|怎么付|如何支付', re.I)
+# The first hours in China: entry at the border, the arrival card, landing, getting out of the airport. Narrower than
+# the chip table's 'entry' topic: a visa or visa-free question on its own (eligibility, length of stay) is answered by
+# the facts, not by this checklist, and leaving China (出境, a tax refund at customs) is not arriving.
+_ARRIVAL = re.compile(r'入境|落地|刚到|下飞机|抵达|过关|边检|海关|'
+                      r'\barrival (?:card|hall|form)\b|\b(?:on|upon|after) arrival\b|\bjust (?:landed|arrived)\b|'
+                      r'\bland(?:s|ed|ing)? (?:in|at)\b|\barriv(?:e|es|ed|ing) in china\b|\bimmigration\b|\bcustoms\b|'
+                      r'\bpassport control\b|\bborder control\b|\bentry (?:card|rules?|requirements?)\b', re.I)
+_TAX_REFUND = re.compile(r'退税|离境|出境|tax[- ]?(?:refund|free)|\bleaving china\b|\bdepart', re.I)
 _TAXI = re.compile(r'打车|打的|叫车|叫个车|出租车|网约车|滴滴|\bdidi\b|\btaxis?\b|\bcabs?\b|\buber\b|\bride[- ]?hail', re.I)
 
 
@@ -123,14 +150,18 @@ def checked_parameters(tool, parameters):
 
 
 def topics(question):
-    """Which button topics a question is about: payment, taxi."""
-    return [name for name, pattern in (('payment', _PAYMENT), ('taxi', _TAXI)) if pattern.search(question)]
+    """Which button topics a question is about: payment, taxi, arrival."""
+    found = [name for name, pattern in (('payment', _PAYMENT), ('taxi', _TAXI)) if pattern.search(question)]
+    if _ARRIVAL.search(question) and not _TAX_REFUND.search(question):
+        found.append('arrival')
+    return found
 
 
-def allowed_actions(question, locale, *, destination=None):
-    """The buttons this answer may carry, at most MAX_ACTIONS, in a fixed order.
+def allowed_actions(question, locale, *, destination=None, arrival=None):
+    """The buttons this answer may carry, at most MAX_ACTIONS, in a fixed order (payment, taxi, arrival).
 
     `destination` is a Destination taken from this run's tool evidence (never from the model).
+    `arrival` says whether the Arrival Mode button may be offered; None reads CJ_LIO_ARRIVAL_BUTTON.
     Labels come from the fixed table.
     """
     index = 0 if locale == 'zh' else 1
@@ -149,6 +180,8 @@ def allowed_actions(question, locale, *, destination=None):
                     parameters[name] = value.strip()
             key = 'taxi_to'
         actions.append(Action('taxi', parameters, LABELS[key][index]))
+    if 'arrival' in found and (arrival_button_enabled() if arrival is None else arrival):
+        actions.append(Action('arrival', {}, LABELS['arrival'][index]))
     return [action for action in actions if checked_parameters(action.tool, action.parameters) is not None][:MAX_ACTIONS]
 
 

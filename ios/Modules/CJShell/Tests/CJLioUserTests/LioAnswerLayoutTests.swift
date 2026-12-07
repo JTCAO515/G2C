@@ -77,6 +77,9 @@ struct LioAnswerLayoutTests {
     @Test func registeredToolsOpenAndUnknownOnesDoNot() {
         #expect(LioRoute(tool: LioTool("payment-guide"), parameters: [:]) != nil)
         #expect(LioRoute(tool: LioTool("taxi"), parameters: [:]) != nil)
+        // #1595: the Arrival Mode button opens the registered tool; it takes no parameters, so any it carries are dropped.
+        #expect(LioRoute(tool: LioTool("arrival"), parameters: [:])?.tool == .arrival)
+        #expect(LioRoute(tool: LioTool("arrival"), parameters: ["step": "entry"])?.parameters.isEmpty == true)
         #expect(LioRoute(tool: LioTool("trip"), parameters: ["trip_id": "t1"]) == nil, "not in this build's registry")
         #expect(LioRoute(tool: LioTool("no-such-tool"), parameters: [:]) == nil)
     }
