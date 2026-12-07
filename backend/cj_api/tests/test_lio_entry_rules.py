@@ -85,9 +85,9 @@ class Answers(unittest.TestCase):
         self.assertLess(reply.text.index(transit['summary']['zh']), reply.text.index(visa_free['summary']['zh']))
 
     def test_expired_policies_are_left_out(self):
-        expired = dict(RULES, checked_at='2027-01-02',
-                       countries=[dict(row, checked_at='2027-01-02') for row in RULES['countries']])
-        reply = entry_reply('Do I need a visa?', ['I am German'], 'en', date(2027, 1, 3), expired)
+        expired = dict(RULES, checked_at='2029-01-02',
+                       countries=[dict(row, checked_at='2029-01-02') for row in RULES['countries']])
+        reply = entry_reply('Do I need a visa?', ['I am German'], 'en', date(2029, 1, 3), expired)
         self.assertNotIn(next(row for row in RULES['policies'] if row['id'] == 'unilateral-visa-free-2026')['summary']['en'],
                          reply.text)
         self.assertIn(next(row for row in RULES['policies'] if row['kind'] == 'transit')['summary']['en'], reply.text)
