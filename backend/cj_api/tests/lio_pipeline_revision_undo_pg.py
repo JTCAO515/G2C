@@ -3,13 +3,16 @@
 The base production factory (lio_pipeline_models_pg) saves v1 through the default
 generation and C's sole selected writer. On that conversation this test presses the
 original less-walking control: the same pipeline sources compose the selected writer
-and save v2, while their original check (local_lio_pipeline_sources) admits only the
-adjustment's own Trip head. The native4 undo route restores v1's exact bytes as v3;
+and save v2, while their adjustment authority and original check (local_lio_pipeline_sources)
+admit only the adjustment's own Trip head. The native4 undo route restores v1's exact bytes as v3;
 its original receipt is read back and replayed without re-signing, and the timeline
 still projects each save receipt's own revision as Card3. The same control is then
 pressed again on v3, but a concurrent undo moves the head to v4 after the adjustment
-was selected and before its sources are captured: the change is refused, nothing is
-written and v4 stays current.
+was selected and before its sources are captured: the authority recheck refuses it
+before the original check is reached, nothing is written and v4 stays current. A
+refusal by the original check alone happens before the writer as well (it raises in
+_require_adjustment and is checked again in the commit's final callback); this test
+calls that check directly with other heads rather than through a separate RUN.
 
 A second plain plan-now on a saved Trip is refused by the current pipeline (#2422),
 so the scoped adjustment is the pipeline's own v2 path covered here. HTTP suppliers
@@ -46,7 +49,7 @@ def main():
     publisher_original=sources.PipelineSources.publisher
     capture_original=sources.capture_adjustment_sources
     owner=scope_for(ISSUER,native.SUBJECT)
-    current={};seen=set();checked=[];heads=[];moved=[]
+    current={};seen=set();checked=[];heads=[];authorized=[];moved=[]
 
     def create(**kwargs):
         database=kwargs['database']
@@ -73,6 +76,13 @@ def main():
                     assert real(candidate,stored,wrong) is False,('another Trip head admitted',wrong)
             return verdict
         result.check_lio_original=observed
+        if adjustment is not None:
+            authority=result.adjustment_authority
+            def admitted(candidate,stored,scope):
+                verdict=authority(candidate,stored,scope)
+                authorized.append((message,scope.head,verdict))
+                return verdict
+            result.adjustment_authority=admitted
         return result
 
     def revision(database,trip_id):
@@ -120,7 +130,8 @@ def main():
         assert revision(database,trip_id)[0]==1 and row['trip']['trip_version']==1
         v1=revision(database,trip_id)[1]
         base=row['message_id']
-        control=next(button['send_text']for button in row['exits']if button['id']=='less_walking')
+        control=next((button['send_text']for button in row['exits']if button['id']=='less_walking'),None)
+        assert control is not None,row['exits']
         with patch.object(Repository,'rich_plan_receipt',receipt_original), \
                 patch.object(sources.PipelineSources,'publisher',publisher):
             # 1. The original control: the same pipeline sources save v2 at v1's head.
@@ -132,6 +143,8 @@ def main():
             card(adjusted,trip_id,2,v2)
             mine=[(expected,verdict)for message,expected,verdict in heads if message==second]
             assert mine and all(row==(TripHead(trip_id,1,sha256(v1).hexdigest()),True)for row in mine),mine
+            granted=[(head,verdict)for message,head,verdict in authorized if message==second]
+            assert granted and all(row==(TripHead(trip_id,1,sha256(v1).hexdigest()),True)for row in granted),granted
             with database.connect(owner)as db:
                 committed,=db.execute('SELECT committed_version FROM cj_trip_receipt WHERE action_id=%s',
                                       (plan_action_id(outcome.run_id),)).fetchone()
@@ -168,10 +181,14 @@ def main():
                 refused,last=send(api,headers,cid,locale,control,third)
             assert moved[-1]==third and last['trip'] is None and last['answer'].startswith(REFUSED[locale]),last['answer']
             assert revision(database,trip_id)==(4,v2) and written(database,refused.run_id)==(0,0)
-            assert not any(verdict for message,_,verdict in heads if message==third),heads
+            # The refusal is the authority recheck of the moved head (v3 selected, v4 captured),
+            # before any original check or writer runs.
+            assert [(head,verdict)for message,head,verdict in authorized if message==third]==[
+                (TripHead(trip_id,3,sha256(v1).hexdigest()),False)],authorized
+            assert not [row for row in heads if row[0]==third],heads
         checked.append(locale)
         print('PASS '+locale+' default generation v1 -> scoped v2 at its own head -> native4 undo v3 exact bytes, '
-              'unsigned receipt replay, receipt-bound Card3 v1/v2; moved head refused with no write',flush=True)
+              'unsigned receipt replay, receipt-bound Card3 v1/v2; moved head refused by authority recheck with no write',flush=True)
 
     def read(self,url,**kwargs):
         if url!='/v4/lio/timeline':return read_original(self,url,**kwargs)
