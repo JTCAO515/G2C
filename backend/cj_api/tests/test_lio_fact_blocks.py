@@ -126,6 +126,8 @@ class Business(unittest.TestCase):
                     self.assertIn(entry, [block.key for block in found])
                     self.assertTrue(all(block.sources and all(url.startswith('https://') for _, _, url in block.sources)
                                         for block in found))
+                    # The prompt asks for the official link the block carries, so the text carries every source.
+                    self.assertTrue(all(url in block.text for block in found for _, _, url in block.sources))
             visa, = blocks.business_blocks('去广州要签证吗', 'zh', today=TODAY)
             self.assertIn('免签以官方为准', visa.text)
             self.assertEqual({title.split('（')[1] for _, title, _ in visa.sources}, {'hk.cantonfair.org.cn）', 'www.nia.gov.cn）'})
@@ -173,6 +175,8 @@ class Travel(unittest.TestCase):
                 self.assertIn('Checked on 2026-12-07', block.text)
                 self.assertTrue(block.sources and all(url.startswith('https://') for _, _, url in block.sources))
                 self.assertTrue(all(source_key.startswith('travel:' + key + ':') for source_key, _, _ in block.sources))
+                self.assertTrue(all(url in block.text for _, _, url in block.sources))
+                self.assertLess(block.text.index('Official sources: https://'), block.text.index('Checked on'))
         zh, = blocks.travel_blocks('离境退税最低要买多少钱？', 'zh', today=TRAVEL_DAY)
         en, = blocks.travel_blocks('departure tax refund threshold?', 'en', today=TRAVEL_DAY)
         self.assertIn('200元', zh.text)
