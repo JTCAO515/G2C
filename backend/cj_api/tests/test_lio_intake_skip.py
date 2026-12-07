@@ -95,7 +95,126 @@ def test_only_the_conversations_first_message_is_ever_skipped(sequence, skipped)
     calls = []
     real = skip.consult_flow
     with patch('cj_api.lio_intake_skip.skip_intake_enabled', lambda scope: True), \
-            patch('cj_api.lio_intake_skip.consult_flow', lambda: calls.append(1) or real()):
+            patch('cj_api.lio_intake_skip.consult_flow', lambda *a: calls.append(1) or real(*a)):
         runner.run_intake(runner.envelope(text), flow_output=wire, message_sequence=sequence)
     assert bool(calls) is skipped
 
+
+
+# --- #1729 part 2 / #2316 c-1: CJ_LIO_SKIP_INTAKE_LATER (default off) -------------------------------------------------
+EMPTY_CONSULT = {'authority': 'none', 'status': 'consult', 'facts': {}, 'nonplanning_message_ids': ['m1']}
+
+
+def later(text, earlier=(GENERIC[1],), previous=EMPTY_CONSULT, referenced=False):
+    from types import SimpleNamespace
+    turns = [SimpleNamespace(text=t) for t in (*earlier, text)]
+    return skip.generic_later_question(text, turns=turns, previous=previous, referenced=referenced)
+
+
+@pytest.mark.parametrize('text', GENERIC)
+def test_a_later_generic_question_after_only_generic_questions_is_skipped(text):
+    assert later(text) is True
+    assert later(text, earlier=GENERIC[:3]) is True
+    assert later(text, previous={'authority': 'none', 'status': 'consult', 'facts': {}}) is True
+
+
+@pytest.mark.parametrize('text', KEEP)
+def test_a_later_message_naming_a_place_time_plan_or_tool_keeps_the_intake(text):
+    assert later(text) is False
+
+
+@pytest.mark.parametrize('earlier', KEEP)
+def test_any_earlier_turn_that_is_not_a_generic_question_keeps_the_intake(earlier):
+    # The intake would see that turn in its history ("我想去成都玩3天" then "支付宝怎么用" may still be planning).
+    assert later(GENERIC[0], earlier=(GENERIC[1], earlier)) is False
+
+
+@pytest.mark.parametrize('previous', [
+    None, {}, {'status': 'consult'},
+    {'authority': 'none', 'status': 'consult', 'facts': {'city': {}}, 'nonplanning_message_ids': []},
+    {'authority': 'plan', 'status': 'consult', 'facts': {}, 'nonplanning_message_ids': []},
+    {'authority': 'none', 'status': 'needs_details', 'facts': {}, 'nonplanning_message_ids': []},
+    {'authority': 'none', 'status': 'discussion', 'facts': {}, 'nonplanning_message_ids': []},
+    {'authority': 'none', 'status': 'consult', 'facts': {}, 'uncompleted_request_message_ids': ['m1']},
+    {'authority': 'none', 'status': 'consult', 'facts': {}, 'authority_barrier_message_id': 'm1'},
+    {'authority': 'none', 'status': 'consult', 'facts': {}, 'date_boundary_message_id': 'm1'},
+    {'authority': 'none', 'status': 'consult', 'facts': {}, 'nonplanning_message_ids': 'm1'},
+    ['authority', 'status'],
+])
+def test_any_planning_context_but_the_empty_consultation_keeps_the_intake(previous):
+    assert later(GENERIC[0], previous=previous) is False
+
+
+def test_a_referenced_message_or_a_single_turn_keeps_the_intake():
+    assert later(GENERIC[0], referenced=True) is False
+    assert later(GENERIC[0], earlier=()) is False            # no earlier eligible turn: the history is outside this window
+    assert later('x' * 200 + GENERIC[0]) is False
+
+
+def test_the_later_switch_is_only_an_explicit_one():
+    with patch.dict(os.environ, {}, clear=False):
+        os.environ.pop('CJ_LIO_SKIP_INTAKE_LATER', None)
+        assert skip.skip_later_enabled() is False
+    for value, expected in (('1', True), ('0', False), ('on', False), ('true', False), (' 1', False), ('', False)):
+        with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE_LATER': value}):
+            assert skip.skip_later_enabled() is expected, value
+
+
+@pytest.mark.parametrize('later_switch,earlier,previous,skipped', [
+    ('1', GENERIC[1], EMPTY_CONSULT, True),
+    ('0', GENERIC[1], EMPTY_CONSULT, False),                     # sub-switch off: unchanged, as before
+    ('1', '我想去成都玩3天', EMPTY_CONSULT, False),               # a planning turn in the history
+    ('1', GENERIC[1], {'authority': 'none', 'status': 'needs_details', 'facts': {}}, False),
+    ('1', GENERIC[1], None, False),
+])
+def test_a_later_message_is_skipped_only_with_the_sub_switch_and_a_history_of_generic_questions(later_switch, earlier, previous,
+                                                                                              skipped):
+    from test_lio_national_execution import NationalExecution
+    from cj_api.lio_planning_grounding import PlanningTurn
+    text = GENERIC[0]
+    wire = flow(text, city=None, days=None, intent='consult', questions=(), reply='已了解。', index=1)
+    wire.update(version='LIO-planning-intake.8', planning_request_index=None, needs_tools=False)
+    turns = (PlanningTurn(earlier, date(2026, 11, 11)), PlanningTurn(text, date(2026, 11, 11)))
+    runner = NationalExecution()
+    calls = []
+    real = skip.consult_flow
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE_LATER': later_switch}), \
+            patch('cj_api.lio_intake_skip.skip_intake_enabled', lambda scope: True), \
+            patch('cj_api.lio_intake_skip.consult_flow', lambda *a: calls.append(1) or real(*a)):
+        _, events, _, _ = runner.run_intake(runner.envelope(text), turns=turns, previous=previous, flow_output=wire,
+                                            message_sequence=3)
+    assert bool(calls) is skipped
+    assert any(v.startswith('lio_planning_context.1:') for _, v in events)   # the run went on to store its context
+
+
+def test_without_the_account_switch_the_later_switch_does_nothing():
+    from test_lio_national_execution import NationalExecution
+    from cj_api.lio_planning_grounding import PlanningTurn
+    text = GENERIC[0]
+    wire = flow(text, city=None, days=None, intent='consult', questions=(), reply='已了解。', index=1)
+    wire.update(version='LIO-planning-intake.8', planning_request_index=None, needs_tools=False)
+    turns = (PlanningTurn(GENERIC[1], date(2026, 11, 11)), PlanningTurn(text, date(2026, 11, 11)))
+    runner = NationalExecution()
+    calls = []
+    real = skip.consult_flow
+    with patch.dict(os.environ, {'CJ_LIO_SKIP_INTAKE_LATER': '1'}), \
+            patch('cj_api.lio_intake_skip.skip_intake_enabled', lambda scope: False), \
+            patch('cj_api.lio_intake_skip.consult_flow', lambda *a: calls.append(1) or real(*a)):
+        runner.run_intake(runner.envelope(text), turns=turns, previous=EMPTY_CONSULT, flow_output=wire, message_sequence=3)
+    assert calls == []
+
+
+@pytest.mark.parametrize('text,earlier,locale', [(GENERIC[0], GENERIC[1], 'zh'), (GENERIC[4], GENERIC[5], 'en')])
+def test_a_skipped_later_intake_behaves_exactly_like_the_models_consult_answer(text, earlier, locale):
+    from cj_api.lio_planning_grounding import PlanningTurn
+    turns = (PlanningTurn(earlier, date(2026, 11, 11)), PlanningTurn(text, date(2026, 11, 11)))
+    model = flow(text, city=None, days=None, intent='consult', questions=(), reply='已了解。', index=1)
+    model.update(version='LIO-planning-intake.8', planning_request_index=None, needs_tools=False)
+    kw = dict(locale=locale, turns=turns, previous=EMPTY_CONSULT, message_sequence=3)
+    modelled = run(model, text, **kw)
+    substituted = run(skip.consult_flow(1), text, **kw)
+    assert substituted[3] is None and modelled[3] is None
+    assert substituted[0] == modelled[0] and substituted[2] == modelled[2]
+    assert substituted[1] == modelled[1]
+    assert (context(substituted[1])['authority'], context(substituted[1])['status'], context(substituted[1])['facts']) == \
+        ('none', 'consult', {})
