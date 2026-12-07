@@ -7,7 +7,7 @@ import pytest
 
 from cj_api.lio_transport import rail_items, validate_rail_items
 from cj_api.plugin_tools import PluginError
-from cj_api.variflight_tools import VariFlight
+from cj_api.variflight_tools import AIRLINES_EN, VariFlight
 
 
 # Exactly as AMap returned them on HK (run -42, Shanghai -> Beijing, 2026-12-02; #1521 comment 7164503770).
@@ -129,8 +129,15 @@ def test_all_flights_of_a_busy_route_reach_the_transport_list():
 
 
 def test_non_ascii_airline_name_is_not_shown_as_english():
-    result = transport_flights([flight('MU5101', 'SHA', 'PEK', '2026-12-02 07:30:00', '2026-12-02 09:40:00', en='东方航空')])
+    # A code outside the static table (#1657), so this still pins the rule: Chinese text is never the English name.
+    assert 'ZZ' not in AIRLINES_EN
+    result = transport_flights([flight('ZZ5101', 'SHA', 'PEK', '2026-12-02 07:30:00', '2026-12-02 09:40:00', en='东方航空')])
     assert result['items'][0]['carrier'] == dict(name_zh='东方航空')
+
+
+def test_chinese_supplier_airline_name_gets_the_english_name_from_the_code_table():
+    result = transport_flights([flight('MU5101', 'SHA', 'PEK', '2026-12-02 07:30:00', '2026-12-02 09:40:00', en='东方航空')])
+    assert result['items'][0]['carrier'] == dict(name_zh='东方航空', name_en='China Eastern Airlines')
 
 
 def test_one_malformed_flight_is_skipped_not_the_whole_list(caplog):
