@@ -1,0 +1,31 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { injectionApplies, parseInjection } from '../lib/harness-change.ts';
+import { targetedMaxClasses, turnHitsTargetedMax } from '../lib/targeted-max.ts';
+
+test('the five classes of G2C rule v1', () => {
+  assert.deepEqual(targetedMaxClasses('我拿美国护照，能走240小时过境免签吗', 0), ['entry']);
+  assert.deepEqual(targetedMaxClasses('西九龙出发，在哪里办出境', 0), ['cross_border']);
+  assert.deepEqual(targetedMaxClasses('Can I pay with Mastercard at the station?', 0), ['payment']);
+  assert.deepEqual(targetedMaxClasses('那如果下雨呢，还是去颐和园吗', 2), ['multi_turn']);
+  assert.deepEqual(targetedMaxClasses('那如果下雨呢', 1), [], 'reasoning words only count from the third traveler turn');
+  assert.deepEqual(targetedMaxClasses('能把长城挪到第三天上午吗', 0), ['rearrange']);
+  assert.deepEqual(targetedMaxClasses('能把长城挪到别的地方吗', 0), [], 'a rearrange verb alone is not enough');
+  assert.deepEqual(targetedMaxClasses('故宫怎么去', 0), []);
+});
+
+test('word boundaries follow Python: a Chinese character is a word character', () => {
+  assert.deepEqual(targetedMaxClasses('I need a visa', 0), ['entry']);
+  assert.deepEqual(targetedMaxClasses('办visa签', 0), []);
+  assert.deepEqual(targetedMaxClasses('payday loans', 0), []);
+});
+
+test('a rule trigger matches a question when any traveler turn hits, and parses without scenarios or keywords', () => {
+  const parsed = parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'c2-max-v1' } }, ['practical']);
+  assert.deepEqual(parsed, { when: { rule: 'c2-max-v1' }, text: null, depth: 'high' });
+  assert.equal(injectionApplies({ rule: 'c2-max-v1' }, { scenario: 'practical', turns: ['故宫怎么去', '要带护照吗'] }), true);
+  assert.equal(injectionApplies({ rule: 'c2-max-v1' }, { scenario: 'practical', turns: ['故宫怎么去'] }), false);
+  assert.equal(turnHitsTargetedMax(['故宫怎么去', '要带护照吗'], 0), false);
+  assert.equal(turnHitsTargetedMax(['故宫怎么去', '要带护照吗'], 1), true);
+  assert.deepEqual(parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'other' } }, []), { error: '不认识的触发规则：other' });
+});

@@ -281,6 +281,7 @@ export async function queueInjection(form: FormData) {
   const fail = (message: string) => redirect('/harness?inject_error=' + encodeURIComponent(message) + '#inject');
   const scenarios = form.getAll('scenarios').map(String).filter(Boolean);
   const keywords = text(form, 'keywords').split(/[,，、\n]/).map((w) => w.trim()).filter(Boolean);
+  const rule = text(form, 'rule') || undefined;
   const variants = [];
   for (const suffix of ['', '_b']) {
     const title = text(form, `title${suffix}`);
@@ -290,7 +291,7 @@ export async function queueInjection(form: FormData) {
     if (!title || title.length > 120) fail('请填实验名称（120 字以内）');
     if (!new_text && !depth) fail(`${title}：注入内容和思考档至少填一项`);
     if (new_text.length > 2400) fail(`${title}：注入内容超过 2400 字符`);
-    variants.push({ title, change: { kind: new_text ? 'inject' : 'depth', when: { scenarios, keywords }, new_text: new_text || undefined, depth: depth || undefined } });
+    variants.push({ title, change: { kind: new_text ? 'inject' : 'depth', when: { scenarios, keywords, rule }, new_text: new_text || undefined, depth: depth || undefined } });
   }
   const result = await queueManualPrompt(variants, null);
   if ('error' in result) fail(result.error);

@@ -1,6 +1,9 @@
 // Applying a harness item's prompt-block change to the live prompt. Pure, so tests run without a database.
+import { TARGETED_MAX_RULE, turnHitsTargetedMax } from './targeted-max.ts';
+
 export type SkillDraft = { trigger: string; inputs: string; procedure: string; output: string; boundary: string };
-export type InjectWhen = { scenarios?: string[]; keywords?: string[] };
+// rule: a named classifier that decides per traveler turn (lib/targeted-max.ts); scenarios and keywords are then ignored.
+export type InjectWhen = { scenarios?: string[]; keywords?: string[]; rule?: string };
 export type Change = {
   kind: string; block?: string; new_text?: string; detail?: string; skill?: SkillDraft;
   when?: InjectWhen; depth?: string; // injection: which questions it applies to, and an optional thinking depth
@@ -23,11 +26,13 @@ const words = (v: unknown): string[] => (Array.isArray(v) ? v : typeof v === 'st
 /** A checked injection, or an error naming why it cannot be tried. */
 export function parseInjection(change: Change, scenarios: string[]): Injection | { error: string } {
   if (!isInjectChange(change)) return { error: '不是注入改动' };
-  const when: InjectWhen = {
+  const rule = change.when?.rule === TARGETED_MAX_RULE ? TARGETED_MAX_RULE : undefined;
+  if (change.when?.rule && !rule) return { error: `不认识的触发规则：${change.when.rule}` };
+  const when: InjectWhen = rule ? { rule } : {
     scenarios: words(change.when?.scenarios).filter((s) => scenarios.includes(s)),
     keywords: words(change.when?.keywords),
   };
-  if (!when.scenarios!.length && !when.keywords!.length) return { error: '注入要写触发条件：题型或关键词至少一项' };
+  if (!rule && !when.scenarios!.length && !when.keywords!.length) return { error: '注入要写触发条件：题型或关键词至少一项' };
   const text = change.kind === 'inject' ? (change.new_text ?? '').trim() : '';
   if (change.kind === 'inject' && !text) return { error: '注入内容是空的' };
   if (text.length > MAX_INJECT_CHARS) return { error: `注入内容太长（${text.length} 字符，上限 ${MAX_INJECT_CHARS}）` };
@@ -40,6 +45,8 @@ export function parseInjection(change: Change, scenarios: string[]): Injection |
 /** True when an injection's trigger matches a question: every condition given must hold. */
 export function injectionApplies(when: InjectWhen | null | undefined, question: { scenario: string; turns: string[] }): boolean {
   if (!when) return true;
+  if (when.rule === TARGETED_MAX_RULE) return question.turns.some((_, i) => turnHitsTargetedMax(question.turns, i));
+  if (when.rule) return false;
   const scenarios = when.scenarios ?? [];
   const keywords = when.keywords ?? [];
   if (!scenarios.length && !keywords.length) return false;
@@ -59,6 +66,7 @@ export function withInjection(system: string, text: string | null | undefined): 
 /** One line for pages and exports: which questions, what is added. */
 export function describeInjection(change: Change, scenarioNames: Record<string, string> = {}): string {
   const parts: string[] = [];
+  if (change.when?.rule === TARGETED_MAX_RULE) parts.push('G2C 定向 max 规则 v1（逐轮判断，未命中的轮仍用 low）');
   const sc = words(change.when?.scenarios);
   const kw = words(change.when?.keywords);
   if (sc.length) parts.push(`题型 ${sc.map((s) => scenarioNames[s] ?? s).join('/')}`);

@@ -108,6 +108,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
           <label className="field">关键词（游客原话里出现任一个即命中；中英文都写，逗号分隔）
             <input name="keywords" type="text" placeholder="退税, tax refund, VAT refund" />
           </label>
+          <label className="pick"><input type="checkbox" name="rule" value="c2-max-v1" /> 改用 G2C 定向 max 规则 v1 判定（票 #2439：逐轮看游客最新一条消息，命中的轮用所选思考档，其余仍用 low；勾选后题型和关键词不再生效）</label>
           <div className="experiment-variants"><InjectionVariant /><InjectionVariant alternate /></div>
           <div><button type="submit" className="primary">开始注入实验</button></div>
         </form>

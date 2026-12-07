@@ -5,10 +5,11 @@
 import type { ModelMessage } from 'ai';
 import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
-import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
+import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, CLEAR_FAILURES_KEY, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { requestHarnessReport, runTests } from './harness';
 import { injectionApplies, withInjection, type Injection } from './harness-change';
+import { TARGETED_MAX_RULE, turnHitsTargetedMax } from './targeted-max';
 import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matrix } from './matrix';
 import { answerQuality } from './model-scorecard';
 import { AUTHOR_MODELS } from './model-policy';
@@ -267,8 +268,11 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   const firsts: number[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
+    // Under a per-turn rule only the turns it hits run at the experiment's depth; the rest stay at the live depth.
+    const depth = contestant.inject?.when?.rule === TARGETED_MAX_RULE && !turnHitsTargetedMax(question.turns, i)
+      ? PRODUCTION_DEPTH : contestant.depth;
     const reply = await callModel({
-      model: contestant.model, thinking: contestant.thinking, depth: contestant.depth, purpose: 'answer', maxOutputTokens: 2048,
+      model: contestant.model, thinking: contestant.thinking, depth, purpose: 'answer', maxOutputTokens: 2048,
       system, messages: transcript as ModelMessage[],
       context: { ...question, turnIndex: i, model: contestant.model },
     });
