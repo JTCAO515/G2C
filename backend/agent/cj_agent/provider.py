@@ -230,6 +230,11 @@ DEEPSEEK_REASONING_TOKENS_MAX=8192
 # slowest single max calls took 60.9 s and 73.4 s. 90 is the constructor's bound; the run Meter (600 s), the
 # API and the proxy have no limit between 60 and 90 s.
 DEEPSEEK_TARGETED_TIMEOUT_SECONDS=90.0
+# Lab hr-a357828b (12-08): with the #2442 prompt, 8.8% of max turns thought through all 9728 tokens and ended
+# finish=length with no answer, or ended stop with an empty one. Such a turn is asked once more at low thinking,
+# only before any answer text was shown and only inside what is left of its own targeted deadline; with less than
+# this left it fails as before.
+DEEPSEEK_LOW_RETRY_MIN_SECONDS=15.0
 DEEPSEEK_REASONING_CHARS=65536
 
 
@@ -310,7 +315,7 @@ def _deepseek_schema(node):
     return out
 
 
-def _deepseek_body(body,supplier):
+def _deepseek_body(body,supplier,effort=None):
     """Rewrite one STREAM@2 DashScope body for DeepSeek thinking (option A).
 
     Only auto/none tool_choice and plain-text answers reach here; anything that
@@ -321,7 +326,9 @@ def _deepseek_body(body,supplier):
         raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
     body=dict(body)
     del body['enable_thinking']
-    thinking=supplier.thinking(body['messages'])
+    # effort is given only for the low retry of a failed max turn; its traveler question was classified already.
+    thinking=(supplier.thinking(body['messages']) if effort is None
+              else dict(thinking=dict(type='enabled'),reasoning_effort=effort))
     body.update(thinking)
     body['max_tokens']+=(DEEPSEEK_REASONING_TOKENS_MAX if thinking['reasoning_effort']=='max' else supplier.reasoning_tokens)
     body.pop('parallel_tool_calls',None)
@@ -605,14 +612,59 @@ class MeteredDashScopeProvider:
         no retry and no fallback.
         """
         if self.answer is not None and options.get('native_turn_profile')==M4_NATIVE_TURN_BUFFERED:
+            # Only while CJ_LIO_TARGETED_MAX is exactly on (lio_thinking.targeted_max_enabled) may a failed max turn be
+            # retried at low; off, or any other value, the call is the one call it always was.
+            if os.environ.get('CJ_LIO_TARGETED_MAX')=='1':
+                return self.answer._with_low_retry(messages,system,attempt,**options)
             return self.answer._invoke(messages,system,attempt,**options)
         return self._invoke(messages,system,attempt,**options)
+
+    def _with_low_retry(self,messages,system,attempt,**options):
+        """One DeepSeek answer call; a max-thinking call that ran out (finish=length) or stopped with an empty answer
+        before any answer text was shown is asked once more at low thinking, under its own journal attempt, inside
+        what is left of the targeted deadline. Anything else, or too little time left, fails exactly as before.
+
+        One audit line per such failed max call, with no text: LIO_THINKING_LOW_RETRY reason=length|empty_stop
+        retried=yes|no outcome=answered|failed|none max_ms=… retry_ms=….
+        """
+        trial={};shown=False;started=time.monotonic()
+        first=self._invoke(messages,system,attempt,_trial=trial,**options)
+        try:
+            for chunk in first:
+                if type(chunk) is str and chunk:shown=True
+                yield chunk
+            return
+        except ProviderUnknown as error:
+            reason=trial.get('empty')
+            if (isinstance(error,(CompleteUnsettledAnswer,CompleteUnsettledTurn)) or trial.get('effort')!='max'
+                    or reason is None):
+                raise
+            spent=time.monotonic()-started
+            left=DEEPSEEK_TARGETED_TIMEOUT_SECONDS-spent
+            audit=logging.getLogger('cj_usage.audit')
+            if (shown or left<DEEPSEEK_LOW_RETRY_MIN_SECONDS or len(attempt)>124
+                    or options['guard']() is not True):
+                audit.info('LIO_THINKING_LOW_RETRY reason=%s retried=no outcome=none max_ms=%d retry_ms=0',
+                           reason,spent*1000)
+                raise
+        finally:
+            first.close()
+        outcome='failed';retry_started=time.monotonic()
+        try:
+            yield from self._invoke(messages,system,attempt+'.low',_effort='low',
+                                    _timeout=min(left,self.config.timeout_seconds),**options)
+            outcome='answered'
+        except (CompleteUnsettledAnswer,CompleteUnsettledTurn):
+            outcome='answered';raise
+        finally:
+            audit.info('LIO_THINKING_LOW_RETRY reason=%s retried=yes outcome=%s max_ms=%d retry_ms=%d',
+                       reason,outcome,spent*1000,(time.monotonic()-retry_started)*1000)
 
     def _invoke(self,messages,system,attempt,*,tools=None,receipt,guard,native_reply=None,tool_choice=None,
                native_turn_profile=None,final_answer=False,release_after_send=False,lio_answer=False,structured_profile=None,intake_source_index=None,wire_observer=None,
                draft_profile=None,draft_schema_sha256=None,exploration_schema_sha256=None,
                unsettled_answer_limit=None,guarded_connect=False,discussion_reply=False,
-               discussion_preview_days=None,discussion_preview_sha256=None):
+               discussion_preview_days=None,discussion_preview_sha256=None,_trial=None,_effort=None,_timeout=None):
         from cj_usage.authorization_budget import canonical
         native_tools=tools or []
         buffered=native_turn_profile==M4_NATIVE_TURN_BUFFERED
@@ -752,10 +804,12 @@ class MeteredDashScopeProvider:
             if native_turn_profile!=M4_NATIVE_TURN_BUFFERED or wire_observer is not None:
                 # Structured calls and captured-wire hosts are pinned to DashScope.
                 raise ProviderFailed('DeepSeek serves only free-text STREAM@2 turns')
-            body=_deepseek_body(body,self.supplier)
+            body=_deepseek_body(body,self.supplier,effort=_effort)
+            if _trial is not None:_trial['effort']=body['reasoning_effort']
         # Only a targeted (not low) thinking turn gets the longer deadline, on both wire and stream clocks.
         call_config=(self.config if self.supplier.strict_schema or body.get('reasoning_effort')=='low'
                      else replace(self.config,timeout_seconds=DEEPSEEK_TARGETED_TIMEOUT_SECONDS))
+        if _timeout is not None:call_config=replace(self.config,timeout_seconds=_timeout)
         raw=canonical(body)
         if len(raw)>self.supplier.input_bound:raise ProviderFailed('bounded M4 model input required')
         self.authorization.begin(attempt,'model',raw)
@@ -861,6 +915,7 @@ class MeteredDashScopeProvider:
                             observed_finish=(finish if type(finish) is str and finish in ('stop','tool_calls','length','content_filter','function_call','null')
                                 else 'other' if type(finish) is str else 'invalid_type')
                             if finish not in ('stop','tool_calls'):
+                                if _trial is not None and finish=='length':_trial['empty']='length'
                                 choice_rejection='incomplete_finish';raise _M4Rejection('choice_rejected','M4 model output incomplete')
                             # A forced named function can end with stop. Its
                             # complete call, identity, envelope, usage and DONE
@@ -952,6 +1007,8 @@ class MeteredDashScopeProvider:
                     raise ProviderUnknown('M4 complete usage receipt unavailable')
                 if incremental and (observed_finish!=('tool_calls' if calls else 'stop')
                         or calls and set(calls)!=set(range(len(calls))) or not calls and not ''.join(texts).strip()):
+                    if _trial is not None and observed_finish=='stop' and not calls and not ''.join(texts).strip():
+                        _trial['empty']='empty_stop'
                     raise ProviderUnknown('M4 streaming turn incomplete')
                 def settled():
                     tokens=usage if reasoning_tokens is None else dict(usage,reasoning_tokens=reasoning_tokens)
