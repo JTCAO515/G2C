@@ -70,6 +70,12 @@ def test_plan3_fails_when_the_readback_is_missing_or_another_trip(history, capsy
     assert lines[-1]['status'] == 'FAIL' and lines[-1]['trip_saved'] is True and lines[-1]['trip_read'] is False
 
 
+def test_plan3_fails_when_the_timeline_trip_names_no_trip_id(capsys):
+    row = dict(status='completed', answer='好的', trip=dict(state='saved'), failure=None)
+    code, lines, _ = plan3_with(dict(version='LIO-trip-history.3', current=current()), row=row, capsys=capsys)
+    assert code == 3 and lines[-1]['trip_read'] is False
+
+
 def test_plan3_does_not_read_back_an_unsaved_plan(capsys):
     row = dict(status='completed', answer='好的', trip=None, failure=None)
     code, lines, calls = plan3_with(dict(version='LIO-trip-history.3', current=current()), row=row, capsys=capsys)

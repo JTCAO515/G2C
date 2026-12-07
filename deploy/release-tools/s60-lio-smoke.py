@@ -94,7 +94,7 @@ def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山
     history=get('/v3/lio/trip',dict(conversation_id=conversation)) if saved else None
     current=history.get('current') if isinstance(history,dict) else None
     days=current.get('days') if isinstance(current,dict) else None
-    same=isinstance(current,dict) and (not trip.get('trip_id') or current.get('trip_id')==trip.get('trip_id'))
+    same=isinstance(current,dict) and bool(trip.get('trip_id')) and current.get('trip_id')==trip.get('trip_id')
     read=(isinstance(history,dict) and history.get('version')=='LIO-trip-history.3' and same
           and isinstance(days,list) and len(days)>0)
     print(json.dumps(dict(kind='trip_readback',version=history.get('version') if isinstance(history,dict) else None,

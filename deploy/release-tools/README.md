@@ -55,7 +55,7 @@
 | 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
 | 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` | 接在 s55 后面。期望最后一行 `{"kind":"plan3","status":"PASS","trip_saved":true,"trip_read":true}`：@88 在日历路由规划北京 2 天，时间线报告已存入行程，再用 `GET /v3/lio/trip` 独立读回同一个行程（`trip_readback` 行只有版本、是否同一行程、天数）。FAIL 按冒烟失败处理；结果原样贴进本次发布记录。 |
 
-第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。schema 升级（step 程序）发布后同样跑第 12 步。
+第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
 
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 
