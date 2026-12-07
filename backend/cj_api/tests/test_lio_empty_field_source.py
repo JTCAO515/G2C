@@ -374,6 +374,16 @@ class WishItems(unittest.TestCase):
             'Saturday: Palace Museum', 'Tomorrow: Palace Museum', 'Day 1 Palace Museum, our guide will meet us at the gate',
             'Palace Museum, guide meets us at the gate', 'Will meet the guide at gate', 'Do have tickets', 'We need to show our tickets at the gate',
             'I have tickets', 'reservation under my name', 'Are booked', 'Our guide will take us to the Palace Museum')]
+        # Second Opus review of #2400: a bare 要, a question word after a third party, 什么都, 多少张, recommend/suggest/how to after
+        # the guide, `in order to` and `whether` are statements too.
+        keep += [wish('故宫', quote) for quote in (
+            '导游要去买票', '第一天故宫，导游说要先确认人数', '导游要安排车', '导游要请我们吃饭', '包车师傅要先确认路线', '门票要找前台拿',
+            '故宫的票要再确认身份证', '接送要提前确认', '导游需要确认人数', '导游建议先预约', '门票什么都准备好了', '导游什么都安排妥当了',
+            '不管什么天气导游都在', '导游会告诉我们在哪里集合', '门票多少张都订齐了')]
+        keep += [wish('Palace Museum', quote) for quote in (
+            'The guide will recommend restaurants', 'Our guide will suggest a route', 'The guide knows how to get in',
+            'Our guide will show us how to use the tickets', 'We have tickets in order to skip the line',
+            'Whether it rains or not our guide meets us')]
         items = [dict(item) for item in keep]
         self.assertEqual(_drop_wish_items(items), 0)
         self.assertEqual(items, keep)
