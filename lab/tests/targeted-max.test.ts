@@ -42,3 +42,18 @@ test('a rule trigger matches a question when any traveler turn hits, and parses 
   assert.equal(turnHitsTargetedMax(['故宫怎么去', '要带护照吗'], 1), true);
   assert.deepEqual(parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'other' } }, []), { error: '不认识的触发规则：other' });
 });
+
+test('a whole G2C prompt as base: the experiment plays every question, the rule still picks max per turn', async () => {
+  const { G2C_PROMPTS } = await import('../lib/g2c-prompts.ts');
+  const { createHash } = await import('node:crypto');
+  const prompt = G2C_PROMPTS['g2c-2442'];
+  assert.equal(createHash('sha256').update(prompt.zh).digest('hex'), prompt.sha256.zh);
+  assert.equal(createHash('sha256').update(prompt.en).digest('hex'), prompt.sha256.en);
+  const parsed = parseInjection({ kind: 'depth', depth: 'max', when: { rule: 'c2-max-v3' }, base: 'g2c-2442' }, ['practical']);
+  assert.deepEqual(parsed, { when: { rule: 'c2-max-v3', all: true }, text: null, depth: 'high' });
+  if ('error' in parsed) return;
+  assert.equal(injectionApplies(parsed.when, { scenario: 'practical', turns: ['故宫怎么去'] }), true);
+  assert.equal(turnHitsTargetedMax(['故宫怎么去'], 0, 'c2-max-v3'), false);
+  assert.deepEqual(parseInjection({ kind: 'depth', base: 'g2c-2442' }, []), { when: { all: true }, text: null, depth: null });
+  assert.deepEqual(parseInjection({ kind: 'depth', depth: 'max', base: 'nope' }, []), { error: '不认识的底稿提示词：nope' });
+});

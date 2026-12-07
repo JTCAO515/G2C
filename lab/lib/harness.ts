@@ -9,6 +9,7 @@ import { acquire, getSettings, invariants, json, logEvent, newId, one, q, releas
 import { available, callModel, fakeMode, parseJsonObject, pausedModels, pickReportReviewer, vendorOf } from './models';
 import { applyChange, describeInjection, isInjectChange, isPromptChange, parseInjection, parseSkillDraft, type Change, type Injection, type SkillDraft } from './harness-change';
 import { HARNESS_PAIRS } from './paired-evidence';
+import { G2C_PROMPTS, isG2cPrompt } from './g2c-prompts';
 import { REPORT_REVIEWERS } from './model-policy';
 import { thinkingMode } from './providers';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser } from './prompts';
@@ -530,7 +531,9 @@ export function prepareChange(change: Change, base: { text_zh: string; text_en: 
   { zh: string; en: string; inject: Injection | null } | { error: string } {
   if (isInjectChange(change)) {
     const inject = parseInjection(change, SCENARIO_IDS);
-    return 'error' in inject ? inject : { zh: base.text_zh, en: base.text_en, inject };
+    if ('error' in inject) return inject;
+    const whole = isG2cPrompt(change.base) ? G2C_PROMPTS[change.base] : null;
+    return { zh: whole?.zh ?? base.text_zh, en: whole?.en ?? base.text_en, inject };
   }
   const applied = applyChange(change, base, harnessMap.prompt_blocks, invariants);
   return 'error' in applied ? applied : { ...applied, inject: null };

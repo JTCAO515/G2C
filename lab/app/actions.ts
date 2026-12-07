@@ -287,11 +287,12 @@ export async function queueInjection(form: FormData) {
     const title = text(form, `title${suffix}`);
     const new_text = text(form, `new_text${suffix}`);
     const depth = text(form, `depth${suffix}`);
-    if (suffix && !title && !new_text && !depth) continue;
+    const base = text(form, `base${suffix}`) || undefined;
+    if (suffix && !title && !new_text && !depth && !base) continue;
     if (!title || title.length > 120) fail('请填实验名称（120 字以内）');
-    if (!new_text && !depth) fail(`${title}：注入内容和思考档至少填一项`);
+    if (!new_text && !depth && !base) fail(`${title}：注入内容、思考档和底稿提示词至少填一项`);
     if (new_text.length > 2400) fail(`${title}：注入内容超过 2400 字符`);
-    variants.push({ title, change: { kind: new_text ? 'inject' : 'depth', when: { scenarios, keywords, rule }, new_text: new_text || undefined, depth: depth || undefined } });
+    variants.push({ title, change: { kind: new_text ? 'inject' : 'depth', when: { scenarios, keywords, rule }, base, new_text: new_text || undefined, depth: depth || undefined } });
   }
   const result = await queueManualPrompt(variants, null);
   if ('error' in result) fail(result.error);

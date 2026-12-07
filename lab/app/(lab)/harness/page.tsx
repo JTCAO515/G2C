@@ -1,3 +1,4 @@
+import { G2C_PROMPTS } from '@/lib/g2c-prompts';
 import Link from 'next/link';
 import { SCENARIOS } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
@@ -43,6 +44,12 @@ function InjectionVariant({ alternate = false }: { alternate?: boolean }) {
           <option value="max">max</option>
           <option value="high">high</option>
           <option value="off">关闭思考</option>
+        </select>
+      </label>
+      <label className="field">底稿提示词
+        <select name={`base${suffix}`} defaultValue="">
+          <option value="">现役（只在命中的题上场）</option>
+          {Object.entries(G2C_PROMPTS).map(([id, prompt]) => <option key={id} value={id}>{prompt.label}（所有题上场，每轮都用）</option>)}
         </select>
       </label>
     </fieldset>

@@ -1,12 +1,15 @@
 // Applying a harness item's prompt-block change to the live prompt. Pure, so tests run without a database.
 import { isTargetedMaxRule, turnHitsTargetedMax } from './targeted-max.ts';
+import { G2C_PROMPTS, isG2cPrompt } from './g2c-prompts.ts';
 
 export type SkillDraft = { trigger: string; inputs: string; procedure: string; output: string; boundary: string };
 // rule: a named classifier that decides per traveler turn (lib/targeted-max.ts); scenarios and keywords are then ignored.
-export type InjectWhen = { scenarios?: string[]; keywords?: string[]; rule?: string };
+// all: the experiment plays every question (set when it runs a whole G2C prompt); a rule then still picks the depth per turn.
+export type InjectWhen = { scenarios?: string[]; keywords?: string[]; rule?: string; all?: boolean };
 export type Change = {
   kind: string; block?: string; new_text?: string; detail?: string; skill?: SkillDraft;
   when?: InjectWhen; depth?: string; // injection: which questions it applies to, and an optional thinking depth
+  base?: string; // injection: a whole prompt from lib/g2c-prompts.ts used on every turn in place of the live prompt
 };
 /** What a harness experiment adds on top of the live prompt for the questions it targets. */
 export type Injection = { when: InjectWhen; text: string | null; depth: InjectDepth | null };
@@ -28,23 +31,26 @@ export function parseInjection(change: Change, scenarios: string[]): Injection |
   if (!isInjectChange(change)) return { error: '不是注入改动' };
   const rule = isTargetedMaxRule(change.when?.rule) ? change.when.rule : undefined;
   if (change.when?.rule && !rule) return { error: `不认识的触发规则：${change.when.rule}` };
-  const when: InjectWhen = rule ? { rule } : {
+  if (change.base !== undefined && !isG2cPrompt(change.base)) return { error: `不认识的底稿提示词：${change.base}` };
+  const all = isG2cPrompt(change.base);
+  const when: InjectWhen = rule ? { rule } : all ? {} : {
     scenarios: words(change.when?.scenarios).filter((s) => scenarios.includes(s)),
     keywords: words(change.when?.keywords),
   };
-  if (!rule && !when.scenarios!.length && !when.keywords!.length) return { error: '注入要写触发条件：题型或关键词至少一项' };
+  if (all) when.all = true;
+  if (!rule && !all && !when.scenarios!.length && !when.keywords!.length) return { error: '注入要写触发条件：题型或关键词至少一项' };
   const text = change.kind === 'inject' ? (change.new_text ?? '').trim() : '';
   if (change.kind === 'inject' && !text) return { error: '注入内容是空的' };
   if (text.length > MAX_INJECT_CHARS) return { error: `注入内容太长（${text.length} 字符，上限 ${MAX_INJECT_CHARS}）` };
   const depth = change.depth ? DEPTH_WORDS[String(change.depth).toLowerCase()] : undefined;
   if (change.depth && !depth) return { error: `不认识的思考深度：${change.depth}` };
-  if (change.kind === 'depth' && !depth) return { error: '思考深度改动要写 depth' };
+  if (change.kind === 'depth' && !depth && !all) return { error: '思考深度改动要写 depth' };
   return { when, text: text || null, depth: depth ?? null };
 }
 
 /** True when an injection's trigger matches a question: every condition given must hold. */
 export function injectionApplies(when: InjectWhen | null | undefined, question: { scenario: string; turns: string[] }): boolean {
-  if (!when) return true;
+  if (!when || when.all) return true;
   if (isTargetedMaxRule(when.rule)) { const rule = when.rule; return question.turns.some((_, i) => turnHitsTargetedMax(question.turns, i, rule)); }
   if (when.rule) return false;
   const scenarios = when.scenarios ?? [];
@@ -66,13 +72,15 @@ export function withInjection(system: string, text: string | null | undefined): 
 /** One line for pages and exports: which questions, what is added. */
 export function describeInjection(change: Change, scenarioNames: Record<string, string> = {}): string {
   const parts: string[] = [];
+  const base = isG2cPrompt(change.base) ? `全程用${G2C_PROMPTS[change.base].label}；` : '';
   if (isTargetedMaxRule(change.when?.rule)) parts.push(`G2C 定向 max 规则 ${change.when.rule.slice(-2)}（逐轮判断，未命中的轮仍用 low）`);
   const sc = words(change.when?.scenarios);
   const kw = words(change.when?.keywords);
   if (sc.length) parts.push(`题型 ${sc.map((s) => scenarioNames[s] ?? s).join('/')}`);
   if (kw.length) parts.push(`含关键词 ${kw.join('、')}`);
   const what = [change.kind === 'inject' ? '注入一段上下文' : '', change.depth ? `思考 ${change.depth}` : ''].filter(Boolean).join('，');
-  return `命中${parts.join(' 且 ') || '（未写条件）'}时：${what || '无改动'}`;
+  if (base && !parts.length) return `${base}所有题：${what || '无其他改动'}`;
+  return `${base}命中${parts.join(' 且 ') || '（未写条件）'}时：${what || '无改动'}`;
 }
 
 const SKILL_FIELDS = ['trigger', 'inputs', 'procedure', 'output', 'boundary'] as const;
