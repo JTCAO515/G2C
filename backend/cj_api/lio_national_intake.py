@@ -4,6 +4,7 @@ from dataclasses import dataclass,replace
 from datetime import date,timedelta
 from hashlib import sha256
 import json
+import logging
 import re
 import unicodedata
 
@@ -389,7 +390,7 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
     if observation['state']!='known':continue
     if source_key not in sources:raise InvalidInput('unstated planning event field')
     if part=='date':
-     if current_dates:_current_date_source(observation['value'],sources[source_key],turns,departure=source_key=='departure.date')
+     if current_dates:observation['value']=_current_date_value(observation['value'],sources[source_key],turns,departure=source_key=='departure.date')
      else:_date_source(observation['value'],sources[source_key],turns)
  start=None
  if canonical_start:
@@ -397,7 +398,7 @@ def parse(raw,turns,*,version=VERSION,current_dates=False):
   validate_fields({'arrival':dict(date=start,time=dict(state='missing'),timezone=dict(state='missing'),place=dict(state='missing'))},complete=True)
   if start['state']=='known':
    if 'start_date' not in sources:raise InvalidInput('original trip start source required')
-   if current_dates:_current_date_source(start['value'],sources['start_date'],turns)
+   if current_dates:start['value']=_current_date_value(start['value'],sources['start_date'],turns)
    else:_date_source(start['value'],sources['start_date'],turns)
    sources={**sources,'arrival.date':sources['start_date']}
  intent='discuss' if value['intent'] in ('plan','save') and NONPERSISTENT.search(turns[-1].text) else value['intent']
@@ -770,9 +771,41 @@ def _current_date_source(value,references,turns,*,departure=False):
     Month/day and holidays mean their next occurrence at the original question
     day. No unmentioned start, yearless today, or party size is supplied.
     """
-    expected=set()
+    if _current_date_expected(value,references,turns,departure=departure)[0]!={value}:
+        raise InvalidInput('date differs from original calendar notation')
+
+
+def _current_date_value(value,references,turns,*,departure=False):
+    """_current_date_source that keeps a year-only slip (#2510): the date the traveler's words mean, or a refusal.
+
+    Month/day without a year means its next occurrence. A model that wrote the same month and day one year
+    earlier (a day already past at the question, e.g. 1月4日 asked on 2026-12-08 written as 2026-01-04, or a
+    month/day already past this year) gets that next occurrence instead of refusing the whole plan. Anything
+    else that differs (another day, two dates, a past day the traveler's own words mean) is refused as before.
+    """
+    expected,days=_current_date_expected(value,references,turns,departure=departure)
+    if expected=={value}:return value
+    rolled=_year_slip(value,expected,days)
+    if rolled is None:raise InvalidInput('date differs from original calendar notation')
+    logging.getLogger('cj_usage.audit').info('LIO_DATE_YEAR_ROLLED departure=%s',departure)
+    return rolled
+
+
+def _year_slip(value,expected,days):
+    if len(expected)!=1 or not days:return None
+    try:meant=date.fromisoformat(next(iter(expected)));written=date.fromisoformat(value)
+    except (TypeError,ValueError):return None
+    asked=max(days)
+    if ((meant.month,meant.day)!=(written.month,written.day) or meant.year!=written.year+1
+            or not written<asked<=meant):return None
+    return meant.isoformat()
+
+
+def _current_date_expected(value,references,turns,*,departure=False):
+    expected=set();days=[]
     for reference in references:
         quote=reference['quote'];turn=turns[reference['source_index']]
+        days.append(turn.question_day)
         anchors=_current_date_anchors(quote,turn.question_day)
         if _WEEK_SOURCE.search(quote)is not None:
             for occurrence in re.finditer(re.escape(quote),turn.text):
@@ -809,7 +842,7 @@ def _current_date_source(value,references,turns,*,departure=False):
                 clause=re.split(separator,masked[:position])[-1]+re.split(separator,masked[position:])[0]
                 if _WEEK_NONASSERTION.search(clause):raise InvalidInput('nonaffirmative original calendar date')
                 if index==(len(anchors)-1 if departure else 0):expected.add(actual_day)
-    if expected!={value}:raise InvalidInput('date differs from original calendar notation')
+    return expected,days
 
 
 def _complete_date_anchor(text,start,end):
