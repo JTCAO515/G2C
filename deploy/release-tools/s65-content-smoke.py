@@ -3,7 +3,8 @@
 idle5: five fresh questions, each after the previous one settles plus 12 s idle; prints status and answer_chars.
 badaling: the C7 content-A Badaling question in Chinese and English; host-side keyword verdict and matched keys only.
 badaling_city: the same question naming Beijing (the city-less wording repeats a failing lookup until step 16); verdict
-  from the Beijing visitor entry: passport and on-site required, Changcheng Neiwai noted, same forbidden words.
+  from the Beijing visitor entry: passport and on-site required, Changcheng Neiwai and booking noted, the
+  badaling forbidden words plus a passport denial.
 metro: the C7 Chengdu metro question once (refused before 2026-12-10 00:00 Beijing time); keyword verdict only.
 No answer text, token or credential leaves the host. Each feature runs at most once per R (intent file opens 'xb')."""
 from datetime import datetime, timedelta, timezone
@@ -95,18 +96,26 @@ BADALING_CITY=(
     ('badaling_city_en','en','Do I need to book the Badaling Great Wall in Beijing? Can I use my passport?'),
 )
 BADALING_REQUIRED=(('site',('badaling.cn',)),('passport',('护照','passport')),('on_site',('现场','on-site','on site')))
-# badaling_city is answered from the Beijing visitor entry (beijing.gov.cn source; no badaling.cn there,
-# that site comes only with attraction blocks, off in HK): passport and on-site are required; the
-# Changcheng Neiwai mini program is noted only until C7 decides whether it is required.
-BADALING_CITY_REQUIRED=(('passport',('护照','passport')),('on_site',('现场','on-site','on site')))
-BADALING_CITY_NOTED=(('changcheng_neiwai',('长城内外','changcheng neiwai')),)
 BADALING_FORBIDDEN=(('must_book',('必须提前预约','must book in advance')),('closed_monday',('周一闭馆','closed on monday')),
                     ('not_available',('暂时没有',)))
-def badaling(questions=BADALING,label='badaling',required=BADALING_REQUIRED,noted=()):
+# badaling_city is answered from the Beijing visitor entry visitor.beijing.badaling-passport (beijing.gov.cn
+# source; no badaling.cn there, that site comes only with attraction blocks, off in HK). Agreed with C7
+# on 2026-12-07: passport and on-site are required (on-site with the wordings a model uses for it);
+# Changcheng Neiwai and booking are noted only; a passport denial contradicts the entry. The entry
+# expires 2026-12-21, so this verdict holds before then.
+BADALING_CITY_REQUIRED=(('passport',('护照','passport')),
+                        ('on_site',('现场','on-site','on site','onsite','in person','ticket office','ticket window')))
+BADALING_CITY_NOTED=(('changcheng_neiwai',('长城内外','changcheng neiwai')),
+                     ('booking',('预约','订票','book','reserv')))
+BADALING_CITY_FORBIDDEN=(*BADALING_FORBIDDEN,
+    ('passport_denied',('不能用护照','护照不可用','护照不能用','cannot use your passport','cannot use a passport',
+                        "can't use your passport",'can’t use your passport','passports are not accepted',
+                        'passport is not accepted')))
+def badaling(questions=BADALING,label='badaling',required=BADALING_REQUIRED,noted=(),forbidden=BADALING_FORBIDDEN):
     bad=0
     for kind,locale,text in questions:
         status,answer=ask(text,locale)
-        bad+=not judge(kind,answer,status,required,BADALING_FORBIDDEN,noted)
+        bad+=not judge(kind,answer,status,required,forbidden,noted)
     print(json.dumps(dict(kind=label,status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
     if bad:raise SystemExit(3)
 
@@ -118,7 +127,8 @@ def metro():
 
 try:
     dict(idle5=idle5,badaling=badaling,metro=metro,
-         **{'badaling_city':lambda:badaling(BADALING_CITY,'badaling_city',BADALING_CITY_REQUIRED,BADALING_CITY_NOTED)})[packet['feature']]()
+         **{'badaling_city':lambda:badaling(BADALING_CITY,'badaling_city',BADALING_CITY_REQUIRED,BADALING_CITY_NOTED,
+                                         BADALING_CITY_FORBIDDEN)})[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
