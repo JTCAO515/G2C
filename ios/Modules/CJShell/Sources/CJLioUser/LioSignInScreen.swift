@@ -18,10 +18,10 @@ enum LioNewSignInFeature {
     }
 }
 
-/// The sign-in channels shown as placeholders in build 58.
-enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
+/// The sign-in channels: placeholders in build 58; with formal sign-in on (#1883), only those the server lists.
+public enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
     case apple, google, email
-    var id: Self { self }
+    public var id: Self { self }
 
     /// Titles follow Apple's and Google's own button wording.
     func title(_ language: LioLanguage) -> String {
@@ -263,7 +263,9 @@ struct LioSignInPressStyle: ButtonStyle {
 struct LioSignInChannelButton: View {
     let channel: LioSignInChannel
     let language: LioLanguage
+    var placeholder = true
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
     @ScaledMetric(relativeTo: .body) private var height: CGFloat = 52
     @ScaledMetric(relativeTo: .body) private var logo: CGFloat = 19
     private let strokeWidth: CGFloat = 1
@@ -277,9 +279,9 @@ struct LioSignInChannelButton: View {
                 .accessibilityElement()
                 .accessibilityAddTraits(.isButton)
                 .accessibilityLabel(channel.title(language))
-                .accessibilityHint(language.text("Coming soon", "即将开放"))
+                .accessibilityHint(hint)
                 .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
-                .accessibilityAction { action() }
+                .accessibilityAction { if isEnabled { action() } }
         } else {
             drawn
         }
@@ -307,9 +309,12 @@ struct LioSignInChannelButton: View {
         }
         .buttonStyle(LioSignInPressStyle())
         .accessibilityLabel(channel.title(language))
-        .accessibilityHint(language.text("Coming soon", "即将开放"))
+        .accessibilityHint(hint)
         .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
     }
+
+    /// "Coming soon" only while the channels are placeholders; a working channel needs no hint (#1883).
+    private var hint: String { placeholder ? language.text("Coming soon", "即将开放") : "" }
 
     /// Google: Roboto Medium (its branding), scaled with Dynamic Type like the others. Everyone else: the system font.
     private var titleFont: Font {
@@ -386,6 +391,10 @@ struct LioSignInWelcome<Settings: View>: View {
     let notice: String?
     let settings: Settings
     let onInvite: () -> Void
+    /// Formal sign-in (#1883): the channels to show and what a tap does. nil keeps the placeholders.
+    var channels: [LioSignInChannel]? = nil
+    var onChannel: ((LioSignInChannel) -> Void)? = nil
+    var busy = false
     @State private var comingSoon: LioSignInChannel?
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -469,8 +478,11 @@ struct LioSignInWelcome<Settings: View>: View {
                 LioSignInMessage(text: notice, symbol: "info.circle", identifier: "lio.signin.status")
                     .padding(.bottom, LioTheme.Spacing.xxs)
             }
-            ForEach(LioSignInChannel.allCases) { channel in
-                LioSignInChannelButton(channel: channel, language: language) { comingSoon = channel }
+            ForEach(channels ?? LioSignInChannel.allCases) { channel in
+                LioSignInChannelButton(channel: channel, language: language, placeholder: onChannel == nil) {
+                    if let onChannel { onChannel(channel) } else { comingSoon = channel }
+                }
+                .disabled(busy)
             }
             HStack(spacing: LioTheme.Spacing.sm) {
                 rule

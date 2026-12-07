@@ -67,6 +67,7 @@
 <key>G2CSharedPlaceEnabled</key><string>$(G2C_SHARED_PLACE_ENABLED)</string>
 <key>G2CFaceToFaceEnabled</key><string>$(G2C_FACE_TO_FACE_ENABLED)</string>
 <key>G2CRemindersEnabled</key><string>$(G2C_REMINDERS_ENABLED)</string>
+<key>G2CFormalSignInEnabled</key><string>$(G2C_FORMAL_SIGNIN_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>
 <key>ITSAppUsesNonExemptEncryption</key><false/>
 <key>UISupportedInterfaceOrientations</key><array>

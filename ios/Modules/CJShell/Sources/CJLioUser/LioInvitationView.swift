@@ -19,8 +19,9 @@ public struct LioPortrait: View {
 
 public struct LioInvitationView<Settings: View>: View {
     private enum Consent: String, Identifiable {
-        case invite, continueAccount
+        case invite, continueAccount, apple, google, email
         var id: Self { self }
+        var channel: LioSignInChannel? { LioSignInChannel(rawValue: rawValue) }
     }
 
     private let language: LioLanguage
@@ -36,10 +37,18 @@ public struct LioInvitationView<Settings: View>: View {
     @State private var invalidFormat = false
     @ScaledMetric(relativeTo: .body) private var codeHeight = 44
     @State private var showingInvite = false
+    private let formal: LioFormalSignInActions?
+    @State private var formalMethods: [LioSignInChannel]?
+    @State private var formalBusy = false
+    @State private var formalFailure: LioFormalFailure?
+    @State private var showingEmail = false
+    @State private var formalCode: LioFormalCodeRequest?
 
     public init(language: LioLanguage, isBusy: Bool, notice: String?,
                 onInvite: @escaping (String) -> Void, onRestore: @escaping () -> Void,
+                formal: LioFormalSignInActions? = nil,
                 @ViewBuilder settings: () -> Settings) {
+        self.formal = formal
         self.language = language
         self.isBusy = isBusy
         self.notice = notice
@@ -59,8 +68,27 @@ public struct LioInvitationView<Settings: View>: View {
     /// #1891: the new first screen and internal test page. Same state, checks, consent and callbacks as below.
     private var newScreen: some View {
         NavigationStack {
-            LioSignInWelcome(language: language, notice: showingInvite ? nil : notice,
-                             settings: settings, onInvite: { showingInvite = true })
+            LioSignInWelcome(language: language, notice: showingInvite ? nil : welcomeNotice,
+                             settings: settings, onInvite: { showingInvite = true },
+                             channels: formal == nil ? nil : (formalMethods ?? []),
+                             onChannel: formal == nil ? nil : { channel in
+                                 formalFailure = nil
+                                 consent = Consent(rawValue: channel.rawValue)
+                             },
+                             busy: formal == nil ? false : (isBusy || formalBusy))  // off: buttons behave as before #1883
+                .task {
+                    // Formal sign-in (#1883): only the methods the server lists; none while it is off or unreachable.
+                    guard let formal, formalMethods == nil else { return }
+                    formalMethods = await formal.methods()
+                }
+                .navigationDestination(isPresented: $showingEmail) {
+                    if let formal {
+                        LioFormalEmailPage(language: language, actions: formal) { formalCode = $0 }
+                    }
+                }
+                .navigationDestination(item: $formalCode) { request in
+                    if let formal { LioFormalCodePage(language: language, request: request, actions: formal) }
+                }
                 .navigationDestination(isPresented: $showingInvite) {
                     LioInternalTestPage(language: language, isBusy: isBusy, notice: notice,
                                         invalidFormat: invalidFormat, code: $code, enteringCode: $enteringCode,
@@ -190,7 +218,7 @@ public struct LioInvitationView<Settings: View>: View {
                     .frame(minHeight: 44, alignment: .leading)
             }
             .buttonStyle(.bordered)
-            .disabled(isBusy || (action == .invite && code.isEmpty))
+            .disabled(isBusy || formalBusy || (action == .invite && code.isEmpty))
             .accessibilityIdentifier("demo.invite.signin")
             Button {
                 consent = nil
@@ -204,7 +232,7 @@ public struct LioInvitationView<Settings: View>: View {
     }
 
     private func agree(to action: Consent) {
-        guard consent == action, !isBusy else { return }
+        guard consent == action, !isBusy, !formalBusy else { return }
         consent = nil
         switch action {
         case .invite:
@@ -215,8 +243,24 @@ public struct LioInvitationView<Settings: View>: View {
         case .continueAccount:
             code = ""
             onRestore()
+        case .email:
+            showingEmail = true
+        case .apple, .google:
+            guard let formal, let channel = action.channel else { return }
+            formalBusy = true
+            Task {
+                let outcome = await formal.provider(channel)
+                formalBusy = false
+                switch outcome {
+                case .code(let request): formalCode = request  // 409: the email already holds an account
+                case .failed(let reason): formalFailure = reason
+                case .signedIn, .cancelled: break
+                }
+            }
         }
     }
+
+    private var welcomeNotice: String? { formalFailure?.message(language) ?? notice }
 }
 #endif
 
