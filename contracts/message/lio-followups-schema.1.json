@@ -18,6 +18,18 @@
         {
           "properties": {
             "parameters": {
+              "additionalProperties": false,
+              "maxProperties": 0,
+              "type": "object"
+            },
+            "tool": {
+              "const": "arrival"
+            }
+          }
+        },
+        {
+          "properties": {
+            "parameters": {
               "oneOf": [
                 {
                   "additionalProperties": false,
@@ -73,7 +85,8 @@
         "tool": {
           "enum": [
             "payment-guide",
-            "taxi"
+            "taxi",
+            "arrival"
           ]
         }
       },

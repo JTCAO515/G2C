@@ -44,16 +44,20 @@ _TRAVEL_WORDS = (
         r'西九龙|一地两检|广深港|(?:高铁|动车|火车).{0,12}(?:香港|过关|出境|入境|边检|口岸)|(?:香港).{0,12}(?:高铁|动车)'
         r'|west kowloon|co-?location|(?:high[- ]speed|bullet) (?:train|rail).{0,40}(?:hong ?kong|border|immigration)'
         r'|hong ?kong.{0,40}(?:high[- ]speed|bullet) (?:train|rail)', re.I)),
-    ('departure_tax_refund', re.compile(r'退税|tax[- ]?refund|vat refund|tax[- ]free shopping|refund (?:the|my)? ?tax', re.I)),
+    # "Tax Free" is the sign on a departure-refund shop; "duty-free" (免税) is a different scheme and is not matched.
+    ('departure_tax_refund', re.compile(r'退税|tax[- ]?refund|vat refund|\btax[- ]free\b|refund (?:the|my)? ?tax'
+                                        r'|departure (?:tax )?refund', re.I)),
     ('rail_luggage', re.compile(
-        r'(?:高铁|动车|火车|列车).{0,12}(?:行李|箱子|托运|携带|带多少|多重|公斤|千克)|(?:行李|箱子|托运).{0,12}(?:高铁|动车|火车|列车)'
-        r'|\b(?:luggage|baggage|suitcases?)\b.{0,40}\b(?:trains?|rail|railway)\b'
-        r'|\b(?:trains?|rail|railway)\b.{0,40}\b(?:luggage|baggage|suitcases?)\b', re.I)),
+        r'(?:高铁|动车|火车|列车)[^。？！?!]{0,20}(?:行李|箱子|托运|携带|带多少|多重|公斤|千克)'
+        r'|(?:行李|箱子|托运)[^。？！?!]{0,20}(?:高铁|动车|火车|列车)'
+        r'|\b(?:luggage|baggage|suitcases?)\b[^.?!]{0,80}\b(?:trains?|rail|railway)\b'
+        r'|\b(?:trains?|rail|railway)\b[^.?!]{0,80}\b(?:luggage|baggage|suitcases?)\b', re.I)),
     ('visa_free_stay_period', re.compile(
         r'(?:免签|过境).{0,15}(?:多久|几天|多少天|停留期|停留多|待多|天数|叠加|加起来|连续|延长|超期|怎么算)'
         r'|(?:停留|待|呆).{0,8}(?:多久|几天|多少天).{0,15}免签|240\s*小时|30\s*天免签'
         r'|visa[- ]free.{0,50}(?:how long|how many days|stay|combine|add up|back[- ]to[- ]back|extend|overstay)'
-        r'|(?:how long|how many days).{0,50}visa[- ]free|\b240[- ]hours?\b', re.I)),
+        r'|(?:how long|how many days).{0,50}visa[- ]free|\b240[- ]hours?\b'
+        r'|\b\d+\s*days?\b[^.?!]{0,40}\b(?:visa[- ]free|waiver)\b|\b(?:visa[- ]free|waiver)\b[^.?!]{0,40}\b\d+\s*days?\b', re.I)),
 )
 
 

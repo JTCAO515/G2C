@@ -239,12 +239,12 @@ struct LioTripChecklistTests {
         // On 10 Dec the 9 Dec visit is over: the task goes.
         list = LioTripChecklist(Self.everything(Self.at("2026-12-10 10:00")))
         #expect(!list.tasks.contains { $0.key == "booking.beijing.palace-museum.2026-12-09" })
-        // A rule past its 30-day review (checked 25 Nov) shows no numbers, only the official channel.
-        var later = Self.everything(Self.at("2026-12-26 10:00"))
-        later.profile = Self.profile(arrival: "2027-01-05")
-        later.plans = [Self.plan(start: "2027-01-05", days: [[("故宫博物院", "09:00")]])]
-        let stale = try #require(LioTripChecklist(later).tasks.first { $0.key == "booking.beijing.palace-museum.2027-01-05" })
-        #expect(stale.kind == .booking(ruleID: "beijing.palace-museum", visit: Self.day("2027-01-05"),
+        // A rule past its 30-day review (checked 7 Dec) shows no numbers, only the official channel.
+        var later = Self.everything(Self.at("2027-01-07 10:00"))
+        later.profile = Self.profile(arrival: "2027-01-15")
+        later.plans = [Self.plan(start: "2027-01-15", days: [[("故宫博物院", "09:00")]])]
+        let stale = try #require(LioTripChecklist(later).tasks.first { $0.key == "booking.beijing.palace-museum.2027-01-15" })
+        #expect(stale.kind == .booking(ruleID: "beijing.palace-museum", visit: Self.day("2027-01-15"),
                                        timing: .checkOfficial, reminderSet: false))
     }
 
@@ -254,7 +254,7 @@ struct LioTripChecklistTests {
         input.plans = [Self.plan(start: nil, days: [[("故宫", "09:00")]])]
         let task = try #require(LioTripChecklist(input).tasks.first { $0.key == "booking.beijing.palace-museum.undated" })
         #expect(task.kind == .booking(ruleID: "beijing.palace-museum", visit: nil, timing: .noVisitDay, reminderSet: false))
-        input.now = Self.at("2026-12-26 10:00")
+        input.now = Self.at("2027-01-07 10:00")
         let stale = try #require(LioTripChecklist(input).tasks.first { $0.key == "booking.beijing.palace-museum.undated" })
         #expect(stale.kind == .booking(ruleID: "beijing.palace-museum", visit: nil, timing: .checkOfficial, reminderSet: false))
     }

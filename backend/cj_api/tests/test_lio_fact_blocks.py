@@ -11,7 +11,7 @@ from cj_fact.attraction import load_rules
 from cj_fact.business import load_catalogue
 from cj_fact.policy import FactFailure
 
-TODAY = date(2026, 11, 26)
+TODAY = date(2026, 12, 7)
 ON = Switches(scene_packs={'travel': True, 'business': True}, cities={'business': {'guangzhou': True}},
               human_service=False, payments=False, medical=False)
 OFF = Switches(scene_packs={'travel': True, 'business': False}, cities={'business': {'guangzhou': False}},
@@ -26,7 +26,7 @@ class Attraction(unittest.TestCase):
                 found, = blocks.attraction_blocks(question, locale, today=TODAY)
                 self.assertEqual(found.key, 'beijing.palace-museum')
                 self.assertIn('https://ticket.dpm.org.cn/', found.text)
-                self.assertIn('Checked on 2026-11-26', found.text)
+                self.assertIn('Checked on 2026-12-07', found.text)
                 self.assertEqual(found.sources[0][2], 'https://ticket.dpm.org.cn/')  # the official channel comes first
 
     def test_landmark_mentions_and_unknown_places_get_nothing(self):
@@ -36,7 +36,7 @@ class Attraction(unittest.TestCase):
 
     def test_a_rule_past_its_review_date_is_left_out(self):
         doc = load_rules()
-        late = date.fromisoformat('2026-11-26').fromordinal(date(2026, 11, 26).toordinal() + doc['review_days'] + 1)
+        late = date.fromisoformat('2026-12-07').fromordinal(date(2026, 12, 7).toordinal() + doc['review_days'] + 1)
         self.assertEqual(blocks.attraction_blocks('故宫要不要预约？', 'zh', today=late), [])
 
     def test_every_reviewed_rule_renders_without_a_crash_or_a_null(self):
@@ -155,6 +155,15 @@ class Travel(unittest.TestCase):
             ('免签能待多久？', 'zh', 'travel.visa-free-stay-periods'),
             ('30天免签和240小时过境能叠加吗', 'zh', 'travel.visa-free-stay-periods'),
             ('How long can I stay visa-free, and can I add the 240-hour transit on top?', 'en', 'travel.visa-free-stay-periods'),
+            # Lab replay questions the first rules missed (12-07): a "Tax Free" sign, a waiver counted in days, and a
+            # train and its suitcases further apart than 40 characters in one sentence.
+            ("I've noticed 'Tax Free' signs in China. For a tourist departure refund, how much do I need to spend?",
+             'en', 'travel.departure-tax-refund'),
+            ('Could I stay until January 17 by counting 30 days from the second entry under the waiver?',
+             'en', 'travel.visa-free-stay-periods'),
+            ("I'm taking the cross-border high-speed train from Shenzhen to Hong Kong with two large suitcases. Can I check them in?",
+             'en', 'travel.rail-luggage'),
+            ('从广州南坐高铁去香港西九龙，大件行李能不能托运', 'zh', 'travel.rail-luggage'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
@@ -172,12 +181,16 @@ class Travel(unittest.TestCase):
     def test_other_questions_get_no_card(self):
         for question, locale in (('我需要签证吗？', 'zh'), ('Do I need a visa for China?', 'en'), ('故宫要不要预约？', 'zh'),
                                  ('高铁票怎么买', 'zh'), ('Where can I store luggage near the hiking trail?', 'en'),
-                                 ('成都有什么好吃的', 'zh'), ('你好', 'zh')):
+                                 ('成都有什么好吃的', 'zh'), ('你好', 'zh'),
+                                 # one sentence about a train and the next about luggage; duty-free (免税) is not a tax refund
+                                 ('I took the train yesterday. My luggage was lost at the hotel.', 'en'),
+                                 ('Can I get a refund for my train ticket at the airport?', 'en'), ('海南免税店怎么买', 'zh'),
+                                 ('Which hotel should I stay in for 3 days in Beijing?', 'en')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 
     def test_a_card_past_its_review_date_is_left_out(self):
-        self.assertEqual(self.keys('免签能待多久？', today=date(2026, 12, 21)), [])
+        self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 6)), [])
         self.assertEqual(self.keys('高铁行李能带多重？', today=date(2027, 1, 6)), [])
 
     def test_collect_adds_travel_cards_after_attraction_blocks_up_to_three(self):

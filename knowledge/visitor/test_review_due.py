@@ -94,7 +94,7 @@ class ReviewDueTests(unittest.TestCase):
         self.assertEqual(report["window_days"], 30)
         self.assertEqual(report["as_of"], "2026-12-07")
         self.assertEqual(report["entries"][0]["expires_on"], "2026-12-21")
-        self.assertEqual(report["entries"][-1]["expires_on"], "2026-12-26")
+        self.assertEqual(report["entries"][-1]["expires_on"], "2027-01-06")
 
 
 if __name__ == "__main__":
