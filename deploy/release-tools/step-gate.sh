@@ -28,7 +28,7 @@ tree=ast.parse(open(sys.argv[1]).read())
 for k,v in ast.literal_eval(value).items():print(v,k.replace(' ','_'))
 PY
 )
-[[ $(wc -l <<<"$LIST") -eq 9 ]] || { echo "S16 list must have 9 merges" >&2; exit 2; }
+[[ $(wc -l <<<"$LIST") -eq 10 ]] || { echo "S16 list must have 10 merges" >&2; exit 2; }
 git -C "$REPO" cat-file -e "$SOURCE^{commit}" || { echo "SOURCE $SOURCE not in $REPO (fetch first)" >&2; exit 2; }
 while read -r c name; do
   if [[ $c == "$CONTENT_B" ]]; then echo "CONTENT_B repeats $name" >&2; exit 2; fi

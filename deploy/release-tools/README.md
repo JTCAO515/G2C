@@ -84,7 +84,7 @@
 `deploy/hk/demo_schema.upgrade` 要求镜像的迁移正好是 `1..target`，库里是 `1..target-1`。所以**一个镜像只能带一个新迁移**，每升一级就单独发一次。
 
 - `step-release-program.py`：schema 发布程序，在香港运行，按红线送审后使用。现为第十六步版本：62 → 63，迁移 0063_formal_signin。每次发布要在程序里填好 `FROM`、`TARGET`、`ADDED_COLUMNS` 和本次迁移的预期。从 63 版起，`SOURCE`、`OLD`、`OLD_OPERATOR` 改由 gate 的 `source`、`previous_source`、`previous_operator_source` 给出：每个都必须是 40 位小写十六进制，新源不能等于后两个；每个镜像仍按 id 和 revision 标签核对。preflight 会把这三个值打印出来，执行人要和执行单逐字核对。
-  - 第十六步的源清单：程序常量 `SOURCE_CONTAINS` 就是 coord/reminders.md 12-16 那一行的 9 个合并（#2338 b61b19dc、#2442、#2445、#2434、#2450、#2454、#2457、#2460、#2440）。gate 的 `source_contains` 必须恰好是这 9 项再加 `content_b`（C7 内容 B 的合并，40 位十六进制，不能和清单重复），否则拒绝。preflight 打印 `content_b`。
+  - 第十六步的源清单：程序常量 `SOURCE_CONTAINS` 就是 coord/reminders.md 12-16 那一行的 10 个合并（#2338 b61b19dc、#2442、#2445、#2434、#2450、#2454、#2457、#2460、#2440、#2463 e9d66963）。gate 的 `source_contains` 必须恰好是这 10 项再加 `content_b`（C7 内容 B 的合并，40 位十六进制，不能和清单重复），否则拒绝。preflight 打印 `content_b`。
   - 新 operator 镜像里的 `0063_formal_signin.sql` 和它的 down 文件，sha256 必须等于程序写死的审过版本（`MIGRATION_SHA256`），在停服前只读核对。
 - 不带 `--apply` 是只读 preflight，期望输出 `STEPnn_PREFLIGHT_PASS`。
 - 带 `--apply` 才切换，期望输出 `STEPnn_CUTOVER_PASS`，同样不能重跑。
