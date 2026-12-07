@@ -320,40 +320,23 @@ _CLAUSE_HINT=re.compile(r'周[一二三四五六日天末]|星期|礼拜|周末|
                         r'today|tomorrow|weekend|next month|christmas|new year|end of month|tonight|dawn|'
                         r'monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|june|july|august|september|october|november|december|'
                         r'(?<!in )\border',re.I)
-# Only a question or a request makes a clause ask (Opus reviews of #2400). Strong forms always ask. Weak forms (question words
-# that also sit inside statements, and 想/打算/需要/建议/推荐 right before a booking verb) ask only when no third party (导游,
-# 师傅, 前台, guide...) is named before them in the clause: 「导游会告诉我们在哪里集合」「导游需要确认人数」 are statements. 什么
-# not before 的/都/也, 多少 not before a count word, none after 不管/无论/不论; a bare 要, `in order to` and `whether` never ask.
-_BOOKING_VERB=r'(?:预约|预订|预定|订|约|买|包车|跟团|参团|报名|付款|支付|接送|请|找|安排|确认)'
-_ASKING=re.compile(r'吗|？|\?|要不要|需不需要|用不用|能不能|可不可以|可以帮|帮我|请帮|麻烦(?:你|您)|该不该|'
+# Only an unmistakable question or request makes a clause ask (#2126 item 1; narrowed after four Opus reviews of #2400): a
+# question mark or 吗, a choice question (要不要, 能不能), or a request form glued to a booking verb (想预约, 订一下, 怎么买, 帮我订
+# with no 的/了/过 after it, and neither 会/已/是/可以 nor a person or business (朋友, 导游, 酒店...) before it). A question word or a request word anywhere else is left alone, so a statement such as 「导游会告诉我们在
+# 哪里集合」「门票是朋友帮我们订的」「接送需要提前确认」 keeps its item exactly as on main. Requests outside these forms
+# (「建议包车去长城」「告诉我怎么订」) are kept as on main too: the conservative side.
+_BOOK=r'(?:预约|预订|预定|订|买|包车|跟团|参团|报名)'
+_ASKING=re.compile(r'吗|？|\?|要不要|需不需要|用不用|能不能|可不可以|该不该|'
+                   r'(?:想|打算|需要)\s*(?:先|提前|去|再)?\s*(?:'+_BOOK+r'|(?:请|找)(?:个|一个|位|一位)?导游)|'
+                   r'(?:预约|预订|预定|订|买)一下|(?:怎么|如何|哪里|哪儿|在哪)\s*'+_BOOK+'|'
+                   r'(?<!会)(?<!已)(?<!都)(?<!也)(?<!是)(?<!以)(?<!能)(?<!友)(?<!游)(?<!店)(?<!台)(?<!社)(?<!司)(?<!事)(?<!傅)(?<!机)(?<!公)(?<!婆)(?<!人)(?<!他)(?<!她)帮我们?\s*(?:'+_BOOK+r'|安排|找|请)(?![^，,。；;！!\n]*[的了过])|'
                    r'^\s*(?:should|shall|do|does|can|could|would|will|is|are)\s+(?:i|we|you|they|it|there)\b|'
                    r'\b(?:help me|can you|could you|can i|can we|do i need|do we need|should i|should we)\b|'
                    r'\b(?:want to|wanna|would like to|need to|planning to|thinking of|please)\s+(?:book|reserve|buy|get|hire|order|arrange|join)\b',re.I)
-_WEAK_ASKING=re.compile(r'(?<!不管)(?<!无论)(?<!不论)(?:怎么|怎样|如何|是否|有没有|多少(?![张个位人])|哪里|哪儿|哪个|几点|什么(?![的都也]))|'
-                        r'(?:想|打算|需要|建议|推荐)\s*要?\s*(?:先|提前|去|再)?\s*'+_BOOKING_VERB+'|'+_BOOKING_VERB+r'\s*一下|'
-                        r'^\s*how to\b|\bplease\s+(?:recommend|suggest)\b|^\s*(?:recommend|suggest)\b',re.I)
-_THIRD=r'导游|师傅|司机|领队|讲解员|前台|酒店|旅行社|\bguide|\bdriver'
-_THIRD_PARTY=re.compile(_THIRD,re.I)
-# Third Opus review of #2400: a weak question word is also a statement when the third party after it states something
-# (「几点集合导游说了」), when the clause says someone knows or tells (「门票我们知道怎么取」; 「不知道」 still asks), when 都/也
-# follows within four characters (「门票哪个门都能进」), and in a heading `How to get in: ...`.
-_THIRD_STATES=re.compile(r'(?:由|听)?\s*(?:'+_THIRD+r')\s*(?:会|已经|已|说|告诉|决定|定|带|知道|安排|发)',re.I)
-_KNOWS=re.compile(r'(?<!不)(?:知道|清楚|晓得)|告诉')
-_EVEN=re.compile(r'.{0,4}?[都也]')
 
 
 def _asks(clause):
-    if _ASKING.search(clause):
-        return True
-    if _KNOWS.search(clause):
-        return False
-    for match in _WEAK_ASKING.finditer(clause):
-        after=clause[match.end():]
-        if (_THIRD_PARTY.search(clause[:match.start()]) or _THIRD_STATES.search(after) or _EVEN.match(after)
-                or (match.group().strip().casefold().startswith('how to') and re.search('[:：]',after))):
-            continue
-        return True
-    return False
+    return _ASKING.search(clause) is not None
 
 
 # Not at a colon: 「周六：故宫」 is one clause, the day heads the item's own words.
