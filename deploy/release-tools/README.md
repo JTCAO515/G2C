@@ -55,6 +55,7 @@
 | 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
 
 s55 之后按需跑 @88 冒烟：`s60-lio-smoke.py $R plan3|plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。
+第十五步起另有 `s65-content-smoke.py $R idle5|badaling|metro`（@88；idle5 发 5 条基线、每条回答完再空闲 12 秒；badaling、metro 只在主机上做关键词判定，只输出命中项；metro 在 2026-12-10 00:00 北京时间前直接拒绝），依赖同 s63。
 
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 
