@@ -13,6 +13,7 @@
 - `modes`：`rail`、`flight` 中的一到两个，不重复。大巴没有接口，App 只给静态指引。
 - `depart_period`（可选，[#1657](https://github.com/JTCAO515/G2C/issues/1657)）：火车按哪个出发时段查，`morning`、`midday`、`evening`，分别对应高德 `time` 参数 08:00、13:00、18:00；不传等于 `morning`。只影响火车，机票和 `links` 不变。换时段就是重新发一次请求，仍然只调一次高德、计一次火车额度。
   - 兼容：在 #1657 之前的服务端版本（含可能的回滚目标）不认识这个字段，带上它会整次 `400 invalid_request`。客户端选早上时不要带这个字段；选中午、晚上收到 `400` 时，按「暂时只能查早上」处理，不要当成请求写错。
+  - 服务端内部：API 和 worker 切换不同步的短时间里（新 API、旧 worker），中午、晚上的请求整次仍是 `200`，但 `rail.status = unavailable`；早上不受影响。发布时先换 worker 再换 API 可避开。
 - 未知字段、其他取值一律 `400 invalid_request`，并且不调用任何供应商。
 
 ## 响应
