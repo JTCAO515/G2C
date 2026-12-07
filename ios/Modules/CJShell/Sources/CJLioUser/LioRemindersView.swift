@@ -16,6 +16,8 @@ struct LioRemindersView: View {
     @State private var loaded = false
     @State private var result: LioReminderSync.Outcome?
     @State private var failed = false
+    /// The last `apply` started; the next one waits for it, so a slow permission prompt cannot finish after a newer choice.
+    @State private var pending: Task<Void, Never>?
     @Environment(\.scenePhase) private var scenePhase
     /// The passport country the signed-in account chose in Arrival Mode or Local Support. The trip profile reads only
     /// the device-wide key from before #1741, which is empty once an account has its own, so this wins when set.
@@ -47,10 +49,11 @@ struct LioRemindersView: View {
         .task {
             options = store.load()
             loaded = true
-            await apply()
+            schedule()
+            await pending?.value
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active, loaded { Task { await apply() } }
+            if phase == .active, loaded { schedule() }
         }
     }
 
@@ -158,8 +161,16 @@ struct LioRemindersView: View {
     private func binding<Value>(_ path: WritableKeyPath<LioReminderOptions, Value>) -> Binding<Value> {
         Binding(get: { options[keyPath: path] }, set: { value in
             options[keyPath: path] = value
-            Task { await apply() }
+            schedule()
         })
+    }
+
+    private func schedule() {
+        let previous = pending
+        pending = Task {
+            await previous?.value
+            await apply()
+        }
     }
 
     private func apply() async {
