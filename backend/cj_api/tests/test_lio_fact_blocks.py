@@ -155,6 +155,15 @@ class Travel(unittest.TestCase):
             ('免签能待多久？', 'zh', 'travel.visa-free-stay-periods'),
             ('30天免签和240小时过境能叠加吗', 'zh', 'travel.visa-free-stay-periods'),
             ('How long can I stay visa-free, and can I add the 240-hour transit on top?', 'en', 'travel.visa-free-stay-periods'),
+            # Lab replay questions the first rules missed (12-07): a "Tax Free" sign, a waiver counted in days, and a
+            # train and its suitcases further apart than 40 characters in one sentence.
+            ("I've noticed 'Tax Free' signs in China. For a tourist departure refund, how much do I need to spend?",
+             'en', 'travel.departure-tax-refund'),
+            ('Could I stay until January 17 by counting 30 days from the second entry under the waiver?',
+             'en', 'travel.visa-free-stay-periods'),
+            ("I'm taking the cross-border high-speed train from Shenzhen to Hong Kong with two large suitcases. Can I check them in?",
+             'en', 'travel.rail-luggage'),
+            ('从广州南坐高铁去香港西九龙，大件行李能不能托运', 'zh', 'travel.rail-luggage'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
@@ -172,7 +181,11 @@ class Travel(unittest.TestCase):
     def test_other_questions_get_no_card(self):
         for question, locale in (('我需要签证吗？', 'zh'), ('Do I need a visa for China?', 'en'), ('故宫要不要预约？', 'zh'),
                                  ('高铁票怎么买', 'zh'), ('Where can I store luggage near the hiking trail?', 'en'),
-                                 ('成都有什么好吃的', 'zh'), ('你好', 'zh')):
+                                 ('成都有什么好吃的', 'zh'), ('你好', 'zh'),
+                                 # one sentence about a train and the next about luggage; duty-free (免税) is not a tax refund
+                                 ('I took the train yesterday. My luggage was lost at the hotel.', 'en'),
+                                 ('Can I get a refund for my train ticket at the airport?', 'en'), ('海南免税店怎么买', 'zh'),
+                                 ('Which hotel should I stay in for 3 days in Beijing?', 'en')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 
