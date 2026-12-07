@@ -61,6 +61,12 @@ enum LioSharedPlace {
     }
 
     /// Shown under the search field when a share cannot be read.
+    /// Where to bias a search: the shared place, else the pickup, but only a point that lies in the chosen city.
+    static func searchBias(shared: LioTaxiPlace.Coordinate?, pickup: LioTaxiPlace.Coordinate?,
+                           city: LioTaxiCity) -> LioTaxiPlace.Coordinate? {
+        [shared, pickup].compactMap { $0 }.first { LioTaxiCity.nearest(to: $0) == city }
+    }
+
     static func unreadableNotice(_ source: Source, language: LioLanguage) -> String {
         language.text("This link doesn’t include the place’s name. Copy the name from the app you shared from, or type it here.",
                       "这条链接里没有地点名称。请从分享来的 App 里复制地点名，或直接输入。")
@@ -245,18 +251,28 @@ enum LioSharedPlace {
 extension LioTaxiCity {
     /// A supported city named in the text. Chinese addresses start with the city (广州市越秀区北京路 is in
     /// Guangzhou), English ones end with it (Beijing Road, Yuexiu, Guangzhou), so take the first Chinese match,
-    /// else the last English one.
+    /// else the last English one. A city name that is part of a street name (北京路, 成都北路, Nanjing Road)
+    /// names no city: many cities have such streets.
     static func named(in text: String) -> LioTaxiCity? {
-        func first(_ name: String, in text: String) -> String.Index? { text.range(of: name)?.lowerBound }
-        func last(_ name: String, in text: String) -> String.Index? {
-            text.range(of: name, options: .backwards)?.lowerBound
+        func isStreet(_ rest: Substring) -> Bool {
+            rest.range(of: #"^[东西南北中]?[路街道巷]"#, options: .regularExpression) != nil
+                || rest.range(of: #"^\s*(east |west |south |north |middle )?(road|rd\b|street|st\b|avenue|ave\b|lane)"#,
+                              options: [.regularExpression, .caseInsensitive]) != nil
         }
-        let chinese = allCases.compactMap { city in first(city.nameZH, in: text).map { (city, $0) } }
+        func cityMentions(of name: String, in text: String) -> [String.Index] {
+            var found: [String.Index] = [], from = text.startIndex
+            while let range = text.range(of: name, range: from..<text.endIndex) {
+                if !isStreet(text[range.upperBound...]) { found.append(range.lowerBound) }
+                from = range.upperBound
+            }
+            return found
+        }
+        let chinese = allCases.compactMap { city in cityMentions(of: city.nameZH, in: text).first.map { (city, $0) } }
         if let earliest = chinese.min(by: { $0.1 < $1.1 }) { return earliest.0 }
         let lowered = text.lowercased()
         let english = allCases.compactMap { city -> (LioTaxiCity, String.Index)? in
             let names = [city.nameEN.lowercased(), city.nameEN.lowercased().replacingOccurrences(of: "'", with: "")]
-            return names.compactMap { last($0, in: lowered) }.max().map { (city, $0) }
+            return names.compactMap { cityMentions(of: $0, in: lowered).last }.max().map { (city, $0) }
         }
         return english.max(by: { $0.1 < $1.1 })?.0
     }

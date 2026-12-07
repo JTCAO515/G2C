@@ -564,8 +564,7 @@ private struct LioTaxiPlacePicker: View {
         case nil:
             break
         }
-        // Bias results towards the shared place, else the pickup, only when it lies in the chosen city.
-        let bias = [place, near].compactMap { $0 }.first { LioTaxiCity.nearest(to: $0) == target }
+        let bias = LioSharedPlace.searchBias(shared: place, pickup: near, city: target)
         let value = LioTaxiSearchQuery(text: query, city: target, near: bias, english: language == .english)
         guard !value.text.isEmpty, !isSearching else { return }
         submittedQuery = value

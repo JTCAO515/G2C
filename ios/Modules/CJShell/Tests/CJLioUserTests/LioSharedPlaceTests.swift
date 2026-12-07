@@ -113,6 +113,26 @@ struct LioSharedPlaceTests {
         #expect(LioTaxiCity.named(in: "Nowhere Street") == nil)
     }
 
+    @Test func streetsNamedAfterCitiesAreNotCities() throws {
+        #expect(LioTaxiCity.named(in: "北京路步行街") == nil)
+        #expect(LioTaxiCity.named(in: "北京路步行街 广州") == .guangzhou)
+        #expect(LioTaxiCity.named(in: "上海市黄浦区成都北路1号") == .shanghai)
+        #expect(LioTaxiCity.named(in: "重庆南路 上海") == .shanghai)
+        #expect(LioTaxiCity.named(in: "Beijing Road East, Yuexiu") == nil)
+        #expect(LioTaxiCity.named(in: "Chengdu Rd, Shanghai") == .shanghai)
+        let place = try place("【大众点评】北京路步行街，地址：越秀区北京路，人均¥50 https://m.dianping.com/shopshare/k1")
+        #expect(place.city == nil)
+    }
+
+    @Test func searchBiasKeepsOnlyPointsInTheChosenCity() {
+        let bund = LioTaxiPlace.Coordinate(latitude: 31.2417, longitude: 121.4903, referenceSystem: .gcj02)
+        let palace = LioTaxiPlace.Coordinate(latitude: 39.9163, longitude: 116.3971, referenceSystem: .gcj02)
+        #expect(LioSharedPlace.searchBias(shared: bund, pickup: palace, city: .shanghai) == bund)
+        #expect(LioSharedPlace.searchBias(shared: bund, pickup: palace, city: .beijing) == palace)
+        #expect(LioSharedPlace.searchBias(shared: nil, pickup: palace, city: .beijing) == palace)
+        #expect(LioSharedPlace.searchBias(shared: bund, pickup: nil, city: .chengdu) == nil)
+    }
+
     @Test func linksStopAtChinesePunctuation() {
         let links = LioSharedPlace.links(in: "看这里 http://xhslink.com/a/AbC123，复制本条信息")
         #expect(links.map(\.absoluteString) == ["http://xhslink.com/a/AbC123"])
