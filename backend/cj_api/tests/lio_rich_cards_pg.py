@@ -77,4 +77,7 @@ def main():
     print('PASS ZH3/EN3 six actual signed rich saves -> receipt-bound native Card3; two late withdrawals remain zero-write; fixture suppliers only, full host/timeline factory/G6 UNRUN',flush=True)
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    # #2360: the writer fixture plans through the old preview hook; select that
+    # host explicitly (as lio_rich_component_pg.py does for rich_selection_pg.py).
+    with writer.preview_host():main()
