@@ -44,6 +44,12 @@ enum LioSignInChannel: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
+/// #1934: the sign-in buttons follow the providers' own rules. Google: Roboto Medium title, 10 pt between the "G" and
+/// the title. Apple: its own system button (HIG, LioAppleIDButton), not a drawn copy.
+enum LioSignInChannelLayout {
+    static let googleGap: CGFloat = 10
+}
+
 /// #1934: the spoken name of the sign-in pages' back button, in the App language (not the device language).
 enum LioSignInBack {
     static func label(_ language: LioLanguage) -> String { language.text("Back", "返回") }
@@ -263,11 +269,31 @@ struct LioSignInChannelButton: View {
     private let strokeWidth: CGFloat = 1
 
     var body: some View {
+        if channel == .apple {
+            // #1934: Apple's own button (HIG, Sign in with Apple). Its title follows the device language; the spoken
+            // name below follows the App language.
+            LioAppleIDButton(height: height, action: action)
+                .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
+                .accessibilityElement()
+                .accessibilityAddTraits(.isButton)
+                .accessibilityLabel(channel.title(language))
+                .accessibilityHint(language.text("Coming soon", "即将开放"))
+                .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
+                .accessibilityAction { action() }
+        } else {
+            drawn
+        }
+    }
+
+    /// Google's branding: 10 pt between the "G" and the title (#1934).
+    private var gap: CGFloat { channel == .google ? LioSignInChannelLayout.googleGap : LioTheme.Spacing.xs }
+
+    private var drawn: some View {
         Button(action: action) {
-            HStack(spacing: LioTheme.Spacing.xs) {
+            HStack(spacing: gap) {
                 mark
                 Text(channel.title(language))
-                    .font(.body.weight(.semibold))
+                    .font(titleFont)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -285,10 +311,18 @@ struct LioSignInChannelButton: View {
         .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
     }
 
+    /// Google: Roboto Medium (its branding), scaled with Dynamic Type like the others. Everyone else: the system font.
+    private var titleFont: Font {
+        if channel == .google, LioSignInFont.available {
+            return .custom(LioSignInFont.googleTitle, size: 17, relativeTo: .body)
+        }
+        return .body.weight(.semibold)
+    }
+
     @ViewBuilder private var mark: some View {
         switch channel {
         case .apple:
-            Image(systemName: "apple.logo").font(.system(size: logo, weight: .medium)).accessibilityHidden(true)
+            EmptyView()  // Apple's own button draws its logo (LioAppleIDButton)
         case .google:
             Image("GoogleG", bundle: .module).resizable().scaledToFit()
                 .frame(width: logo, height: logo).accessibilityHidden(true)
