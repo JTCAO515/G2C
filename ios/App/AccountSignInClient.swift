@@ -1,0 +1,238 @@
+#if G2C_DEMO_BETA && os(iOS)
+import AuthenticationServices
+import Foundation
+import Security
+import UIKit
+import CJShell
+import CJSession
+import CJLioUser
+
+private final class AccountSignInRedirectBlocker: NSObject, URLSessionTaskDelegate, Sendable {
+    nonisolated func urlSession(_ session: URLSession, task: URLSessionTask,
+                                willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
+                                completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+        completionHandler(nil)
+    }
+}
+
+/// Formal sign-in, App side (#1883 P4, ACCOUNT-SIGNIN@1). Talks only to the Beta origin, to Apple through the system
+/// sheet, and to Google's fixed authorization and token endpoints. Keeps nothing but the final session, which it
+/// hands to the account host exactly like an invitation sign-in (same Keychain slot, same renewal).
+@MainActor
+final class AccountSignInClient: NSObject {
+    /// Google iOS OAuth client ID (public, not a secret). Empty until JT creates the iOS client (#1883): Google stays
+    /// hidden even if the server lists it.
+    static let googleClientID = ""
+
+    private let accounts: DevelopmentAccountHost
+    private let language: @MainActor () -> LioLanguage
+    private var apple: AppleAuthorization?
+    private var web: ASWebAuthenticationSession?
+
+    init(accounts: DevelopmentAccountHost, language: @escaping @MainActor () -> LioLanguage) {
+        self.accounts = accounts
+        self.language = language
+    }
+
+    var actions: LioFormalSignInActions {
+        LioFormalSignInActions(methods: { [weak self] in await self?.methods() ?? [] },
+                               provider: { [weak self] in await self?.provider($0) ?? .cancelled },
+                               email: { [weak self] in await self?.email($0) ?? .cancelled },
+                               code: { [weak self] in await self?.code($0, $1) ?? .cancelled })
+    }
+
+    // MARK: Steps
+
+    private func methods() async -> [LioSignInChannel] {
+        guard let (body, http) = try? await read(AccountSignIn.optionsRequest()),
+              let listed = try? AccountSignIn.verifyOptions(body, status: http.statusCode, contentType: contentType(http)) else {
+            return []
+        }
+        return listed.compactMap { method in
+            if method == .google && Self.googleClientID.isEmpty { return nil }
+            return LioSignInChannel(rawValue: method.rawValue)
+        }
+    }
+
+    private func provider(_ channel: LioSignInChannel) async -> LioFormalOutcome {
+        guard let method = AccountSignIn.Method(rawValue: channel.rawValue), method != .email else { return .cancelled }
+        do {
+            let (body, http) = try await read(AccountSignIn.nonceRequest(method))
+            let nonce = try AccountSignIn.verifyNonce(body, status: http.statusCode, contentType: contentType(http))
+            let token = method == .apple ? try await appleToken(nonce) : try await googleToken(nonce)
+            return try await finish(AccountSignIn.tokenSessionRequest(method: method, nonce: nonce, idToken: token), email: nil)
+        } catch {
+            return outcome(error, email: nil, provider: method)
+        }
+    }
+
+    private func email(_ address: String) async -> LioFormalOutcome {
+        do {
+            let request = try AccountSignIn.challengeRequest(email: address, language: language() == .chinese ? "zh" : "en")
+            let (body, http) = try await read(request)
+            let challenge = try AccountSignIn.verifyChallenge(body, status: http.statusCode, contentType: contentType(http))
+            return .code(LioFormalCodeRequest(challenge: challenge.id, link: false, email: address))
+        } catch AccountSignIn.Failure.invalidInput {
+            return .failed(.invalidEmail)
+        } catch {
+            return outcome(error, email: address, provider: nil)
+        }
+    }
+
+    private func code(_ request: LioFormalCodeRequest, _ digits: String) async -> LioFormalOutcome {
+        do {
+            let session = try AccountSignIn.codeSessionRequest(link: request.link,
+                challenge: .init(id: request.challenge, expiresAt: ""), code: digits)
+            return try await finish(session, email: request.email)
+        } catch AccountSignIn.Failure.invalidInput {
+            return .failed(.invalidCode)
+        } catch {
+            return outcome(error, email: request.email, provider: nil)
+        }
+    }
+
+    /// The session request; a grant goes to the account host, a 409 becomes a link-code page.
+    private func finish(_ request: URLRequest, email: String?) async throws -> LioFormalOutcome {
+        let (body, http) = try await read(request)
+        let grant = try AccountSignIn.verifySession(body, status: http.statusCode, contentType: contentType(http), now: Date())
+        try Task.checkCancellation()
+        let material = try SessionMaterial(trustedSDKBytes: JSONEncoder().encode(DemoInviteSession.lio(grant: grant)))
+        accounts.signIn { material }
+        return .signedIn
+    }
+
+    private func outcome(_ error: any Error, email: String?, provider: AccountSignIn.Method?) -> LioFormalOutcome {
+        switch error {
+        case AccountSignIn.Failure.linkRequired(let challenge):
+            return .code(LioFormalCodeRequest(challenge: challenge.id, link: true, email: nil))
+        case AccountSignIn.Failure.cancelled, is CancellationError: return .cancelled
+        case AccountSignIn.Failure.denied: return .failed(.denied)
+        case AccountSignIn.Failure.notOpen: return .failed(.notOpen)
+        case AccountSignIn.Failure.invalidInput: return .failed(.denied)
+        case GoogleUnreachable.network: return .failed(.providerUnreachable)
+        default: return .failed(.unavailable)
+        }
+    }
+
+    // MARK: Apple
+
+    private func appleToken(_ nonce: AccountSignIn.Nonce) async throws -> String {
+        let request = ASAuthorizationAppleIDProvider().createRequest()
+        request.requestedScopes = [.email]
+        request.nonce = nonce.forProvider
+        let authorization = AppleAuthorization()
+        apple = authorization
+        defer { apple = nil }
+        return try await authorization.run(request)
+    }
+
+    // MARK: Google
+
+    private enum GoogleUnreachable: Error { case network }
+
+    private func googleToken(_ nonce: AccountSignIn.Nonce) async throws -> String {
+        let client = Self.googleClientID
+        let attempt = try GoogleAuthorization.attempt(clientID: client, nonce: nonce) { count in
+            var bytes = [UInt8](repeating: 0, count: count)
+            guard SecRandomCopyBytes(kSecRandomDefault, count, &bytes) == errSecSuccess else { return Data() }
+            return Data(bytes)
+        }
+        guard attempt.verifier.count == 43, attempt.state.count == 22 else { throw AccountSignIn.Failure.unavailable }
+        let callback: URL = try await withCheckedThrowingContinuation { continuation in
+            let session = ASWebAuthenticationSession(url: attempt.url, callbackURLScheme: attempt.callbackScheme) { url, error in
+                if let url { continuation.resume(returning: url) }
+                else if (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin {
+                    continuation.resume(throwing: AccountSignIn.Failure.cancelled)
+                } else { continuation.resume(throwing: GoogleUnreachable.network) }
+            }
+            session.prefersEphemeralWebBrowserSession = true
+            session.presentationContextProvider = self
+            web = session
+            if !session.start() { continuation.resume(throwing: GoogleUnreachable.network) }
+        }
+        web = nil
+        let code = try GoogleAuthorization.code(from: callback, attempt: attempt)
+        let exchange = GoogleAuthorization.tokenRequest(code: code, clientID: client, attempt: attempt)
+        let answer: (Data, HTTPURLResponse)
+        do { answer = try await read(exchange) } catch { throw GoogleUnreachable.network }
+        return try GoogleAuthorization.idToken(answer.0, status: answer.1.statusCode)
+    }
+
+    // MARK: HTTP
+
+    private func contentType(_ http: HTTPURLResponse) -> String? { http.value(forHTTPHeaderField: "Content-Type") }
+
+    private func read(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpCookieStorage = nil
+        configuration.urlCache = nil
+        configuration.urlCredentialStorage = nil
+        configuration.timeoutIntervalForRequest = 15
+        configuration.timeoutIntervalForResource = 25
+        let session = URLSession(configuration: configuration, delegate: AccountSignInRedirectBlocker(), delegateQueue: nil)
+        defer { session.invalidateAndCancel() }
+        let (stream, response) = try await session.bytes(for: request)
+        guard let http = response as? HTTPURLResponse, http.url == request.url else { throw AccountSignIn.Failure.invalidResponse }
+        var body = Data()
+        for try await byte in stream {
+            guard body.count < AccountSignIn.maximumAnswer else { throw AccountSignIn.Failure.invalidResponse }
+            body.append(byte)
+        }
+        return (body, http)
+    }
+}
+
+extension AccountSignInClient: ASWebAuthenticationPresentationContextProviding {
+    nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        MainActor.assumeIsolated { AccountSignInClient.keyWindow() }
+    }
+
+    static func keyWindow() -> UIWindow {
+        UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows).first(where: \.isKeyWindow) ?? UIWindow()
+    }
+}
+
+/// One Sign in with Apple sheet. Only the identity token is used; the authorization code is dropped (Apple token
+/// revocation at account deletion is #2408).
+@MainActor
+private final class AppleAuthorization: NSObject, ASAuthorizationControllerDelegate,
+                                        ASAuthorizationControllerPresentationContextProviding {
+    private var continuation: CheckedContinuation<String, any Error>?
+
+    func run(_ request: ASAuthorizationAppleIDRequest) async throws -> String {
+        try await withCheckedThrowingContinuation { continuation in
+            self.continuation = continuation
+            let controller = ASAuthorizationController(authorizationRequests: [request])
+            controller.delegate = self
+            controller.presentationContextProvider = self
+            controller.performRequests()
+        }
+    }
+
+    nonisolated func authorizationController(controller: ASAuthorizationController,
+                                             didCompleteWithAuthorization authorization: ASAuthorization) {
+        let token = (authorization.credential as? ASAuthorizationAppleIDCredential)?.identityToken
+            .flatMap { String(data: $0, encoding: .utf8) }
+        MainActor.assumeIsolated {
+            if let token { finish(.success(token)) } else { finish(.failure(AccountSignIn.Failure.unavailable)) }
+        }
+    }
+
+    nonisolated func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: any Error) {
+        let cancelled = (error as? ASAuthorizationError)?.code == .canceled
+        MainActor.assumeIsolated {
+            finish(.failure(cancelled ? AccountSignIn.Failure.cancelled : AccountSignIn.Failure.unavailable))
+        }
+    }
+
+    nonisolated func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+        MainActor.assumeIsolated { AccountSignInClient.keyWindow() }
+    }
+
+    private func finish(_ result: Result<String, any Error>) {
+        continuation?.resume(with: result)
+        continuation = nil
+    }
+}
+#endif
