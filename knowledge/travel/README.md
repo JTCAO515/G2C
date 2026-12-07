@@ -12,7 +12,7 @@ Lab ①（#2435）：Lab 实测跨境、入境类问题的低分题缺的是事�
 | `cross_border_rail_immigration` | `travel.xwk-co-location` 西九龙一地两检 | 坐高铁去香港在哪里过关；West Kowloon immigration |
 | `departure_tax_refund` | `travel.departure-tax-refund` 离境退税（起退 200 元、同店同日、90 天） | 离境退税最低买多少；tax refund when leaving |
 | `rail_luggage` | `travel.rail-luggage` 高铁行李 | 高铁行李能带多重；suitcases on the train |
-| `visa_free_stay_period` | `travel.visa-free-stay-periods` 免签停留期各自计算、不叠加 | 免签能待多久；30 天和 240 小时能不能叠加 |
+| `visa_free_stay_period` | `travel.visa-free-stay-periods` 免签停留期各自计算（官方没有写可以相加） | 免签能待多久；30 天和 240 小时能不能叠加 |
 
 只问「要不要签证」「我能不能免签」不会命中免签卡：这张卡只讲停留期怎么算，不判断谁有资格。
 

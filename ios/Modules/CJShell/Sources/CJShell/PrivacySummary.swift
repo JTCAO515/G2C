@@ -1,7 +1,7 @@
 import Foundation
 
 /// #1880: the in-app privacy summary, aligned with the Go2China Privacy Policy 1.0 published on 2026-12-01;
-/// DeepSeek added for policy 1.1 (#2356, effective 2026-12-18; #2299 plan A).
+/// DeepSeek added for policy 1.1 (#2356, effective 2026-12-07; #2299 plan A).
 /// Wording approved by the coordinator under JT's pre-authorisation (2026-11-26). Location wording follows the system
 /// permission only, because the in-app location consent (`G2CLocationConsentEnabled`) is off in build 58.
 public enum PrivacySummary {
