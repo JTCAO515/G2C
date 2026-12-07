@@ -6,6 +6,7 @@ from asyncio import to_thread
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
+from pathlib import Path
 from typing import cast
 from urllib.parse import parse_qsl, urlencode
 from uuid import UUID
@@ -18,7 +19,7 @@ from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import case_pages, operations_pages, pages, queue_pages
+from . import beta_user_pages, beta_users, case_pages, operations_pages, pages, queue_pages
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .cases import CaseWorkspace, workbench_audit
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
@@ -132,6 +133,7 @@ def evaluation_sample(item: QueueItem, review: Review) -> dict:
 def create_app(
     auth: Auth, *, port: int = 8443, queue: QueueStore | None = None, proxy: ProxyEntry | None = None,
     cases: CaseWorkspace | None = None, operations: OperationsSource | None = None,
+    beta_snapshot: Path | None = None,
 ) -> FastAPI:
     host = proxy.host if proxy else f"127.0.0.1:{port}"
     origin = f"https://{host}"
@@ -224,6 +226,55 @@ def create_app(
     @app.get("/admin/accounts")
     def accounts(request: Request) -> Response:
         return pages.accounts_page(*auth.inspect_accounts(session_token(request)))
+
+    def beta_page(session: Session, *, state: str = "", invalid_batch: bool = False) -> Response:
+        snapshot = None
+        if beta_snapshot is not None:
+            try:
+                snapshot = beta_users.read_snapshot(beta_snapshot)
+            except (OSError, ValueError):
+                pass
+        return beta_user_pages.user_management(
+            session, snapshot, state=state, configured=beta_snapshot is not None,
+            now=datetime.fromtimestamp(auth.clock(), UTC), invalid_batch=invalid_batch,
+        )
+
+    @app.get("/admin/beta-users")
+    def beta_users_page(request: Request) -> Response:
+        with auth.store.locked():
+            session = auth.require_session(session_token(request), role=Role.ADMIN)
+            auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.VIEW, session.username))
+        state = request.query_params.get("state", "")
+        if state and state not in beta_user_pages.STATES:
+            raise HTTPException(400, "绑定状态无效。")
+        return beta_page(session, state=state)
+
+    @app.post("/admin/beta-users/intake")
+    async def beta_intake(request: Request) -> Response:
+        fields = await read_form(request, origin, ("emails", "csrf"))
+
+        def intake() -> Response:
+            with auth.store.locked():
+                session = auth.require_session(session_token(request), role=Role.ADMIN, csrf=fields["csrf"])
+                if beta_snapshot is None:
+                    raise HTTPException(503, "外测名单配置尚未接入。")
+                from cj_auth.beta_roster import BATCH_VERSION, EnrollmentBatch
+
+                try:
+                    emails = tuple(line.strip() for line in fields["emails"].splitlines() if line.strip())
+                    batch = EnrollmentBatch(version=BATCH_VERSION, emails=emails)
+                except ValueError:
+                    auth.store.append_audit(AuditEvent(
+                        auth.clock(), AuditAction.EXPORT, session.username, result=AuditResult.DENIED))
+                else:
+                    auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.EXPORT, session.username))
+                    return JSONResponse(
+                        batch.model_dump(mode="json"),
+                        headers={"Content-Disposition": 'attachment; filename="go2china-beta-enrollment.json"'},
+                    )
+            return beta_page(session, invalid_batch=True)
+
+        return await to_thread(intake)
 
     async def change_account(
         request: Request, names: tuple[str, ...], action: Callable[[dict[str, str]], AccountAction],

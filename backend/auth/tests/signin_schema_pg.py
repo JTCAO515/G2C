@@ -15,6 +15,7 @@ import time
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import migrate  # noqa: E402
 from cj_auth.signin_cleanup import SigninIdentityHook, purge_expired  # noqa: E402
@@ -23,6 +24,7 @@ from cj_cleanup.core import digest, encode  # noqa: E402
 from cj_cleanup.hooks_v1_1 import Selection  # noqa: E402
 from cj_cleanup.registry import freeze  # noqa: E402
 from cj_cleanup.store import Store  # noqa: E402
+from deploy.hk.beta_users import read_snapshot  # noqa: E402
 
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 TABLES = ('cj_signin_pool', 'cj_signin_identity', 'cj_signin_challenge', 'cj_signin_revocation')
@@ -157,6 +159,18 @@ def main(config):
         assert conn.execute('SELECT last_signin_at FROM cj_signin_identity WHERE identity_digest=%s', (apple,)).fetchone()[0] >= before
     print('PASS identities: bind only to a bound pool account; (provider, digest) single owner (a verified email too); '
           'one per provider per account; only last_signin_at advances (clock, never back); worker cannot delete')
+
+    with owner() as conn:
+        conn.execute('SET TRANSACTION READ ONLY')
+        snapshot = read_snapshot(conn)
+        bound, unbound = snapshot.users
+        assert (bound.subject, bound.state, bound.providers) == (
+            'm4-synthetic-demo-000000000001', 'bound', ('apple', 'email'))
+        assert bound.bound_at is not None and bound.last_signin_at is not None
+        assert (unbound.state, unbound.providers) == ('unbound', ())
+        projected = snapshot.model_dump_json()
+        assert apple not in projected and email not in projected and invited not in projected
+    print('PASS external beta snapshot: actual PG bindings, excludes invitation accounts and identity digests')
 
     # 6. Challenges: shapes, 10-minute bound, attempts +1 up to 5, consumed once, never after expiry.
     nonce, code, link = cid(), cid(), cid()

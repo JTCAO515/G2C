@@ -19,6 +19,7 @@ from jt.synthetic import generate_demo_dataset
 from .__main__ import bootstrap_admin
 from .app import HEALTH_HOST, ProxyEntry, create_app
 from .auth import AccessDenied, Auth, InvalidAccount
+from .beta_users import SNAPSHOT_FILE
 from .cases import CaseWorkspace
 from .postgres import DATABASE_VARIABLE, PostgresStore, migrate
 
@@ -80,7 +81,10 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
     demo = generate_demo_dataset()
     store.seed(demo.signals)
     cases = CaseWorkspace(demo.workflow, tuple(execution.case.case_id for execution in demo.cases))
-    app = create_app(auth, queue=store, proxy=ProxyEntry(host, store.check_ready), cases=cases)
+    beta_path = Path(value) if (value := os.environ.get(SNAPSHOT_FILE)) else None
+    if beta_path is not None and not beta_path.is_absolute():
+        raise RuntimeError("workbench beta snapshot path must be absolute")
+    app = create_app(auth, queue=store, proxy=ProxyEntry(host, store.check_ready), cases=cases, beta_snapshot=beta_path)
     config = uvicorn.Config(app, proxy_headers=False, access_log=False, server_header=False)
     with private_listener(path) as listener:
         server = uvicorn.Server(config)
