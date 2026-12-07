@@ -51,26 +51,28 @@ enum LioToolCatalog {
 
     static let groupsByTool: [LioTool: Group] = [
         .taxi: .transit, .metro: .transit, .transport: .transit, .returnHotel: .transit, .roadbook: .transit,
+        .reminders: .transit,
         .hotels: .eatStay, .arrival: .eatStay, .eatPlay: .eatStay, .nearby: .eatStay, .menuOrder: .eatStay,
         .attractionBooking: .eatStay,
-        .translation: .talkPay, .showCards: .talkPay, .money: .talkPay, .payment: .talkPay, .currency: .talkPay,
+        .translation: .talkPay, .faceToFace: .talkPay, .showCards: .talkPay, .money: .talkPay, .payment: .talkPay, .currency: .talkPay,
         .convenience: .help, .localSupport: .help
     ]
 
     /// The pictogram key of one tool's own badge ("Useful right now"). It names what the tool is for, which is finer
     /// than its group: the payment guide keeps the card pictogram although it sits under "Talk & pay".
     static let badgeKeyByTool: [LioTool: Character] = [
-        .taxi: "行", .metro: "行", .transport: "行", .returnHotel: "行", .roadbook: "行",
+        .taxi: "行", .metro: "行", .transport: "行", .returnHotel: "行", .roadbook: "行", .reminders: "行",
         .hotels: "住", .arrival: "住",
         .eatPlay: "食", .nearby: "食", .menuOrder: "食", .attractionBooking: "食",
-        .translation: "话", .showCards: "话",
+        .translation: "话", .faceToFace: "话", .showCards: "话",
         .money: "钱", .payment: "钱", .currency: "钱",
         .convenience: "急", .localSupport: "急"
     ]
 
-    /// The tools that have no card of their own on the plain grid but get one in the grouped layout (#2311): Local
-    /// Support, so "Help" holds more than one card. It is reached from SOS as before.
-    static let groupedOnlyCards: [LioTool] = [.localSupport]
+    /// The tools that have no card of their own on the plain grid but get one in the grouped layout: Local Support
+    /// (#2311), so "Help" holds more than one card and it stays reachable from SOS as before; and Back to Hotel
+    /// (#2348, JT 2026-12-03), which closes "Getting around" instead of being found only through suggestions.
+    static let groupedOnlyCards: [LioTool] = [.returnHotel, .localSupport]
 
     /// The cards of the grouped layout: the grid's cards, then each `groupedOnlyCards` tool this build can open.
     static func groupedCards(_ cards: [LioTool], visible: [LioTool]) -> [LioTool] {

@@ -150,10 +150,120 @@ def explicit_pilot_preferences(text, slots, *, max_entries):
     return tuple(found)
 
 
+# #2065: a turn that mixes one preference with a request ("我不吃辣，帮我规划北京三天行程") used to yield nothing, because
+# every statement had to be a preference. Such a turn now counts only when it is built from a closed set of clause kinds
+# (review b5a207ef: a blacklist of bad words let reported speech, "别记", translation and self-correction through):
+#   - the preference: a first-person statement of the slot that begins with 我 or I (`_stated_value`); no bare value,
+#     no subjectless "prefers …" / "no spicy food", no budget figure without 我;
+#   - optionally, right before it, a lone "记住" / "remember" clause;
+#   - other first-person statements of any slot (they must not conflict with this slot's value);
+#   - plain requests that the closed `_REQUEST` grammar consumes entirely (帮我规划北京三天行程, 成都有什么好吃的,
+#     plan Hangzhou for two days, any tips for Beijing), and greetings or thanks on their own (`_SMALL_TALK`).
+# Any other clause (他说, 比如, 别记, 用英文怎么说, 说错了, 对吧, 我是回民, 这一次预算有限 …) voids the mixed rule. The
+# forms and the sensitive gate are unchanged and still cover the whole turn.
+_CLAUSE = re.compile(r'((?:[^，,；;。！!？?\n.]|\.(?![\s]|$))+)((?:[，,；;。！!？?\n]|\.(?=\s|$)|\s)*)')
+_QUESTION_END = re.compile(r'(?:吗|呢|么|嘛)\s*$')
+_FIRST_PERSON = re.compile(r"(?:我(?!们)|I(?:'m|’m)?\s)", re.IGNORECASE)
+_REMEMBER_ALONE = re.compile(r'(?:(?:请(?:帮我)?)?记住|(?:please )?remember(?: that)?)', re.IGNORECASE)
+# A plain request clause is one that a small closed grammar consumes entirely (review 61a3c947: matching a travel word
+# anywhere and blacklisting the rest let translation, role-play and health errands back in under new words). Only a
+# connective, a polite helper, a planning verb, a well-known destination, a time word, a duration and a trip noun may
+# appear; anything else ("按这个设定", "日文表达", "术后恢复期的", "for this character", "for my knee") is not a plain
+# request and voids the mixed rule. A destination outside `_CITY` only costs a missed "记住" button.
+_CITY = (r'(?:西双版纳|哈尔滨|张家界|景德镇|九寨沟|北京|上海|广州|深圳|成都|重庆|杭州|西安|南京|苏州|武汉|长沙|厦门|青岛|'
+         r'桂林|昆明|大理|丽江|三亚|海口|天津|沈阳|大连|济南|郑州|洛阳|合肥|黄山|南昌|福州|泉州|贵阳|南宁|拉萨|兰州|敦煌|'
+         r'西宁|太原|平遥|承德|扬州|无锡|宁波|绍兴|乌镇|阳朔|香港|澳门|珠海|潮州|乐山|婺源)')
+_CITY_EN = (r'(?:xishuangbanna|zhangjiajie|jingdezhen|jiuzhaigou|guangzhou|huangshan|hong kong|zhengzhou|chongqing|'
+            r'dunhuang|nanchang|shanghai|yangzhou|shenyang|hangzhou|chaozhou|shaoxing|changsha|quanzhou|shenzhen|'
+            r'yangshuo|nanjing|luoyang|harbin|pingyao|kunming|beijing|nanning|chengdu|lanzhou|qingdao|chengde|lijiang|'
+            r'tianjin|taiyuan|guiyang|wuzhen|ningbo|guilin|fuzhou|leshan|xiamen|xining|suzhou|wuyuan|haikou|dalian|'
+            r'zhuhai|sanya|macau|macao|hefei|jinan|wuhan|xi\'?an|wuxi|dali|lhasa)')
+_NUMBER = r'(?:[0-9]+|[一二三四五六七八九十两]+)'
+_DURATION = rf'(?:{_NUMBER}\s*[天日](?:{_NUMBER}\s*[晚夜])?|{_NUMBER}\s*晚)'
+_WHEN = r'(?:下(?:个)?(?:周|月|星期)(?:末)?|明天|后天|周末|月底|月初|国庆|五一|春节)'
+_TRIP_NOUN = (r'(?:行程|路线|攻略|计划|安排|旅行|旅游|日游|游|玩法|景点|美食|好吃的|好玩的|小吃|餐厅|饭店|馆子|'
+              r'酒店|住宿|住处|民宿)')
+_ZH_TAIL = rf'(?:{_WHEN})?(?:{_CITY})?(?:玩|逛)?(?:{_DURATION})?(?:的)?(?:{_TRIP_NOUN})?'
+_EN_DURATION = r'(?:[0-9]+|one|two|three|four|five|six|seven|a couple of|a few) (?:days?|nights?)|a weekend'
+_EN_TAIL = (rf'(?: (?:me|us))?(?: (?:a|an|some|the))?(?: {_EN_DURATION}| [0-9]+[- ]day)?'
+            r'(?: (?:trip|itinerary|plan|route|day trip|restaurants?|hotels?|food|places|things to do|sights|'
+            r'attractions))?'
+            rf'(?: (?:(?:to|for|in|around) )?{_CITY_EN})?(?: (?:for|in) (?:{_EN_DURATION}))?(?: for (?:me|us))?')
+_REQUEST = re.compile(
+    r'(?:所以|那|那么|然后|另外|顺便)?\s*(?:'
+    rf'(?:请|麻烦|能不能|能否|可以|可不可以|你能)?\s*(?:帮我们?|给我们?|帮忙|替我们?)?\s*'
+    rf'(?:规划|安排|推荐|介绍|看看|看一下|找|查|排|设计|做|出)(?:一下|一个|个|一份|份|几个|几家|一些)?{_ZH_TAIL}|'
+    rf'(?:我们?)?{_WHEN}?(?:想|打算|准备|计划|要)?(?:去|来|到|在){_CITY}(?:玩|逛|待|住)?(?:{_DURATION})?(?:的)?'
+    rf'(?:{_TRIP_NOUN}|怎么(?:玩|安排|走))?|'
+    rf'(?:我们?)?(?:第一次|头一次)来{_CITY}|'
+    rf'{_CITY}?(?:{_DURATION})?(?:有什么|有哪些|有啥)(?:好吃的|好玩的|推荐|景点|美食|小吃)?|'
+    rf'(?:{_CITY}(?:到{_CITY})?)?怎么(?:去|走|玩|逛|安排)|{_CITY}(?:玩几天|玩多久)|'
+    rf'{_CITY}?(?:{_WHEN}|晚上|中午|早上|早餐|午饭|晚饭)?(?:吃什么|吃啥|玩什么|玩啥|去哪(?:儿|里)?(?:玩)?)|'
+    rf'{_WHEN}?{_CITY}(?:{_DURATION})?(?:的)?(?:{_TRIP_NOUN})?'
+    r')'
+    r'|(?:so |and |then |also )?(?:'
+    r'(?:please |pls |can you |could you |would you )?'
+    r'(?:plan|recommend|suggest|find|book|arrange|organi[sz]e|help (?:me |us )?(?:plan|find|book|arrange)|'
+    rf'make (?:a |me a |us a )?(?:plan|itinerary|schedule)(?: for)?){_EN_TAIL}|'
+    rf'(?:any )?(?:tips|ideas|suggestions|recommendations)(?: for {_CITY_EN})?|'
+    rf'what (?:should (?:i|we)|to|can (?:i|we)) (?:do|see|eat|visit)(?: in {_CITY_EN})?(?: for (?:{_EN_DURATION}))?|'
+    rf'where (?:should (?:i|we)|to|can (?:i|we)) (?:go|eat|stay)(?: in {_CITY_EN})?(?: for (?:{_EN_DURATION}))?|'
+    rf'how (?:do (?:i|we)|to|can (?:i|we)) get to {_CITY_EN}(?: from {_CITY_EN})?|'
+    rf'(?:i\'?m|we\'?re|i am|we are) (?:going|heading|travel(?:l)?ing) to {_CITY_EN}'
+    rf'(?: (?:next week|next month|tomorrow|this weekend))?(?: for (?:{_EN_DURATION}))?|'
+    rf'{_CITY_EN}(?: (?:for|in) (?:{_EN_DURATION}))?'
+    r')', re.IGNORECASE)
+_SMALL_TALK = re.compile(r'(?:你好|您好|嗨|哈喽|谢谢|多谢|lio|hi|hello|hey|thanks|thank you)[啊呀呢哦~～]*', re.IGNORECASE)
+
+
+def _request(clause):
+    return _REQUEST.fullmatch(re.sub(r'\s+', ' ', clause.strip()).rstrip('.。!！~～')) is not None
+
+
+def _stated_value(form, clause):
+    """The slot value of a first-person statement clause that begins with 我 or I ("我不吃辣", "I prefer luxury
+    hotels", "记住我喜欢川菜"), else None. A bare value ("豪华酒店") is a statement only when it is the whole turn (the
+    old rule); inside a mixed turn it may be a question's topic ("豪华酒店，三晚多少钱"), so it never counts here."""
+    text = _REMEMBER.sub('', clause.strip())
+    if _FIRST_PERSON.match(text) is None:
+        return None
+    if form.fullmatch(_TRAVEL_QUALIFIER.sub('', text.rstrip('.。!！'))) is None:
+        return None
+    return _value(form, clause)
+
+
+def _stated_any(clause):
+    return any(_stated_value(form, clause) is not None for form in _FORMS.values())
+
+
+def _mixed_values(form, original):
+    """Values of the slot stated in a mixed turn, or None when any clause is not one of the allowed kinds."""
+    clauses = [(clause, end) for clause, end in _CLAUSE.findall(original) if clause.strip()]
+    values = set()
+    for index, (clause, end) in enumerate(clauses):
+        asked = '?' in end or '？' in end or _QUESTION_END.search(clause) is not None
+        value = _stated_value(form, clause)
+        if value is not None:
+            if asked:
+                return None
+            values.add(value)
+        elif _stated_any(clause):
+            if asked:
+                return None
+        elif _REMEMBER_ALONE.fullmatch(clause.strip()):
+            if index + 1 >= len(clauses) or _stated_value(form, clauses[index + 1][0]) is None:
+                return None
+        elif _SMALL_TALK.fullmatch(clause.strip()):
+            continue
+        elif not _request(clause):
+            return None
+    return values or None
+
+
 def supported_preference(entry, original):
-    """Accept only a supported value stated in the complete original turn."""
+    """Accept only a supported value stated in the original turn (whole-turn rule or mixed-turn rule, #2065)."""
     # Relaxing this rule (or `_FORMS` / `_statements` / `_value`) must change `lio_memory_gate` in the same PR: the
-    # extraction gate skips a turn only because no statement here can match a form (`test_lio_memory_gate.Writable`).
+    # extraction gate skips a turn only because no form can match anywhere in it (`test_lio_memory_gate.Writable`).
     if sensitive(original) or sensitive(entry.text) or any(sensitive(evidence.quote) for evidence in entry.evidence):
         return False
     form = _FORMS.get(entry.slot)
@@ -164,6 +274,9 @@ def supported_preference(entry, original):
         return False
     statements = _statements(original)
     values = {_value(form, statement) for statement in statements} - {None}
-    return (values == {value}
+    if (values == {value}
             and all(any(_value(allowed, statement) is not None for allowed in _FORMS.values())
-                    for statement in statements))
+                    for statement in statements)):
+        return True
+    # #2065 mixed turn: every stated value of this slot agrees with the entry (its quotes were checked above).
+    return _mixed_values(form, original) == {value}

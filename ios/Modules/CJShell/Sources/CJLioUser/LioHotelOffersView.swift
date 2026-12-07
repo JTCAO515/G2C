@@ -373,7 +373,9 @@ struct LioHotelOffersView: View {
             if pending == request { phase = .idle }
         } catch {
             guard pending == request else { return }
-            phase = .failed((error as? LioHotelFailure ?? .unavailable).message(language), .init(failure: error))
+            let message = LioToolOffline.matches(error) ? LioToolOffline.message(language)
+                : (error as? LioHotelFailure ?? .unavailable).message(language)
+            phase = .failed(message, .init(failure: error))
         }
         if pending == request { pending = nil }
     }

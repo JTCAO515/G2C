@@ -21,8 +21,8 @@
       "advance_booking_days": null,
       "advance_booking_rule": null
     },
-    "checked_on": "2026-11-16",
-    "expires_on": "2026-12-16",
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06",
     "id": "visitor.v3.holiday.official-channel",
     "topic": "seasonal_holiday",
     "text_zh": "计划假期出游，可从中国政府网英文版相应年度页面查询官方假期安排；场馆开放和预约仍查该馆公告。本查询指引不替场馆判断普通周末、补班日或连休中的某日是否触发法定假日例外。",
@@ -54,8 +54,8 @@
       "advance_booking_days": null,
       "advance_booking_rule": null
     },
-    "checked_on": "2026-11-16",
-    "expires_on": "2026-12-16",
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06",
     "id": "visitor.v3.seasonal-transport.official-channel",
     "topic": "seasonal_holiday",
     "text_zh": "遇到雨雪、大风、大雾等季节性出行问题，可从交通运输部的预警提示栏目查询相关公路气象和交通信息，再核目的地与场馆公告。本条只提供查询渠道，不把历史预警当作你出发当天的天气或通行结论。",
@@ -86,8 +86,8 @@
       "advance_booking_days": null,
       "advance_booking_rule": null
     },
-    "checked_on": "2026-11-16",
-    "expires_on": "2026-12-16",
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06",
     "id": "visitor.v3.visa-free.official-channel",
     "topic": "visa_entry",
     "text_zh": "免签问题请到国家移民管理局官网的政策解读栏目查询官方说明，并向主管机关确认个人适用情况；本条不概括资格条件。",
@@ -118,8 +118,8 @@
       "advance_booking_days": null,
       "advance_booking_rule": null
     },
-    "checked_on": "2026-11-16",
-    "expires_on": "2026-12-16",
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06",
     "id": "visitor.v3.entry.official-channel",
     "topic": "visa_entry",
     "text_zh": "入境要求请通过国家移民管理局官方入口查询，并向主管机关确认；本条不判断你是否可以入境，也不列停留期限或材料清单。",

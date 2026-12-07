@@ -403,6 +403,14 @@ struct LioRoadbookView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
             }
+            // #1592: the same line the PDF carries.
+            if LioAttractionBookingFeature.enabledInBuild,
+               let line = LioAttractionBookingRule.roadbookLine(for: stop.place, language: language, on: .now) {
+                Label(line, systemImage: "ticket")
+                    .font(.subheadline)
+                    .foregroundStyle(LioTheme.vermilion)
+                    .accessibilityIdentifier("lio.roadbook.booking.\(stop.id)")
+            }
             if let detail = book.details[stop.id] {
                 detailSection(detail, stopID: stop.id)
             }

@@ -24,9 +24,14 @@ from .lio_calendar import needs_projection
 from .lio_plan import LioPlanPublisher
 from .needs_publisher import NeedsDraftPublisher
 from .rich_adjustment import check_needs, retained_evidence, recheck_retained
+from .rich_replan import replan_evidence, replan_view
 
-def protected_records(capture, current, checks):
-    """Code projection of actual NEEDS/current Trip, never model source records."""
+def protected_records(capture, current, checks, *, replan=False):
+    """Code projection of actual NEEDS/current Trip, never model source records.
+
+    replan (#2422): a plan-now on the selected pipeline protects only the current
+    Trip's kept items (rich_replan.kept); every other current item is replaced.
+    """
     snapshot, _ = capture.records()
     retained = None
     if current is not None:
@@ -35,6 +40,12 @@ def protected_records(capture, current, checks):
             retained = calendar_validation_view(retained)
         elif retained['content_version'] != 'structured.3':
             raise SourceRejected('current_trip', 'legacy calendar conversion requires its explicit source bridge')
+        if replan:
+            retained = replan_view(retained)
+            if not retained['items']:
+                # Nothing of the traveler's own is kept: only NEEDS fixed items are
+                # protected, exactly as for a plan without a current Trip.
+                retained = None
     if retained is None and not snapshot.fields.get('fixed_items'):
         return []
     model = dict(version=FIRST_PLAN if retained is None else REPLAN_DELTA, items=[], proposed_subjects={})
@@ -64,6 +75,8 @@ def protected_records(capture, current, checks):
 class LioRichPublisher(LioPlanPublisher):
     content_version = 'structured.4'
     publication_policy = 'LIO-rich-pipeline.1'
+    # #2422: whether a plan-now on a saved Trip keeps only the traveler's own items.
+    replaces_unkept = False
     plan_source_version = 'TRIP-RICH-PLAN-SOURCE.1'
 
     def __init__(self, original, confirmation, source, check_lio_original, code_checks):
@@ -84,8 +97,12 @@ class LioRichPublisher(LioPlanPublisher):
         rich, _, _ = self._conditional_source(binding, capture, checks, document)
         return rich
 
+    def _replans(self, current, adjustment):
+        return self.replaces_unkept and current is not None and adjustment is None
+
     def _conditional_source(self, binding, capture, checks, document, *, adjusted_item=None):
         current = self.source.contexts[binding]
+        replan = self._replans(current, adjusted_item)
         previous_records, originals = (), ()
         provider_records = capture.provider_records
         with self.source.message_context.hold_for_effect(binding) as message, \
@@ -95,7 +112,11 @@ class LioRichPublisher(LioPlanPublisher):
                 retained, previous_records, originals = retained_evidence(
                     current, document, adjusted_item, provider_records, message)
                 provider_records = [*provider_records, *retained]
-        protected = protected_records(capture, current, checks.checks)
+            elif replan:
+                retained, previous_records, originals = replan_evidence(
+                    current, document, provider_records, message)
+                provider_records = [*provider_records, *retained]
+        protected = protected_records(capture, current, checks.checks, replan=replan)
         if adjusted_item is not None:
             protected = [record for record in protected if not (
                 (record['provider'], record['kind']) == ('trip', 'retained_item')
@@ -136,8 +157,11 @@ class LioRichPublisher(LioPlanPublisher):
         expected = None if context is None else TripHead.from_trip(context.trip)
         self.require_lio(binding, original, expected)
         historical_records, historical_originals = (), ()
+        replan = self._replans(context, adjustment)
         if adjustment is None:
-            rich = self.conditional_source(binding, capture, checks, document)
+            self.source.check(binding, capture)
+            rich, historical_records, historical_originals = self._conditional_source(
+                binding, capture, checks, document)
         else:
             rich, historical_records, historical_originals = self._adjustment_source(
                 binding, original, capture, checks, document, adjustment)
@@ -166,6 +190,8 @@ class LioRichPublisher(LioPlanPublisher):
         if adjustment is not None:
             basis['scoped_adjustment'] = adjustment.basis()
             basis['prior_trip_evidence'] = historical_records
+        elif replan:
+            basis['prior_trip_evidence'] = historical_records
         raw_basis = packed(basis)
         if len(raw_basis) > self.source.max_bytes:
             raise DraftRejected('rich retained source exceeds original byte bound')
@@ -176,6 +202,7 @@ class LioRichPublisher(LioPlanPublisher):
                 check(document)
                 if adjustment is not None:
                     self._require_adjustment(binding, original, adjustment)
+                if adjustment is not None or replan:
                     recheck_retained(message, historical_originals)
                 before_publish(check_trip=check_trip)  # Actual Trip eligibility, then original deadline last.
             token = self._rich_plan.set((binding, capture, raw_basis))

@@ -127,6 +127,14 @@ extension LioAttractionBookingRule {
         }
     }
 
+    /// #1592: the line a roadbook stop and its PDF show for a sight we have a rule for; nil for any other place.
+    /// The wording is `summary`'s, which gives no numbers once a rule is due for review.
+    static func roadbookLine(for place: LioRichItinerary.Place, language: LioLanguage, on date: Date) -> String? {
+        match(nameZH: place.nameZH, nameEN: place.nameEN).map {
+            language.text("Booking: ", "预约：") + $0.summary(language, on: date)
+        }
+    }
+
     /// Exact name or alias match only, so a café next to a museum does not inherit its rules.
     /// The Chinese name is tried first: it is usually the more specific of the two.
     static func match(nameZH: String, nameEN: String) -> LioAttractionBookingRule? {
@@ -149,6 +157,14 @@ extension LioAttractionBookingRule {
 enum LioAttractionBookingFeature {
     static let infoKey = "G2CAttractionBookingEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+
+    /// For places that are not a route to the tool, such as the roadbook's stops and PDF (#1592).
+    static var enabledInBuild: Bool {
+        #if DEBUG
+        if previewRequested { return true }
+        #endif
+        return enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: infoKey))
+    }
 
     #if DEBUG
     /// Debug builds show the card with `--lio-attraction-booking-preview`, whatever the build flag says.

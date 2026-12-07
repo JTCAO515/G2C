@@ -20,6 +20,8 @@ struct LioLocalSupportView: View {
     private let directory: LocalSupportDirectory?
     private let compactEmergencyCards: Bool
     @Environment(\.lioLocalSupportDraft) private var draftStorage
+    /// #1260: "Where am I?" uses the Nearby relay's reverse lookup.
+    @Environment(\.lioNearbyService) private var nearbyService
 
     init(language: LioLanguage, directory: LocalSupportDirectory? = try? LocalSupportDirectory.bundled(),
          compactEmergencyCards: Bool = false) {
@@ -88,6 +90,9 @@ struct LioLocalSupportView: View {
         VStack(alignment: .leading, spacing: 10) {
             heading(language.text("Show and find help", "出示与求助"))
             helpCard
+            if LioLocalAddressFeature.enabledInBuild, let nearbyService {
+                whereAmI(nearbyService)
+            }
             NavigationLink {
                 LioConsulateDirectoryView(language: language)
             } label: {
@@ -134,6 +139,20 @@ struct LioLocalSupportView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("lio.support.help-card")
+    }
+
+    private func whereAmI(_ service: LioNearbyService) -> some View {
+        NavigationLink {
+            LioLocalAddressView(language: language) {
+                await LioLocalAddressResult.lookup(position: { try await service.currentLocation().coordinate },
+                                                   reverse: service.reverse)
+            }
+        } label: {
+            linkCard(language.text("Where Am I?", "我在哪"), symbol: "location",
+                     detail: language.text("Your current address in Chinese", "当前位置的中文地址"))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("lio.support.where-am-i")
     }
 
     private func linkCard(_ title: String, symbol: String, detail: String) -> some View {

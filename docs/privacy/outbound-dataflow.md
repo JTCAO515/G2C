@@ -19,7 +19,7 @@
 | # | 供应商 | 方式 | 主机 | 触发 | 发出的个人信息类别 | 代码依据 |
 |---|---|---|---|---|---|---|
 | 1 | 阿里云百炼 DashScope | 服务端 API | `dashscope.aliyuncs.com`（北京） | Lio 对话/规划/记忆抽取（开关 `CJ_MODEL_PROVIDER=deepseek` 打开时，流式档 STREAM@2 的回答改发第 1e 行 DeepSeek） | 原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py:325-345, 570-600`；`backend/cj_api/real_services.py:658` |
-| 1e | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299 方案 A）：Lio 回答的流式档 STREAM@2 工具轮（Demo 名单账号的 Lio 回答）；意图收集、行程稿、探索、讨论预览、记忆等结构化调用仍只发第 1 行百炼 | 同第 1 行的 Lio 对话部分：原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`MeteredDashScopeProvider.invoke`）；`backend/cj_api/real_services.py`（`from_environment`） |
+| 1e | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299 方案 A）：Lio 回答的流式档 STREAM@2 工具轮（Demo 名单账号的 Lio 回答）；意图收集、行程稿、探索、讨论预览、记忆等结构化调用仍只发第 1 行百炼 | 同第 1 行的 Lio 对话部分：原文（对话）、行程内容、POI、日期、已记住的记忆（回答输入里的 `Stored memory data` 段；`CJ_LIO_MEMORY_GUARD=on` 时滤掉健康、宗教条目） | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`MeteredDashScopeProvider.invoke`）；`backend/cj_api/real_services.py`（`from_environment`）；`backend/agent/cj_agent/worker.py`（`_memory_messages`） |
 | 1a | 同上 | 服务端 API | 同上 + `dashscope-result-bj.oss-cn-beijing.aliyuncs.com`（TTS 结果下载） | 翻译插件（文字/语音/图片/TTS） | 原文、媒体（语音、照片，已去 EXIF） | `backend/cj_api/translation.py:30, 47-49, 304-421` |
 | 1b | 同上 | 服务端 API | 同上 | 点餐（OCR + 解释） | 媒体（菜单照片）、OCR 文字 | `backend/cj_api/lio_menu.py:298-330` |
 | 1c | 同上 | 服务端 API | 同上 | 路书 | 无（公开地点名/营业时间/地铁站） | `backend/cj_api/lio_roadbook.py:255-258, 343-380` |
@@ -35,7 +35,7 @@
 | 9 | 阿里云 OSS 香港 | 服务端 SDK | `oss-cn-hongkong-internal.aliyuncs.com`，桶 `g2c-beta-backup` | 每日备份/恢复 | **整库导出**（全部用户数据），SSE-AES256，未见客户端加密 | `deploy/hk/oss_backup.py:12-75` |
 | 10 | GitHub | 服务端只读 API；Actions runner 探测 | `api.github.com`；runner → `api-beta.go2china.space/health/*` | 发布门禁；可用性监测 | 无 | `deploy/hk/application_release.py:213`；`deploy/hk/readiness_monitor.py` |
 | 11 | Let's Encrypt | Caddy ACME | `acme-v02.api.letsencrypt.org` | 证书 | 无（域名） | `deploy/hk/Caddyfile:10-11` |
-| 12 | Docker / Debian 软件源 | 构建期下载 | `download.docker.com`、`deb.debian.org` | 主机准备/镜像构建 | 无 | `deploy/hk/host-prepare.sh:31, 41`；`deploy/Dockerfile:2` |
+| 12 | Docker / Debian 软件源 | 构建期下载 | `download.docker.com`、`deb.debian.org` | 主机准备/镜像构建 | 无 | `deploy/hk/host-prepare.sh:34, 44`；`deploy/Dockerfile:2` |
 | 13 | 高德 iOS 地图 SDK | App SDK（仅 DEBUG + `G2C_AMAP_LOCAL`） | SDK 自定（未核实） | 行程地图「同意并加载高德地图」 | 可视区域、设备/网络信息（闭源，未核实）；不取定位 | `ios/Modules/CJShell/Sources/CJShell/AMapRecordedPlaceMap.swift:1-45` |
 | 14 | Apple MapKit / Apple 地图 | 系统框架 + 链接跳转 | `maps.apple.com` 及系统地图服务 | 行程/路线/附近地图；导航 | 可视区域；POI 坐标（导航终点）；附近地图显示用户位置（系统本地，未核实是否上报） | `LioNearbyView.swift:157-165, 401-415`；`LioLocalSupportView.swift:340-358` |
 | 15 | 高德地图 App | 深链 | `iosamap://path`、`iosamap://poi` | 附近/地铁导航 | POI 坐标或站名（不含当前位置） | `LioNearbyView.swift:404-407`；`LioMetroMap.swift:314-316` |
@@ -229,7 +229,7 @@
    - 标识：请求体无用户/设备/邮箱/手机号；JSON-RPC `id` 固定为 1（`didi_mcp.py:47-48`）。
    - 日期时间：无。
 4. 鉴权：MCP Key 放在 URL 查询串 `?key=`（服务端环境变量 `DIDI_MCP_KEY`，`deploy/hk/taxi_runtime.py:15, 44`）；异常处理刻意不外泄 endpoint（`didi_mcp.py:93-95`）。App 不持有。
-5. 记录：`PluginCalls` SQLite 表 `plugin_call(day, owner=sha256(issuer,subject), operation, used)`，只计次数（`backend/cj_api/plugin_tools.py:33-56`）；日志仅 `ALERT didi_key_rejected`（`taxi_tools.py:74`）。英译结果进程内缓存 `ENGLISH_CACHE_CAPACITY=4096`，键为（中文名, 中文地址）（`taxi_tools.py:265, 280-298`）。App 端在本地保存「最近使用地点」（`LioTaxiRecentPlaces(directory:)`，`LioTaxiEntry.swift:28`）——只记录用户选的目的地，不含当前位置（见附录 C1 第 5 点）。storage-registry：无条目。
+5. 记录：`PluginCalls` SQLite 表 `plugin_call(day, owner=sha256(issuer,subject), operation, used)`，只计次数（`backend/cj_api/plugin_tools.py:33-56`）；日志仅 `ALERT didi_key_rejected tool=<滴滴工具名> via=<http_401|http_403|rpc>`（`taxi_tools.py:77-79`，#2314；不含密钥、坐标或用户标识）。英译结果进程内缓存 `ENGLISH_CACHE_CAPACITY=4096`，键为（中文名, 中文地址）（`taxi_tools.py:265, 280-298`）。App 端在本地保存「最近使用地点」（`LioTaxiRecentPlaces(directory:)`，`LioTaxiEntry.swift:28`）——只记录用户选的目的地，不含当前位置（见附录 C1 第 5 点）。storage-registry：无条目。
 6. 代码依据：`backend/cj_api/didi_mcp.py:1-95`；`backend/cj_api/taxi_tools.py:1-35, 98-165, 230-420`；`deploy/hk/taxi_runtime.py:15-66`；App `LioTaxiEntry.swift`、`LioTaxiPickupLocation.swift`、`LioTaxiView.swift`、`LioTaxiWire.swift`。
 7. 限制：模块文档串「HK stays disabled until provider verification」（`taxi_tools.py:1`）；需同时配置 `DIDI_MCP_KEY` 与 `TAXI_INTERNAL_SUBJECTS`，名单必须恰为 G2C@01–99（`configured_plugin_subjects`，`deploy/hk/plugin_roster.py:13-23`；`taxi_runtime.py:44-51`）；每人每天每操作 50 次（`taxi_tools.py:31`）。授权：M4.md 条目 10（信息型，只用 `maps_*`、`taxi_estimate`、`taxi_generate_ride_app_link`）。
 8. 附带：英文模式下搜索结果的中文名/地址会经本方翻译中继发给 DashScope `qwen-mt-flash` 英译（见 1.2，`taxi_runtime.py:24-40`；`taxi_tools.py:301-345`）——发出的是滴滴返回的 POI 名称与地址，不是用户输入。
@@ -353,7 +353,7 @@
 | GitHub API `api.github.com/repos/<REPOSITORY>/…` | 服务器上的发布脚本 `urlopen`，无 token | 只读请求仓库路径（CI 结果、PR 审查等发布门禁证据），不发用户数据 | `deploy/hk/application_release.py:213`；`deploy/hk/application_release_host.py:218-229` | 运维元数据，无用户数据 |
 | GitHub Actions 托管 runner → `https://api-beta.go2china.space/health/live`、`/health/ready` | 工作流 `hk-readiness.yml` 调 `deploy/hk/readiness_monitor.py` | 只 GET 两个健康检查路由，UA `G2C-readiness-monitor/1`，不鉴权（`readiness_monitor.py:1, 9-10, 33-37`） | `deploy/hk/MONITORING.md:8-21` | 目标是本方域名；GitHub 可见结果（状态码/时延）。需仓库变量 `HK_READINESS_MONITOR_ENABLED=true` 才启用，2027-01-01 后跳过 |
 | Let's Encrypt ACME `acme-v02.api.letsencrypt.org` | Caddy 自动签证书 | 域名 `api-beta.go2china.space`、ACME 账户 | `deploy/hk/Caddyfile:10-11` | 不含用户数据；Caddyfile 全文未配置 ACME 联系邮箱，也无 `log` 指令（Caddy 默认不写访问日志） |
-| Docker CE 软件源 `download.docker.com`、Debian 源 `deb.debian.org` | 主机准备与镜像构建 | 软件包下载 | `deploy/hk/host-prepare.sh:31, 41`；`deploy/Dockerfile:2` | 构建期，无用户数据 |
+| Docker CE 软件源 `download.docker.com`、Debian 源 `deb.debian.org` | 主机准备与镜像构建 | 软件包下载 | `deploy/hk/host-prepare.sh:34, 44`；`deploy/Dockerfile:2` | 构建期，无用户数据 |
 | 本机健康检查 `127.0.0.1:8765` | 容器内 | — | `deploy/hk/healthcheck.py:4`；`deploy/healthcheck.py:4` | 非外部 |
 | 告警 | 代码中告警为写 stderr 的 `ALERT …` 行（如 `translation_relay.py:266`、`taxi_runtime.py:61`） | — | — | **未发现**任何外部告警渠道（邮件/IM/Webhook/Sentry），grep `smtp`、`webhook`、`feishu`、`dingtalk`、`sentry` 在 deploy/backend 代码中无命中 |
 | `169.254.169.254` | — | — | 只出现在测试与 SSRF 拒绝清单（`backend/fact/cj_fact/local_source.py:72` 等） | **不是**出站调用 |

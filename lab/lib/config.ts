@@ -1,7 +1,25 @@
 // Defaults for the first seed and the loop. Contestants and judges can be changed later on the pages;
 // these only fill an empty database.
 
-export const PRODUCTION_MODEL = 'dashscope/qwen3.8-flash';
+import { AUTHOR_MODELS, DEEPSEEK_FLASH, EVALUATOR_POLICY, JUDGE_MODELS, QWEN_FLASH } from './model-policy.ts';
+import type { Depth } from './providers';
+
+// The live Lio. JT moved it from Qwen 3.8 Flash (no thinking) to DeepSeek Flash with thinking "low" on 2026-12-03:
+// the lab had it at 94 points against 79 for Qwen Flash, for 1.2 s and CNY 0.005 more a reply. The contestant id
+// stays 'lio-flash' (prompt variants and harness tests hang off it); the Qwen Flash history moved to OLD_LIVE_ID.
+export const LIVE_ID = 'lio-flash';
+export const PRODUCTION_MODEL = DEEPSEEK_FLASH;
+export const PRODUCTION_DEPTH: Depth = 'low';
+// G2C's targeted-max turns (#2439): max_tokens 9,728 = answer 1,536 + thinking 8,192, one call allowed 90 s (36a3349de).
+export const TARGETED_MAX_TOKENS = 9728;
+export const LIVE_LABEL = '现役 Lio（DeepSeek Flash，思考 low）';
+export const OLD_LIVE_ID = 'ref-qwen-flash';
+export const OLD_LIVE_LABEL = '原现役 千问 3.8 Flash（不思考）';
+
+/** True for the live configuration: the production model at the production thinking depth. */
+export function isLive(o: { model: string; depth?: string | null }): boolean {
+  return o.model === PRODUCTION_MODEL && (o.depth ?? null) === PRODUCTION_DEPTH;
+}
 
 export type ContestantSeed = {
   id: string;
@@ -9,56 +27,62 @@ export type ContestantSeed = {
   model: string;
   thinking: boolean;
   grp: 'prod' | 'ref';
+  depth?: Depth;
   protected?: boolean;
 };
 
-// prod: the model Lio runs on today; its prompt is what the loop evolves.
-// ref: other models with the same baseline prompt, to show the ceiling and supply good examples.
-// Six providers, each called directly with its own key (lib/providers.ts). Several models of one provider
-// are separate contestants. IDs checked against each provider's docs on 2026-12-01; a wrong or retired ID
-// shows up on the settings page as failures and can be changed on the contestants page.
+// JT, 2026-12-07: only the live Lio answers. Prompt variants and harness experiments run on the same model and
+// prompt family; the reference models and the format and depth trials stopped, their answers stay in the history.
 export const DEFAULT_CONTESTANTS: ContestantSeed[] = [
-  { id: 'lio-flash', label: '现役 Lio（千问 3.8 Flash，不思考）', model: PRODUCTION_MODEL, thinking: false, grp: 'prod', protected: true },
-  // Same model with thinking on: in the reference group, because it answers whether thinking alone is worth
-  // its latency; the prompt evolution stays on the configuration production actually runs.
-  { id: 'lio-flash-think', label: '千问 3.8 Flash 开思考', model: PRODUCTION_MODEL, thinking: true, grp: 'ref' },
-  { id: 'ref-qwen-max', label: '千问 4 Max', model: 'dashscope/qwen4-max', thinking: false, grp: 'ref' },
-  { id: 'ref-deepseek-pro', label: 'DeepSeek V4 Pro', model: 'deepseek/deepseek-v4-pro', thinking: false, grp: 'ref' },
-  { id: 'ref-deepseek-flash', label: 'DeepSeek Flash', model: 'deepseek/deepseek-flash', thinking: false, grp: 'ref' },
-  { id: 'ref-doubao-pro', label: '豆包 Seed 2.1 Pro', model: 'volcengine/doubao-seed-2-1-pro', thinking: false, grp: 'ref' },
-  { id: 'ref-doubao-lite', label: '豆包 Seed 2.1 Lite', model: 'volcengine/doubao-seed-2-1-lite', thinking: false, grp: 'ref' },
-  { id: 'ref-glm', label: '智谱 GLM-5.3', model: 'zhipu/glm-5.3', thinking: false, grp: 'ref' },
-  { id: 'ref-glm-flash', label: '智谱 GLM-5.3 Flash', model: 'zhipu/glm-5.3-flash', thinking: false, grp: 'ref' },
-  { id: 'ref-gpt-astra', label: 'ChatGPT（GPT-6.2 Astra）', model: 'openai/gpt-6.2-astra', thinking: false, grp: 'ref' },
-  { id: 'ref-gpt-sol', label: 'ChatGPT（GPT-6.2 Sol）', model: 'openai/gpt-6.2-sol', thinking: false, grp: 'ref' },
-  { id: 'ref-gemini', label: 'Gemini 4 Argon', model: 'google/gemini-4-argon', thinking: false, grp: 'ref' },
-  { id: 'ref-gemini-flash', label: 'Gemini 3.5 Flash', model: 'google/gemini-3.5-flash', thinking: false, grp: 'ref' },
+  { id: LIVE_ID, label: LIVE_LABEL, model: PRODUCTION_MODEL, thinking: true, depth: PRODUCTION_DEPTH, grp: 'prod', protected: true },
 ];
+
+export type PauseReason = { model: string; error: string; at: string };
 
 export const DEFAULT_SETTINGS = {
   paused: false,
-  // The jury pool. Each round draws judgesPerRound of them from different providers, and a judge never scores
-  // an answer from its own provider, so every provider both answers and judges the others.
-  judges: [
-    'openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'dashscope/qwen4-max',
-    'zhipu/glm-5.3', 'volcengine/doubao-seed-2-1-pro',
-  ],
-  judgesPerRound: 3,
-  // Reference contestants per round (the production group always plays); the ones that played least go first.
-  refPerRound: 6,
+  // Set when the lab paused itself because a provider ran out of money; cleared when JT resumes.
+  pauseReason: null as PauseReason | null,
+  evaluatorPolicy: EVALUATOR_POLICY,
+  // Both judges score every answer: Claude Opus 5.5 and Qwen 4 Max. Each also writes an improved answer.
+  judges: [...JUDGE_MODELS],
+  judgesPerRound: 2,
+  // Kept at zero: reference models and format/depth trials no longer play (fields stay for old saved settings).
+  refPerRound: 0,
+  trialPerRound: 0,
   // Who writes new questions and who proposes prompt changes; each call takes the next one in turn.
-  generators: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'zhipu/glm-5.3', 'dashscope/qwen4-max', 'volcengine/doubao-seed-2-1-pro'],
-  reflectors: ['openai/gpt-6.2-astra', 'google/gemini-4-argon', 'deepseek/deepseek-v4-pro', 'dashscope/qwen4-max'],
-  dailyCallLimit: 600, // per model per day (Asia/Shanghai)
+  generators: [...AUTHOR_MODELS],
+  reflectors: [...AUTHOR_MODELS],
+  dailyRounds: 100, // rounds (questions answered and judged) per day, Asia/Shanghai
+  dailyCallLimit: 400, // per model per day: each judge scores every round and writes reports and questions
+  qwenFlashDailyCallLimit: null as number | null, // unused since Qwen 3.8 Flash stopped answering
+  // The live model answers every round with every prompt variant and harness experiment (up to five answers a
+  // round, more for multi-turn questions), so it gets its own, larger limit.
+  liveCallLimit: 1500,
   generatedPoolTarget: 80, // keep about this many active model-written questions
-  generateEvery: 6, // write new questions every N rounds
-  evolveEvery: 8, // propose a new prompt every N rounds
+  generateEvery: 10, // write new questions every N rounds
+  evolveEvery: 20, // propose a new whole prompt every N rounds
   minRoundsForChampion: 5,
-  maxProdVariants: 3,
+  maxProdVariants: 2,
   reviewDisagreement: 18, // judge spread (0–100 points) above which a round goes to the review queue
   reviewRandomRate: 0.1,
+  // Harness reports: both authors analyse the evidence pack, one of them merges the two drafts.
+  analysts: [...AUTHOR_MODELS],
+  analystsPerReport: 2,
+  synthesizers: [...AUTHOR_MODELS],
+  harnessEvery: 40, // write a harness report every N rounds
+  harnessWindow: 150, // the evidence pack covers the last N finished rounds
+  harnessTestRounds: 20, // a harness experiment stops after this many rounds paired with the live prompt
+  maxHarnessTests: 3, // harness experiments playing at the same time
 };
 export type Settings = typeof DEFAULT_SETTINGS;
+
+/** Effective Lab cap. An unconfigured Qwen 3.8 Flash override has no daily limit. */
+export function callLimit(model: string, settings: Pick<Settings, 'dailyCallLimit'>
+  & Partial<Pick<Settings, 'liveCallLimit' | 'qwenFlashDailyCallLimit'>>): number {
+  if (model === QWEN_FLASH) return settings.qwenFlashDailyCallLimit ?? Number.POSITIVE_INFINITY;
+  return model === PRODUCTION_MODEL ? Math.max(settings.liveCallLimit ?? 0, settings.dailyCallLimit) : settings.dailyCallLimit;
+}
 
 export const SCENARIOS: Record<string, string> = {
   planning: '行程规划',
@@ -85,3 +109,6 @@ export function envFlag(name: string): boolean {
 }
 
 export const TICK_BUDGET_MS = Number(process.env.LAB_TICK_BUDGET_MS || 240_000);
+// The Vercel limit of the tick and harness routes (maxDuration 800 there). A round that starts before the
+// budget runs out can take several model calls of up to 150 s each, so the function limit sits well above it.
+export const RUN_LIMIT_MS = 800_000;

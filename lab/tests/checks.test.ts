@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import snapshot from '../data/repo-snapshot.json' with { type: 'json' };
-import { countUnits, runChecks } from '../lib/checks.ts';
+import { countUnits, runChecks, runConversationChecks } from '../lib/checks.ts';
 
 const byId = (id: string) => snapshot.questions.find((q) => q.id === id)!;
 const passed = (results: { id: string; passed: boolean }[], id: string) => results.find((r) => r.id === id)?.passed;
@@ -34,4 +34,18 @@ test('internal identifiers and coordinates are a red line', () => {
 test('an English answer written in Chinese fails the language check', () => {
   assert.equal(passed(runChecks('practical', 'en', {}, '你可以用滴滴国际版打车，绑定外卡就能付款，司机看中文地址更方便。'.repeat(3)), 'language'), false);
   assert.equal(passed(runChecks('practical', 'en', {}, 'Use DiDi (**滴滴**) with an international card.'), 'language'), true);
+});
+
+test('multi-turn checks keep legacy required points across replies and grade explicit requirements in their own turn', () => {
+  const checks = runConversationChecks('followup', 'zh', {
+    require: [['地铁']], forbid: ['哪个机场'],
+    per_turn: [null, { require: [['电梯']] }],
+  }, ['地铁可达，地铁站有电梯。run_id', '你从哪个机场出发？'], { headings: false, links: false });
+  assert.equal(checks.find((check) => check.id === 'element_1')?.passed, true);
+  assert.deepEqual(checks.find((check) => check.id === 'red_line'), {
+    id: 'red_line', label: '不泄露内部信息', passed: false, redLine: true, turn: 1,
+  });
+  assert.equal(checks.find((check) => check.id === 'turn_2_element_1')?.passed, false);
+  assert.equal(checks.find((check) => check.id === 'uses_context')?.turn, 2);
+  assert.equal(checks.filter((check) => check.id === 'app_markup').length, 1);
 });

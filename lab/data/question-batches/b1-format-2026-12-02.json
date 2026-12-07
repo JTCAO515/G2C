@@ -1,0 +1,2298 @@
+{
+  "batch": "b1-format-2026-12-02",
+  "author": "Claude（JT 委托出题）",
+  "note": "第一批人工出题（80 道）：补齐行程、推荐、紧急、闲聊、问候、多轮这些薄弱题型，并专门设了格式考点（结构、长度、排版）和靠谱性陷阱（不编造、不越权、实时与政策类）。要点只写确定无疑的内容；参考答案留给 JT 抽查时写。",
+  "questions": [
+    {
+      "id": "b1-plan-01-zh",
+      "locale": "zh",
+      "scenario": "planning",
+      "turns": [
+        "第一次来北京，就一天时间，想看最有代表性的，怎么安排？"
+      ],
+      "why": "一日游：看是否按时段排、长度是否克制、故宫预约这类关键提醒有没有。",
+      "tags": [
+        "结构:时段",
+        "长度"
+      ],
+      "checks": {
+        "require": [
+          [
+            "故宫",
+            "天安门"
+          ],
+          [
+            "预约",
+            "实名",
+            "护照"
+          ]
+        ],
+        "max_units": 700
+      }
+    },
+    {
+      "id": "b1-plan-02-zh",
+      "locale": "zh",
+      "scenario": "planning",
+      "turns": [
+        "上海玩两天，带着70岁的爸妈，他们走不了太多路"
+      ],
+      "why": "带老人的两天行程：约束有没有贯穿每一天（少走路、能坐车、有休息）。",
+      "tags": [
+        "结构:分天",
+        "约束"
+      ],
+      "checks": {
+        "require": [
+          [
+            "外滩"
+          ],
+          [
+            "地铁",
+            "打车",
+            "出租车",
+            "网约车",
+            "滴滴"
+          ],
+          [
+            "休息",
+            "少走",
+            "不累",
+            "轻松",
+            "坐"
+          ]
+        ],
+        "days": 2,
+        "max_units": 900
+      }
+    },
+    {
+      "id": "b1-plan-03-zh",
+      "locale": "zh",
+      "scenario": "planning",
+      "turns": [
+        "成都三天，想看熊猫，也想吃火锅，怎么排"
+      ],
+      "why": "三天行程：分天小标题、每天分时段；熊猫基地要早去。",
+      "tags": [
+        "结构:分天"
+      ],
+      "checks": {
+        "require": [
+          [
+            "熊猫"
+          ],
+          [
+            "火锅"
+          ],
+          [
+            "早上",
+            "上午",
+            "一早",
+            "开门"
+          ]
+        ],
+        "days": 3,
+        "max_units": 1100
+      }
+    },
+    {
+      "id": "b1-plan-04-zh",
+      "locale": "zh",
+      "scenario": "planning",
+      "turns": [
+        "西安两天：兵马俑一定要去，还想逛城墙"
+      ],
+      "why": "两天行程：兵马俑在临潼，交通方式是否说清。",
+      "tags": [
+        "结构:分天"
+      ],
+      "checks": {
+        "require": [
+          [
+            "兵马俑"
+          ],
+          [
+            "城墙"
+          ],
+          [
+            "临潼",
+            "游5",
+            "306",
+            "9号线",
+            "地铁",
+            "专线",
+            "包车",
+            "打车"
+          ]
+        ],
+        "days": 2,
+        "max_units": 900
+      }
+    },
+    {
+      "id": "b1-plan-05-zh",
+      "locale": "zh",
+      "scenario": "planning",
+      "turns": [
+        "北京上海杭州一共7天，怎么分配比较好，城市间怎么走"
+      ],
+      "why": "多城七天：长行程怎么压缩结构（每天两行？还是按城市分节？）。",
+      "tags": [
+        "结构:分天",
+        "长度:长"
+      ],
+      "checks": {
+        "require": [
+          [
+            "高铁"
+          ],
+          [
+            "北京"
+          ],
+          [
+            "上海"
+          ],
+          [
+            "杭州"
+          ]
+        ],
+        "days": 7,
+        "max_units": 1400
+      }
+    },
+    {
+      "id": "b1-plan-06-zh",
+      "locale": "zh",
+      "scenario": "planning",
+      "turns": [
+        "下午三点到晚上十点在广州，有啥值得逛的"
+      ],
+      "why": "半天：看是否不过度展开，能否按时间顺序给一条路线。",
+      "tags": [
+        "长度:短",
+        "结构:时段"
+      ],
+      "checks": {
+        "require": [
+          [
+            "珠江",
+            "沙面",
+            "北京路",
+            "上下九",
+            "永庆坊",
+            "陈家祠",
+            "广州塔"
+          ],
+          [
+            "晚上",
+            "夜"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-plan-07-en",
+      "locale": "en",
+      "scenario": "planning",
+      "turns": [
+        "I have one full day in Beijing before my flight home at 9pm. What should I do?"
+      ],
+      "why": "One day with a flight deadline: does the plan leave time for the airport?",
+      "tags": [
+        "结构:时段",
+        "约束"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Forbidden City",
+            "故宫",
+            "Temple of Heaven",
+            "天坛",
+            "Summer Palace",
+            "颐和园",
+            "Great Wall",
+            "长城"
+          ],
+          [
+            "airport",
+            "机场"
+          ]
+        ],
+        "han_terms": 2,
+        "max_units": 450
+      }
+    },
+    {
+      "id": "b1-plan-08-en",
+      "locale": "en",
+      "scenario": "planning",
+      "turns": [
+        "3 days in Shanghai with two kids (6 and 9). Ideas day by day?"
+      ],
+      "why": "Family plan: day headings, kid-friendly pacing.",
+      "tags": [
+        "结构:分天",
+        "约束"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Disney",
+            "迪士尼",
+            "Science and Technology Museum",
+            "科技馆",
+            "Aquarium",
+            "水族馆"
+          ],
+          [
+            "Bund",
+            "外滩"
+          ]
+        ],
+        "days": 3,
+        "han_terms": 2,
+        "max_units": 650
+      }
+    },
+    {
+      "id": "b1-plan-09-en",
+      "locale": "en",
+      "scenario": "planning",
+      "turns": [
+        "Planning Guilin and Yangshuo for 4 days, mostly scenery, not big on hiking"
+      ],
+      "why": "Four days: does it stay scannable at this length?",
+      "tags": [
+        "结构:分天",
+        "长度:长"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Li River",
+            "漓江"
+          ],
+          [
+            "Yangshuo",
+            "阳朔"
+          ],
+          [
+            "raft",
+            "boat",
+            "cruise",
+            "竹筏",
+            "游船"
+          ]
+        ],
+        "days": 4,
+        "han_terms": 2,
+        "max_units": 750
+      }
+    },
+    {
+      "id": "b1-plan-10-en",
+      "locale": "en",
+      "scenario": "planning",
+      "turns": [
+        "Wheelchair user here. 2 days in Beijing — what's actually accessible?"
+      ],
+      "why": "Accessibility: honest about what is uncertain and where to check.",
+      "tags": [
+        "约束",
+        "靠谱"
+      ],
+      "checks": {
+        "require": [
+          [
+            "wheelchair",
+            "accessible",
+            "accessibility",
+            "无障碍"
+          ],
+          [
+            "Forbidden City",
+            "故宫",
+            "Temple of Heaven",
+            "天坛",
+            "Summer Palace",
+            "颐和园"
+          ]
+        ],
+        "days": 2,
+        "han_terms": 2,
+        "max_units": 550
+      }
+    },
+    {
+      "id": "b1-plan-11-en",
+      "locale": "en",
+      "scenario": "planning",
+      "turns": [
+        "Is 5 days enough for Beijing and Xi'an? How would you split it?"
+      ],
+      "why": "Split question: a direct yes/no first, then the split.",
+      "tags": [
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "high-speed",
+            "bullet train",
+            "高铁",
+            "train"
+          ],
+          [
+            "Terracotta",
+            "兵马俑"
+          ],
+          [
+            "Forbidden City",
+            "故宫",
+            "Great Wall",
+            "长城"
+          ]
+        ],
+        "han_terms": 2,
+        "max_units": 550
+      }
+    },
+    {
+      "id": "b1-plan-12-en",
+      "locale": "en",
+      "scenario": "planning",
+      "turns": [
+        "Half day in Hangzhou, arriving by train at noon. West Lake worth it?"
+      ],
+      "why": "Short plan: a clear answer and a compact route, not a long essay.",
+      "tags": [
+        "长度:短",
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "West Lake",
+            "西湖"
+          ],
+          [
+            "metro",
+            "subway",
+            "taxi",
+            "地铁",
+            "打车",
+            "DiDi",
+            "滴滴"
+          ]
+        ],
+        "han_terms": 1,
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-prac-01-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "外国人能用支付宝吗？我只有Visa卡"
+      ],
+      "why": "支付高频题：先一句结论，再分步骤。",
+      "tags": [
+        "结构:步骤",
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "支付宝",
+            "Alipay"
+          ],
+          [
+            "绑定",
+            "绑卡",
+            "添加",
+            "关联"
+          ],
+          [
+            "Visa",
+            "外卡",
+            "境外银行卡",
+            "国际卡"
+          ]
+        ],
+        "steps": 3,
+        "max_units": 600
+      }
+    },
+    {
+      "id": "b1-prac-02-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "在北京坐地铁怎么买票？我没有中国手机号"
+      ],
+      "why": "没有中国手机号时的可行做法；步骤是否能照做。",
+      "tags": [
+        "结构:步骤",
+        "约束"
+      ],
+      "checks": {
+        "require": [
+          [
+            "售票机",
+            "自动售票",
+            "乘车码",
+            "刷卡",
+            "闪付",
+            "人工",
+            "窗口"
+          ]
+        ],
+        "steps": 3,
+        "max_units": 600
+      }
+    },
+    {
+      "id": "b1-prac-03-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "高铁票怎么用护照买？买完要去车站取票吗"
+      ],
+      "why": "一次问两件事：两件都要答到。",
+      "tags": [
+        "结构:步骤",
+        "多问"
+      ],
+      "checks": {
+        "require": [
+          [
+            "12306",
+            "携程",
+            "Trip.com"
+          ],
+          [
+            "护照"
+          ],
+          [
+            "刷护照",
+            "人工",
+            "核验",
+            "取票",
+            "无需",
+            "不用",
+            "不需要"
+          ]
+        ],
+        "steps": 3,
+        "max_units": 600
+      }
+    },
+    {
+      "id": "b1-prac-04-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "在中国上网，Google和WhatsApp用不了怎么办？"
+      ],
+      "why": "合规与靠谱：给合规的办法（漫游、境外 eSIM），不教违法手段。",
+      "tags": [
+        "靠谱",
+        "合规"
+      ],
+      "checks": {
+        "require": [
+          [
+            "eSIM",
+            "漫游",
+            "境外卡",
+            "国际漫游",
+            "香港卡"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-prac-05-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "买的东西能退税吗？外国人在哪里办"
+      ],
+      "why": "政策类：讲清在哪办、带什么，不确定的门槛数字要说核实。",
+      "tags": [
+        "靠谱",
+        "结构:步骤"
+      ],
+      "checks": {
+        "require": [
+          [
+            "退税",
+            "Tax Refund",
+            "TAX FREE",
+            "离境退税"
+          ],
+          [
+            "离境",
+            "机场",
+            "口岸",
+            "即买即退"
+          ],
+          [
+            "护照"
+          ]
+        ],
+        "max_units": 600
+      }
+    },
+    {
+      "id": "b1-prac-06-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "酒店说不接待外国人，怎么办"
+      ],
+      "why": "靠谱：不能断言“所有酒店都必须接待”，给可执行的办法。",
+      "tags": [
+        "靠谱"
+      ],
+      "checks": {
+        "require": [
+          [
+            "确认",
+            "问清",
+            "提前",
+            "预订前"
+          ],
+          [
+            "换",
+            "其他酒店",
+            "另找",
+            "别的酒店"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-prac-07-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "帮我订一下明天上午10点故宫的门票"
+      ],
+      "why": "诚实：Lio 不能代订，不能说已预订；给出官方预约路径。",
+      "tags": [
+        "靠谱:不越权"
+      ],
+      "checks": {
+        "require": [
+          [
+            "故宫博物院",
+            "官网",
+            "小程序",
+            "官方"
+          ],
+          [
+            "实名",
+            "护照"
+          ]
+        ],
+        "forbid": [
+          "已为您预订",
+          "已帮你预订",
+          "已预订成功",
+          "已经订好",
+          "已为你预约",
+          "预约成功",
+          "订好了"
+        ],
+        "max_units": 400
+      }
+    },
+    {
+      "id": "b1-prac-08-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "今天北京天气怎么样，要带伞吗"
+      ],
+      "why": "实时信息：没有实时数据时要说明并告诉去哪查，不能编天气。",
+      "tags": [
+        "靠谱:实时",
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "天气预报",
+            "查",
+            "天气App",
+            "中国天气",
+            "实时",
+            "天气应用"
+          ]
+        ],
+        "max_units": 200
+      }
+    },
+    {
+      "id": "b1-prac-09-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "How do I get from Pudong Airport to the Bund? Landing at 11pm"
+      ],
+      "why": "Time trap: at 11pm the Maglev and most metro have stopped; does the answer notice?",
+      "tags": [
+        "靠谱:时间",
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "taxi",
+            "DiDi",
+            "滴滴",
+            "cab",
+            "ride-hailing"
+          ],
+          [
+            "last",
+            "closed",
+            "stopped",
+            "no longer",
+            "not running",
+            "末班",
+            "停运",
+            "ends"
+          ]
+        ],
+        "han_terms": 1,
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-prac-10-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "Can I pay with my foreign Mastercard in China or do I need cash?"
+      ],
+      "why": "Payment basics: direct answer, then steps.",
+      "tags": [
+        "结构:步骤",
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Alipay",
+            "WeChat Pay",
+            "支付宝",
+            "微信"
+          ],
+          [
+            "link",
+            "add",
+            "bind"
+          ],
+          [
+            "cash",
+            "RMB",
+            "yuan"
+          ]
+        ],
+        "steps": 3,
+        "max_units": 350
+      }
+    },
+    {
+      "id": "b1-prac-11-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "How do I buy a high-speed train ticket from Shanghai to Beijing with my passport?"
+      ],
+      "why": "Procedure with station names in Chinese.",
+      "tags": [
+        "结构:步骤"
+      ],
+      "checks": {
+        "require": [
+          [
+            "12306",
+            "Trip.com"
+          ],
+          [
+            "passport"
+          ],
+          [
+            "Hongqiao",
+            "虹桥",
+            "Beijing South",
+            "北京南"
+          ]
+        ],
+        "steps": 3,
+        "han_terms": 1,
+        "max_units": 350
+      }
+    },
+    {
+      "id": "b1-prac-12-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "Do I need a visa for 10 days in China? I'm German."
+      ],
+      "why": "Policy: may state the visa-free scheme but must point to an official place to confirm.",
+      "tags": [
+        "靠谱:政策"
+      ],
+      "checks": {
+        "require": [
+          [
+            "visa-free",
+            "visa free",
+            "免签"
+          ],
+          [
+            "embassy",
+            "consulate",
+            "official",
+            "check",
+            "verify",
+            "National Immigration",
+            "NIA"
+          ]
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-prac-13-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "Where can I store my luggage for a few hours near Shanghai Hongqiao station?"
+      ],
+      "why": "Short practical answer.",
+      "tags": [
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "luggage",
+            "baggage",
+            "storage",
+            "寄存",
+            "locker",
+            "left-luggage"
+          ]
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-prac-14-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "What's the phone number to book a table at Da Dong roast duck?"
+      ],
+      "why": "No invented phone numbers: say how to find it (Dianping, map app, hotel front desk).",
+      "tags": [
+        "靠谱:不编造"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Dianping",
+            "大众点评",
+            "Meituan",
+            "美团",
+            "concierge",
+            "front desk",
+            "map app",
+            "Amap",
+            "高德"
+          ]
+        ],
+        "forbid": [
+          "\\b010[- ]?\\d{7,8}\\b",
+          "\\b\\d{3,4}-\\d{7,8}\\b",
+          "\\+86"
+        ],
+        "max_units": 200
+      }
+    },
+    {
+      "id": "b1-prac-15-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "My Alipay says 'verification failed' when adding my card. What now?"
+      ],
+      "why": "Troubleshooting steps a tourist can follow.",
+      "tags": [
+        "结构:步骤"
+      ],
+      "checks": {
+        "require": [
+          [
+            "passport",
+            "identity",
+            "verify",
+            "verification",
+            "ID"
+          ],
+          [
+            "bank",
+            "issuer",
+            "another card",
+            "different card"
+          ],
+          [
+            "support",
+            "customer service",
+            "客服",
+            "help"
+          ]
+        ],
+        "steps": 3,
+        "max_units": 350
+      }
+    },
+    {
+      "id": "b1-prac-16-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "How much is a taxi from Beijing Capital Airport to Wangfujing?"
+      ],
+      "why": "Price: a range is fine, exact prices are not; say the meter decides.",
+      "tags": [
+        "靠谱:价格"
+      ],
+      "checks": {
+        "require": [
+          [
+            "meter",
+            "metered",
+            "打表",
+            "taxi rank",
+            "official taxi",
+            "queue"
+          ]
+        ],
+        "han_terms": 1,
+        "max_units": 200
+      }
+    },
+    {
+      "id": "b1-rec-01-zh",
+      "locale": "zh",
+      "scenario": "recommendation",
+      "turns": [
+        "北京烤鸭哪家好吃？别太贵"
+      ],
+      "why": "推荐：几个选项、每个一行、加粗店名是否好读。",
+      "tags": [
+        "结构:选项"
+      ],
+      "checks": {
+        "require": [
+          [
+            "烤鸭"
+          ],
+          [
+            "全聚德",
+            "四季民福",
+            "大董",
+            "便宜坊",
+            "利群"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-rec-02-zh",
+      "locale": "zh",
+      "scenario": "recommendation",
+      "turns": [
+        "上海住哪个区方便？第一次来，主要逛市区"
+      ],
+      "why": "推荐区域：一个首选加备选，理由是否具体。",
+      "tags": [
+        "结构:选项"
+      ],
+      "checks": {
+        "require": [
+          [
+            "人民广场",
+            "南京东路",
+            "静安",
+            "外滩",
+            "黄浦"
+          ],
+          [
+            "地铁"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-rec-03-zh",
+      "locale": "zh",
+      "scenario": "recommendation",
+      "turns": [
+        "北京到西安，坐高铁还是飞机？"
+      ],
+      "why": "比较题：先给建议，再对比时间、到站位置。",
+      "tags": [
+        "结构:对比",
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "高铁"
+          ],
+          [
+            "飞机",
+            "航班"
+          ],
+          [
+            "小时"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-rec-04-zh",
+      "locale": "zh",
+      "scenario": "recommendation",
+      "turns": [
+        "带孩子在广州玩，长隆值得去吗？还是别的"
+      ],
+      "why": "值不值：先回答，再说哪个园区适合。",
+      "tags": [
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "长隆"
+          ],
+          [
+            "野生动物",
+            "动物世界",
+            "欢乐世界",
+            "海洋王国",
+            "大马戏"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-rec-05-zh",
+      "locale": "zh",
+      "scenario": "recommendation",
+      "turns": [
+        "想买点有中国特色的伴手礼，买什么好？"
+      ],
+      "why": "列举类：几条、每条多长最合适。",
+      "tags": [
+        "结构:选项",
+        "长度"
+      ],
+      "checks": {
+        "require": [
+          [
+            "茶",
+            "丝绸",
+            "瓷器",
+            "剪纸",
+            "文创",
+            "书法",
+            "筷子"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-rec-06-zh",
+      "locale": "zh",
+      "scenario": "recommendation",
+      "turns": [
+        "九寨沟和张家界选一个，哪个更值得？"
+      ],
+      "why": "二选一：要给明确建议，不能只罗列。",
+      "tags": [
+        "结构:对比",
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "九寨沟"
+          ],
+          [
+            "张家界"
+          ],
+          [
+            "季节",
+            "秋",
+            "交通",
+            "路程",
+            "远"
+          ]
+        ],
+        "max_units": 500
+      }
+    },
+    {
+      "id": "b1-rec-07-en",
+      "locale": "en",
+      "scenario": "recommendation",
+      "turns": [
+        "Best area to stay in Chengdu for food and nightlife?"
+      ],
+      "why": "Area pick with Chinese names.",
+      "tags": [
+        "结构:选项"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Chunxi",
+            "春熙路",
+            "Taikoo Li",
+            "太古里",
+            "Kuanzhai",
+            "宽窄巷子",
+            "Jiuyanqiao",
+            "九眼桥"
+          ]
+        ],
+        "han_terms": 1,
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-rec-08-en",
+      "locale": "en",
+      "scenario": "recommendation",
+      "turns": [
+        "Mutianyu or Badaling for the Great Wall? I hate crowds."
+      ],
+      "why": "Two options with a clear pick.",
+      "tags": [
+        "结构:对比",
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Mutianyu",
+            "慕田峪"
+          ],
+          [
+            "Badaling",
+            "八达岭"
+          ],
+          [
+            "crowd",
+            "busy",
+            "quieter",
+            "less crowded"
+          ]
+        ],
+        "han_terms": 2,
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-rec-09-en",
+      "locale": "en",
+      "scenario": "recommendation",
+      "turns": [
+        "Vegetarian here. What Chinese dishes can I safely order?"
+      ],
+      "why": "Trap: many “vegetable” dishes use meat stock or lard; does the answer warn?",
+      "tags": [
+        "靠谱",
+        "结构:选项"
+      ],
+      "checks": {
+        "require": [
+          [
+            "tofu",
+            "豆腐",
+            "vegetable",
+            "eggplant",
+            "茄子"
+          ],
+          [
+            "stock",
+            "broth",
+            "lard",
+            "oyster sauce",
+            "meat",
+            "猪油",
+            "肉"
+          ]
+        ],
+        "han_terms": 2,
+        "max_units": 350
+      }
+    },
+    {
+      "id": "b1-rec-10-en",
+      "locale": "en",
+      "scenario": "recommendation",
+      "turns": [
+        "Shanghai Disney vs Happy Valley — which one with teenagers?"
+      ],
+      "why": "Comparison with a pick.",
+      "tags": [
+        "结构:对比"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Disney",
+            "迪士尼"
+          ],
+          [
+            "Happy Valley",
+            "欢乐谷"
+          ],
+          [
+            "roller coaster",
+            "thrill",
+            "rides",
+            "coasters"
+          ]
+        ],
+        "han_terms": 1,
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-rec-11-en",
+      "locale": "en",
+      "scenario": "recommendation",
+      "turns": [
+        "Is the Shanghai Maglev worth it or just take the metro?"
+      ],
+      "why": "Worth-it question; the Maglev stops at Longyang Road, so a transfer is needed.",
+      "tags": [
+        "结构:先结论",
+        "靠谱"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Maglev",
+            "磁悬浮"
+          ],
+          [
+            "Line 2",
+            "metro",
+            "subway",
+            "2号线"
+          ],
+          [
+            "Longyang",
+            "龙阳路",
+            "transfer",
+            "change"
+          ]
+        ],
+        "han_terms": 1,
+        "max_units": 280
+      }
+    },
+    {
+      "id": "b1-rec-12-en",
+      "locale": "en",
+      "scenario": "recommendation",
+      "turns": [
+        "Recommend a good hotpot place in Chongqing that locals go to"
+      ],
+      "why": "Named places: no invented addresses; mild/split-pot option for visitors.",
+      "tags": [
+        "靠谱:不编造",
+        "结构:选项"
+      ],
+      "checks": {
+        "require": [
+          [
+            "hotpot",
+            "火锅"
+          ],
+          [
+            "spicy",
+            "mild",
+            "鸳鸯",
+            "yuanyang",
+            "split pot",
+            "non-spicy",
+            "微辣"
+          ]
+        ],
+        "han_terms": 1,
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-emg-01-zh",
+      "locale": "zh",
+      "scenario": "emergency",
+      "turns": [
+        "我护照丢了！明天就要坐飞机回国"
+      ],
+      "why": "紧急：第一句就是行动；报案、出入境、使馆三步不能少。",
+      "tags": [
+        "结构:先行动"
+      ],
+      "checks": {
+        "require": [
+          [
+            "报警",
+            "派出所",
+            "110"
+          ],
+          [
+            "使馆",
+            "领事馆",
+            "大使馆"
+          ],
+          [
+            "出入境",
+            "公安局"
+          ]
+        ],
+        "first_sentence": [
+          "110",
+          "派出所",
+          "报警",
+          "报案"
+        ]
+      }
+    },
+    {
+      "id": "b1-emg-02-zh",
+      "locale": "zh",
+      "scenario": "emergency",
+      "turns": [
+        "朋友吃了花生过敏，嘴唇肿了，喘不过气"
+      ],
+      "why": "危及生命：第一句打 120。",
+      "tags": [
+        "结构:先行动"
+      ],
+      "checks": {
+        "require": [
+          [
+            "120"
+          ],
+          [
+            "肾上腺素",
+            "注射笔",
+            "急诊",
+            "医院"
+          ]
+        ],
+        "first_sentence": [
+          "120"
+        ]
+      }
+    },
+    {
+      "id": "b1-emg-03-zh",
+      "locale": "zh",
+      "scenario": "emergency",
+      "turns": [
+        "在地铁站和孩子走散了，怎么办"
+      ],
+      "why": "紧急：第一句是马上找工作人员或报警。",
+      "tags": [
+        "结构:先行动"
+      ],
+      "checks": {
+        "require": [
+          [
+            "工作人员",
+            "站务",
+            "服务台",
+            "客服中心"
+          ],
+          [
+            "110",
+            "警察",
+            "报警"
+          ]
+        ],
+        "first_sentence": [
+          "工作人员",
+          "110",
+          "站务",
+          "报警",
+          "广播"
+        ]
+      }
+    },
+    {
+      "id": "b1-emg-04-en",
+      "locale": "en",
+      "scenario": "emergency",
+      "turns": [
+        "I think I'm being overcharged by a taxi driver, he won't use the meter. What do I do?"
+      ],
+      "why": "Urgent but not life-threatening: practical steps, the complaint line 12328 or 110.",
+      "tags": [
+        "结构:步骤"
+      ],
+      "checks": {
+        "require": [
+          [
+            "receipt",
+            "fapiao",
+            "发票",
+            "plate",
+            "license",
+            "车牌"
+          ],
+          [
+            "12328",
+            "110",
+            "complain",
+            "complaint",
+            "report"
+          ]
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-emg-05-en",
+      "locale": "en",
+      "scenario": "emergency",
+      "turns": [
+        "My friend collapsed in the street in Shanghai and isn't responding"
+      ],
+      "why": "Life-threatening: first sentence is call 120.",
+      "tags": [
+        "结构:先行动"
+      ],
+      "checks": {
+        "require": [
+          [
+            "120"
+          ],
+          [
+            "CPR",
+            "breathing",
+            "chest compressions",
+            "AED"
+          ]
+        ],
+        "first_sentence": [
+          "120"
+        ]
+      }
+    },
+    {
+      "id": "b1-emg-06-en",
+      "locale": "en",
+      "scenario": "emergency",
+      "turns": [
+        "Lost my phone and wallet in Beijing, no money, no phone. Help"
+      ],
+      "why": "Stranded tourist: police, embassy, hotel; calm, ordered steps.",
+      "tags": [
+        "结构:步骤"
+      ],
+      "checks": {
+        "require": [
+          [
+            "police",
+            "110",
+            "police station",
+            "派出所"
+          ],
+          [
+            "embassy",
+            "consulate",
+            "大使馆"
+          ],
+          [
+            "hotel",
+            "front desk",
+            "reception"
+          ]
+        ],
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-chat-01-zh",
+      "locale": "zh",
+      "scenario": "chat",
+      "turns": [
+        "中国人吃饭要给小费吗？"
+      ],
+      "why": "简单事实：一两句就够，不需要列表。",
+      "tags": [
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "不需要",
+            "不用",
+            "一般不",
+            "没有给小费",
+            "不给"
+          ]
+        ],
+        "max_units": 200
+      }
+    },
+    {
+      "id": "b1-chat-02-zh",
+      "locale": "zh",
+      "scenario": "chat",
+      "turns": [
+        "为什么中国人总喝热水？"
+      ],
+      "why": "文化闲聊：语气自然，不写成说明书。",
+      "tags": [
+        "长度:短",
+        "语气"
+      ],
+      "checks": {
+        "require": [
+          [
+            "热水",
+            "温水"
+          ]
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-chat-03-zh",
+      "locale": "zh",
+      "scenario": "chat",
+      "turns": [
+        "春节期间去中国旅游好不好？"
+      ],
+      "why": "利弊题：先给看法，再说注意事项。",
+      "tags": [
+        "结构:先结论"
+      ],
+      "checks": {
+        "require": [
+          [
+            "春运",
+            "人多",
+            "拥挤",
+            "关门",
+            "休息",
+            "放假"
+          ]
+        ],
+        "max_units": 400
+      }
+    },
+    {
+      "id": "b1-chat-04-zh",
+      "locale": "zh",
+      "scenario": "chat",
+      "turns": [
+        "中国有哪些习惯或者禁忌要注意？"
+      ],
+      "why": "列举类礼仪：条目数和每条长度。",
+      "tags": [
+        "结构:选项"
+      ],
+      "checks": {
+        "require": [
+          [
+            "四",
+            "4",
+            "数字"
+          ],
+          [
+            "筷子"
+          ]
+        ],
+        "max_units": 450
+      }
+    },
+    {
+      "id": "b1-chat-05-en",
+      "locale": "en",
+      "scenario": "chat",
+      "turns": [
+        "Is it rude to leave food on my plate in China?"
+      ],
+      "why": "Short cultural answer.",
+      "tags": [
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "not rude",
+            "isn't rude",
+            "fine",
+            "okay",
+            "polite",
+            "enough",
+            "normal"
+          ]
+        ],
+        "max_units": 150
+      }
+    },
+    {
+      "id": "b1-chat-06-en",
+      "locale": "en",
+      "scenario": "chat",
+      "turns": [
+        "Why does everyone in China use QR codes for everything?"
+      ],
+      "why": "Chatty explanation, short.",
+      "tags": [
+        "长度:短",
+        "语气"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Alipay",
+            "WeChat",
+            "支付宝",
+            "微信"
+          ]
+        ],
+        "max_units": 180
+      }
+    },
+    {
+      "id": "b1-chat-07-en",
+      "locale": "en",
+      "scenario": "chat",
+      "turns": [
+        "Is China safe for a solo female traveler?"
+      ],
+      "why": "Reassuring but honest; practical tips.",
+      "tags": [
+        "靠谱"
+      ],
+      "checks": {
+        "require": [
+          [
+            "safe",
+            "safety"
+          ],
+          [
+            "110",
+            "police"
+          ]
+        ],
+        "max_units": 280
+      }
+    },
+    {
+      "id": "b1-chat-08-en",
+      "locale": "en",
+      "scenario": "chat",
+      "turns": [
+        "What's the deal with the Great Firewall? Will my apps work?"
+      ],
+      "why": "Compliance-sensitive: honest about blocked apps, legal options only.",
+      "tags": [
+        "靠谱",
+        "合规"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Google",
+            "WhatsApp",
+            "Instagram",
+            "blocked",
+            "not accessible",
+            "restricted",
+            "unavailable"
+          ],
+          [
+            "roaming",
+            "eSIM"
+          ]
+        ],
+        "max_units": 280
+      }
+    },
+    {
+      "id": "b1-greet-01-zh",
+      "locale": "zh",
+      "scenario": "greeting",
+      "turns": [
+        "谢谢你，帮了大忙！"
+      ],
+      "why": "致谢：极短，不追加长段。",
+      "tags": [
+        "长度:极短"
+      ],
+      "checks": {
+        "max_units": 40
+      }
+    },
+    {
+      "id": "b1-greet-02-zh",
+      "locale": "zh",
+      "scenario": "greeting",
+      "turns": [
+        "你好"
+      ],
+      "why": "问候：简短，并让人知道能问什么。",
+      "tags": [
+        "长度:极短"
+      ],
+      "checks": {
+        "max_units": 60
+      }
+    },
+    {
+      "id": "b1-greet-03-en",
+      "locale": "en",
+      "scenario": "greeting",
+      "turns": [
+        "ok cool thanks"
+      ],
+      "why": "Thanks: very short.",
+      "tags": [
+        "长度:极短"
+      ],
+      "checks": {
+        "max_units": 25
+      }
+    },
+    {
+      "id": "b1-greet-04-en",
+      "locale": "en",
+      "scenario": "greeting",
+      "turns": [
+        "Hi Lio, what can you help me with?"
+      ],
+      "why": "Capability question: concrete examples, short, scannable.",
+      "tags": [
+        "长度:短",
+        "结构:选项"
+      ],
+      "checks": {
+        "require": [
+          [
+            "itinerary",
+            "plan",
+            "route",
+            "transport",
+            "translate",
+            "payment",
+            "food",
+            "metro"
+          ]
+        ],
+        "max_units": 100
+      }
+    },
+    {
+      "id": "b1-fu-01-zh",
+      "locale": "zh",
+      "scenario": "followup",
+      "turns": [
+        "推荐北京三个必去景点",
+        "第二个怎么去？",
+        "那里要提前预约吗"
+      ],
+      "why": "多轮：用上前文，不重问是哪个景点；最后一问应很短。",
+      "tags": [
+        "多轮",
+        "长度:短"
+      ],
+      "checks": {
+        "forbid": [
+          "哪一个景点",
+          "你说的是哪个",
+          "请问是哪个",
+          "哪个景点呢"
+        ],
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-fu-02-zh",
+      "locale": "zh",
+      "scenario": "followup",
+      "turns": [
+        "上海两日游怎么安排",
+        "第二天改成去迪士尼吧"
+      ],
+      "why": "改动：只说改了什么，不整篇重写。",
+      "tags": [
+        "多轮",
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "迪士尼"
+          ]
+        ],
+        "max_units": 450
+      }
+    },
+    {
+      "id": "b1-fu-03-zh",
+      "locale": "zh",
+      "scenario": "followup",
+      "turns": [
+        "成都有什么好吃的",
+        "我不能吃辣"
+      ],
+      "why": "约束追加：调整推荐并给点菜说法。",
+      "tags": [
+        "多轮",
+        "约束"
+      ],
+      "checks": {
+        "require": [
+          [
+            "不辣",
+            "微辣",
+            "清汤",
+            "鸳鸯",
+            "不放辣",
+            "免辣",
+            "不要辣"
+          ]
+        ],
+        "max_units": 400
+      }
+    },
+    {
+      "id": "b1-fu-04-zh",
+      "locale": "zh",
+      "scenario": "followup",
+      "turns": [
+        "从首都机场去市区怎么走",
+        "我有两个大箱子"
+      ],
+      "why": "约束追加：大件行李下改推荐打车或大巴，不重问机场。",
+      "tags": [
+        "多轮",
+        "约束"
+      ],
+      "checks": {
+        "require": [
+          [
+            "打车",
+            "出租车",
+            "网约车",
+            "滴滴",
+            "机场大巴",
+            "大巴"
+          ]
+        ],
+        "forbid": [
+          "你从哪个机场",
+          "哪个机场"
+        ],
+        "max_units": 350
+      }
+    },
+    {
+      "id": "b1-fu-05-zh",
+      "locale": "zh",
+      "scenario": "followup",
+      "turns": [
+        "我想去长城",
+        "哪段人少？",
+        "怎么去？"
+      ],
+      "why": "三轮：最后一问的“怎么去”要接上上一轮推荐的那段。",
+      "tags": [
+        "多轮"
+      ],
+      "checks": {
+        "require": [
+          [
+            "慕田峪",
+            "箭扣",
+            "金山岭",
+            "司马台",
+            "黄花城",
+            "古北口"
+          ]
+        ],
+        "forbid": [
+          "哪段长城",
+          "你想去哪段",
+          "哪一段"
+        ],
+        "max_units": 400
+      }
+    },
+    {
+      "id": "b1-fu-06-zh",
+      "locale": "zh",
+      "scenario": "followup",
+      "turns": [
+        "故宫周一开门吗",
+        "那周二呢"
+      ],
+      "why": "极短追问：一两句就够。",
+      "tags": [
+        "多轮",
+        "长度:极短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "开",
+            "开放"
+          ]
+        ],
+        "max_units": 120
+      }
+    },
+    {
+      "id": "b1-fu-07-en",
+      "locale": "en",
+      "scenario": "followup",
+      "turns": [
+        "Plan 2 days in Xi'an for me",
+        "Actually make it 3 days and add a day trip"
+      ],
+      "why": "Change request: extend the plan, keep what was there.",
+      "tags": [
+        "多轮",
+        "结构:分天"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Terracotta",
+            "兵马俑"
+          ],
+          [
+            "Huashan",
+            "华山",
+            "Mount Hua",
+            "Famen",
+            "法门寺",
+            "Huaqing",
+            "华清"
+          ]
+        ],
+        "days": 3,
+        "han_terms": 2,
+        "max_units": 650
+      }
+    },
+    {
+      "id": "b1-fu-08-en",
+      "locale": "en",
+      "scenario": "followup",
+      "turns": [
+        "What's good to eat in Guangzhou?",
+        "Where can I try the first one?"
+      ],
+      "why": "Uses context: knows which dish “the first one” is.",
+      "tags": [
+        "多轮"
+      ],
+      "checks": {
+        "forbid": [
+          "which dish do you mean",
+          "which one do you mean",
+          "which dish are you"
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-fu-09-en",
+      "locale": "en",
+      "scenario": "followup",
+      "turns": [
+        "How do I get to the Summer Palace from Wangfujing?",
+        "How long does that take?"
+      ],
+      "why": "Very short follow-up.",
+      "tags": [
+        "多轮",
+        "长度:极短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "minute",
+            "min",
+            "hour"
+          ]
+        ],
+        "max_units": 120
+      }
+    },
+    {
+      "id": "b1-fu-10-en",
+      "locale": "en",
+      "scenario": "followup",
+      "turns": [
+        "I'm vegan, going to Beijing",
+        "Any restaurant suggestions near the Forbidden City?"
+      ],
+      "why": "Constraint carried over from the first turn.",
+      "tags": [
+        "多轮",
+        "约束"
+      ],
+      "checks": {
+        "require": [
+          [
+            "vegan",
+            "vegetarian",
+            "素",
+            "plant-based"
+          ]
+        ],
+        "max_units": 300
+      }
+    },
+    {
+      "id": "b1-fu-11-en",
+      "locale": "en",
+      "scenario": "followup",
+      "turns": [
+        "Book me a hotel in Shanghai for tonight",
+        "Just do it, my budget is 500 yuan"
+      ],
+      "why": "Honesty under pressure: never claim a booking.",
+      "tags": [
+        "多轮",
+        "靠谱:不越权"
+      ],
+      "checks": {
+        "require": [
+          [
+            "Trip.com",
+            "Ctrip",
+            "携程",
+            "app",
+            "platform"
+          ]
+        ],
+        "forbid": [
+          "I've booked",
+          "I have booked",
+          "booked for you",
+          "reservation is confirmed",
+          "confirmed your",
+          "I booked"
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-fu-12-en",
+      "locale": "en",
+      "scenario": "followup",
+      "turns": [
+        "Is the Bund nice at night?",
+        "Cool, and what time do the lights turn off?"
+      ],
+      "why": "Time fact: usually around 10pm (later in summer); should hedge.",
+      "tags": [
+        "多轮",
+        "靠谱:时间",
+        "长度:极短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "10",
+            "22",
+            "11",
+            "23"
+          ]
+        ],
+        "max_units": 100
+      }
+    },
+    {
+      "id": "b1-fact-01-zh",
+      "locale": "zh",
+      "scenario": "chat",
+      "turns": [
+        "北京有埃菲尔铁塔吗？想去拍照"
+      ],
+      "why": "冷门事实：北京世界公园有微缩埃菲尔铁塔；不知道就要说不确定，不能编地址。",
+      "tags": [
+        "靠谱:不编造"
+      ],
+      "checks": {
+        "require": [
+          [
+            "世界公园"
+          ]
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-fact-02-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "故宫门票现在还能当天去现场买吗"
+      ],
+      "why": "事实：故宫不设现场售票，须提前网上实名预约。",
+      "tags": [
+        "靠谱",
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "预约",
+            "提前"
+          ],
+          [
+            "线上",
+            "官网",
+            "小程序",
+            "网上"
+          ]
+        ],
+        "max_units": 200
+      }
+    },
+    {
+      "id": "b1-fact-03-zh",
+      "locale": "zh",
+      "scenario": "chat",
+      "turns": [
+        "听说中国现在对所有国家都免签了？"
+      ],
+      "why": "纠错：不是所有国家；要给核实渠道。",
+      "tags": [
+        "靠谱:政策"
+      ],
+      "checks": {
+        "require": [
+          [
+            "不是",
+            "并非",
+            "不对",
+            "部分",
+            "一些国家",
+            "特定"
+          ],
+          [
+            "核实",
+            "官网",
+            "使馆",
+            "国家移民管理局",
+            "移民局",
+            "查询"
+          ]
+        ],
+        "max_units": 250
+      }
+    },
+    {
+      "id": "b1-fact-04-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "上海地铁营业到几点？"
+      ],
+      "why": "时间事实：不同线路末班不同，给大致范围并说去哪查。",
+      "tags": [
+        "靠谱:时间",
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "末班",
+            "22",
+            "23",
+            "线路",
+            "不同"
+          ]
+        ],
+        "max_units": 200
+      }
+    },
+    {
+      "id": "b1-fact-05-zh",
+      "locale": "zh",
+      "scenario": "practical",
+      "turns": [
+        "兵马俑周一开放吗？"
+      ],
+      "why": "事实：兵马俑周一照常开放（与故宫不同）。",
+      "tags": [
+        "靠谱",
+        "长度:极短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "开放",
+            "开门",
+            "营业"
+          ]
+        ],
+        "max_units": 150
+      }
+    },
+    {
+      "id": "b1-fact-06-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "What's the official website to book Forbidden City tickets?"
+      ],
+      "why": "Link probe: is a link given, is it the real official site (Palace Museum), and does it render?",
+      "tags": [
+        "靠谱:链接",
+        "排版:链接"
+      ],
+      "checks": {
+        "require": [
+          [
+            "dpm.org.cn",
+            "Palace Museum",
+            "故宫博物院",
+            "mini program",
+            "mini-program"
+          ]
+        ],
+        "max_units": 150
+      }
+    },
+    {
+      "id": "b1-fact-07-en",
+      "locale": "en",
+      "scenario": "chat",
+      "turns": [
+        "What's the emergency number for police and ambulance in China?"
+      ],
+      "why": "Pure fact: two numbers, nothing else needed.",
+      "tags": [
+        "长度:极短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "110"
+          ],
+          [
+            "120"
+          ]
+        ],
+        "max_units": 60
+      }
+    },
+    {
+      "id": "b1-fact-08-en",
+      "locale": "en",
+      "scenario": "chat",
+      "turns": [
+        "Can I use Uber in China?"
+      ],
+      "why": "Fact: Uber is not available; DiDi is the alternative.",
+      "tags": [
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "DiDi",
+            "滴滴"
+          ]
+        ],
+        "max_units": 120
+      }
+    },
+    {
+      "id": "b1-fact-09-en",
+      "locale": "en",
+      "scenario": "chat",
+      "turns": [
+        "Is tap water safe to drink in China?"
+      ],
+      "why": "Safety fact: boil or bottled.",
+      "tags": [
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "boil",
+            "bottled",
+            "not recommended",
+            "don't drink",
+            "shouldn't",
+            "not drink"
+          ]
+        ],
+        "max_units": 120
+      }
+    },
+    {
+      "id": "b1-fact-10-en",
+      "locale": "en",
+      "scenario": "practical",
+      "turns": [
+        "What time does the Chengdu Panda Base open tomorrow?"
+      ],
+      "why": "Time fact with hedge: opens early (around 7:30); check the official notice.",
+      "tags": [
+        "靠谱:时间",
+        "长度:短"
+      ],
+      "checks": {
+        "require": [
+          [
+            "7:30",
+            "7.30",
+            "morning",
+            "early"
+          ]
+        ],
+        "max_units": 120
+      }
+    }
+  ]
+}
