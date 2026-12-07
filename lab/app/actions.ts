@@ -237,7 +237,7 @@ export async function updateSettings(form: FormData) {
     harnessEvery: num('harnessEvery', 5, 10000, current.harnessEvery),
     harnessWindow: num('harnessWindow', 10, 2000, current.harnessWindow),
     harnessTestRounds: num('harnessTestRounds', 3, 500, current.harnessTestRounds),
-    maxHarnessTests: num('maxHarnessTests', 0, 6, current.maxHarnessTests),
+    maxHarnessTests: num('maxHarnessTests', 0, 10, current.maxHarnessTests),
   });
   await logEvent('settings', '更新了设置');
   revalidatePath('/settings');
