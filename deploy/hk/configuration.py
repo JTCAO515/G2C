@@ -79,6 +79,13 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_TARGETED_MAX',
     # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
     'CJ_LIO_FACT_BLOCKS'})
+# #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
+# only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
+# the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
+FORMAL_SIGNIN_API=frozenset({'CJ_FORMAL_SIGNIN_METHODS'})
+FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADMISSION','CJ_FORMAL_SIGNIN_ALLOWLIST_JSON',
+    'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
+    'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -110,10 +117,10 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
     expected=SECRET_FILES[role];values={}
     for file,names in expected.items():
         optional=({TYPED_POLICY,TYPED_POLICY_GZIP,TYPED_MESSAGE_SUBJECTS,TAXI_INTERNAL_SUBJECTS,DIDI_MCP_KEY,ECB_INTERNAL_SUBJECTS,
-                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES if role=='api' and file=='api' else
+                   QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
-                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS
+                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER
                   if role=='worker' and file=='worker' else set())
         perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
         allowed=names|optional|perf
