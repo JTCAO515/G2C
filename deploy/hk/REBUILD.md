@@ -13,7 +13,7 @@
   - **B 灾备**：旧机已丢，只剩 OSS 日备。仓库目前没有把 OSS 日备恢复成现役库的流程，情形 B 现在做不完（见缺口 G3–G5）。
 - 期限：应用入口在 `CJ_TRIAL_VALID_UNTIL` 与 `hk_demo` 截止中较早者之后拒绝启动。<!-- 出处: deploy/hk/configuration.py:163-172 -->
   现行 `hk_demo` 截止是北京时间 2027-02-01 00:00，过期后无法演练。<!-- 出处: backend/usage/cj_usage/authorization_deadlines.json:8 -->
-- 单一可写侧：任何时刻只能有一台机器的 api/worker 在写。新机起服务前，旧机 api、worker、日备必须已停。<!-- 出处: deploy/hk/README.md:361 --> 结果不明的步骤先只读核原状态，不重跑、不换 ID。<!-- 出处: deploy/hk/README.md:151 -->
+- 单一可写侧：任何时刻只能有一台机器的 api/worker 在写。新机起服务前，旧机 api、worker、日备必须已停。<!-- 出处: 「保持单一可写侧」deploy/hk/README.md:361；「旧机须已停」是本手册据此的推论 --> 结果不明的步骤先只读核原状态，不重跑、不换 ID。<!-- 出处: deploy/hk/README.md:151 -->
 
 ### 0.1 只能由 JT 本人做的事
 
@@ -23,7 +23,7 @@
 |---|---|
 | 购买/开通新 ECS；核免费试用期、到期时间和收费提示 | 控制台操作。<!-- 出处: deploy/hk/README.md:3-5 --> |
 | 给执行人 SSH 入口：只交私钥文件路径 `G2C_HK_SSH_KEY_FILE` 和主机 `G2C_HK_HOST` | <!-- 出处: deploy/hk/README.md:89-96 --> 新机 host key 写入 known_hosts：待演练时补（G17） |
-| DNS：Spaceship 上 `api-beta`、`jtadmin` 两条 A 记录改指新机 | <!-- 出处: deploy/hk/jt-workbench/README.md:45; deploy/hk/Caddyfile:8,19 --> |
+| DNS：Spaceship 上 `api-beta`、`jtadmin` 两条 A 记录改指新机 | <!-- 出处: 两个域名 deploy/hk/Caddyfile:8,19；DNS 托管在 Spaceship 见 deploy/hk/jt-workbench/README.md:45（该行讲撤下，不是改指） --> |
 | `api.env`：`CJ_BETA_CONFIRMATION_B64`、`CJ_BETA_HISTORY_B64`；可选 `CJ_DIDI_MCP_KEY`、`CJ_QWEATHER_KEY`、`CJ_VARIFLIGHT_MCP_KEY` | <!-- 出处: deploy/hk/configuration.py:27,58-60,106-107 --> |
 | `worker.env`：`CJ_BETA_SIGNING_PRIVATE_B64`、`CJ_MODEL_API_KEY`、`CJ_AMAP_WEB_KEY`；可选 `CJ_DEEPSEEK_API_KEY` | <!-- 出处: deploy/hk/configuration.py:28,66 --> |
 | `backup.env`：`OSS_ACCESS_KEY_ID`、`OSS_ACCESS_KEY_SECRET` | <!-- 出处: deploy/hk/backup.env.example:2-3 --> |
@@ -138,6 +138,8 @@ docker image save "g2c-beta:$G2C_RELEASE_SOURCE" | \
 ### 步骤 6 数据库
 **情形 A（迁移，推荐演练这个）**
 
+以下第 1–3 条直接动香港现网旧机：须 JT 批准并选定维护窗口后才执行。
+
 1. 旧机：按维护窗口停入口，核空在途，停 api、worker，暂停日备 timer。<!-- 出处: deploy/hk/README.md:486 -->
 2. 旧机：停 `postgres` 服务后，把 `local-pg`（含 `pg/data`、`pg/birth.json`、`local-db.env`）原样搬到新机。具体命令待演练时补（G2）。
 3. 同时搬 `control`（含 `oss-quota`、`budget`）、`budget`、`backups`。`control` 不随数据库恢复，是连续信任锚，丢了不能凭旧签名重开。<!-- 出处: deploy/hk/README.md:331-332,349-350; deploy/hk/compose.yaml:70-71 -->
@@ -235,6 +237,7 @@ systemctl is-active --quiet g2c-beta-backup.timer
 - `/health/ready` 200 不等于端到端 PASS；健康检查不调用付费模型。<!-- 出处: deploy/hk/README.md:132-134 -->
 
 ### 步骤 13 切 DNS（JT）与切后验证
+须 JT 批准并选定切换时间后才执行；第 1 条停旧机属于香港现网写操作。
 1. 确认旧机 api、worker、日备都已停（单一可写侧）。<!-- 出处: deploy/hk/README.md:361 -->
 2. JT 在 Spaceship 把 `api-beta`、`jtadmin` 的 A 记录改到新机。<!-- 出处: deploy/hk/jt-workbench/README.md:45 -->
 3. 公网读 `/health/live`、`/health/ready`；工作台读回 `/login`。<!-- 出处: deploy/hk/MONITORING.md:17-18; deploy/hk/jt-workbench/README.md:5 -->
