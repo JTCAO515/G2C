@@ -107,6 +107,12 @@ const SCHEMA = [
   `alter table judgments add column if not exists better_answer text`,
   `alter table judgments add column if not exists better_note text`,
   `alter table contestants add column if not exists inject jsonb`,
+  // One-off replays for G2C (e.g. fact cards on vs off): the same questions under two system-prompt arms, outside
+  // the rounds, pairing and judges, so they take no harness seat and leave the score windows alone.
+  `create table if not exists replays (
+    id text primary key, experiment text not null, item_key text not null, arm text not null, rep int not null,
+    locale text not null, turns jsonb not null, inject jsonb, transcript jsonb, calls jsonb, error text,
+    created_at timestamptz not null default now(), unique (experiment, item_key, arm, rep))`,
 ];
 
 const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
