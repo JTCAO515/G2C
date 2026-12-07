@@ -386,6 +386,11 @@ def test_the_interleaved_order_without_boxes_still_gives_no_column_prices():
     ([at('宫保鸡丁', 40, 100, 200, 130), at('38', 220, 100, 280, 130), at('48', 300, 100, 360, 130)], ['38']),
     # A dish with its own printed price keeps it; the extra price beside it is no one's.
     ([at('宫保鸡丁 38', 40, 100, 240, 130), at('26', 260, 100, 320, 130)], ['38']),
+    # A price cut from the dish's own row is dropped, but it is still that dish's: the price beside it is not.
+    ([at('宫保鸡丁  38', 40, 100, 240, 130), at('58', 260, 100, 320, 130)], [None]),
+    ([at('¥38 宫保鸡丁', 40, 100, 240, 130), at('58', 260, 100, 320, 130)], [None]),
+    # A dish number in front of the name is not a price: the price beside the row is matched.
+    ([at('1 宫保鸡丁', 40, 100, 240, 130), at('38', 260, 100, 320, 130)], ['38']),
     # Two dishes recognised on one row share one box: a price beside that row is not matched.
     ([at('米饭  馒头', 40, 100, 240, 130), at('3', 260, 100, 300, 130)], [None, None]),
     # Read before its dish: the order does not matter.

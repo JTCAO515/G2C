@@ -138,13 +138,13 @@ def menu_rows(rows):
     after it, row: its row's index}. Price-only lines before the first line are kept as the first line's
     `prices_before`. A price-only line is never sent to the model; see `line_prices` and `position_prices`.
     The third value describes each row for `position_prices`: {box, lines: the indexes of the lines cut from it,
-    price: the price when the whole row is only a price}."""
+    price: the price when the whole row is only a price, cut_price: a price was cut from the row and dropped}."""
     lines, leading, placed = [], [], []
     for row, (raw, box) in enumerate(rows):
         segments = _segments(unicodedata.normalize('NFKC', raw).strip())
-        entry = dict(box=box, lines=[], price=None)
+        entry = dict(box=box, lines=[], price=None, cut_price=False)
         placed.append(entry)
-        for line in segments:
+        for position, line in enumerate(segments):
             if len(line) > MAX_LINE_LENGTH or not _visible(line):
                 continue
             price = None
@@ -156,6 +156,10 @@ def menu_rows(rows):
                     if len(segments) == 1:
                         (lines[-1]['prices_after'] if lines else leading).append(line.strip())
                         entry['price'] = line.strip()
+                    elif position or re.search('[¥元]', line):
+                        # A price cut from after a dish ("宫保鸡丁  38") or marked as one ("¥38 宫保鸡丁") is
+                        # that row's own price even though it is dropped here: no price beside the row is its.
+                        entry['cut_price'] = True
                     continue
                 price, line = match.group(0).strip(), line[:match.start()].strip()
             if _CJK.search(line):
@@ -222,7 +226,8 @@ def position_prices(lines, results, rows):
 
     A row that is only a price goes to the dish or unclear line printed just left of it on the same line, when
     each is the other's nearest neighbour there: the dish's own row (one line, no printed price of its own) has
-    the price as its nearest row to the right, and the price has the dish as its nearest row to the left. Any
+    the price as its nearest row to the right, and the price has the dish as its nearest row to the left. A row
+    with a price cut from it (`menu_rows` drops "宫保鸡丁  38"'s 38) has a price of its own and takes none. Any
     other row in between (a heading, an English name, a priced dish, a second column) leaves both unmatched, and
     so does a price above or below a dish. This does not depend on the order recognition reads the rows in, so a
     two-column menu read across the columns still gets its prices. Every recognised row counts as a neighbour,
@@ -236,7 +241,8 @@ def position_prices(lines, results, rows):
         if row['price'] is None:
             continue
         left = _neighbour(rows, index, -1)
-        if left is None or len(rows[left]['lines']) != 1 or _neighbour(rows, left, 1) != index:
+        if (left is None or len(rows[left]['lines']) != 1 or rows[left]['cut_price']
+                or _neighbour(rows, left, 1) != index):
             continue
         line = rows[left]['lines'][0]
         if line < len(lines) and lines[line]['price'] is None and results[line]['kind'] != 'other':
