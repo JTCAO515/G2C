@@ -9,6 +9,13 @@ message must be one of them) and a long list of guards; anything it does not rec
 
 Switch: CJ_LIO_SKIP_INTAKE=1 (only 0/1; off unless set) together with CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON, a JSON list of the subject
 names it applies to. The list is required: not set, empty, duplicated or unreadable means off for everybody.
+
+#1729 part 2 / #2316 (c-1): CJ_LIO_SKIP_INTAKE_LATER=1 (only 0/1; off unless set; same account list, and only while
+CJ_LIO_SKIP_INTAKE is on for the account) also skips a LATER message, but only in a conversation that so far held nothing
+but such questions: every earlier eligible turn passes the same generic-question test, and the stored planning context is
+the empty consultation those turns leave behind (no fact, no authority, no barrier, no held or failed request), and the
+message quotes no earlier message or trip. The intake
+would then see a history with nothing to plan from, so it can again only say "consult".
 """
 import json
 import logging
@@ -97,7 +104,30 @@ def generic_first_question(text, *, turns, refs, previous):
     """True only for the first message of a conversation that is surely a generic, tool-free, destination-free question."""
     if previous is not None or refs or len(turns) != 1:
         return False
-    text = text.strip()
+    return _generic_text(text)
+
+
+def skip_later_enabled():
+    """CJ_LIO_SKIP_INTAKE_LATER: only an explicit `1`; anything else is off and an invalid value is logged, never raised."""
+    value = os.environ.get('CJ_LIO_SKIP_INTAKE_LATER', '0')
+    if value not in ('0', '1'):
+        logging.getLogger('cj_usage.audit').warning('LIO_SKIP_INTAKE_LATER_INVALID value_length=%d', len(value))
+        return False
+    return value == '1'
+
+
+# The only planning context a conversation of generic questions leaves: what `consult_flow` stores, nothing else.
+_EMPTY_CONSULT_KEYS = frozenset(('authority', 'status', 'facts', 'nonplanning_message_ids'))
+
+
+def _empty_consultation(previous):
+    return (type(previous) is dict and set(previous) <= _EMPTY_CONSULT_KEYS and previous.get('authority') == 'none'
+            and previous.get('status') == 'consult' and previous.get('facts') == {}
+            and type(previous.get('nonplanning_message_ids', [])) is list)
+
+
+def _generic_text(text):
+    text = text.strip() if type(text) is str else ''
     if not text or len(text) > _MAX_CHARS:
         return False
     # The topic must be present and nothing may name a place, time, amount or plan.
@@ -105,13 +135,25 @@ def generic_first_question(text, *, turns, refs, previous):
     return _TOPIC.search(text) is not None and _GUARD.search(text) is None and _only_question_words(text)
 
 
-def consult_flow():
+def generic_later_question(text, *, turns, previous, referenced=False):
+    """True only for a later message, in a conversation of nothing but generic questions, that is itself one (see above).
+
+    `referenced`: the message carries a quoted earlier message or trip (edit or trip reference); the intake would see it, so
+    it is never skipped."""
+    if referenced or len(turns) < 2 or not _empty_consultation(previous):
+        return False
+    return all(_generic_text(getattr(turn, 'text', None)) for turn in turns[:-1]) and _generic_text(text)
+
+
+def consult_flow(current_index=0):
     """The intake output the model gives such a question: a consultation with no city, dates, party or tool need.
 
     It goes through the same `parse_flow` validation as a model answer, so everything after it is the unchanged consult path
-    (the context record is still written, the question still goes to the detailed answer path).
+    (the context record is still written, the question still goes to the detailed answer path). `current_index` is the
+    current message's position among the turns the intake would have seen (0 for a first message).
     """
-    return dict(version='LIO-planning-intake.8', intent='consult', reply='已了解。', needs_tools=False, current_source_index=0,
+    return dict(version='LIO-planning-intake.8', intent='consult', reply='已了解。', needs_tools=False,
+                current_source_index=current_index,
                 city=None, start_date=None, duration_days=None, party_size=None, unknown_fields=[], uncertain_fields={},
                 field_sources=[], fixed_items=[], extra_fields={}, extra_unknown_fields=[], extra_uncertain_fields={},
                 unresolved=[], long_term_requests=[], planning_request_index=None, publication_hold=None, question_fields=[])

@@ -200,7 +200,8 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
     through the container environment."""
     assert configuration.LIO_SWITCHES>={'CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON',
         'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_ANSWER_RICH','CJ_LIO_MEMORY_CONSENT_REQUIRED',
-        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS'}
+        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS',
+        'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'}
     for role in ('api','worker'):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')
@@ -937,11 +938,43 @@ def test_hk_roles_create_ops_console_without_login():
     migrate=schema.migrate
     sources=[line for m in migrate.load()
              for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
-    assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console']
+    assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker']
     assert roles[:2]==sources[:2]  # the two existing roles stay exactly as committed
     ops=roles[2]
     assert ' NOLOGIN ' in ops and ' LOGIN ' not in ops and 'NOBYPASSRLS' in ops
     assert ops==sources[2].replace(' LOGIN ',' NOLOGIN ')  # every other attribute unchanged
+
+
+def test_hk_roles_create_signin_worker_without_login(monkeypatch):
+    # #1883: Hong Kong creates cj_signin_worker only for the committed grants; login and credential are JT's step.
+    from deploy.hk import schema
+    roles=schema.application_roles()
+    migrate=schema.migrate
+    sources=[line for m in migrate.load()
+             for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
+    worker=roles[3]
+    assert worker.split()[2]=='cj_signin_worker' and sources[3].split()[2]=='cj_signin_worker'
+    assert ' NOLOGIN ' in worker and ' LOGIN ' not in worker and 'NOBYPASSRLS' in worker and 'NOINHERIT' in worker
+    assert worker==sources[3].replace(' LOGIN ',' NOLOGIN ')  # every other attribute unchanged
+    full=migrate.load()
+    monkeypatch.setattr(migrate,'load',lambda:[m for m in full if m['version']<=62])  # chains cut before 0063
+    assert [r.split()[2] for r in schema.application_roles()]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console']
+    monkeypatch.setattr(migrate,'load',lambda:[m for m in full if m['version']!=11])  # a committed role missing
+    with pytest.raises(ValueError,match='exact_committed_application_roles_required'):schema.application_roles()
+
+
+def test_demo_schema_keeps_signin_worker_nologin():
+    from deploy.hk import demo_schema
+    class Db:
+        def __init__(self,login):self.login,self.statements=login,[]
+        def execute(self,statement,*args):
+            self.statements.append(statement)
+            if statement.startswith('ALTER ROLE'):self.login=False
+            return SimpleNamespace(fetchall=lambda:[(self.login,)])
+    db=Db(True);demo_schema._signin_worker_nologin(db,apply=True)
+    assert db.statements[0]=='ALTER ROLE cj_signin_worker NOLOGIN' and db.login is False
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_worker_nologin(Db(True),apply=False)
+    assert demo_schema.SIGNIN_SCHEMA==63
 
 
 def test_hk_roles_before_0058_keep_exactly_two(monkeypatch):

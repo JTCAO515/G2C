@@ -5,6 +5,7 @@ from datetime import date
 from hashlib import sha256
 import json
 import re
+import unicodedata
 from typing import NamedTuple
 
 from .demo_dialogue import LIO_VERSION, LIO_VERSION_V3, LIO_VERSION_V4
@@ -133,8 +134,8 @@ ANSWER_DETAIL = (
     'Practical questions such as transport, payment, internet, visas, food and etiquette: usually '
     '120–300 Chinese characters or 80–180 English words, with 3–6 numbered steps or bullet points '
     'when there is a procedure. Recommendations and comparisons: up to 500 characters or 300 words. '
-    'A day-by-day plan: one short section per day with morning, afternoon and evening, up to 1000 '
-    'characters or 600 words in total; for more than three days keep each day to two bullet lines. '
+    'A day-by-day plan: one short section per day with morning, afternoon and evening, up to 800 '
+    'characters or 500 words in total; for more than three days keep each day to two bullet lines. '
     'Use bold short headings, numbered steps and bullet lists when they make the answer easier to scan. '
     'Where it helps, name the metro line or station, the rough walking or ride time, and one or two '
     'practical tips such as passport reservations, a cash backup or busy hours. '
@@ -330,10 +331,12 @@ def discussion_preview_format_sha256(day_count):
     return sha256(encoded).hexdigest()
 
 
+# #2461: an underscore next to RUN/NEEDS/INTENT/RLS no longer counts as part of the word ("_RUN", "NEEDS_"), and the
+# compound tokens below need no word break in front ("xrun_id", "_run_id") and may take a plural "s" ("message_ids").
 _INTERNAL_ANSWER = re.compile(
-    r'(?<![A-Za-z0-9_])(?:RUN|NEEDS|INTENT|RLS)(?![A-Za-z0-9_])|'
-    r'(?i:(?<![A-Za-z0-9_])(?:run_id|message_id|conversation_id|scope_id|trip_id|job_id|attempt_id|operation_id|'
-    r'candidate_id|source_id|input_sha256|tripproposal|message-send|commit_unknown)(?![A-Za-z0-9_]))|'
+    r'(?<![A-Za-z0-9])(?:RUN|NEEDS|INTENT|RLS)(?![A-Za-z0-9])|'
+    r'(?i:(?:run_id|message_id|conversation_id|scope_id|trip_id|job_id|attempt_id|operation_id|'
+    r'candidate_id|source_id|input_sha256|tripproposal|message-send|commit_unknown)s?(?![A-Za-z0-9]))|'
     r'(?i:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|'
     r'规划候选|消息投递|原回执'
 )
@@ -346,9 +349,12 @@ _LABELLED_COORDINATES = re.compile(
     r'(?:\b(?:lat(?:itude)?|lon(?:gitude)?|lng)\b|纬度|经度|[东西]经|[南北]纬)["\']?\s*[:=：]?\s*'
     r'[+-]?\d{1,3}(?:\.\d+)?', re.I)
 _UNKNOWN_LABEL = re.compile(r'(?<![A-Za-z0-9_])UNKNOWN(?![A-Za-z0-9_])')
+_SUPPLIER_HOST = r'(?:restapi\.amap\.com|dashscope(?:-intl)?\.aliyuncs\.com|api-beta\.go2china\.space)'
 _TECHNICAL_ADDRESS = re.compile(
-    r'(?:https?://)?(?:restapi\.amap\.com|dashscope(?:-intl)?\.aliyuncs\.com|api-beta\.go2china\.space)'
-    r'(?::[0-9]{1,5})?(?:[/?#][^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+    r'(?:https?://)?' + _SUPPLIER_HOST +
+    r'(?::[0-9]{1,5})?(?:[/?#／][^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+# #2461: a port followed by a decimal ("space:44339.9042,116.4074") may have swallowed the first digits of a coordinate.
+_PORT_BEFORE_DECIMAL = re.compile(_SUPPLIER_HOST + r':[0-9]+\.[0-9]', re.I)
 _MEMORY_CLAIM_EN = re.compile(
     r"\bI(?: have|['’]ve) (?:noted(?: down)?|(?:saved|remembered)(?= (?:your |this )?preference))\b"
     r"|\bI(?: will|['’]ll) remember\b", re.I)
@@ -371,11 +377,28 @@ def _drop_save_button_sentences(text):
     return result if result else text
 
 
+def _shows_internal(text):
+    return bool(_INTERNAL_ANSWER.search(text) or _LABELLED_COORDINATES.search(text)
+                or any((abs(float(x)) <= 90 and abs(float(y)) <= 180)
+                       or (abs(float(x)) <= 180 and abs(float(y)) <= 90)
+                       for x, y in _COORDINATE_PAIR.findall(text)))
+
+
+def _hides_internal(text):
+    # #1483: a supplier host glued to an internal token ("restapi.amap.comrun_id") hid the token from the word
+    # boundary checks, so every host is also cut out as a word break. #2461: the same checks run on the NFKC form,
+    # where full-width letters and digits read as ASCII ("ｒｕｎ＿ｉｄ"); a host that only the NFKC form shows
+    # ("restapi．amap．com") is never rewritten, so it is held back; so is a port that may have swallowed the start of a
+    # coordinate. (Full-width punctuation such as "，" also reads as ASCII there, so addresses are not compared whole.)
+    folded = unicodedata.normalize('NFKC', text)
+    return (any(_shows_internal(form) or _shows_internal(_TECHNICAL_ADDRESS.sub(' ', form))
+                or _PORT_BEFORE_DECIMAL.search(form) for form in (text, folded))
+            or _TECHNICAL_ADDRESS.search(unicodedata.normalize('NFKC', _TECHNICAL_ADDRESS.sub(' ', text))) is not None)
+
+
 def display_answer(text, locale):
-    if (_INTERNAL_ANSWER.search(text) or _LABELLED_COORDINATES.search(text)
-            or any((abs(float(x)) <= 90 and abs(float(y)) <= 180)
-                   or (abs(float(x)) <= 180 and abs(float(y)) <= 90)
-                   for x, y in _COORDINATE_PAIR.findall(text))):
+    # Checked before any rewrite and once more on the text that would be shown (#1483).
+    if _hides_internal(text):
         return None
     chinese = locale == 'zh'
     text = _TECHNICAL_ADDRESS.sub('服务方' if chinese else 'the service provider', text)
@@ -383,7 +406,8 @@ def display_answer(text, locale):
     text = _MEMORY_CLAIM_ZH.sub('我了解了', text)
     text = _MEMORY_CLAIM_EN.sub('I understand', text)
     text = _drop_save_button_sentences(text)
-    return text.replace('查询', '查看').replace('核实', '确认')
+    text = text.replace('查询', '查看').replace('核实', '确认')
+    return None if _hides_internal(text) else text
 
 
 @dataclass(frozen=True)

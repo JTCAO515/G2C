@@ -372,21 +372,27 @@ class NationalLioPlanning:
             # Code-owned Memory user slots precede the indexed originals; the
             # model may count them, so source locators are corrected by quote.
             memory_offset=len(memory_messages)-1
+        unreferenced=len(messages)
         if worker.message_context is not None:messages=worker.message_context.answer_messages(binding,messages)
+        referenced=len(messages)!=unreferenced   # an edit or trip reference added quoted context for the intake
         system=intake_prompt(original.locale,turns,discussion_only=previous is not None and previous.get('status')=='different_trip',
                              scene=self.scene_context(binding,datetime.now(timezone.utc)))
         booking_unclear=False;question_fields=[];facts={};rejected=False
         partial=partial_save_enabled(getattr(binding,'scope',None))
         intake_aside=[];unnamed_aside=False   # CJ_LIO_FIXED_PARTIAL_SAVE: fixed items taken out of a refused intake
         read_only=ReadOnlyPlanningData()
-        from .lio_intake_skip import consult_flow,generic_first_question,skip_intake_enabled
-        skipped=(skip_intake_enabled(getattr(binding,'scope',None)) and getattr(binding,'message_sequence',None)==1
-                 and generic_first_question(text,turns=turns,refs=refs,previous=previous))
+        from .lio_intake_skip import consult_flow,generic_first_question,generic_later_question,skip_intake_enabled,skip_later_enabled
+        skipped=(skip_intake_enabled(getattr(binding,'scope',None)) and (
+                 (getattr(binding,'message_sequence',None)==1 and generic_first_question(text,turns=turns,refs=refs,previous=previous))
+                 # #1729 part 2 / #2316 c-1 (CJ_LIO_SKIP_INTAKE_LATER, off by default): a later generic question in a
+                 # conversation that so far held only such questions and left only the empty consultation.
+                 or (skip_later_enabled() and generic_later_question(text,turns=turns,previous=previous,referenced=referenced))))
         if skipped:
-            # A generic first question with no place, date or plan word: the intake can only answer "consult". Latency switch.
+            # A generic question with no place, date or plan word (and, later, no planning history): the intake can only
+            # answer "consult". Latency switch.
             logging.getLogger('cj_usage.audit').info('LIO_INTAKE_SKIPPED run_id=%s',binding.run_id)
         with capture_rejected_intake(binding,check_running=lambda:worker._running(binding))as capture:
-            raw=(json.dumps(consult_flow()) if skipped else
+            raw=(json.dumps(consult_flow(len(turns)-1)) if skipped else
                  ''.join(worker._registered_stream(binding,'model.lio_intake.0','model.lio_intake.9',
                         (messages,system,worker.provider,len(turns)-1),message_refs=refs)))
             def parse(output):
