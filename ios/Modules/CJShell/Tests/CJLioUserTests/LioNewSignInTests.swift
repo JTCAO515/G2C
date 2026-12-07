@@ -1,3 +1,5 @@
+import CoreText
+import CryptoKit
 import Foundation
 import Testing
 @testable import CJLioUser
@@ -125,6 +127,30 @@ struct LioNewSignInTests {
                           "URLRequest", "UserDefaults", "Keychain", "nonce"] {
             #expect(!apple.contains(forbidden), "\(forbidden)")
         }
+    }
+
+    /// #1934 item 2: the Google title is Roboto Medium from Google Fonts' variable Roboto, shipped with its licence and
+    /// the exact bytes recorded in NOTICE.md; only the sign-in screen uses it.
+    @Test func googleTitleUsesTheBundledRobotoMedium() throws {
+        #expect(LioSignInFont.available)
+        let url = try #require(LioSignInFont.fileURL)
+        let data = try Data(contentsOf: url)
+        #expect(data.count == 488_584)
+        let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        #expect(digest == "d7598e12c5dbef095ff8272cfc55da0250bd07fbdecbac8a530b9b277872a134")
+        let folder = Self.shell.appendingPathComponent("Sources/CJLioUser/Resources/SignInFonts")
+        let notice = try String(contentsOf: folder.appendingPathComponent("NOTICE.md"), encoding: .utf8)
+        #expect(notice.contains("`\(digest)`") && notice.contains("Open Font License"))
+        #expect(FileManager.default.fileExists(atPath: folder.appendingPathComponent("OFL.txt").path))
+        let font = CTFontCreateWithName(LioSignInFont.googleTitle as CFString, 17, nil)
+        let variation = CTFontCopyVariation(font) as? [NSNumber: NSNumber]
+        #expect(variation?[NSNumber(value: 0x7767_6874)] == 500, "wght 500")  // 'wght'
+        let sources = Self.shell.appendingPathComponent("Sources/CJLioUser")
+        let users = try FileManager.default.contentsOfDirectory(at: sources, includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "swift" && $0.lastPathComponent != "LioSignInFont.swift" }
+            .filter { try String(contentsOf: $0, encoding: .utf8).contains("LioSignInFont.") }
+            .map(\.lastPathComponent)
+        #expect(users == ["LioSignInScreen.swift"], "only the sign-in buttons use Roboto")
     }
 
     /// The placeholders only show a message: the screen has no networking, no sign-in frameworks and no stored

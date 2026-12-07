@@ -293,7 +293,7 @@ struct LioSignInChannelButton: View {
             HStack(spacing: gap) {
                 mark
                 Text(channel.title(language))
-                    .font(.body.weight(.semibold))
+                    .font(titleFont)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -309,6 +309,14 @@ struct LioSignInChannelButton: View {
         .accessibilityLabel(channel.title(language))
         .accessibilityHint(language.text("Coming soon", "即将开放"))
         .accessibilityIdentifier("lio.signin.\(channel.rawValue)")
+    }
+
+    /// Google: Roboto Medium (its branding), scaled with Dynamic Type like the others. Everyone else: the system font.
+    private var titleFont: Font {
+        if channel == .google, LioSignInFont.available {
+            return .custom(LioSignInFont.googleTitle, size: 17, relativeTo: .body)
+        }
+        return .body.weight(.semibold)
     }
 
     @ViewBuilder private var mark: some View {
