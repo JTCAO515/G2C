@@ -312,5 +312,70 @@ class RealAnswerPath(unittest.TestCase):
             self.assertEqual(citations, [])
 
 
+
+class SourceKeys(unittest.TestCase):
+    def test_every_card_source_key_turns_on_the_link_check_of_the_answer(self):
+        # #2493: cj_message.lio_fact_urls recognises this turn's fact cards by these key prefixes.
+        from cj_message.lio_context import LioCitation
+        from cj_message.lio_fact_urls import FACT_SOURCE_PREFIXES, FactUrls
+        with patch.object(blocks, 'load_switches', return_value=ON):
+            found = [*blocks.collect('故宫要不要预约？', 'zh', today=TODAY),
+                     *blocks.collect('西九龙高铁在哪里过关？', 'zh', today=TODAY)]
+        self.assertEqual({block.kind for block in found}, {'attraction', 'travel'})
+        for block in found:
+            for key, title, url in block.sources:
+                self.assertTrue(key.startswith(FACT_SOURCE_PREFIXES), key)
+        urls = FactUrls('r')
+        chunks = [LioCitation(key, title, url, None) for block in found for key, title, url in block.sources]
+        text = ''.join(c for c in urls.wrap(iter([*chunks, '购票请上 https://ticket.dpm.gov.cn/ 。'])) if isinstance(c, str))
+        self.assertEqual(text, '购票请上 https://ticket.dpm.org.cn/ 。')
+
+
+    def test_no_card_source_host_is_one_swapped_suffix_from_another_site_named_in_the_repository(self):
+        # #2493 review of 288045c8: a link is only replaced by a card source when the two hosts are one organisation's
+        # own domains. Every card source host (attraction rules, business and travel catalogues) is paired with every
+        # host named in the repository's JSON data. Review of aa9f0c4f: www.shanghaimuseum.cn (west) and .net (east) are
+        # two museums' sites, so a different last label never counts. If this fails after adding data, look at each
+        # pair: two hosts of one organisation's same site may be added here; two different sites need a narrower rule.
+        import re
+        from pathlib import Path
+        from urllib.parse import urlsplit
+        from cj_fact import travel
+        from cj_message.lio_fact_urls import _suffix_swapped
+
+        def hosts_in(text):
+            found = set()
+            for url in re.findall(r'https?://[^\s"\'<>)\]]+', text):
+                try:
+                    host = urlsplit(url).hostname
+                except ValueError:
+                    continue
+                if host:
+                    found.add(host)
+            return found
+
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, (list, tuple)):
+                for item in value:
+                    yield from strings(item)
+
+        cards = set()
+        for doc in (load_rules(), load_catalogue(), travel.load_catalogue()):
+            for text in strings(doc):
+                cards |= hosts_in(text)
+        self.assertIn('ticket.dpm.org.cn', cards)
+        root = Path(__file__).resolve().parents[3]
+        named = set()
+        for path in [*root.glob('knowledge/**/*.json'), *root.glob('backend/**/*.json')]:
+            if '.venv' not in path.parts and 'node_modules' not in path.parts:
+                named |= hosts_in(path.read_text(encoding='utf-8', errors='replace'))
+        pairs = {(host, card) for card in cards for host in named if host != card and _suffix_swapped(host, card)}
+        self.assertEqual(pairs, set(), 'card source hosts the link check would substitute for another named host')
+
 if __name__ == '__main__':
     unittest.main()
