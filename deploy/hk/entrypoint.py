@@ -250,10 +250,12 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
     # #2438: switched on but no connection details (not a Postgres runtime) is reported once, not silent; the worker
     # keeps the paced sleep, as with a listener that cannot connect, rather than refusing to start.
     from . import delivery_listener
-    listener=None
+    # #2486: with a listener, the pass also checks accounts on several pooled connections at once and, right after a
+    # notification, the recently active accounts first (run_worker.DeliveryScan); without one, run_once's scan is unchanged.
+    listener=None;scan=None
     if delivery_listener.enabled():
         if getattr(database,'conninfo',None) is None:delivery_listener.alert_unavailable()
-        else:listener=delivery_listener.DeliveryListener(database.conninfo)
+        else:listener=delivery_listener.DeliveryListener(database.conninfo);scan=run_worker.DeliveryScan()
     while True:
         component='deployment_gate';status='unavailable'
         try:
@@ -271,7 +273,8 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
                     memory_configuration_for_scope=None if runtime.memory_runtime is None else runtime.memory_configuration_for_scope,
                     runtime_registrations_for_run=None if bindings is None else bindings.registrations,
                     runtime_reflection=None if bindings is None else bindings.reflection,
-                    runtime_exit_observer_for_run=None if bindings is None else bindings.exit_observer)
+                    runtime_exit_observer_for_run=None if bindings is None else bindings.exit_observer,
+                    delivery_scan=scan)
                 if simulator is not None:simulator.completed(outcomes)
             if smoke_capture is not None:
                 from cj_usage.metered_exit import BudgetUnknown
@@ -294,8 +297,10 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         temporary.write_text(json.dumps(dict(at=time.time(),component=component,status=status)));temporary.replace(path)
         pause=idle_sleep(pause,bool(outcomes),idle_cap) if status=='ready' else 1
         if _WORKER_REEXEC.is_set():_worker_reexec_if_valid()
-        if listener is not None and status=='ready' and not outcomes:
-            delivery_listener.idle_wait(listener,pause,beat=_beat_ready,stop=_WORKER_REEXEC.is_set)
+        # #2486: after a recent-accounts-first pass the next one must check everybody; do not wait for a notification.
+        if listener is not None and status=='ready' and not outcomes and not scan.full_next:
+            if delivery_listener.idle_wait(listener,pause,beat=_beat_ready,stop=_WORKER_REEXEC.is_set)=='notified':
+                scan.woken()
         else:time.sleep(pause)
 
 
