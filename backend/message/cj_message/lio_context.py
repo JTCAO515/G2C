@@ -5,6 +5,7 @@ from datetime import date
 from hashlib import sha256
 import json
 import re
+import unicodedata
 from typing import NamedTuple
 
 from .demo_dialogue import LIO_VERSION, LIO_VERSION_V3, LIO_VERSION_V4
@@ -330,10 +331,12 @@ def discussion_preview_format_sha256(day_count):
     return sha256(encoded).hexdigest()
 
 
+# #2461: an underscore next to RUN/NEEDS/INTENT/RLS no longer counts as part of the word ("_RUN", "NEEDS_"), and the
+# compound tokens below need no word break in front ("xrun_id", "_run_id") and may take a plural "s" ("message_ids").
 _INTERNAL_ANSWER = re.compile(
-    r'(?<![A-Za-z0-9_])(?:RUN|NEEDS|INTENT|RLS)(?![A-Za-z0-9_])|'
-    r'(?i:(?<![A-Za-z0-9_])(?:run_id|message_id|conversation_id|scope_id|trip_id|job_id|attempt_id|operation_id|'
-    r'candidate_id|source_id|input_sha256|tripproposal|message-send|commit_unknown)(?![A-Za-z0-9_]))|'
+    r'(?<![A-Za-z0-9])(?:RUN|NEEDS|INTENT|RLS)(?![A-Za-z0-9])|'
+    r'(?i:(?:run_id|message_id|conversation_id|scope_id|trip_id|job_id|attempt_id|operation_id|'
+    r'candidate_id|source_id|input_sha256|tripproposal|message-send|commit_unknown)s?(?![A-Za-z0-9]))|'
     r'(?i:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|'
     r'规划候选|消息投递|原回执'
 )
@@ -346,9 +349,12 @@ _LABELLED_COORDINATES = re.compile(
     r'(?:\b(?:lat(?:itude)?|lon(?:gitude)?|lng)\b|纬度|经度|[东西]经|[南北]纬)["\']?\s*[:=：]?\s*'
     r'[+-]?\d{1,3}(?:\.\d+)?', re.I)
 _UNKNOWN_LABEL = re.compile(r'(?<![A-Za-z0-9_])UNKNOWN(?![A-Za-z0-9_])')
+_SUPPLIER_HOST = r'(?:restapi\.amap\.com|dashscope(?:-intl)?\.aliyuncs\.com|api-beta\.go2china\.space)'
 _TECHNICAL_ADDRESS = re.compile(
-    r'(?:https?://)?(?:restapi\.amap\.com|dashscope(?:-intl)?\.aliyuncs\.com|api-beta\.go2china\.space)'
-    r'(?::[0-9]{1,5})?(?:[/?#][^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+    r'(?:https?://)?' + _SUPPLIER_HOST +
+    r'(?::[0-9]{1,5})?(?:[/?#／][^\s，。；！、）】<>\"\'\)\]]*)?', re.I)
+# #2461: a port followed by a decimal ("space:44339.9042,116.4074") may have swallowed the first digits of a coordinate.
+_PORT_BEFORE_DECIMAL = re.compile(_SUPPLIER_HOST + r':[0-9]+\.[0-9]', re.I)
 _MEMORY_CLAIM_EN = re.compile(
     r"\bI(?: have|['’]ve) (?:noted(?: down)?|(?:saved|remembered)(?= (?:your |this )?preference))\b"
     r"|\bI(?: will|['’]ll) remember\b", re.I)
@@ -378,11 +384,21 @@ def _shows_internal(text):
                        for x, y in _COORDINATE_PAIR.findall(text)))
 
 
-def display_answer(text, locale):
+def _hides_internal(text):
     # #1483: a supplier host glued to an internal token ("restapi.amap.comrun_id") hid the token from the word
-    # boundary checks, and rewriting the host to a word kept it hidden ("the service providerrun_id"). Check
-    # again with every host cut out as a word break, and once more on the text that would be shown.
-    if _shows_internal(text) or _shows_internal(_TECHNICAL_ADDRESS.sub(' ', text)):
+    # boundary checks, so every host is also cut out as a word break. #2461: the same checks run on the NFKC form,
+    # where full-width letters and digits read as ASCII ("ｒｕｎ＿ｉｄ"); a host that only the NFKC form shows
+    # ("restapi．amap．com") is never rewritten, so it is held back; so is a port that may have swallowed the start of a
+    # coordinate. (Full-width punctuation such as "，" also reads as ASCII there, so addresses are not compared whole.)
+    folded = unicodedata.normalize('NFKC', text)
+    return (any(_shows_internal(form) or _shows_internal(_TECHNICAL_ADDRESS.sub(' ', form))
+                or _PORT_BEFORE_DECIMAL.search(form) for form in (text, folded))
+            or _TECHNICAL_ADDRESS.search(unicodedata.normalize('NFKC', _TECHNICAL_ADDRESS.sub(' ', text))) is not None)
+
+
+def display_answer(text, locale):
+    # Checked before any rewrite and once more on the text that would be shown (#1483).
+    if _hides_internal(text):
         return None
     chinese = locale == 'zh'
     text = _TECHNICAL_ADDRESS.sub('服务方' if chinese else 'the service provider', text)
@@ -391,7 +407,7 @@ def display_answer(text, locale):
     text = _MEMORY_CLAIM_EN.sub('I understand', text)
     text = _drop_save_button_sentences(text)
     text = text.replace('查询', '查看').replace('核实', '确认')
-    return None if _shows_internal(text) else text
+    return None if _hides_internal(text) else text
 
 
 @dataclass(frozen=True)
