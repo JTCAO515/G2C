@@ -17,11 +17,16 @@ struct LioRemindersView: View {
     @State private var result: LioReminderSync.Outcome?
     @State private var failed = false
     @Environment(\.scenePhase) private var scenePhase
+    /// The passport country the signed-in account chose in Arrival Mode or Local Support. The trip profile reads only
+    /// the device-wide key from before #1741, which is empty once an account has its own, so this wins when set.
+    @LioNationalityBinding private var nationality: String
     /// The signed-in account (#1922), the same scope the sight booking reminders use; signed out or in a preview,
     /// one shared scope that no account deletion targets.
     @Environment(\.lioReminderScope) private var accountScope
 
     private var scope: LioAttractionReminderScope { accountScope ?? LioAttractionReminderScope(account: nil) }
+
+    private func currentProfile() -> LioTravelProfile { profile().withNationality(nationality) }
 
     private var store: LioReminderOptionsStore { .init(defaults: defaults, scope: scope) }
     private var sync: LioReminderSync { .init(center: center, scope: scope) }
@@ -52,7 +57,7 @@ struct LioRemindersView: View {
     // MARK: - Time to leave
 
     private var leaveCard: some View {
-        let stops = LioReminderPlanner.leaveRequests(stops: profile().stops, now: .now, leadMinutes: options.leadMinutes,
+        let stops = LioReminderPlanner.leaveRequests(stops: currentProfile().stops, now: .now, leadMinutes: options.leadMinutes,
                                                      language: language, scope: scope)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
             Toggle(language.text("Time to leave", "该出发了"), isOn: binding(\.leave))
@@ -85,14 +90,14 @@ struct LioRemindersView: View {
             return language.text("Nothing to remind about in the next \(LioReminderPlanner.horizonDays) days. Places need a day and a start time in your plan.",
                                  "接下来 \(LioReminderPlanner.horizonDays) 天没有要提醒的地方。计划里的地方要有日期和开始时间。")
         }
-        return language.text("\(count) reminders set for the next \(LioReminderPlanner.horizonDays) days.",
+        return language.text("\(count) \(count == 1 ? "reminder" : "reminders") set for the next \(LioReminderPlanner.horizonDays) days.",
                              "已设置 \(count) 条，覆盖接下来 \(LioReminderPlanner.horizonDays) 天。")
     }
 
     // MARK: - Visa-free stay countdown
 
     private var stayCard: some View {
-        let current = profile()
+        let current = currentProfile()
         let today = LioArrivalDay(date: .now)
         let stay = LioReminderPlanner.stay(profile: current, rules: rules, today: today)
         return VStack(alignment: .leading, spacing: LioTheme.Spacing.sm) {
@@ -127,15 +132,15 @@ struct LioRemindersView: View {
             return language.text("Day \(number). This is past the day the rule counts to. Check the official sources now.",
                                  "第 \(number) 天，已超过规则算到的那一天，请立即查看官方渠道。")
         }
-        return language.text("Day \(number); \(left) days to the last allowed day. \(rule)",
+        return language.text("Day \(number); \(left) \(left == 1 ? "day" : "days") to the last allowed day. \(rule)",
                              "今天是第 \(number) 天，离最后允许的那天还有 \(left) 天。\(rule)")
     }
 
     // MARK: - Shared
 
     private var notice: some View {
-        Text(language.text("Reminders are set on this phone only; nothing is sent anywhere. If you do not get them, allow notifications for Go2China in iOS Settings.",
-                           "提醒只设在这部手机上，不会发送到任何地方。收不到时，请在 iOS 设置里允许 Go2China 的通知。"))
+        Text(language.text("Reminders are set on this phone only; nothing is sent anywhere. They follow your plan as it was when you last opened this page. If you do not get them, allow notifications for Go2China in iOS Settings.",
+                           "提醒只设在这部手机上，不会发送到任何地方。它们按你上次打开本页时的计划设置。收不到时，请在 iOS 设置里允许 Go2China 的通知。"))
             .font(.footnote).foregroundStyle(LioTheme.inkSecondary)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("lio.reminders.notice")
@@ -161,7 +166,7 @@ struct LioRemindersView: View {
         guard loaded else { return }
         store.save(options)
         do {
-            result = try await sync.apply(options: options, profile: profile(), rules: rules, now: .now, language: language)
+            result = try await sync.apply(options: options, profile: currentProfile(), rules: rules, now: .now, language: language)
             failed = false
         } catch {
             failed = true

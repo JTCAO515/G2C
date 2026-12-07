@@ -184,6 +184,17 @@ enum LioReminderPlanner {
     }
 }
 
+extension LioTravelProfile {
+    /// The same trip with the passport country the account chose, when it chose one; blank text changes nothing.
+    func withNationality(_ code: String) -> Self {
+        let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return self }
+        var copy = self
+        copy.nationality = trimmed
+        return copy
+    }
+}
+
 /// Makes the system's pending reminders match what the traveller asked for: adds the missing ones, replaces the
 /// changed ones and removes this account's engine reminders that no longer apply (a place left the plan, the lead
 /// time changed, a switch was turned off). Reminders of other kinds and other accounts are never touched.

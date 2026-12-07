@@ -243,6 +243,19 @@ struct LioReminderEngineTests {
         #expect(a.load() == .init(leave: true, stay: false, leadMinutes: LioReminderPlanner.defaultLeadMinutes))
     }
 
+    @Test func theAccountsPassportCountryWinsOverTheTripProfilesOldKey() throws {
+        let rules = try rules()
+        let today = LioArrivalDay(date: now)
+        var signedIn = profile()
+        signedIn.nationality = nil                       // the device-wide key is empty once an account has its own
+        #expect(LioReminderPlanner.stay(profile: signedIn, rules: rules, today: today) == nil)
+        let merged = signedIn.withNationality(" DE ")
+        #expect(merged.nationality == "DE")
+        #expect(LioReminderPlanner.stay(profile: merged, rules: rules, today: today) != nil)
+        // Nothing chosen on the account: the profile's own value stays.
+        #expect(profile().withNationality("  ").nationality == "DE")
+    }
+
     @Test func theToolIsOffUnlessTheBuildSaysYesAndHasAGroupAndBadge() {
         #expect(LioReminderFeature.infoKey == "G2CRemindersEnabled")
         #expect(LioTool.reminders.identifier == "lio.tools.reminders")
