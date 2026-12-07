@@ -618,6 +618,7 @@ class RunWorker:
             return execute(self,receipt,binding,state,inputs,deadline=result_deadline) if self.edit_results else execute(self,receipt,binding,state,inputs)
         proposal_id = None
         buffer = ''
+        fact_urls = None
         phase='answer_preparation'
         try:
             from cj_message.lio_context import LioCitation, LioDestination, LioDestinationUnclear, LioFollowups, LioLayout, LioToolProgress, answer_prompt
@@ -653,6 +654,11 @@ class RunWorker:
                 from cj_message.lio_opening import applies, opening_filter_enabled, without_opening_intro
                 if opening_filter_enabled() and applies(text):
                     chunks = without_opening_intro(chunks)
+                # #2493: links in an answer given fact cards are checked against the cards' sources; a turn without a
+                # fact card (CJ_LIO_FACT_BLOCKS off) passes through untouched.
+                from cj_message.lio_fact_urls import FactUrls
+                fact_urls = FactUrls(binding.run_id)
+                chunks = fact_urls.wrap(chunks)
             # W2-6 (#1733): read the safety-lines switch before any model call.
             from cj_message.lio_safety import safety_lines_enabled, supplement
             safety_lines = locale is not None and safety_lines_enabled()
@@ -777,9 +783,13 @@ class RunWorker:
         except CompleteUnsettledAnswer as answer:
             from cj_message.lio_context import UNSETTLED_VISIBLE_ANSWER
             state = self.runs.snapshot(binding)
+            complete_answer = answer.complete_answer
+            if fact_urls is not None and fact_urls.active:
+                complete_answer = fact_urls.fix_text(complete_answer)
+                fact_urls.log()
             # Streaming may already have published a prefix of the original.
-            if answer.complete_answer.startswith(state.text):
-                suffix = answer.complete_answer[len(state.text):]
+            if complete_answer.startswith(state.text):
+                suffix = complete_answer[len(state.text):]
                 if suffix:
                     state = self._event(binding, state, 'text_delta', suffix)
                 state = self._event(binding, state, 'effect_committed', UNSETTLED_VISIBLE_ANSWER)

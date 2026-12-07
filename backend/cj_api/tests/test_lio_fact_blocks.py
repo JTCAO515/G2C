@@ -312,5 +312,24 @@ class RealAnswerPath(unittest.TestCase):
             self.assertEqual(citations, [])
 
 
+
+class SourceKeys(unittest.TestCase):
+    def test_every_card_source_key_turns_on_the_link_check_of_the_answer(self):
+        # #2493: cj_message.lio_fact_urls recognises this turn's fact cards by these key prefixes.
+        from cj_message.lio_context import LioCitation
+        from cj_message.lio_fact_urls import FACT_SOURCE_PREFIXES, FactUrls
+        with patch.object(blocks, 'load_switches', return_value=ON):
+            found = [*blocks.collect('故宫要不要预约？', 'zh', today=TODAY),
+                     *blocks.collect('西九龙高铁在哪里过关？', 'zh', today=TODAY)]
+        self.assertEqual({block.kind for block in found}, {'attraction', 'travel'})
+        for block in found:
+            for key, title, url in block.sources:
+                self.assertTrue(key.startswith(FACT_SOURCE_PREFIXES), key)
+        urls = FactUrls('r')
+        chunks = [LioCitation(key, title, url, None) for block in found for key, title, url in block.sources]
+        text = ''.join(c for c in urls.wrap(iter([*chunks, '购票请上 https://ticket.dpm.gov.cn/ 。'])) if isinstance(c, str))
+        self.assertEqual(text, '购票请上 https://ticket.dpm.org.cn/ 。')
+
+
 if __name__ == '__main__':
     unittest.main()
