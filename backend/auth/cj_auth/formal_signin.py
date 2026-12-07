@@ -7,7 +7,9 @@ callers get an account scope back and sign with the existing worker key and Demo
 Write order: inside one transaction, identity rows are written before any challenge row is locked or updated
 (the account-erasure hook retires the pool row, then takes SHARE on identity and challenge; 0063 review P2-4).
 Codes are therefore read without FOR UPDATE and consumed by a conditional UPDATE whose row count decides
-(P2 review P2-1); a nonce is never touched by erasure and keeps its row lock.
+(P2 review P2-1); a nonce is never touched by erasure and keeps its row lock. The 5-try cap on a code assumes the
+signer serves one request at a time (single-threaded UnixStreamServer): a concurrent signer must count the try
+before comparing.
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -31,6 +33,7 @@ CHALLENGE_ID = re.compile(r'[A-Za-z0-9_-]{22,64}')
 NONCE = re.compile(r'[A-Za-z0-9_-]{43}')
 CODE = re.compile(r'[0-9]{6}')
 HEX64 = re.compile(r'[a-f0-9]{64}')
+MAIL_SLOTS = threading.BoundedSemaphore(8)  # background code mails in flight
 VALIDITY = timedelta(minutes=10)
 MAX_ATTEMPTS = 5
 EMAIL_PER_HOUR, EMAIL_PER_DAY = 5, 10
@@ -232,8 +235,17 @@ class FormalSignin:
             else:  # same answer, no row: the id matches nothing, so any code for it is denied
                 expires = cur.execute('SELECT clock_timestamp()+%s', (VALIDITY,)).fetchone()[0]
         if send:  # off the request path: the answer time must not say whether a code was sent (P2 review P2-4)
-            threading.Thread(target=self._send, args=(normalized, code, language), daemon=True).start()
+            if MAIL_SLOTS.acquire(blocking=False):
+                threading.Thread(target=self._send_slot, args=(normalized, code, language), daemon=True).start()
+            else:  # bounded: a slow mailer never piles up threads; the code row simply expires unused
+                self.log('ACCOUNT_SIGNIN_MAIL_BUSY')
         return dict(challenge_id=challenge_id, expires_at=_iso(expires))
+
+    def _send_slot(self, email, code, language):
+        try:
+            self._send(email, code, language)
+        finally:
+            MAIL_SLOTS.release()
 
     def _send(self, email, code, language):
         try:
@@ -352,7 +364,7 @@ class FormalSignin:
                     row = cur.execute(
                         'SELECT secret_digest,expires_at>clock_timestamp(),attempts,email_digest,link_provider,'
                         'link_identity_digest,link_scope FROM cj_signin_challenge '
-                        'WHERE challenge_id=%s AND kind=%s', (challenge_id, kind)).fetchone()
+                        'WHERE challenge_id=%s AND kind=%s AND consumed_at IS NULL', (challenge_id, kind)).fetchone()
                     if row is None or not row[1] or row[2] >= MAX_ATTEMPTS or row[3] is None:
                         raise Denied('challenge')
                     if not hmac.compare_digest(row[0], self._secret('code', challenge_id, code)):

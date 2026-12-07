@@ -66,8 +66,12 @@ Refusals (no detail beyond the code):
   **and** `(email, HMAC(E))` in one transaction; not admitted → 403. Held by account A → email code: sign
   in to A; Apple/Google: 409 and link code to E, never automatic. Link codes count toward the same per-address
 limits as email codes (over the limit: still 409, no code sent).
-- Write order inside the worker: identity rows before any challenge row (the account-erasure hook locks
-  in the other order only after retiring; see 0063 review P2-4).
+- Write order inside the worker: identity rows before any challenge row is locked or updated (the
+  account-erasure hook retires, then takes SHARE on identity and challenge; 0063 review P2-4). Codes are
+  read without a row lock and consumed by a conditional update. Two exceptions erasure never meets: a
+  nonce row is locked on read (erasure deletes no nonce), and a new link code row is inserted before any
+  identity write (no identity is written on that path). The 5-try cap assumes the signer serves one
+  request at a time.
 - Pool exhausted → 503 and an `ACCOUNT_POOL_EXHAUSTED` log line; never a bound account.
 - Renewal: `POST /v2/demo-session-renewals` unchanged on the wire. For a formal account it returns
   `ACCOUNT-session.1` when the account is bound (not retired), still has an identity, the Demo row is
