@@ -19,6 +19,7 @@ export type CallInput = {
   thinking?: boolean; // undefined: the model's own default
   depth?: Depth | null; // thinking depth trial; wins over `thinking` when set
   maxOutputTokens?: number;
+  maxTotalTokens?: number; // the whole max_tokens, thinking included, with no reasoning headroom added (product parity)
   timeoutMs?: number; // default 150 s; harness analysis gets longer, it runs in its own 800 s function
   purpose: Purpose;
   context?: unknown; // only read by the fake models
@@ -138,7 +139,7 @@ export async function callModel(input: CallInput): Promise<CallResult> {
       result = await callClaude(input, started);
     } else {
       const chosen = languageModel(input.model, input.thinking, input.depth);
-      const maxOutputTokens = (input.maxOutputTokens ?? 4096) + chosen.reasoningHeadroom;
+      const maxOutputTokens = input.maxTotalTokens ?? (input.maxOutputTokens ?? 4096) + chosen.reasoningHeadroom;
       const request = {
         model: chosen.model,
         system: input.system,

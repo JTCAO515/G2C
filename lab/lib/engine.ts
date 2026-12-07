@@ -5,7 +5,7 @@
 import type { ModelMessage } from 'ai';
 import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
-import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
+import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TARGETED_MAX_TOKENS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, CLEAR_FAILURES_KEY, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { requestHarnessReport, runTests } from './harness';
 import { injectionApplies, withInjection, type Injection } from './harness-change';
@@ -266,17 +266,25 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   const transcript: { role: 'user' | 'assistant'; content: string }[] = [];
   let latency = 0, inTok = 0, outTok = 0, reasoning = 0, cached = 0;
   const firsts: number[] = [];
+  // One entry per traveler turn: that call's time, depth, whether it ran under the product's targeted-max cap and
+  // whether the cap cut it. Lets a report count single calls over G2C's per-call time limit.
+  const calls: { ms: number; depth: string | null; targeted: boolean; cut: boolean }[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     // Under a per-turn rule only the turns it hits run at the experiment's depth; the rest stay at the live depth.
     const rule = contestant.inject?.when?.rule;
-    const depth = isTargetedMaxRule(rule) && !turnHitsTargetedMax(question.turns, i, rule) ? PRODUCTION_DEPTH : contestant.depth;
+    const ruled = isTargetedMaxRule(rule);
+    const targeted = ruled && turnHitsTargetedMax(question.turns, i, rule);
+    const depth = ruled && !targeted ? PRODUCTION_DEPTH : contestant.depth;
     const reply = await callModel({
       model: contestant.model, thinking: contestant.thinking, depth, purpose: 'answer', maxOutputTokens: 2048,
+      ...(targeted ? { maxTotalTokens: TARGETED_MAX_TOKENS } : {}),
       system, messages: transcript as ModelMessage[],
       context: { ...question, turnIndex: i, model: contestant.model },
     });
-    if (reply.finishReason === 'length') throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
+    // Under the product's cap a cut reply is what the traveler would get, so it is judged as it is; elsewhere it is a Lab fault.
+    if (reply.finishReason === 'length' && !targeted) throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
+    calls.push({ ms: reply.latencyMs, depth: depth ?? null, targeted, cut: reply.finishReason === 'length' });
     transcript.push({ role: 'assistant', content: reply.text });
     latency += reply.latencyMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
     reasoning += reply.reasoningTokens; cached += reply.cachedTokens;
@@ -285,7 +293,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   // latency is the whole conversation; per turn is what one reply takes, comparable across one- and multi-turn questions.
   const turns = question.turns.length;
   const firstToken = firsts.length ? Math.round(firsts.reduce((a, b) => a + b, 0) / firsts.length) : null;
-  return { transcript, latency, inTok, outTok, reasoning, cached, turns, turnMs: Math.round(latency / Math.max(1, turns)), firstToken };
+  return { transcript, calls, latency, inTok, outTok, reasoning, cached, turns, turnMs: Math.round(latency / Math.max(1, turns)), firstToken };
 }
 
 type JudgeAnswer = { label: string; verdict?: string; reason?: string; quote?: string; fact_issue?: string } & Record<string, unknown>;
@@ -405,10 +413,10 @@ async function playEvaluationRound(
         promptForbids(question.locale === 'zh' ? prompt.text_zh : prompt.text_en));
       await q(
         `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate, format_stats,
-           turns, turn_ms, first_token_ms, reasoning_tokens, cached_tokens)
-         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18)`,
+           turns, turn_ms, first_token_ms, reasoning_tokens, cached_tokens, turn_calls)
+         values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18,$19::jsonb)`,
         [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json(formatStats(finalText, question.locale)),
-          r.turns, r.turnMs, r.firstToken, r.reasoning, r.cached],
+          r.turns, r.turnMs, r.firstToken, r.reasoning, r.cached, json(r.calls)],
       );
       return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true };
     } catch (error) {

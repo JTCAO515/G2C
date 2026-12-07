@@ -10,6 +10,8 @@ import type { Depth } from './providers';
 export const LIVE_ID = 'lio-flash';
 export const PRODUCTION_MODEL = DEEPSEEK_FLASH;
 export const PRODUCTION_DEPTH: Depth = 'low';
+// G2C's targeted-max turns (#2439): max_tokens 9,728 = answer 1,536 + thinking 8,192, one call allowed 90 s (36a3349de).
+export const TARGETED_MAX_TOKENS = 9728;
 export const LIVE_LABEL = '现役 Lio（DeepSeek Flash，思考 low）';
 export const OLD_LIVE_ID = 'ref-qwen-flash';
 export const OLD_LIVE_LABEL = '原现役 千问 3.8 Flash（不思考）';

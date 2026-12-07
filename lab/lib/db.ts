@@ -101,6 +101,7 @@ const SCHEMA = [
   `alter table answers add column if not exists first_token_ms int`,
   `alter table answers add column if not exists reasoning_tokens int`,
   `alter table answers add column if not exists cached_tokens int`,
+  `alter table answers add column if not exists turn_calls jsonb`,
   // Each judge writes the answer it would give (JT edits one and saves it as the question's reference answer), and
   // a harness experiment can inject a context block or a thinking depth for the questions it targets.
   `alter table judgments add column if not exists better_answer text`,
