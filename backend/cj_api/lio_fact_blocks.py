@@ -229,6 +229,13 @@ def business_enabled(question):
     return business is not None and city_enabled(business, 'guangzhou', switches)
 
 
+def _official(urls):
+    """The card's own official links, in the text the model reads: the prompt asks for "the official link ... it
+    carries", and a card that carried none left the model to leave the link out or write one of its own."""
+    links = [url for url in urls if url.startswith('https://')]
+    return f" Official sources: {'; '.join(links)}." if links else ''
+
+
 def business_blocks(question, locale, *, today=None, catalogue=None):
     today = _today(today)
     topics = [topic for topic, pattern in _TOPIC_WORDS if pattern.search(question)]
@@ -242,8 +249,8 @@ def business_blocks(question, locale, *, today=None, catalogue=None):
             body = entry['text_zh' if zh else 'text_en']
             if topic == 'visa_channel':
                 body = body + ' ' + _VISA_FREE[0 if zh else 1] + '.'
-            text = (f"[{entry['title']['zh' if zh else 'en']}] {body} Checked on {entry['checked_on']}, "
-                    f"review by {entry['expires_on']}.")
+            text = (f"[{entry['title']['zh' if zh else 'en']}] {body}{_official(entry['source_urls'])} "
+                    f"Checked on {entry['checked_on']}, review by {entry['expires_on']}.")
             sources = tuple((f"business:{entry['id']}:{index}",
                              f"{entry['title']['zh' if zh else 'en']}（{urlsplit(url).hostname}）", url)
                             for index, url in enumerate(entry['source_urls']))
@@ -262,8 +269,8 @@ def travel_blocks(question, locale, *, today=None, catalogue=None):
     blocks = []
     for topic in topics:
         for entry in travel.by_topic(catalogue, topic, today=today):
-            text = (f"[{entry['title']['zh' if zh else 'en']}] {entry['text_zh' if zh else 'text_en']} "
-                    f"Checked on {entry['checked_on']}, review by {entry['expires_on']}.")
+            text = (f"[{entry['title']['zh' if zh else 'en']}] {entry['text_zh' if zh else 'text_en']}"
+                    f"{_official(entry['source_urls'])} Checked on {entry['checked_on']}, review by {entry['expires_on']}.")
             sources = tuple((f"travel:{entry['id']}:{index}", f"{entry['title']['zh' if zh else 'en']}（{urlsplit(url).hostname}）", url)
                             for index, url in enumerate(entry['source_urls']))
             blocks.append(FactBlock('travel', entry['id'], text, sources))
