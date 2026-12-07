@@ -9,10 +9,12 @@ before any answer text. Without such a citation (CJ_LIO_FACT_BLOCKS off, or no c
 untouched, chunk for chunk. With one, every http(s) link in the answer text is sorted by its host:
 
 - the host is exactly a source's host: kept as written;
-- the host differs from a source's host in exactly one dot-separated label, not the first one (ticket.dpm.gov.cn
-  against ticket.dpm.org.cn): the link is replaced by that source's URL. A first-label difference is left alone, since
-  www / m / english are ordinary variants of a site. When several sources qualify, the one with the same path wins;
-  if that still leaves more than one, the link is left alone;
+- the host is a source's host with one generic suffix label swapped for another (gov / org / com / net / edu / cn,
+  as in ticket.dpm.gov.cn against ticket.dpm.org.cn) while every other label, including a distinctive name such as
+  dpm, is the same: the link is replaced by that source's URL. Any other difference is a different site (www.12306.cn
+  against www.badaling.cn, www.gov.cn against www.badaling.cn, english.cq.gov.cn against english.beijing.gov.cn) and is
+  left alone. When several sources qualify, the one with the same path wins; if that still leaves more than one, the
+  link is left alone;
 - anything else (links from other tools, or the model's own): left untouched and only counted.
 
 One audit line per such answer gives the counts, never the links: LIO_FACT_URLS run_id=… kept=… replaced=… other=….
@@ -40,12 +42,23 @@ def _host(url):
         return None
 
 
-def _one_label_apart(host, source):
+# Labels that say what kind of site it is, not which one; a model may swap one for another when copying a host.
+GENERIC = frozenset(('gov', 'org', 'com', 'net', 'edu', 'cn'))
+# Labels that never tell two sites apart on their own.
+_NOT_A_NAME = GENERIC | {'www'}
+
+
+def _suffix_swapped(host, source):
+    """True when the two hosts differ in exactly one label, both of those labels are generic suffixes, and they share
+    a distinctive label (a name, not www or a suffix): ticket.dpm.gov.cn vs ticket.dpm.org.cn, not www.gov.cn vs
+    www.org.cn or www.12306.cn vs www.badaling.cn."""
     a, b = host.split('.'), source.split('.')
     if len(a) != len(b) or len(a) < 3:
         return False
     different = [index for index, (x, y) in enumerate(zip(a, b)) if x != y]
-    return len(different) == 1 and different[0] != 0
+    if len(different) != 1 or a[different[0]] not in GENERIC or b[different[0]] not in GENERIC:
+        return False
+    return any(label not in _NOT_A_NAME for index, label in enumerate(a) if index != different[0])
 
 
 class FactUrls:
@@ -54,6 +67,7 @@ class FactUrls:
     def __init__(self, run_id):
         self.run_id = run_id
         self.sources = []           # source URLs of this turn's fact cards, in order
+        self.hosts = set()          # their hosts
         self.counts = dict(kept=0, replaced=0, other=0)
 
     @property
@@ -62,7 +76,7 @@ class FactUrls:
 
     def _choose(self, url, host):
         path = urlsplit(url)._replace(scheme='', netloc='').geturl()
-        candidates = [source for source in dict.fromkeys(self.sources) if _one_label_apart(host, _host(source) or '')]
+        candidates = [source for source in dict.fromkeys(self.sources) if _suffix_swapped(host, _host(source) or '')]
         if len(candidates) > 1:
             same_path = [source for source in candidates
                          if urlsplit(source)._replace(scheme='', netloc='').geturl() == path]
@@ -74,8 +88,7 @@ class FactUrls:
         url = whole.rstrip(_TRAILING)
         tail = whole[len(url):]
         host = _host(url)
-        hosts = {_host(source) for source in self.sources}
-        if host is not None and host in hosts:
+        if host is not None and host in self.hosts:
             self.counts['kept'] += 1
             return whole
         chosen = self._choose(url, host) if host is not None else None
@@ -88,6 +101,12 @@ class FactUrls:
     def fix_text(self, text):
         """The text with its links judged as above; unchanged when this turn had no fact card."""
         return _URL.sub(self._replace, text) if self.active else text
+
+    def fix_whole(self, text):
+        """fix_text for a whole answer that replaces whatever was streamed; the counts start again, so the audit line
+        counts each link of the final answer once."""
+        self.counts = dict(kept=0, replaced=0, other=0)
+        return self.fix_text(text)
 
     def _safe_end(self, held):
         """How much of the held text cannot end inside a link that is still arriving."""
@@ -114,6 +133,7 @@ class FactUrls:
                     key = getattr(chunk, 'key', None)
                     if not decided and isinstance(key, str) and key.startswith(FACT_SOURCE_PREFIXES) and getattr(chunk, 'url', None):
                         self.sources.append(chunk.url)
+                        self.hosts.add(_host(chunk.url))
                     yield chunk
                     continue
                 decided = True

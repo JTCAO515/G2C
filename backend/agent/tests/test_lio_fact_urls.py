@@ -78,6 +78,36 @@ def test_other_links_are_untouched_and_only_counted(link):
     assert urls.counts == dict(kept=0, replaced=0, other=1)
 
 
+# Real card sources (cj_api.lio_fact_blocks on 2026-12-08). Review of 288045c8: a rule that let any one non-first label
+# differ turned 12306 and gov.cn links into these sources.
+BADALING = (LioCitation('attraction:beijing.badaling:0', '八达岭长城', 'https://www.badaling.cn/', None),
+            LioCitation('attraction:beijing.badaling:1', '八达岭长城（www.beijing.gov.cn）',
+                        'https://www.beijing.gov.cn/fuwu/lqfw/ztzl/jrfw/shrl/202407/t20240725_3758812.html', None))
+MUSEUM = (LioCitation('attraction:beijing.national-museum:0', '国家博物馆', 'https://www.chnmuseum.cn/', None),)
+RAIL = (LioCitation('travel:wkl:0', '西九龙（www.gov.cn）', 'https://www.gov.cn/xinwen/2017-12/28/content_5251070.htm', None),
+        LioCitation('travel:wkl:1', '西九龙（kyfw.12306.cn）', 'https://kyfw.12306.cn/otn/gonggao/gsgcc.html', None))
+
+
+@pytest.mark.parametrize('cards,link', [
+    (BADALING, 'https://www.12306.cn/'),
+    (BADALING, 'https://www.gov.cn/zhengce/'),
+    (BADALING, 'https://www.nia.gov.cn/n741440/'),
+    (BADALING, 'https://www.mct.gov.cn/'),
+    (BADALING, 'https://www.sh.gov.cn/'),
+    (BADALING, 'https://english.beijing.gov.cn/'),
+    (MUSEUM, 'https://www.12306.cn/'),
+    (RAIL, 'https://www.12306.cn/'),
+    (RAIL, 'https://www.org.cn/'),              # only generic labels in common: not the same site
+    (PALACE, 'https://ticket.dpm.gov.com/'),     # two labels differ
+    (PALACE, 'https://ticket.abc.gov.cn/'),      # the name differs
+])
+def test_a_different_site_is_never_turned_into_a_card_source(cards, link):
+    answer = f'另见 {link} 。'
+    out, urls = run(*cards, *pieces(answer, 4))
+    assert text_of(out) == answer
+    assert urls.counts['replaced'] == 0
+
+
 def test_without_a_fact_card_the_chunks_pass_through_unchanged():
     tool = LioCitation('tool.0.0:visitor-entry', '旅行信息', 'https://www.nia.gov.cn/', None)
     chunks = (LioLayout('split'), tool, '购票请上 ', WRONG, ' 。')

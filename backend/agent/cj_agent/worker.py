@@ -785,7 +785,7 @@ class RunWorker:
             state = self.runs.snapshot(binding)
             complete_answer = answer.complete_answer
             if fact_urls is not None and fact_urls.active:
-                complete_answer = fact_urls.fix_text(complete_answer)
+                complete_answer = fact_urls.fix_whole(complete_answer)
                 fact_urls.log()
             # Streaming may already have published a prefix of the original.
             if complete_answer.startswith(state.text):

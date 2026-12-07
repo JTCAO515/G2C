@@ -331,5 +331,50 @@ class SourceKeys(unittest.TestCase):
         self.assertEqual(text, '购票请上 https://ticket.dpm.org.cn/ 。')
 
 
+    def test_no_card_source_host_is_one_swapped_suffix_from_another_site_named_in_the_repository(self):
+        # #2493 review of 288045c8: a link is only replaced by a card source when the two hosts are one organisation's
+        # own domains. Every card source host (attraction rules, business and travel catalogues) is paired with every
+        # host named in the repository's JSON data; the rule accepts only the Shanghai Museum's .cn / .net.
+        import re
+        from pathlib import Path
+        from urllib.parse import urlsplit
+        from cj_fact import travel
+        from cj_message.lio_fact_urls import _suffix_swapped
+
+        def hosts_in(text):
+            found = set()
+            for url in re.findall(r'https?://[^\s"\'<>)\]]+', text):
+                try:
+                    host = urlsplit(url).hostname
+                except ValueError:
+                    continue
+                if host:
+                    found.add(host)
+            return found
+
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, (list, tuple)):
+                for item in value:
+                    yield from strings(item)
+
+        cards = set()
+        for doc in (load_rules(), load_catalogue(), travel.load_catalogue()):
+            for text in strings(doc):
+                cards |= hosts_in(text)
+        self.assertIn('ticket.dpm.org.cn', cards)
+        root = Path(__file__).resolve().parents[3]
+        named = set()
+        for path in [*root.glob('knowledge/**/*.json'), *root.glob('backend/**/*.json')]:
+            if '.venv' not in path.parts and 'node_modules' not in path.parts:
+                named |= hosts_in(path.read_text(encoding='utf-8', errors='replace'))
+        pairs = {(host, card) for card in cards for host in named if host != card and _suffix_swapped(host, card)}
+        self.assertEqual(pairs, {('www.shanghaimuseum.cn', 'www.shanghaimuseum.net'),
+                                 ('www.shanghaimuseum.net', 'www.shanghaimuseum.cn')})
+
 if __name__ == '__main__':
     unittest.main()
