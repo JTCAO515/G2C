@@ -48,20 +48,23 @@ export function parseInjection(change: Change, scenarios: string[]): Injection |
   return { when, text: text || null, depth: depth ?? null };
 }
 
-/** True when an injection's trigger matches a question: every condition given must hold. */
+/** A trial can be seated if it matches any turn. Only the actual call decides what to inject. */
 export function injectionApplies(when: InjectWhen | null | undefined, question: { scenario: string; turns: string[] }): boolean {
-  if (!when || when.all) return true;
-  if (isTargetedMaxRule(when.rule)) { const rule = when.rule; return question.turns.some((_, i) => turnHitsTargetedMax(question.turns, i, rule)); }
+  return !!when?.all || question.turns.some((_, index) => injectionAppliesAtTurn(when, question, index));
+}
+
+export function injectionAppliesAtTurn(when: InjectWhen | null | undefined,
+  question: { scenario: string; turns: string[] }, index: number): boolean {
+  if (!when) return true;
+  if (isTargetedMaxRule(when.rule)) return turnHitsTargetedMax(question.turns, index, when.rule);
   if (when.rule) return false;
+  if (when.all) return true;
   const scenarios = when.scenarios ?? [];
   const keywords = when.keywords ?? [];
   if (!scenarios.length && !keywords.length) return false;
   if (scenarios.length && !scenarios.includes(question.scenario)) return false;
-  if (keywords.length) {
-    const said = question.turns.join('\n').toLowerCase();
-    if (!keywords.some((k) => said.includes(k.toLowerCase()))) return false;
-  }
-  return true;
+  const said = question.turns.slice(0, index + 1);
+  return !keywords.length || said.some((turn) => keywords.some((key) => turn.toLowerCase().includes(key.toLowerCase())));
 }
 
 /** The system prompt with an injected block, the way the product would add context for a matched question. */

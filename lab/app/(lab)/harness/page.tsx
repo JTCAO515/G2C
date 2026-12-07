@@ -2,11 +2,35 @@ import { G2C_PROMPTS } from '@/lib/g2c-prompts';
 import Link from 'next/link';
 import { SCENARIOS } from '@/lib/config';
 import { getSettings, one, q } from '@/lib/db';
+import { COMPARISON_REPEATS } from '@/lib/paired-evidence';
 import { harnessMap, type PairedResult } from '@/lib/harness';
 import { harnessNow, queueInjection, queuePromptTrial } from '../../actions';
 import { fmt, when } from '../../ui';
 
 const blocks = harnessMap.prompt_blocks.filter((block) => block.in_lab_zh || block.in_lab_en);
+
+type ComparisonQuestion = { id: string; turns: string[]; scenario: string; locale: string };
+
+function ComparisonQuestions({ questions, selected }: { questions: ComparisonQuestion[]; selected?: string }) {
+  return (
+    <fieldset className="experiment-variant">
+      <legend>同一意图的对照问法</legend>
+      <p className="small muted">在题库写好同一意图的直问、口语问法或分轮追问，再选 1–3 道。每种问法收集 {COMPARISON_REPEATS} 次双裁判配对。</p>
+      {[0, 1, 2].map((index) => (
+        <label className="field" key={index}>问法 {index + 1}
+          <select name="question_ids" defaultValue={index === 0 && questions.some((question) => question.id === selected) ? selected : ''}>
+            <option value="">{index === 0 ? '留空则随题库轮转' : '不添加'}</option>
+            {questions.map((question) => (
+              <option key={question.id} value={question.id}>
+                {SCENARIOS[question.scenario] ?? question.scenario} · {question.locale.toUpperCase()} · {question.turns.join(' → ').slice(0, 110)}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
 
 function ExperimentVariant({ alternate = false }: { alternate?: boolean }) {
   const suffix = alternate ? '_b' : '';
@@ -73,13 +97,13 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
        count(i.id) filter (where i.decision = 'reject')::int as rejected,
        count(i.id) filter (where i.decision = 'pending')::int as pending
      from harness_reports r left join harness_items i on i.report_id = r.id group by r.id order by r.created_at desc limit 50`),
-    q<{ id: string; report_id: string; title: string; test_status: string; test_result: PairedResult | null; contestant_id: string | null }>(
-    `select id, report_id, title, test_status, test_result, contestant_id from harness_items where test_status in ('running', 'queued')
+    q<{ id: string; report_id: string; title: string; test_status: string; test_result: PairedResult | null; contestant_id: string | null; question_count: number | null }>(
+    `select id, report_id, title, test_status, test_result, contestant_id, jsonb_array_length(details->'question_ids') as question_count from harness_items where test_status in ('running', 'queued')
      order by test_status desc, created_at`),
     one<{ value: number }>(`select (value)::int as value from settings where key = 'rounds'`),
     one(`select key from settings where key = 'harness:requested'`),
     one<{ round_mark: number }>(`select round_mark from harness_reports where status <> 'failed' and trigger <> 'manual_prompt' order by created_at desc limit 1`),
-    q<{ id: string; turns: string[]; scenario: string; locale: string }>(
+    q<ComparisonQuestion>(
       `select id, turns, scenario, locale from questions where status = 'active'
        order by (id = $1) desc, priority desc, created_at desc limit 150`, [params.question ?? '']),
   ]);
@@ -89,9 +113,8 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
     <>
       <h1>Harness 实验</h1>
       <p className="small muted">
-        研究每次提问时该给 DeepSeek 注入什么：哪类问题加哪张事实卡或回答指引、要不要提高思考档、提示词块怎么改。每个实验只在命中的题上和现役同轮作答，
-        由同两位评委打分，配对 {settings.harnessTestRounds} 轮后给出分差。每 {settings.harnessEvery} 轮 Claude 和千问还会根据最近 {settings.harnessWindow} 轮写一份改进报告。
-        采纳的条目导出给 Claude Code 在 G2C 里实现，工作台不改产品代码。
+        用 DeepSeek Flash 回答，千问和 Opus 盲评。可以测试注入事实卡和行为指引，也可以直接测试回答结构和问答策略。每 {settings.harnessEvery} 轮 Claude 和千问还会根据最近 {settings.harnessWindow} 轮写一份改进报告。
+        采纳的条目可以导出给 Codex 或 Claude Code，在 G2C 中实现和复验。
       </p>
       <div className="actions" style={{ marginBottom: 12 }}>
         <form action={harnessNow}><button className="primary" type="submit">立即生成报告</button></form>
@@ -102,9 +125,10 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
 
       <section className="card workbench-prompt" id="inject" aria-labelledby="inject-title">
         <h2 id="inject-title">按题型注入</h2>
-        <p className="small muted">选触发条件（题型、关键词，都填则同时满足），写要注入的内容或选思考档。命中的题优先出给实验；题库里没有命中的题时，出题模型会补几道。</p>
+        <p className="small muted">基线用现役提示词。选择问法后，基线和各方案同轮作答。报告会显示命中、实际注入和质量变化。只比较注入文案时，A、B 用相同底稿和思考档。</p>
         {params.inject_error && <div className="notice" role="alert">{params.inject_error}</div>}
         <form action={queueInjection} className="grid">
+          <ComparisonQuestions questions={questions} selected={params.question} />
           <div className="field">题型
             <div className="actions">
               {Object.entries(SCENARIOS).map(([id, name]) => (
@@ -112,7 +136,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
               ))}
             </div>
           </div>
-          <label className="field">关键词（游客原话里出现任一个即命中；中英文都写，逗号分隔）
+          <label className="field">关键词（截至当前轮说过任一个即命中；逗号分隔）
             <input name="keywords" type="text" placeholder="退税, tax refund, VAT refund" />
           </label>
           <label className="pick"><input type="checkbox" name="rule" value="c2-max-v3" /> 改用 G2C 定向 max 规则 v3 判定（票 #2439：逐轮看游客最新一条消息，命中的轮用所选思考档，其余仍用 low；勾选后题型和关键词不再生效）</label>
@@ -122,20 +146,11 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
       </section>
 
       <section className="card workbench-prompt" id="prompt-trial" aria-labelledby="prompt-trial-title">
-        <h2 id="prompt-trial-title">改一个提示词块</h2>
-        <p className="small muted">现役为基线，对所有题生效。A、B 各改一个块，可以比较提示词、回答结构或 Skill 指令。</p>
+        <h2 id="prompt-trial-title">优化答案和问答策略</h2>
+        <p className="small muted">试两种回答结构或追问策略，例如先给短答再给步骤，或缺少决定性信息时先给条件式建议。裁判会指出哪一轮要改，并给一份可发给游客的改写。</p>
         {params.prompt_error && <div className="notice" role="alert">{params.prompt_error}</div>}
         <form action={queuePromptTrial} className="grid">
-          <label className="field">对照题目
-            <select name="question_id" defaultValue={questions.some((question) => question.id === params.question) ? params.question : ''}>
-              <option value="">随题库轮转，验证普遍效果</option>
-              {questions.map((question) => (
-                <option key={question.id} value={question.id}>
-                  {SCENARIOS[question.scenario] ?? question.scenario} · {question.locale.toUpperCase()} · {question.turns.join(' → ').slice(0, 100)}
-                </option>
-              ))}
-            </select>
-          </label>
+          <ComparisonQuestions questions={questions} selected={params.question} />
           <div className="experiment-variants"><ExperimentVariant /><ExperimentVariant alternate /></div>
           <div><button type="submit" className="primary">加入配对实验</button></div>
         </form>
@@ -151,7 +166,7 @@ export default async function HarnessPage({ searchParams }: { searchParams: Prom
                 <tr key={t.id}>
                   <td><Link href={`/harness/${t.report_id}#${t.id}`}>{t.title}</Link></td>
                   <td>{t.test_status === 'running' ? <span className="tag warn">实测中</span> : <span className="tag">排队</span>}</td>
-                  <td className="num">{t.test_result && !t.test_result.sample_rounds ? '待重算' : `${t.test_result?.n ?? 0} / ${settings.harnessTestRounds}`}</td>
+                  <td className="num">{t.test_result && !t.test_result.sample_rounds ? '待重算' : `${t.test_result?.n ?? 0} / ${t.question_count ? t.question_count * COMPARISON_REPEATS : settings.harnessTestRounds}`}</td>
                   <td className="num">{t.test_result?.sample_rounds && t.test_result.delta !== null ? `${t.test_result.delta >= 0 ? '+' : ''}${fmt(t.test_result.delta, 1)}` : '—'}</td>
                   <td className="num">{t.test_result?.sample_rounds && t.test_result.jury_delta !== null ? `${t.test_result.jury_delta >= 0 ? '+' : ''}${fmt(t.test_result.jury_delta, 1)}` : '—'}</td>
                 </tr>

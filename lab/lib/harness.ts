@@ -8,9 +8,9 @@ import { LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, t
 import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release } from './db';
 import { available, callModel, fakeMode, parseJsonObject, pausedModels, pickReportReviewer, vendorOf } from './models';
 import { applyChange, describeInjection, isInjectChange, isPromptChange, parseInjection, parseSkillDraft, type Change, type Injection, type SkillDraft } from './harness-change';
-import { HARNESS_PAIRS } from './paired-evidence';
+import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS, HARNESS_COMPARISON_PAIRS, HARNESS_PAIRS } from './paired-evidence';
 import { G2C_PROMPTS, isG2cPrompt } from './g2c-prompts';
-import { REPORT_REVIEWERS } from './model-policy';
+import { JUDGE_MODELS, REPORT_REVIEWERS } from './model-policy';
 import { thinkingMode } from './providers';
 import { analystSystem, analystUser, DIMENSIONS, HARNESS_AREAS, synthesizerSystem, synthesizerUser } from './prompts';
 
@@ -36,7 +36,7 @@ export type ItemExample = {
   judges?: { model: string; reason: string; fact?: string }[];
 };
 /** What makes an item concrete: where it applies, real examples, how to build it, how to accept it. */
-export type ItemDetails = { scope?: string; examples?: ItemExample[]; steps?: string[]; metric?: Metric; before?: string | null; skill?: SkillDraft; question_id?: string };
+export type ItemDetails = { scope?: string; examples?: ItemExample[]; steps?: string[]; metric?: Metric; before?: string | null; skill?: SkillDraft; question_id?: string; question_ids?: string[] };
 export type ReportReviewItem = {
   id: string; verdict: 'supported' | 'needs_evidence' | 'contradicted'; finding: string; nextTest: string;
 };
@@ -55,6 +55,11 @@ export type HarnessItem = {
   test_status: string; test_note: string | null; contestant_id: string | null; prompt_id: string | null;
   test_result: PairedResult | null; details: ItemDetails | null;
 };
+export type QuestionPair = {
+  attempts: number; n: number; delta: number | null; accuracy_delta: number | null; format_delta: number | null;
+  latency_delta: number | null; triggered: number; injected: number; judge_splits: number; red_lines: number; base_red_lines: number;
+  sample_round: string | null;
+};
 export type PairedResult = {
   n: number;
   delta: number | null;
@@ -68,20 +73,35 @@ export type PairedResult = {
   losses?: number;
   accuracy_delta?: number | null;
   format_delta?: number | null;
+  by_question?: Record<string, QuestionPair>;
 };
+
+export function comparisonFinding(row: QuestionPair | undefined, change?: Change | null): string {
+  if (!row || row.n < COMPARISON_REPEATS) return '双裁判配对不足，先补齐样本。';
+  if (isInjectChange(change) && row.triggered === 0 && !change?.base) return '先补齐这类问法的触发条件，再比较注入文案。';
+  if (row.red_lines > row.base_red_lines) return '出现更多红线失败，先修正原答中的违规内容。';
+  if (row.accuracy_delta !== null && row.accuracy_delta < 0) return '准确性下降，先核对原答中的事实和限定条件。';
+  if (row.judge_splits * 2 >= row.n) return '两位裁判经常意见相反，先核对双方引用的原句。';
+  if (row.delta !== null && row.delta >= 3) return '质量有改善信号，保留为候选，用新题复验。';
+  if (row.delta !== null && row.delta <= -3) return '质量下降，按原答和评语收窄或撤回改动。';
+  return '质量差小于 3 分，先看具体答复和裁判分歧。';
+}
 
 const n0 = (v: unknown) => (v === null || v === undefined ? null : Number(v));
 const r1 = (v: number | null | undefined) => (v === null || v === undefined || Number.isNaN(v) ? '—' : (Math.round(v * 10) / 10).toString());
 const cut = (s: string | null | undefined, max: number) => (!s ? '' : s.length > max ? `${s.slice(0, max)}…` : s);
 
 /** Mean difference on completed rounds with shared jury scores and the matching baseline prompt. */
-export async function paired(contestantId: string): Promise<PairedResult> {
-  const row = await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE]);
+export async function paired(contestantId: string, controlled = false): Promise<PairedResult> {
+  const row = controlled
+    ? await one<PairedResult>(HARNESS_COMPARISON_PAIRS, [contestantId, BASE, JUDGE_MODELS])
+    : await one<PairedResult>(HARNESS_PAIRS, [contestantId, BASE]);
   return {
     n: Number(row?.n ?? 0), delta: n0(row?.delta), jury_delta: n0(row?.jury_delta), composite: n0(row?.composite),
     base: n0(row?.base), latency_delta: n0(row?.latency_delta), sample_rounds: row?.sample_rounds ?? [],
     distinct_questions: row?.distinct_questions ?? 0, wins: row?.wins ?? 0, losses: row?.losses ?? 0,
     accuracy_delta: n0(row?.accuracy_delta), format_delta: n0(row?.format_delta),
+    ...(controlled ? { by_question: row?.by_question ?? {} } : {}),
   };
 }
 
@@ -555,9 +575,15 @@ async function updateTests(settings: Settings): Promise<string[]> {
   const base = await one<{ model: string; thinking: boolean; depth: string | null; prompt_id: string; text_zh: string; text_en: string }>(
     `select c.model, c.thinking, c.depth, c.prompt_id, p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]);
   if (!base) return notes;
-  const running = await q<{ id: string; contestant_id: string; title: string; target_inactive: boolean }>(
-    `select i.id, i.contestant_id, i.title,
-       i.details->>'question_id' is not null and q.status is distinct from 'active' as target_inactive
+  const running = await q<{ id: string; contestant_id: string; title: string; target_inactive: boolean; peer_stopped: boolean; question_ids: string[] | null }>(
+    `select i.id, i.contestant_id, i.title, i.details->'question_ids' as question_ids,
+       (i.details->>'question_id' is not null and q.status is distinct from 'active')
+       or exists (select 1 from jsonb_array_elements_text(i.details->'question_ids') target(id)
+         left join questions selected on selected.id = target.id where selected.status is distinct from 'active') as target_inactive,
+       i.details->'question_ids' is not null and exists (
+       select 1 from harness_items sibling join contestants c on c.id = sibling.contestant_id
+       where sibling.report_id = i.report_id and sibling.test_status = 'running' and not c.enabled
+     ) as peer_stopped
      from harness_items i left join questions q on q.id = i.details->>'question_id' where i.test_status = 'running'`);
   let active = 0;
   for (const item of running) {
@@ -573,12 +599,20 @@ async function updateTests(settings: Settings): Promise<string[]> {
       await logEvent('harness', `harness 实测重排：${item.title.slice(0, 60)}（现役已更新）`, item.id);
       continue;
     }
-    const result = await paired(item.contestant_id);
+    const result = await paired(item.contestant_id, !!item.question_ids);
+    const withinTarget = (id: string) => (result.by_question?.[id]?.n ?? 0) >= COMPARISON_REPEATS;
+    const complete = item.question_ids
+      ? item.question_ids.every((id) => withinTarget(id) || (result.by_question?.[id]?.attempts ?? 0) >= COMPARISON_MAX_ATTEMPTS)
+      : result.n >= settings.harnessTestRounds;
+    const incomplete = complete && item.question_ids?.some((id) => !withinTarget(id));
     const contestant = await one<{ enabled: boolean }>(`select enabled from contestants where id = $1`, [item.contestant_id]);
-    if (result.n >= settings.harnessTestRounds || item.target_inactive || !contestant?.enabled) {
+    if (complete || item.target_inactive || item.peer_stopped || !contestant?.enabled) {
       await q(`update contestants set enabled = false where id = $1`, [item.contestant_id]);
       await q(`update harness_items set test_status = 'done', test_result = $2::jsonb, test_note = $3 where id = $1`,
-        [item.id, json(result), item.target_inactive ? '指定题目已停用，按当前数据计' : contestant?.enabled ? null : '测试选手被手动停用，按停用时的数据计']);
+        [item.id, json(result), item.target_inactive ? '指定题目已停用，按当前数据计'
+          : item.peer_stopped ? '组内方案已停用，保留完整配对数据'
+          : !contestant?.enabled ? '测试选手被手动停用，按停用时的数据计'
+          : incomplete ? '部分问法尝试次数已用完，双裁判配对证据不足' : null]);
       notes.push(`${item.title}：配对 ${result.n} 轮，${result.delta === null ? '—' : `${result.delta >= 0 ? '+' : ''}${r1(result.delta)}`}`);
       await logEvent('harness', `harness 实测结束：${item.title.slice(0, 60)}，配对 ${result.n} 轮，综合 ${result.delta === null ? '—' : `${result.delta >= 0 ? '+' : ''}${r1(result.delta)}`}`, item.id);
     } else {
@@ -690,16 +724,19 @@ export async function harnessRun(settings: Settings): Promise<string | null> {
 
 export async function queueManualPrompt(
   variants: { title: string; change: Change }[],
-  questionId: string | null,
+  questionIds: string[],
 ): Promise<{ id: string } | { error: string }> {
-  const [base, question, settings] = await Promise.all([
+  if (questionIds.length > 3 || new Set(questionIds).size !== questionIds.length) return { error: '请选择最多三道不同的问法' };
+  const [base, questions, settings] = await Promise.all([
     one<{ text_zh: string; text_en: string }>(
       `select p.text_zh, p.text_en from contestants c join prompts p on p.id = c.prompt_id where c.id = $1`, [BASE]),
-    questionId ? one<{ id: string }>(`select id from questions where id = $1 and status = 'active'`, [questionId]) : null,
+    questionIds.length ? q<{ id: string; locale: string }>(
+      `select id, locale from questions where id = any($1::text[]) and status = 'active'`, [questionIds]) : [],
     getSettings(),
   ]);
   if (!base) return { error: '现役提示词暂不可用' };
-  if (questionId && !question) return { error: '指定题目已停用或不存在' };
+  if (questions.length !== questionIds.length) return { error: '指定题目已停用或不存在' };
+  if (new Set(questions.map((question) => question.locale)).size > 1) return { error: '请为同一实验选择同一种语言的问法' };
   if (variants.length > settings.maxHarnessTests) return { error: '设置中的同时实测名额不足，请增加名额后提交。' };
   const seen = new Set<string>();
   for (const variant of variants) {
@@ -712,7 +749,7 @@ export async function queueManualPrompt(
   const id = newId('hr');
   const items = await Promise.all(variants.map(async ({ title, change }, index) => ({
     id: newId('hi'), idx: index + 1, title, change, area: isInjectChange(change) ? 'inject' : 'prompt',
-    details: { ...await itemDetails({ area: 'prompt', title, change }), question_id: questionId ?? undefined },
+    details: { ...await itemDetails({ area: 'prompt', title, change }), question_ids: questionIds.length ? questionIds : undefined },
   })));
   await q(
     `with report as (
@@ -734,12 +771,12 @@ export async function requestHarnessReport() {
 // ---------- export for Claude ----------
 const DECISION: Record<string, string> = { adopt: '采纳', reject: '不采纳', later: '待定', pending: '未决定' };
 
-export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | 'test_result'>, rounds: number): string {
+export function testLine(item: Pick<HarnessItem, 'test_status' | 'test_note' | 'test_result'> & { details?: ItemDetails | null }, rounds: number): string {
   const r = item.test_result;
   const delta = r && r.n ? `${r.sample_rounds ? '同裁判配对' : '历史配对'} ${r.n} 轮，综合 ${r.delta! >= 0 ? '+' : ''}${r1(r.delta)}（${r1(r.base)} → ${r1(r.composite)}），评审 ${r.jury_delta! >= 0 ? '+' : ''}${r1(r.jury_delta)}${r.latency_delta === null ? '' : `，延迟 ${r.latency_delta >= 0 ? '+' : ''}${r1(r.latency_delta / 1000)} s`}` : '';
   switch (item.test_status) {
     case 'queued': return '排队等待工作台实测';
-    case 'running': return `工作台实测中（目标 ${rounds} 轮）${delta ? `：${delta}` : ''}`;
+    case 'running': return `工作台实测中（目标 ${item.details?.question_ids ? `每种问法 ${COMPARISON_REPEATS}` : rounds} 轮）${delta ? `：${delta}` : ''}`;
     case 'done': return `工作台实测完成：${delta || '没有配对数据'}${item.test_note ? `（${item.test_note}）` : ''}`;
     case 'invalid': return `工作台测不了：${item.test_note ?? ''}`;
     default: return '工作台不实测这类改动（只测提示词块和注入）';
@@ -777,7 +814,11 @@ export async function exportAgentPacket(id: string, opts: { all?: boolean; origi
       change: item.change, before: item.details?.before, target_files: item.target ?? [],
       steps: item.details?.steps ?? [], expected: item.expected, risks: item.risk,
       acceptance: item.details?.metric ?? null, regression_test: item.test, skill: item.details?.skill,
-      question_id: item.details?.question_id ?? null, examples: item.details?.examples ?? [],
+      question_id: item.details?.question_id ?? null,
+      comparison_questions: (item.details?.question_ids ?? []).map((id) => ({
+        id, finding: comparisonFinding(item.test_result?.by_question?.[id], item.change),
+      })),
+      examples: item.details?.examples ?? [],
       baseline_prompt_id: item.baseline_prompt_id, experiment_prompt_id: item.prompt_id,
       lab_test: { status: item.test_status, note: item.test_note, result: item.test_result },
       product_validation: 'unrun',
@@ -840,6 +881,10 @@ export async function exportMarkdown(id: string, opts: { all?: boolean; origin?:
       ...(itemReview ? [`- 评委核对（${itemReview.verdict}）：${itemReview.finding}`, `- 评委建议复验：${itemReview.nextTest}`] : []),
       ...(item.test_result?.distinct_questions === undefined ? [] : [`- 样本：${item.test_result.distinct_questions} 道独立题；胜 ${item.test_result.wins} / 负 ${item.test_result.losses} 轮。`]),
       ...(item.details?.question_id ? [`- 指定对照题：${item.details.question_id}。泛化验证需补多个问题。`] : []),
+      ...(item.details?.question_ids ?? []).map((id) => {
+        const row = item.test_result?.by_question?.[id];
+        return `- 对照问法 ${id}：${row?.n ?? 0} / ${COMPARISON_REPEATS} 轮双裁判配对（尝试 ${row?.attempts ?? 0}），质量差 ${r1(row?.delta)}，准确性差 ${r1(row?.accuracy_delta)}，命中 ${row?.triggered ?? 0} 轮，注入 ${row?.injected ?? 0} 轮。${row?.sample_round ? ` 原始轮次 ${row.sample_round}。` : ''} ${comparisonFinding(row, item.change)}`;
+      }),
       ...(item.test_result?.sample_rounds?.length ? [`- 实测原始轮次：${item.test_result.sample_rounds.map((round) =>
         opts.origin ? `[${round}](${opts.origin}/rounds/${round}?reveal=1)` : `\`${round}\``).join('、')}`] : []),
       `- 提出者：${(item.supported_by ?? []).join('、') || '—'}；把握 ${item.confidence === null ? '—' : Math.round(item.confidence * 100) + '%'}`,

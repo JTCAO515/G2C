@@ -12,6 +12,7 @@ type AnswerRow = {
   id: string; blind_label: string; contestant_id: string; label: string; model: string; thinking: boolean; grp: string;
   transcript: { role: string; content: string }[]; final_text: string | null; error: string | null; rule_checks: CheckResult[] | null;
   rule_rate: number | null; jury_score: number | null; composite: number | null; latency_ms: number | null; wins: number; losses: number;
+  turn_calls: { triggered?: boolean; injected?: boolean; depth: Depth | null }[] | null;
   depth: Depth | null; format_stats: FormatStats | null; output_tokens: number | null;
 };
 
@@ -96,9 +97,14 @@ export async function RoundView({ roundId, reveal, reviewMode, basePath }: { rou
                     <summary>Markdown 原文{a.format_stats ? ` · ${statsLine(a.format_stats, question?.locale)}` : ''}</summary>
                     <div className="body" style={{ marginTop: 6 }}>{a.final_text}</div>
                   </details>
+                  {reveal && a.turn_calls?.some((call) => call.triggered !== undefined) && (
+                    <p className="small muted">
+                      {a.turn_calls.map((call, index) => `第 ${index + 1} 轮 ${call.injected ? '已注入' : call.triggered ? '命中规则' : '未加注入'} · ${call.depth ?? '默认思考档'}`).join(' / ')}
+                    </p>
+                  )}
                   <div className="tags">
                     {(a.rule_checks ?? []).map((c) => (
-                      <span key={c.id} className={`tag ${c.passed ? 'good' : c.redLine ? 'bad' : 'warn'}`}>{c.passed ? '✓' : '✗'} {c.label}</span>
+                      <span key={c.id} className={`tag ${c.passed ? 'good' : c.redLine ? 'bad' : 'warn'}`}>{c.passed ? '✓' : '✗'} {c.turn ? `第 ${c.turn} 轮 · ` : ''}{c.label}</span>
                     ))}
                   </div>
                   <div className="small muted">代码检查 {fmt((a.rule_rate ?? 0) * 100)}% · 裁判均分 {fmt(a.jury_score)} · 名次胜 {a.wins} 负 {a.losses}{a.latency_ms ? ` · ${fmt(a.latency_ms / 1000, 1)} 秒` : ''}{a.output_tokens ? ` · 输出 ${a.output_tokens} token` : ''}</div>

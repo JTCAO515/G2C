@@ -268,7 +268,7 @@ export async function queuePromptTrial(form: FormData) {
     }
     variants.push({ title, change: { kind, block, new_text } });
   }
-  const result = await queueManualPrompt(variants, text(form, 'question_id') || null);
+  const result = await queueManualPrompt(variants, form.getAll('question_ids').map(String).filter(Boolean));
   if ('error' in result) redirect('/harness?prompt_error=' + encodeURIComponent(result.error));
   revalidatePath('/harness');
   redirect(`/harness/${result.id}`);
@@ -294,7 +294,7 @@ export async function queueInjection(form: FormData) {
     if (new_text.length > 2400) fail(`${title}：注入内容超过 2400 字符`);
     variants.push({ title, change: { kind: new_text ? 'inject' : 'depth', when: { scenarios, keywords, rule }, base, new_text: new_text || undefined, depth: depth || undefined } });
   }
-  const result = await queueManualPrompt(variants, null);
+  const result = await queueManualPrompt(variants, form.getAll('question_ids').map(String).filter(Boolean));
   if ('error' in result) fail(result.error);
   else {
     await logEvent('harness', `新建注入实验：${variants.map((v) => v.title).join('、')}`, result.id);

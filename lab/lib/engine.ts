@@ -3,23 +3,24 @@
 // code checks run; both judges score blind and each writes an improved answer), and every few rounds let a reflector
 // propose a better whole prompt, which then competes too.
 import type { ModelMessage } from 'ai';
-import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
+import { CONVERSATION_RUBRIC, formatStats, promptForbids, runConversationChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
 import { callLimit, LIVE_ID, PRODUCTION_DEPTH, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TARGETED_MAX_TOKENS, TICK_BUDGET_MS, type Settings } from './config';
 import { acquire, CLEAR_FAILURES_KEY, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { requestHarnessReport, runTests } from './harness';
-import { injectionApplies, withInjection, type Injection } from './harness-change';
-import { isTargetedMaxRule, turnHitsTargetedMax } from './targeted-max.ts';
+import { injectionApplies, injectionAppliesAtTurn, withInjection, type Injection } from './harness-change';
+import { isTargetedMaxRule } from './targeted-max.ts';
 import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matrix } from './matrix';
 import { answerQuality } from './model-scorecard';
-import { AUTHOR_MODELS } from './model-policy';
+import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
+import { AUTHOR_MODELS, JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
 import { available, callModel, callsToday, chinaDates, fakeMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
 export type Question = {
   id: string; source: string; locale: string; scenario: string; turns: string[]; checks: QuestionChecks;
-  reference_answer: string | null; priority: number; runs: number;
+  reference_answer: string | null; priority: number; runs: number; comparison_report?: string;
 };
 type Contestant = {
   id: string; label: string; model: string; thinking: boolean; prompt_id: string; grp: string; generation: number; protected: boolean;
@@ -162,7 +163,18 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
   if (mine) return mine;
   const roll = Math.random();
   if (roll < 0.4) {
-    // Harness injections only play on questions their trigger matches, so they need those questions served.
+    const comparison = await one<Question>(
+      `select q.*, i.report_id as comparison_report
+       from harness_items i cross join lateral jsonb_array_elements_text(i.details->'question_ids') selected(id)
+       join questions q on q.id = selected.id and q.status = 'active'
+       where i.test_status = 'running'
+         and coalesce((i.test_result->'by_question'->q.id->>'n')::int, 0) < $1
+         and coalesce((i.test_result->'by_question'->q.id->>'attempts')::int, 0) < $2
+       order by coalesce((i.test_result->'by_question'->q.id->>'attempts')::int, 0), i.created_at, q.id limit 1`,
+      [COMPARISON_REPEATS, COMPARISON_MAX_ATTEMPTS],
+    );
+    if (comparison) return comparison;
+    // Open-ended injections only play on questions their trigger matches.
     const injected = await injectionQuestion();
     if (injected) return injected;
   }
@@ -194,7 +206,7 @@ export async function pickQuestion(id?: string): Promise<Question | undefined> {
 async function injectionQuestion(): Promise<Question | undefined> {
   const running = await q<{ id: string; item: string; inject: Injection }>(
     `select c.id, i.id as item, c.inject from contestants c join harness_items i on i.id = c.harness_item
-     where c.enabled and c.inject is not null and i.test_status = 'running'
+     where c.enabled and c.inject is not null and i.test_status = 'running' and i.details->'question_ids' is null
      order by coalesce((i.test_result->>'n')::int, 0), i.created_at`);
   for (const r of running) {
     const scenarios = r.inject.when?.scenarios?.length ? r.inject.when.scenarios : null;
@@ -228,7 +240,7 @@ export async function generateQuestions(settings: Settings, count: number, track
   // Running injection experiments need questions their trigger matches: ask for some.
   const injections = (await q<{ inject: Injection }>(
     `select c.inject from contestants c join harness_items i on i.id = c.harness_item
-     where c.enabled and c.inject is not null and i.test_status = 'running'`)).map((r) =>
+     where c.enabled and c.inject is not null and i.test_status = 'running' and i.details->'question_ids' is null`)).map((r) =>
     [r.inject.when?.scenarios?.join('/'), r.inject.when?.keywords?.length ? `含“${r.inject.when.keywords.join('”或“')}”` : ''].filter(Boolean).join('，'));
   if (injections.length) weak.unshift(...injections.map((w) => `正在实测的注入题型（多出几道命中的题）：${w}`));
   if (trackWork) await publishWork('writing', [model]);
@@ -261,21 +273,22 @@ export async function generateQuestions(settings: Settings, count: number, track
 
 // ---------- one round ----------
 async function playOne(contestant: Contestant, prompt: Prompt, question: Question, { today, tomorrow } = chinaDates()) {
-  const system = withInjection(contestantSystem(question.locale === 'zh' ? prompt.text_zh : prompt.text_en, today, tomorrow),
-    contestant.inject?.text);
+  const baseSystem = contestantSystem(question.locale === 'zh' ? prompt.text_zh : prompt.text_en, today, tomorrow);
   const transcript: { role: 'user' | 'assistant'; content: string }[] = [];
   let latency = 0, inTok = 0, outTok = 0, reasoning = 0, cached = 0;
   const firsts: number[] = [];
   // One entry per traveler turn: that call's time, depth, whether it ran under the product's targeted-max cap and
   // whether the cap cut it. Lets a report count single calls over G2C's per-call time limit.
-  const calls: { ms: number; depth: string | null; targeted: boolean; cut: boolean }[] = [];
+  const calls: { ms: number; depth: string | null; targeted: boolean; cut: boolean; injected: boolean; triggered: boolean }[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     // Under a per-turn rule only the turns it hits run at the experiment's depth; the rest stay at the live depth.
-    const rule = contestant.inject?.when?.rule;
-    const ruled = isTargetedMaxRule(rule);
-    const targeted = ruled && turnHitsTargetedMax(question.turns, i, rule);
-    const depth = ruled && !targeted ? PRODUCTION_DEPTH : contestant.depth;
+    const inject = contestant.inject;
+    const applies = !!inject && injectionAppliesAtTurn(inject.when, question, i);
+    const targeted = applies && isTargetedMaxRule(inject?.when?.rule);
+    const injectedText = applies ? inject?.text : null;
+    const system = withInjection(baseSystem, injectedText);
+    const depth = inject?.depth && !applies ? PRODUCTION_DEPTH : contestant.depth;
     const reply = await callModel({
       model: contestant.model, thinking: contestant.thinking, depth, purpose: 'answer', maxOutputTokens: 2048,
       ...(targeted ? { maxTotalTokens: TARGETED_MAX_TOKENS } : {}),
@@ -284,7 +297,7 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
     });
     // Under the product's cap a cut reply is what the traveler would get, so it is judged as it is; elsewhere it is a Lab fault.
     if (reply.finishReason === 'length' && !targeted) throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
-    calls.push({ ms: reply.latencyMs, depth: depth ?? null, targeted, cut: reply.finishReason === 'length' });
+    calls.push({ ms: reply.latencyMs, depth: depth ?? null, targeted, injected: !!injectedText, triggered: applies, cut: reply.finishReason === 'length' });
     transcript.push({ role: 'assistant', content: reply.text });
     latency += reply.latencyMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
     reasoning += reply.reasoningTokens; cached += reply.cachedTokens;
@@ -306,14 +319,21 @@ export async function runRound(question: Question, settings: Settings): Promise<
   const paused = await pausedModels();
   const underLimit = (model: string) => (used.get(model) ?? 0) < callLimit(model, settings);
   const playable = (model: string) => available(model) && underLimit(model) && !paused.has(model);
+  const eligibleJudges = settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m));
+  // Controlled rounds are isolated: one baseline, the chosen variants, and both named judges.
+  const comparison = question.comparison_report && JUDGE_MODELS.every((model) => eligibleJudges.includes(model))
+    ? question.comparison_report : null;
   const contestants = (await q<Contestant>(
     `select c.* from contestants c left join harness_items i on i.id = c.harness_item
      where c.enabled and c.grp = 'prod'
-       and (i.details->>'question_id' is null or i.details->>'question_id' = $1)
-     order by c.created_at`, [question.id],
-  )).filter((c) => playable(c.model) && (!c.inject || injectionApplies(c.inject.when, question))).slice(0, LABELS.length);
-  if (!contestants.length) throw new Error('没有能上场的选手（检查 DeepSeek 密钥、余额和每日上限）');
-  const judges = pickJudges({ ...settings, judges: settings.judges.filter((m) => available(m, 'judge') && underLimit(m) && !paused.has(m)) });
+       and case when $2::text is not null then c.id = $3 or (i.report_id = $2 and i.test_status = 'running')
+         else i.details->'question_ids' is null and (i.details->>'question_id' is null or i.details->>'question_id' = $1) end
+     order by c.created_at`, [question.id, comparison, LIVE_ID],
+  )).filter((c) => playable(c.model) && (comparison || !c.inject || injectionApplies(c.inject.when, question))).slice(0, LABELS.length);
+  if (!contestants.length || (comparison && !contestants.some((c) => c.id === LIVE_ID))) {
+    throw new Error('没有能上场的现役选手（检查 DeepSeek 密钥、余额和每日上限）');
+  }
+  const judges = comparison ? [...JUDGE_MODELS] : pickJudges({ ...settings, judges: eligibleJudges });
   if (!judges.length) throw new Error('没有能用的评委（检查 Claude 和千问的密钥、余额和每日上限）');
   return playEvaluationRound(question, settings, contestants, judges, newId('r'));
 }
@@ -409,13 +429,14 @@ async function playEvaluationRound(
       if (!prompt) throw new Error(`缺少提示词 ${c.prompt_id}`);
       const r = await playOne(c, prompt, question, matrix);
       const finalText = r.transcript[r.transcript.length - 1].content;
-      const checks = runChecks(question.scenario, question.locale, question.checks ?? {}, finalText,
+      const checks = runConversationChecks(question.scenario, question.locale, question.checks ?? {},
+        r.transcript.filter((message) => message.role === 'assistant').map((message) => message.content),
         promptForbids(question.locale === 'zh' ? prompt.text_zh : prompt.text_en));
       await q(
         `insert into answers (id, round_id, contestant_id, prompt_id, blind_label, transcript, final_text, latency_ms, input_tokens, output_tokens, rule_checks, rule_rate, format_stats,
            turns, turn_ms, first_token_ms, reasoning_tokens, cached_tokens, turn_calls)
          values ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9,$10,$11::jsonb,$12,$13::jsonb,$14,$15,$16,$17,$18,$19::jsonb)`,
-        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json(formatStats(finalText, question.locale)),
+        [answerId, roundId, c.id, c.prompt_id, labels[i], json(r.transcript), finalText, r.latency, r.inTok, r.outTok, json(checks), ruleRate(checks), json({ ...formatStats(finalText, question.locale), rubric: CONVERSATION_RUBRIC }),
           r.turns, r.turnMs, r.firstToken, r.reasoning, r.cached, json(r.calls)],
       );
       return { id: answerId, contestant: c, label: labels[i], transcript: r.transcript, checks, ok: true };

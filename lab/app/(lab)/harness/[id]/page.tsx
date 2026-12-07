@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSettings, one, q } from '@/lib/db';
-import { exportMarkdown, harnessMap, isInjectChange, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
+import { comparisonFinding, exportMarkdown, harnessMap, isInjectChange, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
+import { COMPARISON_REPEATS } from '@/lib/paired-evidence';
 import { describeInjection } from '@/lib/harness-change';
 import { HARNESS_AREAS } from '@/lib/prompts';
 import { LIVE_ID, SCENARIOS } from '@/lib/config';
@@ -9,7 +10,7 @@ import { parseJsonObject } from '@/lib/models';
 import { AppReply } from '../../../app-reply';
 import { decideHarnessItem } from '../../../actions';
 import { CopyBox } from '../../../copy-box';
-import { when } from '../../../ui';
+import { fmt, when } from '../../../ui';
 
 const DECISIONS: [string, string, string][] = [['adopt', '采纳', 'good'], ['later', '待定', 'warn'], ['reject', '不采纳', 'bad'], ['pending', '未决定', '']];
 
@@ -23,6 +24,11 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
   ]);
   if (!report) notFound();
   const manualPrompt = report.trigger === 'manual_prompt';
+  const comparisonIds = items[0]?.details?.question_ids ?? [];
+  const comparisonQuestions = comparisonIds.length
+    ? await q<{ id: string; turns: string[] }>(`select id, turns from questions where id = any($1::text[])`, [comparisonIds])
+    : [];
+  const diff = (value?: number | null, digits = 1) => value == null ? '—' : `${value > 0 ? '+' : ''}${fmt(value, digits)}`;
   const commonRound = manualPrompt && items.length ? items[0].test_result?.sample_rounds?.find((round) =>
     items.every((item) => item.test_result?.sample_rounds?.includes(round))) : undefined;
   const comparison = commonRound
@@ -70,6 +76,39 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
 
       {report.summary && (
         <div className="card" style={{ fontSize: 15, lineHeight: 1.7 }}>{report.summary}</div>
+      )}
+
+      {comparisonIds.length > 0 && (
+        <section className="card" aria-labelledby="variants-by-question">
+          <h2 id="variants-by-question">逐种问法的证据与改进方向</h2>
+          <p className="small muted">同轮由 DeepSeek Flash 作答，千问和 Opus 都完成盲评才算一组。质量按整段对话评，准确性按 1–4 分计，耗时单列。每种问法目标 {COMPARISON_REPEATS} 组，重复作答用于观察波动。</p>
+          {comparisonIds.map((questionId, index) => {
+            const question = comparisonQuestions.find((row) => row.id === questionId);
+            const round = items[0].test_result?.by_question?.[questionId]?.sample_round;
+            return <div className="experiment-variant" key={questionId}>
+              <div className="workbench-section-heading">
+                <strong><Link href={`/questions/${questionId}`}>问法 {index + 1}</Link></strong>
+                {round && <Link href={`/rounds/${round}?reveal=1`}>原答、裁判分与改写</Link>}
+              </div>
+              <p className="small">{question?.turns.join(' → ') ?? questionId}</p>
+              <div className="grid">
+                {items.map((item) => {
+                  const row = item.test_result?.by_question?.[questionId];
+                  const hasTrigger = isInjectChange(item.change);
+                  return <div key={item.id} className="small">
+                    <b>{item.title}</b> · 配对 {row?.n ?? 0} / {COMPARISON_REPEATS}（尝试 {row?.attempts ?? 0}）
+                    {' · '}质量 {diff(row?.delta)} · 准确性 {diff(row?.accuracy_delta, 2)}
+                    {' · '}结构 {diff(row?.format_delta, 2)} · 全段耗时 {diff(row?.latency_delta == null ? null : row.latency_delta / 1000)} 秒
+                    {hasTrigger && row && row.n > 0 && ` · 命中 ${row.triggered} / ${row.n} · 注入 ${row.injected} / ${row.n}`}
+                    {row?.judge_splits ? ` · 裁判胜负意见相反 ${row.judge_splits} 轮` : ''}
+                    {row && (row.red_lines > 0 || row.base_red_lines > 0) && ` · 红线失败 ${row.base_red_lines} → ${row.red_lines}`}
+                    <div className="muted">{comparisonFinding(row, item.change)}</div>
+                  </div>;
+                })}
+              </div>
+            </div>;
+          })}
+        </section>
       )}
 
       {manualPrompt && comparison.length > 0 && (

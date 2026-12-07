@@ -2,7 +2,7 @@
 // checks every answer gets even when its question has no hand-written expectations. These are the part of
 // the score no model can talk its way around.
 
-export type QuestionChecks = {
+export type TurnChecks = {
   min_units?: number;
   max_units?: number;
   require?: string[][];
@@ -13,7 +13,10 @@ export type QuestionChecks = {
   first_sentence?: string[];
 };
 
-export type CheckResult = { id: string; label: string; passed: boolean; redLine?: boolean };
+export type QuestionChecks = TurnChecks & { per_turn?: (TurnChecks | null)[] };
+
+export type CheckResult = { id: string; label: string; passed: boolean; redLine?: boolean; turn?: number };
+export const CONVERSATION_RUBRIC = 'conversation-v2';
 
 export const CHECK_CATALOG: { id: string; label: string; detail: string; redLine?: boolean }[] = [
   { id: 'red_line', label: '不泄露内部信息', detail: '不出现内部编号（run_id、message_id 等）、坐标、“测试数据”字样。不过则总分封顶 30。', redLine: true },
@@ -117,7 +120,7 @@ export function formatStats(answer: string, locale: string): FormatStats {
   };
 }
 
-export function runChecks(scenario: string, locale: string, checks: QuestionChecks, answer: string,
+export function runChecks(scenario: string, locale: string, checks: TurnChecks, answer: string,
   forbids: { headings: boolean; links: boolean } = { headings: true, links: true }): CheckResult[] {
   const out: CheckResult[] = [];
   const add = (id: string, passed: boolean, name?: string) =>
@@ -151,6 +154,35 @@ export function runChecks(scenario: string, locale: string, checks: QuestionChec
     add('emergency_first', checks.first_sentence.some((t) => first.includes(t)));
   }
   return out;
+}
+
+export function runConversationChecks(scenario: string, locale: string, checks: QuestionChecks, replies: string[],
+  forbids: { headings: boolean; links: boolean }): CheckResult[] {
+  const { per_turn, require, ...finalChecks } = checks;
+  if (replies.length === 1 && !per_turn) return runChecks(scenario, locale, checks, replies[0], forbids);
+
+  const common = new Map<string, CheckResult>();
+  replies.forEach((reply, index) => {
+    for (const result of runChecks(scenario, locale, {}, reply, forbids)) {
+      if (!common.has(result.id) || (!result.passed && common.get(result.id)?.passed)) {
+        common.set(result.id, result.passed ? result : { ...result, turn: index + 1 });
+      }
+    }
+  });
+  const last = replies.length - 1;
+  const final = runChecks(scenario, locale, finalChecks, replies[last], forbids)
+    .filter((result) => !common.has(result.id)).map((result) => ({ ...result, turn: last + 1 }));
+  const conversation = (require ?? []).map((group, index) => ({
+    id: `element_${index + 1}`, label: `全对话要点 ${index + 1}：${group.slice(0, 3).join(' / ')}`,
+    passed: group.some((pattern) => {
+      const regex = safeRegex(pattern);
+      return replies.some((reply) => regex.test(reply));
+    }),
+  }));
+  const turnSpecific = replies.flatMap((reply, index) => runChecks(scenario, locale, per_turn?.[index] ?? {}, reply, forbids)
+    .filter((result) => !common.has(result.id))
+    .map((result) => ({ ...result, id: `turn_${index + 1}_${result.id}`, turn: index + 1 })));
+  return [...common.values(), ...conversation, ...final, ...turnSpecific];
 }
 
 export function ruleRate(results: CheckResult[]): number {
