@@ -24,6 +24,7 @@ struct LioFaceToFaceView: View {
     @State private var problemSide: Side = .other
     @State private var speaker = AVSpeechSynthesizer()
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.openURL) private var openURL
 
     private typealias Side = LioFaceToFaceSide
 
@@ -89,6 +90,7 @@ struct LioFaceToFaceView: View {
             await translate(attempt, using: relay)
         }
         .onChange(of: language) { _, newLanguage in
+            attempt = nil
             conversation = LioFaceToFaceConversation(appLanguage: newLanguage)
         }
         .onDisappear {
@@ -162,9 +164,19 @@ struct LioFaceToFaceView: View {
                 .foregroundStyle(LioTheme.danger)
                 .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").problem")
         } else if let notice = notices[side] {
-            Text(notice.text)
-                .font(.footnote)
-                .foregroundStyle(LioTheme.inkSecondary)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(notice.text)
+                    .font(.footnote)
+                    .foregroundStyle(LioTheme.inkSecondary)
+                if notice.opensSettings {
+                    Button(language.text("Open Settings", "打开设置")) {
+                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                    }
+                    .font(.footnote.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("lio.face.\(side == .me ? "me" : "other").settings")
+                }
+            }
         } else if let prompt = prompts[side] {
             Text(prompt.text)
                 .font(.footnote)
@@ -261,11 +273,15 @@ struct LioFaceToFaceView: View {
             do {
                 reply = try await relay.translate(original)
             } catch LioRelayTranslationFailure.alreadyAccepted {
-                guard self.attempt?.id == attempt.id, isCurrent() else { return }
+                guard self.attempt?.id == attempt.id else { return }
+                guard isCurrent() else { finish(attempt.id, problem: nil); return }
                 try relayOriginals.accept(original, storage: history)
                 throw LioRelayTranslationFailure.alreadyAccepted
             }
-            guard self.attempt?.id == attempt.id, isCurrent() else { return }
+            guard self.attempt?.id == attempt.id else { return }
+            // The app went to the background or the session ended while the answer was on its way: drop it, and
+            // free both buttons instead of leaving "translating" on screen.
+            guard isCurrent() else { finish(attempt.id, problem: nil); return }
             guard let line = reply.items.first else {
                 try relayOriginals.accept(original, storage: history)
                 finish(attempt.id, problem: .noRecognizedText(.speech))
@@ -297,7 +313,9 @@ struct LioFaceToFaceView: View {
 
     private func finish(_ id: UUID, problem failure: LioTranslationFailure?) {
         guard attempt?.id == id else { return }
-        problemSide = attempt?.speaker.opposite ?? .other
+        // A recording that held no speech is the speaker's to fix; any other problem is shown to the listener.
+        let ownRecording: Bool = { if case .noRecognizedText = failure { return true }; if case .invalidRecording = failure { return true }; return false }()
+        if let who = attempt?.speaker { problemSide = ownRecording ? who : who.opposite }
         attempt = nil
         problem = failure
     }

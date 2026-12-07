@@ -1,8 +1,10 @@
 import Foundation
 
 /// #1796 Face-to-face translation: two people share one phone and take turns. Each turn is spoken in one language and
-/// shown, and read aloud, in the other. Nothing here touches the network or the disk; the conversation lives in
-/// memory for as long as the page is open.
+/// shown, and read aloud, in the other. This file touches neither the network nor the disk; the conversation lives in
+/// memory for as long as the page is open. The page itself sends each recording through the Translation tool's relay
+/// and, as that tool does, keeps the recent translations (at most 20) in its history on this phone; "Clear" here
+/// empties the conversation on screen, and the history is cleared in the Translation tool.
 enum LioFaceToFaceSide: Hashable, Sendable {
     case me, other
 
