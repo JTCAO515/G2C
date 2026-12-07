@@ -47,6 +47,7 @@
 | 3 stage-permanent | `s-build53-batch-stage.py stage-permanent $S $P $R` | 香港上 `probes/$R` 必须还不存在：每个 run 号只能用一次。 |
 | 4 write-gate | `s-build53-batch-stage.py write-gate $S $P $R` | 窗口 29 分钟，从写入时刻算起；香港端用 `xb` 方式写入，**只能写一次**。要在 apply 前约 8 分钟写，让窗口盖住 apply 之后的读回和冒烟。 |
 | 5 pre-cutover | `s-build52-pre-cutover-preflight.py $R` | 在旧服务上用 C 会话和 G2C 组合成会话各登录一次，provider 调用为 0；需要上面的邀请码文件。 |
+| 5b 主机文件（#2243） | `host-files.py diff $S`；有差异时 `host-files.py apply $S <accept.json>` | 只读的 diff 列出主机上 deploy/hk 文件（compose、Caddyfile、日备脚本、ops_alerts.py、systemd 单元，清单见脚本 `MANIFEST`）与源提交的每处差异，退出码 0 表示一致、3 表示有差异；完整 diff 和接受模板写在状态目录。有差异时按下面「第 5b 步细则」写接受文件、apply、让改动生效；**apply 之后第 6 步没完成，要在下一次日备前 restore**（见细则）。 |
 | 6 apply | `python3 -I -B s54-release-transport.py apply $S <launcher sha256> $R`（GH_HOST=github.com） | **不能重跑**。失败就保持现状，对账后换新的 run 号。 |
 | 7 readback | `s-build53-batch-stage.py readback $S $P $R` | |
 | 8 batch smoke | `s-build53-batch-smoke.py $R` | 窗口剩余不到 145 秒时，改用 `s-build53-batch-smoke-late.py`。 |
@@ -55,7 +56,22 @@
 | 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
 | 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` | 接在 s55 后面。期望最后一行 `{"kind":"plan3","status":"PASS","trip_saved":true,"trip_read":true}`：@88 在日历路由规划北京 2 天，时间线报告已存入行程，再用 `GET /v3/lio/trip` 独立读回同一个行程（`trip_readback` 行只有版本、是否同一行程、天数）。FAIL 按冒烟失败处理；结果原样贴进本次发布记录。 |
 
+### 第 5b 步细则（host-files.py，#2243）
+- **接受文件**：执行单逐个列出差异文件。同步写 `{"from","to"}`，有意保留主机版写 `{"from","keep":true}`；必须正好覆盖全部差异，否则整个拒绝。**涉及隐私的变化**（新的日志落盘、新挂载）先经总控单独确认，没确认就用 keep。
+- **apply**：要求发布锁空闲、日备不在运行（开始时查一次，每写一个文件前再查一次）。离日备时间（每天 19:00 UTC）不足 15 分钟时不要跑。先把主机原文件备份到 `probes/host-files-<S>-<接受文件>-<时间>/`（含 `manifest.json`：主机路径、sha256、权限、属主），再逐个替换并读回。不重启、不重载任何东西。
+  - 主机上是符号链接的路径一律拒绝，要人工处理。
+  - Caddyfile 原地写入（同一个 inode），因为 caddy 是单文件挂载，换 inode 后容器看不到新内容；其余文件写临时文件、校验后改名。
+- **报告里的 `needs` 说明怎么生效**，C9 在执行单里逐项做：
+  - `compose up`：随第 6 步的 up 生效。
+  - `systemctl daemon-reload`：单独执行。
+  - `caddy reload`：先校验主机上的新文件 `docker exec -i <caddy 容器> caddy validate --config - --adapter caddyfile < /srv/g2c-beta/deploy/hk/Caddyfile`（与 jt-workbench 相同），不通过就 restore，不发信号；通过后 `docker kill --signal USR1 <caddy 容器>`，再用 `curl --resolve api-beta.go2china.space:443:127.0.0.1 https://api-beta.go2china.space/health/ready` 确认；配置有错时 Caddy 保留旧配置，看 caddy 日志里的 reload 错误。不要重启 caddy 容器（会断开连接；配置有错时入口起不来）。
+  - `next daily backup`、`next alert or backup run`：下一次定时运行时生效。
+- **apply 之后第 6 步没完成**（失败按规定保持现状、换 run 号，或发布中止）：主机上的 compose 已是新版，而镜像还是旧版。下一次日备走离线路径时会执行 `compose up -d --no-deps api worker`，用新 compose 加旧镜像重建 api 和 worker。所以要么在下一次日备之前完成发布，要么先 `host-files.py restore <报告里的 backup>`。restore 之后，同一个源提交可以重新 diff、apply（备份目录名带时间，不会冲突）。
+- **restore**：只在每个文件仍是 apply 写入的版本、且备份副本 sha256 等于原文件时才动手，否则什么都不写。apply 新建的文件移进备份目录，不删除。报告同样带 `needs`，按上面的办法执行（compose 改回后要 `compose up` 才生效）。发布回滚时一起跑。
+- **apply 报 FAIL**：工具已把动过的文件放回原样，报告里 `restored` 是放回的，`not_restored` 是没放回的。`not_restored` 里的文件按备份目录 `manifest.json` 手工放回：内容用备份副本，权限、属主照 manifest，读回 sha256 等于 `from`；新建的文件移走。restore 报 FAIL 时同样看 `not_restored`；这时报告里没有 `needs`，已放回的文件照上面的生效方式逐项处理（compose 放回后要 `compose up`）。**Caddyfile 在 `not_restored` 里，或 apply、restore 被中途打断时**，先不要 reload 或重启 caddy（磁盘上的文件可能是空的或半截），按备份放回、读回 sha256 后再处理。处理完先跑一次 `diff` 确认状态，再报总控。
+
 第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。`s60-lio-smoke.py $R status lio-dialogue-<另一个账号的会话 id>`（#2230，CJ_LIO_TIMELINE_STATUS=1 时）用 @88 的冒烟凭据跑 `deploy/hk/lio_status_smoke.py` 的带登录三项：自己的会话 200 且字段正好、别人的会话 400、连发 80 次出现 429 quota；约 85 次只读 GET，不发消息，接在第 12 步后（@88 要先有会话）。会话 id 在本机是命令行参数，到香港只经 stdin，不进输出和证据文件；要用另一个真实账号已有的会话 id（不存在的 id 也会得到 400，验证不到「别人的会话」）。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
+第十五步起另有 `s65-content-smoke.py $R idle5|badaling|badaling_city|metro`（@88；idle5 发 5 条基线、每条回答完再空闲 12 秒；badaling_city 是带「北京 / Beijing」的同一问法，不带城市的问法在第十六步修好前会重复查询失败；它按北京访客条目判定，必需护照、现场两项（现场含 on-site / onsite / in person / ticket office 等写法，不要求 badaling.cn），「长城内外」和预约 / 订票只记录不判定，出现「不能用护照」一类否定判 FAIL，条目 12-21 失效；badaling、badaling_city、metro 只在主机上做关键词判定，只输出命中项；metro 在 2026-12-10 00:00 北京时间前直接拒绝），依赖同 s63。
 
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 

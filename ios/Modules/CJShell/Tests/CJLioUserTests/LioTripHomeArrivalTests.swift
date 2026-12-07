@@ -5,9 +5,9 @@ import Testing
 /// Trip home T5: entry answers come only from Arrival Mode's bundled, sourced rules, and the checklist ticks are
 /// Arrival Mode's own progress.
 struct LioTripHomeArrivalTests {
-    private static let today = LioArrivalDay("2026-11-26")!
+    private static let today = LioArrivalDay("2026-12-08")!
 
-    private static func profile(arrival: String? = "2026-12-08", stayDays: Int? = 7, onward: Bool? = nil) -> LioTripProfile {
+    private static func profile(arrival: String? = "2026-12-10", stayDays: Int? = 7, onward: Bool? = nil) -> LioTripProfile {
         LioTripProfile(arrival: arrival.flatMap(LioTripDay.init), stayDays: stayDays, cityID: "beijing",
                        onwardToThirdCountry: onward, startedAt: Date(timeIntervalSince1970: 1_795_000_000))
     }
@@ -41,7 +41,7 @@ struct LioTripHomeArrivalTests {
         #expect(LioTripHomeArrivalRules.entryStatus(rules: rules, profile: nil, nationality: "DE", today: Self.today) == .missingDetails)
         // No rules file, a trip crossing the policy's end, rules overdue for review: official sources only.
         #expect(LioTripHomeArrivalRules.entryStatus(rules: nil, profile: Self.profile(), nationality: "DE", today: Self.today) == .officialOnly)
-        #expect(LioTripHomeArrivalRules.entryStatus(rules: rules, profile: Self.profile(arrival: "2026-12-28"), nationality: "DE",
+        #expect(LioTripHomeArrivalRules.entryStatus(rules: rules, profile: Self.profile(arrival: "2028-12-28"), nationality: "DE",
                                                     today: Self.today) == .officialOnly)
         #expect(LioTripHomeArrivalRules.entryStatus(rules: rules, profile: Self.profile(), nationality: "DE",
                                                     today: rules.reviewDue.adding(days: 1)) == .officialOnly)

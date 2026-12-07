@@ -2688,7 +2688,8 @@ import CryptoKit
 
     /// #1747: with `G2CConsentEnabled` (Debug: `--lio-consent-preview`) the first page comes before anything else: three
     /// answers, none preselected; declining stays on the page and offers the policy and Leave; "keep AI processing off"
-    /// goes in with the AI features stopped (the notice shows, Send is disabled); Me → Privacy turns it back on.
+    /// goes in with the AI features stopped (the notice shows, Send is disabled); Me → Privacy turns it back on; turning
+    /// it off again (confirmed) stops the AI features once more and Privacy reads "off" back before it is turned on again.
     /// Without the flag no page appears.
     func testFirstLaunchConsentAndTheAIProcessingChoiceInBothLanguages() throws {
         continueAfterFailure = false
@@ -2763,6 +2764,40 @@ import CryptoKit
             app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
             XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
             XCTAssertFalse(app.descendants(matching: .any)["lio.consent.ai-off"].exists, "the notice is gone")
+
+            // Withdrawing (#1747 L1): confirm off, read the state back in Chat and in Privacy, then turn it on again.
+            let openPrivacy = {
+                app.tabBars.buttons[en ? "Me" : "我的"].tap()
+                if !toggle.waitForExistence(timeout: 2) {
+                    XCTAssertTrue(privacy.waitForExistence(timeout: 6))
+                    privacy.tap()
+                }
+                XCTAssertTrue(toggle.waitForExistence(timeout: 6))
+            }
+            openPrivacy()
+            toggle.tap()
+            let offAlert = app.alerts.firstMatch
+            XCTAssertTrue(offAlert.waitForExistence(timeout: 4))
+            XCTAssertTrue(offAlert.label.hasPrefix(en ? "Chat, trip planning, translation and the menu helper will stop"
+                                                      : "关闭后，聊天、行程规划、翻译和点餐会停用"), offAlert.label)
+            offAlert.buttons[en ? "Turn off AI processing" : "关闭 AI 处理"].tap()
+            expectation(for: NSPredicate(format: "label == %@", en ? "Turn on" : "开启"), evaluatedWith: toggle)
+            waitForExpectations(timeout: 6)
+            app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
+            XCTAssertTrue(off.waitForExistence(timeout: 6), "the notice is back after withdrawing")
+            XCTAssertFalse(app.buttons["lio.send"].isEnabled, "Send is stopped again")
+            let withdrawn = XCTAttachment(screenshot: app.screenshot()); withdrawn.name = "ai-withdrawn-\(language)"
+            withdrawn.lifetime = .keepAlways; add(withdrawn)
+            openPrivacy()
+            XCTAssertEqual(toggle.label, en ? "Turn on" : "开启", "Privacy reads the withdrawn state back")
+            toggle.tap()
+            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 4))
+            app.alerts.firstMatch.buttons[en ? "Turn on" : "开启"].tap()
+            expectation(for: NSPredicate(format: "label == %@", en ? "Turn off AI processing" : "关闭 AI 处理"), evaluatedWith: toggle)
+            waitForExpectations(timeout: 6)
+            app.tabBars.buttons[en ? "Chat" : "聊天"].tap()
+            XCTAssertTrue(app.buttons["lio.menu"].waitForExistence(timeout: 6))
+            XCTAssertFalse(off.exists, "on again: the notice is gone")
         }
     }
 
@@ -2839,6 +2874,11 @@ import CryptoKit
     /// #1991: with `G2CAnswerRichEnabled` (Debug: `--lio-answer-rich-preview`, a fixture that sends nothing) the places an
     /// answer names are tappable words in either bubble. A tap opens a card in place (a popover, not a full screen) with
     /// the names, the one-line intro and the buttons that can work; "See more" opens the place page.
+    ///
+    /// The place words are found as Link elements on iOS 26 and later. Before that (checked on 18.6, #1843) XCUITest does
+    /// not expose links inside a SwiftUI `Text` (`app.links.count == 0`), though they draw and open the card the same;
+    /// there the test checks the names are in the bubbles and taps the first one where it is drawn, as an addition to
+    /// the link checks rather than in their place.
     func testPlaceWordsOpenACardInPlaceAndSeeMoreOpensThePlacePage() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {
@@ -2859,10 +2899,23 @@ import CryptoKit
             XCTAssertTrue(first.waitForExistence(timeout: 8))
             XCTAssertTrue(second.waitForExistence(timeout: 12), "the second bubble")
             let palace = app.links[en ? "The Palace Museum" : "故宫博物院"]
-            XCTAssertTrue(palace.waitForExistence(timeout: 12), app.debugDescription)
-            XCTAssertTrue(app.links[en ? "Jingshan Park" : "景山公园"].exists, "every place of the first bubble")
-            XCTAssertTrue(app.links[en ? "Temple of Heaven" : "天坛公园"].exists, "and the second bubble's")
-            palace.tap()
+            let linksExposed: Bool
+            if #available(iOS 26, *) { linksExposed = true } else { linksExposed = false }
+            if linksExposed {
+                XCTAssertTrue(palace.waitForExistence(timeout: 12), app.debugDescription)
+                XCTAssertTrue(app.links[en ? "Jingshan Park" : "景山公园"].exists, "every place of the first bubble")
+                XCTAssertTrue(app.links[en ? "Temple of Heaven" : "天坛公园"].exists, "and the second bubble's")
+                palace.tap()
+            } else {
+                let why = XCTAttachment(string: "Before iOS 26 XCUITest does not expose links inside a SwiftUI Text, so the "
+                                        + "first place word is tapped where it is drawn (#1843).")
+                why.name = "place-words-coordinate-tap"; why.lifetime = .keepAlways; add(why)
+                XCTAssertTrue(first.label.contains(en ? "The Palace Museum" : "故宫博物院")
+                              && first.label.contains(en ? "Jingshan Park" : "景山公园"), first.label)
+                XCTAssertTrue(second.label.contains(en ? "Temple of Heaven" : "天坛公园"), second.label)
+                // The first line starts with a short lead-in ("Start at " / "上午先去"), then the Palace Museum.
+                first.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.15)).tap()
+            }
             let card = app.staticTexts["lio.place.bubble.name"]
             XCTAssertTrue(card.waitForExistence(timeout: 6), app.debugDescription)
             XCTAssertEqual(app.staticTexts["lio.place.bubble.name"].label, en ? "The Palace Museum" : "故宫博物院")
@@ -2877,7 +2930,7 @@ import CryptoKit
             more.tap()
             XCTAssertTrue(app.staticTexts["lio.place.name"].waitForExistence(timeout: 8), "the place page")
             app.buttons["lio.place.bubble.page.close"].tap()
-            XCTAssertTrue(palace.waitForExistence(timeout: 6))
+            XCTAssertTrue((linksExposed ? palace : first).waitForExistence(timeout: 6))
         }
     }
 
