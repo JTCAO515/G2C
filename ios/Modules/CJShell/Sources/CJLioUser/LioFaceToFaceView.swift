@@ -320,6 +320,8 @@ struct LioFaceToFaceView: View {
         if let who = attempt?.speaker { problemSide = ownRecording ? who : who.opposite }
         attempt = nil
         problem = failure
+        // An old hint on that side (a press that was too short, say) would sit in front of the new problem.
+        if failure != nil { notices[problemSide] = nil }
     }
 }
 #endif
