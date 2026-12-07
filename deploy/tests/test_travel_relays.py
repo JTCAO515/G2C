@@ -2,6 +2,7 @@ from contextlib import contextmanager
 from datetime import datetime
 import json
 import os
+import re
 
 import httpx
 from fastapi import FastAPI
@@ -10,7 +11,7 @@ import pytest
 
 from cj_api.plugin_tools import PluginCalls, SHANGHAI
 from cj_api.qweather_tools import QWeather, ROUTE as WEATHER, register_weather
-from cj_api.variflight_tools import VariFlight, ROUTE as FLIGHTS, register_flights
+from cj_api.variflight_tools import AIRLINES_EN, VariFlight, ROUTE as FLIGHTS, register_flights
 from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus, TrustedPrincipal
 from deploy.hk import travel_runtime
 from deploy.hk.travel_provider_credentials import install
@@ -159,7 +160,7 @@ def test_flight_number_status_maps_documented_fields_and_skips_bad_rows(tmp_path
             'flight_number': 'MU5102', 'departure': 'SHA', 'arrival': 'PEK', 'codeshare': False,
             'status': 'Scheduled', 'planned_departure': '2026-11-24 08:00:00', 'planned_arrival': '2026-11-24 10:15:00',
             'departure_terminal': 'T2', 'arrival_terminal': 'T3', 'gate': 'B2', 'check_in_counter': 'H01-H08',
-            'baggage_carousel': '12', 'airline_name_zh': '东方航空'}]
+            'baggage_carousel': '12', 'airline_name_zh': '东方航空', 'airline_name_en': 'China Eastern Airlines'}]
         for bad in (dict(FLIGHT_BODY, flight_number='mu5102'),
                     dict(FLIGHT_BODY, departure='SHA', arrival='PEK'),
                     dict(FLIGHT_BODY, flight_number=None, departure='SHA', arrival='SHA'),
@@ -200,8 +201,56 @@ def test_live_flight_status_row_maps_its_pascal_case_fields(tmp_path):
             'flight_number': 'CA1501', 'departure': 'SHA', 'arrival': 'PEK', 'status': '计划',
             'planned_departure': '2026-11-28 08:00:00', 'planned_arrival': '2026-11-28 10:15:00',
             'departure_terminal': 'T2', 'arrival_terminal': 'T3', 'gate': 'B2', 'check_in_counter': 'H01',
-            'baggage_carousel': '12', 'airline_name_zh': '中国国际航空',
+            'baggage_carousel': '12', 'airline_name_zh': '中国国际航空', 'airline_name_en': 'Air China',
             'departure_airport_name_zh': '虹桥机场', 'arrival_airport_name_zh': '首都机场'}]
+
+
+def test_flights_plugin_never_returns_chinese_text_as_an_english_name(tmp_path):
+    """#1651 review P3-1 (#1657): getFlightList's `airlineName` is often Chinese; like TRANSPORT.1, the FLIGHTS.1
+    exit only keeps an `*_en` name that is ASCII, so the client never shows Chinese text as the English name."""
+    assert 'ZZ' not in AIRLINES_EN
+    base = {'flightNo': 'ZZ5102', 'flightDepcode': 'SHA', 'flightArrcode': 'PEK', 'airlineCnName': '东方航空'}
+    rows = [dict(base, airlineName='东方航空', departureAirportNameEn='上海虹桥', arrivalAirportNameEn='Beijing Capital'),
+            dict(base, flightNo='ZZ1501', airlineNameEn='Air China', airlineName='中国国际航空')]
+    provider = VariFlight(KEY, client=fixture_transport(_flight_mcp({'structuredContent': {'flights': rows}})))
+    with route_client(tmp_path, register_flights, provider) as client:
+        response = client.post(FLIGHTS, json=FLIGHT_BODY, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    first, second = response.json()['items']
+    assert 'airline_name_en' not in first and 'departure_airport_name_en' not in first
+    assert first['arrival_airport_name_en'] == 'Beijing Capital' and first['airline_name_zh'] == '东方航空'
+    assert second['airline_name_en'] == 'Air China'
+
+
+def test_airline_table_holds_plain_ascii_names_keyed_by_two_character_codes():
+    """#1657: the static English carrier names (IATA airline code search, legal suffix removed)."""
+    assert AIRLINES_EN['MU'] == 'China Eastern Airlines' and AIRLINES_EN['CA'] == 'Air China'
+    for code, name in AIRLINES_EN.items():
+        assert re.fullmatch('[A-Z0-9]{2}', code), code
+        assert name and name.isascii() and name == name.strip() and '  ' not in name and len(name) <= 120, code
+        assert not re.search(r'\b(?:Co|Ltd|LTD|Limited|Company|dba)\b', name), code
+
+
+def test_airline_table_fills_only_a_missing_or_non_english_name(tmp_path):
+    """#1657: supplier English (ASCII) wins; for a carrier the supplier named in Chinese, the table fills in when
+    there is no English name or it is Chinese, keyed by the flight number's two-character code. A row with no airline
+    name, or a code outside the table, keeps the original behaviour."""
+    assert 'ZZ' not in AIRLINES_EN
+    base = {'flightDepcode': 'SHA', 'flightArrcode': 'PEK'}
+    rows = [dict(base, flightNo='MU5102', airlineCnName='东方航空', airlineName='东方航空'),
+            dict(base, flightNo='CA1501', airlineNameEn='Air China Limited', airlineName='中国国际航空'),
+            dict(base, flightNo='3U8888', airlineCnName='四川航空'),
+            dict(base, flightNo='3U8889'),
+            dict(base, flightNo='ZZ123', airlineCnName='某某航空', airlineName='某某航空'),
+            dict(base, flightNo='ZZ124', airlineName='Some Air'),
+            # A three-letter (ICAO-style) prefix: KNA is Kunming Airlines, not KN China United; never guess.
+            dict(base, flightNo='KNA1234', airlineCnName='昆明航空')]
+    provider = VariFlight(KEY, client=fixture_transport(_flight_mcp({'structuredContent': {'flights': rows}})))
+    with route_client(tmp_path, register_flights, provider) as client:
+        response = client.post(FLIGHTS, json=FLIGHT_BODY, headers=HEADERS)
+    assert response.status_code == 200, response.text
+    assert [item.get('airline_name_en') for item in response.json()['items']] == [
+        'China Eastern Airlines', 'Air China Limited', 'Sichuan Airlines', None, None, 'Some Air', None]
 
 
 def test_flight_number_status_with_no_usable_rows_is_supplier_unavailable(tmp_path):
