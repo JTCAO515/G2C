@@ -4,7 +4,7 @@ import logging
 import pytest
 
 from cj_agent import lio_thinking
-from cj_agent.lio_thinking import effort, max_classes, targeted_max_enabled
+from cj_agent.lio_thinking import MAX_CALLS_PER_RUN, call_in_run, effort, max_classes, targeted_max_enabled
 from cj_agent.provider import (DEEPSEEK_REASONING_TOKENS, DEEPSEEK_REASONING_TOKENS_MAX,
                                DEEPSEEK_TARGETED_TIMEOUT_SECONDS, M4_NATIVE_TURN_BUFFERED, M4_SUPPLIERS)
 from test_provider_deepseek import TOOLS, budget, install, models, run, thinking_answer
@@ -121,7 +121,7 @@ def test_audit_line_names_classes_only(switch, caplog):
     with caplog.at_level(logging.INFO, logger='cj_usage.audit'):
         assert effort(user('我的护照能在香港用支付宝吗？')) == 'max'
     assert [record.getMessage() for record in caplog.records] == [
-        'LIO_THINKING_MAX classes=entry,cross_border,payment']
+        'LIO_THINKING_MAX classes=entry,cross_border,payment call=1']
 
 
 def test_deepseek_body_is_low_and_unchanged_while_off(tmp_path, monkeypatch, switch):
@@ -208,3 +208,40 @@ def test_the_wire_takes_the_per_call_deadline(tmp_path, monkeypatch):
         with deepseek._chunks(b'{}', lambda: True, {}, **options) as chunks:
             assert list(chunks) == [provider._M4_REQUEST_SENT]
     assert seen == [60.0, 90.0]
+
+
+def tool_round(index):
+    return [{'role': 'assistant', 'content': '', 'tool_calls': [{'id': f'c{index}', 'type': 'function',
+                                                                 'function': {'name': 'fact', 'arguments': '{}'}}]},
+            {'role': 'tool', 'tool_call_id': f'c{index}', 'content': '{"results":[]}'}]
+
+
+def test_only_the_first_two_calls_of_a_run_think_at_max(switch, caplog):
+    switch('1')
+    earlier = [*user('北京三天怎么玩？'), {'role': 'assistant', 'content': '先去故宫。'}]
+    question = user('我是美国护照，能用240小时过境免签吗？')
+    calls = [[*earlier, *question, *(part for index in range(rounds) for part in tool_round(index))]
+             for rounds in range(4)]
+    assert [call_in_run(messages) for messages in calls] == [1, 2, 3, 4]
+    assert MAX_CALLS_PER_RUN == 2
+    with caplog.at_level(logging.INFO, logger='cj_usage.audit'):
+        assert [effort(messages) for messages in calls] == ['max', 'max', 'low', 'low']
+    assert [record.getMessage() for record in caplog.records] == [
+        'LIO_THINKING_MAX classes=entry call=1', 'LIO_THINKING_MAX classes=entry call=2',
+        'LIO_THINKING_MAX_CAPPED classes=entry call=3', 'LIO_THINKING_MAX_CAPPED classes=entry call=4']
+    # An ordinary question past the cap leaves no line at all.
+    caplog.clear()
+    with caplog.at_level(logging.INFO, logger='cj_usage.audit'):
+        assert effort([*user('北京两天怎么玩？'), *tool_round(0), *tool_round(1)]) == 'low'
+    assert caplog.records == []
+
+
+def test_a_capped_call_goes_out_low_with_the_normal_budget_and_deadline(tmp_path, monkeypatch, switch):
+    switch('1')
+    question = [{'role': 'user', 'content': 'Can I pay with a foreign credit card at the metro?'}, *tool_round(0),
+                *tool_round(1)]
+    qwen, deepseek = models(budget(tmp_path))
+    sent, deadlines = [], []
+    install(monkeypatch, deepseek, sent, thinking_answer(), deadlines=deadlines)
+    run(qwen, messages=question, tools=TOOLS, native_turn_profile=M4_NATIVE_TURN_BUFFERED, native_reply={})
+    assert (sent[0]['reasoning_effort'], sent[0]['max_tokens'], deadlines) == ('low', 1536 + DEEPSEEK_REASONING_TOKENS, [None])

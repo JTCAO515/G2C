@@ -1,13 +1,19 @@
 """Targeted max thinking for DeepSeek Lio answer turns (Lab ③, #2439), behind CJ_LIO_TARGETED_MAX.
 
-The Lab's thinking-level runs (coord/notes/lio-lab-summary-2026-12-07.md §2, about 416 questions against low)
-gave max +3.2 on average at +5.9 s and 1.73x tokens, with the gain in entry documents, cross-border, payment
-and multi-turn reasoning questions. So low stays the default and only those questions (plus itinerary
-rearrangement) get max.
+The Lab's thinking-level runs (coord/notes/lio-lab-summary-2026-12-07.md §2, 416 questions against low) gave
+max +3.2 on average at +5.9 s and 1.73x tokens, with the gain in entry documents, cross-border, payment and
+multi-turn reasoning questions. So low stays the default and only those questions (plus itinerary
+rearrangement) get reasoning_effort=max, the same value the Lab sent.
 
-Only the latest traveler message and the number of earlier traveler turns are read: never tool results,
-assistant text or the system prompt. Nothing here leaves the process; the audit line names classes only.
-Switch off (unset or 0), every request keeps low byte for byte.
+At most the first two model calls of a run get max (the control, 12-07): with tools a run makes up to eight
+calls, and two at the 90 s targeted deadline plus six at 60 s stay inside the run Meter's 600 s. A call's
+place in its run is the number of assistant turns after the latest traveler message; the tool loop adds only
+assistant and tool turns.
+
+Only the latest traveler message, the number of earlier traveler turns and the assistant turns after it are
+read: never tool results, assistant text or the system prompt. Nothing here leaves the process; the audit line
+names classes and the call's place in its run only. Switch off (unset or 0), every request keeps low byte for
+byte.
 """
 import logging
 import os
@@ -46,6 +52,8 @@ _REASONING = re.compile(
     re.I)
 # Multi-turn reasoning: the third traveler turn or later that builds on what came before.
 _EARLIER_TURNS = 2
+# Model calls per run that may think at max; later calls of the same run stay low.
+MAX_CALLS_PER_RUN = 2
 
 
 def targeted_max_enabled():
@@ -82,12 +90,31 @@ def max_classes(messages):
     return tuple(found)
 
 
+def call_in_run(messages):
+    """This call's place in its run, from 1: one more than the assistant turns after the latest traveler turn."""
+    count = 0
+    for message in reversed(messages):
+        if type(message) is not dict:
+            continue
+        if message.get('role') == 'user':
+            break
+        if message.get('role') == 'assistant':
+            count += 1
+    return count + 1
+
+
 def effort(messages):
-    """'max' for a targeted question while the switch is on, else 'low'."""
+    """'max' for one of the first MAX_CALLS_PER_RUN calls of a targeted question while the switch is on, else
+    'low'. Each targeted call leaves one audit line: LIO_THINKING_MAX, or LIO_THINKING_MAX_CAPPED past the cap."""
     if not targeted_max_enabled():
         return 'low'
     classes = max_classes(messages)
     if not classes:
         return 'low'
-    logging.getLogger('cj_usage.audit').info('LIO_THINKING_MAX classes=%s', ','.join(classes))
+    call = call_in_run(messages)
+    audit = logging.getLogger('cj_usage.audit')
+    if call > MAX_CALLS_PER_RUN:
+        audit.info('LIO_THINKING_MAX_CAPPED classes=%s call=%d', ','.join(classes), call)
+        return 'low'
+    audit.info('LIO_THINKING_MAX classes=%s call=%d', ','.join(classes), call)
     return 'max'
