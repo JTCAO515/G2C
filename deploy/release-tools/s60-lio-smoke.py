@@ -86,9 +86,14 @@ def plan2d():
     same=isinstance(current,dict) and bool(trip.get('trip_id')) and current.get('trip_id')==trip.get('trip_id')
     read=(isinstance(history,dict) and history.get('version')=='LIO-trip-history.2' and same
           and isinstance(days,list) and len(days)>0)
+    # How many of the three asked sights are on the saved card (0-3): a count, never a label. Reported, not judged:
+    # the partial save may keep only some of them (#2510).
+    labels=[str(item.get('label') or '') for day in (days if isinstance(days,list) else []) if isinstance(day,dict)
+            for item in (day.get('items') if isinstance(day.get('items'),list) else []) if isinstance(item,dict)]
+    sights=sum(any(name in label for label in labels) for name in ('故宫','景山','颐和园'))
     print(json.dumps(dict(kind='trip_save',status='PASS' if saved and read else 'FAIL',trip_saved=saved,trip_read=read,
         version=history.get('version') if isinstance(history,dict) else None,current=keys(current),same_trip=same,
-        days=len(days) if isinstance(days,list) else None)),flush=True)
+        days=len(days) if isinstance(days,list) else None,sights=sights)),flush=True)
     if not (saved and read):raise SystemExit(3)
 
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):

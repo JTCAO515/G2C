@@ -16,7 +16,7 @@ from pydantic import ValidationError
 from cj_message.lio_plan_input_schema import PLAN_FIELDS,PlanUnderstanding
 from cj_needs.domain import InvalidInput,decode,validate_fields,money
 from .lio_flat_intake import _observations
-from .lio_national_intake import _current_date_source,_current_date_anchors,_WEEK_SOURCE,ZONE_LITERAL,fields_for,fixed_sources_complete
+from .lio_national_intake import _current_date_value,_current_date_anchors,_WEEK_SOURCE,ZONE_LITERAL,fields_for,fixed_sources_complete
 from .lio_national_intake import fixed_detail_indexes
 from .lio_sourced_intake import _booking_source
 from .lio_planning_grounding import PlanningTurn
@@ -799,8 +799,9 @@ def _check_observation(observation,turns,check):
             if type(observation.value)is not str:raise InvalidInput('explicit ISO date required')
             try:date.fromisoformat(observation.value)
             except ValueError as error:raise InvalidInput('explicit ISO date required')from error
-            _current_date_source(observation.value,[ref.model_dump()for ref in observation.sources],turns,
-                                 departure=observation.field=='departure.date')
+            meant=_current_date_value(observation.value,[ref.model_dump()for ref in observation.sources],turns,
+                                      departure=observation.field=='departure.date')
+            if meant!=observation.value:observation=observation.model_copy(update=dict(value=meant))   # #2510 year slip
             _date_event_source(observation.field,observation.sources,turns)
         elif observation.field.endswith('.time'):
             _clock_source(observation.field,observation.value,observation.sources,turns)
@@ -814,6 +815,7 @@ def _check_observation(observation,turns,check):
             if not observation.note or not any(observation.note in ref.quote for ref in observation.sources):
                 raise InvalidInput('original planning uncertainty note required')
         elif observation.note is not None:raise InvalidInput('unknown observation has no model uncertainty note')
+    return observation
 
 
 def _check_details(value,turns,check):
@@ -864,8 +866,7 @@ def parse_plan_understanding(raw,turns):
         seen.add(observation.field)
         for reference in observation.sources:check(reference)
         if _skipped_first_day(observation,turns):continue
-        observations.append(observation)
-        _check_observation(observation,turns,check)
+        observations.append(_check_observation(observation,turns,check))
     _check_details(value,turns,check)
     value=value.model_copy(update=dict(observations=observations))
     _latest_edge_options(value,turns)
@@ -933,7 +934,7 @@ def parse_plan_understanding_degraded(raw,turns):
     for observation in value.observations:
         if observation.field in dropped:continue
         if _skipped_first_day(observation,turns):continue
-        try:_check_observation(observation,turns,check)
+        try:observation=_check_observation(observation,turns,check)
         except InvalidInput:
             dropped.add(observation.field);continue
         observations.append(observation)

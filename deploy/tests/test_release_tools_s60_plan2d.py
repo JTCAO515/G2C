@@ -76,7 +76,7 @@ def test_plan2d_passes_when_the_saved_trip_reads_back_on_v2(capsys):
     assert code is None
     assert calls == [('/v2/lio/trip', dict(conversation_id='c1'))]
     assert lines[-1] == dict(kind='trip_save', status='PASS', trip_saved=True, trip_read=True, version='LIO-trip-history.2',
-                             current=['days', 'title', 'trip_id'], same_trip=True, days=2)
+                             current=['days', 'title', 'trip_id'], same_trip=True, days=2, sights=0)
     assert 'trip-secret-id' not in json.dumps(lines) and '北京两日' not in json.dumps(lines)   # structure only
 
 
@@ -106,5 +106,19 @@ def test_plan2d_does_not_read_back_an_unsaved_plan(row, capsys):
     code, lines, _, calls = plan2d_with(history(), row, capsys=capsys)
     assert code == 3 and calls == []
     assert lines[-1] == dict(kind='trip_save', status='FAIL', trip_saved=False, trip_read=False, version=None,
-                             current='NoneType', same_trip=False, days=None)
+                             current='NoneType', same_trip=False, days=None, sights=0)
     assert re.fullmatch(r'\d+', str(lines[0]['answer_chars']))
+
+
+def test_plan2d_counts_the_asked_sights_on_the_card_without_naming_them(capsys):
+    value = history()
+    value['current']['days'] = [
+        dict(date='2026-12-15', items=[dict(item_id='a', label='故宫博物院', start_time=None, end_time=None, fixed=True),
+                                       dict(item_id='b', label='故宫午餐', start_time=None, end_time=None, fixed=False)]),
+        dict(date='2026-12-16', items=[dict(item_id='c', label='颐和园', start_time='09:00', end_time=None, fixed=True),
+                                       'not an item', dict(item_id='d', label=None)]),
+        dict(date=None, items=None), 'not a day']
+    code, lines, _, _ = plan2d_with(value, capsys=capsys)
+    assert code is None and lines[-1]['status'] == 'PASS' and lines[-1]['sights'] == 2   # 故宫 once, 颐和园; 景山 missing
+    printed = ''.join(json.dumps(line, ensure_ascii=False) for line in lines)
+    assert not [name for name in ('故宫', '颐和园', '景山') if name in printed]   # counts only, never labels
