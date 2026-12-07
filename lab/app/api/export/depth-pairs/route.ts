@@ -1,17 +1,37 @@
 // Questions from the thinking-depth trial with the paired low and max scores, for G2C to measure a targeted-max rule
 // (which questions a rule hits, and what max gains on hit and missed ones). Questions and scores only, no answers.
+import { randomBytes } from 'node:crypto';
 import { isSignedIn } from '@/lib/auth';
 import { LIVE_ID } from '@/lib/config';
-import { q } from '@/lib/db';
+import { one, q } from '@/lib/db';
 import { FINISHED_PAIR, MATCHED_JURY, PAIRED_SCORES } from '@/lib/paired-evidence';
 
 export const dynamic = 'force-dynamic';
 
 type Row = { question_id: string; locale: string; scenario: string; turns: string[]; tc: number; bc: number; tl: number; bl: number };
 
-export async function GET(request: Request) {
+const TOKEN_KEY = 'export:depth-pairs-token';
+
+// A signed-in POST returns a one-time token valid for 15 minutes, so a script can fetch the file without a session.
+export async function POST() {
   if (!(await isSignedIn())) return new Response('unauthorized', { status: 401 });
+  const token = randomBytes(24).toString('hex');
+  await q(`insert into settings (key, value) values ($1, $2::jsonb) on conflict (key) do update set value = excluded.value`,
+    [TOKEN_KEY, JSON.stringify({ token, expires: Date.now() + 15 * 60_000 })]);
+  return Response.json({ token }, { headers: { 'cache-control': 'no-store' } });
+}
+
+async function tokenValid(token: string | null): Promise<boolean> {
+  if (!token) return false;
+  const row = await one<{ value: { token: string; expires: number } }>(`select value from settings where key = $1`, [TOKEN_KEY]);
+  if (!row || row.value.token !== token || row.value.expires < Date.now()) return false;
+  await q(`delete from settings where key = $1`, [TOKEN_KEY]);
+  return true;
+}
+
+export async function GET(request: Request) {
   const url = new URL(request.url);
+  if (!(await isSignedIn()) && !(await tokenValid(url.searchParams.get('token')))) return new Response('unauthorized', { status: 401 });
   const trial = url.searchParams.get('trial') || 'trial-live-high';
   const rows = await q<Row>(
     `select qn.id as question_id, qn.locale, qn.scenario, qn.turns, ${PAIRED_SCORES}, a.latency_ms as tl, b.latency_ms as bl
