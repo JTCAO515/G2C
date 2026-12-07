@@ -30,6 +30,7 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     static let metro = LioTool("metro-guide")
     static let payment = LioTool("payment-guide")
     static let translation = LioTool("translation")
+    static let reminders = LioTool("reminders")
     static let showCards = LioTool("show-cards")
     // #1980: three hubs and the essentials page. They are cards; the tools behind them stay routable.
     static let eatPlay = LioTool("eat-play")
@@ -374,6 +375,22 @@ enum LioToolRegistry {
                 .environment(\.lioReturnHotelStore, LioReturnHotelTools.storeForHotelSearch(
                     shown: LioReturnHotelTools.shownInTools, roadbookDirectory: context.roadbookDirectory,
                     isCurrent: context.sessionIsCurrent))
+            #endif
+        },
+        LioToolEntry(.reminders, symbol: "bell.badge",
+                     name: ("Reminders", "提醒"),
+                     summary: ("Time to leave, visa-free days", "该出发了、免签天数"),
+                     gate: .build(infoKey: LioReminderFeature.infoKey)) { context, _ in
+            #if os(iOS)
+            #if DEBUG
+            if context.arguments.contains("--lio-reminders-sample") {
+                LioRemindersView.sample(language: context.language)
+            } else {
+                LioRemindersView(language: context.language, profile: { context.travelProfile().profile })
+            }
+            #else
+            LioRemindersView(language: context.language, profile: { context.travelProfile().profile })
+            #endif
             #endif
         },
         LioToolEntry(.roadbook, symbol: "book.closed",

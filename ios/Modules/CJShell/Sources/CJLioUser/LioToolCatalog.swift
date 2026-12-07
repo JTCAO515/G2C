@@ -51,6 +51,7 @@ enum LioToolCatalog {
 
     static let groupsByTool: [LioTool: Group] = [
         .taxi: .transit, .metro: .transit, .transport: .transit, .returnHotel: .transit, .roadbook: .transit,
+        .reminders: .transit,
         .hotels: .eatStay, .arrival: .eatStay, .eatPlay: .eatStay, .nearby: .eatStay, .menuOrder: .eatStay,
         .attractionBooking: .eatStay,
         .translation: .talkPay, .showCards: .talkPay, .money: .talkPay, .payment: .talkPay, .currency: .talkPay,
@@ -60,7 +61,7 @@ enum LioToolCatalog {
     /// The pictogram key of one tool's own badge ("Useful right now"). It names what the tool is for, which is finer
     /// than its group: the payment guide keeps the card pictogram although it sits under "Talk & pay".
     static let badgeKeyByTool: [LioTool: Character] = [
-        .taxi: "行", .metro: "行", .transport: "行", .returnHotel: "行", .roadbook: "行",
+        .taxi: "行", .metro: "行", .transport: "行", .returnHotel: "行", .roadbook: "行", .reminders: "行",
         .hotels: "住", .arrival: "住",
         .eatPlay: "食", .nearby: "食", .menuOrder: "食", .attractionBooking: "食",
         .translation: "话", .showCards: "话",
