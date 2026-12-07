@@ -27,7 +27,8 @@ class UnknownPathsDetail(unittest.TestCase):
 
     def test_each_failure_kind_names_only_schema_paths(self):
         self.assertEqual(self.rejected(['start_date','start_date'],{}),'core:duplicate=start_date')
-        self.assertEqual(self.rejected(['party_size'],{'party_size':'不确定'}),'core:overlap=party_size')
+        # #2517: an overlap alone is taken as uncertain; with another failure it is still named.
+        self.assertEqual(self.rejected(['party_size','party_size'],{'party_size':'不确定'}),'core:duplicate=party_size:overlap=party_size')
         self.assertEqual(self.rejected(['护照号码 E1234567'],{},'fixed'),'fixed:not_allowed=1')
 
     def test_invented_paths_are_counted_not_named(self):

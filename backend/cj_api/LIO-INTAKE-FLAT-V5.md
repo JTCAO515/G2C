@@ -36,8 +36,10 @@ Core start_date/party_size and each fixed date/time/place/zone/lock/booking valu
 are simple values or null. Non-null means known. For null values only,
 unknown_fields explicitly records unknown; uncertain_fields records an original
 uncertainty note. Otherwise null means missing. Unknown and uncertain tags are
-bounded, disjoint, cannot accompany a known value, and cannot name an unsupported
-or absent extra path. Fixed timezone distinctions survive compilation: missing
+bounded, cannot accompany a known value, and cannot name an unsupported or absent
+extra path. A path named in both is taken as uncertain with its note (#2517; one
+LIO_INTAKE_PATH_OVERLAP audit line with the path names and count only); a path
+repeated in unknown_fields or outside the schema is still refused. Fixed timezone distinctions survive compilation: missing
 alone can use the confirmed destination policy; unknown/uncertain/conflicting
 values still require a question. No UTC offset is inferred.
 
