@@ -235,6 +235,17 @@ DEEPSEEK_TARGETED_TIMEOUT_SECONDS=90.0
 # only before any answer text was shown and only inside what is left of its own targeted deadline; with less than
 # this left it fails as before.
 DEEPSEEK_LOW_RETRY_MIN_SECONDS=15.0
+
+
+def low_retry_attempt(attempt):
+    """The low retry's own journal attempt. A registered HK attempt (cj_usage.sublimits.operation_id,
+    g2c1-<scope hash>-<32 hex>) keeps that form and its scope, so the scope's line allocation admits it and
+    counts it; its tail is derived from the original attempt, so the retry of an operation can be found again.
+    Any other attempt (the Mac producer's uuid hex, which has no line allocation) gets `.low` appended."""
+    match=re.fullmatch(r'(g2c1-[a-f0-9]{32}-)[a-f0-9]{32}',attempt)
+    if match is not None:
+        return match[1]+hashlib.sha256((attempt+'\0low-retry').encode()).hexdigest()[:32]
+    return attempt+'.low' if len(attempt)<=124 else None
 DEEPSEEK_REASONING_CHARS=65536
 
 
@@ -621,8 +632,14 @@ class MeteredDashScopeProvider:
 
     def _with_low_retry(self,messages,system,attempt,**options):
         """One DeepSeek answer call; a max-thinking call that ran out (finish=length) or stopped with an empty answer
-        before any answer text was shown is asked once more at low thinking, under its own journal attempt, inside
-        what is left of the targeted deadline. Anything else, or too little time left, fails exactly as before.
+        before any answer text was shown is asked once more at low thinking, under its own journal attempt
+        (low_retry_attempt), inside what is left of the targeted deadline. Anything else, or too little time left,
+        fails exactly as before.
+
+        Only a guarded_connect call is retried: its send is a GuardedWireWrite the worker performs under the RUN fence
+        and the Memory lease, so the retry's send is checked as the first one was. Its journal INTENT is written
+        outside that fence; a run cancelled at that moment leaves one more unknown INTENT, held like any other.
+        An empty stop whose receipt is also incomplete is not marked and fails as before.
 
         One audit line per such failed max call, with no text: LIO_THINKING_LOW_RETRY reason=length|empty_stop
         retried=yes|no outcome=answered|failed|none max_ms=… retry_ms=….
@@ -642,8 +659,8 @@ class MeteredDashScopeProvider:
             spent=time.monotonic()-started
             left=DEEPSEEK_TARGETED_TIMEOUT_SECONDS-spent
             audit=logging.getLogger('cj_usage.audit')
-            if (shown or left<DEEPSEEK_LOW_RETRY_MIN_SECONDS or len(attempt)>124
-                    or options['guard']() is not True):
+            retry=low_retry_attempt(attempt)
+            if shown or left<DEEPSEEK_LOW_RETRY_MIN_SECONDS or retry is None or options.get('guarded_connect') is not True:
                 audit.info('LIO_THINKING_LOW_RETRY reason=%s retried=no outcome=none max_ms=%d retry_ms=0',
                            reason,spent*1000)
                 raise
@@ -651,7 +668,7 @@ class MeteredDashScopeProvider:
             first.close()
         outcome='failed';retry_started=time.monotonic()
         try:
-            yield from self._invoke(messages,system,attempt+'.low',_effort='low',
+            yield from self._invoke(messages,system,retry,_effort='low',
                                     _timeout=min(left,self.config.timeout_seconds),**options)
             outcome='answered'
         except (CompleteUnsettledAnswer,CompleteUnsettledTurn):
@@ -903,6 +920,10 @@ class MeteredDashScopeProvider:
                     if incremental and supplied is not None and not finished and (
                             not choices or type(choices[0]) is not dict
                             or choices[0].get('finish_reason') not in ('stop','tool_calls')):
+                        # usage on the same chunk as finish=length: the thinking ran out all the same.
+                        if (_trial is not None and choices and type(choices[0]) is dict
+                                and choices[0].get('finish_reason')=='length'):
+                            _trial['empty']='length'
                         raise ProviderUnknown('M4 usage before terminal choice')
                     if finished and choices:
                         choices_after_stop=True
