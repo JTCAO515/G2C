@@ -247,9 +247,13 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
     # #2239 CJ_WORKER_DELIVERY_NOTIFY=1: a quiet, healthy pass waits for a delivery notification (or the
     # 30 s fallback scan) on its own LISTEN connection instead of the paced sleep; absent or 0 keeps the paced
     # sleep exactly as before.
+    # #2438: switched on but no connection details (not a Postgres runtime) is reported once, not silent; the worker
+    # keeps the paced sleep, as with a listener that cannot connect, rather than refusing to start.
     from . import delivery_listener
-    listener=(delivery_listener.DeliveryListener(database.conninfo)
-              if delivery_listener.enabled() and getattr(database,'conninfo',None) is not None else None)
+    listener=None
+    if delivery_listener.enabled():
+        if getattr(database,'conninfo',None) is None:delivery_listener.alert_unavailable()
+        else:listener=delivery_listener.DeliveryListener(database.conninfo)
     while True:
         component='deployment_gate';status='unavailable'
         try:

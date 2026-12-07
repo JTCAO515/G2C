@@ -14,9 +14,13 @@ worker off first. While waiting it keeps its heartbeat fresh
 (the API gate requires one younger than 15 s). A LISTEN connection that cannot be opened or that fails is retried
 no sooner than RETRY_SECONDS later; until then the previous paced sleep applies. Each outage prints one
 `ALERT delivery_listener_unavailable`, not one per round; an outage ends only when a wait on the session succeeds,
-so a session that connects but keeps dropping still alerts once. Unlike the scoped runtime connections, this one
-runs no identity or environment check: it executes LISTEN only and never reads a payload or a row.
+so a session that connects but keeps dropping still alerts once. The matching positive line (#2438) is
+`LIO_DELIVERY_LISTENER state=listening` on cj_usage.audit (so it also reaches the lio-log): once when a session
+first proves it works (its first wait that does not fail), again after each outage, never once per round, and
+with no identifier. Unlike the scoped runtime connections, this one runs no identity or environment check: it
+executes LISTEN only and never reads a payload or a row.
 """
+import logging
 import os
 import sys
 import time
@@ -36,19 +40,23 @@ def enabled():
     return value=='1'
 
 
-def _alert():
+def alert_unavailable():
     print('ALERT delivery_listener_unavailable',file=sys.stderr,flush=True)
+
+
+def _listening():
+    logging.getLogger('cj_usage.audit').info('LIO_DELIVERY_LISTENER state=listening')
 
 
 class DeliveryListener:
     """One dedicated LISTEN session with the worker's own runtime login (no pool slot, no scope, no query)."""
 
-    def __init__(self,conninfo,*,connect=psycopg.connect,clock=time.monotonic,alert=_alert):
-        self.conninfo=dict(conninfo);self._connect=connect;self._clock=clock;self._alert=alert
-        self.connection=None;self._retry_at=0.0;self._alerted=False;self._heard_at=None
+    def __init__(self,conninfo,*,connect=psycopg.connect,clock=time.monotonic,alert=alert_unavailable,listening=_listening):
+        self.conninfo=dict(conninfo);self._connect=connect;self._clock=clock;self._alert=alert;self._listening=listening
+        self.connection=None;self._retry_at=0.0;self._alerted=False;self._heard_at=None;self._announced=False
 
     def _down(self):
-        self._retry_at=self._clock()+RETRY_SECONDS
+        self._retry_at=self._clock()+RETRY_SECONDS;self._announced=False
         if not self._alerted:
             self._alerted=True;self._alert()
 
@@ -73,6 +81,8 @@ class DeliveryListener:
         try:
             notified=any(True for _ in self.connection.notifies(timeout=seconds,stop_after=1))
             self._alerted=False  # the session works: a later failure is a new outage
+            if not self._announced:
+                self._announced=True;self._listening()
             if notified:
                 self._heard_at=self._clock()
                 for _ in self.connection.notifies(timeout=0):pass

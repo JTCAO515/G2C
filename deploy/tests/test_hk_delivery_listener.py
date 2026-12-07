@@ -54,7 +54,11 @@ def listener(script, clock, fail_connect=0):
         attempts.append(kwargs)
         if len(attempts) <= fail_connect:raise psycopg.OperationalError('refused')
         return Session(script, clock)
-    return dl.DeliveryListener({'host': '/run/g2c-pg'}, connect=connect, clock=clock, alert=lambda: alerts.append(clock.now)), attempts, alerts
+    heard = []
+    ln = dl.DeliveryListener({'host': '/run/g2c-pg'}, connect=connect, clock=clock, alert=lambda: alerts.append(clock.now),
+                             listening=lambda: heard.append(clock.now))
+    ln.listening_lines = heard   # test-only view of the LIO_DELIVERY_LISTENER lines
+    return ln, attempts, alerts
 
 
 def test_connects_once_with_autocommit_and_listens_on_the_channel_only():
@@ -134,6 +138,49 @@ def test_a_session_that_connects_but_keeps_dropping_alerts_once():
     assert len(attempts) == 4 and alerts == [0.0]
 
 
+# #2438: one positive line per working session, so operators can see the listener is up without pg_stat_activity.
+def test_a_working_session_says_listening_once_not_once_per_round():
+    clock = Clock();ln, _, alerts = listener([], clock)
+    assert ln.ensure() == 'fresh' and ln.listening_lines == []    # LISTEN sent; not proven until a wait succeeds
+    for _ in range(3):
+        assert ln.wait(3) is False
+    assert ln.listening_lines == [3.0] and alerts == []           # after the first (empty) 3 s wait
+
+
+def test_a_reconnected_session_says_listening_again_after_its_alert():
+    clock = Clock();ln, attempts, alerts = listener([], clock);ln.ensure()
+    ln.connection.script = [1, 'timeout', 'error']                 # a notification (and its drain), then a drop
+    assert ln.wait(3) is True and ln.wait(3) is None
+    assert ln.listening_lines == [0.0] and alerts == [0.0]
+    clock.now += dl.RETRY_SECONDS
+    assert ln.ensure() == 'fresh' and len(attempts) == 2
+    assert ln.wait(3) is False and ln.wait(3) is False
+    assert ln.listening_lines == [0.0, dl.RETRY_SECONDS + 3] and alerts == [0.0]
+
+
+def test_a_session_that_never_works_never_says_listening():
+    clock = Clock();ln, _, alerts = listener([], clock, fail_connect=2)
+    assert ln.ensure() == 'down';clock.now += dl.RETRY_SECONDS
+    assert ln.ensure() == 'down';clock.now += dl.RETRY_SECONDS
+    for _ in range(3):                                         # connects, then drops at once
+        assert ln.ensure() == 'fresh'
+        ln.connection.script = ['error']
+        assert ln.wait(3) is None
+        clock.now += dl.RETRY_SECONDS
+    assert ln.listening_lines == [] and alerts == [0.0]
+
+
+def test_the_default_lines_go_to_the_audit_log_and_stderr_without_identifiers(caplog, capsys):
+    with caplog.at_level('INFO', logger='cj_usage.audit'):
+        dl._listening()
+    assert [(r.name, r.getMessage()) for r in caplog.records] == [('cj_usage.audit', 'LIO_DELIVERY_LISTENER state=listening')]
+    dl.alert_unavailable()
+    assert capsys.readouterr().err == 'ALERT delivery_listener_unavailable\n'
+    # The lio-log keeps only k=v tokens: the state survives its sanitiser, so C9 can read it back after a cutover.
+    from deploy.hk import lio_log
+    assert lio_log.sanitize('LIO_DELIVERY_LISTENER state=listening') == 'LIO_DELIVERY_LISTENER state=listening'
+
+
 def test_a_stop_request_ends_the_wait_between_slices():
     clock = Clock();ln, _, _ = listener([], clock);ln.ensure();trusted(ln, clock)
     calls = []
@@ -144,7 +191,7 @@ def test_a_stop_request_ends_the_wait_between_slices():
 class EndLoop(Exception):pass
 
 
-def run_loop(monkeypatch, tmp_path, *, switch, outcomes):
+def run_loop(monkeypatch, tmp_path, *, switch, outcomes, conninfo=True):
     """One _worker_loop pass with fakes; returns how it waited afterwards."""
     from cj_api import rejected_intake_capture
     events = []
@@ -177,7 +224,8 @@ def run_loop(monkeypatch, tmp_path, *, switch, outcomes):
     monkeypatch.setattr(entrypoint.run_worker, 'run_once', lambda *a, **kw: outcomes)
     runtime = SimpleNamespace(auth='auth', assembly_subjects=frozenset(), demo_subjects=frozenset(),
                               assembly_run_credential_subjects=frozenset(), memory_runtime=None)
-    database = SimpleNamespace(conninfo={'host': '/run/g2c-pg', 'user': 'cj_m1_runtime'})
+    database = (SimpleNamespace(conninfo={'host': '/run/g2c-pg', 'user': 'cj_m1_runtime'}) if conninfo else
+                SimpleNamespace())
     with pytest.raises(EndLoop):
         entrypoint._worker_loop(runtime, SimpleNamespace(model='model'), 'tools', database, None)
     return events
@@ -233,3 +281,12 @@ def test_a_reconnected_session_must_hear_again_before_waiting_long():
     clock.now += dl.RETRY_SECONDS
     assert dl.idle_wait(ln, 2, beat=lambda: None, stop=lambda: False, clock=clock) == 'fresh'
     assert not ln.trusted()
+
+
+@pytest.mark.parametrize('switch, alerted', [('1', True), ('0', False), (None, False)])
+def test_worker_loop_without_connection_details_alerts_once_instead_of_staying_silent(monkeypatch, tmp_path, capsys,
+                                                                                      switch, alerted):
+    # #2438: switched on but no conninfo used to leave the listener off with no trace. It still keeps the paced
+    # sleep (no refusal to start), but says so once.
+    assert run_loop(monkeypatch, tmp_path, switch=switch, outcomes=[], conninfo=False) == [('sleep', 1)]
+    assert capsys.readouterr().err.count('ALERT delivery_listener_unavailable') == (1 if alerted else 0)
