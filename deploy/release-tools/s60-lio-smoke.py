@@ -271,11 +271,24 @@ def pre_digest(raw):
 
 
 def latest_pre(state,run):
-    """The evidence file of the last richpre attempt of this run (richpre, then richpre2..5); it alone counts."""
-    found=[path for path in (state/(run+'-s60lio12-richpre'+n+'.stdout') for n in ('','2','3','4','5')) if path.exists()]
-    if not found:
+    """The evidence file of the last richpre attempt of this run (richpre, then richpre2..5); it alone counts. An attempt
+    that started (intent written) but left no output stops here rather than falling back to an earlier pre."""
+    names=[run+'-s60lio12-richpre'+n for n in ('','2','3','4','5')]
+    started=[name for name in names if (state/(name+'-intent.json')).exists() or (state/(name+'.stdout')).exists()]
+    if not started:
         raise ValueError('no richpre for this run')
-    return found[-1]
+    path=state/(started[-1]+'.stdout')
+    if not path.exists():
+        raise ValueError('the last richpre attempt left no output')
+    return path
+
+
+def no_pre_after_post(state,run):
+    """richpre after any richpost of the run would read bytes from after the switch (post would compare after with after)."""
+    for n in ('','2','3','4','5'):
+        name=run+'-s60lio12-richpost'+n
+        if (state/(name+'-intent.json')).exists() or (state/(name+'.stdout')).exists():
+            raise ValueError('richpost already ran for this run')
 
 
 def main():
@@ -298,6 +311,7 @@ def main():
     private=quick['private']
     # richpost compares with what the last richpre of the same run kept (read before logging in: no passing pre, no post)
     if feature.startswith('richpost'):extra['expect']=pre_digest(private(latest_pre(STATE,run)))
+    if feature.startswith('richpre'):no_pre_after_post(STATE,run)
     auth=runpy.run_path(str(quick['ORIGINAL']))
     ops=runpy.run_path(str(quick['OPERATOR']))
     gate=json.loads(private(STATE/(run+'-forward-gate.json')))
