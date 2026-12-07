@@ -12,7 +12,7 @@ export async function BetterAnswers({ roundId, questionId, reference, back }: {
      where round_id = $1 and better_answer is not null order by judge_model`, [roundId]);
   return (
     <section id="better" className="grid" style={{ gap: 12 }}>
-      <h2 style={{ margin: 0 }}>标准答案</h2>
+      <h2 style={{ margin: 0 }}>裁判改写与标准答案</h2>
       {reference ? (
         <form action={setReference} className="card grid" style={{ gap: 8 }}>
           <input type="hidden" name="id" value={questionId} />
@@ -25,14 +25,14 @@ export async function BetterAnswers({ roundId, questionId, reference, back }: {
         <p className="small muted">这一轮评委没有写优化答案（旧轮次，或评委出错）。也可以在题目页直接写标准答案。</p>
       ) : (
         <>
-          <p className="small muted">两位评委各写了一份。挑一份改到满意，点“存为标准答案”。</p>
+          <p className="small muted">以下是裁判独立写的草稿。上面的分数属于 DeepSeek 原答。确认事实和适用条件后，可以编辑并存为标准答案。</p>
           <div className="answers">
             {rows.map((row) => (
               <form action={setReference} className="answer grid" style={{ gap: 8 }} key={row.judge_model}>
                 <input type="hidden" name="id" value={questionId} />
                 <input type="hidden" name="back" value={back} />
                 <div className="head"><span>{row.judge_model} 的优化答案</span></div>
-                {row.better_note && <div className="small muted">改了什么：{row.better_note}</div>}
+                {row.better_note && <div className="small muted">改写说明：{row.better_note}</div>}
                 <AppReply text={row.better_answer} />
                 <details className="small">
                   <summary>编辑后保存</summary>

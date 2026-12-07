@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { describeInjection, injectionApplies, parseInjection, withInjection } from '../lib/harness-change.ts';
+import { describeInjection, injectionApplies, injectionAppliesAtTurn, parseInjection, withInjection } from '../lib/harness-change.ts';
 
 const SCENARIOS = ['planning', 'practical', 'recommendation', 'emergency', 'chat', 'greeting', 'followup'];
 
@@ -34,4 +34,11 @@ test('the injected block follows the system prompt, and the summary says when it
   assert.match(withInjection('SYSTEM', 'Fact card'), /^SYSTEM\n\nContext for this question[^\n]*\nFact card$/);
   assert.equal(describeInjection({ kind: 'inject', when: { scenarios: ['practical'], keywords: ['退税'] }, new_text: 'x', depth: 'max' }, { practical: '实用办事' }),
     '命中题型 实用办事 且 含关键词 退税时：注入一段上下文，思考 max');
+});
+
+test('a later keyword never injects into an earlier answer and remains available for follow-up', () => {
+  const question = { scenario: 'followup', turns: ['What can I do at the airport?', 'Where is the VAT refund counter?', 'What should I bring?'] };
+  const when = { keywords: ['VAT refund'] };
+  assert.equal(injectionApplies(when, question), true);
+  assert.deepEqual(question.turns.map((_, index) => injectionAppliesAtTurn(when, question, index)), [false, true, true]);
 });

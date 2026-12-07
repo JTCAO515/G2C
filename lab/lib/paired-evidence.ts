@@ -1,3 +1,4 @@
+import { CONVERSATION_RUBRIC } from './checks.ts';
 import { JURY_WEIGHTS } from './model-scorecard.ts';
 
 // Both queries bind a to the experiment answer and b to its same-round baseline.
@@ -6,7 +7,7 @@ import { JURY_WEIGHTS } from './model-scorecard.ts';
 export const MATCHED_JURY = `
   join lateral (
     with shared as (
-      select sa.overall as trial, sb.overall as baseline, sa.dims as tdims, sb.dims as bdims
+      select sa.judge_model, sa.overall as trial, sb.overall as baseline, sa.dims as tdims, sb.dims as bdims
       from answer_scores sa
       join answer_scores sb on sb.answer_id = b.id and sb.judge_model = sa.judge_model
       where sa.answer_id = a.id and sa.overall is not null and sb.overall is not null
@@ -17,6 +18,7 @@ export const MATCHED_JURY = `
       group by d.key
     )
     select avg(trial) as tj, avg(baseline) as bj, count(*)::int as judge_count,
+      array_agg(judge_model) as judge_models, min(trial - baseline) < 0 and max(trial - baseline) > 0 as judge_split,
       (select jsonb_object_agg(key, trial) from dimensions) as tdims,
       (select jsonb_object_agg(key, baseline) from dimensions) as bdims
     from shared
@@ -46,11 +48,23 @@ export const FINISHED_PAIR = `r.status = 'done'
   and a.composite is not null and b.composite is not null
   and a.rule_rate is not null and b.rule_rate is not null`;
 
-export const HARNESS_PAIRS = `
-  with pairs as (
-    select r.id, r.question_id, r.created_at, ${PAIRED_SCORES}, jury.tj, jury.bj,
+export const COMPARISON_REPEATS = 3;
+export const COMPARISON_MAX_ATTEMPTS = 6;
+
+function harnessPairs(controlled: boolean) {
+  return `
+  with ${controlled ? `
+  arms as (
+    select sibling.contestant_id
+    from contestants c join harness_items item on item.id = c.harness_item
+    join harness_items sibling on sibling.report_id = item.report_id
+    where c.id = $1 and sibling.contestant_id is not null
+  ), eligible as (` : 'pairs as ('}
+    select r.id, r.question_id, r.created_at, a.contestant_id, ${controlled ? QUALITY_PAIR_SCORES : PAIRED_SCORES}, jury.tj, jury.bj,
       (jury.tdims->>'accuracy')::double precision - (jury.bdims->>'accuracy')::double precision as accuracy_delta,
-      (jury.tdims->>'format')::double precision - (jury.bdims->>'format')::double precision as format_delta, a.latency_ms - b.latency_ms as latency_delta
+      (jury.tdims->>'format')::double precision - (jury.bdims->>'format')::double precision as format_delta,
+      a.latency_ms - b.latency_ms as latency_delta
+      ${controlled ? `, a.turn_calls, jury.judge_split, a.rule_checks, b.rule_checks as base_checks` : ''}
     from answers a
     join rounds r on r.id = a.round_id
     join answers b on b.round_id = r.id and b.contestant_id = $2
@@ -58,21 +72,49 @@ export const HARNESS_PAIRS = `
     join contestants base on base.id = b.contestant_id
     join prompts p on p.id = a.prompt_id
     ${MATCHED_JURY}
-    where a.contestant_id = $1 and c.model = base.model and ${FINISHED_PAIR}
+    where ${controlled ? `a.contestant_id in (select contestant_id from arms)
+      and jury.judge_models @> $3::text[]
+      and a.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'
+      and b.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'` : 'a.contestant_id = $1'}
+      and c.model = base.model and ${FINISHED_PAIR}
       and b.prompt_id = case
         when c.harness_item is not null then p.parent_id
         when c.trial = 'depth' then a.prompt_id
         else base.prompt_id
       end
       and (c.trial is distinct from 'depth' or a.prompt_id = c.prompt_id)
-  )
+  )${controlled ? `, pairs as (
+    select * from eligible e where e.contestant_id = $1 and e.tc is not null and e.bc is not null
+      and (select count(distinct peer.contestant_id) from eligible peer
+           where peer.id = e.id and peer.tc is not null and peer.bc is not null) = (select count(*) from arms)
+  ), coverage as (
+    select r.question_id, count(*)::int as attempts
+    from answers a join rounds r on r.id = a.round_id
+    where a.contestant_id = $1 group by r.question_id
+  ), by_question as (
+    select c.question_id, c.attempts, count(p.id)::int as n, avg(p.tc - p.bc) as delta,
+      avg(p.accuracy_delta) as accuracy_delta, avg(p.format_delta) as format_delta,
+      avg(p.latency_delta)::double precision as latency_delta,
+      count(*) filter (where p.turn_calls @> '[{"triggered":true}]'::jsonb)::int as triggered,
+      count(*) filter (where p.turn_calls @> '[{"injected":true}]'::jsonb)::int as injected,
+      count(*) filter (where p.judge_split)::int as judge_splits,
+      count(*) filter (where p.rule_checks @> '[{"redLine":true,"passed":false}]'::jsonb)::int as red_lines,
+      count(*) filter (where p.base_checks @> '[{"redLine":true,"passed":false}]'::jsonb)::int as base_red_lines,
+      (array_agg(p.id order by p.created_at desc, p.id desc) filter (where p.id is not null))[1] as sample_round
+    from coverage c left join pairs p on p.question_id = c.question_id group by c.question_id, c.attempts
+  )` : ''}
   select count(*)::int as n, count(distinct question_id)::int as distinct_questions,
     count(*) filter (where tc > bc)::int as wins, count(*) filter (where tc < bc)::int as losses,
     avg(accuracy_delta) as accuracy_delta, avg(format_delta) as format_delta,
     avg(tc - bc) as delta, avg(tj - bj) as jury_delta,
     avg(tc) as composite, avg(bc) as base, avg(latency_delta)::double precision as latency_delta,
     array(select id from pairs order by created_at desc, id desc limit 3) as sample_rounds
+    ${controlled ? `, (select jsonb_object_agg(question_id, to_jsonb(b) - 'question_id') from by_question b) as by_question` : ''}
   from pairs`;
+}
+
+export const HARNESS_PAIRS = harnessPairs(false);
+export const HARNESS_COMPARISON_PAIRS = harnessPairs(true);
 
 export const FORMAT_DEPTH_PAIRS = `
   select c.id as trial, r.id as round_id, qn.id as question_id, qn.scenario, qn.locale, jsonb_array_length(qn.turns) > 1 as multi_turn, ${PAIRED_SCORES},

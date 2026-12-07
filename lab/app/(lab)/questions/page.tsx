@@ -108,7 +108,7 @@ export default async function Questions({ searchParams }: { searchParams: Promis
           <form action={importQuestions} className="grid" style={{ gap: 8, marginTop: 8 }}>
             <span className="small muted">
               格式：{'{"batch":"名称","questions":[{"id":"可选","locale":"zh","scenario":"practical","turns":["游客的话"],"checks":{"require":[["要点","同义词"]],"max_units":400},"why":"想测什么","tags":["靠谱"]}]}'}。
-              scenario 可选 {Object.keys(SCENARIOS).join(' / ')}；checks 可用 require、forbid、first_sentence、min_units、max_units、days、steps、han_terms。
+              scenario 可选 {Object.keys(SCENARIOS).join(' / ')}；checks 可用 require、forbid、first_sentence、min_units、max_units、days、steps、han_terms。多轮题的 require 检查全段答复。逐轮要求写进 per_turn，例如 {'[null, {"require":[["电梯"]]}]'}，数组长度和游客发言数相同。
             </span>
             <textarea name="json" style={{ minHeight: 140, fontFamily: 'monospace', fontSize: 12 }} />
             <div className="row">

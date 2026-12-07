@@ -117,3 +117,14 @@ test('the import check reports bad questions instead of guessing', () => {
     { locale: 'zh', scenario: 'practical', turns: ['x'], checks: { require: 'x' } }, { locale: 'zh', scenario: 'followup', turns: ['x'] }], SCENARIOS);
   assert.equal(r.errors.length, 4);
 });
+
+test('import accepts one optional rule object per user turn and rejects ambiguous scopes', () => {
+  const base = { locale: 'zh', scenario: 'followup', turns: ['怎么去？', '带婴儿车呢？'] };
+  const per_turn = [null, { require: [['电梯']] }];
+  const valid = validateBatch([{ ...base, checks: { per_turn } }], SCENARIOS);
+  assert.deepEqual(valid.errors, []);
+  assert.deepEqual(valid.questions[0].checks.per_turn, per_turn);
+  for (const invalid of [[null], [null, { require: [] }, null], [{ per_turn }, null]]) {
+    assert.ok(validateBatch([{ ...base, checks: { per_turn: invalid } }], SCENARIOS).errors.length);
+  }
+});
