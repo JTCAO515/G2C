@@ -1,6 +1,7 @@
 #if G2C_DEMO_BETA && os(iOS)
 import AuthenticationServices
 import Foundation
+import os
 import Security
 import UIKit
 import CJShell
@@ -247,19 +248,20 @@ private final class AppleAuthorization: NSObject, ASAuthorizationControllerDeleg
         continuation = nil
     }
 }
-/// Resumes a continuation at most once, whichever of several callbacks arrives first.
-private final class ResumeOnce<Value: Sendable>: @unchecked Sendable {
-    private let lock = NSLock()
-    private var continuation: CheckedContinuation<Value, any Error>?
+/// Resumes the Google callback continuation at most once, whichever of several callbacks arrives first.
+/// Not generic and not main-actor isolated: Swift 6.3.3 (Xcode 26.6) crashed in EarlyPerfInliner on the deinit of the
+/// earlier generic, default-isolated NSLock class when building the optimized Beta app.
+private nonisolated final class ResumeOnce: Sendable {
+    private let pending: OSAllocatedUnfairLock<CheckedContinuation<URL, any Error>?>
 
-    init(_ continuation: CheckedContinuation<Value, any Error>) { self.continuation = continuation }
+    init(_ continuation: CheckedContinuation<URL, any Error>) { pending = OSAllocatedUnfairLock(initialState: continuation) }
 
-    func resume(_ result: Result<Value, any Error>) {
-        lock.lock()
-        let pending = continuation
-        continuation = nil
-        lock.unlock()
-        pending?.resume(with: result)
+    func resume(_ result: Result<URL, any Error>) {
+        let continuation = pending.withLock { state -> CheckedContinuation<URL, any Error>? in
+            defer { state = nil }
+            return state
+        }
+        continuation?.resume(with: result)
     }
 }
 #endif
