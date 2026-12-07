@@ -25,8 +25,10 @@ from pathlib import Path
 
 ROOT=Path('/srv/g2c-beta')
 # Release identities, set from the gate by main() (40 hex each): SOURCE is the step-16 main head with C7-B and
-# #2338; OLD is the running app (step 15's source); OLD_OPERATOR the running operator (backup.image). Every image
-# is still checked by id and by its revision label against them below, and the new operator must know exactly 63.
+# #2338; OLD is the running app (step 15's source); OLD_OPERATOR is the operator that compose.env selects
+# (CJ_BETA_OPERATOR_IMAGE, checked below), NOT backup.image: the backup pin may name another operator (on 12-07 HK
+# the selector named 9c2deba0 while backup.image held 86effffb), and it is only saved and then moved, never compared.
+# Every image is still checked by id and by its revision label against them below; the new operator must know 63.
 SOURCE=OLD=OLD_OPERATOR=None
 # The S16 gate list (coord/reminders.md, 12-16 line; coordinator 12-07): the step-16 source must contain each of
 # these merges, and content B (C7, merged 12-16; its merge is named in the gate as 'content_b'). HK has no git:
