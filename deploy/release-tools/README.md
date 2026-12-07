@@ -63,11 +63,11 @@
 - **报告里的 `needs` 说明怎么生效**，C9 在执行单里逐项做：
   - `compose up`：随第 6 步的 up 生效。
   - `systemctl daemon-reload`：单独执行。
-  - `caddy reload`：`docker kill --signal USR1 <caddy 容器>`，再用 `curl --resolve api-beta.go2china.space:443:127.0.0.1 https://api-beta.go2china.space/health/ready` 确认；配置有错时 Caddy 保留旧配置，看 caddy 日志里的 reload 错误。不要重启 caddy 容器（会断开连接；配置有错时入口起不来）。
+  - `caddy reload`：先校验主机上的新文件 `docker exec -i <caddy 容器> caddy validate --config - --adapter caddyfile < /srv/g2c-beta/deploy/hk/Caddyfile`（与 jt-workbench 相同），不通过就 restore，不发信号；通过后 `docker kill --signal USR1 <caddy 容器>`，再用 `curl --resolve api-beta.go2china.space:443:127.0.0.1 https://api-beta.go2china.space/health/ready` 确认；配置有错时 Caddy 保留旧配置，看 caddy 日志里的 reload 错误。不要重启 caddy 容器（会断开连接；配置有错时入口起不来）。
   - `next daily backup`、`next alert or backup run`：下一次定时运行时生效。
 - **apply 之后第 6 步没完成**（失败按规定保持现状、换 run 号，或发布中止）：主机上的 compose 已是新版，而镜像还是旧版。下一次日备走离线路径时会执行 `compose up -d --no-deps api worker`，用新 compose 加旧镜像重建 api 和 worker。所以要么在下一次日备之前完成发布，要么先 `host-files.py restore <报告里的 backup>`。restore 之后，同一个源提交可以重新 diff、apply（备份目录名带时间，不会冲突）。
 - **restore**：只在每个文件仍是 apply 写入的版本、且备份副本 sha256 等于原文件时才动手，否则什么都不写。apply 新建的文件移进备份目录，不删除。报告同样带 `needs`，按上面的办法执行（compose 改回后要 `compose up` 才生效）。发布回滚时一起跑。
-- **apply 报 FAIL**：工具已把动过的文件放回原样，报告里 `restored` 是放回的，`not_restored` 是没放回的。`not_restored` 里的文件按备份目录 `manifest.json` 手工放回：内容用备份副本，权限、属主照 manifest，读回 sha256 等于 `from`；新建的文件移走。restore 报 FAIL 时同样看 `not_restored`。处理完先跑一次 `diff` 确认状态，再报总控。
+- **apply 报 FAIL**：工具已把动过的文件放回原样，报告里 `restored` 是放回的，`not_restored` 是没放回的。`not_restored` 里的文件按备份目录 `manifest.json` 手工放回：内容用备份副本，权限、属主照 manifest，读回 sha256 等于 `from`；新建的文件移走。restore 报 FAIL 时同样看 `not_restored`；这时报告里没有 `needs`，已放回的文件照上面的生效方式逐项处理（compose 放回后要 `compose up`）。**Caddyfile 在 `not_restored` 里，或 apply、restore 被中途打断时**，先不要 reload 或重启 caddy（磁盘上的文件可能是空的或半截），按备份放回、读回 sha256 后再处理。处理完先跑一次 `diff` 确认状态，再报总控。
 
 s55 之后按需跑 @88 冒烟：`s60-lio-smoke.py $R plan3|plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。
 

@@ -399,6 +399,7 @@ def test_a_corrupted_temporary_file_is_caught_before_the_rename(world):
     assert compose.read_bytes() == old and compose.stat().st_ino == inode
 
 
+@pytest.mark.skipif(os.geteuid() == 0, reason='root ignores the read-only backup directory')
 def test_restore_reports_fail_and_names_a_file_it_could_not_put_back(world):
     tool, host, repo, source, state = world
     backup = applied(world)   # x.service is new: restore moves it into the backup directory
@@ -411,3 +412,27 @@ def test_restore_reports_fail_and_names_a_file_it_could_not_put_back(world):
         directory.chmod(0o700)
     report = json.loads(str(failed.value)[str(failed.value).index('{'):])
     assert report['status'] == 'FAIL' and report['not_restored'] == ['deploy/hk/x.service']
+
+
+def test_a_failed_in_place_write_is_put_back_in_place(world):
+    tool, host, repo, source, state = world
+    caddy = host.root / 'deploy/hk/Caddyfile'
+    caddy.write_text('caddy old\n')
+    inode = caddy.stat().st_ino
+    # The first write into the Caddyfile itself (in place, after the truncate) writes 2 bytes, then fails.
+    host.prelude = ('import os,errno\n_o,_w=os.open,os.write\n_c=set()\n_n=[0]\n'
+                    'def op(p,*a,**k):\n'
+                    '    fd=_o(p,*a,**k)\n'
+                    '    if str(p).endswith("/Caddyfile"):_c.add(fd)\n'
+                    '    return fd\n'
+                    'def wr(fd,data):\n'
+                    '    if fd in _c and not _n[0]:\n'
+                    '        _n[0]=1;_w(fd,bytes(data[:2]));raise OSError(errno.ENOSPC,"full")\n'
+                    '    return _w(fd,data)\n'
+                    'os.open,os.write=op,wr\n')
+    lines_of(tool['diff'], source, remote=host.remote, cwd=repo, state=state)
+    with pytest.raises(SystemExit, match='host step failed') as failed:
+        lines_of(tool['apply'], source, template(state), remote=host.remote, cwd=repo)
+    report = json.loads(str(failed.value)[str(failed.value).index('{'):])
+    assert report['restored'] == ['deploy/hk/Caddyfile'] and report['not_restored'] == []
+    assert caddy.read_text() == 'caddy old\n' and caddy.stat().st_ino == inode

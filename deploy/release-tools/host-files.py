@@ -76,8 +76,11 @@ def stamp(now):
 
 # Runs on the host with its own python3 (3.6, standard library only). Reads one JSON request on stdin.
 HOST_PROGRAM = r'''
-import base64,fcntl,hashlib,json,os,stat,subprocess,sys
+import base64,fcntl,hashlib,json,os,signal,stat,subprocess,sys
 request=json.loads(sys.stdin.read())
+if request['action']!='read':
+    # A dropped ssh session must not stop a write half way (the Caddyfile is rewritten in place).
+    signal.signal(signal.SIGHUP,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
 def sha(raw):return hashlib.sha256(raw).hexdigest()
 def read(path):
     try:fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
