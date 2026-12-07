@@ -10,6 +10,7 @@ import { acquire, CLEAR_FAILURES_KEY, getSettings, invariants, json, logEvent, n
 import { requestHarnessReport, runTests } from './harness';
 import { injectionApplies, injectionAppliesAtTurn, withInjection, type Injection } from './harness-change';
 import { isTargetedMaxRule } from './targeted-max.ts';
+import { MAX_CALL_MS, RETRY_MAX_TOKENS, retryBudgetMs, retryReason, type TurnRetry } from './max-retry.ts';
 import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matrix } from './matrix';
 import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
@@ -277,9 +278,10 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
   const transcript: { role: 'user' | 'assistant'; content: string }[] = [];
   let latency = 0, inTok = 0, outTok = 0, reasoning = 0, cached = 0;
   const firsts: number[] = [];
-  // One entry per traveler turn: that call's time, depth, whether it ran under the product's targeted-max cap and
-  // whether the cap cut it. Lets a report count single calls over G2C's per-call time limit.
-  const calls: { ms: number; depth: string | null; targeted: boolean; cut: boolean; injected: boolean; triggered: boolean }[] = [];
+  // One entry per traveler turn: that turn's time (a max call plus its low retry, if any), depth, whether it ran under
+  // the product's targeted-max cap, whether the cap cut it, and the retry. Lets a report count turns over G2C's limits.
+  const calls: { ms: number; depth: string | null; targeted: boolean; cut: boolean; injected: boolean; triggered: boolean;
+    retry?: TurnRetry }[] = [];
   for (let i = 0; i < question.turns.length; i++) {
     transcript.push({ role: 'user', content: question.turns[i] });
     // Under a per-turn rule only the turns it hits run at the experiment's depth; the rest stay at the live depth.
@@ -289,19 +291,51 @@ async function playOne(contestant: Contestant, prompt: Prompt, question: Questio
     const injectedText = applies ? inject?.text : null;
     const system = withInjection(baseSystem, injectedText);
     const depth = inject?.depth && !applies ? PRODUCTION_DEPTH : contestant.depth;
-    const reply = await callModel({
-      model: contestant.model, thinking: contestant.thinking, depth, purpose: 'answer', maxOutputTokens: 2048,
-      ...(targeted ? { maxTotalTokens: TARGETED_MAX_TOKENS } : {}),
+    // A targeted turn at max gets G2C's 90 s limit and empty-reply retry. Depth 'high' is reasoning_effort max only on
+    // DeepSeek (the product's model); other vendors map it differently, so they keep the old path.
+    const maxCall = targeted && depth === 'high' && vendorOf(contestant.model) === 'deepseek';
+    const request = {
+      model: contestant.model, thinking: contestant.thinking, purpose: 'answer' as const, maxOutputTokens: 2048,
       system, messages: transcript as ModelMessage[],
       context: { ...question, turnIndex: i, model: contestant.model },
+    };
+    const started = Date.now();
+    const first = await callModel({
+      ...request, depth,
+      ...(targeted ? { maxTotalTokens: TARGETED_MAX_TOKENS } : {}),
+      ...(maxCall ? { timeoutMs: MAX_CALL_MS, allowEmpty: true } : {}),
     });
+    let reply = first, retry: TurnRetry | undefined;
+    const reason = maxCall ? retryReason(first) : null;
+    if (reason) {
+      const fail = (why: string) => new Error(`第 ${i + 1} 条命中轮 max 回答为空（finish: ${first.finishReason}），${why}`);
+      const budget = retryBudgetMs(Date.now() - started);
+      if (budget === null) throw fail('剩余不到 15 秒，未重答');
+      const retryStarted = Date.now();
+      try {
+        reply = await callModel({ ...request, depth: PRODUCTION_DEPTH, maxTotalTokens: RETRY_MAX_TOKENS, timeoutMs: budget, allowEmpty: true });
+      } catch (error) {
+        throw fail(`low 重答失败：${error instanceof Error ? error.message : String(error)}`);
+      }
+      // The product rejects any reply that does not end in stop (provider.py), so a cut low retry is no answer either.
+      if (!reply.text.trim() || reply.finishReason === 'length') {
+        throw fail(`low 重答仍未答出（finish: ${reply.finishReason}，${reply.text.trim() ? '正文被截断' : '正文为空'}）`);
+      }
+      retry = { reason, ms: Date.now() - retryStarted };
+      inTok += first.inputTokens; outTok += first.outputTokens; reasoning += first.reasoningTokens; cached += first.cachedTokens;
+    } else if (maxCall && !first.text.trim()) {
+      throw new Error(`第 ${i + 1} 条命中轮 max 返回空正文（finish: ${first.finishReason}），不在重答条件内`);
+    }
     // Under the product's cap a cut reply is what the traveler would get, so it is judged as it is; elsewhere it is a Lab fault.
     if (reply.finishReason === 'length' && !targeted) throw new Error(`第 ${i + 1} 条回答达到输出上限，正文被截断`);
-    calls.push({ ms: reply.latencyMs, depth: depth ?? null, targeted, injected: !!injectedText, triggered: applies, cut: reply.finishReason === 'length' });
+    const turnMs = retry ? Date.now() - started : reply.latencyMs;
+    calls.push({ ms: turnMs, depth: depth ?? null, targeted, injected: !!injectedText, triggered: applies,
+      cut: !retry && reply.finishReason === 'length', ...(retry ? { retry } : {}) });
     transcript.push({ role: 'assistant', content: reply.text });
-    latency += reply.latencyMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
+    latency += turnMs; inTok += reply.inputTokens; outTok += reply.outputTokens;
     reasoning += reply.reasoningTokens; cached += reply.cachedTokens;
-    if (reply.firstTokenMs !== null) firsts.push(reply.firstTokenMs);
+    // After a retry the traveler's first character comes at (time before the retry) + the retry's own first token.
+    if (reply.firstTokenMs !== null) firsts.push(retry ? turnMs - retry.ms + reply.firstTokenMs : reply.firstTokenMs);
   }
   // latency is the whole conversation; per turn is what one reply takes, comparable across one- and multi-turn questions.
   const turns = question.turns.length;
