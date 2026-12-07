@@ -83,10 +83,12 @@
 
 `deploy/hk/demo_schema.upgrade` 要求镜像的迁移正好是 `1..target`，库里是 `1..target-1`。所以**一个镜像只能带一个新迁移**，每升一级就单独发一次。
 
-- `step-release-program.py`：每次发布填好 `SOURCE`、`OLD`、`OLD_OPERATOR`、`FROM`、`TARGET`、`ADDED_COLUMNS`，按红线送审后使用。它在香港运行。
+- `step-release-program.py`：schema 发布程序，在香港运行，按红线送审后使用。现为第十六步版本：62 → 63，迁移 0063_formal_signin。每次发布要在程序里填好 `FROM`、`TARGET`、`ADDED_COLUMNS` 和本次迁移的预期。从 63 版起，`SOURCE`、`OLD`、`OLD_OPERATOR` 改由 gate 的 `source`、`previous_source`、`previous_operator_source` 给出：每个都必须是 40 位小写十六进制，新源不能等于后两个；每个镜像仍按 id 和 revision 标签核对。`OLD` 和 `OLD_OPERATOR` 以香港 `compose.env` 的两个选择器（`CJ_BETA_IMAGE`、`CJ_BETA_OPERATOR_IMAGE`）为准，**不是** `backup.image`：日备钉住的 operator 可能和选择器不同（12-07 读回：选择器是 9c2deba0，backup.image 是 86effffb），按 backup.image 填会在 preflight 失败（停服之前）。preflight 会把这三个值打印出来，执行人要和执行单逐字核对。
+  - 第十六步的源清单：程序常量 `SOURCE_CONTAINS` 就是 coord/reminders.md 12-16 那一行的 10 个合并（#2338 b61b19dc、#2442、#2445、#2434、#2450、#2454、#2457、#2460、#2440、#2463 e9d66963）。gate 的 `source_contains` 必须恰好是这 10 项再加 `content_b`（C7 内容 B 的合并，40 位十六进制，不能和清单重复），否则拒绝。preflight 打印 `content_b`。
+  - 新 operator 镜像里的 `0063_formal_signin.sql` 和它的 down 文件，sha256 必须等于程序写死的审过版本（`MIGRATION_SHA256`），在停服前只读核对。
 - 不带 `--apply` 是只读 preflight，期望输出 `STEPnn_PREFLIGHT_PASS`。
 - 带 `--apply` 才切换，期望输出 `STEPnn_CUTOVER_PASS`，同样不能重跑。
-- `step-gate.sh` 和 `step-ledger.sh` 是 gate 和账本锚点的模板，每次发布要改目录名和镜像 ID。
+- `step-gate.sh` 和 `step-ledger.sh` 是 gate 和账本锚点的模板，每次发布要改目录名和镜像 ID。`step-gate.sh` 现为第十六步版本：`DIR`、四个身份（`SOURCE`、`OLD`、`OLD_OPERATOR`、`CONTENT_B`）、四个镜像 ID 和四项 audit 都是 `FILL` 占位，没填完直接退出、不连香港。填好后先在本机仓库（`G2C_REPO`，默认是脚本所在仓库，要先 fetch 到含 SOURCE）对程序 `SOURCE_CONTAINS` 的每一项和 `CONTENT_B` 跑 `git merge-base --is-ancestor <提交> SOURCE`，逐行打印 `in source:`，有一项不在就退出 2、什么都不写；全部通过才上传程序、写 gate。香港那边从已上传、已核 sha 的程序里取同一份清单写进 gate。
 - gate 的时间必须写成 `2026-11-27T17:00:00.000000+00:00` 这种格式，写成 `Z` 结尾会报 `ValueError`。
 - 回滚：先跑 `--check-rollback <target>`。新表里有一行数据就停下，转 JT。
 - **日备镜像跟着前移**：每日备份跑 `backup.image` 钉住的 operator 镜像。step 程序的 preflight 会检查新 operator 的迁移数正好等于目标 schema，并且日备没有在运行；切换时和选择器在同一阶段把 `backup.image` 改成新 operator，旧值留在本次目录的 `backup.image.before`。回滚到上一级 schema 时，要把它一起还原。2026-11-28 第三步升到 61 后，日备还钉在只认 55 的镜像上，03:00 的日备失败，停服 45 分钟。
