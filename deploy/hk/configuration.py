@@ -75,6 +75,8 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_OPENING_FILTER','CJ_LIO_PRACTICAL_STANDALONE',
     # #2436: the Lab answer prompt v-71470e56 (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_PROMPT_V2',
+    # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
+    'CJ_LIO_TARGETED_MAX',
     # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
     'CJ_LIO_FACT_BLOCKS'})
 

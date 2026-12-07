@@ -87,6 +87,80 @@ import Testing
         #expect(changed.newerPlan?.tripVersion == 2)
     }
 
+    /// #2427: a changed canvas switched to the newer version, on a phone that keeps it.
+    private func switched() -> (LioTripCanvasStore, URL) {
+        let (store, directory) = store()
+        LioTripCanvasModel(plan: plan(1), store: store).remove("a")
+        LioTripCanvasModel(plan: plan(2), store: store).takeNewer()
+        return (store, directory)
+    }
+
+    @Test func theSwitchToTheNewerVersionCanStillBeUndoneAfterTheScreenWasLeft() throws {
+        let (store, directory) = switched()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        #expect(try store.entry(for: "trip-1").undo?.point("a") == nil, "the traveller's canvas is kept on the phone")
+        let reopened = LioTripCanvasModel(plan: plan(2), store: store)
+        #expect(reopened.canvas.point("a") != nil && reopened.canvas.sourceVersion == 2 && reopened.newerPlan == nil)
+        #expect(reopened.canUndo && reopened.notice?.kind == .newerTaken, "the bar is back with its undo")
+        reopened.undo()
+        #expect(reopened.canvas.point("a") == nil && reopened.newerPlan?.tripVersion == 2, "the changes and the offer are back")
+        #expect(try store.entry(for: "trip-1").undo == nil)
+        let again = LioTripCanvasModel(plan: plan(2), store: store)
+        #expect(!again.canUndo && again.notice == nil && again.canvas.point("a") == nil, "an undo is used once")
+    }
+
+    @Test func theKeptUndoEndsWithTheNextChangeTheBarClosingOrALaterVersion() throws {
+        let (edited, editedDirectory) = switched()
+        defer { try? FileManager.default.removeItem(at: editedDirectory) }
+        LioTripCanvasModel(plan: plan(2), store: edited).remove("b")
+        let afterEdit = LioTripCanvasModel(plan: plan(2), store: edited)
+        #expect(try edited.entry(for: "trip-1").undo == nil && afterEdit.notice == nil && !afterEdit.canUndo)
+        #expect(afterEdit.canvas.point("a") != nil && afterEdit.canvas.point("b") == nil, "the next change stands")
+
+        let (closed, closedDirectory) = switched()
+        defer { try? FileManager.default.removeItem(at: closedDirectory) }
+        LioTripCanvasModel(plan: plan(2), store: closed).dismissNotice()
+        #expect(try closed.entry(for: "trip-1").undo == nil && !LioTripCanvasModel(plan: plan(2), store: closed).canUndo)
+
+        let (later, laterDirectory) = switched()
+        defer { try? FileManager.default.removeItem(at: laterDirectory) }
+        let replaced = LioTripCanvasModel(plan: plan(3), store: later)
+        #expect(replaced.canvas.sourceVersion == 3 && !replaced.canUndo && replaced.notice == nil,
+                "a later version replaced the switched canvas, so its undo would bring back an older trip")
+        let open = LioTripCanvasModel(plan: plan(2), store: later)
+        open.receive(plan(3))
+        #expect(open.canvas.sourceVersion == 3 && !open.canUndo)
+    }
+
+    @Test func aKeptUndoStaysWithItsTripAndLeavesWithIt() throws {
+        let (store, directory) = switched()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        LioTripCanvasModel(plan: plan(1, id: "trip-2"), store: store).remove("a")
+        #expect(try store.entry(for: "trip-1").undo != nil, "another trip's change keeps this trip's undo")
+        #expect(try store.entry(for: "trip-2").undo == nil)
+        try store.remove("trip-1")
+        #expect(try store.entry(for: "trip-1").undo == nil && store.load().map(\.tripID) == ["trip-2"])
+        let file = directory.appendingPathComponent(LioTripCanvasStore.fileName)
+        let json = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        #expect(json["undo"] == nil, "no undo left, no key written")
+    }
+
+    @Test func aKeptUndoThatCannotBeReadCostsOnlyTheUndo() throws {
+        let (store, directory) = switched()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent(LioTripCanvasStore.fileName)
+        for broken: Any in [["tripID": "trip-1"], [["tripID": "trip-1", "canvas": "nope"]]] {
+            var json = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+            json["undo"] = broken
+            try JSONSerialization.data(withJSONObject: json).write(to: file)
+            let entry = try store.entry(for: "trip-1")
+            #expect(entry.canvas?.sourceVersion == 2 && entry.undo == nil, "the canvas still reads")
+            LioTripCanvasModel(plan: plan(2), store: store).remove("b")
+            #expect(try !FileManager.default.fileExists(atPath: directory.appendingPathComponent(LioTripCanvasStore.damagedCopyNames[0]).path),
+                    "not counted as a damaged file")
+        }
+    }
+
     @Test func theWordsSayWhatHappensInBothLanguages() {
         #expect(LioTripCanvasNewerCopy.title(.chinese) == "Lio 更新了这趟行程" && LioTripCanvasNewerCopy.take(.english) == "Use the new version")
         #expect(LioTripCanvasNewerCopy.keep(.chinese) == "保留我的" && LioTripCanvasNewerCopy.detail(.chinese).contains("可以撤销"))
