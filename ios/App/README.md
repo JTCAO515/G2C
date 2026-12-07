@@ -150,10 +150,19 @@ Before the UI, the script runs the L0 negatives over HTTP against the same API:
   other provider.
 - Email: wrong code, unknown challenge, another challenge's code, replay, expired
   code, and the link method used on an email challenge.
-- Isolation between accounts.
+- Email: the link method on a fresh, unspent email challenge with its right code
+  (refused by kind; the same code then signs in by email).
+- Isolation between accounts: another identity carrying A's verified email gets
+  `409 ACCOUNT_LINK_REQUIRED`, A cannot see B's receipt or timeline, A's token
+  rewritten to B's sub is refused, and renewing A returns A.
 
-Each case asserts its exact status and error code, for example
-`401 ACCOUNT_SIGNIN_DENIED`. `report.json` records
+The 42 cases are 36 refusals and 6 controls. Each refusal asserts its exact status
+and error code, for example `401 ACCOUNT_SIGNIN_DENIED`. The two Lio read routes
+carry no error code, so their cases assert the exact status and body
+(`{"failure":"unavailable"}`). Locally both providers share one test key set, so a
+token sent for the other provider is refused by its aud; on Beta each provider has
+its own keys. The App's other relays (Lio messages and the like) are not redirected
+in the copy; this flow never triggers them. `report.json` records
 `layer: local formal sign-in: real worker core + private PG + local test providers`
 and `real_providers: NOT EXERCISED`.
 

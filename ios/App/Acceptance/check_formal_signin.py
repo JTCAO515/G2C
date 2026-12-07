@@ -35,6 +35,7 @@ from pathlib import Path
 import plistlib
 import re
 import secrets
+import signal
 import socket
 import subprocess
 import sys
@@ -54,6 +55,9 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'scripts'), str(BACKEND),
                 *sorted(str(p) for p in BACKEND.iterdir() if p.is_dir())]
 os.environ.setdefault('CJ_ENV', 'local')
 
+# What the Lio read routes answer A for B's data: an exact status and body (they carry no error code).
+TIMELINE_FOREIGN = (400, {'failure': 'unavailable'})
+FORGED_TOKEN = (401, {'failure': 'unavailable'})
 LAYER = 'local formal sign-in: real worker core + private PG + local test providers'
 APPLE_AUDIENCE = 'space.go2china.app'
 GOOGLE_CLIENT = '000000000000-l1fixture.apps.googleusercontent.com'  # synthetic, never registered with Google
@@ -354,6 +358,13 @@ def l0(base, providers, mail, conninfo):
         return body
 
     denied = (401, 'ACCOUNT_SIGNIN_DENIED')
+
+    def expect_body(name, response, status, body):
+        ok = response.status_code == status and response.json() == body
+        cases.append(dict(case=name, status=response.status_code, code=None, body=response.json(),
+                          expected=[status, body], ok=ok))
+        assert ok, (name, response.status_code, response.text)
+        assert response.headers.get('cache-control') == 'no-store', name
     before = bound()
     for provider in ('apple', 'google'):
         sub = f'l0-{provider}-negative'
@@ -410,14 +421,17 @@ def l0(base, providers, mail, conninfo):
     # The second challenge is issued with a 2-second validity (the worker's own VALIDITY, read at call time); the
     # challenge row's expiry is then the database clock's, and the guard trigger forbids editing it afterwards.
     from cj_auth import formal_signin as core
-    with patch.object(core, 'VALIDITY', timedelta(seconds=2)):
-        second = post('/v2/account-email-challenges', dict(version='ACCOUNT-email-challenge.1', email=address,
-                                                           language='en')).json()
-    second_issued = time.monotonic()
-    second_code = mail.latest(address, second_sent)
-    assert second_code is not None
-    if second_code != code:
-        expect('email: code of challenge B against challenge A', email_session(challenge, second_code), *denied)
+    for _ in range(3):  # two codes can coincide (1 in 10^6); issue B again rather than skip the case
+        with patch.object(core, 'VALIDITY', timedelta(seconds=2)):
+            second = post('/v2/account-email-challenges', dict(version='ACCOUNT-email-challenge.1', email=address,
+                                                               language='en')).json()
+        second_issued = time.monotonic()
+        second_code = mail.latest(address, second_sent)
+        assert second_code is not None
+        if second_code != code: break
+        second_sent = len(mail.sent)
+    assert second_code != code, 'three challenges drew the same code'
+    expect('email: code of challenge B against challenge A', email_session(challenge, second_code), *denied)
     signed = email_session(challenge, code)
     assert signed.status_code == 200, signed.text
     email_subject = signed.json()['subject']
@@ -427,9 +441,24 @@ def l0(base, providers, mail, conninfo):
         assert db.execute('SELECT expires_at<clock_timestamp(),consumed_at IS NULL FROM cj_signin_challenge '
                           'WHERE challenge_id=%s', (second['challenge_id'],)).fetchone() == (True, True)
     expect('email: expired code (right digits, past expires_at)', email_session(second, second_code), *denied)
-    expect('email: link method with an email-code challenge',
+    # The link method on a fresh, unspent email-code challenge with its right code: refused by kind alone. The same
+    # code then signs in with the email method, so the refusal was not a spent or expired challenge.
+    third_sent = len(mail.sent)
+    third = post('/v2/account-email-challenges', dict(version='ACCOUNT-email-challenge.1', email=address, language='en'))
+    assert third.status_code == 202, third.text
+    third = third.json()
+    third_code = mail.latest(address, third_sent)
+    assert third_code is not None
+    expect('email: link method on a fresh email-code challenge with its right code',
            post('/v2/account-sessions', dict(version='ACCOUNT-signin.1', method='link',
-                                            challenge_id=challenge['challenge_id'], code=code)), *denied)
+                                            challenge_id=third['challenge_id'], code=third_code)), *denied)
+    with psycopg.connect(**conninfo) as db:
+        assert db.execute('SELECT consumed_at IS NULL FROM cj_signin_challenge WHERE challenge_id=%s',
+                          (third['challenge_id'],)).fetchone() == (True,)
+    after_link = email_session(third, third_code)
+    assert after_link.status_code == 200 and after_link.json()['subject'] == email_subject, after_link.text
+    cases.append(dict(case='email: control, the same fresh challenge and code then sign in with the email method',
+                      status=200, code=None, expected=[200, None], ok=True))
 
     # Cross-account isolation.
     def sign_in(provider, sub, email):
@@ -448,7 +477,7 @@ def l0(base, providers, mail, conninfo):
     nb = nonce('apple')
     na = nonce('apple')
     a_token_for_na = providers.token('apple', 'l0-apple-negative', na['nonce'], email='l0-apple-neg@gmail.com')
-    expect("isolation: A's identity token on B's nonce", session('apple', nb, a_token_for_na), *denied)
+    expect("nonce binding across accounts: A's identity token on B's nonce", session('apple', nb, a_token_for_na), *denied)
     # B's subject under A's email: a new identity with A's verified email is never merged silently (409 link).
     nl = nonce('google')
     linked = session('google', nl, providers.token('google', 'l0-google-intruder', nl['nonce'], email='l0-apple-neg@gmail.com'))
@@ -470,29 +499,22 @@ def l0(base, providers, mail, conninfo):
                       code=None, expected=[200, 'receipt null'], ok=True))
     timeline = client.get('/v2/lio/timeline', params=dict(conversation_id=conversation), headers=aa)
     assert 'B private question' not in timeline.text and 'l0-b-private' not in timeline.text, timeline.text
-    assert timeline.status_code != 200 or timeline.json().get('messages') == [], timeline.text
+    expect_body("isolation: A's access token reading B's conversation timeline", timeline, *TIMELINE_FOREIGN)
     own = client.get('/v2/lio/timeline', params=dict(conversation_id=conversation), headers=ba)
     assert own.status_code == 200 and 'B private question' in own.text, own.text  # the probe itself can see B's data
-    cases.append(dict(case="isolation: A's access token reading B's conversation timeline sees nothing of B",
-                      status=timeline.status_code, code=None, expected=['not 200 with B data', None], ok=True))
     head, payload, signature = a['access_token'].split('.')
     claims = json.loads(base64.urlsafe_b64decode(payload + '=' * (-len(payload) % 4)))
     claims['sub'] = b['subject']
     forged = f'{head}.{b64url(json.dumps(claims).encode())}.{signature}'
     refused = client.get('/v2/lio/messages', params=lookup, headers={**aa, 'Authorization': 'Bearer ' + forged})
-    assert refused.status_code == 401, refused.text
-    cases.append(dict(case="isolation: A's access token rewritten to B's sub (signature kept) is refused",
-                      status=refused.status_code, code=None, expected=[401, None], ok=True))
+    expect_body("isolation: A's access token rewritten to B's sub (signature kept)", refused, *FORGED_TOKEN)
     from deploy.hk import demo_login
     renewed = client.post('/v2/demo-session-renewals', json=dict(version=demo_login.RENEW_VERSION),
                           headers={'Authorization': 'Bearer ' + a['access_token']})
-    if renewed.status_code == 200:
-        assert renewed.json()['subject'] == a['subject'] and renewed.json()['version'] == 'ACCOUNT-session.1'
-        cases.append(dict(case="isolation: renewing A's session returns A's subject only", status=200, code=None,
-                          expected=[200, None], ok=True))
-    else:
-        cases.append(dict(case='renewal probe (informational)', status=renewed.status_code, code=None,
-                          expected=None, ok=True))
+    assert renewed.status_code == 200, renewed.text
+    assert renewed.json()['subject'] == a['subject'] and renewed.json()['version'] == 'ACCOUNT-session.1', renewed.text
+    cases.append(dict(case="isolation: renewing A's session returns A's subject only", status=200, code=None,
+                      expected=[200, None], ok=True))
     client.close()
     return cases
 
@@ -525,6 +547,7 @@ def generate(output, endpoint, report):
     swap(entry, output / 'FormalSignInApp.swift',
          probe.replace('@main\nstruct CJProbeApp: App', 'struct CJProbeApp: App') + '\n'
          + (HERE / 'FormalSignInFixture.swift').read_text())
+    assert text.count('DEBUG G2C_LIO_APP') >= 1
     text = text.replace('DEBUG G2C_LIO_APP', 'DEBUG G2C_LIO_APP G2C_DEMO_BETA')
 
     # AccountSignInClient: loopback transport, synthetic Google client ID, Apple sheet replaced by the local provider.
@@ -592,6 +615,7 @@ extension DevelopmentAccountRoot {
 }
 #endif
 ''')
+    assert text.count('space.go2china.foundation.local') >= 1 and text.count('space.go2china.foundation.control') >= 1
     text = text.replace('space.go2china.foundation.local', 'space.go2china.app').replace(
         'space.go2china.foundation.control', 'space.go2china.formalsignin.control')
     info = output / 'FormalSignIn.Info.plist'
@@ -643,10 +667,10 @@ def server_side_ui_checks(conninfo, report):
         rows = db.execute("SELECT scope, array_agg(provider ORDER BY provider) FROM cj_signin_identity "
                           'GROUP BY scope ORDER BY scope').fetchall()
     scopes = {scope.rpartition(':')[2]: providers for scope, providers in rows}
-    ui = report.get('ui_subjects', {})
-    assert scopes.get(ui['apple']) == ['apple', 'email'], scopes  # Apple + its verified email
-    assert scopes.get(ui['google']) == ['email', 'google'], scopes  # Google + its verified gmail address
-    assert scopes.get(ui['email']) == ['email'], scopes
+    subjects = report.get('ui_subjects', {})
+    assert scopes.get(subjects['apple']) == ['apple', 'email'], scopes  # Apple + its verified email
+    assert scopes.get(subjects['google']) == ['email', 'google'], scopes  # Google + its verified gmail address
+    assert scopes.get(subjects['email']) == ['email'], scopes
     routes = [(r['method'], r['path'], r['status']) for r in report['requests']]
     for path in ('/v2/account-signin-options', '/v2/account-signin-nonces', '/v2/account-email-challenges',
                  '/v2/account-sessions', '/__fixture/google/auth', '/__fixture/google/token', '/__fixture/apple-token'):
@@ -663,6 +687,8 @@ def main():
     target.add_argument('--build-only', action='store_true', help='L0 plus compiling the generated App')
     target.add_argument('--l0-only', action='store_true', help='server-side negatives only, no Xcode')
     args = parser.parse_args()
+    # A kill from the caller unwinds like Ctrl-C, so the private PG, the API and the work directory are cleaned up.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     output = args.output.resolve()
     if output.is_relative_to(ROOT) or (args.build_dir and args.build_dir.resolve().is_relative_to(ROOT)):
         parser.error('keep generated projects and evidence outside the repository')
