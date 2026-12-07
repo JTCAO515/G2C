@@ -41,34 +41,45 @@ enum LioTripCanvasFeature {
     struct UnsupportedVersion: Error, Equatable { let version: Int }
 
     private struct Header: Codable { let version: Int }
-    private struct Archive: Codable { let version: Int; let canvases: [LioTripCanvas] }
+    /// #2427: the canvas a trip had before "Use the new version", kept beside it so the switch can still be undone
+    /// after the screen was left. At most one per trip; files without any read as none, and older builds skip the key.
+    struct Undo: Codable, Equatable { let tripID: String; let canvas: LioTripCanvas }
+    private struct Archive: Codable { let version: Int; let canvases: [LioTripCanvas]; var undo: [Undo]? }
     private struct Lenient<Value: Decodable>: Decodable {
         let value: Value?
         init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
     }
-    private struct ArchiveRead: Decodable { let version: Int; let canvases: [Lenient<LioTripCanvas>] }
+    private struct ArchiveRead: Decodable {
+        // The undo list is read leniently as a whole too: a kept undo of the wrong shape costs only the undo.
+        let version: Int; let canvases: [Lenient<LioTripCanvas>]; let undo: Lenient<[Lenient<Undo>]>?
+    }
 
     /// A missing or damaged file reads as no canvases (the traveller starts again from the saved plan); a file this
     /// build cannot read (a newer app's, or one the phone cannot open now) throws, so nothing is written over it.
     func load() throws -> [LioTripCanvas] { try read().canvases }
 
     /// What the file holds, and whether it held anything this build could not use (an unreadable file, a canvas that
-    /// does not decode or is not valid). Saving over such a file first keeps a copy of it (`keepDamagedCopy`).
-    private func read() throws -> (canvases: [LioTripCanvas], damaged: Bool) {
+    /// does not decode or is not valid). Saving over such a file first keeps a copy of it (`keepDamagedCopy`). A kept
+    /// undo that cannot be used is dropped without counting as damage: losing it costs only the undo.
+    private func read() throws -> (canvases: [LioTripCanvas], undo: [Undo], damaged: Bool) {
         guard isCurrent() else { throw CancellationError() }
         let data: Data
         do {
             data = try Data(contentsOf: file)
         } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
-            return ([], false)
+            return ([], [], false)
         }
         let decoder = JSONDecoder()
-        guard let header = try? decoder.decode(Header.self, from: data) else { return ([], true) }
+        guard let header = try? decoder.decode(Header.self, from: data) else { return ([], [], true) }
         guard header.version == Self.currentVersion else { throw UnsupportedVersion(version: header.version) }
-        guard let archive = try? decoder.decode(ArchiveRead.self, from: data) else { return ([], true) }
+        guard let archive = try? decoder.decode(ArchiveRead.self, from: data) else { return ([], [], true) }
         let decoded = archive.canvases.compactMap(\.value)
         let usable = decoded.filter(\.isValid)
-        return (usable, usable.count != archive.canvases.count)
+        let trips = Set(usable.map(\.tripID))
+        let undo = (archive.undo?.value ?? []).compactMap(\.value).filter {
+            trips.contains($0.tripID) && $0.canvas.tripID == $0.tripID && $0.canvas.isValid
+        }
+        return (usable, undo, usable.count != archive.canvases.count)
     }
 
     /// The damaged-file copies kept beside the file, newest first. The names are fixed (a ring of three) so that account
@@ -98,20 +109,31 @@ enum LioTripCanvasFeature {
 
     func canvas(for tripID: String) throws -> LioTripCanvas? { try load().first { $0.tripID == tripID } }
 
-    func save(_ canvas: LioTripCanvas) throws {
-        let (all, damaged) = try read()
+    /// #2427: the trip's canvas and the one kept to undo "Use the new version", if any.
+    func entry(for tripID: String) throws -> (canvas: LioTripCanvas?, undo: LioTripCanvas?) {
+        let (all, undo, _) = try read()
+        return (all.first { $0.tripID == tripID }, undo.first { $0.tripID == tripID }?.canvas)
+    }
+
+    /// Saves the canvas. Every save replaces the trip's kept undo: `undo` is kept only when given, so the next save
+    /// without one (any other change, an undo) drops it.
+    func save(_ canvas: LioTripCanvas, undo: LioTripCanvas? = nil) throws {
+        let (all, kept, damaged) = try read()
         if damaged { try keepDamagedCopy() }
-        try write(Array(([canvas] + all.filter { $0.tripID != canvas.tripID }).prefix(Self.maximumCount)))
+        let canvases = Array(([canvas] + all.filter { $0.tripID != canvas.tripID }).prefix(Self.maximumCount))
+        let trips = Set(canvases.map(\.tripID))
+        let others = kept.filter { $0.tripID != canvas.tripID && trips.contains($0.tripID) }
+        try write(canvases, undo: (undo.map { [Undo(tripID: canvas.tripID, canvas: $0)] } ?? []) + others)
     }
 
     func remove(_ tripID: String) throws {
-        let (all, damaged) = try read()
+        let (all, kept, damaged) = try read()
         guard all.contains(where: { $0.tripID == tripID }) else { return }
         if damaged { try keepDamagedCopy() }
-        try write(all.filter { $0.tripID != tripID })
+        try write(all.filter { $0.tripID != tripID }, undo: kept.filter { $0.tripID != tripID })
     }
 
-    private func write(_ canvases: [LioTripCanvas]) throws {
+    private func write(_ canvases: [LioTripCanvas], undo: [Undo]) throws {
         guard isCurrent() else { throw CancellationError() }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true,
                                                 attributes: [.posixPermissions: 0o700])
@@ -119,7 +141,8 @@ enum LioTripCanvasFeature {
         var attributes = URLResourceValues()
         attributes.isExcludedFromBackup = true
         try stored.setResourceValues(attributes)
-        let data = try JSONEncoder().encode(Archive(version: Self.currentVersion, canvases: canvases))
+        let data = try JSONEncoder().encode(Archive(version: Self.currentVersion, canvases: canvases,
+                                                    undo: undo.isEmpty ? nil : undo))
         #if os(iOS)
         try data.write(to: file, options: [.atomic, .completeFileProtection])
         #else
@@ -135,7 +158,7 @@ enum LioTripCanvasFeature {
 final class LioTripCanvasModel {
     /// What the last change did, for the "· Undo" bar.
     struct Notice: Equatable {
-        enum Kind: Equatable { case added, moved, edited, removed, dayAdded }
+        enum Kind: Equatable { case added, moved, edited, removed, dayAdded, newerTaken, newerDeclined }
         let kind: Kind
         let nameZH: String
         let nameEN: String
@@ -148,6 +171,8 @@ final class LioTripCanvasModel {
             case .edited: return language.text("Changed “\(name)”", "已修改「\(name)」")
             case .removed: return language.text("Removed “\(name)”", "已删除「\(name)」")
             case .dayAdded: return language.text("Added a day", "已加一天")
+            case .newerTaken: return language.text("Switched to Lio’s new version", "已换成 Lio 的新版本")
+            case .newerDeclined: return language.text("Kept your version", "已保留你的版本")
             }
         }
     }
@@ -161,17 +186,21 @@ final class LioTripCanvasModel {
     /// Set when the last write did not reach the phone; cleared by the next one that does.
     private(set) var saveFailed = false
     private(set) var notice: Notice?
+    /// #2332: the newest copy of the plan this screen has seen.
+    private var latestPlan: LioPlanSummary?
 
     init(plan: LioPlanSummary?, store: LioTripCanvasStore?, lookup: any LioPlaceLookup = LioPlaceLookups.standard,
          makeID: @escaping @MainActor () -> String = { "p-" + UUID().uuidString }) {
         self.store = store
         self.makeID = makeID
+        latestPlan = plan
         let tripID = plan?.tripID ?? LioTripCanvas.standaloneID
         var stored: LioTripCanvas?
+        var storedUndo: LioTripCanvas?
         var unreadable = false
         if let store {
             do {
-                stored = try store.canvas(for: tripID)
+                (stored, storedUndo) = try store.entry(for: tripID)
             } catch {
                 unreadable = true
             }
@@ -187,12 +216,56 @@ final class LioTripCanvasModel {
         } else {
             canvas = stored ?? LioTripCanvas(emptyTripID: tripID)
         }
+        // #2427: "Use the new version" can still be undone after the screen was left, as long as the canvas shown is
+        // the one that switch saved (a later version that replaced it ends the undo).
+        if let storedUndo, let stored, canvas == stored {
+            before = storedUndo
+            notice = Notice(kind: .newerTaken, nameZH: "", nameEN: "")
+        }
     }
 
     var storeID: UUID? { store?.id }
     /// The phone is keeping what the traveller changes.
     var persists: Bool { store?.current == true && !unread }
     var canUndo: Bool { before != nil }
+
+    // MARK: - A newer version of the plan (#2332)
+
+    /// A newer version of this trip than the canvas was made from, held back because the traveller changed the canvas
+    /// here; nil when there is none, or once the traveller took it or kept their own.
+    var newerPlan: LioPlanSummary? { canvas.isOutdated(by: latestPlan) ? latestPlan : nil }
+
+    /// The plan the screen follows changed while it is open. A newer version replaces a canvas nobody changed here, as
+    /// reopening would; a changed canvas stays and the newer version is offered.
+    func receive(_ plan: LioPlanSummary?) {
+        guard let plan, plan.tripID == canvas.tripID, plan.tripVersion > (latestPlan?.tripVersion ?? Int64.min) else { return }
+        latestPlan = plan
+        guard plan.tripVersion > canvas.sourceVersion, !canvas.hasLocalChanges else { return }
+        canvas = LioTripCanvas(plan: plan)
+        before = nil
+        notice = nil
+    }
+
+    /// Replaces the changed canvas with the newer version. One step: Undo brings the traveller's canvas back.
+    func takeNewer() {
+        guard let plan = newerPlan else { return }
+        replace(with: LioTripCanvas(plan: plan), kind: .newerTaken)
+    }
+
+    /// Keeps the traveller's canvas and stops offering this version; a later one is offered again.
+    func keepMine() {
+        guard let plan = newerPlan else { return }
+        var kept = canvas
+        kept.sourceVersion = plan.tripVersion
+        replace(with: kept, kind: .newerDeclined)
+    }
+
+    private func replace(with next: LioTripCanvas, kind: Notice.Kind) {
+        before = canvas
+        canvas = next
+        notice = Notice(kind: kind, nameZH: "", nameEN: "")
+        write()
+    }
 
     // MARK: - Changes
 
@@ -243,7 +316,16 @@ final class LioTripCanvasModel {
         write()
     }
 
-    func dismissNotice() { notice = nil }
+    /// Closing the bar gives up the undo. A kept undo of "Use the new version" leaves the phone with it, so it does not
+    /// come back on reopening.
+    func dismissNotice() {
+        let kept = notice?.kind == .newerTaken && before != nil
+        notice = nil
+        if kept {
+            before = nil
+            write()
+        }
+    }
 
     /// Runs one change on a copy; only a change that did something is kept, noticed and written.
     private func apply(_ kind: Notice.Kind, point id: String?, _ mutate: (inout LioTripCanvas) -> Bool) {
@@ -264,7 +346,8 @@ final class LioTripCanvasModel {
             return
         }
         do {
-            try store.save(canvas)
+            // #2427: only the switch to a newer version keeps its undo on the phone; any other write drops it.
+            try store.save(canvas, undo: notice?.kind == .newerTaken ? before : nil)
             saveFailed = false
         } catch {
             saveFailed = true

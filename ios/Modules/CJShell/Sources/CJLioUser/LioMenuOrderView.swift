@@ -46,29 +46,28 @@ struct LioMenuOrderView: View {
 
     private var spicyMemory: String? { memoryNotes.flatMap(LioMenuMemory.noSpicySource) }
 
+    /// #2362: reading progress and errors sit under the dietary choices and photo buttons, below the screen's edge.
+    private static let statusID = "lio.menu.status-area"
+    private var statusKey: String { "\(photo != nil)|\(String(describing: failure))|\(cameraProblem ?? "")" }
+
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
-                if let reading {
-                    LioMenuResults(language: language, reading: reading, restrictions: needs,
-                                   order: $order)
-                } else {
-                    LioMenuIntro(language: language, needs: $needs, spicyMemory: spicyMemory) { inputs }
-                    if photo != nil {
-                        ProgressView(language.text("Reading the menu…", "正在识别菜单…"))
-                            .frame(maxWidth: .infinity)
-                            .accessibilityIdentifier("lio.menu.reading")
-                    }
-                    if let problem = cameraProblem ?? failure.map(message) {
-                        Text(problem)
-                            .foregroundStyle(LioTheme.danger)
-                            .accessibilityIdentifier("lio.menu.failed")
-                            .lioStateNotice(cameraProblem == nil && failure == .offline ? .offline : .error,
-                                            title: problem, identifier: "lio.menu.failed")
+        ScrollViewReader { scroll in
+            ScrollView {
+                VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+                    if let reading {
+                        LioMenuResults(language: language, reading: reading, restrictions: needs,
+                                       order: $order)
+                    } else {
+                        LioMenuIntro(language: language, needs: $needs, spicyMemory: spicyMemory) { inputs }
+                        status.id(Self.statusID)
                     }
                 }
+                .padding(18)
             }
-            .padding(18)
+            .onChange(of: statusKey) {
+                guard reading == nil, photo != nil || failure != nil || cameraProblem != nil else { return }
+                withAnimation { scroll.scrollTo(Self.statusID, anchor: .bottom) }
+            }
         }
         .foregroundStyle(LioTheme.ink)
         .background(LioTheme.paper)
@@ -150,6 +149,23 @@ struct LioMenuOrderView: View {
             }
             // The photo is not kept once it is read.
             self.photo = nil
+        }
+    }
+
+    private var status: some View {
+        VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
+            if photo != nil {
+                ProgressView(language.text("Reading the menu…", "正在识别菜单…"))
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("lio.menu.reading")
+            }
+            if let problem = cameraProblem ?? failure.map(message) {
+                Text(problem)
+                    .foregroundStyle(LioTheme.danger)
+                    .accessibilityIdentifier("lio.menu.failed")
+                    .lioStateNotice(cameraProblem == nil && failure == .offline ? .offline : .error,
+                                    title: problem, identifier: "lio.menu.failed")
+            }
         }
     }
 

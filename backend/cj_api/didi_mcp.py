@@ -54,7 +54,9 @@ class DiDiMCPTransport:
                 })
                 with closing(client.getresponse()) as response:
                     if response.status in {401, 403}:
-                        return {'error': {'code': -32002}}
+                        # #2314: keep the HTTP origin so the alert tells a stale key (401) from a
+                        # refused caller (403, e.g. an allow-list) and from a JSON-RPC -32002.
+                        return {'error': {'code': -32002, 'via': f'http_{response.status}'}}
                     if response.status == 429:
                         return {'error': {'code': -32001}}
                     if (response.status != 200 or

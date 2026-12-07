@@ -31,4 +31,47 @@ iPhone 18 Pro · iOS 27.2 · 本地 Debug · 17 个 R1 开关全部开启。所�
 - [司机亮卡示例](07-12-driver--en-light.png)用于商店草稿，目的地为颐和园。
 - [北京合成集章](07-14-passport--en-light.png)用于商店草稿。两枚到访仅供演示。
 
+### 61 · 醒狮状态（#2330，`G2C_RD_LION_STATES_ENABLED` 默认关）
+
+翻译页空状态、离线、出错三图并排（走路、睡觉、摊手）。iPhone 17 Pro · iOS 26.5 · 本地 Debug，用启动参数打开开关，离线和出错用翻译本地样例。
+
+- [英浅](61-2330-lion-states--en-light.png) · [英深](61-2330-lion-states--en-dark.png) · [中浅](61-2330-lion-states--zh-Hans-light.png) · [中深](61-2330-lion-states--zh-Hans-dark.png)
+- [开关关与开对照](61-2330-lion-states--off-vs-on.png)：关时保持构建 60 的眼睛。
+
+### 61 · 到访盖章卡与回顾末页欢呼醒狮（#2339，`G2C_RD_SHARE_LION_ENABLED` 默认关）
+
+iPhone 17 Pro · iOS 26.5 · 本地 Debug。到访卡用 `--lio-rd-gallery-arrival-card` 打开的样卡（北京第 3 枚章，故宫博物院），画布菜单「我到了」后弹出的是同一个预览页。
+
+- [到访卡：英浅 · 英深 · 中浅 · 中深](61-2339-arrival-card.png)
+- [回顾末页：中浅 · 英深](61-2339-recap-cheer.png)
+
+### 61 · Lio 说卡片加全身醒狮（#2340，`G2C_RD_SHARE_LION_ENABLED` 默认关）
+
+iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-quote-card <wave|eat|walk|photo|night|long>` 打开的预览页；样例回答按本机关键词自动选中姿势，下面一排可以换。长按回答「做成卡片」开关开时弹出的是同一个预览页。
+
+- [英浅：挥手 · 吃 · 走 · 拍照 · 夜游](61-2340-quote-lion--en-light.png)
+- [中深：挥手 · 吃 · 走 · 拍照 · 夜游](61-2340-quote-lion--zh-Hans-dark.png)
+- [英深「走」· 中浅「拍照」· 超过 280 字截断（英、中）](61-2340-quote-lion--mixed-and-long.png)
+
+### 61 · 「此刻用得上」汇率换兑换图标（#2347）
+
+iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-suggestions` 在组件画廊打开出发前的建议行（所有工具可用；App 里汇率要登录后的汇率服务才出现）。支付指南保持信用卡，汇率画双向箭头。
+
+- [建议行：英浅 · 英深 · 中浅 · 中深](61-2347-suggestion-currency-icon.png)
+
+### 61 · 行程海报签名换走路醒狮、插画款换竖版封面（#2341，`G2C_RD_SHARE_LION_ENABLED` 默认关）
+
+iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-poster <illustrated|map|type>` 在组件画廊按导出尺寸（1080×1920）打开北京三天的样例海报，加 `--lio-rd-share-lion` 打开开关；App 里从行程书分享出去的是同一张海报。开关开时签名的圆头像换成背包走路的全身醒狮；插画款不再把横版封面裁成窄条，改用 405×720 的竖版封面，行程几行加柔和阴影保证看得清。地图款、文字款只换签名。
+
+- [插画款：英浅 · 英深 · 中浅 · 中深](61-2341-poster-lion--illustrated.png)
+- [地图款：英浅 · 英深 · 中浅 · 中深](61-2341-poster-lion--map.png)
+- [文字款：英浅 · 英深 · 中浅 · 中深](61-2341-poster-lion--type.png)
+- [开关关（同 main）与开对照：插画款 · 地图款](61-2341-poster-lion--off-vs-on.png)
+
+### 61 · 「此刻用得上」同一行不再画两个相同图标（#2377）
+
+iPhone 16 Pro · iOS 27.2 · 本地 Debug。用 `--lio-rd-gallery-suggestions china` 在组件画廊打开在华 8 点、12 点、15 点、21 点的建议行（所有工具可用；不带 `china` 时还有出发前和到达日）。打车画汽车、回酒店画房子、点菜画菜单、出示卡画名片，其余工具仍用分类图标；工具页不变。
+
+- [在华四个时段：英浅 · 英深 · 中浅 · 中深](61-2377-suggestion-icons.png)
+
 [商店合成稿和分镜](../store/README.md) · [行为记录](../notes/RA-5.md)

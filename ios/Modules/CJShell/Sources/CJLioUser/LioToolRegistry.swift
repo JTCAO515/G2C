@@ -30,6 +30,9 @@ struct LioTool: Hashable, Sendable, RawRepresentable, CaseIterable {
     static let metro = LioTool("metro-guide")
     static let payment = LioTool("payment-guide")
     static let translation = LioTool("translation")
+    /// #1796: behind `G2CFaceToFaceEnabled`, off unless the build says YES.
+    static let faceToFace = LioTool("face-to-face")
+    static let reminders = LioTool("reminders")
     static let showCards = LioTool("show-cards")
     // #1980: three hubs and the essentials page. They are cards; the tools behind them stay routable.
     static let eatPlay = LioTool("eat-play")
@@ -212,6 +215,28 @@ enum LioToolRegistry {
             }
             #endif
         },
+        // #1796: two people, one phone, each hearing the other in their own language.
+        LioToolEntry(.faceToFace, symbol: "person.2.wave.2",
+                     name: ("Face to Face", "面对面翻译"),
+                     summary: ("Take turns; each hears their own language", "轮流说话，各听各的语言"),
+                     gate: .build(infoKey: LioFaceToFaceFeature.infoKey, requires: { context in
+            #if os(iOS)
+            context.translationRelay != nil
+            #else
+            false
+            #endif
+        })) { context, _ in
+            #if os(iOS)
+            if context.aiProcessingAllowed {
+                LioFaceToFaceView(language: context.language, history: context.translationHistory,
+                                  enabled: context.enabled, isCurrent: {
+                    UIApplication.shared.applicationState != .background && context.sessionIsCurrent()
+                }, relay: context.translationRelay)
+            } else {
+                LioAIOffNotice(language: context.language)
+            }
+            #endif
+        },
         LioToolEntry(.taxi, symbol: "car.fill",
                      name: ("Taxi", "打车"), summary: ("Find a place and open DiDi", "搜地点，用滴滴打车"),
                      gate: .availability { $0.taxi }, parameters: LioTaxiPlace.routeParameters) { context, route in
@@ -374,6 +399,22 @@ enum LioToolRegistry {
                 .environment(\.lioReturnHotelStore, LioReturnHotelTools.storeForHotelSearch(
                     shown: LioReturnHotelTools.shownInTools, roadbookDirectory: context.roadbookDirectory,
                     isCurrent: context.sessionIsCurrent))
+            #endif
+        },
+        LioToolEntry(.reminders, symbol: "bell.badge",
+                     name: ("Reminders", "提醒"),
+                     summary: ("Time to leave, visa-free days", "该出发了、免签天数"),
+                     gate: .build(infoKey: LioReminderFeature.infoKey)) { context, _ in
+            #if os(iOS)
+            #if DEBUG
+            if context.arguments.contains("--lio-reminders-sample") {
+                LioRemindersView.sample(language: context.language)
+            } else {
+                LioRemindersView(language: context.language, profile: { context.travelProfile().profile })
+            }
+            #else
+            LioRemindersView(language: context.language, profile: { context.travelProfile().profile })
+            #endif
             #endif
         },
         LioToolEntry(.roadbook, symbol: "book.closed",

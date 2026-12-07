@@ -22,12 +22,19 @@ public struct LioGlyphBadge: View {
     }
 
     private let glyph: Character
+    private let symbol: String
     private let size: Size
     private let tint: Tint
     private let filled: Bool
 
     public init(_ glyph: Character, size: Size = .regular, tint: Tint = .vermilion, filled: Bool = false) {
+        self.init(glyph, symbol: Self.symbolName(for: glyph), size: size, tint: tint, filled: filled)
+    }
+
+    /// #2347: the key's colours and frame with another pictogram, where two tools of one key sit side by side.
+    init(_ glyph: Character, symbol: String, size: Size = .regular, tint: Tint = .vermilion, filled: Bool = false) {
         self.glyph = glyph
+        self.symbol = symbol
         self.size = size
         self.tint = glyph == "行" ? .porcelain : tint
         self.filled = filled
@@ -53,7 +60,7 @@ public struct LioGlyphBadge: View {
     nonisolated static func symbolName(for glyph: Character) -> String { symbols[glyph] ?? fallbackSymbol }
 
     public var body: some View {
-        Image(systemName: Self.symbolName(for: glyph))
+        Image(systemName: symbol)
             .font(.system(size: size.diameter * LioTheme.GlyphBadge.symbolScale, weight: .semibold))
             .fixedSize()
             .foregroundStyle(filled ? LioTheme.onVermilion : tint.color)

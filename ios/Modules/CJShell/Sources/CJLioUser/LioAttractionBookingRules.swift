@@ -133,7 +133,7 @@ extension LioAttractionBookingRule {
                                      url: URL(string: "https://www.badaling.cn/")!),
               partnerLinks: true,
               sources: [URL(string: "https://www.badaling.cn/")!, URL(string: "https://www.beijing.gov.cn/fuwu/lqfw/ztzl/jrfw/shrl/202407/t20240725_3758812.html")!],
-              checkedOn: "2026-11-16"),
+              checkedOn: "2026-12-07"),
 
         .init(id: "xian.qin-mausoleum-museum",
               nameEN: "Emperor Qinshihuang's Mausoleum Site Museum (Terracotta Warriors)", nameZH: "秦始皇帝陵博物院（兵马俑）",

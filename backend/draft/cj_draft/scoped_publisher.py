@@ -19,6 +19,10 @@ from cj_agent.draft import trip_scope_for,DraftRejected
 
 
 def memory_descriptor(run):
+    """The scoped edit's check that the captured Memory did not change between capture and publication: hashes of the
+    run's whole snapshot and payload, compared on both sides with this same function. It is not a record of what the
+    model was given: with CJ_LIO_MEMORY_GUARD=on the model gets the guarded (filtered) packet, and the actual input is
+    kept separately as the model input (#2084, #2361)."""
     raw=snapshot_bytes(run)
     if len(raw)>4_000_000:raise Denied('bounded original Memory snapshot required')
     selected=run.owner.selection

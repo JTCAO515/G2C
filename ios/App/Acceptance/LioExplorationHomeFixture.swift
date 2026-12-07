@@ -16,7 +16,7 @@ private struct LioExplorationHomeFixture: View {
             if ProcessInfo.processInfo.arguments.contains("--lio-home-seal-acceptance") {
                 LioChatTripSealFixture(language: shell.language.lio)
             } else if let host {
-                LioHome(language: shell.language.lio, service: host.service, isDemo: false) {
+                LioHome(language: shell.language.lio, service: host.service, isDemo: false, tripHomeStore: host.tripHome) {
                     ExplorationHomeCounts(wire: host.wire, timingsSince: host.timingsSince)
                 }
                 .environment(\.lioChatTripFlags, LioRedesignFlags(info: ProcessInfo.processInfo.arguments
@@ -125,8 +125,15 @@ private struct ExplorationHomeCounts: View {
     let timingsSince = Date().timeIntervalSince1970
     let wire: ExplorationHomeWire
     let service: LioService
+    /// `--lio-trip-canvas-store` only (LioTripCanvasUITests): a throwaway trip folder for this launch, so the canvas keeps
+    /// what is changed in it; without it the trip home keeps nothing, as before.
+    let tripHome: LioTripHomeStore?
     init() throws {
         let arguments = ProcessInfo.processInfo.arguments
+        tripHome = arguments.contains("--lio-trip-canvas-store") ? LioTripHomeStore(
+            directory: LioTripHomeStore.storageDirectory(inMessageDirectory: FileManager.default.temporaryDirectory
+                .appendingPathComponent("LioTripCanvasStore-\(ProcessInfo.processInfo.processIdentifier)", isDirectory: true)),
+            isCurrent: { true }) : nil
         let version = arguments.contains("--lio-home-legacy1-acceptance") ? 1
             : arguments.contains("--lio-home-legacy2-acceptance") ? 2 : 4
         let wire = ExplorationHomeWire(showsProgress: arguments.contains("--lio-home-progress-acceptance"), version: version,

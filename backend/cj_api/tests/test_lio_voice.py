@@ -139,6 +139,64 @@ class LioVoice(unittest.TestCase):
                     self.assertEqual(display_answer('Read ' + address + ' please', locale),
                                      'Read ' + replacement + ' please')
 
+    def test_an_internal_token_glued_to_a_supplier_host_is_never_shown(self):
+        # #1483: the host is rewritten to a word, so a token glued to it lost its word break and slipped past
+        # the boundary checks ("the service providerrun_id").
+        uuid = '550e8400-e29b-41d4-a716-446655440000'
+        for host in ('restapi.amap.com', 'https://dashscope.aliyuncs.com', 'api-beta.go2china.space:443'):
+            for glued in (host + 'run_id', host + 'RUN', host + 'message_id is 7', 'trip_id' + host,
+                          host + 'NEEDS' + host, host + uuid, '39.9042,116.4074' + host) + (
+                          # A port swallows the digits that follow it, so the coordinate case uses bare hosts.
+                          () if host.endswith(':443') else (host + '39.9042,116.4074',)):
+                for locale in ('zh', 'en'):
+                    with self.subTest(glued=glued, locale=locale):
+                        self.assertIsNone(display_answer('Ask ' + glued + ' today.', locale))
+                        self.assertIsNone(display_answer('请问' + glued + '。', locale))
+
+    def test_an_internal_token_after_an_underscore_or_letter_in_full_width_or_after_a_port_is_never_shown(self):
+        # #2461: what #1483 left. A snake_case token glued to a word or underscore, full-width letters, and a port that
+        # swallowed the first digits of a coordinate.
+        for glued in ('_run_id', 'xrun_id', 'restapi.amap.com_trip_id', 'the message_ids', 'job_id_7', '_RUN', 'NEEDS_',
+                      'ｒｕｎ＿ｉｄ', 'ＲＵＮ', 'restapi．amap．com', 'ｒｅｓｔａｐｉ.amap.com',
+                      '５５０ｅ８４００－ｅ２９ｂ－４１ｄ４－ａ７１６－４４６６５５４４００００', '３９.９０４２，１１６.４０７４',
+                      'api-beta.go2china.space:44339.9042,116.4074', 'restapi.amap.com:4439.9,116.4'):
+            for locale in ('zh', 'en'):
+                with self.subTest(glued=glued, locale=locale):
+                    self.assertIsNone(display_answer('Ask ' + glued + ' today.', locale))
+                    self.assertIsNone(display_answer('请问' + glued + '。', locale))
+
+    def test_ordinary_words_full_width_punctuation_and_a_bare_port_are_still_shown(self):
+        for text in ('Run to the gate, the trip is running late.', 'RUNNING LATE: the needs of every rider come first.',
+                     'Trip identity checks and job identity cards are free.', 'The source code is open.',
+                     '票价（成人）：３９元，儿童１９元。', '营业时间：９:００－１７:３０，周一闭馆。', '地铁１号线，２站。'):
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    self.assertEqual(display_answer(text, locale), text)
+        # A full-width "／" starts the path of a supplier address, which is rewritten with it; a Chinese comma ends it,
+        # and is kept (it reads as "," in NFKC, which must not make the rest of the sentence look like an address).
+        for locale, replacement in (('zh', '服务方'), ('en', 'the service provider')):
+            for text, shown in (('请看 restapi.amap.com／v3?key=synthetic 的说明。', '请看 ' + replacement + ' 的说明。'),
+                                ('来源：https://restapi.amap.com/v3/weather/weatherInfo，区域代码110000。',
+                                 '来源：' + replacement + '，区域代码110000。'),
+                                ('ｈｔｔｐｓ：／／restapi.amap.com 天气', 'ｈｔｔｐｓ：／／' + replacement + ' 天气')):
+                with self.subTest(text=text, locale=locale):
+                    self.assertEqual(display_answer(text, locale), shown)
+            for port in ('api-beta.go2china.space:443 is up.', 'Call restapi.amap.com:443.'):
+                with self.subTest(port=port, locale=locale):
+                    shown = display_answer(port, locale)
+                    self.assertIn(replacement, shown)
+                    self.assertNotIn('443', shown)
+
+    def test_what_display_answer_returns_passes_display_answer_again(self):
+        for text in ('Read https://restapi.amap.com/v3?key=synthetic please', '请看 restapi.amap.com 的说明。',
+                     'Route from restapi.amap.com to dashscope.aliyuncs.com is UNKNOWN.',
+                     'The alternatives cost 39.90 and 116.40 yuan.'):
+            for locale in ('zh', 'en'):
+                with self.subTest(text=text, locale=locale):
+                    shown = display_answer(text, locale)
+                    self.assertIsNotNone(shown)
+                    self.assertEqual(display_answer(shown, locale), shown)
+
     def test_normal_travel_text_and_existing_memory_filters_are_preserved(self):
         for text in (
             '交通工具可以选地铁，坐地铁 2 号线。', 'Metro lines 2, 3 and 4 are options.',

@@ -165,6 +165,7 @@ struct LioTransportLookupView: View {
                 }
                 DatePicker(language.text("Date", "日期"), selection: $date,
                            in: yesterday...LioTransportQuery.lastBookableDay(), displayedComponents: [.date])
+                    .environment(\.locale, Locale(identifier: language == .chinese ? "zh_CN" : "en_US"))
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("lio.bigtransport.flightdate")
                 Button(action: searchFlight) {

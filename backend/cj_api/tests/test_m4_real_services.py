@@ -998,6 +998,84 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(json.loads(arguments[0][0]),dict(version='FACT-query.3',topic='payment'))
         self.assertEqual([part for part in chunks if type(part)is str][-1][:6],'Alipay')
 
+    def _duplicate_visitor_run(self,later_turns,*,cities=('北京','Beijing'),text='八达岭长城要预约吗？我是外国人，能用护照吗？'):
+        """#2432 (第十五步八达岭冒烟): no confirmed city, so the model's 北京 and Beijing are one FACT-query.3 query.
+        Turn 0 and turn 1 ask it; `later_turns` are the model's turns from turn 2 on."""
+        from cj_api.local_app import ISSUER,scope_for
+        from cj_fact.visitor import decode_query_v3,lookup
+        subject='m4-synthetic-one';subjects=frozenset({subject});provider=self.provider(sse())
+        tools=RealTools(RealServices(provider,KEY,subjects,demo_subjects=subjects,national_subjects=subjects))
+        directory=Path(__file__).resolve().parents[3]/'knowledge/visitor/entries'
+        binding=SimpleNamespace(scope=scope_for(ISSUER,subject),run_id='visitor-duplicate')
+        record=SimpleNamespace(lookups=[],turns=[])
+        def tool_turn(city):
+            return dict(version='MODEL-tool-turn.1',kind='tool',answer=None,
+                        calls=[dict(name='visitor_fact',arguments=dict(topic='passport_booking',city=city))])
+        script=[*map(tool_turn,cities),*later_turns]
+        class Worker:
+            lio_planning=None
+            def _model_history(self,*args):pass
+            def _registered_stream(self,original,key,registration,argument,**kwargs):
+                if registration=='tool.visitor_fact':
+                    raw,ref=argument
+                    record.lookups.append(key)
+                    yield lookup(directory,decode_query_v3(raw),evaluated_at=datetime.now(timezone.utc),request_ref=ref).decode()
+                else:
+                    turn=script[len(record.turns)]
+                    record.turns.append((key,argument.final_answer,json.loads(json.dumps(argument.messages,ensure_ascii=False))))
+                    argument.native_reply['assistant']=dict(role='assistant',content=None,tool_calls=[dict(id='call-'+key)])
+                    yield json.dumps(turn,ensure_ascii=False)
+        worker=Worker();worker.provider=provider
+        question=[dict(role='user',content=text)]
+        return tools,worker,binding,question,record
+
+    def test_lio_repeated_query_is_answered_from_earlier_results_not_failed(self):
+        answer=dict(version='MODEL-tool-turn.1',kind='answer',calls=[],
+                    answer=dict(zh='八达岭可以用护照预约，出发前在官方渠道再核对。',en='Badaling accepts passport bookings.'))
+        tools,worker,binding,question,record=self._duplicate_visitor_run([answer])
+        with self.assertLogs('cj_usage.audit',level='WARNING') as audit:
+            chunks=list(tools.answer(worker,binding,question,lio_locale='zh',lio_city=None))
+        self.assertEqual([part for part in chunks if type(part)is str][-1],'八达岭可以用护照预约，出发前在官方渠道再核对。')
+        # Looked up once; the repeat is never dispatched again.
+        self.assertEqual(record.lookups,['tool.0.0'])
+        self.assertEqual([key for key,_,_ in record.turns],['model.tool_turn.0','model.tool_turn.1','model.tool_turn.2'])
+        # Only the turn after the repeat is answer-only.
+        self.assertEqual([final for _,final,_ in record.turns],[False,False,True])
+        self.assertEqual(audit.output,['WARNING:cj_usage.audit:LIO_TOOL_CALL_WITHHELD run_id=visitor-duplicate '
+                                       'code=duplicate_query tool=visitor_fact'])
+        repeat=json.loads(record.turns[2][2][-1]['content'])['results'][0]
+        self.assertEqual((repeat['index'],repeat['tool'],repeat['result']['status']),(0,'visitor_fact','duplicate_query'))
+        self.assertNotIn('entries',repeat['result'])
+
+    def test_lio_question_naming_beijing_without_a_confirmed_city_is_answered(self):
+        # 第十五步补冒烟 run 3babf87c: the question names 北京, but a consult the intake marks needs_tools=false is
+        # answered before any city is resolved (local_lio_national.py consult branch), so lio_city is None here too.
+        answer=dict(version='MODEL-tool-turn.1',kind='answer',calls=[],
+                    answer=dict(zh='八达岭长城需要实名预约，外国游客可以用护照。',en='Badaling needs a real-name booking.'))
+        tools,worker,binding,question,record=self._duplicate_visitor_run(
+            [answer],cities=('北京','北京'),text='北京八达岭长城要预约吗？我是外国人，能用护照吗？')
+        with self.assertLogs('cj_usage.audit',level='WARNING') as audit:
+            chunks=list(tools.answer(worker,binding,question,lio_locale='zh',lio_city=None))
+        self.assertEqual([part for part in chunks if type(part)is str][-1],'八达岭长城需要实名预约，外国游客可以用护照。')
+        self.assertEqual(record.lookups,['tool.0.0'])
+        self.assertEqual([final for _,final,_ in record.turns],[False,False,True])
+        self.assertEqual(audit.output,['WARNING:cj_usage.audit:LIO_TOOL_CALL_WITHHELD run_id=visitor-duplicate '
+                                       'code=duplicate_query tool=visitor_fact'])
+
+    def test_lio_answer_only_turn_after_a_repeat_fails_with_a_code_and_never_loops(self):
+        again=dict(version='MODEL-tool-turn.1',kind='tool',answer=None,
+                   calls=[dict(name='visitor_fact',arguments=dict(topic='transport'))])
+        tools,worker,binding,question,record=self._duplicate_visitor_run([again,again])
+        with self.assertLogs('cj_usage.audit',level='WARNING') as audit,\
+                self.assertRaisesRegex(ProviderFailed,'answer-only turn'):
+            list(tools.answer(worker,binding,question,lio_locale='zh',lio_city=None))
+        # Turn 2 may only answer; it asked for a tool, so the RUN stops there: no turn 3, no new lookup.
+        self.assertEqual([key for key,_,_ in record.turns],['model.tool_turn.0','model.tool_turn.1','model.tool_turn.2'])
+        self.assertEqual(record.lookups,['tool.0.0'])
+        self.assertEqual(audit.output,[
+            'WARNING:cj_usage.audit:LIO_TOOL_CALL_WITHHELD run_id=visitor-duplicate code=duplicate_query tool=visitor_fact',
+            'WARNING:cj_usage.audit:LIO_TOOL_CALL_WITHHELD run_id=visitor-duplicate code=answer_only_turn tool=visitor_fact'])
+
     def test_one_screen_layout_is_committed_first_and_changes_only_the_prompt(self):
         # W2-1 (#1727): off writes nothing and keeps the prompt; on commits the layout before any text.
         from cj_api.local_app import ISSUER,scope_for

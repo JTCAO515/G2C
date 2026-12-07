@@ -21,10 +21,18 @@ class AnswerStyle(unittest.TestCase):
         self.assertIn('at most 40 Chinese characters or 25 English words', PERSONA)
         for clause in ('120–300 Chinese characters or 80–180 English words',
                        'up to 500 characters or 300 words',
-                       'up to 1000 characters or 600 words in total',
+                       'up to 800 characters or 500 words in total',
                        'Concise means no filler, not thin'):
             with self.subTest(clause=clause):
                 self.assertIn(clause, ANSWER_DETAIL)
+
+    def test_day_plans_stop_below_where_scores_drop(self):
+        # Lab ④ (#2456): answers of 800+ Chinese characters or 500+ English words scored clearly lower.
+        from cj_message.lio_prompt import LENGTH
+        for text in (ANSWER_DETAIL, LENGTH['flat']):
+            with self.subTest(text=text[:40]):
+                self.assertIn('up to 800 characters or 500 words in total', text)
+                self.assertNotIn('1000', text)
 
     def test_concrete_elements_and_structure_are_requested(self):
         for clause in ('numbered steps', 'bold short headings', 'metro line or station', 'approximate ranges'):

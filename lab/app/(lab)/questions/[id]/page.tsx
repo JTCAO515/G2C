@@ -7,14 +7,16 @@ import { ScoreTag, Scenario, SOURCE, Turns, when } from '../../../ui';
 
 export default async function QuestionPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const question = await one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
-    `select * from questions where id = $1`, [id]);
-  if (!question) notFound();
-  const rounds = await q<{ id: string; created_at: string; status: string; review_reason: string | null }>(
-    `select id, created_at, status, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]);
-  const scores = await q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
+  const [question, rounds, scores] = await Promise.all([
+  one<{ id: string; source: string; author: string; locale: string; scenario: string; turns: string[]; checks: Record<string, any>; why: string | null; origin: string | null; reference_answer: string | null; status: string; runs: number; avg_score: number | null; created_at: string }>(
+    `select * from questions where id = $1`, [id]),
+  q<{ id: string; created_at: string; status: string; review_reason: string | null }>(
+    `select id, created_at, status, review_reason from rounds where question_id = $1 order by created_at desc limit 30`, [id]),
+  q<{ round_id: string; label: string; composite: number | null; error: string | null }>(
     `select a.round_id, c.label, a.composite, a.error from answers a join contestants c on c.id = a.contestant_id
-     join rounds r on r.id = a.round_id where r.question_id = $1 order by c.grp desc, c.created_at`, [id]);
+     join rounds r on r.id = a.round_id where r.question_id = $1 order by c.grp desc, c.created_at`, [id]),
+  ]);
+  if (!question) notFound();
   const checks = question.checks ?? {};
   const describe: string[] = [];
   if (checks.min_units) describe.push(`至少 ${checks.min_units} ${question.locale === 'zh' ? '字' : '词'}`);
@@ -44,6 +46,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
           {(checks.require ?? []).map((g: string[], i: number) => <div key={i}>要点 {i + 1}：{g.map((w) => w.replace(/\\/g, '')).join(' / ')}</div>)}
         </div>
         <div className="actions">
+          {question.status === 'active' && <Link href={`/harness?question=${id}#inject`} className="button">用这道题做 Harness 实验</Link>}
           <form action={runQuestion}><input type="hidden" name="id" value={id} /><button className="primary" type="submit">现在再答一次</button></form>
           <form action={setQuestionStatus}>
             <input type="hidden" name="id" value={id} />
@@ -55,13 +58,14 @@ export default async function QuestionPage({ params }: { params: Promise<{ id: s
 
       <form action={setReference} className="card grid" style={{ gap: 8, marginTop: 12 }}>
         <input type="hidden" name="id" value={id} />
-        <label className="field">标准答案（你写的或改写的；裁判打分和改提示词时都会参考）
+        {rounds[0] && !question.reference_answer && <div className="small"><Link href={`/rounds/${rounds[0].id}?reveal=1#better`}>看最近一轮评委写的优化答案 →</Link></div>}
+        <label className="field">标准答案（你写的或从评委优化答案改来的；评委打分和改提示词时都会参考）
           <textarea name="reference" defaultValue={question.reference_answer ?? ''} />
         </label>
         <div><button type="submit">保存标准答案</button></div>
       </form>
 
-      <h2>历次对战</h2>
+      <h2>历次答题</h2>
       {rounds.length === 0 && <p className="muted">还没跑过。刚保存的题一般 1–3 分钟后出结果，刷新即可。</p>}
       <table>
         <tbody>

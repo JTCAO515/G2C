@@ -18,6 +18,7 @@ private struct LioQuoteCardMenu: ViewModifier {
     @Environment(\.lioQuoteCardEnabled) private var enabled
     @Environment(\.colorScheme) private var colorScheme
     @State private var share: LioSharedImage?
+    @State private var preview: LioQuoteCardPreview?
     @State private var failed = false
 
     private var title: String { language.text("Make a card", "做成卡片") }
@@ -40,6 +41,8 @@ private struct LioQuoteCardMenu: ViewModifier {
                 }
                 .accessibilityAction(named: Text(title)) { makeCard(text) }
                 .sheet(item: $share) { LioShareSheet($0).ignoresSafeArea() }
+                // #2340: with the share lions on, the card opens as a preview first so the lion's pose can be changed.
+                .sheet(item: $preview) { LioQuoteCardSheet(text: $0.text, language: language) }
                 .alert(language.text("Couldn’t make this card", "未能生成卡片"), isPresented: $failed) {
                     Button(language.text("OK", "好"), role: .cancel) {}
                 }
@@ -49,6 +52,10 @@ private struct LioQuoteCardMenu: ViewModifier {
     }
 
     private func makeCard(_ text: String) {
+        if LioShareLion.enabled {
+            preview = LioQuoteCardPreview(text: text)
+            return
+        }
         let card = LioQuoteCardView(text: text, language: language)
         guard let image = LioShareRenderer.render(card, pixels: LioQuoteCardView.pixels, colorScheme: colorScheme) else {
             failed = true
@@ -56,5 +63,10 @@ private struct LioQuoteCardMenu: ViewModifier {
         }
         share = LioSharedImage(image)
     }
+}
+
+private struct LioQuoteCardPreview: Identifiable {
+    let id = UUID()
+    let text: String
 }
 #endif

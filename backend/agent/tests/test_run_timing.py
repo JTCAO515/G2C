@@ -64,3 +64,22 @@ def test_worker_logs_one_line_per_executed_run_with_text_and_terminal(caplog):
     assert line.startswith(f'LIO_TIMING message_key={message_key(binding.message_id)} run_id={binding.run_id} ')
     assert 'first_text_ms=-' not in line and 'terminal=completed status=completed' in line
     assert worker.run_timing is None  # timing lives on the per-RUN owned worker only
+
+
+class RefusedByBudget:
+    def __init__(self, runs, binding): pass
+    def stream(self, messages, system=None):
+        from cj_usage.local_provider_exit import BudgetExceeded
+        raise BudgetExceeded('answer budget exhausted')
+        yield
+
+
+def test_budget_rejection_records_its_terminal_on_the_timing_line(caplog):
+    # #1729 part-1 review: the budget rejection commits budget_denied + failed without _event, so the line said terminal=-.
+    worker, runs, binding, provider, drafts = fixture(RefusedByBudget)
+    with caplog.at_level(logging.INFO, logger='cj_usage.audit'):
+        outcome, = worker.process()
+    assert outcome.status == 'failed'
+    line, = timing_lines(caplog)
+    assert 'first_text_ms=-' in line and 'terminal_ms=-' not in line
+    assert line.endswith(' terminal=failed status=failed')

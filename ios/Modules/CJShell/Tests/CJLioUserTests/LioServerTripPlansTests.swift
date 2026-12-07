@@ -36,6 +36,13 @@ import CJTripClient
                        days: [.init(number: 1, date: nil, items: [.init(id: "a", label: "外滩", startTime: nil, endTime: nil, fixed: nil)])])
     }
 
+    /// Every refresh in these tests comes after the minimum interval, so none is skipped; the throttle has its own tests.
+    nonisolated(unsafe) private static var clock = ContinuousClock.now
+    private static func later() -> ContinuousClock.Instant {
+        clock = clock.advanced(by: LioServerTripPlans.minimumInterval + .seconds(1))
+        return clock
+    }
+
     @MainActor final class Reads {
         var listed = 0
         var details: [String] = []
@@ -96,7 +103,7 @@ import CJTripClient
             return try Self.record(id)
         })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: ["trip-a"], owner: nil)
+        await model.refresh(library: library, localIDs: ["trip-a"], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-b"])
         #expect(reads.details == ["trip-b"], "a trip saved on this phone is not read again")
     }
@@ -108,14 +115,14 @@ import CJTripClient
             return [Self.entry("trip-a")]
         }, record: { try Self.record($0) })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-a"])
         fails = true
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-a"])
 
         let never = LioServerTripPlans()
-        await never.refresh(library: library, localIDs: [], owner: nil)
+        await never.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(never.plans.isEmpty, "a first read that fails shows the phone's plans alone")
     }
 
@@ -129,12 +136,12 @@ import CJTripClient
             return try Self.record(id, version: version)
         })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-a"], "the other trip still shows")
 
         failing = ["trip-a"]
         version = 2
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-a", "trip-b"])
         #expect(model.plans.map(\.tripVersion) == [1, 2], "trip-a keeps the copy already shown")
     }
@@ -147,11 +154,11 @@ import CJTripClient
             return try Self.record(id, version: version)
         })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: [], owner: nil)
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(reads.details == ["trip-a"])
         version = 2
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(reads.details == ["trip-a", "trip-a"])
         #expect(model.plans.map(\.tripVersion) == [2])
     }
@@ -163,13 +170,13 @@ import CJTripClient
             gone.contains(id) ? nil : try Self.record(id)
         })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-a", "trip-b"])
         listed = ["trip-b"]          // an undo withdrew trip-a
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-b"])
         gone = ["trip-b"]            // `trip: null`
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.isEmpty)
     }
 
@@ -181,16 +188,16 @@ import CJTripClient
         }, record: { try Self.record($0) })
         let model = LioServerTripPlans()
         let first = UUID()
-        await model.refresh(library: library, localIDs: [], owner: first)
+        await model.refresh(library: library, localIDs: [], owner: first, now: Self.later())
         #expect(model.plans.map(\.tripID) == ["trip-a"])
         fails = true
-        await model.refresh(library: library, localIDs: [], owner: UUID())
+        await model.refresh(library: library, localIDs: [], owner: UUID(), now: Self.later())
         #expect(model.plans.isEmpty, "a failed read under a new session must not leave the previous account's trips")
     }
 
     @Test func withoutALibraryNothingIsShown() async {
         let model = LioServerTripPlans()
-        await model.refresh(library: nil, localIDs: [], owner: nil)
+        await model.refresh(library: nil, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.isEmpty)
     }
 
@@ -202,10 +209,10 @@ import CJTripClient
             return try Self.record(id)
         })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(reads.details == (0..<LioServerTripPlans.readsPerRefresh).map { "trip-\($0)" })
         #expect(model.plans.count == LioServerTripPlans.readsPerRefresh)
-        for _ in 0..<10 { await model.refresh(library: library, localIDs: [], owner: nil) }
+        for _ in 0..<10 { await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later()) }
         #expect(model.plans.map(\.tripID) == (0..<LioServerTripPlans.maximumCount).map { "trip-\($0)" })
         #expect(reads.details.count == LioServerTripPlans.maximumCount, "each trip is read once while its version stays")
     }
@@ -217,7 +224,7 @@ import CJTripClient
             return try Self.record(id)
         })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: [], recent: ["trip-8", "trip-9"], owner: nil)
+        await model.refresh(library: library, localIDs: [], recent: ["trip-8", "trip-9"], owner: nil, now: Self.later())
         #expect(reads.details == ["trip-9", "trip-8", "trip-0", "trip-1", "trip-2"])
         #expect(model.plans.map(\.tripID) == ["trip-0", "trip-1", "trip-2", "trip-8", "trip-9"], "kept in the listing's order")
     }
@@ -228,12 +235,65 @@ import CJTripClient
         let library = LioTripLibrary(entries: { (0..<count).map { Self.entry("trip-\($0)", version: version) } },
                                      record: { try Self.record($0, version: version) })
         let model = LioServerTripPlans()
-        await model.refresh(library: library, localIDs: [], owner: nil)
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.count == count)
         version = 2
-        await model.refresh(library: library, localIDs: [], owner: nil)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: Self.later())
         #expect(model.plans.map(\.tripVersion) == Array(repeating: 2, count: count - 1) + [1])
+    }
+
+    // MARK: throttle (#2305)
+
+    @Test func comingBackWithinTheIntervalReadsNothingAgain() async throws {
+        let reads = Reads()
+        let library = LioTripLibrary(entries: {
+            reads.listed += 1
+            return [Self.entry("trip-a")]
+        }, record: { try Self.record($0) })
+        let model = LioServerTripPlans()
+        let start = ContinuousClock.now
+        await model.refresh(library: library, localIDs: [], owner: nil, now: start)
+        await model.refresh(library: library, localIDs: [], owner: nil, now: start.advanced(by: .seconds(5)))
+        #expect(reads.listed == 1)
+        await model.refresh(library: library, localIDs: [], owner: nil,
+                            now: start.advanced(by: LioServerTripPlans.minimumInterval + .seconds(1)))
+        #expect(reads.listed == 2)
+        #expect(model.plans.map(\.tripID) == ["trip-a"])
+    }
+
+    @Test func aChangeInWhatTheListDependsOnReadsAtOnce() async throws {
+        let reads = Reads()
+        let library = LioTripLibrary(entries: {
+            reads.listed += 1
+            return [Self.entry("trip-a")]
+        }, record: { try Self.record($0) })
+        let model = LioServerTripPlans()
+        let start = ContinuousClock.now
+        await model.refresh(library: library, localIDs: [], owner: nil, now: start)
+        await model.refresh(library: library, localIDs: ["trip-z"], owner: nil, now: start)
+        await model.refresh(library: library, localIDs: ["trip-z"], recent: ["trip-a"], owner: nil, now: start)
+        await model.refresh(library: library, localIDs: ["trip-z"], recent: ["trip-a"], revision: 1, owner: nil, now: start)
+        #expect(reads.listed == 4, "the phone's list, the chat's trips and an undo each read again")
+        await model.refresh(library: library, localIDs: [], owner: UUID(), now: start)
+        #expect(reads.listed == 5, "another session reads at once")
+    }
+
+    @Test func aReadThatFailedIsTriedAgainOnTheNextVisit() async throws {
+        let reads = Reads()
+        var fails = true
+        let library = LioTripLibrary(entries: {
+            reads.listed += 1
+            if fails { throw Unavailable() }
+            return [Self.entry("trip-a")]
+        }, record: { try Self.record($0) })
+        let model = LioServerTripPlans()
+        let start = ContinuousClock.now
+        await model.refresh(library: library, localIDs: [], owner: nil, now: start)
+        fails = false
+        await model.refresh(library: library, localIDs: [], owner: nil, now: start.advanced(by: .seconds(1)))
+        #expect(reads.listed == 2)
+        #expect(model.plans.map(\.tripID) == ["trip-a"])
     }
 
     // MARK: the switch

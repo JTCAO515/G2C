@@ -127,6 +127,9 @@ def api(runtime,*,app_smoke_api_manifest=None,sock=None):
     install_admission(app)
     app.add_middleware(AccessLog,sink=Sink())
     import uvicorn
+    # #2239: a malformed CJ_MESSAGE_DELIVERY_NOTIFY refuses start-up here instead of failing every accepted message.
+    from cj_message.postgres import delivery_notify_enabled
+    delivery_notify_enabled()
     notify_ready()
     try:
         if sock is None:uvicorn.run(app,host='0.0.0.0',port=8765,access_log=False)
@@ -241,6 +244,12 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
     rejected=RejectedIntakeSink('/rejected-intakes')
     rejected.prune()
     idle_cap=idle_backoff_cap();pause=1
+    # #2239 CJ_WORKER_DELIVERY_NOTIFY=1: a quiet, healthy pass waits for a delivery notification (or the
+    # 30 s fallback scan) on its own LISTEN connection instead of the paced sleep; absent or 0 keeps the paced
+    # sleep exactly as before.
+    from . import delivery_listener
+    listener=(delivery_listener.DeliveryListener(database.conninfo)
+              if delivery_listener.enabled() and getattr(database,'conninfo',None) is not None else None)
     while True:
         component='deployment_gate';status='unavailable'
         try:
@@ -281,7 +290,9 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         temporary.write_text(json.dumps(dict(at=time.time(),component=component,status=status)));temporary.replace(path)
         pause=idle_sleep(pause,bool(outcomes),idle_cap) if status=='ready' else 1
         if _WORKER_REEXEC.is_set():_worker_reexec_if_valid()
-        time.sleep(pause)
+        if listener is not None and status=='ready' and not outcomes:
+            delivery_listener.idle_wait(listener,pause,beat=_beat_ready,stop=_WORKER_REEXEC.is_set)
+        else:time.sleep(pause)
 
 
 def require_frozen_supabase_schema(connection,migrations):
@@ -469,6 +480,12 @@ def main():
     except (OSError,ValueError,KeyError,CompositionUnavailable,psycopg.Error):
         print('ALERT beta_startup_configuration_or_database_unavailable',file=sys.stderr)
         raise SystemExit(1) from None
+
+
+def _beat_ready():
+    """Keep the ready heartbeat fresh during a long notification wait (the API gate wants one < 15 s old)."""
+    path=heartbeat();temporary=path.with_suffix('.tmp')
+    temporary.write_text(json.dumps(dict(at=time.time(),component='worker',status='ready')));temporary.replace(path)
 
 
 class WorkerReexec(Exception):

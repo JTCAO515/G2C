@@ -38,6 +38,8 @@ struct LioTripCanvasScreen: View {
         .task {
             if model == nil { model = LioTripCanvasModel(plan: plan, store: store) }
         }
+        // #2332: a newer version of the plan arriving while the canvas is open (the trip home reads the server again).
+        .onChange(of: plan?.tripVersion) { model?.receive(plan) }
     }
 }
 
@@ -58,6 +60,8 @@ struct LioTripCanvasView: View {
     @Environment(\.lioPassportStamps) private var passportStore
     @Environment(\.scenePhase) private var scenePhase
     @State private var passport = LioTripCanvasPassport()
+    /// #2339: the arrival card on screen, behind G2C_RD_SHARE_LION_ENABLED.
+    @State private var arrivalCard: LioArrivalStampCardData?
     @Environment(LioRouter.self) private var router: LioRouter?
     @State private var mode: Mode = .timeline
     @State private var editing: LioTripCanvas.Point?
@@ -81,6 +85,9 @@ struct LioTripCanvasView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: LioTheme.Spacing.md) {
                 header
+                if model.newerPlan != nil {
+                    LioTripCanvasNewerVersion(language: language, takeNewer: { model.takeNewer() }, keepMine: { model.keepMine() })
+                }
                 if let memoryLabel {
                     LioTripMemoryLabelView(label: memoryLabel, language: language,
                                            open: router.map { router in { router.openMemory(itemID: $0) } })
@@ -117,6 +124,7 @@ struct LioTripCanvasView: View {
                 model.edit(point.id, name: name, in: language, time: time)
             }
         }
+        .sheet(item: $arrivalCard) { LioArrivalStampCardSheet(data: $0, language: language) }
         .task(id: stampStoreID) { passport.load(stampStoreID == nil ? nil : activePassport) }
         .accessibilityIdentifier("lio.trip-canvas")
     }
@@ -399,6 +407,10 @@ struct LioTripCanvasView: View {
         .accessibilityIdentifier("lio.trip-canvas.leg.\(from.id)")
     }
 
+    private func showArrivalCard(_ stamp: LioTripCanvasStamp, point: LioTripCanvas.Point, store: LioPassportStamps) {
+        arrivalCard = passport.card(for: stamp, nameZH: point.nameZH, nameEN: point.nameEN, in: store)
+    }
+
     /// The same moves as dragging, for those who cannot drag, plus edit and delete.
     private func actionsMenu(_ point: LioTripCanvas.Point, position: Position, stamp: LioTripCanvasStamp?,
                              hasArrived: Bool) -> some View {
@@ -414,11 +426,20 @@ struct LioTripCanvasView: View {
             }
             if let stamp, !hasArrived {
                 Button {
-                    if let activePassport { passport.mark(stamp, in: activePassport) }
+                    guard let activePassport, passport.mark(stamp, in: activePassport) else { return }
+                    if LioShareLion.enabled { showArrivalCard(stamp, point: point, store: activePassport) }
                 } label: {
                     Label(LioTripCanvasCopy.markArrival(language), systemImage: "checkmark.seal")
                 }
                 .accessibilityIdentifier("lio.trip-canvas.mark-arrival")
+            }
+            if let stamp, hasArrived, LioShareLion.enabled, let activePassport {
+                Button {
+                    showArrivalCard(stamp, point: point, store: activePassport)
+                } label: {
+                    Label(LioArrivalCardCopy.share.text(language), systemImage: "square.and.arrow.up")
+                }
+                .accessibilityIdentifier("lio.trip-canvas.share-arrival")
             }
             Button { model.shift(point.id, by: -1) } label: {
                 Label(language.text("Move up", "上移"), systemImage: "arrow.up")

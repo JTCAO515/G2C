@@ -1,0 +1,259 @@
+import Foundation
+
+/// #1790 (59C-2): the reminder engine's build switch. `G2CRemindersEnabled` is "NO" in every shipped plist until
+/// the owner turns it on; with it off the Reminders tool has no card and nothing is scheduled.
+enum LioReminderFeature {
+    static let infoKey = "G2CRemindersEnabled"
+}
+
+/// What the traveller turned on in Reminders. Kept on the phone, per account.
+struct LioReminderOptions: Equatable, Sendable {
+    var leave = false
+    var stay = false
+    var leadMinutes = LioReminderPlanner.defaultLeadMinutes
+
+    var isOff: Bool { !leave && !stay }
+}
+
+/// Plans two kinds of local reminders from what the phone already knows about the trip. Nothing is uploaded and no
+/// server is asked: the plan's own times, the arrival day, the passport country and Arrival Mode's sourced rules.
+///
+/// * "Time to leave": one reminder a few minutes before each place of the current plan that has a start time.
+/// * Visa-free stay countdown: two reminders before the last day the official rule allows, only when Arrival Mode's
+///   rules say the trip is visa-free (or transit) and the rules are not overdue for review.
+///
+/// Identifiers are `g2c.attraction.<account>.go-<HHmm>-<n>.<yyyy-MM-dd>` and
+/// `g2c.attraction.<account>.stay-<days left>.<yyyy-MM-dd>`: the same account prefix the sight booking reminders use,
+/// so account deletion removes them in the step that already exists (`LioAttractionReminderPurge`), and no other
+/// account can see or remove them. They read back as a sight reminder whose rule is unknown, which the trip home's
+/// list leaves out.
+enum LioReminderPlanner {
+    static let leadChoices = [30, 60, 90]
+    static let defaultLeadMinutes = 60
+    /// Only places in the next days are scheduled, and never more than `maximumLeaveReminders`: the system keeps at
+    /// most 64 local notifications per app, and sight bookings need room too.
+    static let horizonDays = 7
+    static let maximumLeaveReminders = 20
+    /// The countdown reminders fire at this Beijing hour.
+    static let morningHour = 9
+    /// Days before the last allowed day on which the countdown reminds.
+    static let stayWarningDays = [3, 1]
+
+    static let leaveKind = "go-"
+    static let stayKind = "stay-"
+
+    /// `HH:mm` from a plan time (which may carry seconds), or nil when it is not a clock time.
+    static func clock(_ text: String) -> String? {
+        let head = String(text.prefix(5))
+        let parts = head.split(separator: ":", omittingEmptySubsequences: false)
+        guard parts.count == 2, parts[0].count == 2, parts[1].count == 2,
+              let hour = Int(parts[0]), let minute = Int(parts[1]), hour < 24, minute < 60 else { return nil }
+        return head
+    }
+
+    /// Whether `id` is one of this account's reminders from this engine.
+    static func owns(_ id: String, scope: LioAttractionReminderScope) -> Bool {
+        guard scope.owns(id) else { return false }
+        let rest = id.dropFirst(scope.prefix.count)
+        return rest.hasPrefix(leaveKind) || rest.hasPrefix(stayKind)
+    }
+
+    // MARK: - Time to leave
+
+    static func leaveRequests(stops: [LioTravelProfile.Stop], now: Date, leadMinutes: Int, language: LioLanguage,
+                              scope: LioAttractionReminderScope) -> [LioAttractionReminder.Request] {
+        let calendar = LioAttractionBookingRule.calendar
+        let lead = leadChoices.contains(leadMinutes) ? leadMinutes : defaultLeadMinutes
+        let horizon = now.addingTimeInterval(Double(horizonDays) * 86_400)
+        var seen: [String: Int] = [:]
+        var result: [LioAttractionReminder.Request] = []
+        for stop in stops.sorted(by: { ($0.day, $0.time) < ($1.day, $1.time) }) {
+            guard let time = clock(stop.time),
+                  let hour = Int(time.prefix(2)), let minute = Int(time.suffix(2)),
+                  let starts = calendar.date(bySettingHour: hour, minute: minute, second: 0,
+                                             of: stop.day.start(in: calendar.timeZone)),
+                  let fire = calendar.date(byAdding: .minute, value: -lead, to: starts),
+                  fire > now, fire <= horizon else { continue }
+            let day = LioAttractionReminder.dayKey(starts)
+            let slot = day + time
+            let n = seen[slot, default: 0]
+            seen[slot] = n + 1
+            let name = language == .chinese ? stop.nameZH : (stop.nameEN ?? stop.nameZH)
+            result.append(.init(
+                id: scope.prefix + "\(leaveKind)\(time.replacingOccurrences(of: ":", with: ""))-\(n).\(day)",
+                fire: fire,
+                title: language.text("Time to leave: \(name)", "该出发了：\(name)"),
+                body: language.text("It starts at \(time). This is your \(lead)-minute reminder; allow for the trip there.",
+                                    "\(time) 开始。这是你设的提前 \(lead) 分钟提醒，路上的时间请自己留够。")))
+            if result.count == maximumLeaveReminders { break }
+        }
+        return result
+    }
+
+    // MARK: - Visa-free stay countdown
+
+    /// A trip Arrival Mode's rules count as visa-free (or transit): the day after which the stay may no longer fit.
+    struct Stay: Equatable, Sendable {
+        let policyID: String
+        let isTransit: Bool
+        /// Days the rule allows, counted from the arrival day as day 1.
+        let maxDays: Int
+        let arrival: LioTripDay
+        /// The last day the rule allows (arrival day + `maxDays` − 1).
+        let lastAllowedDay: LioTripDay
+        /// The last day of the trip as planned.
+        let plannedLastDay: LioTripDay
+        /// The day the rules were last checked against the official notice.
+        let checkedOn: LioArrivalDay
+        /// The rules are not trusted after this day: no reminder is set past it.
+        let reviewDue: LioArrivalDay
+
+        /// Day 1 on the arrival day; nil before it.
+        func dayNumber(today: LioTripDay) -> Int? {
+            today < arrival ? nil : arrival.days(until: today) + 1
+        }
+
+        /// Days from `today` to the last allowed day; zero on it, negative after it.
+        func daysLeft(today: LioTripDay) -> Int { today.days(until: lastAllowedDay) }
+    }
+
+    /// The stay the rules cover, or nil when the passport, the arrival day, the length of stay or the rules are
+    /// missing, or the rules do not call the trip visa-free or transit (then there is nothing to count down).
+    static func stay(profile: LioTravelProfile, rules: LioArrivalRules?, today: LioArrivalDay) -> Stay? {
+        guard let rules, let code = profile.nationality, !code.isEmpty,
+              let arrival = profile.arrival, let stayDays = profile.stayDays,
+              let arrivalDay = LioArrivalDay(arrival.description) else { return nil }
+        let trip = LioArrivalTrip(countryCode: code, arrival: arrivalDay, stayDays: stayDays,
+                                  onwardToThirdCountry: profile.onwardToThirdCountry)
+        // Rules overdue for review, a policy that ended or may end during the trip, or a stay at the limit answer
+        // "check official sources" there, and then nothing is counted.
+        let policy: LioArrivalPolicy, isTransit: Bool
+        switch rules.evaluate(trip, today: today).outcome {
+        case .visaFree(let found): (policy, isTransit) = (found, false)
+        case .transit(let found): (policy, isTransit) = (found, true)
+        default: return nil
+        }
+        return Stay(policyID: policy.id, isTransit: isTransit, maxDays: policy.maxStayDays, arrival: arrival,
+                    lastAllowedDay: arrival.adding(days: policy.maxStayDays - 1),
+                    plannedLastDay: arrival.adding(days: max(stayDays, 1) - 1),
+                    checkedOn: policy.checkedAt, reviewDue: rules.reviewDue)
+    }
+
+    static func stayRequests(_ stay: Stay, now: Date, language: LioLanguage,
+                             scope: LioAttractionReminderScope) -> [LioAttractionReminder.Request] {
+        let calendar = LioAttractionBookingRule.calendar
+        guard let lastDate = LioAttractionBookingRule.day(stay.lastAllowedDay.description) else { return [] }
+        let last = LioAttractionReminder.visitText(lastDate, language)
+        let source = language.text("Rule checked on \(stay.checkedOn); confirm with the official source before you act on it.",
+                                   "规则核对于 \(stay.checkedOn)，请以官方渠道为准。")
+        var result: [LioAttractionReminder.Request] = []
+        for left in stayWarningDays {
+            let day = stay.lastAllowedDay.adding(days: -left)
+            guard day >= stay.arrival, day <= stay.plannedLastDay,
+                  let reviewDay = LioTripDay(stay.reviewDue.description), day <= reviewDay,
+                  let midnight = LioAttractionBookingRule.day(day.description),
+                  let fire = calendar.date(bySettingHour: morningHour, minute: 0, second: 0, of: midnight),
+                  fire > now else { continue }
+            let title = left == 1
+                ? language.text("Tomorrow is your last visa-free day", "明天是免签停留的最后一天")
+                : language.text("Visa-free stay: \(left) days left", "免签停留还剩 \(left) 天")
+            let body = language.text(
+                "The rule allows up to \(stay.maxDays) days from the day you arrive, so day \(stay.maxDays) is \(last). \(source)",
+                "按规则自入境当天起最多停留 \(stay.maxDays) 天，第 \(stay.maxDays) 天是 \(last)。\(source)")
+            result.append(.init(id: scope.prefix + "\(stayKind)\(left).\(LioAttractionReminder.dayKey(lastDate))",
+                                fire: fire, title: title, body: body))
+        }
+        return result
+    }
+
+    // MARK: - Everything
+
+    /// All the reminders the options ask for, as of `now`.
+    static func requests(options: LioReminderOptions, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
+                         language: LioLanguage, scope: LioAttractionReminderScope) -> [LioAttractionReminder.Request] {
+        let today = LioArrivalDay(date: now)
+        var all: [LioAttractionReminder.Request] = []
+        if options.leave {
+            all += leaveRequests(stops: profile.stops, now: now, leadMinutes: options.leadMinutes,
+                                 language: language, scope: scope)
+        }
+        if options.stay, let stay = stay(profile: profile, rules: rules, today: today) {
+            all += stayRequests(stay, now: now, language: language, scope: scope)
+        }
+        return all
+    }
+}
+
+extension LioTravelProfile {
+    /// The same trip with the passport country the account chose, when it chose one; blank text changes nothing.
+    func withNationality(_ code: String) -> Self {
+        let trimmed = code.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return self }
+        var copy = self
+        copy.nationality = trimmed
+        return copy
+    }
+}
+
+/// Makes the system's pending reminders match what the traveller asked for: adds the missing ones, replaces the
+/// changed ones and removes this account's engine reminders that no longer apply (a place left the plan, the lead
+/// time changed, a switch was turned off). Reminders of other kinds and other accounts are never touched.
+struct LioReminderSync: Sendable {
+    enum Outcome: Equatable, Sendable {
+        case synced(leave: Int, stay: Int)
+        /// The traveller did not allow notifications; nothing was set.
+        case notAllowed
+    }
+
+    let center: any LioAttractionReminderCenter
+    let scope: LioAttractionReminderScope
+
+    func apply(options: LioReminderOptions, profile: LioTravelProfile, rules: LioArrivalRules?, now: Date,
+               language: LioLanguage) async throws -> Outcome {
+        let wanted = LioReminderPlanner.requests(options: options, profile: profile, rules: rules, now: now,
+                                                 language: language, scope: scope)
+        if !wanted.isEmpty {
+            guard await center.requestAuthorization() else { return .notAllowed }
+        }
+        let ids = Set(wanted.map(\.id))
+        for id in await center.pendingIDs() where LioReminderPlanner.owns(id, scope: scope) && !ids.contains(id) {
+            await center.remove(id)
+        }
+        for request in wanted { try await center.add(request) }
+        let stay = wanted.filter { $0.id.dropFirst(scope.prefix.count).hasPrefix(LioReminderPlanner.stayKind) }.count
+        return .synced(leave: wanted.count - stay, stay: stay)
+    }
+
+    /// Removes every reminder of this engine that this account has waiting.
+    func clear() async {
+        for id in await center.pendingIDs() where LioReminderPlanner.owns(id, scope: scope) { await center.remove(id) }
+    }
+}
+
+/// The traveller's choices, in `UserDefaults` under a key made from the same one-way account segment as the
+/// reminders' identifiers. A key left behind by a deleted account belongs to no one: the next account has a
+/// different segment, and the key holds three small settings, nothing that names a person.
+struct LioReminderOptionsStore {
+    let defaults: UserDefaults
+    let scope: LioAttractionReminderScope
+
+    private var key: String {
+        let segment = scope.segment
+        return "g2c.reminders.\(segment)"
+    }
+
+    func load() -> LioReminderOptions {
+        guard let stored = defaults.dictionary(forKey: key) else { return LioReminderOptions() }
+        let lead = stored["lead"] as? Int ?? LioReminderPlanner.defaultLeadMinutes
+        return LioReminderOptions(leave: stored["leave"] as? Bool ?? false, stay: stored["stay"] as? Bool ?? false,
+                                  leadMinutes: LioReminderPlanner.leadChoices.contains(lead) ? lead : LioReminderPlanner.defaultLeadMinutes)
+    }
+
+    func save(_ options: LioReminderOptions) {
+        if options.isOff && options.leadMinutes == LioReminderPlanner.defaultLeadMinutes {
+            defaults.removeObject(forKey: key)
+        } else {
+            defaults.set(["leave": options.leave, "stay": options.stay, "lead": options.leadMinutes], forKey: key)
+        }
+    }
+}

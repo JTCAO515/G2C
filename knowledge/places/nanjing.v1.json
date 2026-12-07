@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "南京市广州路173号五台山体育馆地下车库",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -62,10 +63,15 @@
       "tier": "main",
       "name_zh": "南京市博物馆（朝天宫）",
       "name_en": "Nanjing Municipal Museum at Chaotian Palace",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "南京市博物馆"
+      ],
+      "aliases_en": [
+        "Nanjing Municipal Museum"
+      ],
       "address_zh": "秦淮区朝天宫4号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -130,6 +136,7 @@
       "aliases_en": [],
       "address_zh": "秦淮区边营1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -190,11 +197,13 @@
       "name_zh": "大报恩寺遗址公园",
       "name_en": "Grand Bao'en Temple Heritage Park",
       "aliases_zh": [
-        "大报恩寺遗址景区"
+        "大报恩寺遗址景区",
+        "大报恩寺遗址公园景区"
       ],
       "aliases_en": [],
       "address_zh": "秦淮区中华门外雨花路1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -258,6 +267,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山路18号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -314,6 +324,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市玄武区中山路18号德基广场二期8楼",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -376,6 +387,7 @@
       "aliases_en": [],
       "address_zh": "高淳区汶溪路387号国瓷小镇",
       "address_en": "387 Wenxi Road, Gaochun Ceramics Town, Gaochun District",
+      "address_source": "official",
       "district_zh": "高淳区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -436,6 +448,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市秦淮区夫子庙大照壁北侧泮池码头",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -498,6 +511,7 @@
       "aliases_en": [],
       "address_zh": "雨花台区紫荆花路9号南京科技馆内",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "雨花台区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -561,6 +575,7 @@
       "aliases_en": [],
       "address_zh": "溧水区永阳街道金井路66号",
       "address_en": "66 Jinjing Road, Yongyang, Lishui District",
+      "address_source": "official",
       "district_zh": "溧水区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -616,10 +631,15 @@
       "tier": "main",
       "name_zh": "江宁织造博物馆",
       "name_en": "Jiangning Imperial Silk Museum",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "南京江宁织造博物馆"
+      ],
+      "aliases_en": [
+        "Jiangning weaving government Museum"
+      ],
       "address_zh": "玄武区长江路123号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -684,6 +704,7 @@
       "aliases_en": [],
       "address_zh": "溧水区东屏街道徐溪村",
       "address_en": null,
+      "address_source": null,
       "district_zh": "溧水区",
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -742,6 +763,7 @@
       "aliases_en": [],
       "address_zh": "玄武区长江路302号",
       "address_en": "302 Changjiang Road, Xuanwu District",
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -804,6 +826,7 @@
       "aliases_en": [],
       "address_zh": "鼓楼区汉中路2号金陵饭店金陵楼2层",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -863,9 +886,15 @@
       "name_zh": "明孝陵",
       "name_en": "Ming Xiaoling Mausoleum",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Ming Xiaoling",
+        "Xiaoling Mausoleum",
+        "Xiao Mausoleum of Ming Dynasty",
+        "Xiao Ling"
+      ],
       "address_zh": "石象路7号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -929,6 +958,7 @@
       "aliases_en": [],
       "address_zh": "中山东路321号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -992,9 +1022,12 @@
       "name_zh": "南京古生物博物馆",
       "name_en": "Nanjing Museum of Paleontology",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Nanjing Museum of Palaeontology"
+      ],
       "address_zh": "玄武区北京东路39号",
       "address_en": "39 Beijing East Road, Xuanwu District",
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1061,6 +1094,7 @@
       "aliases_en": [],
       "address_zh": "建邺区江东中路345号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1115,6 +1149,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市雨花台区玉兰路南京南站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1176,6 +1211,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市玄武区龙蟠路111号南京站",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1239,6 +1275,7 @@
       "aliases_en": [],
       "address_zh": "江宁区宁丹大道18号",
       "address_en": "18 Ningdan Avenue, Jiangning District",
+      "address_source": "map",
       "district_zh": "江宁区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1304,6 +1341,7 @@
       "aliases_en": [],
       "address_zh": "江苏省南京市江宁区禄口街道南京禄口国际机场",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1372,6 +1410,7 @@
       "aliases_en": [],
       "address_zh": "玄武区四方城1号明孝陵博物馆内",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1386,8 +1425,7 @@
       "official_url": "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
       "sources": [
         "https://zschina.nanjing.gov.cn/lyzx/202604/t20260430_5833519.html",
-        "https://zschina.nanjing.gov.cn/lyzx/202504/t20250430_5140298.html",
-        "https://zschina.nanjing.gov.cn/lyzx/202509/t20250930_5660552.shtml"
+        "https://zschina.nanjing.gov.cn/lyzx/202504/t20250430_5140298.html"
       ],
       "checked_on": "2026-12-02",
       "confidence": "high",
@@ -1431,6 +1469,7 @@
       "aliases_en": [],
       "address_zh": "南京市北京西路34号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "鼓楼区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1492,6 +1531,7 @@
       "aliases_en": [],
       "address_zh": "玄武区石象路7号明孝陵景区3号门售票处附近",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1553,6 +1593,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山陵商业街6号楼钟山风景名胜区游客中心",
       "address_en": null,
+      "address_source": null,
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1614,6 +1655,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山门大街与陵园路交会处，地铁2号线苜蓿园站1号口",
       "address_en": null,
+      "address_source": null,
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1676,6 +1718,7 @@
       "aliases_en": [],
       "address_zh": "玄武区中山门大街地铁2号线中山陵·下马坊站2号口",
       "address_en": null,
+      "address_source": null,
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1737,6 +1780,7 @@
       "aliases_en": [],
       "address_zh": "秦淮区中山东路378号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "秦淮区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1794,6 +1838,7 @@
       "aliases_en": [],
       "address_zh": "玄武区蒋王庙街289号南京抗日航空烈士纪念馆",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1853,6 +1898,7 @@
       "aliases_en": [],
       "address_zh": "鼓楼区中央路329号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "鼓楼区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1916,10 +1962,13 @@
       "tier": "main",
       "name_zh": "玄武湖景区",
       "name_en": "Xuanwu Lake",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "玄武湖"
+      ],
       "aliases_en": [],
       "address_zh": "玄武区玄武门路1号（玄武门）",
       "address_en": "1 Xuanwumen Road, Xuanwu District",
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1982,6 +2031,7 @@
       "aliases_en": [],
       "address_zh": "雨花路215号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "雨花台区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -2040,10 +2090,17 @@
       "tier": "main",
       "name_zh": "南京总统府景区",
       "name_en": "Presidential Palace, Nanjing",
-      "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_zh": [
+        "南京总统府",
+        "南京總統府"
+      ],
+      "aliases_en": [
+        "Presidential Palace of Nanjing",
+        "Former presidential palace in Nanjing"
+      ],
       "address_zh": "长江路292号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "玄武区",
       "nearest_metro": null,
       "foreigner_signals": {

@@ -1,0 +1,1255 @@
+{
+  "version": "g2c-places.1",
+  "city": "kunming",
+  "places": [
+    {
+      "id": "pl_km_changshui_airport",
+      "city": "kunming",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "昆明长水国际机场",
+      "name_en": "Kunming Changshui International Airport",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "云南省昆明市官渡区大板桥街道长水社区昆明长水国际机场",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://km.ynairport.com/zhjt/5749.jhtml",
+      "sources": [
+        "https://km.ynairport.com/traffic.jhtml",
+        "https://km.ynairport.com/zhjt/5749.jhtml",
+        "https://lc.ynairport.com/notice/6062.jhtml",
+        "https://hc.ynairport.com/news/2026-11-27/4919167.html",
+        "https://zixun.kunming.cn/c/9463591.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "airport",
+      "code": "KMG",
+      "terminals": [
+        {
+          "name": "T1",
+          "note_zh": null,
+          "note_en": null
+        },
+        {
+          "name": "S1",
+          "note_zh": null,
+          "note_en": null
+        }
+      ],
+      "to_city_zh": [
+        "在机场中心站乘坐地铁6号线，可到塘子巷及市区换乘站。",
+        "也可跟随航站楼的空港快线指引，选到市区目的地的当日班线。"
+      ],
+      "to_city_en": [
+        "Take Metro Line 6 from Airport Center to Tangzixiang or an earlier interchange.",
+        "For a coach into town, follow the airport express bus signs and check the current route list."
+      ],
+      "foreigner_tips_zh": [
+        "S1 是与 T1 相连体系中的国内卫星厅。国内航班以电子登机牌或现场显示的登机口为准。",
+        "去铁路站时先核对票面写「昆明」还是「昆明南」，这两个站在不同区域。"
+      ],
+      "foreigner_tips_en": [
+        "S1 is the domestic satellite concourse serving T1. Follow the gate on your boarding pass or the airport screens.",
+        "Check whether your rail ticket says Kunming or Kunming South before choosing a transfer. The stations are in different parts of the city."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 25.099565,
+          "lng": 102.935835
+        },
+        "amap_id": "B03670W002",
+        "amap_name": "昆明长水国际机场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "机场自营交通页及高德 exact 同为昆明长水国际机场，官方地铁6号线已运营。"
+      }
+    },
+    {
+      "id": "pl_km_cuihu",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "翠湖公园",
+      "name_en": "Green Lake Park",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "云南省昆明市五华区翠湖南路翠湖公园",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "五华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://en.www.km.gov.cn/2021-09/24/c_663299.htm",
+        "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf",
+        "https://zixun.kunming.cn/c/9421321.shtml?areaId=2597"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "park",
+      "hours_zh": "12月至次年3月06:00–23:00，4–11月06:00至次日00:00。遇活动以园方公告为准。",
+      "hours_source": "https://zixun.kunming.cn/c/9421321.shtml?areaId=2597",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "城市小湖有沿岸柳树和跨水步道",
+      "intro_short_en": "Willows and causeways frame a small lake in the city",
+      "intro_long_zh": "城市小湖有沿岸柳树和跨水步道。可以选一段环湖散步，再去附近讲武堂。湖中游览项目与公共步道的安排分开看。",
+      "intro_long_en": "Willows and causeways frame a small lake in the city. Take a short lake walk before visiting the nearby military academy museum. Check separately for any activities on the water.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.048416,
+          "lng": 102.703621
+        },
+        "amap_id": "B0367065BF",
+        "amap_name": "翠湖公园",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "昆明市英文游览指南确认翠湖公园，高德 exact 对应翠湖南路同名公园。 昆明信息港刊载翠湖公园2025年11月署名公告，给出逐年生效的冬夏时段，替代旧英文页的时间。"
+      }
+    },
+    {
+      "id": "pl_km_dianchi_bianshang",
+      "city": "kunming",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "滇池边上·臻萃云南菜",
+      "name_en": "Dianchi Bianshang Yunnan Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "滇池路1505号滇池高尔夫球会二、三楼",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "西山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html",
+          "https://m.kunming.cn/news/c/2026-02-05/14016276.shtml"
+        ]
+      },
+      "official_url": "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html",
+      "sources": [
+        "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html",
+        "https://m.kunming.cn/news/c/2026-02-05/14016276.shtml"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在滇池路的餐厅尝云南菜和菌蔬",
+      "intro_short_en": "Try Yunnan cooking and mushroom dishes on Dianchi Road",
+      "intro_long_zh": "在滇池路的餐厅尝云南菜和菌蔬。餐厅在滇池高尔夫球会楼上，时令菜和配料可以到店问清。",
+      "intro_long_en": "Try Yunnan cooking and mushroom dishes on Dianchi Road. The restaurant is upstairs at the Dianchi golf clubhouse. Ask the staff which seasonal dishes are available.",
+      "cuisine_zh": "云南菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.963047,
+          "lng": 102.670947
+        },
+        "amap_id": "B0LROCX82K",
+        "amap_name": "滇池边上·臻萃云南菜",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "省商务厅列旅客品鉴餐厅及滇池路1505号，高德 exact 指同名餐厅、含楼层。未沿用活动菜单的素食标签。"
+      }
+    },
+    {
+      "id": "pl_km_dounan_flower_market",
+      "city": "kunming",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "斗南花卉市场",
+      "name_en": "Dounan Flower Market",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "呈贡区金桂街76号",
+      "address_en": null,
+      "address_source": "map",
+      "district_zh": "呈贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.kunming.cn/news/c/2026-10-04/14077867.shtml"
+        ]
+      },
+      "official_url": "https://swt.yn.gov.cn/swxx/202608/t20260810_3733343.html",
+      "sources": [
+        "https://swt.yn.gov.cn/swxx/202608/t20260810_3733343.html",
+        "https://m.kunming.cn/news/c/2026-04-07/14031837.shtml",
+        "https://www.kunming.cn/news/c/2026-10-04/14077867.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "market",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到斗南的花档看鲜切花和永生花。",
+      "intro_short_en": "Browse fresh cut flowers and preserved flowers at Dounan.",
+      "intro_long_zh": "从地铁4号线金桂街站B口出，步行到花市。可在摊位比一比花材与包装，赶行程时挑好携带的小件。",
+      "intro_long_en": "Take Exit B at Jingui Street station on Metro Line 4. Compare the flowers and packaging at the stalls, or pick a small gift to carry easily.",
+      "location": {
+        "gcj02": {
+          "lat": 24.902676,
+          "lng": 102.788064
+        },
+        "amap_id": "B0FFGF6XB3",
+        "amap_name": "斗南花卉市场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "云南商务厅、农业农村厅均确认市场面向散客零售；近期到访资料的地铁B口与高德 exact 金桂街76号一致。 省农业农村厅及省商务厅证实可访的零售花市。批发交易、拍卖、零售各区分别营业，未将全天交易套用于各零售摊位。2026-12-03 删去没有直接出处的干花和花艺礼物。"
+      }
+    },
+    {
+      "id": "pl_km_exp_km_nanqiang_night_walk",
+      "city": "kunming",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "南强街巷夜间饮食文化体验",
+      "name_en": "Nanqiang Lanes Evening Food Culture Walk",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "云南省昆明市五华区南强街60号南强街巷夜市",
+      "address_en": null,
+      "address_source": "map",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://swt.yn.gov.cn/swxx/202605/t20260522_3218104.html"
+        ]
+      },
+      "official_url": "https://swt.yn.gov.cn/swxx/202608/t20260807_3732771.html",
+      "sources": [
+        "https://swt.yn.gov.cn/swxx/202605/t20260522_3218104.html",
+        "https://swt.yn.gov.cn/swxx/202608/t20260807_3732771.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "food_tour",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "傍晚走进南强街巷，沿街挑云南小吃。",
+      "intro_short_en": "Walk through Nanqiang at dusk and pick a Yunnan snack.",
+      "intro_long_zh": "从南强街夜市一侧入街，沿街找不同地区的小吃，穿过老巷再选一家坐下。店铺与演艺时段以当天为准。",
+      "intro_long_en": "Enter from the Nanqiang night market and browse snacks from across Yunnan. Check the hours of shops or performances on the day.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.034853,
+          "lng": 102.713392
+        },
+        "amap_id": "B0HB24TY18",
+        "amap_name": "南强夜市(南强步行街店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "云南商务厅确认五华南强街巷为持续运营的夜间文旅街区，高德 weak 对应南强街60号同街区夜市。"
+      }
+    },
+    {
+      "id": "pl_km_exp_km_wutong_silver_craft",
+      "city": "kunming",
+      "category": "experience",
+      "tier": "main",
+      "name_zh": "官渡乌铜走银传习馆",
+      "name_en": "Silver Inlay at the Guandu Craft Centre",
+      "aliases_zh": [
+        "官渡古镇-乌铜走银传习馆"
+      ],
+      "aliases_en": [],
+      "address_zh": "官渡区云秀路官渡古镇E-3区1栋3号",
+      "address_en": "No. 3, Building 1, Zone E-3, Guandu Old Town, Yunxiu Road",
+      "address_source": "official",
+      "district_zh": "官渡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html"
+        ]
+      },
+      "official_url": "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
+      "sources": [
+        "https://www.ynxc.gov.cn/html/2026/whxdfocus_0521/3034082.html",
+        "https://www.ynxc.gov.cn/html/2025/whxdfocus_0416/3022943.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "craft",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到官渡古镇看银纹怎样嵌入深色铜器。",
+      "intro_short_en": "See how artisans inlay silver patterns into dark copper in Guandu.",
+      "intro_long_zh": "传习馆在官渡古镇内。可看乌铜走银器物，留意花纹如何嵌入铜底；若想观摩现场工序或体验，先问馆方当日安排。",
+      "intro_long_en": "Look for the silver lines against the dark copper in the Guandu workshop. Ask what demonstrations or hands-on activities are available that day.",
+      "booking": null,
+      "booking_channel_zh": null,
+      "duration_minutes": null,
+      "language_support": null,
+      "price_cny": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.954718,
+          "lng": 102.756418
+        },
+        "amap_id": "B0FFHI09W4",
+        "amap_name": "官渡古镇-乌铜走银传习馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。云南省委宣传部门2026年介绍官渡传习馆在云秀路古镇1幢3号，并介绍现存工艺、展陈和研学；高德 B0FFHI09W4 同名同1栋3号。当前散客课程与语言未填。2026-12-03 去掉已 404 的来源页。"
+      }
+    },
+    {
+      "id": "pl_km_jiangwutang",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云南陆军讲武堂历史博物馆",
+      "name_en": "Yunnan Military Academy Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "五华区翠湖西路22号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "五华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.yunnanmilitaryacademymuseum.com/",
+      "sources": [
+        "https://www.yunnanmilitaryacademymuseum.com/",
+        "https://www.yunnanmilitaryacademymuseum.com/intro/open_time",
+        "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "展厅 09:00–16:35；旧址 09:00–17:10，16:30 停止进入旧址；周一闭馆，法定节假日除外。",
+      "hours_source": "https://www.yunnanmilitaryacademymuseum.com/intro/open_time",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "在翠湖边看老校舍与讲武堂历史展陈。",
+      "intro_short_en": "See the historic school buildings and museum exhibits beside Green Lake.",
+      "intro_long_zh": "从翠湖西路22号进馆，沿院落看旧校舍和历史展陈。可把这站安排在翠湖散步前后，开馆和登记以馆方公告为准。",
+      "intro_long_en": "Enter at 22 Cuihu West Road to see the courtyard, former school buildings and historical exhibits. Check museum notices before a walk around Green Lake.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.047875,
+          "lng": 102.700647
+        },
+        "amap_id": "B0367018F9",
+        "amap_name": "云南陆军讲武堂历史博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "馆方确认翠湖西路22号及公众参观安排，云南地名文化资料确认同一旧址，高德精确为博物馆而非周边机构。"
+      }
+    },
+    {
+      "id": "pl_km_kunming_bowuguan",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "昆明市博物馆",
+      "name_en": "Kunming Museum",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Kunming City Museum"
+      ],
+      "address_zh": "昆明市拓东路93号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.kmmuseum.com/",
+      "sources": [
+        "https://kmmuseum.com/wap/zl_info.asp?id=21",
+        "https://m.kmmuseum.com/yu.asp"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "官网显示个人免预约，团体提前预约。",
+      "subcategory": "museum",
+      "hours_zh": "周二至周日 09:00–17:00，16:30 停止入馆；周一闭馆，法定节假日除外。",
+      "hours_source": "https://kmmuseum.com/wap/zl_info.asp?id=21",
+      "ticket": {
+        "booking": "none",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "用考古与文物展讲昆明地方史",
+      "intro_short_en": "Archaeology and objects trace the history of Kunming",
+      "intro_long_zh": "用考古与文物展讲昆明地方史。这里和云南省博物馆是不同场馆，出发前核对地址和想看的展厅。",
+      "intro_long_en": "Archaeology and objects trace the history of Kunming. Check the city museum's address and exhibition list before leaving.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.032498,
+          "lng": 102.728465
+        },
+        "amap_id": "B036700007",
+        "amap_name": "昆明市博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "昆明市博物馆中英文官网和高德 exact 同为拓东路93号。官网会公布临时开放调整。"
+      }
+    },
+    {
+      "id": "pl_km_kunming_railway",
+      "city": "kunming",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "昆明站",
+      "name_en": "Kunming Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "云南省昆明市官渡区北京路1号昆明站",
+      "address_en": null,
+      "address_source": "map",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.12306.cn/mormhweb/czyd_2143/yn/km/201001/t20100128_1643.html",
+      "sources": [
+        "https://www.12306.cn/mormhweb/czyd_2143/yn/km/201001/t20100128_1643.html",
+        "https://zixun.kunming.cn/c/9470900.shtml",
+        "https://www.kunming.cn/news/c/2026-10-27/14082786.shtml",
+        "https://m.kunming.cn/news/c/2023-08-31/13751371.shtml",
+        "https://km.ynairport.com/zhjt/5749.jhtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "需乘地铁时，按站区指引前往1号线昆明火车站，留意施工围挡和现场通道变化。",
+        "从昆明站去长水机场，可经塘子巷转乘6号线，查看地铁线路方向。"
+      ],
+      "to_city_en": [
+        "Follow the current station signs to Metro Line 1. Construction can change the walking route.",
+        "For Changshui Airport, transfer to Line 6 at Tangzixiang and check the direction before boarding."
+      ],
+      "foreigner_tips_zh": [
+        "火车票上写「昆明」时请去昆明站。不要把它和地铁「火车北站」或铁路「昆明南站」混淆。",
+        "验票时备好订这张票用的护照。"
+      ],
+      "foreigner_tips_en": [
+        "‘Kunming’ on a rail ticket means this station. The North Railway Station metro stop and Kunming South are separate places.",
+        "Bring the passport you used to buy this ticket for the station check."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 25.015257,
+          "lng": 102.722277
+        },
+        "amap_id": "B036705IZ2",
+        "amap_name": "昆明站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "铁路12306的昆明站与高德 exact 对应北京路客运站，区分昆明南站。"
+      }
+    },
+    {
+      "id": "pl_km_kunming_south_railway",
+      "city": "kunming",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "昆明南站",
+      "name_en": "Kunming South Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "云南省昆明市呈贡区联大街328号昆明南站",
+      "address_en": null,
+      "address_source": "map",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://www.kunming.cn/news/c/2024-03-27/13820694.shtml",
+      "sources": [
+        "https://www.kunming.cn/news/c/2024-03-27/13820694.shtml",
+        "https://zixun.kunming.cn/c/9463591.shtml",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "按换乘指引转昆明地铁1号线或4号线，进城前看列车方向。",
+        "要去长水机场，可搭4号线至菊华站，换乘6号线去机场中心站。"
+      ],
+      "to_city_en": [
+        "Follow the transfer signs for Kunming Metro Line 1 or 4. Check the destination before heading downtown.",
+        "For the airport, take Line 4 to Juhua and change to Line 6 for Airport Center."
+      ],
+      "foreigner_tips_zh": [
+        "昆明南站位于呈贡，预约接送时请写全站名。",
+        "换乘另一趟铁路班次时，先确认仍在昆明南站出发，并准备购票使用的护照。"
+      ],
+      "foreigner_tips_en": [
+        "Kunming South is in Chenggong. Give the full station name when arranging a pickup.",
+        "Check that your onward train also leaves from Kunming South and have your booking passport ready."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 24.869978,
+          "lng": 102.86087
+        },
+        "amap_id": "B0FFGCHXOL",
+        "amap_name": "昆明南站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "昆明客运接驳公开指引及高德 exact 均为呈贡昆明南客运站，真实 POI 在联大街。"
+      }
+    },
+    {
+      "id": "pl_km_mixc_kunming_shops",
+      "city": "kunming",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "昆明万象城",
+      "name_en": "Kunming MixC",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "官渡区环城南路1号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "官渡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.kunming.cn/news/c/2026-08-05/14064080.shtml"
+        ]
+      },
+      "official_url": "https://swt.yn.gov.cn/swxx/202608/t20260807_3732771.html",
+      "sources": [
+        "https://swt.yn.gov.cn/swxx/202608/t20260807_3732771.html",
+        "https://www.kunming.cn/news/c/2026-08-05/14064080.shtml",
+        "https://www.kunming.cn/news/c/2026-01-04/14007624.shtml",
+        "https://www.kunming.cn/news/c/2023-12-22/13791222.shtml",
+        "https://penang.china-consulate.gov.cn/chn/zytz/202607/P020260721565215173223.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "雨天可在岔街站旁的万象城逛店和用餐。",
+      "intro_short_en": "Shop or eat indoors at MixC by Chajie metro station.",
+      "intro_long_zh": "从岔街站出来，到环城南路1号的万象城。这里适合把购物、用餐和休息安排在一个室内地点。",
+      "intro_long_en": "Use Chajie metro station for the mall at 1 Huancheng South Road. It works as a single indoor stop for shops, food and a break.",
+      "location": {
+        "gcj02": {
+          "lat": 25.029411,
+          "lng": 102.733956
+        },
+        "amap_id": "B0FFIWJR1V",
+        "amap_name": "昆明万象城",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "云南商务厅公布正在营运的昆明万象城，入境消费指南收录同一商场。真实高德 exact 返回环城南路1号主商场而非停车场。 省商务厅资料核到商场，未核得可用的营运方营业时间。"
+      }
+    },
+    {
+      "id": "pl_km_service_09f089d61613",
+      "city": "kunming",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "中国银行昆明市大学城支行",
+      "name_en": "Bank of China Kunming University Town Branch",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "呈贡雨花毓秀小区商业广场C幢105至107、112至113号商铺",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "呈贡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+        ]
+      },
+      "official_url": "https://www.bankofchina.com/sourcedb/operations2021/406/810/811/index_124_3.htm",
+      "sources": [
+        "https://www.bankofchina.com/sourcedb/operations2021/406/810/811/index_124_3.htm",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_758.html",
+        "https://www.boc.cn/ebanking/service/cs1/202404/t20240403_24845717.html",
+        "https://www.boc.cn/pbservice/pb4/200806/t20080626_765.html"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": "网点名录列为正常营业。临柜携带本人护照等有效身份证件。可办币种、现钞办理情况及柜台时间以该网点公告为准。",
+      "subcategory": "exchange",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到呈贡雨花毓秀商业广场C幢找柜台。",
+      "intro_short_en": "Find the branch in Block C of the Yuhua Yuxiu commercial plaza.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "个人外币现钞柜台兑换，币种向网点先查。",
+      "needs_passport": true,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.849991,
+          "lng": 102.851332
+        },
+        "amap_id": "B03670VU00",
+        "amap_name": "中国银行(昆明市大学城支行)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "中行正常营业名录与高德 exact 都是雨花毓秀商业广场C幢的同一支行，银行现钞指南注明外宾持护照可办理。"
+      }
+    },
+    {
+      "id": "pl_km_service_e147618a56a5",
+      "city": "kunming",
+      "category": "service",
+      "tier": "main",
+      "name_zh": "通济隆外币兑换（长水国际机场到达店）",
+      "name_en": "Travelex at Kunming Airport International Arrivals",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "昆明长水国际机场B1国际到达口旁B1A013铺",
+      "address_en": "Shop B1A013, B1 International Arrivals, Kunming Changshui International Airport",
+      "address_source": null,
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "english_service": null,
+        "foreign_cards": null,
+        "evidence": []
+      },
+      "official_url": "https://www.travelex.com.cn/stores/",
+      "sources": [
+        "https://www.travelex.com.cn/stores/",
+        "https://km.ynairport.com/passenger06.jhtml",
+        "https://www.safe.gov.cn/yunnan/2026/0121/1491.html"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "high",
+      "notes": "营业时段及币种以当天柜台为准。",
+      "subcategory": "exchange",
+      "hours_zh": "06:00–24:00",
+      "hours_source": "https://www.travelex.com.cn/stores/",
+      "intro_short_zh": "在长水机场 B1 国际到达口旁的通济隆换人民币。",
+      "intro_short_en": "Exchange cash for RMB at Travelex by international arrivals on B1.",
+      "intro_long_zh": null,
+      "intro_long_en": null,
+      "services_zh": "在官方公布的点位兑换外币现钞。",
+      "needs_passport": null,
+      "english_support": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.095285,
+          "lng": 102.928828
+        },
+        "amap_id": "B0FFKTYOU0",
+        "amap_name": "Travelex通济隆外币兑换(长水国际机场到达店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "国家外汇管理局云南省分局2026年9月名录和运营商官网均确认B1A013，机场指南列迎客大厅东侧国际到达口，高德B0FFKTYOU0同店同位置。运营商列营业06:00–24:00。"
+      }
+    },
+    {
+      "id": "pl_km_shilin_west_railway",
+      "city": "kunming",
+      "category": "hub",
+      "tier": "main",
+      "name_zh": "石林西站",
+      "name_en": "Shilin West Railway Station",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "石林彝族自治县板桥街道石林西站",
+      "address_en": null,
+      "address_source": null,
+      "district_zh": "石林彝族自治县",
+      "nearest_metro": null,
+      "foreigner_signals": null,
+      "official_url": "https://zhuanti.mct.gov.cn/xcszbwg2022/yunnan/detail/1993.html",
+      "sources": [
+        "https://zhuanti.mct.gov.cn/xcszbwg2022/yunnan/detail/1993.html",
+        "https://www.12306.cn/en/faq.html?item=1"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "high",
+      "notes": null,
+      "hub_type": "rail",
+      "code": null,
+      "terminals": null,
+      "to_city_zh": [
+        "下高铁后去石林风景区还需走公路。出站先看公交信息，再选择公交或出租车。"
+      ],
+      "to_city_en": [
+        "The Stone Forest Scenic Area is a road transfer from the station. Check local bus signs or take a taxi."
+      ],
+      "foreigner_tips_zh": [
+        "从昆明去石林时请查车票是否写「石林西」，并为到景区的公路接驳留出时间。",
+        "铁路进站和验票使用与购票相同的护照。"
+      ],
+      "foreigner_tips_en": [
+        "Check for ‘Shilin West’ on your rail ticket and allow time for the road transfer to the Stone Forest.",
+        "Use the same passport at the station that you used to buy the rail ticket."
+      ],
+      "location": {
+        "gcj02": {
+          "lat": 24.657319,
+          "lng": 103.243098
+        },
+        "amap_id": "B0FFHIANH5",
+        "amap_name": "石林西站",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "文旅部官方线路给出昆明南至石林西及出站后的公路接驳，高德 exact 指石林西客站。未沿用待核的公交线路号。"
+      }
+    },
+    {
+      "id": "pl_km_spring_city66_mall",
+      "city": "kunming",
+      "category": "shopping",
+      "tier": "main",
+      "name_zh": "昆明恒隆广场",
+      "name_en": "Spring City 66",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "盘龙区东风东路21–23号恒隆广场购物商场",
+      "address_en": "21–23 East Dongfeng Road, Panlong District, Kunming",
+      "address_source": "official",
+      "district_zh": "盘龙区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://www.hanglung.com/en-us/properties/mainland-properties/kunming/springcity-66"
+        ]
+      },
+      "official_url": "https://www.hanglung.com/zh-hk/properties/mainland-properties/kunming/springcity-66",
+      "sources": [
+        "https://www.hanglung.com/zh-hk/properties/mainland-properties/kunming/springcity-66",
+        "https://www.hanglung.com/en-us/properties/mainland-properties/kunming/springcity-66",
+        "https://www.hanglung.com/zh-cn/group/media/connections/our-stories/corporate/2017/201806_sc66"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "mall",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "到东风东路的恒隆商场逛店和吃饭",
+      "intro_short_en": "Shop and eat at Spring City 66 on East Dongfeng Road",
+      "intro_long_zh": "到东风东路的恒隆商场逛店和吃饭。进场后跟商场标识去零售和餐饮楼层。",
+      "intro_long_en": "Shop and eat at Spring City 66 on East Dongfeng Road. Follow the mall signs to the retail and dining floors.",
+      "location": {
+        "gcj02": {
+          "lat": 25.036892,
+          "lng": 102.721608
+        },
+        "amap_id": "B036711081",
+        "amap_name": "昆明恒隆广场",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "商场运营方列东风东路21–23号的购物商场及地铁衔接，高德 exact 标23号，选择商场而非办公楼。 运营方页面列写字楼联系时间，未核得购物中心整体营业时间。2026-12-03 删去没有出处的广场位置与地铁站名。"
+      }
+    },
+    {
+      "id": "pl_km_xiangyun_courtyard",
+      "city": "kunming",
+      "category": "food",
+      "tier": "main",
+      "name_zh": "祥云荟馆庭院餐厅",
+      "name_en": "Xiangyun Courtyard Restaurant",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "祥云街43号附2号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "五华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": [
+          "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html",
+          "https://m.kunming.cn/news/c/2026-02-05/14016276.shtml"
+        ]
+      },
+      "official_url": "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html",
+      "sources": [
+        "https://swt.yn.gov.cn/gzdt/gzdt/202602/t20260209_3217848.html",
+        "https://m.kunming.cn/news/c/2026-02-05/14016276.shtml"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "local_cuisine",
+      "hours_zh": null,
+      "hours_source": null,
+      "intro_short_zh": "在祥云街的老院子里分尝几道滇菜",
+      "intro_short_en": "Share Yunnan dishes in an old Xiangyun Street courtyard",
+      "intro_long_zh": "在祥云街的老院子里分尝几道滇菜。点餐时可问当天有没有薄荷洋芋。",
+      "intro_long_en": "Share Yunnan dishes in an old Xiangyun Street courtyard. Ask whether mint potatoes are on the menu when you visit.",
+      "cuisine_zh": "云南菜",
+      "price_per_person_cny": null,
+      "english_menu": null,
+      "halal": null,
+      "vegetarian_friendly": null,
+      "reservation_needed": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.036066,
+          "lng": 102.712643
+        },
+        "amap_id": "B036706J6M",
+        "amap_name": "祥云荟馆庭院餐厅(祥云街店)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "省商务厅与高德 close 对应祥云街43号附2号同一庭院餐厅。活动菜单是历史资料，去掉素食馆标签。2026-12-03 删去没有出处的步行说法。"
+      }
+    },
+    {
+      "id": "pl_km_yunnan_bowuguan",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云南省博物馆",
+      "name_en": "Yunnan Provincial Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "昆明市官渡区广福路6393号",
+      "address_en": null,
+      "address_source": "map",
+      "district_zh": "官渡区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ynmuseum.org/",
+      "sources": [
+        "https://www.ynmuseum.org/",
+        "https://www.yn12377.cn/c/2025-07-29/673726.shtml",
+        "https://www.ynmuseum.org/newslist/service.htm"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–17:00（16:30停止入馆），周一闭馆；节假日看馆方公告。",
+      "hours_source": "https://www.ynmuseum.org/newslist/service.htm",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": 0,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "个人：云南省博物馆微信公众号回复「预约」；团队：馆方电话0871-67286223。",
+        "booking_url": "https://www.ynmuseum.org/newslist/service.htm"
+      },
+      "intro_short_zh": "通过古滇器物和展览认识云南历史",
+      "intro_short_en": "Artifacts from ancient Dian and other galleries introduce Yunnan history",
+      "intro_long_zh": "可从古滇青铜器看起，再选感兴趣的地域专题。个人参观先在云南省博物馆微信公众号查询预约，团队联系馆方。",
+      "intro_long_en": "Start with bronzes from the ancient Dian kingdom, then choose a regional gallery. Use the museum’s official WeChat account for individual reservations. Groups should contact the museum.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.949455,
+          "lng": 102.753517
+        },
+        "amap_id": "B03670312C",
+        "amap_name": "云南省博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。馆方当前服务页明确个人预约从官微进入、团队电话联系，节假日开放查当期公告。替换泛化的第三方预约指引；高德广福路6393号不变。"
+      }
+    },
+    {
+      "id": "pl_km_yunnan_meishu",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云南美术馆",
+      "name_en": "Yunnan Art Museum",
+      "aliases_zh": [
+        "云南美术馆（云南画院）"
+      ],
+      "aliases_en": [],
+      "address_zh": "五华区五一路118号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": "五华区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ynmsg.cn/",
+      "sources": [
+        "https://www.ynmsg.cn/",
+        "https://www.ynmsg.cn/xwgg/gg/"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:30–21:30，21:00停止入场。周一闭馆，法定节假日另看公告。",
+      "hours_source": "https://www.ynmsg.cn/xwgg/gg/",
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "到五一路的云南美术馆看在地艺术展览。",
+      "intro_short_en": "See exhibitions of Yunnan artists at the art museum on Wuyi Road.",
+      "intro_long_zh": "从五一路118号入馆，按馆方展讯安排在一楼圆厅和楼上展厅的参观顺序。临时展览随档期更新。",
+      "intro_long_en": "Enter at 118 Wuyi Road. Check the museum’s exhibition listings for the round hall and galleries upstairs, since temporary shows change.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 25.037301,
+          "lng": 102.703961
+        },
+        "amap_id": "B0FFFOC1U8",
+        "amap_name": "云南美术馆(五一路)",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "云南美术馆官网给出五一路118号及当前展览，真实高德命中同一场馆和门牌。 馆方带有2026年11月开放调整公告的资讯页页脚公开常规延时时段，单展厅可因布展另行关闭。"
+      }
+    },
+    {
+      "id": "pl_km_yunnan_minzu_bowuguan",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云南民族博物馆",
+      "name_en": "Yunnan Nationalities Museum",
+      "aliases_zh": [],
+      "aliases_en": [],
+      "address_zh": "西山区滇池路1503号",
+      "address_en": "1503 Dianchi Road, Xishan District",
+      "address_source": "official",
+      "district_zh": "西山区",
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": "https://www.ynnmuseum.cn/",
+      "sources": [
+        "https://www.ynnmuseum.cn/",
+        "https://en.www.km.gov.cn/2021-09/26/c_663801.htm"
+      ],
+      "checked_on": "2026-12-03",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "museum",
+      "hours_zh": "周二至周日09:00–16:30，周一闭馆。",
+      "hours_source": "https://www.ynnmuseum.cn/",
+      "ticket": {
+        "booking": "required",
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": [
+          1
+        ],
+        "booking_channel_zh": "“云南民族博物馆”官方公众号菜单【预约】，凭预约二维码入馆。",
+        "booking_url": "https://www.ynnmuseum.cn/"
+      },
+      "intro_short_zh": "在滇池边看云南各地的服饰、织具与乐器。",
+      "intro_short_en": "See clothing, weaving tools and instruments from around Yunnan.",
+      "intro_long_zh": "在滇池路的主馆看云南各民族的服饰、纺织工具和乐器。参观前在博物馆官方公众号预约，凭预约二维码入馆；特展规则另查。",
+      "intro_long_en": "Visit the main museum for collections of dress, textiles and musical instruments. Book through the museum’s official WeChat account and show the booking QR code at the door. Special exhibitions may differ.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.965068,
+          "lng": 102.6692
+        },
+        "amap_id": "B036703129",
+        "amap_name": "云南民族博物馆",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-03",
+        "note": "2026-12-03 补核。云南民族博物馆官网列公众常设展览、散客凭有效证件领票，高德 B036703129 同名、滇池路1503号。此条只指公共主馆，东侧馆另行限制的临展未收。2026-12-03 官网现写须公众号预约、凭二维码入馆；改掉“凭证件领票”，补开放时间。"
+      }
+    },
+    {
+      "id": "pl_km_yunnan_minzucun",
+      "city": "kunming",
+      "category": "attraction",
+      "tier": "main",
+      "name_zh": "云南民族村",
+      "name_en": "Yunnan Nationalities Village",
+      "aliases_zh": [],
+      "aliases_en": [
+        "Yunnan Ethnic Village"
+      ],
+      "address_zh": "云南省昆明市西山区滇池路1310号",
+      "address_en": null,
+      "address_source": "official",
+      "district_zh": null,
+      "nearest_metro": null,
+      "foreigner_signals": {
+        "english_signage": null,
+        "foreign_cards": null,
+        "english_service": null,
+        "evidence": []
+      },
+      "official_url": null,
+      "sources": [
+        "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf",
+        "https://en.www.km.gov.cn/2023-06/19/c_896299.htm",
+        "https://www.highspeed.mtr.com.hk/res/pdf/Attraction-Guide-Kunming_sc.pdf"
+      ],
+      "checked_on": "2026-12-02",
+      "confidence": "medium",
+      "notes": null,
+      "subcategory": "experience",
+      "hours_zh": null,
+      "hours_source": null,
+      "ticket": {
+        "booking": null,
+        "passport_required": null,
+        "price_cny": null,
+        "closed_weekdays": null,
+        "booking_channel_zh": null,
+        "booking_url": null
+      },
+      "intro_short_zh": "滇池边以建筑和活动介绍多种地方文化",
+      "intro_short_en": "Buildings and activities introduce different communities near Dianchi Lake",
+      "intro_long_zh": "滇池边以建筑和活动介绍多种地方文化。可按当日场次选体验，把园区步行线路与演出时间搭配好。",
+      "intro_long_en": "Buildings and activities introduce different communities near Dianchi Lake. Use the day's program to plan shows or activities alongside the walking route.",
+      "visit_minutes": null,
+      "best_time_zh": null,
+      "location": {
+        "gcj02": {
+          "lat": 24.96606,
+          "lng": 102.660893
+        },
+        "amap_id": "B036706Y83",
+        "amap_name": "云南民族村",
+        "method": "amap-poi-search",
+        "geocoded_on": "2026-12-02"
+      },
+      "rank": null,
+      "review": {
+        "status": "approved",
+        "reviewer": "codex-ai",
+        "reviewed_on": "2026-12-02",
+        "note": "省文旅资料、铁路运营方到访指南和高德 exact 对应滇池路1310号云南民族村。 区分运营方日间和夜间票制，未公开核得适用于每个日期和场次的统一时段。"
+      }
+    }
+  ]
+}
