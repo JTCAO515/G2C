@@ -145,6 +145,22 @@ import Testing
         #expect(json["undo"] == nil, "no undo left, no key written")
     }
 
+    @Test func aKeptUndoThatCannotBeReadCostsOnlyTheUndo() throws {
+        let (store, directory) = switched()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent(LioTripCanvasStore.fileName)
+        for broken: Any in [["tripID": "trip-1"], [["tripID": "trip-1", "canvas": "nope"]]] {
+            var json = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+            json["undo"] = broken
+            try JSONSerialization.data(withJSONObject: json).write(to: file)
+            let entry = try store.entry(for: "trip-1")
+            #expect(entry.canvas?.sourceVersion == 2 && entry.undo == nil, "the canvas still reads")
+            LioTripCanvasModel(plan: plan(2), store: store).remove("b")
+            #expect(try !FileManager.default.fileExists(atPath: directory.appendingPathComponent(LioTripCanvasStore.damagedCopyNames[0]).path),
+                    "not counted as a damaged file")
+        }
+    }
+
     @Test func theWordsSayWhatHappensInBothLanguages() {
         #expect(LioTripCanvasNewerCopy.title(.chinese) == "Lio 更新了这趟行程" && LioTripCanvasNewerCopy.take(.english) == "Use the new version")
         #expect(LioTripCanvasNewerCopy.keep(.chinese) == "保留我的" && LioTripCanvasNewerCopy.detail(.chinese).contains("可以撤销"))

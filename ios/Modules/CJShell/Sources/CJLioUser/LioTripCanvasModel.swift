@@ -50,7 +50,8 @@ enum LioTripCanvasFeature {
         init(from decoder: Decoder) throws { value = try? Value(from: decoder) }
     }
     private struct ArchiveRead: Decodable {
-        let version: Int; let canvases: [Lenient<LioTripCanvas>]; let undo: [Lenient<Undo>]?
+        // The undo list is read leniently as a whole too: a kept undo of the wrong shape costs only the undo.
+        let version: Int; let canvases: [Lenient<LioTripCanvas>]; let undo: Lenient<[Lenient<Undo>]>?
     }
 
     /// A missing or damaged file reads as no canvases (the traveller starts again from the saved plan); a file this
@@ -75,7 +76,7 @@ enum LioTripCanvasFeature {
         let decoded = archive.canvases.compactMap(\.value)
         let usable = decoded.filter(\.isValid)
         let trips = Set(usable.map(\.tripID))
-        let undo = (archive.undo ?? []).compactMap(\.value).filter {
+        let undo = (archive.undo?.value ?? []).compactMap(\.value).filter {
             trips.contains($0.tripID) && $0.canvas.tripID == $0.tripID && $0.canvas.isValid
         }
         return (usable, undo, usable.count != archive.canvases.count)
