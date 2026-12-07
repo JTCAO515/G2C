@@ -83,7 +83,7 @@
 
 `deploy/hk/demo_schema.upgrade` 要求镜像的迁移正好是 `1..target`，库里是 `1..target-1`。所以**一个镜像只能带一个新迁移**，每升一级就单独发一次。
 
-- `step-release-program.py`：每次发布填好 `SOURCE`、`OLD`、`OLD_OPERATOR`、`FROM`、`TARGET`、`ADDED_COLUMNS`，按红线送审后使用。它在香港运行。
+- `step-release-program.py`：schema 发布程序，在香港运行，按红线送审后使用。现为第十六步版本：62 → 63，迁移 0063_formal_signin。每次发布要在程序里填好 `FROM`、`TARGET`、`ADDED_COLUMNS` 和本次迁移的预期。从 63 版起，`SOURCE`、`OLD`、`OLD_OPERATOR` 改由 gate 的 `source`、`previous_source`、`previous_operator_source` 给出：每个都必须是 40 位小写十六进制，新源不能等于后两个；每个镜像仍按 id 和 revision 标签核对。preflight 会把这三个值打印出来，执行人要和执行单逐字核对。
 - 不带 `--apply` 是只读 preflight，期望输出 `STEPnn_PREFLIGHT_PASS`。
 - 带 `--apply` 才切换，期望输出 `STEPnn_CUTOVER_PASS`，同样不能重跑。
 - `step-gate.sh` 和 `step-ledger.sh` 是 gate 和账本锚点的模板，每次发布要改目录名和镜像 ID。
