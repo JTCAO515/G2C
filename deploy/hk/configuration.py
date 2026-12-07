@@ -78,7 +78,10 @@ LIO_SWITCHES=frozenset({
     # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_TARGETED_MAX',
     # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
-    'CJ_LIO_FACT_BLOCKS'})
+    'CJ_LIO_FACT_BLOCKS',
+    # #2229 / #1729 c-1 (#2462): skip the planning-intake model call for surely-generic questions (worker; account
+    # list in the _SUBJECTS_JSON; the _LATER sub-switch only acts while the account switch is on). Registered only.
+    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
