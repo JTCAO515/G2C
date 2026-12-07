@@ -9,13 +9,15 @@ from cj_message import lio_prompt
 from cj_message.lio_prompt import V2_LANGUAGE, V2_PARAGRAPHS, prompt_v2_enabled, render
 
 # sha256 of the Lab export, paragraphs joined by one space (coord/notes/lio-prompt-v-71470e56-2026-12-07.md),
-# and of the merged text: the Lab export with the template's **bold** example and straight quotes kept.
+# and of the merged text: the Lab export with the template's **bold** example and straight quotes kept, and the
+# day-by-day plan capped at 800 characters or 500 words (Lab ④, #2456; the Lab's 1000/600 is past where scores drop).
 LAB_SHA256 = {'zh': '42ad0043263d2e82d16746c7e33e603acdfca18c2f9c8d1f823083d8b92a7e80',
               'en': '95ac74867cd19250b4565652790b3e212c3d0deb68449b7286fbcbb2cb6e34b8'}
-MERGED_SHA256 = {'zh': '940aa0b4eea9256547d5c0040b04fc3d8ad030ddced6b22552ada6122cad3867',
-                 'en': '25270bcd9b8d276a7f014b4f1069df5a9aa2054c9c468ec3f4f55acfd9327708'}
+MERGED_SHA256 = {'zh': '73db307834d7d91a0321da5c3e3c812e1474df6bdc11c098244b75c120b1bced',
+                 'en': 'a4e28e881f92e5495b16b67baafebdb426300e0fe67e88c08b8473249d90c409'}
 KEPT = (('“我是谁” or “Who am I?”', '"我是谁" or "Who am I?"'),
-        ('Forbidden City (故宫) or WeChat (微信)', 'Forbidden City (**故宫**) or WeChat (**微信**)'))
+        ('Forbidden City (故宫) or WeChat (微信)', 'Forbidden City (**故宫**) or WeChat (**微信**)'),
+        ('up to 1000 characters or 600 words in total', 'up to 800 characters or 500 words in total'))
 ALL_HOST = dict(sources=True, traveler_question=True, tools=True, transit=True,
                 dates=('2026-12-01', '2026-12-02'), destination=('成都市', '510100'), scene=' [scene data]')
 
