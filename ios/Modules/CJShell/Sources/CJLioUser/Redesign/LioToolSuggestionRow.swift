@@ -41,9 +41,9 @@ struct LioToolSuggestionRow: View {
             open(route)
         } label: {
             VStack(spacing: LioTheme.Spacing.xxs) {
-                if let badge {
+                if let badge, let symbol = LioToolSuggestions.symbol(for: tool) {
                     // `LioGlyphBadge` draws the getting-around key in porcelain by itself.
-                    LioGlyphBadge(badge, size: .header)
+                    LioGlyphBadge(badge, symbol: symbol, size: .header)
                 }
                 Text(tileTitle(tool))
                     .lioTypeface(.meta)

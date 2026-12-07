@@ -15,6 +15,7 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -77,10 +78,26 @@ THIRD_PARTY_HOSTS = (
     'hotels.com', 'elong.com', 'tuniu.com', 'ly.com', 'airbnb.', 'kayak.', 'trivago.', 'hotelscombined.', 'makemytrip.com',
 )
 
+# Where the street door number of `address_zh` comes from (JT 2026-12-03): `official` = an entry source states it;
+# `map` = secondary, only an AMap record states it. Official always wins.
+ADDRESS_SOURCES = frozenset({'official', 'map'})
+# A number followed by 号, in digits or Chinese numerals, is a street door number, except when the word after it names a
+# line, a building, a gate or another numbered thing (whole words: 7号航天科技大厦 is a door, 2号航站楼 is not), or when
+# the number follows a Latin letter (SS02号 is a unit code).
+_NOT_A_DOOR = ('线', '線', '楼', '樓', '门', '門', '口', '厅', '廳', '馆', '館', '座', '铺', '鋪', '站台', '站厅', '站廳', '航站',
+               '登机', '登機', '登船', '码头', '碼頭', '展厅', '展廳', '展馆', '展館', '展位', '出口', '出入口', '卫生间', '衛生間',
+               '柜台', '櫃台')
+DOOR_NUMBER = re.compile(r'(?<![A-Za-z0-9])(?:[0-9]+|[一二三四五六七八九十百]+)\s*[号號](?!' + '|'.join(_NOT_A_DOOR) + ')')
+
+
+def has_door_number(address_zh):
+    return address_zh is not None and DOOR_NUMBER.search(unicodedata.normalize('NFKC', address_zh)) is not None
+
+
 # Fields common to every category (draft shape). `external_signals` is draft-only.
 BASE = (
     'id', 'city', 'category', 'tier', 'name_zh', 'name_en', 'aliases_zh', 'aliases_en', 'address_zh',
-    'address_en', 'district_zh', 'nearest_metro', 'foreigner_signals', 'external_signals', 'official_url',
+    'address_en', 'address_source', 'district_zh', 'nearest_metro', 'foreigner_signals', 'external_signals', 'official_url',
     'sources', 'checked_on', 'confidence', 'notes',
 )
 INTRO = ('intro_short_zh', 'intro_short_en', 'intro_long_zh', 'intro_long_en')
@@ -389,6 +406,9 @@ def _check_fields(entry, category, where):
         _require(entry['tier'] in TIERS, f'{where}.tier: main or backup')
     if 'confidence' in entry:
         _require(entry['confidence'] in CONFIDENCE, f'{where}.confidence')
+    if 'address_source' in entry:
+        _require(entry['address_source'] is None or entry['address_source'] in ADDRESS_SOURCES,
+                 f'{where}.address_source: one of {sorted(ADDRESS_SOURCES)} or null')
     if 'checked_on' in entry:
         day(entry['checked_on'], f'{where}.checked_on')
     if 'sources' in entry:
@@ -467,6 +487,13 @@ def check_library_entry(entry, city, where='entry'):
         location(entry['location'], f'{where}.location', city)
     review(entry['review'], f'{where}.review')
     integer(entry['rank'], f'{where}.rank', 1, 100000)
+    if has_door_number(entry['address_zh']):
+        _require(entry['address_source'] is not None,
+                 f'{where}.address_source: address_zh has a door number, say whether it is official or map')
+        _require(entry['address_source'] != 'map' or (entry['location'] or {}).get('amap_id'),
+                 f'{where}.address_source: a map door number needs the matched amap_id')
+    else:
+        _require(entry['address_source'] is None, f'{where}.address_source: null when address_zh has no door number')
     if category == 'hotel':
         _require(entry['accepts_foreigners'] is True and (entry['foreigner_signals'] or {}).get('evidence'),
                  f'{where}: a hotel needs accepts_foreigners true with evidence')

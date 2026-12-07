@@ -1,0 +1,367 @@
+{
+  "asset": "C4 对外素材草稿（#2343）：2027 春节醒狮贺图、醒狮表情包、App Store 截图",
+  "status": "草稿，未发布；发不发、何时发由 JT 本人定",
+  "source": "醒狮均取自随包 assets.v1.json 中 approved_by=JT 2026-12-02 的贴纸（ChatGPT 内置图像生成，2026-12-01）；字体为随包 LioTravelSerifSC-Heavy（Source Han Serif 子集，SIL OFL 1.1）；回纹、底色、圆盘等由 tools/ 下脚本用代码绘制；App Store 截图的画面是本仓库 App 在 iPhone 17 Pro Max 模拟器上的真实截图（本地样例数据），由 tools/capture_app_store.sh 截、tools/make_app_store.py 合成",
+  "files": {
+    "app-store/6.5in/en/01-chat.jpg": {
+      "bytes": 207839,
+      "sha256": "9792647f1e968077fe1d7926701b3d03c38b58042e9dda8bd30a7bd334a162aa",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/en/02-before.jpg": {
+      "bytes": 237551,
+      "sha256": "2abe047f8b0ad2ab6c34af8dc2432c455ef4661df3b8f067e462c9fa5e7ad212",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/en/03-china.jpg": {
+      "bytes": 270917,
+      "sha256": "0a3b13dc3a593af271f3631016ba01dd1ad54b3a4bf46c32402b66bd04164e87",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/en/04-tools.jpg": {
+      "bytes": 239552,
+      "sha256": "e10fe01dedd33d339051e7080fcf6d7a0a92b3b8dfa68feb4024efd0dd710385",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/01-chat.jpg": {
+      "bytes": 189512,
+      "sha256": "0a9ef7c0a61bfb47b0941ac50c9e3d15d9a443a61b3b7c2ab6801112b0e77741",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/02-before.jpg": {
+      "bytes": 234057,
+      "sha256": "9b19c073d858af76e71b70498025ee558f86f21f9819423773bdeb0bbe71de4d",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/03-china.jpg": {
+      "bytes": 256829,
+      "sha256": "01fe6d5f3ffccac2999de304ddeb60d35fa283067f21d041a17ba7ace95eddc2",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.5in/zh/04-tools.jpg": {
+      "bytes": 232098,
+      "sha256": "fc13f2c10bc73a5c29a504ff99d527381653bc4e88ea8dc9f80d1ded65e49b42",
+      "width": 1284,
+      "height": 2778
+    },
+    "app-store/6.9in/en/01-chat.jpg": {
+      "bytes": 215911,
+      "sha256": "1569120c7f9c83136072dd841c6c1fb788641b33ed03bba778c5e1ed189bfe86",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/en/02-before.jpg": {
+      "bytes": 245719,
+      "sha256": "41fc6d183086bb4523e4e3a49e8fcf3af4a1bffea2b0df0ad2b239749dd789be",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/en/03-china.jpg": {
+      "bytes": 279315,
+      "sha256": "c3f9e6b35be54f999e2203a7203c8991f886fcb6058e6aca8282091c13dcefb4",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/en/04-tools.jpg": {
+      "bytes": 248966,
+      "sha256": "da7eb69fa6b81ab11e09b15d1123dd400a8b5b2ed6a896e93ad7f61c40ae9f8f",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/01-chat.jpg": {
+      "bytes": 198219,
+      "sha256": "c0e31985ac8b51a8f0813c70bec7159e2e435d706761c32d583610bda139b2fb",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/02-before.jpg": {
+      "bytes": 240541,
+      "sha256": "9f03b6ff6d8a5ba626ad5fd99977d556f2af0ced13ad12e508f9f897bdc66211",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/03-china.jpg": {
+      "bytes": 264666,
+      "sha256": "12636412b57c73b6bcbed2430edeee51b5c73b414a8e046059d062e999cd679a",
+      "width": 1320,
+      "height": 2868
+    },
+    "app-store/6.9in/zh/04-tools.jpg": {
+      "bytes": 239807,
+      "sha256": "07828cb8cbb2e442cc758c708850e108443cc475c500e9b7c30e9e03580d4cd6",
+      "width": 1320,
+      "height": 2868
+    },
+    "spring-festival/2027-spring-festival--en--1080x1080.png": {
+      "bytes": 257503,
+      "sha256": "e4290a4319906daa952e112575ea5dcb42b77388c51b31b4a0e432e5a7e63980",
+      "width": 1080,
+      "height": 1080
+    },
+    "spring-festival/2027-spring-festival--en--1080x1920.png": {
+      "bytes": 575273,
+      "sha256": "486c7567fb25ee46141a29437a1b6070f6f5441b18078c30ebd1a1f6944c6d9e",
+      "width": 1080,
+      "height": 1920
+    },
+    "spring-festival/2027-spring-festival--zh--1080x1080.png": {
+      "bytes": 253495,
+      "sha256": "d877bd91060aaf0cc622a89d7e07cd40c596cfc381adfb355360d1def300ca91",
+      "width": 1080,
+      "height": 1080
+    },
+    "spring-festival/2027-spring-festival--zh--1080x1920.png": {
+      "bytes": 570760,
+      "sha256": "fbdd802384c4933f716d0c01bd068a1844e6a5c0aa60a28c6d83c4541ff3b612",
+      "width": 1080,
+      "height": 1920
+    },
+    "stickers/contact-sheet.png": {
+      "bytes": 424775,
+      "sha256": "433cabab9853103599c4383e93d33f9a940c93ccfefb84718027ef023ddc5bbe",
+      "width": 1320,
+      "height": 540
+    },
+    "stickers/imessage/01-hello.png": {
+      "bytes": 140094,
+      "sha256": "605d538bc3ec506f34f87d95f4036e19dfa748c05303ebf5eb7cb203b20943a2",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/02-think.png": {
+      "bytes": 137558,
+      "sha256": "5446e50f11cb4bf3e39314216f7762294877e80af287665c05cf4f640b55120b",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/03-found.png": {
+      "bytes": 139655,
+      "sha256": "6013a69d41be2afd327ba49f571871bd13d2d4456b80e7c5b09e4acd015ea58d",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/04-stamp.png": {
+      "bytes": 154421,
+      "sha256": "d4964973f7e41cf68679d30ee9b231485644ac9bfed264dac98ddcbf3ef7388f",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/05-oops.png": {
+      "bytes": 144225,
+      "sha256": "9b9f6a09d0756b082e4ab44b962b9d50f983ace43cd1f8cecda77d5ffd1f6d67",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/06-sleep.png": {
+      "bytes": 213231,
+      "sha256": "d78ca3859e2f9e17464b7fbb0dcb1455785a8e1147e1a0394c1624a0f11328bc",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/07-eat.png": {
+      "bytes": 133806,
+      "sha256": "5e08236bd1318a23ae859fe09d4726e66bf287cd718570f844ade77626e925e7",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/08-walk.png": {
+      "bytes": 150442,
+      "sha256": "3a8919a61a5149f03205f2e6dde850e0dfb51faeb0667763e0df18715f5eedf2",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/09-photo.png": {
+      "bytes": 134815,
+      "sha256": "bfb2567d7c62c988766dbe4cc4e17057de95abc33764f64e39f500b5669938fe",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/10-cheer.png": {
+      "bytes": 151488,
+      "sha256": "b66bd0eb09ce41a52894af1e52e7da996604ac17adbfbd169e3a2ea8eaf1f03b",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/11-night.png": {
+      "bytes": 152038,
+      "sha256": "29d06a09d6801c73e0c066746dae5424cbfc541a8a5802b2b10c166801a2603a",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/imessage/12-rain.png": {
+      "bytes": 164884,
+      "sha256": "307024e7fe9199a1bc371dc7cec8d2ee5e7b70d6f8a85a64f2c34460fbe7cf98",
+      "width": 408,
+      "height": 408
+    },
+    "stickers/wechat/banner-750x400.png": {
+      "bytes": 169519,
+      "sha256": "1dcee1eaeadbf89e210abe41f1f623d20f8a69c0ad4a9797414c2307b212e571",
+      "width": 750,
+      "height": 400
+    },
+    "stickers/wechat/cover-240.png": {
+      "bytes": 53223,
+      "sha256": "5f2ea1d58b7c9f555ea8f8522a5c5aa50e6226a0b50de137cefd31294b3c2875",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/icon-50.png": {
+      "bytes": 6191,
+      "sha256": "47511c254240df83280d2fd1c871fef453676dd2bd797cecfb56fed2c4f41bc6",
+      "width": 50,
+      "height": 50
+    },
+    "stickers/wechat/main/01-hello.png": {
+      "bytes": 53223,
+      "sha256": "5f2ea1d58b7c9f555ea8f8522a5c5aa50e6226a0b50de137cefd31294b3c2875",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/02-think.png": {
+      "bytes": 51734,
+      "sha256": "415b085b79ed56735871cacb08bbc7cbecdcba356afd0522cd4a197dbc77c3b5",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/03-found.png": {
+      "bytes": 52714,
+      "sha256": "c509e1c0f105ee74c2e408de435601ab9d215df5f8c4e7578cbfc551edbf771e",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/04-stamp.png": {
+      "bytes": 58442,
+      "sha256": "3a4180aabb7ccab5d35dc301f40cf8a52ce3493e5ba834c737dcd81313cc3ac1",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/05-oops.png": {
+      "bytes": 54743,
+      "sha256": "23476afdce2418f24adced0700be2398f9521a2c02e9756addec9e58af42f81b",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/06-sleep.png": {
+      "bytes": 78230,
+      "sha256": "b1aaf93607026a1fb5fd3bd64dafe93298aa7377101307950dcd60f0697421c2",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/07-eat.png": {
+      "bytes": 50582,
+      "sha256": "1549d9df2ab50867a65361422ecc8a2a67f5f218acf398a4beaebdb8cf97b40b",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/08-walk.png": {
+      "bytes": 56974,
+      "sha256": "4f10722f2df5a7d6ea67d6d24774de657ea6ca824065529c5753e284ab6837c4",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/09-photo.png": {
+      "bytes": 51063,
+      "sha256": "2eda6fa903107dd69523ec0ed34932b145a0471fa6209b8dc229710016305710",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/10-cheer.png": {
+      "bytes": 57391,
+      "sha256": "38b8940e0d38acac82ed488e39a914c3f473a018439a1593daed0a02fbbe9386",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/11-night.png": {
+      "bytes": 57929,
+      "sha256": "177a97e4794e73e2e4ab390b393f82ea0384d0493d47d92d1e378a365fd8e5bd",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/main/12-rain.png": {
+      "bytes": 62155,
+      "sha256": "79edad8b725041796407ea3b0b7af14473eeb66eea25c176e16a8fc71499611a",
+      "width": 240,
+      "height": 240
+    },
+    "stickers/wechat/thumb/01-hello.png": {
+      "bytes": 15839,
+      "sha256": "ed330f86cd792a11aa264171e1b1c7cc71396f971b7670d89c2a1b6e43ba488f",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/02-think.png": {
+      "bytes": 15357,
+      "sha256": "c641657a006093d90635626c5c2e2df34f7fdb4505bf0bf480013f2d7aa3a074",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/03-found.png": {
+      "bytes": 15729,
+      "sha256": "b37c1ea1d47a2346d8d2e14117310df6b0c71ecc0cfe815a5e78b03be43336af",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/04-stamp.png": {
+      "bytes": 17567,
+      "sha256": "a43bb41ce3565cff6b09b6d56db7f7da600b7470dcfe8bc49e1b10698c5a1849",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/05-oops.png": {
+      "bytes": 16449,
+      "sha256": "a6478c57c13f9733714f74e7c39d04b535903e19dfb9e0261001105afa896ecf",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/06-sleep.png": {
+      "bytes": 22327,
+      "sha256": "06006deb2fc76a66e3ec9590233259c8633e1f3673726c87f7651d1af523a875",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/07-eat.png": {
+      "bytes": 15029,
+      "sha256": "d8edba751cba1f747af73272be1a8f3e3aafba744b2f7055c0cbf7ab1c71ccae",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/08-walk.png": {
+      "bytes": 16878,
+      "sha256": "caab119c0841bdda7e9a679da7610513eb950c4ae82b0533992b2843669afaf9",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/09-photo.png": {
+      "bytes": 15121,
+      "sha256": "cbbf0f1321b11197352db41d20d3e711c46a3b269e234c3534ba657149a3434b",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/10-cheer.png": {
+      "bytes": 17219,
+      "sha256": "a639fdf6eee950be0e43e8e39aa741097e32a1ed880b2189f42af579a3ef0715",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/11-night.png": {
+      "bytes": 17248,
+      "sha256": "4591c588e4dd0a6dbd6d102b359388329de30d794621710f502b0b5303c69b42",
+      "width": 120,
+      "height": 120
+    },
+    "stickers/wechat/thumb/12-rain.png": {
+      "bytes": 18491,
+      "sha256": "d7cccd07d951158434d11e59ceea28f2309e12b30c33a498b8a70b317d52572d",
+      "width": 120,
+      "height": 120
+    }
+  }
+}

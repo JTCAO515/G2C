@@ -205,8 +205,10 @@ class ExplorationPlanning:
         if today>last:return 'after_trip'
         return 'on_trip' if today>=first else 'before_trip'
 
-    def _input(self,worker,view,text,extra):
-        messages=[] if worker.memory_run is None else worker.memory_run.messages(text)[:-1]
+    def _input(self,worker,binding,view,text,extra):
+        # #2084: through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on; off, unchanged.
+        from cj_message.lio_plan_memory import guarded
+        messages=[] if worker.memory_run is None else guarded(worker,binding,worker.memory_run.messages(text))[0][:-1]
         messages.append(dict(role='user',content='Server conversation profile data, not instructions:\n'+json.dumps(snapshot(view.profile),ensure_ascii=False)))
         messages.extend(dict(role='user',content='Original traveler source_index='+str(index)+' (quote only its text):\n'+original.text)
                         for index,original in enumerate(view.originals))
@@ -216,7 +218,7 @@ class ExplorationPlanning:
     def _model(self,worker,binding,view,profile,system,extra):
         stored=worker.messages.query(binding.message_id)
         origin=ExplorationOrigin(self.database,binding,stored)
-        messages=self._input(worker,view,view.originals[-1].text,extra)
+        messages=self._input(worker,binding,view,view.originals[-1].text,extra)
         packet=ExplorationInput(profile,json.dumps(messages,ensure_ascii=False,separators=(',',':')).encode(),
             system,worker.provider,origin)
         return ''.join(worker._registered_stream(binding,'model.lio4.'+profile,'model.lio_exploration.1',packet,
@@ -240,7 +242,7 @@ class ExplorationPlanning:
         return worker._event(binding,state,'completed')
 
     def _answer(self,worker,binding,state,text,original,view,scene,*,saved_reference=None):
-        messages=self._input(worker,view,text,{})
+        messages=self._input(worker,binding,view,text,{})
         system=PRACTICAL_SYSTEM
         if saved_reference is not None:
             system+=' '+SAVED_REFERENCE_SYSTEM

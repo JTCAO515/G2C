@@ -65,13 +65,24 @@ struct LioTripCanvasPassport {
         }
     }
 
-    mutating func mark(_ stamp: LioTripCanvasStamp, in store: LioPassportStamps) {
+    /// True once the store holds the stamp.
+    @discardableResult
+    mutating func mark(_ stamp: LioTripCanvasStamp, in store: LioPassportStamps) -> Bool {
         do {
             try store.markArrived(placeKey: stamp.placeKey, city: stamp.city)
             arrivals.insert(stamp)
             hasProblem = false
+            return true
         } catch {
             hasProblem = true
+            return false
         }
+    }
+
+    /// #2339: the arrival card for a stamp the store already holds; nil when it cannot be read back.
+    func card(for stamp: LioTripCanvasStamp, nameZH: String, nameEN: String,
+              in store: LioPassportStamps) -> LioArrivalStampCardData? {
+        guard arrivals.contains(stamp), let stamps = try? store.load() else { return nil }
+        return LioArrivalStampCardData(stamp: stamp, nameZH: nameZH, nameEN: nameEN, stamps: stamps)
     }
 }

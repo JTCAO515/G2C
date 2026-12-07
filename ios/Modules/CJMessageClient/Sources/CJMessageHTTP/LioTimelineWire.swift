@@ -740,7 +740,15 @@ public enum LioTimelineWire {
     private struct Snapshot: Decodable {
         struct Row: Decodable {
             enum Status: String, Decodable { case sending, answering, completed, failed }
-            enum Failure: String, Decodable { case quota, unavailable }
+            enum Failure: String, Decodable {
+                case quota, unavailable
+                /// #2336: a reason this build does not know (a newer server's) reads as `unavailable`, the result is not
+                /// known, rather than failing the whole page. A value that is not a string still fails.
+                init(from decoder: Decoder) throws {
+                    let raw = try decoder.singleValueContainer().decode(String.self)
+                    self = Failure(rawValue: raw) ?? .unavailable
+                }
+            }
             struct Citation: Decodable {
                 let title: String?
                 let url: String?
@@ -874,7 +882,8 @@ public enum LioTimelineWire {
                 messageID = try c.decode(String.self, forKey: .messageID); text = try c.decode(String.self, forKey: .text)
                 answer = try c.decode(String.self, forKey: .answer); status = try c.decode(Status.self, forKey: .status)
                 failure = try c.decodeIfPresent(Failure.self, forKey: .failure)
-                activity = try c.decodeIfPresent(Activity.self, forKey: .activity)
+                // #2336: an activity this build does not know (a newer server's) is not shown; it never fails the page.
+                activity = try c.decodeIfPresent(String.self, forKey: .activity).flatMap(Activity.init(rawValue:))
                 sources = try c.decode([Citation].self, forKey: .sources)
                 trip = try c.decodeIfPresent(SavedTrip.self, forKey: .trip)
                 memory = try c.decodeIfPresent(Memory.self, forKey: .memory)

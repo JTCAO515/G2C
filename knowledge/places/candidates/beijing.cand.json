@@ -267,6 +267,7 @@
         ],
         "address_zh": "北京市延庆区八达岭镇",
         "address_en": null,
+        "address_source": null,
         "district_zh": "延庆区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -485,6 +486,7 @@
         "aliases_en": [],
         "address_zh": "交道口南大街158号",
         "address_en": "158 Jiaodaokou South Street, Dongcheng District, Beijing",
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -553,7 +555,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "158",
+          "url": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_baitasi",
@@ -1412,6 +1420,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -1580,6 +1589,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -1682,6 +1692,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -1784,6 +1795,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -1886,6 +1898,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -1989,6 +2002,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -2091,6 +2105,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -2193,6 +2208,7 @@
         "aliases_en": [],
         "address_zh": "鲜鱼口街65至77号",
         "address_en": "65–77 Xianyukou Street, Dongcheng District, Beijing",
+        "address_source": "map",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -2263,7 +2279,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "77",
+          "amap_id": "B000A8ULHM"
+        }
+      ]
     },
     {
       "id": "pl_bj_brbr_xuliya",
@@ -2810,6 +2832,7 @@
         "aliases_en": [],
         "address_zh": "建国门外大街1号",
         "address_en": "1 Jianguomen Outer Street, Chaoyang District, Beijing",
+        "address_source": "official",
         "district_zh": "朝阳区",
         "nearest_metro": {
           "station_zh": "国贸",
@@ -2898,7 +2921,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "补经营方单独的商场入口"
+      "review_note": "补经营方单独的商场入口",
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://r.visitbeijing.com.cn/leisures?area=7&page=2&theme=3"
+        }
+      ]
     },
     {
       "id": "pl_bj_courtyard_yanqing_extra",
@@ -3066,6 +3095,7 @@
         "aliases_en": [],
         "address_zh": "北京市朝阳区北辰东路5号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "朝阳区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3155,7 +3185,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "补中国科技馆官方地址"
+      "review_note": "补中国科技馆官方地址",
+      "address_evidence": [
+        {
+          "number": "5",
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/museums/202603/t20260323_4563774.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_daiyuexuan_liulichang_shop",
@@ -3384,6 +3420,7 @@
         ],
         "address_zh": "北京市东城区安定门外大街地坛公园西门（近安定门地铁站）",
         "address_en": "West Gate of Ditan Park, Andingmenwai Dajie, Dongcheng District, Beijing",
+        "address_source": null,
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3597,6 +3634,7 @@
         ],
         "address_zh": "北京市西城区西直门外大街137号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3709,6 +3747,12 @@
           "url": "https://zh.wikipedia.org/wiki/%E5%8C%97%E4%BA%AC%E5%8B%95%E7%89%A9%E5%9C%92?redirect=no",
           "kind": "published_traditional"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "137",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
       ]
     },
     {
@@ -3726,6 +3770,7 @@
         "aliases_en": [],
         "address_zh": "前门大街38号",
         "address_en": "38 Qianmen Street, Dongcheng District, Beijing",
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3794,7 +3839,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "38",
+          "url": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_badaling_wall_night",
@@ -3912,6 +3963,7 @@
         "aliases_en": [],
         "address_zh": "北京市东城区安乐林路10号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -3999,7 +4051,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "10",
+          "url": "https://wwj.beijing.gov.cn/bjww/362771/362773/743762949/index.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_ctcm_heritage_workshop",
@@ -4016,6 +4074,7 @@
         "aliases_en": [],
         "address_zh": "朝阳区湖景东路16号中国工艺美术馆活动中心",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "朝阳区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4102,7 +4161,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://gmfyg.org.cn/service/volunteer/detail/742"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_daiyue_brushmaking",
@@ -4121,6 +4186,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区琉璃厂东街73号戴月轩总店",
         "address_en": "Daiyuexuan main shop, 73 Liulichang East Street, Xicheng, Beijing",
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4205,7 +4271,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "73",
+          "url": "https://www.bjxch.gov.cn/zt/syndsg.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_dongyun_dyeing",
@@ -4224,6 +4296,7 @@
         "aliases_en": [],
         "address_zh": "北京市通州区宋庄镇艺术东区，双翼街与小堡工业区东路交叉口东韵丝绸文化艺术馆",
         "address_en": "Dongyun Silk Arts Museum, Shuangyi Street at Xiaobao Industrial Area East Road, Songzhuang, Tongzhou, Beijing",
+        "address_source": null,
         "district_zh": "通州区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4237,19 +4310,18 @@
         "official_url": "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
         "sources": [
           "https://whlyj.beijing.gov.cn/zwgk/xwzx/gzdt/202410/t20241001_3911169.html",
-          "https://www.bjszwhg.org.cn/detail/13619",
-          "https://map.beijing.gov.cn/correction/655342a74817df6f8d6f7d26?categoryId=whlvtyjd"
+          "https://www.bjszwhg.org.cn/detail/13619"
         ],
-        "checked_on": "2026-12-02",
+        "checked_on": "2026-12-03",
         "confidence": "low",
         "notes": null,
         "subcategory": "workshop",
         "hours_zh": "馆区周二至周日09:00–17:00，织染展示和体验依场次",
         "hours_source": "https://www.bjszwhg.org.cn/detail/13619",
-        "intro_short_zh": "在宋庄看传统织机和缂丝，体验需问馆方场次。",
-        "intro_short_en": "See traditional looms and kesi silk in Songzhuang. Ask about the next workshop.",
-        "intro_long_zh": "去宋庄艺术东区的东韵丝绸文化艺术馆，看传统织机和缂丝纹样。想了解缂丝怎么换色，先问馆方当天是否安排织染演示或体验。",
-        "intro_long_en": "At the museum in Songzhuang, look for traditional looms and silk tapestry patterns. Ask whether a weaving or dyeing demonstration or workshop is scheduled for your visit.",
+        "intro_short_zh": "在宋庄了解丝绸织染技艺，体验需问馆方场次。",
+        "intro_short_en": "Learn about silk weaving and dyeing in Songzhuang. Ask about the next workshop.",
+        "intro_long_zh": "去宋庄艺术东区的东韵丝绸文化艺术馆了解丝绸织染技艺。想上手织布或染布，先问馆方当天是否安排演示或体验。",
+        "intro_long_en": "At the silk museum in Songzhuang, learn about weaving and dyeing. Ask whether a demonstration or hands-on workshop is scheduled for your visit.",
         "booking": null,
         "booking_channel_zh": null,
         "duration_minutes": null,
@@ -4324,6 +4396,7 @@
         "aliases_en": [],
         "address_zh": "东城区王府井大街253号北京市百货大楼B2层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4406,7 +4479,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "253",
+          "url": "https://jrj.beijing.gov.cn/jrgzdt/202112/t20211203_2553610.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_hutong_food_walk",
@@ -4489,6 +4568,7 @@
         "aliases_en": [],
         "address_zh": "北京市东城区北新桥九道湾中巷1号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4572,7 +4652,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://thehutong.com/beijing-cooking-classes-2/"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_jingren_paper_making",
@@ -4689,6 +4775,7 @@
         "aliases_en": [],
         "address_zh": "北京市东城区王府井大街88号银泰in88大厦7层",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4756,7 +4843,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "88",
+          "url": "https://www.beijing.gov.cn/renwen/rwzyd/qxdw/lywhgczl/jxdxy/202309/t20230918_3261625.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_laoshe_four_seasons",
@@ -4773,6 +4866,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区前门西大街正阳市场3号楼",
         "address_en": "Third-floor performance hall, Lao She Teahouse, Building 3, Zhengyang Market, Qianmen West Street, Beijing",
+        "address_source": null,
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -4857,6 +4951,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区前门西大街正阳市场3号楼",
         "address_en": "Second-floor heritage activity center, Lao She Teahouse, Building 3, Zhengyang Market, Qianmen West Street, Beijing",
+        "address_source": null,
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5043,6 +5138,7 @@
         "aliases_en": [],
         "address_zh": "朝阳区朝阳公园路6号蓝色港湾亮马河步道",
         "address_en": null,
+        "address_source": "map",
         "district_zh": "朝阳区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5127,7 +5223,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "6",
+          "amap_id": "B0HDZD0BPT"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_lingshixiu_mountain_tea",
@@ -5244,6 +5346,7 @@
         "aliases_en": [],
         "address_zh": "北京市东城区永外大街64号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5329,7 +5432,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "64",
+          "url": "https://www.beijing.gov.cn/fwcj/calendar/bwgzl/6623ee0c81e5641581784f27.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_maliandao_tea_routes",
@@ -5446,6 +5555,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区西长安街2号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5522,7 +5632,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://www.chncpa.org/cgylx/"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_rongbaozhai_woodblock",
@@ -5541,6 +5657,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区琉璃厂西街19-4号荣宝斋木版水印工艺坊",
         "address_en": "Rongbaozhai Woodblock Printing Workshop, 19-4 Liulichang West Street, Xicheng, Beijing",
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5626,7 +5743,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "4",
+          "url": "https://lyzz.visitbeijing.com.cn/news/detail?id=24897"
+        }
+      ]
     },
     {
       "id": "pl_bj_exp_yanjing_eight_crafts",
@@ -5643,6 +5766,7 @@
         "aliases_en": [],
         "address_zh": "石景山区模式口大街20号承恩寺",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "石景山区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -5725,7 +5849,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "20",
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261103_4929862.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_fangshan_chashe",
@@ -6432,6 +6562,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区前海西街17号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6527,7 +6658,13 @@
           "kind": "wikipedia"
         }
       ],
-      "review_note": "按博物馆游客交通页改用官方入口地址"
+      "review_note": "按博物馆游客交通页改用官方入口地址",
+      "address_evidence": [
+        {
+          "number": "17",
+          "url": "https://www.pgm.org.cn/pgm/jtlx/201808/6a3b507cd2bc4f448070958fbad2f657.shtml"
+        }
+      ]
     },
     {
       "id": "pl_bj_grounds_bj_extra",
@@ -6775,6 +6912,7 @@
         ],
         "address_zh": "北京市东城区景山前街4号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -6983,6 +7121,12 @@
           "url": "https://www.wikidata.org/wiki/Q80290",
           "kind": "published_traditional"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "4",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
       ]
     },
     {
@@ -7004,6 +7148,7 @@
         "aliases_en": [],
         "address_zh": "北京市东城区东长安街16号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -7113,7 +7258,13 @@
           "kind": "published_traditional"
         }
       ],
-      "review_note": "补博物馆中文地址"
+      "review_note": "补博物馆中文地址",
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://www.chnmuseum.cn/cg/"
+        }
+      ]
     },
     {
       "id": "pl_bj_guojia_zhiwuyuan",
@@ -7215,6 +7366,7 @@
         "aliases_en": [],
         "address_zh": "北京市海淀区远大路25号2座",
         "address_en": "Tower 2, 25 Yuanda Road, Haidian District, Beijing, China 100097",
+        "address_source": "map",
         "district_zh": "海淀区",
         "nearest_metro": {
           "station_zh": "蓝靛厂",
@@ -7305,7 +7457,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "简介按地铁官网将兰靛厂改为蓝靛厂"
+      "review_note": "简介按地铁官网将兰靛厂改为蓝靛厂",
+      "address_evidence": [
+        {
+          "number": "25",
+          "amap_id": "B000A81FCI"
+        }
+      ]
     },
     {
       "id": "pl_bj_haiyangguan",
@@ -8247,6 +8405,7 @@
         "aliases_en": [],
         "address_zh": "北京环球城市大道",
         "address_en": "Universal CityWalk Beijing",
+        "address_source": null,
         "district_zh": "通州区",
         "nearest_metro": {
           "station_zh": "环球度假区",
@@ -8342,6 +8501,7 @@
         "aliases_en": [],
         "address_zh": "天坛东路46号",
         "address_en": "46 Tiantan East Road, Dongcheng District, Beijing",
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": {
           "station_zh": "天坛东门",
@@ -8430,7 +8590,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "46",
+          "url": "https://english.beijing.gov.cn/specials/2021beijingdesignweek/publicactivities/designhop/throughoutbeijing/202109/t20210924_2501253.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_hopson_one_chaoyang",
@@ -8506,6 +8672,7 @@
         "aliases_en": [],
         "address_zh": "北京市东城区金鱼胡同5-15号",
         "address_en": "5–15 Jinyu Hutong, Beijing, China",
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -8599,7 +8766,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "15",
+          "url": "https://www.hilton.com.cn/zh-cn/hotels/bjswawa-waldorf-astoria-beijing"
+        }
+      ]
     },
     {
       "id": "pl_bj_huajiayiyuan_siheyuan",
@@ -9038,6 +9211,7 @@
         "aliases_en": [],
         "address_zh": "护国寺街93号",
         "address_en": "93 Huguosi Street, Xicheng District, Beijing",
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9125,7 +9299,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "93",
+          "url": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908469.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_jietaisi_zhaitang",
@@ -9344,6 +9524,7 @@
         ],
         "address_zh": "北京市西城区景山西街44号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9456,6 +9637,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q734499",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "44",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -9605,6 +9792,7 @@
         "aliases_en": [],
         "address_zh": "五道营胡同2号",
         "address_en": "2 Wudaoying Hutong, Dongcheng District, Beijing",
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -9691,7 +9879,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "游客入口改为餐厅自有页面"
+      "review_note": "游客入口改为餐厅自有页面",
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://english.visitbeijing.com.cn/article/4JR22fw8Nyo"
+        }
+      ]
     },
     {
       "id": "pl_bj_jinxiyixilaideng",
@@ -10315,6 +10509,7 @@
         "aliases_en": [],
         "address_zh": "北京环球城市大道",
         "address_en": "Universal CityWalk Beijing",
+        "address_source": null,
         "district_zh": "通州区",
         "nearest_metro": {
           "station_zh": "环球度假区",
@@ -10483,6 +10678,7 @@
         ],
         "address_zh": "北京市西城区前门西大街正阳市场3号楼",
         "address_en": null,
+        "address_source": null,
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -12405,6 +12601,7 @@
         ],
         "address_zh": "北京市怀柔区渤海镇慕田峪村",
         "address_en": null,
+        "address_source": null,
         "district_zh": "怀柔区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -13117,6 +13314,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -13297,6 +13495,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -13774,6 +13973,7 @@
         "aliases_en": [],
         "address_zh": null,
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": null,
@@ -13943,6 +14143,7 @@
         "aliases_en": [],
         "address_zh": "前门大街30号",
         "address_en": "30 Qianmen Street, Dongcheng District, Beijing",
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -14029,7 +14230,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "30",
+          "url": "https://english.beijing.gov.cn/specials/musteatmeals/timehonoredbrands/202409/t20240927_3908518.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_quanjude_zhongzhou_gifts_extra",
@@ -14938,6 +15145,7 @@
         "aliases_en": [],
         "address_zh": "北京大兴国际机场三层国内出发大厅S-AL03-003",
         "address_en": null,
+        "address_source": null,
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15130,6 +15338,7 @@
         "aliases_en": [],
         "address_zh": "北京市丰台区莲花池东路118号，北京西站南广场一层南1进站口大厅左侧",
         "address_en": "Left side of South Entrance 1 hall, ground floor, south square, Beijing West Railway Station, 118 Lianhuachi East Road, Fengtai, Beijing",
+        "address_source": "official",
         "district_zh": "丰台区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15208,7 +15417,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "118",
+          "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260311_4554596.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_service_93477cac6452",
@@ -15414,6 +15629,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区金城坊街2号金融街购物中心",
         "address_en": "Financial Street Shopping Centre, 2 Jinchengfang Street, Xicheng District",
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15493,7 +15709,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "2",
+          "url": "https://map.beijing.gov.cn/place?categoryId=ljtsfwd&placeId=6826b348f8f52a79c0ac67cd"
+        }
+      ]
     },
     {
       "id": "pl_bj_service_a87d87392d5f",
@@ -15798,6 +16020,7 @@
         "aliases_en": [],
         "address_zh": "北京市东城区东长安街1号北京东方广场东方新天地商场首层SS02号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "东城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15881,7 +16104,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "1",
+          "url": "https://www.boc.cn/sourcedb/operations2021/406/407/408/index_124.htm"
+        }
+      ]
     },
     {
       "id": "pl_bj_service_d666b0bb8466",
@@ -15900,6 +16129,7 @@
         "aliases_en": [],
         "address_zh": "北京市丰台区车站路12号北京南站P3停车场E6通道中铁快运营业部",
         "address_en": null,
+        "address_source": "map",
         "district_zh": null,
         "nearest_metro": null,
         "foreigner_signals": {
@@ -15961,7 +16191,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "12",
+          "amap_id": "B0FFGHO6PH"
+        }
+      ]
     },
     {
       "id": "pl_bj_service_e853e9927c80",
@@ -16454,6 +16690,7 @@
         "aliases_en": [],
         "address_zh": "北京首都国际机场T2航站楼一层7号门内",
         "address_en": "Inside Door 7, Level 1, Terminal 2, Beijing Capital International Airport",
+        "address_source": null,
         "district_zh": "顺义区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16748,12 +16985,15 @@
         "tier": "main",
         "name_zh": "首都博物馆",
         "name_en": "Capital Museum",
-        "aliases_zh": [],
+        "aliases_zh": [
+          "首都博物館"
+        ],
         "aliases_en": [
           "Beijing Capital Museum"
         ],
         "address_zh": "北京市西城区复兴门外大街16号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -16850,9 +17090,21 @@
           "lang": "en",
           "url": "https://en.wikipedia.org/wiki/Beijing_Capital_Museum?redirect=no",
           "kind": "redirect"
+        },
+        {
+          "alias": "首都博物館",
+          "lang": "zh",
+          "url": "https://www.wikidata.org/wiki/Q1189666",
+          "kind": "wikidata"
         }
       ],
-      "review_note": "2026年馆方主馆参观指南确认 09:00–17:00、16:00 停止入馆及周二闭馆。"
+      "review_note": "2026年馆方主馆参观指南确认 09:00–17:00、16:00 停止入馆及周二闭馆。",
+      "address_evidence": [
+        {
+          "number": "16",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
+      ]
     },
     {
       "id": "pl_bj_shoudujichangwanfeng",
@@ -16869,6 +17121,7 @@
         "aliases_en": [],
         "address_zh": "北京市顺义区府前一街17号",
         "address_en": "17 Fuqian First Street, Shunyi District, Beijing, China 101312",
+        "address_source": "map",
         "district_zh": "顺义区",
         "nearest_metro": {
           "station_zh": "国展",
@@ -16966,7 +17219,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "17",
+          "amap_id": "B0L3CCK1JB"
+        }
+      ]
     },
     {
       "id": "pl_bj_shoudujichangxierdun",
@@ -17212,6 +17471,7 @@
         "aliases_en": [],
         "address_zh": "秀水东街8号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "朝阳区",
         "nearest_metro": {
           "station_zh": "永安里",
@@ -17298,7 +17558,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "8",
+          "url": "https://japanese.beijing.gov.cn/livinginbeijing/shopping/202012/t20201215_2164642.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_simatai",
@@ -17541,6 +17807,7 @@
         "aliases_en": [],
         "address_zh": "朝阳公园路6号",
         "address_en": "6 Chaoyang Park Road, Chaoyang District, Beijing",
+        "address_source": "official",
         "district_zh": "朝阳区",
         "nearest_metro": {
           "station_zh": "枣营",
@@ -17623,7 +17890,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "6",
+          "url": "https://english.beijing.gov.cn/travellinginbeijing/commercialareas/202603/t20260325_4566094.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_songqingling_guju",
@@ -17740,6 +18013,7 @@
         "aliases_en": [],
         "address_zh": "三里屯路19号一带",
         "address_en": "19 Sanlitun Road, Chaoyang District, Beijing",
+        "address_source": "official",
         "district_zh": "朝阳区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -17822,7 +18096,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "19",
+          "url": "https://www.swireproperties.com/en/portfolio/current-developments/taikoo-li-sanlitun/"
+        }
+      ]
     },
     {
       "id": "pl_bj_tangcha_li_gulou_extra",
@@ -18356,6 +18636,7 @@
         "aliases_en": [],
         "address_zh": "北京市西城区西直门外大街138号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -18455,6 +18736,12 @@
           "lang": "zh",
           "url": "https://www.wikidata.org/wiki/Q4348118",
           "kind": "published_traditional"
+        }
+      ],
+      "address_evidence": [
+        {
+          "number": "138",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
         }
       ]
     },
@@ -19450,6 +19737,7 @@
         ],
         "address_zh": "北京市海淀区香山公园买卖街40号",
         "address_en": null,
+        "address_source": "official",
         "district_zh": "海淀区",
         "nearest_metro": null,
         "foreigner_signals": {
@@ -19592,6 +19880,12 @@
           "url": "https://en.wikivoyage.org/wiki/Beijing/Haidian",
           "kind": "discovery"
         }
+      ],
+      "address_evidence": [
+        {
+          "number": "40",
+          "url": "https://whlyj.beijing.gov.cn/zfxxgkpt/zdgk/zfcg/202603/P020260331598782859843.pdf"
+        }
       ]
     },
     {
@@ -19674,6 +19968,7 @@
         "aliases_en": [],
         "address_zh": "西单北大街131号",
         "address_en": "131 Xidan North Street, Xicheng District, Beijing",
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": {
           "station_zh": "西单",
@@ -19729,7 +20024,13 @@
         "external_used": false
       },
       "flags": [],
-      "review_note": "将面向游客的官方链接改为市政府商业区介绍"
+      "review_note": "将面向游客的官方链接改为市政府商业区介绍",
+      "address_evidence": [
+        {
+          "number": "131",
+          "url": "https://www.lululemon.cn/exshop.html"
+        }
+      ]
     },
     {
       "id": "pl_bj_xinrongji_jinrongjie",
@@ -21496,6 +21797,7 @@
         "aliases_en": [],
         "address_zh": "大栅栏街22号",
         "address_en": "22 Dashilan Street, Xicheng District, Beijing",
+        "address_source": "official",
         "district_zh": "西城区",
         "nearest_metro": {
           "station_zh": "前门",
@@ -21583,7 +21885,13 @@
         },
         "external_used": false
       },
-      "flags": []
+      "flags": [],
+      "address_evidence": [
+        {
+          "number": "22",
+          "url": "https://s.visitbeijing.com.cn/gift/86"
+        }
+      ]
     },
     {
       "id": "pl_bj_zhihuasi",

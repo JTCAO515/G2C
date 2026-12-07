@@ -19,7 +19,7 @@
 | # | 供应商 | 方式 | 主机 | 触发 | 发出的个人信息类别 | 代码依据 |
 |---|---|---|---|---|---|---|
 | 1 | 阿里云百炼 DashScope | 服务端 API | `dashscope.aliyuncs.com`（北京） | Lio 对话/规划/记忆抽取（开关 `CJ_MODEL_PROVIDER=deepseek` 打开时，流式档 STREAM@2 的回答改发第 1e 行 DeepSeek） | 原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py:325-345, 570-600`；`backend/cj_api/real_services.py:658` |
-| 1e | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299 方案 A）：Lio 回答的流式档 STREAM@2 工具轮（Demo 名单账号的 Lio 回答）；意图收集、行程稿、探索、讨论预览、记忆等结构化调用仍只发第 1 行百炼 | 同第 1 行的 Lio 对话部分：原文（对话）、行程内容、POI、日期 | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`MeteredDashScopeProvider.invoke`）；`backend/cj_api/real_services.py`（`from_environment`） |
+| 1e | DeepSeek（深度求索） | 服务端 API | `api.deepseek.com`（中国大陆） | **仅当** HK `worker.env` 写 `CJ_MODEL_PROVIDER=deepseek`（默认关闭，#2299 方案 A）：Lio 回答的流式档 STREAM@2 工具轮（Demo 名单账号的 Lio 回答）；意图收集、行程稿、探索、讨论预览、记忆等结构化调用仍只发第 1 行百炼 | 同第 1 行的 Lio 对话部分：原文（对话）、行程内容、POI、日期、已记住的记忆（回答输入里的 `Stored memory data` 段；`CJ_LIO_MEMORY_GUARD=on` 时滤掉健康、宗教条目） | `backend/agent/cj_agent/provider.py`（`M4_SUPPLIERS`、`MeteredDashScopeProvider.invoke`）；`backend/cj_api/real_services.py`（`from_environment`）；`backend/agent/cj_agent/worker.py`（`_memory_messages`） |
 | 1a | 同上 | 服务端 API | 同上 + `dashscope-result-bj.oss-cn-beijing.aliyuncs.com`（TTS 结果下载） | 翻译插件（文字/语音/图片/TTS） | 原文、媒体（语音、照片，已去 EXIF） | `backend/cj_api/translation.py:30, 47-49, 304-421` |
 | 1b | 同上 | 服务端 API | 同上 | 点餐（OCR + 解释） | 媒体（菜单照片）、OCR 文字 | `backend/cj_api/lio_menu.py:298-330` |
 | 1c | 同上 | 服务端 API | 同上 | 路书 | 无（公开地点名/营业时间/地铁站） | `backend/cj_api/lio_roadbook.py:255-258, 343-380` |
@@ -229,7 +229,7 @@
    - 标识：请求体无用户/设备/邮箱/手机号；JSON-RPC `id` 固定为 1（`didi_mcp.py:47-48`）。
    - 日期时间：无。
 4. 鉴权：MCP Key 放在 URL 查询串 `?key=`（服务端环境变量 `DIDI_MCP_KEY`，`deploy/hk/taxi_runtime.py:15, 44`）；异常处理刻意不外泄 endpoint（`didi_mcp.py:93-95`）。App 不持有。
-5. 记录：`PluginCalls` SQLite 表 `plugin_call(day, owner=sha256(issuer,subject), operation, used)`，只计次数（`backend/cj_api/plugin_tools.py:33-56`）；日志仅 `ALERT didi_key_rejected`（`taxi_tools.py:74`）。英译结果进程内缓存 `ENGLISH_CACHE_CAPACITY=4096`，键为（中文名, 中文地址）（`taxi_tools.py:265, 280-298`）。App 端在本地保存「最近使用地点」（`LioTaxiRecentPlaces(directory:)`，`LioTaxiEntry.swift:28`）——只记录用户选的目的地，不含当前位置（见附录 C1 第 5 点）。storage-registry：无条目。
+5. 记录：`PluginCalls` SQLite 表 `plugin_call(day, owner=sha256(issuer,subject), operation, used)`，只计次数（`backend/cj_api/plugin_tools.py:33-56`）；日志仅 `ALERT didi_key_rejected tool=<滴滴工具名> via=<http_401|http_403|rpc>`（`taxi_tools.py:77-79`，#2314；不含密钥、坐标或用户标识）。英译结果进程内缓存 `ENGLISH_CACHE_CAPACITY=4096`，键为（中文名, 中文地址）（`taxi_tools.py:265, 280-298`）。App 端在本地保存「最近使用地点」（`LioTaxiRecentPlaces(directory:)`，`LioTaxiEntry.swift:28`）——只记录用户选的目的地，不含当前位置（见附录 C1 第 5 点）。storage-registry：无条目。
 6. 代码依据：`backend/cj_api/didi_mcp.py:1-95`；`backend/cj_api/taxi_tools.py:1-35, 98-165, 230-420`；`deploy/hk/taxi_runtime.py:15-66`；App `LioTaxiEntry.swift`、`LioTaxiPickupLocation.swift`、`LioTaxiView.swift`、`LioTaxiWire.swift`。
 7. 限制：模块文档串「HK stays disabled until provider verification」（`taxi_tools.py:1`）；需同时配置 `DIDI_MCP_KEY` 与 `TAXI_INTERNAL_SUBJECTS`，名单必须恰为 G2C@01–99（`configured_plugin_subjects`，`deploy/hk/plugin_roster.py:13-23`；`taxi_runtime.py:44-51`）；每人每天每操作 50 次（`taxi_tools.py:31`）。授权：M4.md 条目 10（信息型，只用 `maps_*`、`taxi_estimate`、`taxi_generate_ride_app_link`）。
 8. 附带：英文模式下搜索结果的中文名/地址会经本方翻译中继发给 DashScope `qwen-mt-flash` 英译（见 1.2，`taxi_runtime.py:24-40`；`taxi_tools.py:301-345`）——发出的是滴滴返回的 POI 名称与地址，不是用户输入。

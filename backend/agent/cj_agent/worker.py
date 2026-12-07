@@ -160,6 +160,7 @@ class RunWorker:
         self.memory_history=memory_history
         self.history_adapter=history_adapter
         self.memory_run = None
+        self.memory_given = None
         self.message_context=message_context
         self._publication_check=None
         self.edit_publisher=edit_publisher
@@ -410,11 +411,18 @@ class RunWorker:
                 tx.put(state)
         return state
 
+    def _memory_messages(self, binding, text):
+        """`memory_run.messages(text)`, through the consent and health/religion guard when CJ_LIO_MEMORY_GUARD=on
+        (#2084). Off: the same messages, and `memory_given` stays None."""
+        from cj_message.lio_plan_memory import guarded
+        messages, self.memory_given = guarded(self, binding, self.memory_run.messages(text))
+        return messages
+
     def _draft(self, binding, state, text, original):
         """Provider draft failures preserve the answer; accounting uncertainty stops RUN as unknown."""
         try:
             messages = ([{'role': 'user', 'content': text}] if self.memory_run is None
-                        else self.memory_run.messages(text))
+                        else self._memory_messages(binding, text))
             planning_refs=()
             if self._lio_active and self.lio_planning is not None:
                 messages,planning_refs=self.lio_planning.answer_context(binding,messages)
@@ -593,6 +601,7 @@ class RunWorker:
         if self.memory is not None:
             self.memory_run = (self.history_adapter.capture(binding) if self.memory_history
                                else self.memory.capture(binding))
+            self.memory_given = None
             wrapper=_EditMemoryProvider if self.edit_publisher is not None else _MemoryProvider
             self.provider = wrapper(self.provider, self.memory_run)
         if self.needs_lease is not None and command['creation_intent'] == 'consider_trip':
@@ -602,7 +611,7 @@ class RunWorker:
             if self.edit_results:
                 from cj_run.scoped_edit_result import execute
             else:from .scoped_edit import execute
-            inputs=self.message_context.answer_messages(binding,self.memory_run.messages(text))
+            inputs=self.message_context.answer_messages(binding,self._memory_messages(binding,text))
             return execute(self,receipt,binding,state,inputs,deadline=result_deadline) if self.edit_results else execute(self,receipt,binding,state,inputs)
         proposal_id = None
         buffer = ''
@@ -623,7 +632,7 @@ class RunWorker:
                 state=self.runs.snapshot(binding)
             phase='answer_context'
             inputs = ([{'role': 'user', 'content': text}] if self.memory_run is None
-                      else self.memory_run.messages(text))
+                      else self._memory_messages(binding, text))
             if self.message_context is not None:
                 inputs=self.message_context.answer_messages(binding,inputs)
             message_refs=()
@@ -636,6 +645,11 @@ class RunWorker:
             else:
                 chunks = self.tools.answer(self, binding, inputs, lio_locale=locale, lio_question_day=original.question_day,**({'lio_layout':True} if getattr(self.tools,'commits_layout',False) else {}),**({'message_refs':message_refs} if message_refs else {}),
                                            **({'lio_city':self.lio_city_context} if self.lio_city_context is not None else {}))
+            if locale is not None:
+                # F8 (61): a leading self-introduction is dropped by code when CJ_LIO_OPENING_FILTER=on; off, untouched.
+                from cj_message.lio_opening import applies, opening_filter_enabled, without_opening_intro
+                if opening_filter_enabled() and applies(text):
+                    chunks = without_opening_intro(chunks)
             # W2-6 (#1733): read the safety-lines switch before any model call.
             from cj_message.lio_safety import safety_lines_enabled, supplement
             safety_lines = locale is not None and safety_lines_enabled()
@@ -719,7 +733,12 @@ class RunWorker:
                 # model's claim); ids and a count only. Off unless CJ_LIO_MEMORY_USED=on; a failure never touches the answer.
                 try:
                     from cj_memory.titles import used_effect
-                    used = used_effect(self.memory_run)
+                    if self.memory_given is None:
+                        used = used_effect(self.memory_run)
+                    else:
+                        # #2084: only what the guard really gave the model; nothing when it gave nothing.
+                        from cj_message.lio_plan_memory import kept_item
+                        used = used_effect(self.memory_run, keep=kept_item) if self.memory_given else None
                     if used is not None:
                         state = self._event(binding, state, 'effect_committed', used)
                 except _NEVER_SWALLOWED:

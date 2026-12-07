@@ -13,6 +13,7 @@
       "aliases_en": [],
       "address_zh": "上城区延安路217号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "上城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -67,6 +68,7 @@
       "aliases_en": [],
       "address_zh": "杭州市西湖区龙井路88号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "西湖区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -130,6 +132,7 @@
       "aliases_en": [],
       "address_zh": "上城区望江路228–264号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "上城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -194,6 +197,7 @@
       "aliases_en": [],
       "address_zh": "上城区虎玉路9号中国杭帮菜博物馆",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "上城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -260,6 +264,7 @@
       ],
       "address_zh": "上城区西湖湖滨三公园",
       "address_en": "Hubin No. 3 Park, Shangcheng District",
+      "address_source": null,
       "district_zh": "上城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -320,6 +325,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市西湖区之江路148号杭州宋城",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "西湖区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -380,6 +386,7 @@
       "aliases_en": [],
       "address_zh": "西湖区龙井路88号中国茶叶博物馆双峰馆区",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "西湖区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -446,6 +453,7 @@
       ],
       "address_zh": "拱墅区桥弄街10-1号（拱宸桥西岸，正门）",
       "address_en": "Main entrance, 10-1 Qiaonong Street, Gongshu District",
+      "address_source": "official",
       "district_zh": "拱墅区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -506,6 +514,7 @@
       "aliases_en": [],
       "address_zh": "西湖街道圣塘景区2号-1",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -566,6 +575,7 @@
       "aliases_en": [],
       "address_zh": "粮道山18号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "上城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -630,6 +640,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市上城区天城路杭州东站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -693,6 +704,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市萧山区站前路杭州南站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -753,6 +765,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市余杭区仓前街道杭州西站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -814,6 +827,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市上城区环城东路1号杭州站",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -823,9 +837,10 @@
         "https://www.mtr.com.hk/archive/corporate/en/consultancy/HZMTR%20route%20map.pdf",
         "https://www.ehangzhou.gov.cn/2018-06/15/c_274611.htm",
         "https://www.12306.cn/en/faq.html?item=1",
-        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf"
+        "https://wgly.hangzhou.gov.cn/attach/538/2307051510367229.pdf",
+        "https://wgly.hangzhou.gov.cn/art/2024/1/2/art_1229733905_58952557.html"
       ],
-      "checked_on": "2026-12-02",
+      "checked_on": "2026-12-03",
       "confidence": "high",
       "notes": null,
       "hub_type": "rail",
@@ -874,6 +889,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市萧山区杭州萧山国际机场",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -951,6 +967,7 @@
       "aliases_en": [],
       "address_zh": "拱墅区莫干山路813号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "拱墅区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1005,6 +1022,7 @@
       "aliases_en": [],
       "address_zh": "上城区解放路154号",
       "address_en": "154 Jiefang Road, Hangzhou",
+      "address_source": "official",
       "district_zh": "上城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1063,9 +1081,17 @@
       "name_zh": "雷峰塔",
       "name_en": "Leifeng Pagoda",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Lei-feng Pagoda",
+        "Leifengta",
+        "Leifeng Tower",
+        "Leifeng Ta",
+        "Lei Feng Pagoda",
+        "Thunder Peak Pagoda"
+      ],
       "address_zh": "南山路15号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "西湖区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1125,9 +1151,12 @@
       "name_zh": "良渚博物院",
       "name_en": "Liangzhu Museum",
       "aliases_zh": [],
-      "aliases_en": [],
+      "aliases_en": [
+        "Liangzhu Culture Museum"
+      ],
       "address_zh": "杭州市余杭区美丽洲路1号",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "余杭区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1193,6 +1222,7 @@
       "aliases_en": [],
       "address_zh": "杭州市余杭区瓶窑镇",
       "address_en": null,
+      "address_source": null,
       "district_zh": "余杭区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1255,6 +1285,7 @@
       "aliases_en": [],
       "address_zh": "拱墅区长寿路6号杭州嘉里中心",
       "address_en": null,
+      "address_source": "map",
       "district_zh": "拱墅区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1322,6 +1353,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市淳安县文昌镇文昌村北侧千岛湖站",
       "address_en": null,
+      "address_source": null,
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": null,
@@ -1383,6 +1415,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市上城区新风路619号汇和城一层1013室及二层2019-2021室",
       "address_en": null,
+      "address_source": "official",
       "district_zh": "上城区",
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1442,6 +1475,7 @@
       "aliases_en": [],
       "address_zh": "浙江省杭州市西湖区玉皇山路73-1号",
       "address_en": null,
+      "address_source": "map",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {
@@ -1502,10 +1536,14 @@
       "tier": "main",
       "name_zh": "西溪国家湿地公园",
       "name_en": "Xixi National Wetland Park",
-      "aliases_zh": [],
+      "aliases_zh": [
+        "西溪濕地",
+        "杭州西溪国家湿地公园"
+      ],
       "aliases_en": [],
       "address_zh": "浙江省杭州市西湖区天目山路518号西溪国家湿地公园周家村入口",
       "address_en": null,
+      "address_source": "official",
       "district_zh": null,
       "nearest_metro": null,
       "foreigner_signals": {

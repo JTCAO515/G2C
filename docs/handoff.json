@@ -1,7 +1,7 @@
 {
   "schemaVersion": "2.0",
   "projectId": "JTCAO515/G2C",
-  "lastUpdated": "2026-11-26T16:04:13.392051Z",
+  "lastUpdated": "2026-12-03T12:41:59.554255Z",
   "currentPhase": "构建 58 / 59 并行推进（JT 2026-11-26 批准拆票，总票 #1714、#1715；统筹线程「G2C - 58/59 - 三项本地助手」）。加速期：58 内部 TestFlight 于 11-27 上传（目标 18:00 前），代码截止 11-27 北京时间 12:00，截止时已合进 main 的就是 58，没合的进 58.1；截止后 main 冻结，只合挡发版的修复。构建源是截止时的 main 头，58 的服务端用已上线的香港 47c89be1。范围见 coord/58-scope.md 顶部「11-27 上传计划」；外部 TestFlight 与 App Store 仍是 JT 的首次对外停点。方向：外国人在中国办事的本地助手（旅游、商务、在华就医协助），见 ADR-0010；真人服务整体开关默认关，58 不开放。隐私政策 1.0 已于 2026-11-26 23:54 公开（docs/privacy/privacy-policy.md → /privacy）。本文件下面各节（verification、blockers、activeWork、decisions 等）是 2026-11-17 前的历史记录，不再维护；进度以 GitHub 为准，线分工和规则看 coord/lane-rules.md（本地工作区，不入仓库）。",
   "status": "active",
   "objective": "M1 主链路闭环（模拟器 L1）：账号、聊天、流式回答、草稿、确认与正式行程在 iOS 17.5 模拟器上以本地真实组合跑通，并按 ADR-0007 关闭 M1 的子票和父票；保留正式写入、原动作恢复及外部资源授权边界。",
@@ -33,7 +33,8 @@
     "Lane E 2026-11-13 #764：Goal未完成，当前受protected metadata来源合同阻塞。D/R fixture.1规格PR900已合929db2b2；E仅局部WIP e/764-fixture-evidence@ff41882e0a89a041d62a3f95291585965436b630，无实现PR/未合main。decoder/声明关联41项及无dev非editable安装PASS；独审时区P2已修且差异复核无新增发现，不是完整交付APPROVE。完整backend/tests最近184 PASS/1 FAIL为C0未含新模块，L908持configuration/C0租约时不并写、不跳过。完整来源核验/19语义向量/自动消费/最终独审精确CI/合并及真实实验UNRUN，改善UNKNOWN。 B已确认沿用original(ref,deadline)仅E获准metadata refs，但producer binding/准备inventory/费用锚、registry/reservation/fence、observer资格/探针/scan的referent body投影及关联合同尚未交；具体澄清 https://github.com/JTCAO515/G2C/pull/900#issuecomment-6843279963 。不猜C原件、不获取C token或复制use自证。B906实际观测卡SHA d13c9b52da88c8e32bfcd80a711bc0cd2e5ef823ba63953b101764fc60f5fa61/source740025f9/imageac02c3f0已核，runtime_eligible=false/private runtime DISABLED；不作为实验放行。E合计50元、工具5元包含其中、既有身份/固定窗/STOP规则不重置，真实业务模型工具调用0。",
     "Lane B 当前：[部署与原账锚](https://github.com/JTCAO515/G2C/issues/759#issuecomment-6847805274)、[#630保护事务与L2限制](https://github.com/JTCAO515/G2C/issues/630#issuecomment-6847806196)、[E/F实际源冻结](https://github.com/JTCAO515/G2C/issues/762#issuecomment-6847816157)。L #919 PR921持B/C/E窄租约，B不并写其provider/worker/real_services/pyproject/C0；#630 L/C窄租约已归还。",
     "[历史L停点快照；已被JT #495/6942689446及本轮续工取代] Lane L 2026-11-17：l/739-first-recall-local@50d912d40b6785fc02d4d0cfed3c0c7bf3a1f214（PR1133合1ff3941e）；候选仍须显式确认，A沿用memory.tags[].id/kind/text/target，无新协议。新8批l994-20261117-5f41759c97d5与client SHA3b19abbcdd14b394eb925d6dbdfcd55130035478a47e9117c3d416d2a7c29986只做未激活准备，source/image/身份/合法seed/预算/窗未绑定。冻结分支：l/931-wording-fallback-m4@4a3e341e8b7381e3f26fcb0217d228da96346581，l/931-saved-answers-m4@b76692cecaf4a0f72c9dcc47f9f02f76991c72b3，l/931-code-notices-m4@dcf5be63a1109290a8f942ef92e6d7e09c7dec32，l/931-compile@f18f9ce347d9c0eb7dcb3279310de09e7bf17aa7，均保留不继续实现。",
-    "Lane L当前交付/停点：PR1137→704017b9、PR1144→23389aef已合，后者审head ec860339/R6946405635/CI44064107284全PASS，五文件字节/C0核同。两L模块独立偏好候选及三测试已交，本地L0/L1 PASS，香港1ff未含1144，真实/真机UNRUN；A多卡消费PR1145本地证据另列。不再有可独立推进的偏好源码切片；只待C宣布JT本人真机7 PASS+B新L8 ACTIVE，8过后再按原Goal继续739/680真实/C16/931/928。原Goal未完成。\n\n[历史L本地准备] Lane L 当前续工：Goal已由JT恢复ACTIVE，1137更新文档后重审新head；1133锁50d912d4合1ff3941e的代码/本地/CI/R交付有效，680功能关闭→L2 32、739新真实仍UNRUN。已有基础8批l994-20261117-5f41759c97d5及client SHA3b19abbcdd14b394eb925d6dbdfcd55130035478a47e9117c3d416d2a7c29986保留NOT_ACTIVE，主体/合法Memory seed/预算/reader/实际source-image/新窗均由B正式绑定。L不把JT本人真机活动或C旧窗混入新L8分母。当前没有C已交的本轮真机回答/规划故障；如到达立即抢占本地偏好工作。冻结分支均保留，不恢复v2实现或默认4。"
+    "Lane L当前交付/停点：PR1137→704017b9、PR1144→23389aef已合，后者审head ec860339/R6946405635/CI44064107284全PASS，五文件字节/C0核同。两L模块独立偏好候选及三测试已交，本地L0/L1 PASS，香港1ff未含1144，真实/真机UNRUN；A多卡消费PR1145本地证据另列。不再有可独立推进的偏好源码切片；只待C宣布JT本人真机7 PASS+B新L8 ACTIVE，8过后再按原Goal继续739/680真实/C16/931/928。原Goal未完成。\n\n[历史L本地准备] Lane L 当前续工：Goal已由JT恢复ACTIVE，1137更新文档后重审新head；1133锁50d912d4合1ff3941e的代码/本地/CI/R交付有效，680功能关闭→L2 32、739新真实仍UNRUN。已有基础8批l994-20261117-5f41759c97d5及client SHA3b19abbcdd14b394eb925d6dbdfcd55130035478a47e9117c3d416d2a7c29986保留NOT_ACTIVE，主体/合法Memory seed/预算/reader/实际source-image/新窗均由B正式绑定。L不把JT本人真机活动或C旧窗混入新L8分母。当前没有C已交的本轮真机回答/规划故障；如到达立即抢占本地偏好工作。冻结分支均保留，不恢复v2实现或默认4。",
+    "[61 版 · C5 工具页线（tools）· 2026-12-03 收尾] 已合并：#2346（54f76b63，断网提示、附近位置行、日期控件跟随 App 语言）、#2352（f849e76d，「我在哪」，开关 G2C_LOCAL_ADDRESS_ENABLED 默认关）、#2358（f316d430，工具页「回酒店」固定卡）、#2363（1d76674e，点餐识别中和出错提示滚到屏幕内）、#2369（dd0a4997，路书条目与 PDF 的预约规则行）、#2373（43890fb5，打车 UI 验收用例按现行跳转；App/Acceptance 不在 CI 里跑）。JT 12-03 决定：加「回酒店」卡；「我在哪」61 不开、不进 release.on（#2353 移 62，文案草稿在协调线程共享笔记）；天气不进 61；上网卡不做；千问朗读不做（#1374 已按 not planned 关）；地点库版住 / 吃喝玩 61 不开。已关票：#2342 #2348 #2362 #1260 #1572 #1573 #1583 #1591 #1451 #1454 #1428。保持打开：#1592（第 1、3 框）、#1582（忌口记忆预选未接）、#1574（Lio 对话里没有回酒店入口）。交给 C3（12-08 之后）：#1691、#1657（含契约、英文航司名、航班状态语言）、#1607；#1657 合并后 App 补时段选择。盘点结论：构建 60 的工具页开关多数已开。证据级别 L0/L1（单元测试、模拟器、预览数据）；香港与真机 UNRUN，已分别登记 #32、#29。G2C_TRANSPORT_HUBS_DRAFT_ENABLED 在 release.on，对外部 TestFlight 组开放前须撤。"
   ],
   "assumptions": [
     "本轮本地 API 使用 app_from_environment 强制签名入口、私有 PG、FakeProvider 和临时开发身份；不是生产、OTP 或真实模型验收。",
@@ -384,6 +385,10 @@
     {
       "path": "docs/handoff.json, HANDOFF.md",
       "reason": "Lane B original M4 platform Goal一次整线外部停点交接；仅B八许可字段内追加，保留他线与全部历史/FAIL/UNKNOWN，不改运行时/设置/额度/授权，不宣称完成。"
+    },
+    {
+      "path": "docs/handoff.json, HANDOFF.md",
+      "reason": "61 版 C5 工具页线收尾，只追加本线条目；不改他线内容、运行时、开关和授权。"
     }
   ],
   "verification": [
