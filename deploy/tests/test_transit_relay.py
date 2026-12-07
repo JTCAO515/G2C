@@ -29,10 +29,12 @@ REPLY = dict(status='1', infocode='10000', count='1', route=dict(transits=[dict(
 class Supplier:
     def __init__(self):
         self.calls = []
+        self.times = []
 
     def query(self, operation, params, reserve):
         reserve()
         self.calls.append(operation)
+        self.times.append(params['time'])
         return REPLY, json.dumps(REPLY, ensure_ascii=False).encode()
 
 
@@ -78,6 +80,11 @@ def test_worker_relay_runs_one_metered_transit_call_with_the_callers_bearer(tmp_
     dict(request_id='x', origin_id='shanghai', destination_id='beijing'),
     dict(request_id='x', origin_id='shanghai', destination_id='beijing', day='2026-12-03', extra='1'),
     dict(request_id=7, origin_id='shanghai', destination_id='beijing', day='2026-12-03'),
+    dict(request_id='x', origin_id='shanghai', destination_id='beijing', day='2026-12-03', depart_period='night'),
+    dict(request_id='x', origin_id='shanghai', destination_id='beijing', day='2026-12-03', depart_period=1),
+    dict(request_id='x', origin_id='shanghai', destination_id='beijing', day='2026-12-03', depart_period=None),
+    dict(request_id='x', origin_id='shanghai', destination_id='beijing', day='2026-12-03', depart_period='evening',
+         extra='1'),
     ['not', 'an', 'object'],
 ])
 def test_worker_refuses_malformed_frames_before_any_amap_call(tmp_path, document):
@@ -86,6 +93,33 @@ def test_worker_refuses_malformed_frames_before_any_amap_call(tmp_path, document
         assert transit_request('synthetic', raw, path=path) == (400, {'error': 'invalid_request'})
         assert transit_request('synthetic', b'x' * 513, path=path) == (413, {'error': 'request_too_large'})
     assert supplier.calls == []
+
+
+def test_worker_relay_carries_the_depart_period_and_morning_keeps_the_original_frame(tmp_path):
+    # #1657: a morning search sends exactly the four original fields, so a worker that predates the period
+    # (rollback target, or a mixed api/worker moment) still answers it; other periods add `depart_period`.
+    frames = []
+    with relay(tmp_path) as (client, supplier, path):
+        def send(token, raw):
+            frames.append(json.loads(raw))
+            return transit_request(token, raw, path=path)
+
+        recording = TransitRelayClient(send=send)
+        recording.trains('synthetic', '7b4a6f5e-1c2d-4e3f-8a9b-0c1d2e3f4a5b', 'shanghai', 'beijing', day())
+        recording.trains('synthetic', '1b4a6f5e-1c2d-4e3f-8a9b-0c1d2e3f4a5b', 'shanghai', 'beijing', day(),
+                         period='morning')
+        recording.trains('synthetic', '2b4a6f5e-1c2d-4e3f-8a9b-0c1d2e3f4a5b', 'shanghai', 'beijing', day(),
+                         period='midday')
+        recording.trains('synthetic', '3b4a6f5e-1c2d-4e3f-8a9b-0c1d2e3f4a5b', 'shanghai', 'beijing', day(),
+                         period='evening')
+        explicit = json.dumps(dict(request_id='4b4a6f5e-1c2d-4e3f-8a9b-0c1d2e3f4a5b', origin_id='shanghai',
+                                   destination_id='beijing', day=day(), depart_period='morning')).encode()
+        status, body = transit_request('synthetic', explicit, path=path)
+        assert status == 200 and [item['number'] for item in body['items']] == ['G2']
+    assert [set(frame) for frame in frames[:2]] == [{'request_id', 'origin_id', 'destination_id', 'day'}] * 2
+    assert [frame.get('depart_period') for frame in frames] == [None, None, 'midday', 'evening']
+    assert supplier.calls == ['transit'] * 5
+    assert supplier.times == ['08:00', '08:00', '13:00', '18:00', '08:00']
 
 
 def test_closed_worker_answers_not_enabled_and_the_route_reports_the_rail_mode_closed(tmp_path):
