@@ -1,8 +1,13 @@
-// G2C's targeted-max rule v1 (ticket #2439, branch dlg/lio-targeted-max-1207), ported so the Lab can test the same
+// G2C's targeted-max rule (ticket #2439, branch dlg/lio-targeted-max-1207), ported so the Lab can test the same
 // split the product will make: a reply runs at max when the traveler's latest message hits one of five classes,
 // otherwise at low. Patterns are copied from the Python; `\b` is rewritten because Python's is Unicode-aware (a
 // Chinese character counts as a word character there) and JavaScript's is ASCII-only.
-export const TARGETED_MAX_RULE = 'c2-max-v1';
+// v2 (2026-12-07) only lets multi-turn reasoning count from the second traveler message instead of the third.
+export const TARGETED_MAX_RULES = { 'c2-max-v1': 2, 'c2-max-v2': 1 } as const;
+export type TargetedMaxRule = keyof typeof TARGETED_MAX_RULES;
+export const TARGETED_MAX_RULE: TargetedMaxRule = 'c2-max-v2'; // the one new experiments use
+export const isTargetedMaxRule = (rule: unknown): rule is TargetedMaxRule =>
+  typeof rule === 'string' && Object.hasOwn(TARGETED_MAX_RULES, rule);
 
 const WORD = '[\\p{L}\\p{N}_]';
 const pyBoundary = `(?:(?<=${WORD})(?!${WORD})|(?<!${WORD})(?=${WORD}))`;
@@ -29,23 +34,21 @@ const SCHEDULE = py(
 const REASONING = py(
   '如果|假如|要是|那么|那样|还是|哪个|比较|对比|同时|顺便|再加|另外|而且|但是|不过'
   + '|\\bif\\b|what if|instead|or should|\\bwhich\\b|compare|versus|\\bvs\\.?\\b|\\bbut\\b|\\balso\\b|\\bboth\\b');
-// Multi-turn reasoning: the third traveler turn or later that builds on what came before.
-const EARLIER_TURNS = 2;
 
 export type MaxClass = 'entry' | 'cross_border' | 'payment' | 'multi_turn' | 'rearrange';
 
 /** The classes the latest traveler message hits; `earlier` is how many traveler messages came before it. */
-export function targetedMaxClasses(message: string, earlier: number): MaxClass[] {
+export function targetedMaxClasses(message: string, earlier: number, rule: TargetedMaxRule = TARGETED_MAX_RULE): MaxClass[] {
   const hits: MaxClass[] = [];
   if (ENTRY.test(message)) hits.push('entry');
   if (CROSS.test(message)) hits.push('cross_border');
   if (PAYMENT.test(message)) hits.push('payment');
-  if (earlier >= EARLIER_TURNS && REASONING.test(message)) hits.push('multi_turn');
+  if (earlier >= TARGETED_MAX_RULES[rule] && REASONING.test(message)) hits.push('multi_turn');
   if (REARRANGE_VERB.test(message) && SCHEDULE.test(message)) hits.push('rearrange');
   return hits;
 }
 
 /** True when turn `index` of a question (0-based) would run at max under the rule. */
-export function turnHitsTargetedMax(turns: string[], index: number): boolean {
-  return targetedMaxClasses(turns[index] ?? '', index).length > 0;
+export function turnHitsTargetedMax(turns: string[], index: number, rule: TargetedMaxRule = TARGETED_MAX_RULE): boolean {
+  return targetedMaxClasses(turns[index] ?? '', index, rule).length > 0;
 }
