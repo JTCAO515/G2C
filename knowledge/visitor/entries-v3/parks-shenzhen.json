@@ -4,8 +4,8 @@
     "entry_kind": "fact",
     "topic": "passport_booking",
     "cities": ["shenzhen"],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-10",
+    "checked_on": "2026-12-07",
+    "expires_on": "2026-12-21",
     "source_urls": [
       "https://cgj.sz.gov.cn/xsmh/gysz/twf/zpq/content/post_10840227.html"
     ],
