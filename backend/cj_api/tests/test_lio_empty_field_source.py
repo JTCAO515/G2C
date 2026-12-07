@@ -384,6 +384,12 @@ class WishItems(unittest.TestCase):
             'The guide will recommend restaurants', 'Our guide will suggest a route', 'The guide knows how to get in',
             'Our guide will show us how to use the tickets', 'We have tickets in order to skip the line',
             'Whether it rains or not our guide meets us')]
+        # Third Opus review: a question word before the third party who states it, after 知道/告诉, before 都/也, a heading.
+        keep += [wish('故宫', quote) for quote in (
+            '几点集合导游说了', '在哪里集合导游会告诉我们', '几点出发由导游决定', '多少钱导游已经说了', '哪个门进导游带', '在哪儿上车导游会说',
+            '怎么去故宫包车师傅知道', '我们知道门票在哪里取', '门票我们知道怎么取', '门票怎么用我们知道', '接送的车在哪儿等我们知道',
+            '门票哪个门都能进', '门票在哪儿都能取', '我们的门票几点都能用', '凭门票什么时候都能进', '门票有没有带都可以')]
+        keep += [wish('Palace Museum', 'How to get in: tickets on my phone')]
         items = [dict(item) for item in keep]
         self.assertEqual(_drop_wish_items(items), 0)
         self.assertEqual(items, keep)

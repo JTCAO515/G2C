@@ -332,13 +332,28 @@ _ASKING=re.compile(r'吗|？|\?|要不要|需不需要|用不用|能不能|可�
 _WEAK_ASKING=re.compile(r'(?<!不管)(?<!无论)(?<!不论)(?:怎么|怎样|如何|是否|有没有|多少(?![张个位人])|哪里|哪儿|哪个|几点|什么(?![的都也]))|'
                         r'(?:想|打算|需要|建议|推荐)\s*要?\s*(?:先|提前|去|再)?\s*'+_BOOKING_VERB+'|'+_BOOKING_VERB+r'\s*一下|'
                         r'^\s*how to\b|\bplease\s+(?:recommend|suggest)\b|^\s*(?:recommend|suggest)\b',re.I)
-_THIRD_PARTY=re.compile(r'导游|师傅|司机|领队|讲解员|前台|酒店|旅行社|\bguide|\bdriver',re.I)
+_THIRD=r'导游|师傅|司机|领队|讲解员|前台|酒店|旅行社|\bguide|\bdriver'
+_THIRD_PARTY=re.compile(_THIRD,re.I)
+# Third Opus review of #2400: a weak question word is also a statement when the third party after it states something
+# (「几点集合导游说了」), when the clause says someone knows or tells (「门票我们知道怎么取」; 「不知道」 still asks), when 都/也
+# follows within four characters (「门票哪个门都能进」), and in a heading `How to get in: ...`.
+_THIRD_STATES=re.compile(r'(?:由|听)?\s*(?:'+_THIRD+r')\s*(?:会|已经|已|说|告诉|决定|定|带|知道|安排|发)',re.I)
+_KNOWS=re.compile(r'(?<!不)(?:知道|清楚|晓得)|告诉')
+_EVEN=re.compile(r'.{0,4}?[都也]')
 
 
 def _asks(clause):
     if _ASKING.search(clause):
         return True
-    return any(_THIRD_PARTY.search(clause[:match.start()]) is None for match in _WEAK_ASKING.finditer(clause))
+    if _KNOWS.search(clause):
+        return False
+    for match in _WEAK_ASKING.finditer(clause):
+        after=clause[match.end():]
+        if (_THIRD_PARTY.search(clause[:match.start()]) or _THIRD_STATES.search(after) or _EVEN.match(after)
+                or (match.group().strip().casefold().startswith('how to') and re.search('[:：]',after))):
+            continue
+        return True
+    return False
 
 
 # Not at a colon: 「周六：故宫」 is one clause, the day heads the item's own words.
