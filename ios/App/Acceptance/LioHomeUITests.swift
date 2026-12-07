@@ -3179,6 +3179,10 @@ import CryptoKit
             let food = app.buttons["lio.questions.one.interests.food"]
             XCTAssertGreaterThanOrEqual(food.frame.minY, history.frame.maxY)
             history.tap()
+            // #1894, stop point 6, approved A+B (12-08): at the largest size no scroll position shows the whole
+            // submit button with every text clear of the status bar. So audit every type at the top first, where the
+            // title is whole and fails at once, then again at the bottom (below).
+            try app.auditOnceSettled(for: .all)
             let submit = app.buttons["lio.questions.continue"]
             for _ in 0..<4 {
                 if submit.isHittable { break }
@@ -3186,7 +3190,10 @@ import CryptoKit
             }
             XCTAssertTrue(submit.isHittable)
             XCTAssertTrue(submit.isEnabled)
-            try app.auditOnceSettled(for: .all)
+            // At the bottom the title sits half under the status bar, where iOS 27.2 blurs it and the contrast audit
+            // samples it unsteadily (12-08 L1). Only a contrast issue reaching into the status bar's band is kept as
+            // evidence; everything else, and every other type, still fails.
+            try app.auditOnceSettled(for: .all, exemptContrastUnderStatusBar: true)
             let image = XCTAttachment(screenshot: app.screenshot())
             image.name = "questions-large-\(chinese ? "zh" : "en")"
             image.lifetime = .keepAlways
@@ -4153,16 +4160,22 @@ extension XCUIApplication {
     /// it, and on iOS 27.2 that sometimes put a scrolled page back at the top. Audited together, contrast was then
     /// sampled on the moved page: timeline text sitting under the translucent tab bar (screen recordings, 12-07 L1).
     /// Every type is still audited.
+    ///
+    /// `exemptContrastUnderStatusBar` (one case only, testExplorationQuestionsLargeText): a contrast issue reported
+    /// twice whose element reaches into the status bar's band is kept as evidence instead of failing. Every other
+    /// issue still fails.
     @MainActor func auditOnceSettled(for types: XCUIAccessibilityAuditType = .all,
+                                     exemptContrastUnderStatusBar: Bool = false,
                                      _ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)? = nil) throws {
         let progress = descendants(matching: .any).matching(identifier: "lio.progress").firstMatch
         XCTAssertTrue(progress.waitForNonExistence(timeout: 20), "Lio was still replying, so the audit would sample its indicator")
-        if types.contains(.contrast) { try auditContrastTwice(issueHandler) }
+        if types.contains(.contrast) { try auditContrastTwice(issueHandler, exemptUnderStatusBar: exemptContrastUnderStatusBar) }
         let rest = types.subtracting(.contrast)
         if !rest.isEmpty { try performAccessibilityAudit(for: rest) { issue in try issueHandler?(issue) ?? false } }
     }
 
-    @MainActor private func auditContrastTwice(_ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)?) throws {
+    @MainActor private func auditContrastTwice(_ issueHandler: ((XCUIAccessibilityAuditIssue) throws -> Bool)?,
+                                               exemptUnderStatusBar: Bool) throws {
         // Element details and screenshots are read after each audit: reading them inside the handler breaks the audit.
         var firstSample: [XCUIAccessibilityAuditIssue] = []
         try performAccessibilityAudit(for: .contrast) { issue in
@@ -4180,12 +4193,29 @@ extension XCUIApplication {
             secondSample.append(issue)
             return true
         }
-        let confirmed = secondSample.filter { firstKeys.contains(Self.auditKey($0)) }
+        var confirmed = secondSample.filter { firstKeys.contains(Self.auditKey($0)) }
+        if exemptUnderStatusBar {
+            let band = statusBarBottom()
+            let underBar = confirmed.filter { issue in
+                guard let frame = issue.element?.frame else { return false }
+                return frame.minY < band && frame.maxY > 0
+            }
+            if !underBar.isEmpty { Self.keepEvidence(underBar, of: self, name: "contrast-under-status-bar-exempt") }
+            confirmed = confirmed.filter { issue in !underBar.contains { $0 === issue } }
+        }
         let secondOnly = secondSample.filter { !firstKeys.contains(Self.auditKey($0)) }
         if !secondOnly.isEmpty { Self.keepEvidence(secondOnly, of: self, name: "contrast-second-sample-only") }
         for issue in confirmed {
             XCTFail("Contrast reported twice, one second apart: \(issue.compactDescription): \(issue.detailedDescription) — \(Self.auditKey(issue))")
         }
+    }
+
+    /// Where the status bar ends, read from the running system rather than assumed.
+    @MainActor func statusBarBottom() -> CGFloat {
+        let bar = XCUIApplication(bundleIdentifier: "com.apple.springboard").statusBars.firstMatch
+        XCTAssertTrue(bar.waitForExistence(timeout: 5), "No status bar to measure")
+        print("LIO_STATUS_BAR \(bar.frame)")
+        return bar.frame.maxY
     }
 
     /// What names the reported element across the two samples: its type, identifier and label, not its frame.
