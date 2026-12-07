@@ -2839,6 +2839,11 @@ import CryptoKit
     /// #1991: with `G2CAnswerRichEnabled` (Debug: `--lio-answer-rich-preview`, a fixture that sends nothing) the places an
     /// answer names are tappable words in either bubble. A tap opens a card in place (a popover, not a full screen) with
     /// the names, the one-line intro and the buttons that can work; "See more" opens the place page.
+    ///
+    /// The place words are found as Link elements on iOS 26 and later. Before that (checked on 18.6, #1843) XCUITest does
+    /// not expose links inside a SwiftUI `Text` (`app.links.count == 0`), though they draw and open the card the same;
+    /// there the test checks the names are in the bubbles and taps the first one where it is drawn, as an addition to
+    /// the link checks rather than in their place.
     func testPlaceWordsOpenACardInPlaceAndSeeMoreOpensThePlacePage() throws {
         continueAfterFailure = false
         for language in ["en", "zh-Hans"] {
@@ -2859,10 +2864,23 @@ import CryptoKit
             XCTAssertTrue(first.waitForExistence(timeout: 8))
             XCTAssertTrue(second.waitForExistence(timeout: 12), "the second bubble")
             let palace = app.links[en ? "The Palace Museum" : "故宫博物院"]
-            XCTAssertTrue(palace.waitForExistence(timeout: 12), app.debugDescription)
-            XCTAssertTrue(app.links[en ? "Jingshan Park" : "景山公园"].exists, "every place of the first bubble")
-            XCTAssertTrue(app.links[en ? "Temple of Heaven" : "天坛公园"].exists, "and the second bubble's")
-            palace.tap()
+            let linksExposed: Bool
+            if #available(iOS 26, *) { linksExposed = true } else { linksExposed = false }
+            if linksExposed {
+                XCTAssertTrue(palace.waitForExistence(timeout: 12), app.debugDescription)
+                XCTAssertTrue(app.links[en ? "Jingshan Park" : "景山公园"].exists, "every place of the first bubble")
+                XCTAssertTrue(app.links[en ? "Temple of Heaven" : "天坛公园"].exists, "and the second bubble's")
+                palace.tap()
+            } else {
+                let why = XCTAttachment(string: "Before iOS 26 XCUITest does not expose links inside a SwiftUI Text, so the "
+                                        + "first place word is tapped where it is drawn (#1843).")
+                why.name = "place-words-coordinate-tap"; why.lifetime = .keepAlways; add(why)
+                XCTAssertTrue(first.label.contains(en ? "The Palace Museum" : "故宫博物院")
+                              && first.label.contains(en ? "Jingshan Park" : "景山公园"), first.label)
+                XCTAssertTrue(second.label.contains(en ? "Temple of Heaven" : "天坛公园"), second.label)
+                // The first line starts with a short lead-in ("Start at " / "上午先去"), then the Palace Museum.
+                first.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.15)).tap()
+            }
             let card = app.staticTexts["lio.place.bubble.name"]
             XCTAssertTrue(card.waitForExistence(timeout: 6), app.debugDescription)
             XCTAssertEqual(app.staticTexts["lio.place.bubble.name"].label, en ? "The Palace Museum" : "故宫博物院")
@@ -2877,7 +2895,7 @@ import CryptoKit
             more.tap()
             XCTAssertTrue(app.staticTexts["lio.place.name"].waitForExistence(timeout: 8), "the place page")
             app.buttons["lio.place.bubble.page.close"].tap()
-            XCTAssertTrue(palace.waitForExistence(timeout: 6))
+            XCTAssertTrue((linksExposed ? palace : first).waitForExistence(timeout: 6))
         }
     }
 
