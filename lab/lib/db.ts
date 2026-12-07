@@ -109,7 +109,9 @@ const SCHEMA = [
 ];
 
 const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
-const CLEAR_FAILURES_KEY = 'migration:clear-billing-failures-2026-12-07';
+// Written when the billing failures were cleared (JT 2026-12-07: start over from here). Its value is that moment,
+// and today's round count starts from it, so the old models' rounds earlier that day do not use up the limit.
+export const CLEAR_FAILURES_KEY = 'migration:clear-billing-failures-2026-12-07';
 
 // Changes whenever SCHEMA or the list of trial contestants changes, so a new deployment applies new statements and
 // adds new trials once, and every later cold start costs one query instead of one round trip per statement.

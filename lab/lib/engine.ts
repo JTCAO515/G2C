@@ -6,7 +6,7 @@ import type { ModelMessage } from 'ai';
 import { formatStats, promptForbids, runChecks, ruleRate, type QuestionChecks } from './checks';
 import type { Depth } from './providers';
 import { callLimit, LIVE_ID, PRODUCTION_MODEL, RUN_LIMIT_MS, SCENARIOS, TICK_BUDGET_MS, type Settings } from './config';
-import { acquire, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
+import { acquire, CLEAR_FAILURES_KEY, getSettings, invariants, json, logEvent, newId, one, q, release, saveSettings } from './db';
 import { requestHarnessReport, runTests } from './harness';
 import { injectionApplies, withInjection, type Injection } from './harness-change';
 import { benchmarkConclusion, matrixEvidence, readMatrix, saveMatrix, type Matrix } from './matrix';
@@ -29,11 +29,13 @@ type Prompt = { id: string; text_zh: string; text_en: string };
 
 const LABELS = 'ABCDEFGHIJKLMNOP'.split('');
 
-/** Rounds started today (Asia/Shanghai), for the daily round limit. */
+/** Start of today's count: midnight Asia/Shanghai, or the restart on 2026-12-07 if that came later. */
+export const TODAY_START = `greatest(date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai',
+  coalesce((select (value #>> '{}')::timestamptz from settings where key = '${CLEAR_FAILURES_KEY}'), '-infinity'::timestamptz))`;
+
+/** Rounds started today, for the daily round limit. */
 export async function roundsToday(): Promise<number> {
-  const row = await one<{ n: number }>(
-    `select count(*)::int as n from rounds
-     where created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')`);
+  const row = await one<{ n: number }>(`select count(*)::int as n from rounds where created_at >= ${TODAY_START}`);
   return row?.n ?? 0;
 }
 

@@ -5,7 +5,7 @@ import { HARNESS_AREAS } from '@/lib/prompts';
 import { RuntimePanel } from '../runtime-panel';
 import { runtimeStatus } from '@/lib/runtime-status';
 import { fakeMode } from '@/lib/models';
-import { leaderboard, roundsToday } from '@/lib/engine';
+import { leaderboard, roundsToday, TODAY_START } from '@/lib/engine';
 import { costCny } from '@/lib/pricing';
 import { ANSWER_MODELS, JUDGE_MODELS } from '@/lib/model-policy';
 import { harnessNow, runNow, setPaused } from '../actions';
@@ -35,12 +35,12 @@ export default async function Overview() {
     q<{ model: string; calls: number; input_tokens: string; output_tokens: string }>(
       `select model, sum(calls)::int as calls, sum(input_tokens)::text as input_tokens, sum(output_tokens)::text as output_tokens
        from usage group by model`),
-    one<{ first: string | null; rounds: number; today_done: number; questions: number; refs: number; prompts: number;
+    one<{ first: string | null; rounds: number; today_done: number; today_start: string; questions: number; refs: number; prompts: number;
       reports: number; tests_done: number; tests_running: number; better: number }>(
       `select (select min(created_at) from rounds) as first,
          (select count(*)::int from rounds where status = 'done') as rounds,
-         (select count(*)::int from rounds where status = 'done'
-            and created_at >= (date_trunc('day', now() at time zone 'Asia/Shanghai') at time zone 'Asia/Shanghai')) as today_done,
+         (select count(*)::int from rounds where status = 'done' and created_at >= ${TODAY_START}) as today_done,
+         ${TODAY_START} as today_start,
          (select count(*)::int from questions) as questions,
          (select count(*)::int from questions where reference_answer is not null) as refs,
          (select count(*)::int from prompts) as prompts,
@@ -101,7 +101,8 @@ export default async function Overview() {
           </div>
         </div>
         <div className="card">
-          <div className="small muted">今天（中国时间）</div>
+          <div className="small muted">今天（中国时间）{totals?.today_start && new Date(totals.today_start).getTime() > Date.now() - (Date.now() + 8 * 3_600_000) % 86_400_000
+            ? `· 轮数从 ${when(totals.today_start)} 重新起算` : ''}</div>
           <div style={{ fontSize: 28, fontWeight: 600 }}>¥{fmt(spent, 1)}</div>
           <div>已跑 <b>{today}</b> / {settings.dailyRounds} 轮（完成 {totals?.today_done ?? 0}）· 平均每轮 {perRound(spent, totals?.today_done ?? 0)}</div>
           <div className="actions" style={{ marginTop: 8 }}>
