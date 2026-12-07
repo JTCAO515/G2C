@@ -70,7 +70,7 @@
 - **restore**：只在每个文件仍是 apply 写入的版本、且备份副本 sha256 等于原文件时才动手，否则什么都不写。apply 新建的文件移进备份目录，不删除。报告同样带 `needs`，按上面的办法执行（compose 改回后要 `compose up` 才生效）。发布回滚时一起跑。
 - **apply 报 FAIL**：工具已把动过的文件放回原样，报告里 `restored` 是放回的，`not_restored` 是没放回的。`not_restored` 里的文件按备份目录 `manifest.json` 手工放回：内容用备份副本，权限、属主照 manifest，读回 sha256 等于 `from`；新建的文件移走。restore 报 FAIL 时同样看 `not_restored`；这时报告里没有 `needs`，已放回的文件照上面的生效方式逐项处理（compose 放回后要 `compose up`）。**Caddyfile 在 `not_restored` 里，或 apply、restore 被中途打断时**，先不要 reload 或重启 caddy（磁盘上的文件可能是空的或半截），按备份放回、读回 sha256 后再处理。处理完先跑一次 `diff` 确认状态，再报总控。
 
-第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
+第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。`s60-lio-smoke.py $R status lio-dialogue-<另一个账号的会话 id>`（#2230，CJ_LIO_TIMELINE_STATUS=1 时）用 @88 的冒烟凭据跑 `deploy/hk/lio_status_smoke.py` 的带登录三项：自己的会话 200 且字段正好、别人的会话 400、连发 80 次出现 429 quota；约 85 次只读 GET，不发消息，接在第 12 步后（@88 要先有会话）。会话 id 在本机是命令行参数，到香港只经 stdin，不进输出和证据文件；要用另一个真实账号已有的会话 id（不存在的 id 也会得到 400，验证不到「别人的会话」）。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
 
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 
