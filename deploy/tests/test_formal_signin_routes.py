@@ -248,13 +248,19 @@ def test_load_worker_refuses_test_providers_and_log_mailer_on_hk():
                    CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app',CJ_FORMAL_SIGNIN_TEST_MAILER='log')
     signin=formal_signin.load_worker(local,connect=connect)
     assert signin.c.methods==('apple','email') and signin.c.admission=='closed'
-    for name in ('CJ_FORMAL_SIGNIN_TEST_JWKS_JSON','CJ_FORMAL_SIGNIN_TEST_MAILER'):
-        with pytest.raises(ValueError):
-            formal_signin.load_worker({k:v for k,v in local.items() if k!=name},connect=connect)
-    with pytest.raises(ValueError):  # hk-beta: no test key set, no log mailer
-        formal_signin.load_worker(dict(local,CJ_DEPLOY_TARGET='hk-beta'),connect=connect)
-    with pytest.raises(ValueError):
-        formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_METHODS='email',CJ_DEPLOY_TARGET='hk-beta'),connect=connect)
+    with pytest.raises(ValueError):  # no mailer configured
+        formal_signin.load_worker({k:v for k,v in local.items() if k!='CJ_FORMAL_SIGNIN_TEST_MAILER'},connect=connect)
+    real=dict(local,CJ_FORMAL_SIGNIN_METHODS='apple');del real['CJ_FORMAL_SIGNIN_TEST_JWKS_JSON']
+    from cj_auth.provider_keys import ProviderKeys
+    assert isinstance(formal_signin.load_worker(real,connect=connect).c.profiles['apple'].keys,ProviderKeys)
+    assert isinstance(formal_signin.load_worker(dict(real,CJ_DEPLOY_TARGET='hk-beta'),connect=connect)
+                      .c.profiles['apple'].keys,ProviderKeys)  # Apple's published keys only
+    with pytest.raises(ValueError):  # the provider audience is required
+        formal_signin.load_worker({k:v for k,v in real.items() if k!='CJ_FORMAL_SIGNIN_APPLE_AUDIENCE'},connect=connect)
+    with pytest.raises(ValueError):  # hk-beta: no test key set
+        formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_METHODS='apple',CJ_DEPLOY_TARGET='hk-beta'),connect=connect)
+    with pytest.raises(ValueError):  # hk-beta: no log mailer
+        formal_signin.load_worker(dict(real,CJ_FORMAL_SIGNIN_METHODS='email',CJ_DEPLOY_TARGET='hk-beta'),connect=connect)
     with pytest.raises(ValueError):  # same key twice
         formal_signin.load_worker(dict(local,CJ_FORMAL_SIGNIN_CODE_KEY_B64=local['CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64']),
                                   connect=connect)

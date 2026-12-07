@@ -105,11 +105,15 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
     profiles={}
     for provider in core.PROVIDERS:
         if provider not in methods:continue
-        if TEST_JWKS_ENV not in environ or hk:
-            # Apple/Google key sets arrive in P3; until then only the local test provider exists.
-            raise ValueError('formal sign-in provider keys unavailable')
-        profiles[provider]=core.ProviderProfile(provider,environ.get(AUDIENCE_ENV[provider],''),
-                                                _test_keys(environ[TEST_JWKS_ENV]))
+        if TEST_JWKS_ENV in environ:
+            if hk:raise ValueError('test provider refused on hk-beta')
+            keys=_test_keys(environ[TEST_JWKS_ENV])
+        else:
+            from cj_auth.provider_keys import ProviderKeys
+            audience=environ.get(AUDIENCE_ENV[provider],'')
+            if not audience:raise ValueError('explicit provider audience required')
+            keys=ProviderKeys(provider,audience)  # the provider's published key set, fetched lazily
+        profiles[provider]=core.ProviderProfile(provider,environ.get(AUDIENCE_ENV[provider],''),keys)
     if mailer is None and 'email' in methods:
         if hk or environ.get(TEST_MAILER_ENV)!='log':
             raise ValueError('formal sign-in mailer unavailable')

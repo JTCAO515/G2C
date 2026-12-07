@@ -60,11 +60,16 @@ def intent(path,decision='JT #495/6717962974 assembly subject'):
     finally:os.close(directory)
 
 
-def run(runtime,mode,subject,control,operation,*,demo_invitation=None):
+def run(runtime,mode,subject,control,operation,*,demo_invitation=None,pool=False):
     if subject not in runtime.planning_subjects:
         raise ValueError('explicit_assembly_subject_required')
     demo=subject in runtime.demo_subjects
     if (demo and mode=='bootstrap')!=(demo_invitation is not None):
+        raise ValueError('explicit_demo_bootstrap_invitation_required')
+    # A formal sign-in pool account (#1883, migration 0063) is a Demo scope without an invitation digest.
+    if pool and (not demo or mode!='bootstrap' or demo_invitation[0] is not None):
+        raise ValueError('explicit_pool_bootstrap_required')
+    if demo_invitation is not None and demo_invitation[0] is None and not pool:
         raise ValueError('explicit_demo_bootstrap_invitation_required')
     decision='JT #495/6730538594 demo subject' if demo else 'JT #495/6717962974 assembly subject'
     scope=scope_for(ISSUER,subject)
@@ -88,10 +93,15 @@ def run(runtime,mode,subject,control,operation,*,demo_invitation=None):
                 if demo:
                     for later in (runtime.demo_next_context,*runtime.demo_later_contexts):
                         if later is not None:provision_budget_connection(connection,later,subject)
+                    # Fresh scope only: every Demo column still empty (a pool account has an expiry and no digest).
                     if connection.execute("""UPDATE public.cj_message_scope
                         SET demo_invite_digest=%s,demo_invite_expires_at=%s,demo_session_floor=0
-                        WHERE scope=%s AND demo_invite_digest IS NULL""",(*demo_invitation,scope)).rowcount!=1:
+                        WHERE scope=%s AND demo_invite_digest IS NULL AND demo_invite_expires_at IS NULL
+                        AND demo_session_floor IS NULL AND demo_revoked_at IS NULL""",(*demo_invitation,scope)).rowcount!=1:
                         raise ValueError('original demo invitation scope unavailable')
+                    if pool and connection.execute('INSERT INTO public.cj_signin_pool(scope) VALUES (%s)',
+                                                   (scope,)).rowcount!=1:
+                        raise ValueError('original pool account unavailable')
             else:
                 if not namespace:
                     raise ValueError('original_namespace_required')
