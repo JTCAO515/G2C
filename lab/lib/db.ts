@@ -112,6 +112,9 @@ const OPENAI_CREDIT_REFRESH = 'migration:openai-astra-credit-refill-2026-12-03';
 // Written when the billing failures were cleared (JT 2026-12-07: start over from here). Its value is that moment,
 // and today's round count starts from it, so the old models' rounds earlier that day do not use up the limit.
 export const CLEAR_FAILURES_KEY = 'migration:clear-billing-failures-2026-12-07';
+// The comparison G2C asked for before the 12-19 switch (JT 2026-12-07): the full prompt v-71470e56 plays every round
+// until 12-18, so evolution must not retire it on a few noisy rounds.
+const PROTECT_KEY = 'migration:protect-v-71470e56-2026-12-07';
 
 // Changes whenever SCHEMA or the list of trial contestants changes, so a new deployment applies new statements and
 // adds new trials once, and every later cold start costs one query instead of one round trip per statement.
@@ -122,6 +125,7 @@ const SCHEMA_VERSION = createHash('sha1')
   .update(snapshot.source_commit)
   .update(OPENAI_CREDIT_REFRESH)
   .update(CLEAR_FAILURES_KEY)
+  .update(PROTECT_KEY)
   .digest('hex').slice(0, 12);
 
 const g = globalThis as unknown as { __labRunner?: Promise<Runner>; __labReady?: Promise<void> };
@@ -179,6 +183,10 @@ function ready(): Promise<void> {
     await refreshOpenAICredit();
     await simplifyLab();
     await clearFailures();
+    if (!(await raw(`select 1 from settings where key = $1`, [PROTECT_KEY])).length) {
+      await raw(`update contestants set protected = true, enabled = true where id = 'v-71470e56'`);
+      await raw(`insert into settings (key, value) values ($1, to_jsonb(now()::text)) on conflict (key) do nothing`, [PROTECT_KEY]);
+    }
     await raw(`insert into settings (key, value) values ('schema', to_jsonb($1::text))
                on conflict (key) do update set value = excluded.value`, [SCHEMA_VERSION]);
   })().catch((error) => {
