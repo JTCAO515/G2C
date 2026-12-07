@@ -21,7 +21,7 @@ struct LioToolRegistryTests {
     }
 
     @Test func registryKeepsTheCardOrderAndNamesFromBeforeTheRegistry() {
-        #expect(LioTool.allCases == [.showCards, .translation, .taxi, .metro, .transport, .hotels, .eatPlay,
+        #expect(LioTool.allCases == [.showCards, .translation, .faceToFace, .taxi, .metro, .transport, .hotels, .eatPlay,
                                      .convenience, .money, .nearby, .attractionBooking, .menuOrder, .payment,
                                      .currency, .returnHotel, .arrival, .roadbook, .localSupport])
         #expect(Set(LioTool.allCases.map(\.rawValue)).count == LioTool.allCases.count)
