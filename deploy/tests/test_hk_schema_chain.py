@@ -6,6 +6,8 @@ import ast
 import hashlib
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -95,12 +97,16 @@ def test_release_program_is_the_63_to_67_chain():
     qualify = module['QUALIFY']
     assert 'migrate.applied(db)==list(range(1,68))' in qualify
     assert 'demo_schema.rollback_step_rows(db,67)' in qualify and 'demo_schema.rollback_rows(' not in qualify
-    assert 'demo_schema._signin_email_match_guard(db)' in qualify
+    assert 'demo_schema.require_signin_email_match(db)' in qualify
     assert 'schema_chain.signed_anchors(67)' in qualify and 'range(64,67)' in qualify
     # grants, policies, triggers and RLS are read back here (the checkpoint export compares tables, rows, sequences)
-    assert repr(sorted(module['READBACK'].items())) in qualify and len(module['READBACK']) == 8
+    assert repr(sorted(module['READBACK'].items())) in qualify and len(module['READBACK']) == 13
+    # the rehearsal runs EXPECT and QUALIFY verbatim (resume path and one direct upgrade), and the program accepts
+    # nothing but QUALIFY's marker
     rehearsal = (ROOT / 'scripts/hk_demo_local_check.py').read_text()
-    assert "for query,want in step_readback().items():" in rehearsal and "==['READBACK']]" in rehearsal
+    assert rehearsal.count("run_step_program(step['EXPECT'],control))==step['EXPECTED']") == 2
+    assert "run_step_program(step['QUALIFY'],control)==marker" in rehearsal and 'direct=True' in rehearsal
+    assert "QUALIFY).decode().splitlines()!=['SCHEMA%d_QUALIFIED'%TARGET]" in PROGRAM
     assert module['POOL_ROWS'] not in qualify  # checked at 63 by EXPECT; the row comparison covers 67
     assert module['CHAIN_PROGRAM'].endswith('schema_chain.CHAIN_FROM.get(67))')
     preflight = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
@@ -136,3 +142,18 @@ def test_program_refuses_a_gate_without_exactly_the_s21_list(tmp_path):
     # the exact list passes this check and stops at the next one (the fixed private directory on HK)
     with pytest.raises(ValueError, match='fixed private release directory'):
         module['main']([gate(tmp_path, contains)])
+
+
+def test_in_image_programs_refuse_python_without_asserts():
+    module = program_module()
+    for program in ('QUALIFY', 'EXPECT'):
+        assert module[program].startswith(module['PREFIX'])
+    done = subprocess.run([sys.executable, '-O', '-c', module['PREFIX']], capture_output=True, text=True)
+    assert done.returncode == 1 and 'step program checks need python without -O' in done.stderr
+
+
+@pytest.mark.parametrize('image', ['abc', 'sha256:' + 'g' * 64, 'sha256:' + 'A' * 64, 'sha256:' + 'a' * 63,
+                                   'sha256:' + 'a' * 63 + ' ', 'sha256:' + 'a' * 65])
+def test_step_ledger_refuses_anything_but_a_sha256_image_id(image):
+    done = subprocess.run(['sh', str(ROOT / 'deploy/release-tools/step-ledger.sh'), image], capture_output=True, text=True)
+    assert done.returncode == 2 and done.stderr == 'sha256 image id required\n'

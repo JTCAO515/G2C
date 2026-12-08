@@ -1,9 +1,10 @@
 """Private PostgreSQL and real JWT/Unix socket; no external model or account."""
 import base64
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import contextmanager
+from contextlib import contextmanager,redirect_stdout
 from datetime import datetime,timedelta,timezone
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -26,7 +27,7 @@ from cj_agent.provider import FakeProvider, ProviderFailed, ProviderUnknown
 from cj_api.local_run_context import load_run_context
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 from cj_message.travel import ABI
-from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,formal_signin,schema,schema_chain,staging
+from deploy.hk import checkpoint,configuration,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,formal_signin,schema,schema_chain,staging
 from deploy.hk.configuration import Runtime,beta_subjects,demo_chain,demo_later_periods,demo_periods
 from cj_run.step_usage import ledger_scope_for
 from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
@@ -329,6 +330,10 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
             return demo_schema.resume_schema(control,backups,target=target,schema_root=schema_root)
     lineage=checkpoint.verified(control/'release.json')['lineage']
     original_quota=checkpoint.verified(control/'demo-schema52.json')
+    step=step_program();stepped=target==step['TARGET']
+    if stepped:
+        # the step-21 preflight program, verbatim, at FROM
+        assert json.loads(run_step_program(step['EXPECT'],control))==step['EXPECTED']
     context_path=control.parent/f'schema{target}-runtime.json'
     context_path.write_text(os.environ['CJ_BETA_RUN_CONTEXT_JSON'])
     runtime=SimpleNamespace(context_path=context_path,context=SimpleNamespace(
@@ -409,6 +414,18 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
         else:raise AssertionError('schema53 rollback hidden')
     with operator() as (db,_):assert migrate.applied(db)==demo_schema._previous(target)
     assert checkpoint.verified(marker)['state']=='INTENT'
+    if chain:
+        # resume checks the chain start the INTENT recorded: none, or another version, is refused before any write
+        intent=checkpoint.verified(marker);start=schema_chain.CHAIN_FROM[target]
+        assert intent['from_version']==start
+        for value in ({k:v for k,v in intent.items() if k!='from_version'},dict(intent,from_version=start-1)):
+            checkpoint.atomic(marker,value)
+            try:resume(control,backups,schema_root=schema_root)
+            except ValueError as exc:assert str(exc)=='original wire-origin upgrade state unavailable'
+            else:raise AssertionError(f'schema{target} resume accepted from_version {value.get("from_version")}')
+            assert not destination.exists()
+            with operator() as (db,_):assert migrate.applied(db)==demo_schema._previous(target)
+        checkpoint.atomic(marker,intent)
 
     def partial_export(path,*args,**kwargs):
         path.mkdir(mode=0o700)
@@ -469,20 +486,41 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'").fetchall()==[(False,)]
         if target>=demo_schema.SIGNIN_ADMIN_SCHEMA:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')").fetchall()==[(False,),(False,)]
-        if target==67:
-            # the step-21 QUALIFY readback table, as the HK operator sees it
-            for query,want in step_readback().items():
-                assert [list(r) for r in db.execute(query).fetchall()]==want,query
+    if stepped:check_step_qualify(operator,control,step)
     print(f'PASS original schema{target} rollback/export/latest/release/marker interruptions reconciled without replay')
 
 
-def step_readback():
-    """READBACK of deploy/release-tools/step-release-program.py (a host program, so read with ast, never imported)."""
-    import ast
-    program=Path(__file__).resolve().parents[1]/'deploy/release-tools/step-release-program.py'
-    [value]=[n.value for n in ast.parse(program.read_text()).body if isinstance(n,ast.Assign)
-             and [t.id for t in n.targets if isinstance(t,ast.Name)]==['READBACK']]
-    return ast.literal_eval(value)
+def step_program():
+    """deploy/release-tools/step-release-program.py, a host program: its constants, main() not run."""
+    path=Path(__file__).resolve().parents[1]/'deploy/release-tools/step-release-program.py'
+    namespace={'__name__':'step_release_program','__file__':str(path)}
+    exec(compile(path.read_text(),str(path),'exec'),namespace)
+    return namespace
+
+
+def run_step_program(program,control):
+    """One in-image program of the step release, verbatim but for its fixed /control mount and the secret file (the
+    rehearsal environment already holds the recovery key). Returns what it printed."""
+    text=program.replace("'/control","'"+str(control))
+    assert '/control' not in text
+    printed=io.StringIO()
+    with patch.object(configuration,'load_secret_environment',lambda role:None),redirect_stdout(printed):
+        exec(compile(text,'<step program>','exec'),{'__name__':'__main__'})
+    return printed.getvalue()
+
+
+def check_step_qualify(operator,control,step):
+    """The step-21 QUALIFY program, verbatim, passes at 67 and prints only its marker; one drifted grant fails it."""
+    marker=f"SCHEMA{step['TARGET']}_QUALIFIED\n"
+    assert run_step_program(step['QUALIFY'],control)==marker
+    with operator() as (db,_):db.execute('GRANT DELETE ON public.cj_signin_password TO cj_signin_admin')
+    try:run_step_program(step['QUALIFY'],control)
+    except AssertionError as exc:assert 'role_table_grants' in str(exc),exc
+    else:raise AssertionError('step QUALIFY missed a table grant to cj_signin_admin')
+    finally:
+        with operator() as (db,_):db.execute('REVOKE DELETE ON public.cj_signin_password FROM cj_signin_admin')
+    assert run_step_program(step['QUALIFY'],control)==marker
+    print(f"PASS step{step['TARGET']} EXPECT and QUALIFY programs ran verbatim; a drifted grant failed QUALIFY")
 
 
 def check_chain_start(control,backups,operator,schema_root,target):
@@ -611,7 +649,8 @@ def check_single_rollback(operator,target):
     print(f'PASS schema{target} rollback check counts its own tables; empty {target} reverted to {target-1}')
 
 
-def verify_upgrade(root, blueprint, target):
+def verify_upgrade(root, blueprint, target, *, direct=False):
+    """direct: one plain upgrade, no interruptions (the step-21 path on HK), then QUALIFY."""
     root.mkdir(mode=0o700)
     schema_root=root/'schema'
     schema.generate(blueprint,schema_root)
@@ -711,9 +750,12 @@ def verify_upgrade(root, blueprint, target):
                 lineage=old['lineage'],fences=original))
             if target==52:
                 check_quota_resume(control,backups,operator,config,schema_root)
-            elif chained(target):
+            elif chained(target) and not direct:
                 check_schema53_resume(control,backups,operator,schema_root,target=target)
             else:
+                if direct:
+                    step=step_program()
+                    assert json.loads(run_step_program(step['EXPECT'],control))==step['EXPECTED']
                 demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
             base=demo_schema.daily_base(control,backups,'previous')
             assert base==backups/f'demo-schema{target}'
@@ -729,6 +771,9 @@ def verify_upgrade(root, blueprint, target):
                     assert len(raised)==len(prior_quota)==3
                 elif chained(target):
                     assert snapshot(db)==prior_quota
+            if direct:
+                step=step_program();assert target==step['TARGET']
+                check_step_qualify(operator,control,step)
             if target==52:
                 reserve_after_upgrade(config)
             try:
@@ -740,8 +785,9 @@ def verify_upgrade(root, blueprint, target):
             if target==59:
                 check_schema59_in_public(operator)
                 check_schema59_rollback(operator)
-            if target>=60:
+            if target>=60 and not direct:
                 check_single_rollback(operator,target)
+            if direct:print(f'PASS schema{target} direct upgrade from {schema_chain.CHAIN_FROM.get(target,target-1)} as the step program runs it')
 
 
 def lio_fixture_model(*, empty_first_day=False):
@@ -2631,6 +2677,8 @@ if __name__=='__main__':
                         with psycopg.connect(**previous,autocommit=True) as connection:
                             migrate.up(connection,chain,version)
                         verify_upgrade(root/f'upgrade-{version}',previous,version)
+                        if version==step_program()['TARGET']:
+                            verify_upgrade(root/f'upgrade-{version}-direct',previous,version,direct=True)
             exercise(root,conninfo)
             if migrations[-1]['version']>=61:
                 assert AUTOSAVE_DOWN_REFUSED,'no rehearsal held Trip autosave rows when proving the 0061 down refusal'

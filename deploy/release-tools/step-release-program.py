@@ -2,7 +2,8 @@
 # 12-08 option b). Every image accepts exactly its own migration chain, so the four migrations go in under the one
 # anchor demo-schema67 (from_version 63, deploy/hk/schema_chain.py) instead of four images and four downtimes.
 # Plain L releases do not use this file. The three release identities come from the gate.
-"""B-only single-step schema cutover after the 59 chain (S line, generalized from first59-release-program).
+"""B-only schema cutover after the 59 chain (S line, generalized from first59-release-program): one step, or one
+reviewed chain under a single anchor (deploy/hk/schema_chain.py).
 
 Preflight is read-only; apply is one-shot. Runs on the Hong Kong host as root from
 /srv/g2c-beta/probes/step<TARGET>-release-<day>/ with its gate.json next to it:
@@ -26,10 +27,10 @@ from pathlib import Path
 
 ROOT=Path('/srv/g2c-beta')
 # Release identities, set from the gate by main() (40 hex each): SOURCE is the step-21 main head (L2's build-61
-# release merge, coordinator 12-08); OLD is the running app (step 15's source); OLD_OPERATOR is the operator that compose.env selects
+# release merge, coordinator 12-08); OLD is the running app (the previous step's source); OLD_OPERATOR is the operator that compose.env selects
 # (CJ_BETA_OPERATOR_IMAGE, checked below), NOT backup.image: the backup pin may name another operator (on 12-07 HK
 # the selector named 9c2deba0 while backup.image held 86effffb), and it is only saved and then moved, never compared.
-# Every image is still checked by id and by its revision label against them below; the new operator must know 63.
+# Every image is still checked by id and by its revision label against them below; the new operator must know exactly TARGET.
 SOURCE=OLD=OLD_OPERATOR=None
 # The S21 gate list (coord/reminders.md 12-08 lines 104, 107, 121, 125, 146, 164; coordinator 12-09: plus #2570,
 # #2569 and #2554, which change the images; #2558, #2564 and #2572 are workstation tools and tests only): the step-21
@@ -88,7 +89,10 @@ def selectors(raw):
     if set(result)!={'CJ_BETA_IMAGE','CJ_BETA_OPERATOR_IMAGE'}:raise ValueError('complete canonical selectors required')
     return result
 
-PREFIX=("from pathlib import Path;import json;from deploy.hk.configuration import load_secret_environment;"
+# Every in-image program checks with assert: refuse to run at all if the interpreter would skip them (-O or
+# PYTHONOPTIMIZE from an env file; Opus P3 on #2590).
+PREFIX=("import sys\nif sys.flags.optimize:raise SystemExit('step program checks need python without -O')\n"
+        "from pathlib import Path;import json;from deploy.hk.configuration import load_secret_environment;"
         "load_secret_environment('recovery');from deploy.hk import checkpoint;")
 
 def snapshot_program(tables=None,sequences=None):
@@ -117,7 +121,7 @@ READBACK={
     # cj_signin_admin: 18 column privileges, no table-level grant (so no DELETE anywhere)
     "SELECT count(*) FROM information_schema.column_privileges WHERE grantee='cj_signin_admin'":[[18]],
     "SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_admin'":[[0]],
-    # the one SECURITY DEFINER function in public (0066; owner and ACL checked by _signin_email_match_guard)
+    # the one SECURITY DEFINER function in public (0066; owner and ACL checked by require_signin_email_match)
     "SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
     "WHERE n.nspname='public' AND p.prosecdef ORDER BY 1":[['cj_signin_admin_find_email(text)']],
     "SELECT tablename||'.'||policyname||'.'||cmd FROM pg_policies WHERE 'cj_signin_admin'=ANY(roles) ORDER BY 1":[
@@ -138,6 +142,43 @@ READBACK={
     "SELECT relname,relrowsecurity,relforcerowsecurity FROM pg_class WHERE oid IN ('public.cj_roadbook_place_cache'::regclass,"
     "'public.cj_signin_password'::regclass,'public.cj_signin_staff_audit'::regclass) ORDER BY 1":[
         ['cj_roadbook_place_cache',True,True],['cj_signin_password',True,True],['cj_signin_staff_audit',True,True]],
+    # Opus P3 on #2590: who else may touch the new tables, and the trigger functions behind them. Owners are compared
+    # with 0063's cj_signin_pool (the HK operator), never named.
+    "SELECT g.table_name||'.'||g.grantee||'.'||string_agg(g.privilege_type,',' ORDER BY g.privilege_type) "
+    "FROM information_schema.role_table_grants g JOIN pg_class c ON c.oid=('public.'||g.table_name)::regclass "
+    "WHERE g.table_schema='public' AND g.table_name IN ('cj_roadbook_place_cache','cj_signin_password','cj_signin_staff_audit') "
+    "AND g.grantee<>pg_get_userbyid(c.relowner) GROUP BY g.table_name,g.grantee ORDER BY 1":[
+        ['cj_roadbook_place_cache.cj_local_cleanup.DELETE,SELECT'],['cj_roadbook_place_cache.cj_m1_runtime.INSERT,SELECT'],
+        ['cj_signin_password.cj_local_cleanup.DELETE,SELECT'],['cj_signin_password.cj_signin_worker.SELECT'],
+        ['cj_signin_staff_audit.cj_local_cleanup.DELETE,SELECT']],
+    "SELECT g.table_name||'.'||g.grantee||'.'||g.privilege_type||'.'||count(*) "
+    "FROM information_schema.column_privileges g JOIN pg_class c ON c.oid=('public.'||g.table_name)::regclass "
+    "WHERE g.table_schema='public' AND g.table_name IN ('cj_roadbook_place_cache','cj_signin_password','cj_signin_staff_audit') "
+    "AND g.grantee<>pg_get_userbyid(c.relowner) GROUP BY g.table_name,g.grantee,g.privilege_type ORDER BY 1":[
+        ['cj_roadbook_place_cache.cj_local_cleanup.SELECT.4'],['cj_roadbook_place_cache.cj_m1_runtime.INSERT.4'],
+        ['cj_roadbook_place_cache.cj_m1_runtime.SELECT.4'],['cj_signin_password.cj_local_cleanup.SELECT.5'],
+        ['cj_signin_password.cj_signin_admin.SELECT.2'],['cj_signin_password.cj_signin_worker.INSERT.2'],
+        ['cj_signin_password.cj_signin_worker.SELECT.5'],['cj_signin_password.cj_signin_worker.UPDATE.3'],
+        ['cj_signin_staff_audit.cj_local_cleanup.SELECT.5'],['cj_signin_staff_audit.cj_local_cleanup.UPDATE.1'],
+        ['cj_signin_staff_audit.cj_signin_admin.INSERT.3']],
+    "SELECT relname,relowner=(SELECT relowner FROM pg_class WHERE oid='public.cj_signin_pool'::regclass) FROM pg_class "
+    "WHERE oid IN ('public.cj_roadbook_place_cache'::regclass,'public.cj_signin_password'::regclass,"
+    "'public.cj_signin_staff_audit'::regclass) ORDER BY 1":[
+        ['cj_roadbook_place_cache',True],['cj_signin_password',True],['cj_signin_staff_audit',True]],
+    # their trigger functions: invoker rights, fixed search_path, owned by the operator
+    "SELECT DISTINCT p.oid::regprocedure::text,p.prosecdef,array_to_string(p.proconfig,';'),"
+    "p.proowner=(SELECT relowner FROM pg_class WHERE oid='public.cj_signin_pool'::regclass) FROM pg_proc p "
+    "JOIN pg_trigger t ON t.tgfoid=p.oid WHERE t.tgrelid IN ('public.cj_roadbook_place_cache'::regclass,"
+    "'public.cj_signin_password'::regclass,'public.cj_signin_staff_audit'::regclass) AND NOT t.tgisinternal ORDER BY 1":[
+        ['cj_roadbook_place_cache_stamp()',False,'search_path=pg_catalog, public, pg_temp',True],
+        ['cj_signin_password_guard()',False,'search_path=pg_catalog, public, pg_temp',True],
+        ['cj_signin_reject_truncate()',False,'search_path=pg_catalog, public, pg_temp',True],
+        ['cj_signin_staff_audit_append_only()',False,'search_path=pg_catalog, public, pg_temp',True]],
+    # ... and EXECUTE for nobody but their owner (a NULL ACL would mean PUBLIC)
+    "SELECT count(*) FROM pg_proc p WHERE p.oid IN (SELECT tgfoid FROM pg_trigger WHERE tgrelid IN "
+    "('public.cj_roadbook_place_cache'::regclass,'public.cj_signin_password'::regclass,'public.cj_signin_staff_audit'::regclass) "
+    "AND NOT tgisinternal) AND (p.proacl IS NULL OR EXISTS (SELECT 1 FROM aclexplode(p.proacl) a WHERE a.grantee<>p.proowner))":[
+        [0]],
 }
 
 QUALIFY=PREFIX+(
@@ -151,7 +192,7 @@ QUALIFY=PREFIX+(
     # Login-gated roles (cj_signin_worker, later ones too): NOLOGIN, or LOGIN with JT's signed marker for this lineage.
     "  demo_schema.require_login_gated_roles(db,Path('/control'),checkpoint.identity(db)[1])\n"
     # 0066's email match owner: NOLOGIN, no members, the definer function as reviewed.
-    "  demo_schema._signin_email_match_guard(db)\n"
+    "  demo_schema.require_signin_email_match(db)\n"
     # Grants, policies, triggers and RLS: the checkpoint export compares tables, rows and sequences only (L3 on #2590).
     "  for query,want in "+repr(sorted(READBACK.items()))+":\n"
     "   assert [list(r) for r in db.execute(query).fetchall()]==want,query\n"
@@ -324,7 +365,8 @@ def main(arguments=None):
         after=json.loads(run(gate['operator_image_id'],snapshot_program(original['tables'],list(original['sequences']))))
         save('schema%d-data.json'%TARGET,after)
         if after!=original:raise ValueError('original data or sequence changed during additive'+str(TARGET))
-        run(gate['operator_image_id'],QUALIFY)
+        if run(gate['operator_image_id'],QUALIFY).decode().splitlines()!=['SCHEMA%d_QUALIFIED'%TARGET]:
+            raise ValueError('schema%d qualification required'%TARGET)
         upgraded=proof(new_image);save('schema%d-proof.json'%TARGET,upgraded)
         if not idle(upgraded)or upgraded['ledger']!=before['ledger']:raise ValueError('original ledger or drain changed')
         window();unchanged()
