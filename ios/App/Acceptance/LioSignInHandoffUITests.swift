@@ -82,14 +82,19 @@ import XCTest
     }
 
     /// A sign-in with the invitation (a pushed page, so the page goes back first): every state in order, taps in
-    /// between do nothing, then Chat is usable. Played 40 times slower for the SPEC §10 screenshots (S + 0.2, T0 + 0.3,
-    /// + 0.5, + 0.7, + 0.9, + 1.3, and either side of the avatar hand-over).
+    /// between do nothing, then Chat is usable. Played 40 times slower for the SPEC §10 screenshots (S + 0.2, T0, + 0.3,
+    /// + 0.5, + 0.6, + 0.7, + 0.9, + 1.0, + 1.3, and either side of the avatar hand-over).
     func testC_SignInHandsOverToChat() throws {
         continueAfterFailure = false
         let slow = 40.0
         let app = launch(["-lio.signin.handoff.slow", String(slow)])
         signIn(app, code: invitation)
         if reduceMotion {
+            // The 0.3 s cross-fade is a SwiftUI animation, not slowed down: the start, about halfway, and the end.
+            let s = moment(app) { $0.hasPrefix("success") }
+            keep(app, "handoff-fade-start", at: s)
+            keep(app, "handoff-fade-mid", at: s.addingTimeInterval(0.15))
+            keep(app, "handoff-fade-end", at: s.addingTimeInterval(0.6))
             XCTAssertEqual(reach(app, "done", within: 60), ["success", "done"])
         } else {
             let s = moment(app) { $0.hasPrefix("success") }
@@ -98,8 +103,9 @@ import XCTest
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.08)).tap()
             // T0: the page is back on the welcome page and starts to leave. The hand-over runs T0 + 0.85 to + 1.00.
             let t0 = moment(app) { $0.hasSuffix("leaving") }
-            for (name, offset) in [("T0+0.3", 0.3), ("T0+0.5", 0.5), ("T0+0.7", 0.7), ("handover-before", 0.85),
-                                   ("T0+0.9", 0.9), ("handover-after", 1.05), ("T0+1.3", 1.3)] {
+            for (name, offset) in [("T0", 0.0), ("T0+0.3", 0.3), ("T0+0.5", 0.5), ("T0+0.6", 0.6), ("T0+0.7", 0.7),
+                                   ("handover-before", 0.85), ("T0+0.9", 0.9), ("T0+1.0", 1.0),
+                                   ("handover-after", 1.05), ("T0+1.3", 1.3)] {
                 keep(app, "handoff-" + name, at: t0.addingTimeInterval(offset * slow))
             }
             XCTAssertEqual(reach(app, "done", within: 120), ["success", "leaving", "revealing", "done"])

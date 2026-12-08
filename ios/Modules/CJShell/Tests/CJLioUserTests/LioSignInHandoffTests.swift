@@ -118,6 +118,29 @@ import Testing
         #expect(!idle.holdsSignIn && idle.state == nil)
     }
 
+    /// #2567: with no splash but a hand-off to come, the splash host still draws the photo wall the hand-off cuts its
+    /// circle out of; it passes the page through untouched only with neither.
+    @Test func theSplashHostKeepsTheWallForTheHandOff() throws {
+        #expect(!LioSplashHosting.passesThrough(splash: .none, handingOff: true))
+        #expect(LioSplashHosting.hostsBackdrop(splash: .none, handingOff: true))
+        #expect(LioSplashHosting.passesThrough(splash: .none, handingOff: false))
+        #expect(!LioSplashHosting.hostsBackdrop(splash: .none, handingOff: false))
+        for splash in [LioSplashMode.fade, .full] {
+            for handingOff in [false, true] {
+                #expect(!LioSplashHosting.passesThrough(splash: splash, handingOff: handingOff))
+                #expect(LioSplashHosting.hostsBackdrop(splash: splash, handingOff: handingOff))
+            }
+        }
+        // The host (iOS only, not built here) decides with these, and cuts the circle out of the wall it draws.
+        let views = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/LioSplashViews.swift"), encoding: .utf8)
+        #expect(views.contains("if LioSplashHosting.passesThrough(splash: director.mode, handingOff: handoff != nil) {"))
+        #expect(views.contains("if LioSplashHosting.hostsBackdrop(splash: director.mode, handingOff: handoff != nil) {"))
+        #expect(views.contains(".lioHandoffHole()"))
+        #expect(!views.contains("director.mode == .none {"), "an unconditional no-splash shortcut skips the hand-off")
+    }
+
     @Test func timeline() {
         typealias T = LioSignInHandoffTimeline
         #expect(T.t0 == 0.35)

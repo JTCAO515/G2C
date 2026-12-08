@@ -356,7 +356,7 @@ struct LioSplashHost<Content: View>: View {
     var body: some View {
         // No splash (switch off, already played, another first screen) and no hand-off: the page as it is, nothing
         // wrapped around it. The hand-off needs the hosted backdrop, which its circle is cut out of (SPEC §10).
-        if director.mode == .none && handoff == nil {
+        if LioSplashHosting.passesThrough(splash: director.mode, handingOff: handoff != nil) {
             content.overlay(alignment: .topLeading) { probe }
         } else {
             splash
@@ -396,7 +396,7 @@ struct LioSplashHost<Content: View>: View {
                         LioSplashLaunchView(time: director.mode == .full ? t : 0)
                     }
                     ZStack {
-                        if director.hostsBackdrop || handoff != nil {
+                        if LioSplashHosting.hostsBackdrop(splash: director.mode, handingOff: handoff != nil) {
                             LioSplashBackdrop(progress: director.mode == .full ? p : 1)
                                 .opacity(director.mode == .full ? LioSplashBridge.wall(t) : 1)
                                 .lioHandoffHole()
@@ -404,7 +404,8 @@ struct LioSplashHost<Content: View>: View {
                         if handoff != nil { LioHandoffClearNavigationHook() }
                         content
                             .environment(\.signInEntranceProgress, p)
-                            .environment(\.signInBackdropHosted, director.hostsBackdrop || handoff != nil)
+                            .environment(\.signInBackdropHosted,
+                                         LioSplashHosting.hostsBackdrop(splash: director.mode, handingOff: handoff != nil))
                             .environment(\.lioSplashHead, director.mode == .full ? head : nil)
                             .environment(\.lioSplashFocusFirstField, director.focusFirstField)
                             .accessibilityHidden(director.state != .done)

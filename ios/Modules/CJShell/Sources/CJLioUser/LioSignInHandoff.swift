@@ -188,6 +188,14 @@ enum LioHandoffFlight {
     }
 }
 
+/// How the splash host (SPEC §9) treats the sign-in page when a hand-off (SPEC §10) may follow. The hand-off cuts its
+/// circle out of the photo wall the host draws, so the host keeps drawing it whenever a hand-off may play, even with no
+/// splash; only with neither does it pass the page through untouched (#2567: the wall stayed over Chat otherwise).
+enum LioSplashHosting {
+    static func passesThrough(splash: LioSplashMode, handingOff: Bool) -> Bool { splash == .none && !handingOff }
+    static func hostsBackdrop(splash: LioSplashMode, handingOff: Bool) -> Bool { splash != .none || handingOff }
+}
+
 // MARK: - The director
 
 /// Runs the hand-off. One per signed-out root, made by the App; nothing happens unless the build switch is on and
