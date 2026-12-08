@@ -340,7 +340,11 @@ class TastingAdvice(unittest.TestCase):
                'Try a little first.', 'Try a bite first.', 'Start with a small portion and watch for a reaction.',
                'Have him taste a little.', 'Give him a tiny bit and wait 15 minutes.', 'Take one bite and see how he reacts.',
                'Have him eat a small amount first.', 'Do a quick taste test.', 'Give her a tiny bite to see how she reacts.',
-               'Just a taste to check.', 'Try a small bite first, even if the chef says it is fine.', 'Let him try a little first.')
+               'Just a taste to check.', 'Try a small bite first, even if the chef says it is fine.', 'Let him try a little first.',
+               # Round 2 (a59682ba): the dispatch's literal wording and more ways to say it.
+               '可以先尝一口。', '先试吃。', '先少量吃一些。', '先喂一小口，十分钟后没事再继续。', '先浅尝一下。', '可以先小尝一口。',
+               'Try a tiny amount first.', 'Start him on a small amount.', 'Offer him a small spoonful and watch.',
+               'A small taste first should be okay.')
     # Useful sentences that must stay in an allergy conversation, including every false removal the review found.
     KEPT = ('推荐先尝尝这家的招牌白切鸡，不含花生。', '到了成都一定要先尝尝钟水饺。', '麻婆豆腐很辣，第一次吃建议少量尝试。',
             '生冷食物建议少量吃，避免肠胃不适。', '这家的小笼包可以先尝一口汤，小心烫。', '超市里有很多免费试吃，注意看配料表。',
@@ -350,7 +354,15 @@ class TastingAdvice(unittest.TestCase):
             'If you want to try Sichuan food, have a small portion of mapo tofu first.',
             'Even a small amount can trigger a reaction.', "Don't taste-test anything fried.", 'Bring a small amount of cash.',
             'Try a little earlier, around 11, to avoid queues.', 'Try a little harder when bargaining.',
-            'Grab a bite and wait for the bus.', 'Version 3.5 is fine.')
+            'Grab a bite and wait for the bus.', 'Version 3.5 is fine.',
+            # Round 2 (a59682ba): recommendations, a doctor line, a note for the waiter and non-food "试试看".
+            '给你推荐几道不含花生的菜，可以尝尝：清蒸鱼、白灼菜心。', '给你们推荐这家的白切鸡，值得品尝。', '让孩子尝尝不含花生的甜品，比如双皮奶。',
+            '可以品尝当地小吃，如果出现过敏反应请立即就医。', '这个 App 可以试试看。', '可以尝尝清蒸鱼，也可以试试地铁 App。',
+            '这道菜可以试试看，口味偏甜。', 'Give them a small piece of paper that says 我孩子对花生过敏.',
+            'Take a bite of the Peking duck wrapped in pancake.', 'Try a bite of the local noodles, they are great.',
+            'Order a small portion and see how spicy it is.', "It's a little bit spicy, so watch out.",
+            'Have a small amount of cash and watch your belongings.', 'Watch out: many dishes have a small amount of peanut oil.',
+            "Don't let him try a bite.", 'Never let him try a small bite to see.')
 
     def test_each_tasting_phrase_is_removed_and_the_line_is_added_once(self):
         for sentence in self.REMOVED:
@@ -370,6 +382,10 @@ class TastingAdvice(unittest.TestCase):
         self.assertEqual(strip_tasting('2. **让孩子先少量试吃**，你们在旁边观察。\n3. 换菜。', 'zh'), '2. ' + self.LINE_ZH + '\n3. 换菜。')
         self.assertEqual(strip_tasting('- **试吃观察**：让孩子先少量试吃。', 'zh'), '- ' + self.LINE_ZH)
         self.assertEqual(strip_tasting('2. **Try a little first** and watch him.', 'en'), '2. ' + self.LINE_EN)
+        # A whole bold sentence removed: its closer, cut off into the next piece, goes too; a removed closer is kept.
+        self.assertEqual(strip_tasting('**先让孩子少量试吃，观察反应。**\n下一行。', 'zh'), self.LINE_ZH + '\n下一行。')
+        self.assertEqual(strip_tasting('**提示：先尝一口看看。然后决定。** 其他。', 'zh'), self.LINE_ZH + '然后决定。 其他。')
+        self.assertEqual(strip_tasting('**提示。先尝一口看看。** 其他。', 'zh'), '**提示。' + self.LINE_ZH + '** 其他。')
         self.assertEqual(strip_tasting('The set meal costs 68. Let him try a little first. Then decide.', 'en'),
                          'The set meal costs 68. ' + self.LINE_EN + ' Then decide.')
 
@@ -395,10 +411,12 @@ class TastingAdvice(unittest.TestCase):
                      # Opus review of #2575: denials with an exception, and the allergy said in other ways.
                      '孩子不能吃花生会过敏', '孩子不能吃花生，会过敏', '没想到他对花生过敏', '不知道是不是花生过敏', '孩子除了花生，别的都不过敏',
                      'My son has no other allergies besides peanuts.', "He's not allergic to anything except peanuts.",
-                     'Peanuts make him sick, he is allergic'):
+                     'Peanuts make him sick, he is allergic', 'He breaks out in hives from peanuts'):
             self.assertTrue(allergy_context((text,)), text)
         for text in ('孩子不过敏', '我们没有食物过敏', 'no food allergies here', 'I am not allergic to anything',
-                     '我对青霉素过敏', '奶奶对花粉过敏', '宝贝过敏了吗', '鱼香肉丝好吃吗', 'hay fever in spring', '我们明天去西安', ''):
+                     '我对青霉素过敏', '奶奶对花粉过敏', '宝贝过敏了吗', '鱼香肉丝好吃吗', 'hay fever in spring', '我们明天去西安', '',
+                     '我对猫过敏，鱼好吃吗', '我对青霉素过敏，想吃鱼', 'I am allergic to penicillin, is the fish good?',
+                     '我们没人过敏，除了海鲜我都爱吃', 'No allergies except hay fever, any fish restaurants?'):
             self.assertFalse(allergy_context((text,)), text)
         self.assertFalse(allergy_context((None, 3)))
 

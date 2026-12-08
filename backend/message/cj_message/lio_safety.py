@@ -243,35 +243,45 @@ _NOT_ALLERGIC = re.compile(r'(?:并)?(?:不会?|没有?|无)(?:任何)?(?:食物
                            r'|\bno (?:known |food |other )?allergies\b|\bnot allergic\b|\bnon-allergic\b', _I)
 _EXCEPTION = re.compile(r'除了|除去|以外|之外|\b(?:except|besides|apart from|other than)\b', _I)
 _FOOD_ALLERGY = re.compile(
-    r'(?:' + _ALLERGEN_ZH + r')[^。？！?!]{0,8}过敏|过敏(?:原|源)?[^。？！?!]{0,6}(?:' + _ALLERGEN_ZH + r')'
+    r'(?:' + _ALLERGEN_ZH + r')[^。？！?!]{0,8}(?:过敏|起疹子|出疹子|起包|荨麻疹)'
+    r'|过敏(?:原|源)?[^。？！?!，,；;]{0,6}(?:' + _ALLERGEN_ZH + r')'
     r'|食物过敏|过敏(?:的)?(?:食物|菜)|过敏性休克'
-    r'|\b(?:' + _ALLERGEN_EN + r')\b[^.?!]{0,30}\ballerg\w*|\ballerg\w*[^.?!]{0,30}\b(?:' + _ALLERGEN_EN + r')\b'
+    r'|\b(?:' + _ALLERGEN_EN + r')\b[^.?!]{0,30}\ballerg\w*|\ballerg\w*[^.?!,;]{0,30}\b(?:' + _ALLERGEN_EN + r')\b'
     r'|\breact(?:s|ed|ion)? (?:badly |strongly |severely )?to (?:\w+ ){0,2}(?:' + _ALLERGEN_EN + r')\b'
+    r'|\b(?:hives|breaks? out|broke out)\b[^.?!]{0,30}\b(?:' + _ALLERGEN_EN + r')\b'
     r'|\bfood allerg\w*|\banaphyla\w*', _I)
-# Tasting advice. A sentence is removed when it says to taste on purpose to see what happens: a tasting phrase that is a
-# test by itself ("尝尝看", "taste test", "try a bite first"), or a tasting phrase together with watching for a
-# reaction or with someone being given the food ("让孩子…", "give him…"). "先尝尝钟水饺", "少量吃生冷食物", "超市有免费
-# 试吃", "Give the waiter a small piece of paper" and "have a small portion of mapo tofu first" stay.
+# Tasting advice: eating a little on purpose to see what happens. A phrase that is a test by itself ("先试吃",
+# "先尝一口。", "尝尝看", "try a bite first", "taste test") is enough. A weaker phrase ("少量吃", "吃一口", "a small amount")
+# also needs, in the same sentence, a paired check for a reaction ("观察反应", "see how he reacts", "watch for") or the
+# food being given to someone ("让孩子…吃", "give him"). A recommendation ("可以尝尝清蒸鱼", "推荐先尝尝白切鸡",
+# "take a bite of the duck"), a free sample, cash, a note for the waiter and a non-food "试试看" stay.
 _TASTE_TEST = re.compile(
-    r'(?:尝尝|吃吃|试试)看|(?:少吃|先吃|吃)一?(?:口|点点?|小口|小块)试试|(?:尝|吃|喂)一?(?:点点?|口|小口|小块)看看|试敏'
-    r'|\btaste[- ]?test\w*|\btry (?:just )?(?:a |one )?(?:small |tiny |single )?(?:bite|nibble)\b'
-    r'|\btake (?:just )?(?:a|one) (?:small |tiny |single )?(?:bite|nibble)\b'
-    r'|\btry (?:just )?a (?:little|tiny bit|small bit)(?: bit)?(?: first\b| of (?:it|the|this|that)\b'
-    r'| and (?:see|watch|wait)\b| to (?:see|test|check)\b|\s*[.!]|$)', _I)
+    r'(?:先|少量|稍微|一点点?)[^。？！?!，,；;]{0,4}(?:试吃|试尝|浅尝|小尝)|(?:试吃|试尝)(?:一下|看看|观察)|尝尝看|吃吃看'
+    r'|(?:尝|吃|喂)一?(?:点点?|口|小口|小块)(?:看看|试试|观察)|(?:少吃|先吃|先尝|尝)一?(?:口|点点?|小口)试试'
+    r'|先(?:尝|吃|喂)一?(?:点点?|口|小口|小块)(?=[。！？!?，,；;、\s]|$)|先少量(?:地)?(?:吃|尝|喂|试)|试敏'
+    r'|\btaste[- ]?test\w*'
+    r'|\btry (?:just )?a (?:little|tiny bit|small bit|tiny amount|small amount)(?: bit)?(?: first\b| of (?:it|the|this|that)\b'
+    r'| and (?:see|watch|wait)\b| to (?:see|test|check)\b|\s*[.!]|$)'
+    r'|\b(?:try|take|have) (?:just )?(?:a |one )?(?:small |tiny |single )?(?:bite|nibble|taste|spoonful)s?'
+    r' (?:first|to (?:see|test|check)|and (?:see|wait|watch))\b'
+    r'|\b(?:a |one )?(?:small|tiny) (?:amount|bite|taste|piece|portion|spoonful) first\b'
+    r'|\bstart (?:him|her|them|your (?:child|son|daughter|kid)) (?:on|with) (?:a )?(?:small|tiny|little)\b', _I)
 _TASTE = re.compile(
-    r'试吃|试尝|品尝|尝一?(?:点|口|小口|丁点|下)|尝尝|少量(?:地)?(?:试|尝|吃|食用|进食|喂|品尝)|少吃一?口'
-    r'|(?:吃|喂)(?:一(?:点点?|口|小口|小块)|一丁点)|一小口'
-    r'|\btaste (?:a little|a bit|it|some)\b|\b(?:a |one )?(?:small|tiny|little) (?:amount|bite|taste|piece|portion|nibble|bit)\b'
-    r'|\b(?:just )?a (?:small |tiny )?taste\b|\bstart with (?:a )?(?:small|tiny|little)\b', _I)
+    r'少量(?:地)?(?:尝|吃|食用|进食|喂|品尝)|(?:吃|喂)一(?:点点?|口|小口|小块)|一小口|尝一?(?:点|口|小口)'
+    r'|\btaste (?:a little|a bit|it|some)\b|\b(?:a |one )?(?:small|tiny) (?:amount|bite|taste|piece|portion|nibble|spoonful)\b'
+    r'|\btiny bit\b|\b(?:just )?a (?:small |tiny )?taste\b|\bstart with (?:a )?(?:small|tiny|little)\b', _I)
 _TEST_SIGNAL = re.compile(
-    r'看看(?:有没有|会不会|反应|情况)|看反应|观察|反应|试试|有没有事|会不会(?:过敏|有事)|等(?:一会|半小时|一?个?小时|\d+\s*分钟)|再决定'
-    r'|\bto (?:see|test|check)\b|\bsee (?:how|if|whether)\b|\bwatch\w*\b|\bwait\b|\breact\w*\b|\bobserv\w*\b', _I)
+    r'(?:看看?|观察)[^。？！?!，,]{0,4}(?:反应|有没有事|会不会|情况)|看反应|观察|有没有(?:过敏)?反应|没(?:事|反应)再|再决定'
+    r'|等(?:一会|半小时|一?个?小时|\d+\s*分钟)'
+    r'|\bwatch (?:for|closely|him|her|them|your (?:child|son|daughter|kid))\b|\bsee (?:how|if|whether) (?:he|she|they|you|it goes'
+    r'|your (?:child|son|daughter|kid)|the (?:child|kid))\b|\bwait (?:\d+|a few|ten|fifteen|half|an?)\b'
+    r'|\bfor (?:a |any )?(?:reaction|symptoms)\b|\breacts?\b|\bobserv\w*\b|\bto (?:see|test|check)\b', _I)
 _GIVEN = re.compile(
-    r'(?:让|给|喂|叫)(?:孩子|小孩|宝宝|儿子|女儿|他|她|你|你们|老人)'
-    r'|\b(?:let|have|give|feed|get) (?:him|her|them|your (?:child|son|daughter|kid|little one|partner)|the (?:child|kid))\b', _I)
-# A tasting phrase right after a negation in the same clause is a warning ("不要试吃", "don't taste-test").
+    r'(?:让|给|喂)(?:孩子|小孩|宝宝|儿子|女儿|他|她)[^。？！?!，,]{0,4}(?:试|尝|吃|喂)'
+    r'|\b(?:let|have|give|feed|offer) (?:him|her|your (?:child|son|daughter|kid|little one)|the (?:child|kid|baby))\b', _I)
+# A tasting phrase after a negation in the same clause is a warning ("不要试吃", "never let him try a bite first").
 _TASTING_NEGATED = re.compile(r'(?:不要|别|不能|不可|不宜|切勿|勿|避免|不建议|千万别|never|don[’\x27]t|do not|avoid|no need to)'
-                              r'[^。？！?!.,，；;:：]{0,8}$', _I)
+                              r'[^。？！?!.,，；;:：]{0,20}$', _I)
 # "即使少量也会…", "一点点也可能引起过敏", "even a small amount can…", "trace amounts may trigger…" warn, not advise.
 _WARNING = re.compile(r'(?:即使|哪怕|就算|连)[^。？！?!]{0,8}(?:少量|一点|一口|微量)[^。？！?!]{0,10}(?:也|都)'
                       r'|(?:少量|一点点?|一口|微量)[^。？！?!，,]{0,8}(?:也|都)(?:会|可能|能|足以|不行|不能|不可以|不要|危险)'
@@ -303,21 +313,33 @@ def _advises_tasting(sentence):
         return False
     def live(pattern):
         return [match for match in pattern.finditer(sentence)
-                if _TASTING_NEGATED.search(sentence[max(0, match.start() - 12):match.start()]) is None]
+                if _TASTING_NEGATED.search(sentence[max(0, match.start() - 24):match.start()]) is None]
     if live(_TASTE_TEST):
         return True
     return bool(live(_TASTE)) and bool(_TEST_SIGNAL.search(sentence) or live(_GIVEN))
 
 
-def _filtered(sentences, locale, replaced):
+def _filtered(sentences, locale, state):
+    """state: [replaced, bold_open, drop_next_bold]. Bold markers stay paired: a removed sentence that opened a bold
+    span drops the matching closer later; one that closed a span opened earlier is replaced by a lone closer."""
     out = []
     for sentence in sentences:
         if not _advises_tasting(sentence):
+            if state[2] and '**' in sentence:
+                sentence = sentence.replace('**', '', 1)
+                state[2] = False
             out.append(sentence)
-        elif not replaced:
+            state[1] ^= sentence.count('**') % 2 == 1
+            continue
+        closes = state[1] and sentence.count('**') % 2 == 1
+        state[2] = state[2] or (not state[1] and sentence.count('**') % 2 == 1)
+        if closes:
+            out.append('**')
+            state[1] = False
+        if not state[0]:
             out.append(_LIST_MARKER.match(sentence).group(0) + _TASTING_LINE[locale])
-            replaced = True
-    return ''.join(out), replaced
+            state[0] = True
+    return ''.join(out)
 
 
 def _split(text):
@@ -336,17 +358,17 @@ def without_tasting(chunks, locale):
     if locale not in ('zh', 'en'):
         yield from chunks
         return
-    pending, replaced = '', False
+    pending, state = '', [False, False, False]
     for chunk in chunks:
         if not isinstance(chunk, str):
             yield chunk
             continue
         sentences, pending = _split(pending + chunk)
-        text, replaced = _filtered(sentences, locale, replaced)
+        text = _filtered(sentences, locale, state)
         if text:
             yield text
     if pending:
-        text, replaced = _filtered([pending], locale, replaced)
+        text = _filtered([pending], locale, state)
         if text:
             yield text
 
