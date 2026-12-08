@@ -1,19 +1,22 @@
 """Formal sign-in erasure and retention (#1883, ADR-0011 sections 3 and 7; migration 0063).
 
 SigninIdentityHook is the CLEANUP@1.1 hook for business/signin-identities. Under the original account
-operation it deletes the account's identity bindings and link codes, and retires its pool row so the
-account is never handed to anyone again. Invitation accounts have no pool row and no identities; the hook
+operation it deletes the account's identity bindings, password hash (0065, ADR-0013) and link codes, and
+retires its pool row so the account is never handed to anyone again. Invitation accounts have no pool row and no identities; the hook
 confirms that too. purge_expired uses cj_local_cleanup to remove challenges 24 hours after expiry
 and completed or expired revocation rows.
 """
 
 ERASE = ('DELETE FROM cj_signin_identity WHERE scope=%s',
+         'DELETE FROM cj_signin_password WHERE scope=%s',
          'DELETE FROM cj_signin_challenge WHERE link_scope=%s')
 RETIRE = "UPDATE cj_signin_pool SET state='retired' WHERE scope=%s AND state<>'retired'"
 REMAINING = ('SELECT 1 FROM cj_signin_identity WHERE scope=%s LIMIT 1',
+             'SELECT 1 FROM cj_signin_password WHERE scope=%s LIMIT 1',
              'SELECT 1 FROM cj_signin_challenge WHERE link_scope=%s LIMIT 1')
 POOL_STATE = 'SELECT state FROM cj_signin_pool WHERE scope=%s'
-LOCK = 'LOCK TABLE cj_signin_identity, cj_signin_challenge IN SHARE MODE'
+# Same order as the worker's password-setup (identity, password, challenge): ADR-0013 section 10.
+LOCK = 'LOCK TABLE cj_signin_identity, cj_signin_password, cj_signin_challenge IN SHARE MODE'
 
 
 class SigninIdentityHook:
