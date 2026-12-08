@@ -130,10 +130,12 @@ def _signin_admin_nologin(db,*,apply):
 
     Same rule as cj_signin_worker: the role exists only so the committed grants apply. A login and a credential
     for the staff admin socket are a later, separate JT step (CJ_SIGNIN_ADMIN_ENABLED stays off until then).
+    cj_signin_email_match, owner of the email match function, is NOLOGIN everywhere and always checked.
     """
     if apply:db.execute('ALTER ROLE cj_signin_admin NOLOGIN')
-    if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_admin'").fetchall()!=[(False,)]:
-        raise ValueError('HK sign-in admin role must stay NOLOGIN')
+    if db.execute("SELECT rolname,rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match') "
+                  "ORDER BY rolname").fetchall()!=[('cj_signin_admin',False),('cj_signin_email_match',False)]:
+        raise ValueError('HK sign-in admin roles must stay NOLOGIN')
 
 
 # Tables created by 0056-0059. Reverting 59 -> 55 drops them, so the Hong Kong rollback runbook

@@ -19,10 +19,12 @@ REMAINING = ('SELECT 1 FROM cj_signin_identity WHERE scope=%s LIMIT 1',
 POOL_STATE = 'SELECT state FROM cj_signin_pool WHERE scope=%s'
 # Same order as the worker's password-setup (identity, password, challenge): ADR-0013 section 10.
 LOCK = 'LOCK TABLE cj_signin_identity, cj_signin_password, cj_signin_challenge IN SHARE MODE'
-# Staff audit (0066): taken first, so a staff lookup that already wrote its row commits before the erasure reads it,
-# and one that has not waits and then finds the account gone (cj_auth.signin_admin writes its row first).
+# Staff audit (0066), taken first: a staff lookup that already wrote its row commits before the erasure reads it,
+# and one that has not waits and then finds the account gone (cj_auth.signin_admin). SHARE ROW EXCLUSIVE, not SHARE:
+# it conflicts with itself, so two erasures queue here instead of both holding SHARE and deadlocking on the UPDATE.
+# purge_expired touches this table before the challenges, in the same order as the erasure.
 AUDIT_EXISTS = "SELECT to_regclass('public.cj_signin_staff_audit') IS NOT NULL"
-AUDIT_LOCK = 'LOCK TABLE cj_signin_staff_audit IN SHARE MODE'
+AUDIT_LOCK = 'LOCK TABLE cj_signin_staff_audit IN SHARE ROW EXCLUSIVE MODE'
 AUDIT_DELINK = 'UPDATE cj_signin_staff_audit SET scope=NULL WHERE scope=%s'
 AUDIT_LINKED = 'SELECT 1 FROM cj_signin_staff_audit WHERE scope=%s LIMIT 1'
 
@@ -121,15 +123,16 @@ def purge_expired(connect, *, before_transaction=lambda cursor: None):
     """
     with connect() as connection, connection.transaction(), connection.cursor() as cursor:
         before_transaction(cursor)
+        audit = 0
+        # Staff audit first: account erasure locks it before the challenges, so the same order cannot deadlock.
+        if cursor.execute(AUDIT_EXISTS).fetchone()[0]:
+            cursor.execute("SELECT set_config('cj.cleanup_purpose','signin_staff_audit_retention',true)")
+            audit = cursor.execute(
+                "DELETE FROM cj_signin_staff_audit WHERE at < clock_timestamp() - interval '12 months'").rowcount
         cursor.execute("SELECT set_config('cj.cleanup_purpose','signin_challenge_retention',true)")
         challenges = cursor.execute(
             "DELETE FROM cj_signin_challenge WHERE expires_at < clock_timestamp() - interval '24 hours'").rowcount
         cursor.execute("SELECT set_config('cj.cleanup_purpose','signin_revocation_retention',true)")
         revocations = cursor.execute(
             'DELETE FROM cj_signin_revocation WHERE done_at IS NOT NULL OR expires_at < clock_timestamp()').rowcount
-        audit = 0
-        if cursor.execute("SELECT to_regclass('public.cj_signin_staff_audit')").fetchone()[0] is not None:
-            cursor.execute("SELECT set_config('cj.cleanup_purpose','signin_staff_audit_retention',true)")
-            audit = cursor.execute(
-                "DELETE FROM cj_signin_staff_audit WHERE at < clock_timestamp() - interval '12 months'").rowcount
     return challenges, revocations, audit

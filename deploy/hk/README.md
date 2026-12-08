@@ -489,12 +489,13 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
 
 - 迁移 0066 新建两样东西：
   - 角色 `cj_signin_admin`：只能读号池状态、账号绑定的登录方式及其时间、正式账号的停用时间和会话下限，只能写自己的审计。
+  - 角色 `cj_signin_email_match`：NOLOGIN，是邮箱匹配函数 `cj_signin_admin_find_email` 的属主，只能读已验证邮箱的摘要，只有 `cj_signin_admin` 能调用这个函数。
   - 员工审计表 `cj_signin_staff_audit`：只能追加，保留 12 个月，由保留期定时器删除。
 - 香港和 `cj_signin_worker` 一样，角色保持 NOLOGIN（`deploy/hk/demo_schema.py`），不建 pg_hba 条目，也不发凭据。
 - worker 只在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时打开 `/run/g2c-signin-admin/admin.sock`。连接串 `CJ_SIGNIN_ADMIN_URI` 由 JT 本人写入 worker.env，代码不生成也不打印口令。两项都已在 `configuration.py` 登记，不写就是关闭。
 - 应用 0066 由 C9 排进 S21 或之后的一步，按执行单读回：
   1. 库版本是 66；
-  2. `SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_admin'` 返回 `f`；
+  2. `SELECT rolname,rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')` 两行都是 `f`；
   3. 审计表为空。
 - 保留期定时器的输出多一个计数 `staff_audit_deleted`。库还没升到 66 时，这个计数为 0。
 - 回滚：`down` 只撤销 0066，审计表有记录时拒绝执行（审计只能追加）。回滚应用前先关掉开关。

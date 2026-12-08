@@ -3,9 +3,11 @@
 Runs in the Demo signing worker over its own role cj_signin_admin (migration 0066). Two calls:
 
 * accounts(staff): every pool account with its state, the methods it holds and their times, and for a formal account
-  the suspension time and the session floor. No email and no digest is answered: ADR-0011 keeps only keyed digests.
+  the suspension time and the session floor (bound accounts only). A retired account shows only its number and
+  retirement time. No email and no digest is answered: ADR-0011 keeps only keyed digests.
 * lookup(staff, email): the one account whose verified email is this address, or None. The digest is computed here
-  with the worker's identity key; the address is not stored, logged or audited.
+  with the worker's identity key and matched by cj_signin_admin_find_email (the role reads no digest); the address
+  is not stored, logged or audited.
 
 Each call writes one append-only staff audit row (who, what, which account) in the same transaction as its read; a
 call that cannot be audited answers nothing. Account erasure later clears the account from those rows
@@ -22,7 +24,8 @@ ACCOUNT = re.compile(r'[a-z0-9]{12}')
 MAX_ACCOUNTS = 256
 PROVIDERS = ('apple', 'google', 'email')
 STATES = ('unbound', 'bound', 'retired')
-MATCH = "SELECT scope FROM cj_signin_identity WHERE provider='email' AND identity_digest=%s"
+# The role cannot read identity digests; 0066's definer function matches one verified email's digest.
+MATCH = 'SELECT match FROM cj_signin_admin_find_email(%s) AS match'
 # Bounded waits: staff reads never hold up sign-in for long.
 TIMEOUTS = ("SET LOCAL lock_timeout = '2s'", "SET LOCAL statement_timeout = '5s'")
 
@@ -92,7 +95,7 @@ class SigninAdmin:
                 if state not in STATES:
                     raise Unavailable('unexpected pool state')
                 retired = state == 'retired'
-                out.append(dict(account=_account(scope), state=state, bound_at=_iso(bound_at),
+                out.append(dict(account=_account(scope), state=state, bound_at=None if retired else _iso(bound_at),
                                 retired_at=_iso(retired_at),
                                 suspended_at=None if retired else _iso(revoked_at),
                                 sessions_since=None if retired or floor is None else _iso(int(floor)),

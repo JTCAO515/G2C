@@ -972,7 +972,7 @@ def test_hk_roles_create_ops_console_without_login():
     sources=[line for m in migrate.load()
              for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
     assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker',
-                                         'cj_signin_admin']
+                                         'cj_signin_admin','cj_signin_email_match']
     assert roles[:2]==sources[:2]  # the two existing roles stay exactly as committed
     ops=roles[2]
     assert ' NOLOGIN ' in ops and ' LOGIN ' not in ops and 'NOBYPASSRLS' in ops
@@ -1009,6 +1009,9 @@ def test_hk_roles_create_signin_admin_without_login(monkeypatch):
     assert admin.split()[2]=='cj_signin_admin' and sources[4].split()[2]=='cj_signin_admin'
     assert ' NOLOGIN ' in admin and ' LOGIN ' not in admin and 'NOBYPASSRLS' in admin and 'NOINHERIT' in admin
     assert admin==sources[4].replace(' LOGIN ',' NOLOGIN ')  # every other attribute unchanged
+    match=roles[5]  # owner of the email match function: NOLOGIN as committed, never rewritten
+    assert match==sources[5] and match.split()[2]=='cj_signin_email_match' and ' NOLOGIN ' in match
+    assert 'NOSUPERUSER' in match and 'NOBYPASSRLS' in match
     full=migrate.load()
     monkeypatch.setattr(migrate,'load',lambda:[m for m in full if m['version']<=65])  # chains cut before 0066
     assert [r.split()[2] for r in schema.application_roles()]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console',
@@ -1018,14 +1021,15 @@ def test_hk_roles_create_signin_admin_without_login(monkeypatch):
 def test_demo_schema_keeps_signin_admin_nologin():
     from deploy.hk import demo_schema
     class Db:
-        def __init__(self,login):self.login,self.statements=login,[]
+        def __init__(self,login,match=False):self.login,self.match,self.statements=login,match,[]
         def execute(self,statement,*args):
             self.statements.append(statement)
             if statement.startswith('ALTER ROLE'):self.login=False
-            return SimpleNamespace(fetchall=lambda:[(self.login,)])
+            return SimpleNamespace(fetchall=lambda:[('cj_signin_admin',self.login),('cj_signin_email_match',self.match)])
     db=Db(True);demo_schema._signin_admin_nologin(db,apply=True)
     assert db.statements[0]=='ALTER ROLE cj_signin_admin NOLOGIN' and db.login is False
     with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_admin_nologin(Db(True),apply=False)
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_admin_nologin(Db(True,True),apply=True)
     assert demo_schema.SIGNIN_ADMIN_SCHEMA==66
 
 

@@ -458,7 +458,7 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
         if target>=demo_schema.SIGNIN_SCHEMA:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'").fetchall()==[(False,)]
         if target>=demo_schema.SIGNIN_ADMIN_SCHEMA:
-            assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_admin'").fetchall()==[(False,)]
+            assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')").fetchall()==[(False,),(False,)]
     print(f'PASS original schema{target} rollback/export/latest/release/marker interruptions reconciled without replay')
 
 

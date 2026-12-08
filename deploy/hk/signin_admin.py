@@ -2,8 +2,9 @@
 
 Off by default: CJ_SIGNIN_ADMIN_ENABLED empty or absent means no socket and nothing loaded. When set to 1 the worker
 serves one private Unix socket at /run/g2c-signin-admin/admin.sock for the JT workbench (P2), which mounts the
-directory read-only. The directory must be a real directory owned by the worker's user, mode 0750; its group is the
-workbench's group, set by the host (Hong Kong runbook). The socket is 0660.
+directory read-only. The directory must be a real directory owned by the worker's user, mode 0750 or 2750; its
+group is the workbench's group, set by the host (Hong Kong runbook), and the socket is given that group and mode 0660.
+One worker at a time: admin.lock in the directory is held (flock) while the socket is served.
 
 One JSON line in, one JSON line out, one call at a time:
   {"version":"SIGNIN-ADMIN.1","op":"accounts","staff":"<workbench username>"}
@@ -15,6 +16,7 @@ The database connection is the cj_signin_admin role (migration 0066) from CJ_SIG
 JT's step and is never generated or printed here. The identity key is the signing worker's own.
 """
 from contextlib import contextmanager
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -63,8 +65,8 @@ def answer(admin, raw):
             raise ValueError('request too long')
         request = json.loads(raw[:-1].decode('utf-8'),
                              object_pairs_hook=reject_duplicates(ValueError, 'duplicate admin field'))
-        if (type(request) is not dict or request.get('version') != VERSION or request.get('op') not in OPS
-                or set(request) != OPS[request['op']]):
+        if (type(request) is not dict or request.get('version') != VERSION or type(request.get('op')) is not str
+                or request['op'] not in OPS or set(request) != OPS[request['op']]):
             raise ValueError('admin request shape')
         if request['op'] == 'accounts':
             return dict(outcome='ok', accounts=admin.accounts(request['staff']))
@@ -73,12 +75,16 @@ def answer(admin, raw):
         return dict(outcome='invalid')
     except Unavailable:
         return dict(outcome='unavailable')
+    except Exception:  # anything else still answers one fixed line and leaks nothing
+        return dict(outcome='unavailable')
 
 
 def _check_directory(root):
     info = root.lstat()
-    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o750):
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid()
+            or stat.S_IMODE(info.st_mode) not in (0o750, 0o2750)):
         raise ValueError('owned signin admin socket directory required')
+    return info.st_gid
 
 
 @contextmanager
@@ -88,7 +94,19 @@ def admin_socket(environ=os.environ, *, path=None, admin=None):
         yield
         return
     path = Path(path or SOCKET)
-    _check_directory(path.parent)
+    group = _check_directory(path.parent)
+    lock = os.open(path.parent / 'admin.lock', os.O_CREAT | os.O_NOFOLLOW | os.O_RDWR, 0o600)
+    with os.fdopen(lock, 'rb') as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)  # a second worker must not take over the socket
+        except BlockingIOError:
+            raise ValueError('signin admin socket already served') from None
+        with _serve(path, group, admin):
+            yield
+
+
+@contextmanager
+def _serve(path, group, admin):
     if path.exists() or path.is_symlink():
         meta = path.lstat()
         if not stat.S_ISSOCK(meta.st_mode) or meta.st_uid != os.getuid():
@@ -108,6 +126,7 @@ def admin_socket(environ=os.environ, *, path=None, admin=None):
                 pass
 
     with UnixStreamServer(str(path), Handler) as server:  # serves one call at a time
+        os.chown(path, -1, group)  # the directory's (workbench) group, whatever the worker's own group is
         path.chmod(0o660)
         thread = threading.Thread(target=server.serve_forever, name='g2c-signin-admin', daemon=True)
         thread.start()

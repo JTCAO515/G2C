@@ -33,8 +33,7 @@ from cj_cleanup.store import Store  # noqa: E402
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 KEY = b'i' * 32
 COLUMNS = {('cj_signin_pool', c, 'SELECT') for c in ('scope', 'state', 'bound_at', 'retired_at')} | {
-    ('cj_signin_identity', c, 'SELECT') for c in ('provider', 'identity_digest', 'scope', 'created_at',
-                                                  'last_signin_at')} | {
+    ('cj_signin_identity', c, 'SELECT') for c in ('provider', 'scope', 'created_at', 'last_signin_at')} | {
     ('cj_message_scope', c, 'SELECT') for c in ('scope', 'demo_revoked_at', 'demo_session_floor')} | {
     ('cj_signin_staff_audit', c, 'INSERT') for c in ('staff_ref', 'action', 'scope')}
 
@@ -93,8 +92,27 @@ def main(config):
         granted = set(conn.execute("SELECT table_name,column_name,privilege_type FROM information_schema.column_privileges "
                                    "WHERE grantee='cj_signin_admin'").fetchall())
         assert granted == COLUMNS, granted ^ COLUMNS
-        assert conn.execute("SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
-                            "WHERE n.nspname='public' AND p.prosecdef").fetchone() == (0,)
+        # The one SECURITY DEFINER function: the email match, owned by a NOLOGIN non-superuser role that reads
+        # verified-email digests only; fixed search_path; EXECUTE for cj_signin_admin alone.
+        assert conn.execute("SELECT p.oid::regprocedure::text FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
+                            "WHERE n.nspname='public' AND p.prosecdef").fetchall() == [('cj_signin_admin_find_email(text)',)]
+        assert conn.execute("SELECT r.rolname,r.rolsuper,r.rolcanlogin,r.rolbypassrls,r.rolinherit,p.proconfig "
+                            "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner "
+                            "WHERE p.oid='cj_signin_admin_find_email(text)'::regprocedure").fetchone() == (
+                                'cj_signin_email_match', False, False, False, False,
+                                ['search_path=pg_catalog, public, pg_temp'])
+        assert conn.execute("SELECT array_agg(a.grantee::regrole::text) FROM pg_proc p, aclexplode(p.proacl) a "
+                            "WHERE p.oid='cj_signin_admin_find_email(text)'::regprocedure").fetchone() == (
+                                ['cj_signin_admin'],)  # no PUBLIC entry, nobody else
+        for role, allowed in (('public', False), ('cj_signin_admin', True), ('cj_signin_worker', False),
+                              ('cj_m1_runtime', False), ('cj_local_cleanup', False)):
+            assert conn.execute("SELECT has_function_privilege(%s,'cj_signin_admin_find_email(text)','EXECUTE')",
+                                (role,)).fetchone() == (allowed,), role
+        match = set(conn.execute("SELECT table_name,column_name,privilege_type FROM information_schema.column_privileges "
+                                 "WHERE grantee='cj_signin_email_match'").fetchall())
+        assert match == {('cj_signin_identity', c, 'SELECT') for c in ('provider', 'identity_digest', 'scope')}, match
+        assert conn.execute("SELECT count(*) FROM information_schema.role_table_grants "
+                            "WHERE grantee='cj_signin_email_match'").fetchone() == (0,)
         # The audit table: only the admin inserts; only cleanup reads, deletes and clears the account column.
         others = conn.execute("SELECT grantee,privilege_type FROM information_schema.role_table_grants "
                               "WHERE table_name='cj_signin_staff_audit' AND grantee NOT IN (current_user) "
@@ -105,10 +123,12 @@ def main(config):
                                    "AND privilege_type IN ('UPDATE','INSERT')").fetchall())
         assert columns == {('cj_local_cleanup', 'scope', 'UPDATE')} | {
             ('cj_signin_admin', c, 'INSERT') for c in ('staff_ref', 'action', 'scope')}, columns
-    print('PASS 0066 role: LOGIN locally, NOINHERIT/NOBYPASSRLS, column grants only, no SECURITY DEFINER')
+    print('PASS 0066 roles: admin LOGIN locally, NOINHERIT/NOBYPASSRLS, column grants only; the one SECURITY DEFINER '
+          'function is owned by NOLOGIN cj_signin_email_match, fixed search_path, EXECUTE for the admin only')
 
     # 2. What the admin role cannot do.
-    for statement in ('SELECT created_at FROM cj_signin_pool', 'SELECT * FROM cj_signin_pool',
+    for statement in ('SELECT identity_digest FROM cj_signin_identity', 'SELECT * FROM cj_signin_identity',
+                      'SELECT created_at FROM cj_signin_pool', 'SELECT * FROM cj_signin_pool',
                       'SELECT demo_invite_digest FROM cj_message_scope', 'SELECT * FROM cj_message_scope',
                       'SELECT 1 FROM cj_message_chat', 'SELECT 1 FROM cj_signin_challenge',
                       'SELECT 1 FROM cj_signin_password', 'SELECT 1 FROM cj_signin_staff_audit',
@@ -118,15 +138,41 @@ def main(config):
                       "DELETE FROM cj_signin_identity WHERE scope='%s'" % bound,
                       "INSERT INTO cj_signin_staff_audit(staff_ref,action,at) VALUES ('jt','list','2020-01-01')",
                       "INSERT INTO cj_signin_staff_audit(staff_ref,action,scope) VALUES ('jt','list','%s')" % bound,
-                      "INSERT INTO cj_signin_staff_audit(staff_ref,action) VALUES ('JT Admin','list')"):
+                      "INSERT INTO cj_signin_staff_audit(staff_ref,action) VALUES ('JT Admin','list')",
+                      # a lookup row names a bound account only: never an unbound or a retired (erased) one
+                      "INSERT INTO cj_signin_staff_audit(staff_ref,action,scope) VALUES ('jt','lookup','%s')" % fresh,
+                      "INSERT INTO cj_signin_staff_audit(staff_ref,action,scope) VALUES ('jt','lookup','%s')" % retired):
         assert refused(admin_db, statement), statement
     with admin_db() as conn:
         visible = {r[0] for r in conn.execute('SELECT scope FROM cj_message_scope').fetchall()}
-        assert visible == {bound, fresh, retired}, visible  # never the invitation account
+        assert visible == {bound}, visible  # bound pool accounts only, never the invitation account
+    with owner() as conn:
+        conn.execute("INSERT INTO cj_signin_staff_audit(staff_ref,action) VALUES ('probe','list')")
+    for statement in ("UPDATE cj_signin_staff_audit SET staff_ref='other'", "UPDATE cj_signin_staff_audit SET action='lookup'",
+                      "UPDATE cj_signin_staff_audit SET at=now()", "UPDATE cj_signin_staff_audit SET scope='%s'" % bound,
+                      'TRUNCATE cj_signin_staff_audit'):
+        assert refused(owner, statement), statement  # append-only even for the owner
+    with owner() as conn:
+        conn.execute("DELETE FROM cj_signin_staff_audit WHERE staff_ref='probe'")
+    for connect in (worker, runtime, cleanup):
+        assert refused(connect, 'SELECT * FROM cj_signin_admin_find_email(%s)', _mac(KEY, 'email', 'held@example.com'))
     for connect in (worker, runtime):
         assert refused(connect, "INSERT INTO cj_signin_staff_audit(staff_ref,action) VALUES ('jt','list')")
         assert refused(connect, 'SELECT 1 FROM cj_signin_staff_audit')
-    print('PASS 0066 boundary: no other column, no invitation row, no business table, no write but its own audit')
+    try:  # the function's owner never logs in
+        psycopg.connect(**dict(config, user='cj_signin_email_match')).close()
+    except psycopg.OperationalError:
+        pass
+    else:
+        raise AssertionError('cj_signin_email_match logged in')
+    with admin_db() as conn:  # only a verified email's digest matches; an Apple or Google digest finds nothing
+        find = 'SELECT * FROM cj_signin_admin_find_email(%s)'
+        assert conn.execute(find, (_mac(KEY, 'email', 'held@example.com'),)).fetchall() == [(bound,)]
+        assert conn.execute(find, (h('apple-sub'),)).fetchall() == []
+        assert conn.execute(find, (h('gone-sub'),)).fetchall() == []
+        assert conn.execute(find, (None,)).fetchall() == []
+    print('PASS 0066 boundary: no digest column, no other column, no invitation row, no business table, no write but '
+          'its own audit; the match function finds only verified-email digests and nobody else may call it')
 
     # 3. The account list.
     accounts = {a['account']: a for a in admin.accounts('jt')}
@@ -137,9 +183,9 @@ def main(config):
     assert [m['provider'] for m in b['methods']] == ['apple', 'email']
     assert all(m['since'] and m['last_signin_at'] for m in b['methods'])
     assert f == dict(account=fresh[len(PREFIX):], state='unbound', bound_at=None, retired_at=None, suspended_at=None,
-                     sessions_since='2025-12-06T05:46:40Z', methods=[])
-    assert r['state'] == 'retired' and r['retired_at'] and r['methods'] == [] and r['suspended_at'] is None
-    assert r['sessions_since'] is None
+                     sessions_since=None, methods=[])
+    assert r == dict(account=retired[len(PREFIX):], state='retired', bound_at=None, retired_at=r['retired_at'],
+                     suspended_at=None, sessions_since=None, methods=[]) and r['retired_at']
     text = repr(accounts)
     assert h('apple-sub') not in text and _mac(KEY, 'email', 'held@example.com') not in text
     print('PASS list: states, methods and times; no digest answered; a retired account shows only its times')
@@ -268,7 +314,54 @@ def main(config):
         assert conn.execute('SELECT count(*) FROM cj_signin_staff_audit').fetchone() == (5,)
     print('PASS erasure: the account is cleared from the audit by either hook; a racing lookup is cleared or answers nothing')
 
-    # 8. Down refuses while audit rows exist; once empty it removes the role and the table.
+    # 8. No deadlock: erasure against the retention purge, and two erasures against each other.
+    third, fourth, fifth = (PREFIX + f'{n}' * 12 for n in (4, 5, 6))
+    with owner() as conn:
+        for scope in (third, fourth, fifth):
+            conn.execute('INSERT INTO cj_signin_pool(scope) VALUES (%s)', (scope,))
+            conn.execute("UPDATE cj_signin_pool SET state='bound' WHERE scope=%s", (scope,))
+            conn.execute('INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
+                         ('apple', h('apple|' + scope), scope))
+
+    def run_all(*jobs):
+        results = {}
+        threads = [threading.Thread(target=lambda n=n, j=j: results.update({n: j()})) for n, j in enumerate(jobs)]
+        for thread in threads:
+            thread.start()
+        return threads, results
+
+    # The purge holds the audit and challenge tables (paused on revocation) when an erasure starts.
+    holder = owner()
+    holder.execute('LOCK TABLE cj_signin_revocation IN ACCESS EXCLUSIVE MODE')
+    threads, results = run_all(lambda: purge_expired(cleanup))
+    time.sleep(0.5)
+    more, more_results = run_all(lambda: erase(SigninIdentityHook, third, 'erase-third'))
+    time.sleep(0.5)
+    assert all(t.is_alive() for t in threads + more)
+    holder.commit()
+    holder.close()
+    for thread in threads + more:
+        thread.join(30)
+    assert results == {0: (0, 0, 0)} and more_results == {0: 'complete'}, (results, more_results)
+
+    # Two erasures paused on the identity table after taking the audit lock: they queue, neither deadlocks.
+    holder = owner()
+    holder.execute('LOCK TABLE cj_signin_identity IN ACCESS EXCLUSIVE MODE')
+    threads, results = run_all(lambda: erase(SigninIdentityHook, fourth, 'erase-fourth'),
+                               lambda: erase(SigninIdentityHook, fifth, 'erase-fifth'))
+    time.sleep(1.0)
+    assert all(t.is_alive() for t in threads)
+    holder.commit()
+    holder.close()
+    for thread in threads:
+        thread.join(30)
+    assert results == {0: 'complete', 1: 'complete'}, results
+    with owner() as conn:
+        assert conn.execute('SELECT count(*) FROM cj_signin_identity WHERE scope IN (%s,%s,%s)',
+                            (third, fourth, fifth)).fetchone() == (0,)
+    print('PASS no deadlock: erasure waits for the retention purge; concurrent erasures queue on the audit lock')
+
+    # 9. Down refuses while audit rows exist; once empty it removes the role and the table.
     with psycopg.connect(**config, autocommit=True) as conn:
         try:
             migrate.down(conn, migrate.load(), 65)

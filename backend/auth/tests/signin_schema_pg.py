@@ -63,7 +63,21 @@ def main(config):
     with owner() as conn:
         assert conn.execute("SELECT rolcanlogin,rolsuper,rolbypassrls,rolinherit,rolcreaterole,rolcreatedb "
                             "FROM pg_roles WHERE rolname='cj_signin_worker'").fetchone() == (True, False, False, False, False, False)
-        assert conn.execute("SELECT count(*) FROM pg_proc WHERE proname LIKE 'cj_signin_%' AND prosecdef").fetchone() == (0,)
+        # Narrowed, not opened (总控 2026-12-08, stop point 6): the one SECURITY DEFINER function allowed is 0066's
+        # email match, owned by a NOLOGIN non-superuser role, fixed search_path, callable by cj_signin_admin only.
+        # Every other cj_signin_% function stays SECURITY INVOKER.
+        definers = conn.execute("SELECT oid::regprocedure::text FROM pg_proc WHERE proname LIKE 'cj_signin_%' "
+                                "AND prosecdef ORDER BY 1").fetchall()
+        assert definers in ([], [('cj_signin_admin_find_email(text)',)]), definers
+        if definers:
+            owner_role, superuser, settings, grantees = conn.execute(
+                "SELECT r.rolname,r.rolsuper,p.proconfig,(SELECT array_agg(CASE WHEN a.grantee=0 THEN 'PUBLIC' "
+                "ELSE a.grantee::regrole::text END) FROM aclexplode(p.proacl) a WHERE a.privilege_type='EXECUTE') "
+                "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner "
+                "WHERE p.oid='cj_signin_admin_find_email(text)'::regprocedure").fetchone()
+            assert owner_role == 'cj_signin_email_match' and superuser is False, (owner_role, superuser)
+            assert settings == ['search_path=pg_catalog, public, pg_temp'], settings
+            assert grantees == ['cj_signin_admin'], grantees  # no PUBLIC, nobody else (owner's own revoked)
         assert conn.execute("SELECT count(*) FROM pg_class WHERE relname = ANY(%s) AND relrowsecurity AND relforcerowsecurity",
                             (list(TABLES),)).fetchone() == (4,)
         # No table outside the sign-in tables grants anything to the worker (0065's column grants on
