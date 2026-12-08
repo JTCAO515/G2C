@@ -135,6 +135,35 @@ class _Stopped(Exception):
 _NEVER_SWALLOWED = (_Stopped, Denied, LeaseUnavailable, BudgetUnknown)
 
 
+def _log_context_invalid(binding, error):
+    """#2614: why a RUN ended as context_invalid, without any message text (it could quote a value).
+
+    error / cause: class names; site / cause_site: 12-hex digests of the code-literal messages (map back offline with
+    scripts/lio_unknown_sites.py, as for unknown runs); phase: the `phase` of _execute when it raised (`-` before the
+    first one, e.g. Memory capture) and the worker.py line that raised. A logging failure never changes the outcome."""
+    try:
+        from .run_unknown import site_of
+        cause = error.__cause__ if error.__cause__ is not None else (None if error.__suppress_context__ else error.__context__)
+        def site(value):
+            message = value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else ''
+            return site_of(message)
+        phase, line, tb = '-', '-', error.__traceback__
+        while tb is not None:
+            frame = tb.tb_frame
+            if frame.f_code.co_filename == __file__:
+                line = tb.tb_lineno
+                if frame.f_code.co_name == '_execute':
+                    value = frame.f_locals.get('phase')
+                    phase = value if type(value) is str and value.replace('_', '').isalnum() and len(value) <= 40 else '-'
+            tb = tb.tb_next
+        logging.getLogger('cj_usage.audit').warning(
+            'LIO_CONTEXT_INVALID run_id=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s', binding.run_id,
+            type(error).__name__, site(error), '-' if cause is None else type(cause).__name__,
+            '-' if cause is None else site(cause), phase, line)
+    except Exception:
+        pass
+
+
 @dataclass(frozen=True)
 class Outcome:
     message_id: str
@@ -562,7 +591,8 @@ class RunWorker:
             if current.status not in TERMINAL:
                 current = self._event(binding, current, 'unknown')
             return self._finish(receipt, current)
-        except (Denied, NeedsDenied, RuntimeDenied):
+        except (Denied, NeedsDenied, RuntimeDenied) as error:
+            _log_context_invalid(binding, error)
             current = self.runs.snapshot(binding)
             if current.status not in TERMINAL:
                 current = self._event(binding, current, 'context_invalid')
