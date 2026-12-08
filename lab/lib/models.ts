@@ -82,9 +82,21 @@ async function admit(model: string) {
   if (health?.disabled_until && new Date(health.disabled_until) > new Date()) {
     throw new ModelUnavailable(`${model} 连续失败，暂停到 ${new Date(health.disabled_until).toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai' })}`);
   }
-  const used = (await q<{ calls: number }>(`select calls from usage where day = $1 and model = $2`, [today(), model]))[0];
+  const day = today();
   const limit = callLimit(model, settings);
-  if ((used?.calls ?? 0) >= limit) throw new ModelUnavailable(`${model} 今天已达 ${limit} 次上限`);
+  if (limit !== Number.POSITIVE_INFINITY && !Number.isSafeInteger(limit)) {
+    throw new ModelUnavailable(`${model} 的每日调用上限配置无效`);
+  }
+  const reserved = await q(
+    `insert into usage (day, model, calls)
+     select $1::date, $2::text, 1 where $3::int is null or $3 > 0
+     on conflict (day, model) do update set calls = usage.calls + 1
+     where $3::int is null or usage.calls < $3
+     returning calls`,
+    [day, model, limit === Number.POSITIVE_INFINITY ? null : limit],
+  );
+  if (!reserved.length) throw new ModelUnavailable(`${model} 今天已达 ${limit} 次上限`);
+  return day;
 }
 
 /** JT, 2026-12-07: when any provider runs out of money the whole lab stops, and the overview says why. Rounds that
@@ -96,12 +108,11 @@ async function pauseForBilling(model: string, error: string) {
   await logEvent('error', `${model} 余额不足或欠费，Lab 已自动暂停：${error.slice(0, 200)}`);
 }
 
-async function record(model: string, ok: boolean, inputTokens = 0, outputTokens = 0, error?: string) {
+async function record(day: string, model: string, ok: boolean, inputTokens = 0, outputTokens = 0, error?: string) {
   await q(
-    `insert into usage (day, model, calls, failures, input_tokens, output_tokens) values ($1,$2,1,$3,$4,$5)
-     on conflict (day, model) do update set calls = usage.calls + 1, failures = usage.failures + excluded.failures,
-       input_tokens = usage.input_tokens + excluded.input_tokens, output_tokens = usage.output_tokens + excluded.output_tokens`,
-    [today(), model, ok ? 0 : 1, inputTokens, outputTokens],
+    `update usage set failures = failures + $3, input_tokens = input_tokens + $4, output_tokens = output_tokens + $5
+     where day = $1 and model = $2`,
+    [day, model, ok ? 0 : 1, inputTokens, outputTokens],
   );
   if (ok) {
     await q(`insert into model_health (model, consecutive_failures) values ($1, 0)
@@ -123,10 +134,10 @@ async function record(model: string, ok: boolean, inputTokens = 0, outputTokens 
 
 export async function callModel(input: CallInput): Promise<CallResult> {
   if (!available(input.model, modelRole(input.purpose))) throw new ModelUnavailable(`模型未启用或未配置密钥：${input.model}`);
-  await admit(input.model);
+  const day = await admit(input.model);
   const started = Date.now();
+  let result: CallResult;
   try {
-    let result: CallResult;
     if (fakeMode()) {
       const text = await fakeReply(input);
       const latencyMs = Date.now() - started;
@@ -183,14 +194,14 @@ export async function callModel(input: CallInput): Promise<CallResult> {
       };
     }
     if (!result.text.trim() && !input.allowEmpty) throw new Error('empty reply');
-    await record(input.model, true, result.inputTokens, result.outputTokens);
-    return result;
   } catch (error) {
     const message = describeError(error);
     console.error(`[model] ${input.model} ${input.purpose} failed: ${message}`);
-    await record(input.model, false, 0, 0, message);
+    await record(day, input.model, false, 0, 0, message);
     throw error;
   }
+  await record(day, input.model, true, result.inputTokens, result.outputTokens);
+  return result;
 }
 
 // ---------- Claude ----------
