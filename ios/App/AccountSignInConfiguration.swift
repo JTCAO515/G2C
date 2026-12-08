@@ -330,7 +330,9 @@ enum GoogleAuthorization {
 
 /// Apple token revocation at account deletion (#2408, CLEANUP-API@1.1). Off unless the build says
 /// `G2CAppleRevocationEnabled = YES`: an older server answers a @1.1 confirmation with 400, so the switch goes on
-/// only for builds whose server already runs #2560 (18cab8da). Off, every confirmation stays @1 as before.
+/// only for builds whose server already runs #2560 (18cab8da) and #2571 (798c5d39, which binds @1.1 to the @1
+/// bytes), with the Apple sign-in method and its four worker keys set (else the code is dropped). Off, every
+/// confirmation stays @1 as before.
 enum AppleRevocationFeature {
     static let infoKey = "G2CAppleRevocationEnabled"
     static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }

@@ -24,7 +24,7 @@ struct AppleRevocationTests {
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled"]))
         let on = try #require((manifest["release"] as? [String: Any])?["on"] as? [String])
-        // Off until the build's server runs #2560: an older server refuses @1.1 and the deletion would not confirm.
+        // Off until the build's server runs #2560 and #2571: an older server refuses @1.1 and the deletion would not confirm.
         #expect(!on.contains("G2C_APPLE_REVOCATION_ENABLED"))
     }
 

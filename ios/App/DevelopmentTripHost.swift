@@ -2463,6 +2463,10 @@ private func developmentCleanupHash(_ value: Data) -> String {
                     }
                     guard self.account === account, let current, current.operationID == original.operationID,
                           current.registryDigest == original.registryDigest else { throw CleanupFailure.stale }
+                    // While the sheet was up a reconnect may have found the identity refused (or still be checking):
+                    // refresh() would no longer offer the confirmation, so it is not sent either.
+                    guard !enrolling, let device, try !device.hasVerifiedIdentityRefusal,
+                          try !account.requiresRestrictedProgress else { throw CleanupFailure.stale }
                 } else { appleCode = nil }
                 #else
                 let appleCode: String? = nil
