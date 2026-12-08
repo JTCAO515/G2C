@@ -191,6 +191,9 @@ import XCTest
         keep(app, "register-__SIGNIN_LANGUAGE__")
         let newPassword = app.secureTextFields["lio.signin.a.new-password"]
         newPassword.tap()
+        // Right after the audit the page may still be settling from its text-size changes; tap once more if the
+        // first tap fell between layouts.
+        if !wait(register, value: "privacy=1 paused=0") { newPassword.tap() }
         XCTAssertTrue(wait(register, value: "privacy=1 paused=0"), "\(register.value ?? "")")
         keep(app, "register-privacy-__SIGNIN_LANGUAGE__")
         // Showing the password opens Lio's eyes. (Typing happens in the shown field: the simulator's Strong Password

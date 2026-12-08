@@ -26,6 +26,8 @@ struct LioSignInAWelcome: View {
     var selectLanguage: ((LioLanguage) -> Void)?
     let onInvite: () -> Void
     let onRequest: (LioSignInARequest) -> Void
+    /// Told when the email or password changes, so the host can drop a sign-in error that no longer applies.
+    var onEdit: () -> Void = {}
     let settings: AnyView
 
     @State private var email = ""
@@ -47,7 +49,9 @@ struct LioSignInAWelcome: View {
                         topBar.padding(.top, proxy.safeAreaInsets.top + 4)
                     }
                     brand(screenHeight: screenHeight)
-                        .padding(.top, typeSize.isAccessibilitySize ? 8 : LioSignInAMetrics.avatarTop)
+                        .padding(.top, typeSize.isAccessibilitySize ? 8
+                                 : (screenHeight <= LioSignInAMetrics.smallScreen ? LioSignInAMetrics.avatarTopSmall
+                                                                                  : LioSignInAMetrics.avatarTop))
                     Spacer(minLength: 24)
                     controls
                     invite
@@ -74,8 +78,8 @@ struct LioSignInAWelcome: View {
         .environment(\.colorScheme, .dark)
         .toolbar(.hidden, for: .navigationBar)
         .onChange(of: passwordFocused) { _, now in face.privacy = now }
-        .onChange(of: email) { _, _ in localFailure = nil }
-        .onChange(of: password) { _, _ in localFailure = nil }
+        .onChange(of: email) { _, _ in localFailure = nil; onEdit() }
+        .onChange(of: password) { _, now in localFailure = nil; if !now.isEmpty { onEdit() } }
         .alert(language.text("Coming soon", "即将开放"),
                isPresented: Binding(get: { comingSoon != nil }, set: { if !$0 { comingSoon = nil } }),
                presenting: comingSoon) { _ in
@@ -266,6 +270,8 @@ struct LioSignInAWelcome: View {
             }
             return
         }
+        // The register and reset pages ask for their own password; none stays behind on this page.
+        if case .channel = request {} else { password = "" }
         onRequest(request)
     }
 

@@ -335,6 +335,8 @@ struct LioSignInACodePage: View {
     /// Wrong codes for this challenge, counted here: the server answers one 401 and never says how many are left.
     @State private var wrongTries = 0
     @State private var showsWrong = false
+    /// Set while a refused edit puts the old code back, so that change keeps the "Enter the 6-digit code" message.
+    @State private var restoring = false
     @State private var succeeded = false
     @State private var face = LioSignInAFaceModel()
     @State private var resendAt = Date.now.addingTimeInterval(Self.resendWait)
@@ -394,10 +396,13 @@ struct LioSignInACodePage: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, -6)
         }
-        .onChange(of: code) { _, typed in
-            // Paste or AutoFill may bring spaces, dashes or words: keep the six digits.
-            let digits = LioPasswordInput.codeDigits(typed)
+        .onChange(of: code) { old, typed in
+            // Paste or AutoFill may bring spaces, dashes or words: keep the code, or the old value when there is none.
+            guard let digits = LioPasswordInput.codeDigits(typed) else {
+                restoring = true; code = old; failure = .invalidCode; return
+            }
             if digits != typed { code = digits; return }
+            if restoring { restoring = false; return }
             failure = nil
             showsWrong = false
         }
@@ -408,17 +413,23 @@ struct LioSignInACodePage: View {
     private var paste: some View {
         PasteButton(payloadType: String.self) { strings in
             let digits = LioPasswordInput.codeDigits(strings.first ?? "")
-            Task { @MainActor in if !digits.isEmpty { pasted(digits) } }
+            Task { @MainActor in pasted(digits) }
         }
         .buttonBorderShape(.capsule)
         .labelStyle(.titleAndIcon)
         .controlSize(.small)
         .tint(LioSignInAPalette.color(LioSignInAColors.roundGlass.rgb, 0.9))
         .disabled(busy)
+        // The system control's label follows the device language; `.environment(\.locale, …)` does not change it
+        // (tried on iOS 17.5, 12-08).
         .accessibilityIdentifier("lio.signin.a.paste")
     }
 
-    private func pasted(_ digits: String) { code = digits }
+    /// Fills the boxes only with a whole code; never submits by itself.
+    private func pasted(_ digits: String?) {
+        guard let digits, digits.count == 6 else { failure = .invalidCode; return }
+        code = digits
+    }
 
     private var resend: some View {
         TimelineView(.periodic(from: .now, by: 1)) { context in

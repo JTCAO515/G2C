@@ -130,6 +130,7 @@ public struct LioInvitationView<Settings: View>: View {
                               selectLanguage: selectLanguage,
                               onInvite: { showingInvite = true },
                               onRequest: request,
+                              onEdit: { formalFailure = nil },
                               settings: AnyView(settings))
         } else {
             LioSignInWelcome(language: language, notice: showingInvite ? nil : welcomeNotice,
