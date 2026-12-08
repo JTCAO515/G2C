@@ -216,17 +216,19 @@ import Testing
     }
 
     @Test func flightLinesTheVisibleHeadUpWithChatsAvatar() {
-        // The reference film: from the sign-in avatar (centre (195, 230), box 220) to Chat's (194.9, 89.5).
+        // From the sign-in avatar (centre (195, 230), box 220) to the glass header's 64 pt Lio head (#2579).
         let start = CGRect(x: 195 - 110, y: 230 - 110, width: 220, height: 220)
-        let target = CGRect(x: 194.9 - 22, y: 89.5 - 22, width: 44, height: 44)
+        let target = CGRect(x: 195 - 32, y: 89.5 - 32, width: 64, height: 64)
         let begin = LioHandoffFlight.box(from: start, to: target, progress: 0)
         #expect(begin == start)
         let end = LioHandoffFlight.box(from: start, to: target, progress: 1)
-        #expect(near(end.midX, 194.9) && near(end.midY, 89.5))
-        // The visible head (80 % of the box) is exactly as wide as Chat's avatar.
-        #expect(near(end.width * LioHandoffFlight.visibleWidth, 44))
+        #expect(near(end.midX, 195) && near(end.midY, 89.5))
+        // Both heads are the same artwork cut the same way, so the flown head's visible part is exactly as wide as
+        // Chat's: the box lands on Chat's box.
+        #expect(near(end.width * LioHandoffFlight.visibleWidth, 64 * LioHandoffFlight.chatVisibleWidth))
+        #expect(near(end.width, 64))
         let half = LioHandoffFlight.box(from: start, to: target, progress: 0.5)
-        #expect(near(half.width, (220 + 55) / 2))
+        #expect(near(half.width, (220 + 64) / 2))
         #expect(near(half.midY, (230 + 89.5) / 2))
     }
 }

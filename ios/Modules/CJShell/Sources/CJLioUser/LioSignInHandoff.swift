@@ -171,9 +171,13 @@ enum LioHandoffFlight {
     static let visibleWidth: CGFloat = 0.80
     static let visibleHeight: CGFloat = 0.885
 
-    /// The box that puts the visible head on `target` (Chat's top avatar): same centre, the head as wide as it.
+    /// The visible head inside Chat's top avatar box: the glass header's transparent LioHead (#2579, 64 pt) is the
+    /// same artwork, cut the same way (0.802 of its width, centred), so the flown head lands on it box on box.
+    static let chatVisibleWidth: CGFloat = 0.80
+
+    /// The box that puts the visible head on `target` (Chat's top avatar): same centre, the head as wide as Chat's.
     static func endBox(target: CGRect) -> CGRect {
-        let side = target.width / visibleWidth
+        let side = target.width * chatVisibleWidth / visibleWidth
         return CGRect(x: target.midX - side / 2, y: target.midY - side / 2, width: side, height: side)
     }
 
