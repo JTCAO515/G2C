@@ -35,7 +35,9 @@ def b64(raw):
     return base64.b64encode(raw).decode()
 
 
-def files(*, gz=True, spaced=False, demo=DEMO, profile_of=lambda s: PROFILE, gate='full'):
+def files(*, gz=True, spaced=False, demo=DEMO, profile_of=lambda s: PROFILE, gate='full', pool=None, plugins=None):
+    """pool: the CJ_SIGNIN_POOL_SUBJECTS_JSON list (None: no line); plugins: {roster name: list} for api/worker."""
+    plugins = plugins or {}
     everyone = PAIR + demo
     collection = dict(version='local-memory-typed.1', collection=dict(
         version='local-memory-policy.1', expires_at=DEMO_DEADLINE.isoformat(),
@@ -49,11 +51,14 @@ def files(*, gz=True, spaced=False, demo=DEMO, profile_of=lambda s: PROFILE, gat
                        + ([] if gate is None else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + dump(gate)] if type(gate) is list
                           else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + gate[4:]] if gate.startswith('raw:')
                           else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + dump(demo)])
+                       + ([] if pool is None else ['CJ_SIGNIN_POOL_SUBJECTS_JSON=' + dump(pool)])
                        + ['CJ_BETA_DB_TARGET=hk-local', '']).encode()
+    roster = lambda role: [k + '=' + dump(v) for k, v in plugins.items() if k in HOST['PLUGINS'][role]]
     api = '\n'.join(['CJ_SUPABASE_RUNTIME_URI=postgresql://x', 'CJ_BETA_TYPED_MEMORY_POLICY' + suffix + '=' + enc(collection),
-                     'CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON=' + dump(everyone), 'CJ_FORMAL_SIGNIN_METHODS=email', '']).encode()
-    worker = '\n'.join(['CJ_SUPABASE_RUNTIME_URI=postgresql://y', 'CJ_BETA_MEMORY_RUN_POLICY' + suffix + '=' + enc(run),
-                        'CJ_BETA_ASSEMBLY_RUN_CREDENTIAL_SUBJECTS_JSON=' + dump(PAIR), '']).encode()
+                     'CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON=' + dump(everyone)] + roster('api')
+                    + ['CJ_FORMAL_SIGNIN_METHODS=email', '']).encode()
+    worker = '\n'.join(['CJ_SUPABASE_RUNTIME_URI=postgresql://y', 'CJ_BETA_MEMORY_RUN_POLICY' + suffix + '=' + enc(run)]
+                       + roster('worker') + ['CJ_BETA_ASSEMBLY_RUN_CREDENTIAL_SUBJECTS_JSON=' + dump(PAIR), '']).encode()
     return dict(common=common, api=api, worker=worker)
 
 
@@ -89,10 +94,14 @@ def test_add_puts_the_subjects_in_every_roster_the_loaders_read(gz, spaced, monk
     # Not touched: the assembly pair and its worker lists, everything else.
     assert common['CJ_BETA_ASSEMBLY_SUBJECTS_JSON'] == env_of(before['common'])['CJ_BETA_ASSEMBLY_SUBJECTS_JSON']
     assert worker['CJ_BETA_ASSEMBLY_RUN_CREDENTIAL_SUBJECTS_JSON'] == env_of(before['worker'])['CJ_BETA_ASSEMBLY_RUN_CREDENTIAL_SUBJECTS_JSON']
+    # common.env: the formal pool roster (#2565) is new, a last line holding exactly the new subjects.
+    assert json.loads(common['CJ_SIGNIN_POOL_SUBJECTS_JSON']) == NEW
+    assert after['common'].split(b'\n')[-2].startswith(b'CJ_SIGNIN_POOL_SUBJECTS_JSON=')
     for f in before:
         b, a = before[f].split(b'\n'), after[f].split(b'\n')
-        assert len(a) == len(b)
-        assert [x for x, y in zip(b, a) if x != y and x.split(b'=', 1)[0].decode() not in HOST['KEYS'][f]] == []
+        assert len(a) == len(b) + (f == 'common')
+        other = lambda ls: [x for x in ls if x.split(b'=', 1)[0].decode() not in HOST['ADD_KEYS'][f]]
+        assert other(a) == other(b)
     # Same encoding and separators as before.
     assert ('CJ_BETA_TYPED_MEMORY_POLICY_GZIP_B64' in api) is gz and ('CJ_BETA_MEMORY_RUN_POLICY_GZIP_B64' in worker) is gz
     assert (', ' in common['CJ_BETA_DEMO_SUBJECTS_JSON']) is spaced
@@ -110,9 +119,11 @@ def test_restore_lines_give_back_the_files_byte_for_byte():
     after = HOST['add'](before, NEW)
     saved = HOST['changed_lines'](before, after)
     assert set(saved) == {'common', 'api', 'worker'}
-    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON', lio_memory_gate.SUBJECTS}
+    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON', lio_memory_gate.SUBJECTS,
+                                    'CJ_SIGNIN_POOL_SUBJECTS_JSON'}
     assert set(saved['api']) == {'CJ_BETA_TYPED_MEMORY_POLICY_GZIP_B64', 'CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON'}
     assert set(saved['worker']) == {'CJ_BETA_MEMORY_RUN_POLICY_GZIP_B64'}
+    assert saved['common']['CJ_SIGNIN_POOL_SUBJECTS_JSON'] is None  # the line was new: restore takes it away
     assert HOST['restored'](after, json.loads(json.dumps(saved))) == before  # saved.json round trip
 
 
@@ -139,8 +150,10 @@ def test_readd_takes_only_a_valid_subject_list(saved):
 
 def test_readd_mode_uses_a_new_add_probe_that_restore_takes_back():
     main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
-    assert "mode in('restore','readd')" in main and "again=readd_subjects(json.loads((A/'saved.json').read_text()))" in main
-    assert "if mode in('add','readd'):" in main and "B=R/'probes'/('roster-add-'+stamp" in main
+    assert "mode=='readd' and re.fullmatch(r'roster-add-" in main
+    assert "again=readd_subjects(json.loads((A/'saved.json').read_text()))" in main
+    assert "if mode in('add','readd','plugins'):" in main
+    assert "B=R/'probes'/('roster-'+('plugins' if mode=='plugins' else 'add')+'-'+stamp" in main
     assert "subjects=fresh(existing,int(arg)) if mode=='add' else again" in main
 
 
@@ -171,8 +184,42 @@ def test_add_refuses_past_the_demo_bound():
 
 def test_add_refuses_when_demo_subjects_do_not_share_one_profile():
     other = dict(PROFILE, extents=['long_term', 'trip'])
-    with pytest.raises(AssertionError, match='do not share one typed profile'):
+    with pytest.raises(AssertionError, match='no memory template shared exactly by 95%'):
         HOST['add'](files(profile_of=lambda s: other if s == DEMO[1] else PROFILE), NEW)
+
+
+NARROW = dict(PROFILE, slots={'travel.pace': dict(kind='preference', collection_allowed=True, semantic_resolved=True)})
+
+
+@pytest.mark.parametrize('size, refused', ((19, True), (20, False), (206, False)))
+def test_add_copies_the_template_at_least_95_percent_share(size, refused):
+    """Coordinator 12-08 (#2565): one narrowed subject (like demo index 205) no longer blocks `add`; new subjects get
+    the majority template, the narrowed one stays as it is, and the report names only its index and field names."""
+    demo = ['m4-synthetic-demo-%012d' % i for i in range(size)]
+    before = files(demo=demo, profile_of=lambda s: NARROW if s == demo[-1] else PROFILE)
+    if refused:
+        with pytest.raises(AssertionError, match='no memory template shared exactly by 95%'):
+            HOST['add'](before, NEW)
+        return
+    template, report = HOST['templates'](before)
+    assert template['profile'] == PROFILE and report['shared'] == size - 1 and report['demo'] == size
+    assert report['outliers'] == [[size - 1, ['profile.slots', 'run_profile.slots']]]
+    assert 'travel.pace' not in json.dumps(report) and 'quiet.entrance' not in json.dumps(report)  # names of fields only
+    assert report['sha256'] == HOST['digest'](HOST['canon'](template).encode())
+    after = HOST['add'](before, NEW)
+    typed = TypedConfiguration.from_bytes(gzip.decompress(base64.b64decode(env_of(after['api'])[
+        'CJ_BETA_TYPED_MEMORY_POLICY_GZIP_B64'])))
+    assert all(typed.collection.profiles[s] == typed.collection.profiles[demo[0]] for s in NEW)
+    assert typed.collection.profiles[demo[-1]] != typed.collection.profiles[demo[0]]
+    # The same template keeps the same sha256 (the runbook pins it before step 1b).
+    assert HOST['templates'](files(demo=demo[:-1]))[1]['sha256'] == report['sha256']
+
+
+def test_differing_names_fields_only_and_stops_at_two_levels():
+    a = dict(profile=dict(slots={'x': 1}, extents=['a']), selection=dict(max_bytes=1))
+    b = dict(profile=dict(slots={'x': 2}, extents=['a']), selection=dict(max_bytes=1, extra=True))
+    assert HOST['differing'](a, b) == ['profile.slots', 'selection.extra']
+    assert HOST['differing'](a, a) == []
 
 
 def test_add_refuses_a_roster_without_every_demo_subject():
@@ -228,7 +275,7 @@ def test_host_program_never_prints_a_file_line_or_policy():
 def test_writes_only_with_services_stopped_under_the_shared_lock_after_the_loader_check():
     main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
     assert "probes/common-flag.lock" in main and "'backup running'" in main
-    assert main.index("assert not running(API_C) and not running(WORKER_C)") < main.index('pre=precheck(cand,image)') \
+    assert main.index("assert not running(API_C) and not running(WORKER_C)") < main.index('pre=precheck(cand,image,') \
         < main.index("if f in changed:replace(f,new[f],files[f])")
     assert "'--network=none','--read-only'" in main and "'--env-file',str(cand['common'])" in main
     assert "Runtime.load('/tmp/roster-check',worker=role=='worker')" in main
@@ -236,7 +283,8 @@ def test_writes_only_with_services_stopped_under_the_shared_lock_after_the_loade
 
 @pytest.mark.parametrize('argv', ([], ['add'], ['add', '0'], ['add', '51'], ['add', 'x'], ['show', 'x'],
                                   ['restore'], ['restore', '../x'], ['restore', 'roster-add-20261208T190000Z'],
-                                  ['readd'], ['readd', '../x'], ['readd', '2'], ['remove', '1']))
+                                  ['readd'], ['readd', '../x'], ['readd', '2'], ['remove', '1'], ['plugins', '1'],
+                                  ['readd', 'roster-plugins-20261208T193000Z-4242']))
 def test_wrapper_refuses_anything_but_its_modes(argv, monkeypatch):
     monkeypatch.setitem(TOOL['main'].__globals__, 'subprocess', None)
     assert TOOL['main'](argv) == 2
@@ -259,14 +307,22 @@ def test_wrapper_sends_the_program_on_stdin(monkeypatch):
     assert seen['input'] == TOOL['HOST'].encode()
     assert TOOL['main'](['readd', 'roster-add-20261208T193000Z-4242']) == 0
     assert seen['argv'][-2:] == ['readd', 'roster-add-20261208T193000Z-4242']
+    assert TOOL['main'](['plugins']) == 0 and seen['argv'][-1:] == ['plugins']
+    assert TOOL['main'](['restore', 'roster-plugins-20261208T193000Z-4242']) == 0
 
 
 def test_rosters_follow_the_configuration_names():
-    keys = HOST['KEYS']
-    assert keys['common'] == ('CJ_BETA_SUBJECTS_JSON', configuration.DEMO_SUBJECTS, lio_memory_gate.SUBJECTS)
+    from deploy.hk import plugin_roster
+    keys = HOST['ADD_KEYS']
+    assert keys['common'] == ('CJ_BETA_SUBJECTS_JSON', configuration.DEMO_SUBJECTS, lio_memory_gate.SUBJECTS,
+                              configuration.SIGNIN_POOL_SUBJECTS)
     assert lio_memory_gate.SUBJECTS in configuration.COMMON_ENV_NAMES  # common.env carries it in Hong Kong
+    assert configuration.SIGNIN_POOL_SUBJECTS in configuration.COMMON_ENV_NAMES
     assert set(keys['api']) == {configuration.TYPED_POLICY, configuration.TYPED_POLICY_GZIP, configuration.TYPED_MESSAGE_SUBJECTS}
     assert set(keys['worker']) == {configuration.MEMORY_RUN_POLICY, configuration.MEMORY_RUN_POLICY_GZIP}
+    # #2565: `plugins` writes exactly the rosters the plug-ins read, in the file of the role that reads them.
+    assert HOST['PLUGINS'] == dict(common=(), **plugin_roster.PLUGIN_ROSTERS)
+    assert HOST['KEYS'] == {f: keys[f] + HOST['PLUGINS'][f] for f in keys}
     assert HOST['MAX_DEMO'] == configuration.MAX_DEMO_SUBJECTS
     assert not any('ASSEMBLY' in k for ks in keys.values() for k in ks)
 
@@ -306,7 +362,8 @@ def test_a_memory_gate_subset_is_refused_and_restore_gives_the_full_list_back():
     before = files()
     after = HOST['add'](before, NEW)
     saved = HOST['changed_lines'](before, after)
-    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON', lio_memory_gate.SUBJECTS}
+    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON', lio_memory_gate.SUBJECTS,
+                                    'CJ_SIGNIN_POOL_SUBJECTS_JSON'}
     assert HOST['restored'](after, saved) == before
     assert HOST['sizes'](before)['memory_gate'] == 3 and HOST['sizes'](before)['memory_gate_full'] is True
     assert HOST['sizes'](after)['memory_gate'] == 5 and HOST['sizes'](files(gate=DEMO[:1]))['memory_gate_full'] is False
@@ -327,7 +384,7 @@ def test_a_malformed_memory_gate_list_is_refused_and_show_still_reports(raw):
 
 def test_show_reports_any_template_failure_by_class_name_only():
     host = TOOL['HOST']
-    assert "except Exception as e:out.update(one_shared_template=False,why='unreadable: '+type(e).__name__)" in host
+    assert "except Exception as e:out.update(template=None,why='unreadable: '+type(e).__name__)" in host
     assert "except Exception as e:out.update(sizes='unreadable: '+type(e).__name__)" in host
 
 
@@ -336,8 +393,116 @@ def test_restore_of_a_probe_from_before_the_gate_target_leaves_the_gate_line_alo
     before = files(gate=None)
     after = HOST['add'](before, NEW)
     saved = HOST['changed_lines'](before, after)
-    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON'}
+    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON', 'CJ_SIGNIN_POOL_SUBJECTS_JSON'}
     gate_line = b'CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + json.dumps(DEMO + NEW, separators=(',', ':')).encode()
     with_gate = dict(after, common=after['common'].replace(b'CJ_BETA_DB_TARGET', gate_line + b'\nCJ_BETA_DB_TARGET'))
     back = HOST['restored'](with_gate, json.loads(json.dumps(saved)))
     assert gate_line in back['common'] and back['common'].replace(gate_line + b'\n', b'') == before['common']
+
+
+# #2565 (coordinator 12-08): the formal pool roster in common.env and the plug-in rosters.
+from deploy.hk import plugin_roster  # noqa: E402
+
+COHORT = plugin_roster.generate_plugin_subjects()
+TAXI, ECB = plugin_roster.PLUGIN_ROSTERS['api']
+TRANSLATION, NEARBY, HOTEL, TRANSIT, ROADBOOK, METRO, MENU = plugin_roster.PLUGIN_ROSTERS['worker']
+POOL = configuration.SIGNIN_POOL_SUBJECTS
+
+
+def roster_env(f):
+    return {**env_of(f['common']), **env_of(f['api']), **env_of(f['worker'])}
+
+
+def test_a_later_add_appends_to_the_pool_roster_and_restore_puts_it_back():
+    first = HOST['add'](files(), NEW)
+    more = ['m4-synthetic-demo-newsubject03']
+    later = HOST['add'](first, more)
+    assert json.loads(env_of(later['common'])[POOL]) == NEW + more
+    assert len(later['common'].split(b'\n')) == len(first['common'].split(b'\n'))  # the line is there already
+    saved = HOST['changed_lines'](first, later)
+    assert saved['common'][POOL] == json.dumps(NEW, separators=(',', ':'))
+    assert HOST['restored'](later, json.loads(json.dumps(saved))) == first
+    # What the plug-ins read back: the whole pool, none of it an invitation subject.
+    assert plugin_roster.pool_subjects(env_of(later['common'])[POOL]) == frozenset(NEW + more)
+
+
+@pytest.mark.parametrize('pool,why', ((['m4-synthetic-demo-000000000009'], 'outside the demo roster'),
+                                      ([DEMO[0], DEMO[0]], 'not a list of distinct pool subjects'),
+                                      ('raw', 'not a list of distinct pool subjects')))
+def test_add_refuses_a_pool_roster_it_cannot_trust(pool, why):
+    f = files(pool=pool if pool != 'raw' else None)
+    if pool == 'raw':
+        f['common'] = f['common'].replace(b'CJ_BETA_DB_TARGET', POOL.encode() + b'={"a":1}\nCJ_BETA_DB_TARGET')
+    with pytest.raises(AssertionError, match=why):
+        HOST['add'](f, NEW)
+
+
+def test_plugins_appends_the_pool_to_every_plugin_roster_present_and_only_there():
+    pool = DEMO[1:]   # pool subjects are demo subjects (add writes both)
+    rosters = {TAXI: COHORT, ECB: COHORT[:3], TRANSLATION: COHORT, NEARBY: COHORT[:5] + [pool[0]], TRANSIT: COHORT}
+    before = files(pool=pool, plugins=rosters)
+    after, added = HOST['plugins'](before)
+    assert added == sorted(pool)
+    env = roster_env(after)
+    assert json.loads(env[TAXI]) == COHORT + pool and json.loads(env[ECB]) == COHORT[:3] + pool
+    assert json.loads(env[NEARBY]) == COHORT[:5] + pool  # the one already there is not doubled
+    for absent in (HOTEL, ROADBOOK, METRO, MENU):
+        assert absent not in env  # a plug-in that is off stays off
+    assert after['common'] == before['common']
+    for f in ('api', 'worker'):
+        other = lambda raw: [x for x in raw.split(b'\n') if x.split(b'=', 1)[0].decode() not in HOST['PLUGINS'][f]]
+        assert other(after[f]) == other(before[f]) and len(after[f].split(b'\n')) == len(before[f].split(b'\n'))
+    # The image's check (run on the candidates before any write) takes them, as each plug-in's start-up does.
+    sizes = {**plugin_roster.check_plugin_rosters('api', env), **plugin_roster.check_plugin_rosters('worker', env)}
+    assert sizes == {TAXI: 101, ECB: 5, TRANSLATION: 101, NEARBY: 7, TRANSIT: 101}
+    # Restore gives the files back byte for byte; a second run has nothing to add.
+    saved = HOST['changed_lines'](before, after)
+    assert set(saved) == {'api', 'worker'} and set(saved['api']) == {TAXI, ECB}
+    assert HOST['restored'](after, json.loads(json.dumps(saved))) == before
+    assert HOST['plugins'](after) == (after, [])
+    assert HOST['plugin_sizes'](after) == {TAXI: [101, 2], ECB: [5, 2], TRANSLATION: [101, 2], NEARBY: [7, 2],
+                                          TRANSIT: [101, 2]}
+
+
+def test_before_plugins_runs_the_pool_alone_changes_no_plugin():
+    env = roster_env(HOST['add'](files(plugins={TAXI: COHORT, NEARBY: COHORT[:2]}), NEW))
+    assert plugin_roster.check_plugin_rosters('api', env) == {TAXI: 99}
+    assert plugin_roster.check_plugin_rosters('worker', env) == {NEARBY: 2}
+
+
+def test_plugins_needs_a_pool_and_a_list_shaped_roster():
+    with pytest.raises(AssertionError, match='missing'):
+        HOST['plugins'](files(plugins={TAXI: COHORT}))
+    with pytest.raises(AssertionError, match='is empty'):
+        HOST['plugins'](files(pool=[], plugins={TAXI: COHORT}))
+    f = files(pool=DEMO[1:], plugins={TAXI: COHORT})
+    f['api'] = f['api'].replace(TAXI.encode() + b'=[', TAXI.encode() + b'={"x":[') + b''
+    with pytest.raises(AssertionError, match='not a list of subjects'):
+        HOST['plugins'](f)
+
+
+def test_plugins_refuses_to_pass_the_loader_size_limit():
+    big = ['m4-synthetic-demo-%012d' % i for i in range(250)]
+    rosters = {k: COHORT for k in plugin_roster.PLUGIN_ROSTERS['worker']}
+    with pytest.raises(AssertionError, match='exceed the loader limit'):
+        HOST['plugins'](files(demo=big, pool=big, plugins=rosters))
+
+
+def test_the_image_check_refuses_what_a_plugin_would_refuse():
+    env = {POOL: json.dumps(DEMO[1:]), TAXI: json.dumps(COHORT + [DEMO[0]])}  # DEMO[0] is no pool subject
+    with pytest.raises(ValueError):
+        plugin_roster.check_plugin_rosters('api', env)
+    env = {POOL: json.dumps(DEMO[1:]), NEARBY: json.dumps(COHORT[:1] + DEMO[:1])}
+    with pytest.raises(ValueError):
+        plugin_roster.check_plugin_rosters('worker', env)
+    assert plugin_roster.check_plugin_rosters('worker', dict(env, **{NEARBY: json.dumps(COHORT[:1] + DEMO[1:])})) == {
+        NEARBY: 3}
+
+
+def test_plugins_mode_checks_the_image_before_writing():
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    assert "pre=precheck(cand,image,('plugins',) if mode=='plugins' else ())" in main
+    assert " if sys.argv[2:]==['plugins']:\\n  from deploy.hk.plugin_roster import check_plugin_rosters\\n  check_plugin_rosters(role)\\n" in main
+    # A nothing-to-do run and a refused plan end before the write path (and outside its BaseException handler).
+    assert main.index('try:planned=plugins(files)') < main.index('    try:\n        if mode==')
+    assert 'show' in main and 'out.update(plugins=plugin_sizes(files))' in TOOL['HOST']

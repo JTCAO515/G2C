@@ -77,8 +77,7 @@ public struct LioSavedMemoryView: View {
             .lioPage()
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(LioTheme.paper, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .lioNavigationBarBackground()
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar {
                 if let close {
@@ -508,8 +507,7 @@ private struct LioSavedMemoryDetail: View {
         .lioPage()
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .navigationBarBackButtonHidden(saving)
         .toolbar {

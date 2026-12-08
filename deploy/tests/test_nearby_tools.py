@@ -17,6 +17,7 @@ from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStat
 from cj_usage.authorization_budget import AMAP_PRICE, CNY_SCALE, LIMITS, AuthorizationBudget, authorization_usage, journal_state
 from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.nearby_budget import NearbyBudget, NearbyDuplicate, SHANGHAI
+from deploy.hk import plugin_roster
 from deploy.hk.nearby_relay import nearby_request, nearby_socket, register_nearby_routes
 
 
@@ -147,7 +148,7 @@ def test_nearby_unresolved_attempt_retains_the_original_export_and_cross_day_ded
     attempt = nearby.begin('owner', request_id, 'search')
     with ledger.connect() as db:
         assert attempts(db) == journal_state(db)
-        assert authorization_usage(db)[2]['place'] == LIMITS['place'][1] * CNY_SCALE
+        assert authorization_usage(db)[2]['place'] == AMAP_PRICE  # #2565: the Gaode list price, not ¥1
     tomorrow = ledger.clock() + timedelta(days=1)
     ledger.clock = lambda: tomorrow
     with pytest.raises(NearbyDuplicate):
@@ -238,7 +239,7 @@ def test_nearby_refuses_rosters_outside_the_authorized_cohort(monkeypatch, subje
     from deploy.hk import nearby_relay
     from deploy.hk.demo_login import invitation_subject
 
-    cohort = nearby_relay.generate_plugin_subjects()
+    cohort = plugin_roster.generate_plugin_subjects()
     subjects = {'cohort+outside': [*cohort, invitation_subject('CJ_Tester@01')],
                 'cohort+duplicate': [*cohort, cohort[0]]}.get(subjects, subjects) if type(subjects) is str else subjects
 

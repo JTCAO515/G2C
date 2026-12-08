@@ -194,6 +194,18 @@ private struct LioAccountDeletion: View {
                 host.perform(.confirm)
             }
             .disabled(!confirmed || host.busy)
+            if value.appleDeclined {
+                Text(AccountCleanupAppleCopy.notice(language))
+                    .accessibilityIdentifier("demo.cleanup.apple.notice")
+                Button(AccountCleanupAppleCopy.deleteAnyway(language), role: .destructive) {
+                    host.perform(.confirmWithoutApple)
+                }
+                .disabled(host.busy)
+                .accessibilityIdentifier("demo.cleanup.apple.anyway")
+                Button(AccountCleanupAppleCopy.back(language)) { host.dismissAppleChoice() }
+                    .disabled(host.busy)
+                    .accessibilityIdentifier("demo.cleanup.apple.back")
+            }
         }
         if value.canCleanDevice {
             Button(language.text("Clear data on this device", "清除本机数据"), role: .destructive) {

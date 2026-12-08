@@ -75,7 +75,7 @@ class PaginationNavigationTests(unittest.TestCase):
         capture.projection.ingest(row(0, 1))
         nodes = row(0, 1, answer='Partial', complete=False) + [
             dict(identifier='lio.composer', value='draft', label='', enabled=True, depth=0, progress_indicator=False),
-            dict(identifier='lio.chat.newShortcut', value='', label='', enabled=True, depth=0, progress_indicator=False)]
+            dict(identifier='lio.menu', value='', label='', enabled=True, depth=0, progress_indicator=False)]
         capture.raw = lambda: dict(nodes=nodes)
         capture.action = lambda *args, **kwargs: self.fail('Immediate observation must not navigate')
         _, view = capture.immediate(timeout=0)

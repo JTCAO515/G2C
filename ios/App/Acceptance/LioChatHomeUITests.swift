@@ -19,7 +19,7 @@ import XCTest
         XCTAssertFalse(app.buttons["lio.chat-home.idea.beijing.hutong"].exists)
         attach(app, "rc-2-en-light-with-trip")
         strip.tap()
-        XCTAssertTrue(app.tabBars.buttons["Trips"].isSelected)
+        XCTAssertTrue(app.tabBars.buttons["Trip"].isSelected)
         let header = app.descendants(matching: .any)["lio.trip-home.header"].firstMatch
         XCTAssertTrue(header.waitForExistence(timeout: 10))
     }
@@ -86,7 +86,7 @@ import XCTest
         XCTAssertTrue(sends.waitForExistence(timeout: 10), app.debugDescription)
         let noSends = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "0"), object: sends)
         XCTAssertEqual(XCTWaiter.wait(for: [noSends], timeout: 5), .completed)
-        app.tabBars.buttons[chinese ? "聊天" : "Chat"].tap()
+        app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"].tap()
         firstShortcut.tap()
         XCTAssertEqual(composer.value as? String, chinese ? "美食：" : "Food: ")
         // #2328: the lion takes the shortcut's pose and says its line.

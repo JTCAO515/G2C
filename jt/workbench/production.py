@@ -22,6 +22,7 @@ from .auth import AccessDenied, Auth, InvalidAccount
 from .beta_users import FRONTEND_ORIGIN, SNAPSHOT_FILE
 from .cases import CaseWorkspace
 from .postgres import DATABASE_VARIABLE, PostgresStore, migrate
+from .signin_admin import SOCKET_VARIABLE as SIGNIN_ADMIN_SOCKET, SigninAdminClient
 
 
 HOST_VARIABLE = "JT_WORKBENCH_PUBLIC_HOST"
@@ -84,8 +85,12 @@ def serve_workbench(store: PostgresStore, auth: Auth) -> None:
     beta_path = Path(value) if (value := os.environ.get(SNAPSHOT_FILE)) else None
     if beta_path is not None and not beta_path.is_absolute():
         raise RuntimeError("workbench beta snapshot path must be absolute")
+    # #1883 P2: the live pool over the CJ staff admin socket (compose.signin-admin.yaml); absent = off.
+    admin_socket = os.environ.get(SIGNIN_ADMIN_SOCKET)
+    signin_admin = SigninAdminClient(Path(admin_socket)) if admin_socket else None
     app = create_app(auth, queue=store, proxy=ProxyEntry(host, store.check_ready), cases=cases,
-                     beta_snapshot=beta_path, beta_frontend_origin=os.environ.get(FRONTEND_ORIGIN) or None)
+                     beta_snapshot=beta_path, beta_frontend_origin=os.environ.get(FRONTEND_ORIGIN) or None,
+                     signin_admin=signin_admin)
     config = uvicorn.Config(app, proxy_headers=False, access_log=False, server_header=False)
     with private_listener(path) as listener:
         server = uvicorn.Server(config)

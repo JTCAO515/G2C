@@ -59,7 +59,7 @@ struct LioReturnHotelView: View {
         .foregroundStyle(LioTheme.ink)
         .navigationTitle(language.text("Back to Hotel", "回酒店"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
+        .lioHidesTabBar()
         .task {
             guard hotel == nil, let store else { return }
             do {

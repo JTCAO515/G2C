@@ -35,7 +35,7 @@ struct LioPaymentGuideView: View {
             }
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(language.text("Payment Setup Guide", "支付开通指南"))
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -77,11 +77,10 @@ private struct LioPaymentFailuresView: View {
             .foregroundStyle(LioTheme.ink)
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(language.text("If a payment fails", "付款失败排查"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -115,7 +114,7 @@ private struct LioPaymentProviderGuideView: View {
                         ScrollView {
                             card(step).padding(18)
                         }
-                        .background(LioTheme.paper)
+                        .lioPageCanvas()
                         .navigationBarTitleDisplayMode(.inline)
                     } label: {
                         Label(step.title, systemImage: step.icon)
@@ -137,7 +136,7 @@ private struct LioPaymentProviderGuideView: View {
                         .foregroundStyle(LioTheme.ink)
                         .padding(18)
                     }
-                    .background(LioTheme.paper)
+                    .lioPageCanvas()
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
                         ToolbarItem(placement: .principal) {
@@ -159,11 +158,10 @@ private struct LioPaymentProviderGuideView: View {
             .foregroundStyle(LioTheme.ink)
             .padding(18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .navigationTitle(provider.title(in: language))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {

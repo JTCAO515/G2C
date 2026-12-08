@@ -71,7 +71,7 @@ struct LioShowCardPhraseList: View {
         .background(LioTheme.paper)
         .navigationTitle(category.title(in: language))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
+        .lioHidesTabBar()
         .fullScreenCover(item: $selected) { phrase in
             LioShowCardSheet(language: language, content: .phrase(phrase), title: category.title(in: language),
                              identifierPrefix: "lio.phrases") {
@@ -129,7 +129,7 @@ struct LioShowCardHelpView: View {
         .background(LioTheme.paper)
         .navigationTitle(language.text("Show a Local", "给当地人看"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
+        .lioHidesTabBar()
         .fullScreenCover(item: $showing) { help in
             LioShowCardSheet(language: language, content: help.content, title: help.title(language),
                              identifierPrefix: "lio.support.help-card")

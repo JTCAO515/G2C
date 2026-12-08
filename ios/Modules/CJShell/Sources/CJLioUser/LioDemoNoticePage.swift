@@ -36,12 +36,11 @@ public struct LioDemoNoticePage<Actions: View>: View {
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .center)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .accessibilityIdentifier("lio.information.scroll")
         .navigationTitle(language.text("Internal demo consent", "内部演示同意"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {

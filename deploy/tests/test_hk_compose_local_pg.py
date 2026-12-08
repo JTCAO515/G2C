@@ -26,3 +26,10 @@ def test_perf_rig_worker_drops_the_host_pool_line():
     worker = text[text.index('\n  worker:\n'):text.index('\n  caddy:\n')]
     assert '\n    environment: !override\n' in worker
     assert '      CJ_BETA_DB_POOL_SIZE:' not in worker
+
+
+def test_worker_mounts_the_signin_admin_socket_directory_and_only_the_worker_does():
+    # #1883 user admin P2: the worker serves admin.sock there; nothing else in the CJ composition sees it.
+    text = (ROOT / 'deploy/hk/compose.local-pg.yaml').read_text()
+    assert worker_block().endswith('\n      - /srv/g2c-beta/signin-admin-socket:/run/g2c-signin-admin')
+    assert text.count('signin-admin-socket:') == 1

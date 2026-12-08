@@ -336,6 +336,19 @@ def test_readback_reports_in_flight_work_for_pool_building():
         assert query in source and query in Path(assembly_profiles.__file__).read_text()
 
 
+def test_the_worker_log_counts_every_apple_revocation_outcome():
+    """#2408: readback counts each fixed word the revocation service logs, once (no keyword is inside another)."""
+    import re
+    source = (ROOT / 'backend/auth/cj_auth/apple_revocation.py').read_text()
+    words = set(re.findall(r"log\(f?'(APPLE_REVOCATION_[A-Z_]+)", source))
+    tool = (ROOT / 'deploy/release-tools/s-signin-hk.py').read_text()
+    keywords = ast.literal_eval(re.search(r"^KEYWORDS=(\(.*?'\))$", tool, re.M | re.S).group(1))
+    apple = [word for word in keywords if word.startswith('APPLE_REVOCATION_')]
+    assert words and words == {word.split(' ')[0] for word in apple}
+    # counted as substrings of the log, so no keyword may sit anywhere inside another
+    assert not any(a != b and a in b for a in apple for b in keywords) and not any(a != b and b in a for a in apple for b in keywords)
+
+
 class OpenDB:
     """Enough of a psycopg connection for open_login's own path (#2554 review P3-1)."""
 

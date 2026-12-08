@@ -1,7 +1,7 @@
 """Private worker relay for the closed-by-default ROADBOOK.1 place enrichment (#1516, contract ROADBOOK.1.md).
 
 The worker owns the Gaode and DashScope keys, the HK cash journal (M4 entry 18: `roadbook.1` model calls with
-their ¥300 sublimit, `amap-roadbook.1` Gaode calls counted separately, at most 2000) and the public place
+their ¥300 sublimit, `amap-roadbook.1` Gaode calls counted separately, see roadbook_budget.M4_AMAP_LIMIT) and the public place
 cache. The API process forwards the caller's own bearer and the bounded body over the private socket.
 """
 
@@ -36,7 +36,7 @@ from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.roadbook_budget import AMAP_OPERATIONS, RoadbookBudget, RoadbookPlaceBudget
 
 from .configuration import ROADBOOK_INTERNAL_SUBJECTS, ROADBOOK_PG_CACHE
-from .plugin_roster import generate_plugin_subjects
+from .plugin_roster import allowed_plugin_subjects, formal_pool
 from .translation_relay import TOKEN_LIMIT, _token_valid
 
 
@@ -205,7 +205,8 @@ def active_roadbook(runtime, authorization_guard):
                 raise ValueError('explicit roadbook roster required')
             selected = frozenset(values)
             # M4 entry 18 (JT 2026-11-25, #1529/#1542/#1566): a non-empty subset of the G2C@01-99 cohort.
-            if len(selected) != len(values) or not selected.issubset(generate_plugin_subjects()):
+            # #2565 (coordinator 12-08): or formal sign-in pool subjects, sharing the cohort's counts.
+            if len(selected) != len(values) or not selected.issubset(allowed_plugin_subjects(formal_pool())):
                 raise ValueError('invalid roadbook roster')
             gaode = GaodeNearby(os.environ['CJ_AMAP_WEB_KEY'], operations=AMAP_OPERATIONS)
             model = DashScopeRoadbook(os.environ['CJ_MODEL_API_KEY'])

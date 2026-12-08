@@ -49,7 +49,10 @@ import XCTest
             app.launch()
             defer { app.terminate() }
             XCTAssertTrue(app.staticTexts["lio.answer"].firstMatch.waitForExistence(timeout: 8))
-            app.buttons["lio.chat.newShortcut"].tap()
+            app.buttons["lio.menu"].tap()
+            let newChat = app.buttons["lio.chat.new"]
+            XCTAssertTrue(newChat.waitForExistence(timeout: 5))
+            newChat.tap()
             XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "1"), object: app.staticTexts["fixture.session.new-chats"])], timeout: 5), .completed)
             XCTAssertTrue(app.staticTexts["lio.answer"].firstMatch.waitForExistence(timeout: 5))
             app.buttons["fixture.session.read-failure"].tap()
@@ -71,7 +74,7 @@ import XCTest
             app.launchArguments = ["--lio-preview", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en", "-lio.ui.appearance.v1", "light"]
             app.launch()
             defer { app.terminate() }
-            let tab = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+            let tab = app.tabBars.buttons[chinese ? "行程" : "Trip"]
             tab.tap()
             XCTAssertTrue(app.staticTexts["Trip before renewal"].waitForExistence(timeout: 8))
             app.buttons["fixture.session.suspend"].tap()
@@ -92,7 +95,7 @@ import XCTest
             app.launchArguments = ["--lio-preview", "--trip-reader-race", "-cj.ui.language.v1", chinese ? "zh-Hans" : "en", "-lio.ui.appearance.v1", "light"]
             app.launch()
             defer { app.terminate() }
-            app.tabBars.buttons[chinese ? "行程" : "Trips"].tap()
+            app.tabBars.buttons[chinese ? "行程" : "Trip"].tap()
             XCTAssertTrue(app.staticTexts["Trip before renewal"].waitForExistence(timeout: 8))
             app.buttons["fixture.trip.hold"].tap()
             app.buttons["fixture.session.read-failure"].tap()

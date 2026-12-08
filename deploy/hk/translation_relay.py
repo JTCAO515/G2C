@@ -36,7 +36,7 @@ from cj_usage.translation_budget import TranslationBudget, TranslationDuplicate,
 from .configuration import (
     TRANSLATION_IMAGE_LAYOUT_ENABLED, TRANSLATION_INTERNAL_SUBJECTS, TRANSLATION_TTS_ENABLED,
 )
-from .plugin_roster import configured_translation_subjects
+from .plugin_roster import configured_translation_subjects, formal_pool
 
 
 
@@ -256,7 +256,8 @@ def active_translation(runtime, authorization_guard):
     relay = None
     if raw is not None:
         try:
-            subjects = configured_translation_subjects(raw)
+            # #2565: formal pool subjects may stand beside the cohort; the translation allowance stays shared.
+            subjects = configured_translation_subjects(raw, formal_pool())
             budget = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)
             checker = account_checker_for(runtime.auth, runtime.database(), selected_subjects=subjects)
             provider = DashScopeTranslation(os.environ['CJ_MODEL_API_KEY'])

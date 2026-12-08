@@ -2,9 +2,12 @@
 
 import hmac
 import re
+import time
+from collections import defaultdict, deque
 from asyncio import to_thread
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from threading import Lock
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
@@ -25,6 +28,8 @@ from .cases import CaseWorkspace, workbench_audit
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .security import TOKEN, USERNAME, new_token
+from .signin_admin import ACCOUNT as SIGNIN_ACCOUNT
+from .signin_admin import InvalidEmail, SigninAdminClient, SigninAdminUnavailable
 from .store import AuditAction, AuditEvent, AuditResult, CaseAuditDetail, OperationsAuditDetail, Role, Session
 
 if TYPE_CHECKING:
@@ -48,6 +53,36 @@ LEAD_FORM = ("target", "csrf")
 COOKIE_POLICY = {"path": "/", "secure": True, "httponly": True, "samesite": "strict"}
 HEALTH_HOST = "jt-workbench-health"
 BETA_FRAGMENT = "/admin/beta-users/fragment"
+# Formal sign-in staff actions (#1883 P2/P3, USER-ADMIN-SCOPE section 8): at most this many per administrator a minute.
+SIGNIN_ADMIN_RATE = (10, 60.0)
+MAX_EMAIL = 254
+MAX_REASON = 200
+SIGNIN_ACTION_FORM = ("action", "account", "confirm", "reason", "csrf")
+# Staff writes (#1883 P3, CJ migration 0067) and the workbench audit action of each.
+SIGNIN_ACTIONS = {
+    "revoke_sessions": AuditAction.SIGNIN_SESSIONS_REVOKED,
+    "suspend": AuditAction.SIGNIN_ACCOUNT_SUSPENDED,
+    "resume": AuditAction.SIGNIN_ACCOUNT_RESUMED,
+}
+
+
+class StaffRateLimit:
+    """In-process sliding window per staff username. The workbench serves one process (Caddy socket upstream)."""
+
+    def __init__(self, limit: int, window: float, monotonic: Callable[[], float] = time.monotonic) -> None:
+        self._limit, self._window, self._monotonic = limit, window, monotonic
+        self._calls: defaultdict[str, deque[float]] = defaultdict(deque)
+        self._lock = Lock()
+
+    def allow(self, username: str) -> bool:
+        with self._lock:
+            now, calls = self._monotonic(), self._calls[username]
+            while calls and calls[0] <= now - self._window:
+                calls.popleft()
+            if len(calls) >= self._limit:
+                return False
+            calls.append(now)
+            return True
 
 
 @dataclass(frozen=True)
@@ -138,6 +173,7 @@ def create_app(
     auth: Auth, *, port: int = 8443, queue: QueueStore | None = None, proxy: ProxyEntry | None = None,
     cases: CaseWorkspace | None = None, operations: OperationsSource | None = None,
     beta_snapshot: Path | None = None, beta_frontend_origin: str | None = None,
+    signin_admin: SigninAdminClient | None = None, signin_admin_rate: StaffRateLimit | None = None,
 ) -> FastAPI:
     host = proxy.host if proxy else f"127.0.0.1:{port}"
     origin = f"https://{host}"
@@ -148,6 +184,9 @@ def create_app(
     work_queue = MemoryQueue(signals) if queue is None else queue
     workspace = CaseWorkspace.from_signals(signals) if cases is None else cases
     ops = DemoOperations() if operations is None else operations
+    signin_rate = signin_admin_rate if signin_admin_rate is not None else StaffRateLimit(*SIGNIN_ADMIN_RATE)
+    # Enrollment lists need the sign-in projection either way; the snapshot only fed the old roster view.
+    beta_configured = beta_snapshot is not None or signin_admin is not None
 
     @app.middleware("http")
     async def apply_security(request: Request, call_next) -> Response:
@@ -257,11 +296,25 @@ def create_app(
         except (OSError, ValueError):
             return None, False
 
-    def beta_page(session: Session, now: datetime, *, state: str = "", invalid_batch: bool = False) -> Response:
-        snapshot, expired = beta_state(now)
+    def live_accounts(session: Session):
+        """The live pool over the CJ staff admin socket, or None when it refused (nothing is shown then)."""
+        if signin_admin is None:
+            return None
+        try:
+            return signin_admin.accounts(session.username)
+        except SigninAdminUnavailable:
+            return None
+
+    def beta_page(
+        session: Session, now: datetime, *, state: str = "", invalid_batch: bool = False,
+        lookup: str | None = None, change: tuple[str, str] | None = None, status: int | None = None,
+    ) -> Response:
+        live = signin_admin is not None
+        snapshot, expired = (None, False) if live else beta_state(now)
         return beta_user_pages.user_management(
-            session, snapshot, state=state, configured=beta_snapshot is not None,
-            expired=expired, invalid_batch=invalid_batch,
+            session, snapshot, state=state, configured=beta_configured, expired=expired,
+            invalid_batch=invalid_batch, live=live, accounts=live_accounts(session) if live else None,
+            lookup=lookup, change=change, status=status,
         )
 
     def inspect_beta_users(request: Request) -> tuple[Session, str, datetime]:
@@ -284,21 +337,112 @@ def create_app(
         if beta_frontend_origin is None or request.headers.getlist("origin") != [beta_frontend_origin]:
             return Response(status_code=404)
         session, state, now = inspect_beta_users(request)
-        snapshot, expired = beta_state(now)
+        live = signin_admin is not None
+        snapshot, expired = (None, False) if live else beta_state(now)
         return HTMLResponse(beta_user_pages.user_management_content(
-            session, snapshot, state=state, configured=beta_snapshot is not None,
-            expired=expired, workbench_origin=origin,
+            session, snapshot, state=state, configured=beta_configured,
+            expired=expired, workbench_origin=origin, live=live,
+            accounts=live_accounts(session) if live else None,
         ))
+
+    @app.post("/admin/beta-users/lookup")
+    async def beta_lookup(request: Request) -> Response:
+        """Find the pool account of one email (USER-ADMIN-SCOPE section 3). Same-origin only; the address is
+        neither shown back, stored nor audited. Both sides audit: the CJ worker before it answers, the workbench
+        before the answer is shown; if the workbench audit fails the page is not served."""
+        if signin_admin is None:
+            raise HTTPException(404)
+        fields = await read_form(request, origin, ("email", "csrf"))
+        token = session_token(request)
+
+        def lookup() -> Response:
+            session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+            account, result, status = None, AuditResult.DENIED, 200
+            if not signin_rate.allow(session.username):
+                outcome, status = "limited", 429
+            elif not 0 < len(fields["email"]) <= MAX_EMAIL:
+                outcome, status = "invalid", 400
+            else:
+                try:
+                    account = signin_admin.lookup(session.username, fields["email"])
+                except InvalidEmail:
+                    outcome, status = "invalid", 400
+                except SigninAdminUnavailable:
+                    outcome, status = "unavailable", 503
+                else:
+                    outcome, result = account or "miss", AuditResult.SUCCESS
+            # The CJ side has answered and audited: record it under the administrator checked above even if the
+            # session ended meanwhile; only then decide, on the session as it is now, whether to show the result.
+            with auth.store.locked():
+                auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.SIGNIN_USER_LOOKUP, session.username,
+                                                   result=result, signin_account=account))
+            with auth.store.locked():
+                session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+                now = auth.clock()
+                auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+            return beta_page(session, datetime.fromtimestamp(now, UTC), lookup=outcome, status=status)
+
+        return await to_thread(lookup)
+
+    @app.post("/admin/beta-users/account")
+    async def beta_account_action(request: Request) -> Response:
+        """End every session of, suspend or resume one formal account (USER-ADMIN-SCOPE sections 4-6). Same-origin
+        only; the account number is typed twice and a reason (1-200 characters) is required. Both sides audit:
+        the CJ worker in the transaction that writes, the workbench after the CJ answer and before the page. If the
+        workbench audit then fails, the CJ change stays (its own audit row is there) and the page is not served."""
+        if signin_admin is None:
+            raise HTTPException(404)
+        fields = await read_form(request, origin, SIGNIN_ACTION_FORM)
+        token = session_token(request)
+        action, account = fields["action"], fields["account"]
+        # Only a known action on a well-formed number can be audited (the audit names the account): anything else
+        # is a malformed form, refused before the session is even read, like any other malformed form.
+        if action not in SIGNIN_ACTIONS or not SIGNIN_ACCOUNT.fullmatch(account):
+            raise HTTPException(400, "表单有误。")
+
+        def change() -> Response:
+            session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+            reason = " ".join(fields["reason"].split())  # one line in the audit page
+            valid_reason = reason if 0 < len(reason) <= MAX_REASON and reason.isprintable() else None
+            result, status = AuditResult.DENIED, 400
+            if fields["confirm"] != account:
+                outcome = "mismatch"
+            elif valid_reason is None:
+                outcome = "reason"
+            elif not signin_rate.allow(session.username):
+                outcome, status = "limited", 429
+            else:
+                try:
+                    applied = signin_admin.change(session.username, action, account)
+                except SigninAdminUnavailable:
+                    outcome, status = "unavailable", 503
+                else:
+                    outcome, status = ("applied", 200) if applied else ("conflict", 409)
+                    if applied:
+                        result = AuditResult.SUCCESS
+            # As for the lookup: the action is recorded under the administrator checked above, even if the
+            # session ended while CJ was answering; the page needs the session as it is now.
+            with auth.store.locked():
+                auth.store.append_audit(AuditEvent(auth.clock(), SIGNIN_ACTIONS[action], session.username,
+                                                   result=result, signin_account=account,
+                                                   signin_reason=valid_reason))
+            with auth.store.locked():
+                session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+                now = auth.clock()
+                auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+            return beta_page(session, datetime.fromtimestamp(now, UTC), change=(action, outcome), status=status)
+
+        return await to_thread(change)
 
     @app.post("/admin/beta-users/intake")
     async def beta_intake(request: Request) -> Response:
-        frontend_submission = beta_frontend_origin is not None and request.headers.getlist("origin") == [beta_frontend_origin]
-        fields = await read_form(request, beta_frontend_origin if frontend_submission else origin, ("emails", "csrf"))
+        # Same-origin only (#1883 P2): the Vercel shell is read-only and links here for every form.
+        fields = await read_form(request, origin, ("emails", "csrf"))
 
         def intake() -> Response:
             with auth.store.locked():
                 session = auth.require_session(session_token(request), role=Role.ADMIN, csrf=fields["csrf"])
-                if beta_snapshot is None:
+                if not beta_configured:
                     raise HTTPException(503, "外测名单配置尚未接入。")
                 try:
                     from cj_auth.beta_roster import BATCH_VERSION, EnrollmentBatch
@@ -311,6 +455,8 @@ def create_app(
                 except ValueError:
                     auth.store.append_audit(AuditEvent(
                         now, AuditAction.BETA_ROSTER_EXPORT, session.username, result=AuditResult.DENIED))
+                    # The refusal shows the account list again: that is a view (USER-ADMIN-SCOPE section 7).
+                    auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
                 else:
                     auth.store.append_audit(AuditEvent(now, AuditAction.BETA_ROSTER_EXPORT, session.username))
                     return JSONResponse(

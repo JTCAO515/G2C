@@ -89,13 +89,12 @@ struct LioStayView: View {
                 .padding(LioTheme.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Stay", "住"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .overlay(alignment: .bottom) {
             if addedID != nil {

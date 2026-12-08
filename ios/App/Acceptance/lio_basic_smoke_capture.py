@@ -79,7 +79,8 @@ class Capture:
         return raw, view
 
     def new_chat(self):
-        self.action('tap', identifier='lio.chat.newShortcut')
+        self.action('tap', identifier='lio.menu')
+        self.action('tap', identifier='lio.chat.new')
         raw, view = self.ready()
         if view['transcript'] or view['errors'] or not view['body_complete']:
             raise EvidenceUnknown('The actual new-chat transition did not produce an empty conversation')

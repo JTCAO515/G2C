@@ -16,7 +16,7 @@ from cj_api.variflight_tools import VariFlight, register_flights
 from cj_strict_json import reject_duplicates
 
 from .configuration import QWEATHER_KEY, VARIFLIGHT_MCP_KEY, authorization
-from .plugin_roster import generate_plugin_subjects
+from .plugin_roster import allowed_plugin_subjects, formal_pool
 from .transit_relay import TransitRelayClient
 
 
@@ -101,7 +101,14 @@ def register_runtime_travel(app, auth, database, *, config_path=CONFIG, state=ST
     host = config.get('weather_host')
     weather_key = os.environ.get(QWEATHER_KEY)
     flights_key = os.environ.get(VARIFLIGHT_MCP_KEY)
-    roster = frozenset(generate_plugin_subjects())
+    # #2565 (coordinator 12-08): weather, flights and transport have no roster of their own: G2C@01-99 and the whole
+    # formal pool, on the same per-account counts. A malformed pool roster leaves formal accounts out.
+    try:
+        pool = formal_pool()
+    except ValueError:
+        LOGGER.warning('travel_formal_pool_unavailable')
+        pool = frozenset()
+    roster = allowed_plugin_subjects(pool)
     checker = None
 
     def admitted():

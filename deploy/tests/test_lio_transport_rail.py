@@ -67,7 +67,7 @@ def test_transit_receipts_are_priced_as_route_and_counted_apart_from_entry_3(led
     attempt = budget.begin('owner', uuid4(), 'transit')
     with ledger.connect() as db:
         counts, estimates, holds = authorization_usage(db)
-    assert counts['route'] == 1 and counts['place'] == 0 and holds['route'] == LIMITS['route'][1] * CNY_SCALE
+    assert counts['route'] == 1 and counts['place'] == 0 and holds['route'] == AMAP_PRICE  # #2565
     budget.finish(attempt, b'original supplier fixture response')
     with ledger.connect() as db:
         counts, estimates, holds = authorization_usage(db)
@@ -138,6 +138,7 @@ def test_trains_share_the_tool_cash_ceiling_with_hotel_and_nearby(ledger, monkey
     for module in (authorization_budget, hotel_budget, nearby_budget, transit_budget):
         monkeypatch.setattr(module, 'TOOL_TOTAL_CNY', 3)
         monkeypatch.setattr(module, 'TOOL_STOP_CNY', 3)
+    monkeypatch.setattr(authorization_budget, 'AMAP_UNIT_HOLD', CNY_SCALE)  # each unsettled call holds ¥1 here
     HotelBudget(ledger).begin('owner', uuid4(), 'geocode')
     NearbyBudget(ledger).begin('owner', uuid4(), 'search')
     TransitBudget(ledger).begin('owner', uuid4(), 'transit')

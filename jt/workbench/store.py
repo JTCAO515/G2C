@@ -37,6 +37,11 @@ class AuditAction(StrEnum):
     DECIDE = "decide"
     # Download of an external beta enrollment list (#1883); kept apart from evaluation exports.
     BETA_ROSTER_EXPORT = "beta_roster_export"
+    # Formal sign-in user admin (#1883 P2/P3): the target is a pool account number only, never an email.
+    SIGNIN_USER_LOOKUP = "signin_user_lookup"
+    SIGNIN_SESSIONS_REVOKED = "signin_sessions_revoked"
+    SIGNIN_ACCOUNT_SUSPENDED = "signin_account_suspended"
+    SIGNIN_ACCOUNT_RESUMED = "signin_account_resumed"
 
 
 class AuditResult(StrEnum):
@@ -86,6 +91,8 @@ class AuditEvent:
     signal_reference: str | None = field(default=None, repr=False)
     case_detail: CaseAuditDetail | None = None
     operations_detail: OperationsAuditDetail | None = None
+    signin_account: str | None = None
+    signin_reason: str | None = None
 
 
 @dataclass(frozen=True)

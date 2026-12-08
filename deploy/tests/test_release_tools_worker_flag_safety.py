@@ -109,5 +109,6 @@ def test_host_program_writes_only_1_and_rollback_check_counts_it():
     assert NAME in c['KEYS'] and NAME in c['NEWER'] and NAME not in c['LABOFF']
     text = SCRIPT.read_text()
     # rollback-check also counts it in common.env, and `set` refuses while api.env holds it.
-    assert "'common.env':{k:count(common,k) for k in (ARRIVAL,SAFETY)}" in text
-    assert re.search(r"if mode=='set' and key in \(ARRIVAL,SAFETY\):\n.*\n    assert key\.encode\(\) not in names\(\(R/'api\.env'\)", text)
+    assert NAME in c['WORKER_ONLY']
+    assert "'common.env':{k:count(common,k) for k in WORKER_ONLY}" in text
+    assert re.search(r"if mode=='set' and key in WORKER_ONLY:\n.*\n    assert key\.encode\(\) not in names\(\(R/'api\.env'\)", text)

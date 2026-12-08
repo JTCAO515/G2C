@@ -48,14 +48,13 @@ struct LioLocalSupportView: View {
             .padding(18)
         }
         .foregroundStyle(LioTheme.ink)
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .tint(LioTheme.vermilion)
         .navigationTitle(dynamicTypeSize.isAccessibilitySize ? "" : title)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
-        .toolbar(.hidden, for: .tabBar)
+        .lioHidesTabBar()
         .toolbar {
             if !dynamicTypeSize.isAccessibilitySize {
                 ToolbarItem(placement: .principal) {

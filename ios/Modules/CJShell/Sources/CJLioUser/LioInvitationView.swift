@@ -48,6 +48,8 @@ public struct LioInvitationView<Settings: View>: View {
     private let selectLanguage: ((LioLanguage) -> Void)?
     /// Design A: whether the server lists `password` (nil until read).
     @State private var passwordListed: Bool?
+    @State private var refreshingMethods = false
+    @Environment(\.scenePhase) private var scenePhase
     /// Design A: the email and password waiting for consent; cleared as soon as they are used or the sheet closes.
     @State private var pendingPassword: LioPendingPassword?
     @State private var passwordFlow: LioSignInARoute?
@@ -86,6 +88,16 @@ public struct LioInvitationView<Settings: View>: View {
                     guard let formal, formalMethods == nil else { return }
                     formalMethods = await formal.methods()
                     passwordListed = await formal.password?.listed() ?? false
+                }
+                .onChange(of: scenePhase) { _, phase in
+                    // Nothing listed (server off or unreachable after the client's retries): ask again on return.
+                    guard phase == .active, let formal, formalMethods?.isEmpty == true, !refreshingMethods else { return }
+                    refreshingMethods = true
+                    Task {
+                        formalMethods = await formal.methods()
+                        passwordListed = await formal.password?.listed() ?? false
+                        refreshingMethods = false
+                    }
                 }
                 .navigationDestination(item: $passwordFlow) { route in
                     if let formal {
@@ -225,8 +237,7 @@ public struct LioInvitationView<Settings: View>: View {
             .lioPage()
             .navigationTitle(language.text("Internal demo", "内部演示"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(LioTheme.paper, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .lioNavigationBarBackground()
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .principal) {

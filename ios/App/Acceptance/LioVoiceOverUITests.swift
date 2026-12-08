@@ -92,7 +92,7 @@ import XCTest
                 XCTAssertEqual(XCTWaiter.wait(for: [exact], timeout: 8), .completed)
                 let id = try XCTUnwrap(count.value as? String)
                 XCTAssertFalse(id.isEmpty)
-                try activate(app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Chat", "聊天"])).firstMatch, spokenLabel: chinese ? "聊天" : "Chat")
+                try activate(app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Ask Lio", "问 Lio"])).firstMatch, spokenLabel: chinese ? "问 Lio" : "Ask Lio")
                 XCTAssertTrue(count.waitForNonExistence(timeout: 8))
                 return id
             }

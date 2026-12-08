@@ -153,6 +153,7 @@
     { "setting": "G2C_REMINDERS_ENABLED", "plist": "G2CRemindersEnabled" },
     { "setting": "G2C_FORMAL_SIGNIN_ENABLED", "plist": "G2CFormalSignInEnabled" },
     { "setting": "G2C_SIGN_IN_A_ENABLED", "plist": "G2CSignInAEnabled" },
+    { "setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled" },
     { "setting": "G2C_SPLASH_E_ENABLED", "plist": "G2CSplashEEnabled" }
   ],
   "release": {

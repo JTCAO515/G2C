@@ -1,7 +1,7 @@
 """Private worker relay for the closed-by-default HOTEL.2 hotel search and its Trip.com hand-off (#1511).
 
-The worker owns the Gaode key, the HK cash journal (M4 entry 12 item 3, separately counted, at most 3000
-calls) and the hand-off store. The API process only forwards the caller's bearer and body over the private
+The worker owns the Gaode key, the HK cash journal (M4 entry 12 item 3, separately counted, at most
+hotel_budget.M4_OPERATION_LIMIT calls) and the hand-off store. The API process only forwards the caller's bearer and body over the private
 socket, and resolves hand-off handles to the two fixed Trip.com pages.
 """
 
@@ -40,7 +40,7 @@ from cj_usage.hotel_budget import HotelBudget
 from cj_usage.metered_exit import BudgetUnknown
 
 from .configuration import HOTEL_INTERNAL_SUBJECTS
-from .plugin_roster import generate_plugin_subjects
+from .plugin_roster import allowed_plugin_subjects, formal_pool
 from .taxi_runtime import relay_translator
 from .translation_relay import TOKEN_LIMIT, _token_valid
 
@@ -234,7 +234,8 @@ def active_hotel(runtime, authorization_guard):
                 raise ValueError('explicit hotel roster required')
             selected = frozenset(values)
             # M4 entry 12 item 3 (JT 2026-11-25, #1534): a non-empty subset of the G2C@01-99 internal cohort.
-            if len(selected) != len(values) or not selected.issubset(generate_plugin_subjects()):
+            # #2565 (coordinator 12-08): or formal sign-in pool subjects, sharing the cohort's counts.
+            if len(selected) != len(values) or not selected.issubset(allowed_plugin_subjects(formal_pool())):
                 raise ValueError('invalid hotel roster')
             provider = GaodeNearby(os.environ['CJ_AMAP_WEB_KEY'], operations=hotel_budget.OPERATIONS)
             journal = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)

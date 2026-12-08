@@ -92,6 +92,8 @@ docker build --pull=false --network=none \
 
 首个管理员由 JT 在自己的终端运行 `bootstrap-admin --username jtcao01` 创建，密码由 JT 在隐藏提示里自己输入，不经过参数、环境变量、日志、聊天或仓库。库里已有启用的管理员时命令拒绝执行；只剩已停用的占位账号时可以再次运行。命令输出里没有任何凭据。完整的现场步骤见 [`deploy/hk/jt-workbench/README.md`](../../deploy/hk/jt-workbench/README.md)。
 
+迁移 006 新增正式账号员工操作的审计动作（`signin_user_lookup` 和 P3 的三个写操作）、两列 `signin_account`（只存 12 位账号 ID）和 `signin_reason`，以及版本标记表 `signin_admin_audit_version`，可用 `down --steps 1` 单步撤销（已有这些动作的审计时拒绝）。即时查询走 CJ 管理 socket（`signin_admin.py`，`JT_WORKBENCH_SIGNIN_ADMIN_SOCKET`），见 `deploy/hk/jt-workbench/README.md`「即时管理通道」。同一通道还有账号操作（结束全部会话、停用、恢复，`POST /admin/beta-users/account`，需要 CJ 迁移 0067），账号 ID 输两次、原因必填，两边审计。
+
 迁移 005 新增审计动作「下载外测名单」（`beta_roster_export`）和版本标记表 `beta_roster_audit_version`，可重复运行，可用 `down --steps 1` 单步撤销（已有该动作的审计时拒绝）。
 
 迁移 004 把审计动作扩充为含「启用、删除、重设密码」，清掉没有密码的半成品账号和所有残留的验证器密钥、设置码，并新增版本标记表 `password_auth_version`。它可重复运行，可用 `python -m jt.workbench.postgres down --steps 1` 单步撤销（审计表已有新动作时拒绝）。

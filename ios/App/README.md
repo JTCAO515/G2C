@@ -133,7 +133,7 @@ bytes and no subject. It also checks that a cold start restores nothing. The thr
 subjects must differ.
 
 Server side, everything runs in one local process. It starts a private PG 17 with
-every migration, opens six pool accounts through `demo_accounts.manage(..., 'pool')`
+every migration, opens seven pool accounts through `demo_accounts.manage(..., 'pool')`
 and loads the real `cj_auth` worker core with `formal_signin.load_worker`. Local
 test providers stand in for Apple and Google: a test JWKS from locally generated RSA
 keys, passed in `CJ_FORMAL_SIGNIN_TEST_JWKS_JSON`. The real API and signer socket
@@ -158,11 +158,17 @@ Before the UI, the script runs the L0 negatives over HTTP against the same API:
   code, and the link method used on an email challenge.
 - Email: the link method on a fresh, unspent email challenge with its right code
   (refused by kind; the same code then signs in by email).
+- Password (ACCOUNT-SIGNIN@1.1): register refused for length, a common password and
+  the email itself (each `400 ACCOUNT_PASSWORD_REJECTED` with its `password_rule`,
+  spending nothing) and for a wrong code; then the same code registers. The spent
+  code cannot set a password again. Wrong password and unknown email get the same
+  `401` body. A reset keeps the account; the old password is then refused.
 - Isolation between accounts: another identity carrying A's verified email gets
   `409 ACCOUNT_LINK_REQUIRED`, A cannot see B's receipt or timeline, A's token
   rewritten to B's sub is refused, and renewing A returns A.
 
-The 42 cases are 36 refusals and 6 controls. Each refusal asserts its exact status
+The worker lists `apple,google,email,password`. The 55 cases are 44 refusals and
+11 controls. Each refusal asserts its exact status
 and error code, for example `401 ACCOUNT_SIGNIN_DENIED`. The two Lio read routes
 carry no error code, so their cases assert the exact status and body
 (`{"failure":"unavailable"}`). Locally both providers share one test key set, so a
@@ -171,6 +177,14 @@ its own keys. The App's other relays (Lio messages and the like) are not redirec
 in the copy; this flow never triggers them. `report.json` records
 `layer: local formal sign-in: real worker core + private PG + local test providers`
 and `real_providers: NOT EXERCISED`.
+
+`--signin-a` runs the UI on design A (#2546, `G2CSignInAEnabled=YES` in the copy only).
+Apple and Google sign in from the new page. The email-code button is not on it, so
+the email case is skipped. A password case replaces it: register (email code from
+the capturing mailer and a new password), sign out, sign in with the password, reset
+from "Forgot password?", then the old password gets "Email or password is incorrect."
+and the new one signs in. All four are one account, an email identity with one
+password row.
 
 This proves the App flow and the server's checks only. It does **not** prove that the
 real Apple, Google or email providers work. That needs the real client IDs, keys

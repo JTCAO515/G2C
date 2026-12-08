@@ -27,6 +27,8 @@ public struct LioFormalCodeRequest: Sendable, Hashable, Identifiable {
 
 public enum LioFormalFailure: Sendable, Equatable {
     case denied, notOpen, unavailable, invalidEmail, invalidCode, providerUnreachable
+    /// Apple or Google sign-in refused (401): no code was involved, so the message does not mention one (C8 review).
+    case providerDenied
     /// Design A, password sign-in: wrong email or password (one answer for every case, also while cooling down);
     /// a new password the server refuses, with the rule it broke (ACCOUNT-SIGNIN@1.1).
     case passwordDenied
@@ -35,6 +37,8 @@ public enum LioFormalFailure: Sendable, Equatable {
     public func message(_ language: LioLanguage) -> String {
         switch self {
         case .denied: language.text("We couldn’t sign you in. Check the code and try again.", "登录失败，请检查验证码后重试。")
+        case .providerDenied: language.text("We couldn’t sign you in. Please try again, or use another way to sign in.",
+                                            "这次没能登录，请重试或换一种方式登录。")
         case .notOpen: language.text("Sign-up isn’t open yet. For now, please use your internal test invitation code.",
                                      "暂未开放注册，请先使用内部测试邀请码。")
         case .unavailable: language.text("Sign-in is temporarily unavailable. Please try again later.", "登录服务暂不可用，请稍后再试。")
