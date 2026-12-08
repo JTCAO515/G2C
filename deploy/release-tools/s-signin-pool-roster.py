@@ -18,7 +18,8 @@ stay out until the coordinator makes them full) and the plug-in rosters (deploy/
 
 usage: s-signin-pool-roster.py show            read-only: per file sha256 and roster sizes, how many demo subjects
                                                there are, whether all demo subjects share one memory profile (the
-                                               template `add` copies), whether api and worker are stopped
+                                               template `add` copies), whether api and worker are stopped, and
+                                               the memory-gate list's size and whether it is full (when present)
        s-signin-pool-roster.py add N           1 <= N <= 50 fresh `m4-synthetic-demo-<12 [a-z0-9]>` subjects, made
                                                on the host, appended to every roster above with the profile,
                                                travel contexts and selection all current demo subjects share (refused
@@ -112,6 +113,14 @@ def shared(mapping,subjects,what):
     values={json.dumps(mapping[s],sort_keys=True) for s in subjects}
     assert len(values)==1,'demo subjects do not share one '+what+'; nothing written'
     return json.loads(values.pop())
+def gate_list(raw):
+    """The memory-gate list as backend/cj_api/lio_memory_gate.py accepts it (distinct names, none blank), else refused.
+    An empty or blank value is off for everybody there: refused here too (delete the line or make it full by hand)."""
+    try:g=json.loads(raw)
+    except (ValueError,RecursionError):g=None
+    assert type(g) is list and all(type(x) is str and x.strip() for x in g) and len(set(g))==len(g),\
+        GATE+' is not a list of distinct non-blank names; nothing written'
+    return g
 def templates(files):
     """Everything `add` copies from the current demo subjects, checked for being one value each."""
     common,api,worker=files['common'],files['api'],files['worker']
@@ -123,9 +132,7 @@ def templates(files):
     assert type(message) is list and set(demo)<=set(message),MESSAGE+' must list every demo subject; nothing written'
     gate=value(common,GATE)
     if gate is not None:
-        g=json.loads(gate)
-        assert type(g) is list and all(type(x) is str and x for x in g) and len(set(g))==len(g) and set(demo)<=set(g),\
-            GATE+' must list every demo subject (a full list); nothing written'
+        assert set(demo)<=set(gate_list(gate)),GATE+' must list every demo subject (a full list); nothing written'
     for s in demo:
         assert s in typed['collection']['profiles'] and s in run['collection']['collection']['profiles'] and s in run['selections'],\
             'a demo subject without a memory profile or selection; nothing written'
@@ -151,7 +158,7 @@ def add(files,new):
     tk=one_of(api,TYPED);typed=policy_decode(tk,value(api,tk))
     rk=one_of(worker,RUN);run=policy_decode(rk,value(worker,rk))
     message=json.loads(value(api,MESSAGE))
-    gate=None if value(common,GATE) is None else json.loads(value(common,GATE))
+    gate=None if value(common,GATE) is None else gate_list(value(common,GATE))
     assert not set(new)&(set(message)|set(typed['collection']['profiles'])|set(run['selections'])|set(gate or ())),\
         'a new subject is already in a memory roster; nothing written'
     for s in new:
@@ -173,9 +180,9 @@ def sizes(files):
     common,api,worker=files['common'],files['api'],files['worker']
     demo=json.loads(value(common,DEMO) or '[]')
     out=dict(subjects=len(json.loads(value(common,SUBJECTS) or '[]')),demo=len(demo))
-    g=value(common,GATE)
-    if g is not None:
-        g=json.loads(g);out.update(memory_gate=len(g) if type(g) is list else None,memory_gate_full=type(g) is list and set(demo)<=set(g))
+    if value(common,GATE) is not None:
+        try:g=gate_list(value(common,GATE));out.update(memory_gate=len(g),memory_gate_full=set(demo)<=set(g))
+        except AssertionError:out.update(memory_gate=None,memory_gate_full=False)   # the other sizes still print
     tk=[k for k in TYPED if find(api,k) is not None];rk=[k for k in RUN if find(worker,k) is not None]
     if len(tk)==1:p=policy_decode(tk[0],value(api,tk[0]));out.update(typed_profiles=len(p['collection']['profiles']),typed_encoding=tk[0])
     if len(rk)==1:p=policy_decode(rk[0],value(worker,rk[0]));out.update(run_selections=len(p['selections']),run_encoding=rk[0])
@@ -270,6 +277,7 @@ if MAIN:
         except Exception as e:out.update(sizes='unreadable: '+type(e).__name__)
         try:templates(files);out.update(one_shared_template=True)
         except AssertionError as e:out.update(one_shared_template=False,why=str(e)[:120])
+        except Exception as e:out.update(one_shared_template=False,why='unreadable: '+type(e).__name__)  # never a value
         print(json.dumps(out,sort_keys=True));sys.exit(0)
     lockfile=open(str(R/'probes/common-flag.lock'),'a')
     try:fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)

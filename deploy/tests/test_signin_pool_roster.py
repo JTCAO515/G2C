@@ -47,6 +47,7 @@ def files(*, gz=True, spaced=False, demo=DEMO, profile_of=lambda s: PROFILE, gat
     common = '\n'.join(['CJ_ENV=local', 'CJ_BETA_SUBJECTS_JSON=' + dump(everyone), 'CJ_BETA_DEMO_SUBJECTS_JSON=' + dump(demo),
                         'CJ_BETA_ASSEMBLY_SUBJECTS_JSON=' + dump(PAIR), 'CJ_LIO_MEMORY_EXTRACT_GATE=1']
                        + ([] if gate is None else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + dump(gate)] if type(gate) is list
+                          else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + gate[4:]] if gate.startswith('raw:')
                           else ['CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + dump(demo)])
                        + ['CJ_BETA_DB_TARGET=hk-local', '']).encode()
     api = '\n'.join(['CJ_SUPABASE_RUNTIME_URI=postgresql://x', 'CJ_BETA_TYPED_MEMORY_POLICY' + suffix + '=' + enc(collection),
@@ -295,9 +296,11 @@ def test_an_absent_memory_gate_list_stays_absent():
 
 
 def test_a_memory_gate_subset_is_refused_and_restore_gives_the_full_list_back():
-    for gate in (DEMO[:1], [], DEMO + [DEMO[0]]):
+    for gate in (DEMO[:1], []):
         with pytest.raises(AssertionError, match='must list every demo subject'):
             HOST['add'](files(gate=gate), NEW)
+    with pytest.raises(AssertionError, match='not a list of distinct non-blank names'):
+        HOST['add'](files(gate=DEMO + [DEMO[0]]), NEW)
     with pytest.raises(AssertionError, match='already in a memory roster'):
         HOST['add'](files(gate=DEMO + [NEW[0]]), NEW)
     before = files()
@@ -307,3 +310,34 @@ def test_a_memory_gate_subset_is_refused_and_restore_gives_the_full_list_back():
     assert HOST['restored'](after, saved) == before
     assert HOST['sizes'](before)['memory_gate'] == 3 and HOST['sizes'](before)['memory_gate_full'] is True
     assert HOST['sizes'](after)['memory_gate'] == 5 and HOST['sizes'](files(gate=DEMO[:1]))['memory_gate_full'] is False
+
+
+@pytest.mark.parametrize('raw', ['', '   ', 'not json', '["' + DEMO[0] + '", " "]', '[[1]]', '[1]', '[' * 100000, '{}'])
+def test_a_malformed_memory_gate_list_is_refused_and_show_still_reports(raw):
+    f = files(gate='raw:' + raw)
+    with pytest.raises(AssertionError, match='not a list of distinct non-blank names'):
+        HOST['add'](f, NEW)
+    with pytest.raises(AssertionError, match='not a list of distinct non-blank names'):
+        HOST['templates'](f)
+    got = HOST['sizes'](f)
+    assert got['memory_gate'] is None and got['memory_gate_full'] is False and got['demo'] == 3 and got['typed_message'] == 5
+    # The gate module itself reads every one of these as "off for everybody" (or unusable), never as a list.
+    assert HOST['gate_list'](json.dumps(DEMO)) == DEMO
+
+
+def test_show_reports_any_template_failure_by_class_name_only():
+    host = TOOL['HOST']
+    assert "except Exception as e:out.update(one_shared_template=False,why='unreadable: '+type(e).__name__)" in host
+    assert "except Exception as e:out.update(sizes='unreadable: '+type(e).__name__)" in host
+
+
+def test_restore_of_a_probe_from_before_the_gate_target_leaves_the_gate_line_alone():
+    """#2558 probes saved only SUBJECTS and DEMO for common.env; restoring one keeps today's gate line as it is."""
+    before = files(gate=None)
+    after = HOST['add'](before, NEW)
+    saved = HOST['changed_lines'](before, after)
+    assert set(saved['common']) == {'CJ_BETA_SUBJECTS_JSON', 'CJ_BETA_DEMO_SUBJECTS_JSON'}
+    gate_line = b'CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON=' + json.dumps(DEMO + NEW, separators=(',', ':')).encode()
+    with_gate = dict(after, common=after['common'].replace(b'CJ_BETA_DB_TARGET', gate_line + b'\nCJ_BETA_DB_TARGET'))
+    back = HOST['restored'](with_gate, json.loads(json.dumps(saved)))
+    assert gate_line in back['common'] and back['common'].replace(gate_line + b'\n', b'') == before['common']
