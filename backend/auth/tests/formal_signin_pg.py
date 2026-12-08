@@ -410,6 +410,64 @@ def main(config):
     assert e.startswith(PREFIX)
     print('PASS retired account: its identities and email are refused and open no second account; link codes are '
           'limited per address like email codes')
+    revocation_checks(owner, worker, cleanup)
+
+
+def revocation_checks(owner, worker, cleanup):
+    """#2408: Apple token staging and retries as cj_signin_worker under 0063's grants, policies and trigger."""
+    from cj_auth.apple_revocation import Revocation, Sealer
+    from cj_auth.signin_cleanup import purge_expired
+
+    class Apple:
+        def __init__(self):
+            self.revoke_ok, self.revoked = False, []
+
+        def exchange(self, code):
+            return ('refresh-' + code, 'refresh_token') if code.startswith('good') else None
+
+        def revoke(self, token, hint):
+            self.revoked.append((token, hint))
+            return self.revoke_ok
+
+    apple, lines = Apple(), []
+    service = Revocation(apple, Sealer(b'r' * 32), worker, log=lines.append)
+
+    def count(where='true'):
+        with owner() as conn:
+            return conn.execute('SELECT count(*) FROM cj_signin_revocation WHERE ' + where).fetchone()[0]
+    assert service.handle('bad-code-0123456789') == 'exchange_failed' and count() == 0, 'a code is never kept'
+    apple.revoke_ok = True
+    assert service.handle('good-code-0123456789') == 'done' and count() == 0, 'nothing kept after a revocation'
+    apple.revoke_ok = False
+    assert service.handle('good-code-abcdefghij') == 'staged'
+    with owner() as conn:
+        (ciphertext, attempts, window), = conn.execute(
+            "SELECT token_ciphertext,attempts,expires_at-created_at FROM cj_signin_revocation").fetchall()
+    assert b'refresh-good' not in bytes(ciphertext) and attempts == 0 and window.days == 6, 'sealed, 7 days at most'
+    assert service.retry() == (0, 1) and count('attempts=1') == 1, 'a failed retry counts one attempt'
+    apple.revoke_ok = True
+    assert service.retry() == (1, 0) and count('done_at IS NOT NULL AND token_ciphertext IS NULL') == 1
+    assert apple.revoked[-1] == ('refresh-good-code-abcdefghij', 'refresh_token'), 'the staged token is the one revoked'
+    assert service.retry() == (0, 0), 'a done row is never revoked again'
+    # A row the worker cannot open (sealing key changed) only counts attempts.
+    other = Revocation(apple, Sealer(b'o' * 32), worker, log=lines.append)
+    apple.revoke_ok = False
+    assert other.handle('good-code-klmnopqrst') == 'staged'
+    apple.revoke_ok = True
+    assert service.retry() == (0, 1) and count('done_at IS NULL AND attempts=1') == 1
+    # The worker cannot delete, rewrite or extend; retention removes done rows.
+    for statement in ('DELETE FROM cj_signin_revocation',
+                      "UPDATE cj_signin_revocation SET expires_at=expires_at+interval '1 day'"):
+        try:
+            with worker() as conn:
+                conn.execute(statement)
+            raise AssertionError(statement)
+        except psycopg.errors.InsufficientPrivilege:
+            pass
+    assert purge_expired(cleanup)[1] == 1 and count() == 1, 'retention deletes the done row only'
+    assert not any('good-code' in line or 'refresh-' in line for line in lines), 'no code or token in the log'
+    print('PASS Apple revocation: nothing kept after a revocation or a failed exchange; a staged token is sealed, '
+          'retried with counted attempts, destroyed when revoked and removed by retention')
 
 
 def _try(fn, *args):

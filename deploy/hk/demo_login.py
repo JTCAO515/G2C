@@ -184,7 +184,7 @@ def signing_socket(runtime):
                 raise ValueError('original demo socket required')
             SOCKET.unlink()
         with (UnixStreamServer(str(SOCKET),Handler) as server, formal_signin.password_lane(runtime,formal,root),
-              formal_signin.provider_warmup(formal)):
+              formal_signin.provider_warmup(formal), formal_signin.revocation_service(formal)):
             SOCKET.chmod(0o600)
             thread=threading.Thread(target=server.serve_forever,daemon=True)
             thread.start()
