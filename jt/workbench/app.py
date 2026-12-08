@@ -177,12 +177,12 @@ def create_app(
         # Native form POSTs need their same-origin Origin header for CSRF validation.
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["X-Content-Type-Options"] = "nosniff"
-        if (beta_frontend_origin is not None and request.method == "GET"
-                and request.url.path == BETA_FRAGMENT
-                and request.headers.getlist("origin") == [beta_frontend_origin]):
-            response.headers["Access-Control-Allow-Origin"] = beta_frontend_origin
-            response.headers["Access-Control-Allow-Credentials"] = "true"
-            response.headers.add_vary_header("Origin")
+        if request.url.path == BETA_FRAGMENT:
+            response.headers.add_vary_header("Origin")  # the answer depends on Origin, matched or not
+            if (beta_frontend_origin is not None and request.method == "GET"
+                    and request.headers.getlist("origin") == [beta_frontend_origin]):
+                response.headers["Access-Control-Allow-Origin"] = beta_frontend_origin
+                response.headers["Access-Control-Allow-Credentials"] = "true"
         if proxy:
             response.headers["X-Robots-Tag"] = "noindex"
             if via_socket and hosts == [host] and forwarded == ["https"]:
@@ -239,8 +239,11 @@ def create_app(
     def accounts(request: Request) -> Response:
         return pages.accounts_page(*auth.inspect_accounts(session_token(request)))
 
-    def beta_state() -> tuple["BetaSnapshot | None", bool]:
-        """The snapshot if it is readable and current, else None and whether it was refused as expired."""
+    def beta_state(now: datetime) -> tuple["BetaSnapshot | None", bool]:
+        """The snapshot if it is readable and current at `now`, else None and whether it was refused as expired.
+
+        `now` is read from the store clock inside the request's locked transaction: the PostgreSQL store only
+        answers its clock within one."""
         if beta_snapshot is None:
             return None, False
         try:
@@ -248,39 +251,40 @@ def create_app(
         except ImportError:  # runtime image predates the sign-in projection: show it as unavailable
             return None, False
         try:
-            return beta_users.read_snapshot(beta_snapshot, now=datetime.fromtimestamp(auth.clock(), UTC)), False
+            return beta_users.read_snapshot(beta_snapshot, now=now), False
         except StaleSnapshot:
             return None, True
         except (OSError, ValueError):
             return None, False
 
-    def beta_page(session: Session, *, state: str = "", invalid_batch: bool = False) -> Response:
-        snapshot, expired = beta_state()
+    def beta_page(session: Session, now: datetime, *, state: str = "", invalid_batch: bool = False) -> Response:
+        snapshot, expired = beta_state(now)
         return beta_user_pages.user_management(
             session, snapshot, state=state, configured=beta_snapshot is not None,
             expired=expired, invalid_batch=invalid_batch,
         )
 
-    def inspect_beta_users(request: Request) -> tuple[Session, str]:
+    def inspect_beta_users(request: Request) -> tuple[Session, str, datetime]:
         with auth.store.locked():
             session = auth.require_session(session_token(request), role=Role.ADMIN)
-            auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.VIEW, session.username))
+            now = auth.clock()
+            auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
         state = request.query_params.get("state", "")
         if state and state not in beta_user_pages.STATES:
             raise HTTPException(400, "绑定状态无效。")
-        return session, state
+        return session, state, datetime.fromtimestamp(now, UTC)
 
     @app.get("/admin/beta-users")
     def beta_users_page(request: Request) -> Response:
-        session, state = inspect_beta_users(request)
-        return beta_page(session, state=state)
+        session, state, now = inspect_beta_users(request)
+        return beta_page(session, now, state=state)
 
     @app.get(BETA_FRAGMENT)
     def beta_users_fragment(request: Request) -> Response:
         if beta_frontend_origin is None or request.headers.getlist("origin") != [beta_frontend_origin]:
             return Response(status_code=404)
-        session, state = inspect_beta_users(request)
-        snapshot, expired = beta_state()
+        session, state, now = inspect_beta_users(request)
+        snapshot, expired = beta_state(now)
         return HTMLResponse(beta_user_pages.user_management_content(
             session, snapshot, state=state, configured=beta_snapshot is not None,
             expired=expired, workbench_origin=origin,
@@ -296,21 +300,24 @@ def create_app(
                 session = auth.require_session(session_token(request), role=Role.ADMIN, csrf=fields["csrf"])
                 if beta_snapshot is None:
                     raise HTTPException(503, "外测名单配置尚未接入。")
-                from cj_auth.beta_roster import BATCH_VERSION, EnrollmentBatch
-
+                try:
+                    from cj_auth.beta_roster import BATCH_VERSION, EnrollmentBatch
+                except ImportError:  # runtime image predates the sign-in projection, as the page already shows
+                    raise HTTPException(503, "外测名单配置尚未接入。") from None
+                now = auth.clock()
                 try:
                     emails = tuple(line.strip() for line in fields["emails"].splitlines() if line.strip())
                     batch = EnrollmentBatch(version=BATCH_VERSION, emails=emails)
                 except ValueError:
                     auth.store.append_audit(AuditEvent(
-                        auth.clock(), AuditAction.BETA_ROSTER_EXPORT, session.username, result=AuditResult.DENIED))
+                        now, AuditAction.BETA_ROSTER_EXPORT, session.username, result=AuditResult.DENIED))
                 else:
-                    auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.BETA_ROSTER_EXPORT, session.username))
+                    auth.store.append_audit(AuditEvent(now, AuditAction.BETA_ROSTER_EXPORT, session.username))
                     return JSONResponse(
                         batch.model_dump(mode="json"),
                         headers={"Content-Disposition": 'attachment; filename="go2china-beta-enrollment.json"'},
                     )
-            return beta_page(session, invalid_batch=True)
+            return beta_page(session, datetime.fromtimestamp(now, UTC), invalid_batch=True)
 
         return await to_thread(intake)
 

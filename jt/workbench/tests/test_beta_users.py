@@ -1,4 +1,6 @@
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
+import builtins
 import json
 
 from fastapi.testclient import TestClient
@@ -150,6 +152,71 @@ def test_stale_or_future_snapshot_is_not_rendered(workspace, captured_at, shown)
             assert ('<dl class="beta-metrics"' in response.text) is shown
 
 
+class TransactionClockStore(MemoryStore):
+    """Like PostgresStore: the clock is read from the database, so only inside locked()."""
+
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+
+    @contextmanager
+    def locked(self):
+        with super().locked():
+            self.depth += 1
+            try:
+                yield
+            finally:
+                self.depth -= 1
+
+    def clock(self):
+        if not self.depth:
+            raise LookupError('workbench_transaction')
+        return NOW.timestamp()
+
+
+def test_production_style_clock_is_read_inside_the_transaction(tmp_path):
+    store = TransactionClockStore()
+    auth = Auth(store, clock=store.clock, monotonic=NOW.timestamp)
+    with store.locked():
+        auth.bootstrap_admin('admin', PASSWORD)
+    path = tmp_path / 'users.json'
+    write_snapshot(path, NOW)
+    app = create_app(auth, beta_snapshot=path, beta_frontend_origin=BETA_ORIGIN)
+    with TestClient(app, base_url=ORIGIN) as browser:
+        with store.locked():
+            token = auth.login('admin', PASSWORD)
+            csrf = auth.require_session(token).csrf
+        browser.cookies.set(SESSION_COOKIE, token)
+        page = browser.get('/admin/beta-users')
+        assert page.status_code == 200 and SUBJECT in page.text
+        fragment = browser.get('/admin/beta-users/fragment', headers={'Origin': BETA_ORIGIN})
+        assert fragment.status_code == 200 and SUBJECT in fragment.text
+        invalid = browser.post('/admin/beta-users/intake', headers={'Origin': ORIGIN},
+                               data={'csrf': csrf, 'emails': 'not an address'})
+        assert invalid.status_code == 400 and SUBJECT in invalid.text
+        download = browser.post('/admin/beta-users/intake', headers={'Origin': ORIGIN},
+                                data={'csrf': csrf, 'emails': EMAIL})
+        assert download.status_code == 200 and download.json()['emails'] == [EMAIL]
+
+
+def test_runtime_image_without_the_signin_projection_refuses_intake_cleanly(workspace, monkeypatch):
+    auth, path = workspace
+    real_import = builtins.__import__
+
+    def no_projection(name, *args, **kwargs):
+        if name == 'cj_auth.beta_roster':
+            raise ImportError(name)
+        return real_import(name, *args, **kwargs)
+
+    with TestClient(create_app(auth, beta_snapshot=path), base_url=ORIGIN) as browser:
+        csrf = authenticate(browser, auth)
+        monkeypatch.setattr(builtins, '__import__', no_projection)
+        assert '登录库快照暂不可用' in browser.get('/admin/beta-users').text
+        refused = browser.post('/admin/beta-users/intake', headers={'Origin': ORIGIN},
+                               data={'csrf': csrf, 'emails': EMAIL})
+        assert refused.status_code == 503 and EMAIL not in refused.text
+
+
 def test_unconfigured_workbench_disables_intake(workspace):
     auth, _ = workspace
     with TestClient(create_app(auth), base_url=ORIGIN) as browser:
@@ -174,6 +241,7 @@ def test_vercel_frontend_uses_existing_admin_session_and_exact_origin(workspace)
         csrf = authenticate(browser, auth)
         elsewhere = browser.get(fragment, headers={'Origin': 'https://elsewhere.go2china.space'})
         assert elsewhere.status_code == 404 and 'access-control-allow-origin' not in elsewhere.headers
+        assert elsewhere.headers['vary'] == 'Origin'
         result = browser.get(fragment, headers={'Origin': BETA_ORIGIN})
         assert result.status_code == 200 and SUBJECT in result.text and EMAIL not in result.text
         assert result.headers['vary'] == 'Origin' and result.headers['cache-control'] == 'no-store'

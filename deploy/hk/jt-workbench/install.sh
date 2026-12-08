@@ -38,7 +38,7 @@ if [[ -f $home/images.env ]]; then
   beta_origin=$(sed -n 's/^JT_WORKBENCH_BETA_FRONTEND_ORIGIN=//p' "$home/images.env")
 fi
 beta_origin_pattern='^https://[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.go2china\.space$'
-[[ -z $beta_origin || $beta_origin =~ $beta_origin_pattern ]] || exit 1
+[[ -z $beta_origin || ( $beta_origin =~ $beta_origin_pattern && $beta_origin != https://jtadmin.go2china.space ) ]] || exit 1
 compose_files=(-f "$host_bundle/compose.yaml")
 if [[ -d $home/beta-read && ! -L $home/beta-read ]]; then
   [[ -r $bundle/compose.external-beta.yaml ]] || exit 1

@@ -58,7 +58,8 @@ def test_snapshot_directory_alone_enables_the_overlay_without_a_frontend(tmp_pat
     assert code == 0 and files[-1] == '/host/compose.external-beta.yaml' and 'BETA' not in env
 
 
-@pytest.mark.parametrize('case', ('origin-without-overlay', 'symlinked-snapshot-dir', 'foreign-origin', 'two-origins'))
+@pytest.mark.parametrize('case', ('origin-without-overlay', 'symlinked-snapshot-dir', 'foreign-origin', 'two-origins',
+                                  'workbench-origin'))
 def test_inconsistent_beta_configuration_stops_before_any_change(tmp_path, case):
     origin = f'JT_WORKBENCH_BETA_FRONTEND_ORIGIN={ORIGIN}\n'
     images, snapshot_dir, symlink = {
@@ -66,6 +67,7 @@ def test_inconsistent_beta_configuration_stops_before_any_change(tmp_path, case)
         'symlinked-snapshot-dir': (origin, False, True),
         'foreign-origin': ('JT_WORKBENCH_BETA_FRONTEND_ORIGIN=https://beta-admin.vercel.app\n', True, False),
         'two-origins': (origin + origin.replace('beta-admin', 'other'), True, False),
+        'workbench-origin': ('JT_WORKBENCH_BETA_FRONTEND_ORIGIN=https://jtadmin.go2china.space\n', True, False),
     }[case]
     code, files, env = reinstall(tmp_path, images=images, snapshot_dir=snapshot_dir, symlink=symlink)
     assert code != 0 and files == [] and env == images
