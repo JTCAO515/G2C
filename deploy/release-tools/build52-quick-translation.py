@@ -103,7 +103,14 @@ def login(path, envelope, ops, *, expected_member):
     return grant
 
 
+DEPRECATED = ('deprecated (#2617): 已废弃，请用 translation_login.py 和对应的 s-build 工具 '
+              '(s-build52-quick.py, s55/s60/s63/s65, s-build53-batch-smoke*.py)')
+
+
 def main():
+    # #2617: this entry checks the translation roster without the formal pool, so it can no longer pass. The
+    # release smokes still borrow LOGIN, login() and SAMPLES from this file through runpy; only the entry is shut.
+    raise SystemExit(DEPRECATED)
     if not __debug__:
         raise ValueError('non_optimized_interpreter_required')
     (envelope_path,) = sys.argv[1:]
