@@ -9,7 +9,7 @@ jt-workbench/database.py; standalone (psycopg and the standard library only), be
                                                  then one real login as R; if that fails R is closed again
   {"action":"close","role":R}                    R back to NOLOGIN PASSWORD NULL; its sessions are ended
 
-`open` and `close` are driven by deploy/release-tools/s-signin-role-login.py, which makes the password, writes the
+`open` and `close` are driven by deploy/release-tools/s-signin-hk.py, which makes the password, writes the
 connection line into worker.env and never prints it. No credential, email, digest or row content is ever printed.
 """
 import json
@@ -93,6 +93,11 @@ def readback(db):
             counts['revocation'] = dict(db.execute(
                 "SELECT CASE WHEN done_at IS NULL THEN 'pending' ELSE 'done' END,count(*) "
                 'FROM public.cj_signin_revocation GROUP BY 1').fetchall())
+        if _table(db, 'public.cj_message_delivery') and _table(db, 'public.cj_run_record'):
+            # The two counts assembly_profiles.inspect() refuses on: pool building needs both at 0 (v4 review P2-4).
+            counts['in_flight'] = dict(
+                deliveries=db.execute('SELECT count(*) FROM public.cj_message_delivery WHERE NOT acknowledged').fetchone()[0],
+                runs=db.execute("SELECT count(*) FROM public.cj_run_record WHERE status IN ('queued','running')").fetchone()[0])
         if _table(db, 'public.cj_signin_password'):
             counts['password'] = db.execute('SELECT count(*) FROM public.cj_signin_password').fetchone()[0]
         out['signin'] = counts
@@ -123,6 +128,10 @@ def open_login(db, role, password):
     with db.transaction():
         db.execute("SET LOCAL log_statement = 'none'")
         db.execute("SET LOCAL log_min_error_statement = 'panic'")
+        # Nor through duration or sampling logs (v4 review P3-5); the verifier is not the password, but stays out too.
+        db.execute("SET LOCAL log_min_duration_statement = -1")
+        db.execute("SET LOCAL log_min_duration_sample = -1")
+        db.execute("SET LOCAL log_transaction_sample_rate = 0")
         verifier = db.pgconn.encrypt_password(password.encode(), role.encode(), b'scram-sha-256').decode()
         db.execute(sql.SQL('ALTER ROLE {} LOGIN PASSWORD {}').format(sql.Identifier(role), sql.Literal(verifier)))
     try:

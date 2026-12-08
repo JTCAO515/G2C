@@ -28,10 +28,11 @@ usage: s-signin-hk.py readback                 read-only, no lock. Step 0 and ev
                                                worker.env back. The worker is not recreated (its sign-in is off
                                                until METHODS is set by s-worker-flag.sh, which recreates it).
        s-signin-hk.py close ROLE               worker.env loses the line, then NOLOGIN PASSWORD NULL and the
-                                               role's sessions end. Refused while worker.env holds
-                                               CJ_FORMAL_SIGNIN_METHODS (turn sign-in off first).
-ROLE is a login-gated role: cj_signin_worker (CJ_SIGNIN_WORKER_URI) or cj_signin_admin (CJ_SIGNIN_ADMIN_URI, L3
-0066; refused by the loader check until the image registers the name). The role-login marker
+                                               role's sessions end. Refused while worker.env holds the switch that
+                                               makes the worker use the role (turn that off first).
+ROLE is a login-gated role, with its connection line and the switch that uses it: cj_signin_worker
+(CJ_SIGNIN_WORKER_URI, CJ_FORMAL_SIGNIN_METHODS) or cj_signin_admin (CJ_SIGNIN_ADMIN_URI, CJ_SIGNIN_ADMIN_ENABLED;
+L3 0066, refused by the loader check until the image registers the name). The role-login marker
 (`python -B -m deploy.hk.demo_schema --mark-role-login ROLE`, operator container) is written after `open`; `close`
 leaves it (deleting it is a deletion: report to the coordinator).
 """
@@ -44,6 +45,8 @@ HERE = Path(__file__).resolve()
 TOOL = HERE.parents[1] / 'hk' / 'signin_db_tool.py'
 SSH = ['ssh', '-i', str(Path.home() / '.ssh' / 'g2c-beta.pem'), '-o', 'BatchMode=yes', 'root@47.83.147.176']
 ROLES = {'cj_signin_worker': 'CJ_SIGNIN_WORKER_URI', 'cj_signin_admin': 'CJ_SIGNIN_ADMIN_URI'}
+# The worker.env switch under which the worker connects as the role: `close` refuses while it is there (v4 P2-5).
+GATES = {'cj_signin_worker': 'CJ_FORMAL_SIGNIN_METHODS', 'cj_signin_admin': 'CJ_SIGNIN_ADMIN_ENABLED'}
 MODES = {'readback': 0, 'egress': 0, 'keycheck': 0, 'hba-add': 1, 'hba-remove': 1, 'open': 1, 'close': 1}
 
 # Runs on the Hong Kong host (python3; kept to 3.6). TOOL_SOURCE is put in front by program().
@@ -58,8 +61,8 @@ INCLUDE=b'include jt_workbench_hba.conf'
 BASE=b'local postgres cj,cj_m1_runtime,cj_local_cleanup scram-sha-256'
 REJECT=b'local all all reject'
 ROLES=%(roles)r
-METHODS='CJ_FORMAL_SIGNIN_METHODS'
-# configuration.py FORMAL_SIGNIN_WORKER (a test keeps them equal) and L3's admin connection: names only.
+GATES=%(gates)r
+# configuration.py FORMAL_SIGNIN_WORKER (a test keeps them equal) and L3's admin connection and switch: names only.
 NAMES=%(names)r
 EGRESS=('appleid.apple.com','www.googleapis.com','dm.ap-southeast-1.aliyuncs.com')
 OWNER=(10001,10001);LIMIT=65536
@@ -107,7 +110,13 @@ def memory():
     base=Path('/sys/fs/cgroup/memory/docker')/s['Id']
     read=lambda n:int((base/n).read_text().strip()) if (base/n).exists() else None
     mib=lambda v:None if v is None else round(v/1048576,1)
-    return dict(cgroup='v1' if base.exists() else 'not found',max_usage_mib=mib(read('memory.max_usage_in_bytes')),
+    rss=None
+    if (base/'memory.stat').exists():
+        for line in (base/'memory.stat').read_text().splitlines():
+            k,_,v=line.partition(' ')
+            if k=='total_rss':rss=int(v)
+    # max_usage includes page cache; total_rss is what the process itself holds (v4 review P3-9).
+    return dict(cgroup='v1' if base.exists() else 'not found',max_usage_mib=mib(read('memory.max_usage_in_bytes')),rss_mib=mib(rss),
                 limit_mib=mib(read('memory.limit_in_bytes')),started_at=s['State'].get('StartedAt'),restarts=s.get('RestartCount'))
 def timer():
     unit='g2c-signin-retention'
@@ -149,11 +158,28 @@ def egress():
     got=last_json(out) if c==0 else None
     ok=isinstance(got,dict) and set(got)==set(EGRESS) and all(v.get('dns') and v.get('tcp') and v.get('tls') for v in got.values())
     return ok,got
+SOCKETS=R/'demo-auth-socket'
+def sockets():
+    out={}
+    for name in ('login.sock','password.sock'):
+        try:st=os.lstat(str(SOCKETS/name))
+        except FileNotFoundError:out[name]=None;continue
+        out[name]=dict(socket=stat.S_ISSOCK(st.st_mode),mode=oct(stat.S_IMODE(st.st_mode)),owner='%%d:%%d'%%(st.st_uid,st.st_gid))
+    return out
+# Counted in the worker's log since it started; lines are never printed (runbook steps 2-5).
+KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_BUSY','ACCOUNT_SIGNIN_LINK_NO_MAILER','Traceback','explicit formal sign-in')
+def log_counts():
+    s=inspect(WORKER)
+    if s is None:return None
+    c,out,err=sh(['docker','logs','--since',s['State']['StartedAt'],WORKER],timeout=120)
+    if c!=0:return 'unreadable'
+    text=(out or b'')+b'\n'+(err or b'')
+    return dict(since=s['State']['StartedAt'],**{k:text.count(k.encode()) for k in KEYWORDS})
 if mode=='readback':
     hba=hba_lines()
     report=dict(db=db({'action':'readback'}),env=env_counts(),hba_file=dict(sha256=digest(hba),lines=hba_layout(hba)),
                 markers={r:(CONTROL/('role-login-'+r+'.json')).exists() for r in ROLES},
-                memory=memory(),retention_timer=timer(),image=image())
+                memory=memory(),retention_timer=timer(),image=image(),sockets=sockets(),worker_log=log_counts())
     print(json.dumps(report,sort_keys=True));sys.exit(0)
 if mode=='egress':
     ok,got=egress();print(json.dumps(dict(ok=ok,hosts=got),sort_keys=True))
@@ -238,9 +264,8 @@ if mode in('hba-add','hba-remove'):
     with open(str(B/'pg_hba.before'),'xb') as f:f.write(raw)   # 0600 under the 0700 probe directory, outside pgdata
     os.chmod(str(B/'pg_hba.before'),0o600)
     want=[dict(type='local',database=['postgres'],users=[role],method='scram-sha-256',before_reject=True)] if mode=='hba-add' else []
-    wrote=False
     try:
-        replace(HBA,new,raw,HBA);wrote=True;hup()
+        replace(HBA,new,raw,HBA);hup()
         got=db({'action':'readback'})['hba']
         assert got['errors']==0,'pg_hba.conf has errors after the change'
         assert got['rules'][role]==want,'pg_hba rules for the role are not as expected'
@@ -248,9 +273,10 @@ if mode in('hba-add','hba-remove'):
                       note='file rules only; the rule in force is proven by the real login of `open`')
     except BaseException as error:
         report.update(ok=False,error=type(error).__name__+': '+str(error)[:200])
-        if wrote:
+        # By content, not by a flag: a failure after the rename (directory fsync, read-back) still restores (v4 P3-6).
+        if HBA.read_bytes()==new:
             try:
-                replace(HBA,raw,None,HBA);hup()
+                replace(HBA,raw,new,HBA);hup()
                 report.update(restore='ok' if digest(HBA.read_bytes())==report['before'] and db({'action':'readback'})['hba']['errors']==0 else 'check')
             except BaseException as again:report.update(restore='FAILED '+type(again).__name__)
         finish(1)
@@ -258,7 +284,7 @@ if mode in('hba-add','hba-remove'):
 name=ROLES[role]
 if mode=='close':
     raw=read_private(W)
-    assert count(raw,METHODS)==0,METHODS+' is in worker.env: turn sign-in off first (s-worker-flag.sh); nothing written'
+    assert count(raw,GATES[role])==0,GATES[role]+' is in worker.env: turn it off first (s-worker-flag.sh); nothing written'
     assert count(raw,name)<=1,name+' appears more than once; fix by hand'
     report.update(before=digest(raw))
     if count(raw,name):
@@ -291,7 +317,7 @@ LOGIN=("import json,os,psycopg\nfrom deploy.hk.configuration import load_secret_
        "with psycopg.connect(os.environ[%%r],connect_timeout=5) as c:u=c.execute('SELECT current_user').fetchone()[0]\n"
        "print(json.dumps(dict(current_user=u)))")%%(name,)
 candidate=W.with_name('.worker.env.signin-candidate.'+str(os.getpid()))
-opened=wrote=False
+opened=False
 try:
     fd=os.open(str(candidate),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
     with os.fdopen(fd,'wb') as f:
@@ -301,7 +327,7 @@ try:
     candidate.unlink()
     opened=True   # from here on a failure closes the role again
     report.update(db=db({'action':'open','role':role,'password':password}))
-    replace(W,new,raw,W);wrote=True;report.update(after=digest(new))
+    replace(W,new,raw,W);report.update(after=digest(new))
     got=throwaway(IMAGE,W,LOGIN,socket=True)
     assert got==dict(current_user=role),'login with the written worker.env line failed'
     after=db({'action':'readback'})['roles'][role]
@@ -311,11 +337,12 @@ try:
 except BaseException as error:
     report.update(ok=False,error=type(error).__name__+': '+(str(error)[:200] if isinstance(error,(AssertionError,RuntimeError)) else ''))
     if candidate.exists():candidate.unlink()
-    if wrote:
-        try:
-            if W.read_bytes()==new:replace(W,raw,new,W);report.update(env_restore='ok')
-            else:report.update(env_restore='not done: worker.env changed by someone else')
-        except BaseException as again:report.update(env_restore='FAILED '+type(again).__name__)
+    try:
+        # By content (v4 P3-6): restored when worker.env is what this run wrote, even if the failure came after the rename.
+        current=W.read_bytes()
+        if current==new:replace(W,raw,new,W);report.update(env_restore='ok')
+        elif current!=raw:report.update(env_restore='not done: worker.env changed by someone else')
+    except BaseException as again:report.update(env_restore='FAILED '+type(again).__name__)
     if opened:
         try:db({'action':'close','role':role});report.update(role_restore='NOLOGIN')
         except BaseException as again:report.update(role_restore='FAILED '+type(again).__name__)
@@ -328,7 +355,7 @@ finish(0)
 
 def program(mode):
     names = sorted(NAMES)
-    return 'TOOL_SOURCE=' + repr(TOOL.read_text()) + '\n' + HOST % dict(roles=ROLES, names=tuple(names))
+    return 'TOOL_SOURCE=' + repr(TOOL.read_text()) + '\n' + HOST % dict(roles=ROLES, gates=GATES, names=tuple(names))
 
 
 # configuration.py FORMAL_SIGNIN_WORKER plus L3's admin connection (deploy/tests/test_signin_hk_tools.py).
@@ -336,7 +363,7 @@ NAMES = frozenset({'CJ_FORMAL_SIGNIN_METHODS', 'CJ_FORMAL_SIGNIN_ADMISSION', 'CJ
                    'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE', 'CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE', 'CJ_SIGNIN_WORKER_URI',
                    'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64', 'CJ_FORMAL_SIGNIN_CODE_KEY_B64', 'CJ_FORMAL_SIGNIN_MAILER',
                    'CJ_DIRECTMAIL_ACCESS_KEY_ID', 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET', 'CJ_DIRECTMAIL_ACCOUNT_NAME',
-                   'CJ_SIGNIN_ADMIN_URI'})
+                   'CJ_SIGNIN_ADMIN_URI', 'CJ_SIGNIN_ADMIN_ENABLED'})
 
 
 def main(argv):

@@ -486,11 +486,18 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
 ## 需要 JT 开通登录的数据库角色（#1883）
 
 `demo_schema.LOGIN_GATED_ROLES` 里的角色（现为 `cj_signin_worker`）在香港默认 NOLOGIN，之后的每次迁移、
-发布程序（`require_login_gated_roles`）和恢复（`schema.HK_NOLOGIN_ROLES`）都按此检查。JT 本人开通某个角色的
-LOGIN 并配好 pg_hba 后，C9 用 operator 运行 `python -B -m deploy.hk.demo_schema --mark-role-login <role>`，在
-`/control` 写入绑定该角色和当前 lineage 的签名标记 `role-login-<role>.json`；此后的检查接受 LOGIN 或 NOLOGIN。
-没有标记、标记属于其他 lineage 时仍要求 NOLOGIN。恢复会把角色重建为 NOLOGIN，需 JT 重新开通、C9 重写标记。
-撤回开通时由 JT 改回 NOLOGIN，再删除该标记。步骤见 `coord/notes/signin-hk-runbook-open.md` 第 1 步。
+发布程序（`require_login_gated_roles`）和恢复（`schema.HK_NOLOGIN_ROLES`）都按此检查。登记表必须是
+`HK_NOLOGIN_ROLES` 的子集；新角色只需在两处各加一项，迁移和发布检查按登记表循环覆盖。
+
+开通由 C9 用 `deploy/release-tools/s-signin-hk.py` 完成，不手输口令、不手改文件：`hba-add <role>` 在
+`local all all reject` 前加一行 scram 规则并 HUP；`open <role>` 由宿主生成口令，`deploy/hk/signin_db_tool.py`
+在 PG 容器里算 verifier、改为 LOGIN 并真实登录一次，再把连接行原子写进 worker.env。之后 C9 用 operator 运行
+`python -B -m deploy.hk.demo_schema --mark-role-login <role>`，在 `/control` 写入绑定该角色和当前 lineage 的签名标记
+`role-login-<role>.json`；此后的检查接受 LOGIN 或 NOLOGIN。没有标记、标记属于其他 lineage 时仍要求 NOLOGIN。
+恢复会把角色重建为 NOLOGIN，需重新 `open`、重写标记。
+
+撤回：`close <role>`（worker.env 里还有使用该角色的开关时拒绝）删掉连接行、改回 NOLOGIN PASSWORD NULL 并结束会话，
+再 `hba-remove <role>`；删除标记前先报总控。步骤见 `coord/notes/signin-hk-runbook-open.md` 第 1 步。
 
 ## 验证
 

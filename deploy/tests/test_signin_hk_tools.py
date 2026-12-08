@@ -21,8 +21,13 @@ def test_roles_and_names_follow_the_code():
     assert HK['ROLES'] == tool.ROLES
     assert set(demo_schema.LOGIN_GATED_ROLES) <= set(tool.ROLES)
     assert tool.ROLES['cj_signin_worker'] in configuration.FORMAL_SIGNIN_WORKER
-    # L3's 0066 connection: listed ahead of its image; the loader check of `open` refuses it until registered.
-    assert HK['NAMES'] == configuration.FORMAL_SIGNIN_WORKER | {'CJ_SIGNIN_ADMIN_URI'}
+    # L3's 0066 connection and switch: listed ahead of its image; `open` refuses the name until it is registered.
+    assert HK['NAMES'] == configuration.FORMAL_SIGNIN_WORKER | {'CJ_SIGNIN_ADMIN_URI', 'CJ_SIGNIN_ADMIN_ENABLED'}
+    # `close` refuses while the switch under which the worker uses the role is set (v4 review P2-5).
+    assert set(HK['GATES']) == set(HK['ROLES']) and HK['GATES']['cj_signin_worker'] == 'CJ_FORMAL_SIGNIN_METHODS'
+    assert set(HK['GATES'].values()) <= HK['NAMES']
+    source = HK['program']('close')
+    assert "count(raw,GATES[role])==0" in source and 'METHODS' not in source.split('GATES=', 1)[0][-200:]
     assert configuration.FORMAL_SIGNIN_API <= HK['NAMES']
 
 
@@ -194,7 +199,7 @@ def test_smoke_on_email_password_checks_every_refusal(capsys):
         ('/v2/account-sessions', 'email'): (401, DENIED),
         ('/v2/account-sessions', 'password'): (401, DENIED),
     }
-    assert SMOKE['main'](['on', 'password,email'], call=scripted(answers, log)) == 0
+    assert SMOKE['main'](['on', 'password,email', 'allowlist'], call=scripted(answers, log)) == 0
     bodies = [b for _, b in log if b]
     assert all(b['email'].endswith('@example.invalid') for b in bodies if 'email' in b)
     assert len({b['email'] for b in bodies if 'email' in b}) == 2  # a fresh address each time
@@ -208,7 +213,7 @@ def test_smoke_fails_on_anything_but_a_denial(answer):
         ('/v2/account-email-challenges', None): (202, {'version': SMOKE['EMAIL'], 'challenge_id': 'c', 'expires_at': 'x'}),
         ('/v2/account-sessions', 'password'): answer,
     }
-    assert SMOKE['main'](['on', 'password'], call=scripted(answers, [])) == 1
+    assert SMOKE['main'](['on', 'password', 'allowlist'], call=scripted(answers, [])) == 1
 
 
 def test_smoke_off_wants_404_everywhere():
@@ -216,7 +221,8 @@ def test_smoke_off_wants_404_everywhere():
     assert SMOKE['main'](['off'], call=lambda route, body=None: (200, {})) == 1
 
 
-@pytest.mark.parametrize('argv', ([], ['on'], ['on', 'email,email'], ['on', 'sms'], ['on', ''], ['off', 'x']))
+@pytest.mark.parametrize('argv', ([], ['on'], ['on', 'email'], ['on', 'email,email', 'allowlist'], ['on', 'sms', 'open'],
+                                  ['on', '', 'open'], ['on', 'email', 'closed'], ['off', 'x']))
 def test_smoke_takes_only_known_methods(argv):
     with pytest.raises(SystemExit):
         SMOKE['parse'](argv)
@@ -274,3 +280,55 @@ def test_keycheck_reduces_any_other_message_to_its_class(message, monkeypatch, c
     monkeypatch.setattr(f, 'load_worker', refuse)
     exec(compile(container_program('KEYCHECK'), 'keycheck', 'exec'), {'__name__': '__main__'})
     assert json.loads(capsys.readouterr().out) == dict(ok=False, error='ValueError')
+
+
+def test_smoke_on_open_admission_never_asks_for_a_code():
+    """With ADMISSION=open the worker would really mail the reserved address (v4 review P2-3)."""
+    log = []
+    answers = {
+        ('/v2/account-signin-options', None): (200, {'version': SMOKE['OPTIONS'], 'methods': ['google', 'email', 'password']}),
+        ('/v2/account-sessions', 'password'): (401, DENIED),
+        ('/v2/account-signin-nonces', 'google'): (200, {'version': SMOKE['NONCE'], 'nonce_id': 'n', 'nonce': 'x'}),
+    }
+    assert SMOKE['main'](['on', 'email,password,google', 'open'], call=scripted(answers, log)) == 0
+    assert not any(route == '/v2/account-email-challenges' for route, _ in log)
+
+
+def test_smoke_tells_the_throttle_apart(capsys):
+    """The sign-in throttle answers 503 with Retry-After (formal_signin.unavailable(retry=True)): THROTTLED, exit 3."""
+    answers = {
+        ('/v2/account-signin-options', None): (200, {'version': SMOKE['OPTIONS'], 'methods': ['password']}),
+        ('/v2/account-sessions', 'password'): (SMOKE['THROTTLED'], None),
+    }
+    assert SMOKE['main'](['on', 'password', 'open'], call=scripted(answers, [])) == 3
+    assert capsys.readouterr().out.strip().splitlines()[-1] == '{"result": "THROTTLED"}'
+    answers[('/v2/account-signin-options', None)] = (200, {'version': SMOKE['OPTIONS'], 'methods': ['email']})
+    assert SMOKE['main'](['on', 'password', 'open'], call=scripted(answers, [])) == 1  # a real failure still wins
+
+
+def test_smoke_call_marks_only_a_503_with_retry_after_as_throttled():
+    from email.message import Message
+    from urllib.error import HTTPError
+    import io
+
+    def opener_for(status, retry):
+        headers = Message()
+        if retry:
+            headers['Retry-After'] = '900'
+
+        class Opener:
+            def open(self, request, timeout):
+                raise HTTPError(request.full_url, status, 'x', headers, io.BytesIO(b'{}'))
+        return Opener()
+    assert SMOKE['call']('/v2/account-sessions', {}, opener=opener_for(503, True))[0] == SMOKE['THROTTLED']
+    assert SMOKE['call']('/v2/account-sessions', {}, opener=opener_for(503, False))[0] == 503
+    assert SMOKE['call']('/v2/account-sessions', {}, opener=opener_for(401, True))[0] == 401
+
+
+def test_readback_reports_in_flight_work_for_pool_building():
+    """assembly_profiles.inspect() refuses while either count is non-zero (v4 review P2-4): readback shows both."""
+    from deploy.hk import assembly_profiles
+    source = (ROOT / 'deploy/hk/signin_db_tool.py').read_text()
+    for query in ('FROM public.cj_message_delivery WHERE NOT acknowledged',
+                  "FROM public.cj_run_record WHERE status IN ('queued','running')"):
+        assert query in source and query in Path(assembly_profiles.__file__).read_text()
