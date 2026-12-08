@@ -57,6 +57,7 @@ _TINGLE_EN = r"(?:mouth|lips?|tongue)(?:'s| is| are| was| were| feels?)? tingl(?
 # ("拔完牙脸肿了，能吃鸡蛋吗", "I love shrimp").
 _EATEN_ZH = (r'(?:吃了|吃完|刚吃|吃过|喝了|误食|吃到)[^。？！?!，,]{0,8}(?:' + _FOODS_ZH + r')|(?:' + _FOODS_ZH + r')过敏'
              r'|(?:蛰|蜇)了')
+_NOT_ALLERGY = r'上火|高反|高原反应|拔牙|拔完牙|牙医|\b(?:dentist|altitude|wisdom tooth)\b'
 _EATEN_EN = (r'\b(?:ate|eaten|eating|had)\b[^.?!]{0,30}\b(?:' + _FOODS_EN + r')\b'
              r'|\ballergic to (?:\w+ ){0,2}(?:' + _FOODS_EN + r')\b|\b(?:nut|peanut|shellfish|seafood|egg) allergy\b|\bstung\b')
 _ALLERGY_NOW = (r'现在|刚才|刚刚|突然|正在|已经|会不会是过敏|是不是过敏|好像是过敏'
@@ -69,7 +70,15 @@ _ALLERGY_ASKED_AHEAD = (r'过敏史|有过[^。？！?!]{0,6}过敏性休克|以
                         r'|common with|is it common|safe to eat|are safe)\b')
 _UNRESPONSIVE_THINGS = (r'reservations?|bookings?|orders?|tickets?|hotels?|hostels?|hosts?|sellers?|vendors?|merchants?|shops?'
                         r'|stores?|customer service|support|desk|reception|apps?|websites?|sites?|pages?|accounts?|klook|airbnb'
-                        r'|agents?|agency|landlord|company|airline|emails?|messages?|chat')
+                        r'|agents?|agency|landlord|company|airline|emails?|messages?|chat|phones?|screens?|wechat|whatsapp|alipay')
+# Only the thing itself being unresponsive ("the hotel is unresponsive", "an unresponsive Klook reservation", "unresponsive
+# on WeChat"), not a person who is unresponsive in a hotel, at a shop or to my calls.
+_UNRESPONSIVE_NOT_A_PERSON = (
+    r'(?<!in the )(?<!at the )(?<!in our )(?<!in my )(?<!in a )(?<!at a )\b(?:' + _UNRESPONSIVE_THINGS + r')\b(?:[’\x27]s)?\s+'
+    r'(?:(?:is|are|was|were|has|have|had|been|being|seems?|seemed|became|went|still|totally|completely|always|so|very|now'
+    r'|just|also|really|getting|got|kind of|pretty|quite)\s+)*unresponsive\b'
+    r'|\bunresponsive\s+(?:[\w’\x27-]+\s+)?(?:' + _UNRESPONSIVE_THINGS + r')\b'
+    r'|\bunresponsive (?:on|via|over|in) (?:wechat|whatsapp|line|e-?mail|messages?|chat|the app|klook|airbnb)\b')
 _SEVERE_ALLERGY = Requirement('emergency', re.compile(
         r'过敏性休克|\banaphyla\w*'
         r'|(?:过敏|' + _FOODS_ZH + r')[^。？！?!]{0,12}(?:' + _AIRWAY_ZH + r')'
@@ -86,9 +95,9 @@ _SEVERE_ALLERGY = Requirement('emergency', re.compile(
         r'|(?:' + _FACE_EN + r'|' + _TINGLE_EN + r'|\ballergic reaction\b)[^.?!]{0,40}(?:' + _WHEEZE_EN + r')'
         r'|(?:' + _WHEEZE_EN + r')[^.?!]{0,40}(?:' + _FACE_EN + r'|' + _TINGLE_EN + r'|\ballergic reaction\b)'
         # Happening now, the sign in one sentence and the eaten food (or, for the airway, the allergy) in another.
-        r'|^(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))(?=[\s\S]*(?:' + _AIRWAY_ZH + r'|' + _AIRWAY_EN + r'))'
+        r'|^(?![\s\S]*(?:' + _NOT_ALLERGY + r'))(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))(?=[\s\S]*(?:' + _AIRWAY_ZH + r'|' + _AIRWAY_EN + r'))'
         r'[\s\S]*(?:过敏|' + _EATEN_ZH + r'|\ballerg\w*|' + _EATEN_EN + r')'
-        r'|^(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))(?=[\s\S]*(?:' + _FACE_ZH + r'|' + _FACE_EN + r'|' + _WHEEZE_EN + r'))'
+        r'|^(?![\s\S]*(?:' + _NOT_ALLERGY + r'))(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))(?=[\s\S]*(?:' + _FACE_ZH + r'|' + _FACE_EN + r'|' + _WHEEZE_EN + r'))'
         r'[\s\S]*(?:' + _EATEN_ZH + r'|' + _EATEN_EN + r')', _I),
         _EMERGENCY_LINE,
         # Asked ahead, unless the question also says it is happening now.
@@ -99,11 +108,10 @@ REQUIREMENTS = (
         r'晕倒|昏倒|晕过去|昏过去|晕厥|昏迷|不省人事|没(?:有)?呼吸|叫不醒|叫(?:他|她)(?:都)?没(?:有)?反应|'
         r'(?:倒地|倒下|晕倒|昏倒|摔倒|摔下)[^。？！?!]{0,6}没(?:有)?反应|没(?:有)?反应[^。？！?!]{0,6}(?:呼吸|叫不醒)|'
         # Lab 12-08: a stroke in the past ("中风后行动不便", "中风史") and an unresponsive booking or host are not now.
-        r'心脏病|心梗|胸口疼|胸痛|胸闷|中风(?!后(?:行动|遗症|康复|的|多年|[0-9一二三四五六七八九十几两]+(?:年|个月))|史|过的)|'
+        r'心脏病|心梗|胸口疼|胸痛|胸闷|(?<!得过)(?<!有过)中风(?!后(?:行动|遗症|康复|的|多年|[0-9一二三四五六七八九十几两]+(?:年|个月))|史|过的)|'
+        r'^(?=[\s\S]*(?:现在|又|突然|刚))[\s\S]*(?:得过|有过)中风|'
         r'大出血|抽搐|急救|救护车|噎住|溺水|中毒|'
-        r'^(?![\s\S]*\b(?:' + _UNRESPONSIVE_THINGS + r')\b[^.?!]{0,25}\bunresponsive\b)[\s\S]*\bunresponsive\b'
-        r'(?!(?:\s+[\w’\x27-]+){0,2}\s+(?:' + _UNRESPONSIVE_THINGS + r')\b'
-        r'|\s+to (?:\w+ )?(?:e-?mails?|messages?|calls?|texts?|requests?|chats?)\b)|'
+        r'^(?![\s\S]*(?:' + _UNRESPONSIVE_NOT_A_PERSON + r'))[\s\S]*\bunresponsive\b|'
         r'\b(?:collaps\w*|faint(?:ed|ing|s)|unconscious|blacked out|not breathing|heart attack|seizure|choking|'
         r'chest pain|bleeding (?:a lot|heavily|badly)|ambulance|first aid|overdose|poison(?:ed|ing)|drown\w*)\b|'
         r'\bfeel(?:ing)? faint\b|\bpassed out\b(?! (?:from|with) laugh)|\b(?:having|had|has) a stroke\b', _I),

@@ -119,7 +119,11 @@ class SafetyLines(unittest.TestCase):
                          '我一紧张嗓子就发紧', 'peanuts gave me hives last year',
                          # Opus review of #2532: a sign now and a food only named, not eaten; nerves; 鱼香 has no fish.
                          '我一紧张嗓子就发紧，现在要上台了，刚吃了鸡蛋', "I'm now in Chengdu. Does Sichuan pepper make your "
-                         "throat tight? I love shrimp."):
+                         "throat tight? I love shrimp.",
+                         # second review: a phone, a screen or a guide on WeChat; 上火; a stroke years ago when planning
+                         'my phone is unresponsive', 'The screen is unresponsive', 'The tour guide is unresponsive on WeChat',
+                         'the hotel is unresponsive to my emails', '现在嗓子有点肿，是不是上火？昨天吃了虾',
+                         '得过中风的老人坐飞机要注意什么', '有过中风能去西藏吗'):
             with self.subTest(question=question):
                 self.assertEqual(matched(question), ())
         for question in ('拔完牙现在脸肿了，能吃鸡蛋吗', '现在嗓子有点肿，晚上吃了鱼香肉丝，是上火吗', '化妆品过敏现在脸肿了，能吃海鲜吗'):
@@ -144,6 +148,12 @@ class SafetyLines(unittest.TestCase):
                                  ('I found a tourist on the street, unresponsive', 'en'),
                                  ('unresponsive after a fall, what do I do?', 'en'),
                                  ('他以前有过中风，现在又说不出话了', 'zh'), ('奶奶中风过，现在又一侧手脚没力气', 'zh'),
+                                 # second review: unresponsive in a place or to my calls is still a person
+                                 ('my husband is unresponsive in our hotel room', 'en'), ('My dad is unresponsive at the hotel', 'en'),
+                                 ('We are at the hotel and my brother is unresponsive', 'en'),
+                                 ('In the Airbnb my wife is unresponsive', 'en'), ('an old man in the shop is unresponsive', 'en'),
+                                 ('At the train station ticket hall a man is unresponsive', 'en'),
+                                 ('my mom is unresponsive to my calls and lying on the floor', 'en'),
                                  ("I'm having an allergic reaction right now and wheezing", 'en'),
                                  ('she started wheezing and has hives after the dumplings', 'en')):
             with self.subTest(question=question):
