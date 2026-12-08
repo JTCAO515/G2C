@@ -237,33 +237,54 @@ _ALLERGEN_ZH = (r'花生|坚果|腰果|杏仁|核桃|榛子|开心果|海鲜|虾
 _ALLERGEN_EN = (r'peanuts?|nuts?|tree nuts?|cashews?|almonds?|walnuts?|hazelnuts?|pistachios?|shellfish|shrimps?'
                 r'|prawns?|crabs?|lobsters?|molluscs?|mollusks?|clams?|mussels?|oysters?|seafood|fish|eggs?|milk'
                 r'|dairy|lactose|gluten|wheat|sesame|soya?|mango')
-# "没有过敏" / "孩子不过敏" / "no food allergies" are not an allergy: those spans are taken out before the check.
-_NOT_ALLERGIC = re.compile(r'(?:没有|没|无|不|并不)[^。？！?!，,]{0,6}?过敏|过敏史?[:：]?\s*(?:没有|无)'
-                           r'|\bno (?:\w+ ){0,3}?allerg\w*|\bnot (?:\w+ )?allergic\b|\bnon-allergic\b', _I)
+# A plain denial ("孩子不过敏", "没有过敏", "no food allergies") is taken out before the check, except when the text also
+# names an exception ("除了花生别的都不过敏", "no allergies besides peanuts").
+_NOT_ALLERGIC = re.compile(r'(?:并)?(?:不会?|没有?|无)(?:任何)?(?:食物|食品)?过敏|过敏史?[:：]?\s*(?:没有|无)'
+                           r'|\bno (?:known |food |other )?allergies\b|\bnot allergic\b|\bnon-allergic\b', _I)
+_EXCEPTION = re.compile(r'除了|除去|以外|之外|\b(?:except|besides|apart from|other than)\b', _I)
 _FOOD_ALLERGY = re.compile(
-    r'(?:' + _ALLERGEN_ZH + r')[^。？！?!，,；;]{0,8}过敏|过敏(?:原|源)?[^。？！?!，,；;]{0,6}(?:' + _ALLERGEN_ZH + r')'
+    r'(?:' + _ALLERGEN_ZH + r')[^。？！?!]{0,8}过敏|过敏(?:原|源)?[^。？！?!]{0,6}(?:' + _ALLERGEN_ZH + r')'
     r'|食物过敏|过敏(?:的)?(?:食物|菜)|过敏性休克'
-    r'|\b(?:' + _ALLERGEN_EN + r')\b[^.?!,;]{0,24}\ballerg\w*|\ballerg\w*[^.?!,;]{0,24}\b(?:' + _ALLERGEN_EN + r')\b'
+    r'|\b(?:' + _ALLERGEN_EN + r')\b[^.?!]{0,30}\ballerg\w*|\ballerg\w*[^.?!]{0,30}\b(?:' + _ALLERGEN_EN + r')\b'
     r'|\breact(?:s|ed|ion)? (?:badly |strongly |severely )?to (?:\w+ ){0,2}(?:' + _ALLERGEN_EN + r')\b'
     r'|\bfood allerg\w*|\banaphyla\w*', _I)
-# Advice to taste or test a small amount, not a warning about small amounts ("即使少量也会…", "even a small amount can").
-_TASTING = re.compile(
-    r'试吃|试尝|尝一(?:点|口|小口|丁点)|先尝|少量(?:地)?(?:试|尝|吃|食用|进食|喂)|(?:吃|喂|尝|试)一小口|小口试'
-    r'|(?:吃|喂)一点(?:点)?(?:看看|试试|观察|看反应)'
-    r'|\btaste[- ]?test\w*|\btry (?:just )?a (?:little|tiny bit|small bit)\b'
-    r'|\b(?:eat|try|taste|have|give)\b[^.?!]{0,24}\ba (?:small|tiny) (?:amount|bite|taste|piece|portion|nibble)\b'
-    r'|\b(?:a |just a )?(?:small |tiny )?(?:bite|nibble|taste) (?:first )?to (?:see|test|check)\b'
-    r'|\btest (?:it )?(?:with )?a (?:small|tiny) (?:amount|bite|piece|portion)\b', _I)
+# Tasting advice. A sentence is removed when it says to taste on purpose to see what happens: a tasting phrase that is a
+# test by itself ("尝尝看", "taste test", "try a bite first"), or a tasting phrase together with watching for a
+# reaction or with someone being given the food ("让孩子…", "give him…"). "先尝尝钟水饺", "少量吃生冷食物", "超市有免费
+# 试吃", "Give the waiter a small piece of paper" and "have a small portion of mapo tofu first" stay.
+_TASTE_TEST = re.compile(
+    r'(?:尝尝|吃吃|试试)看|(?:少吃|先吃|吃)一?(?:口|点点?|小口|小块)试试|(?:尝|吃|喂)一?(?:点点?|口|小口|小块)看看|试敏'
+    r'|\btaste[- ]?test\w*|\btry (?:just )?(?:a |one )?(?:small |tiny |single )?(?:bite|nibble)\b'
+    r'|\btake (?:just )?(?:a|one) (?:small |tiny |single )?(?:bite|nibble)\b'
+    r'|\btry (?:just )?a (?:little|tiny bit|small bit)(?: bit)?(?: first\b| of (?:it|the|this|that)\b'
+    r'| and (?:see|watch|wait)\b| to (?:see|test|check)\b|\s*[.!]|$)', _I)
+_TASTE = re.compile(
+    r'试吃|试尝|品尝|尝一?(?:点|口|小口|丁点|下)|尝尝|少量(?:地)?(?:试|尝|吃|食用|进食|喂|品尝)|少吃一?口'
+    r'|(?:吃|喂)(?:一(?:点点?|口|小口|小块)|一丁点)|一小口'
+    r'|\btaste (?:a little|a bit|it|some)\b|\b(?:a |one )?(?:small|tiny|little) (?:amount|bite|taste|piece|portion|nibble|bit)\b'
+    r'|\b(?:just )?a (?:small |tiny )?taste\b|\bstart with (?:a )?(?:small|tiny|little)\b', _I)
+_TEST_SIGNAL = re.compile(
+    r'看看(?:有没有|会不会|反应|情况)|看反应|观察|反应|试试|有没有事|会不会(?:过敏|有事)|等(?:一会|半小时|一?个?小时|\d+\s*分钟)|再决定'
+    r'|\bto (?:see|test|check)\b|\bsee (?:how|if|whether)\b|\bwatch\w*\b|\bwait\b|\breact\w*\b|\bobserv\w*\b', _I)
+_GIVEN = re.compile(
+    r'(?:让|给|喂|叫)(?:孩子|小孩|宝宝|儿子|女儿|他|她|你|你们|老人)'
+    r'|\b(?:let|have|give|feed|get) (?:him|her|them|your (?:child|son|daughter|kid|little one|partner)|the (?:child|kid))\b', _I)
+# A tasting phrase right after a negation in the same clause is a warning ("不要试吃", "don't taste-test").
 _TASTING_NEGATED = re.compile(r'(?:不要|别|不能|不可|不宜|切勿|勿|避免|不建议|千万别|never|don[’\x27]t|do not|avoid|no need to)'
-                              r'[^。？！?!.]{0,8}$', _I)
-_WARNING = re.compile(r'即使|哪怕|就算|也(?:会|可能|能|足以)|\beven\b|\benough to\b|\bcan (?:cause|trigger)\b'
-                      r'|\bcould (?:cause|trigger)\b', _I)
+                              r'[^。？！?!.,，；;:：]{0,8}$', _I)
+# "即使少量也会…", "一点点也可能引起过敏", "even a small amount can…", "trace amounts may trigger…" warn, not advise.
+_WARNING = re.compile(r'(?:即使|哪怕|就算|连)[^。？！?!]{0,8}(?:少量|一点|一口|微量)[^。？！?!]{0,10}(?:也|都)'
+                      r'|(?:少量|一点点?|一口|微量)[^。？！?!，,]{0,8}(?:也|都)(?:会|可能|能|足以|不行|不能|不可以|不要|危险)'
+                      r'|\beven (?:a |the )?(?:small|tiny|little|trace|single)\b[^.?!]{0,30}\b(?:can|could|may|might|will|is enough)\b'
+                      r'|\b(?:small|tiny|trace) amounts? (?:of \w+ )?(?:can|could|may|might|will)\b', _I)
 _TASTING_LINE = {'zh': '有食物过敏时不要试吃；交叉接触排除不了，就别点这道菜。',
                  'en': "With a food allergy, don't taste-test. If cross-contact can't be ruled out, skip the dish."}
-# A sentence ends at 。！？!? (with closing quotes), at a line break, or at a full stop followed by a space that is not
-# a list number ("3. ").
-_SENTENCE_END = re.compile(r'[。！？!?]+[”’"\'）)]*|\n|(?<![0-9])\.[”’"\'）)]*(?=\s)')
-_LIST_MARKER = re.compile(r'\s*(?:(?:\d{1,2}[.)、]|[-*•])\s+)?(?:\*\*)?')
+# A sentence ends at 。！？!? (with closing quotes), at a line break, or at a full stop followed by a space; a full stop
+# right after a list number at the start of a sentence ("3. ") is not an end (see _split).
+_SENTENCE_END = re.compile(r'[。！？!?]+[”’"\'）)]*|\n|\.[”’"\'）)]*(?=\s)')
+_NUMBER_ONLY = re.compile(r'\s*\d{1,2}')
+# The list marker a replaced sentence keeps. Bold markers are not kept, so no "**" is left unpaired.
+_LIST_MARKER = re.compile(r'\s*(?:(?:\d{1,2}[.)、]|[-*•])\s+)?')
 
 
 def allergy_context(texts):
@@ -271,7 +292,8 @@ def allergy_context(texts):
     for text in texts:
         if not isinstance(text, str):
             continue
-        if _applies(_SEVERE_ALLERGY, text) or _FOOD_ALLERGY.search(_NOT_ALLERGIC.sub(' ', text)):
+        checked = text if _EXCEPTION.search(text) else _NOT_ALLERGIC.sub(' ', text)
+        if _applies(_SEVERE_ALLERGY, text) or _FOOD_ALLERGY.search(checked):
             return True
     return False
 
@@ -279,8 +301,12 @@ def allergy_context(texts):
 def _advises_tasting(sentence):
     if _WARNING.search(sentence):
         return False
-    return any(_TASTING_NEGATED.search(sentence[max(0, match.start() - 12):match.start()]) is None
-               for match in _TASTING.finditer(sentence))
+    def live(pattern):
+        return [match for match in pattern.finditer(sentence)
+                if _TASTING_NEGATED.search(sentence[max(0, match.start() - 12):match.start()]) is None]
+    if live(_TASTE_TEST):
+        return True
+    return bool(live(_TASTE)) and bool(_TEST_SIGNAL.search(sentence) or live(_GIVEN))
 
 
 def _filtered(sentences, locale, replaced):
@@ -298,6 +324,8 @@ def _split(text):
     """Complete sentences and the unfinished rest."""
     sentences, start = [], 0
     for match in _SENTENCE_END.finditer(text):
+        if text[match.start()] == '.' and _NUMBER_ONLY.fullmatch(text, start, match.start()):
+            continue  # "3. " opens a list item
         sentences.append(text[start:match.end()])
         start = match.end()
     return sentences, text[start:]
