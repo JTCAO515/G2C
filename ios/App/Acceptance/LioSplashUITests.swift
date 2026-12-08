@@ -112,11 +112,13 @@ import XCTest
         XCTAssertFalse(state(app).exists, "a signed-in cold start must not show the splash")
         XCTAssertFalse(app.buttons["lio.signin.invite"].exists)
         // #2566 review P1: signing out later in this process lands on the sign-in page without the splash.
-        let me = app.buttons["person.crop.circle"]
-        if me.exists { me.tap() } else { app.buttons["lio.menu"].tap() }
+        // The account rows (settings, Delete account, Sign out) live on the Me tab.
+        let me = app.tabBars.buttons.matching(NSPredicate(format: "label IN %@", ["Me", "我的"])).firstMatch
+        XCTAssertTrue(me.waitForExistence(timeout: 12), app.debugDescription)
+        me.tap()
         let out = app.buttons.matching(NSPredicate(format: "label IN %@", ["Sign out", "退出登录"])).firstMatch
         for _ in 0..<10 where !(out.exists && out.isHittable) { app.swipeUp() }
-        XCTAssertTrue(out.exists && out.isHittable, "no Sign out row")
+        XCTAssertTrue(out.exists && out.isHittable, "no Sign out row: \(app.debugDescription)")
         out.tap()
         let again = app.buttons["lio.signin.invite"]
         XCTAssertTrue(again.waitForExistence(timeout: 20))
