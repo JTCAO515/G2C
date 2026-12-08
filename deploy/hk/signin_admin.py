@@ -12,8 +12,9 @@ One JSON line in, one JSON line out, one call at a time:
 Answers: {"outcome":"ok","accounts":[...]} | {"outcome":"ok","account":"<12>"|null} | {"outcome":"invalid"} |
 {"outcome":"unavailable"}. Nothing is logged: neither the address nor any answer.
 
-The database connection is the cj_signin_admin role (migration 0066) from CJ_SIGNIN_ADMIN_URI; its credential is
-JT's step and is never generated or printed here. The identity key is the signing worker's own.
+The database connection is the cj_signin_admin role (migration 0066) from CJ_SIGNIN_ADMIN_URI. Its credential is
+never generated or printed here: opening it is C9's host step with JT present (s-signin-hk.py hba-add, open, then
+demo_schema --mark-role-login); closing removes CJ_SIGNIN_ADMIN_ENABLED first. The identity key is the worker's own.
 """
 from contextlib import contextmanager
 import fcntl

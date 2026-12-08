@@ -501,7 +501,7 @@ LOGIN 并配好 pg_hba 后，C9 用 operator 运行 `python -B -m deploy.hk.demo
   - 角色 `cj_signin_email_match`：NOLOGIN，是邮箱匹配函数 `cj_signin_admin_find_email` 的属主，只能读已验证邮箱的摘要，只有 `cj_signin_admin` 能调用这个函数。
   - 员工审计表 `cj_signin_staff_audit`：只能追加，保留 12 个月，由保留期定时器删除。
 - 香港和 `cj_signin_worker` 一样，`cj_signin_admin` 保持 NOLOGIN，属于上面的 `LOGIN_GATED_ROLES`；`cj_signin_email_match` 永远 NOLOGIN，不在其中。P1 不建 pg_hba 条目，也不发凭据。
-- worker 只在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时打开 `/run/g2c-signin-admin/admin.sock`。连接串 `CJ_SIGNIN_ADMIN_URI` 由 JT 本人写入 worker.env，代码不生成也不打印口令。两项都已在 `configuration.py` 登记，不写就是关闭。
+- worker 只在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时打开 `/run/g2c-signin-admin/admin.sock`。连接串 `CJ_SIGNIN_ADMIN_URI` 不由本代码生成或打印。开通在 P2 做，由 C9 在 JT 在场时按顺序执行三步：`deploy/release-tools/s-signin-hk.py hba-add cj_signin_admin`；`open cj_signin_admin`（宿主生成口令，工具把连接行写进 worker.env）；`python -B -m deploy.hk.demo_schema --mark-role-login cj_signin_admin`。工具见 L1 的 #2554。关闭时先从 worker.env 删掉 `CJ_SIGNIN_ADMIN_ENABLED`，再执行 `close cj_signin_admin`；开关还在时，工具会拒绝关闭。两项都已在 `configuration.py` 登记，不写就是关闭。
 - 应用 0066 由 C9 排进 S21 或之后的一步，按执行单读回：
   1. 库版本是 66；
   2. `SELECT rolname,rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')` 两行都是 `f`；
