@@ -483,6 +483,15 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
 同一事务先核对当前发布检查点，再由数据库策略限制删除范围。日志只记录删除数量或固定失败码。
 开放正式登录前确认定时器有一次成功执行。回退到不含 0063 的版本前先停用定时器。
 
+## 需要 JT 开通登录的数据库角色（#1883）
+
+`demo_schema.LOGIN_GATED_ROLES` 里的角色（现为 `cj_signin_worker`，0066 起加 `cj_signin_admin`）在香港默认 NOLOGIN，之后的每次迁移、
+发布程序（`require_login_gated_roles`）和恢复（`schema.HK_NOLOGIN_ROLES`）都按此检查。JT 本人开通某个角色的
+LOGIN 并配好 pg_hba 后，C9 用 operator 运行 `python -B -m deploy.hk.demo_schema --mark-role-login <role>`，在
+`/control` 写入绑定该角色和当前 lineage 的签名标记 `role-login-<role>.json`；此后的检查接受 LOGIN 或 NOLOGIN。
+没有标记、标记属于其他 lineage 时仍要求 NOLOGIN。恢复会把角色重建为 NOLOGIN，需 JT 重新开通、C9 重写标记。
+撤回开通时由 JT 改回 NOLOGIN，再删除该标记。步骤见 `coord/notes/signin-hk-runbook-open.md` 第 1 步。
+
 ## 正式登录员工管理通道（#1883 用户管理 P1）
 
 范围见 `coord/design-signin-A/USER-ADMIN-SCOPE.md`（2026-12-08 审定）。P1 只包含数据层和 worker 侧的管理 socket，默认关闭；工作台页面、socket 目录挂载和开启步骤在 P2 交付。
@@ -491,7 +500,7 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
   - 角色 `cj_signin_admin`：只能读号池状态、账号绑定的登录方式及其时间、正式账号的停用时间和会话下限，只能写自己的审计。
   - 角色 `cj_signin_email_match`：NOLOGIN，是邮箱匹配函数 `cj_signin_admin_find_email` 的属主，只能读已验证邮箱的摘要，只有 `cj_signin_admin` 能调用这个函数。
   - 员工审计表 `cj_signin_staff_audit`：只能追加，保留 12 个月，由保留期定时器删除。
-- 香港和 `cj_signin_worker` 一样，角色保持 NOLOGIN（`deploy/hk/demo_schema.py`），不建 pg_hba 条目，也不发凭据。
+- 香港和 `cj_signin_worker` 一样，`cj_signin_admin` 保持 NOLOGIN，属于上面的 `LOGIN_GATED_ROLES`；`cj_signin_email_match` 永远 NOLOGIN，不在其中。P1 不建 pg_hba 条目，也不发凭据。
 - worker 只在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时打开 `/run/g2c-signin-admin/admin.sock`。连接串 `CJ_SIGNIN_ADMIN_URI` 由 JT 本人写入 worker.env，代码不生成也不打印口令。两项都已在 `configuration.py` 登记，不写就是关闭。
 - 应用 0066 由 C9 排进 S21 或之后的一步，按执行单读回：
   1. 库版本是 66；

@@ -18,12 +18,17 @@ from deploy.recovery import pg_environment,checksum
 def migration_identity():return [dict(version=m['version'],sha256=m['sha256']) for m in migrate.load()]
 
 
-def application_roles():
-    """Committed CREATE ROLE lines; the operations console role (0058, #1771), the formal sign-in
-    worker role (0063, #1883) and the sign-in staff admin role (0066, #1883) are NOLOGIN here.
+# Roles a Hong Kong restore recreates NOLOGIN (0058 #1771, 0063 and 0066 #1883). A restore never carries a credential:
+# JT opens a login again (runbook signin-hk-runbook-open, step 1) and C9 writes a new role-login marker
+# (demo_schema.mark_role_login). Keep in step with demo_schema.LOGIN_GATED_ROLES.
+HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin')
 
-    Hong Kong creates cj_ops_console, cj_signin_worker and cj_signin_admin only so the committed grants apply; they get
-    no login, no pg_hba/pg_ident entry and no credential (JT stop point). Local migrations keep LOGIN.
+
+def application_roles():
+    """Committed CREATE ROLE lines; the HK_NOLOGIN_ROLES are NOLOGIN here.
+
+    Hong Kong creates them only so the committed grants apply; a restore gives them no login, no pg_hba/pg_ident
+    entry and no credential (JT stop point). Local migrations keep LOGIN.
     cj_signin_email_match (0066) owns the email match function and is NOLOGIN everywhere; it is taken as committed.
     """
     roles=[];migrations=migrate.load()
@@ -36,7 +41,7 @@ def application_roles():
     if [line.split()[2] for line in roles]!=expected:raise ValueError('exact_committed_application_roles_required')
     out=[]
     for line in roles:
-        if line.startswith(('CREATE ROLE cj_ops_console ','CREATE ROLE cj_signin_worker ','CREATE ROLE cj_signin_admin ')):
+        if line.startswith(tuple(f'CREATE ROLE {role} ' for role in HK_NOLOGIN_ROLES)):
             if line.count(' LOGIN ')!=1:raise ValueError('exact_committed_application_roles_required')
             line=line.replace(' LOGIN ',' NOLOGIN ')
         elif line.startswith('CREATE ROLE cj_signin_email_match ') and (' NOLOGIN ' not in line or ' LOGIN ' in line):

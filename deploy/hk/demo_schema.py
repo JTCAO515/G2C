@@ -111,31 +111,84 @@ def _ops_console_nologin(db,*,apply):
 SIGNIN_SCHEMA=63
 
 
-def _signin_worker_nologin(db,*,apply):
+# Roles Hong Kong creates NOLOGIN (role -> the migration that creates it). JT may later open one: a login, a
+# credential and a pg_hba line are JT's step (runbook signin-hk-runbook-open, step 1). Add a role here with its
+# migration; require_login_gated_roles and the release program then cover it.
+SIGNIN_ADMIN_SCHEMA=66
+LOGIN_GATED_ROLES={'cj_signin_worker':SIGNIN_SCHEMA,'cj_signin_admin':SIGNIN_ADMIN_SCHEMA}
+ROLE_LOGIN_VERSION='g2c-role-login.1'
+
+
+def role_login_marker(control,role):
+    return Path(control)/f'role-login-{role}.json'
+
+
+def _role_login_opened(control,role,lineage):
+    """True only when JT's login step left a signed marker for this role and this lineage."""
+    path=None if control is None else role_login_marker(control,role)
+    if path is None or not path.exists():return False
+    value=checkpoint.verified(path)
+    if set(value)!={'version','role','lineage','opened_at'} or value['version']!=ROLE_LOGIN_VERSION or value['role']!=role:
+        raise ValueError('signed role login marker required')
+    return value['lineage']==lineage
+
+
+def _gated_role_nologin(db,role,*,apply,control=None,lineage=None):
+    """A gated role stays NOLOGIN in Hong Kong unless JT opened it: then a signed marker for this role and lineage
+    (mark_role_login) lets later upgrades accept LOGIN too. Applying the migration that creates it forces NOLOGIN."""
+    if role not in LOGIN_GATED_ROLES:raise ValueError('login-gated role required')
+    if apply:db.execute(f'ALTER ROLE {role} NOLOGIN')  # role is one of the fixed LOGIN_GATED_ROLES names
+    login=db.execute('SELECT rolcanlogin FROM pg_roles WHERE rolname=%s',(role,)).fetchall()
+    if login==[(False,)]:return
+    if not apply and login==[(True,)] and _role_login_opened(control,role,lineage):return
+    raise ValueError(f'HK role {role} must stay NOLOGIN')
+
+
+def _signin_worker_nologin(db,*,apply,control=None,lineage=None):
     """0063 creates cj_signin_worker LOGIN for local runtimes; Hong Kong keeps it NOLOGIN (#1883).
 
     Same rule as cj_ops_console: the role exists only so the committed grants apply. A login and a
-    credential for the signing worker are a later, separate JT step (ADR-0011, formal sign-in default off).
+    credential for the signing worker are a later, separate JT step (ADR-0011, formal sign-in default off);
+    after it, the signed marker of _gated_role_nologin lets later upgrades accept LOGIN.
     """
-    if apply:db.execute('ALTER ROLE cj_signin_worker NOLOGIN')
-    if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'").fetchall()!=[(False,)]:
-        raise ValueError('HK formal sign-in worker role must stay NOLOGIN')
+    _gated_role_nologin(db,'cj_signin_worker',apply=apply,control=control,lineage=lineage)
 
 
-SIGNIN_ADMIN_SCHEMA=66
+def require_login_gated_roles(db,control,lineage):
+    """Release-program check: every gated role that exists is NOLOGIN, or LOGIN with its marker for this lineage."""
+    for role in sorted(LOGIN_GATED_ROLES):
+        if db.execute('SELECT 1 FROM pg_roles WHERE rolname=%s',(role,)).fetchone() is not None:
+            _gated_role_nologin(db,role,apply=False,control=control,lineage=lineage)
 
 
-def _signin_admin_nologin(db,*,apply):
-    """0066 creates cj_signin_admin LOGIN for local runtimes; Hong Kong keeps it NOLOGIN (#1883 user admin P1).
+def mark_role_login(control,role):
+    """Record JT's login step for a gated role (after ALTER ROLE ... LOGIN) for the current release lineage."""
+    if role not in LOGIN_GATED_ROLES:raise ValueError('login-gated role required')
+    if not local_database_target():raise ValueError('HK local Demo database required')
+    control=Path(control)
+    with checkpoint.lock(control),checkpoint.operator() as (db,_),db.transaction():
+        db.execute('SET TRANSACTION READ ONLY')
+        release=checkpoint.verified(control/'release.json')
+        if (release.get('version')!='g2c-beta-release.1'
+                or checkpoint.identity(db)!=(release['instance'],release['lineage'])
+                or LOGIN_GATED_ROLES[role] not in migrate.applied(db)):
+            raise ValueError('original release with the role migration required')
+        if db.execute('SELECT rolcanlogin FROM pg_roles WHERE rolname=%s',(role,)).fetchall()!=[(True,)]:
+            raise ValueError('JT login step for the role required first')
+        opened=db.execute("SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')").fetchone()[0]
+        checkpoint.atomic(role_login_marker(control,role),
+                          dict(version=ROLE_LOGIN_VERSION,role=role,lineage=release['lineage'],opened_at=opened))
 
-    Same rule as cj_signin_worker: the role exists only so the committed grants apply. A login and a credential
-    for the staff admin socket are a later, separate JT step (CJ_SIGNIN_ADMIN_ENABLED stays off until then).
-    cj_signin_email_match, owner of the email match function, is NOLOGIN everywhere and always checked.
+
+def _signin_admin_nologin(db,*,apply,control=None,lineage=None):
+    """0066 creates cj_signin_admin LOGIN for local runtimes; Hong Kong keeps it NOLOGIN (#1883 user admin P1)
+    until JT opens it and C9 writes its role-login marker (LOGIN_GATED_ROLES, same rule as cj_signin_worker).
+
+    cj_signin_email_match, owner of the email match function, is not gated: it is NOLOGIN everywhere, always.
     """
-    if apply:db.execute('ALTER ROLE cj_signin_admin NOLOGIN')
-    if db.execute("SELECT rolname,rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match') "
-                  "ORDER BY rolname").fetchall()!=[('cj_signin_admin',False),('cj_signin_email_match',False)]:
-        raise ValueError('HK sign-in admin roles must stay NOLOGIN')
+    _gated_role_nologin(db,'cj_signin_admin',apply=apply,control=control,lineage=lineage)
+    if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_email_match'").fetchall()!=[(False,)]:
+        raise ValueError('HK sign-in email match role must stay NOLOGIN')
 
 
 # Tables created by 0056-0059. Reverting 59 -> 55 drops them, so the Hong Kong rollback runbook
@@ -294,8 +347,8 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA)
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA)
+            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA,control=control,lineage=release['lineage'])
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -409,15 +462,15 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA)
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA)
+            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA,control=control,lineage=release['lineage'])
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
         else:
             if target>=59:_ops_console_nologin(db,apply=False)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=False)
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=False)
+            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=False,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=False,control=control,lineage=release['lineage'])
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)
@@ -466,7 +519,8 @@ if __name__=='__main__':
         single=single_command(arguments)
         if single is None and arguments not in ([],['--target','50'],['--target','51'],['--target','52'],['--target','53'],['--target','54'],['--target','55'],['--target','59'],
                              ['--resume-quota'],['--resume-schema53'],['--resume-schema54'],['--resume-schema55'],
-                             ['--resume-schema59'],['--check-rollback-59']):
+                             ['--resume-schema59'],['--check-rollback-59'])\
+                and not (len(arguments)==2 and arguments[0]=='--mark-role-login'):
             raise ValueError('explicit Demo schema upgrade required')
         load_secret_environment('recovery')
         control=Path(os.environ['CJ_DEPLOY_CONTROL'])
@@ -481,6 +535,9 @@ if __name__=='__main__':
             print(f'PASS original HK schema{single[1]} backup resumed')
         elif single is not None:
             upgrade(control,Path('/backups'),target=single[1])
+        elif arguments[:1]==['--mark-role-login']:
+            mark_role_login(control,arguments[1])
+            print(f'PASS {arguments[1]} login recorded for the current lineage')
         elif arguments==['--check-rollback-59']:
             if not local_database_target():raise ValueError('HK local Demo rollback check required')
             with checkpoint.operator() as (db,_),db.transaction():
