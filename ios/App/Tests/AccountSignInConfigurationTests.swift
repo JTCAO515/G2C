@@ -236,7 +236,9 @@ struct AccountSignInConfigurationTests {
         let back = try #require(URL(string: attempt.redirect + "?state=\(attempt.state)&code=4/abc"))
         #expect(try GoogleAuthorization.code(from: back, attempt: attempt) == "4/abc")
         let forged = [attempt.redirect + "?state=other&code=x", attempt.redirect + "?state=\(attempt.state)",
-                      attempt.redirect + "?state=\(attempt.state)&code=a&code=b", "evil:/oauth2redirect?state=\(attempt.state)&code=x"]
+                      attempt.redirect + "?state=\(attempt.state)&code=a&code=b", "evil:/oauth2redirect?state=\(attempt.state)&code=x",
+                      attempt.redirect + "?error=access_denied&state=other",
+                      attempt.redirect + "?error=access_denied&state=\(attempt.state)&code=x"]
         for raw in forged {
             #expect(throws: AccountSignIn.Failure.invalidResponse) {
                 try GoogleAuthorization.code(from: URL(string: raw)!, attempt: attempt)
@@ -244,6 +246,10 @@ struct AccountSignInConfigurationTests {
         }
         #expect(throws: AccountSignIn.Failure.cancelled) {
             try GoogleAuthorization.code(from: URL(string: attempt.redirect + "?error=access_denied&state=\(attempt.state)")!,
+                                         attempt: attempt)
+        }
+        #expect(throws: AccountSignIn.Failure.unavailable) {
+            try GoogleAuthorization.code(from: URL(string: attempt.redirect + "?error=server_error&state=\(attempt.state)")!,
                                          attempt: attempt)
         }
         let exchange = GoogleAuthorization.tokenRequest(code: "4/abc", clientID: client, attempt: attempt)

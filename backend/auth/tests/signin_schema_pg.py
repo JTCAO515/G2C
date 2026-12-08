@@ -15,6 +15,7 @@ import time
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import migrate  # noqa: E402
 from cj_auth.signin_cleanup import SigninIdentityHook, purge_expired  # noqa: E402
@@ -23,9 +24,12 @@ from cj_cleanup.core import digest, encode  # noqa: E402
 from cj_cleanup.hooks_v1_1 import Selection  # noqa: E402
 from cj_cleanup.registry import freeze  # noqa: E402
 from cj_cleanup.store import Store  # noqa: E402
+from deploy.hk.beta_users import read_snapshot  # noqa: E402
 
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 TABLES = ('cj_signin_pool', 'cj_signin_identity', 'cj_signin_challenge', 'cj_signin_revocation')
+# 0065 (ADR-0013) adds the password table to the worker's grants; its own boundary is proved in signin_password_pg.py.
+GRANTED = TABLES + ('cj_signin_password',)
 
 
 def h(label):
@@ -59,19 +63,34 @@ def main(config):
     with owner() as conn:
         assert conn.execute("SELECT rolcanlogin,rolsuper,rolbypassrls,rolinherit,rolcreaterole,rolcreatedb "
                             "FROM pg_roles WHERE rolname='cj_signin_worker'").fetchone() == (True, False, False, False, False, False)
-        assert conn.execute("SELECT count(*) FROM pg_proc WHERE proname LIKE 'cj_signin_%' AND prosecdef").fetchone() == (0,)
+        # Narrowed, not opened (总控 2026-12-08, stop point 6): the one SECURITY DEFINER function allowed is 0066's
+        # email match, owned by a NOLOGIN non-superuser role, fixed search_path, callable by cj_signin_admin only.
+        # Every other cj_signin_% function stays SECURITY INVOKER.
+        definers = conn.execute("SELECT oid::regprocedure::text FROM pg_proc WHERE proname LIKE 'cj_signin_%' "
+                                "AND prosecdef ORDER BY 1").fetchall()
+        assert definers in ([], [('cj_signin_admin_find_email(text)',)]), definers
+        if definers:
+            owner_role, superuser, settings, grantees = conn.execute(
+                "SELECT r.rolname,r.rolsuper,p.proconfig,(SELECT array_agg(CASE WHEN a.grantee=0 THEN 'PUBLIC' "
+                "ELSE a.grantee::regrole::text END) FROM aclexplode(p.proacl) a WHERE a.privilege_type='EXECUTE') "
+                "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner "
+                "WHERE p.oid='cj_signin_admin_find_email(text)'::regprocedure").fetchone()
+            assert owner_role == 'cj_signin_email_match' and superuser is False, (owner_role, superuser)
+            assert settings == ['search_path=pg_catalog, public, pg_temp'], settings
+            assert grantees == ['cj_signin_admin'], grantees  # no PUBLIC, nobody else (owner's own revoked)
         assert conn.execute("SELECT count(*) FROM pg_class WHERE relname = ANY(%s) AND relrowsecurity AND relforcerowsecurity",
                             (list(TABLES),)).fetchone() == (4,)
-        # No table outside the four (and the schema itself) grants anything to the worker.
+        # No table outside the sign-in tables grants anything to the worker (0065's column grants on
+        # cj_message_scope are column-level only: signin_password_pg.py).
         assert conn.execute("SELECT DISTINCT table_name FROM information_schema.role_table_grants "
-                            "WHERE grantee='cj_signin_worker' ORDER BY 1").fetchall() == sorted((t,) for t in TABLES)
+                            "WHERE grantee='cj_signin_worker' ORDER BY 1").fetchall() == sorted((t,) for t in GRANTED)
         assert conn.execute("SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_worker' "
                             "AND privilege_type IN ('DELETE','TRUNCATE','REFERENCES','TRIGGER')").fetchone() == (0,)
         assert conn.execute("SELECT count(*) FROM information_schema.role_table_grants "
                             "WHERE grantee IN ('cj_m1_runtime','PUBLIC','cj_ops_console') AND table_name = ANY(%s)",
                             (list(TABLES),)).fetchone() == (0,)
-    print('PASS cj_signin_worker: LOGIN locally, NOSUPERUSER/NOBYPASSRLS/NOINHERIT, grants only on the four sign-in '
-          'tables, no DELETE/TRUNCATE; no SECURITY DEFINER; cj_m1_runtime/PUBLIC/ops have nothing; RLS forced')
+    print('PASS cj_signin_worker: LOGIN locally, NOSUPERUSER/NOBYPASSRLS/NOINHERIT, grants only on the sign-in '
+          'tables (0065 adds the password table), no DELETE/TRUNCATE; no SECURITY DEFINER; cj_m1_runtime/PUBLIC/ops have nothing; RLS forced')
 
     # 2. Runtime: no access at all; cannot mint a pool-shaped Demo account for itself.
     for table in TABLES:
@@ -112,7 +131,7 @@ def main(config):
           'every other shape refused; pool rows start unbound and only for Demo-format scopes')
 
     # 4. Worker: claims exactly one unbound account; nothing else on the pool; no business table.
-    for statement in ('SELECT 1 FROM cj_message_scope', 'SELECT 1 FROM cj_message_chat', 'SELECT 1 FROM cj_cleanup_operation',
+    for statement in ('SELECT demo_invite_digest FROM cj_message_scope', 'SELECT 1 FROM cj_message_chat', 'SELECT 1 FROM cj_cleanup_operation',
                       "INSERT INTO cj_signin_pool(scope) VALUES ('%s')" % (PREFIX + '888888888888'),
                       'DELETE FROM cj_signin_pool', 'TRUNCATE cj_signin_identity',
                       "UPDATE cj_signin_pool SET state='retired' WHERE scope='%s'" % scopes[1],
@@ -157,6 +176,18 @@ def main(config):
         assert conn.execute('SELECT last_signin_at FROM cj_signin_identity WHERE identity_digest=%s', (apple,)).fetchone()[0] >= before
     print('PASS identities: bind only to a bound pool account; (provider, digest) single owner (a verified email too); '
           'one per provider per account; only last_signin_at advances (clock, never back); worker cannot delete')
+
+    with owner() as conn:
+        conn.execute('SET TRANSACTION READ ONLY')
+        snapshot = read_snapshot(conn)
+        bound, unbound = snapshot.users
+        assert (bound.subject, bound.state) == ('m4-synthetic-demo-000000000001', 'bound')
+        assert unbound.state == 'unbound'
+        projected = snapshot.model_dump_json()
+        assert apple not in projected and email not in projected and invited not in projected
+        assert set(json.loads(projected)['users'][0]) == {'subject', 'state'}
+    print('PASS external beta snapshot: pool number and state only (no methods or sign-in times, erased with '
+          'the account), excludes invitation accounts and identity digests')
 
     # 6. Challenges: shapes, 10-minute bound, attempts +1 up to 5, consumed once, never after expiry.
     nonce, code, link = cid(), cid(), cid()
@@ -285,13 +316,24 @@ def main(config):
           'an invitation account confirms with nothing to erase; cleanup needs the original operation')
 
     # 10. Retention: only challenges 24h past expiry and done/expired revocations.
-    assert purge_expired(cleanup) == (0, 1)
+    assert purge_expired(cleanup) == (0, 1, 0)
     with owner() as conn:
         conn.execute('ALTER TABLE cj_signin_challenge DISABLE TRIGGER cj_signin_challenge_guard')
         conn.execute("UPDATE cj_signin_challenge SET created_at=clock_timestamp()-interval '25 hours 5 minutes',"
                      "expires_at=clock_timestamp()-interval '25 hours' WHERE challenge_id=%s", (code,))
         conn.execute('ALTER TABLE cj_signin_challenge ENABLE TRIGGER cj_signin_challenge_guard')
-    assert purge_expired(cleanup) == (1, 0)
+
+    def refuse_release(cursor):
+        assert cursor.execute('SELECT current_user').fetchone() == ('cj_local_cleanup',)
+        raise ValueError('release check failed')
+
+    try:
+        purge_expired(cleanup, before_transaction=refuse_release)
+    except ValueError as error:
+        assert str(error) == 'release check failed'
+    else:
+        raise AssertionError('retention ran despite a failed release check')
+    assert purge_expired(cleanup) == (1, 0, 0)  # The failed guard did not delete the expired challenge.
     with owner() as conn:
         assert conn.execute('SELECT challenge_id FROM cj_signin_challenge').fetchall() == [(nonce,)]
     print('PASS retention: challenges deleted 24 hours after expiry, revocation rows once done; nothing younger')

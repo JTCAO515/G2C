@@ -18,26 +18,60 @@ from deploy.recovery import pg_environment,checksum
 def migration_identity():return [dict(version=m['version'],sha256=m['sha256']) for m in migrate.load()]
 
 
-def application_roles():
-    """Committed CREATE ROLE lines; the operations console role (0058, #1771) and the formal sign-in
-    worker role (0063, #1883) are NOLOGIN here.
+# Roles a Hong Kong restore recreates NOLOGIN (0058 #1771, 0063 and 0066 #1883). A restore never carries a credential:
+# JT opens a login again (runbook signin-hk-runbook-open, step 1: s-signin-hk.py open) and C9 writes a new role-login
+# marker (demo_schema.mark_role_login). demo_schema.LOGIN_GATED_ROLES must be a subset of these (a test keeps it so);
+# cj_ops_console is never opened, so it is here and not there (C9 #2549 P3-2).
+HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin')
 
-    Hong Kong creates cj_ops_console and cj_signin_worker only so the committed grants apply; they get
-    no login, no pg_hba/pg_ident entry and no credential (JT stop point). Local migrations keep LOGIN.
+
+# SECURITY DEFINER functions whose owner must be a NOLOGIN non-superuser role (ADR-0011 section 2), by migration:
+# (function, owner, the one role that may execute it). The image schema is a --no-owner dump, so a restore would
+# leave the function owned by the restoring superuser (RLS bypassed, owner EXECUTE back): apply_data resets owner and
+# ACL in the same transaction and require_definer_functions proves them after every restore and upgrade.
+DEFINER_FUNCTIONS={66:('public.cj_signin_admin_find_email(text)','cj_signin_email_match','cj_signin_admin')}
+DEFINER_SEARCH_PATH=['search_path=pg_catalog, public, pg_temp']
+
+
+def definer_statements(versions):
+    out=[]
+    for version,(function,owner,_caller) in sorted(DEFINER_FUNCTIONS.items()):
+        if version in versions:  # ALTER OWNER moves the old owner's ACL entry to the new owner, so revoke after it
+            out+=[f'ALTER FUNCTION {function} OWNER TO {owner}',f'REVOKE ALL ON FUNCTION {function} FROM {owner}']
+    return out
+
+
+def require_definer_functions(db,versions):
+    for version,(function,owner,caller) in sorted(DEFINER_FUNCTIONS.items()):
+        if version not in versions:continue
+        found=db.execute("SELECT r.rolname,r.rolsuper,p.prosecdef,p.proconfig,(SELECT array_agg(CASE WHEN a.grantee=0 "
+            "THEN 'PUBLIC' ELSE a.grantee::regrole::text END ORDER BY a.grantee) FROM aclexplode(p.proacl) a) "
+            "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner WHERE p.oid=%s::regprocedure",(function,)).fetchall()
+        if found!=[(owner,False,True,DEFINER_SEARCH_PATH,[caller])]:raise ValueError('definer_function_owner_required')
+
+
+def application_roles():
+    """Committed CREATE ROLE lines; the HK_NOLOGIN_ROLES are NOLOGIN here.
+
+    Hong Kong creates them only so the committed grants apply; a restore gives them no login, no pg_hba/pg_ident
+    entry and no credential (JT stop point). Local migrations keep LOGIN.
+    cj_signin_email_match (0066) owns the email match function and is NOLOGIN everywhere; it is taken as committed.
     """
     roles=[];migrations=migrate.load()
     for migration in migrations:
-        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
+        roles+=re.findall(r'^CREATE ROLE cj_(?:m1_runtime|local_cleanup|ops_console|signin_worker|signin_admin|signin_email_match)\b[^\n]*;', (migrate.ROOT/migration['file']).read_text(),re.M)
     # The expected set follows the migrations actually loaded (a chain cut before 0058 has two).
     versions={m['version'] for m in migrations}
     expected=(['cj_m1_runtime','cj_local_cleanup']+(['cj_ops_console'] if 58 in versions else [])
-              +(['cj_signin_worker'] if 63 in versions else []))
+              +(['cj_signin_worker'] if 63 in versions else [])+(['cj_signin_admin','cj_signin_email_match'] if 66 in versions else []))
     if [line.split()[2] for line in roles]!=expected:raise ValueError('exact_committed_application_roles_required')
     out=[]
     for line in roles:
-        if line.startswith(('CREATE ROLE cj_ops_console ','CREATE ROLE cj_signin_worker ')):
+        if line.startswith(tuple(f'CREATE ROLE {role} ' for role in HK_NOLOGIN_ROLES)):
             if line.count(' LOGIN ')!=1:raise ValueError('exact_committed_application_roles_required')
             line=line.replace(' LOGIN ',' NOLOGIN ')
+        elif line.startswith('CREATE ROLE cj_signin_email_match ') and (' NOLOGIN ' not in line or ' LOGIN ' in line):
+            raise ValueError('exact_committed_application_roles_required')
         out.append(line)
     return out
 
@@ -84,6 +118,7 @@ def apply_data(target,archive,order,root):
         versions=','.join('('+str(m['version'])+')' for m in migrate.load())
         command=['psql','--no-psqlrc','--single-transaction','--set=ON_ERROR_STOP=1','--dbname='+target['dbname']]
         for file in (root/'roles.sql',root/'pre-data.sql',Path(data.name),root/'post-data.sql'):command+=['--file='+str(file)]
+        command+=['--command='+statement for statement in definer_statements({m['version'] for m in migrate.load()})]
         command+=['--command=INSERT INTO cj.schema_migrations(version) VALUES'+versions,
                   '--command=INSERT INTO cj.deployment_identity(singleton) VALUES(true)']
         subprocess.run(command,env=pg_environment(target),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=300)

@@ -6,25 +6,29 @@ from asyncio import to_thread
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
-from typing import cast
+from pathlib import Path
+from typing import TYPE_CHECKING, cast
 from urllib.parse import parse_qsl, urlencode
 from uuid import UUID
 
 import psycopg
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, RedirectResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 
 from jt.common import CaseExecution, Severity
 from jt.playbook.workflow import StaffAction
 from jt.synthetic import generate_dataset
 
-from . import case_pages, operations_pages, pages, queue_pages
+from . import beta_user_pages, beta_users, case_pages, operations_pages, pages, queue_pages
 from .auth import SESSION_LIFETIME, AccessDenied, AccountAction, Auth, AuthenticationRequired, InvalidAccount
 from .cases import CaseWorkspace, workbench_audit
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .security import TOKEN, USERNAME, new_token
 from .store import AuditAction, AuditEvent, AuditResult, CaseAuditDetail, OperationsAuditDetail, Role, Session
+
+if TYPE_CHECKING:
+    from cj_auth.beta_roster import BetaSnapshot
 
 
 SESSION_COOKIE = "__Host-jt-session"
@@ -43,6 +47,7 @@ REQUEST_FORM = ("target", "seq", "evidence", "amount", "csrf")
 LEAD_FORM = ("target", "csrf")
 COOKIE_POLICY = {"path": "/", "secure": True, "httponly": True, "samesite": "strict"}
 HEALTH_HOST = "jt-workbench-health"
+BETA_FRAGMENT = "/admin/beta-users/fragment"
 
 
 @dataclass(frozen=True)
@@ -132,9 +137,12 @@ def evaluation_sample(item: QueueItem, review: Review) -> dict:
 def create_app(
     auth: Auth, *, port: int = 8443, queue: QueueStore | None = None, proxy: ProxyEntry | None = None,
     cases: CaseWorkspace | None = None, operations: OperationsSource | None = None,
+    beta_snapshot: Path | None = None, beta_frontend_origin: str | None = None,
 ) -> FastAPI:
     host = proxy.host if proxy else f"127.0.0.1:{port}"
     origin = f"https://{host}"
+    if beta_frontend_origin is not None:
+        beta_frontend_origin = beta_users.validate_frontend_origin(beta_frontend_origin, origin)
     app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
     signals = generate_dataset().signals
     work_queue = MemoryQueue(signals) if queue is None else queue
@@ -169,6 +177,12 @@ def create_app(
         # Native form POSTs need their same-origin Origin header for CSRF validation.
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["X-Content-Type-Options"] = "nosniff"
+        if request.url.path == BETA_FRAGMENT:
+            response.headers.add_vary_header("Origin")  # the answer depends on Origin, matched or not
+            if (beta_frontend_origin is not None and request.method == "GET"
+                    and request.headers.getlist("origin") == [beta_frontend_origin]):
+                response.headers["Access-Control-Allow-Origin"] = beta_frontend_origin
+                response.headers["Access-Control-Allow-Credentials"] = "true"
         if proxy:
             response.headers["X-Robots-Tag"] = "noindex"
             if via_socket and hosts == [host] and forwarded == ["https"]:
@@ -181,7 +195,7 @@ def create_app(
 
     @app.exception_handler(AuthenticationRequired)
     async def no_session(request: Request, _error: AuthenticationRequired) -> Response:
-        if proxy and request.scope["path"] != "/queue/alerts":
+        if proxy and request.scope["path"] not in ("/queue/alerts", BETA_FRAGMENT):
             response = RedirectResponse("/login", status_code=303)
         else:
             response = pages.denied_page()
@@ -224,6 +238,88 @@ def create_app(
     @app.get("/admin/accounts")
     def accounts(request: Request) -> Response:
         return pages.accounts_page(*auth.inspect_accounts(session_token(request)))
+
+    def beta_state(now: datetime) -> tuple["BetaSnapshot | None", bool]:
+        """The snapshot if it is readable and current at `now`, else None and whether it was refused as expired.
+
+        `now` is read from the store clock inside the request's locked transaction: the PostgreSQL store only
+        answers its clock within one."""
+        if beta_snapshot is None:
+            return None, False
+        try:
+            from cj_auth.beta_roster import StaleSnapshot
+        except ImportError:  # runtime image predates the sign-in projection: show it as unavailable
+            return None, False
+        try:
+            return beta_users.read_snapshot(beta_snapshot, now=now), False
+        except StaleSnapshot:
+            return None, True
+        except (OSError, ValueError):
+            return None, False
+
+    def beta_page(session: Session, now: datetime, *, state: str = "", invalid_batch: bool = False) -> Response:
+        snapshot, expired = beta_state(now)
+        return beta_user_pages.user_management(
+            session, snapshot, state=state, configured=beta_snapshot is not None,
+            expired=expired, invalid_batch=invalid_batch,
+        )
+
+    def inspect_beta_users(request: Request) -> tuple[Session, str, datetime]:
+        with auth.store.locked():
+            session = auth.require_session(session_token(request), role=Role.ADMIN)
+            now = auth.clock()
+            auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+        state = request.query_params.get("state", "")
+        if state and state not in beta_user_pages.STATES:
+            raise HTTPException(400, "绑定状态无效。")
+        return session, state, datetime.fromtimestamp(now, UTC)
+
+    @app.get("/admin/beta-users")
+    def beta_users_page(request: Request) -> Response:
+        session, state, now = inspect_beta_users(request)
+        return beta_page(session, now, state=state)
+
+    @app.get(BETA_FRAGMENT)
+    def beta_users_fragment(request: Request) -> Response:
+        if beta_frontend_origin is None or request.headers.getlist("origin") != [beta_frontend_origin]:
+            return Response(status_code=404)
+        session, state, now = inspect_beta_users(request)
+        snapshot, expired = beta_state(now)
+        return HTMLResponse(beta_user_pages.user_management_content(
+            session, snapshot, state=state, configured=beta_snapshot is not None,
+            expired=expired, workbench_origin=origin,
+        ))
+
+    @app.post("/admin/beta-users/intake")
+    async def beta_intake(request: Request) -> Response:
+        frontend_submission = beta_frontend_origin is not None and request.headers.getlist("origin") == [beta_frontend_origin]
+        fields = await read_form(request, beta_frontend_origin if frontend_submission else origin, ("emails", "csrf"))
+
+        def intake() -> Response:
+            with auth.store.locked():
+                session = auth.require_session(session_token(request), role=Role.ADMIN, csrf=fields["csrf"])
+                if beta_snapshot is None:
+                    raise HTTPException(503, "外测名单配置尚未接入。")
+                try:
+                    from cj_auth.beta_roster import BATCH_VERSION, EnrollmentBatch
+                except ImportError:  # runtime image predates the sign-in projection, as the page already shows
+                    raise HTTPException(503, "外测名单配置尚未接入。") from None
+                now = auth.clock()
+                try:
+                    emails = tuple(line.strip() for line in fields["emails"].splitlines() if line.strip())
+                    batch = EnrollmentBatch(version=BATCH_VERSION, emails=emails)
+                except ValueError:
+                    auth.store.append_audit(AuditEvent(
+                        now, AuditAction.BETA_ROSTER_EXPORT, session.username, result=AuditResult.DENIED))
+                else:
+                    auth.store.append_audit(AuditEvent(now, AuditAction.BETA_ROSTER_EXPORT, session.username))
+                    return JSONResponse(
+                        batch.model_dump(mode="json"),
+                        headers={"Content-Disposition": 'attachment; filename="go2china-beta-enrollment.json"'},
+                    )
+            return beta_page(session, datetime.fromtimestamp(now, UTC), invalid_batch=True)
+
+        return await to_thread(intake)
 
     async def change_account(
         request: Request, names: tuple[str, ...], action: Callable[[dict[str, str]], AccountAction],

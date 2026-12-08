@@ -1,4 +1,4 @@
-"""Formal sign-in routes, signer commands and renewal (contract ACCOUNT-SIGNIN@1, #1883).
+"""Formal sign-in routes, signer commands and renewal (contracts ACCOUNT-SIGNIN@1 and @1.1, #1883, #2540).
 
 The worker-side core (cj_auth.formal_signin) has its own PG suite (group formal_signin); here a fake core
 stands behind the real private socket and HTTP routes.
@@ -51,8 +51,10 @@ class Database:
 
 class Core:
     """Stands in for cj_auth.formal_signin.FormalSignin; `next` picks the outcome."""
-    def __init__(self):
+    def __init__(self,methods=('apple','email')):
         self.next,self.active,self.calls=scope_for(ISSUER,POOL),True,[]
+        self.c=SimpleNamespace(methods=methods)
+        self.floor,self.gate=0,None
 
     def _outcome(self):
         if isinstance(self.next,Exception):raise self.next
@@ -74,6 +76,15 @@ class Core:
         self.calls.append(('code',method,challenge_id,code))
         return self._outcome()
 
+    def sign_in_password(self,email,password):
+        self.calls.append(('password',email,len(password)))  # never the password itself
+        if self.gate is not None:self.gate.wait(10)
+        return self._outcome()
+
+    def password_setup(self,challenge_id,code,password):
+        self.calls.append(('password-setup',challenge_id,code,len(password)))
+        return self._outcome(),self.floor
+
     def account_active(self,scope):
         self.calls.append(('active',scope))
         return self.active
@@ -84,15 +95,33 @@ def claims(token):
     return json.loads(base64.urlsafe_b64decode(middle+'='*(-len(middle)%4)))
 
 
-@pytest.fixture
-def world(tmp_path,monkeypatch):
+class CountingQueue:
+    """The lane's work queue, counted: a test can wait until requests have really been queued."""
+    made=[]
+
+    def __init__(self):
+        import queue
+        self.inner,self.puts=queue.Queue(),0
+        CountingQueue.made.append(self)
+
+    def put(self,item):
+        if item is not None:self.puts+=1
+        self.inner.put(item)
+
+    def get(self):
+        return self.inner.get()
+
+
+def _world(tmp_path,monkeypatch,methods):
+    CountingQueue.made.clear()
+    monkeypatch.setattr(formal_signin,'queue',SimpleNamespace(Queue=CountingQueue))
     monkeypatch.setenv('CJ_ENV','local')
-    monkeypatch.setenv('CJ_FORMAL_SIGNIN_METHODS','email,apple')
+    monkeypatch.setenv('CJ_FORMAL_SIGNIN_METHODS',','.join(methods))
     auth=tmp_path/'auth'
     dev_auth.init(auth,[POOL,UNLISTED,INVITED])
     database=Database((None,int(time.time())+10*86400,0))
     runtime=SimpleNamespace(auth=auth,demo_subjects=frozenset({POOL,INVITED}),database=lambda:database)
-    fake=Core()
+    fake=Core(tuple(m for m in formal_signin.ORDER if m in methods))
     monkeypatch.setattr(formal_signin,'load_worker',lambda *a,**k:fake)
     temporary=tempfile.TemporaryDirectory(prefix='g2c-formal-',dir='/tmp')
     app=FastAPI()
@@ -105,7 +134,17 @@ def world(tmp_path,monkeypatch):
     demo_login.register_demo_login(app)
     with temporary,patch.object(demo_login,'SOCKET',Path(temporary.name)/'login.sock'), \
             demo_login.signing_socket(runtime),TestClient(app) as api:
-        yield SimpleNamespace(api=api,runtime=runtime,database=database,core=fake)
+        yield SimpleNamespace(api=api,runtime=runtime,database=database,core=fake,root=Path(temporary.name))
+
+
+@pytest.fixture
+def world(tmp_path,monkeypatch):
+    yield from _world(tmp_path,monkeypatch,('email','apple'))
+
+
+@pytest.fixture
+def pworld(tmp_path,monkeypatch):
+    yield from _world(tmp_path,monkeypatch,('email','password'))
 
 
 def post(api,path,body,**headers):
@@ -242,7 +281,9 @@ def test_load_worker_refuses_test_providers_and_log_mailer_on_hk():
     with pytest.raises(ValueError):
         formal_signin.enabled_methods(dict(CJ_FORMAL_SIGNIN_METHODS='email,email'))
     with pytest.raises(ValueError):
-        formal_signin.enabled_methods(dict(CJ_FORMAL_SIGNIN_METHODS='password'))
+        formal_signin.enabled_methods(dict(CJ_FORMAL_SIGNIN_METHODS='passkey'))
+    assert formal_signin.enabled_methods(dict(CJ_FORMAL_SIGNIN_METHODS='password,email,google')) \
+        ==('google','email','password')
     jwks=json.dumps(dict(keys=[]))
     local=keys_env(CJ_FORMAL_SIGNIN_METHODS='apple,email',CJ_FORMAL_SIGNIN_TEST_JWKS_JSON=jwks,
                    CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app',CJ_FORMAL_SIGNIN_TEST_MAILER='log')
@@ -304,9 +345,15 @@ def test_directmail_is_built_only_behind_its_own_switch():
         formal_signin.load_worker(dict(hk,CJ_FORMAL_SIGNIN_MAILER='directmail',
                                        **dict(DIRECTMAIL,CJ_DIRECTMAIL_ACCESS_KEY_SECRET='bad secret 0000000')),connect=connect)
     assert 'bad secret' not in str(caught.value)
-    # Email not enabled: no mailer is built even with the switch on.
+    # Apple/Google only (@1.1 Gate): a configured mailer is built for link codes; without one there is none, and a
+    # link code then answers 503 (cj_auth.formal_signin._link_code) instead of a 409 whose code never arrives.
     apple=keys_env(CJ_FORMAL_SIGNIN_METHODS='apple',CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
-    assert formal_signin.load_worker(dict(apple,CJ_FORMAL_SIGNIN_MAILER='directmail'),connect=connect).mailer is None
+    assert type(formal_signin.load_worker(dict(apple,CJ_FORMAL_SIGNIN_MAILER='directmail',**DIRECTMAIL),
+                                          connect=connect).mailer) is DirectMail
+    assert formal_signin.load_worker(apple,connect=connect).mailer is None
+    assert formal_signin.load_worker(dict(apple,CJ_DEPLOY_TARGET='hk-beta'),connect=connect).mailer is None
+    with pytest.raises(ValueError):  # the switch on without credentials is still refused
+        formal_signin.load_worker(dict(apple,CJ_FORMAL_SIGNIN_MAILER='directmail'),connect=connect)
 
 
 def test_directmail_names_are_worker_only_registered_keys():
@@ -333,3 +380,244 @@ def test_test_providers_refused_on_any_deployment_target():
                  CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app',CJ_DEPLOY_TARGET='staging-somewhere')
     with pytest.raises(ValueError):
         formal_signin.load_worker(env,connect=lambda:None)
+
+
+# ACCOUNT-SIGNIN@1.1: password and password-setup (ADR-0013) --------------------------------------------------
+PASSWORD='correct horse battery'
+
+
+def password_body(**extra):
+    return dict(version='ACCOUNT-signin.1',method='password',email='Traveller@Example.com',password=PASSWORD,**extra)
+
+
+def setup_body(**extra):
+    return dict(version='ACCOUNT-signin.1',method='password-setup',challenge_id=CHALLENGE,code='012345',
+                password=PASSWORD,**extra)
+
+
+def test_options_list_password_last(pworld):
+    assert pworld.api.get('/v2/account-signin-options').json()['methods']==['email','password']
+    assert (pworld.root/formal_signin.PASSWORD_SOCKET_NAME).is_socket()
+
+
+def test_password_lane_absent_while_password_off(world):
+    assert not (world.root/formal_signin.PASSWORD_SOCKET_NAME).exists()
+    assert post(world.api,'/v2/account-sessions',password_body()).status_code==400
+    assert post(world.api,'/v2/account-sessions',setup_body()).status_code==400
+    assert not any(call[0].startswith('password') for call in world.core.calls)
+
+
+def test_password_grants_an_account_session(pworld,capsys):
+    response=post(pworld.api,'/v2/account-sessions',password_body())
+    assert response.status_code==200 and response.headers['cache-control']=='no-store'
+    assert response.json()['version']=='ACCOUNT-session.1' and response.json()['subject']==POOL
+    assert ('password','Traveller@Example.com',len(PASSWORD)) in pworld.core.calls
+    out=capsys.readouterr()
+    assert PASSWORD not in response.text and PASSWORD not in out.out and PASSWORD not in out.err
+
+
+def test_password_setup_signs_only_once_the_clock_reaches_the_floor(pworld):
+    pworld.core.floor=int(time.time())+1
+    started=time.monotonic()
+    response=post(pworld.api,'/v2/account-sessions',setup_body())
+    assert response.status_code==200
+    assert claims(response.json()['access_token'])['iat']>=pworld.core.floor
+    assert time.monotonic()-started<formal_signin.FLOOR_WAIT+1
+    pworld.core.floor=int(time.time())+30  # never reached in time: no session rather than one below the floor
+    assert post(pworld.api,'/v2/account-sessions',setup_body()).status_code==503
+
+
+@pytest.mark.parametrize('rule',formal_signin.PASSWORD_RULES)
+def test_password_rejected_names_the_rule_and_spends_no_budget(pworld,rule):
+    pworld.core.next=core.PasswordRejected(rule)
+    for _ in range(8):
+        response=post(pworld.api,'/v2/account-sessions',setup_body())
+        assert response.status_code==400 and response.headers['cache-control']=='no-store'
+        body=response.json()
+        assert body['error']['code']=='ACCOUNT_PASSWORD_REJECTED' and body['password_rule']==rule
+        assert PASSWORD not in response.text
+
+
+def test_password_failures_have_their_own_budget(pworld):
+    pworld.core.next=core.Denied('x')
+    answers=[post(pworld.api,'/v2/account-sessions',password_body()).status_code for _ in range(7)]
+    assert answers[:5]==[401]*5 and answers[5:]==[503,503]
+    pworld.core.next=scope_for(ISSUER,POOL)  # email codes still work: a separate budget (ADR-0013 section 7)
+    assert post(pworld.api,'/v2/account-sessions',dict(version='ACCOUNT-signin.1',method='email',
+                                                     challenge_id=CHALLENGE,code='012345')).status_code==200
+    assert post(pworld.api,'/v2/account-email-challenges',dict(version='ACCOUNT-email-challenge.1',
+                                                             email='a@example.com',language='en')).status_code==202
+
+
+@pytest.mark.parametrize('outcome,status,code',(
+    (core.Denied('x'),401,'ACCOUNT_SIGNIN_DENIED'),
+    (core.NotOpen(),403,'ACCOUNT_SIGNIN_NOT_OPEN'),
+    (core.Unavailable('busy'),503,'ACCOUNT_SIGNIN_UNAVAILABLE'),
+))
+def test_password_setup_refusals(pworld,outcome,status,code):
+    pworld.core.next=outcome
+    response=post(pworld.api,'/v2/account-sessions',setup_body())
+    assert response.status_code==status and response.json()['error']['code']==code
+
+
+@pytest.mark.parametrize('body',(
+    password_body(extra='x'),
+    dict(version='ACCOUNT-signin.1',method='password',email='a@example.com'),
+    dict(version='ACCOUNT-signin.1',method='password',email='no-at-sign',password=PASSWORD),
+    dict(version='ACCOUNT-signin.1',method='password',email='a@example.com',password=''),
+    dict(version='ACCOUNT-signin.1',method='password',email='a@example.com',password='x'*257),
+    dict(version='ACCOUNT-signin.1',method='password',email='a@example.com',password=12345678),
+    dict(version='ACCOUNT-signin.1',method='password-setup',challenge_id=CHALLENGE,code='12345',password=PASSWORD),
+    dict(version='ACCOUNT-signin.1',method='password-setup',challenge_id='short',code='123456',password=PASSWORD),
+    dict(version='ACCOUNT-signin.1',method='password-setup',challenge_id=CHALLENGE,code='123456'),
+    dict(version='ACCOUNT-signin.1',method='password-setup',email='a@example.com',challenge_id=CHALLENGE,code='123456',
+         password=PASSWORD),
+))
+def test_password_shapes_refused_before_the_socket(pworld,body):
+    before=len(pworld.core.calls)
+    assert post(pworld.api,'/v2/account-sessions',body).status_code==400
+    assert len(pworld.core.calls)==before
+
+
+def test_password_bodies_may_be_larger_but_others_keep_4096(pworld):
+    escaped='\\u00e9'*256  # 256 code points, each \u-escaped: about 1.5 KiB of JSON
+    body='{"version":"ACCOUNT-signin.1","method":"password","email":"a@example.com","password":"%s"}' % escaped
+    padded=body[:-1]+' '*(5000-len(body))+'}'
+    assert post_raw(pworld.api,padded).status_code==200
+    code=('{"version":"ACCOUNT-signin.1","method":"email","challenge_id":"%s","code":"012345"}' % CHALLENGE)
+    assert post_raw(pworld.api,code[:-1]+' '*(5000-len(code))+'}').status_code==400
+    assert post_raw(pworld.api,body[:-1]+' '*(9000-len(body))+'}').status_code==400
+
+
+def post_raw(api,text):
+    return api.post('/v2/account-sessions',content=text.encode(),headers={'Content-Type':'application/json'})
+
+
+def _lane_ask(line):
+    return formal_signin._ask(line,password=True)
+
+
+def test_full_lane_answers_at_once_and_never_slows_the_signer(pworld):
+    import threading
+    gate=threading.Event()
+    pworld.core.gate=gate
+    line=json.dumps(password_body())
+    answers=[]
+    held=[threading.Thread(target=lambda:answers.append(_lane_ask(line))) for _ in range(formal_signin.LANE_WORKERS+formal_signin.LANE_WAITING)]
+    for thread in held:thread.start()
+    lane,=CountingQueue.made
+    deadline=time.monotonic()+10
+    while lane.puts<len(held) and time.monotonic()<deadline:time.sleep(0.01)  # all five hold a slot
+    assert lane.puts==len(held)
+    started=time.monotonic()
+    assert _lane_ask(line)=={'outcome':'unavailable'}  # sixth: refused at once, not queued
+    assert time.monotonic()-started<1
+    started=time.monotonic()  # the signer socket is not behind the lane
+    nonce=pworld.api.get('/v2/account-signin-options')
+    challenge=post(pworld.api,'/v2/account-email-challenges',dict(version='ACCOUNT-email-challenge.1',email='a@example.com',
+                                                                 language='en'))
+    assert nonce.status_code==200 and challenge.status_code==202 and time.monotonic()-started<1
+    gate.set()
+    for thread in held:thread.join(10)
+    assert [a['outcome'] for a in answers]==['grant']*len(held)
+
+
+def test_lane_drops_requests_that_waited_too_long(monkeypatch):
+    import socket as sockets
+    import threading
+    gate=threading.Event()
+
+    def slow(runtime,formal,value):  # a processed request answers "denied"; a dropped one never reaches here
+        gate.wait(10)
+        return dict(outcome='denied')
+    monkeypatch.setattr(formal_signin,'password_command',slow)
+    fake=Core(('email','password'))
+    root=Path(tempfile.mkdtemp(prefix='g2c-lane-',dir='/tmp'))
+    try:
+        with formal_signin.password_lane(None,fake,root,workers=1,waiting=2,max_wait=0.3) as path:
+            def ask():
+                with sockets.socket(sockets.AF_UNIX,sockets.SOCK_STREAM) as channel:
+                    channel.settimeout(10)
+                    channel.connect(str(path))
+                    channel.sendall(json.dumps(password_body()).encode()+b'\n')
+                    return json.loads(channel.makefile('rb').readline())
+            answers={}
+            first=threading.Thread(target=lambda:answers.update(first=ask()))
+            first.start()
+            time.sleep(0.2)
+            second=threading.Thread(target=lambda:answers.update(second=ask()))
+            second.start()
+            time.sleep(0.6)  # the second has now waited longer than max_wait
+            gate.set()
+            first.join(10);second.join(10)
+            assert answers=={'first':{'formal':{'outcome':'denied'}},'second':{'formal':{'outcome':'unavailable'}}}
+            assert stat_mode(path)==0o600
+        assert not path.exists()
+    finally:
+        import shutil
+        shutil.rmtree(root,ignore_errors=True)
+
+
+def stat_mode(path):
+    import stat
+    return stat.S_IMODE(path.lstat().st_mode)
+
+
+def test_password_command_never_echoes_the_password():
+    fake=Core(('email','password'))
+    fake.next=RuntimeError(PASSWORD)  # even an unexpected error from the core
+    with pytest.raises(RuntimeError):
+        formal_signin.password_command(None,fake,password_body())
+    for bad in (dict(password_body(),version='ACCOUNT-signin.2'),dict(password_body(),method='email'),
+                dict(setup_body(),email='a@example.com')):
+        with pytest.raises(ValueError) as caught:
+            formal_signin.password_command(None,fake,bad)
+        assert PASSWORD not in str(caught.value)
+    assert formal_signin.password_command(None,None,password_body())=={'outcome':'unavailable'}
+
+
+def test_hk_refuses_password_with_the_sample_list(monkeypatch):
+    env=keys_env(CJ_FORMAL_SIGNIN_METHODS='email,password',CJ_DEPLOY_TARGET='hk-beta',CJ_FORMAL_SIGNIN_MAILER='directmail',
+                 **DIRECTMAIL)
+    assert core.common_passwords()[0].startswith('https://github.com/danielmiessler/SecLists/')
+    assert formal_signin.load_worker(env,connect=lambda:None).c.methods==('email','password')
+    monkeypatch.setattr(core,'common_passwords',lambda path=None:('sample',frozenset({'password'})))
+    with pytest.raises(ValueError,match='approved common-password list'):
+        formal_signin.load_worker(env,connect=lambda:None)
+    assert formal_signin.load_worker(dict(env,CJ_FORMAL_SIGNIN_METHODS='email'),connect=lambda:None) is not None
+    local=keys_env(CJ_FORMAL_SIGNIN_METHODS='password',CJ_FORMAL_SIGNIN_TEST_MAILER='log')
+    assert formal_signin.load_worker(local,connect=lambda:None).c.methods==('password',)
+    with pytest.raises(ValueError):  # password needs codes for setup: a mailer is required
+        formal_signin.load_worker(keys_env(CJ_FORMAL_SIGNIN_METHODS='password'),connect=lambda:None)
+
+
+def test_provider_keys_are_warmed_off_the_signer_lock():
+    """C8 review: Apple/Google key fetches happen in a daemon thread, not inside the single-threaded signer."""
+    import threading
+    class Keys:
+        def __init__(self):self.calls,self.done=0,threading.Event()
+        def warm(self):
+            self.calls+=1
+            assert not core.SIGNER_LOCK.locked()
+            self.done.set()
+            return True
+    apple,google=Keys(),Keys()
+    formal=SimpleNamespace(c=SimpleNamespace(profiles=dict(apple=SimpleNamespace(keys=apple),
+                                                           google=SimpleNamespace(keys=google))))
+    with formal_signin.provider_warmup(formal,every=0.01):
+        assert apple.done.wait(2) and google.done.wait(2)
+    seen=apple.calls
+    time.sleep(0.05)
+    assert apple.calls==seen  # stopped with the signer
+    with formal_signin.provider_warmup(None):pass  # formal sign-in off: no thread
+    with formal_signin.provider_warmup(SimpleNamespace(c=SimpleNamespace(profiles={}))):pass  # email/password only
+
+
+def test_provider_audience_is_read_once_per_provider():
+    jwks=json.dumps(dict(keys=[]))
+    env=keys_env(CJ_FORMAL_SIGNIN_METHODS='apple,google',CJ_FORMAL_SIGNIN_TEST_JWKS_JSON=jwks,
+                 CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app',
+                 CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE='client.apps.googleusercontent.com')
+    profiles=formal_signin.load_worker(env,connect=lambda:None).c.profiles
+    assert profiles['apple'].audience=='space.go2china.app'
+    assert profiles['google'].audience=='client.apps.googleusercontent.com'

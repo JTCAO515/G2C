@@ -255,7 +255,8 @@ def test_no_common_env_name_is_refused_by_the_api_or_worker_loader(tmp_path):
     assert {'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_PERF_STREAM','CJ_HOT_SWITCHES',
             'CJ_BETA_DB_TARGET','CJ_LOCAL_NEEDS_PROFILE'}<=common
     refused_anywhere=(configuration.LIO_SWITCHES|configuration.MODEL_SUPPLIER_KEYS|configuration.FORMAL_SIGNIN_API
-                      |configuration.FORMAL_SIGNIN_WORKER|configuration.ASSEMBLY_CLEANUP)
+                      |configuration.FORMAL_SIGNIN_WORKER|configuration.SIGNIN_ADMIN_WORKER
+                      |configuration.ASSEMBLY_CLEANUP)
     assert not common&refused_anywhere
     # Every role, not only api and worker: the operator containers (migrate, recovery, rehearsal, backup) also get
     # --env-file common.env.
@@ -971,7 +972,8 @@ def test_hk_roles_create_ops_console_without_login():
     migrate=schema.migrate
     sources=[line for m in migrate.load()
              for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
-    assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker']
+    assert [r.split()[2] for r in roles]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console','cj_signin_worker',
+                                         'cj_signin_admin','cj_signin_email_match']
     assert roles[:2]==sources[:2]  # the two existing roles stay exactly as committed
     ops=roles[2]
     assert ' NOLOGIN ' in ops and ' LOGIN ' not in ops and 'NOBYPASSRLS' in ops
@@ -996,6 +998,86 @@ def test_hk_roles_create_signin_worker_without_login(monkeypatch):
     with pytest.raises(ValueError,match='exact_committed_application_roles_required'):schema.application_roles()
 
 
+def test_hk_roles_create_signin_admin_without_login(monkeypatch):
+    # #1883 user admin P1 (0066): Hong Kong creates cj_signin_admin only for the committed grants; login and
+    # credential are JT's step.
+    from deploy.hk import schema
+    roles=schema.application_roles()
+    migrate=schema.migrate
+    sources=[line for m in migrate.load()
+             for line in (migrate.ROOT/m['file']).read_text().splitlines() if line.startswith('CREATE ROLE ')]
+    admin=roles[4]
+    assert admin.split()[2]=='cj_signin_admin' and sources[4].split()[2]=='cj_signin_admin'
+    assert ' NOLOGIN ' in admin and ' LOGIN ' not in admin and 'NOBYPASSRLS' in admin and 'NOINHERIT' in admin
+    assert admin==sources[4].replace(' LOGIN ',' NOLOGIN ')  # every other attribute unchanged
+    match=roles[5]  # owner of the email match function: NOLOGIN as committed, never rewritten
+    assert match==sources[5] and match.split()[2]=='cj_signin_email_match' and ' NOLOGIN ' in match
+    assert 'NOSUPERUSER' in match and 'NOBYPASSRLS' in match
+    full=migrate.load()
+    monkeypatch.setattr(migrate,'load',lambda:[m for m in full if m['version']<=65])  # chains cut before 0066
+    assert [r.split()[2] for r in schema.application_roles()]==['cj_m1_runtime','cj_local_cleanup','cj_ops_console',
+                                                                 'cj_signin_worker']
+
+
+def test_demo_schema_keeps_signin_admin_nologin():
+    from deploy.hk import demo_schema
+    class Db:
+        def __init__(self,login,match=False):self.login,self.match,self.statements=login,match,[]
+        def execute(self,statement,*args):
+            self.statements.append(statement)
+            if statement.startswith('ALTER ROLE'):self.login=False
+            if 'pg_auth_members' in statement:rows=[(0,)]
+            elif 'aclexplode' in statement:rows=[('cj_signin_email_match',False,True,['search_path=pg_catalog, public, pg_temp'],
+                                                  ['cj_signin_admin'])]
+            else:rows=[(self.match if 'cj_signin_email_match' in statement else self.login,)]
+            return SimpleNamespace(fetchall=lambda:rows)
+    # The gated loop (_login_gated_roles_nologin) keeps cj_signin_admin NOLOGIN; the guard after it adds the 0066 checks.
+    db=Db(True);demo_schema._gated_role_nologin(db,'cj_signin_admin',apply=True);demo_schema._signin_email_match_guard(db)
+    assert db.statements[0]=='ALTER ROLE cj_signin_admin NOLOGIN' and db.login is False
+    assert any('aclexplode' in statement for statement in db.statements)
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._gated_role_nologin(Db(True),'cj_signin_admin',apply=False)
+    with pytest.raises(ValueError,match='email match role must stay NOLOGIN'):demo_schema._signin_email_match_guard(Db(False,True))
+    source=Path(demo_schema.__file__).read_text()
+    assert source.count("lineage=release['lineage'])\n            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)\n")==3
+    assert demo_schema.SIGNIN_ADMIN_SCHEMA==66 and demo_schema.LOGIN_GATED_ROLES['cj_signin_admin']==66
+    assert 'cj_signin_email_match' not in demo_schema.LOGIN_GATED_ROLES  # never opened: NOLOGIN everywhere
+
+
+def test_restore_resets_and_proves_the_email_match_function_owner(tmp_path,monkeypatch):
+    # The image schema is a --no-owner dump: a restore would leave cj_signin_admin_find_email owned by the restoring
+    # superuser (ADR-0011 section 2 forbids that). apply_data resets owner and ACL after post-data, in the same
+    # psql --single-transaction, and require_definer_functions proves them.
+    from deploy.hk import schema
+    assert schema.definer_statements({65})==[]
+    assert schema.definer_statements({65,66})==[
+        'ALTER FUNCTION public.cj_signin_admin_find_email(text) OWNER TO cj_signin_email_match',
+        'REVOKE ALL ON FUNCTION public.cj_signin_admin_find_email(text) FROM cj_signin_email_match']
+    calls=[]
+    monkeypatch.setattr(schema,'load',lambda root:None)
+    monkeypatch.setattr(schema,'pg_environment',lambda target:{})
+    monkeypatch.setattr(schema.subprocess,'run',lambda command,**kw:calls.append(command))
+    schema.apply_data(dict(dbname='x'),tmp_path/'dump',tmp_path/'order',tmp_path)
+    psql=calls[-1]
+    assert psql[:3]==['psql','--no-psqlrc','--single-transaction']
+    post=psql.index('--file='+str(tmp_path/'post-data.sql'))
+    alter=psql.index('--command=ALTER FUNCTION public.cj_signin_admin_find_email(text) OWNER TO cj_signin_email_match')
+    revoke=psql.index('--command=REVOKE ALL ON FUNCTION public.cj_signin_admin_find_email(text) FROM cj_signin_email_match')
+    assert post<alter<revoke
+    good=('cj_signin_email_match',False,True,['search_path=pg_catalog, public, pg_temp'],['cj_signin_admin'])
+    class Db:
+        def __init__(self,row):self.row=row
+        def execute(self,statement,*args):return SimpleNamespace(fetchall=lambda:[self.row])
+    schema.require_definer_functions(Db(good),{66})
+    schema.require_definer_functions(Db(None),{65})  # before 0066 nothing is checked
+    for bad in (('postgres',True,True,good[3],['postgres','cj_signin_admin']),  # a --no-owner restore
+                (good[0],False,True,good[3],['cj_signin_email_match','cj_signin_admin']),
+                (good[0],False,True,good[3],['PUBLIC','cj_signin_admin']),
+                (good[0],False,True,None,good[4]),(good[0],False,False,good[3],good[4])):
+        with pytest.raises(ValueError,match='definer_function_owner_required'):schema.require_definer_functions(Db(bad),{66})
+    checkpoint_text=(Path(__file__).resolve().parents[1]/'hk/checkpoint.py').read_text()
+    assert "schema.require_definer_functions(connection,set(latest['schema']))" in checkpoint_text
+
+
 def test_demo_schema_keeps_signin_worker_nologin():
     from deploy.hk import demo_schema
     class Db:
@@ -1008,6 +1090,101 @@ def test_demo_schema_keeps_signin_worker_nologin():
     assert db.statements[0]=='ALTER ROLE cj_signin_worker NOLOGIN' and db.login is False
     with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_worker_nologin(Db(True),apply=False)
     assert demo_schema.SIGNIN_SCHEMA==63
+
+
+def test_gated_role_login_is_accepted_only_with_a_signed_marker_for_this_role_and_lineage(tmp_path,monkeypatch):
+    """After JT's login step (runbook signin-hk-runbook-open, step 1) later upgrades accept LOGIN; nothing else does.
+    The marker is per role (cj_signin_worker now; later login-gated roles such as cj_signin_admin reuse it)."""
+    from deploy.hk import demo_schema
+    class Db:
+        def __init__(self,login):self.login,self.statements=login,[]
+        def execute(self,statement,*args):
+            self.statements.append(statement)
+            if statement.startswith('ALTER ROLE'):self.login=False
+            return SimpleNamespace(fetchall=lambda:[(self.login,)],fetchone=lambda:(1,))
+    markers={}
+    monkeypatch.setattr(demo_schema.checkpoint,'verified',lambda path:markers[Path(path).name])
+    role='cj_signin_worker'
+    marker=demo_schema.role_login_marker(tmp_path,role)
+    assert marker.name=='role-login-cj_signin_worker.json' and demo_schema.LOGIN_GATED_ROLES[role]==63
+    def write(**value):
+        markers[marker.name]=dict(dict(version=demo_schema.ROLE_LOGIN_VERSION,role=role,lineage='L1',
+                                       opened_at='2026-12-09T00:00:00Z'),**value);marker.write_text('{}')
+    check=lambda db,**kw:demo_schema._signin_worker_nologin(db,control=tmp_path,lineage='L1',**kw)
+    check(Db(False),apply=False)  # NOLOGIN is always fine
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):check(Db(True),apply=False)  # no marker
+    write(lineage='L0')
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):check(Db(True),apply=False)  # another lineage
+    write()
+    check(Db(True),apply=False)
+    check(Db(False),apply=False)  # rolled back to NOLOGIN: still fine
+    with pytest.raises(ValueError,match='cj_signin_admin must stay NOLOGIN'):  # every gated role needs its own marker
+        demo_schema.require_login_gated_roles(Db(True),tmp_path,'L1')
+    admin=demo_schema.role_login_marker(tmp_path,'cj_signin_admin')
+    markers[admin.name]=dict(version=demo_schema.ROLE_LOGIN_VERSION,role='cj_signin_admin',lineage='L1',
+                             opened_at='2026-12-09T00:00:00Z');admin.write_text('{}')
+    demo_schema.require_login_gated_roles(Db(True),tmp_path,'L1')  # the release-program check agrees
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema.require_login_gated_roles(Db(True),tmp_path,'L2')
+    db=Db(True);check(db,apply=True)  # applying 0063 forces NOLOGIN whatever the marker says
+    assert db.statements[0]=='ALTER ROLE cj_signin_worker NOLOGIN' and db.login is False
+    for bad in (dict(version='other'),dict(role='cj_signin_admin')):
+        write(**bad)
+        with pytest.raises(ValueError,match='signed role login marker'):check(Db(True),apply=False)
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):  # callers without the control directory stay strict
+        demo_schema._signin_worker_nologin(Db(True),apply=False)
+    with pytest.raises(ValueError,match='login-gated role'):
+        demo_schema._gated_role_nologin(Db(True),'cj_m1_runtime',apply=False,control=tmp_path,lineage='L1')
+    with pytest.raises(ValueError,match='login-gated role'):demo_schema.mark_role_login(tmp_path,'cj_m1_runtime')
+
+
+def test_restore_and_release_program_follow_the_login_gated_roles():
+    import re
+    from deploy.hk import demo_schema,schema
+    assert set(demo_schema.LOGIN_GATED_ROLES)<=set(schema.HK_NOLOGIN_ROLES)
+    program=(Path(__file__).resolve().parents[2]/'deploy/release-tools/step-release-program.py').read_text()
+    assert "demo_schema.require_login_gated_roles(db,Path('/control'),checkpoint.identity(db)[1])" in program
+    assert re.search(r"cj_signin_worker'[^\n]*fetchall\(\)==\[\(False,\)\]",program) is None  # no fixed NOLOGIN
+
+
+def test_upgrade_and_resume_check_every_login_gated_role_from_the_registry(monkeypatch):
+    """#2549 review P2-2: the three upgrade/resume call sites loop over LOGIN_GATED_ROLES, so a new gated role
+    (L3's 0066) needs only its registry entry; the creating migration forces NOLOGIN, later targets only check."""
+    import re
+    from deploy.hk import demo_schema,checkpoint
+    registered=set(demo_schema.LOGIN_GATED_ROLES);seen=[]
+    monkeypatch.setattr(demo_schema,'_gated_role_nologin',lambda db,role,**kw:seen.append((role,kw['apply'])))
+    monkeypatch.setattr(demo_schema,'LOGIN_GATED_ROLES',{'cj_signin_worker':63,'cj_signin_admin':66})
+    for target,applying,want in ((62,True,[]),(63,True,[('cj_signin_worker',True)]),
+                                 (65,True,[('cj_signin_worker',False)]),
+                                 (66,True,[('cj_signin_admin',True),('cj_signin_worker',False)]),
+                                 (66,False,[('cj_signin_admin',False),('cj_signin_worker',False)])):
+        seen.clear();demo_schema._login_gated_roles_nologin(None,target,applying=applying,control=None,lineage='L')
+        assert seen==want,(target,applying)
+    source=Path(demo_schema.__file__).read_text()
+    assert source.count("_login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])")==2
+    assert source.count("_login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])")==1
+    assert re.search(r'\n\s+if target>=SIGNIN_SCHEMA:_signin_worker_nologin',source) is None
+    # The restore precondition (fresh cluster without application roles) names every gated role too.
+    listed=re.search(r"rolname IN \(([^)]*)\)",Path(checkpoint.__file__).read_text()).group(1)
+    assert {f"'{r}'" for r in registered}<={x.strip() for x in listed.split(',')}
+
+
+def test_formal_signin_worker_names_are_refused_in_api_env(tmp_path):
+    """The API reads only the method list; every other formal sign-in or DirectMail name is worker-only (C8 review)."""
+    assert configuration.FORMAL_SIGNIN_API=={'CJ_FORMAL_SIGNIN_METHODS'}
+    worker_only=sorted((configuration.FORMAL_SIGNIN_WORKER|configuration.SIGNIN_ADMIN_WORKER)-configuration.FORMAL_SIGNIN_API)
+    assert 'CJ_SIGNIN_WORKER_URI' in worker_only and 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET' in worker_only
+    assert 'CJ_SIGNIN_ADMIN_URI' in worker_only
+    base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES['api']['api']))
+    path=tmp_path/'api.env'
+    path.write_text(base+'CJ_FORMAL_SIGNIN_METHODS=email\n');path.chmod(0o600)
+    with patch.dict(os.environ,{},clear=True):
+        configuration.load_secret_environment('api',root=tmp_path)
+        assert os.environ['CJ_FORMAL_SIGNIN_METHODS']=='email'
+    for name in worker_only:
+        path.write_text(base+name+'=fixture-only\n');path.chmod(0o600)
+        with patch.dict(os.environ,{},clear=True),pytest.raises(ValueError,match='explicit_secret_environment_fields'):
+            configuration.load_secret_environment('api',root=tmp_path)
 
 
 def test_hk_roles_before_0058_keep_exactly_two(monkeypatch):

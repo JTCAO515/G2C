@@ -10,12 +10,20 @@ Codes are therefore read without FOR UPDATE and consumed by a conditional UPDATE
 (P2 review P2-1); a nonce is never touched by erasure and keeps its row lock. The 5-try cap on a code assumes the
 signer serves one request at a time (single-threaded UnixStreamServer): a concurrent signer must count the try
 before comparing.
+
+Password (ADR-0013, ACCOUNT-SIGNIN@1.1, migration 0065): hashing runs on the worker's separate password lane, never
+on the signer thread. password-setup does its code check and writes under SIGNER_LOCK, which the signer also holds
+for every request, so code checks stay one at a time. Password sign-in touches no challenge: it counts a failure in
+a transaction of its own before comparing. A password is never logged, raised, returned or stored (only its hash).
 """
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import base64
+import functools
 import hashlib
 import hmac
+from pathlib import Path
 import re
 import secrets
 import threading
@@ -25,7 +33,8 @@ import jwt
 import psycopg
 
 PROVIDERS = ('apple', 'google')
-METHODS = ('apple', 'google', 'email')
+METHODS = ('apple', 'google', 'email', 'password')
+CODE_METHODS = ('email', 'password')  # either one opens the email-challenge route (password needs it for setup)
 ADMISSIONS = ('closed', 'allowlist', 'open')
 SCOPE_PREFIX = 'local:https://local.g2c.invalid:'
 SUBJECT = re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
@@ -41,6 +50,21 @@ LEEWAY_SECONDS = 60
 APPLE_ISSUER = 'https://appleid.apple.com'
 GOOGLE_ISSUERS = ('https://accounts.google.com', 'accounts.google.com')
 APPLE_RELAY = 'privaterelay.appleid.com'
+# Password (ADR-0013 sections 4, 5, 7).
+PASSWORD_MIN, PASSWORD_MAX = 8, 128
+SCRYPT_LN, SCRYPT_R, SCRYPT_P, SCRYPT_SALT, SCRYPT_LEN = 17, 8, 1, 16, 32
+SCRYPT_MAXMEM = 2**28  # 128 * r * 2**ln = 128 MiB per hash; 2**27 is refused
+PHC = re.compile(r'\$scrypt\$ln=([0-9]{1,2}),r=([0-9]{1,2}),p=([0-9]{1,2})\$([A-Za-z0-9+/]{22})\$([A-Za-z0-9+/]{43})')
+COOLDOWN_AFTER = 5
+SIGNER_LOCK = threading.Lock()  # held by the signer for each request and by password-setup around its code check
+SIGNER_LOCK_WAIT = 2  # seconds; password-setup answers 503 rather than wait longer
+COMMON_PASSWORDS = Path(__file__).with_name('common_passwords.txt')
+# The counting statement of password sign-in. One try counts only outside a cooldown; reaching 5 starts a cooldown
+# that doubles with every further failure: 15 min, 30 min, 1 h, 2 h, then 4 h at most. A NULL scope matches nothing,
+# so every path runs the same statements.
+_COUNT = ("UPDATE cj_signin_password SET failed_count=failed_count+1,cooldown_until=CASE WHEN failed_count+1>=%s "
+          "THEN clock_timestamp()+interval '15 minutes'*(2^least(failed_count+1-%s,4)) ELSE cooldown_until END "
+          'WHERE scope=%s AND (cooldown_until IS NULL OR cooldown_until<=clock_timestamp()) RETURNING password_hash')
 
 
 class Denied(Exception):
@@ -61,6 +85,76 @@ class LinkRequired(Exception):
 
 class Unavailable(Exception):
     """503: dependency failure or pool exhausted."""
+
+
+class PasswordRejected(Exception):
+    """400 ACCOUNT_PASSWORD_REJECTED: the new password breaks a rule (length, common, email)."""
+
+    def __init__(self, rule):
+        super().__init__('password rejected')
+        self.rule = rule
+
+
+def normalize_password(value):
+    """NFKC; the hash input is its UTF-8. Never raises with the value in the message.
+
+    A string that has no UTF-8 form (a lone surrogate such as \\ud800, valid in JSON) is not a password: ValueError,
+    so sign-in treats it as unusable (no count, the dummy hash, 401) and setup rejects it as `length` (review P2-1)."""
+    if type(value) is not str:
+        raise ValueError('password required')
+    normalized = unicodedata.normalize('NFKC', value)
+    try:
+        normalized.encode('utf-8')
+    except UnicodeEncodeError:
+        raise ValueError('password has no UTF-8 form') from None
+    return normalized
+
+
+@functools.cache
+def common_passwords(path=COMMON_PASSWORDS):
+    """(source, frozenset of lower-cased entries). The source line says whether this is the approved list."""
+    lines = path.read_text(encoding='utf-8').splitlines()
+    source = next((line[len('# source:'):].strip() for line in lines if line.startswith('# source:')), '')
+    entries = frozenset(line.strip().lower() for line in lines if line.strip() and not line.startswith('#'))
+    if not source or not entries:
+        raise ValueError('explicit common-password list required')
+    return source, entries
+
+
+def password_rule(password):
+    """The first broken account-independent rule ('length' or 'common'), or None. `password` is NFKC already.
+    Control characters count as 'length' (not a valid password form; the App cannot type them)."""
+    if not PASSWORD_MIN <= len(password) <= PASSWORD_MAX or any(unicodedata.category(c) == 'Cc' for c in password):
+        return 'length'
+    if password.lower() in common_passwords()[1]:
+        return 'common'
+    return None
+
+
+def _b64(raw):
+    return base64.b64encode(raw).decode('ascii').rstrip('=')
+
+
+def hash_password(password):
+    """PHC string for an NFKC password: $scrypt$ln=17,r=8,p=1$<salt>$<hash> (base64, no padding)."""
+    salt = secrets.token_bytes(SCRYPT_SALT)
+    raw = hashlib.scrypt(password.encode('utf-8'), salt=salt, n=2**SCRYPT_LN, r=SCRYPT_R, p=SCRYPT_P,
+                         maxmem=SCRYPT_MAXMEM, dklen=SCRYPT_LEN)
+    return f'$scrypt$ln={SCRYPT_LN},r={SCRYPT_R},p={SCRYPT_P}${_b64(salt)}${_b64(raw)}'
+
+
+def verify_password(stored, password):
+    """One scrypt with the stored parameters; False for any malformed value (never raises on the password)."""
+    match = PHC.fullmatch(stored) if type(stored) is str else None
+    if match is None:
+        return False
+    ln, r, p = (int(match[i]) for i in (1, 2, 3))
+    if not (10 <= ln <= 20 and 1 <= r <= 16 and 1 <= p <= 4):
+        return False
+    salt, expected = (base64.b64decode(match[i] + '=' * (-len(match[i]) % 4)) for i in (4, 5))
+    raw = hashlib.scrypt(password.encode('utf-8'), salt=salt, n=2**ln, r=r, p=p,
+                         maxmem=max(SCRYPT_MAXMEM, 129 * r * 2**ln * p), dklen=len(expected))
+    return hmac.compare_digest(raw, expected)
 
 
 def normalize_email(value):
@@ -183,9 +277,12 @@ def _iso(value):
 
 
 class FormalSignin:
-    def __init__(self, configuration, connect, mailer, *, log=lambda line: None):
-        """`connect` opens a cj_signin_worker connection (autocommit off)."""
-        self.c, self.connect, self.mailer, self.log = configuration, connect, mailer, log
+    def __init__(self, configuration, connect, mailer, *, log=lambda line: None, lock=SIGNER_LOCK):
+        """`connect` opens a cj_signin_worker connection (autocommit off). `mailer` may be None only when no code
+        can be needed (no email/password method); a link code then answers Unavailable."""
+        self.c, self.connect, self.mailer, self.log, self.lock = configuration, connect, mailer, log, lock
+        # Compared against when there is nothing real to compare, so every password request costs one scrypt.
+        self._dummy = hash_password(secrets.token_urlsafe(24)) if 'password' in configuration.methods else None
 
     # Digests --------------------------------------------------------------------------------
     def identity_digest(self, provider, sub):
@@ -217,7 +314,7 @@ class FormalSignin:
     # Email code -----------------------------------------------------------------------------
     def email_challenge(self, email, language):
         """Always returns a challenge id; sends only when admitted or held, and under the per-email limits."""
-        if 'email' not in self.c.methods or language not in ('en', 'zh'):
+        if not any(m in self.c.methods for m in CODE_METHODS) or language not in ('en', 'zh'):
             raise ValueError('method not enabled')
         normalized = normalize_email(email)
         digest = self.email_digest(normalized)
@@ -323,6 +420,9 @@ class FormalSignin:
 
     def _link_code(self, cur, provider, identity, email_digest, scope):
         """Never merges automatically: the caller sends the code to the verified email the account holds."""
+        if self.mailer is None:  # @1 promises a sent code with 409; none can be sent (ACCOUNT-SIGNIN@1.1 Gate)
+            self.log('ACCOUNT_SIGNIN_LINK_NO_MAILER')
+            raise Unavailable('no mailer for a link code')
         challenge_id, code = secrets.token_urlsafe(16), f'{secrets.randbelow(10**6):06d}'
         cur.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', (email_digest,))
         if not self._under_limit(cur, email_digest):  # same per-address limits as email codes (P2 review P2-5)
@@ -426,6 +526,103 @@ class FormalSignin:
         cur.execute('INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
                     (provider, identity, scope))  # unique (scope, provider): one per method per account
         return scope
+
+    # Password (ADR-0013) ---------------------------------------------------------------------
+    def sign_in_password(self, email, password):
+        """Returns the account scope, or raises Denied for every failure (one answer, one scrypt each).
+        ValueError only for an email that is not an address (the API already answers 400 for it)."""
+        if 'password' not in self.c.methods:
+            raise ValueError('method not enabled')
+        digest = self.email_digest(email)
+        try:
+            candidate = normalize_password(password)
+        except ValueError:
+            candidate = ''
+        usable = PASSWORD_MIN <= len(candidate) <= PASSWORD_MAX
+        with self._tx() as cur:  # the count commits on its own, before the comparison
+            row = cur.execute("SELECT i.scope FROM cj_signin_identity i JOIN cj_signin_pool p USING (scope) "
+                              "WHERE i.provider='email' AND i.identity_digest=%s AND p.state='bound'",
+                              (digest,)).fetchone()
+            scope = row[0] if row is not None and usable else None
+            counted = cur.execute(_COUNT, (COOLDOWN_AFTER, COOLDOWN_AFTER, scope)).fetchone()
+        stored = counted[0] if counted is not None else self._dummy
+        matched = verify_password(stored, candidate if usable else '')
+        if counted is None or not matched:
+            raise Denied('password')
+        with self._tx() as cur:  # identity first, then the password row (erasure lock order)
+            if cur.execute("UPDATE cj_signin_identity SET last_signin_at=clock_timestamp() "
+                           "WHERE provider='email' AND identity_digest=%s AND scope=%s", (digest, scope)).rowcount != 1:
+                raise Denied('identity gone')
+            if cur.execute('UPDATE cj_signin_password SET failed_count=0,cooldown_until=NULL '
+                           'WHERE scope=%s AND password_hash=%s', (scope, stored)).rowcount != 1:
+                raise Denied('password changed')  # a reset committed in between
+        return scope
+
+    def password_setup(self, challenge_id, code, password):
+        """Register, reset or add a password with an email code. Returns (scope, session floor): the caller signs
+        only once its clock reaches the floor. Raises PasswordRejected / Denied / NotOpen / Unavailable."""
+        if 'password' not in self.c.methods:
+            raise ValueError('method not enabled')
+        if type(challenge_id) is not str or CHALLENGE_ID.fullmatch(challenge_id) is None \
+                or type(code) is not str or CODE.fullmatch(code) is None:
+            raise Denied('code shape')
+        try:
+            candidate = normalize_password(password)
+        except ValueError:
+            raise PasswordRejected('length') from None
+        rule = password_rule(candidate)
+        if rule is not None:
+            raise PasswordRejected(rule)
+        new_hash = hash_password(candidate)  # before the code: the time does not depend on it
+        if not self.lock.acquire(timeout=SIGNER_LOCK_WAIT):
+            raise Unavailable('signer busy')
+        try:
+            for attempt in (0, 1):
+                try:
+                    return self._setup(challenge_id, code, candidate, new_hash)
+                except psycopg.errors.UniqueViolation:
+                    if attempt:
+                        raise Unavailable('identity race')
+        finally:
+            self.lock.release()
+
+    def _setup(self, challenge_id, code, candidate, new_hash):
+        with self._tx() as cur:
+            # Bounded waits: the signer socket waits for this lock (ADR-0013 section 8).
+            cur.execute("SET LOCAL lock_timeout='500ms'")
+            cur.execute("SET LOCAL statement_timeout='2s'")
+            row = cur.execute(
+                'SELECT secret_digest,expires_at>clock_timestamp(),attempts,email_digest FROM cj_signin_challenge '
+                "WHERE challenge_id=%s AND kind='email_code' AND consumed_at IS NULL", (challenge_id,)).fetchone()
+            if row is None or not row[1] or row[2] >= MAX_ATTEMPTS or row[3] is None:
+                raise Denied('challenge')
+            if not hmac.compare_digest(row[0], self._secret('code', challenge_id, code)):
+                cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1 '
+                            'WHERE challenge_id=%s AND attempts<%s', (challenge_id, MAX_ATTEMPTS))
+                wrong = True
+            else:
+                wrong = False
+                try:  # only now: before the code, this answer would tell whether the address holds an account
+                    same = hmac.compare_digest(self.email_digest(candidate), row[3])
+                except ValueError:
+                    same = False
+                if same:
+                    raise PasswordRejected('email')  # rolls back: nothing counted, the code stays usable
+                scope = self._resolve_email(cur, row[3])  # identity rows first
+                cur.execute('INSERT INTO cj_signin_password(scope,password_hash) VALUES (%s,%s) '
+                            'ON CONFLICT (scope) DO UPDATE SET password_hash=EXCLUDED.password_hash,'
+                            'failed_count=0,cooldown_until=NULL', (scope, new_hash))
+                floors = cur.execute('UPDATE cj_message_scope SET demo_session_floor=demo_session_floor '
+                                     'WHERE scope=%s RETURNING demo_session_floor', (scope,)).fetchall()
+                if len(floors) != 1:
+                    raise Unavailable('session floor')
+                if cur.execute('UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at=clock_timestamp() '
+                               'WHERE challenge_id=%s AND consumed_at IS NULL AND attempts<%s '
+                               'AND expires_at>clock_timestamp()', (challenge_id, MAX_ATTEMPTS)).rowcount != 1:
+                    raise Denied('challenge spent')
+        if wrong:
+            raise Denied('code')
+        return scope, floors[0][0]
 
     # Renewal --------------------------------------------------------------------------------
     def account_active(self, scope):

@@ -25,6 +25,7 @@ from cj_api.local_app import ISSUER,scope_for
 from cj_api.composition import CompositionUnavailable
 from cj_api.local_worker_context import checker_for
 from cj_api.message_routes import BodyError,_error,_stream_octets,_token
+from cj_auth.formal_signin import SIGNER_LOCK
 from cj_auth.interfaces import AdmissionStatus
 from cj_strict_json import reject_duplicates
 
@@ -164,8 +165,10 @@ def signing_socket(runtime):
             self.request.settimeout(4)
             try:
                 raw=self.rfile.readline(MAX_SOCKET_REQUEST+1)
-                result=(_sign_request(runtime,raw[:-1].decode('ascii'),formal)
-                        if raw.endswith(b'\n') and len(raw)<=MAX_SOCKET_REQUEST else None)
+                # One request at a time, also against password-setup's code check (ADR-0013 section 8).
+                with SIGNER_LOCK:
+                    result=(_sign_request(runtime,raw[:-1].decode('ascii'),formal)
+                            if raw.endswith(b'\n') and len(raw)<=MAX_SOCKET_REQUEST else None)
                 answer=dict(formal=dict(result)) if isinstance(result,_Formal) else dict(result=result)
             except (OSError,ValueError,UnicodeError,CompositionUnavailable,psycopg.Error):
                 answer=dict(unavailable=True)
@@ -180,7 +183,8 @@ def signing_socket(runtime):
             if not stat.S_ISSOCK(meta.st_mode) or meta.st_uid!=os.getuid():
                 raise ValueError('original demo socket required')
             SOCKET.unlink()
-        with UnixStreamServer(str(SOCKET),Handler) as server:
+        with (UnixStreamServer(str(SOCKET),Handler) as server, formal_signin.password_lane(runtime,formal,root),
+              formal_signin.provider_warmup(formal)):
             SOCKET.chmod(0o600)
             thread=threading.Thread(target=server.serve_forever,daemon=True)
             thread.start()
@@ -232,7 +236,7 @@ def register_demo_login(app,*,throttle=None):
         response.headers['Cache-Control']='no-store'
         return response
 
-    async def command(request,version,fields,limit=MAX_REQUEST):
+    async def command(request,version,fields,limit=MAX_REQUEST,*,size=False):
         media=request.headers.getlist('content-type')
         if (len(media)!=1 or media[0].split(';',1)[0].strip().lower()!='application/json'
                 or request.headers.get('content-encoding','identity').lower()!='identity'
@@ -243,7 +247,7 @@ def register_demo_login(app,*,throttle=None):
         if (type(value) is not dict or fields is not None and value.keys()!=fields
                 or value.get('version')!=version):
             raise ValueError('explicit demo request required')
-        return value
+        return (value,len(raw)) if size else value
 
     async def invite(request,version):
         try:

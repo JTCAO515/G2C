@@ -21,9 +21,14 @@ private final class AccountSignInRedirectBlocker: NSObject, URLSessionTaskDelega
 /// hands to the account host exactly like an invitation sign-in (same Keychain slot, same renewal).
 @MainActor
 final class AccountSignInClient: NSObject {
-    /// Google iOS OAuth client ID (public, not a secret). Empty until JT creates the iOS client (#1883): Google stays
-    /// hidden even if the server lists it.
-    static let googleClientID = ""
+    /// Public OAuth client ID (not a secret) for the signed Go2China bundle, from Info.plist `G2CGoogleIOSClientID`.
+    /// Only the Beta configuration sets `G2C_GOOGLE_IOS_CLIENT`; anywhere else the key is absent or expands to a bare
+    /// `.apps.googleusercontent.com`, which fails the shape check, so Google stays hidden even if the server lists it.
+    static let googleClientID: String? = {
+        guard let value = Bundle.main.object(forInfoDictionaryKey: "G2CGoogleIOSClientID") as? String,
+              (try? GoogleAuthorization.callbackScheme(clientID: value)) != nil else { return nil }
+        return value
+    }()
 
     private let accounts: DevelopmentAccountHost
     private let language: @MainActor () -> LioLanguage
@@ -63,7 +68,7 @@ final class AccountSignInClient: NSObject {
         }
         passwordListed = listed.contains(.password)
         return listed.compactMap { method in
-            if method == .google && Self.googleClientID.isEmpty { return nil }
+            if method == .google && Self.googleClientID == nil { return nil }
             return LioSignInChannel(rawValue: method.rawValue)
         }
     }
@@ -182,7 +187,7 @@ final class AccountSignInClient: NSObject {
     private enum GoogleUnreachable: Error { case network }
 
     private func googleToken(_ nonce: AccountSignIn.Nonce) async throws -> String {
-        let client = Self.googleClientID
+        guard let client = Self.googleClientID else { throw AccountSignIn.Failure.unavailable }
         let attempt = try GoogleAuthorization.attempt(clientID: client, nonce: nonce) { count in
             var bytes = [UInt8](repeating: 0, count: count)
             guard SecRandomCopyBytes(kSecRandomDefault, count, &bytes) == errSecSuccess else { return Data() }

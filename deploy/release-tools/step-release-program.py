@@ -109,8 +109,10 @@ QUALIFY=PREFIX+(
     "  assert migrate.applied(db)==list(range(1,"+str(TARGET+1)+"))\n"
     "  demo_schema.rollback_rows(db,"+str(TARGET)+")\n"
     "  assert db.execute(\"SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_ops_console'\").fetchall()==[(False,)]\n"
-    "  assert db.execute(\"SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'\").fetchall()==[(False,)]\n"
-    "  assert db.execute("+repr(POOL_ROWS)+").fetchone()==(0,)\n"
+    # Login-gated roles (cj_signin_worker, later ones too): NOLOGIN, or LOGIN with JT's signed marker for this lineage.
+    "  demo_schema.require_login_gated_roles(db,Path('/control'),checkpoint.identity(db)[1])\n"
+    # Pool rows: none before formal sign-in opens; from then on the byte-identical row comparison covers them.
+    +("  assert db.execute("+repr(POOL_ROWS)+").fetchone()==(0,)\n" if TARGET==63 else "")
     +"".join("  assert db.execute("+repr('SELECT count(*) FROM '+table+' WHERE NOT ('+predicate+')')+").fetchone()==(0,)\n"
              for table,(_,predicate) in ADDED_COLUMNS.items())+
     "  prior=checkpoint.verified(Path('/control/demo-schema59.json'))\n"
