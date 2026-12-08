@@ -30,13 +30,14 @@ def main() -> int:
                     cursor.execute("SET LOCAL statement_timeout = '10s'")
                     cleanup.transaction_guard(cursor)
 
-                challenges, revocations = purge_expired(cleanup.connect, before_transaction=guard)
+                challenges, revocations, audit = purge_expired(cleanup.connect, before_transaction=guard)
             finally:
                 runtime.close()
     except (OSError, ValueError, KeyError, CompositionUnavailable, psycopg.Error):
         print('ACCOUNT_SIGNIN_RETENTION_FAILED', file=sys.stderr)
         return 1
-    print(json.dumps({'challenges_deleted': challenges, 'revocations_deleted': revocations}))
+    print(json.dumps({'challenges_deleted': challenges, 'revocations_deleted': revocations,
+                      'staff_audit_deleted': audit}))
     return 0
 
 
