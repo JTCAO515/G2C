@@ -1,9 +1,12 @@
-"""Live read of formal sign-in accounts over the CJ staff admin socket (#1883 user admin P2).
+"""Formal sign-in accounts over the CJ staff admin socket (#1883 user admin P2 read, P3 writes).
 
 The CJ signing worker serves /run/g2c-signin-admin/admin.sock (deploy/hk/signin_admin.py, protocol SIGNIN-ADMIN.1)
 over its own database role cj_signin_admin; the workbench mounts that directory read-only and connects here. No CJ
 credential reaches the workbench. Answers are held in memory for one page and never written to a file or the
 workbench database. The CJ side writes its own staff audit for every call; the workbench writes its own.
+
+Writes (P3, CJ migration 0067): end every session, suspend or resume one bound formal account by number. The CJ side
+answers applied or conflict (not a bound formal account in that state; nothing written there).
 
 Off unless JT_WORKBENCH_SIGNIN_ADMIN_SOCKET names the socket (the Hong Kong overlay compose.signin-admin.yaml).
 """
@@ -28,6 +31,7 @@ ACCOUNT = re.compile(r"[a-z0-9]{12}")
 _INSTANT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 ACCOUNT_FIELDS = {"account", "state", "bound_at", "retired_at", "suspended_at", "sessions_since", "methods"}
 METHOD_FIELDS = {"provider", "since", "last_signin_at"}
+WRITES = ("revoke_sessions", "suspend", "resume")
 
 
 class SigninAdminUnavailable(Exception):
@@ -96,7 +100,7 @@ class SigninAdminClient:
     def __init__(self, path: Path, *, timeout: float = TIMEOUT) -> None:
         self._path, self._timeout = socket_path(str(path)), timeout
 
-    def _call(self, request: dict) -> dict:
+    def _call(self, request: dict, *, conflict: bool = False) -> dict:
         line = json.dumps(dict(request, version=VERSION), separators=(",", ":")).encode("ascii") + b"\n"
         try:
             with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
@@ -111,9 +115,10 @@ class SigninAdminClient:
             raise SigninAdminUnavailable("answer")
         try:
             answer = json.loads(raw, object_pairs_hook=_unique)
-        except ValueError:
+        except (ValueError, RecursionError):  # RecursionError: a deeply nested answer
             raise SigninAdminUnavailable("answer") from None
-        if type(answer) is not dict or answer.get("outcome") not in ("ok", "invalid", "unavailable"):
+        outcomes = ("ok", "invalid", "unavailable", "conflict") if conflict else ("ok", "invalid", "unavailable")
+        if type(answer) is not dict or answer.get("outcome") not in outcomes:
             raise SigninAdminUnavailable("answer")
         if answer["outcome"] == "unavailable" or (answer["outcome"] == "invalid" and set(answer) != {"outcome"}):
             raise SigninAdminUnavailable("refused")
@@ -141,6 +146,15 @@ class SigninAdminClient:
         if account is not None and (type(account) is not str or not ACCOUNT.fullmatch(account)):
             raise SigninAdminUnavailable("answer")
         return account
+
+    def change(self, staff: str, op: str, account: str) -> bool:
+        """End sessions, suspend or resume `account`: True when applied, False on conflict."""
+        if op not in WRITES or type(account) is not str or not ACCOUNT.fullmatch(account):
+            raise ValueError("write request")
+        answer = self._call(dict(op=op, staff=staff, account=account), conflict=True)
+        if set(answer) != {"outcome"} or answer["outcome"] not in ("ok", "conflict"):
+            raise SigninAdminUnavailable("answer")
+        return answer["outcome"] == "ok"
 
 
 def _unique(pairs: list[tuple[str, object]]) -> dict:

@@ -28,6 +28,7 @@ from .cases import CaseWorkspace, workbench_audit
 from .operations import DemoOperations, EvidenceRequired, OperationConflict, OperationMissing, OperationsSource
 from .queue import MemoryQueue, QueueItem, QueueStore, Review, display_text
 from .security import TOKEN, USERNAME, new_token
+from .signin_admin import ACCOUNT as SIGNIN_ACCOUNT
 from .signin_admin import InvalidEmail, SigninAdminClient, SigninAdminUnavailable
 from .store import AuditAction, AuditEvent, AuditResult, CaseAuditDetail, OperationsAuditDetail, Role, Session
 
@@ -55,6 +56,14 @@ BETA_FRAGMENT = "/admin/beta-users/fragment"
 # Formal sign-in staff actions (#1883 P2/P3, USER-ADMIN-SCOPE section 8): at most this many per administrator a minute.
 SIGNIN_ADMIN_RATE = (10, 60.0)
 MAX_EMAIL = 254
+MAX_REASON = 200
+SIGNIN_ACTION_FORM = ("action", "account", "confirm", "reason", "csrf")
+# Staff writes (#1883 P3, CJ migration 0067) and the workbench audit action of each.
+SIGNIN_ACTIONS = {
+    "revoke_sessions": AuditAction.SIGNIN_SESSIONS_REVOKED,
+    "suspend": AuditAction.SIGNIN_ACCOUNT_SUSPENDED,
+    "resume": AuditAction.SIGNIN_ACCOUNT_RESUMED,
+}
 
 
 class StaffRateLimit:
@@ -298,14 +307,14 @@ def create_app(
 
     def beta_page(
         session: Session, now: datetime, *, state: str = "", invalid_batch: bool = False,
-        lookup: str | None = None, status: int | None = None,
+        lookup: str | None = None, change: tuple[str, str] | None = None, status: int | None = None,
     ) -> Response:
         live = signin_admin is not None
         snapshot, expired = (None, False) if live else beta_state(now)
         return beta_user_pages.user_management(
             session, snapshot, state=state, configured=beta_configured, expired=expired,
             invalid_batch=invalid_batch, live=live, accounts=live_accounts(session) if live else None,
-            lookup=lookup, status=status,
+            lookup=lookup, change=change, status=status,
         )
 
     def inspect_beta_users(request: Request) -> tuple[Session, str, datetime]:
@@ -372,6 +381,52 @@ def create_app(
 
         return await to_thread(lookup)
 
+    @app.post("/admin/beta-users/account")
+    async def beta_account_action(request: Request) -> Response:
+        """End every session of, suspend or resume one formal account (USER-ADMIN-SCOPE sections 4-6). Same-origin
+        only; the account number is typed twice and a reason (1-200 characters) is required. Both sides audit:
+        the CJ worker in the transaction that writes, the workbench after the CJ answer and before the page. If the
+        workbench audit then fails, the CJ change stays (its own audit row is there) and the page is not served."""
+        if signin_admin is None:
+            raise HTTPException(404)
+        fields = await read_form(request, origin, SIGNIN_ACTION_FORM)
+        token = session_token(request)
+        action, account = fields["action"], fields["account"]
+        # Only a known action on a well-formed number can be audited (the audit names the account): anything else
+        # is a malformed form, refused before the session is even read, like any other malformed form.
+        if action not in SIGNIN_ACTIONS or not SIGNIN_ACCOUNT.fullmatch(account):
+            raise HTTPException(400, "表单有误。")
+
+        def change() -> Response:
+            session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+            reason = " ".join(fields["reason"].split())  # one line in the audit page
+            valid_reason = reason if 0 < len(reason) <= MAX_REASON and reason.isprintable() else None
+            result, status = AuditResult.DENIED, 400
+            if fields["confirm"] != account:
+                outcome = "mismatch"
+            elif valid_reason is None:
+                outcome = "reason"
+            elif not signin_rate.allow(session.username):
+                outcome, status = "limited", 429
+            else:
+                try:
+                    applied = signin_admin.change(session.username, action, account)
+                except SigninAdminUnavailable:
+                    outcome, status = "unavailable", 503
+                else:
+                    outcome, status = ("applied", 200) if applied else ("conflict", 409)
+                    if applied:
+                        result = AuditResult.SUCCESS
+            with auth.store.locked():
+                session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
+                now = auth.clock()
+                auth.store.append_audit(AuditEvent(now, SIGNIN_ACTIONS[action], session.username, result=result,
+                                                   signin_account=account, signin_reason=valid_reason))
+                auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
+            return beta_page(session, datetime.fromtimestamp(now, UTC), change=(action, outcome), status=status)
+
+        return await to_thread(change)
+
     @app.post("/admin/beta-users/intake")
     async def beta_intake(request: Request) -> Response:
         # Same-origin only (#1883 P2): the Vercel shell is read-only and links here for every form.
@@ -393,6 +448,8 @@ def create_app(
                 except ValueError:
                     auth.store.append_audit(AuditEvent(
                         now, AuditAction.BETA_ROSTER_EXPORT, session.username, result=AuditResult.DENIED))
+                    # The refusal shows the account list again: that is a view (USER-ADMIN-SCOPE section 7).
+                    auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
                 else:
                     auth.store.append_audit(AuditEvent(now, AuditAction.BETA_ROSTER_EXPORT, session.username))
                     return JSONResponse(

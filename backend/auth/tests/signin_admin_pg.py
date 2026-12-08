@@ -37,7 +37,10 @@ KEY = b'i' * 32
 COLUMNS = {('cj_signin_pool', c, 'SELECT') for c in ('scope', 'state', 'bound_at', 'retired_at')} | {
     ('cj_signin_identity', c, 'SELECT') for c in ('provider', 'scope', 'created_at', 'last_signin_at')} | {
     ('cj_message_scope', c, 'SELECT') for c in ('scope', 'demo_revoked_at', 'demo_session_floor')} | {
-    ('cj_signin_staff_audit', c, 'INSERT') for c in ('staff_ref', 'action', 'scope')}
+    ('cj_signin_staff_audit', c, 'INSERT') for c in ('staff_ref', 'action', 'scope')} | {
+    # 0067 (user admin P3): the staff writes and the password method; signin_admin_actions_pg.py tests them.
+    ('cj_message_scope', c, 'UPDATE') for c in ('demo_revoked_at', 'demo_session_floor')} | {
+    ('cj_signin_password', c, 'SELECT') for c in ('scope', 'updated_at')}
 
 
 def h(label):
@@ -150,10 +153,12 @@ def main(config):
                       'SELECT created_at FROM cj_signin_pool', 'SELECT * FROM cj_signin_pool',
                       'SELECT demo_invite_digest FROM cj_message_scope', 'SELECT * FROM cj_message_scope',
                       'SELECT 1 FROM cj_message_chat', 'SELECT 1 FROM cj_signin_challenge',
-                      'SELECT 1 FROM cj_signin_password', 'SELECT 1 FROM cj_signin_staff_audit',
+                      'SELECT password_hash FROM cj_signin_password', 'SELECT failed_count FROM cj_signin_password',
+                      'SELECT 1 FROM cj_signin_staff_audit',
                       "UPDATE cj_signin_pool SET state='retired' WHERE scope='%s'" % bound,
-                      "UPDATE cj_message_scope SET demo_revoked_at=NULL WHERE scope='%s'" % bound,
-                      "UPDATE cj_message_scope SET demo_session_floor=demo_session_floor+1 WHERE scope='%s'" % bound,
+                      # 0067 allows these two columns of a bound formal row through the guard only (its own suite)
+                      "UPDATE cj_message_scope SET demo_invite_expires_at=now() WHERE scope='%s'" % bound,
+                      "UPDATE cj_message_scope SET scope=scope WHERE scope='%s'" % bound,
                       "DELETE FROM cj_signin_identity WHERE scope='%s'" % bound,
                       "INSERT INTO cj_signin_staff_audit(staff_ref,action,at) VALUES ('jt','list','2020-01-01')",
                       "INSERT INTO cj_signin_staff_audit(staff_ref,action,scope) VALUES ('jt','list','%s')" % bound,

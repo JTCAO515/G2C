@@ -48,7 +48,13 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
 - 通道：CJ worker 在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时，在宿主目录 `/srv/g2c-beta/signin-admin-socket` 里提供 `admin.sock`（`deploy/hk/signin_admin.py`，连接用 `cj_signin_admin` 角色）。工作台只读挂载这个目录（`compose.signin-admin.yaml`），通过 `JT_WORKBENCH_SIGNIN_ADMIN_SOCKET` 连接，拿不到任何 CJ 凭据。
 - 开关：`install.sh` 只在这个目录已准备好（属主 10001、属组 10031、权限 2750，且不是软链）时叠加 overlay。CJ 的 compose 在目录不存在时会建一个 root 的空目录，这种目录不算开启。`JT_WORKBENCH_BETA_FRONTEND_ORIGIN` 只要有任一外测 overlay 就保留。
 - 审计：两边各一条。CJ 侧在回答前写 `cj_signin_staff_audit`（`list` 或 `lookup`）；工作台在显示结果前写「查看」或「按邮箱查正式账号」（`signin_user_lookup`，目标只写账号 ID 或空）。工作台审计写不进去时，结果不显示。
-- Vercel 外壳只读：片段只有账号列表和跳回工作台的链接，名单录入只接受工作台同源提交。
+- Vercel 外壳只读：片段只有账号列表和跳回工作台的链接，名单录入、按邮箱查和账号操作只接受工作台同源提交。
+- 账号操作（P3，需要 CJ 迁移 0067）：页面上的「账号操作」可以对一个正式账号执行「结束全部会话」「停用」「恢复」。账号 ID 要输两次，原因必填（1 至 200 字），只有 `admin` 能用，和按邮箱查共用每分钟 10 次的限额。
+  - 两边审计：CJ 在同一事务里先写 `cj_signin_staff_audit` 再改账号；工作台在 CJ 回答后写「让正式账号会话失效」「停用正式账号」或「恢复正式账号」（账号 ID 和原因），然后才显示结果。
+  - 已知差异：CJ 改动成功后，如果工作台审计写不进去（数据库故障、会话恰好过期），改动仍然生效，CJ 侧有记录，工作台侧少一条，页面报错。刷新列表可看到实际状态。
+  - 已知差异：管理员在 CJ 处理请求期间会话失效时，查询也是同样情况：CJ 有记录，工作台没有。
+  - 表单不合格（未知操作、账号 ID 不是 12 位小写字母数字）直接返回 400，不请求 CJ，也不写审计，因为审计必须带账号 ID。
+  - 把邮箱从外测名单里去掉，只会挡住还没绑定的新账号，不会停用已经绑定的账号。要停用请用账号操作。
 - 快照：接通即时通道后，`beta-read` 快照不再使用。删除快照目录属于删除操作，按「真实环境删除需批准」另行申请。
 - 回退：从 CJ 的 worker.env 删掉 `CJ_SIGNIN_ADMIN_ENABLED`，或把目录改回非 2750，然后重装工作台。页面回到快照（若还在）或「暂不可用」。
 
