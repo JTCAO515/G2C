@@ -78,6 +78,17 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTO
 - 两次都检查：`accepts=LIO-answer-rich.1` 返回 200；`LIO-answer-rich.2`、逗号列表、重复的 accepts 参数都返回 400（`rich_accepts` 行列出 4 个状态码）；rich.1 那一页任何深度都没有 `trip_receipt` 键（`rich_receipt` 行，`rows_with_rich` 只是参考：开关后带 `rich` 的行数）。RICH 关着时 rich.1 也返回 200（读起来和 followups.1 一样），所以 pre 也必须全过。
 - pre 在读到之后等 15 秒再读一次，两次字节相同才 PASS（`stable`）：回答刚结束时记忆任务可能还在写这一行的 `memory`。`rows_with_memory` 是带 `memory` 的行数，只供判断失败原因。
 - 每个证据文件名只能用一次。某次失败（网络抖动、503、429 等）要重跑同一阶段时，用同一个 `$R` 跑 `richpre2`…`richpre5` 或 `richpost2`…`richpost5`（例如 `s60-lio-smoke.py $R richpost2`）。post 只认这个 `$R` 编号最大的那次 pre，它必须是 PASS，并且有输出（那次 ssh 断掉没留下输出时 post 拒绝，不回落到更早的 pre）；开关之后不能再补 pre，这个 `$R` 已经跑过任何一次 richpost 时 richpre 在登录前就拒绝。post 因记忆在 15 秒之后才写入而字节不同（`rows_with_memory` 变了）时，按执行单撤回该步。
+- **s-step68 第 3 步之后**（worker 读到 `CJ_LIO_PLAN_MEMORY=on`）跑 `s60-lio-smoke.py $R memplan`，这是 M-5 的行为抽查，用的是 @88。
+  - 怎么跑：先读 `/v2/memories`。@88 已有表示慢节奏的 active `travel.pace` 记忆时只读，不改；没有就手动写入一条「我喜欢慢节奏的旅行」。然后在 v2 问一次「帮我规划北京两天」。v2 上没写日期的规划走讨论回复，按设计不保存。最后把刚才写入的那条暂停。
+  - 输出两行：`memplan_state` 写 @88 记忆的变化；`memplan` 写 PASS 条件。
+  - `seat_memory` 的取值：`unchanged`；`added_then_paused`；`not_added`；`added_not_paused`，表示暂停被拒，这一条还是 active，要人工暂停；`unknown_check_by_hand`，表示时间不够、没能读回，要人工核对。
+  - 规划等到超时后，清理仍会尝试暂停，只要还剩一次短请求的时间。
+  - 写入的那条只暂停、不删除，因为香港的删除操作要先经批准。每跑一次、写入一次，@88 上就多一条 disabled 的节奏记忆。
+  - PASS 条件：completed、未保存行程、回复里提到节奏。只输出计数和布尔值。
+  - 不写任何健康或宗教类记忆。只有 @88 原本就有这类 active 记忆时，才检查回复。检查用的是服务端的整条敏感词规则，不只是已有的那几条，所以回复里出现「礼拜天」这类词也会判 FAIL。@88 没有这类记忆时，`sensitive_absent` 记 `not_applicable`。
+  - `mentions_pace` 是关键词匹配。普通规划回答里也常见「轻松」「慢慢」这类词，所以它只能说明回复没有和偏好相反，不能证明用了记忆。
+  - 这是抽查，模型不一定说出依据；FAIL 记进 #2010，不触发撤回。
+  - @88 原本已有别的节奏偏好时，不覆盖，直接 FAIL。
 - 默认会话这一页只有普通问答，`trip_receipt` 检查在这里是附带的；「回执读出已关闭」按执行单靠代码证明，`/v4/lio/trip-undos` 404、进程环境和 api 日志不在本模式里，照执行单另查。
 第十五步起另有 `s65-content-smoke.py $R idle5|idle5b|one1|badaling|badaling_city|metro|fact_palace`（@88；idle5 发 5 条基线、每条回答完再空闲 12 秒；idle5b 是同样的 5 条换个名字，供 idle5 已用过的 R 再测一次基线；one1 只发 idle5 的第一条（手机付款），完成且有回答即 PASS；badaling_city 是带「北京 / Beijing」的同一问法，不带城市的问法在第十六步修好前会重复查询失败；它按北京访客条目判定，必需护照、现场两项（现场含 on-site / onsite / in person / ticket office 等写法，不要求 badaling.cn），「长城内外」和预约 / 订票只记录不判定，出现「不能用护照」一类否定判 FAIL，条目 12-21 失效；badaling、badaling_city、metro 只在主机上做关键词判定，只输出命中项；metro 在 2026-12-10 00:00 北京时间前直接拒绝），依赖同 s63。`fact_palace`（#2435，s-step66 附节 F）中英各问一次「故宫要不要预约」：回答正文或该行 sources 的 URL 里有 `ticket.dpm.org.cn` 判 PASS，只输出 `in_answer`、`in_sources` 两个布尔和 sources 条数；它是 `CJ_LIO_FACT_BLOCKS=1` 的读回，开关关着时预期 FAIL。
 
