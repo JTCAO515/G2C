@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import CJLioUser
 
-/// #1883 P4: formal sign-in is off unless the build says YES, not in release.on, and the screen module itself never
+/// #1883 P4: formal sign-in is off unless the build says YES (release.on turns it on per build), and the screen module itself never
 /// talks to the network or to Apple/Google.
 struct LioFormalSignInTests {
     private static let ios = URL(fileURLWithPath: #filePath)
@@ -17,7 +17,7 @@ struct LioFormalSignInTests {
         }
     }
 
-    @Test func flagComesFromABuildSettingAndIsNotReleased() throws {
+    @Test func flagComesFromABuildSettingThatOnlyTheReleaseTurnsOn() throws {
         let plist = try String(contentsOf: Self.ios.appendingPathComponent("App/Info.plist"), encoding: .utf8)
         let project = try String(contentsOf: Self.ios.appendingPathComponent("CJProbeApp.xcodeproj/project.pbxproj"), encoding: .utf8)
         #expect(plist.contains("<key>G2CFormalSignInEnabled</key><string>$(G2C_FORMAL_SIGNIN_ENABLED)</string>"))
@@ -27,7 +27,9 @@ struct LioFormalSignInTests {
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_FORMAL_SIGNIN_ENABLED", "plist": "G2CFormalSignInEnabled"]))
         let release = try #require(manifest["release"] as? [String: Any])
-        #expect(!((release["on"] as? [String]) ?? []).contains("G2C_FORMAL_SIGNIN_ENABLED"), "default off (ADR-0011 section 8)")
+        // ADR-0011 section 8 leaves the default to the coordinator: 总控 12-08 为内部构建 61 定，用于 JT 真机验收正式登录；只发 TestFlight 内部组.
+        // A build for external testers or review decides again (google and apple both on or both off).
+        #expect(((release["on"] as? [String]) ?? []).contains("G2C_FORMAL_SIGNIN_ENABLED"))
     }
 
     @Test func localChecksOnlyShapeTheInput() {
