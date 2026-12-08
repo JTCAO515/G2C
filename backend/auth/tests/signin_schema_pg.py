@@ -26,6 +26,8 @@ from cj_cleanup.store import Store  # noqa: E402
 
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 TABLES = ('cj_signin_pool', 'cj_signin_identity', 'cj_signin_challenge', 'cj_signin_revocation')
+# 0065 (ADR-0013) adds the password table to the worker's grants; its own boundary is proved in signin_password_pg.py.
+GRANTED = TABLES + ('cj_signin_password',)
 
 
 def h(label):
@@ -62,16 +64,17 @@ def main(config):
         assert conn.execute("SELECT count(*) FROM pg_proc WHERE proname LIKE 'cj_signin_%' AND prosecdef").fetchone() == (0,)
         assert conn.execute("SELECT count(*) FROM pg_class WHERE relname = ANY(%s) AND relrowsecurity AND relforcerowsecurity",
                             (list(TABLES),)).fetchone() == (4,)
-        # No table outside the four (and the schema itself) grants anything to the worker.
+        # No table outside the sign-in tables grants anything to the worker (0065's column grants on
+        # cj_message_scope are column-level only: signin_password_pg.py).
         assert conn.execute("SELECT DISTINCT table_name FROM information_schema.role_table_grants "
-                            "WHERE grantee='cj_signin_worker' ORDER BY 1").fetchall() == sorted((t,) for t in TABLES)
+                            "WHERE grantee='cj_signin_worker' ORDER BY 1").fetchall() == sorted((t,) for t in GRANTED)
         assert conn.execute("SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_worker' "
                             "AND privilege_type IN ('DELETE','TRUNCATE','REFERENCES','TRIGGER')").fetchone() == (0,)
         assert conn.execute("SELECT count(*) FROM information_schema.role_table_grants "
                             "WHERE grantee IN ('cj_m1_runtime','PUBLIC','cj_ops_console') AND table_name = ANY(%s)",
                             (list(TABLES),)).fetchone() == (0,)
-    print('PASS cj_signin_worker: LOGIN locally, NOSUPERUSER/NOBYPASSRLS/NOINHERIT, grants only on the four sign-in '
-          'tables, no DELETE/TRUNCATE; no SECURITY DEFINER; cj_m1_runtime/PUBLIC/ops have nothing; RLS forced')
+    print('PASS cj_signin_worker: LOGIN locally, NOSUPERUSER/NOBYPASSRLS/NOINHERIT, grants only on the sign-in '
+          'tables (0065 adds the password table), no DELETE/TRUNCATE; no SECURITY DEFINER; cj_m1_runtime/PUBLIC/ops have nothing; RLS forced')
 
     # 2. Runtime: no access at all; cannot mint a pool-shaped Demo account for itself.
     for table in TABLES:
@@ -112,7 +115,7 @@ def main(config):
           'every other shape refused; pool rows start unbound and only for Demo-format scopes')
 
     # 4. Worker: claims exactly one unbound account; nothing else on the pool; no business table.
-    for statement in ('SELECT 1 FROM cj_message_scope', 'SELECT 1 FROM cj_message_chat', 'SELECT 1 FROM cj_cleanup_operation',
+    for statement in ('SELECT demo_invite_digest FROM cj_message_scope', 'SELECT 1 FROM cj_message_chat', 'SELECT 1 FROM cj_cleanup_operation',
                       "INSERT INTO cj_signin_pool(scope) VALUES ('%s')" % (PREFIX + '888888888888'),
                       'DELETE FROM cj_signin_pool', 'TRUNCATE cj_signin_identity',
                       "UPDATE cj_signin_pool SET state='retired' WHERE scope='%s'" % scopes[1],

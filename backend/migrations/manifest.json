@@ -514,6 +514,14 @@
       "sha256": "9dfe265788e5950ce80c94540965c8d69f80210e44ba6f73ce6d64fd37121c88",
       "down": "backend/migrations/down/0064_roadbook_place_cache.down.sql",
       "down_sha256": "d35a37bf83edfd3b849cd3db6cdd7825e154c5e0fc139d5c04749c180e8d35ca"
+    },
+    {
+      "version": 65,
+      "name": "signin_password",
+      "file": "backend/migrations/0065_signin_password.sql",
+      "sha256": "6f74af4711db02552fcf183e98f00e18ab70153c03622150987819989a51e773",
+      "down": "backend/migrations/down/0065_signin_password.down.sql",
+      "down_sha256": "d34748bed6737b002c1611c2c54a3cc929fee3432dda395780dbc3b535066270"
     }
   ]
 }

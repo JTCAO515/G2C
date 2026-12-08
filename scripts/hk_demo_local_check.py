@@ -277,12 +277,14 @@ def clear_autosave_audit(db):
     db.execute("UPDATE public.cj_message_scope SET demo_invite_expires_at='2027-01-01T00:00:00+08:00'::timestamptz WHERE demo_invite_expires_at>'2027-01-01T00:00:00+08:00'::timestamptz")  # 0062 down refuses an invitation ending after the old 2027-01-01 bound
     if db.execute("SELECT to_regclass('public.cj_signin_pool')").fetchone()[0] is not None:
         signin=('cj_signin_revocation','cj_signin_challenge','cj_signin_identity','cj_signin_pool')
+        if db.execute("SELECT to_regclass('public.cj_signin_password')").fetchone()[0] is not None:
+            signin=('cj_signin_password',)+signin  # 0065: references the pool, cleared first
         if any(db.execute(f'SELECT count(*) FROM public.{table}').fetchone()[0] for table in signin):
             try:  # same rule as 0061 below: prove 0063 down refuses before clearing (#1883)
                 with db.transaction():migrate.down(db,migrate.load(),62)
             except psycopg.errors.RaiseException as exc:
-                assert 'formal_signin down refused' in str(exc)
-            else:raise AssertionError('0063 down dropped formal sign-in records or pool accounts')
+                assert 'formal_signin down refused' in str(exc) or 'signin_password down refused' in str(exc)
+            else:raise AssertionError('0063/0065 down dropped formal sign-in records or pool accounts')
             assert migrate.applied(db)[-1]>=63
             for table in signin:
                 db.execute(f'DELETE FROM public.{table}')

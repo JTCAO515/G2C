@@ -1,4 +1,4 @@
-"""Formal sign-in routes and signer commands (contract ACCOUNT-SIGNIN@1, ADR-0011, #1883).
+"""Formal sign-in routes and signer commands (contracts ACCOUNT-SIGNIN@1 and @1.1, ADR-0011, ADR-0013, #1883, #2540).
 
 API side: four routes, registered only when CJ_FORMAL_SIGNIN_METHODS is non-empty (otherwise every path
 answers 404 like an unknown path). They validate shape and forward one command line over the existing
@@ -7,13 +7,23 @@ private signer socket (demo_login.SOCKET); nothing here touches the database or 
 Worker side: `load_worker` builds cj_auth.formal_signin.FormalSignin from the worker's own secrets (the
 cj_signin_worker connection and the two HMAC keys). `command` answers one socket line; a session is signed
 with the existing worker key and Demo rules (demo_login._grant), version ACCOUNT-session.1.
+
+Password (@1.1): `password` and `password-setup` go to a second private socket (password.sock, same directory) served
+by `password_lane`: one hashing thread, at most LANE_WAITING more waiting, anything beyond answered unavailable at
+once, so scrypt never holds up the signer socket (ADR-0013 section 8). The API never logs, returns or keeps a password.
 """
 import base64
 import json
 import os
+import queue
 import re
 import socket
+from socketserver import StreamRequestHandler,UnixStreamServer
+import stat
 import sys
+import threading
+import time
+from contextlib import contextmanager
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
@@ -44,8 +54,17 @@ NONCE_VERSION='ACCOUNT-signin-nonce.1'
 EMAIL_VERSION='ACCOUNT-email-challenge.1'
 SIGNIN_VERSION='ACCOUNT-signin.1'
 SESSION_VERSION='ACCOUNT-session.1'
-ORDER=('apple','google','email')
+ORDER=('apple','google','email','password')
+CODE_METHODS=('email','password')  # either one opens the email-challenge route
+PASSWORD_METHODS=('password','password-setup')
 MAX_REQUEST=4096
+PASSWORD_MAX_REQUEST=8192  # a password of 256 code points fits even when every one is \u-escaped
+PASSWORD_MAX_CHARS=256
+PASSWORD_SOCKET_NAME='password.sock'
+LANE_WORKERS=1  # one scrypt (128 MiB) at a time
+LANE_WAITING=4
+LANE_MAX_WAIT=8  # seconds a request may wait before it starts; then unavailable (API socket timeout is 15)
+FLOOR_WAIT=2  # seconds the lane waits for its clock to reach a raised session floor
 MAX_RESPONSE=4096
 ID=re.compile(r'[A-Za-z0-9_-]{22,64}')
 NONCE=re.compile(r'[A-Za-z0-9_-]{43}')
@@ -54,7 +73,9 @@ JWT=re.compile(r'[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.][A-Za-z0-9_-]+')
 # Exact answer shapes from the worker (P2 review P3-2).
 _ANSWER_KEYS={'grant':{'outcome','grant'},'nonce':{'outcome','nonce_id','nonce','expires_at'},
               'challenge':{'outcome','challenge_id','expires_at'},'link':{'outcome','challenge_id','expires_at'},
-              'denied':{'outcome'},'not_open':{'outcome'},'unavailable':{'outcome'}}
+              'denied':{'outcome'},'not_open':{'outcome'},'unavailable':{'outcome'},
+              'password_rejected':{'outcome','password_rule'}}
+PASSWORD_RULES=('length','common','email')
 
 
 def enabled_methods(environ=os.environ):
@@ -120,17 +141,22 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
         profiles[provider]=core.ProviderProfile(provider,environ.get(AUDIENCE_ENV[provider],''),keys)
     real_mail=environ.get(MAILER_ENV,'')
     if real_mail not in ('','directmail'):raise ValueError('explicit formal sign-in mailer required')
-    if mailer is None and 'email' in methods:
+    # A configured mailer is built for every method set: Apple/Google need it for link codes (@1.1 Gate). Codes for
+    # email/password require one; with only Apple/Google and none, a link code answers unavailable instead of 409.
+    if mailer is None:
         if real_mail=='directmail':
             if TEST_MAILER_ENV in environ:raise ValueError('one formal sign-in mailer required')
             from cj_auth.directmail import DirectMail
             if any(name not in environ for name in DIRECTMAIL_ENV):
                 raise ValueError('explicit DirectMail credentials required')
             mailer=DirectMail(*(environ[name] for name in DIRECTMAIL_ENV))
-        elif hk or environ.get(TEST_MAILER_ENV)!='log':
-            raise ValueError('formal sign-in mailer unavailable')
-        else:
+        elif not hk and environ.get(TEST_MAILER_ENV)=='log':
             mailer=LogMailer()
+        elif any(m in methods for m in CODE_METHODS):
+            raise ValueError('formal sign-in mailer unavailable')
+    # The bundled sample list is for tests only: a deployment refuses `password` until the approved list ships.
+    if 'password' in methods and hk and core.common_passwords()[0]=='sample':
+        raise ValueError('approved common-password list required')
     if connect is None:
         uri=environ.get(DATABASE_ENV)
         if not uri:raise ValueError('explicit signin worker database required')
@@ -177,6 +203,100 @@ def is_command(value):
     return type(value) is dict and value.get('version') in (NONCE_VERSION,EMAIL_VERSION,SIGNIN_VERSION)
 
 
+def password_command(runtime,formal,value):
+    """One password-lane command -> {'outcome': ...}. ValueError means a malformed command. Never echoes a password."""
+    from cj_auth import formal_signin as core
+    if formal is None:return dict(outcome='unavailable')
+    if type(value) is not dict or value.get('version')!=SIGNIN_VERSION:
+        raise ValueError('explicit password command required')
+    method=value.get('method')
+    try:
+        if method=='password' and value.keys()=={'version','method','email','password'}:
+            scope=formal.sign_in_password(value['email'],value['password'])
+        elif method=='password-setup' and value.keys()=={'version','method','challenge_id','code','password'}:
+            scope,floor=formal.password_setup(value['challenge_id'],value['code'],value['password'])
+            # Every older session has iat < floor; the new one is signed only once this clock reaches it.
+            deadline=time.monotonic()+FLOOR_WAIT
+            while time.time()<floor:
+                if time.monotonic()>=deadline:return dict(outcome='unavailable')
+                time.sleep(0.02)
+        else:
+            raise ValueError('explicit password command required')
+    except core.PasswordRejected as rejected:return dict(outcome='password_rejected',password_rule=rejected.rule)
+    except core.Denied:return dict(outcome='denied')
+    except core.NotOpen:return dict(outcome='not_open')
+    except core.Unavailable:return dict(outcome='unavailable')
+    grant=_session(runtime,scope)
+    return dict(outcome='grant',grant=grant) if grant is not None else dict(outcome='unavailable')
+
+
+_BUSY=json.dumps(dict(formal=dict(outcome='unavailable')),separators=(',',':')).encode('ascii')+b'\n'
+
+
+@contextmanager
+def password_lane(runtime,formal,root,*,workers=LANE_WORKERS,waiting=LANE_WAITING,max_wait=LANE_MAX_WAIT):
+    """The private password socket (ADR-0013 section 8); nothing when `password` is off."""
+    if formal is None or 'password' not in formal.c.methods:
+        yield None
+        return
+    path=root/PASSWORD_SOCKET_NAME
+    slots=threading.BoundedSemaphore(workers+waiting)
+    work=queue.Queue()
+
+    class Handler(StreamRequestHandler):
+        def handle(self):
+            self.request.settimeout(4)
+            try:
+                raw=self.rfile.readline(PASSWORD_MAX_REQUEST+1)
+                if not raw.endswith(b'\n') or len(raw)>PASSWORD_MAX_REQUEST:raise ValueError('bounded command')
+                value=json.loads(raw[:-1].decode('ascii'),
+                                 object_pairs_hook=reject_duplicates(ValueError,'duplicate password field'))
+                answer=dict(formal=password_command(runtime,formal,value))
+            except Exception:  # noqa: BLE001 - never a traceback, never the line
+                answer=dict(formal=dict(outcome='unavailable'))
+            try:self.wfile.write(json.dumps(answer,separators=(',',':')).encode('ascii')+b'\n')
+            except OSError:pass
+
+    class Lane(UnixStreamServer):
+        def process_request(self,request,client_address):
+            if not slots.acquire(blocking=False):  # full: answer at once, never queue without bound
+                try:request.sendall(_BUSY)
+                except OSError:pass
+                self.shutdown_request(request)
+                return
+            work.put((request,client_address,time.monotonic()))
+
+    def run(server):
+        while (item:=work.get()) is not None:
+            request,client_address,since=item
+            try:
+                if time.monotonic()-since>max_wait:request.sendall(_BUSY)
+                else:server.finish_request(request,client_address)
+            except Exception:  # noqa: BLE001 - one broken request never stops the lane
+                pass
+            finally:
+                server.shutdown_request(request)
+                slots.release()
+
+    if path.exists() or path.is_symlink():
+        meta=path.lstat()
+        if not stat.S_ISSOCK(meta.st_mode) or meta.st_uid!=os.getuid():
+            raise ValueError('original password socket required')
+        path.unlink()
+    with Lane(str(path),Handler) as server:
+        path.chmod(0o600)
+        threads=[threading.Thread(target=run,args=(server,),daemon=True,name=f'g2c-password-{n}') for n in range(workers)]
+        accept=threading.Thread(target=server.serve_forever,daemon=True,name='g2c-password-accept')
+        for thread in (*threads,accept):thread.start()
+        try:yield path
+        finally:
+            server.shutdown()
+            accept.join()
+            for _ in threads:work.put(None)
+            for thread in threads:thread.join()
+            path.unlink()
+
+
 def command(runtime,formal,value):
     """One signer-socket command -> {'outcome': ..., ...}. ValueError means a malformed command."""
     from cj_auth import formal_signin as core
@@ -204,11 +324,12 @@ def command(runtime,formal,value):
 
 
 # API ---------------------------------------------------------------------------------------------
-def _ask(line):
+def _ask(line,*,password=False):
     from . import demo_login
+    path=demo_login.SOCKET.parent/PASSWORD_SOCKET_NAME if password else demo_login.SOCKET
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as channel:
         channel.settimeout(15)  # provider checks and pool claims take longer than an invitation lookup
-        channel.connect(str(demo_login.SOCKET))
+        channel.connect(str(path))
         channel.sendall(line.encode('ascii')+b'\n')
         with channel.makefile('rb') as response:
             raw=response.readline(MAX_RESPONSE+1)
@@ -219,7 +340,8 @@ def _ask(line):
         raise ValueError('formal signer unavailable')
     answer=value['formal']
     if (answer.get('outcome') not in _ANSWER_KEYS or set(answer)!=_ANSWER_KEYS[answer['outcome']]
-            or any(type(v) is not str for k,v in answer.items() if k!='grant')):
+            or any(type(v) is not str for k,v in answer.items() if k!='grant')
+            or answer['outcome']=='password_rejected' and answer['password_rule'] not in PASSWORD_RULES):
         raise ValueError('formal signer unavailable')
     if answer['outcome']=='grant':
         grant=answer.get('grant')
@@ -230,10 +352,13 @@ def _ask(line):
     return answer
 
 
-def register_formal_signin(app,*,throttle,failure,read_command,environ=os.environ):
+def register_formal_signin(app,*,throttle,failure,read_command,environ=os.environ,password_throttle=None):
     """Registers nothing when the feature is off; the paths then answer 404."""
     methods=enabled_methods(environ)
     if not methods:return
+    if password_throttle is None:  # its own budget: mistyped passwords never stop the other methods (ADR-0013 s.7)
+        from .login_throttle import Throttle
+        password_throttle=Throttle()
 
     def invalid(request):
         return failure(request,400,'INVALID_INPUT','Invalid request','请求无效')
@@ -245,25 +370,33 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
             response.headers['Retry-After']=str(CLIENT_WINDOW)
         return response
 
-    async def forward(request,value,*,granted):
+    async def forward(request,value,*,granted,password=False):
         from .login_throttle import client_key
-        ticket=throttle.reserve(client_key(request.headers),short=False)
+        budget=password_throttle if password else throttle
+        ticket=budget.reserve(client_key(request.headers),short=False)
         if ticket is None:return unavailable(request,retry=True)
-        try:answer=await run_in_threadpool(_ask,json.dumps(value,separators=(',',':'),ensure_ascii=True))
+        try:answer=await run_in_threadpool(_ask,json.dumps(value,separators=(',',':'),ensure_ascii=True),
+                                           password=password)
         except (OSError,ValueError):
-            throttle.release(ticket)
+            budget.release(ticket)
             return unavailable(request)
         outcome=answer['outcome']
         if outcome=='unavailable':
-            throttle.release(ticket)
+            budget.release(ticket)
             return unavailable(request)
         if outcome in granted:
-            throttle.release(ticket)
+            budget.release(ticket)
             body={k:v for k,v in answer.items() if k!='outcome'} if outcome!='grant' else answer['grant']
             if outcome=='nonce':body=dict(version=NONCE_VERSION,**body)
             if outcome=='challenge':body=dict(version=EMAIL_VERSION,**body)
             return JSONResponse(body,status_code=202 if outcome=='challenge' else 200,
                                 headers={'Cache-Control':'no-store'})
+        if outcome=='password_rejected':  # a rule, not a guess: the budget is not spent
+            budget.release(ticket)
+            response=failure(request,400,'ACCOUNT_PASSWORD_REJECTED','Choose a different password','请换一个密码')
+            body=json.loads(response.body)
+            body.update(password_rule=answer['password_rule'])
+            return JSONResponse(body,status_code=400,headers={'Cache-Control':'no-store'})
         if outcome=='denied':
             return failure(request,401,'ACCOUNT_SIGNIN_DENIED','Sign-in failed','登录失败')
         if outcome=='not_open':
@@ -294,7 +427,8 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
     async def email(request:Request):
         try:
             value=await read_command(request,EMAIL_VERSION,{'version','email','language'},MAX_REQUEST)
-            if ('email' not in methods or type(value['email']) is not str or not 1<=len(value['email'])<=254
+            if (not any(m in methods for m in CODE_METHODS) or type(value['email']) is not str
+                    or not 1<=len(value['email'])<=254
                     or value['language'] not in ('en','zh')):
                 raise ValueError
             from cj_auth.formal_signin import normalize_email
@@ -305,9 +439,24 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
     @app.post('/v2/account-sessions')
     async def sessions(request:Request):
         try:
-            raw=await read_command(request,SIGNIN_VERSION,None,MAX_REQUEST)
+            raw,size=await read_command(request,SIGNIN_VERSION,None,PASSWORD_MAX_REQUEST,size=True)
             method=raw.get('method')
-            if method in ('apple','google'):
+            if method not in PASSWORD_METHODS and size>MAX_REQUEST:raise ValueError  # @1 bodies keep 4096
+            if method in PASSWORD_METHODS:
+                from cj_auth.formal_signin import normalize_email
+                fields=({'version','method','email','password'} if method=='password'
+                        else {'version','method','challenge_id','code','password'})
+                if ('password' not in methods or raw.keys()!=fields
+                        or type(raw['password']) is not str or not 1<=len(raw['password'])<=PASSWORD_MAX_CHARS):
+                    raise ValueError
+                if method=='password':
+                    if type(raw['email']) is not str or not 1<=len(raw['email'])<=254:raise ValueError
+                    normalize_email(raw['email'])  # an address shape is 400, as for email challenges
+                elif (type(raw['challenge_id']) is not str or ID.fullmatch(raw['challenge_id']) is None
+                        or type(raw['code']) is not str or CODE.fullmatch(raw['code']) is None):
+                    raise ValueError
+                password=True
+            elif method in ('apple','google'):
                 if (method not in methods or raw.keys()!={'version','method','nonce_id','nonce','id_token'}
                         or type(raw['nonce_id']) is not str or ID.fullmatch(raw['nonce_id']) is None
                         or type(raw['nonce']) is not str or NONCE.fullmatch(raw['nonce']) is None
@@ -319,5 +468,6 @@ def register_formal_signin(app,*,throttle,failure,read_command,environ=os.enviro
                         or type(raw['code']) is not str or CODE.fullmatch(raw['code']) is None):
                     raise ValueError
             else:raise ValueError
+            if method not in PASSWORD_METHODS:password=False
         except (BodyError,ValueError,UnicodeError,KeyError,TypeError):return invalid(request)
-        return await forward(request,raw,granted={'grant'})
+        return await forward(request,raw,granted={'grant'},password=password)

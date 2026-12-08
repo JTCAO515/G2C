@@ -947,6 +947,15 @@ def group_formal_signin():
 GROUPS.update(formal_signin=group_formal_signin)
 
 
+def group_signin_password():
+    # #2540 (ADR-0013): 0065 password table and session-floor exception, password sign-in/setup logic on restricted PG.
+    return _fresh_runtime_check('signin_password',55893,'cj2540_password',
+        f'/tmp/cj2540-password-{os.getpid()}','backend/auth/tests/signin_password_pg.py')
+
+
+GROUPS.update(signin_password=group_signin_password)
+
+
 def group_memory_sensitive_count():
     # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role).
     return _fresh_runtime_check('memory_sensitive_count',55891,'cj2067_count',
@@ -998,6 +1007,8 @@ MINUTES = {
     'lio_rich_publication': 3.4, 'lio_rich_cards': 3.4, 'lio_rich_undo': 1.6,
     # #2422: not yet measured on CI; one named production case per language plus one extra plan-now RUN.
     'lio_pipeline_replan': 4.0,
+    # #2540: local run 0.49 min (scrypt at 128 MiB per hash dominates). Refresh from CI.
+    'signin_password': 0.5,
 }
 DEFAULT_MINUTES = 0.1
 
