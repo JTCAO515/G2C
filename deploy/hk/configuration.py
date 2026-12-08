@@ -97,7 +97,10 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_SAFETY_LINES',
     # P0-A (five-traveler drill 12-08): the answer context alternates traveler and Lio messages, plus two host prompt
     # sections (lio_dialogue_history; worker reads it). Only '0'/'1' and a subject list (or exactly `all`); absent = off.
-    'CJ_LIO_DIALOGUE_HISTORY','CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON'})
+    'CJ_LIO_DIALOGUE_HISTORY','CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON',
+    # #1731 / P0-3: visa and arrival-card questions answered from the arrival rules table (worker; only '0' or '1',
+    # anything else fails the answer). Registered only: absent stays off.
+    'CJ_LIO_ENTRY_RULES'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
