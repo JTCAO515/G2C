@@ -366,6 +366,9 @@ private struct AccountIntercept: ClientTransport {
         let durable = try #require(try h.secure.record().confirmation)
         let fields = try #require(try JSONSerialization.jsonObject(with: durable) as? [String: String])
         #expect(fields == ["version":"CLEANUP-API@1", "registry_digest":original.registryDigest, "confirmation":"DELETE_ACCOUNT"])
+        // The server binds a @1.1 confirmation to these canonical @1 bytes (compact, sorted keys; L1, #2408), so the
+        // durable @1 and any @1.1 of this operation are the same confirmation: byte for byte, no other spelling.
+        #expect(durable == Data(#"{"confirmation":"DELETE_ACCOUNT","registry_digest":"\#(original.registryDigest)","version":"CLEANUP-API@1"}"#.utf8))
         try await h.client.perform(work)
         let sent = try #require(h.server.requests.last { $0.operation == "confirmAccountCleanupV1" }?.body)
         let wire = try #require(try JSONSerialization.jsonObject(with: sent) as? [String: String])
