@@ -34,6 +34,8 @@ from cryptography.hazmat.primitives.serialization import load_pem_private_key
 import httpx
 import jwt
 
+from cj_strict_json import reject_duplicates
+
 APPLE = 'https://appleid.apple.com'
 TOKEN_URL = APPLE + '/auth/token'
 REVOKE_URL = APPLE + '/auth/revoke'
@@ -121,7 +123,7 @@ class AppleClient:
                             if len(raw) > MAX_RESPONSE:
                                 return response.status_code, None
                     try:
-                        value = json.loads(raw) if raw else None
+                        value = json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate Apple member')) if raw else None
                     except ValueError:
                         value = None
                     return response.status_code, value
@@ -152,7 +154,7 @@ class AppleClient:
 _STAGE = """INSERT INTO public.cj_signin_revocation(revocation_id,token_ciphertext,expires_at)
     VALUES (%s,%s,clock_timestamp()+interval '7 days')"""
 _DUE = """SELECT revocation_id,token_ciphertext FROM public.cj_signin_revocation
-    WHERE done_at IS NULL AND expires_at>clock_timestamp() AND attempts<%s ORDER BY created_at LIMIT %s"""
+    WHERE done_at IS NULL AND expires_at>clock_timestamp() AND attempts<%s ORDER BY attempts,created_at LIMIT %s"""
 _DONE = """UPDATE public.cj_signin_revocation SET done_at=clock_timestamp(),token_ciphertext=NULL
     WHERE revocation_id=%s AND done_at IS NULL"""
 _ATTEMPT = """UPDATE public.cj_signin_revocation SET attempts=attempts+1

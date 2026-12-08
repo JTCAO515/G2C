@@ -7,7 +7,8 @@ from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 import pytest
 
-from cj_api.account_cleanup_routes import register_account_cleanup_routes
+from cj_api.account_cleanup_routes import APPLE_CODE, register_account_cleanup_routes
+from cj_auth.apple_revocation import CODE as WORKER_CODE
 from cj_cleanup.core import Conflict, digest
 
 OPERATION = 'op-' + 'a' * 20
@@ -106,3 +107,8 @@ def test_other_cleanup_requests_still_take_only_v1():
     response = api(Prepare(), None).post('/v1/account-cleanup-operations', content=raw,
                                          headers={'Authorization': 'Bearer t0k3n', 'Content-Type': 'application/octet-stream'})
     assert response.status_code == 400
+
+
+def test_the_api_and_the_worker_accept_the_same_code_grammar():
+    """A code the API takes but the worker refuses would be dropped without a trace."""
+    assert APPLE_CODE.pattern == WORKER_CODE.pattern and APPLE_CODE.flags == WORKER_CODE.flags

@@ -73,6 +73,7 @@ def test_exchange_falls_back_to_the_access_token_and_gives_up_on_anything_else()
     assert client(lambda r: httpx.Response(200, json=dict(access_token='at-2'))).exchange(CODE) == ('at-2', 'access_token')
     for response in (httpx.Response(400, json=dict(error='invalid_grant')), httpx.Response(200, json=dict(x=1)),
                      httpx.Response(200, content=b'not json'), httpx.Response(302, headers=dict(location='https://x')),
+                     httpx.Response(200, content=b'{"refresh_token":"rt-1","refresh_token":"rt-2"}'),
                      httpx.Response(200, content=b'{"refresh_token":"' + b'a' * ar.MAX_RESPONSE + b'"}')):
         assert client(lambda r, response=response: response).exchange(CODE) is None
 
@@ -174,6 +175,7 @@ def test_retry_marks_done_counts_failures_and_never_logs_a_token():
     assert ar.Revocation(apple, sealer, db, log=lines.append).retry() == (1, 1)
     select, done, attempt = db.statements
     assert 'done_at IS NULL AND expires_at>clock_timestamp() AND attempts<%s' in select[0] and select[1] == (100, 50)
+    assert 'ORDER BY attempts,created_at LIMIT %s' in select[0]  # fresh rows are not starved by unopenable ones
     assert done[0].startswith('UPDATE public.cj_signin_revocation SET done_at=clock_timestamp(),token_ciphertext=NULL')
     assert done[1] == ('id-ok-0123456789abcdefghij',)
     assert attempt[0].startswith('UPDATE public.cj_signin_revocation SET attempts=attempts+1') and \

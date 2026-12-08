@@ -332,3 +332,15 @@ def test_readback_reports_in_flight_work_for_pool_building():
     for query in ('FROM public.cj_message_delivery WHERE NOT acknowledged',
                   "FROM public.cj_run_record WHERE status IN ('queued','running')"):
         assert query in source and query in Path(assembly_profiles.__file__).read_text()
+
+
+def test_the_worker_log_counts_every_apple_revocation_outcome():
+    """#2408: readback counts each fixed word the revocation service logs, once (no keyword is a prefix of another)."""
+    import re
+    source = (ROOT / 'backend/auth/cj_auth/apple_revocation.py').read_text()
+    words = set(re.findall(r"log\(f?'(APPLE_REVOCATION_[A-Z_]+)", source))
+    tool = (ROOT / 'deploy/release-tools/s-signin-hk.py').read_text()
+    keywords = ast.literal_eval(re.search(r"^KEYWORDS=(\(.*?'\))$", tool, re.M | re.S).group(1))
+    apple = [word for word in keywords if word.startswith('APPLE_REVOCATION_')]
+    assert words and words == {word.split(' ')[0] for word in apple}
+    assert not any(a != b and b.startswith(a) for a in apple for b in apple)

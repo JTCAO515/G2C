@@ -167,7 +167,10 @@ def sockets():
         out[name]=dict(socket=stat.S_ISSOCK(st.st_mode),mode=oct(stat.S_IMODE(st.st_mode)),owner='%%d:%%d'%%(st.st_uid,st.st_gid))
     return out
 # Counted in the worker's log since it started; lines are never printed (runbook steps 2-5).
-KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_BUSY','ACCOUNT_SIGNIN_LINK_NO_MAILER','Traceback','explicit formal sign-in')
+KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_BUSY','ACCOUNT_SIGNIN_LINK_NO_MAILER','Traceback','explicit formal sign-in',
+          # #2408: Apple revocation outcomes (fixed words only, never a code or a token)
+          'APPLE_REVOCATION_BUSY','APPLE_REVOCATION_DONE','APPLE_REVOCATION_EXCHANGE_FAILED','APPLE_REVOCATION_STAGED',
+          'APPLE_REVOCATION_STAGE_FAILED','APPLE_REVOCATION_FAILED','APPLE_REVOCATION_RETRY done=','APPLE_REVOCATION_RETRY_FAILED')
 def log_counts():
     s=inspect(WORKER)
     if s is None:return None
