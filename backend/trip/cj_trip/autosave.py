@@ -36,8 +36,8 @@ anything else                          user        conservative default
 
 Origin rules (:func:`item_origins`): an item that was ``user`` in the previous version and is
 still present stays ``user``. Lio write: new items and previous ``lio`` items are ``lio``. User
-write: a new item or one whose bytes changed (``packed(item)``) is ``user``, an unchanged one keeps
-its origin. Undo: each item keeps the origin of the restored version, except that an item that was
+write: new items, changed bytes and both sides of a reordered pair become ``user``. Other items keep
+their origin. Undo: each item keeps the origin of the restored version, except that an item that was
 ``user`` in the undone version stays ``user``. Today every undo entry appends the exact bytes of
 version-1 (``protect_fixed`` refuses an undo that would change a fixed point instead of keeping it).
 Defensively, an undo-basis commit whose bytes differ is still an undo, not a person's write (ADR-0012
@@ -122,6 +122,27 @@ def _origin(origins, item_id):
     return origins.get(item_id, USER)
 
 
+def _reordered_ids(previous_items, new_items):
+    # A drag changes both ends of each surviving pair whose relative order flipped.
+    # Insertions and removals alone do not claim their neighbours.
+    positions = {item['id']: i for i, item in enumerate(previous_items)}
+    order = [item['id'] for item in new_items if item['id'] in positions]
+    moved = set()
+    highest = -1
+    for item_id in order:
+        pos = positions[item_id]
+        if pos < highest:
+            moved.add(item_id)
+        highest = max(highest, pos)
+    lowest = len(previous_items)
+    for item_id in reversed(order):
+        pos = positions[item_id]
+        if pos > lowest:
+            moved.add(item_id)
+        lowest = min(lowest, pos)
+    return moved
+
+
 def item_origins(kind, previous_items, previous_origins, new_items, restored_origins=None, restored_items=None):
     """Origin of every item of the new version, in its order. ``*_origins`` map item_id -> origin.
 
@@ -129,6 +150,7 @@ def item_origins(kind, previous_items, previous_origins, new_items, restored_ori
     i.e. an exact restore).
     """
     before = {item['id']: item for item in previous_items}
+    moved = _reordered_ids(previous_items, new_items) if kind == USER else set()
     restored_by_id = {item['id']: item for item in (new_items if restored_items is None else restored_items)}
     result = {}
     for item in new_items:
@@ -146,7 +168,7 @@ def item_origins(kind, previous_items, previous_origins, new_items, restored_ori
                 result[item_id] = _origin(previous_origins, item_id)   # kept by protect_fixed
             else:
                 result[item_id] = USER
-        elif old is None or packed(old) != packed(item):
+        elif old is None or item_id in moved or packed(old) != packed(item):
             result[item_id] = USER
         else:
             result[item_id] = _origin(previous_origins, item_id)
@@ -198,7 +220,55 @@ def _origins_at(repository, cur, trip_id, version):
         return {}
     cur.execute('SELECT item_id,origin FROM cj_trip_item_origin WHERE scope=%s AND trip_id=%s AND trip_version=%s',
                 (repository.scope, trip_id, version))
-    return dict(cur.fetchall())
+    origins = dict(cur.fetchall())
+    lio_ids = [item_id for item_id, origin in origins.items() if origin == LIO]
+    if version > 1 and lio_ids:
+        _protect_legacy_drags(repository, cur, trip_id, version, lio_ids, origins)
+    return origins
+
+
+def _protect_legacy_drags(repository, cur, trip_id, version, lio_ids, origins):
+    # Older writers recorded a drag as Lio-owned. Audit rows are immutable: infer effective
+    # ownership for this read, and let the next commit persist it. Keep this for as long as a
+    # pre-fix 0061+ revision can be current or restored. Only user revisions and their
+    # predecessors need content. A regular reappearance after a gap starts a new item;
+    # an undo reappearance labelled lio could only have inherited the restored revision's origin.
+    cur.execute('''
+        WITH accepted AS (
+            SELECT r.committed_version AS v, p.scope, p.trip_id, p.proposal_id, p.basis_version
+            FROM cj_trip_receipt r JOIN cj_trip_proposal p USING (scope, proposal_id, trip_id)
+            WHERE r.scope=%s AND r.trip_id=%s AND r.kind='accept' AND r.committed_version<=%s
+        ), edits AS (
+            SELECT * FROM accepted WHERE v>1 AND basis_version<>ALL(%s)
+        ), reborn AS (
+            SELECT o.item_id, max(o.trip_version) AS v
+            FROM cj_trip_item_origin o JOIN accepted a
+              ON (o.scope,o.trip_id,o.trip_version)=(a.scope,a.trip_id,a.v)
+            WHERE o.item_id=ANY(%s) AND a.v>(SELECT min(v) FROM edits)
+              AND a.basis_version<>ALL(%s) AND NOT EXISTS (
+                  SELECT 1 FROM cj_trip_item_origin prior
+                  WHERE (prior.scope,prior.trip_id,prior.item_id,prior.trip_version)
+                      =(o.scope,o.trip_id,o.item_id,o.trip_version-1))
+            GROUP BY o.item_id
+        ), candidates AS (
+            SELECT e.scope,e.v,e.proposal_id,array_agg(o.item_id) AS ids
+            FROM edits e JOIN cj_trip_item_origin o
+              ON (o.scope,o.trip_id,o.trip_version)=(e.scope,e.trip_id,e.v)
+            LEFT JOIN reborn b ON b.item_id=o.item_id
+            WHERE o.origin='lio' AND o.item_id=ANY(%s) AND (b.v IS NULL OR b.v<=e.v)
+            GROUP BY e.scope,e.v,e.proposal_id
+        )
+        SELECT c.ids,prior.content,edited.content FROM candidates c
+        LEFT JOIN accepted predecessor ON predecessor.v=c.v-1
+        LEFT JOIN cj_trip_proposal prior ON (prior.scope,prior.proposal_id)=(c.scope,predecessor.proposal_id)
+        JOIN cj_trip_proposal edited ON (edited.scope,edited.proposal_id)=(c.scope,c.proposal_id)
+    ''', (repository.scope, trip_id, version, list(LIO_BASES | UNDO_BASES), lio_ids, list(UNDO_BASES), lio_ids))
+    for ids, before, after in cur.fetchall():
+        if before is None:
+            raise Denied('accepted Trip content before user edit is unavailable')
+        moved = _reordered_ids(items(json.loads(bytes(before))), items(json.loads(bytes(after))))
+        for item_id in moved.intersection(ids):
+            origins[item_id] = USER
 
 
 def _accepted_content(repository, cur, trip_id, version):

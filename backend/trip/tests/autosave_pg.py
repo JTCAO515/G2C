@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import time
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import psycopg
 
@@ -329,6 +330,54 @@ def main(config, conninfo):
     assert pre.committed_version == 2 and origins(2, 'trip-old') == dict.fromkeys(ids, 'user') | {'item-11': 'lio'}
     refused('user_item_changed', lambda: commit(LIO_PLAN, document(retext('item-1', 'x')), trip='trip-old'))
     print('PASS Trip points without an origin record (before 0061) are user; Lio can only add')
+
+    # A manual drag changes only the ordering. A later autosave based on the current
+    # version must respect it, and a freshly read Trip must still have the user's order.
+    trip = 'trip-user-order'
+    commit(LIO_PLAN, document(), trip=trip)
+    def move_stop(items):
+        items[0], items[1] = items[1], items[0]
+    reordered = document(move_stop)
+    dragged = commit(USER_EDIT, reordered, trip=trip)
+    expected = {key: ('user' if key in ids[:2] else 'lio') for key in ids}
+    assert origins(dragged.committed_version, trip) == expected
+    refused('user_order_changed', lambda: commit(LIO_PLAN, document(), trip=trip))
+    current = repo.detail(trip)
+    assert current.version == dragged.committed_version and current.content == packed(reordered)
+    print('PASS manual drag claims both reordered stops; autosave of the old order rejected and readback unchanged')
+
+    # Seed actual accepted snapshots with the pre-fix rule: moving without changing item
+    # bytes left every origin as lio. Do not modify immutable origin rows to build the fixture.
+    legacy_trip, reused_trip = 'trip-old-drag', 'trip-reused-id'
+    undone_trip, overwritten_trip = 'trip-restored-id', 'trip-overwritten-order'
+    extra = add('item-9', text='Lio added this after the drag')
+    def reused(text):
+        return document(chain(move_stop, drop('item-2'), add('item-2', like='item-6', text=text)))
+    with patch('cj_trip.autosave._reordered_ids', return_value=set()):
+        for trip_id in (legacy_trip, reused_trip, undone_trip, overwritten_trip):
+            commit(LIO_PLAN, document(), trip=trip_id)
+            commit(USER_EDIT, reordered, trip=trip_id)
+            assert set(origins(2, trip_id).values()) == {'lio'}
+        commit(LIO_PLAN, document(chain(move_stop, extra)), trip=legacy_trip)
+        for trip_id in (reused_trip, undone_trip):
+            commit(LIO_PLAN, document(chain(move_stop, drop('item-2'))), trip=trip_id)
+        commit(LIO_PLAN, reused('Reused ID for a new stop'), trip=reused_trip)
+        commit(LIO_UNDO, reordered, trip=undone_trip)
+        commit(LIO_PLAN, document(), trip=overwritten_trip)
+
+    refused('user_order_changed', lambda: commit(LIO_PLAN, document(extra), trip=legacy_trip))
+    assert repo.detail(legacy_trip).version == 3
+    assert commit(LIO_PLAN, document(chain(move_stop, extra, add('item-10'))), trip=legacy_trip).committed_version == 4
+    assert origins(4, legacy_trip) == expected | {'item-9': 'lio', 'item-10': 'lio'}
+    assert set(origins(2, legacy_trip).values()) == set(origins(3, legacy_trip).values()) == {'lio'}
+    commit(LIO_PLAN, reused('Lio may edit the new stop'), trip=reused_trip)
+    assert origins(5, reused_trip) == expected | {'item-2': 'lio'}
+    refused('user_order_changed', lambda: commit(LIO_PLAN, document(), trip=undone_trip))
+    commit(LIO_PLAN, document(extra), trip=overwritten_trip)
+    assert repo.detail(overwritten_trip).content == packed(document(extra))
+    assert origins(4, overwritten_trip) == expected | {'item-9': 'lio'}
+    print('PASS historical drag survives later additions, appends corrected origins only on a new commit; '
+          'reused ID stays writable, exact undo restores protection, already overwritten order stays as stored')
 
     # --- withdrawn Trip (ADR-0012 revision 1): read-only at the sole commit point, not listed --------
     from cj_trip.autosave import WITHDRAW_BASIS, WithdrawnConflict
