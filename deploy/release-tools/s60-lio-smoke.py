@@ -96,13 +96,21 @@ def plan2d():
         days=len(days) if isinstance(days,list) else None,sights=sights)),flush=True)
     if not (saved and read):raise SystemExit(3)
 
-def memories():
+def late(route,body=None,query=None):
+    # One request for memplan's cleanup, which must still run when the plan used up the window: settle gives up with
+    # 40 s left and post() wants 60, so this asks only that one short request fits before the deadline.
+    assert left()>8,'no time left for the memory cleanup'
+    if query is not None:route+='?'+urlencode(query)
+    return request(packet['credential'],route,document=body,timeout=max(5,min(25,left()-3)))[0]
+
+def memories(read=None):
     # Every memory of the seat on /v2/memories (all states, item_id order; paged by the last item_id).
+    read=read or get
     items,after=[],None
     for _ in range(20):
         query=dict(limit=100)
         if after is not None:query['after']=after
-        page=get('/v2/memories',query)['items']
+        page=read('/v2/memories',query)['items']
         items+=page
         if len(page)<100:return items
         after=page[-1]['command']['item_id']
@@ -113,8 +121,12 @@ def memplan():
     # (a discussion reply: not saved, by design) should say in one sentence that it follows that preference. A spot check,
     # not a proof: the model may still leave it unsaid. Only counts and booleans are printed, never a memory or the answer.
     # The seat's memories end as they began: a slow pace memory it already had is only read; one this check adds is paused
-    # right after the plan (it stays listed as disabled), and the line says so. No health or religion memory is ever written:
-    # that check runs only when the seat already holds such a memory (counted with the server's own `sensitive`).
+    # right after the plan, even when the plan used up the window (late()), and the line says so. It is paused, not deleted:
+    # deleting on Hong Kong needs approval; each run that adds one leaves one more disabled pace memory on @88.
+    # No health or religion memory is ever written: that check runs only when the seat already holds such an active memory
+    # (counted with the server's own `sensitive`), and then asks that the answer match none of the server's sensitive words
+    # (the whole rule, not just the held ones: a "礼拜天" in the answer fails it). mentions_pace is a keyword match that
+    # common planning words (轻松, 慢慢) also satisfy; read it as "did not contradict", not as proof.
     import re
     SLOW=re.compile(r'慢节奏|轻松|悠闲|slow|relaxed|leisurely',re.I)
     SAID=re.compile(r'慢节奏|节奏(?:慢|放慢|轻松|舒缓|宽松|不紧)|轻松|悠闲|从容|不赶|慢慢|慢一点')
@@ -144,15 +156,21 @@ def memplan():
                         mentions_pace=bool(SAID.search(answer)),answer_chars=len(answer))
     finally:
         if created is not None:
+            def mine():
+                return [item for item in memories(lambda route,query:late(route,query=query))
+                        if item['command']['item_id']==created]
             try:   # the save may have landed even when its answer was lost: look for it either way
-                mine=[item for item in memories() if item['command']['item_id']==created]
-                if len(mine)==1 and active(mine[0]):
-                    post('/v2/memory-management-actions',dict(version='MEMORY-management.2',
-                        action_id='s68-memplan-'+uuid4().hex,operation='pause',item_id=created,
-                        expected_version=mine[0]['version'],expected_source_version=mine[0]['command']['source_version']))
-                mine=[item for item in memories() if item['command']['item_id']==created]
-                state=('added_then_paused' if len(mine)==1 and mine[0]['status']=='disabled'
-                       else 'not_added' if not mine else 'added_not_paused')
+                found=mine()
+                if len(found)==1 and active(found[0]):
+                    try:
+                        late('/v2/memory-management-actions',dict(version='MEMORY-management.2',
+                            action_id='s68-memplan-'+uuid4().hex,operation='pause',item_id=created,
+                            expected_version=found[0]['version'],expected_source_version=found[0]['command']['source_version']))
+                    except SmokeResult:
+                        pass   # an UNKNOWN pause may still have landed: the read below decides
+                found=mine()
+                state=('added_then_paused' if len(found)==1 and found[0]['status']=='disabled'
+                       else 'not_added' if not found else 'added_not_paused')
             except (SmokeResult,AssertionError,KeyError,TypeError,ValueError):
                 state='unknown_check_by_hand'   # printed below: C9 checks the seat's memories and pauses it by hand
         print(json.dumps(dict(kind='memplan_state',pace_memory=origin,seat_memory=state,sensitive_held=held)),flush=True)

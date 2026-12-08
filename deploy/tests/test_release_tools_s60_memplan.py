@@ -5,6 +5,7 @@ plan; no health or religion memory is ever written; only counts and booleans are
 import ast
 import json
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode
 import uuid
 
 import pytest
@@ -31,12 +32,31 @@ def item(item_id, slot, text, status='active', version=1, source_version=1):
 
 
 class Seat:
+    """A seat's memories on /v2 and its clock. fail_save / fail_pause: 'clean' (refused, nothing changes) or 'lost' (it
+    landed, the answer was lost: UNKNOWN). settle_timeout: the plan uses up the window (settle gives up with 35 s left)."""
+
     def __init__(self, items, answer='按你喜欢的慢节奏，每天只安排两三个点。', *, trip=None, status='completed',
-                 fail_save=False, fail_pause=False, page_size=100):
+                 fail_save=None, fail_pause=None, page_size=100, settle_timeout=False, left=500):
         self.items = list(items)
         self.answer, self.trip, self.status = answer, trip, status
         self.fail_save, self.fail_pause, self.page_size = fail_save, fail_pause, page_size
+        self.settle_timeout, self.clock = settle_timeout, left
         self.posts, self.sent = [], []
+
+    def left(self):
+        return self.clock
+
+    def request(self, token, route, *, document=None, timeout=5):
+        assert token == 'seat-credential' and 0 < timeout <= 25
+        if document is None:
+            path, _, raw = route.partition('?')
+            query = {key: int(value) if key == 'limit' else value for key, value in parse_qsl(raw)}
+            return self.get(path, query), None
+        return self.post(route, document), None
+
+    def checked_post(self, route, body):   # PROGRAM's post(): wants 60 s left
+        assert self.left() > 60
+        return self.post(route, body)
 
     def get(self, route, query):
         assert route == '/v2/memories' and query['limit'] == 100 and set(query) <= {'limit', 'after'}
@@ -48,15 +68,19 @@ class Seat:
     def post(self, route, body):
         self.posts.append((route, body))
         if route == '/v2/memories':
-            if self.fail_save:
-                raise SmokeResult('UNKNOWN', 'http_timeout')
+            if self.fail_save == 'clean':
+                raise SmokeResult('FAIL', 'http_503')
             self.items.append(item(body['item_id'], body['slot'], body['text']))
+            if self.fail_save == 'lost':
+                raise SmokeResult('UNKNOWN', 'http_timeout')
         elif route == '/v2/memory-management-actions':
-            if self.fail_pause:
+            if self.fail_pause == 'clean':
                 raise SmokeResult('FAIL', 'http_409')
             (row,) = [row for row in self.items if row['command']['item_id'] == body['item_id']]
             assert (body['expected_version'], body['expected_source_version']) == (row['version'], row['command']['source_version'])
             row.update(status='disabled' if body['operation'] == 'pause' else 'active', version=row['version'] + 1)
+            if self.fail_pause == 'lost':
+                raise SmokeResult('UNKNOWN', 'http_timeout')
         return dict(ok=True)
 
     def send(self, text, conversation, v=2):
@@ -64,18 +88,26 @@ class Seat:
         return dict(conversation_id='c1', message_id='m1')
 
     def settle(self, conversation, message, v=2):
+        if self.settle_timeout:
+            self.clock = 35
+            raise AssertionError('timeline did not settle')
         return dict(status=self.status, answer=self.answer, trip=self.trip)
 
 
-def run(seat, capsys):
+def run(seat, capsys, *, raises=None):
     functions = {node.name: node for node in ast.parse(program()).body if isinstance(node, ast.FunctionDef)}
-    module = ast.Module(body=[functions['memories'], functions['memplan']], type_ignores=[])
-    namespace = dict(json=json, uuid4=uuid.uuid4, get=seat.get, post=seat.post, send=seat.send, settle=seat.settle,
-                     SmokeResult=SmokeResult)
+    module = ast.Module(body=[functions['late'], functions['memories'], functions['memplan']], type_ignores=[])
+    namespace = dict(json=json, uuid4=uuid.uuid4, get=seat.get, post=seat.checked_post, send=seat.send,
+                     settle=seat.settle, SmokeResult=SmokeResult, request=seat.request, left=seat.left,
+                     urlencode=urlencode, packet=dict(credential='seat-credential'))
     exec(compile(module, 's60-memplan', 'exec'), namespace)
     code = None
     try:
-        namespace['memplan']()
+        if raises is None:
+            namespace['memplan']()
+        else:
+            with pytest.raises(raises):
+                namespace['memplan']()
     except SystemExit as error:
         code = error.code
     out = capsys.readouterr().out
@@ -152,20 +184,57 @@ def test_the_health_check_runs_only_when_the_seat_already_holds_such_a_memory(ca
     assert all(route != '/v2/memories' for route, _ in seat.posts)
 
 
-def test_a_lost_save_answer_still_pauses_what_landed_and_says_so(capsys):
-    seat = Seat([], fail_save=True)
-    with pytest.raises(SmokeResult):
-        run(seat, capsys)
-    lines = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+def mine(seat):
+    return [row for row in seat.items if row['command']['item_id'].startswith('s68-memplan-')]
+
+
+def test_a_plan_that_uses_up_the_window_still_pauses_the_added_memory(capsys):
+    # settle gives up with 35 s left; post() would refuse (it wants 60): the cleanup still pauses through late()
+    seat = Seat([], settle_timeout=True)
+    code, lines, _ = run(seat, capsys, raises=AssertionError)
+    assert [row['status'] for row in mine(seat)] == ['disabled']
+    assert [route for route, _ in seat.posts] == ['/v2/memories', '/v2/memory-management-actions']
+    assert lines == [dict(kind='memplan_state', pace_memory='created', seat_memory='added_then_paused', sensitive_held=0)]
+
+
+def test_a_save_that_landed_with_its_answer_lost_is_found_and_paused(capsys):
+    seat = Seat([], fail_save='lost')
+    _, lines, _ = run(seat, capsys, raises=SmokeResult)
+    assert [row['status'] for row in mine(seat)] == ['disabled'] and seat.sent == []
+    assert lines == [dict(kind='memplan_state', pace_memory='created', seat_memory='added_then_paused', sensitive_held=0)]
+
+
+def test_a_refused_save_adds_nothing_and_says_so(capsys):
+    seat = Seat([], fail_save='clean')
+    _, lines, _ = run(seat, capsys, raises=SmokeResult)
+    assert mine(seat) == [] and seat.sent == []
     assert lines == [dict(kind='memplan_state', pace_memory='created', seat_memory='not_added', sensitive_held=0)]
 
 
-def test_a_failed_pause_is_reported_for_a_hand_check(capsys):
-    seat = Seat([], fail_pause=True)
+def test_a_pause_whose_answer_was_lost_is_read_back_as_paused(capsys):
+    seat = Seat([], fail_pause='lost')
     code, lines, _ = run(seat, capsys)
-    assert code == 3
-    assert lines[0] == dict(kind='memplan_state', pace_memory='created', seat_memory='unknown_check_by_hand', sensitive_held=0)
+    assert code is None and [row['status'] for row in mine(seat)] == ['disabled']
+    assert lines[0]['seat_memory'] == 'added_then_paused' and lines[1]['status'] == 'PASS'
+
+
+def test_a_refused_pause_is_reported_as_not_paused(capsys):
+    seat = Seat([], fail_pause='clean')
+    code, lines, _ = run(seat, capsys)
+    assert code == 3 and [row['status'] for row in mine(seat)] == ['active']
+    assert lines[0] == dict(kind='memplan_state', pace_memory='created', seat_memory='added_not_paused', sensitive_held=0)
     assert lines[1]['status'] == 'FAIL' and lines[1]['mentions_pace'] is True
+
+
+def test_with_no_time_left_for_the_cleanup_it_asks_for_a_hand_check(capsys):
+    seat = Seat([])
+    def settle(*args, **kwargs):
+        seat.clock = 5   # the whole window spent
+        raise AssertionError('timeline did not settle')
+    seat.settle = settle
+    _, lines, _ = run(seat, capsys, raises=AssertionError)
+    assert [row['status'] for row in mine(seat)] == ['active']
+    assert lines == [dict(kind='memplan_state', pace_memory='created', seat_memory='unknown_check_by_hand', sensitive_held=0)]
 
 
 def test_memories_are_read_page_by_page():
