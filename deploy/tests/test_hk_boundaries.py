@@ -1031,10 +1031,14 @@ def test_demo_schema_keeps_signin_admin_nologin():
                                                   ['cj_signin_admin'])]
             else:rows=[(self.match if 'cj_signin_email_match' in statement else self.login,)]
             return SimpleNamespace(fetchall=lambda:rows)
-    db=Db(True);demo_schema._signin_admin_nologin(db,apply=True)
+    # The gated loop (_login_gated_roles_nologin) keeps cj_signin_admin NOLOGIN; the guard after it adds the 0066 checks.
+    db=Db(True);demo_schema._gated_role_nologin(db,'cj_signin_admin',apply=True);demo_schema._signin_email_match_guard(db)
     assert db.statements[0]=='ALTER ROLE cj_signin_admin NOLOGIN' and db.login is False
-    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_admin_nologin(Db(True),apply=False)
-    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_admin_nologin(Db(True,True),apply=True)
+    assert any('aclexplode' in statement for statement in db.statements)
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._gated_role_nologin(Db(True),'cj_signin_admin',apply=False)
+    with pytest.raises(ValueError,match='email match role must stay NOLOGIN'):demo_schema._signin_email_match_guard(Db(False,True))
+    source=Path(demo_schema.__file__).read_text()
+    assert source.count("lineage=release['lineage'])\n            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)\n")==3
     assert demo_schema.SIGNIN_ADMIN_SCHEMA==66 and demo_schema.LOGIN_GATED_ROLES['cj_signin_admin']==66
     assert 'cj_signin_email_match' not in demo_schema.LOGIN_GATED_ROLES  # never opened: NOLOGIN everywhere
 
@@ -1140,6 +1144,29 @@ def test_restore_and_release_program_follow_the_login_gated_roles():
     program=(Path(__file__).resolve().parents[2]/'deploy/release-tools/step-release-program.py').read_text()
     assert "demo_schema.require_login_gated_roles(db,Path('/control'),checkpoint.identity(db)[1])" in program
     assert re.search(r"cj_signin_worker'[^\n]*fetchall\(\)==\[\(False,\)\]",program) is None  # no fixed NOLOGIN
+
+
+def test_upgrade_and_resume_check_every_login_gated_role_from_the_registry(monkeypatch):
+    """#2549 review P2-2: the three upgrade/resume call sites loop over LOGIN_GATED_ROLES, so a new gated role
+    (L3's 0066) needs only its registry entry; the creating migration forces NOLOGIN, later targets only check."""
+    import re
+    from deploy.hk import demo_schema,checkpoint
+    registered=set(demo_schema.LOGIN_GATED_ROLES);seen=[]
+    monkeypatch.setattr(demo_schema,'_gated_role_nologin',lambda db,role,**kw:seen.append((role,kw['apply'])))
+    monkeypatch.setattr(demo_schema,'LOGIN_GATED_ROLES',{'cj_signin_worker':63,'cj_signin_admin':66})
+    for target,applying,want in ((62,True,[]),(63,True,[('cj_signin_worker',True)]),
+                                 (65,True,[('cj_signin_worker',False)]),
+                                 (66,True,[('cj_signin_admin',True),('cj_signin_worker',False)]),
+                                 (66,False,[('cj_signin_admin',False),('cj_signin_worker',False)])):
+        seen.clear();demo_schema._login_gated_roles_nologin(None,target,applying=applying,control=None,lineage='L')
+        assert seen==want,(target,applying)
+    source=Path(demo_schema.__file__).read_text()
+    assert source.count("_login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])")==2
+    assert source.count("_login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])")==1
+    assert re.search(r'\n\s+if target>=SIGNIN_SCHEMA:_signin_worker_nologin',source) is None
+    # The restore precondition (fresh cluster without application roles) names every gated role too.
+    listed=re.search(r"rolname IN \(([^)]*)\)",Path(checkpoint.__file__).read_text()).group(1)
+    assert {f"'{r}'" for r in registered}<={x.strip() for x in listed.split(',')}
 
 
 def test_formal_signin_worker_names_are_refused_in_api_env(tmp_path):

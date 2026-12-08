@@ -154,6 +154,15 @@ def _signin_worker_nologin(db,*,apply,control=None,lineage=None):
     _gated_role_nologin(db,'cj_signin_worker',apply=apply,control=control,lineage=lineage)
 
 
+def _login_gated_roles_nologin(db,target,*,applying,control,lineage):
+    """Every gated role whose migration is at or below `target`: forced NOLOGIN by the migration that creates it
+    (when `applying` it), otherwise NOLOGIN or LOGIN with its marker. Driven by LOGIN_GATED_ROLES only, so a new
+    gated role (L3's 0066 cj_signin_admin) needs one registry entry here (#2549 review P2-2)."""
+    for role,created in sorted(LOGIN_GATED_ROLES.items()):
+        if target>=created:
+            _gated_role_nologin(db,role,apply=applying and target==created,control=control,lineage=lineage)
+
+
 def require_login_gated_roles(db,control,lineage):
     """Release-program check: every gated role that exists is NOLOGIN, or LOGIN with its marker for this lineage."""
     for role in sorted(LOGIN_GATED_ROLES):
@@ -180,14 +189,13 @@ def mark_role_login(control,role):
                           dict(version=ROLE_LOGIN_VERSION,role=role,lineage=release['lineage'],opened_at=opened))
 
 
-def _signin_admin_nologin(db,*,apply,control=None,lineage=None):
-    """0066 creates cj_signin_admin LOGIN for local runtimes; Hong Kong keeps it NOLOGIN (#1883 user admin P1)
-    until JT opens it and C9 writes its role-login marker (LOGIN_GATED_ROLES, same rule as cj_signin_worker).
+def _signin_email_match_guard(db):
+    """0066 (#1883 user admin P1): runs after _login_gated_roles_nologin, which already keeps cj_signin_admin NOLOGIN
+    until JT opens it and C9 writes its role-login marker.
 
-    cj_signin_email_match, owner of the email match function, is not gated: it is NOLOGIN everywhere, always; and the
-    function keeps that owner, its fixed search_path and EXECUTE for cj_signin_admin alone.
+    cj_signin_email_match, owner of the email match function, is not gated: it is NOLOGIN everywhere, always, with no
+    members; and the function keeps that owner, its fixed search_path and EXECUTE for cj_signin_admin alone.
     """
-    _gated_role_nologin(db,'cj_signin_admin',apply=apply,control=control,lineage=lineage)
     if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_email_match'").fetchall()!=[(False,)]:
         raise ValueError('HK sign-in email match role must stay NOLOGIN')
     if db.execute("SELECT count(*) FROM pg_auth_members WHERE roleid='cj_signin_email_match'::regrole "
@@ -352,8 +360,8 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA,control=control,lineage=release['lineage'])
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA,control=control,lineage=release['lineage'])
+            _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -467,15 +475,15 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             _migration_session(db)
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=target==SIGNIN_SCHEMA,control=control,lineage=release['lineage'])
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=target==SIGNIN_ADMIN_SCHEMA,control=control,lineage=release['lineage'])
+            _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
         else:
             if target>=59:_ops_console_nologin(db,apply=False)
-            if target>=SIGNIN_SCHEMA:_signin_worker_nologin(db,apply=False,control=control,lineage=release['lineage'])
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_admin_nologin(db,apply=False,control=control,lineage=release['lineage'])
+            _login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)

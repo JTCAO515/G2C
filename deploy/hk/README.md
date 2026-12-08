@@ -486,11 +486,18 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
 ## 需要 JT 开通登录的数据库角色（#1883）
 
 `demo_schema.LOGIN_GATED_ROLES` 里的角色（现为 `cj_signin_worker`，0066 起加 `cj_signin_admin`）在香港默认 NOLOGIN，之后的每次迁移、
-发布程序（`require_login_gated_roles`）和恢复（`schema.HK_NOLOGIN_ROLES`）都按此检查。JT 本人开通某个角色的
-LOGIN 并配好 pg_hba 后，C9 用 operator 运行 `python -B -m deploy.hk.demo_schema --mark-role-login <role>`，在
-`/control` 写入绑定该角色和当前 lineage 的签名标记 `role-login-<role>.json`；此后的检查接受 LOGIN 或 NOLOGIN。
-没有标记、标记属于其他 lineage 时仍要求 NOLOGIN。恢复会把角色重建为 NOLOGIN，需 JT 重新开通、C9 重写标记。
-撤回开通时由 JT 改回 NOLOGIN，再删除该标记。步骤见 `coord/notes/signin-hk-runbook-open.md` 第 1 步。
+发布程序（`require_login_gated_roles`）和恢复（`schema.HK_NOLOGIN_ROLES`）都按此检查。登记表必须是
+`HK_NOLOGIN_ROLES` 的子集；新角色只需在两处各加一项，迁移和发布检查按登记表循环覆盖。
+
+开通由 C9 用 `deploy/release-tools/s-signin-hk.py` 完成，不手输口令、不手改文件：`hba-add <role>` 在
+`local all all reject` 前加一行 scram 规则并 HUP；`open <role>` 由宿主生成口令，`deploy/hk/signin_db_tool.py`
+在 PG 容器里算 verifier、改为 LOGIN 并真实登录一次，再把连接行原子写进 worker.env。之后 C9 用 operator 运行
+`python -B -m deploy.hk.demo_schema --mark-role-login <role>`，在 `/control` 写入绑定该角色和当前 lineage 的签名标记
+`role-login-<role>.json`；此后的检查接受 LOGIN 或 NOLOGIN。没有标记、标记属于其他 lineage 时仍要求 NOLOGIN。
+恢复会把角色重建为 NOLOGIN，需重新 `open`、重写标记。
+
+撤回：`close <role>`（worker.env 里还有使用该角色的开关时拒绝）删掉连接行、改回 NOLOGIN PASSWORD NULL 并结束会话，
+再 `hba-remove <role>`；删除标记前先报总控。步骤见 `coord/notes/signin-hk-runbook-open.md` 第 1 步。
 
 ## 正式登录员工管理通道（#1883 用户管理 P1）
 
@@ -501,11 +508,11 @@ LOGIN 并配好 pg_hba 后，C9 用 operator 运行 `python -B -m deploy.hk.demo
   - 角色 `cj_signin_email_match`：NOLOGIN，是邮箱匹配函数 `cj_signin_admin_find_email` 的属主，只能读已验证邮箱的摘要，只有 `cj_signin_admin` 能调用这个函数。
   - 员工审计表 `cj_signin_staff_audit`：只能追加，保留 12 个月，由保留期定时器删除。
 - 香港和 `cj_signin_worker` 一样，`cj_signin_admin` 保持 NOLOGIN，属于上面的 `LOGIN_GATED_ROLES`；`cj_signin_email_match` 永远 NOLOGIN，不在其中。P1 不建 pg_hba 条目，也不发凭据。
-- worker 只在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时打开 `/run/g2c-signin-admin/admin.sock`。连接串 `CJ_SIGNIN_ADMIN_URI` 不由本代码生成或打印。开通在 P2 做，由 C9 在 JT 在场时按顺序执行三步：`deploy/release-tools/s-signin-hk.py hba-add cj_signin_admin`；`open cj_signin_admin`（宿主生成口令，工具把连接行写进 worker.env）；`python -B -m deploy.hk.demo_schema --mark-role-login cj_signin_admin`。工具见 L1 的 #2554。关闭时先从 worker.env 删掉 `CJ_SIGNIN_ADMIN_ENABLED`，再执行 `close cj_signin_admin`；开关还在时，工具会拒绝关闭。两项都已在 `configuration.py` 登记，不写就是关闭。
+- worker 只在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时打开 `/run/g2c-signin-admin/admin.sock`。连接串 `CJ_SIGNIN_ADMIN_URI` 不由本代码生成或打印。开通在 P2 做，由 C9 在 JT 在场时按顺序执行三步：`deploy/release-tools/s-signin-hk.py hba-add cj_signin_admin`；`open cj_signin_admin`（宿主生成口令，工具把连接行写进 worker.env）；`python -B -m deploy.hk.demo_schema --mark-role-login cj_signin_admin`。工具见 L1 的 #2554。关闭时先从 worker.env 删掉 `CJ_SIGNIN_ADMIN_ENABLED`，再执行 `close cj_signin_admin`；开关还在时，工具会拒绝关闭。两项单独登记在 `configuration.SIGNIN_ADMIN_WORKER`（只允许出现在 worker 的 worker.env），不写就是关闭。
 - 应用 0066 由 C9 排进 S21 或之后的一步，按执行单读回：
   1. 库版本是 66；
   2. `SELECT rolname,rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')` 两行都是 `f`；
-  3. `SELECT proowner::regrole,proacl,proconfig FROM pg_proc WHERE oid='cj_signin_admin_find_email(text)'::regprocedure` 应返回：属主 `cj_signin_email_match`，ACL 只有 `cj_signin_admin=X/cj_signin_email_match`，search_path 固定。升级、resume（`_signin_admin_nologin`）和恢复（`checkpoint.restore`）都会自动核对这一项。恢复用的是 `--no-owner` 的 schema 镜像，所以 `schema.apply_data` 会在同一个事务里把属主和 ACL 改回来。
+  3. `SELECT proowner::regrole,proacl,proconfig FROM pg_proc WHERE oid='cj_signin_admin_find_email(text)'::regprocedure` 应返回：属主 `cj_signin_email_match`，ACL 只有 `cj_signin_admin=X/cj_signin_email_match`，search_path 固定。升级、resume（`_signin_email_match_guard`）和恢复（`checkpoint.restore`）都会自动核对这一项。恢复用的是 `--no-owner` 的 schema 镜像，所以 `schema.apply_data` 会在同一个事务里把属主和 ACL 改回来。
   4. 审计表为空。
 - 保留期定时器的输出多一个计数 `staff_audit_deleted`。库还没升到 66 时，这个计数为 0。
 - 回滚：`down` 只撤销 0066，审计表有记录时拒绝执行（审计只能追加）。回滚应用前先关掉开关。

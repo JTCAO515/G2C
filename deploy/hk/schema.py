@@ -19,8 +19,9 @@ def migration_identity():return [dict(version=m['version'],sha256=m['sha256']) f
 
 
 # Roles a Hong Kong restore recreates NOLOGIN (0058 #1771, 0063 and 0066 #1883). A restore never carries a credential:
-# JT opens a login again (runbook signin-hk-runbook-open, step 1) and C9 writes a new role-login marker
-# (demo_schema.mark_role_login). Keep in step with demo_schema.LOGIN_GATED_ROLES.
+# JT opens a login again (runbook signin-hk-runbook-open, step 1: s-signin-hk.py open) and C9 writes a new role-login
+# marker (demo_schema.mark_role_login). demo_schema.LOGIN_GATED_ROLES must be a subset of these (a test keeps it so);
+# cj_ops_console is never opened, so it is here and not there (C9 #2549 P3-2).
 HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin')
 
 
