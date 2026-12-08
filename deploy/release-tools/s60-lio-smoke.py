@@ -66,7 +66,8 @@ def ask():
 
 def plan2d():
     # A dated plan on the v2 route. Day-by-day sights come back as incomplete fixed items, so the trip is saved only for an
-    # account on the CJ_LIO_FIXED_PARTIAL_SAVE list (#2212, #2510); other accounts get a question and no trip.
+    # account on the CJ_LIO_FIXED_PARTIAL_SAVE list (#2212, #2510), or for every account when the list is `all` (Hong Kong
+    # since S17 step 0b); other accounts get a question and no trip.
     # The start date is one week ahead in Beijing time (#2510): the fixed 「12月5日」 became 2027-12-05 after that day, the
     # model wrote 2026 and the intake refused it (12-07 20:58Z, LIO_INTAKE_REJECTED code=date_notation), so no trip.
     from datetime import timedelta
@@ -210,8 +211,9 @@ def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山
     return conversation   # plan3status reads this conversation's status next; never printed
 
 def lio():
-    # v2 route. An undated plan on v2 is a plan_preview (text only, never saved, by design), so until #2510 fix A ships
-    # this smoke's trip_saved is not a release judgement; use plan3 for the trip save.
+    # v2 route. An undated plan on v2 is a plan_preview (text only, never saved, by design), so until the App moves to the
+    # calendar route (#2513) this smoke's trip_saved, and the FAIL / exit 3 it brings, is not a release judgement: judge the
+    # followup_question row only, and use plan3 / plan3plain for the trip save (README, #2510).
     sent=send('帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。',None)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'])
