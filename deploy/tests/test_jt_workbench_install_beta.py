@@ -14,15 +14,22 @@ def section(text, start, end):
     return text[head:text.index(end, head)]
 
 
-def reinstall(tmp_path, *, images=None, snapshot_dir=False, symlink=False):
+def reinstall(tmp_path, *, images=None, snapshot_dir=False, symlink=False, admin_socket=None):
     """Run the overlay decision and the images.env rewrite exactly as install.sh has them."""
     text = INSTALL.read_text()
     decide = section(text, '# External beta page (#1883)', '# Prepare files')
     rewrite = section(text, "printf 'JT_WORKBENCH_IMAGE=", '# Add only the dedicated database')
+    tmp_path.mkdir(exist_ok=True)
     home, bundle = tmp_path / 'home', tmp_path / 'bundle'
     home.mkdir()
     bundle.mkdir()
     (bundle / 'compose.external-beta.yaml').write_text('services: {}\n')
+    (bundle / 'compose.signin-admin.yaml').write_text('services: {}\n')
+    root = tmp_path / 'root'
+    root.mkdir()
+    if admin_socket is not None:  # owner:group:mode as GNU stat prints it on the host (tests cannot chown to 10001)
+        (root / 'signin-admin-socket').mkdir()
+        (tmp_path / 'stat').write_text(admin_socket)
     if images is not None:
         (home / 'images.env').write_text(images)
     if snapshot_dir:
@@ -30,7 +37,8 @@ def reinstall(tmp_path, *, images=None, snapshot_dir=False, symlink=False):
     if symlink:
         (tmp_path / 'elsewhere').mkdir()
         (home / 'beta-read').symlink_to(tmp_path / 'elsewhere')
-    script = (f'set -euo pipefail\nhome={home}\nbundle={bundle}\nhost_bundle=/host\n'
+    script = (f'set -euo pipefail\nroot={root}\nhome={home}\nbundle={bundle}\nhost_bundle=/host\n'
+              f'stat() {{ cat {tmp_path / "stat"}; }}\n'
               f'image=jt-workbench:new\nbackup_image=sha256:{"b" * 64}\n{decide}{rewrite}'
               'printf "%s\\n" "${compose_files[@]}"\n')
     result = subprocess.run(['bash', '-c', script], capture_output=True, text=True)
@@ -75,6 +83,24 @@ def test_inconsistent_beta_configuration_stops_before_any_change(tmp_path, case)
 
 def test_install_ships_the_overlay_and_runs_every_compose_command_through_it():
     text = INSTALL.read_text()
-    assert 'for file in compose.yaml compose.external-beta.yaml ' in text
+    assert 'for file in compose.yaml compose.external-beta.yaml compose.signin-admin.yaml ' in text
     assert 'compose() { docker compose --env-file "$home/images.env" "${compose_files[@]}" "$@"; }' in text
     assert text.count('docker compose') == 1
+
+
+def test_prepared_admin_socket_directory_enables_the_live_overlay(tmp_path):
+    previous = f'JT_WORKBENCH_IMAGE=jt-workbench:old\nJT_WORKBENCH_BETA_FRONTEND_ORIGIN={ORIGIN}\n'
+    code, files, env = reinstall(tmp_path, images=previous, admin_socket='10001:10031:2750')
+    assert code == 0 and files == ['-f', '/host/compose.yaml', '-f', '/host/compose.signin-admin.yaml']
+    assert env.splitlines()[-1] == f'JT_WORKBENCH_BETA_FRONTEND_ORIGIN={ORIGIN}'
+    code, files, _ = reinstall(tmp_path / 'both', images=previous, snapshot_dir=True, admin_socket='10001:10031:2750')
+    assert code == 0 and files[2:] == ['-f', '/host/compose.external-beta.yaml', '-f', '/host/compose.signin-admin.yaml']
+
+
+@pytest.mark.parametrize('owner', ('0:0:755', '10001:10001:2750', '10001:10031:2770', '10031:10031:2750'))
+def test_bare_or_wrong_admin_socket_directory_does_not_opt_in(tmp_path, owner):
+    code, files, _ = reinstall(tmp_path, images='JT_WORKBENCH_IMAGE=jt-workbench:old\n', admin_socket=owner)
+    assert code == 0 and files == ['-f', '/host/compose.yaml']
+    origin = f'JT_WORKBENCH_BETA_FRONTEND_ORIGIN={ORIGIN}\n'
+    code, files, env = reinstall(tmp_path / 'origin', images=origin, admin_socket=owner)
+    assert code != 0 and files == [] and env == origin

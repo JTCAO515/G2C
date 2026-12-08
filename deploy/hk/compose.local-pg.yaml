@@ -31,6 +31,10 @@ services:
     volumes:
       - /srv/g2c-beta/local-pg-socket:/run/g2c-pg:ro
       - /srv/g2c-beta/demo-auth-socket:/run/g2c-demo
+      # #1883 user admin P2: the staff admin socket (deploy/hk/signin_admin.py) for the JT workbench. Unused while
+      # CJ_SIGNIN_ADMIN_ENABLED is off; a missing directory is created bare (root) and opts nothing in. C9 prepares it
+      # as 10001:10031 mode 2750 before the switch (workbench install.sh then mounts it read-only).
+      - /srv/g2c-beta/signin-admin-socket:/run/g2c-signin-admin
   migrate:
     volumes:
       - /srv/g2c-beta/local-pg-socket:/run/g2c-pg:ro
