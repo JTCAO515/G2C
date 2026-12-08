@@ -1180,7 +1180,7 @@
       "id": "jt-workbench-staff",
       "owner": "JT Agent workbench / operations",
       "status": "hk_staff_demo_only; no CJ or customer principal",
-      "principal_binding": "Dedicated JT username, assigned staff role and password sign-in only (no second factor since 2026-11-27). No CJ account or user UUID mapping.",
+      "principal_binding": "Dedicated JT username, assigned staff role and password sign-in only (no second factor since 2026-11-27). No CJ user UUID mapping. Since workbench migration 006 (#1883 user admin P2/P3) the append-only audit names the 12-character formal pool account number of a staff lookup or account action (pseudonymous, never reused, no email) and the administrator's free-text reason for an action (1-200 characters; the form asks for no personal data).",
       "sensitive_fields": "Staff usernames and authorization state, salted password hashes, session digests, dormant legacy authenticator columns (cleared by migration 004), append-only audit, synthetic signals and reviews.",
       "retention": "Staff credentials and sessions are erased on confirmed offboarding. Retain append-only audit under the staff access policy and keep the disabled username reserved for that audit. Initial backups are restricted to the dedicated instance-local directory. Off-host backup and local backup retention require a separate approved policy.",
       "cleanup_hook": "deploy/hk/jt-workbench/offboard.py: dedicated owner only, requires an already disabled exact staff username, erases credentials, legacy setup grants, throttling and sessions in one transaction. Audit remains append-only. This store has no CJ account cleanup target.",

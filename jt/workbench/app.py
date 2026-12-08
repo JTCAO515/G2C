@@ -371,11 +371,14 @@ def create_app(
                     outcome, status = "unavailable", 503
                 else:
                     outcome, result = account or "miss", AuditResult.SUCCESS
+            # The CJ side has answered and audited: record it under the administrator checked above even if the
+            # session ended meanwhile; only then decide, on the session as it is now, whether to show the result.
+            with auth.store.locked():
+                auth.store.append_audit(AuditEvent(auth.clock(), AuditAction.SIGNIN_USER_LOOKUP, session.username,
+                                                   result=result, signin_account=account))
             with auth.store.locked():
                 session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
                 now = auth.clock()
-                auth.store.append_audit(AuditEvent(now, AuditAction.SIGNIN_USER_LOOKUP, session.username,
-                                                   result=result, signin_account=account))
                 auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
             return beta_page(session, datetime.fromtimestamp(now, UTC), lookup=outcome, status=status)
 
@@ -417,11 +420,15 @@ def create_app(
                     outcome, status = ("applied", 200) if applied else ("conflict", 409)
                     if applied:
                         result = AuditResult.SUCCESS
+            # As for the lookup: the action is recorded under the administrator checked above, even if the
+            # session ended while CJ was answering; the page needs the session as it is now.
+            with auth.store.locked():
+                auth.store.append_audit(AuditEvent(auth.clock(), SIGNIN_ACTIONS[action], session.username,
+                                                   result=result, signin_account=account,
+                                                   signin_reason=valid_reason))
             with auth.store.locked():
                 session = auth.require_session(token, role=Role.ADMIN, csrf=fields["csrf"])
                 now = auth.clock()
-                auth.store.append_audit(AuditEvent(now, SIGNIN_ACTIONS[action], session.username, result=result,
-                                                   signin_account=account, signin_reason=valid_reason))
                 auth.store.append_audit(AuditEvent(now, AuditAction.VIEW, session.username))
             return beta_page(session, datetime.fromtimestamp(now, UTC), change=(action, outcome), status=status)
 

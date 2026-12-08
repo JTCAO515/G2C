@@ -27,6 +27,9 @@ PROVIDERS = ("apple", "google", "email", "password")
 MAX_ACCOUNTS = 256
 MAX_ANSWER = 512 * 1024
 TIMEOUT = 8.0
+# A write may wait for the database connection (3 s), two row or table locks (2 s each) and statements (5 s each)
+# behind another call on the one-at-a-time socket: wait long enough that "unavailable" rarely hides a commit.
+WRITE_TIMEOUT = 30.0
 ACCOUNT = re.compile(r"[a-z0-9]{12}")
 _INSTANT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 ACCOUNT_FIELDS = {"account", "state", "bound_at", "retired_at", "suspended_at", "sessions_since", "methods"}
@@ -100,11 +103,11 @@ class SigninAdminClient:
     def __init__(self, path: Path, *, timeout: float = TIMEOUT) -> None:
         self._path, self._timeout = socket_path(str(path)), timeout
 
-    def _call(self, request: dict, *, conflict: bool = False) -> dict:
+    def _call(self, request: dict, *, conflict: bool = False, timeout: float | None = None) -> dict:
         line = json.dumps(dict(request, version=VERSION), separators=(",", ":")).encode("ascii") + b"\n"
         try:
             with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
-                client.settimeout(self._timeout)
+                client.settimeout(self._timeout if timeout is None else max(timeout, self._timeout))
                 client.connect(str(self._path))
                 client.sendall(line)
                 with client.makefile("rb") as stream:
@@ -151,7 +154,7 @@ class SigninAdminClient:
         """End sessions, suspend or resume `account`: True when applied, False on conflict."""
         if op not in WRITES or type(account) is not str or not ACCOUNT.fullmatch(account):
             raise ValueError("write request")
-        answer = self._call(dict(op=op, staff=staff, account=account), conflict=True)
+        answer = self._call(dict(op=op, staff=staff, account=account), conflict=True, timeout=WRITE_TIMEOUT)
         if set(answer) != {"outcome"} or answer["outcome"] not in ("ok", "conflict"):
             raise SigninAdminUnavailable("answer")
         return answer["outcome"] == "ok"

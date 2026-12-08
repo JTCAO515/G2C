@@ -510,3 +510,31 @@ def test_real_cj_socket_server_answers_this_clients_writes():
     finally:
         shutil.rmtree(root)
     assert [op for op, _, _ in admin.done] == ['revoke_sessions', 'suspend', 'resume']
+
+
+@pytest.mark.parametrize('kind', ('lookup', 'account'))
+def test_session_ending_while_cj_answers_still_audits_but_shows_nothing(cj, auth, kind):
+    # #2573 review P3-1: the CJ side has already acted; the workbench records it under the checked administrator.
+    app = create_app(auth, signin_admin=SigninAdminClient(cj.path))
+    with TestClient(app, base_url=ORIGIN, follow_redirects=False) as browser:
+        csrf = authenticate(browser, auth)
+        token = browser.cookies.get(SESSION_COOKIE)
+
+        def reply(request):
+            if request['op'] == 'accounts':
+                return {'outcome': 'ok', 'accounts': [BOUND]}
+            auth.logout(token, csrf)  # the session ends while CJ is answering
+            return {'outcome': 'ok', 'account': 'a1b2c3d4e5f6'} if kind == 'lookup' else {'outcome': 'ok'}
+        cj.reply = reply
+        response = lookup(browser, csrf) if kind == 'lookup' else act(browser, csrf)
+        assert response.status_code in (401, 403) and 'a1b2c3d4e5f6' not in response.text
+    if kind == 'lookup':
+        assert [(event.actor, event.result, event.signin_account) for event in lookups(auth)] == [
+            ('admin', AuditResult.SUCCESS, 'a1b2c3d4e5f6')]
+    else:
+        assert changes(auth) == [(AuditAction.SIGNIN_ACCOUNT_SUSPENDED, AuditResult.SUCCESS, 'a1b2c3d4e5f6', REASON)]
+
+
+def test_writes_wait_longer_than_reads():
+    from jt.workbench import signin_admin as client_module
+    assert client_module.WRITE_TIMEOUT >= 30 > client_module.TIMEOUT

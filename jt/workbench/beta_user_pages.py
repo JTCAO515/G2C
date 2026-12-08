@@ -138,7 +138,8 @@ def account_actions_panel(session: Session, change: tuple[str, str] | None) -> s
             <label>操作<select name="action" required>{pages.select_options(ACTIONS, '')}</select></label>
             <label>账号 ID<input name="account" pattern="[a-z0-9]{{12}}" maxlength="12" spellcheck="false" required></label>
             <label>再输一次账号 ID<input name="confirm" pattern="[a-z0-9]{{12}}" maxlength="12" spellcheck="false" required></label>
-            <label>原因<textarea name="reason" rows="2" maxlength="200" required></textarea></label>
+            <label>原因<textarea name="reason" rows="2" maxlength="200" required aria-describedby="beta-reason-help"></textarea>
+              <small id="beta-reason-help">写操作原因即可，不要填邮箱、姓名等个人信息。原因会长期保留在审计里。</small></label>
             <button type="submit">执行</button>
           </form>
           <ul class="muted">

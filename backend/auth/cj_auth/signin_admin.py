@@ -31,8 +31,7 @@ STAFF = re.compile(r'[a-z0-9][a-z0-9._-]{0,63}')
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 ACCOUNT = re.compile(r'[a-z0-9]{12}')
 MAX_ACCOUNTS = 256
-PROVIDERS = ('apple', 'google', 'email')
-METHODS = PROVIDERS + ('password',)  # 0065: the password is held in cj_signin_password, not as an identity
+PROVIDERS = ('apple', 'google', 'email')  # identities; the password method (0065) is read from cj_signin_password
 STATES = ('unbound', 'bound', 'retired')
 # The role cannot read identity digests; 0066's definer function matches one verified email's digest.
 MATCH = 'SELECT match FROM cj_signin_admin_find_email(%s) AS match'
