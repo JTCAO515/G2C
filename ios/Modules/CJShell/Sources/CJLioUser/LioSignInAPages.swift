@@ -398,7 +398,8 @@ struct LioSignInACodePage: View {
         }
         .onChange(of: code) { old, typed in
             // Paste or AutoFill may bring spaces, dashes or words: keep the code, or the old value when there is none.
-            guard let digits = LioPasswordInput.codeDigits(typed) else {
+            // One more character than before is a key press; anything larger came from paste or AutoFill.
+            guard let digits = LioPasswordInput.codeDigits(typed, typing: typed.count <= old.count + 1) else {
                 restoring = true; code = old; failure = .invalidCode; return
             }
             if digits != typed { code = digits; return }

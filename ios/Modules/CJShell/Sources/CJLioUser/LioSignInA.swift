@@ -366,11 +366,13 @@ enum LioPasswordInput {
     }
 
     /// The code in typed, pasted or AutoFilled text, or nil when there is none to trust.
-    /// - One six-digit group, single spaces or dashes allowed inside, standing alone: "Go2China code 123 456" gives
-    ///   "123456", never the "2" of the brand name.
-    /// - Otherwise only digits, spaces and dashes: their digits, at most six ("01 2" gives "012", a 7th is dropped).
+    /// - One six-digit group, single spaces or dashes allowed inside, standing alone (no digit next to it, not even
+    ///   across one space or dash): "Go2China code 123 456" gives "123456", never the "2" of the brand name, and a
+    ///   date such as "2026-12-08" or a phone number gives no group.
+    /// - Otherwise only digits, spaces and dashes, at most six digits ("01 2" gives "012"). More than six is nil, so a
+    ///   pasted phone or order number never fills the boxes; only `typing` (one key at a time) drops a 7th digit.
     /// - Anything else ("Go2China", two different codes) is nil.
-    static func codeDigits(_ raw: String) -> String? {
+    static func codeDigits(_ raw: String, typing: Bool = false) -> String? {
         let groups = codeGroup.matches(in: raw, range: NSRange(raw.startIndex..., in: raw)).compactMap { match in
             Range(match.range, in: raw).map { asciiDigits(raw[$0]) }
         }
@@ -378,10 +380,13 @@ enum LioPasswordInput {
         guard groups.isEmpty,
               raw.unicodeScalars.allSatisfy({ (48...57).contains($0.value) || $0 == "-" || $0.properties.isWhitespace })
         else { return nil }
-        return String(asciiDigits(Substring(raw)).prefix(6))
+        let digits = asciiDigits(Substring(raw))
+        guard digits.count <= 6 || typing else { return nil }
+        return String(digits.prefix(6))
     }
 
-    private static let codeGroup = try! NSRegularExpression(pattern: "(?<![0-9])[0-9](?:[ -]?[0-9]){5}(?![0-9])")
+    private static let codeGroup = try! NSRegularExpression(
+        pattern: "(?<![0-9][ -]?)[0-9](?:[ -]?[0-9]){5}(?![ -]?[0-9])")
 
     private static func asciiDigits(_ text: Substring) -> String {
         String(text.unicodeScalars.filter { (48...57).contains($0.value) }.map { Character($0) })
