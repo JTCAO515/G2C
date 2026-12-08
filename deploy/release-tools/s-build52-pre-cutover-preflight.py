@@ -62,8 +62,10 @@ def main():
     login.__globals__['LOGIN']=code.replace(old_grant, "invite_code=packet['code'], consent=True))")
     envelope=dict(source=old,image=image,starts_at=gate['starts_at'],ends_at=gate['ends_at'])
     g2c=login(probe['SAMPLES']/'group-g2c.invite',envelope,ops,expected_member=True)
-    modules=[('deploy.hk.'+name,reviewed_source(source,name)) for name in MODULES]
-    smoke=reviewed_source(source,'server_smoke')
+    # The probe runs inside the old image (`image`), so it takes the old source's modules: a newer module may import
+    # names the old image's configuration lacks (S21: plugin_roster needs SIGNIN_POOL_SUBJECTS from #2565).
+    modules=[('deploy.hk.'+name,reviewed_source(old,name)) for name in MODULES]
+    smoke=reviewed_source(old,'server_smoke')
     program=('import sys, types\n'
              'sys.argv=["server_smoke", "quick-preflight"]\n'
              'for name, source in '+repr(modules)+':\n'
