@@ -27,6 +27,10 @@ public struct LioFormalCodeRequest: Sendable, Hashable, Identifiable {
 
 public enum LioFormalFailure: Sendable, Equatable {
     case denied, notOpen, unavailable, invalidEmail, invalidCode, providerUnreachable
+    /// Design A, password sign-in: wrong email or password (one answer for every case, also while cooling down);
+    /// a new password the server refuses, with the rule it broke (ACCOUNT-SIGNIN@1.1).
+    case passwordDenied
+    case passwordRejected(LioPasswordRule)
 
     public func message(_ language: LioLanguage) -> String {
         switch self {
@@ -38,6 +42,24 @@ public enum LioFormalFailure: Sendable, Equatable {
         case .invalidCode: language.text("Enter the 6-digit code.", "请输入 6 位验证码。")
         case .providerUnreachable: language.text("Google can’t be reached on this network. Try Apple or email instead.",
                                                  "当前网络无法连接 Google，请改用 Apple 或邮箱登录。")
+        case .passwordDenied: language.text("Email or password is incorrect.", "邮箱或密码不对。")
+        case .passwordRejected(let rule): rule.reason(language)
+        }
+    }
+}
+
+/// The rules a new password must meet (ACCOUNT-SIGNIN@1.1 `password_rule`): 8–128 characters, not the account
+/// email, not on the common-password list.
+public enum LioPasswordRule: String, CaseIterable, Sendable {
+    case length, email, common
+
+    /// The one-line reason shown when the rule is broken (SPEC §8).
+    public func reason(_ language: LioLanguage) -> String {
+        switch self {
+        case .length: language.text("Use 8 to 128 characters.", "密码需要 8 到 128 个字符。")
+        case .email: language.text("Your password can’t be your email.", "密码不能和邮箱相同。")
+        case .common: language.text("This password is too common and easy to guess. Try another one.",
+                                    "这个密码太常见，容易被猜到，换一个吧。")
         }
     }
 }
@@ -57,12 +79,33 @@ public struct LioFormalSignInActions {
     public let provider: @MainActor (LioSignInChannel) async -> LioFormalOutcome
     public let email: @MainActor (String) async -> LioFormalOutcome
     public let code: @MainActor (LioFormalCodeRequest, String) async -> LioFormalOutcome
+    /// Design A password sign-in (ACCOUNT-SIGNIN@1.1). nil until the App has the endpoint; the screen then hides the
+    /// email and password fields as if the server did not list `password`.
+    public let password: LioPasswordSignInActions?
 
     public init(methods: @escaping @MainActor () async -> [LioSignInChannel],
                 provider: @escaping @MainActor (LioSignInChannel) async -> LioFormalOutcome,
                 email: @escaping @MainActor (String) async -> LioFormalOutcome,
-                code: @escaping @MainActor (LioFormalCodeRequest, String) async -> LioFormalOutcome) {
+                code: @escaping @MainActor (LioFormalCodeRequest, String) async -> LioFormalOutcome,
+                password: LioPasswordSignInActions? = nil) {
         self.methods = methods; self.provider = provider; self.email = email; self.code = code
+        self.password = password
+    }
+}
+
+/// Password sign-in, App side. Registration and reset both send a code with `LioFormalSignInActions.email`, then
+/// `setPassword` proves the email with the code, sets the password and signs in (`password-setup`).
+@MainActor
+public struct LioPasswordSignInActions {
+    /// Whether the server lists `password` (read with the same options answer as `methods`).
+    public let listed: @MainActor () async -> Bool
+    public let signIn: @MainActor (_ email: String, _ password: String) async -> LioFormalOutcome
+    public let setPassword: @MainActor (_ request: LioFormalCodeRequest, _ code: String, _ password: String) async -> LioFormalOutcome
+
+    public init(listed: @escaping @MainActor () async -> Bool,
+                signIn: @escaping @MainActor (String, String) async -> LioFormalOutcome,
+                setPassword: @escaping @MainActor (LioFormalCodeRequest, String, String) async -> LioFormalOutcome) {
+        self.listed = listed; self.signIn = signIn; self.setPassword = setPassword
     }
 }
 

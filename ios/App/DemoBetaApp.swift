@@ -237,12 +237,16 @@ private struct DemoInviteView: View {
 
     var body: some View {
         LioInvitationView(language: language.lio, isBusy: accounts.state == .checking, notice: notice,
-                          onInvite: signIn, onRestore: restore, formal: formalActions) {
+                          onInvite: signIn, onRestore: restore, formal: formalActions,
+                          selectLanguage: { shell.selectLanguage($0 == .chinese ? .chinese : .english) }) {
             LioLanguagePicker(shell: shell)
         }
     }
 
     private var formalActions: LioFormalSignInActions? {
+        #if DEBUG
+        if SignInAMock.enabled { return SignInAMock.actions }
+        #endif
         guard LioFormalSignInFeature.enabledInBuild else { return nil }
         return formal.client(accounts: accounts, shell: shell).actions
     }
@@ -274,6 +278,40 @@ private struct DemoInviteView: View {
         }
     }
 }
+#if DEBUG
+/// Debug only (`--lio-signin-a-mock`): canned answers for design A's password pages, for screenshots and UI tests
+/// without a server. Sends nothing; never signs in.
+@MainActor
+private enum SignInAMock {
+    static var enabled: Bool { ProcessInfo.processInfo.arguments.contains("--lio-signin-a-mock") }
+
+    static let actions = LioFormalSignInActions(
+        methods: { [.apple, .google] },
+        provider: { _ in await pause(); return .failed(.unavailable) },
+        email: { email in
+            await pause()
+            return .code(LioFormalCodeRequest(challenge: "mock-challenge", link: false, email: email))
+        },
+        code: { _, _ in await pause(); return .failed(.denied) },
+        password: LioPasswordSignInActions(
+            listed: { true },
+            signIn: { _, _ in await pause(); return .failed(.passwordDenied) },
+            setPassword: { _, code, _ in
+                await pause()
+                // 000000: wrong code; 111111: the server calls the password common; 123456: "signed in" (the page
+                // shows its success state; nothing is signed in); anything else: unavailable.
+                switch code {
+                case "000000": return .failed(.denied)
+                case "111111": return .failed(.passwordRejected(.common))
+                case "123456": return .signedIn
+                default: return .failed(.unavailable)
+                }
+            }))
+
+    private static func pause() async { try? await Task.sleep(for: .milliseconds(400)) }
+}
+#endif
+
 /// Keeps one formal sign-in client per sign-in screen (it holds the Apple sheet and the Google web session while
 /// they are up). A plain reference, so creating it lazily never writes view state during a body update.
 @MainActor
