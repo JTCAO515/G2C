@@ -121,10 +121,23 @@ def test_money_defaults_follow_jt_and_the_model_count_is_ten_times_the_first(mon
         600 * CNY_SCALE, 400 * CNY_SCALE, 9000 * CNY_SCALE, 5)
 
 
+@pytest.mark.parametrize('kind,default', (('place', 12_000), ('route', 6_000), ('weather', 2_000)))
+def test_lios_own_gaode_counts_are_ten_times_the_first_and_env_overrides_them(ledger, monkeypatch, kind, default):
+    # Coordinator 12-08: lifetime counts of the HK journal (every row of the kind but the separately counted services).
+    assert LIMITS[kind] == (default, 1) and authorization_budget.call_limit(kind) == default
+    monkeypatch.setenv(M4_LIMITS_ENV, json.dumps({'lio_' + kind: 1}))
+    ledger.begin(f'lio-{kind}-1', kind, b'{}')
+    with pytest.raises(BudgetUnknown, match='M4 call allowance exhausted'):
+        ledger.begin(f'lio-{kind}-2', kind, b'{}')
+    monkeypatch.setenv(M4_LIMITS_ENV, json.dumps({'lio_' + kind: 2}))
+    ledger.begin(f'lio-{kind}-2', kind, b'{}')
+    assert authorization_budget.call_limit('fact') == 240  # public fact pages: unchanged, not configurable
+
+
 def test_the_limits_env_takes_only_known_names_with_ints_in_bounds():
     assert m4_limit_overrides('{}') == {}
     assert m4_limit_overrides('{"transit": 0, "tool_cny": 10000}') == dict(transit=0, tool_cny=10000)
-    for wrong in ('', '[]', '{', '{"bus": 1}', '{"transit": -1}', '{"transit": true}', '{"transit": 1.0}',
+    for wrong in ('', '[]', '{', '{"bus": 1}', '{"lio_fact": 1}', '{"transit": -1}', '{"transit": true}', '{"transit": 1.0}',
                   '{"transit": "5"}', '{"transit": 1000001}', '{"tool_cny": 10001}', '{"model_cny": 10001}',
                   '{"translation_cny": 10001}', '{"transit": 1, "transit": 2}', '[' * 32_000 + ']' * 32_000):
         with pytest.raises(BudgetUnknown, match='M4 limits configuration invalid'):

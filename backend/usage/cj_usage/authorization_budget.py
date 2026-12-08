@@ -23,12 +23,13 @@ from .metered_exit import BudgetUnknown
 
 # JT 2026-11-07, #495/6708986558. Keep the previous count limits and unit holds.
 # #2565 (JT 2026-12-08 via the coordinator, reminders 137): the shared model call count is ten times the old
-# 10000-13, the tool cash ¥2,000 (was ¥500), the model cash unchanged; each can be overridden in CJ_M4_LIMITS_JSON.
+# 10000-13, the tool cash ¥2,000 (was ¥500), the model cash unchanged; the coordinator 12-08 also raised Lio's own
+# lifetime Gaode counts tenfold (place 1200, route 600, weather 200 before). Each can be overridden in CJ_M4_LIMITS_JSON.
 MODEL_STOP_CNY=10000
 MODEL_TOTAL_CNY=10000
 MODEL_M1_HOLD_CNY=13
 LIMITS={'model':(10*(min(MODEL_STOP_CNY,MODEL_TOTAL_CNY)-MODEL_M1_HOLD_CNY),1),
-        'place':(1200,1),'route':(600,1),'weather':(200,1),'fact':(240,0)}
+        'place':(12000,1),'route':(6000,1),'weather':(2000,1),'fact':(240,0)}
 TOOL_STOP_CNY=10000
 TOOL_TOTAL_CNY=2000
 # Fixed point in 10^-7 CNY. Gross public prices exclude free quota, discounts
@@ -81,6 +82,7 @@ MAX_M4_CALLS=1_000_000
 M4_LIMIT_BOUNDS={
     'transit':MAX_M4_CALLS,'metro_nearby':MAX_M4_CALLS,'nearby':MAX_M4_CALLS,'hotel':MAX_M4_CALLS,
     'roadbook_amap':MAX_M4_CALLS,'model_calls':MAX_M4_CALLS,
+    'lio_place':MAX_M4_CALLS,'lio_route':MAX_M4_CALLS,'lio_weather':MAX_M4_CALLS,
     'tool_cny':TOOL_STOP_CNY,'model_cny':MODEL_STOP_CNY,'translation_cny':MODEL_STOP_CNY,
 }
 
@@ -119,6 +121,13 @@ def model_ceiling():
 
 def model_call_limit():
     return m4_limit('model_calls',LIMITS['model'][0])
+
+
+def call_limit(kind):
+    """The lifetime count of `kind` (Lio's own Gaode calls: separately counted services excluded)."""
+    if kind=='model':return model_call_limit()
+    if kind in AMAP_ENDPOINTS:return m4_limit('lio_'+kind,LIMITS[kind][0])
+    return LIMITS[kind][0]
 
 
 def unit_hold(kind):
@@ -351,7 +360,7 @@ class AuthorizationBudget:
                 # Separately authorized services (Nearby, hotel search, intercity trains)
                 # share cash, not the legacy Lio place or route allowance.
                 count-=separately_counted(db,kind)
-            if count>=(model_call_limit() if kind=='model' else LIMITS[kind][0]):
+            if count>=call_limit(kind):
                 raise BudgetUnknown('M4 call allowance exhausted')
             reserve=unit_hold(kind)
             if kind=='model':

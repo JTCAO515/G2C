@@ -21,7 +21,7 @@ from cj_api.real_services import PLACE_CHECK_OUTPUT_LIMIT, PlaceCheckQuery, Real
 from cj_place.gaode import Response
 from cj_place.https_transport import TransportResult
 from cj_place.models import Search
-from cj_usage.authorization_budget import AuthorizationBudget
+from cj_usage.authorization_budget import LIMITS, AuthorizationBudget
 from cj_usage.metered_exit import BudgetExceeded, BudgetUnknown, GuardedWireWrite
 
 NOW = datetime(2026, 11, 4, tzinfo=timezone.utc)
@@ -116,7 +116,7 @@ class Lookup(unittest.TestCase):
     def test_an_exhausted_allowance_writes_no_intent_and_sends_nothing(self):
         with self.budget.connect() as db:
             db.executemany("INSERT INTO attempt VALUES(?,'place',?,'RECEIVED','{}')",
-                           [('synthetic-place-' + str(i), '0' * 64) for i in range(1200)])
+                           [('synthetic-place-' + str(i), '0' * 64) for i in range(LIMITS['place'][0])])
         before = len(self.budget.inspect())
         with self.assertRaises(pc.LookupSkipped) as refused:
             self.invoke()
