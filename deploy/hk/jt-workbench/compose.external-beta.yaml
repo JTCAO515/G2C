@@ -1,0 +1,12 @@
+services:
+  app:
+    environment:
+      JT_WORKBENCH_BETA_SNAPSHOT_FILE: /run/jt-beta-accounts/users.json
+      JT_WORKBENCH_BETA_FRONTEND_ORIGIN: ${JT_WORKBENCH_BETA_FRONTEND_ORIGIN:-}
+    volumes:
+      - type: bind
+        source: /srv/g2c-beta/jt-workbench/beta-read
+        target: /run/jt-beta-accounts
+        read_only: true
+        bind:
+          create_host_path: false

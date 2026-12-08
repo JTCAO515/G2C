@@ -155,3 +155,20 @@ code, time { font-family: ui-monospace, monospace; }
 .operation-status { display: inline-block; background: #edf3f4; border-radius: 4px; padding: 3px 8px; }
 .operation-status.warning { background: #fae9cc; color: #74401e; }
 @media (max-width: 780px) { .operations-detail { grid-template-columns: minmax(0, 1fr); } }
+
+.beta-heading { margin-bottom: 22px; }
+.beta-heading p { margin: 0; }
+.beta-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); gap: 18px; align-items: start; }
+.beta-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+.beta-metrics div { padding: 12px 16px; background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; }
+.beta-metrics dt { font-size: 13px; color: var(--muted); }
+.beta-metrics dd { margin: 0; font: 700 26px/1.45 ui-monospace, monospace; color: var(--ink); }
+.beta-roster { padding: 0; }
+.beta-roster-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px; }
+.beta-roster-heading h2, .beta-intake h2 { font-size: 19px; margin: 0 0 5px; }
+.beta-roster-heading p, .beta-intake-note { margin: 0; font-size: 13px; }
+.beta-filter { display: flex; align-items: end; gap: 8px; }
+.beta-filter label { margin: 0; }
+.beta-intake { padding: 18px; border-top: 3px solid var(--accent); }
+.beta-intake form { margin: 14px 0; }
+@media (max-width: 880px) { .beta-layout { grid-template-columns: minmax(0, 1fr); } }

@@ -23,7 +23,7 @@ from .store import Account, AuditAction, AuditEvent, AuditResult, CaseAuditDetai
 DATABASE_VARIABLE = "JT_WORKBENCH_DATABASE_URL"
 MIGRATION_ROLE = "jt_workbench_owner"
 RUNTIME_ROLE = "jt_workbench_runtime"
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 LOCK_ID = 0x4A54574F524B
 ACCOUNT_COLUMNS = "username, role, password_salt, password_digest, enabled"
 
@@ -46,7 +46,8 @@ def _guard_role(db: Connection, role: str) -> None:
 
 def _installed_versions(db: Connection) -> list[int]:
     versions = [version for version, in db.execute("SELECT version FROM jt_workbench.schema_version ORDER BY version")]
-    for table, number in (("case_audit_version", 2), ("operations_audit_version", 3), ("password_auth_version", 4)):
+    for table, number in (("case_audit_version", 2), ("operations_audit_version", 3), ("password_auth_version", 4),
+                          ("beta_roster_audit_version", 5)):
         qualified = f"jt_workbench.{table}"
         has_extension, = db.execute("SELECT to_regclass(%s) IS NOT NULL", (qualified,)).fetchone()
         if has_extension:
