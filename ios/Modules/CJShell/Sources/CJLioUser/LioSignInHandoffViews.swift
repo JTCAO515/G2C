@@ -81,7 +81,8 @@ private struct LioSignInHandoffPage: ViewModifier {
         }
         // Fade mode: the whole page goes in 0.3 s, over Chat.
         .opacity(handoff.mode == .fade && playing ? 0 : 1)
-        .animation(handoff.mode == .fade ? .easeOut(duration: LioSignInHandoffTimeline.fade) : nil,
+        .animation(handoff.mode == .fade
+                   ? .easeOut(duration: LioSignInHandoffTimeline.fade * LioSignInHandoffDebug.slow) : nil,
                    value: playing)
         .allowsHitTesting(!playing)
         .accessibilityHidden(playing)
@@ -99,7 +100,9 @@ private struct LioSignInHandoffChat: ViewModifier {
             content.environment(\.lioHandoffFrame, handoff.time(at: context.date).map(handoff.frame(at:)))
         }
         .environment(\.lioSignInHandoff, handoff.enabled ? handoff : nil)
-        .disabled(playing)
+        // Taps do nothing while it plays (the page's overlay above takes them too), but Chat is not greyed out:
+        // `.disabled` dimmed its controls until the end and they then lit up at once.
+        .allowsHitTesting(!playing)
     }
 }
 

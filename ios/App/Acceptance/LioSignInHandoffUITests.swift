@@ -90,11 +90,11 @@ import XCTest
         let app = launch(["-lio.signin.handoff.slow", String(slow)])
         signIn(app, code: invitation)
         if reduceMotion {
-            // The 0.3 s cross-fade is a SwiftUI animation, not slowed down: the start, about halfway, and the end.
+            // The 0.3 s cross-fade, slowed down like the rest: the start, halfway, and just after the end.
             let s = moment(app) { $0.hasPrefix("success") }
             keep(app, "handoff-fade-start", at: s)
-            keep(app, "handoff-fade-mid", at: s.addingTimeInterval(0.15))
-            keep(app, "handoff-fade-end", at: s.addingTimeInterval(0.6))
+            keep(app, "handoff-fade-mid", at: s.addingTimeInterval(0.15 * slow))
+            keep(app, "handoff-fade-end", at: s.addingTimeInterval(0.35 * slow))
             XCTAssertEqual(reach(app, "done", within: 60), ["success", "done"])
         } else {
             let s = moment(app) { $0.hasPrefix("success") }

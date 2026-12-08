@@ -141,6 +141,16 @@ import Testing
         #expect(!views.contains("director.mode == .none {"), "an unconditional no-splash shortcut skips the hand-off")
     }
 
+    /// Chat takes no taps while the hand-off plays but keeps its colours: `.disabled` greyed its controls until the end,
+    /// and they lit up at once when it finished.
+    @Test func chatIsNotGreyedOutWhileItPlays() throws {
+        let views = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Sources/CJLioUser/LioSignInHandoffViews.swift"), encoding: .utf8)
+        #expect(!views.contains(".disabled(playing)"))
+        #expect(views.contains(".allowsHitTesting(!playing)"))
+    }
+
     @Test func timeline() {
         typealias T = LioSignInHandoffTimeline
         #expect(T.t0 == 0.35)
