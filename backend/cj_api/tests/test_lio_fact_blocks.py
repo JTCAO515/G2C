@@ -170,6 +170,24 @@ class Travel(unittest.TestCase):
             ("I'm taking the cross-border high-speed train from Shenzhen to Hong Kong with two large suitcases. Can I check them in?",
              'en', 'travel.rail-luggage'),
             ('从广州南坐高铁去香港西九龙，大件行李能不能托运', 'zh', 'travel.rail-luggage'),
+            # Lab 12-08: leaving and coming back, asked without a number of days.
+            ('过境免签期间出境去澳门，再入境还能用免签吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签入境后去香港，回来是重新算吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Can I re-enter mainland China on visa-free transit after a trip to Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('On visa-free transit, if I pop over to Macau and come back, does it reset?', 'en', 'travel.visa-free-stay-periods'),
+            # Opus review of #2525: the clock named the other way round, reset / restart / border run.
+            ('从澳门回来还能免签吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('香港算第三地吗？过境免签', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签30天快到了，去趟香港再进来能续上吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Does the 30-day visa-free clock restart if I go to Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('Can I do a border run to Hong Kong to reset my visa free days?', 'en', 'travel.visa-free-stay-periods'),
+            ('Does Hong Kong count as a third country for visa-free transit?', 'en', 'travel.visa-free-stay-periods'),
+            ('过境免签，香港算不算第三地', 'zh', 'travel.visa-free-stay-periods'),
+            ('出去一趟再回来免签时间重置吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签入境后去香港再重新入境可以吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Can I re-enter China without a visa after Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('If I go to Macau, does the visa-free period start over?', 'en', 'travel.visa-free-stay-periods'),
+            ('Is Hong Kong a third country for the 240 transit?', 'en', 'travel.visa-free-stay-periods'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
@@ -196,7 +214,16 @@ class Travel(unittest.TestCase):
                                  # one sentence about a train and the next about luggage; duty-free (免税) is not a tax refund
                                  ('I took the train yesterday. My luggage was lost at the hotel.', 'en'),
                                  ('Can I get a refund for my train ticket at the airport?', 'en'), ('海南免税店怎么买', 'zh'),
-                                 ('Which hotel should I stay in for 3 days in Beijing?', 'en')):
+                                 ('Which hotel should I stay in for 3 days in Beijing?', 'en'),
+                                 ('Which metro card is best for public transit?', 'en'), ('我想办签证再入境', 'zh'),
+                                 ('过境的时候行李要不要重新托运', 'zh'),
+                                 ('Do I need to re-enter my passport number in the app?', 'en'),
+                                 ('我从北京过境去第三国，机场怎么转机', 'zh'),
+                                 ('I came visa-free; how do I reset my Alipay password?', 'en'),
+                                 ('Re-entry permit for my residence card, and is Japan visa-free?', 'en'),
+                                 ('我回来再问你免签的事', 'zh'), ('玩完回来，免签城市推荐哪些？', 'zh'), ('回来的时候免签通道在哪', 'zh'),
+                                 ('我想第三地免签政策哪里查', 'zh'), ('免签入境后打车软件要重置吗', 'zh'),
+                                 ('third country passport holders visa-free list?', 'en')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 

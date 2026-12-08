@@ -57,7 +57,18 @@ _TRAVEL_WORDS = (
         r'|(?:停留|待|呆).{0,8}(?:多久|几天|多少天).{0,15}免签|240\s*小时|30\s*天免签'
         r'|visa[- ]free.{0,50}(?:how long|how many days|stay|combine|add up|back[- ]to[- ]back|extend|overstay)'
         r'|(?:how long|how many days).{0,50}visa[- ]free|\b240[- ]hours?\b'
-        r'|\b\d+\s*days?\b[^.?!]{0,40}\b(?:visa[- ]free|waiver)\b|\b(?:visa[- ]free|waiver)\b[^.?!]{0,40}\b\d+\s*days?\b', re.I)),
+        r'|\b\d+\s*days?\b[^.?!]{0,40}\b(?:visa[- ]free|waiver)\b|\b(?:visa[- ]free|waiver)\b[^.?!]{0,40}\b\d+\s*days?\b'
+        # Leaving and coming back (Lab 12-08: most of the lowest-scoring questions): does the clock restart, does Hong
+        # Kong or Macao count as a third place. Not: "public transit", a visa re-entry, transit to a third country, a
+        # "回来" with no trip out, a third-country passport list, an app reset, or another sentence (password, permit).
+        r'|(?:免签|过境).{0,20}(?:再入境|再次入境|重新入境|重新(?:算|计算|起算)|接着算)'
+        r'|免签.{0,20}(?:第三地|第三国|原地往返)|(?:算不算|是不是|是否|算)第三(?:地|国).{0,12}免签'
+        r'|免签.{0,12}(?:天数|时间|期|天).{0,16}(?:重置|续上)'
+        r'|(?:港|澳|出境|出去).{0,10}(?:再入境|再进来|回来)[^。？！?!]{0,8}免签|(?:再入境|再次入境|再进来|重新入境)[^。？！?!]{0,8}免签'
+        r'|visa[- ]free[^.?!;]{0,60}(?:re-?ent(?:er|ry)(?! permit)|reset|restart|start over|come back)'
+        r'|(?:re-?ent(?:er|ry)(?! permit)|border run|come back into China)[^.?!;]{0,60}visa[- ]free'
+        r'|re-?ent(?:er|ry)(?! permit)[^.?!;]{0,40}without a visa|\bcounts? as an? third (?:country|region)'
+        r'|\ba third (?:country|region)\b[^.?!;]{0,40}(?:visa[- ]free|transit|\b240\b|\b144\b)', re.I)),
 )
 
 
