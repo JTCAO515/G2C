@@ -82,7 +82,9 @@ def test_wrapper_sends_the_program_on_stdin_and_only_plain_words_on_the_command_
 
     monkeypatch.setitem(HK['main'].__globals__, 'subprocess', Fake)
     assert HK['main'](['open', 'cj_signin_worker']) == 0
-    assert seen['argv'][-4:] == ['python3', '-', 'open', 'cj_signin_worker']
+    # -E: no PYTHON* environment (PYTHONOPTIMIZE would drop every assert guard); the program also checks __debug__.
+    assert seen['argv'][-5:] == ['python3', '-E', '-', 'open', 'cj_signin_worker']
+    assert "if not __debug__:raise SystemExit" in seen['input'].decode()
     assert seen['input'].startswith(b'TOOL_SOURCE=')
 
 
@@ -332,3 +334,76 @@ def test_readback_reports_in_flight_work_for_pool_building():
     for query in ('FROM public.cj_message_delivery WHERE NOT acknowledged',
                   "FROM public.cj_run_record WHERE status IN ('queued','running')"):
         assert query in source and query in Path(assembly_profiles.__file__).read_text()
+
+
+class OpenDB:
+    """Enough of a psycopg connection for open_login's own path (#2554 review P3-1)."""
+
+    def __init__(self):
+        self.statements = []
+        outer = self
+
+        class Conn:
+            @staticmethod
+            def encrypt_password(password, role, method):
+                assert method == b'scram-sha-256'
+                return b'SCRAM-SHA-256$4096:verifier'
+
+        class Tx:
+            def __enter__(self):
+                outer.statements.append('BEGIN')
+
+            def __exit__(self, *exc):
+                outer.statements.append('COMMIT' if exc[0] is None else 'ROLLBACK')
+                return False
+        self.pgconn = Conn()
+        self.transaction = Tx
+
+    def execute(self, query, params=None):
+        self.statements.append(query if isinstance(query, str) else repr(query))
+        return Rows([])
+
+
+@pytest.mark.parametrize('wrong_logs_in', (False, True))
+def test_open_logs_in_with_the_password_and_never_with_a_wrong_one(wrong_logs_in, monkeypatch):
+    import psycopg
+    db, closed, logins = OpenDB(), [], []
+    state = {'login': False}
+    monkeypatch.setattr(tool, '_gated', lambda db_, role: state['login'])
+    monkeypatch.setattr(tool, 'hba', lambda db_: dict(errors=0, local_reject_rule=9, rules={'cj_signin_worker': [
+        dict(type='local', database=['postgres'], users=['cj_signin_worker'], method='scram-sha-256', before_reject=True)]}))
+
+    def login(db_, role, password):
+        logins.append(password == GOOD)
+        if password != GOOD and not wrong_logs_in:
+            raise psycopg.OperationalError('password authentication failed')
+        return (role, role)
+    monkeypatch.setattr(tool, '_login_as', login)
+    monkeypatch.setattr(tool, 'close_login', lambda db_, role: closed.append(role))
+    original = db.execute
+
+    def execute(query, params=None):
+        if 'ALTER ROLE' in repr(query):
+            state['login'] = True
+        return original(query, params)
+    db.execute = execute
+    if wrong_logs_in:
+        with pytest.raises(RuntimeError, match='NOLOGIN again'):
+            tool.open_login(db, 'cj_signin_worker', GOOD)
+        assert closed == ['cj_signin_worker']
+    else:
+        assert tool.open_login(db, 'cj_signin_worker', GOOD) == dict(role='cj_signin_worker', login=True, login_checked=True)
+        assert closed == []
+    assert logins == [True, False]  # the real password first, then a fresh wrong one
+    sets = [s for s in db.statements if s.startswith('SET LOCAL')]
+    assert len(sets) == 5 and db.statements.index('BEGIN') < db.statements.index(sets[0])
+    assert GOOD not in ''.join(db.statements)
+
+
+def test_close_removes_a_line_written_with_spaces_and_reports_a_failure():
+    source = HK['program']('close')
+    close = source.split("if mode=='close':", 1)[1].split('# open', 1)[0]
+    assert "l.split(b'=',1)[0].strip()!=name.encode()" in close
+    assert 'except BaseException as error:' in close and 'finish(1)' in close
+    readback = HK['program']('readback')
+    assert "leftover=sorted(p.name for p in R.glob('.worker.env.signin*'))" in readback
