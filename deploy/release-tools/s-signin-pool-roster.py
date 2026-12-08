@@ -301,7 +301,7 @@ if MAIN:
             if f in changed:replace(f,new[f],files[f])
         report.update(ok=True,after={f:digest(new[f]) for f in PATHS},
                       next={'add':'operator container, per subject: demo_accounts pool <subject> --expires-at <RFC3339>, then insert <subject>',
-                            'readd':'operator container, per subject: inspect <subject>; pool and insert only what it is missing',
+                            'readd':'operator container, per subject (runbook orphan step): inspect first; insert where pool ran, pool then insert where it never ran',
                             'restore':'start worker, then api'}[mode])
     except BaseException as error:
         report.update(ok=False,error=type(error).__name__+': '+(str(error)[:200] if isinstance(error,AssertionError) else ''))
