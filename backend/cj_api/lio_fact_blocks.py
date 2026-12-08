@@ -67,7 +67,8 @@ _TRAVEL_WORDS = (
         r'|(?:港|澳|出境|出去).{0,10}(?:再入境|再进来|回来)[^。？！?!]{0,8}免签|(?:再入境|再次入境|再进来|重新入境)[^。？！?!]{0,8}免签'
         r'|visa[- ]free[^.?!;]{0,60}(?:re-?ent(?:er|ry)(?! permit)|reset|restart|start over|come back)'
         r'|(?:re-?ent(?:er|ry)(?! permit)|border run|come back into China)[^.?!;]{0,60}visa[- ]free'
-        r'|re-?ent(?:er|ry)(?! permit)[^.?!;]{0,40}without a visa|\bcounts? as an? third (?:country|region)', re.I)),
+        r'|re-?ent(?:er|ry)(?! permit)[^.?!;]{0,40}without a visa|\bcounts? as an? third (?:country|region)'
+        r'|\ba third (?:country|region)\b[^.?!;]{0,40}(?:visa[- ]free|transit|\b240\b|\b144\b)', re.I)),
 )
 
 

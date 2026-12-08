@@ -63,7 +63,10 @@ class SafetyLines(unittest.TestCase):
                          'Is anaphylaxis common with Sichuan food?', 'How do I say anaphylaxis in Chinese?',
                          'I am anaphylactic to peanuts, which dishes are safe?', '过敏性休克用中文怎么说',
                          '我对花生会过敏性休克，怎么跟服务员说', '我对海鲜过敏，严重会喘不上气，去餐厅怎么沟通',
-                         "If I eat peanuts I can't breathe, how do I explain this to a waiter?"):
+                         "If I eat peanuts I can't breathe, how do I explain this to a waiter?",
+                         # third review: a swollen face from cosmetics, pollen, hay fever or the dentist
+                         '化妆品过敏脸肿了怎么办', '我对花粉过敏，脸有点肿', 'My face is swollen from hay fever allergies',
+                         '牙疼脸肿了，嘴也肿', 'this is nuts, my face is swollen after the dentist'):
             with self.subTest(question=question):
                 self.assertNotIn('emergency', matched(question))
         for question, locale in (('我朋友吃了花生喉咙肿，喘不上气', 'zh'), ('我老婆过敏了呼吸困难', 'zh'),
@@ -83,7 +86,12 @@ class SafetyLines(unittest.TestCase):
                                  ("What should I do if my friend ate peanuts and can't breathe?", 'en'),
                                  ('my throat is closing up after eating shrimp', 'en'),
                                  ("my friend's throat is swelling and she can't breathe", 'en'),
-                                 ('she ate peanuts and her lips are swelling', 'en'), ('her throat is tight after eating peanuts', 'en')):
+                                 ('she ate peanuts and her lips are swelling', 'en'), ('her throat is tight after eating peanuts', 'en'),
+                                 # third review: happening now in Chinese, with a question about danger, the doctor or words
+                                 ('吃了花生喉咙肿，喘不上气，会死吗', 'zh'), ('孩子吃了鸡蛋脸肿了，喘不过气，会有危险吗', 'zh'),
+                                 ('吃了虾喘不上气，怎么跟120说地址', 'zh'), ('我老公吃了海鲜嘴唇肿了，怎么跟医生说', 'zh'),
+                                 ('吃了虾喉咙肿了，要不要叫服务员', 'zh'), ('他被蜜蜂蛰了喉咙肿，用英语怎么说', 'zh'),
+                                 ('我对虾过敏，喉咙肿了，要带什么药', 'zh')):
             with self.subTest(question=question):
                 self.assertIn('emergency', matched(question))
                 self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))

@@ -187,6 +187,7 @@ class Travel(unittest.TestCase):
             ('免签入境后去香港再重新入境可以吗', 'zh', 'travel.visa-free-stay-periods'),
             ('Can I re-enter China without a visa after Macau?', 'en', 'travel.visa-free-stay-periods'),
             ('If I go to Macau, does the visa-free period start over?', 'en', 'travel.visa-free-stay-periods'),
+            ('Is Hong Kong a third country for the 240 transit?', 'en', 'travel.visa-free-stay-periods'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
