@@ -109,6 +109,43 @@ def test_restore_lines_give_back_the_files_byte_for_byte():
     assert HOST['restored'](after, json.loads(json.dumps(saved))) == before  # saved.json round trip
 
 
+def test_readd_after_restore_writes_what_the_add_wrote_and_restores_again():
+    before = files(spaced=True)
+    after = HOST['add'](before, NEW)
+    back = HOST['restored'](after, HOST['changed_lines'](before, after))
+    assert back == before
+    saved = json.loads(json.dumps(dict(subjects=NEW)))  # saved.json of that add
+    again = HOST['add'](back, HOST['readd_subjects'](saved))
+    assert again == after
+    assert HOST['restored'](again, HOST['changed_lines'](back, again)) == before
+    with pytest.raises(AssertionError, match='bad new subjects'):  # not taken out yet: refused, nothing doubled
+        HOST['add'](after, HOST['readd_subjects'](saved))
+
+
+@pytest.mark.parametrize('saved', ({}, [], dict(subjects=[]), dict(subjects='m4-synthetic-demo-newsubject01'),
+                                   dict(subjects=[NEW[0], NEW[0]]), dict(subjects=['m4-synthetic-660-0123456789ab-zh']),
+                                   dict(subjects=['m4-synthetic-demo-%012d' % i for i in range(51)])))
+def test_readd_takes_only_a_valid_subject_list(saved):
+    with pytest.raises(AssertionError, match='no valid subject list'):
+        HOST['readd_subjects'](saved)
+
+
+def test_readd_mode_uses_a_new_add_probe_that_restore_takes_back():
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    assert "mode in('restore','readd')" in main and "again=readd_subjects(json.loads((A/'saved.json').read_text()))" in main
+    assert "if mode in('add','readd'):" in main and "B=R/'probes'/('roster-add-'+stamp" in main
+    assert "subjects=fresh(existing,int(arg)) if mode=='add' else again" in main
+
+
+def test_add_refuses_a_subject_left_in_a_memory_roster():
+    f = files()
+    stray = NEW[0]
+    f['api'] = f['api'].replace(json.dumps(PAIR + DEMO, separators=(',', ':')).encode(),
+                                json.dumps(PAIR + DEMO + [stray], separators=(',', ':')).encode())
+    with pytest.raises(AssertionError, match='already in a memory roster'):
+        HOST['add'](f, [stray])
+
+
 def test_add_only_adds():
     with pytest.raises(AssertionError, match='bad new subjects'):
         HOST['add'](files(), [DEMO[0]])
@@ -192,7 +229,7 @@ def test_writes_only_with_services_stopped_under_the_shared_lock_after_the_loade
 
 @pytest.mark.parametrize('argv', ([], ['add'], ['add', '0'], ['add', '51'], ['add', 'x'], ['show', 'x'],
                                   ['restore'], ['restore', '../x'], ['restore', 'roster-add-20261208T190000Z'],
-                                  ['remove', '1']))
+                                  ['readd'], ['readd', '../x'], ['readd', '2'], ['remove', '1']))
 def test_wrapper_refuses_anything_but_its_modes(argv, monkeypatch):
     monkeypatch.setitem(TOOL['main'].__globals__, 'subprocess', None)
     assert TOOL['main'](argv) == 2
@@ -213,6 +250,8 @@ def test_wrapper_sends_the_program_on_stdin(monkeypatch):
     assert TOOL['main'](['restore', 'roster-add-20261208T193000Z-4242']) == 0
     assert seen['argv'][-5:] == ['python3', '-E', '-', 'restore', 'roster-add-20261208T193000Z-4242']
     assert seen['input'] == TOOL['HOST'].encode()
+    assert TOOL['main'](['readd', 'roster-add-20261208T193000Z-4242']) == 0
+    assert seen['argv'][-2:] == ['readd', 'roster-add-20261208T193000Z-4242']
 
 
 def test_rosters_follow_the_configuration_names():

@@ -28,6 +28,10 @@ usage: s-signin-pool-roster.py show            read-only: per file sha256 and ro
                                                its report gave, roster-add-<UTC stamp>-<pid>): only while every file
                                                is still exactly what that `add` wrote; result must equal its
                                                `before` sha256; same offline loader check; API and worker stopped
+       s-signin-pool-roster.py readd PROBE     appends again the subjects of an earlier `add` (its probe name) that a
+                                               `restore` took out, e.g. pool subjects already in the database: none
+                                               may be in any roster now; otherwise exactly `add` (same template,
+                                               checks, report and a new roster-add-... probe that `restore` takes back)
 
 Each write: the lock of s-worker-flag.sh / s-signin-flag.py / s-signin-hk.py (probes/common-flag.lock); refused
 while the backup runs; files replaced atomically with their owner and mode; on any failure every file that holds
@@ -137,6 +141,8 @@ def add(files,new):
     tk=one_of(api,TYPED);typed=policy_decode(tk,value(api,tk))
     rk=one_of(worker,RUN);run=policy_decode(rk,value(worker,rk))
     message=json.loads(value(api,MESSAGE))
+    assert not set(new)&(set(message)|set(typed['collection']['profiles'])|set(run['selections'])),\
+        'a new subject is already in a memory roster; nothing written'
     for s in new:
         typed['collection']['profiles'][s]=t['profile'];typed['travel_contexts'][s]=t['travel']
         run['collection']['collection']['profiles'][s]=t['run_profile'];run['collection']['travel_contexts'][s]=t['run_travel']
@@ -166,6 +172,12 @@ def changed_lines(before,after):
         for k in KEYS[f]:
             if find(before[f],k) is not None and value(before[f],k)!=value(after[f],k):out.setdefault(f,{})[k]=value(before[f],k)
     return out
+def readd_subjects(saved):
+    """The subjects of an earlier `add` (its saved.json), checked, for `readd`."""
+    s=saved.get('subjects') if isinstance(saved,dict) else None
+    assert type(s) is list and 1<=len(s)<=MAX_BATCH and all(type(x) is str and DEMO_RE.fullmatch(x) for x in s) \
+        and len(set(s))==len(s),'that probe holds no valid subject list; nothing written'
+    return s
 def restored(current,saved):
     out=dict(current)
     for f,keys in saved.items():
@@ -178,7 +190,7 @@ if MAIN:
     API_C='g2c-beta-api-1';WORKER_C='g2c-beta-worker-1';OWNER=(10001,10001)
     mode=sys.argv[1];arg=sys.argv[2] if len(sys.argv)>2 else None
     assert (mode=='show' and arg is None) or (mode=='add' and re.fullmatch(r'[0-9]{1,2}',arg or '')) \
-        or (mode=='restore' and re.fullmatch(r'roster-add-[0-9]{8}T[0-9]{6}Z-[0-9]{1,7}',arg or '')),'bad argument'
+        or (mode in('restore','readd') and re.fullmatch(r'roster-add-[0-9]{8}T[0-9]{6}Z-[0-9]{1,7}',arg or '')),'bad argument'
     def sh(argv,timeout=120):
         r=subprocess.run(argv,cwd=str(R),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=timeout)
         return r.returncode,r.stdout
@@ -241,7 +253,10 @@ if MAIN:
     assert not running(API_C) and not running(WORKER_C),'api and worker must be stopped (step 1b window); nothing written'
     signal.signal(signal.SIGHUP,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    if mode=='add':
+    if mode=='readd':
+        A=R/'probes'/arg;assert A.is_dir() and (A/'saved.json').is_file(),'no such add probe'
+        again=readd_subjects(json.loads((A/'saved.json').read_text()))
+    if mode in('add','readd'):   # a readd is an add of known subjects: same probe kind, so `restore` takes it back
         B=R/'probes'/('roster-add-'+stamp+'-'+str(os.getpid()));B.mkdir(mode=0o700)
     else:
         B=R/'probes'/arg;assert B.is_dir() and (B/'saved.json').is_file(),'no such add probe'
@@ -254,13 +269,15 @@ if MAIN:
         print(json.dumps(report,sort_keys=True),flush=True);sys.exit(code)
     new=None;cand={}
     try:
-        if mode=='add':
+        if mode in('add','readd'):
             existing=set(json.loads(value(files['common'],SUBJECTS)))
-            subjects=fresh(existing,int(arg))
+            subjects=fresh(existing,int(arg)) if mode=='add' else again
+            if mode=='readd':report.update(readd_of=arg)
             new=add(files,subjects)
             saved=changed_lines(files,new)
             with open(str(B/'saved.json'),'x') as h:json.dump(dict(saved=saved,after={f:digest(b) for f,b in new.items()},
-                                                                  before=report['before'],subjects=subjects),h)
+                                                                  before=report['before'],subjects=subjects,
+                                                                  readd_of=arg if mode=='readd' else None),h)
             os.chmod(str(B/'saved.json'),0o600)
             report.update(subjects=subjects,sizes_before=sizes(files),sizes_after=sizes(new))
         else:
@@ -283,7 +300,9 @@ if MAIN:
         for f in ('worker','api','common'):
             if f in changed:replace(f,new[f],files[f])
         report.update(ok=True,after={f:digest(new[f]) for f in PATHS},
-                      next='operator container, per subject: demo_accounts pool <subject> --expires-at <RFC3339>, then insert <subject>' if mode=='add' else 'start worker, then api')
+                      next={'add':'operator container, per subject: demo_accounts pool <subject> --expires-at <RFC3339>, then insert <subject>',
+                            'readd':'operator container, per subject: inspect <subject>; pool and insert only what it is missing',
+                            'restore':'start worker, then api'}[mode])
     except BaseException as error:
         report.update(ok=False,error=type(error).__name__+': '+(str(error)[:200] if isinstance(error,AssertionError) else ''))
         if new is not None:
@@ -304,7 +323,7 @@ if MAIN:
 def main(argv):
     ok = (argv == ['show'] or (len(argv) == 2 and argv[0] == 'add' and re.fullmatch(r'[0-9]{1,2}', argv[1])
                                 and 1 <= int(argv[1]) <= MAX_BATCH)
-          or (len(argv) == 2 and argv[0] == 'restore' and PROBE.fullmatch(argv[1])))
+          or (len(argv) == 2 and argv[0] in ('restore', 'readd') and PROBE.fullmatch(argv[1])))
     if not ok:
         print(__doc__.split('usage:', 1)[1].split('Each write', 1)[0], file=sys.stderr)
         return 2
