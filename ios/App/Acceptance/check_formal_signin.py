@@ -556,8 +556,8 @@ def generate(output, endpoint, report):
     needle = 'let session = URLSession(configuration: configuration, delegate: AccountSignInRedirectBlocker(), delegateQueue: nil)'
     assert client.count(needle) == 1
     client = client.replace(needle, 'configuration.protocolClasses = [FormalSignInFixtureHTTP.self]\n        ' + needle)
-    assert client.count('static let googleClientID = ""') == 1
-    client = client.replace('static let googleClientID = ""', f'static let googleClientID = "{GOOGLE_CLIENT}"')
+    # The synthetic Google client ID goes into the generated Info.plist below (G2CGoogleIOSClientID).
+    assert client.count('forInfoDictionaryKey: "G2CGoogleIOSClientID"') == 1
     apple = re.search(r'    private func appleToken\(_ nonce: AccountSignIn.Nonce\) async throws -> String \{\n.*?\n    \}\n',
                       client, re.S)
     assert apple and 'ASAuthorizationAppleIDProvider().createRequest()' in apple[0]
@@ -621,7 +621,7 @@ extension DevelopmentAccountRoot {
     info = output / 'FormalSignIn.Info.plist'
     values = plistlib.loads((ROOT / 'ios/App/Info.plist').read_bytes())
     values.update(G2CDemoBeta=True, G2CB691LocalFixture=True, G2CNewSignInScreenEnabled='YES',
-                  G2CFormalSignInEnabled='YES')
+                  G2CFormalSignInEnabled='YES', G2CGoogleIOSClientID=GOOGLE_CLIENT)
     info.write_bytes(plistlib.dumps(values))
     text = text.replace(json.dumps(str(ROOT / 'ios/App/Info.plist')), json.dumps(str(info)))
     entitlements = output / 'FormalSignIn.entitlements'
