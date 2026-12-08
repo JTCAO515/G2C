@@ -291,7 +291,18 @@ def main(config):
         conn.execute("UPDATE cj_signin_challenge SET created_at=clock_timestamp()-interval '25 hours 5 minutes',"
                      "expires_at=clock_timestamp()-interval '25 hours' WHERE challenge_id=%s", (code,))
         conn.execute('ALTER TABLE cj_signin_challenge ENABLE TRIGGER cj_signin_challenge_guard')
-    assert purge_expired(cleanup) == (1, 0)
+
+    def refuse_release(cursor):
+        assert cursor.execute('SELECT current_user').fetchone() == ('cj_local_cleanup',)
+        raise ValueError('release check failed')
+
+    try:
+        purge_expired(cleanup, before_transaction=refuse_release)
+    except ValueError as error:
+        assert str(error) == 'release check failed'
+    else:
+        raise AssertionError('retention ran despite a failed release check')
+    assert purge_expired(cleanup) == (1, 0)  # The failed guard did not delete the expired challenge.
     with owner() as conn:
         assert conn.execute('SELECT challenge_id FROM cj_signin_challenge').fetchall() == [(nonce,)]
     print('PASS retention: challenges deleted 24 hours after expiry, revocation rows once done; nothing younger')
