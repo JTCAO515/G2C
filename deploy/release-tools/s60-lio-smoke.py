@@ -186,7 +186,9 @@ def memused():
     # the model in rich.memory.used; one of them is then paused and the same row read again: its title must be gone, the
     # others stay. Only counts and booleans are printed, never an id, a title, a memory or the answer.
     # The seat's memories end as they began. A memory the seat already had active is paused for the check and resumed right
-    # after it. When the seat has no usable active memory, the slow pace memory an earlier memplan left paused is resumed
+    # after it. A usable memory is an active travel.pace one that is not health or religion: the worker gives the model only
+    # the slots its run policy selects (Hong Kong's policy, not in this repository), and travel.pace is the one M-5 reads.
+    # When the seat has no usable memory, the slow pace memory an earlier memplan left paused is resumed
     # for the plan and paused again (only when no other pace is active); without one a new one is written as memplan does
     # and left paused. Nothing is deleted. No health or religion memory is ever written; the guard keeps such memories out
     # of `used`, checked only when the seat already holds one.
@@ -213,8 +215,8 @@ def memused():
     status={item['command']['item_id']:item['status'] for item in before}
     flagged={item['command']['item_id'] for item in before if sensitive(item['command']['text'])}
     held=sum(1 for item in before if active(item) and item['command']['item_id'] in flagged)
-    usable=[item for item in before if active(item) and item['command']['item_id'] not in flagged]
     pace=[item for item in before if active(item) and item['command']['slot']=='travel.pace']
+    usable=[item for item in pace if item['command']['item_id'] not in flagged]
     seed=target=None;origin='none';touched=[];result=None;state='unchanged'
     try:
         if not usable:
@@ -239,8 +241,9 @@ def memused():
             done,answer,first=used(sent['conversation_id'],sent['message_id'])
             result=dict(completed=done,answer_chars=len(answer),used_before=len(first),
                         sensitive_in_used=('not_applicable' if held==0 else sum(1 for i in first if i in flagged)))
-            if first:
-                target=seed if seed in first else first[0]
+            plain=[i for i in first if i not in flagged]   # a health or religion memory is never the one paused
+            if plain:
+                target=seed if seed in plain else plain[0]
                 if target not in touched:touched.append(target)
                 if target!=seed:status.setdefault(target,'active')   # in `used`, so active now, even if it came after the first read
                 manage('pause',target,after)
@@ -259,7 +262,9 @@ def memused():
                         manage('resume' if want[item_id]=='active' else 'pause',item_id,after)
                 final={row['command']['item_id']:row['status'] for row in memories(after)}
                 back=all(final.get(i)==want[i] or (i==seed and origin=='created' and i not in final) for i in touched)
-                state='not_restored' if not back else 'created_then_paused' if origin=='created' and seed in final else 'restored'
+                # a write whose answer was refused or lost and that is not there now may still land later: say so
+                state=('not_restored' if not back else 'created_not_found' if origin=='created' and seed not in final
+                       else 'created_then_paused' if origin=='created' else 'restored')
             except (SmokeResult,AssertionError,KeyError,TypeError,ValueError):
                 state='unknown_check_by_hand'   # printed below: C9 checks the seat's memories by hand
         print(json.dumps(dict(kind='memused_state',seed=origin,target=('none' if target is None else 'seed' if target==seed

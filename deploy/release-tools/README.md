@@ -88,11 +88,16 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTO
   - 不写任何健康或宗教类记忆。只有 @88 原本就有这类 active 记忆时，才检查回复。检查用的是服务端的整条敏感词规则，不只是已有的那几条，所以回复里出现「礼拜天」这类词也会判 FAIL。@88 没有这类记忆时，`sensitive_absent` 记 `not_applicable`。
   - `mentions_pace` 是关键词匹配。普通规划回答里也常见「轻松」「慢慢」这类词，所以它只能说明回复没有和偏好相反，不能证明用了记忆。
   - 这是抽查，模型不一定说出依据；FAIL 记进 #2010，不触发撤回。
+  - @88 原本已有别的节奏偏好时，不覆盖，直接 FAIL。
 - **s-step68 第 4 步**（worker 读到 `CJ_LIO_MEMORY_USED=on`，镜像含 #2521）跑 `s60-lio-smoke.py $R memused`。它既是开关的读回，也是 M-3 的行为抽查。只用 @88，只跑一次。
+  - 依赖的开关（都要读到要求值）：
+    - worker：`CJ_LIO_MEMORY_USED=on`（本步打开）、`CJ_LIO_PLAN_MEMORY=on`（第 3 步，规划回复只在它打开时写 used）、`CJ_LIO_MEMORY_GUARD=on`；
+    - api：`CJ_LIO_ANSWER_RICH=on`（第 2 步，关着时 rich.1 读起来和 followups.1 一样，没有 used）；
+    - `CJ_LIO_MEMORY_CONSENT_REQUIRED` 打开时，@88 的记忆同意必须是 granted。
   - 前提：@88 在 api 的 `title_scopes` 里，也就是同时在 `CJ_BETA_DEMO_SUBJECTS_JSON` 和 typed 记忆策略的 profiles 里（#2519）。不在的话，标题恒为空，读回一定不过。
   - 怎么跑：
     1. 先读 `/v2/memories`。
-    2. @88 有可用的 active 记忆（不是健康或宗教类），就直接用。没有的话，把以前 memplan 留下、已暂停的那条 `s68-memplan-*` 节奏记忆恢复成 active；连这条也没有，就像 memplan 那样写入一条「我喜欢慢节奏的旅行」。节奏槽里已有一条健康或宗教类的 active 记忆时，什么都不动，直接 FAIL。
+    2. @88 有可用的 active 节奏记忆（`travel.pace`，不是健康或宗教类）就直接用；只认节奏槽，因为 worker 只把香港策略选定槽位的记忆交给模型，M-5 读的就是节奏。没有的话，把以前 memplan 留下、已暂停的那条 `s68-memplan-*` 节奏记忆恢复成 active；连这条也没有，就像 memplan 那样写入一条「我喜欢慢节奏的旅行」。节奏槽里已有一条健康或宗教类的 active 记忆时，什么都不动，直接 FAIL。
     3. 在 v2 问一次「帮我规划北京两天」，用 `accepts=LIO-answer-rich.1` 读这一行，数 `rich.memory.used` 里有几个标题。
     4. 暂停其中一条，优先暂停第 2 步恢复或写入的那条，然后重读同一行：这一条的标题应当消失，其余标题照旧。
     5. 收尾：每条动过的记忆都改回跑之前的状态。原本 active 的恢复，第 2 步恢复的那条重新暂停，新写入的那条保持暂停。不删除任何记忆。
@@ -102,12 +107,13 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTO
   - `seat_memory` 的取值：
     - `restored`：都回到了原状；
     - `created_then_paused`：新写入的那条已暂停，@88 多一条 disabled 的节奏记忆，和 memplan 一样；
+    - `created_not_found`：写入请求被拒，或者应答丢失，读回时没看到这一条。它可能稍后才落库，所以要人工再读一次 @88 的记忆，看到 `s68-memused-*` 是 active 就把它暂停；
     - `unchanged`；
     - `not_restored`：有一条没改回去，要人工按 `memused_state` 处理，原本 active 的就恢复，其余的就暂停；
     - `unknown_check_by_hand`：时间不够，没能读回，要人工核对。
+  - 常见情形是 @88 只有种子那一条，`used_before=1`。这时 `target_gone`、`used_after`、`others_kept` 只能说明标题不见了：暂停会让标题消失，标题因为别的原因整体消失（比如读同意状态失败）也会这样。所以这一条是抽查，不是「暂停生效」的证明。
   - PASS 条件：completed；`used_before` ≥ 1；`target_gone=true`；`used_after = used_before − 1`；`others_kept=true`；`sensitive_in_used` 为 0 或 not_applicable（@88 原本没有健康或宗教类 active 记忆时是 not_applicable）；`seat_memory` 是 restored、created_then_paused 或 unchanged。
-  - 读回不过（`used_before=0`）时，按执行单撤回 USED。其他 FAIL 记进 #2001 和 #2010。
-  - @88 原本已有别的节奏偏好时，不覆盖，直接 FAIL。
+  - 读回不过（`used_before=0`）时，先把两行原样记下，再按执行单撤回 USED，原因由 C2 查。可能的原因有四种：开关没生效；@88 的记忆同意不是 granted；节奏槽不在香港记忆策略的选定槽位里；RICH 没开。其他 FAIL 记进 #2001 和 #2010。
 - 默认会话这一页只有普通问答，`trip_receipt` 检查在这里是附带的；「回执读出已关闭」按执行单靠代码证明，`/v4/lio/trip-undos` 404、进程环境和 api 日志不在本模式里，照执行单另查。
 第十五步起另有 `s65-content-smoke.py $R idle5|idle5b|one1|badaling|badaling_city|metro|fact_palace`（@88；idle5 发 5 条基线、每条回答完再空闲 12 秒；idle5b 是同样的 5 条换个名字，供 idle5 已用过的 R 再测一次基线；one1 只发 idle5 的第一条（手机付款），完成且有回答即 PASS；badaling_city 是带「北京 / Beijing」的同一问法，不带城市的问法在第十六步修好前会重复查询失败；它按北京访客条目判定，必需护照、现场两项（现场含 on-site / onsite / in person / ticket office 等写法，不要求 badaling.cn），「长城内外」和预约 / 订票只记录不判定，出现「不能用护照」一类否定判 FAIL，条目 12-21 失效；badaling、badaling_city、metro 只在主机上做关键词判定，只输出命中项；metro 在 2026-12-10 00:00 北京时间前直接拒绝），依赖同 s63。`fact_palace`（#2435，s-step66 附节 F）中英各问一次「故宫要不要预约」：回答正文或该行 sources 的 URL 里有 `ticket.dpm.org.cn` 判 PASS，只输出 `in_answer`、`in_sources` 两个布尔和 sources 条数；它是 `CJ_LIO_FACT_BLOCKS=1` 的读回，开关关着时预期 FAIL。
 

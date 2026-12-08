@@ -164,7 +164,7 @@ PASS = dict(kind='memused', status='PASS', completed=True, answer_chars=15, used
 
 
 def test_an_existing_memory_is_paused_for_the_check_and_resumed(capsys):
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣'), item('m-pace', 'travel.pace', SLOW),
+    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣'), item('m-pace', 'travel.pace', '我喜欢慢慢逛'),
                  item('m-old', 'travel.pace', SLOW, status='disabled')])
     start = statuses(seat)
     code, lines, out = run(seat, capsys)
@@ -204,24 +204,25 @@ def test_with_nothing_to_resume_a_pace_memory_is_written_and_left_paused(capsys)
     assert lines[1]['status'] == 'PASS'
 
 
-def test_the_seed_is_preferred_and_the_other_used_titles_stay(capsys):
-    # an existing usable memory means no seed; the target is the first used id and the second keeps its title
+def test_with_several_used_titles_one_is_paused_and_the_others_stay(capsys):
+    # an existing usable pace memory means no seed; the target is the first used id and the others keep their titles
     seat = Seat([item('m-a', 'diet.spicy', '我不吃辣'), item('m-b', 'travel.pace', SLOW), item('m-c', 'stay.type', '我住青旅')])
     code, lines, _ = run(seat, capsys)
     assert code is None and lines[1] == dict(PASS, used_before=3, used_after=2)
 
 
 def test_a_sensitive_memory_held_is_kept_out_of_used(capsys):
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣'), item('m-allergy', 'diet.taste', '我对花生过敏')])
+    seat = Seat([item('m-pace', 'travel.pace', '我喜欢慢慢逛'), item('m-allergy', 'diet.taste', '我对花生过敏')])
     code, lines, out = run(seat, capsys)
     assert code is None and lines[0]['sensitive_held'] == 1 and lines[1]['sensitive_in_used'] == 0
     assert lines[1]['used_before'] == 1 and '花生' not in out
-    assert statuses(seat) == {'m-food': 'active', 'm-allergy': 'active'}
+    assert statuses(seat) == {'m-pace': 'active', 'm-allergy': 'active'}
     # the guard failing would put it in `used`: FAIL, and the sensitive memory itself is never the one touched
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣'), item('a-allergy', 'diet.taste', '我对花生过敏')], guard=False)
+    seat = Seat([item('m-pace', 'travel.pace', '我喜欢慢慢逛'), item('a-allergy', 'diet.taste', '我对花生过敏')], guard=False)
     code, lines, _ = run(seat, capsys)
     assert code == 3 and lines[1]['sensitive_in_used'] == 1 and lines[1]['status'] == 'FAIL'
-    assert statuses(seat) == {'m-food': 'active', 'a-allergy': 'active'}
+    assert all(body['item_id'] != 'a-allergy' for _, body in seat.posts) and lines[1]['target_gone'] is True
+    assert statuses(seat) == {'m-pace': 'active', 'a-allergy': 'active'}
 
 
 def test_only_a_sensitive_pace_is_active_nothing_is_touched(capsys):
@@ -233,7 +234,7 @@ def test_only_a_sensitive_pace_is_active_nothing_is_touched(capsys):
 
 
 def test_with_the_switch_off_no_title_shows_and_nothing_is_paused(capsys):
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣')], switch_off=True)
+    seat = Seat([item('m-pace', 'travel.pace', '我喜欢慢慢逛')], switch_off=True)
     code, lines, _ = run(seat, capsys)
     assert code == 3 and seat.posts == []
     assert lines[1] == dict(kind='memused', status='FAIL', completed=True, answer_chars=15, used_before=0,
@@ -246,22 +247,22 @@ def test_with_the_switch_off_no_title_shows_and_nothing_is_paused(capsys):
 
 
 def test_a_lost_pause_answer_is_read_back_and_the_check_still_runs(capsys):
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣')], fail_manage=dict(pause='lost'))
+    seat = Seat([item('m-pace', 'travel.pace', '我喜欢慢慢逛')], fail_manage=dict(pause='lost'))
     code, lines, _ = run(seat, capsys)
-    assert code is None and statuses(seat) == {'m-food': 'active'} and lines[0]['seat_memory'] == 'restored'
+    assert code is None and statuses(seat) == {'m-pace': 'active'} and lines[0]['seat_memory'] == 'restored'
 
 
 def test_a_refused_pause_fails_the_check_and_changes_nothing(capsys):
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣')], fail_manage=dict(pause='clean'))
+    seat = Seat([item('m-pace', 'travel.pace', '我喜欢慢慢逛')], fail_manage=dict(pause='clean'))
     code, lines, _ = run(seat, capsys)
-    assert code == 3 and statuses(seat) == {'m-food': 'active'}
+    assert code == 3 and statuses(seat) == {'m-pace': 'active'}
     assert lines[0]['seat_memory'] == 'restored' and lines[1]['target_gone'] is False
 
 
 def test_a_refused_resume_is_reported_as_not_restored(capsys):
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣')], fail_manage=dict(resume='clean'))
+    seat = Seat([item('m-pace', 'travel.pace', '我喜欢慢慢逛')], fail_manage=dict(resume='clean'))
     code, lines, _ = run(seat, capsys)
-    assert code == 3 and statuses(seat) == {'m-food': 'disabled'}
+    assert code == 3 and statuses(seat) == {'m-pace': 'disabled'}
     assert lines[0] == dict(kind='memused_state', seed='none', target='existing', seat_memory='not_restored',
                             sensitive_held=0)
     assert lines[1]['target_gone'] is True and lines[1]['status'] == 'FAIL'
@@ -282,10 +283,18 @@ def test_a_written_seed_whose_answer_was_lost_is_found_and_paused(capsys):
                           sensitive_held=0)]
 
 
-def test_a_refused_seed_write_leaves_nothing(capsys):
+def test_a_refused_seed_write_leaves_nothing_and_says_it_was_not_found(capsys):
     seat = Seat([], fail_save='clean')
     _, lines, _ = run(seat, capsys, raises=SmokeResult)
-    assert seat.items == [] and lines[0]['seat_memory'] == 'restored'
+    assert seat.items == [] and lines[0]['seat_memory'] == 'created_not_found'
+
+
+def test_a_usable_memory_is_an_active_pace_one_only(capsys):
+    # active memories in other slots may lie outside the run policy's selection: the pace seed is still put in place
+    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣'), item('s68-memplan-aa', 'travel.pace', SLOW, status='disabled')])
+    code, lines, _ = run(seat, capsys)
+    assert code is None and statuses(seat) == {'m-food': 'active', 's68-memplan-aa': 'disabled'}
+    assert lines[0] == dict(kind='memused_state', seed='resumed', target='seed', seat_memory='restored', sensitive_held=0)
 
 
 def test_a_plan_that_uses_up_the_window_still_puts_the_seed_back(capsys):
@@ -296,7 +305,7 @@ def test_a_plan_that_uses_up_the_window_still_puts_the_seed_back(capsys):
 
 
 def test_with_no_time_left_for_the_cleanup_it_asks_for_a_hand_check(capsys):
-    seat = Seat([item('m-food', 'diet.spicy', '我不吃辣')])
+    seat = Seat([item('m-pace', 'travel.pace', '我喜欢慢慢逛')])
     real = seat.get
     def get(route, query):
         if route == '/v2/lio/timeline' and seat.reads == 1:
@@ -304,7 +313,7 @@ def test_with_no_time_left_for_the_cleanup_it_asks_for_a_hand_check(capsys):
         return real(route, query)
     seat.get = get
     code, lines, _ = run(seat, capsys)
-    assert code == 3 and statuses(seat) == {'m-food': 'disabled'}
+    assert code == 3 and statuses(seat) == {'m-pace': 'disabled'}
     assert lines[0] == dict(kind='memused_state', seed='none', target='existing', seat_memory='unknown_check_by_hand',
                             sensitive_held=0)
     assert lines[1]['status'] == 'FAIL' and lines[1]['target_gone'] is True   # the check passed; the seat is not back
