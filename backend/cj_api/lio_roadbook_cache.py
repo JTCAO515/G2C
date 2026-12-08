@@ -15,6 +15,7 @@ import sys
 import psycopg
 from psycopg.types.json import Jsonb
 
+from .composition import CompositionUnavailable
 from .lio_roadbook import PROMPT_VERSION
 from .plugin_tools import PluginError
 
@@ -22,6 +23,9 @@ READ = 'SELECT content FROM public.cj_roadbook_place_cache WHERE place_key=%s AN
 WRITE = ('INSERT INTO public.cj_roadbook_place_cache(place_key,prompt_version,content) VALUES (%s,%s,%s) '
          'ON CONFLICT (place_key,prompt_version) DO NOTHING')
 RETENTION_DAYS = 90
+# What a runtime connection can raise besides psycopg's own errors: the pool checkout and authorization
+# (CompositionUnavailable), the release gate (ValueError) and its control files (OSError).
+UNREADABLE = (psycopg.Error, CompositionUnavailable, ValueError, OSError)
 
 
 class PgRoadbookCache:
@@ -34,7 +38,7 @@ class PgRoadbookCache:
         try:
             with self.database.connect(scope) as connection:
                 row = connection.execute(READ, (key, PROMPT_VERSION)).fetchone()
-        except psycopg.Error:
+        except UNREADABLE:
             raise PluginError(503, 'unavailable') from None
         if row is None:
             return None
@@ -46,7 +50,7 @@ class PgRoadbookCache:
         try:
             with self.database.connect(scope) as connection:
                 connection.execute(WRITE, (key, PROMPT_VERSION, Jsonb(value)))
-        except psycopg.Error:
+        except Exception:   # the content is already paid for: keep it for the caller whatever the write raised
             print('ALERT roadbook_cache_write_failed', file=sys.stderr, flush=True)
 
 

@@ -8,6 +8,7 @@ import pytest
 
 from cj_api import lio_roadbook_cache
 from cj_api.lio_roadbook import PROMPT_VERSION, MemoryRoadbookCache, cache_key
+from cj_api.composition import CompositionUnavailable
 from cj_api.lio_roadbook_cache import READ, WRITE, PgRoadbookCache
 from cj_api.plugin_tools import PluginError
 
@@ -16,6 +17,10 @@ fixtures = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(fixtures)
 ledger = fixtures.ledger
 SCOPE = 'local:fixture:alice'
+# What Hong Kong's runtime connection raises outside psycopg: pool checkout or authorization, the release gate,
+# its control files.
+RAISED = dict(pool=CompositionUnavailable('beta runtime pool checkout unavailable'),
+              release=ValueError('beta_database_not_released'), control=OSError('release.json'))
 
 
 class Database:
@@ -28,6 +33,8 @@ class Database:
     def connect(self, scope):
         if self.fail == 'connect':
             raise psycopg.OperationalError('down')
+        if self.fail in RAISED:
+            raise RAISED[self.fail]
         self.log.append(('connect', scope))
         yield self
 
@@ -58,7 +65,7 @@ def test_get_and_put_use_the_callers_own_connection_and_the_prompt_version():
     assert 'ON CONFLICT (place_key,prompt_version) DO NOTHING' in WRITE   # first write wins, no UPDATE needed
 
 
-@pytest.mark.parametrize('fail', ['connect', 'execute'])
+@pytest.mark.parametrize('fail', ['connect', 'execute', 'pool', 'release', 'control'])
 def test_an_unreadable_cache_is_unavailable_before_any_supplier_call(fail):
     with pytest.raises(PluginError) as raised:
         PgRoadbookCache(Database(fail=fail)).get('v2:poi:B000A8UIN8', scope=SCOPE)
@@ -70,7 +77,7 @@ def test_a_row_that_is_not_an_object_is_unavailable_not_shown():
         PgRoadbookCache(Database(rows={'v2:poi:X1': ['not', 'an', 'object']})).get('v2:poi:X1', scope=SCOPE)
 
 
-@pytest.mark.parametrize('fail', ['connect', 'execute'])
+@pytest.mark.parametrize('fail', ['connect', 'execute', 'pool', 'release', 'control'])
 def test_a_failed_write_keeps_the_paid_content_and_alerts(capsys, fail):
     PgRoadbookCache(Database(fail=fail)).put('v2:poi:B000A8UIN8', {'poi_id': 'B000A8UIN8'}, scope=SCOPE)
     assert capsys.readouterr().err == 'ALERT roadbook_cache_write_failed\n'
