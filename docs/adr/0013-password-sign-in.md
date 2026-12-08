@@ -159,7 +159,10 @@ JT 2026-12-08 定了两件事：登录页用 UI 线的设计 A（`coord/design-s
 
 - 第 2–8 项批准。第 4 项附带确认第 7 条两点（已写入第 7 条）；第 5 项的前置写进打开 `password` 的执行单（开关名、香港现值、要求值三栏），C9 读回 worker 峰值内存是其中一项；第 8 项要求实现 PR 写明香港当前 `CJ_FORMAL_SIGNIN_METHODS` 的值（由 C9 读回）以及这次改动在现网有没有可见影响，并告知 L2：App 的换绑流程要处理 503。
 - 第 2 项（floor 例外）附带的 L0：worker 不能降低 floor、不能改其他列、碰不到未绑定或带邀请码摘要的行、读不到其他列；香港上角色仍是 NOLOGIN。已登记在 `coord/main-freeze.md`。
-- 第 1 项（下载常见密码表）要 JT 本人点头。在那之前：不下载、不换别的来源；列表是单独的数据文件 `backend/auth/cj_auth/common_passwords.txt`，加载器和测试只用手写的小样本（文件头 `# source: sample`），香港部署见到样本就拒绝打开 `password`。JT 同意后再下载、筛出 1 万条，并在 PR 里写明来源 URL、提交 sha、许可和筛选脚本。
+- 第 1 项（下载常见密码表）要 JT 本人点头：JT 2026-12-08「同意下载」（总控转达），只限这一份文件，放新目录只当数据读，原始文件用完即删、不进仓库。
+  - 这份文件已于 2025-05-08 以「重复词表」为由从 SecLists master 删除（提交 `4ff3ff8e`），所以钉在它的最后一版：提交 `f0ab72480bfda61feaa9131f6ef2f08a0dea78d6`，文件 blob `3e24a14102e0f1e7985bdb044069090b001d89b5`（下载后 `git hash-object` 核对一致），MIT 许可（Copyright (c) 2018 Daniel Miessler，全文抄在列表文件头）。
+  - 筛选：`scripts/common_passwords_filter.py`，按原排名取 NFKC 后 8–128 个码点、无控制字符、首尾无空白、不以 `#` 开头的前 10000 条，转小写去重，写入单独的数据文件 `backend/auth/cj_auth/common_passwords.txt`。
+  - 香港部署若见到文件头 `# source: sample`（测试用样本）仍拒绝打开 `password`，作为防呆保留。
 
 ## 决定来源
 

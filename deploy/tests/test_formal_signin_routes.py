@@ -488,7 +488,7 @@ def test_full_lane_answers_at_once_and_never_slows_the_signer(pworld):
     for thread in held:thread.start()
     deadline=time.monotonic()+5
     while sum(c[0]=='password' for c in pworld.core.calls)<1 and time.monotonic()<deadline:time.sleep(0.01)
-    time.sleep(0.2)
+    time.sleep(1.0)  # the other four are accepted and holding their slots (generous on a busy machine)
     started=time.monotonic()
     assert _lane_ask(line)=={'outcome':'unavailable'}  # sixth: refused at once, not queued
     assert time.monotonic()-started<1
@@ -553,10 +553,12 @@ def test_password_command_never_echoes_the_password():
     assert formal_signin.password_command(None,None,password_body())=={'outcome':'unavailable'}
 
 
-def test_hk_refuses_password_with_the_sample_list():
+def test_hk_refuses_password_with_the_sample_list(monkeypatch):
     env=keys_env(CJ_FORMAL_SIGNIN_METHODS='email,password',CJ_DEPLOY_TARGET='hk-beta',CJ_FORMAL_SIGNIN_MAILER='directmail',
                  **DIRECTMAIL)
-    assert core.common_passwords()[0]=='sample'
+    assert core.common_passwords()[0].startswith('https://github.com/danielmiessler/SecLists/')
+    assert formal_signin.load_worker(env,connect=lambda:None).c.methods==('email','password')
+    monkeypatch.setattr(core,'common_passwords',lambda path=None:('sample',frozenset({'password'})))
     with pytest.raises(ValueError,match='approved common-password list'):
         formal_signin.load_worker(env,connect=lambda:None)
     assert formal_signin.load_worker(dict(env,CJ_FORMAL_SIGNIN_METHODS='email'),connect=lambda:None) is not None

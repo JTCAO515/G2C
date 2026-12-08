@@ -38,15 +38,17 @@ def test_nfkc_makes_equivalent_forms_one_password():
 @pytest.mark.parametrize('password,rule', (
     ('1234567', 'length'), ('x' * 129, 'length'), ('tab\there!', 'length'), ('nul\x00byte!', 'length'),
     ('password', 'common'), ('Password1', 'common'), ('12345678', 'common'),
-    ('x' * 8, None), ('x' * 128, None), ('旅行中国很开心呀', None), ('correct horse battery', None),
+    ('zq7#tw!k', None), ('x' * 128, None), ('旅行中国很开心呀', None), ('correct horse battery', None),
 ))
 def test_rules_before_any_account_lookup(password, rule):
     assert core.password_rule(core.normalize_password(password)) == rule
 
 
-def test_bundled_list_is_marked_sample_until_the_approved_one_ships():
+def test_bundled_list_is_the_approved_seclists_extract():
     source, entries = core.common_passwords()
-    assert source == 'sample' and 'password1' in entries and all(e == e.lower() for e in entries)
+    assert source.startswith('https://github.com/danielmiessler/SecLists/blob/f0ab72480bfda61feaa9131f6ef2f08a0dea78d6/')
+    assert len(entries) == 10000 and {'password1', '12345678', 'qwertyuiop'} <= entries
+    assert all(e == e.lower() and 8 <= len(e) <= 128 and not e.startswith('#') and e == e.strip() for e in entries)
 
 
 def test_list_without_source_or_entries_is_refused(tmp_path):

@@ -154,7 +154,7 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
             mailer=LogMailer()
         elif any(m in methods for m in CODE_METHODS):
             raise ValueError('formal sign-in mailer unavailable')
-    # The bundled sample list is for tests only: a deployment refuses `password` until the approved list ships.
+    # A hand-written sample list (source: sample) is for tests only: a deployment refuses `password` with it.
     if 'password' in methods and hk and core.common_passwords()[0]=='sample':
         raise ValueError('approved common-password list required')
     if connect is None:
