@@ -24,9 +24,11 @@ HOST = 'dm.ap-southeast-1.aliyuncs.com'
 URL = 'https://' + HOST + '/'
 REGION = 'ap-southeast-1'
 VERSION = '2015-11-23'
-# No digits anywhere ahead of the code: on Apple devices "Go2China" in the sender or subject was offered as the
-# one-time code (Codex real-device check, 2026-12-07). The six digits open the body; brand text follows them.
-FROM_ALIAS = 'Go to China'
+# The brand stays "Go2China" (JT, 2026-12-08). On Apple devices the "2" in it was offered as the one-time code when it
+# came first (Codex real-device check, 2026-12-07), so the subject holds no digit and the six digits open the body,
+# ahead of any brand text. The sender name still shows the "2"; JT's real-device check covers that the keyboard offers
+# the six-digit code, not "2".
+FROM_ALIAS = 'Go2China'
 MAX_RESPONSE = 16 * 1024
 # A link code is mailed on the signer request path (the API waits at most 15 s for the single-threaded signer), so
 # every phase is short and one overall deadline covers the whole send, DNS included (review P2).

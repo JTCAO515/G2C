@@ -61,13 +61,14 @@ def mailer(recorder):
 
 @pytest.mark.parametrize('language', ('en', 'zh'))
 def test_the_code_is_the_first_number_a_reader_or_device_sees(language):
-    # Apple's one-time-code detection took digits from the brand name; nothing ahead of the code may hold a digit.
+    # Apple's one-time-code detection took the "2" in the brand: the subject holds no digit and the body opens with the
+    # code. The sender name is the brand itself (Go2China); its "2" is checked on a real device, not here.
     recorder = Recorder()
     mailer(recorder).send_code(EMAIL, CODE, language)
     params = recorder.params()
     body = params['TextBody']
     assert body.startswith(directmail.BODIES[language].split('{code}')[0] + CODE + '\n')
-    assert re.search(r'\d', params['FromAlias'] + params['Subject']) is None
+    assert params['FromAlias'] == 'Go2China' and re.search(r'\d', params['Subject']) is None
     assert re.findall(r'\d+', body)[0] == CODE and CODE not in params['Subject']
 
 
@@ -110,7 +111,7 @@ def test_one_signed_single_send_mail_to_singapore(language, subject, line):
     assert params['Action'] == 'SingleSendMail' and params['Version'] == '2015-11-23'
     assert params['RegionId'] == 'ap-southeast-1' and params['Format'] == 'JSON'
     assert params['AccountName'] == SENDER and params['AddressType'] == '1' and params['ReplyToAddress'] == 'false'
-    assert params['ToAddress'] == EMAIL and params['FromAlias'] == 'Go to China'
+    assert params['ToAddress'] == EMAIL and params['FromAlias'] == 'Go2China'
     assert params['Subject'] == subject and line in params['TextBody'] and CODE in params['TextBody']
     assert '10' in params['TextBody']  # the code's validity is stated
     assert params['AccessKeyId'] == KEY_ID and params['SignatureMethod'] == 'HMAC-SHA1'
