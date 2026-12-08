@@ -180,6 +180,96 @@ def memplan():
     print(json.dumps(dict(kind='memplan',status='PASS' if ok else 'FAIL',**(result or {}),sensitive_absent=check)),flush=True)
     if not ok:raise SystemExit(3)
 
+def memused():
+    # s-step68 step 4 (worker CJ_LIO_MEMORY_USED=on), its readback and C2's M-3 spot check at once, on @88. An undated v2
+    # plan (a discussion reply: never saved) whose row, read with LIO-answer-rich.1, must name the memories the server gave
+    # the model in rich.memory.used; one of them is then paused and the same row read again: its title must be gone, the
+    # others stay. Only counts and booleans are printed, never an id, a title, a memory or the answer.
+    # The seat's memories end as they began. A memory the seat already had active is paused for the check and resumed right
+    # after it. When the seat has no usable active memory, the slow pace memory an earlier memplan left paused is resumed
+    # for the plan and paused again (only when no other pace is active); without one a new one is written as memplan does
+    # and left paused. Nothing is deleted. No health or religion memory is ever written; the guard keeps such memories out
+    # of `used`, checked only when the seat already holds one.
+    RICH='LIO-answer-rich.1'
+    from cj_api.lio_memory_preferences import sensitive   # PROGRAM runs in the worker container: the server's own rule
+    def active(item):return item['status']=='active'
+    def manage(operation,item_id,read):
+        # Pause or resume one memory at its current version; an UNKNOWN answer may still have landed: callers read back.
+        (item,)=[row for row in memories(read) if row['command']['item_id']==item_id]
+        try:
+            late('/v2/memory-management-actions',dict(version='MEMORY-management.2',action_id='s68-memused-'+uuid4().hex,
+                operation=operation,item_id=item_id,expected_version=item['version'],
+                expected_source_version=item['command']['source_version']))
+        except SmokeResult:
+            pass
+    def after(route,query):return late(route,query=query)
+    def used(conversation,message):
+        # (completed, answer, the row's rich.memory.used item ids) on the v2 timeline read with rich.1
+        page=get('/v2/lio/timeline',dict(conversation_id=conversation,accepts=RICH))
+        (row,)=[r for r in page['messages'] if r['message_id']==message]
+        rows=((row.get('rich') or {}).get('memory') or {}).get('used') or []
+        return row['status']=='completed',row.get('answer') or '',[r['item_id'] for r in rows]
+    before=memories()
+    status={item['command']['item_id']:item['status'] for item in before}
+    flagged={item['command']['item_id'] for item in before if sensitive(item['command']['text'])}
+    held=sum(1 for item in before if active(item) and item['command']['item_id'] in flagged)
+    usable=[item for item in before if active(item) and item['command']['item_id'] not in flagged]
+    pace=[item for item in before if active(item) and item['command']['slot']=='travel.pace']
+    seed=target=None;origin='none';touched=[];result=None;state='unchanged'
+    try:
+        if not usable:
+            if pace:   # an active pace that is health or religion: never touched, never added to
+                origin='slot_holds_another_pace'
+            else:
+                left_paused=sorted(item['command']['item_id'] for item in before if item['status']=='disabled'
+                                   and item['command']['slot']=='travel.pace' and item['command']['item_id'].startswith('s68-memplan-'))
+                if left_paused:
+                    origin='resumed';seed=left_paused[-1];touched.append(seed)
+                    manage('resume',seed,get)
+                else:
+                    origin='created';seed='s68-memused-'+uuid4().hex;touched.append(seed)
+                    post('/v2/memories',dict(version='MEMORY-manual.2',operation_id=str(uuid4()),item_id=seed,subject='self',
+                        slot='travel.pace',kind='preference',text='我喜欢慢节奏的旅行',extent='long_term',
+                        occurred_at='date unknown',context=None))
+                if [row['status'] for row in memories() if row['command']['item_id']==seed]!=['active']:
+                    raise AssertionError('the seed memory is not active')
+        if origin!='slot_holds_another_pace':
+            sent=send('帮我规划北京两天',None)
+            settle(sent['conversation_id'],sent['message_id'])
+            done,answer,first=used(sent['conversation_id'],sent['message_id'])
+            result=dict(completed=done,answer_chars=len(answer),used_before=len(first),
+                        sensitive_in_used=('not_applicable' if held==0 else sum(1 for i in first if i in flagged)))
+            if first:
+                target=seed if seed in first else first[0]
+                if target not in touched:touched.append(target)
+                if target!=seed:status.setdefault(target,'active')   # in `used`, so active now, even if it came after the first read
+                manage('pause',target,after)
+                _,_,second=used(sent['conversation_id'],sent['message_id'])
+                result.update(target_gone=target not in second,used_after=len(second),
+                              others_kept=[i for i in first if i!=target]==[i for i in second if i!=target])
+    finally:
+        if touched:
+            # Back to how the run found each memory it touched; the one it wrote (seed `created`) ends paused, or absent
+            # when the write never landed. A refused or lost answer is settled by the read that follows it.
+            want={i:status.get(i,'disabled') for i in touched}   # a seed: as it was (resumed) or paused (created)
+            try:
+                for item_id in touched:
+                    now={row['command']['item_id']:row['status'] for row in memories(after)}.get(item_id)
+                    if now in ('active','disabled') and now!=want[item_id]:
+                        manage('resume' if want[item_id]=='active' else 'pause',item_id,after)
+                final={row['command']['item_id']:row['status'] for row in memories(after)}
+                back=all(final.get(i)==want[i] or (i==seed and origin=='created' and i not in final) for i in touched)
+                state='not_restored' if not back else 'created_then_paused' if origin=='created' and seed in final else 'restored'
+            except (SmokeResult,AssertionError,KeyError,TypeError,ValueError):
+                state='unknown_check_by_hand'   # printed below: C9 checks the seat's memories by hand
+        print(json.dumps(dict(kind='memused_state',seed=origin,target=('none' if target is None else 'seed' if target==seed
+                              else 'existing'),seat_memory=state,sensitive_held=held)),flush=True)
+    ok=(result is not None and result['completed'] and result['used_before']>=1 and result.get('target_gone') is True
+        and result.get('used_after')==result['used_before']-1 and result.get('others_kept') is True
+        and result['sensitive_in_used'] in ('not_applicable',0) and state in ('unchanged','restored','created_then_paused'))
+    print(json.dumps(dict(kind='memused',status='PASS' if ok else 'FAIL',**(result or {}))),flush=True)
+    if not ok:raise SystemExit(3)
+
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):
     # The calendar route (LIO-message.3 / v3 timeline): the plan is saved to the trip there. The release gate judges the trip
     # save here. The App still sends LIO-message.2 (v2) until #2510 fix A ships.
@@ -356,7 +446,7 @@ try:
     if feature.startswith('rich'):feature=feature.rstrip('2345')   # richpre2..5, richpost2..5: another attempt, same phase
     dict(lio=lio,plan3=plan3,ask=ask,plan2d=plan2d,status=lambda:status(plan3() if packet.get('plan_first') else None),
          richpre=lambda:rich('pre'),richpost=lambda:rich('post'),
-         plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'),memplan=memplan)[feature]()
+         plan3plain=lambda:plan3('帮我规划北京三天，节奏轻松一点。'),memplan=memplan,memused=memused)[feature]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
     raise SystemExit(1) from None
@@ -408,7 +498,7 @@ def main():
     # attempt is run again as richpre2..5 / richpost2..5 with the same $R.
     rich=feature if re.fullmatch(r'rich(pre|post)[2-5]?',feature) else None
     if rich:feature='plan3'
-    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain','status','memplan')
+    assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run) and feature in ('lio','plan3','ask','plan2d','plan3plain','status','memplan','memused')
     # status (#2230) takes one more argument: another account's conversation identifier (expected 400), never printed.
     assert len(rest)==(feature=='status') and all(re.fullmatch(r'lio-dialogue-[0-9a-f]{32}',value) for value in rest)
     extra=dict(foreign=rest[0]) if rest else {}
