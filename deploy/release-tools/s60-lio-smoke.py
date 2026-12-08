@@ -183,7 +183,7 @@ def memplan():
 
 def plan3(text='帮我规划一个北京2天的行程：第一天故宫和景山，第二天颐和园。'):
     # The calendar route (LIO-message.3 / v3 timeline): the plan is saved to the trip there. The release gate judges the trip
-    # save here. The App still sends LIO-message.2 (v2) until #2510 fix A ships.
+    # save here. The App still sends LIO-message.2 (v2); 61 keeps it there and the move to this route is #2513 (#2510).
     sent=send(text,None,3)
     conversation=sent['conversation_id']
     plan=settle(conversation,sent['message_id'],3)
