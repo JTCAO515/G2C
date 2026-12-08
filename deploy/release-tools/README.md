@@ -128,6 +128,8 @@ s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTO
 
 `s-worker-flag.sh`：worker.env 开关的唯一写入工具（12-18、12-19、12-20、12-21 各步共用；用法、顺序和 `lab-off` 见文件头注释）。从本机经 ssh 在香港执行，只重建 worker，失败时自动写回原文件并再重建；`rollback-check` 只读，任何镜像回滚或 quick-restore 之前都要跑，必须退出 0（`CJ_LIO_ARRIVAL_BUTTON` 早于 bdbb25ca 的镜像都不认识，包括第十六步的 8c80b542；检查不看回滚目标，这一行在就拦；`CJ_LIO_SAFETY_LINES` 同理，#2529 之前构建的镜像都不认识）。`CJ_LIO_SAFETY_LINES`（#2527/#2529）只登记、默认关：`set` 只接受 `=1`，关闭用 `unset`，只写 worker.env，common.env 或 api.env 里有这个名字时 `set` 拒绝。
 
+`s-signin-flag.py`：正式登录开关（`CJ_FORMAL_SIGNIN_*`，signin-hk-runbook-open.md）的唯一写入工具，经 `rel.sh` 运行（用法见文件头注释）。worker.env 写 METHODS、ADMISSION、MAILER、两个 AUDIENCE，以及 ALLOWLIST（只从 `probes/allowlist-<时间>.json` 读，不打印摘要）；api.env 只写 METHODS。JT 录入的 6 个密钥只能删、不能写。每次写入前先用**候选文件**在一次性容器里离线预检（`--network=none --user 10001:10001`，带 common.env，跑 `load_secret_environment`、`Runtime.load` 和 worker 的 `load_worker()`），不过就不写、不重建；只重建对应的一个角色，失败自动写回。顺序：打开先 worker 后 API，关闭先 API 后 worker（API 的 METHODS 必须是 worker 的子集）。`check [--assume email]` 只读预检现有文件（第 1 步 METHODS 为空时用 `--assume`）；`rollback-check` 只读，镜像回滚或 quick-restore 之前与 `s-worker-flag.sh rollback-check` 一起跑，必须退出 0。
+
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 
 读回检查：`cj_ops_console` 是 NOLOGIN；jt-workbench 是 healthy；告警 check 为 0；GC 日志正常。
