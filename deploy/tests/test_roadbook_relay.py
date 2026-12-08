@@ -13,6 +13,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from cj_api.lio_roadbook import ROUTE, MemoryRoadbookCache, RoadbookService
+from cj_api.lio_roadbook_cache import PgRoadbookCache
 from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus
 from cj_usage.authorization_budget import AuthorizationBudget
 from cj_usage.roadbook_budget import BEIJING, RoadbookBudget, RoadbookPlaceBudget
@@ -116,9 +117,18 @@ def _roadbook_roster(monkeypatch, subjects):
     monkeypatch.setattr(roadbook_relay, 'account_checker_for',
                         lambda auth, database, *, selected_subjects: ('checker', selected_subjects))
     monkeypatch.setattr(roadbook_relay, 'roadbook_socket', socket)
-    with roadbook_relay.active_roadbook(SimpleNamespace(auth=object(), database=lambda: object()), None):
+    databases = []
+
+    def database():
+        databases.append(object())
+        return databases[-1]
+
+    with roadbook_relay.active_roadbook(SimpleNamespace(auth=object(), database=database), None):
         pass
     (service, checker, roster, disabled), = opened
+    if service is not None:
+        # #1607: one runtime database for the checker and the Postgres place cache (0064).
+        assert len(databases) == 1 and isinstance(service.cache, PgRoadbookCache) and service.cache.database is databases[0]
     return service, checker, roster, disabled
 
 
@@ -132,7 +142,7 @@ def test_roadbook_accepts_the_authorized_cohort_with_both_budgets(monkeypatch):
         assert service is not None and not disabled
         assert service.gaode._operations == AMAP_OPERATIONS
         assert isinstance(service.budget, RoadbookBudget) and isinstance(service.places, RoadbookPlaceBudget)
-        assert isinstance(service.cache, MemoryRoadbookCache)
+        assert isinstance(service.cache, PgRoadbookCache) and not isinstance(service.cache, MemoryRoadbookCache)
         assert roster == frozenset(subjects) and checker == ('checker', frozenset(subjects))
     assert _roadbook_roster(monkeypatch, None) == (None, None, frozenset(), True)
 

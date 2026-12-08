@@ -26,7 +26,8 @@ from starlette.requests import ClientDisconnect
 from cj_api.composition import CompositionUnavailable
 from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.local_app import scope_for
-from cj_api.lio_roadbook import ROUTE, DashScopeRoadbook, MemoryRoadbookCache, RoadbookRequest, RoadbookService
+from cj_api.lio_roadbook import ROUTE, DashScopeRoadbook, RoadbookRequest, RoadbookService
+from cj_api.lio_roadbook_cache import PgRoadbookCache
 from cj_api.nearby_tools import GaodeNearby
 from cj_api.plugin_tools import BEARER, PluginError, _authorize
 from cj_strict_json import reject_duplicates
@@ -200,9 +201,11 @@ def active_roadbook(runtime, authorization_guard):
             gaode = GaodeNearby(os.environ['CJ_AMAP_WEB_KEY'], operations=AMAP_OPERATIONS)
             model = DashScopeRoadbook(os.environ['CJ_MODEL_API_KEY'])
             journal = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)
-            checker = account_checker_for(runtime.auth, runtime.database(), selected_subjects=selected)
+            database = runtime.database()
+            checker = account_checker_for(runtime.auth, database, selected_subjects=selected)
+            # #1607: the public place cache is cj_roadbook_place_cache (0064), read in the caller's own connection.
             service = RoadbookService(gaode, model, RoadbookBudget(journal), RoadbookPlaceBudget(journal),
-                                      MemoryRoadbookCache())
+                                      PgRoadbookCache(database))
             roster = selected
         except (KeyError, BudgetUnknown, CompositionUnavailable, psycopg.Error, sqlite3.Error,
                 ValueError, OSError, RecursionError):
