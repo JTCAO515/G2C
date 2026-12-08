@@ -255,7 +255,8 @@ def test_no_common_env_name_is_refused_by_the_api_or_worker_loader(tmp_path):
     assert {'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_PERF_STREAM','CJ_HOT_SWITCHES',
             'CJ_BETA_DB_TARGET','CJ_LOCAL_NEEDS_PROFILE'}<=common
     refused_anywhere=(configuration.LIO_SWITCHES|configuration.MODEL_SUPPLIER_KEYS|configuration.FORMAL_SIGNIN_API
-                      |configuration.FORMAL_SIGNIN_WORKER|configuration.ASSEMBLY_CLEANUP)
+                      |configuration.FORMAL_SIGNIN_WORKER|configuration.SIGNIN_ADMIN_WORKER
+                      |configuration.ASSEMBLY_CLEANUP)
     assert not common&refused_anywhere
     # Every role, not only api and worker: the operator containers (migrate, recovery, rehearsal, backup) also get
     # --env-file common.env.
@@ -1144,8 +1145,9 @@ def test_restore_and_release_program_follow_the_login_gated_roles():
 def test_formal_signin_worker_names_are_refused_in_api_env(tmp_path):
     """The API reads only the method list; every other formal sign-in or DirectMail name is worker-only (C8 review)."""
     assert configuration.FORMAL_SIGNIN_API=={'CJ_FORMAL_SIGNIN_METHODS'}
-    worker_only=sorted(configuration.FORMAL_SIGNIN_WORKER-configuration.FORMAL_SIGNIN_API)
+    worker_only=sorted((configuration.FORMAL_SIGNIN_WORKER|configuration.SIGNIN_ADMIN_WORKER)-configuration.FORMAL_SIGNIN_API)
     assert 'CJ_SIGNIN_WORKER_URI' in worker_only and 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET' in worker_only
+    assert 'CJ_SIGNIN_ADMIN_URI' in worker_only
     base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES['api']['api']))
     path=tmp_path/'api.env'
     path.write_text(base+'CJ_FORMAL_SIGNIN_METHODS=email\n');path.chmod(0o600)

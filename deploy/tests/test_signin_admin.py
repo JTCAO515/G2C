@@ -56,8 +56,9 @@ def test_enabled_needs_its_own_database_and_the_identity_key():
 
 
 def test_names_are_registered_for_the_worker_only():
-    assert {'CJ_SIGNIN_ADMIN_ENABLED', 'CJ_SIGNIN_ADMIN_URI'} <= configuration.FORMAL_SIGNIN_WORKER
-    assert not {'CJ_SIGNIN_ADMIN_ENABLED', 'CJ_SIGNIN_ADMIN_URI'} & configuration.FORMAL_SIGNIN_API
+    assert configuration.SIGNIN_ADMIN_WORKER == {'CJ_SIGNIN_ADMIN_ENABLED', 'CJ_SIGNIN_ADMIN_URI'}
+    assert not configuration.SIGNIN_ADMIN_WORKER & (configuration.FORMAL_SIGNIN_API | configuration.FORMAL_SIGNIN_WORKER)
+    assert not configuration.SIGNIN_ADMIN_WORKER & configuration.COMMON_ENV_NAMES
 
 
 def test_answers_have_fixed_shapes():
