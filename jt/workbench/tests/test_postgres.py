@@ -466,6 +466,7 @@ def test_upgrade_retires_half_finished_accounts_and_first_admin_command(database
         assert db.execute("SELECT version FROM jt_workbench.case_audit_version").fetchall() == [(2,)]
         assert db.execute("SELECT version FROM jt_workbench.password_auth_version").fetchall() == [(4,)]
         assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
+        assert db.execute("SELECT version FROM jt_workbench.signin_admin_audit_version").fetchall() == [(6,)]
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             db.execute("UPDATE jt_workbench.audit SET operations_action = 'request:completed'")
 
@@ -477,12 +478,13 @@ def test_beta_roster_audit_migration_rolls_back_one_step_and_reapplies(database)
         store.append_audit(AuditEvent(NOW, AuditAction.BETA_ROSTER_EXPORT, ADMIN))
     with psycopg.connect(runtime, autocommit=True) as db:
         assert db.execute("SELECT version FROM jt_workbench.beta_roster_audit_version").fetchall() == [(5,)]
+    # Steps count from the newest migration: 006 first, then 005. The pair runs in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="beta roster"):
-        migrate(owner, down=True, steps=1)
+        migrate(owner, down=True, steps=2)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'beta_roster_export'")
-    migrate(owner, down=True, steps=1)
+    migrate(owner, down=True, steps=2)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -504,13 +506,13 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     owner, _ = database
     with store.locked():
         store.append_audit(AuditEvent(NOW, AuditAction.PASSWORD_RESET, ADMIN, staff_target=ADMIN))
-    # Steps count from the newest migration: 005 first, then 004. The pair runs in one transaction.
+    # Steps count from the newest migration: 006, 005, then 004. They run in one transaction.
     with pytest.raises(psycopg.errors.RaiseException, match="narrow"):
-        migrate(owner, down=True, steps=2)
+        migrate(owner, down=True, steps=3)
     PostgresStore(runtime).check_ready()
     with psycopg.connect(owner, autocommit=True) as db:
         db.execute("DELETE FROM jt_workbench.audit WHERE action = 'password_reset'")
-    migrate(owner, down=True, steps=2)
+    migrate(owner, down=True, steps=3)
     with pytest.raises(RuntimeError, match="schema version"):
         PostgresStore(runtime).check_ready()
     with psycopg.connect(runtime, autocommit=True) as db:
@@ -519,3 +521,51 @@ def test_password_auth_migration_rolls_back_one_step_and_reapplies(database):
     migrate(owner)
     PostgresStore(runtime).check_ready()
     assert account_auth(store).login(ADMIN, PASSWORD)
+
+
+def test_signin_admin_audit_keeps_only_an_account_number_and_rolls_back_one_step(database):
+    # #1883 user admin P2/P3 (migration 006): the target is a 12-character pool account, writes keep their reason.
+    store, runtime = prepare(database)
+    owner, _ = database
+    with store.locked():
+        store.append_audit(AuditEvent(NOW, AuditAction.SIGNIN_USER_LOOKUP, ADMIN, signin_account="a1b2c3d4e5f6"))
+        store.append_audit(AuditEvent(NOW, AuditAction.SIGNIN_USER_LOOKUP, ADMIN, result=AuditResult.DENIED))
+        store.append_audit(AuditEvent(NOW, AuditAction.SIGNIN_ACCOUNT_SUSPENDED, ADMIN, signin_account="a1b2c3d4e5f6",
+                                      signin_reason="测试者要求暂停"))
+        store.append_audit(AuditEvent(NOW, AuditAction.SIGNIN_SESSIONS_REVOKED, ADMIN, result=AuditResult.DENIED,
+                                      signin_account="a1b2c3d4e5f6"))
+    reopened = PostgresStore(runtime)
+    with reopened.locked():
+        events = reopened.audit_events()[-4:]
+    assert [(event.signin_account, event.signin_reason) for event in events] == [
+        ("a1b2c3d4e5f6", None), (None, None), ("a1b2c3d4e5f6", "测试者要求暂停"), ("a1b2c3d4e5f6", None)]
+    insert = ("INSERT INTO jt_workbench.audit (timestamp, action, result, signin_account, signin_reason) "
+              "VALUES (0, %s, %s, %s, %s)")
+    with psycopg.connect(runtime, autocommit=True) as db:
+        for row in (("signin_user_lookup", "success", "traveller@example.test", None),
+                    ("signin_user_lookup", "success", "a1b2c3d4e5f6", "reason"),
+                    ("signin_account_suspended", "success", "a1b2c3d4e5f6", None),
+                    ("signin_account_resumed", "success", None, "reason"),
+                    ("signin_account_resumed", "success", "a1b2c3d4e5f6", "x" * 201),
+                    ("signin_account_resumed", "success", "a1b2c3d4e5f6", ""),
+                    ("view", "success", "a1b2c3d4e5f6", None),
+                    ("decide", "success", None, "reason")):
+            with pytest.raises(psycopg.errors.CheckViolation):
+                db.execute(insert, row)
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            db.execute("UPDATE jt_workbench.audit SET signin_reason = 'changed'")
+    with pytest.raises(psycopg.errors.RaiseException, match="formal sign-in"):
+        migrate(owner, down=True, steps=1)
+    PostgresStore(runtime).check_ready()
+    with psycopg.connect(owner, autocommit=True) as db:
+        db.execute("DELETE FROM jt_workbench.audit WHERE action LIKE 'signin\\_%'")
+    migrate(owner, down=True, steps=1)
+    with pytest.raises(RuntimeError, match="schema version"):
+        PostgresStore(runtime).check_ready()
+    with psycopg.connect(runtime, autocommit=True) as db:
+        assert db.execute("SELECT to_regclass('jt_workbench.signin_admin_audit_version')").fetchone() == (None,)
+        with pytest.raises(psycopg.errors.CheckViolation):
+            db.execute("INSERT INTO jt_workbench.audit (timestamp, action, result) VALUES (0, 'signin_user_lookup', 'success')")
+    migrate(owner)
+    migrate(owner)
+    PostgresStore(runtime).check_ready()

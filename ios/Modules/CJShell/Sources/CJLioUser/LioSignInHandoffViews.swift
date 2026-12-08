@@ -247,68 +247,6 @@ private struct LioHandoffFocusModifier: ViewModifier {
             }
     }
 }
-
-/// The native tab bar comes in with the table's `tabBar` row: UIKit, so its alpha and position are set directly.
-struct LioHandoffTabBar: UIViewRepresentable {
-    let progress: Double?
-
-    func makeUIView(context: Context) -> Anchor { Anchor() }
-    func updateUIView(_ view: Anchor, context: Context) { view.apply(progress) }
-
-    final class Anchor: UIView {
-        init() {
-            super.init(frame: .zero)
-            isAccessibilityElement = false
-            isUserInteractionEnabled = false
-        }
-        @available(*, unavailable)
-        required init?(coder: NSCoder) { fatalError() }
-
-        /// The latest progress: SwiftUI updates the view only when it changes, and the bar holds at 0 for most of the
-        /// hand-off, so the first value (often before the view is in a window) is applied again once it is.
-        private var progress: Double?
-        /// Whether this anchor changed the bar, so a Chat that never hands over leaves it alone.
-        private var touched = false
-
-        override func didMoveToWindow() {
-            super.didMoveToWindow()
-            apply(progress)
-        }
-
-        func apply(_ progress: Double?) {
-            self.progress = progress
-            guard progress != nil || touched, let bar = tabBar else { return }
-            touched = progress != nil
-            let e = CGFloat(progress ?? 1)
-            bar.alpha = e
-            bar.transform = e >= 1 ? .identity
-                : CGAffineTransform(translationX: 0, y: LioHandoffChatElement.tabBar.rise * (1 - e))
-        }
-
-        private var tabBar: UITabBar? {
-            var responder: UIResponder? = self
-            while let current = responder {
-                if let tabs = current as? UITabBarController { return tabs.tabBar }
-                if let controller = current as? UIViewController, let tabs = controller.tabBarController {
-                    return tabs.tabBar
-                }
-                responder = current.next
-            }
-            return nil
-        }
-    }
-}
-
-/// Reads the clock for the tab bar.
-struct LioHandoffTabBarHook: View {
-    @Environment(\.lioHandoffFrame) private var frame
-
-    var body: some View {
-        LioHandoffTabBar(progress: frame.flatMap { $0.full ? LioHandoffChatElement.tabBar.progress($0.t) : nil })
-            .frame(width: 0, height: 0)
-            .accessibilityHidden(true)
-    }
-}
 #endif
 
 #if os(iOS)

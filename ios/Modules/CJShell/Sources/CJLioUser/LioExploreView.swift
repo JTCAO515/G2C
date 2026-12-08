@@ -45,13 +45,12 @@ struct LioExploreView: View {
                 .padding(LioTheme.Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .foregroundStyle(LioTheme.ink)
         .tint(LioTheme.vermilion)
         .navigationTitle(language.text("Explore", "吃喝玩"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .overlay(alignment: .bottom) {
             if addedID != nil {

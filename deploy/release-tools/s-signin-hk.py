@@ -54,6 +54,7 @@ HOST = r'''
 import fcntl,hashlib,json,os,re,secrets,signal,stat,subprocess,sys,time
 from datetime import datetime,timezone
 from pathlib import Path
+if not __debug__:raise SystemExit('run with assertions on (python3 -E, no -O)')   # #2554 review P3-2
 R=Path('/srv/g2c-beta');W=R/'worker.env';API=R/'api.env';COMMON=R/'common.env';CONTROL=R/'control'
 PG='g2c-beta-postgres-1';WORKER='g2c-beta-worker-1'
 HBA=R/'local-pg/pg/data/pg_hba.conf'
@@ -167,7 +168,11 @@ def sockets():
         out[name]=dict(socket=stat.S_ISSOCK(st.st_mode),mode=oct(stat.S_IMODE(st.st_mode)),owner='%%d:%%d'%%(st.st_uid,st.st_gid))
     return out
 # Counted in the worker's log since it started; lines are never printed (runbook steps 2-5).
-KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_BUSY','ACCOUNT_SIGNIN_LINK_NO_MAILER','Traceback','explicit formal sign-in')
+KEYWORDS=('ACCOUNT_SIGNIN_MAIL_FAILED','ACCOUNT_SIGNIN_MAIL_BUSY','ACCOUNT_SIGNIN_LINK_NO_MAILER','Traceback','explicit formal sign-in',
+          # #2408: Apple revocation outcomes (fixed words only, never a code or a token); 'RETRY done=' counts retry rounds
+          # that had due rows, not revoked rows
+          'APPLE_REVOCATION_BUSY','APPLE_REVOCATION_DONE','APPLE_REVOCATION_EXCHANGE_FAILED','APPLE_REVOCATION_STAGED',
+          'APPLE_REVOCATION_STAGE_FAILED','APPLE_REVOCATION_FAILED','APPLE_REVOCATION_RETRY done=','APPLE_REVOCATION_RETRY_FAILED')
 def log_counts():
     s=inspect(WORKER)
     if s is None:return None
@@ -179,7 +184,9 @@ if mode=='readback':
     hba=hba_lines()
     report=dict(db=db({'action':'readback'}),env=env_counts(),hba_file=dict(sha256=digest(hba),lines=hba_layout(hba)),
                 markers={r:(CONTROL/('role-login-'+r+'.json')).exists() for r in ROLES},
-                memory=memory(),retention_timer=timer(),image=image(),sockets=sockets(),worker_log=log_counts())
+                memory=memory(),retention_timer=timer(),image=image(),sockets=sockets(),worker_log=log_counts(),
+                # temporary files of an `open` that was killed (they may hold the connection line): names only
+                leftover=sorted(p.name for g in ('.worker.env.signin*','.common.env.roster*','.api.env.roster*','.worker.env.roster*') for p in R.glob(g)))
     print(json.dumps(report,sort_keys=True));sys.exit(0)
 if mode=='egress':
     ok,got=egress();print(json.dumps(dict(ok=ok,hosts=got),sort_keys=True))
@@ -287,13 +294,19 @@ if mode=='close':
     assert count(raw,GATES[role])==0,GATES[role]+' is in worker.env: turn it off first (s-worker-flag.sh); nothing written'
     assert count(raw,name)<=1,name+' appears more than once; fix by hand'
     report.update(before=digest(raw))
-    if count(raw,name):
-        new=b'\n'.join(l for l in raw.split(b'\n') if l.split(b'=',1)[0]!=name.encode())
-        replace(W,new,raw,W);report.update(after=digest(new))
-    report.update(db=db({'action':'close','role':role}))
-    assert count(read_private(W),name)==0,'line still there'
-    assert db({'action':'readback'})['roles'][role].get('login') is False,'role still has LOGIN'
-    report.update(ok=True,marker_left=(CONTROL/('role-login-'+role+'.json')).exists())
+    try:
+        if count(raw,name):
+            # Same stripped name as count() (#2554 review P3-4): a line written with spaces is removed too.
+            new=b'\n'.join(l for l in raw.split(b'\n') if l.split(b'=',1)[0].strip()!=name.encode())
+            replace(W,new,raw,W);report.update(after=digest(new))
+        report.update(db=db({'action':'close','role':role}))
+        assert count(read_private(W),name)==0,'line still there'
+        assert db({'action':'readback'})['roles'][role].get('login') is False,'role still has LOGIN'
+        report.update(ok=True,marker_left=(CONTROL/('role-login-'+role+'.json')).exists())
+    except BaseException as error:
+        # Safe to run again: the line is gone or not, the role is NOLOGIN or not; the report says which step failed.
+        report.update(ok=False,error=type(error).__name__+': '+(str(error)[:200] if isinstance(error,(AssertionError,RuntimeError)) else ''))
+        finish(1)
     finish(0)
 # open
 raw=read_private(W)
@@ -363,6 +376,8 @@ NAMES = frozenset({'CJ_FORMAL_SIGNIN_METHODS', 'CJ_FORMAL_SIGNIN_ADMISSION', 'CJ
                    'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE', 'CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE', 'CJ_SIGNIN_WORKER_URI',
                    'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64', 'CJ_FORMAL_SIGNIN_CODE_KEY_B64', 'CJ_FORMAL_SIGNIN_MAILER',
                    'CJ_DIRECTMAIL_ACCESS_KEY_ID', 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET', 'CJ_DIRECTMAIL_ACCOUNT_NAME',
+                   'CJ_FORMAL_SIGNIN_APPLE_TEAM_ID', 'CJ_FORMAL_SIGNIN_APPLE_KEY_ID',
+                   'CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64', 'CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64',  # #2408
                    'CJ_SIGNIN_ADMIN_URI', 'CJ_SIGNIN_ADMIN_ENABLED'})
 
 
@@ -372,7 +387,7 @@ def main(argv):
         print(__doc__.split('usage:', 1)[1].split('ROLE is', 1)[0], file=sys.stderr)
         return 2
     assert all(re.fullmatch(r'[a-z_-]+', a) for a in argv)  # plain words on the remote command line
-    return subprocess.run(SSH + ['timeout', '900', 'python3', '-', *argv], input=program(argv[0]).encode(),
+    return subprocess.run(SSH + ['timeout', '900', 'python3', '-E', '-', *argv], input=program(argv[0]).encode(),
                           timeout=960).returncode
 
 

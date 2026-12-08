@@ -6,20 +6,46 @@ public struct LioEmergencySupportButton: View {
     private let standalone: Bool
     private let action: () -> Void
 
+    /// The Ask Lio header's 48pt clear-glass circle, with "SOS" inside a thin red ring (2026-12-07 design).
+    private let headerCircle: Bool
+
     public init(language: LioLanguage, standalone: Bool = true, action: @escaping () -> Void) {
         self.language = language
         self.standalone = standalone
+        self.headerCircle = false
+        self.action = action
+    }
+
+    init(language: LioLanguage, headerCircle: Bool, action: @escaping () -> Void) {
+        self.language = language
+        self.standalone = true
+        self.headerCircle = headerCircle
         self.action = action
     }
 
     public var body: some View {
         Group {
-            if standalone {
+            if headerCircle {
+                circledButton.lioFloatingSurface(Circle(), interactive: true, style: .clear)
+            } else if standalone {
                 button.lioFloatingSurface(Circle(), interactive: true)
             } else {
                 button
             }
         }
+    }
+
+    private var circledButton: some View {
+        Button(action: action) {
+            Image(systemName: "sos.circle")
+                .font(.system(size: 22, weight: .regular))
+                .foregroundStyle(LioGlassPalette.sos)
+                .frame(width: LioGlassMetrics.headerCircle, height: LioGlassMetrics.headerCircle)
+                .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(language.text("Emergency help", "紧急求助"))
+        .accessibilityIdentifier("lio.support.sos")
     }
 
     private var button: some View {

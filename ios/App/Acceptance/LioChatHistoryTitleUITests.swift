@@ -18,8 +18,8 @@ import XCTest
         XCTAssertTrue(body.waitForExistence(timeout: 12))
         let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", chinese ? "回复已完成" : "Reply complete"), object: body)
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 8), .completed)
-        let chat = app.tabBars.buttons[chinese ? "聊天" : "Chat"]
-        let trips = app.tabBars.buttons[chinese ? "行程" : "Trips"]
+        let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
+        let trips = app.tabBars.buttons[chinese ? "行程" : "Trip"]
         XCTAssertTrue(chat.isSelected)
         try audit(app, name: "original-home")
         trips.tap()

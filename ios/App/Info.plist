@@ -77,6 +77,7 @@
 <key>G2CRemindersEnabled</key><string>$(G2C_REMINDERS_ENABLED)</string>
 <key>G2CFormalSignInEnabled</key><string>$(G2C_FORMAL_SIGNIN_ENABLED)</string>
 <key>G2CSignInAEnabled</key><string>$(G2C_SIGN_IN_A_ENABLED)</string>
+<key>G2CAppleRevocationEnabled</key><string>$(G2C_APPLE_REVOCATION_ENABLED)</string>
 <key>G2CSplashEEnabled</key><string>$(G2C_SPLASH_E_ENABLED)</string>
 <key>G2CSignInHandoffEnabled</key><string>$(G2C_SIGN_IN_HANDOFF_ENABLED)</string>
 <key>LSApplicationQueriesSchemes</key><array><string>OneTravel</string></array>

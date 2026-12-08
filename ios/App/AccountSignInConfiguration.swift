@@ -1,5 +1,13 @@
 import CryptoKit
 import Foundation
+import CJStrictJSON
+
+/// Every ACCOUNT-SIGNIN answer is one JSON object; duplicate keys (which Foundation silently collapses) fail it.
+private enum AccountSignInJSONPolicy: StrictJSONPolicy {
+    static let failure = AccountSignIn.Failure.invalidResponse
+    static let requiresObjectRoot = true
+    static let maximumDepth = 4
+}
 
 /// Formal sign-in, App side of ACCOUNT-SIGNIN@1 and its additive @1.1 (email + password, ADR-0013) (ADR-0011, #1883). Requests and strict answer checks only; the
 /// network calls live in AccountSignInClient (App target). The endpoint is the one Beta origin; no answer ever
@@ -171,8 +179,12 @@ enum AccountSignIn {
     /// Checks the media type and size, then either returns the success object or throws the mapped refusal.
     private static func answer(_ bytes: Data, status: Int, contentType: String?, expected: Int) throws -> [String: Any] {
         guard (1...maximumAnswer).contains(bytes.count),
-              contentType?.split(separator: ";").first?.trimmingCharacters(in: .whitespaces).lowercased() == "application/json",
-              let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else {
+              contentType?.split(separator: ";").first?.trimmingCharacters(in: .whitespaces).lowercased() == "application/json"
+        else { throw Failure.invalidResponse }
+        // Grammar and duplicate keys first (options, nonce, challenge, session and every refusal), then Foundation.
+        var strict = StrictJSONReader<AccountSignInJSONPolicy>(bytes: Array(bytes))
+        do { try strict.check() } catch { throw Failure.invalidResponse }  // the reader can pass Foundation's error through
+        guard let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any] else {
             throw Failure.invalidResponse
         }
         if status == expected { return object }
@@ -313,5 +325,42 @@ enum GoogleAuthorization {
     static func base64URL(_ data: Data) -> String {
         data.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "=", with: "")
+    }
+}
+
+/// Apple token revocation at account deletion (#2408, CLEANUP-API@1.1). Off unless the build says
+/// `G2CAppleRevocationEnabled = YES`: an older server answers a @1.1 confirmation with 400, so the switch goes on
+/// only for builds whose server already runs #2560 (18cab8da) and #2571 (798c5d39, which binds @1.1 to the @1
+/// bytes), with the Apple sign-in method and its four worker keys set (else the code is dropped). Off, every
+/// confirmation stays @1 as before.
+enum AppleRevocationFeature {
+    static let infoKey = "G2CAppleRevocationEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+}
+
+/// The accounts that signed in with Apple on this device, so that only they are asked for a fresh Apple
+/// authorization when deleting (#2408); any other account deletes exactly as before. Each entry is the local
+/// account namespace (a SHA-256-derived UUID of the subject), not the subject, the email or any Apple identifier.
+/// Not a secret and not proof of anything: a missing entry only means no Apple sheet, so no revocation.
+struct AppleSignInAccounts {
+    static let key = "g2c.account.signin.apple.v1"
+    static let limit = 16
+    let defaults: UserDefaults
+
+    func contains(_ account: UUID) -> Bool { entries.contains(account.uuidString) }
+
+    func remember(_ account: UUID) {
+        var next = entries.filter { $0 != account.uuidString }
+        next.append(account.uuidString)
+        defaults.set(Array(next.suffix(Self.limit)), forKey: Self.key)
+    }
+
+    func forget(_ account: UUID) {
+        let next = entries.filter { $0 != account.uuidString }
+        if next.isEmpty { defaults.removeObject(forKey: Self.key) } else { defaults.set(next, forKey: Self.key) }
+    }
+
+    private var entries: [String] {
+        (defaults.array(forKey: Self.key) as? [String] ?? []).filter { UUID(uuidString: $0) != nil }
     }
 }

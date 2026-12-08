@@ -43,7 +43,7 @@ import XCTest
         // The list of tools adds nothing to the draft: the chat opens with the message box focused and empty.
         XCTAssertTrue(composer.waitForExistence(timeout: 8))
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons["lio.send"].isEnabled, false)
+        XCTAssertFalse(app.buttons["lio.send"].exists)
         XCTAssertFalse(app.staticTexts["About travel tools:"].exists)
         app.terminate()
 

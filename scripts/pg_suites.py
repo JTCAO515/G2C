@@ -965,6 +965,16 @@ def group_signin_admin():
 GROUPS.update(signin_admin=group_signin_admin)
 
 
+def group_signin_admin_actions():
+    # #1883 user admin P3: 0067 one guard for three roles, staff end sessions/suspend/resume with audit, admission,
+    # erasure race, down.
+    return _fresh_runtime_check('signin_admin_actions',55895,'cj1883_actions',
+        f'/tmp/cj1883-actions-{os.getpid()}','backend/auth/tests/signin_admin_actions_pg.py')
+
+
+GROUPS.update(signin_admin_actions=group_signin_admin_actions)
+
+
 def group_memory_sensitive_count():
     # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role).
     return _fresh_runtime_check('memory_sensitive_count',55891,'cj2067_count',
@@ -1020,6 +1030,8 @@ MINUTES = {
     'signin_password': 0.5,
     # #1883 user admin P1: estimate (no scrypt, a few statements). Refresh from CI.
     'signin_admin': 0.3,
+    # #1883 user admin P3: estimate (a few second-long sleeps for the clock-raised floors). Refresh from CI.
+    'signin_admin_actions': 0.3,
 }
 DEFAULT_MINUTES = 0.1
 

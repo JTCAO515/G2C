@@ -53,6 +53,8 @@ struct LioChatHomeLion: View {
                 .padding(.horizontal, LioTheme.Spacing.md)
                 .padding(.vertical, LioTheme.Spacing.sm)
                 .lioCard(Capsule())
+                // One element: left apart, the card and its text both carried the identifier, so the line was found twice.
+                .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("lio.opening")
                 .id(pose)

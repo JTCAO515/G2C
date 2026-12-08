@@ -251,7 +251,7 @@ class ExplorationPlanning:
         messages.insert(0,dict(role='system',content=system))
         # The current traveler text remains last for the old fact/tool router.
         messages=[*messages[:-1],dict(role='user',content=text)]
-        from cj_message.lio_safety import safety_lines_enabled,supplement
+        from cj_message.lio_safety import allergy_context,safety_lines_enabled,strip_tasting,supplement
         safety_lines=safety_lines_enabled()  # read before the model call (#1733 review)
         body=[]
         for chunk in worker.tools.answer(worker,binding,messages,lio_locale=original.locale,
@@ -262,7 +262,10 @@ class ExplorationPlanning:
             else:body.append(chunk)
         state=worker.runs.snapshot(binding)
         answer=''.join(body)
-        if safety_lines:answer+=supplement(text,answer,original.locale)  # W2-6 (#1733)
+        if safety_lines:
+            # P0-4 (12-08 drill): tasting advice removed when this conversation names a food allergy.
+            if allergy_context((*(item.text for item in view.originals[-9:]),text)):answer=strip_tasting(answer,original.locale)
+            answer+=supplement(text,answer,original.locale)  # W2-6 (#1733)
         return self._finish(worker,binding,state,answer,scene,original.locale)
 
     def _plan(self,worker,binding,state,view,locale,*,prior_model_calls=0):
@@ -370,6 +373,7 @@ class ExplorationDispatch:
         return selected.scene_context(binding,now)
     def answer_context(self,binding,messages):return self.legacy.answer_context(binding,messages)
     def readonly_answer_context(self,binding,messages):return self.legacy.readonly_answer_context(binding,messages)
+    def safety_originals(self,binding,text,question_day=None):return self.legacy.safety_originals(binding,text,question_day)
     def execute(self,worker,binding,state,text,original):
         entry=self._entry(worker,binding,state,text,original)
         if entry is not None:return entry

@@ -19,7 +19,8 @@ from cj_api.local_run_context import LocalRunContext,load_run_context
 from cj_api.supabase_test_database import SupabaseTestDatabase
 from cj_strict_json import reject_duplicates
 from cj_trip.confirmation import ConfirmationSigner
-from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
+from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END,M4_LIMITS_ENV,m4_limit_overrides
+from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.authorization_deadlines import deadline
 
 
@@ -62,6 +63,12 @@ DIDI_MCP_KEY='CJ_DIDI_MCP_KEY'
 QWEATHER_KEY='CJ_QWEATHER_KEY'
 VARIFLIGHT_MCP_KEY='CJ_VARIFLIGHT_MCP_KEY'
 ECB_INTERNAL_SUBJECTS='CJ_ECB_INTERNAL_SUBJECTS_JSON'
+# #2565 (coordinator 12-08): common.env, both roles. The formal sign-in pool subjects (s-signin-pool-roster.py writes
+# them with the demo roster) that plug-in rosters may name besides G2C@01-99; read by deploy/hk/plugin_roster.py only.
+SIGNIN_POOL_SUBJECTS='CJ_SIGNIN_POOL_SUBJECTS_JSON'
+# #2565 (JT 12-08): overrides of the shared M4 allowances (cj_usage.authorization_budget.M4_LIMIT_BOUNDS); absent
+# keeps the code's values. Checked by Runtime.load and read again by every budget check.
+M4_LIMITS=M4_LIMITS_ENV
 ASSEMBLY_CLEANUP={'CJ_SUPABASE_CLEANUP_URI','CJ_BETA_CLEANUP_B64'}
 # JT 2026-12-03 (#2299): optional worker keys for Lio's model supplier. Absent means DashScope
 # (CJ_MODEL_API_KEY, unchanged); CJ_MODEL_PROVIDER=deepseek also needs CJ_DEEPSEEK_API_KEY, which only
@@ -87,7 +94,13 @@ LIO_SWITCHES=frozenset({
     'CJ_LIO_ARRIVAL_BUTTON',
     # #2527/#2529: safety must-include lines appended after the answer (lio_safety; worker only; only '0' or '1',
     # anything else fails the answer). Registered only: absent stays off; whether Hong Kong turns it on is decided apart.
-    'CJ_LIO_SAFETY_LINES'})
+    'CJ_LIO_SAFETY_LINES',
+    # P0-A (five-traveler drill 12-08): the answer context alternates traveler and Lio messages, plus two host prompt
+    # sections (lio_dialogue_history; worker reads it). Only '0'/'1' and a subject list (or exactly `all`); absent = off.
+    'CJ_LIO_DIALOGUE_HISTORY','CJ_LIO_DIALOGUE_HISTORY_SUBJECTS_JSON',
+    # #1731 / P0-3: visa and arrival-card questions answered from the arrival rules table (worker; only '0' or '1',
+    # anything else fails the answer). Registered only: absent stays off.
+    'CJ_LIO_ENTRY_RULES'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
@@ -96,7 +109,11 @@ FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADM
     'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
     'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
     # Real email codes (Aliyun DirectMail): the switch and the three credentials JT writes himself; worker only.
-    'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME'})
+    'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME',
+    # #2408 Apple token revocation at deletion: Team ID and Key ID (JT gives the values), the Sign in with Apple
+    # private key and the 32-byte sealing key (JT writes both himself); all four or none, read only with `apple`.
+    'CJ_FORMAL_SIGNIN_APPLE_TEAM_ID','CJ_FORMAL_SIGNIN_APPLE_KEY_ID','CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64',
+    'CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64'})
 # #1883 user admin P1: the staff admin socket switch (absent = off) and the cj_signin_admin connection, which JT
 # writes himself; worker only. Kept apart from FORMAL_SIGNIN_WORKER, which the release tool s-signin-flag mirrors.
 SIGNIN_ADMIN_WORKER=frozenset({'CJ_SIGNIN_ADMIN_ENABLED','CJ_SIGNIN_ADMIN_URI'})
@@ -149,7 +166,9 @@ COMMON_ENV_NAMES=frozenset({
     'CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_LIO_PROMPT_TEMPLATE','CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON',
     'CJ_LIO_TIMELINE_STATUS','CJ_LIO_TRIP_FACTS','CJ_LIO_USER_MAX_PENDING','CJ_MESSAGE_DELIVERY_NOTIFY',
     'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
-    'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY'})
+    'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
+    # #2565: the formal pool roster and the shared M4 allowance overrides (see SIGNIN_POOL_SUBJECTS, M4_LIMITS).
+    SIGNIN_POOL_SUBJECTS,M4_LIMITS})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -322,6 +341,8 @@ class Runtime:
     @classmethod
     def load(cls,root,*,worker=False):
         authorization();root=Path(root)
+        try:m4_limit_overrides()
+        except BudgetUnknown:raise ValueError('explicit_m4_limits_required') from None
         root.mkdir(mode=0o700,parents=True,exist_ok=True)
         subjects,demo_subjects=beta_subjects()
         assembly_subjects=frozenset()
@@ -430,6 +451,12 @@ class Runtime:
                 pool_size=pool_size,local_socket=local)
         return self._database
 
+    def apple_revocation(self):
+        """#2408: the confirmed-deletion hook handing an Apple code to the signer, only while the API offers `apple`."""
+        from . import formal_signin
+        if not self.demo_subjects or 'apple' not in formal_signin.enabled_methods():return None
+        return formal_signin.forward_apple_revocation
+
     def app(self):
         import time
         key=decoded('CJ_BETA_HISTORY_B64',length=32)
@@ -494,7 +521,7 @@ class Runtime:
             lio_calendar_subjects=self.demo_subjects or None,
             lio_exploration_subjects=self.demo_subjects or None,
             lio_profile_epoch_reader=lio_profile_epoch_reader,
-            lio_rich_undo_sources=lio_undo_sources)
+            lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation())
         if self.typed_memory is not None:
             from cj_memory.typed_api import register_typed_routes
             typed_memory=self.typed_memory

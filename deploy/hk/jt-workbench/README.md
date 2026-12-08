@@ -41,6 +41,35 @@ docker compose --env-file jt-workbench/images.env -f deploy/hk/jt-workbench/comp
 3. 管理员在「外测用户」页录入并下载名单。每次下载（含格式不合格被拒的）都单独记为审计动作「下载外测名单」（`beta_roster_export`，迁移 005），和「导出评测」分开。取得外测开放批准后，发布人员在对应香港 worker 内执行 `python -B -m deploy.hk.beta_users prepare-allowlist`，从标准输入传入名单 JSON。命令在 worker 内用现有身份密钥算邮箱摘要，和当前生效配置合并，输出一份候选 JSON。输入名单、输出候选和凭据均走受控渠道。
 4. 核对候选变更、剩余账号池及共享的 50 名外测名额。由既有发布流程写入 `CJ_FORMAL_SIGNIN_ALLOWLIST_JSON` 并读回，再小范围验证。下载名单和两个工具命令均不会自己写入准入配置、开户或发信。
 
+## 即时管理通道（#1883 用户管理 P2）
+
+范围见 `coord/design-signin-A/USER-ADMIN-SCOPE.md`。接通后，「外测用户」页不再读快照，而是即时向 CJ 查询账号池：显示账号 ID、状态、登录方式和各自的最近登录时间、绑定时间、停用时间、最近一次强制下线，不显示邮箱。页面上另有「按邮箱查账号」，只返回账号 ID；邮箱不保存、不回显、不写审计。只有 `admin` 能用；每个管理员每分钟最多 10 次查询，超出返回 429。
+
+- 通道：CJ worker 在 `CJ_SIGNIN_ADMIN_ENABLED=1` 时，在宿主目录 `/srv/g2c-beta/signin-admin-socket` 里提供 `admin.sock`（`deploy/hk/signin_admin.py`，连接用 `cj_signin_admin` 角色）。工作台只读挂载这个目录（`compose.signin-admin.yaml`），通过 `JT_WORKBENCH_SIGNIN_ADMIN_SOCKET` 连接，拿不到任何 CJ 凭据。
+- 开关：`install.sh` 只在这个目录已准备好（属主 10001、属组 10031、权限 2750，且不是软链）时叠加 overlay。CJ 的 compose 在目录不存在时会建一个 root 的空目录，这种目录不算开启。`JT_WORKBENCH_BETA_FRONTEND_ORIGIN` 只要有任一外测 overlay 就保留。
+- 审计：两边各一条。CJ 侧在回答前写 `cj_signin_staff_audit`（`list` 或 `lookup`）；工作台在显示结果前写「查看」或「按邮箱查正式账号」（`signin_user_lookup`，目标只写账号 ID 或空）。工作台审计写不进去时，结果不显示。
+- Vercel 外壳只读：片段只有账号列表和跳回工作台的链接，名单录入、按邮箱查和账号操作只接受工作台同源提交。
+- 账号操作（P3，需要 CJ 迁移 0067）：页面上的「账号操作」可以对一个正式账号执行「结束全部会话」「停用」「恢复」。账号 ID 要输两次，原因必填（1 至 200 字），只有 `admin` 能用，和按邮箱查共用每分钟 10 次的限额。
+  - 两边审计：CJ 在同一事务里先写 `cj_signin_staff_audit` 再改账号；工作台在 CJ 回答后写「让正式账号会话失效」「停用正式账号」或「恢复正式账号」（账号 ID 和原因），然后才显示结果。
+  - 已知差异：CJ 改动成功后，如果工作台审计写不进去（工作台数据库故障），改动仍然生效，CJ 侧有记录，工作台侧少一条，页面报错。刷新列表可看到实际状态。
+  - 管理员在 CJ 处理请求期间会话失效时，工作台仍按开始时核对过的管理员写入这次查询或操作的审计，只是不再显示结果页。
+  - 工作台审计里记为「不可用」（503）的写操作表示结果未知：CJ 可能已经提交（例如等待超时）。以刷新后的列表和 CJ 侧员工审计为准。写操作最多等 30 秒。
+  - 原因栏只写操作原因，不要填邮箱、姓名等个人信息，原因会长期保留在工作台审计里。
+  - 表单不合格（未知操作、账号 ID 不是 12 位小写字母数字）直接返回 400，不请求 CJ，也不写审计，因为审计必须带账号 ID。
+  - 把邮箱从外测名单里去掉，只会挡住还没绑定的新账号，不会停用已经绑定的账号。要停用请用账号操作。
+- 快照：接通即时通道后，`beta-read` 快照不再使用。删除快照目录属于删除操作，按「真实环境删除需批准」另行申请。
+- 回退：从 CJ 的 worker.env 删掉 `CJ_SIGNIN_ADMIN_ENABLED`，或把目录改回非 2750，然后重装工作台。页面回到快照（若还在）或「暂不可用」。
+
+## 迁移 006（正式账号员工操作审计）
+
+- 迁移 `006`（schema 版本 6）的内容：
+  - 审计动作新增 `signin_user_lookup`、`signin_sessions_revoked`、`signin_account_suspended`、`signin_account_resumed`。后三个给 P3 的写操作用。
+  - 审计表新增两列 `signin_account`（12 位账号 ID）和 `signin_reason`（不超过 200 字），用约束限定只有这几个动作能填。
+  - 新增只读版本标记表 `signin_admin_audit_version`。
+  不改账号、会话或既有审计行，不碰 CJ。
+- 回滚应用：上一版忽略新列和新版本标记表。上一版审计页渲染不了新动作的记录，需要先升回新版。
+- 回滚数据库结构：`down --steps 1` 只撤销 006。审计表里已有这些动作的记录时，拒绝执行。
+
 ## 迁移 005（外测名单下载审计）与回滚
 
 - 迁移 `005`（schema 版本 5）由同一 `migrate` 一次性任务应用，可重复运行，整体在一个事务内。内容只有两项：审计动作取值新增 `beta_roster_export`；新增只读版本标记表 `beta_roster_audit_version`。不改账号、会话或既有审计行，不碰 CJ 的库、角色和 Caddy。

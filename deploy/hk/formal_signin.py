@@ -48,12 +48,21 @@ TEST_MAILER_ENV='CJ_FORMAL_SIGNIN_TEST_MAILER'
 # 'directmail'; the three credentials are read only then. JT creates and writes them himself.
 MAILER_ENV='CJ_FORMAL_SIGNIN_MAILER'
 DIRECTMAIL_ENV=('CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME')
+# #2408 Apple token revocation at deletion (CLEANUP-API@1.1), worker.env only, all four or none; read only while
+# `apple` is enabled. JT writes the private key (the .p8 PEM, base64) and the 32-byte sealing key himself.
+APPLE_TEAM_ENV='CJ_FORMAL_SIGNIN_APPLE_TEAM_ID'
+APPLE_KEY_ID_ENV='CJ_FORMAL_SIGNIN_APPLE_KEY_ID'
+APPLE_PRIVATE_KEY_ENV='CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64'
+REVOCATION_KEY_ENV='CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64'
+REVOCATION_ENV=(APPLE_TEAM_ENV,APPLE_KEY_ID_ENV,APPLE_PRIVATE_KEY_ENV,REVOCATION_KEY_ENV)
 
 OPTIONS_VERSION='ACCOUNT-signin-options.1'
 NONCE_VERSION='ACCOUNT-signin-nonce.1'
 EMAIL_VERSION='ACCOUNT-email-challenge.1'
 SIGNIN_VERSION='ACCOUNT-signin.1'
 SESSION_VERSION='ACCOUNT-session.1'
+REVOCATION_VERSION='ACCOUNT-apple-revocation.1'
+REVOCATION_WAIT=5  # seconds the API waits for the signer to queue a code; the deletion never waits on Apple
 ORDER=('apple','google','email','password')
 CODE_METHODS=('email','password')  # either one opens the email-challenge route
 PASSWORD_METHODS=('password','password-setup')
@@ -73,7 +82,7 @@ JWT=re.compile(r'[A-Za-z0-9_-]+[.][A-Za-z0-9_-]+[.][A-Za-z0-9_-]+')
 # Exact answer shapes from the worker (P2 review P3-2).
 _ANSWER_KEYS={'grant':{'outcome','grant'},'nonce':{'outcome','nonce_id','nonce','expires_at'},
               'challenge':{'outcome','challenge_id','expires_at'},'link':{'outcome','challenge_id','expires_at'},
-              'denied':{'outcome'},'not_open':{'outcome'},'unavailable':{'outcome'},
+              'denied':{'outcome'},'not_open':{'outcome'},'unavailable':{'outcome'},'queued':{'outcome'},
               'password_rejected':{'outcome','password_rule'}}
 PASSWORD_RULES=('length','common','email')
 
@@ -166,7 +175,35 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
     configuration=core.Configuration(methods,admission,frozenset(allowlist),
                                      _key(environ,IDENTITY_KEY_ENV),_key(environ,CODE_KEY_ENV),profiles)
     log=lambda line:print(line,file=sys.stderr,flush=True)
-    return core.FormalSignin(configuration,connect,mailer,log=log)
+    formal=core.FormalSignin(configuration,connect,mailer,log=log)
+    formal.apple_revocation=load_revocation(environ,methods,profiles,configuration,connect,log)
+    return formal
+
+
+def load_revocation(environ,methods,profiles,configuration,connect,log,*,transport=None):
+    """#2408: None while `apple` is off or none of the four names is set; the service, or ValueError."""
+    if 'apple' not in methods:return None
+    present=[name for name in REVOCATION_ENV if name in environ]
+    if not present:return None
+    if len(present)!=len(REVOCATION_ENV):raise ValueError('explicit Apple revocation configuration required')
+    from cj_auth.apple_revocation import AppleClient,Revocation,Sealer
+    key=_key(environ,REVOCATION_KEY_ENV)
+    if len(key)!=32 or key in (configuration.identity_key,configuration.code_key):
+        raise ValueError('explicit Apple revocation key required')
+    client=AppleClient(environ[APPLE_TEAM_ENV],environ[APPLE_KEY_ID_ENV],_key(environ,APPLE_PRIVATE_KEY_ENV),
+                       profiles['apple'].audience,transport=transport)
+    return Revocation(client,Sealer(key),connect,log=log)
+
+
+@contextmanager
+def revocation_service(formal):
+    """The revocation threads while the signer socket runs; nothing when revocation is not configured."""
+    service=getattr(formal,'apple_revocation',None)
+    if service is None:
+        yield None
+        return
+    with service.running():
+        yield service
 
 
 _FORMAL_ACCOUNT="""SELECT demo_invite_digest,
@@ -200,7 +237,7 @@ def renew_account(runtime,formal,principal,row):
 
 
 def is_command(value):
-    return type(value) is dict and value.get('version') in (NONCE_VERSION,EMAIL_VERSION,SIGNIN_VERSION)
+    return type(value) is dict and value.get('version') in (NONCE_VERSION,EMAIL_VERSION,SIGNIN_VERSION,REVOCATION_VERSION)
 
 
 def password_command(runtime,formal,value):
@@ -331,6 +368,10 @@ def command(runtime,formal,value):
     from cj_auth import formal_signin as core
     if formal is None:return dict(outcome='unavailable')
     version=value['version']
+    if version==REVOCATION_VERSION:
+        if value.keys()!={'version','code'}:raise ValueError('explicit revocation command required')
+        service=getattr(formal,'apple_revocation',None)
+        return dict(outcome='queued' if service is not None and service.submit(value['code']) else 'unavailable')
     try:
         if version==NONCE_VERSION and value.keys()=={'version','method'}:
             return dict(outcome='nonce',**formal.issue_nonce(value['method']))
@@ -353,11 +394,11 @@ def command(runtime,formal,value):
 
 
 # API ---------------------------------------------------------------------------------------------
-def _ask(line,*,password=False):
+def _ask(line,*,password=False,timeout=15):
     from . import demo_login
     path=demo_login.SOCKET.parent/PASSWORD_SOCKET_NAME if password else demo_login.SOCKET
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as channel:
-        channel.settimeout(15)  # provider checks and pool claims take longer than an invitation lookup
+        channel.settimeout(timeout)  # 15: provider checks and pool claims take longer than an invitation lookup
         channel.connect(str(path))
         try:channel.sendall(line.encode('ascii')+b'\n')
         except BrokenPipeError:
@@ -382,6 +423,13 @@ def _ask(line,*,password=False):
                 or grant['version']!=SESSION_VERSION or any(type(v) is not str for v in grant.values())):
             raise ValueError('explicit account session required')
     return answer
+
+
+def forward_apple_revocation(code):
+    """API, after a confirmed deletion (CLEANUP-API@1.1): hands the code to the worker; 'queued' or 'unavailable'.
+    Raises OSError/ValueError when the signer cannot be reached; callers ignore every outcome."""
+    line=json.dumps(dict(version=REVOCATION_VERSION,code=code),separators=(',',':'),ensure_ascii=True)
+    return _ask(line,timeout=REVOCATION_WAIT)['outcome']
 
 
 def register_formal_signin(app,*,throttle,failure,read_command,environ=os.environ,password_throttle=None):

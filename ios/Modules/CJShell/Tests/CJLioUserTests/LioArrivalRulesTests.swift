@@ -4,7 +4,7 @@ import Testing
 
 struct LioArrivalRulesTests {
     private static func day(_ text: String) -> LioArrivalDay { LioArrivalDay(text)! }
-    private static let today = day("2026-12-07")
+    private static let today = day("2026-12-08")
 
     private func trip(_ code: String, arrive: String = "2026-12-10", days: Int = 7, onward: Bool = false)
         -> LioArrivalTrip {
@@ -118,7 +118,7 @@ struct LioArrivalRulesTests {
         #expect(policy.id == "unilateral-visa-free-2026")
         #expect(policy.maxStayDays == 30)
         #expect(result.sources == policy.sources)
-        #expect(result.checkedAt == Self.day("2026-12-07"))
+        #expect(result.checkedAt == Self.day("2026-12-08"))
     }
 
     @Test func ukAndCanadaUseTheirOwnNotice() throws {
@@ -184,9 +184,9 @@ struct LioArrivalRulesTests {
 
     @Test func overdueRulesAreNotShownAsAnswers() throws {
         let rules = try LioArrivalRules.bundled()
-        #expect(rules.reviewDue == Self.day("2027-01-06"))
-        #expect(!rules.isOverdue(today: Self.day("2027-01-06")))
-        let late = Self.day("2027-01-07")
+        #expect(rules.reviewDue == Self.day("2027-01-07"))
+        #expect(!rules.isOverdue(today: Self.day("2027-01-07")))
+        let late = Self.day("2027-01-08")
         #expect(rules.isOverdue(today: late))
         #expect(rules.evaluate(trip("DE"), today: late).outcome == .checkOfficial(.overdueForReview))
     }

@@ -116,9 +116,10 @@ private enum ReadWindowFailure: Error { case unavailable }
                     // The installed ordinary Home must already be usable. This
                     // diagnostic never launches, signs in, or changes its data.
                     let composer = app.descendants(matching: .any).matching(identifier: "lio.composer").firstMatch
-                    let newChat = app.buttons["lio.chat.newShortcut"]
+                    let menu = app.buttons["lio.menu"]
                     guard app.state == .runningForeground, composer.exists, composer.isHittable,
-                          newChat.exists, newChat.isEnabled, newChat.isHittable else { throw CommandJSON.failure }
+                          menu.exists, menu.isEnabled, menu.isHittable,
+                          (menu.value as? String ?? "").isEmpty else { throw CommandJSON.failure }
                     if scopedRead { try requireReadWindow() }
                     else { try requireActionWindow() }
                     try app.performAccessibilityAudit(for: .all)

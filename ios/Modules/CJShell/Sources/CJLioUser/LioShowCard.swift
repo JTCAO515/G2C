@@ -46,7 +46,7 @@ struct LioShowCardSheet<Accessory: View>: View {
                         }
                     }
                     .toolbar(flipped ? .hidden : .visible, for: .navigationBar)
-                    .toolbar(.hidden, for: .tabBar)
+                    .lioHidesTabBar()
                     .statusBarHidden(flipped)
                     .background(LioShowCardScreenAnchor(brightness: brightness).allowsHitTesting(false))
                     .onChange(of: scenePhase, initial: true) { _, phase in
@@ -336,7 +336,7 @@ struct LioShowCardsView: View {
         .background(LioTheme.paper)
         .navigationTitle(language.text("Show Cards", "出示卡"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
+        .lioHidesTabBar()
         .task {
             guard !loaded else { return }
             loaded = true
@@ -457,7 +457,7 @@ struct LioShowCardEditor: View {
         .foregroundStyle(LioTheme.ink)
         .navigationTitle(kind.title(language))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
+        .lioHidesTabBar()
         .fullScreenCover(isPresented: $showing) {
             LioShowCardSheet(language: language, content: kind.content(input), title: kind.title(language))
         }

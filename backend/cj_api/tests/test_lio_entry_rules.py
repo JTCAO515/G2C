@@ -36,12 +36,13 @@ class Detection(unittest.TestCase):
                                ('I am American', ('rules', 'US')), ('I hold a U.S. passport', ('rules', 'US')),
                                ('We are Australians', ('rules', 'AU')), ('we are from New Zealand', ('rules', 'NZ')),
                                ('My passport is Japanese', ('rules', 'JP')), ('German citizen', ('rules', 'DE')),
-                               ("I'm from Mexico", ('other', 'Mexico')), ('我是巴西人', ('other', '巴西')),
+                               ("I'm from India", ('other', 'India')), ('我是印度人', ('other', '印度')),
+                               ("I'm from Mexico", ('rules', 'MX')), ('我是巴西人', ('rules', 'BR')),
                                ('Japanese food is great', None), ('Do you have an English menu?', None), ('I am Tom', None),
                                ('I am from Pudong Airport', None), ('我是本地人', None), ('我不是美国人', None),
                                ("I'm not Canadian", None), ('我是美国人，朋友是英国人', ('rules', 'US')),
                                # Review of #1856: someone else's passport never stands in for the traveler's.
-                               ('我是巴西人，我朋友持英国护照', ('other', '巴西')), ('my wife has a British passport', None),
+                               ('我是印度人，我朋友持英国护照', ('other', '印度')), ('my wife has a British passport', None),
                                ('He is British', None), ('I am German and my husband is French', ('rules', 'DE')),
                                ('I have a US passport, my wife is Canadian', ('rules', 'US')),
                                # Review of #1856: no fragment of an unrelated phrase becomes a country.
@@ -102,8 +103,13 @@ class Answers(unittest.TestCase):
             self.assertEqual({url for _, _, url in reply.citations}, {row['url'] for row in RULES['official_fallback']})
 
     def test_unlisted_nationality_points_to_official_sources(self):
-        reply = entry_reply('Do I need a visa?', ["I'm from Mexico"], 'en', TODAY, RULES)
-        self.assertIn('Mexico', reply.text)
+        reply = entry_reply('Do I need a visa?', ["I'm from India"], 'en', TODAY, RULES)
+        self.assertIn('India', reply.text)
+        self.assertIn('does not cover your passport', reply.text)
+        self.assertIn('embassy or consulate', reply.text)
+        self.assertIn('12367', reply.text)
+        for word in ('transit', '240', 'third country'):
+            self.assertNotIn(word, reply.text)
         self.assertEqual({url for _, _, url in reply.citations}, {row['url'] for row in RULES['official_fallback']})
 
     def test_arrival_card_needs_no_nationality(self):
@@ -119,6 +125,116 @@ class Answers(unittest.TestCase):
             self.assertTrue(entry_rules_enabled())
         with patch.dict(os.environ, {'CJ_LIO_ENTRY_RULES': 'yes'}), self.assertRaises(ValueError):
             entry_rules_enabled()
+
+
+class FullTables(unittest.TestCase):
+    """P0-3: every unilateral visa-free and 240-hour transit country is listed; nothing else is guessed."""
+
+    def test_the_table_holds_both_official_lists(self):
+        countries = {row['code']: row for row in RULES['countries']}
+        visa_free = {code for code, row in countries.items() if any('visa-free' in key for key in row['policies'])}
+        transit = {code for code, row in countries.items() if 'transit-240h' in row['policies']}
+        self.assertEqual((len(countries), len(visa_free), len(transit)), (65, 49, 57))
+        self.assertEqual(visa_free - transit, {'AD', 'BH', 'KW', 'LI', 'OM', 'PE', 'SA', 'UY'})
+        # Only an official unilateral notice (and the long-standing US row) says "otherwise get a visa".
+        self.assertEqual({code for code, row in countries.items() if row['otherwise'] == 'visa_required'},
+                         visa_free | {'US'})
+
+    def test_every_country_is_recognised_in_both_languages(self):
+        for country in RULES['countries']:
+            with self.subTest(code=country['code']):
+                zh = '我持' + country['name']['zh'] + '普通护照'
+                en = 'I have a ' + country['name']['en'] + ' passport'
+                self.assertEqual(stated_nationality([zh], RULES), ('rules', country['code']))
+                self.assertEqual(stated_nationality([en], RULES), ('rules', country['code']))
+
+    def test_malta_is_not_read_as_another_person(self):
+        self.assertEqual(stated_nationality(['我是马耳他人'], RULES), ('rules', 'MT'))
+        self.assertIsNone(stated_nationality(['他是马耳他人'], RULES))
+
+    def test_chile_and_japan_tourists_get_the_30_day_unilateral_answer(self):
+        visa_free = next(row for row in RULES['policies'] if row['id'] == 'unilateral-visa-free-2026')
+        for question, locale, name in (
+                ('我持智利普通护照，来中国旅游 12 天，要签证吗？', 'zh', '智利'),
+                ('I have an ordinary Chilean passport and will visit China for 12 days. Do I need a visa?', 'en', 'Chile'),
+                ("The only place in China I've been is Hong Kong. I'll use an ordinary Chilean passport for a 12-day "
+                 "holiday on the mainland. Do I need a visa if I'm just taking my own photos?", 'en', 'Chile'),
+                ('我持日本普通护照，来中国旅游 12 天，要签证吗？', 'zh', '日本'),
+                ('I hold a Japanese passport. Do I need a visa for a 12 days holiday?', 'en', 'Japan')):
+            with self.subTest(question=question):
+                self.assertEqual(entry_question(question), 'visa')
+                reply = entry_turn(question, [], locale, TODAY, RULES)
+                self.assertIn(name, reply.text)
+                self.assertTrue(reply.text.index(visa_free['summary'][locale]) < reply.text.index(
+                    next(row for row in RULES['policies'] if row['kind'] == 'transit')['summary'][locale]))
+                self.assertIn('30', visa_free['summary'][locale])
+                self.assertTrue({row['url'] for row in visa_free['sources']} <= {url for _, _, url in reply.citations})
+
+    def test_an_unlisted_passport_gets_no_transit_inference(self):
+        transit = next(row for row in RULES['policies'] if row['kind'] == 'transit')
+        for question, locale, phrase in (
+                ('我持印度普通护照，来中国旅游 12 天，要签证吗？', 'zh', '我手头的名单没有覆盖这个国家'),
+                ('I hold a Colombian passport. Do I need a visa for a holiday?', 'en', 'does not cover your passport')):
+            with self.subTest(question=question):
+                reply = entry_turn(question, [], locale, TODAY, RULES)
+                self.assertIn(phrase, reply.text)
+                self.assertIn('12367', reply.text)
+                self.assertIn('使领馆' if locale == 'zh' else 'embassy or consulate', reply.text)
+                for word in ('过境', '240', 'transit', 'third country', transit['summary'][locale]):
+                    self.assertNotIn(word, reply.text)
+                self.assertEqual({url for _, _, url in reply.citations},
+                                 {row['url'] for row in RULES['official_fallback']})
+
+    def test_a_transit_only_passport_is_not_told_whether_a_visit_needs_a_visa(self):
+        for question, locale, phrase, forbidden in (
+                ('我持墨西哥普通护照来旅游，要签证吗？', 'zh', '不能用来判断单纯来华旅游要不要签证', '需要在出发前办好签证'),
+                ("I've got a valid UAE ordinary passport. Do I need to sort out a visa?", 'en',
+                 'does not tell whether a visit to China alone needs a visa', 'get a visa before you travel.\n\n(')):
+            with self.subTest(question=question):
+                reply = entry_turn(question, [], locale, TODAY, RULES)
+                self.assertIn(phrase, reply.text)
+                self.assertIn('12367', reply.text)
+                self.assertNotIn(forbidden, reply.text)
+
+    def test_a_stay_length_alone_is_not_a_plan_request(self):
+        for text, kind in (('我持智利护照停留 12 天需要签证吗', 'visa'), ('我持日本护照，去中国玩12天，需要签证吗？', 'visa'),
+                           ("I'm Chilean and staying 12 days, do I need a visa?", 'visa'),
+                           ('拿到签证了，北京待5天，有什么好吃的', None), ('I have a visa now, give me 5 days in Shanghai', None),
+                           ('帮我安排成都5天，需要签证吗', None), ('给我一条北京路线，另外要签证吗', None),
+                           ('Make me a 5 day Beijing route and tell me about the visa', None),
+                           ('去北京玩3天需要签证吗', None)):
+            with self.subTest(text=text):
+                self.assertEqual(entry_question(text), kind)
+
+    def test_sentence_words_before_a_nationality_are_not_part_of_it(self):
+        for lead, code in (('Do Chilean citizens need a visa for a 12-day trip?', 'CL'),
+                           ('Do Japanese citizens need a visa?', 'JP'), ('Are Chilean passport holders visa-free?', 'CL'),
+                           ('For Japanese passport holders, is a visa needed?', 'JP'), ('With Japanese passport do I need a visa?', 'JP'),
+                           ('As Japanese citizens, do we need a visa?', 'JP'),
+                           ('Can Japanese passport holders visit China visa-free for 12 days?', 'JP'),
+                           ('The Chilean passport: visa needed?', 'CL')):
+            with self.subTest(text=lead):
+                self.assertEqual(entry_question(lead), 'visa')
+                self.assertEqual(stated_nationality([lead], RULES), ('rules', code))
+        self.assertEqual(stated_nationality(['Do Indian citizens need a visa?'], RULES), ('other', 'Indian'))
+        self.assertEqual(stated_nationality(['With New Zealand passport do I need a visa?'], RULES), ('rules', 'NZ'))
+        for text in ('Which passport do I need for a visa?', 'Do foreign citizens need a visa?', 'I got a New passport'):
+            self.assertIsNone(stated_nationality([text], RULES))
+
+    def test_look_alike_territories_are_not_the_listed_country(self):
+        for text in ('I have a British Virgin Islands passport', 'I have an American Samoa passport',
+                     'I hold a British National Overseas passport'):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality([text], RULES)[0], 'other')
+
+    def test_a_bare_unlisted_country_after_the_passport_question_says_not_covered(self):
+        for reply, locale, question, phrase in (('印度', 'zh', '我需要签证吗？', '名单没有覆盖'),
+                                                ('India', 'en', 'Do I need a visa?', 'does not cover your passport'),
+                                                ('Indian passport', 'en', 'Do I need a visa?', 'does not cover your passport')):
+            with self.subTest(reply=reply):
+                answer = entry_turn(reply, [question], locale, TODAY, RULES)
+                self.assertIn(phrase, answer.text)
+                self.assertIn('12367', answer.text)
 
 
 class FollowUp(unittest.TestCase):

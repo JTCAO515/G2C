@@ -6,6 +6,7 @@ import Security
 import UIKit
 import CJShell
 import CJSession
+import CJCleanupClient
 import CJLioUser
 
 private final class AccountSignInRedirectBlocker: NSObject, URLSessionTaskDelegate, Sendable {
@@ -41,6 +42,9 @@ final class AccountSignInClient: NSObject {
     /// One Apple / Google attempt at a time: a second tap while one runs is ignored (defence in depth; the screen
     /// also blocks it).
     private var providerRunning = false
+    /// The pending link-code page came from an Apple sign-in (409): when that code signs in, the account is
+    /// remembered as an Apple account for the deletion-time revocation (#2408).
+    private var linkingApple = false
 
     init(accounts: DevelopmentAccountHost, language: @escaping @MainActor () -> LioLanguage) {
         self.accounts = accounts
@@ -60,17 +64,34 @@ final class AccountSignInClient: NSObject {
 
     // MARK: Steps
 
+    /// Waits before each options attempt: a dropped connection or a busy server (503) is tried twice more, 1 s and
+    /// then 3 s later (C8 review). 404 (formal sign-in off) and a malformed answer are final: no method is shown.
+    static let optionsRetryDelays: [Duration] = [.zero, .seconds(1), .seconds(3)]
+
     private func methods() async -> [LioSignInChannel] {
-        guard let (body, http) = try? await read(AccountSignIn.optionsRequest()),
-              let listed = try? AccountSignIn.verifyOptions(body, status: http.statusCode, contentType: contentType(http)) else {
-            passwordListed = false
-            return []
+        passwordListed = false
+        for delay in Self.optionsRetryDelays {
+            if delay > .zero {
+                do { try await Task.sleep(for: delay) } catch { return [] }
+            }
+            let listed: [AccountSignIn.Method]
+            do {
+                let (body, http) = try await read(AccountSignIn.optionsRequest())
+                listed = try AccountSignIn.verifyOptions(body, status: http.statusCode, contentType: contentType(http))
+            } catch AccountSignIn.Failure.unavailable {
+                continue
+            } catch is URLError {
+                continue
+            } catch {
+                return []
+            }
+            passwordListed = listed.contains(.password)
+            return listed.compactMap { method in
+                if method == .google && Self.googleClientID == nil { return nil }
+                return LioSignInChannel(rawValue: method.rawValue)
+            }
         }
-        passwordListed = listed.contains(.password)
-        return listed.compactMap { method in
-            if method == .google && Self.googleClientID == nil { return nil }
-            return LioSignInChannel(rawValue: method.rawValue)
-        }
+        return []
     }
 
     private func provider(_ channel: LioSignInChannel) async -> LioFormalOutcome {
@@ -82,8 +103,11 @@ final class AccountSignInClient: NSObject {
             let (body, http) = try await read(AccountSignIn.nonceRequest(method))
             let nonce = try AccountSignIn.verifyNonce(body, status: http.statusCode, contentType: contentType(http))
             let token = method == .apple ? try await appleToken(nonce) : try await googleToken(nonce)
-            return try await finish(AccountSignIn.tokenSessionRequest(method: method, nonce: nonce, idToken: token), email: nil)
+            linkingApple = false
+            return try await finish(AccountSignIn.tokenSessionRequest(method: method, nonce: nonce, idToken: token), email: nil,
+                                    apple: method == .apple)
         } catch {
+            if case AccountSignIn.Failure.linkRequired = error { linkingApple = method == .apple }
             return outcome(error, email: nil, provider: method)
         }
     }
@@ -105,7 +129,7 @@ final class AccountSignInClient: NSObject {
         do {
             let session = try AccountSignIn.codeSessionRequest(link: request.link,
                 challenge: .init(id: request.challenge, expiresAt: ""), code: digits)
-            return try await finish(session, email: request.email)
+            return try await finish(session, email: request.email, apple: request.link && linkingApple)
         } catch AccountSignIn.Failure.invalidInput {
             return .failed(.invalidCode)
         } catch {
@@ -153,11 +177,18 @@ final class AccountSignInClient: NSObject {
     }
 
     /// The session request; a grant goes to the account host, a 409 becomes a link-code page.
-    private func finish(_ request: URLRequest, email: String?) async throws -> LioFormalOutcome {
+    /// `apple`: this grant came from Sign in with Apple (directly or through its link code). The account is then
+    /// remembered so that deleting it asks Apple for a fresh authorization (#2408); nothing about Apple is kept.
+    private func finish(_ request: URLRequest, email: String?, apple: Bool = false) async throws -> LioFormalOutcome {
         let (body, http) = try await read(request)
         let grant = try AccountSignIn.verifySession(body, status: http.statusCode, contentType: contentType(http), now: Date())
         try Task.checkCancellation()
-        let material = try SessionMaterial(trustedSDKBytes: JSONEncoder().encode(DemoInviteSession.lio(grant: grant)))
+        let invite = DemoInviteSession.lio(grant: grant)
+        let material = try SessionMaterial(trustedSDKBytes: JSONEncoder().encode(invite))
+        if apple {
+            AppleSignInAccounts(defaults: .standard).remember(DevelopmentSessionConfiguration.demo(invite).accountID)
+            linkingApple = false
+        }
         accounts.signIn { material }
         return .signedIn
     }
@@ -167,9 +198,9 @@ final class AccountSignInClient: NSObject {
         case AccountSignIn.Failure.linkRequired(let challenge):
             return .code(LioFormalCodeRequest(challenge: challenge.id, link: true, email: nil))
         case AccountSignIn.Failure.cancelled, is CancellationError: return .cancelled
-        case AccountSignIn.Failure.denied: return .failed(.denied)
+        case AccountSignIn.Failure.denied, AccountSignIn.Failure.invalidInput:
+            return .failed(provider == nil ? .denied : .providerDenied)
         case AccountSignIn.Failure.notOpen: return .failed(.notOpen)
-        case AccountSignIn.Failure.invalidInput: return .failed(.denied)
         case GoogleUnreachable.network: return .failed(.providerUnreachable)
         default: return .failed(.unavailable)
         }
@@ -184,7 +215,7 @@ final class AccountSignInClient: NSObject {
         let authorization = AppleAuthorization()
         apple = authorization
         defer { apple = nil }
-        return try await authorization.run(request)
+        return try await authorization.run(request, .identityToken)
     }
 
     // MARK: Google
@@ -256,16 +287,19 @@ extension AccountSignInClient: ASWebAuthenticationPresentationContextProviding {
     }
 }
 
-/// One Sign in with Apple sheet. Only the identity token is used; the authorization code is dropped (Apple token
-/// revocation at account deletion is #2408).
+/// One Sign in with Apple sheet, answering one field of the credential: the identity token when signing in, the
+/// authorization code when deleting the account (#2408). The other field is dropped unread.
 @MainActor
-private final class AppleAuthorization: NSObject, ASAuthorizationControllerDelegate,
-                                        ASAuthorizationControllerPresentationContextProviding {
+final class AppleAuthorization: NSObject, ASAuthorizationControllerDelegate,
+                                ASAuthorizationControllerPresentationContextProviding {
+    enum Field { case identityToken, authorizationCode }
     private var continuation: CheckedContinuation<String, any Error>?
     /// Held until the sheet answers, so the delegate callback cannot be lost with the controller.
     private var controller: ASAuthorizationController?
+    private var field = Field.identityToken
 
-    func run(_ request: ASAuthorizationAppleIDRequest) async throws -> String {
+    func run(_ request: ASAuthorizationAppleIDRequest, _ field: Field) async throws -> String {
+        self.field = field
         defer { controller = nil }
         return try await withCheckedThrowingContinuation { continuation in
             self.continuation = continuation
@@ -279,10 +313,12 @@ private final class AppleAuthorization: NSObject, ASAuthorizationControllerDeleg
 
     nonisolated func authorizationController(controller: ASAuthorizationController,
                                              didCompleteWithAuthorization authorization: ASAuthorization) {
-        let token = (authorization.credential as? ASAuthorizationAppleIDCredential)?.identityToken
-            .flatMap { String(data: $0, encoding: .utf8) }
+        let credential = authorization.credential as? ASAuthorizationAppleIDCredential
+        let token = credential?.identityToken.flatMap { String(data: $0, encoding: .utf8) }
+        let code = credential?.authorizationCode.flatMap { String(data: $0, encoding: .utf8) }
         MainActor.assumeIsolated {
-            if let token { finish(.success(token)) } else { finish(.failure(AccountSignIn.Failure.unavailable)) }
+            let value = field == .identityToken ? token : code
+            if let value { finish(.success(value)) } else { finish(.failure(AccountSignIn.Failure.unavailable)) }
         }
     }
 
@@ -317,5 +353,39 @@ private nonisolated final class ResumeOnce: Sendable {
         }
         continuation?.resume(with: result)
     }
+}
+/// #2408 (CLEANUP-API@1.1): a fresh Sign in with Apple authorization on the final deletion step, asked only for an
+/// account that signed in with Apple on this device and only when `G2CAppleRevocationEnabled = YES`. The code
+/// (UTF-8, checked against the contract grammar) goes straight into that one confirmation request; it is never
+/// logged, stored or put in a URL. nil means "no code": not enabled, not an Apple account, cancelled or failed.
+@MainActor
+enum AppleRevocationAuthorization {
+    enum Outcome: Equatable, CustomStringConvertible {
+        case notAsked, code(String), declined
+        /// Never prints the code.
+        var description: String {
+            switch self {
+            case .notAsked: "notAsked"
+            case .code: "code(<redacted>)"
+            case .declined: "declined"
+            }
+        }
+    }
+
+    static var enabledInBuild: Bool {
+        AppleRevocationFeature.enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: AppleRevocationFeature.infoKey))
+    }
+
+    static func ask(account: UUID) async -> Outcome {
+        guard enabledInBuild, AppleSignInAccounts(defaults: .standard).contains(account) else { return .notAsked }
+        let request = ASAuthorizationAppleIDProvider().createRequest()  // no scope: only the code is wanted
+        let authorization = AppleAuthorization()
+        guard let code = try? await authorization.run(request, .authorizationCode),
+              AccountCleanupClient.appleAuthorizationCodeAccepted(code) else { return .declined }
+        return .code(code)
+    }
+
+    /// After the deletion was confirmed (with or without the code) the account is gone; forget it here.
+    static func forget(account: UUID) { AppleSignInAccounts(defaults: .standard).forget(account) }
 }
 #endif

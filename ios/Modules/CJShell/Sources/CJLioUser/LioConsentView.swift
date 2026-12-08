@@ -20,8 +20,7 @@ struct LioConsentView: View {
         NavigationStack {
             page
                 .navigationBarTitleDisplayMode(.inline)
-                .toolbarBackground(LioTheme.paper, for: .navigationBar)
-                .toolbarBackground(.visible, for: .navigationBar)
+                .lioNavigationBarBackground()
         }
         .interactiveDismissDisabled()
     }
@@ -53,7 +52,7 @@ struct LioConsentView: View {
             .padding(LioTheme.Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(LioTheme.paper.ignoresSafeArea())
+        .lioPageCanvas()
         .alert(language.text("Could not save your choice. Try again.", "没能保存你的选择，请再试一次。"), isPresented: $couldNotSave) {
             Button(language.text("OK", "好")) {}
         }

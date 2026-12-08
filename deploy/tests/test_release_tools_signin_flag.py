@@ -23,10 +23,8 @@ spec.loader.exec_module(tool)
 
 GOOGLE = '492785181830-u58gffmuk5jd841hhmkk5ppjii05ftug.apps.googleusercontent.com'
 D1, D2 = 'a' * 64, 'b' * 64
-# Coordinator 12-08: the tool knows these four before #2408 registers them; until then the loader refuses them, so
-# `set` is refused by the running image (it must register the key) and only removal / rollback-check use them.
-PENDING_2408 = {'CJ_FORMAL_SIGNIN_APPLE_TEAM_ID', 'CJ_FORMAL_SIGNIN_APPLE_KEY_ID',
-                'CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64', 'CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64'}
+# #2408 (#2560): the four Apple revocation names, registered with the loader; all four or none, read only with `apple`.
+APPLE_REVOCATION = set(formal_signin.REVOCATION_ENV)
 
 
 def test_host_part_is_python_36_syntax():
@@ -35,16 +33,16 @@ def test_host_part_is_python_36_syntax():
 
 def test_names_agree_with_the_registration():
     registered = set(configuration.FORMAL_SIGNIN_WORKER)
-    assert registered <= set(tool.ALL) - set(tool.TEST_ONLY) <= registered | PENDING_2408
+    assert set(tool.ALL) - set(tool.TEST_ONLY) == registered >= APPLE_REVOCATION
     assert {tool.TEAM_ID, tool.KEY_ID} <= set(tool.WRITABLE['worker']) and {tool.TEAM_ID, tool.KEY_ID} <= set(tool.SHOWN)
-    assert PENDING_2408 - {tool.TEAM_ID, tool.KEY_ID} <= set(tool.SECRETS) - set(tool.WRITABLE['worker'])
+    assert APPLE_REVOCATION - {tool.TEAM_ID, tool.KEY_ID} <= set(tool.SECRETS) - set(tool.WRITABLE['worker'])
     assert set(tool.WRITABLE['api']) == set(configuration.FORMAL_SIGNIN_API)
     assert tool.ORDER == formal_signin.ORDER and tool.CODE_METHODS == formal_signin.CODE_METHODS
     assert (tool.METHODS, tool.ADMISSION, tool.ALLOWLIST, tool.MAILER) == (
         formal_signin.METHODS_ENV, formal_signin.ADMISSION_ENV, formal_signin.ALLOWLIST_ENV, formal_signin.MAILER_ENV)
     assert (tool.APPLE, tool.GOOGLE) == (formal_signin.AUDIENCE_ENV['apple'], formal_signin.AUDIENCE_ENV['google'])
     assert set(tool.TEST_ONLY) == {formal_signin.TEST_JWKS_ENV, formal_signin.TEST_MAILER_ENV}
-    assert set(tool.SECRETS) - PENDING_2408 == {formal_signin.DATABASE_ENV, formal_signin.IDENTITY_KEY_ENV, formal_signin.CODE_KEY_ENV,
+    assert set(tool.SECRETS) - APPLE_REVOCATION == {formal_signin.DATABASE_ENV, formal_signin.IDENTITY_KEY_ENV, formal_signin.CODE_KEY_ENV,
                                  *formal_signin.DIRECTMAIL_ENV}
     assert not set(tool.ALL) & set(configuration.COMMON_ENV_NAMES)
 
@@ -83,7 +81,7 @@ def test_other_values():
     for key in (tool.TEAM_ID, tool.KEY_ID):
         assert tool.valid(key, 'A1B2C3D4E5') and tool.valid(key, '0123456789')
         assert not any(tool.valid(key, v) for v in ('a1b2c3d4e5', 'A1B2C3D4E', 'A1B2C3D4E5F', 'A1B2C3D4E-', ''))
-    for key in PENDING_2408 - {tool.TEAM_ID, tool.KEY_ID}:
+    for key in APPLE_REVOCATION - {tool.TEAM_ID, tool.KEY_ID}:
         assert not tool.valid(key, 'QUJD') and key not in tool.SHOWN
 
 
@@ -310,6 +308,66 @@ def in_container(program, argv, tmp_path, monkeypatch, capsys, extra):
 def test_precheck_program_builds_the_worker_with_assumed_methods(tmp_path, monkeypatch, capsys):
     got = in_container(tool.CHECK, ['worker', 'email'], tmp_path, monkeypatch, capsys, FIXTURE_SECRETS)
     assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=True)
+
+
+def test_precheck_assumption_replaces_methods_already_in_the_file(tmp_path, monkeypatch, capsys):
+    # runbook step 4b: METHODS is already on in the file, --assume must still be applied (C9 12-08)
+    extra = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_METHODS='email', CJ_FORMAL_SIGNIN_MAILER='directmail')
+    got = in_container(tool.CHECK, ['worker', 'email,password'], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True)
+    # apple is really read: without its audience the assumed worker refuses with that fixed message
+    got = in_container(tool.CHECK, ['worker', 'apple,email'], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=False, error='ValueError', message='explicit provider audience required')
+    # step 4b's own case: METHODS=email,password in the file, the audience written, apple assumed on top
+    ready = dict(extra, CJ_FORMAL_SIGNIN_METHODS='email,password', CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
+    got = in_container(tool.CHECK, ['worker', 'apple,email,password'], tmp_path, monkeypatch, capsys, ready)
+    assert got == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
+    # without --assume the file's own value is what is checked
+    got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=False)
+
+
+def apple_revocation_keys(curve=None):
+    """Fixture values of the four #2408 names: a fresh P-256 key (the .p8 PEM, base64) and a 32-byte sealing key."""
+    import base64
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    pem = ec.generate_private_key(curve or ec.SECP256R1()).private_bytes(
+        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+    return {formal_signin.APPLE_TEAM_ENV: 'A1B2C3D4E5', formal_signin.APPLE_KEY_ID_ENV: 'F6G7H8J9K0',
+            formal_signin.APPLE_PRIVATE_KEY_ENV: base64.b64encode(pem).decode(),
+            formal_signin.REVOCATION_KEY_ENV: base64.b64encode(bytes(range(32))).decode()}
+
+
+def test_check_assume_apple_reads_the_four_revocation_keys(tmp_path, monkeypatch, capsys):
+    # runbook step 4b item 5: with apple assumed, one to three of the four names is refused; all four build the worker
+    import itertools
+    from cryptography.hazmat.primitives.asymmetric import ec
+    ready = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_METHODS='email,password', CJ_FORMAL_SIGNIN_MAILER='directmail',
+                 CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
+    keys = apple_revocation_keys()
+    run = lambda env: in_container(tool.CHECK, ['worker', 'apple,email,password'], tmp_path, monkeypatch, capsys, env)
+    for count in (1, 2, 3):
+        for names in itertools.combinations(formal_signin.REVOCATION_ENV, count):
+            assert run(dict(ready, **{n: keys[n] for n in names})) == dict(
+                ok=False, error='ValueError', message='explicit Apple revocation configuration required'), names
+    assert run(dict(ready, **keys)) == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
+    # all four present but wrong: a sealing key of another size or equal to an HMAC key, a key on another curve
+    for bad in (dict(keys, **{formal_signin.REVOCATION_KEY_ENV: 'MTIz'}),
+                dict(keys, **{formal_signin.REVOCATION_KEY_ENV: FIXTURE_SECRETS['CJ_FORMAL_SIGNIN_CODE_KEY_B64']})):
+        assert run(dict(ready, **bad)) == dict(ok=False, error='ValueError', message='explicit Apple revocation key required')
+    other = apple_revocation_keys(ec.SECP384R1())
+    assert run(dict(ready, **other)) == dict(ok=False, error='ValueError', message='explicit Apple private key required')
+    # none of the four: revocation off, the check passes (why step 4b item 4 reads the counts with `show` first)
+    assert run(ready) == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
+
+
+def test_precheck_reads_the_candidate_unless_assumed():
+    content = b'CJ_FORMAL_SIGNIN_METHODS=email\n'
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True))
+    assert tool.precheck_result(answer, 0, content, 'worker')['ok'] is True
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    assert tool.precheck_result(answer, 0, content, 'worker') == dict(ok=False, error='candidate_not_read')
 
 
 def test_precheck_program_reports_a_fixed_message_only(tmp_path, monkeypatch, capsys):
