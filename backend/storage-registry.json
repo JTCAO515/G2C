@@ -318,7 +318,7 @@
           ],
           "source": "backend/migrations/0063_formal_signin.sql; backend/migrations/0065_signin_password.sql",
           "status": "candidate/local_only; production_not_provisioned; CJ_FORMAL_SIGNIN_METHODS empty by default (routes 404), admission closed",
-          "principal_binding": "Written only by the Demo signing worker as cj_signin_worker behind the private Unix socket (password hashes behind its private password socket), after verifying a provider ID token, an email code, a link code or a password; the API process and cj_m1_runtime have no privilege; never projected to customers. Staff read (0066, cj_signin_admin in the same worker's admin socket, default off): provider, account and the two times of every identity, and pool state and times, never the digest column; one email is matched through cj_signin_admin_find_email (SECURITY DEFINER owned by NOLOGIN non-superuser cj_signin_email_match, which reads provider='email' rows only), digest in, account out",
+          "principal_binding": "Written only by the Demo signing worker as cj_signin_worker behind the private Unix socket (password hashes behind its private password socket), after verifying a provider ID token, an email code, a link code or a password; the API process and cj_m1_runtime have no privilege; never projected to customers. Staff read (0066, cj_signin_admin in the same worker's admin socket, default off): provider, account and the two times of every identity, and pool state and times, never the digest column; one email is matched through cj_signin_admin_find_email (SECURITY DEFINER owned by NOLOGIN non-superuser cj_signin_email_match, which reads provider='email' rows only), digest in, account out. Since 0067 the same role also reads the account and update time of a bound account's password row (never the hash, count or cooldown) to list the password method",
           "sensitive_fields": [
             "identity binding: provider (apple, google, email) and HMAC of the provider subject or normalized email under a worker-only key (no raw subject or email stored); account scope; first and last sign-in time",
             "pool account state (unbound, bound, retired) and times",
@@ -339,12 +339,12 @@
           "objects": [
             "cj_signin_staff_audit"
           ],
-          "source": "backend/migrations/0066_signin_admin.sql",
+          "source": "backend/migrations/0066_signin_admin.sql; backend/migrations/0067_signin_admin_actions.sql",
           "status": "candidate/local_only; production_not_provisioned; CJ_SIGNIN_ADMIN_ENABLED default off",
-          "principal_binding": "Written only by the Demo signing worker's staff admin socket as cj_signin_admin, one row per staff call in the same transaction as its read; a lookup row may name a bound account only (policy); the caller is the JT workbench, which passes its own staff username; never projected to customers; not readable by cj_m1_runtime, cj_signin_worker or cj_signin_admin",
+          "principal_binding": "Written only by the Demo signing worker's staff admin socket as cj_signin_admin, one row per staff call in the same transaction as its read or write; a lookup row may name a bound account only, and a write row (0067: revoke_sessions, suspend, resume) must name one (policy), written before the account row is changed; the caller is the JT workbench, which passes its own staff username; never projected to customers; not readable by cj_m1_runtime, cj_signin_worker or cj_signin_admin",
           "sensitive_fields": [
-            "append-only staff audit: workbench staff username, action time, action (list, lookup)",
-            "for a lookup that matched: the pool account scope (a pseudonymous number that is never reused and stays as a retired row after account erasure); no email, digest or identity is stored, and a lookup that matched nothing stores no account"
+            "append-only staff audit: workbench staff username, action time, action (list, lookup; 0067: revoke_sessions, suspend, resume)",
+            "for a lookup that matched and for every write: the pool account scope (a pseudonymous number that is never reused and stays as a retired row after account erasure); no email, digest or identity is stored, and a lookup that matched nothing stores no account"
           ],
           "retention": "12 months after the action, deleted via cj_auth.signin_cleanup.purge_expired as cj_local_cleanup from deploy/hk/g2c-signin-retention.timer (every five minutes). Account erasure keeps staff, time and action and clears the account from the row (as business/service-staff-audit).",
           "cleanup_hook": "cj_auth.signin_cleanup.SigninStaffAuditHook: same original account operation; sets the account to null on the erased account's rows and confirms none remain; deletes nothing. SigninIdentityHook does the same in its own transaction after locking the table, so a racing staff lookup is either de-linked or sees the account gone",
@@ -1180,7 +1180,7 @@
       "id": "jt-workbench-staff",
       "owner": "JT Agent workbench / operations",
       "status": "hk_staff_demo_only; no CJ or customer principal",
-      "principal_binding": "Dedicated JT username, assigned staff role and password sign-in only (no second factor since 2026-11-27). No CJ account or user UUID mapping.",
+      "principal_binding": "Dedicated JT username, assigned staff role and password sign-in only (no second factor since 2026-11-27). No CJ user UUID mapping. Since workbench migration 006 (#1883 user admin P2/P3) the append-only audit names the 12-character formal pool account number of a staff lookup or account action (pseudonymous, never reused, no email) and the administrator's free-text reason for an action (1-200 characters; the form asks for no personal data).",
       "sensitive_fields": "Staff usernames and authorization state, salted password hashes, session digests, dormant legacy authenticator columns (cleared by migration 004), append-only audit, synthetic signals and reviews.",
       "retention": "Staff credentials and sessions are erased on confirmed offboarding. Retain append-only audit under the staff access policy and keep the disabled username reserved for that audit. Initial backups are restricted to the dedicated instance-local directory. Off-host backup and local backup retention require a separate approved policy.",
       "cleanup_hook": "deploy/hk/jt-workbench/offboard.py: dedicated owner only, requires an already disabled exact staff username, erases credentials, legacy setup grants, throttling and sessions in one transaction. Audit remains append-only. This store has no CJ account cleanup target.",
