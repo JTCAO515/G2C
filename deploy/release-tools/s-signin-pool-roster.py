@@ -5,16 +5,21 @@ start unless each such subject is in all of the rosters their start-up checks re
 
   common.env  CJ_BETA_SUBJECTS_JSON            invited synthetic subjects
               CJ_BETA_DEMO_SUBJECTS_JSON       == the `m4-synthetic-demo-` part of the above, at most 256
+              CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON  a full Lio list (coordinator 12-08, P3-8, runbook
+                                               appendix A): when present it must hold every demo subject and the
+                                               new ones go in with them; absent stays absent; a subset is refused
   api.env     CJ_BETA_TYPED_MEMORY_POLICY_B64 | _GZIP_B64   local-memory-typed.1: profiles + travel_contexts
               CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON           planning subjects (assembly pair + demo) must be in it
   worker.env  CJ_BETA_MEMORY_RUN_POLICY_B64 | _GZIP_B64     local-memory-run.2: the same collection + selections
 
 Not touched: CJ_BETA_ASSEMBLY_*_SUBJECTS_JSON (exactly the bilingual assembly pair, a pool subject there stops the
-worker) and CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON (an optional subset, backend/cj_api/lio_memory_gate.py).
+worker), the Lio grey-release subsets (CJ_LIO_ANSWER_LAYOUT_ / CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON: formal accounts
+stay out until the coordinator makes them full) and the plug-in rosters (deploy/hk/plugin_roster.py: G2C@01-99 only).
 
 usage: s-signin-pool-roster.py show            read-only: per file sha256 and roster sizes, how many demo subjects
                                                there are, whether all demo subjects share one memory profile (the
-                                               template `add` copies), whether api and worker are stopped
+                                               template `add` copies), whether api and worker are stopped, and
+                                               the memory-gate list's size and whether it is full (when present)
        s-signin-pool-roster.py add N           1 <= N <= 50 fresh `m4-synthetic-demo-<12 [a-z0-9]>` subjects, made
                                                on the host, appended to every roster above with the profile,
                                                travel contexts and selection all current demo subjects share (refused
@@ -57,10 +62,11 @@ from datetime import datetime,timezone
 from pathlib import Path
 if not __debug__:raise SystemExit('run with assertions on (python3 -E, no -O)')
 SUBJECTS='CJ_BETA_SUBJECTS_JSON';DEMO='CJ_BETA_DEMO_SUBJECTS_JSON'
+GATE='CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON'   # full Lio list in common.env (P3-8); optional
 TYPED=('CJ_BETA_TYPED_MEMORY_POLICY_B64','CJ_BETA_TYPED_MEMORY_POLICY_GZIP_B64')
 MESSAGE='CJ_BETA_TYPED_MESSAGE_SUBJECTS_JSON'
 RUN=('CJ_BETA_MEMORY_RUN_POLICY_B64','CJ_BETA_MEMORY_RUN_POLICY_GZIP_B64')
-KEYS={'common':(SUBJECTS,DEMO),'api':TYPED+(MESSAGE,),'worker':RUN}
+KEYS={'common':(SUBJECTS,DEMO,GATE),'api':TYPED+(MESSAGE,),'worker':RUN}
 DEMO_RE=re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
 ALPHABET='abcdefghijklmnopqrstuvwxyz0123456789'
 MAX_DEMO=256;MAX_BATCH=50;ENV_LIMIT=65536;POLICY_LIMIT=262144
@@ -107,6 +113,14 @@ def shared(mapping,subjects,what):
     values={json.dumps(mapping[s],sort_keys=True) for s in subjects}
     assert len(values)==1,'demo subjects do not share one '+what+'; nothing written'
     return json.loads(values.pop())
+def gate_list(raw):
+    """The memory-gate list as backend/cj_api/lio_memory_gate.py accepts it (distinct names, none blank), else refused.
+    An empty or blank value is off for everybody there: refused here too (delete the line or make it full by hand)."""
+    try:g=json.loads(raw)
+    except (ValueError,RecursionError):g=None
+    assert type(g) is list and all(type(x) is str and x.strip() for x in g) and len(set(g))==len(g),\
+        GATE+' is not a list of distinct non-blank names; nothing written'
+    return g
 def templates(files):
     """Everything `add` copies from the current demo subjects, checked for being one value each."""
     common,api,worker=files['common'],files['api'],files['worker']
@@ -116,6 +130,9 @@ def templates(files):
     rk=one_of(worker,RUN);run=policy_decode(rk,value(worker,rk))
     message=json.loads(value(api,MESSAGE) or 'null')
     assert type(message) is list and set(demo)<=set(message),MESSAGE+' must list every demo subject; nothing written'
+    gate=value(common,GATE)
+    if gate is not None:
+        assert set(demo)<=set(gate_list(gate)),GATE+' must list every demo subject (a full list); nothing written'
     for s in demo:
         assert s in typed['collection']['profiles'] and s in run['collection']['collection']['profiles'] and s in run['selections'],\
             'a demo subject without a memory profile or selection; nothing written'
@@ -141,14 +158,17 @@ def add(files,new):
     tk=one_of(api,TYPED);typed=policy_decode(tk,value(api,tk))
     rk=one_of(worker,RUN);run=policy_decode(rk,value(worker,rk))
     message=json.loads(value(api,MESSAGE))
-    assert not set(new)&(set(message)|set(typed['collection']['profiles'])|set(run['selections'])),\
+    gate=None if value(common,GATE) is None else gate_list(value(common,GATE))
+    assert not set(new)&(set(message)|set(typed['collection']['profiles'])|set(run['selections'])|set(gate or ())),\
         'a new subject is already in a memory roster; nothing written'
     for s in new:
         typed['collection']['profiles'][s]=t['profile'];typed['travel_contexts'][s]=t['travel']
         run['collection']['collection']['profiles'][s]=t['run_profile'];run['collection']['travel_contexts'][s]=t['run_travel']
         run['selections'][s]=t['selection']
-    out=dict(common=with_value(with_value(common,SUBJECTS,dumps_like(value(common,SUBJECTS),subjects+new)),
-                               DEMO,dumps_like(value(common,DEMO),demo+new)),
+    common_new=with_value(with_value(common,SUBJECTS,dumps_like(value(common,SUBJECTS),subjects+new)),
+                          DEMO,dumps_like(value(common,DEMO),demo+new))
+    if gate is not None:common_new=with_value(common_new,GATE,dumps_like(value(common,GATE),gate+new))
+    out=dict(common=common_new,
              api=with_value(with_value(api,tk,policy_encode(tk,typed)),MESSAGE,dumps_like(value(api,MESSAGE),message+new)),
              worker=with_value(worker,rk,policy_encode(rk,run)))
     for f in ('api','worker'):assert len(out[f])<=ENV_LIMIT,f+'.env would exceed the loader limit; nothing written'
@@ -158,7 +178,11 @@ def add(files,new):
     return out
 def sizes(files):
     common,api,worker=files['common'],files['api'],files['worker']
-    out=dict(subjects=len(json.loads(value(common,SUBJECTS) or '[]')),demo=len(json.loads(value(common,DEMO) or '[]')))
+    demo=json.loads(value(common,DEMO) or '[]')
+    out=dict(subjects=len(json.loads(value(common,SUBJECTS) or '[]')),demo=len(demo))
+    if value(common,GATE) is not None:
+        try:g=gate_list(value(common,GATE));out.update(memory_gate=len(g),memory_gate_full=set(demo)<=set(g))
+        except AssertionError:out.update(memory_gate=None,memory_gate_full=False)   # the other sizes still print
     tk=[k for k in TYPED if find(api,k) is not None];rk=[k for k in RUN if find(worker,k) is not None]
     if len(tk)==1:p=policy_decode(tk[0],value(api,tk[0]));out.update(typed_profiles=len(p['collection']['profiles']),typed_encoding=tk[0])
     if len(rk)==1:p=policy_decode(rk[0],value(worker,rk[0]));out.update(run_selections=len(p['selections']),run_encoding=rk[0])
@@ -253,6 +277,7 @@ if MAIN:
         except Exception as e:out.update(sizes='unreadable: '+type(e).__name__)
         try:templates(files);out.update(one_shared_template=True)
         except AssertionError as e:out.update(one_shared_template=False,why=str(e)[:120])
+        except Exception as e:out.update(one_shared_template=False,why='unreadable: '+type(e).__name__)  # never a value
         print(json.dumps(out,sort_keys=True));sys.exit(0)
     lockfile=open(str(R/'probes/common-flag.lock'),'a')
     try:fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
