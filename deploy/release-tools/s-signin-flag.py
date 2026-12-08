@@ -159,6 +159,10 @@ def refusal(role,key,new,worker_raw,api_raw,common_raw):
     """Why this change may not be written (None when it may). `new` is the candidate of `role`'s file."""
     w=new if role=='worker' else worker_raw
     a=new if role=='api' else api_raw
+    # Closing the api (its METHODS line removed) is never refused (Opus R4 P3-g): it is the first step of every
+    # emergency close, often needed exactly when worker.env or common.env is in a state the worker refuses. The
+    # api's own read-back after the change still has to show no METHODS.
+    if role=='api' and key==METHODS and value_of(new,METHODS) is None and count(new,METHODS)==0:return None
     for k in ALL:
         if count(common_raw,k):return k+' is in common.env: the loader refuses a secret-file name already in the environment; remove it there first'
     for k in TEST_ONLY:

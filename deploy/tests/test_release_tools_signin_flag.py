@@ -139,6 +139,10 @@ def test_refused_whatever_the_change():
     close_api = lambda w, a, c: tool.refusal('api', tool.METHODS, tool.edit(a, tool.METHODS, None), w, a, c)
     wa, aa, ca = files('email', 'email')
     assert close_api(wa + unsorted, aa, ca) is None and close_api(wa.replace(b'\n', b'\r\n'), aa, ca) is None
+    # R4 P3-g: not even a worker.env the worker refuses, or a name in common.env, blocks closing the api
+    for bad_w, bad_c in ((wa + b'CJ_SIGNIN_WORKER_URI=x\nCJ_SIGNIN_WORKER_URI=y\n', ca), (wa + b'CJ_FORMAL_SIGNIN_TEST_MAILER=log\n', ca),
+                         (wa, ca + b'CJ_FORMAL_SIGNIN_MAILER=directmail\n'), (wa, ca)):
+        assert close_api(bad_w, aa.replace(b'\n', b'\r\n'), bad_c) is None
     # R3 P3-e: two bad lines do not lock each other; each can be fixed
     both = w + unsorted + b'CJ_FORMAL_SIGNIN_ADMISSION=Open\n'
     assert tool.refusal('worker', tool.ALLOWLIST, tool.edit(both, tool.ALLOWLIST, None), both, a, c) is None
