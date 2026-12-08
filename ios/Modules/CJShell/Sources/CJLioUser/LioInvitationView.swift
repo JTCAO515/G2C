@@ -143,6 +143,7 @@ public struct LioInvitationView<Settings: View>: View {
                                   selectLanguage: selectLanguage,
                                   onInvite: { showingInvite = true },
                                   onRequest: request,
+                                  onEdit: { formalFailure = nil },
                                   settings: AnyView(settings))
                     // SPEC §10: no taps anywhere on the page while signing in.
                     .allowsHitTesting(formal == nil || !(isBusy || formalBusy))
