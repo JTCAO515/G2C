@@ -157,10 +157,34 @@ except (AssertionError,KeyError,TypeError,ValueError,ArithmeticError):
 """
 
 
+def program_feature(feature):
+    """The PROGRAM function a command-line feature runs: currency2..currency5 repeat `currency` under their own
+    evidence names; anything else is refused."""
+    if feature not in ('taxi','nearby','english') and re.fullmatch(r'currency[2-5]?',feature) is None:
+        raise ValueError('feature must be taxi, nearby, english or currency[2-5]')
+    return re.sub(r'[2-5]$','',feature)
+
+
+def login_code(old):
+    """The quick-translation LOGIN with the translation roster check (s55 signs in through the translation roster)
+    and consent. #2611 review P1-1: after `s-signin-pool-roster.py plugins` the translation roster also holds pool
+    subjects, which configured_translation_subjects refuses unless it is given the pool; an image without #2565 has
+    no formal_pool and no pool subjects, so the empty pool keeps its old check."""
+    anchor="invite_code=packet['code']))"
+    load='configured_translation_subjects(os.environ[TRANSLATION_INTERNAL_SUBJECTS])'
+    imported='from deploy.hk.plugin_roster import configured_translation_subjects\n'
+    assert old.count('configured_plugin_subjects')==2 and old.count(anchor)==1
+    new=old.replace('configured_plugin_subjects','configured_translation_subjects').replace(
+        anchor,"invite_code=packet['code'], consent=True))")
+    assert new.count(load)==1 and new.count(imported)==1
+    return new.replace(load,load[:-1]+',formal_pool())').replace(imported,imported+
+        'try:\n from deploy.hk.plugin_roster import formal_pool\nexcept ImportError:\n formal_pool=frozenset\n')
+
+
 def main():
     run,feature=sys.argv[1:]
     assert re.fullmatch(r'b-smoke-20261118-[3-9][0-9]',run)
-    assert feature in ('taxi','nearby','english') or re.fullmatch(r'currency[2-5]?',feature)
+    kind=program_feature(feature)
     quick=runpy.run_path(str(CODE / 's-build52-quick.py'))
     private=quick['private']
     auth=runpy.run_path(str(quick['ORIGINAL']))
@@ -171,11 +195,7 @@ def main():
     assert json.loads(private(STATE/(run+'-batch-chat-verdict.json')))['status']=='PASS'
     assert json.loads(private(STATE/(run+'-smoke-restore.stdout')))==dict(kind='budget_restore',status='PASS')
     login=auth['login']
-    old=login.__globals__['LOGIN']
-    anchor="invite_code=packet['code']))"
-    assert old.count('configured_plugin_subjects')==2 and old.count(anchor)==1
-    login.__globals__['LOGIN']=old.replace('configured_plugin_subjects','configured_translation_subjects').replace(
-        anchor,"invite_code=packet['code'], consent=True))")
+    login.__globals__['LOGIN']=login_code(login.__globals__['LOGIN'])
     now=datetime.now(timezone.utc)
     envelope=dict(source=source,image=image,starts_at=now.isoformat(),
                   ends_at=(now+timedelta(minutes=5)).isoformat())
@@ -183,7 +203,7 @@ def main():
     name=run+'-s55-'+feature
     ops['save'](STATE/(name+'-intent.json'),compact(envelope))
     output=ops['captured'](['flock','-n',ops['LOCK'],'python3','-I','-B','-c',auth['ROLES'],source,image,PROGRAM],
-                           compact(dict(feature=re.sub(r'[2-5]$','',feature),ends_at=envelope['ends_at'],**grant)),name=name,timeout=240)
+                           compact(dict(feature=kind,ends_at=envelope['ends_at'],**grant)),name=name,timeout=240)
     for line in output.stdout.splitlines():
         print(json.dumps(json.loads(line),ensure_ascii=False))
     return output.returncode

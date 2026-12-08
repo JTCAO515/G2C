@@ -1,5 +1,5 @@
 """#2536: s55-smoke's taxi/english program against a local fake API (search counts, QUOTA only for quota_exceeded)."""
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
@@ -13,14 +13,18 @@ import pytest
 
 import deploy.hk.server_smoke as smoke
 from cj_api.taxi_tools import LINK, SEARCH
-from cj_api.currency_tools import ROUTE as CURRENCY
+from cj_api.currency_tools import ROUTE as CURRENCY, ecb_snapshot
+from deploy.hk.plugin_roster import configured_translation_subjects, generate_plugin_subjects
 
 PROGRAM = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s55-smoke.py'))['PROGRAM']
 LINK_URL = 'https://v.didi.cn/XvYQEWe?slat=39.9&slng=116.4&dlat=39.9&dlng=116.4'
 
 
-RATES = dict(version='CURRENCY.1', source='ECB', base='EUR', date='2026-12-08',
-             rates={'EUR': '1', 'CNY': '7.6543', 'USD': '1.0812'})
+ECB_XML = (b'<?xml version="1.0" encoding="UTF-8"?><gesmes:Envelope xmlns:gesmes="http://www.gesmes.org/xml/2002-08-01"'
+           b' xmlns="http://www.ecb.int/vocabulary/2002-08-01/eurofxref"><Cube><Cube time="2026-12-08">'
+           b'<Cube currency="USD" rate="1.0812"/><Cube currency="CNY" rate="7.6543"/></Cube></Cube></gesmes:Envelope>')
+# #2611 review P3-3: the fake answers with what the route itself builds (stored as JSON and read back), not a hand copy.
+RATES = json.loads(json.dumps(ecb_snapshot(ECB_XML, date(2026, 12, 9))))
 
 
 def fake_api(refusal, currency=(200, RATES)):
@@ -135,9 +139,69 @@ def test_currency_refused_is_fail_never_quota(monkeypatch, capsys, status):
     assert code == 1 and lines[-1] == dict(kind='currency', status='FAIL', reason=f'http_{status}')
 
 
-@pytest.mark.parametrize('feature', ['currency6', 'currency1', 'Currency', 'currency22', 'menu'])
+TOOL = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s55-smoke.py'))
+
+
+@pytest.mark.parametrize('feature', ['currency6', 'currency1', 'Currency', 'currency22', 'menu', 'taxi2'])
 def test_unknown_feature_is_refused_before_anything_runs(monkeypatch, feature):
-    main = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s55-smoke.py'))['main']
     monkeypatch.setattr(sys, 'argv', ['s55-smoke.py', 'b-smoke-20261118-83', feature])
-    with pytest.raises(AssertionError):
-        main()
+    with pytest.raises(ValueError):
+        TOOL['main']()
+
+
+@pytest.mark.parametrize('feature,kind', [('taxi', 'taxi'), ('nearby', 'nearby'), ('english', 'english'),
+                                          ('currency', 'currency'), ('currency2', 'currency'), ('currency5', 'currency')])
+def test_repeats_run_the_same_program_feature(feature, kind):
+    # #2611 review P3-2: the evidence name keeps the suffix (main: run + '-s55-' + feature), the program does not.
+    assert TOOL['program_feature'](feature) == kind
+
+
+LOGIN = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/build52-quick-translation.py'))[
+    'login'].__globals__['LOGIN']
+
+
+def roster_check(code, environ, monkeypatch, hide_pool=False):
+    """Runs the rewritten LOGIN's roster lines (its plug-in imports and the roster line) against `environ`."""
+    lines = code.splitlines()
+    start = lines.index('from deploy.hk.plugin_roster import configured_translation_subjects')
+    block = '\n'.join(lines[start:start + 5])
+    roster = next(line.strip() for line in lines if line.strip().startswith('roster=configured_translation_subjects('))
+    for name, value in environ.items():
+        monkeypatch.setenv(name, value)
+    namespace = dict(os=__import__('os'), TRANSLATION_INTERNAL_SUBJECTS='CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON')
+    if hide_pool:
+        import deploy.hk.plugin_roster as module
+        monkeypatch.delattr(module, 'formal_pool', raising=False)
+    exec(block, namespace)
+    exec(roster, namespace)
+    return namespace['roster']
+
+
+POOL = ['m4-synthetic-demo-aaaaaaaaaaaa', 'm4-synthetic-demo-bbbbbbbbbbbb']
+
+
+def test_login_admits_a_translation_roster_that_holds_pool_subjects(monkeypatch):
+    # #2611 review P1-1: after `s-signin-pool-roster.py plugins` the translation roster holds pool subjects too.
+    code = TOOL['login_code'](LOGIN)
+    roster = sorted(generate_plugin_subjects()) + POOL
+    environ = dict(CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON=json.dumps(roster),
+                   CJ_SIGNIN_POOL_SUBJECTS_JSON=json.dumps(POOL))
+    assert roster_check(code, environ, monkeypatch) == frozenset(roster)
+    with pytest.raises(ValueError):   # the unpatched check refuses the same roster
+        configured_translation_subjects(json.dumps(roster))
+
+
+def test_login_without_formal_pool_keeps_the_old_check(monkeypatch):
+    code = TOOL['login_code'](LOGIN)
+    roster = sorted(generate_plugin_subjects())
+    environ = dict(CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON=json.dumps(roster))
+    assert roster_check(code, environ, monkeypatch, hide_pool=True) == frozenset(roster)
+    with pytest.raises(ValueError):
+        roster_check(code, dict(CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON=json.dumps(roster + POOL)), monkeypatch,
+                     hide_pool=True)
+
+
+def test_login_code_also_asks_for_consent_and_is_valid_python():
+    code = TOOL['login_code'](LOGIN)
+    compile(code, 'login', 'exec')
+    assert "invite_code=packet['code'], consent=True))" in code and 'configured_plugin_subjects' not in code
