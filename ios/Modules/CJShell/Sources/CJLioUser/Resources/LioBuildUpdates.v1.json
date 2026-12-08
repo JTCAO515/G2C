@@ -14,13 +14,13 @@
           },
           "items": {
             "zh": [
-              "61（正式登录验收版，只发内部测试组）：第一次接上正式登录，可以用 Apple、Google、邮箱验证码和邮箱密码登录；登录页换成新设计（照片墙和漂浮的 Lio）。",
+              "61（正式登录验收版，只发内部测试组）：第一次接上正式登录，可以用邮箱和密码（注册、找回密码时用验证码确认邮箱）、Apple 或 Google 登录；登录页换成新设计（照片墙和漂浮的 Lio）。",
               "服务端还没打开正式登录时，登录页只有「内部测试邀请码」入口，用邀请码登录和以前一样。",
               "同时带上 60 之后的修复：回答没生成时可以点「再问一次」；回答页脚会跟到最底部，不再被输入框挡住；开屏和聊天首页换成醒狮；类别徽标改成图形；工具页重新分组，新增「回酒店」卡。",
               "地点库补全多座城市；入境和景点预约规则更新；单方面免签政策延期到 2028 年 12 月 31 日，入境提示同步更新。"
             ],
             "en": [
-              "61 (sign-in check, internal testing group only): the first build with real sign-in, using Apple, Google, an email code or an email and password. The sign-in page has a new design (photo wall and a floating Lio).",
+              "61 (sign-in check, internal testing group only): the first build with real sign-in, using an email and password (a code confirms the email when you register or reset the password), Apple or Google. The sign-in page has a new design (photo wall and a floating Lio).",
               "Until sign-in is opened on the server, the sign-in page shows only the internal test invitation entry, and signing in with an invitation code works as before.",
               "Also includes the fixes since build 60: tap “Ask again” when an answer could not be produced; the answer footer now follows to the bottom instead of hiding behind the input box; a lion on the launch screen and chat home; category badges are now pictures; Tools are regrouped, with a new “Back to hotel” card.",
               "More cities in the place library; updated entry and sight booking rules; the unilateral visa-free arrangement now runs to 31 December 2028, and the arrival tips follow."
@@ -35,10 +35,10 @@
           },
           "items": {
             "zh": [
-              "构建 61 接续构建 60：加上正式登录（要等服务端打开才能用）和 60 之后的修复，其他功能和数据照旧。"
+              "构建 61 接续构建 60：加上正式登录（要等服务端打开才能用）和 60 之后的修复，主要的几条见上。"
             ],
             "en": [
-              "Build 61 follows build 60: it adds real sign-in (usable once the server opens it) and the fixes since 60; everything else works as before."
+              "Build 61 follows build 60: it adds real sign-in (usable once the server opens it) and the fixes since 60; the main ones are listed above."
             ]
           }
         },
@@ -51,13 +51,13 @@
           "items": {
             "zh": [
               "先在只有邀请码入口时，用邀请码照常登录一次。",
-              "服务端打开后按顺序试：邮箱验证码登录；邮箱注册并设密码、用密码登录、忘记密码后重设；Apple 登录；Google 登录。每次登录后到「我的」退出，再试下一种。",
+              "服务端打开后按顺序试：用邮箱注册并设密码（会收到验证码），退出后用密码登录，再点「忘记密码」重设；然后试 Apple 登录、Google 登录。每次登录后到「我的」退出，再试下一种。",
               "验证码邮件：看发件人和标题，键盘上方自动填充的应是 6 位验证码。",
               "登录不上或提示不对，请记下时间和登录方式，连同截图发到内部测试群。"
             ],
             "en": [
               "First, with only the invitation entry showing, sign in with an invitation code as usual.",
-              "Once the server opens sign-in, try in order: email code; register with an email and set a password, sign in with the password, reset it from “Forgot password?”; Apple; Google. Sign out from Me after each one before trying the next.",
+              "Once the server opens sign-in, try in order: register with an email and set a password (a code arrives by email), sign out and sign in with the password, then reset it from “Forgot password?”; then Apple, then Google. Sign out from Me after each one before trying the next.",
               "Code emails: look at the sender and subject; the suggestion above the keyboard should be the 6-digit code.",
               "If sign-in fails or a message looks wrong, note the time and the sign-in method and send it with a screenshot to the internal test group."
             ]
@@ -72,13 +72,13 @@
           "items": {
             "zh": [
               "这一版只发内部测试组，不发外部测试员。",
-              "正式登录由服务端分步打开：先邮箱验证码，再密码，再 Apple 和 Google；还没打开的方式不会出现在登录页。",
+              "正式登录由服务端分步打开：先邮箱和密码，再 Apple 和 Google；还没打开的方式不会出现在登录页。",
               "注销用 Apple 登录的账号时，这一版还不会替你撤销 Apple 的授权；需要的话可在系统「设置」› 你的名字 ›「登录与安全」›「通过 Apple 登录」里删除 Go2China。",
               "之前已列的照旧：航班号服务关着，机场和火车站信息是草稿；自动保存没开。"
             ],
             "en": [
               "This build goes to the internal testing group only, not to external testers.",
-              "The server opens sign-in step by step: email code first, then password, then Apple and Google. A method that is not open yet does not appear on the sign-in page.",
+              "The server opens sign-in step by step: email and password first, then Apple and Google. A method that is not open yet does not appear on the sign-in page.",
               "Deleting an account that signed in with Apple does not yet stop this app’s Sign in with Apple permission; to stop it, go to Settings › your name › Sign-In & Security › Sign in with Apple and remove Go2China.",
               "As listed before: the flight number service is switched off, airport and station information is a draft, and autosave is off."
             ]
@@ -92,10 +92,10 @@
           },
           "items": {
             "zh": [
-              "新增联网：登录时，App 把你输入的邮箱、密码，或 Apple、Google 给出的登录凭证发到我们的服务器验证；密码在服务器上只存加密摘要，不存明文；验证码邮件由我们的服务器发出。"
+              "新增联网：登录时，App 把你输入的邮箱、密码，或 Apple、Google 给出的登录凭证发到我们的服务器验证；密码在服务器上只存加密摘要，不存明文；验证码邮件由我们通过阿里云邮件推送发出。"
             ],
             "en": [
-              "New online use: when you sign in, the app sends the email and password you type, or the sign-in token from Apple or Google, to our server to verify it. The server keeps only a one-way hash of the password, never the password itself. Code emails are sent by our server."
+              "New online use: when you sign in, the app sends the email and password you type, or the sign-in token from Apple or Google, to our server to verify it. The server keeps only a one-way hash of the password, never the password itself. Code emails are sent for us by Alibaba Cloud DirectMail."
             ]
           }
         }
