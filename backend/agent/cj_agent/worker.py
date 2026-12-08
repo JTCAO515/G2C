@@ -138,15 +138,20 @@ _NEVER_SWALLOWED = (_Stopped, Denied, LeaseUnavailable, BudgetUnknown)
 def _log_context_invalid(binding, error):
     """#2614: why a RUN ended as context_invalid, without any message text (it could quote a value).
 
-    error / cause: class names; site / cause_site: 12-hex digests of the code-literal messages (map back offline with
-    scripts/lio_unknown_sites.py, as for unknown runs); phase: the `phase` of _execute when it raised (`-` before the
-    first one, e.g. Memory capture) and the worker.py line that raised. A logging failure never changes the outcome."""
+    error / cause: class names (`other` if unusual); site / cause_site: sha256[:12] of the single string argument
+    of a code-owned (cj_*) exception, which is a code literal such as RuntimeDenied('memory capture unavailable');
+    map it back by hashing the candidate literals found with grep. A cause from outside cj_* (ValueError, ...) may
+    carry an input value, so its cause_site is `-`. phase: the `phase` of _execute when it raised (`-` before the
+    first one, e.g. Memory capture); line: the deepest worker.py line. A logging failure never changes the outcome."""
     try:
-        from .run_unknown import site_of
+        from .run_unknown import _CLASS, site_of
         cause = error.__cause__ if error.__cause__ is not None else (None if error.__suppress_context__ else error.__context__)
+        def name(value):
+            return '-' if value is None else type(value).__name__ if _CLASS.fullmatch(type(value).__name__) else 'other'
         def site(value):
-            message = value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else ''
-            return site_of(message)
+            if value is None or not type(value).__module__.startswith('cj_'):
+                return '-'
+            return site_of(value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else '')
         phase, line, tb = '-', '-', error.__traceback__
         while tb is not None:
             frame = tb.tb_frame
@@ -158,8 +163,7 @@ def _log_context_invalid(binding, error):
             tb = tb.tb_next
         logging.getLogger('cj_usage.audit').warning(
             'LIO_CONTEXT_INVALID run_id=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s', binding.run_id,
-            type(error).__name__, site(error), '-' if cause is None else type(cause).__name__,
-            '-' if cause is None else site(cause), phase, line)
+            name(error), site(error), name(cause), site(cause), phase, line)
     except Exception:
         pass
 

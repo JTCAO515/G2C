@@ -36,9 +36,16 @@ def denied_by(inner):
         return error
 
 
-def run(memory, caplog):
+class DeniedAnswer(Recording):
+    def answer(self, worker, binding, inputs, **kwargs):
+        raise RuntimeDenied('memory context changed')
+        yield
+
+
+def run(memory, caplog, tools=None):
     runs = Service(MemoryRepository(), lambda _: True)
-    worker = RunWorker(scope='scope', messages=Messages('Hello?', TICKETS), runs=runs, provider=None, tools=Recording(),
+    worker = RunWorker(scope='scope', messages=Messages('Hello?', TICKETS), runs=runs, provider=None,
+                       tools=Recording() if tools is None else tools,
                        drafts=Drafts(), memory=memory, lio_original=lambda binding: LioOriginal('en', None))
     with caplog.at_level(logging.INFO, logger='cj_usage.audit'):
         outcome, = worker.process()
@@ -73,3 +80,24 @@ def test_a_logging_failure_never_changes_the_outcome(caplog, monkeypatch):
     monkeypatch.setattr(unknown, 'site_of', lambda message: (_ for _ in ()).throw(RuntimeError('boom')))
     outcome, state, lines = run(FailingMemory(RuntimeDenied('memory identity changed')), caplog)
     assert outcome.status == 'context_invalid' and lines == []
+
+
+def test_a_cause_from_outside_cj_gets_no_site(caplog):
+    try:
+        try:
+            int(SECRET)
+        except ValueError as inner:
+            raise RuntimeDenied('memory capture unavailable') from inner
+    except RuntimeDenied as error:
+        denied = error
+    outcome, state, lines = run(FailingMemory(denied), caplog)
+    assert outcome.status == 'context_invalid'
+    assert len(lines) == 1 and ' cause=ValueError cause_site=- ' in lines[0]
+    assert SECRET not in '\n'.join(caplog.messages)
+
+
+def test_a_denial_inside_execute_logs_its_phase(caplog):
+    outcome, state, lines = run(None, caplog, DeniedAnswer())
+    assert outcome.status == 'context_invalid'
+    assert len(lines) == 1, lines
+    assert f' site={site_of("memory context changed")} cause=- cause_site=- phase=answer_stream line=' in lines[0]
