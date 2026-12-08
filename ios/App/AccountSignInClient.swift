@@ -360,7 +360,17 @@ private nonisolated final class ResumeOnce: Sendable {
 /// logged, stored or put in a URL. nil means "no code": not enabled, not an Apple account, cancelled or failed.
 @MainActor
 enum AppleRevocationAuthorization {
-    enum Outcome: Equatable { case notAsked, code(String), declined }
+    enum Outcome: Equatable, CustomStringConvertible {
+        case notAsked, code(String), declined
+        /// Never prints the code.
+        var description: String {
+            switch self {
+            case .notAsked: "notAsked"
+            case .code: "code(<redacted>)"
+            case .declined: "declined"
+            }
+        }
+    }
 
     static var enabledInBuild: Bool {
         AppleRevocationFeature.enabled(infoValue: Bundle.main.object(forInfoDictionaryKey: AppleRevocationFeature.infoKey))

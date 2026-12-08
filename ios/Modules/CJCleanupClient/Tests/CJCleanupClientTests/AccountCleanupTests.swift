@@ -366,8 +366,8 @@ private struct AccountIntercept: ClientTransport {
         let durable = try #require(try h.secure.record().confirmation)
         let fields = try #require(try JSONSerialization.jsonObject(with: durable) as? [String: String])
         #expect(fields == ["version":"CLEANUP-API@1", "registry_digest":original.registryDigest, "confirmation":"DELETE_ACCOUNT"])
-        // The server binds a @1.1 confirmation to these canonical @1 bytes (compact, sorted keys; L1, #2408), so the
-        // durable @1 and any @1.1 of this operation are the same confirmation: byte for byte, no other spelling.
+        // Canonical @1 bytes (compact, sorted keys). L1's server follow-up to #2408 binds a @1.1 confirmation to exactly
+        // these bytes, so the durable @1 and any @1.1 of this operation become one confirmation: no other spelling.
         #expect(durable == Data(#"{"confirmation":"DELETE_ACCOUNT","registry_digest":"\#(original.registryDigest)","version":"CLEANUP-API@1"}"#.utf8))
         try await h.client.perform(work)
         let sent = try #require(h.server.requests.last { $0.operation == "confirmAccountCleanupV1" }?.body)
@@ -403,6 +403,26 @@ private struct AccountIntercept: ClientTransport {
                                                              confirmation: "DELETE_ACCOUNT")
         try await h.client.perform(resumed)
         #expect(h.server.requests.filter { $0.operation == "confirmAccountCleanupV1" }.map(\.body) == [durable])
+    }
+
+    @Test func stagedAppleConfirmationCanCarryAFreshCodeBecauseTheServerNeverSawIt() async throws {
+        let h = try AccountHarness(); let original = try await h.prepare()
+        _ = try h.confirmation(original)
+        let durable = try h.secure.record().confirmation
+        h.client = try h.ordinary()
+        let fresh = Self.appleCode + "2"
+        let resumed = try h.client.prepareStagedConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                                             confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: fresh)
+        #expect(try h.secure.record().confirmation == durable)
+        try await h.client.perform(resumed)
+        let sent = try #require(h.server.requests.last { $0.operation == "confirmAccountCleanupV1" }?.body)
+        #expect(try JSONSerialization.jsonObject(with: sent) as? [String: String] == ["version":"CLEANUP-API@1.1",
+            "registry_digest":original.registryDigest, "confirmation":"DELETE_ACCOUNT", "apple_authorization_code":fresh])
+        #expect(h.secure.bytes?.range(of: Data(fresh.utf8)) == nil)
+        #expect(throws: CleanupFailure.unavailable) {
+            try h.client.prepareStagedConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                                   confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: fresh)
+        }
     }
 
     @Test func stagedUnsentConfirmationCanResumeOriginalBytesButUnknownCannot() async throws {

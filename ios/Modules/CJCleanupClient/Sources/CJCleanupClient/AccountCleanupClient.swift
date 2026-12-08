@@ -261,13 +261,21 @@ public enum AccountCleanupReadResult: Sendable { case notObserved, prepared(Acco
     }
     /// Explicit resume is available only while the durable marker proves that
     /// this original confirmation has never entered the HTTP exit. UNKNOWN does not qualify.
-    public func prepareStagedConfirmation(operationID: String, registryDigest: String, confirmation: String) throws -> AccountCleanupWork {
+    /// A staged confirmation never reached the server, so a fresh Apple code (#2408) may go with it as @1.1; the
+    /// record keeps its @1 bytes either way.
+    public func prepareStagedConfirmation(operationID: String, registryDigest: String, confirmation: String,
+                                          appleAuthorizationCode: String? = nil) throws -> AccountCleanupWork {
         guard !inFlight else { throw CleanupFailure.stale }
         try check(journal.bytes, ordinary: true)
         let original = try journal.record.original()
-        guard !journal.record.confirmationDispatched, let body = journal.record.confirmation,
+        guard !journal.record.confirmationDispatched, let durable = journal.record.confirmation,
               original.operationID == operationID, original.registryDigest == registryDigest,
-              confirmation == "DELETE_ACCOUNT" else { throw CleanupFailure.unavailable }
+              confirmation == "DELETE_ACCOUNT", appleAuthorizationCode.map(Self.appleAuthorizationCodeAccepted) != false
+        else { throw CleanupFailure.unavailable }
+        let body = try appleAuthorizationCode.map {
+            try encode(["version":"CLEANUP-API@1.1", "registry_digest":registryDigest, "confirmation":confirmation,
+                        "apple_authorization_code":$0])
+        } ?? durable
         return try work(.confirmation, path: path(original.operationID) + "/confirmation", operation: "confirmAccountCleanupV1", body: body)
     }
     public func prepareOriginalRead() throws -> AccountCleanupWork {

@@ -2435,46 +2435,54 @@ private func developmentCleanupHash(_ value: Data) -> String {
             } else if command == .confirm || command == .confirmWithoutApple {
                 guard let account else { throw CleanupFailure.unavailable }
                 appleDeclined = false
-                let work: AccountCleanupWork
+                let original: AccountCleanupPreparation, staged: Bool
                 switch account.state {
-                case .awaitingConfirmation(let original):
-                    var appleCode: String?
-                    #if G2C_DEMO_BETA && os(iOS)
-                    // #2408: an account that signed in with Apple here is asked once more on this final step; the code
-                    // goes only into this confirmation (CLEANUP-API@1.1). Cancelled or failed: nothing is sent and the
-                    // user chooses "delete anyway" (@1, Apple not revoked) or "back".
-                    if command == .confirm {
-                        switch await AppleRevocationAuthorization.ask(account: lifetime.scope.account) {
-                        case .notAsked: break
-                        case .code(let code): appleCode = code
-                        case .declined:
-                            try check()
-                            appleDeclined = true; refresh(); return
-                        }
-                        try check()
-                        guard self.account === account, case .awaitingConfirmation(let current) = account.state,
-                              current.operationID == original.operationID, current.registryDigest == original.registryDigest
-                        else { throw CleanupFailure.stale }
-                    }
-                    #endif
-                    work = try account.prepareConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
-                                                           confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: appleCode)
-                case .confirmationStaged(let original):
-                    work = try account.prepareStagedConfirmation(operationID: original.operationID, registryDigest: original.registryDigest, confirmation: "DELETE_ACCOUNT")
+                case .awaitingConfirmation(let value): original = value; staged = false
+                case .confirmationStaged(let value): original = value; staged = true  // never entered the HTTP exit
                 default: throw CleanupFailure.unavailable
                 }
+                #if G2C_DEMO_BETA && os(iOS)
+                // #2408: an account that signed in with Apple here is asked once more on this final step (also when an
+                // unsent confirmation resumes); the code goes only into this confirmation (CLEANUP-API@1.1). Cancelled
+                // or failed: nothing is sent and the user chooses "delete anyway" (@1, Apple not revoked) or "back".
+                let appleCode: String?
+                if command == .confirm {
+                    switch await AppleRevocationAuthorization.ask(account: lifetime.scope.account) {
+                    case .notAsked: appleCode = nil
+                    case .code(let code): appleCode = code
+                    case .declined:
+                        try check()
+                        appleDeclined = true; refresh(); return
+                    }
+                    try check()
+                    let current: AccountCleanupPreparation?
+                    switch account.state {
+                    case .awaitingConfirmation(let value) where !staged: current = value
+                    case .confirmationStaged(let value) where staged: current = value
+                    default: current = nil
+                    }
+                    guard self.account === account, let current, current.operationID == original.operationID,
+                          current.registryDigest == original.registryDigest else { throw CleanupFailure.stale }
+                } else { appleCode = nil }
+                #else
+                let appleCode: String? = nil
+                #endif
+                let work = staged
+                    ? try account.prepareStagedConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                                            confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: appleCode)
+                    : try account.prepareConfirmation(operationID: original.operationID, registryDigest: original.registryDigest,
+                                                      confirmation: "DELETE_ACCOUNT", appleAuthorizationCode: appleCode)
                 do { try await account.perform(work); try check() }
                 catch { try settleRevocation(); throw error }
                 try settleRevocation()
-                #if G2C_DEMO_BETA && os(iOS)
-                if case .progress(let progress) = account.state, progress.businessRevoked {
-                    AppleRevocationAuthorization.forget(account: lifetime.scope.account)
-                }
-                #endif
+                forgetAppleAccountIfRevoked(account)
             } else if command == .checkOriginal {
                 guard let device, let account else { throw CleanupFailure.unavailable }
                 if case .registrationUnknown = device.state { _ = try await device.perform(device.prepareRegistrationQuery()); try check() }
-                else { _ = try await account.read(account.prepareOriginalRead()); try check(); try settleRevocation() }
+                else {
+                    _ = try await account.read(account.prepareOriginalRead()); try check(); try settleRevocation()
+                    forgetAppleAccountIfRevoked(account)
+                }
             } else if command == .cleanDevice {
                 guard let device else { throw CleanupFailure.unavailable }
                 if case .enrolled = device.state {
@@ -2541,6 +2549,14 @@ private func developmentCleanupHash(_ value: Data) -> String {
         self.device = nil; self.account = nil; executor = nil; controlsPending = true
         terminalControls = try CleanupControlFinalizer.start(completion: completion, store: store)
         controlsPending = false
+    }
+    /// #2408: once the account's access is revoked it is gone; drop its "signed in with Apple" entry.
+    private func forgetAppleAccountIfRevoked(_ account: AccountCleanupClient) {
+        #if G2C_DEMO_BETA && os(iOS)
+        if case .progress(let progress) = account.state, progress.businessRevoked {
+            AppleRevocationAuthorization.forget(account: lifetime.scope.account)
+        }
+        #endif
     }
     private func refresh(unknown: Bool = false) {
         var value = AccountCleanupPresentation(); value.unknown = unknown
