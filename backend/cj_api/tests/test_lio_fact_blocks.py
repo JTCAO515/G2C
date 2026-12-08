@@ -200,7 +200,9 @@ class Travel(unittest.TestCase):
                                  ('I took the train yesterday. My luggage was lost at the hotel.', 'en'),
                                  ('Can I get a refund for my train ticket at the airport?', 'en'), ('海南免税店怎么买', 'zh'),
                                  ('Which hotel should I stay in for 3 days in Beijing?', 'en'),
-                                 ('Which metro card is best for public transit?', 'en'), ('我想办签证再入境', 'zh')):
+                                 ('Which metro card is best for public transit?', 'en'), ('我想办签证再入境', 'zh'),
+                                 ('过境的时候行李要不要重新托运', 'zh'),
+                                 ('Do I need to re-enter my passport number in the app?', 'en')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 

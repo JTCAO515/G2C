@@ -52,9 +52,24 @@ class SafetyLines(unittest.TestCase):
         # Lab 12-08: only a reaction happening now gets the emergency line, not planning around an allergy.
         for question in ('我对花生过敏，点菜怎么说', 'I carry an EpiPen, how do I tell restaurants about my nut allergy?'):
             with self.subTest(question=question):
+                self.assertEqual(matched(question), ('dietary',))
+        for question in ('喉咙堵得慌是不是上火', '吃辣以后喉咙疼', 'I have a sore throat', 'Does spicy food make your throat swell?'):
+            with self.subTest(question=question):
                 self.assertNotIn('emergency', matched(question))
-        line = supplement('我朋友吃了花生喉咙肿，喘不上气', '先别慌，看看周围有没有人能帮忙。', 'zh')
-        self.assertIn('120', line)
+        for question, locale in (('我朋友吃了花生喉咙肿，喘不上气', 'zh'), ('我老婆过敏了呼吸困难', 'zh'),
+                                 ('my son ate shrimp and his throat is swelling', 'en'),
+                                 ('she is having an anaphylactic reaction', 'en')):
+            with self.subTest(question=question):
+                self.assertIn('emergency', matched(question))
+                self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))
+
+    def test_the_dietary_exclusion_is_unchanged(self):
+        # Lab 12-08 only widened the emergency trigger: medicine, pollen and pets still keep a question out of dietary,
+        # also when the same question is an emergency.
+        for question in ('吃了花生喉咙肿，要吃什么药', '我对花粉过敏，药哪里买', 'I am allergic to cats, which medicine works?'):
+            with self.subTest(question=question):
+                self.assertNotIn('dietary', matched(question))
+        self.assertIn('emergency', matched('吃了花生喉咙肿，要吃什么药'))
 
     def test_pre_switch_detection_fixes(self):
         # #1733 review follow-up (before turning the switch on): more emergencies, no false lost-passport lines.
