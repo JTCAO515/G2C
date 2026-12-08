@@ -9,7 +9,7 @@ import psycopg
 from psycopg import sql
 
 import migrate
-from . import checkpoint,demo_period_extension,demo_quota,local_postgres,staging
+from . import checkpoint,demo_period_extension,demo_quota,local_postgres,schema,staging
 from .configuration import load_secret_environment,local_database_target
 
 
@@ -114,7 +114,8 @@ SIGNIN_SCHEMA=63
 # Roles Hong Kong creates NOLOGIN (role -> the migration that creates it). JT may later open one: a login, a
 # credential and a pg_hba line are JT's step (runbook signin-hk-runbook-open, step 1). Add a role here with its
 # migration; require_login_gated_roles and the release program then cover it.
-LOGIN_GATED_ROLES={'cj_signin_worker':SIGNIN_SCHEMA}
+SIGNIN_ADMIN_SCHEMA=66
+LOGIN_GATED_ROLES={'cj_signin_worker':SIGNIN_SCHEMA,'cj_signin_admin':SIGNIN_ADMIN_SCHEMA}
 ROLE_LOGIN_VERSION='g2c-role-login.1'
 
 
@@ -186,6 +187,21 @@ def mark_role_login(control,role):
         opened=db.execute("SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"')").fetchone()[0]
         checkpoint.atomic(role_login_marker(control,role),
                           dict(version=ROLE_LOGIN_VERSION,role=role,lineage=release['lineage'],opened_at=opened))
+
+
+def _signin_email_match_guard(db):
+    """0066 (#1883 user admin P1): runs after _login_gated_roles_nologin, which already keeps cj_signin_admin NOLOGIN
+    until JT opens it and C9 writes its role-login marker.
+
+    cj_signin_email_match, owner of the email match function, is not gated: it is NOLOGIN everywhere, always, with no
+    members; and the function keeps that owner, its fixed search_path and EXECUTE for cj_signin_admin alone.
+    """
+    if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_email_match'").fetchall()!=[(False,)]:
+        raise ValueError('HK sign-in email match role must stay NOLOGIN')
+    if db.execute("SELECT count(*) FROM pg_auth_members WHERE roleid='cj_signin_email_match'::regrole "
+                  "OR member='cj_signin_email_match'::regrole").fetchall()!=[(0,)]:
+        raise ValueError('HK sign-in email match role must have no members')
+    schema.require_definer_functions(db,{SIGNIN_ADMIN_SCHEMA})
 
 
 # Tables created by 0056-0059. Reverting 59 -> 55 drops them, so the Hong Kong rollback runbook
@@ -345,6 +361,7 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -459,12 +476,14 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
         else:
             if target>=59:_ops_console_nologin(db,apply=False)
             _login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
+            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)

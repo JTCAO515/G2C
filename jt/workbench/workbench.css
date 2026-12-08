@@ -165,7 +165,8 @@ code, time { font-family: ui-monospace, monospace; }
 .beta-metrics dd { margin: 0; font: 700 26px/1.45 ui-monospace, monospace; color: var(--ink); }
 .beta-roster { padding: 0; }
 .beta-roster-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px; }
-.beta-roster-heading h2, .beta-intake h2 { font-size: 19px; margin: 0 0 5px; }
+.beta-roster-heading h2, .beta-intake h2, .beta-lookup h2 { font-size: 19px; margin: 0 0 5px; }
+.beta-lookup { margin-top: 18px; }
 .beta-roster-heading p, .beta-intake-note { margin: 0; font-size: 13px; }
 .beta-filter { display: flex; align-items: end; gap: 8px; }
 .beta-filter label { margin: 0; }

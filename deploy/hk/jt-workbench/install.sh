@@ -40,12 +40,22 @@ fi
 beta_origin_pattern='^https://[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.go2china\.space$'
 [[ -z $beta_origin || ( $beta_origin =~ $beta_origin_pattern && $beta_origin != https://jtadmin.go2china.space ) ]] || exit 1
 compose_files=(-f "$host_bundle/compose.yaml")
+beta_overlay=
 if [[ -d $home/beta-read && ! -L $home/beta-read ]]; then
   [[ -r $bundle/compose.external-beta.yaml ]] || exit 1
   compose_files+=(-f "$host_bundle/compose.external-beta.yaml")
-else
-  [[ -z $beta_origin ]] || exit 1  # an approved origin without the snapshot overlay would silently do nothing
+  beta_overlay=1
 fi
+# Live formal sign-in accounts (#1883 user admin P2): the CJ worker's admin socket directory opts the overlay in,
+# only when it is the prepared one (CJ worker user 10001, this container's group 10031, mode 2750). The CJ compose
+# creates the bare mount point as root; that one does not opt in.
+admin_socket=$root/signin-admin-socket
+if [[ -d $admin_socket && ! -L $admin_socket && $(stat -c '%u:%g:%a' "$admin_socket") == 10001:10031:2750 ]]; then
+  [[ -r $bundle/compose.signin-admin.yaml ]] || exit 1
+  compose_files+=(-f "$host_bundle/compose.signin-admin.yaml")
+  beta_overlay=1
+fi
+[[ -z $beta_origin || -n $beta_overlay ]] || exit 1  # an approved origin without a beta overlay would silently do nothing
 
 # Prepare files without changing anything reachable from the public listener.
 install -d -m 0700 "$home"
@@ -53,7 +63,7 @@ install -d -o 0 -g 10031 -m 0750 "$home/db"
 install -d -o 10001 -g 10001 -m 0700 "$home/backups"
 install -d -o 10031 -g 0 -m 2750 "$root/caddy-config/jt-workbench"
 install -d -m 0755 "$host_bundle"
-for file in compose.yaml compose.external-beta.yaml backup.py offboard.py recover_admin.py; do install -m 0644 "$bundle/$file" "$host_bundle/$file"; done
+for file in compose.yaml compose.external-beta.yaml compose.signin-admin.yaml backup.py offboard.py recover_admin.py; do install -m 0644 "$bundle/$file" "$host_bundle/$file"; done
 python3 - "$home" <<'PY'
 import os, secrets, stat, sys
 from pathlib import Path

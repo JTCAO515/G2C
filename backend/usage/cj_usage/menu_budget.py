@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
     CNY_SCALE, LIMITS, MODEL_INPUT_PRICE, MODEL_OUTPUT_PRICE, MODEL_STOP_CNY, MODEL_TOTAL_CNY,
-    authorization_usage, canonical,
+    authorization_usage, canonical, m4_limit,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
@@ -99,8 +99,8 @@ def _refusal(db):
     """Why one more reserved call would not fit, or None."""
     reserve = LIMITS['model'][1] * CNY_SCALE
     counts, estimates, holds = authorization_usage(db)
-    if (counts['model'] >= LIMITS['model'][0]
-            or estimates['model'] + holds['model'] + reserve > min(MODEL_STOP_CNY, MODEL_TOTAL_CNY) * CNY_SCALE):
+    if (counts['model'] >= m4_limit('model_calls', LIMITS['model'][0])
+            or estimates['model'] + holds['model'] + reserve > min(MODEL_STOP_CNY, m4_limit('model_cny', MODEL_TOTAL_CNY)) * CNY_SCALE):
         return 'shared model authorization ceiling'
     if _charged(db) + reserve > cache_only_limit():
         return 'menu authorization ceiling (cache only)'

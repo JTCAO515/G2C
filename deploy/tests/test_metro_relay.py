@@ -16,6 +16,7 @@ from cj_api.metro_nearby import ROUTE, VERSION, MetroNearbyService
 from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus
 from cj_usage.authorization_budget import AuthorizationBudget
 from cj_usage.metro_nearby_budget import MetroNearbyBudget, SHANGHAI
+from deploy.hk import plugin_roster
 from deploy.hk import metro_relay
 from deploy.hk.metro_relay import metro_request, metro_socket, register_metro_routes
 
@@ -139,7 +140,7 @@ def test_metro_accepts_the_authorized_cohort_with_the_metro_operations(monkeypat
 def test_metro_refuses_rosters_outside_the_authorized_cohort(monkeypatch, subjects):
     from deploy.hk.demo_login import invitation_subject
 
-    cohort = metro_relay.generate_plugin_subjects()
+    cohort = plugin_roster.generate_plugin_subjects()
     subjects = {'cohort+outside': [*cohort, invitation_subject('CJ_Tester@01')],
                 'cohort+duplicate': [*cohort, cohort[0]]}.get(subjects, subjects) if type(subjects) is str else subjects
 

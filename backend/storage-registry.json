@@ -318,7 +318,7 @@
           ],
           "source": "backend/migrations/0063_formal_signin.sql; backend/migrations/0065_signin_password.sql",
           "status": "candidate/local_only; production_not_provisioned; CJ_FORMAL_SIGNIN_METHODS empty by default (routes 404), admission closed",
-          "principal_binding": "Written only by the Demo signing worker as cj_signin_worker behind the private Unix socket (password hashes behind its private password socket), after verifying a provider ID token, an email code, a link code or a password; the API process and cj_m1_runtime have no privilege; never projected to customers",
+          "principal_binding": "Written only by the Demo signing worker as cj_signin_worker behind the private Unix socket (password hashes behind its private password socket), after verifying a provider ID token, an email code, a link code or a password; the API process and cj_m1_runtime have no privilege; never projected to customers. Staff read (0066, cj_signin_admin in the same worker's admin socket, default off): provider, account and the two times of every identity, and pool state and times, never the digest column; one email is matched through cj_signin_admin_find_email (SECURITY DEFINER owned by NOLOGIN non-superuser cj_signin_email_match, which reads provider='email' rows only), digest in, account out",
           "sensitive_fields": [
             "identity binding: provider (apple, google, email) and HMAC of the provider subject or normalized email under a worker-only key (no raw subject or email stored); account scope; first and last sign-in time",
             "pool account state (unbound, bound, retired) and times",
@@ -326,11 +326,31 @@
             "one-time challenges: HMAC/digest of nonce or 6-digit code, HMAC of the email it was sent to, link target identity HMAC and account scope, attempts, expiry and use time",
             "Apple revocation: Apple token encrypted under a worker-only key, not linked to any account"
           ],
-          "retention": "Identity bindings and the password hash live as long as the account; account erasure deletes them and retires the pool row (never reused). Challenges: 10-minute validity, deleted 24 hours after expiry via cj_auth.signin_cleanup.purge_expired as cj_local_cleanup; link codes are also deleted on account erasure; email codes carry only an email HMAC and are not account-linked, so they follow the 24-hour retention. Apple revocation rows: ciphertext destroyed on success or abandonment, row deleted once done or after at most 7 days (ADR-0011 section 7). purge_expired runs every five minutes from deploy/hk/g2c-signin-retention.timer (deploy.hk.signin_retention, inside the API container, behind the release checkpoint guard) once the release line installs it.",
+          "retention": "Identity bindings and the password hash live as long as the account; account erasure deletes them and retires the pool row (never reused). Challenges: 10-minute validity, deleted 24 hours after expiry via cj_auth.signin_cleanup.purge_expired as cj_local_cleanup; link codes are also deleted on account erasure; email codes carry only an email HMAC and are not account-linked, so they follow the 24-hour retention. Apple revocation rows: ciphertext erased on success; retried at most 100 times, otherwise kept until the row is deleted; row deleted once done or after at most 7 days (ADR-0011 section 7). purge_expired runs every five minutes from deploy/hk/g2c-signin-retention.timer (deploy.hk.signin_retention, inside the API container, behind the release checkpoint guard) once the release line installs it.",
           "cleanup_hook": "cj_auth.signin_cleanup.SigninIdentityHook: same original account operation; retires the account's pool row, deletes its identity bindings, password hash and link codes, confirms none remain and the pool row is retired or absent (invitation accounts)",
           "restore_fence": "A restore must replay account erasure before sign-in reads: a restored identity or password hash of an erased account would re-admit it; the retired pool state is never reverted (trigger refuses any transition out of retired)",
           "owner_line": "signin line",
           "retention_category": "user_content",
+          "cleanup_protocol": "CLEANUP@1.1"
+        },
+        {
+          "id": "signin-staff-audit",
+          "owner": "L3 formal sign-in user admin #1883 (coord/design-signin-A/USER-ADMIN-SCOPE.md); cleanup CJ-024",
+          "objects": [
+            "cj_signin_staff_audit"
+          ],
+          "source": "backend/migrations/0066_signin_admin.sql",
+          "status": "candidate/local_only; production_not_provisioned; CJ_SIGNIN_ADMIN_ENABLED default off",
+          "principal_binding": "Written only by the Demo signing worker's staff admin socket as cj_signin_admin, one row per staff call in the same transaction as its read; a lookup row may name a bound account only (policy); the caller is the JT workbench, which passes its own staff username; never projected to customers; not readable by cj_m1_runtime, cj_signin_worker or cj_signin_admin",
+          "sensitive_fields": [
+            "append-only staff audit: workbench staff username, action time, action (list, lookup)",
+            "for a lookup that matched: the pool account scope (a pseudonymous number that is never reused and stays as a retired row after account erasure); no email, digest or identity is stored, and a lookup that matched nothing stores no account"
+          ],
+          "retention": "12 months after the action, deleted via cj_auth.signin_cleanup.purge_expired as cj_local_cleanup from deploy/hk/g2c-signin-retention.timer (every five minutes). Account erasure keeps staff, time and action and clears the account from the row (as business/service-staff-audit).",
+          "cleanup_hook": "cj_auth.signin_cleanup.SigninStaffAuditHook: same original account operation; sets the account to null on the erased account's rows and confirms none remain; deletes nothing. SigninIdentityHook does the same in its own transaction after locking the table, so a racing staff lookup is either de-linked or sees the account gone",
+          "restore_fence": "Restore before the worker's admin socket is enabled; the FOREIGN KEY to cj_signin_pool refuses rows naming an unknown account",
+          "owner_line": "formal sign-in user admin line",
+          "retention_category": "employee_access_and_append_only_audit",
           "cleanup_protocol": "CLEANUP@1.1"
         },
         {

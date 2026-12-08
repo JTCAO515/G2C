@@ -23,6 +23,10 @@ spec.loader.exec_module(tool)
 
 GOOGLE = '492785181830-u58gffmuk5jd841hhmkk5ppjii05ftug.apps.googleusercontent.com'
 D1, D2 = 'a' * 64, 'b' * 64
+# Coordinator 12-08: the tool knows these four before #2408 registers them; until then the loader refuses them, so
+# `set` is refused by the running image (it must register the key) and only removal / rollback-check use them.
+PENDING_2408 = {'CJ_FORMAL_SIGNIN_APPLE_TEAM_ID', 'CJ_FORMAL_SIGNIN_APPLE_KEY_ID',
+                'CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64', 'CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64'}
 
 
 def test_host_part_is_python_36_syntax():
@@ -30,14 +34,17 @@ def test_host_part_is_python_36_syntax():
 
 
 def test_names_agree_with_the_registration():
-    assert set(tool.ALL) - set(tool.TEST_ONLY) == set(configuration.FORMAL_SIGNIN_WORKER)
+    registered = set(configuration.FORMAL_SIGNIN_WORKER)
+    assert registered <= set(tool.ALL) - set(tool.TEST_ONLY) <= registered | PENDING_2408
+    assert {tool.TEAM_ID, tool.KEY_ID} <= set(tool.WRITABLE['worker']) and {tool.TEAM_ID, tool.KEY_ID} <= set(tool.SHOWN)
+    assert PENDING_2408 - {tool.TEAM_ID, tool.KEY_ID} <= set(tool.SECRETS) - set(tool.WRITABLE['worker'])
     assert set(tool.WRITABLE['api']) == set(configuration.FORMAL_SIGNIN_API)
     assert tool.ORDER == formal_signin.ORDER and tool.CODE_METHODS == formal_signin.CODE_METHODS
     assert (tool.METHODS, tool.ADMISSION, tool.ALLOWLIST, tool.MAILER) == (
         formal_signin.METHODS_ENV, formal_signin.ADMISSION_ENV, formal_signin.ALLOWLIST_ENV, formal_signin.MAILER_ENV)
     assert (tool.APPLE, tool.GOOGLE) == (formal_signin.AUDIENCE_ENV['apple'], formal_signin.AUDIENCE_ENV['google'])
     assert set(tool.TEST_ONLY) == {formal_signin.TEST_JWKS_ENV, formal_signin.TEST_MAILER_ENV}
-    assert set(tool.SECRETS) == {formal_signin.DATABASE_ENV, formal_signin.IDENTITY_KEY_ENV, formal_signin.CODE_KEY_ENV,
+    assert set(tool.SECRETS) - PENDING_2408 == {formal_signin.DATABASE_ENV, formal_signin.IDENTITY_KEY_ENV, formal_signin.CODE_KEY_ENV,
                                  *formal_signin.DIRECTMAIL_ENV}
     assert not set(tool.ALL) & set(configuration.COMMON_ENV_NAMES)
 
@@ -73,6 +80,11 @@ def test_other_values():
                 '["%s"]' % ('A' * 64), '[' + ','.join('"%064x"' % i for i in range(51)) + ']', 'not json'):
         assert not tool.valid(tool.ALLOWLIST, bad)
     assert not tool.valid('CJ_DIRECTMAIL_ACCESS_KEY_ID', 'anything')
+    for key in (tool.TEAM_ID, tool.KEY_ID):
+        assert tool.valid(key, 'A1B2C3D4E5') and tool.valid(key, '0123456789')
+        assert not any(tool.valid(key, v) for v in ('a1b2c3d4e5', 'A1B2C3D4E', 'A1B2C3D4E5F', 'A1B2C3D4E-', ''))
+    for key in PENDING_2408 - {tool.TEAM_ID, tool.KEY_ID}:
+        assert not tool.valid(key, 'QUJD') and key not in tool.SHOWN
 
 
 def test_parse():
@@ -81,11 +93,21 @@ def test_parse():
     assert tool.parse(['set', 'worker', tool.ALLOWLIST, '--from', 'allowlist-20261208T101500Z.json'])['source']
     assert tool.parse(['unset', 'worker', 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET', 'unchecked'])['key'] == 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET'
     assert tool.parse(['check', '--assume', 'email'])['assume'] == 'email'
+    assert tool.parse(['set', 'worker', tool.TEAM_ID + '=A1B2C3D4E5'])['key'] == tool.TEAM_ID
+    assert tool.parse(['unset', 'worker', 'CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64', 'unchecked'])['stopped'] is False
+    assert tool.parse(['unset', 'api', tool.METHODS, 'unchecked', '--stopped'])['stopped'] is True
+    assert tool.parse(['unset', 'worker', tool.METHODS, D1, '--stopped'])['expect'] == D1
     for bad in ([], ['set', 'api', tool.ADMISSION + '=open'], ['set', 'worker', tool.ALLOWLIST + '=[]'],
                 ['set', 'worker', tool.ALLOWLIST, '--from', '../worker.env'], ['set', 'worker', 'CJ_SIGNIN_WORKER_URI=x'],
                 ['set', 'worker', 'CJ_FORMAL_SIGNIN_TEST_MAILER=log'], ['unset', 'api', tool.MAILER, 'unchecked'],
                 ['unset', 'worker', tool.METHODS, 'abc'], ['check', '--assume', 'password,email'], ['show', 'x'],
-                ['set', 'worker', tool.METHODS + '=email;reboot'], ['set', 'worker', tool.METHODS + '=email password']):
+                ['set', 'worker', tool.METHODS + '=email;reboot'], ['set', 'worker', tool.METHODS + '=email password'],
+                # --stopped: removal only, and only as the last argument
+                ['set', 'worker', tool.METHODS + '=email', '--stopped'], ['unset', 'worker', tool.METHODS, '--stopped'],
+                ['unset', 'worker', tool.METHODS, '--stopped', 'unchecked'], ['unset', 'api', tool.METHODS, 'unchecked', '--stop'],
+                ['unset', 'api', tool.METHODS, 'unchecked', '--stopped', '--stopped'],
+                ['set', 'worker', 'CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64=QUJD'], ['set', 'worker', tool.KEY_ID + '=abcdefghij'],
+                ['set', 'api', tool.TEAM_ID + '=A1B2C3D4E5'], ['unset', 'api', 'CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64', 'unchecked']):
         with pytest.raises(ValueError):
             tool.parse(bad)
 
@@ -290,6 +312,31 @@ def test_precheck_program_builds_the_worker_with_assumed_methods(tmp_path, monke
     assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=True)
 
 
+def test_precheck_assumption_replaces_methods_already_in_the_file(tmp_path, monkeypatch, capsys):
+    # runbook step 4b: METHODS is already on in the file, --assume must still be applied (C9 12-08)
+    extra = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_METHODS='email', CJ_FORMAL_SIGNIN_MAILER='directmail')
+    got = in_container(tool.CHECK, ['worker', 'email,password'], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True)
+    # apple is really read: without its audience the assumed worker refuses with that fixed message
+    got = in_container(tool.CHECK, ['worker', 'apple,email'], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=False, error='ValueError', message='explicit provider audience required')
+    # step 4b's own case: METHODS=email,password in the file, the audience written, apple assumed on top
+    ready = dict(extra, CJ_FORMAL_SIGNIN_METHODS='email,password', CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
+    got = in_container(tool.CHECK, ['worker', 'apple,email,password'], tmp_path, monkeypatch, capsys, ready)
+    assert got == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
+    # without --assume the file's own value is what is checked
+    got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=False)
+
+
+def test_precheck_reads_the_candidate_unless_assumed():
+    content = b'CJ_FORMAL_SIGNIN_METHODS=email\n'
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True))
+    assert tool.precheck_result(answer, 0, content, 'worker')['ok'] is True
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    assert tool.precheck_result(answer, 0, content, 'worker') == dict(ok=False, error='candidate_not_read')
+
+
 def test_precheck_program_reports_a_fixed_message_only(tmp_path, monkeypatch, capsys):
     same = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_CODE_KEY_B64=FIXTURE_SECRETS['CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64'])
     got = in_container(tool.CHECK, ['worker', 'email'], tmp_path, monkeypatch, capsys, same)
@@ -315,7 +362,7 @@ def test_probe_program_prints_secrets_only_as_loaded(tmp_path, monkeypatch, caps
     assert D1 not in json.dumps(got)
     seen = tool.masked_seen(got['seen'])
     assert seen[tool.METHODS] == 'email' and seen[tool.MAILER] == 'directmail' and seen[tool.ALLOWLIST] == 'n=2'
-    assert all(seen[k] == 'loaded' for k in tool.SECRETS) and seen[tool.ADMISSION] is None
+    assert all(seen[k] == ('loaded' if k in FIXTURE_SECRETS else None) for k in tool.SECRETS) and seen[tool.ADMISSION] is None
     assert set(got['known']) == set(configuration.FORMAL_SIGNIN_WORKER)
     assert seen == tool.expected_seen(Path(tmp_path / 'worker.env').read_bytes())
 

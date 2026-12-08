@@ -245,16 +245,15 @@ def test_vercel_frontend_uses_existing_admin_session_and_exact_origin(workspace)
         result = browser.get(fragment, headers={'Origin': BETA_ORIGIN})
         assert result.status_code == 200 and SUBJECT in result.text and EMAIL not in result.text
         assert result.headers['vary'] == 'Origin' and result.headers['cache-control'] == 'no-store'
-        assert f'action="{ORIGIN}/admin/beta-users/intake"' in result.text
-        assert 'action="/admin/beta-users/intake"' not in result.text
+        # #1883 P2: the shell is read-only. No form reaches it; it links to the workbench page instead.
+        assert '<form method="post"' not in result.text and 'csrf' not in result.text
+        assert f'href="{ORIGIN}/admin/beta-users"' in result.text
 
         intake = '/admin/beta-users/intake'
-        assert browser.post(intake, headers={'Origin': BETA_ORIGIN},
-                            data={'csrf': 'invalid', 'emails': EMAIL}).status_code == 403
-        assert browser.post(intake, headers={'Origin': 'https://elsewhere.go2china.space'},
-                            data={'csrf': csrf, 'emails': EMAIL}).status_code == 403
-        download = browser.post(intake, headers={'Origin': BETA_ORIGIN},
-                                data={'csrf': csrf, 'emails': EMAIL})
+        for origin in (BETA_ORIGIN, 'https://elsewhere.go2china.space'):
+            assert browser.post(intake, headers={'Origin': origin},
+                                data={'csrf': csrf, 'emails': EMAIL}).status_code == 403
+        download = browser.post(intake, headers={'Origin': ORIGIN}, data={'csrf': csrf, 'emails': EMAIL})
         assert download.status_code == 200 and download.json()['emails'] == [EMAIL]
         assert browser.post('/admin/accounts/create', headers={'Origin': BETA_ORIGIN},
                             data={'csrf': csrf, 'username': 'unwanted', 'role': 'admin',

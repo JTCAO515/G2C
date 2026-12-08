@@ -1,0 +1,12 @@
+{
+  "images" : [
+    {
+      "filename" : "peking-duck.jpg",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
