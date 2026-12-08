@@ -354,8 +354,9 @@ struct LioSplashHost<Content: View>: View {
     private var director: LioSplashDirector { staged ?? own }
 
     var body: some View {
-        // No splash (switch off, already played, another first screen): the page as it is, nothing wrapped around it.
-        if director.mode == .none {
+        // No splash (switch off, already played, another first screen) and no hand-off: the page as it is, nothing
+        // wrapped around it. The hand-off needs the hosted backdrop, which its circle is cut out of (SPEC §10).
+        if director.mode == .none && handoff == nil {
             content.overlay(alignment: .topLeading) { probe }
         } else {
             splash
