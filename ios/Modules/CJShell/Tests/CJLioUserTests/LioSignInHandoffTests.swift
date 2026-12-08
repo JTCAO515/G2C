@@ -8,12 +8,29 @@ import Testing
     private func near(_ a: Double, _ b: Double, _ tolerance: Double = 1e-9) -> Bool { abs(a - b) <= tolerance }
     private func near(_ a: CGFloat, _ b: CGFloat, _ tolerance: CGFloat = 1e-6) -> Bool { abs(a - b) <= tolerance }
 
-    @Test func switchIsOffUnlessTheBuildSaysYes() {
+    @Test func switchIsOffUnlessTheBuildSaysYes() throws {
         #expect(LioSignInHandoffFeature.infoKey == "G2CSignInHandoffEnabled")
         #expect(LioSignInHandoffFeature.enabled(infoValue: "YES"))
-        for value: Any? in [nil, "", "NO", "yes", "1", true] { #expect(!LioSignInHandoffFeature.enabled(infoValue: value)) }
+        for value: Any? in [nil, "", "NO", "yes", "1", true, "$(G2C_SIGN_IN_HANDOFF_ENABLED)"] {
+            #expect(!LioSignInHandoffFeature.enabled(infoValue: value))
+        }
         // The test host's Info.plist has neither switch.
         #expect(!LioSignInHandoffFeature.enabledInBuild)
+        // Registered like every App flag (tooling/release/app_flags.json), and off in the release build.
+        let ios = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let plist = try String(contentsOf: ios.appendingPathComponent("App/Info.plist"), encoding: .utf8)
+        #expect(plist.contains("<key>G2CSignInHandoffEnabled</key><string>$(G2C_SIGN_IN_HANDOFF_ENABLED)</string>"))
+        let project = try String(contentsOf: ios.appendingPathComponent("CJProbeApp.xcodeproj/project.pbxproj"),
+                                 encoding: .utf8)
+        #expect(!project.contains("G2C_SIGN_IN_HANDOFF_ENABLED"), "the setting stays unset in the project")
+        let manifest = try #require(JSONSerialization.jsonObject(with: Data(contentsOf:
+            ios.deletingLastPathComponent().appendingPathComponent("tooling/release/app_flags.json"))) as? [String: Any])
+        let flags = try #require(manifest["flags"] as? [[String: String]])
+        #expect(flags.contains(["setting": "G2C_SIGN_IN_HANDOFF_ENABLED", "plist": "G2CSignInHandoffEnabled"]))
+        let on = try #require((manifest["release"] as? [String: Any])?["on"] as? [String])
+        // Off by default: turning the hand-off on for a TestFlight build is JT's decision.
+        #expect(!on.contains("G2C_SIGN_IN_HANDOFF_ENABLED"))
     }
 
     @Test func playsOnlyAfterASignInOnThePage() {
