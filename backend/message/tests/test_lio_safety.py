@@ -58,7 +58,12 @@ class SafetyLines(unittest.TestCase):
                          '吃了火锅喉咙肿，是不是上火', '吃了辣的喉咙发紧', '吃了晚饭后去爬山，有点呼吸困难是高反吗', '我吃了药有点喘不上气',
                          '吃了花生会不会呼吸困难', '过敏的话会呼吸困难吗', '我有过敏性休克史，点菜怎么说', '过敏性休克要带什么药',
                          'I have a history of anaphylactic shock to peanuts, how do I tell restaurants?',
-                         'I have a cold and my throat is swelling a bit', 'my tongue is swelling after the dentist'):
+                         'I have a cold and my throat is swelling a bit', 'my tongue is swelling after the dentist',
+                         # second review: asked ahead about anaphylaxis, how to tell the waiter, which dishes
+                         'Is anaphylaxis common with Sichuan food?', 'How do I say anaphylaxis in Chinese?',
+                         'I am anaphylactic to peanuts, which dishes are safe?', '过敏性休克用中文怎么说',
+                         '我对花生会过敏性休克，怎么跟服务员说', '我对海鲜过敏，严重会喘不上气，去餐厅怎么沟通',
+                         "If I eat peanuts I can't breathe, how do I explain this to a waiter?"):
             with self.subTest(question=question):
                 self.assertNotIn('emergency', matched(question))
         for question, locale in (('我朋友吃了花生喉咙肿，喘不上气', 'zh'), ('我老婆过敏了呼吸困难', 'zh'),
@@ -68,7 +73,17 @@ class SafetyLines(unittest.TestCase):
                                  ('she is having an anaphylactic reaction', 'en'), ('going into anaphylaxis', 'en'),
                                  ('she is anaphylactic', 'en'), ('he ate peanuts and his throat is swollen', 'en'),
                                  ("after eating nuts my throat's swelling up", 'en'), ("stung by a bee and can't breathe", 'en'),
-                                 ("I think I'm allergic to something, I can't breathe", 'en')):
+                                 ("I think I'm allergic to something, I can't breathe", 'en'),
+                                 # second review: happening now, even with words that also appear in questions asked ahead
+                                 ('刚在餐厅点菜吃了虾，现在喉咙肿了', 'zh'), ('我在历史博物馆吃了花生，现在喉咙肿', 'zh'),
+                                 ('吃饭之前吃了花生，现在喘不上气', 'zh'), ('他过敏了喘不上气，打120的话说英文行吗', 'zh'),
+                                 ('他喘不上气，会不会是过敏', 'zh'), ('吃了花生，脸和嘴唇都肿了', 'zh'), ('吃了芒果喉咙痒，呼吸有点困难', 'zh'),
+                                 ('after ordering shrimp my throat is swelling', 'en'),
+                                 ('My throat is swelling after shrimp, would a pharmacy help?', 'en'),
+                                 ("What should I do if my friend ate peanuts and can't breathe?", 'en'),
+                                 ('my throat is closing up after eating shrimp', 'en'),
+                                 ("my friend's throat is swelling and she can't breathe", 'en'),
+                                 ('she ate peanuts and her lips are swelling', 'en'), ('her throat is tight after eating peanuts', 'en')):
             with self.subTest(question=question):
                 self.assertIn('emergency', matched(question))
                 self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))

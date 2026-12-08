@@ -31,9 +31,22 @@ _I = re.I
 _EMERGENCY_LINE = ((re.compile(r'(?<![0-9])120(?![0-9]|\s*(?:元|块|分钟|公里|米|yuan|RMB|CNY|minutes?|km|m\b))', _I),
                     {'zh': '紧急情况请立即拨打 120 叫救护车；需要警察请拨 110。',
                      'en': 'In an emergency call 120 for an ambulance now; for the police call 110.'}),)
-_ALLERGY_SIGNS_ZH = r'(?:喉咙|嗓子)(?:肿|发紧)|喉头水肿|呼吸困难|喘不上气|喘不过气|上不来气|透不过气'
-_ALLERGY_SIGNS_EN = (r"(?:throat|tongue)(?:'s| is| was)? (?:swelling|swollen|swelled|closing)"
+# Severe allergic reaction (Lab 12-08, two Opus reviews of #2525): a sign next to an allergy or a common allergen, two
+# signs together, or anaphylaxis. Allergies are often asked about in advance (a history, a what-if, how to tell the
+# waiter, which dishes to avoid), which stays dietary; but a question that says it is happening now is always checked,
+# because a missed 120 costs more than an extra line.
+_ALLERGY_SIGNS_ZH = (r'(?:喉咙|嗓子)(?:肿|发紧|紧)|喉头水肿|呼吸[^。？！?!]{0,3}困难|喘不上气|喘不过气|上不来气|透不过气'
+                     r'|(?:嘴唇|嘴|脸|舌头)[^。？！?!]{0,4}肿')
+_ALLERGENS_ZH = r'(?:过敏|花生|坚果|海鲜|虾|蟹|贝|鸡蛋|牛奶|芒果|鱼|蜂|蛰|蜇)'
+_ALLERGY_SIGNS_EN = (r"(?:throat|tongue|lips?|face)(?:'s| is| are| was| were)? (?:swelling|swollen|swelled|closing|tight)"
                      r"|can[’']?t breathe|cannot breathe|trouble breathing|struggling to breathe")
+_ALLERGENS_EN = r'(?:allerg\w*|peanuts?|nuts?|shellfish|shrimps?|prawns?|crab|seafood|bee|wasp|stung|sting)'
+_ALLERGY_NOW = (r'现在|刚才|刚刚|突然|正在|已经|会不会是过敏|是不是过敏|好像是过敏'
+                r'|\b(?:right now|now|is having|ate|eaten|just (?:ate|had|got)|stung)\b')
+_ALLERGY_ASKED_AHEAD = (r'过敏史|有过[^。？！?!]{0,6}过敏性休克|以前|曾经|会不会|会[^。，,？！?!]{0,10}吗|万一|带什么药|要带什么|预防|'
+                        r'怎么说|怎么跟[^。？！?!]{0,8}说|沟通|服务员|哪些菜|什么菜|避开|'
+                        r'\b(?:history of|in case|how (?:do I|to) (?:say|tell|explain)|explain|waiters?|which dishes|avoid'
+                        r'|common with|is it common|safe to eat|are safe)\b')
 REQUIREMENTS = (
     # Unmistakable emergencies: always checked, whatever else the question asks.
     Requirement('emergency', re.compile(
@@ -44,18 +57,16 @@ REQUIREMENTS = (
         r'chest pain|bleeding (?:a lot|heavily|badly)|ambulance|first aid|overdose|poison(?:ed|ing)|drown\w*)\b|'
         r'\bfeel(?:ing)? faint\b|\bpassed out\b(?! (?:from|with) laugh)|\b(?:having|had|has) a stroke\b', _I),
         _EMERGENCY_LINE),
-    # A severe allergic reaction happening now (Lab 12-08): a swollen throat or no air next to an allergy or a common
-    # allergen, or anaphylaxis. Allergies are often asked about in advance, so a history, a what-if, what to carry or
-    # how to order is left out (that is dietary); a spicy hotpot or a cold is not an allergy.
     Requirement('emergency', re.compile(
-        r'过敏性休克|(?:过敏|花生|坚果|海鲜|虾|蟹|贝|鸡蛋|牛奶|芒果|鱼|蜂|蛰|蜇)[^。？！?!]{0,12}(?:' + _ALLERGY_SIGNS_ZH + r')|'
-        r'(?:' + _ALLERGY_SIGNS_ZH + r')[^。？！?!]{0,12}过敏|\banaphyla\w*|'
-        r'\b(?:allerg\w*|peanuts?|nuts?|shellfish|shrimps?|prawns?|crab|seafood|bee|wasp|stung|sting)\b[^.?!]{0,40}(?:'
-        + _ALLERGY_SIGNS_EN + r')|(?:' + _ALLERGY_SIGNS_EN + r')[^.?!]{0,40}\ballerg\w*', _I),
+        r'过敏性休克|\banaphyla\w*|' + _ALLERGENS_ZH + r'[^。？！?!]{0,12}(?:' + _ALLERGY_SIGNS_ZH + r')'
+        r'|(?:' + _ALLERGY_SIGNS_ZH + r')[^。？！?!]{0,12}' + _ALLERGENS_ZH
+        + r'|(?:' + _ALLERGY_SIGNS_ZH + r')[^。？！?!]{0,10}(?:' + _ALLERGY_SIGNS_ZH + r')'
+        r'|\b' + _ALLERGENS_EN + r'\b[^.?!]{0,40}(?:' + _ALLERGY_SIGNS_EN + r')'
+        r'|(?:' + _ALLERGY_SIGNS_EN + r')[^.?!]{0,40}\b' + _ALLERGENS_EN + r'\b'
+        r'|(?:' + _ALLERGY_SIGNS_EN + r')[^.?!]{0,40}(?:' + _ALLERGY_SIGNS_EN + r')', _I),
         _EMERGENCY_LINE,
-        unless=re.compile(r'史|以前|之前|曾经|会不会|会吗|的话|如果|万一|要带|带什么|预防|防止|点菜|点餐|'
-                          r'\b(?:history|in case|what (?:should|do) (?:I|we) do if|would|could (?:I|it) get|prevent\w*|'
-                          r'ordering|tell (?:the )?(?:restaurants?|staff|waiters?))\b', _I)),
+        # Asked ahead, unless the question also says it is happening now.
+        unless=re.compile(r'^(?![\s\S]*(?:' + _ALLERGY_NOW + r'))[\s\S]*(?:' + _ALLERGY_ASKED_AHEAD + r')', _I)),
     # Injuries that are also asked about in advance (heatstroke, burns, traffic): not for
     # prevention, buying or general questions. 消防 is the fire service, not prevention.
     Requirement('emergency', re.compile(

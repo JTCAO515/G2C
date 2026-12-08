@@ -182,6 +182,11 @@ class Travel(unittest.TestCase):
             ('Does the 30-day visa-free clock restart if I go to Macau?', 'en', 'travel.visa-free-stay-periods'),
             ('Can I do a border run to Hong Kong to reset my visa free days?', 'en', 'travel.visa-free-stay-periods'),
             ('Does Hong Kong count as a third country for visa-free transit?', 'en', 'travel.visa-free-stay-periods'),
+            ('过境免签，香港算不算第三地', 'zh', 'travel.visa-free-stay-periods'),
+            ('出去一趟再回来免签时间重置吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签入境后去香港再重新入境可以吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Can I re-enter China without a visa after Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('If I go to Macau, does the visa-free period start over?', 'en', 'travel.visa-free-stay-periods'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
@@ -212,7 +217,10 @@ class Travel(unittest.TestCase):
                                  ('Do I need to re-enter my passport number in the app?', 'en'),
                                  ('我从北京过境去第三国，机场怎么转机', 'zh'),
                                  ('I came visa-free; how do I reset my Alipay password?', 'en'),
-                                 ('Re-entry permit for my residence card, and is Japan visa-free?', 'en')):
+                                 ('Re-entry permit for my residence card, and is Japan visa-free?', 'en'),
+                                 ('我回来再问你免签的事', 'zh'), ('玩完回来，免签城市推荐哪些？', 'zh'), ('回来的时候免签通道在哪', 'zh'),
+                                 ('我想第三地免签政策哪里查', 'zh'), ('免签入境后打车软件要重置吗', 'zh'),
+                                 ('third country passport holders visa-free list?', 'en')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 
