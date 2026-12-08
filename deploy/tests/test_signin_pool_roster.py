@@ -255,7 +255,7 @@ def test_host_program_stays_python36_and_stdlib_only():
     modules = {alias.name.split('.')[0] for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
     modules |= {node.module.split('.')[0] for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
     assert modules <= {'base64', 'fcntl', 'gzip', 'hashlib', 'io', 'json', 'os', 're', 'secrets', 'signal', 'stat',
-                       'subprocess', 'sys', 'zlib', 'datetime', 'pathlib'}
+                       'subprocess', 'sys', 'time', 'zlib', 'datetime', 'pathlib'}
     source = TOOL['HOST']
     assert 'fromisoformat' not in source and 'capture_output' not in source and 'text=True' not in source
     assert 'gzip.compress' not in source  # its mtime argument is 3.8+; GzipFile(mtime=0) is 3.6
@@ -506,3 +506,140 @@ def test_plugins_mode_checks_the_image_before_writing():
     # A nothing-to-do run and a refused plan end before the write path (and outside its BaseException handler).
     assert main.index('try:planned=plugins(files)') < main.index('    try:\n        if mode==')
     assert 'show' in main and 'out.update(plugins=plugin_sizes(files))' in TOOL['HOST']
+
+
+# --- #2619: memory-max-bytes N (every run-policy selection's max_bytes; API keeps running, the worker is recreated)
+
+def run_of(raw):
+    return HOST['run_policy'](raw)[1]
+
+
+@pytest.mark.parametrize('gz', (True, False))
+def test_memory_max_bytes_changes_only_max_bytes_and_the_worker_loader_reads_it(gz, monkeypatch):
+    before = files(gz=gz)
+    after = HOST['memory_max_bytes'](before, 4000)
+    assert after['common'] == before['common'] and after['api'] == before['api']
+    other = lambda raw: [x for x in raw.split(b'\n') if not x.startswith(b'CJ_BETA_MEMORY_RUN_POLICY')]
+    assert other(after['worker']) == other(before['worker']) and len(after['worker'].split(b'\n')) == len(before['worker'].split(b'\n'))
+    assert ('CJ_BETA_MEMORY_RUN_POLICY_GZIP_B64' in env_of(after['worker'])) is gz
+    old, new = run_of(before['worker']), run_of(after['worker'])
+    assert {r['max_bytes'] for r in new['selections'].values()} == {4000}
+    for r in old['selections'].values():
+        r['max_bytes'] = 4000
+    assert HOST['canon'](old) == HOST['canon'](new)   # nothing but max_bytes moved, slots included
+    for name, value in {**env_of(after['common']), **env_of(after['api']), **env_of(after['worker'])}.items():
+        monkeypatch.setenv(name, value)
+    run = TypedRuntimeConfiguration.from_bytes(configuration.memory_run_policy_bytes())
+    assert {s.max_bytes for s in run.selections.values()} == {4000}
+    assert {s.slots for s in run.selections.values()} == {frozenset(SELECTION['slots'])}
+    assert HOST['max_bytes_counts'](new) == {'4000': len(PAIR) + len(DEMO)}
+
+
+def test_memory_max_bytes_restore_gives_the_worker_file_back_byte_for_byte():
+    before = files()
+    after = HOST['memory_max_bytes'](before, 4000)
+    saved = HOST['changed_lines'](before, after)
+    assert set(saved) == {'worker'} and set(saved['worker']) == {'CJ_BETA_MEMORY_RUN_POLICY_GZIP_B64'}
+    assert HOST['restored'](after, saved) == before
+
+
+@pytest.mark.parametrize('n', (0, -1, 32769, '4000', 4000.0, True))
+def test_memory_max_bytes_stays_inside_the_runtime_bound(n):
+    with pytest.raises(AssertionError, match='max_bytes must be 1 to 32768'):
+        HOST['memory_max_bytes'](files(), n)
+
+
+def test_the_bound_is_the_runtime_selection_bound():
+    from cj_memory.runtime import Selection
+    from cj_memory.domain import InvalidInput
+    assert HOST['MEMORY_MAX'] == TOOL['MEMORY_MAX'] == 32768
+    Selection('self', frozenset({'x'}), 32768)
+    with pytest.raises(InvalidInput):
+        Selection('self', frozenset({'x'}), 32769)
+
+
+def test_memory_max_bytes_refuses_selections_of_another_shape():
+    before = files()
+    worker = before['worker']
+    key, run = HOST['run_policy'](worker)
+    next(iter(run['selections'].values()))['extra'] = 1
+    broken = dict(before, worker=HOST['with_value'](worker, key, HOST['policy_encode'](key, run)))
+    with pytest.raises(AssertionError, match='not subject/slots/max_bytes rows'):
+        HOST['memory_max_bytes'](broken, 4000)
+
+
+def test_show_sizes_report_the_max_bytes_distribution_only():
+    out = HOST['sizes'](files())
+    assert out['run_max_bytes'] == {'1000': len(PAIR) + len(DEMO)}
+
+
+def test_memory_mode_keeps_the_api_running_and_recreates_only_a_checked_worker():
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    assert "if not MEMORY:assert not running(API_C) and not running(WORKER_C)" in main
+    assert "MEMORY=mode=='memory-max-bytes' or (mode=='restore' and arg.startswith('roster-memory-'))" in main
+    # worker checked -> image loaders on the candidate -> replace -> recreate the worker alone -> its loader reads the plan
+    order = ["if MEMORY:worker_ready(image)", "pre=precheck(cand,image,", "if f in changed:replace(f,new[f],files[f])",
+             "report.update(worker_started_at=recreate(written))", "got=seen();report.update(seen=got)",
+             "assert got==policy_view(new['worker'])"]
+    assert [main.index(x) for x in order] == sorted(main.index(x) for x in order)
+    assert "COMPOSE+['up','-d','--no-deps','--force-recreate','worker']" in main and "'api']" not in main
+    # A failure after the write puts worker.env back and recreates the worker again.
+    assert "if MEMORY and restore.get('worker')=='ok':" in main and main.count('recreate(') == 3
+    assert "if list(policy_view(files['worker'])['max_bytes'])==[arg]:" in main
+    # The running worker's answer is numbers and a sha256 only.
+    assert "out=dict(selections=len(p['selections']),max_bytes=c,sha256=" in main
+
+
+@pytest.mark.parametrize('argv', (['memory-max-bytes'], ['memory-max-bytes', '0'], ['memory-max-bytes', '32769'],
+                                  ['memory-max-bytes', '04000'], ['memory-max-bytes', 'x'], ['memory-max-bytes', '4000', '1'],
+                                  ['restore', 'roster-mem-20261208T193000Z-4242']))
+def test_wrapper_refuses_a_bad_memory_max_bytes(argv, monkeypatch):
+    monkeypatch.setitem(TOOL['main'].__globals__, 'subprocess', None)
+    assert TOOL['main'](argv) == 2
+
+
+def test_wrapper_sends_memory_max_bytes_and_its_restore(monkeypatch):
+    seen = {}
+
+    class Done:
+        returncode = 0
+
+    class Fake:
+        @staticmethod
+        def run(argv, input, timeout):
+            seen.update(argv=argv)
+            return Done()
+    monkeypatch.setitem(TOOL['main'].__globals__, 'subprocess', Fake)
+    assert TOOL['main'](['memory-max-bytes', '4000']) == 0 and seen['argv'][-2:] == ['memory-max-bytes', '4000']
+    assert TOOL['main'](['restore', 'roster-memory-20261209T010000Z-4242']) == 0
+    assert TOOL['main'](['readd', 'roster-memory-20261209T010000Z-4242']) == 2
+
+
+def test_the_running_worker_readback_equals_the_planned_view():
+    """#2620 review P3-2: SEEN (run in the worker) and policy_view (the plan) must agree on the same file, or every
+    real run would fail its read-back and roll back."""
+    import re
+    import subprocess
+    import sys
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    seen_code = eval(re.search(r"\n    SEEN=(\(.*?\))\n    def seen\(\):", main, re.S).group(1))
+    view = re.search(r"\n    def policy_view\(raw\):\n(.*?)\n    files=", main, re.S).group(1)
+    namespace = dict(HOST)
+    exec('def policy_view(raw):\n' + view, namespace)
+    for raw in (files()['worker'], HOST['memory_max_bytes'](files(), 4000)['worker'],
+                HOST['memory_max_bytes'](files(gz=False), 32768)['worker']):
+        # Only the run-policy line enters the environment (the real loader also wants the whole secret file); what
+        # is compared is SEEN's own decoding and counting through configuration.memory_run_policy_bytes.
+        line = env_of(raw)
+        key = HOST['one_of'](raw, HOST['RUN'])
+        patch = ('import os\nimport deploy.hk.configuration as c\n'
+                 'c.load_secret_environment=lambda role:os.environ.update({%r:%r})\n' % (key, line[key]))
+        out = subprocess.run([sys.executable, '-B', '-c', patch + seen_code], capture_output=True, text=True, timeout=60,
+                             env=dict(PYTHONPATH=':'.join(sys.path)), stdin=subprocess.DEVNULL)
+        assert out.returncode == 0, out.stderr[-400:]
+        assert json.loads(out.stdout.strip().splitlines()[-1]) == namespace['policy_view'](raw)
+
+
+def test_a_failed_memory_change_reads_the_old_policy_back_after_the_second_recreate():
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    assert "try:back=seen();restore.update(seen=back,seen_ok=back==policy_view(files['worker']))" in main

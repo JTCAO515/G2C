@@ -56,6 +56,21 @@ usage: s-signin-pool-roster.py show            read-only: per file sha256 and ro
                                                `restore` took out, e.g. pool subjects already in the database: none
                                                may be in any roster now; otherwise exactly `add` (same template,
                                                checks, report and a new roster-add-... probe that `restore` takes back)
+       s-signin-pool-roster.py memory-max-bytes N
+                                               sets max_bytes of every selection in worker.env's memory run policy to
+                                               N (1 <= N <= 32768, the bound of backend/memory/cj_memory/runtime.py
+                                               Selection; #2619): every other policy field, the encoding and every
+                                               other line stay as they are. API keeps running; the worker must run
+                                               the compose.env image with every common.env name it was created with.
+                                               Same lock, backup and image loader checks as `add`; then the worker
+                                               alone is recreated (healthy, 20 s without a restart) and the running
+                                               worker's loader must read N for every selection and the planned
+                                               policy (sha256). Probe roster-memory-...: `restore` puts the old line
+                                               back the same way (worker recreated, API untouched). Report: sha256,
+                                               selection count and the max_bytes distribution only. Confirm before
+                                               it that no run is in flight (s-signin-hk.py readback: runs 0). Once
+                                               any of the three files changed again (add, plugins, a flag), that
+                                               restore is refused: set the old value with memory-max-bytes instead
 
 Each write: the lock of s-worker-flag.sh / s-signin-flag.py / s-signin-hk.py (probes/common-flag.lock); refused
 while the backup runs; files replaced atomically with their owner and mode; on any failure every file that holds
@@ -70,13 +85,14 @@ import subprocess
 import sys
 
 SSH = ['ssh', '-i', str(Path.home() / '.ssh' / 'g2c-beta.pem'), '-o', 'BatchMode=yes', 'root@47.83.147.176']
-PROBE = re.compile(r'roster-(add|plugins)-[0-9]{8}T[0-9]{6}Z-[0-9]{1,7}')
+PROBE = re.compile(r'roster-(add|plugins|memory)-[0-9]{8}T[0-9]{6}Z-[0-9]{1,7}')
+MEMORY_MAX = 32768
 MAX_BATCH = 50
 
 # Runs on the Hong Kong host (python3 -E; kept to 3.6, standard library only). The pure part (above MAIN) is also
 # what the tests run; the side effects only start below MAIN.
 HOST = r'''
-import base64,fcntl,gzip,hashlib,io,json,os,re,secrets,signal,stat,subprocess,sys,zlib
+import base64,fcntl,gzip,hashlib,io,json,os,re,secrets,signal,stat,subprocess,sys,time,zlib
 from datetime import datetime,timezone
 from pathlib import Path
 if not __debug__:raise SystemExit('run with assertions on (python3 -E, no -O)')
@@ -96,6 +112,7 @@ KEYS={f:ADD_KEYS[f]+PLUGINS[f] for f in ADD_KEYS}   # every line some mode may c
 DEMO_RE=re.compile(r'm4-synthetic-demo-[a-z0-9]{12}')
 ALPHABET='abcdefghijklmnopqrstuvwxyz0123456789'
 MAX_DEMO=256;MAX_BATCH=50;ENV_LIMIT=65536;POLICY_LIMIT=262144
+MEMORY_MAX=32768   # backend/memory/cj_memory/runtime.py Selection: 1 <= max_bytes <= 32768 (#2619)
 MAJORITY_PERCENT=95
 digest=lambda b:hashlib.sha256(b).hexdigest()
 
@@ -287,7 +304,10 @@ def sizes(files):
     out.update(plugins=plugin_sizes(files))
     tk=[k for k in TYPED if find(api,k) is not None];rk=[k for k in RUN if find(worker,k) is not None]
     if len(tk)==1:p=policy_decode(tk[0],value(api,tk[0]));out.update(typed_profiles=len(p['collection']['profiles']),typed_encoding=tk[0])
-    if len(rk)==1:p=policy_decode(rk[0],value(worker,rk[0]));out.update(run_selections=len(p['selections']),run_encoding=rk[0])
+    if len(rk)==1:
+        p=policy_decode(rk[0],value(worker,rk[0]));out.update(run_selections=len(p['selections']),run_encoding=rk[0])
+        try:out.update(run_max_bytes=max_bytes_counts(p))
+        except (KeyError,TypeError,AttributeError):out.update(run_max_bytes='unreadable')
     m=value(api,MESSAGE)
     if m is not None:out.update(typed_message=len(json.loads(m)))
     return out
@@ -310,6 +330,30 @@ def restored(current,saved):
     for f,keys in saved.items():
         for k,v in keys.items():out[f]=without(out[f],k) if v is None else with_value(out[f],k,v)
     return out
+def max_bytes_counts(run):
+    """{max_bytes: how many selections} of a run policy (numbers only)."""
+    out={}
+    for r in run['selections'].values():out[str(r['max_bytes'])]=out.get(str(r['max_bytes']),0)+1
+    return out
+def run_policy(worker):
+    rk=one_of(worker,RUN);return rk,policy_decode(rk,value(worker,rk))
+def memory_max_bytes(files,n):
+    """New bytes of the three files with every run-policy selection's max_bytes set to n (#2619); the encoding stays,
+    and no other policy field and no other line changes."""
+    assert type(n) is int and 1<=n<=MEMORY_MAX,'max_bytes must be 1 to %d; nothing written'%MEMORY_MAX
+    worker=files['worker'];rk,run=run_policy(worker)
+    sel=run.get('selections') if type(run) is dict else None
+    assert type(sel) is dict and sel and all(type(r) is dict and set(r)=={'subject','slots','max_bytes'}
+                                             and type(r['max_bytes']) is int for r in sel.values()),\
+        'the run policy selections are not subject/slots/max_bytes rows; nothing written'
+    for r in sel.values():r['max_bytes']=n
+    new=with_value(worker,rk,policy_encode(rk,run))
+    assert len(new)<=ENV_LIMIT,'worker.env would exceed the loader limit; nothing written'
+    want=run_policy(worker)[1]
+    for r in want['selections'].values():r['max_bytes']=n
+    assert canon(run_policy(new)[1])==canon(want),'a run policy field other than max_bytes would change; nothing written'
+    only(worker,new,RUN)
+    return dict(files,worker=new)
 
 MAIN=__name__=='__main__'
 # common.env reaches the containers through env_file, read only when a container is created: start with a recreate.
@@ -321,7 +365,10 @@ if MAIN:
     mode=sys.argv[1];arg=sys.argv[2] if len(sys.argv)>2 else None
     assert (mode in('show','plugins') and arg is None) or (mode=='add' and re.fullmatch(r'[0-9]{1,2}',arg or '')) \
         or (mode=='readd' and re.fullmatch(r'roster-add-[0-9]{8}T[0-9]{6}Z-[0-9]{1,7}',arg or '')) \
-        or (mode=='restore' and re.fullmatch(r'roster-(add|plugins)-[0-9]{8}T[0-9]{6}Z-[0-9]{1,7}',arg or '')),'bad argument'
+        or (mode=='restore' and re.fullmatch(r'roster-(add|plugins|memory)-[0-9]{8}T[0-9]{6}Z-[0-9]{1,7}',arg or '')) \
+        or (mode=='memory-max-bytes' and re.fullmatch(r'[1-9][0-9]{0,4}',arg or '') and int(arg)<=MEMORY_MAX),'bad argument'
+    # #2619: the memory max_bytes change (and its restore) keeps the API running and recreates the worker alone.
+    MEMORY=mode=='memory-max-bytes' or (mode=='restore' and arg.startswith('roster-memory-'))
     def sh(argv,timeout=120):
         r=subprocess.run(argv,cwd=str(R),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=timeout)
         return r.returncode,r.stdout
@@ -377,6 +424,54 @@ if MAIN:
             if tmp.exists():tmp.unlink()
         d=os.open(str(p.parent),os.O_RDONLY);os.fsync(d);os.close(d)
         assert p.read_bytes()==content,p.name+' read-back differs'
+    def state():
+        r=subprocess.run(['docker','inspect',WORKER_C],cwd=str(R),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,
+                         stderr=subprocess.DEVNULL,timeout=60)
+        assert r.returncode==0,'worker inspect failed'
+        return json.loads(r.stdout.decode())[0]
+    def worker_ready(image):
+        """The worker runs healthy, on the compose.env image (tag and id), created with every common.env name, so
+        the recreate changes nothing but worker.env (names only, never a value)."""
+        s=state();assert s['State'].get('Running') is True and s['State'].get('Health',{}).get('Status')=='healthy',\
+            'the worker must be running and healthy; nothing written'
+        c,o=sh(['docker','image','inspect','--format','{{.Id}}',image],timeout=60)
+        assert s['Config'].get('Image')==image and c==0 and o.decode().strip()==s.get('Image'),\
+            'the running worker is not the compose.env image; nothing written'
+        names={e.split('=',1)[0] for e in s['Config'].get('Env') or []}
+        common={name(l).decode('utf8','replace') for l in lines(files['common']) if l.strip() and not l.lstrip().startswith(b'#')}   # a bare NAME line counts too (s-worker-flag.sh)
+        assert common<=names,'common.env has names the running worker was not created with; nothing written'
+    COMPOSE=['docker','compose','--env-file',str(R/'compose.env'),'-f',str(R/'deploy/hk/compose.yaml'),'-f',str(R/'deploy/hk/compose.local-pg.yaml')]
+    def recreate(written):
+        """The worker alone (s-worker-flag.sh's recreate): healthy, then 20 s without a restart, started after `written`."""
+        if sh(['systemctl','is-active','g2c-beta-backup.service'])[1].decode().strip() not in('inactive','failed'):raise RuntimeError('backup started')
+        with open(str(B/'compose.log'),'ab') as log:
+            subprocess.check_call(COMPOSE+['up','-d','--no-deps','--force-recreate','worker'],cwd=str(R),
+                                  stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,timeout=300)
+        end=time.monotonic()+240   # healthcheck: interval 30 s, start_period 60 s
+        while True:
+            try:s=state()
+            except (AssertionError,ValueError,IndexError,KeyError):s={'State':{}}   # inspect right after recreate may fail
+            if s['State'].get('Health',{}).get('Status')=='healthy' and s['State'].get('Running') and s['State'].get('Restarting') is False:break
+            if time.monotonic()>end:raise RuntimeError('worker not healthy')
+            time.sleep(3)
+        started,restarts=s['State']['StartedAt'],s['RestartCount'];time.sleep(20)
+        s2=state()
+        assert s2['State']['Running'] and s2['State']['StartedAt']==started and s2['RestartCount']==restarts,'worker restarted'
+        assert started[:19]>=written[:19],'worker did not start after the write'
+        return started
+    # In the running worker: its own loader on its own worker.env; numbers and a sha256 only.
+    SEEN=("import hashlib,json\nfrom deploy.hk.configuration import load_secret_environment,memory_run_policy_bytes\n"
+          "load_secret_environment('worker')\np=json.loads(memory_run_policy_bytes().decode('utf8'))\nc={}\n"
+          "for r in p['selections'].values():c[str(r['max_bytes'])]=c.get(str(r['max_bytes']),0)+1\n"
+          "out=dict(selections=len(p['selections']),max_bytes=c,sha256=hashlib.sha256(json.dumps(p,sort_keys=True,"
+          "separators=(',',':'),ensure_ascii=False).encode('utf8')).hexdigest())\nprint(json.dumps(out))")
+    def seen():
+        c,o=sh(['docker','exec',WORKER_C,'python','-B','-c',SEEN],timeout=60)
+        assert c==0,'the running worker could not read its run policy'
+        return json.loads(o.decode().strip().splitlines()[-1])
+    def policy_view(raw):
+        p=run_policy(raw)[1]
+        return dict(selections=len(p['selections']),max_bytes=max_bytes_counts(p),sha256=digest(canon(p).encode('utf8')))
     files={f:read(f) for f in PATHS}
     if mode=='show':
         out=dict(sha256={f:digest(b) for f,b in files.items()},api_running=running(API_C),worker_running=running(WORKER_C),
@@ -391,7 +486,7 @@ if MAIN:
     try:fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
     except OSError:raise SystemExit('another api/worker flag change is running')
     if sh(['systemctl','is-active','g2c-beta-backup.service'])[1].decode().strip() not in('inactive','failed'):raise SystemExit('backup running')
-    assert not running(API_C) and not running(WORKER_C),'api and worker must be stopped (step 1b window); nothing written'
+    if not MEMORY:assert not running(API_C) and not running(WORKER_C),'api and worker must be stopped (step 1b window); nothing written'
     signal.signal(signal.SIGHUP,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     if mode=='readd':
@@ -399,6 +494,8 @@ if MAIN:
         again=readd_subjects(json.loads((A/'saved.json').read_text()))
     if mode in('add','readd','plugins'):   # a readd is an add of known subjects: same probe kind, so `restore` takes it back
         B=R/'probes'/('roster-'+('plugins' if mode=='plugins' else 'add')+'-'+stamp+'-'+str(os.getpid()));B.mkdir(mode=0o700)
+    elif mode=='memory-max-bytes':
+        B=R/'probes'/('roster-memory-'+stamp+'-'+str(os.getpid()));B.mkdir(mode=0o700)
     else:
         B=R/'probes'/arg;assert B.is_dir() and (B/'saved.json').is_file(),'no such add probe'
         B=B/('restore-'+stamp+'-'+str(os.getpid()));B.mkdir(mode=0o700)
@@ -416,8 +513,23 @@ if MAIN:
             finish(1)
         if not planned[1]:
             report.update(ok=True,nothing_to_do='every plug-in roster present already holds every pool subject');finish(0)
+    if mode=='memory-max-bytes':
+        try:target=memory_max_bytes(files,int(arg))
+        except Exception as error:
+            report.update(ok=False,error=type(error).__name__+': '+(str(error)[:200] if isinstance(error,AssertionError) else ''))
+            finish(1)
+        if list(policy_view(files['worker'])['max_bytes'])==[arg]:   # already N everywhere: no re-encoding, no recreate
+            report.update(ok=True,nothing_to_do='every selection already has max_bytes '+arg,max_bytes=policy_view(files['worker'])['max_bytes'])
+            finish(0)
     try:
-        if mode=='plugins':
+        if mode=='memory-max-bytes':
+            new=target
+            saved=changed_lines(files,new)
+            with open(str(B/'saved.json'),'x') as h:json.dump(dict(saved=saved,after={f:digest(b) for f,b in new.items()},
+                                                                  before=report['before'],subjects=[],readd_of=None,max_bytes=int(arg)),h)
+            os.chmod(str(B/'saved.json'),0o600)
+            report.update(max_bytes_before=policy_view(files['worker']),max_bytes_after=policy_view(new['worker']))
+        elif mode=='plugins':
             new,subjects=planned
             saved=changed_lines(files,new)
             with open(str(B/'saved.json'),'x') as h:json.dump(dict(saved=saved,after={f:digest(b) for f,b in new.items()},
@@ -441,6 +553,7 @@ if MAIN:
             new=restored(files,s['saved'])
             for f in PATHS:assert digest(new[f])==s['before'][f],'restored '+PATHS[f].name+' differs from that add\'s before'
             report.update(subjects_removed=len(s['subjects']),sizes_after=sizes(new))
+            if MEMORY:report.update(max_bytes_before=policy_view(files['worker']),max_bytes_after=policy_view(new['worker']))
         changed=[f for f in PATHS if new[f]!=files[f]]
         image=compose_image()
         for f in changed:
@@ -450,15 +563,22 @@ if MAIN:
                 os.fchown(h.fileno(),*OWNER);os.fchmod(h.fileno(),0o600);h.write(new[f]);h.flush()
             cand[f]=c
         for f in PATHS:cand.setdefault(f,PATHS[f])
+        if MEMORY:worker_ready(image)
         pre=precheck(cand,image,('plugins',) if mode=='plugins' else ());report.update(precheck=pre)
         assert all(v.get('ok') is True for v in pre.values()),'the image loaders refuse the candidate files; nothing written'
         for f in ('worker','api','common'):
             if f in changed:replace(f,new[f],files[f])
+        if MEMORY:
+            written=datetime.now(timezone.utc).isoformat();report.update(written_at=written)
+            report.update(worker_started_at=recreate(written))
+            got=seen();report.update(seen=got)
+            assert got==policy_view(new['worker']),'the running worker reads another run policy'
         report.update(ok=True,after={f:digest(new[f]) for f in PATHS},
                       next=('operator container, per subject: demo_accounts pool <subject> --expires-at <RFC3339>, then insert <subject>; '
                             'then (image with #2565) s-signin-pool-roster.py plugins; ' if mode=='add'
                             else 'operator container, per subject (runbook orphan step): inspect first; insert where pool ran, pool then insert where it never ran; ' if mode=='readd'
                             else '')+START)
+        if MEMORY:report.update(next='done: the worker was recreated and reads the new policy; watch 10 minutes (ALERT, 5xx)')
     except BaseException as error:
         report.update(ok=False,error=type(error).__name__+': '+(str(error)[:200] if isinstance(error,AssertionError) else ''))
         if new is not None:
@@ -467,6 +587,12 @@ if MAIN:
                 try:
                     if new[f]!=files[f] and PATHS[f].read_bytes()==new[f]:replace(f,files[f],new[f]);restore[f]='ok'
                 except BaseException as again:restore[f]='FAILED '+type(again).__name__
+            if MEMORY and restore.get('worker')=='ok':
+                try:restore.update(worker_started_at=recreate(datetime.now(timezone.utc).isoformat()))
+                except BaseException as again:restore.update(worker_recreate='FAILED '+type(again).__name__)
+                else:   # #2620 review P3-1: the recreated worker's own loader must read the old policy again
+                    try:back=seen();restore.update(seen=back,seen_ok=back==policy_view(files['worker']))
+                    except BaseException as again:restore.update(seen_ok='FAILED '+type(again).__name__)
             report.update(restore=restore)
         finish(1)
     finally:
@@ -480,7 +606,9 @@ def main(argv):
     ok = (argv in (['show'], ['plugins']) or (len(argv) == 2 and argv[0] == 'add' and re.fullmatch(r'[0-9]{1,2}', argv[1])
                                              and 1 <= int(argv[1]) <= MAX_BATCH)
           or (len(argv) == 2 and argv[0] == 'restore' and PROBE.fullmatch(argv[1]))
-          or (len(argv) == 2 and argv[0] == 'readd' and PROBE.fullmatch(argv[1]) and argv[1].startswith('roster-add-')))
+          or (len(argv) == 2 and argv[0] == 'readd' and PROBE.fullmatch(argv[1]) and argv[1].startswith('roster-add-'))
+          or (len(argv) == 2 and argv[0] == 'memory-max-bytes' and re.fullmatch(r'[1-9][0-9]{0,4}', argv[1])
+              and int(argv[1]) <= MEMORY_MAX))
     if not ok:
         print(__doc__.split('usage:', 1)[1].split('Each write', 1)[0], file=sys.stderr)
         return 2
