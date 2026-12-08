@@ -85,9 +85,19 @@ _STATEMENTS = (
     (re.compile(_NAME_ZH + r'国籍'), True),
     # In "Japan or Canada passport" each mentioned issuer must be considered.
     # A visa or ticket before the conjunction is a separate item, not a second passport issuer.
-    (re.compile(_NAME_ZH + r'(?<!证)(?<!票)\s*(?:和|或|以及|及|与|、|[/／])\s*' + _NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
-    (re.compile(r'\b' + _NAME_EN + r'(?:\s+(?:and|or)\s+|\s*[/／&]\s*)(?:an?\s+)?' + _NAME_EN
+    (re.compile(_NAME_ZH + r'(?<!证)(?<!票)\s*(?:和|或|以及|及|与|、|[/／]|也(?:没(?:有)?|不持(?:有)?))\s*'
+                + _NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
+    (re.compile(r'\b' + _NAME_EN + r'(?:\s+(?:and|or|nor)\s+|\s*[/／&]\s*)(?:an?\s+)?' + _NAME_EN
                 + r'\s+(?:(?:ordinary|regular)\s+)?passports?\b'), True),
+    # Within an explicit neither/nor passport declaration, lowercase issuer names are also unambiguous.
+    (re.compile(r'\bneither\s+(?:an?\s+)?' + _NAME_EN + r'\s+nor\s+(?:an?\s+)?' + _NAME_EN
+                + r'\s+(?:(?:ordinary|regular)\s+)?passports?\b', re.I), True),
+    (re.compile(r'\bneither\s+(?:an?\s+)?' + _NAME_EN + r'\s+passports?\s+nor\s+(?:an?\s+)?' + _NAME_EN
+                + r'\s+(?:ones?|passports?)\b', re.I), True),
+    (re.compile(r'\bneither (?:an? )?passport (?:from|issued by) (?:the )?' + _NAME_EN
+                + r' nor (?:one|(?:an? )?passport) (?:from|issued by) (?:the )?' + _NAME_EN, re.I), True),
+    (re.compile(r'\bpassports?\s*,?\s*(?:but|and)\s+(?:(?:I|we)\s+)?(?:do\s+)?(?:hold|have|own)\s+an?\s+'
+                + _NAME_EN + r' one\b'), True),
     (re.compile(r'我(?:们)?是' + r'([\u4e00-\u9fff]{1,3}籍)'), True),
     (re.compile(r'国籍(?:是|为|[:：])\s*([\u4e00-\u9fff]{2,6})' + _ZH_TAIL), True),
     (re.compile(r'我(?:们)?来自([\u4e00-\u9fff]{2,6})' + _ZH_TAIL), True),
@@ -108,14 +118,24 @@ _ZH_ABBREVIATION = {'美': 'US', '英': 'GB', '加': 'CA', '德': 'DE', '法': '
 _EN_WORDS = frozenset(('Chinese', 'China', 'Going', 'Planning', 'Travelling', 'Traveling', 'Visiting', 'Not',
                        'Here', 'Lio', 'Hello', 'Hi', 'Sorry', 'Ok', 'OK', 'Thanks', 'Ready', 'Back', 'New', 'Just',
                        'Also', 'Still', 'Staying', 'Arriving', 'Leaving', 'Flying', 'The', 'My', 'Our'))
-_NEGATED = re.compile(r"不是|并非|没有|并无|未持|不(?:再)?持|没拿|不拿|"
+_ZH_NEGATIVE_OWNERSHIP = r'(?:没(?:有)?|(?:从)?未(?:曾)?|不(?:再)?)(?:持有|拥有|拿到|取得|领取|申领|办理|申请|使用|持|拿|带|有|办|领|用)'
+_NEGATED = re.compile(_ZH_NEGATIVE_OWNERSHIP + r"|不是|并非|没有|并无|"
                       r"\b(?:not|no|never|without)\b|\b(?:do|does|did|is|are|was|were|have|has|had)n['’]t\b", re.I)
-_CONTRAST = re.compile(r'\b(?:but|whereas)\b|但(?:是)?|而是|不过', re.I)
-# Only an ownership predicate after the passport counts. "My passport isn't expired" still affirms it.
-_DENIED_AFTER = re.compile(r"\s*(?:[，,]\s*)?(?:(?:我(?:们)?)?(?:没(?:有)?(?:持有|拿到|拿|带)?|不持有)"
+_CONTRAST = re.compile(r'\b(?:but|whereas|however)\b|\band\s+(?=(?:(?:I|we)\s+)?(?:have|hold|own|carry|use)\b)|'
+                       r'但(?:是)?|而是|不过|(?:并且|而且)(?=我)|(?:而|只)(?=有|持|拿|用)', re.I)
+# Neither/nor scopes over its noun phrase, not a later passport mentioned alongside a denied visa.
+_NEGATIVE_DETERMINER = re.compile(r'\b(?:neither|nor)\s+(?:(?:an?|the)\s+)?$', re.I)
+# A topicalized passport takes a negative ownership predicate, optionally modified by time/aspect.
+# The boundary keeps “没有过期” and “I don't have a visa” from denying ownership.
+_ZH_POST_SUBJECT = r'(?:(?:我(?:们)?|本人|目前|现在|已经|早就|其实|确实|真的|根本|压根|一直|从来|可|就|也|还|都|并)\s*)*'
+_ZH_NOT_MINE = r'(?:(?:不(?:是|属于)|并非)(?:我(?:们)?|本人)(?:自己|本人)?(?:持有)?(?:的)?|不在我(?:们)?名下)'
+_DENIED_AFTER = re.compile(r"\s*(?:[，,]\s*)?(?:" + _ZH_POST_SUBJECT + r"(?:" + _ZH_NEGATIVE_OWNERSHIP
+                           + r"|没(?:有)?|并无|" + _ZH_NOT_MINE + r")(?:过)?[了的呢啊呀啦嘛吧]*"
                            r"(?=\s*(?:$|[，,。.!！?？;；]|但|而是))|"
-                           r"(?:is not|isn['’]t) (?:mine|ours)\b|(?:I|we) (?:do not|don['’]t) (?:have|hold|own)"
-                           r"(?: (?:one|it))?(?=$|[,.!?;]|\s+(?:but|and)\b))", re.I)
+                           r"(?:is not|isn['’]t|is no longer) (?:mine|ours|(?:my|our) passport|the one (?:I|we) (?:have|hold|own))\b|"
+                           r"(?:does not|doesn['’]t) belong to (?:me|us)\b|"
+                           r"(?:I|we) (?:do not|don['’]t|no longer|never) (?:have|hold|own)"
+                           r"(?: (?:one|it))?(?: (?:anymore|any longer))?(?=$|[,.!?;]|\s+(?:but|and)\b))", re.I)
 # Capitalised sentence words that run into a name: "Do Chilean citizens", "With Japanese passport".
 _LEAD_WORDS = frozenset(('Do', 'Does', 'Did', 'Are', 'Is', 'Am', 'Can', 'Could', 'Will', 'Would', 'Should', 'Shall', 'May',
                          'Might', 'Must', 'Have', 'Has', 'Had', 'For', 'With', 'On', 'Using', 'Use', 'As', 'If', 'When',
@@ -124,7 +144,7 @@ _LEAD_WORDS = frozenset(('Do', 'Does', 'Did', 'Are', 'Is', 'Am', 'Can', 'Could',
                          'The', 'A', 'An', 'My', 'Our', 'Your', 'This', 'That', 'Holding', 'Hold', 'Carrying', 'Got',
                          'Traveling', 'Travelling', 'Visiting', 'Arriving', 'Entering', 'Flying', 'Bring', 'Show',
                          'Need', 'Take', 'Check', 'Scan', 'Renew', 'Valid', 'Ordinary', 'Regular', 'Original',
-                         'Foreign', 'Dear', 'We', 'You'))
+                         'Foreign', 'Dear', 'We', 'You', 'Neither', 'Nor'))
 # Passports that only look like a listed country's: American Samoa, British Virgin Islands, British National (Overseas).
 _NOT_THE_COUNTRY = frozenset(('Samoa', 'Virgin', 'Island', 'Islands', 'Overseas'))
 # Passports not in the rules file that count when a message gives nothing but the country.
@@ -179,16 +199,23 @@ def _lookup(rules):
     return names
 
 
+_CLAUSE_BREAK = re.compile(r'[，,。!！?？;；\n]|(?<!\b[A-Za-z])\.')
+
+
 def _clause_before(text, start):
-    clause_start = max(text.rfind(mark, 0, start) for mark in '，,。.!！?？;；\n')
-    return text[clause_start + 1:start]
+    # The dots in U.S. and U.K. belong to the issuer, including within a coordinated denial.
+    return _CLAUSE_BREAK.split(text[:start])[-1]
 
 
 def _clause_negated(text, match, names):
-    prefix = _CONTRAST.split(_clause_before(text, match.start(1)) + match.group(1))[-1]
+    before = _clause_before(text, match.start(1))
+    name = match.group(1)
+    prefix = _CONTRAST.split(before + name)[-1]
     # 没 can stand directly before an issuer (我没美国护照). A different object, e.g. 没签证, is unrelated.
     _, bare_no, issuer = prefix.rpartition('没')
-    return (_NEGATED.search(prefix) is not None or (bare_no == '没' and (issuer in names or issuer in _UNLISTED))
+    return (_NEGATED.search(prefix) is not None or _NEGATIVE_DETERMINER.search(before) is not None
+            or match.group().casefold().startswith(('neither ', 'nor '))
+            or (bare_no == '没' and (issuer in names or issuer in _UNLISTED))
             or _DENIED_AFTER.match(text, match.end()) is not None)
 
 
@@ -201,7 +228,7 @@ def _someone_else(text, start, end):
     return _OTHER_PERSON.search((_clause_before(text, start) + text[start:end] + after).replace('马耳他', '')) is not None
 
 
-def _classify(name, names):
+def _classify(name, names, *, coordinated=False):
     """('rules', code), ('other', name) or None for a captured nationality name."""
     if name in names:
         return 'rules', names[name]
@@ -227,10 +254,13 @@ def _classify(name, names):
         return 'other', name
     if len(words) == 1 and words[0].endswith('s') and words[0][:-1].casefold() in names:
         return 'rules', names[words[0][:-1].casefold()]
-    for size in range(len(words), 0, -1):
-        prefix = ' '.join(words[:size])
-        if prefix.casefold() in names:
-            return 'rules', names[prefix.casefold()]
+    # In a list, “US visa nor a Japanese passport” denies a visa, not a US passport.
+    # Only a complete issuer name shares the passport noun at the end of the list.
+    if not coordinated:
+        for size in range(len(words), 0, -1):
+            prefix = ' '.join(words[:size])
+            if prefix.casefold() in names:
+                return 'rules', names[prefix.casefold()]
     return 'other', name
 
 
@@ -253,8 +283,9 @@ def stated_nationality(texts, rules):
                 if _someone_else(text, match.start(), match.end()):
                     continue
                 statements = denied if _clause_negated(text, match, names) else affirmed
-                for name in match.groups():
-                    value = _classify(name.strip(), names)
+                issuers = match.groups()
+                for name in issuers:
+                    value = _classify(name.strip(), names, coordinated=len(issuers) > 1)
                     if value is not None and (other or value[0] == 'rules'):
                         statements.add(value)
         if affirmed:

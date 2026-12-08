@@ -98,6 +98,57 @@ class Detection(unittest.TestCase):
     def test_the_latest_statement_wins(self):
         self.assertEqual(stated_nationality(['我是美国人', '更正一下，我持加拿大护照'], RULES), ('rules', 'CA'))
 
+    def test_negated_ownership_and_its_scope(self):
+        for locale, declaration, histories in (
+            ('zh', '美国护照我没有了', ('', '我持美国护照')),
+            ('zh', '美国护照不是我的', ('', '我是美国人')),
+            ('zh', '美国护照我并没有', ('', '我是美国人')),
+            ('zh', '美国护照我根本就没有啊', ('我持美国护照',)),
+            ('zh', '我没办过美国护照', ('我持美国护照',)),
+            ('zh', '美国护照不在我名下', ('我持美国护照',)),
+            ('zh', '美国和日本护照我现在都不持有了', ('我持美国护照', '我持日本护照')),
+            ('zh', '我既没有美国也没有日本护照', ('我持美国护照', '我持日本护照')),
+            ('en', 'I have neither a US nor a Japanese passport', ('', 'I hold a US passport.', 'I hold a Japanese passport.')),
+            ('en', 'I hold neither a U.S. passport nor a Japanese passport', ('I hold a US passport.', 'I hold a Japanese passport.')),
+            ('en', 'I have neither an american nor a japanese passport', ('I hold a US passport.', 'I hold a Japanese passport.')),
+            ('en', 'I have neither a US passport nor a Japanese one', ('I hold a US passport.', 'I hold a Japanese passport.')),
+            ('en', 'I have neither a passport from the US nor one from Japan', ('I hold a US passport.', 'I hold a Japanese passport.')),
+            ('en', 'The Japanese passport is no longer mine', ('I have a Japanese passport.',)),
+            ('en', "The Japanese passport doesn't belong to me", ('I have a Japanese passport.',)),
+        ):
+            question = '需要签证吗？' if locale == 'zh' else 'Do I need a visa?'
+            for history in histories:
+                for follow_up in (False, True):
+                    with self.subTest(declaration=declaration, history=history, follow_up=follow_up):
+                        prior = [history] if history else []
+                        if follow_up:
+                            prior.append(declaration)
+                        current = question if follow_up else declaration + ('，' if locale == 'zh' else '. ') + question
+                        answer = entry_turn(current, prior, locale, TODAY, RULES)
+                        self.assertEqual(answer.citations, ())
+                        self.assertIn('你持哪国护照' if locale == 'zh' else 'Which country issued your passport', answer.text)
+
+    def test_a_separate_held_passport_survives_the_denial(self):
+        for locale, declaration, prior in (
+            ('zh', '美国护照我没有了，但我持加拿大护照', []),
+            ('zh', '美国和日本护照都不是我的', ['我持加拿大护照']),
+            ('zh', '我的加拿大护照现在还没有过期', []),
+            ('zh', '我没有签证只有加拿大护照', []),
+            ('en', 'I have neither a US nor a Japanese passport but I hold a Canadian passport', []),
+            ('en', 'I have neither a US nor a Japanese passport and I hold a Canadian passport', []),
+            ('en', 'I do not have a U.S. passport or a Japanese passport but hold a Canadian passport', []),
+            ('en', 'I have neither a US nor a Japanese passport', ['I hold a Canadian passport.']),
+            ('en', 'I have neither a visa nor a ticket and hold a Canadian passport', []),
+            ('en', 'I have neither a Canadian visa nor a Japanese passport', ['I hold a Canadian passport.']),
+            ('zh', '我既没有加拿大签证也没有日本护照', ['我持加拿大护照']),
+            ('en', 'I have no Japanese passport but do hold a Canadian one', ['I hold a US passport.']),
+        ):
+            with self.subTest(declaration=declaration):
+                question = '需要签证吗？' if locale == 'zh' else 'Do I need a visa?'
+                answer = entry_turn(declaration + ('，' if locale == 'zh' else '. ') + question, prior, locale, TODAY, RULES)
+                expected = entry_reply(question, ['我是加拿大人'], locale, TODAY, RULES)
+                self.assertEqual(answer, expected)
+
 
 class Answers(unittest.TestCase):
     def test_every_listed_country_quotes_its_active_policies_and_sources(self):
@@ -393,6 +444,8 @@ class Dispatch(unittest.TestCase):
         for locale, question, selection, issuer in (
             ('zh', '美国护照我没有，需要签证吗？', '日本', '持日本普通护照'),
             ('en', 'I have a US / Japanese passport. Do I need a visa?', 'Japanese', 'issued by Japan'),
+            ('zh', '美国护照我没有了，需要签证吗？', '日本', '持日本普通护照'),
+            ('en', 'I have neither a US nor a Japanese passport. Do I need a visa?', 'Japanese', 'issued by Japan'),
         ):
             with self.subTest(locale=locale):
                 result, events, delegated = self.run_dispatch(question, switch='1', locale=locale)
