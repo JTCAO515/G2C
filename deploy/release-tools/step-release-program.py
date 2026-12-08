@@ -219,8 +219,10 @@ EXPECT=PREFIX+(
     "  role=lambda name:db.execute('SELECT count(*) FROM pg_roles WHERE rolname=%s',(name,)).fetchone()[0]\n"
     "  print(json.dumps(dict(pool_rows=db.execute("+repr(POOL_ROWS)+").fetchone()[0],"
     "signin_role=role('cj_signin_worker'),admin_role=role('cj_signin_admin'),email_match_role=role('cj_signin_email_match'),"
-    "new_tables=[t for t in "+repr(NEW_TABLES)+" if db.execute('SELECT to_regclass(%s)',('public.'+t,)).fetchone()[0] is not None])))")
-EXPECTED=dict(pool_rows=0,signin_role=1,admin_role=0,email_match_role=0,new_tables=[])
+    "new_tables=[t for t in "+repr(NEW_TABLES)+" if db.execute('SELECT to_regclass(%s)',('public.'+t,)).fetchone()[0] is not None],"
+    # default privileges would add grants READBACK refuses at 67: find them here, before the stop
+    "default_acl=db.execute('SELECT count(*) FROM pg_default_acl').fetchone()[0])))")
+EXPECTED=dict(pool_rows=0,signin_role=1,admin_role=0,email_match_role=0,new_tables=[],default_acl=0)
 # The reviewed 0064-0067 texts and downs (main at d2c69322, unchanged since). SOURCE comes from the gate, so the new
 # operator must also carry exactly these; read from inside the image before anything stops (Opus P2 on ccd5a402).
 MIGRATION_SHA256={
@@ -235,6 +237,11 @@ MIGRATION_SHA256={
 }
 # The new operator must apply 64..67 as one chain from 63 (deploy/hk/schema_chain.py).
 CHAIN_PROGRAM="from deploy.hk import schema_chain;print(schema_chain.CHAIN_FROM.get("+str(TARGET)+"))"
+# QUALIFY is written here but runs in the new operator after the database is at TARGET: every demo_schema and
+# schema_chain name it uses must exist in that image (e.g. require_signin_email_match, #2592), checked before the stop.
+QUALIFY_NAMES=sorted(set(re.findall(r'\b(demo_schema|schema_chain)\.([A-Za-z_]+)',QUALIFY)))
+QUALIFY_NAMES_PROGRAM=("from deploy.hk import demo_schema,schema_chain;m=dict(demo_schema=demo_schema,schema_chain=schema_chain);"
+                       "print([n for n in "+repr(QUALIFY_NAMES)+" if not hasattr(m[n[0]],n[1])])")
 MIGRATION_PROGRAM=("import hashlib,json,migrate;print(json.dumps({n:hashlib.sha256((migrate.ROOT/n).read_bytes()).hexdigest()"
                    "for n in "+repr(sorted(MIGRATION_SHA256))+"}))")
 IDENTITY=re.compile('[0-9a-f]{40}')
@@ -330,6 +337,8 @@ def main(arguments=None):
         raise ValueError('new operator image must carry the reviewed 0064-0067 migrations')
     if run(gate['operator_image_id'],CHAIN_PROGRAM).decode().strip()!=str(FROM):
         raise ValueError('new operator image must apply %d..%d as one chain from %d'%(FROM+1,TARGET,FROM))
+    if run(gate['operator_image_id'],QUALIFY_NAMES_PROGRAM).decode().strip()!='[]':
+        raise ValueError('new operator image must provide every check QUALIFY calls')
     def backup_idle():
         state=subprocess.run(['systemctl','is-active','g2c-beta-backup.service'],stdout=subprocess.PIPE,
             universal_newlines=True).stdout.strip()

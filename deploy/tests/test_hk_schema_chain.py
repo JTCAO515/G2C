@@ -91,8 +91,9 @@ def test_release_program_is_the_63_to_67_chain():
     assert set(module['MIGRATION_SHA256']) == migrations
     for name, sha in module['MIGRATION_SHA256'].items():
         assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha, name
-    assert module['EXPECTED'] == dict(pool_rows=0, signin_role=1, admin_role=0, email_match_role=0, new_tables=[])
-    for name in ('QUALIFY', 'EXPECT', 'MIGRATION_PROGRAM', 'CHAIN_PROGRAM'):
+    assert module['EXPECTED'] == dict(pool_rows=0, signin_role=1, admin_role=0, email_match_role=0, new_tables=[],
+                                      default_acl=0)
+    for name in ('QUALIFY', 'EXPECT', 'MIGRATION_PROGRAM', 'CHAIN_PROGRAM', 'QUALIFY_NAMES_PROGRAM'):
         compile(module[name], name, 'exec')
     qualify = module['QUALIFY']
     assert 'migrate.applied(db)==list(range(1,68))' in qualify
@@ -110,7 +111,7 @@ def test_release_program_is_the_63_to_67_chain():
     assert module['POOL_ROWS'] not in qualify  # checked at 63 by EXPECT; the row comparison covers 67
     assert module['CHAIN_PROGRAM'].endswith('schema_chain.CHAIN_FROM.get(67))')
     preflight = PROGRAM[:PROGRAM.index('STEP%d_PREFLIGHT_PASS')]
-    assert 'CHAIN_PROGRAM' in preflight and 'MIGRATION_PROGRAM' in preflight
+    assert 'CHAIN_PROGRAM' in preflight and 'MIGRATION_PROGRAM' in preflight and 'QUALIFY_NAMES_PROGRAM' in preflight
     assert 'content_b' not in PROGRAM
 
 
@@ -157,3 +158,20 @@ def test_in_image_programs_refuse_python_without_asserts():
 def test_step_ledger_refuses_anything_but_a_sha256_image_id(image):
     done = subprocess.run(['sh', str(ROOT / 'deploy/release-tools/step-ledger.sh'), image], capture_output=True, text=True)
     assert done.returncode == 2 and done.stderr == 'sha256 image id required\n'
+
+
+def test_preflight_finds_every_name_qualify_calls_in_the_new_operator(monkeypatch):
+    module = program_module()
+    names = module['QUALIFY_NAMES']
+    assert ('demo_schema', 'require_signin_email_match') in names and ('schema_chain', 'signed_anchors') in names
+    assert {n[1] for n in names} >= {'rollback_step_rows', 'require_login_gated_roles', 'CHAIN_FROM'}
+    namespace = {}
+    printed = []
+    monkeypatch.setattr('builtins.print', printed.append)
+    exec(module['QUALIFY_NAMES_PROGRAM'], namespace)
+    assert printed == [[]]
+    # an operator built before the rename lacks the public name: refused before anything stops
+    monkeypatch.delattr(demo_schema, 'require_signin_email_match')
+    printed.clear()
+    exec(module['QUALIFY_NAMES_PROGRAM'], {})
+    assert printed == [[('demo_schema', 'require_signin_email_match')]]

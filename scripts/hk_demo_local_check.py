@@ -509,18 +509,41 @@ def run_step_program(program,control):
     return printed.getvalue()
 
 
+# (drift, undo, the READBACK query that must catch it first): QUALIFY reads them in sorted order (Opus P2 on #2592)
+QUALIFY_DRIFTS=(
+    ('GRANT DELETE ON public.cj_signin_password TO cj_signin_admin',
+     'REVOKE DELETE ON public.cj_signin_password FROM cj_signin_admin',
+     "SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_admin'"),
+    ('GRANT UPDATE ON public.cj_roadbook_place_cache TO cj_m1_runtime',
+     'REVOKE UPDATE ON public.cj_roadbook_place_cache FROM cj_m1_runtime',
+     "FROM information_schema.column_privileges g JOIN pg_class c"),
+    ('GRANT INSERT ON public.cj_signin_staff_audit TO cj_m1_runtime',
+     'REVOKE INSERT ON public.cj_signin_staff_audit FROM cj_m1_runtime',
+     "FROM information_schema.column_privileges g JOIN pg_class c"),
+    ('GRANT EXECUTE ON FUNCTION public.cj_signin_reject_truncate() TO PUBLIC',
+     'REVOKE EXECUTE ON FUNCTION public.cj_signin_reject_truncate() FROM PUBLIC',
+     "(p.proacl IS NULL OR EXISTS (SELECT 1 FROM aclexplode(p.proacl)"),
+    ("ALTER FUNCTION public.cj_roadbook_place_cache_stamp() SET search_path=public",
+     "ALTER FUNCTION public.cj_roadbook_place_cache_stamp() SET search_path=pg_catalog,public,pg_temp",
+     "SELECT DISTINCT p.oid::regprocedure::text,p.prosecdef"),
+)
+
+
 def check_step_qualify(operator,control,step):
-    """The step-21 QUALIFY program, verbatim, passes at 67 and prints only its marker; one drifted grant fails it."""
+    """The step-21 QUALIFY program, verbatim, passes at 67 and prints only its marker; each drift in QUALIFY_DRIFTS
+    (an old and the new READBACK queries) fails it at the query meant to catch it, and undone it passes again."""
     marker=f"SCHEMA{step['TARGET']}_QUALIFIED\n"
     assert run_step_program(step['QUALIFY'],control)==marker
-    with operator() as (db,_):db.execute('GRANT DELETE ON public.cj_signin_password TO cj_signin_admin')
-    try:run_step_program(step['QUALIFY'],control)
-    except AssertionError as exc:assert 'role_table_grants' in str(exc),exc
-    else:raise AssertionError('step QUALIFY missed a table grant to cj_signin_admin')
-    finally:
-        with operator() as (db,_):db.execute('REVOKE DELETE ON public.cj_signin_password FROM cj_signin_admin')
-    assert run_step_program(step['QUALIFY'],control)==marker
-    print(f"PASS step{step['TARGET']} EXPECT and QUALIFY programs ran verbatim; a drifted grant failed QUALIFY")
+    for drift,undo,query in QUALIFY_DRIFTS:
+        assert sum(query in q for q in step['READBACK'])==1,query
+        with operator() as (db,_):db.execute(drift)
+        try:run_step_program(step['QUALIFY'],control)
+        except AssertionError as exc:assert query in str(exc),(drift,str(exc)[:200])
+        else:raise AssertionError('step QUALIFY missed: '+drift)
+        finally:
+            with operator() as (db,_):db.execute(undo)
+        assert run_step_program(step['QUALIFY'],control)==marker
+    print(f"PASS step{step['TARGET']} EXPECT and QUALIFY programs ran verbatim; {len(QUALIFY_DRIFTS)} drifts each failed QUALIFY at their readback")
 
 
 def check_chain_start(control,backups,operator,schema_root,target):
