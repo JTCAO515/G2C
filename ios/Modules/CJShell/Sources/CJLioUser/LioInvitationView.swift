@@ -118,19 +118,24 @@ public struct LioInvitationView<Settings: View>: View {
         }
         // Design A looks the same in light and dark mode: white text on photos, light status bar (SPEC §1).
         .preferredColorScheme(LioSignInAFeature.enabledInBuild ? .dark : nil)
+        // Splash E (SPEC §9): the director sits outside the NavigationStack so the SOS fallback hides from frame one.
+        .lioSplashStage(enabled: LioSignInAFeature.enabledInBuild && LioSplashFeature.enabledInBuild)
     }
 
     @ViewBuilder private var welcome: some View {
         if LioSignInAFeature.enabledInBuild {
-            LioSignInAWelcome(language: language, notice: showingInvite ? nil : welcomeNotice,
-                              formalOn: formal != nil,
-                              channels: formal == nil ? [.apple, .google] : (formalMethods ?? []).filter { $0 != .email },
-                              showsPassword: formal == nil || (formal?.password != nil && passwordListed == true),
-                              busy: formal == nil ? false : (isBusy || formalBusy),
-                              selectLanguage: selectLanguage,
-                              onInvite: { showingInvite = true },
-                              onRequest: request,
-                              settings: AnyView(settings))
+            // Splash E + T1 (SPEC §9): plays once, on a cold start while signed out; otherwise passes through.
+            LioSplashHost(language: language) {
+                LioSignInAWelcome(language: language, notice: showingInvite ? nil : welcomeNotice,
+                                  formalOn: formal != nil,
+                                  channels: formal == nil ? [.apple, .google] : (formalMethods ?? []).filter { $0 != .email },
+                                  showsPassword: formal == nil || (formal?.password != nil && passwordListed == true),
+                                  busy: formal == nil ? false : (isBusy || formalBusy),
+                                  selectLanguage: selectLanguage,
+                                  onInvite: { showingInvite = true },
+                                  onRequest: request,
+                                  settings: AnyView(settings))
+            }
         } else {
             LioSignInWelcome(language: language, notice: showingInvite ? nil : welcomeNotice,
                              settings: settings, onInvite: { showingInvite = true },

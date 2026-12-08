@@ -37,6 +37,7 @@ struct LioSignInAWelcome: View {
     @State private var localFailure: LioFormalFailure?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.signInBackdropHosted) private var backdropHosted
 
     var body: some View {
         GeometryReader { proxy in
@@ -94,6 +95,7 @@ struct LioSignInAWelcome: View {
             languagePill
             Spacer(minLength: 0)
         }
+        .lioSignInEntranceLanguage()
     }
 
     @ViewBuilder private var languagePill: some View {
@@ -113,6 +115,7 @@ struct LioSignInAWelcome: View {
             : (screenHeight <= LioSignInAMetrics.smallScreen ? LioSignInAMetrics.avatarSmall : LioSignInAMetrics.avatar)
         return VStack(spacing: 0) {
             LioSignInAAvatar(size: size, model: face)
+                .lioSignInEntranceAvatar()
             VStack(spacing: 6) {
                 LioSignInAWordmark()
                     .padding(.top, 2)
@@ -126,6 +129,7 @@ struct LioSignInAWelcome: View {
                     .lioSignInAProbe(face, reduceMotion: reduceMotion)
             }
             .background(LioSignInABrandHalo())
+            .lioSignInEntrance(.brand)
         }
     }
 
@@ -137,23 +141,30 @@ struct LioSignInAWelcome: View {
                 LioSignInAMessage(text: message, identifier: "lio.signin.status")
             }
             if showsPassword {
-                LioSignInAEmailField(language: language, text: $email, focused: $emailFocused) {
-                    passwordFocused = true
+                Group {
+                    LioSignInAEmailField(language: language, text: $email, focused: $emailFocused) {
+                        passwordFocused = true
+                    }
+                    .lioSignInEntranceFocus()
+                    LioSignInAPasswordField(language: language, text: $password, focused: $passwordFocused,
+                                            onSubmit: submitPassword)
+                    helperRow
+                    LioSignInAPrimary(title: LioSignInACopy.signIn(language), busy: busy,
+                                      identifier: "lio.signin.a.submit", action: submitPassword)
                 }
-                LioSignInAPasswordField(language: language, text: $password, focused: $passwordFocused,
-                                        onSubmit: submitPassword)
-                helperRow
-                LioSignInAPrimary(title: LioSignInACopy.signIn(language), busy: busy,
-                                  identifier: "lio.signin.a.submit", action: submitPassword)
+                .lioSignInEntrance(.fields)
             }
             if !channels.isEmpty {
-                if showsPassword { divider }
-                HStack(spacing: 20) {
-                    ForEach(channels.filter { $0 != .email }) { channel in
-                        roundButton(channel)
+                Group {
+                    if showsPassword { divider }
+                    HStack(spacing: 20) {
+                        ForEach(channels.filter { $0 != .email }) { channel in
+                            roundButton(channel)
+                        }
                     }
+                    .frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: .infinity)
+                .lioSignInEntrance(.social)
             }
         }
         .disabled(busy)
