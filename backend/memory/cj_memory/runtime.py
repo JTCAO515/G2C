@@ -6,6 +6,9 @@ The host acquires RUN before hold(), retaining hold until RUN commit completes.
 from cj_strict_json import compact
 from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
+from datetime import datetime, timezone
+import logging
+import re
 import threading
 from psycopg import Error as DatabaseError
 
@@ -42,6 +45,26 @@ class Selection:
 
 
 _LEGACY_CONTEXT=object()
+_SLOT = re.compile(r'[a-z][a-z0-9_.-]{0,63}')
+_OLDEST = datetime.min.replace(tzinfo=timezone.utc)
+
+
+def budget_order(items):
+    """#2614: indexes of `items`, most worth keeping first, when a selection exceeds its byte budget.
+
+    Deterministic: a `current` (this trip) item before a `long_term` one, then the most recently recorded first (the
+    preference the traveler just saved survives), then slot and source id as a stable tie-break.
+    Precondition for any future change (61 lead, 2026-12-09): once safety slots exist (allergy, mobility, ...),
+    they must sort before every other item here, so truncation never drops them first."""
+    def recorded(n):
+        value = items[n].recorded_at
+        if not isinstance(value, datetime):
+            return _OLDEST
+        return value if value.tzinfo is not None else value.replace(tzinfo=timezone.utc)
+    order = sorted(range(len(items)), key=lambda n: (items[n].command.slot, items[n].command.source_id))
+    order.sort(key=recorded, reverse=True)                       # stable: ties keep slot order
+    order.sort(key=lambda n: items[n].command.extent != 'current')
+    return order
 
 
 class RuntimeMemory:
@@ -93,6 +116,7 @@ class RuntimeMemory:
         selected = self.selection
         snapshot = None
         principal = None
+        fitted = None
 
         def guard(stage):
             nonlocal principal
@@ -106,25 +130,41 @@ class RuntimeMemory:
             return admitted
 
         def consume(view):
-            nonlocal snapshot
+            nonlocal snapshot, fitted
             # Keep the entire canonical snapshot for invalidation, even when the
             # explicit prompt selection contains only some of its slots.
             snapshot = Context(view.items, view.epoch)
+            chosen = [i for i in view.items if i.command.slot in selected.slots]
             items = [dict(subject=i.command.subject, slot=i.command.slot,
                           text=i.command.text, kind=i.command.kind,
                           extent=i.command.extent, source_id=i.command.source_id,
                           source_version=i.command.source_version, version=i.version)
-                     for i in view.items if i.command.slot in selected.slots]
+                     for i in chosen]
             if self.typed_context:
                 by_id={i.command.source_id:i.command for i in view.items}
                 for item in items:
                     command=by_id[item['source_id']]
                     item['context']=(None if command.extent=='long_term' else
                         dict(kind=command.context_kind,id=command.context_id))
-            try:
-                return compact({'version': self.payload_version, 'items': items}, allow_nan=True)
-            except UnicodeError:
-                raise InvalidInput('memory context is not UTF-8') from None
+            def encode(kept):
+                try:
+                    return compact({'version': self.payload_version, 'items': kept}, allow_nan=True)
+                except UnicodeError:
+                    raise InvalidInput('memory context is not UTF-8') from None
+            payload = encode(items)
+            if len(payload) > selected.max_bytes:
+                # #2614: past its byte budget every new RUN of this subject used to end as context_invalid. Walk
+                # budget_order() and keep each item that still fits (a long one is skipped, not a stop), in the
+                # original slot order; nothing fits: no Memory. Nothing is deleted, the RuntimeRun and its snapshot
+                # (all current items) stay the invalidation fence. A budget below the empty envelope still fails.
+                kept = []
+                for n in budget_order(chosen):
+                    if len(encode([items[k] for k in sorted(kept + [n])])) <= selected.max_bytes:
+                        kept.append(n)
+                kept.sort()
+                fitted = (len(items), [items[n]['slot'] for n in range(len(items)) if n not in kept], len(payload))
+                payload = encode([items[n] for n in kept])
+            return payload
 
         try:
             def operation(ctx):
@@ -138,6 +178,15 @@ class RuntimeMemory:
             raise RuntimeDenied('memory capture unavailable') from error
         except (CommitUnknown, DatabaseError) as error:
             raise RuntimeUnknown('memory capture outcome unavailable') from error
+        if fitted is not None:
+            # Counts and slot names only: never a text or an id.
+            total, dropped, size = fitted
+            slots = ','.join(sorted({slot if _SLOT.fullmatch(slot) else 'other' for slot in dropped}))
+            logging.getLogger('cj_usage.audit').warning(
+                ('LIO_MEMORY_DEGRADED run_id=%s reason=oversize items=%d dropped=%d slots=%s bytes=%d max_bytes=%d'
+                 if len(dropped) == total else
+                 'LIO_MEMORY_TRUNCATED run_id=%s items=%d dropped=%d slots=%s bytes=%d max_bytes=%d'),
+                binding.run_id, total, len(dropped), slots, size, selected.max_bytes)
         return RuntimeRun(self, binding, principal, snapshot, payload,context=context)
 
 
