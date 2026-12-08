@@ -58,6 +58,9 @@ _ERRORS = {400: 'bad_request', 401: 'unauthenticated', 403: 'forbidden', 404: 'n
            413: 'payload_too_large', 415: 'unsupported_media_type', 422: 'invalid_input',
            428: 'precondition_required', 429: 'rate_limited', 500: 'internal', 502: 'bad_gateway',
            503: 'unavailable', 504: 'timeout'}
+# #2536: a 429 is either the caller's own daily quota or an upstream supplier's limit. The handler that answered
+# names which in request.state.access_limit (cj_api.plugin_tools); anything else, or nothing, stays rate_limited.
+_LIMITS = frozenset({'quota_exceeded', 'rate_limited'})
 
 
 def alert(code):
@@ -83,13 +86,15 @@ def client_build(headers):
     return None
 
 
-def error_class(status, gate=None):
+def error_class(status, gate=None, limit=None):
     if gate is not None:
         return 'deployment_' + gate
     if status is None:
         return 'no_response'
     if status < 400:
         return None
+    if status == 429 and type(limit) is str and limit in _LIMITS:
+        return limit
     return _ERRORS.get(status, 'client_error' if status < 500 else 'server_error')
 
 
@@ -250,7 +255,9 @@ class AccessLog:
         path = scope.get('path')
         if path in HEALTH_PATHS and seen['status'] == 200 and seen['done']:
             return  # container healthcheck every 15 s; only non-200 health is useful
-        gate = scope.get('state', {}).get('access_gate') if isinstance(scope.get('state'), dict) else None
+        state = scope.get('state') if isinstance(scope.get('state'), dict) else {}
+        gate = state.get('access_gate')
+        limit = state.get('access_limit')
         if gate is not None and (not isinstance(gate, str) or not _GATE.fullmatch(gate)):
             gate = 'unclassified'
         ended = self.timer()
@@ -273,7 +280,7 @@ class AccessLog:
             'ttfb_ms': None if seen['first'] is None else round((seen['first'] - started) * 1000, 1),
             'request_id': seen['request_id'],
             'app_build': client_build(scope.get('headers', ())),
-            'error_class': 'exception' if failed and seen['status'] is None else error_class(seen['status'], gate),
+            'error_class': 'exception' if failed and seen['status'] is None else error_class(seen['status'], gate, limit),
             'outcome': outcome,
         })
 

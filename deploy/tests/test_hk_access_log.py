@@ -279,3 +279,47 @@ def test_hk_api_installs_access_log_outermost(monkeypatch):
     assert captured['access_log']is False
     assert app.user_middleware[0].cls is AccessLog
     assert type(app.user_middleware[0].kwargs['sink'])is Sink
+
+
+def test_a_429_names_the_daily_quota_apart_from_an_upstream_limit(tmp_path):
+    """#2536: plugin_tools marks which 429 it answered; the log keeps no body and accepts only the two names."""
+    from pydantic import BaseModel
+
+    from cj_api.plugin_tools import PluginCalls, PluginError, register_plugin
+    from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus, TrustedPrincipal
+
+    class Body(BaseModel):
+        n: int
+
+    def upstream(arguments, reserve):
+        raise PluginError(429, 'rate_limited')
+
+    principal = TrustedPrincipal('fixture-issuer', 'internal', 'app', 1, 1, 2)
+    checker = SimpleNamespace(check=lambda token: AdmissionDecision(AdmissionStatus.ALLOWED, AdmissionReason.ACCEPTED,
+                                                                    principal))
+    directory = private_dir(tmp_path)
+    app = FastAPI()
+    calls = PluginCalls(tmp_path / 'plugin-count.sqlite')
+    register_plugin(app, '/v1/tools/fixture/quota', Body, lambda arguments, reserve: {'ok': True}, enabled=True,
+                    checker=checker, internal=frozenset({'internal'}), calls=calls, limit=1, count_provider_calls=True)
+    register_plugin(app, '/v1/tools/fixture/upstream', Body, upstream, enabled=True, checker=checker,
+                    internal=frozenset({'internal'}), calls=calls, limit=None, count_provider_calls=True)
+
+    @app.post('/v1/tools/fixture/forged')
+    async def forged(request: Request):
+        request.state.access_limit = 'quota_exceeded; drop table'
+        return JSONResponse({'error': 'quota_exceeded'}, status_code=429)
+
+    @app.post('/v1/tools/fixture/marked-503')
+    async def marked(request: Request):
+        request.state.access_limit = 'quota_exceeded'
+        return JSONResponse({'error': 'unavailable'}, status_code=503)
+
+    app.add_middleware(AccessLog, sink=Sink(directory))
+    with TestClient(app) as client:
+        for route in ('quota', 'quota', 'upstream', 'forged', 'marked-503'):
+            client.post('/v1/tools/fixture/' + route, json={'n': 1}, headers={'Authorization': 'Bearer internal'})
+    assert [(row['route'].rsplit('/', 1)[1], row['status'], row['error_class']) for row in lines(directory)] == [
+        ('quota', 200, None), ('quota', 429, 'quota_exceeded'), ('upstream', 429, 'rate_limited'),
+        ('forged', 429, 'rate_limited'), ('marked-503', 503, 'unavailable')]
+    assert access_log.error_class(429) == 'rate_limited'   # unmarked 429s keep their old class
