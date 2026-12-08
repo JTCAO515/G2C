@@ -115,7 +115,7 @@ class Reader(unittest.TestCase):
             def __exit__(self, *args): return False
             def execute(self, sql, params):
                 calls.append((sql, params))
-                if 'cj_memory_item' in sql:
+                if sql.startswith('SELECT EXISTS'):
                     if memory_fails:
                         from psycopg import errors
                         raise errors.InsufficientPrivilege('denied')
@@ -142,7 +142,11 @@ class Reader(unittest.TestCase):
         for clause in ("r.status='completed'", "e.kind='text_delta'", 'm.conversation_id=%s', 'm.generation=%s',
                        'm.sequence<%s', 'm.message_id=ANY(%s)', 'ORDER BY m.sequence,e.sequence'):
             self.assertIn(clause, sql)
-        self.assertEqual(params, ('s', 'c', 'g', 5, ['m1', 'm2']))
+        from hashlib import sha256
+        self.assertEqual(params, ('s', 'c', 'g', 5, ['m1', 'm2'], sha256(b's').hexdigest()))
+        # The stop is checked again inside the same statement that reads the text.
+        self.assertIn("NOT EXISTS(SELECT 1 FROM cj_memory_item i WHERE i.scope=m.scope AND i.status IN ('disabled','withdrawn'))", sql)
+        self.assertIn('NOT EXISTS(SELECT 1 FROM cj_memory_erasure_fence f WHERE f.scope_digest=%s)', sql)
         self.assertEqual(read_answers(self.database(), self.binding, []), ({}, set()))
 
     def test_memory_ever_stopped_or_unreadable_reads_no_reply_text(self):
@@ -154,13 +158,33 @@ class Reader(unittest.TestCase):
                 self.assertEqual(answered, {'m1'})
                 runs = [call for call in calls if 'cj_message_receipt' in call[0]]
                 self.assertEqual(len(runs), 1)
-                self.assertTrue(runs[0][0].startswith('SELECT m.message_id FROM'))   # ids only, never text
-                self.assertIn("r.status='completed'", runs[0][0])
+                sql, params = runs[0]
+                self.assertTrue(sql.startswith('SELECT m.message_id FROM'))   # ids only, never text
+                for clause in ("r.status='completed'", "e.kind='text_delta'", 'm.scope=%s', 'm.conversation_id=%s',
+                               'm.generation=%s', 'm.sequence<%s', 'm.message_id=ANY(%s)', 'e.scope=m.scope',
+                               'e.run_id=m.run_id', "btrim(e.value,E' \\t\\r\\n')"):
+                    self.assertIn(clause, sql)
+                self.assertEqual(params, ('s', 'c', 'g', 5, ['m1', 'm2']))
+
+    def setUp(self):
+        self.addCleanup(patch.stopall)
+        self.original = patch('cj_message.lio_context.selected_lio_original_for',
+                              return_value=SimpleNamespace(locale='zh')).start()
+
+    def test_placeholders_follow_the_answer_language_as_the_worker_picks_it(self):
+        texts, refs = ('秘密原话一', 'Which one is closer?'), (ref('m9'),)
+        messages = answer_context(self.database(), self.binding, [], texts, refs, texts[-1])
+        self.assertEqual(messages[1]['content'], NO_ANSWER['en'])   # Chinese interface, English question
+        messages = answer_context(self.database(), self.binding, [], ('a', '哪个近？'), refs, '哪个近？')
+        self.assertEqual(messages[1]['content'], NO_ANSWER['zh'])
+        self.original.return_value = None
+        messages = answer_context(self.database(), self.binding, [], ('a', '123'), refs, '123')
+        self.assertEqual(messages[1]['content'], NO_ANSWER['en'])
 
     def test_context_logs_roles_and_size_only_and_a_read_failure_gives_none(self):
         texts, refs = ('秘密原话一', '秘密原话二', '当前问题'), (ref('m1'), ref('m2'))
         with self.assertLogs('cj_usage.audit', level='INFO') as logs:
-            messages = answer_context(self.database(), self.binding, [dict(role='system', content='MEM')], texts, refs, 'zh')
+            messages = answer_context(self.database(), self.binding, [dict(role='system', content='MEM')], texts, refs, texts[-1])
         self.assertEqual([m['role'] for m in messages], ['system', 'user', 'assistant', 'user', 'assistant', 'user'])
         line = [entry for entry in logs.output if 'LIO_ANSWER_CONTEXT ' in entry][0]
         total = sum(len(m['content']) for m in messages)
@@ -168,8 +192,12 @@ class Reader(unittest.TestCase):
         self.assertNotIn('秘密', '\n'.join(logs.output))
         self.assertNotIn('成都', '\n'.join(logs.output))
         with self.assertLogs('cj_usage.audit', level='INFO') as logs:
-            self.assertIsNone(answer_context(self.database(runs_fail=True), self.binding, [], texts, refs, 'zh'))
+            self.assertIsNone(answer_context(self.database(runs_fail=True), self.binding, [], texts, refs, texts[-1]))
         self.assertIn('LIO_ANSWER_CONTEXT_SKIPPED run_id=r reason=replies_unavailable', logs.output[-1])
+        from psycopg import errors
+        self.original.side_effect = errors.InsufficientPrivilege('x')   # the locale read failing also falls back
+        with self.assertLogs('cj_usage.audit', level='INFO'):
+            self.assertIsNone(answer_context(self.database(), self.binding, [], texts, refs, texts[-1]))
 
 
 class NationalAnswerContext(unittest.TestCase):
@@ -249,8 +277,15 @@ class IntakeReply(unittest.TestCase):
             value['city'] = None
         else:   # a plan request without planning authority: the non-planning side reply (old line 586)
             value = fixture.envelope('上海2026-11-20，两个人', intent=intent)
-        with patch('cj_api.local_lio_national.dialogue_history_enabled', return_value=enabled) as switch:
+        import cj_api.local_lio_national as national
+        workers, execute = [], national.NationalLioPlanning.execute
+        def spy(planner, worker, *args):
+            workers.append(worker)
+            return execute(planner, worker, *args)
+        with patch('cj_api.local_lio_national.dialogue_history_enabled', return_value=enabled) as switch, \
+                patch.object(national.NationalLioPlanning, 'execute', spy):
             _, events, lookups, result = fixture.run_intake(value, previous=dict(authority='none', status='discussion'))
+        self.flag = getattr(workers[0], 'lio_no_memory_extract', None)
         return events, result, switch
 
     def test_discussion_and_other_side_replies_go_to_the_answer_model(self):
@@ -259,13 +294,58 @@ class IntakeReply(unittest.TestCase):
                 events, result, switch = self.run_case(intent, False)
                 self.assertIn(('text_delta', '可以先比较旅行安排。'), events)
                 self.assertEqual(events[-1][0], 'completed')
+                self.assertIsNone(self.flag)
                 events, result, switch = self.run_case(intent, True)
                 self.assertIsNone(result)
                 self.assertTrue(switch.called)
+                self.assertEqual(self.flag, 'national-run')   # no Memory extraction, as the side reply never had
                 self.assertFalse([e for e in events if e[0] in ('text_delta', 'completed')])
                 context = [v for k, v in events if v.startswith('lio_planning_context.1:')]
                 self.assertEqual(len(context), 1)
                 self.assertEqual(json.loads(context[0].split(':', 1)[1])['authority'], 'none')
+
+
+class WorkerExtraction(unittest.TestCase):
+    """The worker skips Memory extraction only for the run national marked; any other run is as before."""
+    def run_worker(self, mark):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'agent' / 'tests'))
+        from test_worker_memory_guard import Memory, Recording, Run
+        from test_worker_cancel import Drafts
+        from test_worker_followups import Messages, TICKETS
+        from cj_agent.worker import RunWorker
+        from cj_message.lio_context import LioOriginal
+        from cj_run.core import Service
+        from cj_run.fixture import MemoryRepository
+        calls = []
+
+        class Extracting:
+            def extract(self, worker, binding):
+                calls.append(binding.run_id)
+                return None
+
+        class Planning:
+            def execute(self, worker, binding, state, text, original):
+                if mark:
+                    worker.lio_no_memory_extract = binding.run_id
+                return None
+            def readonly_answer_context(self, binding, messages):
+                return messages, ()
+            def scene_context(self, binding, now):
+                return ''
+
+        worker = RunWorker(scope='scope', messages=Messages('推荐酒店', TICKETS), runs=Service(MemoryRepository(), lambda _: True),
+                           provider=None, tools=Recording(), drafts=Drafts(), memory=Memory(Run()), lio_memory=Extracting(),
+                           lio_planning=Planning(), lio_original=lambda binding: LioOriginal('zh', None))
+        self.assertIsNone(worker.lio_no_memory_extract)
+        outcome, = worker.process()
+        self.assertEqual(outcome.status, 'completed')
+        return calls
+
+    def test_marked_run_is_answered_without_extraction_and_unmarked_runs_extract_once(self):
+        self.assertEqual(len(self.run_worker(False)), 1)
+        self.assertEqual(self.run_worker(True), [])
 
 
 class Prompt(unittest.TestCase):
