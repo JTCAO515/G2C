@@ -385,6 +385,45 @@ import CJSession
         #expect(host.state == .signedOut && store.value == nil)
     }
 
+    @Test(arguments: [false, true])
+    func leavingOrReplacingFormalLoginWhileVerifyingCannotActivateA(replace: Bool) async throws {
+        let store = DevelopmentStore(), checks = DevelopmentChecks()
+        var installed: [String] = []
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            material: { _ in throw SessionFailure.invalidConfiguration }, verify: { body in
+                let name = body.withBytes { String(decoding: $0, as: UTF8.self) }
+                if name == "A" { return await checks.check(body) }
+                return .accepted(account: name)
+            }, activate: { body, _, _ in installed.append(body.withBytes { String(decoding: $0, as: UTF8.self) }) },
+            invalidate: {})
+        let page = LioFormalSubmission()
+        var finished = false
+        page.start({
+            defer { finished = true }
+            do {
+                try await host.finishFormalSignIn(host.beginFormalSignInAttempt(), exchange: { "A" },
+                    material: { try SessionMaterial(trustedSDKBytes: Data($0.utf8)) })
+                Issue.record("abandoned verification succeeded")
+                return .signedIn
+            } catch {
+                #expect(error is CancellationError)
+                return .cancelled
+            }
+        }, then: { _ in })
+        await wait { checks.replies.count == 1 }
+        if replace {
+            try await host.finishFormalSignIn(host.beginFormalSignInAttempt(), exchange: { "B" },
+                material: { try SessionMaterial(trustedSDKBytes: Data($0.utf8)) })
+        } else {
+            page.cancel()
+        }
+        checks.replies[0].resume(returning: .accepted(account: "A"))
+        await wait { finished }
+        #expect(installed == (replace ? ["B"] : []))
+        #expect(store.value?.withBytes { String(decoding: $0, as: UTF8.self) } == (replace ? "B" : nil))
+        #expect(host.state == (replace ? .signedIn("B") : .signedOut))
+    }
+
     @Test func demoRestoreRetiresAnExpiredSessionAndKeepsTheExpiryNotice() async throws {
         let shell = try makeShell(), store = DevelopmentStore(), checks = DevelopmentChecks()
         store.value = try SessionMaterial(trustedSDKBytes: Data("synthetic-expired-session".utf8))
