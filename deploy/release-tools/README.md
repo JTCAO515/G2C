@@ -5,6 +5,7 @@
 ## 代码和状态分开
 
 - **代码**：本目录。脚本之间按仓库里的相对路径互相调用（`CODE = Path(__file__).parent`）。以前各脚本运行时会互相核对 sha256，现在去掉了，改由 PR 审查来保证代码正确。
+- **冒烟登录**：`s-build52-quick.py`、s55、s60、s63、s65、`s-build53-batch-smoke.py`、`s-build53-batch-smoke-late.py` 都借用 `build52-quick-translation.py` 的 LOGIN，再统一经 `translation_login.py` 改写：改用翻译名单检查并加 consent。检查时会传入正式号池 `formal_pool()`，因为 `s-signin-pool-roster.py plugins` 之后翻译名单里会有池号，不传就登录失败（#2612）。镜像里没有 #2565 时仍然只传一个参数。新工具要登录的话也调它，不要自己再写一份 replace。
 - **状态**：都在仓库外，由环境变量 `G2C_RELEASE_STATE` 指定，默认是 `~/.local/share/g2c/b-server-smoke-20261118`。包括：
   - gate：`<run>-forward-gate.json`；
   - 证据：`release-*-evidence.json`、`*-hk-identity.json`、`*-image-proof.stdout`；

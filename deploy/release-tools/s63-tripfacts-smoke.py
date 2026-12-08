@@ -116,11 +116,7 @@ def main():
     assert json.loads(private(STATE/(run+'-batch-chat-verdict.json')))['status']=='PASS'
     assert json.loads(private(STATE/(run+'-smoke-restore.stdout')))==dict(kind='budget_restore',status='PASS')
     login=auth['login']
-    old=login.__globals__['LOGIN']
-    anchor="invite_code=packet['code']))"
-    assert old.count('configured_plugin_subjects')==2 and old.count(anchor)==1
-    login.__globals__['LOGIN']=old.replace('configured_plugin_subjects','configured_translation_subjects').replace(
-        anchor,"invite_code=packet['code'], consent=True))")
+    login.__globals__['LOGIN']=runpy.run_path(str(CODE / 'translation_login.py'))['login_code'](login.__globals__['LOGIN'])
     now=datetime.now(timezone.utc)
     envelope=dict(source=source,image=image,starts_at=now.isoformat(),
                   ends_at=(now+timedelta(minutes=9)).isoformat())
