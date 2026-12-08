@@ -788,7 +788,7 @@ public struct LioHome<MenuContent: View>: View {
                         .id(tripHomeStore?.id)
                 } else {
                     if opening == .beforeNext { openingMessage }
-                    examples
+                    examples.lioHandoffEntrance(.shortcuts)
                 }
             } else if conversation.timelineUnavailable {
                 Text(language.text("Couldn’t show earlier messages. Try again.", "暂时看不到更早的消息，请再试一次。"))
@@ -872,7 +872,7 @@ public struct LioHome<MenuContent: View>: View {
                     positionSaveNotice(continuity).lioRedesignLaunchBlock(2, enabled: redesignLaunch)
                 }
                 if !consent.allowsAIProcessing { LioAIOffNotice(language: language) }
-                composer
+                composer.lioHandoffEntrance(.composer)
             }
         }
         .background(LioTheme.paper)
@@ -1066,18 +1066,23 @@ public struct LioHome<MenuContent: View>: View {
             .lioFloatingSurface(Circle(), interactive: true)
             .accessibilityLabel(language.text("Menu", "菜单"))
             .accessibilityIdentifier("lio.menu")
+            .lioHandoffEntrance(.controls)
             .frame(width: chatControlWidth, alignment: .leading)
             Spacer(minLength: 0)
             VStack(spacing: LioTheme.Spacing.xxs) {
                 lioLaunchPortrait(redesigned: redesignLaunch)
+                    // SPEC §10: where the sign-in avatar lands after signing in.
+                    .lioHandoffTarget()
                 // The identifier sits on the name alone so the accessibility frame doesn't include the avatar.
                 Text("Lio")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(LioTheme.ink)
                     .accessibilityIdentifier("lio.name")
+                    .lioHandoffEntrance(.title)
             }
             Spacer(minLength: 0)
             chatRightControls
+                .lioHandoffEntrance(.controls)
                 .frame(width: chatControlWidth, alignment: .trailing)
         }
         .padding(.horizontal, LioTheme.Spacing.md)
@@ -1132,10 +1137,11 @@ public struct LioHome<MenuContent: View>: View {
     }
 
     private var openingMessage: some View {
-        lioReply {
+        lioReply(handoff: true) {
             RunReadableText(text: openingText, color: LioTheme.ink, lineSpacing: 4)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("lio.opening")
+                .lioHandoffFocus()
                 // #1893: the text is a UILabel, which takes no touches, so a long press never reached the menu.
                 // A clear SwiftUI layer over it receives the press; VoiceOver still reads the label underneath.
                 .overlay { Color.clear.contentShape(Rectangle()).accessibilityHidden(true) }
@@ -1152,9 +1158,11 @@ public struct LioHome<MenuContent: View>: View {
 
     /// A Lio turn: a small avatar and name, then the reply in a `surface` bubble whose corner nearest the
     /// avatar is tucked in. JT 2026-11-11 kept bubbles for Lio's replies instead of plain page text (D2).
-    private func lioReply<Content: View>(byline: Bool = true, @ViewBuilder _ content: () -> Content) -> some View {
+    /// `handoff`: the opening greeting, which comes in row by row after signing in (SPEC §10).
+    private func lioReply<Content: View>(byline: Bool = true, handoff: Bool = false,
+                                         @ViewBuilder _ content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: LioTheme.Spacing.xs) {
-            if byline { lioByline }
+            if byline { lioByline.lioHandoffEntrance(handoff ? .greetingRow : nil) }
             content()
                 .padding(.horizontal, 14)
                 .padding(.vertical, 12)
@@ -1163,6 +1171,7 @@ public struct LioHome<MenuContent: View>: View {
                                                 bottomTrailingRadius: LioTheme.Radius.card,
                                                 topTrailingRadius: LioTheme.Radius.card))
                 .padding(.trailing, dynamicTypeSize.isAccessibilitySize ? 0 : LioTheme.Spacing.xl)
+                .lioHandoffEntrance(handoff ? .greetingBubble : nil)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

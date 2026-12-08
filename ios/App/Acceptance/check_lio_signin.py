@@ -49,6 +49,8 @@ def main():
                         help='design A with the DEBUG password mock (formal sign-in on, nothing sent)')
     parser.add_argument('--splash', action='store_true',
                         help='splash E + T1 on top of design A (G2CSplashEEnabled); runs LioSplashUITests instead')
+    parser.add_argument('--handoff', action='store_true',
+                        help='turn on G2CSignInHandoffEnabled (SPEC §10, #2552) and run LioSignInHandoffUITests')
     parser.add_argument('--reduce-motion', action='store_true', help='turn on Reduce Motion in the created simulator')
     parser.add_argument('--device-type', default='iPhone-15-Pro', help='simulator device type, e.g. iPhone-SE-3rd-generation')
     parser.add_argument('--runtime', default='iOS-17-5', help='simulator runtime, e.g. iOS-27-2')
@@ -57,9 +59,11 @@ def main():
     target.add_argument('--owned-simulator', help='UUID of a test-owned simulator; caller cleans it up')
     target.add_argument('--build-only', action='store_true', help='Compile the generated fixture without creating a simulator')
     args = parser.parse_args()
+    if args.handoff and (args.splash or args.signin_a_mock):
+        parser.error('The hand-off run signs in with the invitation, without the splash')
     if args.splash and args.signin_a_mock:
         parser.error('The splash run signs in with the invitation, not the password mock')
-    args.signin_a = args.signin_a or args.signin_a_mock or args.splash
+    args.signin_a = args.signin_a or args.signin_a_mock or args.splash or args.handoff
     args.new_signin = args.new_signin or args.signin_a
     if args.reduce_motion and (args.owned_simulator or args.build_only):
         parser.error('Reduce Motion is set only on a simulator this run creates')
@@ -78,7 +82,7 @@ def main():
     report = dict(layer='local actual invite client/Root + synthetic HTTP only', simulator=simulator,
                   language=args.language, appearance=args.appearance, scenario=args.scenario, baseline_client=args.baseline_client,
                   new_signin=args.new_signin, signin_a=args.signin_a, signin_a_mock=args.signin_a_mock,
-                  splash=args.splash, reduce_motion=args.reduce_motion, device_type=args.device_type, runtime=args.runtime, wake_scenario=args.wake_scenario, build_only=args.build_only,
+                  splash=args.splash, handoff=args.handoff, reduce_motion=args.reduce_motion, device_type=args.device_type, runtime=args.runtime, wake_scenario=args.wake_scenario, build_only=args.build_only,
                   source=before, real_service='UNRUN', requests=[])
     lock = threading.Lock()
 
@@ -172,7 +176,8 @@ def main():
         spec = importlib.util.spec_from_file_location('trip_builder', ROOT / 'scripts/check_ios_trip_confirm.py')
         module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         builder = object.__new__(module.XCTestDriver); builder.directory = output; builder.write_project(0)
-        tests = (HERE / ('LioSplashUITests.swift' if args.splash else 'LioSignInUITests.swift')).read_text().replace('__SIGNIN_ENDPOINT__', endpoint)
+        suite = 'LioSplashUITests.swift' if args.splash else 'LioSignInHandoffUITests.swift' if args.handoff else 'LioSignInUITests.swift'
+        tests = (HERE / suite).read_text().replace('__SIGNIN_ENDPOINT__', endpoint)
         tests = tests.replace('__SIGNIN_LANGUAGE__', args.language).replace('__SIGNIN_SCENARIO__', args.scenario)
         tests = tests.replace('__SIGNIN_APPEARANCE__', args.appearance)
         tests = tests.replace('__SIGNIN_WAKE_SCENARIO__', args.wake_scenario)
@@ -202,7 +207,7 @@ def main():
         entry = ROOT / 'ios/App/CJProbeApp.swift'
         combined = output / 'SignInApp.swift'
         fixture = (HERE / 'LioSignInFixture.swift').read_text()
-        if args.splash:
+        if args.splash or args.handoff:
             # The App builds its account root in init, so its first frame is already the sign-in page with the splash
             # on it; the fixture's .task would put a "Fixture starting" frame first. Build it the App's way here.
             scene = '    var body: some Scene {\n'
@@ -248,6 +253,7 @@ def main():
             assets = json.dumps(str(ROOT / 'ios/Branding/LaunchAssets.xcassets'), ensure_ascii=False)
             assert text.count('path = Branding/LaunchAssets.xcassets;') == 1
             text = text.replace('path = Branding/LaunchAssets.xcassets;', f'path = {assets};')
+        if args.handoff: values['G2CSignInHandoffEnabled'] = 'YES'
         if args.wake_scenario != 'off': values['G2CRDWakeEnabled'] = 'YES'
         info.write_bytes(plistlib.dumps(values))
         text = text.replace(json.dumps(str(ROOT / 'ios/App/Info.plist')), json.dumps(str(info)))
@@ -288,10 +294,14 @@ def main():
             # LioSplashUITests: first frame, midpoint, cold start, signed-in cold start; no splash shots under
             # Reduce Motion.
             passed = 2 if args.reduce_motion else 4
+        # LioSignInHandoffUITests (SPEC §10): failed sign-in, sign-in hand-off, signed-in cold start; none skipped.
+        total = 3 if args.handoff else 4
+        if args.handoff: passed = 3
         assert value['passedTests'] == passed and value['failedTests'] == 0, (value['passedTests'], value['failedTests'])
-        assert value['skippedTests'] == 4 - passed
+        assert value['skippedTests'] == total - passed
         routes = [(r['method'], r['path']) for r in report['requests']]
-        assert routes.count(('POST', '/v2/demo-invite-sessions')) == 1
+        # The hand-off run also tries a wrong invitation first (refused with 403).
+        assert routes.count(('POST', '/v2/demo-invite-sessions')) == (2 if args.handoff else 1)
         # #1891: the placeholder channels send nothing, so the invitation is the first request (the design A mock
         # sends nothing either).
         if args.new_signin: assert routes[0] == ('POST', '/v2/demo-invite-sessions'), routes[:3]

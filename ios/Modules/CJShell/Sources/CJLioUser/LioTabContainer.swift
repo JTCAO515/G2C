@@ -37,6 +37,8 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
         TabView(selection: $router.tab) {
             chat
                 .background(LioTabBarAppearance().frame(width: 0, height: 0))
+                // SPEC §10: the bar comes in with Chat after signing in.
+                .background(LioHandoffTabBarHook())
                 .tabItem { Label(language.text("Chat", "聊天"), systemImage: "bubble.left") }
                 .tag(LioTab.chat)
             trips

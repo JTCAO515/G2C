@@ -53,6 +53,7 @@ public struct LioInvitationView<Settings: View>: View {
     @State private var passwordFlow: LioSignInARoute?
     /// Design A: the email typed on the welcome page, carried into register / reset after consent.
     @State private var pendingEmail = ""
+    @Environment(\.lioSignInHandoff) private var handoff
 
     public init(language: LioLanguage, isBusy: Bool, notice: String?,
                 onInvite: @escaping (String) -> Void, onRestore: @escaping () -> Void,
@@ -110,6 +111,14 @@ public struct LioInvitationView<Settings: View>: View {
         }
         .tint(LioTheme.vermilion)
         .onChange(of: code) { _, _ in invalidFormat = false }
+        // SPEC §10: signed in on a pushed page; back to the welcome page (fields as they were) for the hand-off.
+        .onChange(of: handoff?.returning == true) { _, back in
+            guard back else { return }
+            showingInvite = false
+            showingEmail = false
+            formalCode = nil
+            passwordFlow = nil
+        }
         .sheet(item: $consent, onDismiss: { pendingPassword = nil }) { action in
             NavigationStack {
                 consentPage(action)
@@ -135,6 +144,8 @@ public struct LioInvitationView<Settings: View>: View {
                                   onInvite: { showingInvite = true },
                                   onRequest: request,
                                   settings: AnyView(settings))
+                    // SPEC §10: no taps anywhere on the page while signing in.
+                    .allowsHitTesting(formal == nil || !(isBusy || formalBusy))
             }
         } else {
             LioSignInWelcome(language: language, notice: showingInvite ? nil : welcomeNotice,
@@ -290,6 +301,8 @@ public struct LioInvitationView<Settings: View>: View {
     private func agree(to action: Consent) {
         guard consent == action, !isBusy, !formalBusy else { return }
         consent = nil
+        // "Lio comes home" (SPEC §10): only a sign-in started on this page hands over to Chat.
+        handoff?.arm()
         switch action {
         case .invite:
             let invitation = code

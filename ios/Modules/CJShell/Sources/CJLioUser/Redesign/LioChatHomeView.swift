@@ -62,11 +62,17 @@ struct LioChatHomeView: View {
                 if let now = context?.now {
                     LioNowStrip(copy: now, action: openTrip)
                 }
+                // SPEC §10: after signing in, the lion with the greeting rows, then the shortcuts.
                 LioChatHomeLion(pose: pose, hops: hops, language: language)
-                shortcuts
-                if let context {
-                    ideas(city: context.ideaCity)
+                    .lioHandoffEntrance(.greetingRow)
+                    .lioHandoffFocus()
+                Group {
+                    shortcuts
+                    if let context {
+                        ideas(city: context.ideaCity)
+                    }
                 }
+                .lioHandoffEntrance(.shortcuts)
             }
         }
         .task(id: Refresh(store: tripStore?.id, tab: router?.tab, active: scenePhase == .active, language: language)) {
