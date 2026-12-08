@@ -8,6 +8,9 @@ import XCTest
     /// Design A with the DEBUG password mock (`--lio-signin-a-mock`): formal sign-in on, nothing sent.
     private let mock = "__SIGNIN_A_MOCK__" == "1"
     /// The simulator has Reduce Motion on (set by check_lio_signin.py before the run).
+    /// `--formal-server-off`: the release flags (formal sign-in and design A on) against a server whose formal sign-in
+    /// is off (options answer 404): no way in but the invitation, which works as in build 60.
+    private let formalOff = "__SIGNIN_FORMAL_OFF__" == "1"
     private let reduceMotion = "__SIGNIN_REDUCE_MOTION__" == "1"
 
     private var launchArguments: [String] {
@@ -26,7 +29,7 @@ import XCTest
         app.launchArguments = launchArguments + ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
         XCTAssertTrue(app.staticTexts["lio.signin.heading"].waitForExistence(timeout: 10))
-        if designA {
+        if designA && !formalOff {
             for id in ["lio.signin.a.email", "lio.signin.a.password"] { assertInsideWidth(app, element(app, id), id) }
         }
         try audit(app, "welcome-ax5")
@@ -34,7 +37,7 @@ import XCTest
         let invite = app.buttons["lio.signin.invite"]
         for _ in 0..<6 where !invite.isHittable { app.swipeUp() }
         XCTAssertTrue(invite.isHittable)
-        if designA {
+        if designA && !formalOff {
             // Largest text: everything still reachable by scrolling, nothing wider than the screen.
             for id in ["lio.signin.a.submit", "lio.signin.apple", "lio.signin.google", "lio.signin.invite"] {
                 assertInsideWidth(app, app.buttons[id], id)
@@ -56,6 +59,7 @@ import XCTest
     /// The new first screen: three placeholder channels that only explain they are coming soon, and two ways to the
     /// internal test page (from the notice and from the small entry). Ends on the internal test page.
     private func enterThroughNewScreen(_ app: XCUIApplication) throws {
+        if formalOff { try enterWithFormalServerOff(app); return }
         if designA { try enterThroughDesignA(app); return }
         XCTAssertTrue(app.staticTexts["lio.signin.heading"].waitForExistence(timeout: 10))
         for id in ["lio.signin.apple", "lio.signin.google", "lio.signin.email", "lio.signin.invite"] {
@@ -83,6 +87,31 @@ import XCTest
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["lio.signin.invite"].waitForExistence(timeout: 10))
         app.buttons["lio.signin.invite"].tap()
+        XCTAssertTrue(app.staticTexts["lio.invite.heading"].waitForExistence(timeout: 10))
+    }
+
+    /// Formal sign-in on in the build, off on the server (404): the options answer lists nothing, so design A shows no
+    /// way in but the invitation entry, and that entry leads to the same internal test page as in build 60.
+    private func enterWithFormalServerOff(_ app: XCUIApplication) throws {
+        let heading = app.staticTexts["lio.signin.heading"]
+        XCTAssertTrue(heading.waitForExistence(timeout: 10))
+        let invite = app.buttons["lio.signin.invite"]
+        XCTAssertTrue(invite.waitForExistence(timeout: 10))
+        // 404 is final (no retry); give the one options request time to finish before checking what is absent.
+        Thread.sleep(forTimeInterval: 3)
+        for id in ["lio.signin.apple", "lio.signin.google", "lio.signin.email", "lio.signin.a.submit",
+                   "lio.signin.a.forgot", "lio.signin.a.register"] {
+            XCTAssertFalse(app.buttons[id].exists, id)
+        }
+        XCTAssertFalse(app.textFields["lio.signin.a.email"].exists)
+        XCTAssertFalse(app.secureTextFields["lio.signin.a.password"].exists)
+        XCTAssertFalse(app.staticTexts["lio.signin.status"].exists, "no failure shown for a server that is off")
+        for _ in 0..<4 where !invite.isHittable { app.swipeUp() }
+        XCTAssertTrue(invite.isHittable)
+        XCTAssertGreaterThanOrEqual(invite.frame.height, 43.5)
+        try audit(app, "welcome-formal-off")
+        keep(app, "welcome-formal-off-__SIGNIN_LANGUAGE__-__SIGNIN_APPEARANCE__")
+        invite.tap()
         XCTAssertTrue(app.staticTexts["lio.invite.heading"].waitForExistence(timeout: 10))
     }
 

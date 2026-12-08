@@ -512,7 +512,7 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
 - 应用 0066 由 C9 排进 S21 或之后的一步，按执行单读回：
   1. 库版本是 66；
   2. `SELECT rolname,rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')` 两行都是 `f`；
-  3. `SELECT proowner::regrole,proacl,proconfig FROM pg_proc WHERE oid='cj_signin_admin_find_email(text)'::regprocedure` 应返回：属主 `cj_signin_email_match`，ACL 只有 `cj_signin_admin=X/cj_signin_email_match`，search_path 固定。升级、resume（`_signin_email_match_guard`）和恢复（`checkpoint.restore`）都会自动核对这一项。恢复用的是 `--no-owner` 的 schema 镜像，所以 `schema.apply_data` 会在同一个事务里把属主和 ACL 改回来。
+  3. `SELECT proowner::regrole,proacl,proconfig FROM pg_proc WHERE oid='cj_signin_admin_find_email(text)'::regprocedure` 应返回：属主 `cj_signin_email_match`，ACL 只有 `cj_signin_admin=X/cj_signin_email_match`，search_path 固定。升级、resume（`require_signin_email_match`）和恢复（`checkpoint.restore`）都会自动核对这一项。恢复用的是 `--no-owner` 的 schema 镜像，所以 `schema.apply_data` 会在同一个事务里把属主和 ACL 改回来。
   4. 审计表为空。
 - 保留期定时器的输出多一个计数 `staff_audit_deleted`。库还没升到 66 时，这个计数为 0。
 - 回滚：`down` 只撤销 0066，审计表有记录时拒绝执行（审计只能追加）。回滚应用前先关掉开关。

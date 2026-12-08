@@ -51,6 +51,9 @@ def main():
                         help='splash E + T1 on top of design A (G2CSplashEEnabled); runs LioSplashUITests instead')
     parser.add_argument('--handoff', action='store_true',
                         help='turn on G2CSignInHandoffEnabled (SPEC §10, #2552) and run LioSignInHandoffUITests')
+    parser.add_argument('--formal-server-off', action='store_true',
+                        help='release flags (formal sign-in and design A on) against a server whose formal sign-in is '
+                             'off: options answer 404 and only the invitation signs in')
     parser.add_argument('--reduce-motion', action='store_true', help='turn on Reduce Motion in the created simulator')
     parser.add_argument('--device-type', default='iPhone-15-Pro', help='simulator device type, e.g. iPhone-SE-3rd-generation')
     parser.add_argument('--runtime', default='iOS-17-5', help='simulator runtime, e.g. iOS-27-2')
@@ -63,7 +66,13 @@ def main():
         parser.error('The hand-off run signs in with the invitation, without the splash')
     if args.splash and args.signin_a_mock:
         parser.error('The splash run signs in with the invitation, not the password mock')
-    args.signin_a = args.signin_a or args.signin_a_mock or args.splash or args.handoff
+    if args.handoff and args.formal_server_off:
+        parser.error('--handoff runs LioSignInHandoffUITests, which do not cover a server with formal sign-in off')
+    if args.splash and args.formal_server_off:
+        parser.error('--splash runs LioSplashUITests, which do not cover a server with formal sign-in off')
+    if args.formal_server_off and args.signin_a_mock:
+        parser.error('--formal-server-off uses the real formal client, not the mock')
+    args.signin_a = args.signin_a or args.signin_a_mock or args.splash or args.handoff or args.formal_server_off
     args.new_signin = args.new_signin or args.signin_a
     if args.reduce_motion and (args.owned_simulator or args.build_only):
         parser.error('Reduce Motion is set only on a simulator this run creates')
@@ -82,7 +91,8 @@ def main():
     report = dict(layer='local actual invite client/Root + synthetic HTTP only', simulator=simulator,
                   language=args.language, appearance=args.appearance, scenario=args.scenario, baseline_client=args.baseline_client,
                   new_signin=args.new_signin, signin_a=args.signin_a, signin_a_mock=args.signin_a_mock,
-                  splash=args.splash, handoff=args.handoff, reduce_motion=args.reduce_motion, device_type=args.device_type, runtime=args.runtime, wake_scenario=args.wake_scenario, build_only=args.build_only,
+                  splash=args.splash, handoff=args.handoff, formal_server_off=args.formal_server_off,
+                  reduce_motion=args.reduce_motion, device_type=args.device_type, runtime=args.runtime, wake_scenario=args.wake_scenario, build_only=args.build_only,
                   source=before, real_service='UNRUN', requests=[])
     lock = threading.Lock()
 
@@ -149,6 +159,9 @@ def main():
 
         def do_GET(self):
             path = urlsplit(self.path).path
+            if path == '/v2/account-signin-options' and args.formal_server_off:
+                # Formal sign-in off on the server: the options route answers 404, as on Hong Kong today.
+                self.record(404); self.send_error(404); return
             if not self.headers.get('Authorization', '').startswith('Bearer b691fixture.'):
                 self.record(403); self.send_error(403); return
             if path not in ('/v1/message-receipts', '/v1/conversations', '/v1/needs', '/v1/lio/timeline',
@@ -184,6 +197,7 @@ def main():
         tests = tests.replace('__SIGNIN_NEW_SCREEN__', '1' if args.new_signin else '0')
         tests = tests.replace('__SIGNIN_A__', '1' if args.signin_a else '0')
         tests = tests.replace('__SIGNIN_A_MOCK__', '1' if args.signin_a_mock else '0')
+        tests = tests.replace('__SIGNIN_FORMAL_OFF__', '1' if args.formal_server_off else '0')
         tests = tests.replace('__SIGNIN_REDUCE_MOTION__', '1' if args.reduce_motion else '0')
         zh = args.language == 'zh-Hans'
         tests = tests.replace('__SIGNIN_PASSWORD_DENIED__', '邮箱或密码不对' if zh else 'Email or password is incorrect')
@@ -200,9 +214,10 @@ def main():
         transport = transport.replace('private nonisolated final class WarmRootHTTP', 'nonisolated final class LioSignInFixtureHTTP')
         auth = 'request.value(forHTTPHeaderField: "Authorization")?.hasPrefix("Bearer b691fixture.") == true'
         assert transport.count(auth) == 1
-        transport = transport.replace(auth, '(request.value(forHTTPHeaderField: "X-G2C-SignIn-Fixture") == "synthetic-only" && original.path == "/v2/demo-invite-sessions") || ' + auth)
+        unsigned = ['/v2/demo-invite-sessions'] + (['/v2/account-signin-options'] if args.formal_server_off else [])
+        transport = transport.replace(auth, '(request.value(forHTTPHeaderField: "X-G2C-SignIn-Fixture") == "synthetic-only" && ' + json.dumps(unsigned) + '.contains(original.path)) || ' + auth)
         marker = '"/v1/message-receipts",'
-        transport = transport.replace(marker, marker + ' "/v1/conversations", "/v1/needs", "/v1/travel-context-actions/demo-starter-zh-travel", "/v1/travel-context-actions/demo-starter-en-travel",')
+        transport = transport.replace(marker, marker + (' "/v2/account-signin-options",' if args.formal_server_off else '') + ' "/v1/conversations", "/v1/needs", "/v1/travel-context-actions/demo-starter-zh-travel", "/v1/travel-context-actions/demo-starter-en-travel",')
         transport = transport.replace('["/v4/cleanup-devices",', '["/v2/demo-invite-sessions", "/v4/cleanup-devices",')
         entry = ROOT / 'ios/App/CJProbeApp.swift'
         combined = output / 'SignInApp.swift'
@@ -236,6 +251,18 @@ def main():
         client = client.replace(needle, 'configuration.protocolClasses = [LioSignInFixtureHTTP.self]\n        configuration.httpAdditionalHeaders = ["X-G2C-SignIn-Fixture": "synthetic-only"]\n        ' + needle)
         generated_client = output / 'DemoInviteClient.swift'; generated_client.write_text(client)
         text = text.replace(json.dumps(str(client_path)), json.dumps(str(generated_client)))
+        generated = [combined, generated_client]
+        if args.formal_server_off:
+            # The real formal client, through the same fixture boundary: its options request reaches the local 404.
+            formal_path = ROOT / 'ios/App/AccountSignInClient.swift'
+            formal = formal_path.read_text()
+            needle = 'let session = URLSession(configuration: configuration, delegate: AccountSignInRedirectBlocker(), delegateQueue: nil)'
+            assert formal.count(needle) == 1
+            formal = formal.replace(needle, 'configuration.protocolClasses = [LioSignInFixtureHTTP.self]\n        configuration.httpAdditionalHeaders = ["X-G2C-SignIn-Fixture": "synthetic-only"]\n        ' + needle)
+            generated_formal = output / 'AccountSignInClient.swift'; generated_formal.write_text(formal)
+            assert text.count(json.dumps(str(formal_path))) >= 1
+            text = text.replace(json.dumps(str(formal_path)), json.dumps(str(generated_formal)))
+            generated.append(generated_formal)
         host = ROOT / 'ios/App/DevelopmentTripHost.swift'
         generated_host = output / 'DevelopmentTripHost.swift'
         generated_host.write_text(host.read_text() + '\n#if DEBUG && G2C_DEMO_BETA && targetEnvironment(simulator)\nextension DevelopmentAccountRoot { func fixtureHasNoSavedMaterial() throws -> Bool { try persistence.load() == nil } }\n#endif\n')
@@ -254,6 +281,7 @@ def main():
             assert text.count('path = Branding/LaunchAssets.xcassets;') == 1
             text = text.replace('path = Branding/LaunchAssets.xcassets;', f'path = {assets};')
         if args.handoff: values['G2CSignInHandoffEnabled'] = 'YES'
+        if args.formal_server_off: values['G2CFormalSignInEnabled'] = 'YES'
         if args.wake_scenario != 'off': values['G2CRDWakeEnabled'] = 'YES'
         info.write_bytes(plistlib.dumps(values))
         text = text.replace(json.dumps(str(ROOT / 'ios/App/Info.plist')), json.dumps(str(info)))
@@ -261,7 +289,7 @@ def main():
         entitlements.write_bytes(plistlib.dumps({'application-identifier': 'space.go2china.app', 'keychain-access-groups': ['space.go2china.app']}))
         text = text.replace(json.dumps(str(ROOT / 'ios/App/Development.entitlements')), json.dumps(str(entitlements)))
         pbx.write_text(text)
-        report['sources'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (combined, generated_client, generated_host, output / 'G2CControl.swift')}
+        report['sources'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (*generated, generated_host, output / 'G2CControl.swift')}
         report['baseline_commit'] = subprocess.check_output(['git', 'rev-parse', BASELINE], text=True).strip() if args.baseline_client else None
         save()
         if args.reduce_motion:
@@ -300,6 +328,16 @@ def main():
         assert value['passedTests'] == passed and value['failedTests'] == 0, (value['passedTests'], value['failedTests'])
         assert value['skippedTests'] == total - passed
         routes = [(r['method'], r['path']) for r in report['requests']]
+        options = [r for r in report['requests'] if r['path'] == '/v2/account-signin-options']
+        if args.formal_server_off:
+            # The formal client asked once (404 is final; returning to the foreground may ask again), always before
+            # the invitation, and got 404 each time; nothing else of formal sign-in was sent.
+            assert options and all(r['method'] == 'GET' and r['status'] == 404 for r in options), options
+            assert routes.index(('POST', '/v2/demo-invite-sessions')) > routes.index(('GET', '/v2/account-signin-options'))
+            assert not any(p.startswith('/v2/account-') and p != '/v2/account-signin-options' for _, p in routes), routes
+            routes = [r for r in routes if r != ('GET', '/v2/account-signin-options')]
+        else:
+            assert not options, options
         # The hand-off run also tries a wrong invitation first (refused with 403).
         assert routes.count(('POST', '/v2/demo-invite-sessions')) == (2 if args.handoff else 1)
         # #1891: the placeholder channels send nothing, so the invitation is the first request (the design A mock

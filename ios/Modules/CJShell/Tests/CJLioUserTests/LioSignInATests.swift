@@ -13,7 +13,7 @@ struct LioSignInATests {
 
     // MARK: Switch
 
-    @Test func switchIsOnOnlyForYesAndOffInTheRelease() throws {
+    @Test func switchIsOnOnlyForYesAndSetPerRelease() throws {
         #expect(LioSignInAFeature.infoKey == "G2CSignInAEnabled")
         #expect(LioSignInAFeature.enabled(infoValue: "YES"))
         for value: Any? in [nil, "", "NO", "yes", "1", true, 1, "$(G2C_SIGN_IN_A_ENABLED)"] {
@@ -29,8 +29,8 @@ struct LioSignInATests {
         let flags = try #require(manifest["flags"] as? [[String: String]])
         #expect(flags.contains(["setting": "G2C_SIGN_IN_A_ENABLED", "plist": "G2CSignInAEnabled"]))
         let on = try #require((manifest["release"] as? [String: Any])?["on"] as? [String])
-        // Off by default: turning design A on for a TestFlight build is JT's decision.
-        #expect(!on.contains("G2C_SIGN_IN_A_ENABLED"))
+        // Turning design A on for a TestFlight build is a per-build decision: 总控 12-08 为内部构建 61 定，用于 JT 真机验收正式登录；只发 TestFlight 内部组.
+        #expect(on.contains("G2C_SIGN_IN_A_ENABLED"))
     }
 
     // MARK: Expressions

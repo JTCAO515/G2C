@@ -191,7 +191,7 @@ def mark_role_login(control,role):
                           dict(version=ROLE_LOGIN_VERSION,role=role,lineage=release['lineage'],opened_at=opened))
 
 
-def _signin_email_match_guard(db):
+def require_signin_email_match(db):
     """0066 (#1883 user admin P1): runs after _login_gated_roles_nologin, which already keeps cj_signin_admin NOLOGIN
     until JT opens it and C9 writes its role-login marker.
 
@@ -370,7 +370,7 @@ def upgrade(control,backups,*,target=49,schema_root=None):
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
+            if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
             if target==EXTENSION_SCHEMA:
                 created,existing=demo_period_extension.provision(db)
                 print(f'Demo extension period: {created} ledgers created, {existing} already present')
@@ -485,14 +485,14 @@ def _resume_origin_schema(control,backups,*,target,schema_root):
             migrate.up(db,migrate.load(),target)
             if target>=59:_ops_console_nologin(db,apply=target==59)
             _login_gated_roles_nologin(db,target,applying=True,control=control,lineage=release['lineage'])
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
+            if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.provision(db)
         elif applied!=expected:
             raise ValueError('original wire-origin schema unavailable')
         else:
             if target>=59:_ops_console_nologin(db,apply=False)
             _login_gated_roles_nologin(db,target,applying=False,control=control,lineage=release['lineage'])
-            if target>=SIGNIN_ADMIN_SCHEMA:_signin_email_match_guard(db)
+            if target>=SIGNIN_ADMIN_SCHEMA:require_signin_email_match(db)
             if target==EXTENSION_SCHEMA:demo_period_extension.verify_applied(db)
         if not original_release:
             manifest=_resume_publication(db,control,destination,intent,release,instance)
