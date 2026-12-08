@@ -321,6 +321,7 @@ def test_worker_loop_on_checks_recent_accounts_first_only_after_a_notification(m
     scan, again = scans
     assert type(scan) is entrypoint.run_worker.DeliveryScan and again is scan   # one scan for the worker's life
     assert scan._woken is woken
+    assert scan._quiet is (not woken)   # #2239: every other end of the wait makes the next pass one at a time
 
 
 def test_worker_loop_after_a_recent_first_pass_without_outcomes_sleeps_instead_of_waiting(monkeypatch, tmp_path):

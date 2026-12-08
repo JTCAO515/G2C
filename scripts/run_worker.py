@@ -107,6 +107,12 @@ class DeliveryScan:
     - Accounts are checked on up to SCAN_CONNECTIONS connections at once, taken from the worker's own bounded pool,
       so the process never holds more physical connections than its pool already allows. Without a pool (local
       runs) the check stays one account at a time.
+    - After `quiet()` (the idle wait ended without a notification: the paced or 30 s fallback, a reconnect, a failed
+      or stopped wait) the next pass checks one account at a time, as `scopes` does (#2239). That pass is only the
+      safety net for a lost notification; on Hong Kong, quiet for more than TRUSTED_SECONDS, it runs every 2 s, and
+      a new thread pool with six connections for each of them doubled the idle worker's CPU on the rig (14.19 % ->
+      30.76 %; one at a time 14.27 %) without making a pick-up faster. Passes after a notification, after work or
+      after a recent-accounts-first pass keep the parallel check.
     - After `woken()` (the idle wait ended on a notification), the next pass first checks only the accounts that had
       pending deliveries recently in this process. If any of them has one, that pass picks those up without checking
       everybody else, and the pass after it is a full check: a recent account whose delivery is never picked up
@@ -121,10 +127,13 @@ class DeliveryScan:
 
     def __init__(self, width=SCAN_CONNECTIONS, keep=RECENT_SCOPES):
         self.width, self.keep = width, keep
-        self._recent, self._woken, self._full_next = [], False, False
+        self._recent, self._woken, self._full_next, self._quiet = [], False, False, False
 
     def woken(self):
-        self._woken = True
+        self._woken, self._quiet = True, False
+
+    def quiet(self):
+        self._woken, self._quiet = False, True
 
     @property
     def full_next(self):
@@ -133,9 +142,9 @@ class DeliveryScan:
     def pending(self, database, auth_dir):
         invited = [scope_for(ISSUER, subject) for subject in sorted(invited_subjects(auth_dir))]
         pool = getattr(database, 'pool_max_size', None)
-        width = 1 if pool is None else max(1, min(self.width, pool))
+        width = 1 if pool is None or self._quiet else max(1, min(self.width, pool))
         recent_first = self._woken and not self._full_next
-        self._woken = self._full_next = False
+        self._woken = self._full_next = self._quiet = False
         if recent_first:
             recent = set(self._recent)
             found = self._check(database, [scope for scope in invited if scope in recent], width)
