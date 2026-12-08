@@ -50,6 +50,9 @@ NEARBY_INTERNAL_SUBJECTS='CJ_NEARBY_INTERNAL_SUBJECTS_JSON'
 HOTEL_INTERNAL_SUBJECTS='CJ_HOTEL_INTERNAL_SUBJECTS_JSON'
 TRANSIT_INTERNAL_SUBJECTS='CJ_TRANSIT_INTERNAL_SUBJECTS_JSON'
 ROADBOOK_INTERNAL_SUBJECTS='CJ_ROADBOOK_INTERNAL_SUBJECTS_JSON'
+# #1607 (M5): worker only; absent or '0' keeps the in-process place cache, '1' uses cj_roadbook_place_cache (0064),
+# anything else closes the roadbook relay. Registered only; Hong Kong sets it after schema 64 is applied.
+ROADBOOK_PG_CACHE='CJ_ROADBOOK_PG_CACHE'
 METRO_NEARBY_INTERNAL_SUBJECTS='CJ_METRO_NEARBY_INTERNAL_SUBJECTS_JSON'
 MENU_INTERNAL_SUBJECTS='CJ_MENU_INTERNAL_SUBJECTS_JSON'
 TRANSLATION_TTS_ENABLED='CJ_TRANSLATION_TTS_ENABLED'
@@ -78,14 +81,22 @@ LIO_SWITCHES=frozenset({
     # #2439: targeted max thinking on DeepSeek answer turns (worker; opened with DeepSeek, JT 12-07).
     'CJ_LIO_TARGETED_MAX',
     # #2435: reviewed fact blocks in the answer prompt (worker; C9 opens it after step 16).
-    'CJ_LIO_FACT_BLOCKS'})
+    'CJ_LIO_FACT_BLOCKS',
+    # #1595: the Arrival Mode button under entry and landing answers (worker; only 'off' or 'on'). Turn it on only
+    # after an App build with G2CArrivalModeEnabled on is out, or the button says "not available in this version".
+    'CJ_LIO_ARRIVAL_BUTTON',
+    # #2527/#2529: safety must-include lines appended after the answer (lio_safety; worker only; only '0' or '1',
+    # anything else fails the answer). Registered only: absent stays off; whether Hong Kong turns it on is decided apart.
+    'CJ_LIO_SAFETY_LINES'})
 # #1883 formal sign-in (contract ACCOUNT-SIGNIN@1): names only, all optional and absent = off. The API reads
 # only the method list (routes 404 while it is empty); the worker also holds the signin role connection and
 # the two HMAC keys. Registered before any value is written so a rollback target already accepts them.
 FORMAL_SIGNIN_API=frozenset({'CJ_FORMAL_SIGNIN_METHODS'})
 FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADMISSION','CJ_FORMAL_SIGNIN_ALLOWLIST_JSON',
     'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
-    'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64'})
+    'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
+    # Real email codes (Aliyun DirectMail): the switch and the three credentials JT writes himself; worker only.
+    'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -100,7 +111,12 @@ PERF_SWITCHES_API=frozenset({
     'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
     'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER',
     # #2239: the API sends an empty pg_notify with each committed delivery (no migration).
-    'CJ_MESSAGE_DELIVERY_NOTIFY'})
+    'CJ_MESSAGE_DELIVERY_NOTIFY',
+    # #2229 / #1729 c-1 (#2462): skip the planning-intake model call for surely-generic questions (account list in the
+    # _SUBJECTS_JSON; the _LATER sub-switch only acts while the account switch is on). Hong Kong has carried
+    # CJ_LIO_SKIP_INTAKE and its list in common.env since 12-03, so these are perf switches, never LIO_SWITCHES
+    # (#2466 put them there, which refused start-up while common.env carries them).
+    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
 PERF_SWITCHES_WORKER=frozenset({
     'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
@@ -109,7 +125,28 @@ PERF_SWITCHES_WORKER=frozenset({
     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
     'CJ_GUARD_AMAP_OPEN_SECONDS',
     # #2239: the idle worker LISTENs for those notifications (30 s fallback scan kept).
-    'CJ_WORKER_DELIVERY_NOTIFY'})
+    'CJ_WORKER_DELIVERY_NOTIFY',
+    # #2229 / #1729 c-1: see PERF_SWITCHES_API (common.env carries them in Hong Kong).
+    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'})
+# Names Hong Kong's common.env carries or may carry: what secret_setup.py writes, CJ_HOT_SWITCHES, four names set by hand, and every key the
+# operator script s-common-flag.sh may set (its ALLOWED table, coord/notes/s-step61-scripts). common.env reaches both
+# containers as an env_file, so none of these may be in a set the loader refuses when already in os.environ
+# (LIO_SWITCHES, the secret names and the other optional keys): that would stop api or worker from starting. Add a
+# name here before it is first written to common.env.
+COMMON_ENV_NAMES=frozenset({
+    'CJ_ENV','CJ_DEPLOY_TARGET','CJ_M4_SYNTHETIC_ONLY','CJ_TRIAL_VALID_UNTIL','CJ_SUPABASE_CA_FILE','CJ_DEPLOY_CONTROL',
+    'CJ_DEPLOY_HEARTBEAT','CJ_BETA_SUBJECTS_JSON','CJ_BETA_SIGNING_PUBLIC_B64','CJ_BETA_RECOVERY_PUBLIC_B64',
+    'CJ_BETA_RUN_CONTEXT_JSON','CJ_HOT_SWITCHES',
+    # Also in Hong Kong's common.env (C9 read the names, not the values, 12-07); written there by hand before these tools.
+    'CJ_BETA_ASSEMBLY_SUBJECTS_JSON','CJ_BETA_DB_TARGET','CJ_BETA_DEMO_SUBJECTS_JSON','CJ_LOCAL_NEEDS_PROFILE',
+    'CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER','CJ_API_MAX_INFLIGHT','CJ_API_PROCESSES','CJ_BACKUP_ONLINE',
+    'CJ_BETA_DB_POOL_LARGE','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
+    'CJ_CACHE_MIGRATION_VERSIONS','CJ_EXTERNAL_CACHE','CJ_LIO_FIXED_PARTIAL_SAVE','CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON',
+    'CJ_LIO_MEMORY_EXTRACT_GATE','CJ_LIO_MEMORY_EXTRACT_GATE_SUBJECTS_JSON','CJ_LIO_MEMORY_PREFILTER','CJ_LIO_PERF_STREAM',
+    'CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_LIO_PROMPT_TEMPLATE','CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON',
+    'CJ_LIO_TIMELINE_STATUS','CJ_LIO_TRIP_FACTS','CJ_LIO_USER_MAX_PENDING','CJ_MESSAGE_DELIVERY_NOTIFY',
+    'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
+    'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY'})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -120,7 +157,7 @@ def load_secret_environment(role,*,root=Path('/run/secrets')):
                    QWEATHER_KEY,VARIFLIGHT_MCP_KEY}|ASSEMBLY_CLEANUP|LIO_SWITCHES|FORMAL_SIGNIN_API if role=='api' and file=='api' else
                   {MEMORY_RUN_POLICY,MEMORY_RUN_POLICY_GZIP,MODEL_STREAM_SUBJECT,ASSEMBLY_RUN_CREDENTIAL_SUBJECTS,ASSEMBLY_MODEL_STREAM_SUBJECTS,
                    ASSEMBLY_PROBE_MESSAGE,'CJ_BETA_CONFIRMATION_B64',TRANSLATION_INTERNAL_SUBJECTS,
-                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER
+                   NEARBY_INTERNAL_SUBJECTS,HOTEL_INTERNAL_SUBJECTS,TRANSIT_INTERNAL_SUBJECTS,ROADBOOK_INTERNAL_SUBJECTS,ROADBOOK_PG_CACHE,METRO_NEARBY_INTERNAL_SUBJECTS,MENU_INTERNAL_SUBJECTS,TRANSLATION_TTS_ENABLED,TRANSLATION_IMAGE_LAYOUT_ENABLED}|LIO_SWITCHES|MODEL_SUPPLIER_KEYS|FORMAL_SIGNIN_WORKER
                   if role=='worker' and file=='worker' else set())
         perf=PERF_SWITCHES_API if role=='api' and file=='api' else PERF_SWITCHES_WORKER if role=='worker' and file=='worker' else frozenset()
         allowed=names|optional|perf
@@ -431,8 +468,13 @@ class Runtime:
 
             lio_profile_epoch_reader=CurrentScopeEpochReader.for_api(database,self.typed_memory)
 
+            # #2519: M-3 titles (rich.memory.used) are read for the request's own scope, only for an account on both rosters
+            # the API collects for (demo and typed memory); without this set the reader returned no title at all.
+            title_scopes=frozenset(scope_for(ISSUER,subject) for subject in self.demo_subjects
+                                   if self.typed_memory is not None and subject in self.typed_memory.collection.profiles)
+
             def lio_memory_factory(boundary):
-                candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory)
+                candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory,scopes=title_scopes)
                 return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
         lio_undo_sources=None

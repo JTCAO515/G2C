@@ -11,6 +11,13 @@ the HMAC keys). Invitation sign-in (`/v2/demo-invite-sessions`) is unchanged.
   **new** account may be taken from the pool; an identity already bound always signs in.
 - `allowlist` admits an identity only when its verified email HMAC is listed
   (`CJ_FORMAL_SIGNIN_ALLOWLIST_JSON`, list of 64-hex HMACs under the worker identity key).
+- Email codes are mailed by the worker only. `CJ_FORMAL_SIGNIN_MAILER` (worker.env): absent (default) means
+  no real mail; with `email` enabled the worker then refuses to start on hk-beta, and locally needs
+  `CJ_FORMAL_SIGNIN_TEST_MAILER=log`. `directmail` sends through Aliyun DirectMail, Singapore
+  (`cj_auth.directmail`), with `CJ_DIRECTMAIL_ACCESS_KEY_ID`, `CJ_DIRECTMAIL_ACCESS_KEY_SECRET` and
+  `CJ_DIRECTMAIL_ACCOUNT_NAME` (the sender address registered in DirectMail). Any other value, a missing
+  credential, or both mailers at once refuse start-up. The mail is plain text from a fixed template
+  (`Go2China` sender name, the code, its 10-minute validity), no click tracking.
 
 All requests: `Content-Type: application/json`, identity encoding, no query string, at most 4096
 bytes, duplicate keys refused, exact key sets. All responses carry `Cache-Control: no-store`. Error
@@ -66,8 +73,12 @@ Refusals (no detail beyond the code):
   **and** `(email, HMAC(E))` in one transaction; not admitted → 403. Held by account A → email code: sign
   in to A; Apple/Google: 409 and link code to E, never automatic. Link codes count toward the same per-address
 limits as email codes (over the limit: still 409, no code sent).
-- Write order inside the worker: identity rows before any challenge row (the account-erasure hook locks
-  in the other order only after retiring; see 0063 review P2-4).
+- Write order inside the worker: identity rows before any challenge row is locked or updated (the
+  account-erasure hook retires, then takes SHARE on identity and challenge; 0063 review P2-4). Codes are
+  read without a row lock and consumed by a conditional update. Two exceptions erasure never meets: a
+  nonce row is locked on read (erasure deletes no nonce), and a new link code row is inserted before any
+  identity write (no identity is written on that path). The 5-try cap assumes the signer serves one
+  request at a time.
 - Pool exhausted → 503 and an `ACCOUNT_POOL_EXHAUSTED` log line; never a bound account.
 - Renewal: `POST /v2/demo-session-renewals` unchanged on the wire. For a formal account it returns
   `ACCOUNT-session.1` when the account is bound (not retired), still has an identity, the Demo row is

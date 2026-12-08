@@ -195,9 +195,10 @@ class PlanRow(unittest.TestCase):
 class Reader(unittest.TestCase):
     """The titles reader `lio_candidates` mounts is bound to the one scope the roster admitted (#2077)."""
 
-    def build(self, scope):
+    def build(self, scope, scopes=None):
         database = SimpleNamespace(connect=lambda read_scope: SimpleNamespace(read_scope=read_scope))
-        return lio_candidates(database, SimpleNamespace(), frozenset({'subject-a'}), SimpleNamespace(), scope=scope).collection.titles
+        return lio_candidates(database, SimpleNamespace(), frozenset({'subject-a'}), SimpleNamespace(), scope=scope,
+                              scopes=scopes).collection.titles
 
     def test_it_reads_only_the_scope_it_was_built_for(self):
         reads = []
@@ -210,6 +211,27 @@ class Reader(unittest.TestCase):
     def test_a_reader_built_without_a_scope_reads_nothing(self):
         with mock.patch('cj_memory.titles.memory_titles', side_effect=AssertionError('read')):
             self.assertEqual(self.build(None)('scope-a', ['a']), {})
+
+    def test_the_api_reader_reads_only_a_scope_its_roster_admitted(self):
+        # #2519: the API mounts one reader for every timeline; it reads the request's own scope only when that scope is in
+        # the admitted set, through a repository bound to that scope.
+        reads = []
+        def titles(repository, ids):
+            reads.append((repository.scope, ids))
+            return {'a': '节奏慢'}
+        with mock.patch('cj_memory.titles.memory_titles', titles):
+            api = self.build(None, frozenset({'scope-a', 'scope-c'}))
+            self.assertEqual(api('scope-a', ['a']), {'a': '节奏慢'})
+            self.assertEqual(api('scope-c', ['a']), {'a': '节奏慢'})
+            self.assertEqual(api('scope-b', ['a']), {})                       # not admitted: refused, nothing read
+            self.assertEqual(api('', ['a']), {})
+            self.assertEqual(api(None, ['a']), {})
+            self.assertEqual(reads, [('scope-a', ['a']), ('scope-c', ['a'])])
+
+    def test_no_reader_reads_with_an_empty_set_or_with_both_bindings(self):
+        with mock.patch('cj_memory.titles.memory_titles', side_effect=AssertionError('read')):
+            self.assertEqual(self.build(None, frozenset())('scope-a', ['a']), {})
+            self.assertEqual(self.build('scope-a', frozenset({'scope-a'}))('scope-a', ['a']), {})   # ambiguous: refused
 
 
 if __name__ == '__main__':

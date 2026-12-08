@@ -189,6 +189,8 @@ def main(config):
     assert (to, language) == ('trip@gmail.com', 'zh')
     assert svc.sign_in_code('email', ch['challenge_id'], code) == b
     assert denied(svc.sign_in_code, 'email', ch['challenge_id'], code)  # replay
+    spent_wrong = '000000' if code != '000000' else '111111'
+    assert denied(svc.sign_in_code, 'email', ch['challenge_id'], spent_wrong)  # spent + wrong: 401, not a trigger 503
     ch = svc.email_challenge('trip@gmail.com', 'en')
     code = mail.wait(2)[-1][1]
     wrong = '000000' if code != '000000' else '111111'
@@ -254,6 +256,7 @@ def main(config):
     ch = svc.email_challenge('trip@gmail.com', 'en')
     code = mail.wait(1)[-1][1]
     paused, release = threading.Event(), threading.Event()
+    pause_at = ['UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at']
 
     class Pausing:
         """Connection proxy: pauses the sign-in right before its challenge write."""
@@ -272,7 +275,7 @@ def main(config):
 
             class Cursor:
                 def execute(_, statement, *args, **kw):
-                    if statement.startswith('UPDATE cj_signin_challenge SET attempts=attempts+1,consumed_at'):
+                    if pause_at and statement.startswith(pause_at[0]) and not paused.is_set():
                         paused.set()
                         release.wait(30)
                     return cur.execute(statement, *args, **kw)
@@ -334,12 +337,49 @@ def main(config):
     eraser.join(30)
     assert not signer.is_alive() and not eraser.is_alive()
     assert erased.get('status') == 'complete', (erased, outcome)
-    assert outcome['r'] in (c, 'Denied', 'Unavailable'), outcome
+    assert outcome['r'] in (c, 'Denied', 'Unavailable'), outcome  # _try names a deadlock 'Deadlock'
     with owner() as conn:
         assert conn.execute('SELECT count(*) FROM cj_signin_identity WHERE scope=%s', (c,)).fetchone() == (0,)
         assert conn.execute('SELECT count(*) FROM cj_signin_challenge WHERE link_scope=%s', (c,)).fetchone() == (0,)
     print(f'PASS erasure racing a paused link sign-in: no deadlock (sign-in outcome: {outcome["r"]}), identities and '
           'link codes gone')
+
+    # 11b. Same race, paused earlier: after the unlocked code read, before the identity insert (the old deadlock order).
+    pool('900000000007', '900000000008')
+    f = google(svc, 'g-21', email='race2@gmail.com')
+    try:
+        apple(svc, 'apple-21', email='race2@gmail.com')
+    except LinkRequired as link:
+        racing_link = link
+    else:
+        raise AssertionError('held email merged silently')
+    code = mail.sent[-1][1]
+    paused.clear()
+    release.clear()
+    pause_at[0] = 'INSERT INTO cj_signin_identity'
+    outcome = {}
+    signer = threading.Thread(target=lambda: outcome.update(
+        r=_try(racing.sign_in_code, 'link', racing_link.challenge_id, code)))
+    signer.start()
+    assert paused.wait(10), outcome
+    store_f = Store(cleanup, digest(b'race erasure early'), lambda stage: None)
+    host_f = Coordinator(store_f, lambda: frozen, {target: SigninIdentityHook(store_f, f)})
+    host_f.create('erase-early', digest(b'early'), 'account', {target: {'domain_scope': f, 'selection': {'kind': 'account'}}})
+    request = host_f.request('erase-early', target, f, Selection('account'))
+    erased = {}
+    eraser = threading.Thread(target=lambda: erased.update(status=host_f.advance(request)['status']))
+    eraser.start()
+    time.sleep(1.0)
+    release.set()
+    signer.join(30)
+    eraser.join(30)
+    assert not signer.is_alive() and not eraser.is_alive()
+    assert erased.get('status') == 'complete', (erased, outcome)
+    assert outcome['r'] in (f, 'Denied', 'Unavailable'), outcome
+    with owner() as conn:
+        assert conn.execute('SELECT count(*) FROM cj_signin_identity WHERE scope=%s', (f,)).fetchone() == (0,)
+        assert conn.execute('SELECT count(*) FROM cj_signin_challenge WHERE link_scope=%s', (f,)).fetchone() == (0,)
+    print(f'PASS erasure racing a link sign-in paused before its identity insert: no deadlock (outcome: {outcome["r"]})')
 
     # 12. An account retired by the operator (revoked) keeps its identities but never signs in or opens another.
     pool('900000000004', '900000000005')
@@ -376,6 +416,8 @@ def _try(fn, *args):
     try:
         return fn(*args)
     except Exception as exc:  # noqa: BLE001
+        if isinstance(exc.__cause__, psycopg.errors.DeadlockDetected):
+            return 'Deadlock'
         return type(exc).__name__
 
 

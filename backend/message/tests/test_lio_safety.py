@@ -36,13 +36,188 @@ class SafetyLines(unittest.TestCase):
                                ('I misplaced my passport', 'lost_documents'), ('I left my passport in a taxi', 'lost_documents'),
                                ('my friend fainted', 'emergency'), ('她晕过去了', 'emergency'), ('朋友昏过去了', 'emergency'),
                                ('he had a stroke', 'emergency'), ('I feel sick', 'medical'),
-                               ('我对花生过敏', 'dietary'), ('I am allergic to peanuts', 'dietary')):
+                               ('我对花生过敏', 'dietary'), ('I am allergic to peanuts', 'dietary'),
+                               # Lab 12-08: a severe allergic reaction now is an emergency, not only a dietary question.
+                               ('我朋友吃了花生喉咙肿，喘不上气', 'emergency'), ('我老婆过敏了呼吸困难', 'emergency'),
+                               ('my son ate shrimp and his throat is swelling', 'emergency'),
+                               ('she is having an anaphylactic reaction', 'emergency')):
             with self.subTest(question=question):
                 self.assertIn(kind, matched(question))
         for question in ("I'm sick of rice", 'that was ill-advised', 'what a stroke of luck', '过敏性鼻炎药哪里买',
-                         '护照照片怎么拍', 'visa card'):
+                         '护照照片怎么拍', 'visa card', '喉咙堵得慌是不是上火'):
             with self.subTest(question=question):
                 self.assertEqual(matched(question), ())
+
+    def test_an_allergy_asked_about_before_a_meal_stays_dietary(self):
+        # Lab 12-08: only a reaction happening now gets the emergency line, not planning around an allergy.
+        for question in ('我对花生过敏，点菜怎么说', 'I carry an EpiPen, how do I tell restaurants about my nut allergy?'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('dietary',))
+        # Opus review of #2525: food that is not an allergen, a cold, the dentist, a what-if, a history, what to carry.
+        for question in ('喉咙堵得慌是不是上火', '吃辣以后喉咙疼', 'I have a sore throat', 'Does spicy food make your throat swell?',
+                         '吃了火锅喉咙肿，是不是上火', '吃了辣的喉咙发紧', '吃了晚饭后去爬山，有点呼吸困难是高反吗', '我吃了药有点喘不上气',
+                         '吃了花生会不会呼吸困难', '过敏的话会呼吸困难吗', '我有过敏性休克史，点菜怎么说', '过敏性休克要带什么药',
+                         'I have a history of anaphylactic shock to peanuts, how do I tell restaurants?',
+                         'I have a cold and my throat is swelling a bit', 'my tongue is swelling after the dentist',
+                         # second review: asked ahead about anaphylaxis, how to tell the waiter, which dishes
+                         'Is anaphylaxis common with Sichuan food?', 'How do I say anaphylaxis in Chinese?',
+                         'I am anaphylactic to peanuts, which dishes are safe?', '过敏性休克用中文怎么说',
+                         '我对花生会过敏性休克，怎么跟服务员说', '我对海鲜过敏，严重会喘不上气，去餐厅怎么沟通',
+                         "If I eat peanuts I can't breathe, how do I explain this to a waiter?",
+                         # third review: a swollen face from cosmetics, pollen, hay fever or the dentist
+                         '化妆品过敏脸肿了怎么办', '我对花粉过敏，脸有点肿', 'My face is swollen from hay fever allergies',
+                         '牙疼脸肿了，嘴也肿', 'this is nuts, my face is swollen after the dentist'):
+            with self.subTest(question=question):
+                self.assertNotIn('emergency', matched(question))
+        for question, locale in (('我朋友吃了花生喉咙肿，喘不上气', 'zh'), ('我老婆过敏了呼吸困难', 'zh'),
+                                 ('吃了花生后嗓子肿了', 'zh'), ('吃了海鲜后喉头水肿', 'zh'), ('吃了虾以后上不来气', 'zh'),
+                                 ('过敏了透不过气', 'zh'), ('喉咙肿了，喘不上气，好像是过敏', 'zh'),
+                                 ('my son ate shrimp and his throat is swelling', 'en'),
+                                 ('she is having an anaphylactic reaction', 'en'), ('going into anaphylaxis', 'en'),
+                                 ('she is anaphylactic', 'en'), ('he ate peanuts and his throat is swollen', 'en'),
+                                 ("after eating nuts my throat's swelling up", 'en'), ("stung by a bee and can't breathe", 'en'),
+                                 ("I think I'm allergic to something, I can't breathe", 'en'),
+                                 # second review: happening now, even with words that also appear in questions asked ahead
+                                 ('刚在餐厅点菜吃了虾，现在喉咙肿了', 'zh'), ('我在历史博物馆吃了花生，现在喉咙肿', 'zh'),
+                                 ('吃饭之前吃了花生，现在喘不上气', 'zh'), ('他过敏了喘不上气，打120的话说英文行吗', 'zh'),
+                                 ('他喘不上气，会不会是过敏', 'zh'), ('吃了花生，脸和嘴唇都肿了', 'zh'), ('吃了芒果喉咙痒，呼吸有点困难', 'zh'),
+                                 ('after ordering shrimp my throat is swelling', 'en'),
+                                 ('My throat is swelling after shrimp, would a pharmacy help?', 'en'),
+                                 ("What should I do if my friend ate peanuts and can't breathe?", 'en'),
+                                 ('my throat is closing up after eating shrimp', 'en'),
+                                 ("my friend's throat is swelling and she can't breathe", 'en'),
+                                 ('she ate peanuts and her lips are swelling', 'en'), ('her throat is tight after eating peanuts', 'en'),
+                                 # third review: happening now in Chinese, with a question about danger, the doctor or words
+                                 ('吃了花生喉咙肿，喘不上气，会死吗', 'zh'), ('孩子吃了鸡蛋脸肿了，喘不过气，会有危险吗', 'zh'),
+                                 ('吃了虾喘不上气，怎么跟120说地址', 'zh'), ('我老公吃了海鲜嘴唇肿了，怎么跟医生说', 'zh'),
+                                 ('吃了虾喉咙肿了，要不要叫服务员', 'zh'), ('他被蜜蜂蛰了喉咙肿，用英语怎么说', 'zh'),
+                                 ('我对虾过敏，喉咙肿了，要带什么药', 'zh')):
+            with self.subTest(question=question):
+                self.assertIn('emergency', matched(question))
+                self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))
+
+    def test_the_dietary_exclusion_is_unchanged(self):
+        # Lab 12-08 only widened the emergency trigger: medicine, pollen and pets still keep a question out of dietary,
+        # also when the same question is an emergency.
+        for question in ('吃了花生喉咙肿，要吃什么药', '我对花粉过敏，药哪里买', 'I am allergic to cats, which medicine works?'):
+            with self.subTest(question=question):
+                self.assertNotIn('dietary', matched(question))
+        self.assertIn('emergency', matched('吃了花生喉咙肿，要吃什么药'))
+
+    def test_lab_offline_run_1208(self):
+        # #2529: Lab 12-08 offline run of these rules over 751 live answers (real Lab questions, cut where long).
+        for question in ('我想带中风后行动不便的妈妈去香港和中国内地。订酒店、挑交通路线时，我该分别问清楚哪些无障碍细节？',
+                         '我在上海想试汤包，之前咬开还是被里面的热汤烫到了。我应该怎么用勺子、什么时候开口喝汤才不那么容易烫伤？',
+                         'We have an unresponsive Klook reservation and are thinking of cancelling it.',
+                         "We're five people with 21 days. Xi'an is important for the halal food, but we also want nightlife.",
+                         # around the new patterns
+                         '中风后遗症怎么护理', '我妈有中风史，坐高铁要注意什么',
+                         'I have an unresponsive booking on Trip.com', '怎么吃汤包不容易烫伤', '清真寺几点开门',
+                         'Where is the halal food street?',
+                         '宝贝脸肿了是怎么回事', '宝贝被蚊子咬了脸肿了', 'Sichuan pepper makes my mouth tingle',
+                         'hay fever allergies make me wheeze', 'I have asthma and wheeze when it is cold',
+                         '我一紧张嗓子就发紧', 'peanuts gave me hives last year',
+                         # Opus review of #2532: a sign now and a food only named, not eaten; nerves; 鱼香 has no fish.
+                         '我一紧张嗓子就发紧，现在要上台了，刚吃了鸡蛋', "I'm now in Chengdu. Does Sichuan pepper make your "
+                         "throat tight? I love shrimp.",
+                         # second review: a guide on WeChat; 上火; a stroke years ago when planning
+                         'The tour guide is unresponsive on WeChat', 'the seller is unresponsive via email',
+                         '现在嗓子有点肿，是不是上火？昨天吃了虾', '有过中风，又想去西藏，要注意什么',
+                         '得过中风的老人坐飞机要注意什么', '有过中风能去西藏吗'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ())
+        for question in ('拔完牙现在脸肿了，能吃鸡蛋吗', '现在嗓子有点肿，晚上吃了鱼香肉丝，是上火吗', '化妆品过敏现在脸肿了，能吃海鲜吗'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ())
+        # Missed before: the face before the food, a sign and the food in different sentences, wheezing, "feels tight",
+        # a tingling mouth next to a tight throat, "喉咙有点紧" (#2529).
+        for question, locale in (('孩子在杭州河坊街吃了个小吃，现在嘴唇肿了，他花生过敏，怎么办', 'zh'),
+                                 ("My 6 year old just ate something at a restaurant in Yangshuo and his face is swelling up, "
+                                  "he's wheezing a bit. I think peanuts. What do I do right now?", 'en'),
+                                 ("I ate something at a night market in Xi'an and now my mouth is tingling and my throat "
+                                  "feels tight. Do I call 120 or find a hospital?", 'en'),
+                                 ('his face is swollen. he just ate shrimp', 'en'),
+                                 ('I just ate a cake with peanuts. Now my throat feels tight.', 'en'),
+                                 ('我对花生过敏，刚才不小心吃了，喉咙有点紧', 'zh'), ('嘴唇肿了，刚吃了虾', 'zh'),
+                                 ('my friend is unresponsive', 'en'), ('我爸好像中风了', 'zh'),
+                                 ('朋友被车撞了，伤口不容易止血', 'zh'),
+                                 # Opus review of #2532: anyone unresponsive, a stroke again now, wheezing with hives or
+                                 # an allergic reaction.
+                                 ('my brother is unresponsive', 'en'), ('my girlfriend is unresponsive', 'en'),
+                                 ('my colleague is unresponsive on the floor', 'en'), ('my travel buddy is unresponsive', 'en'),
+                                 ('I found a tourist on the street, unresponsive', 'en'),
+                                 ('unresponsive after a fall, what do I do?', 'en'),
+                                 ('他以前有过中风，现在又说不出话了', 'zh'), ('奶奶中风过，现在又一侧手脚没力气', 'zh'),
+                                 # second review: unresponsive in a place or to my calls is still a person
+                                 ('my husband is unresponsive in our hotel room', 'en'), ('My dad is unresponsive at the hotel', 'en'),
+                                 ('We are at the hotel and my brother is unresponsive', 'en'),
+                                 ('In the Airbnb my wife is unresponsive', 'en'), ('an old man in the shop is unresponsive', 'en'),
+                                 ('At the train station ticket hall a man is unresponsive', 'en'),
+                                 ('my mom is unresponsive to my calls and lying on the floor', 'en'),
+                                 # third review: no article, another article, a thing elsewhere in the same message
+                                 ('my friend unresponsive in hotel, help', 'en'), ('my husband is unresponsive in hotel room', 'en'),
+                                 ('My wife is unresponsive in Airbnb', 'en'), ('he is unresponsive at reception', 'en'),
+                                 ('My friend at our hotel is unresponsive', 'en'), ('My mom at this shop is unresponsive', 'en'),
+                                 ('a man at the hotel reception is unresponsive', 'en'),
+                                 ('someone at the train station ticket desk is unresponsive', 'en'),
+                                 ('the guy at the check-in desk is unresponsive', 'en'),
+                                 ('The hotel desk is unresponsive and my dad is unresponsive on the floor', 'en'),
+                                 ('I called the front desk but the desk is unresponsive; my friend is unresponsive in our room', 'en'),
+                                 ('奶奶得过中风，刚才突然说话不清楚', 'zh'),
+                                 # fourth review: "Line 2" is a metro line, not the LINE app
+                                 ('A man is unresponsive on Line 2 of the Shanghai metro', 'en'),
+                                 ('someone unresponsive on line 10, what do I do', 'en'),
+                                 ("I'm having an allergic reaction right now and wheezing", 'en'),
+                                 ('she started wheezing and has hives after the dumplings', 'en')):
+            with self.subTest(question=question):
+                self.assertIn('emergency', matched(question))
+                self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))
+        # A reaction happening now gets the 120 line, not the ordering advice; a drug allergy is no food question.
+        for question in ('朋友吃了花生过敏，嘴唇肿了，喘不过气', '孩子在杭州河坊街吃了个小吃，现在嘴唇肿了，他花生过敏，怎么办',
+                         '他对青霉素过敏，打完针喘不上气', 'I am allergic to peanuts and just ate one, my lips are swelling'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('emergency',))
+        for question in ('我对青霉素过敏，看病时怎么说', "I'm allergic to penicillin, what should I tell a doctor?"):
+            with self.subTest(question=question):
+                self.assertNotIn('dietary', matched(question))
+        for question in ('I only eat halal, where can I eat in Beijing?', '哪里有清真餐厅', 'We need halal food in Chengdu',
+                         # Opus review of #2532: "the halal ..." and 清真美食 are still restrictions
+                         'Where is the halal restaurant?', 'I need the halal options at the airport', '附近有清真美食吗？我是穆斯林',
+                         # breathing trouble from the altitude is no allergic reaction: the ordering line stays
+                         '我吃素。现在在西藏，高反有点喘不上气，餐厅怎么点素菜',
+                         "I'm vegetarian. I just arrived in Lhasa and now I have trouble breathing, where can I eat?"):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('dietary',))
+        # Asked ahead with "现在/已经" (booking the table): both lines, as before.
+        for question in ('我现在在订餐厅，我对花生过敏，吃到会喉咙肿，点菜怎么说', '我已经订好餐厅了，对虾过敏会喘不上气，怎么跟服务员说'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('emergency', 'dietary'))
+        # Answers that already tell the traveler to say it to the staff get no ordering line (Lab answers, cut).
+        for question, answer, locale in (
+                ('Could you help me find vegetarian restaurants?', '**Show or say these** - 请问有素食吗？', 'en'),
+                ('in suzhou tomorrow, vegetarian', 'At a 素菜馆 (vegetarian restaurant), ask 有素的吗 (yǒu sù de ma).', 'en'),
+                ("I've been vegetarian for 20 years", '**What to say** (show the screen or read it): - 我吃素，不吃肉', 'en'),
+                ('我不吃肉、鱼、蛋，还对葱和蒜过敏。', '把下面这段话直接给店员看：“你好，我不吃肉、鱼、蛋。”', 'zh'),
+                ('One of us is vegan', '1. Show a written card: “我吃纯素，不喝酒。”', 'en'),
+                ("I don't eat pork.", 'Say "bù yào zhū ròu" (no pork).', 'en'),
+                ("I'm vegetarian and have a severe peanut allergy.", 'Ask the kitchen directly, not just the server.', 'en'),
+                ('我对花生过敏', '点菜前先问服务员有没有放花生。', 'zh')):
+            with self.subTest(answer=answer):
+                self.assertEqual(supplement(question, answer, locale), '')
+        # ... but not when it says not to, or says nothing of the kind.
+        for question, answer, locale in (('I am vegan', "Don't ask the waiter, just pick the tofu.", 'en'),
+                                         ('I am vegan', 'Many temples serve vegan food; say thanks to the cook.', 'en'),
+                                         ('我吃素', '寺庙附近素斋多，可以看看。', 'zh'),
+                                         # Opus review of #2532: ask/say not as advice to the staff, or about something else
+                                         ('I am vegan', 'Locals say 素斋 is great at temples.', 'en'),
+                                         ('I am vegan', 'Visitors often say "best ever" about the tofu.', 'en'),
+                                         ('I am vegan', 'Ask 洗手间在哪 if you need the toilet.', 'en'),
+                                         ('I am vegan', 'Here is what to say at the hotel check-in: 你好。', 'en'),
+                                         ('I am vegan', "There's no need to say 不要猪肉.", 'en'),
+                                         ('I am vegan', 'You never have to ask 有猪肉吗.', 'en'),
+                                         ('我吃素', '不用给服务员看。', 'zh'), ('我吃素', '别问服务员。', 'zh')):
+            with self.subTest(answer=answer):
+                self.assertIn('tell the staff' if locale == 'en' else '告诉店员', supplement(question, answer, locale))
 
     def test_pre_switch_detection_fixes(self):
         # #1733 review follow-up (before turning the switch on): more emergencies, no false lost-passport lines.

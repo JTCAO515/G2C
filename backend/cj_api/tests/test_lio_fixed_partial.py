@@ -93,6 +93,34 @@ class Switch(unittest.TestCase):
         with patch.dict(os.environ, {'CJ_LIO_FIXED_PARTIAL_SAVE': '0', 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON': '["named-account"]'}):
             self.assertFalse(partial_save_enabled(named))
 
+    def test_the_explicit_value_all_opens_it_for_every_signed_in_account(self):
+        # #2510: `all` must be written out; a missing, empty or broken list stays closed (asserted above, unchanged).
+        accounts = [scope_for(ISSUER, s) for s in ('named-account', 'other-account', 'm4-synthetic-demo-0123456789ab')]
+        with patch.dict(os.environ, {'CJ_LIO_FIXED_PARTIAL_SAVE': '1', 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON': 'all'}):
+            for scope in accounts:
+                self.assertTrue(partial_save_enabled(scope))
+            self.assertFalse(partial_save_enabled(None))                     # never without a signed-in account
+        for switch in ('0', 'on', ''):
+            with patch.dict(os.environ, {'CJ_LIO_FIXED_PARTIAL_SAVE': switch, 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON': 'all'}):
+                self.assertFalse(partial_save_enabled(accounts[0]), switch)
+        # Only the exact word: no spelling, case, quoting, padding or list form of it opens anything.
+        for near in ('ALL', 'All', ' all', 'all ', 'all\n', '"all"', '["all"]', '*', '["*"]', 'everyone', 'true', '1'):
+            with patch.dict(os.environ, {'CJ_LIO_FIXED_PARTIAL_SAVE': '1', 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON': near}):
+                self.assertFalse(partial_save_enabled(accounts[1]), repr(near))
+        # A named list is unchanged by the new value: a literal subject called "all" is just a name.
+        with patch.dict(os.environ, {'CJ_LIO_FIXED_PARTIAL_SAVE': '1', 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON': '["all"]'}):
+            self.assertTrue(partial_save_enabled(scope_for(ISSUER, 'all')))
+            self.assertFalse(partial_save_enabled(accounts[1]))
+
+    def test_all_is_not_json_so_the_previous_reader_takes_it_as_a_broken_list(self):
+        # Rollback direction (#2510): the reader before this change json-parses every value, so `all` is a broken list there
+        # (off for everybody, a warning, no start-up refusal). Pinned with the same parser the old reader used.
+        with self.assertRaises(ValueError):
+            json.loads('all')
+        with patch.dict(os.environ, {'CJ_LIO_FIXED_PARTIAL_SAVE': '1', 'CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON': 'all'}), \
+                self.assertNoLogs('cj_usage.audit', level='WARNING'):
+            self.assertTrue(partial_save_enabled(scope_for(ISSUER, 'other-account')))
+
     def test_the_followup_names_the_travelers_own_words_in_both_languages(self):
         zh = followup_text(['第一天故宫和景山', '第二天颐和园', '第一天故宫和景山'], 'zh')
         self.assertIn('行程已经保存', zh)

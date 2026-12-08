@@ -39,14 +39,17 @@ def reply(*items):
 
 
 class Reader:
-    def __init__(self, text=MENU):
-        self.text = text
+    """The layout recognition: each text line becomes a row. Without ``rows`` no row has a box (the column rules
+    apply); ``rows`` gives the rows as the supplier does, ``{"text", "location"}``."""
+
+    def __init__(self, text=MENU, rows=None):
+        self.rows = rows if rows is not None else [dict(text=line) for line in text.splitlines()]
         self.calls = []
 
-    def request(self, model, item, source, target, deadline, authorize):
+    def recognize_image_layout(self, image, deadline, authorize):
         authorize()
-        self.calls.append((model, item))
-        return 'ocr-1', {'input_tokens': 1000, 'output_tokens': 200}, self.text
+        self.calls.append(('layout', image))
+        return 'ocr-1', {'input_tokens': 1000, 'output_tokens': 200}, self.rows
 
     def require_safe_text(self, value):
         assert 'secret' not in value
@@ -242,7 +245,7 @@ def test_one_photo_read_one_explanation_and_prices_from_the_photo():
     assert [(item['id'], item['kind'], item.get('name_zh'), item['price_text']) for item in result['items']] == [
         ('l0', 'dish', '川味小馆', None), ('l2', 'dish', '宫保鸡丁', '¥38'), ('l3', 'dish', '麻婆豆腐', '26元'),
         ('l4', 'unclear', None, None), ('l5', 'dish', '蛋炒饭', '15/份')]
-    assert [call[0] for call in reader.calls] == [IMAGE_MODEL]
+    assert [call[0] for call in reader.calls] == ['layout']
     assert image.calls == [('begin', 'image', 1, IMAGE_MODEL), ('finish', IMAGE_MODEL)]
     assert budget.operations == [1] and budget.begun == [0] and budget.finished == [0]
     assert len(model.messages) == 1 and len(authorized) >= 3
@@ -310,6 +313,117 @@ def test_a_price_column_is_used_only_when_it_matches_the_names_one_for_one(text,
     model = columns_model()
     result, _ = explain(service(reader=Reader(text), model=model))
     assert [item['price_text'] for item in result['items']] == prices
+
+
+# Layout recognition (#1691): prices matched by where they sit on the photo, whatever order the rows are read in.
+def at(text, left, top, right, bottom):
+    return dict(text=text, location=[left, top, right, top, right, bottom, left, bottom])
+
+
+# The run -45 two-column menu: names at x 40-200 and 340-500, prices at 220-280 and 520-580, one line every 40 px.
+LEFT = (('宫保鸡丁', '38'), ('麻婆豆腐', '26元'), ('鱼香肉丝', '32'), ('回锅肉', '42元'), ('水煮鱼', '68'))
+RIGHT = (('夫妻肺片', '30/份'), ('担担面', '18'), ('蛋炒饭', '15元'), ('□茶鸭', '26'))
+
+
+def _cells(pairs, x, row_from=0):
+    names = [at(name, x, 100 + 40 * (row_from + i), x + 160, 130 + 40 * (row_from + i)) for i, (name, _) in enumerate(pairs)]
+    prices = [at(price, x + 180, 102 + 40 * (row_from + i), x + 240, 128 + 40 * (row_from + i))
+              for i, (_, price) in enumerate(pairs)]
+    return names, prices
+
+
+def run45(order):
+    head = [at('测试川菜馆', 40, 10, 400, 40), at('热菜', 40, 60, 120, 90), at('凉菜与主食', 340, 60, 480, 90)]
+    left_names, left_prices = _cells(LEFT, 40)
+    right_names, right_prices = _cells(RIGHT, 340)
+    tail = [at('米饭 2元    馒头 3元', 40, 320, 400, 350)]
+    if order == 'columns':      # second request: each column's names, then its prices
+        body = left_names + left_prices + right_names + right_prices
+    elif order == 'across':     # first request: across each printed line (宫保, its price, 夫妻肺片, its price ...)
+        body = [row for line in zip(left_names, left_prices, right_names, right_prices) for row in line] + [
+            left_names[4], left_prices[4]]
+    else:                       # names across both columns, then prices across both columns
+        body = [row for pair in zip(left_names, right_names) for row in pair] + left_names[4:] + [
+            row for pair in zip(left_prices, right_prices) for row in pair] + left_prices[4:]
+    return head + body + tail
+
+
+RUN45_PRICES = {'宫保鸡丁': '38', '麻婆豆腐': '26元', '鱼香肉丝': '32', '回锅肉': '42元', '水煮鱼': '68',
+                '夫妻肺片': '30/份', '担担面': '18', '蛋炒饭': '15元', '米饭': '2元', '馒头': '3元'}
+
+
+@pytest.mark.parametrize('order', ['columns', 'across', 'names_across'])
+def test_run_45_menu_gets_the_same_prices_in_either_recognition_order(order):
+    result, _ = explain(service(reader=Reader(rows=run45(order)), model=columns_model()))
+    priced = {item.get('name_zh', '□茶鸭'): item['price_text'] for item in result['items']}
+    assert priced == {**RUN45_PRICES, '□茶鸭': '26'}
+
+
+def test_the_interleaved_order_without_boxes_still_gives_no_column_prices():
+    # Run -45's first request as plain text: a single price after each dish is never a column, so only the
+    # own-line prices stay. This is what the boxes fix.
+    text = '\n'.join(row['text'] for row in run45('across'))
+    result, _ = explain(service(reader=Reader(text), model=columns_model()))
+    assert {item.get('name_zh'): item['price_text'] for item in result['items'] if item['price_text']} == {
+        '米饭': '2元', '馒头': '3元'}
+
+
+@pytest.mark.parametrize('rows,prices', [
+    # A price on the line below (or above) a dish is not on its line.
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('38', 40, 140, 100, 170)], [None]),
+    # Something printed between the dish and the price: an English name, a second dish, a heading.
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('Kung Pao Chicken', 210, 100, 400, 130), at('38', 420, 100, 480, 130)],
+     [None]),
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('麻婆豆腐', 220, 100, 380, 130), at('26', 400, 100, 460, 130)],
+     [None, '26']),
+    ([at('热菜', 40, 100, 120, 130), at('15', 140, 100, 200, 130)], []),
+    # The right column's name was not read: its price must not go to the left column's dish.
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('38', 220, 100, 280, 130), at('26', 520, 100, 580, 130)], ['38']),
+    # The left column's price was not read: the left dish gets nothing, the right dish keeps its own.
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('麻婆豆腐', 340, 100, 500, 130), at('26', 520, 100, 580, 130)],
+     [None, '26']),
+    # Two prices to the right: only the nearest one is a neighbour, and it is matched.
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('38', 220, 100, 280, 130), at('48', 300, 100, 360, 130)], ['38']),
+    # A dish with its own printed price keeps it; the extra price beside it is no one's.
+    ([at('宫保鸡丁 38', 40, 100, 240, 130), at('26', 260, 100, 320, 130)], ['38']),
+    # A price cut from the dish's own row is dropped, but it is still that dish's: the price beside it is not.
+    ([at('宫保鸡丁  38', 40, 100, 240, 130), at('58', 260, 100, 320, 130)], [None]),
+    ([at('¥38 宫保鸡丁', 40, 100, 240, 130), at('58', 260, 100, 320, 130)], [None]),
+    # A dish number in front of the name is not a price: the price beside the row is matched.
+    ([at('1 宫保鸡丁', 40, 100, 240, 130), at('38', 260, 100, 320, 130)], ['38']),
+    # Two dishes recognised on one row share one box: a price beside that row is not matched.
+    ([at('米饭  馒头', 40, 100, 240, 130), at('3', 260, 100, 300, 130)], [None, None]),
+    # Read before its dish: the order does not matter.
+    ([at('38', 220, 100, 280, 130), at('宫保鸡丁', 40, 100, 200, 130)], ['38']),
+    # A steeply tilted photo: the price's middle is outside the dish's height, so no match.
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('38', 220, 128, 280, 158)], [None]),
+    # Slightly tilted: still one printed line.
+    ([at('宫保鸡丁', 40, 100, 200, 130), at('38', 220, 108, 280, 136)], ['38']),
+])
+def test_a_price_goes_only_to_the_dish_just_left_of_it_on_its_line(rows, prices):
+    result, _ = explain(service(reader=Reader(rows=rows), model=columns_model()))
+    assert [item['price_text'] for item in result['items']] == prices
+
+
+@pytest.mark.parametrize('location', [None, [1, 2, 3], [40, 100, 200, 100, 200, 130, 40, 130.5], [-1] * 8,
+                                      [40, 130, 200, 130, 200, 100, 40, 100]])  # anticlockwise
+def test_any_row_without_a_usable_box_falls_back_to_the_column_rule(location):
+    rows = [dict(text='宫保鸡丁', location=[40, 100, 200, 100, 200, 130, 40, 130]),
+            dict(text='麻婆豆腐', location=[40, 140, 200, 140, 200, 170, 40, 170]),
+            dict(text='38', location=location), at('26元', 220, 140, 280, 170)]
+    result, _ = explain(service(reader=Reader(rows=rows), model=columns_model()))
+    # Column rule on the reading order: two names, then two prices.
+    assert [item['price_text'] for item in result['items']] == ['38', '26元']
+
+
+@pytest.mark.parametrize('rows', [None, 'text', [dict(location=[0] * 8)], [dict(text=7)], ['宫保鸡丁'],
+                                  [dict(text='宫' * 2001), dict(text='宫' * 2000)]])
+def test_layout_rows_that_are_not_text_are_a_supplier_error_after_the_image_is_settled(rows):
+    image = ImageBudget()
+    with pytest.raises(PluginError) as error:
+        explain(service(reader=Reader(rows=rows if rows is not None else 'x'), image=image))
+    assert (error.value.status, error.value.code) == (502, 'supplier_unavailable')
+    assert image.calls == [('begin', 'image', 1, IMAGE_MODEL), ('finish', IMAGE_MODEL)]
 
 
 def test_a_cached_menu_gets_its_column_of_prices_too():
@@ -397,7 +511,7 @@ def test_ledger_problems_stop_the_request(failure, status):
 
 def test_a_failed_read_is_a_supplier_error():
     class Broken(Reader):
-        def request(self, *args):
+        def recognize_image_layout(self, *args):
             raise supplier_unavailable('supplier_http', 500)
 
     with pytest.raises(PluginError) as error:

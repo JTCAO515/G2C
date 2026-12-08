@@ -28,6 +28,29 @@ threshold is not relaxed. The App's minimum iOS and the other suites' simulators
 (`--tools`, `--trip-canvas`, the iOS 17/18 coverage elsewhere) are unchanged.
 `--voiceover` still needs iOS 27.
 
+A busy machine also made iOS 27.2 report contrast mid-animation: Lio's breathing
+"Lio is replying…" indicator and the "Lio" byline (three full runs on 12-07). So the
+suite turns on the simulator's Reduce Motion before its first case and restores it
+afterwards, and every audit waits until `lio.progress` is gone. The two cases that
+check normal motion turn Reduce Motion off for themselves. Thresholds and
+assertions are unchanged. Even so, one later run reported plain dark text on a
+white bubble ("Here is a three-day outline."). So the contrast check alone is
+sampled twice: a contrast issue from the first audit is attached as evidence, the
+screen is left alone for a second, and the contrast check runs again; an element
+reported both times fails. Every other audit type still fails on its first report.
+Contrast is audited first, on its own, and the other types follow in one audit: they
+resize the text to check it, which on iOS 27.2 sometimes moved a scrolled page back to
+the top, and contrast was then sampled on timeline text under the translucent tab bar
+(12-07 L1 runs 2 and 3).
+At the largest text size, `testExplorationQuestionsLargeText` must scroll to the bottom to reach the submit
+button, and there the question's title sits half under the status bar. The items are 24-30 pt apart, so no scroll
+position shows the whole button with every text clear of the status bar, and the contrast audit samples the blurred
+half unsteadily (12-08 L1 run 1). So that case audits every type at the top first, where the title is whole and fails
+at once, then again at the bottom, where only a contrast issue on an element reaching into the status bar (its height
+read at run time) is kept as evidence instead of failing (stop point 6, approved A+B, 12-08).
+The Me page builds its rows lazily on iOS 27, so the
+chat-recovery cases scroll to the fixture's "Recreate client" button before tapping.
+
 The regular CJShell package test job runs the user copy scan alongside the
 existing engineering tests.
 
@@ -98,6 +121,74 @@ CJ_PG_BINDIR='<PG17>/bin' uv run --locked python -B \
   ios/App/Acceptance/check_development_accounts.py \
   --simulator '<iOS-17.5-UDID>' --output '<external-output-directory>'
 ```
+
+## Formal sign-in, local L1/L0 (#1883)
+
+`check_formal_signin.py` runs Apple, Google and email sign-in once each, then signs
+out from the Me tab, on a simulator. Each case checks the Lio home, a saved
+session and a pool-account subject. After sign-out it checks the sign-in screen
+again and the Keychain session slot. The slot must hold only the non-secret
+block marker that `KeychainSessionStore.clearAndBlock` writes, with no session
+bytes and no subject. It also checks that a cold start restores nothing. The three
+subjects must differ.
+
+Server side, everything runs in one local process. It starts a private PG 17 with
+every migration, opens six pool accounts through `demo_accounts.manage(..., 'pool')`
+and loads the real `cj_auth` worker core with `formal_signin.load_worker`. Local
+test providers stand in for Apple and Google: a test JWKS from locally generated RSA
+keys, passed in `CJ_FORMAL_SIGNIN_TEST_JWKS_JSON`. The real API and signer socket
+are served on 127.0.0.1. Email codes stay in the process. The UI test reads them
+from the test-only route `/__fixture/email-code`.
+
+App side, only the generated copy is changed. A fixture `URLProtocol` forwards every
+Beta-origin request to the loopback server. **The system Sign in with Apple sheet is
+replaced**: `appleToken(_:)` asks the local provider for an Apple-shaped token,
+carrying the nonce the sheet would have received. Google gets a synthetic client ID.
+Its authorization page and token endpoint are local. The App's own PKCE, state and
+nonce code is unchanged, and the local token endpoint checks the PKCE verifier.
+`G2CNewSignInScreenEnabled` and `G2CFormalSignInEnabled` are set to `YES` in the
+copy's Info.plist only.
+
+Before the UI, the script runs the L0 negatives over HTTP against the same API:
+
+- Apple and Google: tampered signature or claims, expired, unknown kid, wrong key,
+  wrong aud, wrong iss, nonce mismatch, nonce replay, and a token sent for the
+  other provider.
+- Email: wrong code, unknown challenge, another challenge's code, replay, expired
+  code, and the link method used on an email challenge.
+- Email: the link method on a fresh, unspent email challenge with its right code
+  (refused by kind; the same code then signs in by email).
+- Isolation between accounts: another identity carrying A's verified email gets
+  `409 ACCOUNT_LINK_REQUIRED`, A cannot see B's receipt or timeline, A's token
+  rewritten to B's sub is refused, and renewing A returns A.
+
+The 42 cases are 36 refusals and 6 controls. Each refusal asserts its exact status
+and error code, for example `401 ACCOUNT_SIGNIN_DENIED`. The two Lio read routes
+carry no error code, so their cases assert the exact status and body
+(`{"failure":"unavailable"}`). Locally both providers share one test key set, so a
+token sent for the other provider is refused by its aud; on Beta each provider has
+its own keys. The App's other relays (Lio messages and the like) are not redirected
+in the copy; this flow never triggers them. `report.json` records
+`layer: local formal sign-in: real worker core + private PG + local test providers`
+and `real_providers: NOT EXERCISED`.
+
+This proves the App flow and the server's checks only. It does **not** prove that the
+real Apple, Google or email providers work. That needs the real client IDs, keys
+and mail on Beta.
+
+Run it from a copy outside iCloud: xcodebuild stalls under `~/Documents`. Use a
+simulator you created and will delete. PostgreSQL needs to run outside the
+sandbox.
+
+```sh
+CJ_PG_BINDIR=/opt/homebrew/opt/postgresql@17/bin uv run --locked python -B \
+  ios/App/Acceptance/check_formal_signin.py \
+  --owned-simulator '<iOS-27.2-UDID>' --output '<new-external-output-directory>' \
+  --build-dir '<external-derived-data-directory>'
+```
+
+`--l0-only` runs only the negatives, in about 15 s with no Xcode. `--build-only` also
+compiles the generated App.
 
 ## Reproduce on iOS 17.5
 

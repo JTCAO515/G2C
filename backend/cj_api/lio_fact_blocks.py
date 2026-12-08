@@ -44,16 +44,31 @@ _TRAVEL_WORDS = (
         r'西九龙|一地两检|广深港|(?:高铁|动车|火车).{0,12}(?:香港|过关|出境|入境|边检|口岸)|(?:香港).{0,12}(?:高铁|动车)'
         r'|west kowloon|co-?location|(?:high[- ]speed|bullet) (?:train|rail).{0,40}(?:hong ?kong|border|immigration)'
         r'|hong ?kong.{0,40}(?:high[- ]speed|bullet) (?:train|rail)', re.I)),
-    ('departure_tax_refund', re.compile(r'退税|tax[- ]?refund|vat refund|tax[- ]free shopping|refund (?:the|my)? ?tax', re.I)),
+    # "Tax Free" is the sign on a departure-refund shop; "duty-free" (免税) is a different scheme and is not matched.
+    ('departure_tax_refund', re.compile(r'退税|tax[- ]?refund|vat refund|\btax[- ]free\b|refund (?:the|my)? ?tax'
+                                        r'|departure (?:tax )?refund', re.I)),
     ('rail_luggage', re.compile(
-        r'(?:高铁|动车|火车|列车).{0,12}(?:行李|箱子|托运|携带|带多少|多重|公斤|千克)|(?:行李|箱子|托运).{0,12}(?:高铁|动车|火车|列车)'
-        r'|\b(?:luggage|baggage|suitcases?)\b.{0,40}\b(?:trains?|rail|railway)\b'
-        r'|\b(?:trains?|rail|railway)\b.{0,40}\b(?:luggage|baggage|suitcases?)\b', re.I)),
+        r'(?:高铁|动车|火车|列车)[^。？！?!]{0,20}(?:行李|箱子|托运|携带|带多少|多重|公斤|千克)'
+        r'|(?:行李|箱子|托运)[^。？！?!]{0,20}(?:高铁|动车|火车|列车)'
+        r'|\b(?:luggage|baggage|suitcases?)\b[^.?!]{0,80}\b(?:trains?|rail|railway)\b'
+        r'|\b(?:trains?|rail|railway)\b[^.?!]{0,80}\b(?:luggage|baggage|suitcases?)\b', re.I)),
     ('visa_free_stay_period', re.compile(
         r'(?:免签|过境).{0,15}(?:多久|几天|多少天|停留期|停留多|待多|天数|叠加|加起来|连续|延长|超期|怎么算)'
         r'|(?:停留|待|呆).{0,8}(?:多久|几天|多少天).{0,15}免签|240\s*小时|30\s*天免签'
         r'|visa[- ]free.{0,50}(?:how long|how many days|stay|combine|add up|back[- ]to[- ]back|extend|overstay)'
-        r'|(?:how long|how many days).{0,50}visa[- ]free|\b240[- ]hours?\b', re.I)),
+        r'|(?:how long|how many days).{0,50}visa[- ]free|\b240[- ]hours?\b'
+        r'|\b\d+\s*days?\b[^.?!]{0,40}\b(?:visa[- ]free|waiver)\b|\b(?:visa[- ]free|waiver)\b[^.?!]{0,40}\b\d+\s*days?\b'
+        # Leaving and coming back (Lab 12-08: most of the lowest-scoring questions): does the clock restart, does Hong
+        # Kong or Macao count as a third place. Not: "public transit", a visa re-entry, transit to a third country, a
+        # "回来" with no trip out, a third-country passport list, an app reset, or another sentence (password, permit).
+        r'|(?:免签|过境).{0,20}(?:再入境|再次入境|重新入境|重新(?:算|计算|起算)|接着算)'
+        r'|免签.{0,20}(?:第三地|第三国|原地往返)|(?:算不算|是不是|是否|算)第三(?:地|国).{0,12}免签'
+        r'|免签.{0,12}(?:天数|时间|期|天).{0,16}(?:重置|续上)'
+        r'|(?:港|澳|出境|出去).{0,10}(?:再入境|再进来|回来)[^。？！?!]{0,8}免签|(?:再入境|再次入境|再进来|重新入境)[^。？！?!]{0,8}免签'
+        r'|visa[- ]free[^.?!;]{0,60}(?:re-?ent(?:er|ry)(?! permit)|reset|restart|start over|come back)'
+        r'|(?:re-?ent(?:er|ry)(?! permit)|border run|come back into China)[^.?!;]{0,60}visa[- ]free'
+        r'|re-?ent(?:er|ry)(?! permit)[^.?!;]{0,40}without a visa|\bcounts? as an? third (?:country|region)'
+        r'|\ba third (?:country|region)\b[^.?!;]{0,40}(?:visa[- ]free|transit|\b240\b|\b144\b)', re.I)),
 )
 
 
@@ -206,7 +221,7 @@ def attraction_blocks(question, locale, *, today=None, doc=None):
                 + field('release time', current['release_time']) + field('passport', current['passport']) + closing
                 + field('open on public holidays', current['open_on_public_holidays'])
                 + f"Limits: {limits}. Notes: {notes}. "
-                f"Official channel: {channel['name']['zh' if zh else 'en']} {channel['url']}. Checked on {current['checked_on']}.")
+                f"Official channel: {channel['name']['zh' if zh else 'en']} {channel['url']}. " + _checked([channel['url']], current['checked_on']))
         name = channel['name']['zh' if zh else 'en']
         urls = [channel['url'], *[url for url in current['sources'] if isinstance(url, str) and url != channel['url']]]
         sources = tuple((f"attraction:{current['id']}:{index}", name if index == 0 else f"{name}（{urlsplit(url).hostname}）", url)
@@ -225,6 +240,21 @@ def business_enabled(question):
     return business is not None and city_enabled(business, 'guangzhou', switches)
 
 
+def _official(urls):
+    """The card's own official links, in the text the model reads: the prompt asks for "the official link ... it
+    carries", and a card that carried none left the model to leave the link out or write one of its own."""
+    links = [url for url in urls if url.startswith('https://')]
+    return f" Official sources: {'; '.join(links)}." if links else ''
+
+
+def _checked(urls, checked_on, expires_on=None):
+    """When G2C itself last checked the card's sources. Said as G2C's check: replay fc-2454-1207 (#2454) showed a
+    bare "Checked on <date>" read by the model as a date printed on the official page."""
+    what = 'this source' if len([url for url in urls if url.startswith('https://')]) <= 1 else 'these sources'
+    review = f"; next G2C review by {expires_on}" if expires_on else ''
+    return f"G2C checked {what} on {checked_on}{review}."
+
+
 def business_blocks(question, locale, *, today=None, catalogue=None):
     today = _today(today)
     topics = [topic for topic, pattern in _TOPIC_WORDS if pattern.search(question)]
@@ -238,8 +268,8 @@ def business_blocks(question, locale, *, today=None, catalogue=None):
             body = entry['text_zh' if zh else 'text_en']
             if topic == 'visa_channel':
                 body = body + ' ' + _VISA_FREE[0 if zh else 1] + '.'
-            text = (f"[{entry['title']['zh' if zh else 'en']}] {body} Checked on {entry['checked_on']}, "
-                    f"review by {entry['expires_on']}.")
+            text = (f"[{entry['title']['zh' if zh else 'en']}] {body}{_official(entry['source_urls'])} "
+                    + _checked(entry['source_urls'], entry['checked_on'], entry['expires_on']))
             sources = tuple((f"business:{entry['id']}:{index}",
                              f"{entry['title']['zh' if zh else 'en']}（{urlsplit(url).hostname}）", url)
                             for index, url in enumerate(entry['source_urls']))
@@ -258,8 +288,8 @@ def travel_blocks(question, locale, *, today=None, catalogue=None):
     blocks = []
     for topic in topics:
         for entry in travel.by_topic(catalogue, topic, today=today):
-            text = (f"[{entry['title']['zh' if zh else 'en']}] {entry['text_zh' if zh else 'text_en']} "
-                    f"Checked on {entry['checked_on']}, review by {entry['expires_on']}.")
+            text = (f"[{entry['title']['zh' if zh else 'en']}] {entry['text_zh' if zh else 'text_en']}"
+                    f"{_official(entry['source_urls'])} " + _checked(entry['source_urls'], entry['checked_on'], entry['expires_on']))
             sources = tuple((f"travel:{entry['id']}:{index}", f"{entry['title']['zh' if zh else 'en']}（{urlsplit(url).hostname}）", url)
                             for index, url in enumerate(entry['source_urls']))
             blocks.append(FactBlock('travel', entry['id'], text, sources))

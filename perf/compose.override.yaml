@@ -113,7 +113,8 @@ services:
     cpus: ${RIG_API_CPUS:-1.0}
   worker:
     env_file: !override [./.rig/common.env]
-    environment:
+    # !override drops compose.local-pg.yaml's Hong Kong CJ_BETA_DB_POOL_SIZE "8" (#2516), so RIG_POOL keeps deciding.
+    environment: !override
       RIG_LIFT_LIMITS: "1"
       PYTHONPATH: /perf/rig/site:/app:/app/scripts
       CJ_M4_BUDGET_PRODUCER: hk-beta-47.83.147.176

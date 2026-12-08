@@ -47,7 +47,7 @@
 | 21 | Jotform Inc. | 服务端 API（由 Vercel 函数调用） | `api.jotform.com`（美国；Vercel 未设 `JOTFORM_API_BASE`，JT 2026-11-26 核对） | 官网「抢先体验」申请 | **称呼、邮箱**、得知渠道、所在国家、计划出行时间、目的地（含自填）、需求、备注 | `web/api/early-access.js:7-9, 19, 53-65, 135-160` |
 | 22 | Spacemail（Spaceship 旗下邮箱服务） | 邮箱 `hello@go2china.space`（MX `mx1/mx2.spacemail.com`，SPF `include:spf.spacemail.com`） | `spacemail.com` | 用户来信；人工回复抢先体验与（开放后）官网服务请求 | **邮箱地址**与邮件内容；官网服务请求开放后可能含时间、地点、电话 | DNS 记录（2026-11-26 查询）；JT 2026-11-26 定回复用该邮箱 |
 | — | Airalo | 无 | — | eSIM 预览（无链接） | 无 | `LioESIMPreviewView.swift:64-70` |
-| — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API | 新加坡（ap-southeast-1）；发信域名 `mail.go2china.space` 已建、未验证 | 59 正式登录的邮箱验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码 | **未上线（#1883，59）**；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。上线前同 PR 补代码依据，并在隐私政策接收方表与跨境一节加入（与 Apple、Google 登录一起） |
+| — | 阿里云邮件推送（DirectMail，新加坡） | 服务端 API（香港 worker） | `dm.ap-southeast-1.aliyuncs.com`（新加坡，ap-southeast-1）；发信域名 `mail.go2china.space` 已建、未验证 | 59 正式登录的邮箱验证码、关联验证码（[#1883](https://github.com/JTCAO515/G2C/issues/1883)） | **邮箱地址**、验证码（固定模板纯文本，不开点击跟踪） | **未上线（#1883，59）**：代码 `backend/auth/cj_auth/directmail.py`、`deploy/hk/formal_signin.py`（`load_worker`）；只有 worker.env 写 `CJ_FORMAL_SIGNIN_MAILER=directmail` 且开了邮箱登录才发信，默认关；按跨境传输处理（邮件推送没有香港地域）；地域由 JT 本人 2026-11-26 确认（此前转述的「杭州」作废）。上线前同 PR 补代码依据，并在隐私政策接收方表与跨境一节加入（与 Apple、Google 登录一起） |
 
 ## 2. 定位字段去向
 
@@ -190,7 +190,7 @@
 
 #### 1.3 「工具 → 点餐」菜单解释（MENU.1）
 
-1. 接入：服务端 HTTPS → `dashscope.aliyuncs.com`。两步：①`qwen-vl-ocr` 识别照片（复用 1.2 的 `DashScopeTranslation`，计入翻译图片额度）；②`qwen3.8-flash` 经 `/compatible-mode/v1/chat/completions` 解释菜品，每份菜单最多 2 次、每次 15 行（`backend/cj_api/lio_menu.py:39-52, 298-330`；模型 `backend/usage/cj_usage/menu_budget.py:30`）。
+1. 接入：服务端 HTTPS → `dashscope.aliyuncs.com`。两步：①`qwen-vl-ocr` 识别照片（复用 1.2 的 `DashScopeTranslation.recognize_image_layout`，即图片原位翻译的版面识别，返回每行文字和位置框，位置只用于在本地把价格配给菜名，#1691；计入翻译图片额度）；②`qwen3.8-flash` 经 `/compatible-mode/v1/chat/completions` 解释菜品，每份菜单最多 2 次、每次 15 行（`backend/cj_api/lio_menu.py:39-52, 298-330`；模型 `backend/usage/cj_usage/menu_budget.py:30`）。
 2. 触发：App「工具 → 点餐」拍照或从相册选图，路由 `/v1/tools/menu/explain`；香港中继 `deploy/hk/menu_relay.py`。
 3. 发出字段：
    - 第一步：**用户拍摄/相册菜单照片**（App 端已重编码为 ≤2048 px 的 JPEG、不带 EXIF/GPS，见 1.2；服务端转 data URI，`lio_menu.py:107-124`）；
@@ -210,7 +210,7 @@
 2. 触发：App「工具 → 路书」，路由 `/v1/tools/roadbook/places`（`lio_roadbook.py:39`）；香港中继 `deploy/hk/roadbook_relay.py:188-214`。
 3. 发出字段（发给模型）：只有 `name`（地点名，来自高德）、`opening`（高德营业时间）、`metro`（最近 ≤2 个地铁站名 + 距离米数）+ 固定系统提示（`lio_roadbook.py:255-258`）。`_facts` 明确剔除电话和评分（`lio_roadbook.py:222-253`）。模块文档串：「Nothing about the traveller is sent: only public place names and the city」（`lio_roadbook.py:9`）。用户输入原文：无（地点名由 App 从行程带来，但模型看到的是高德返回的名称）。位置：无坐标发给模型。标识：无。
 4. 鉴权：`Bearer CJ_MODEL_API_KEY`（`roadbook_relay.py:201`）。
-5. 缓存/记录：进程内 `MemoryRoadbookCache`（容量 5000，键 `v{PROMPT_VERSION}:poi:<高德POI>` 或 `name:<城市>:<中文名>`），注释称「public place content (no account data)… a Postgres table replaces it later」（`lio_roadbook.py:182-207`）；审计日志 `ROADBOOK_PLACE_UNAVAILABLE` 记 App 的 `request_id`、序号、语言、原因（`lio_roadbook.py:335-337`）；计量 `roadbook.1` 账本（元数据）。storage-registry：无条目。
+5. 缓存/记录：进程内 `MemoryRoadbookCache`（容量 5000，键 `v{PROMPT_VERSION}:poi:<高德POI>` 或 `name:<城市>:<中文名>`），注释称「public place content (no account data)… a Postgres table replaces it later」（`lio_roadbook.py:182-207`）。#1607 起 worker 开关 `CJ_ROADBOOK_PG_CACHE=1` 时改存 Postgres 表 `cj_roadbook_place_cache`（迁移 0064）：同样的键加提示词版本，值为地点内容，不存账号或请求信息；RLS 只许 runtime 在账号绑定连接里读和插入；保留 90 天（storage-registry `public_stores` 的 `roadbook-place-cache`）。开关默认关，仍用进程内缓存；审计日志 `ROADBOOK_PLACE_UNAVAILABLE` 记 App 的 `request_id`、序号、语言、原因（`lio_roadbook.py:335-337`）；计量 `roadbook.1` 账本（元数据）。storage-registry：进程内缓存无条目；Postgres 表见 `public_stores`。
 6. 代码依据：`backend/cj_api/lio_roadbook.py:1-12, 38-60, 134-207, 222-258, 343-470`；`deploy/hk/roadbook_relay.py:3-4, 30-38, 188-214`。
 7. 限制：名单 `ROADBOOK_INTERNAL_SUBJECTS`（须为 G2C@01–99 子集，`roadbook_relay.py:188-199`），未配置则停用；每日 60 地点 / 5 本，模型子上限 ¥300，80% 后仅用缓存（`roadbook_budget.py:23-29`）。授权：M4.md 条目 18。
 
@@ -277,7 +277,7 @@
 
 #### 2.8 城际火车（TRANSPORT.1 rail）
 
-- `/v3/direction/transit/integrated`（跨城），参数 `origin/destination` = 代码内置的**城市中心坐标**、`city/cityd` = 城市中文名、`date` = 用户选的出发日期、`time=08:00`（`backend/cj_api/lio_transport_rail.py:34-50`；城市表 `lio_transport.py:65-77`）。无用户位置、无标识。每人每天 30 次、总计 1500 次（`lio_transport.py` 文件头常量）。授权：M4.md 条目 12 ④。
+- `/v3/direction/transit/integrated`（跨城），参数 `origin/destination` = 代码内置的**城市中心坐标**、`city/cityd` = 城市中文名、`date` = 用户选的出发日期、`time` = 用户选的时段对应的固定值 08:00、13:00 或 18:00（#1657，不传为 08:00；`backend/cj_api/lio_transport_rail.py:34-50`；城市表 `lio_transport.py:68-80`）。无用户位置、无标识。每人每天 30 次、总计 1500 次（`lio_transport.py` 文件头常量）。授权：M4.md 条目 12 ④。
 
 ### 4. 和风天气 QWeather（项目专属主机 `*.qweatherapi.com`）
 

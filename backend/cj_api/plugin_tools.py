@@ -126,4 +126,7 @@ def register_plugin(app, path, model, operation, *, enabled, checker, internal, 
             status, body = 400, {'error': 'invalid_request'}
         except PluginError as error:
             status, body = error.status, {'error': error.code}
+            if status == 429:
+                # #2536: lets the HK access log tell the daily quota (quota_exceeded) from an upstream limit.
+                request.state.access_limit = error.code
         return JSONResponse(body, status_code=status, headers={'Cache-Control': 'no-store'})

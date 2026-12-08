@@ -200,7 +200,7 @@ def test_lio_switches_are_optional_keys_of_both_api_and_worker_secret_files(tmp_
     through the container environment."""
     assert configuration.LIO_SWITCHES>={'CJ_LIO_ANSWER_LAYOUT','CJ_LIO_ANSWER_LAYOUT_SUBJECTS_JSON',
         'CJ_LIO_PLAN_DEGRADED_SAVE','CJ_LIO_TRIP_AUTOSAVE','CJ_LIO_TRIP_AUTOSAVE_SUBJECTS_JSON','CJ_LIO_ANSWER_RICH','CJ_LIO_MEMORY_CONSENT_REQUIRED',
-        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS'}
+        'CJ_LIO_PROMPT_V2','CJ_LIO_TARGETED_MAX','CJ_LIO_FACT_BLOCKS','CJ_LIO_ARRIVAL_BUTTON','CJ_LIO_SAFETY_LINES'}
     for role in ('api','worker'):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')
@@ -247,6 +247,38 @@ def test_model_supplier_keys_are_optional_worker_only_secret_fields(tmp_path):
                 configuration.load_secret_environment(role,root=tmp_path)
 
 
+def test_no_common_env_name_is_refused_by_the_api_or_worker_loader(tmp_path):
+    """#2466 follow-up: Hong Kong's common.env reaches both containers as an env_file, so a name it carries must never
+    be in a set the loader refuses when it is already in the environment. #2466 registered the CJ_LIO_SKIP_INTAKE
+    names in LIO_SWITCHES while common.env carried them, and the next image would not have started."""
+    common=configuration.COMMON_ENV_NAMES
+    assert {'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_PERF_STREAM','CJ_HOT_SWITCHES',
+            'CJ_BETA_DB_TARGET','CJ_LOCAL_NEEDS_PROFILE'}<=common
+    refused_anywhere=(configuration.LIO_SWITCHES|configuration.MODEL_SUPPLIER_KEYS|configuration.FORMAL_SIGNIN_API
+                      |configuration.FORMAL_SIGNIN_WORKER|configuration.ASSEMBLY_CLEANUP)
+    assert not common&refused_anywhere
+    # Every role, not only api and worker: the operator containers (migrate, recovery, rehearsal, backup) also get
+    # --env-file common.env.
+    assert set(configuration.SECRET_FILES)=={'api','worker','migrate','recovery','rehearsal','backup'}
+    for role,files in configuration.SECRET_FILES.items():
+        root=tmp_path/role;root.mkdir()
+        for file,names in files.items():
+            assert not common&set(names)
+            path=root/(file+'.env');path.write_text(''.join(name+'=fixture-only\n'for name in sorted(names)));path.chmod(0o600)
+        # Every common.env name present at once, as the container sees it: start-up still works.
+        with patch.dict(os.environ,{name:'from-common-env' for name in common},clear=True):
+            configuration.load_secret_environment(role,root=root)
+        # The check is real: one of the role's own secret names in the environment is still refused.
+        with patch.dict(os.environ,{sorted(next(iter(files.values())))[0]:'leak'},clear=True),\
+                pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
+            configuration.load_secret_environment(role,root=root)
+        if role in ('api','worker'):
+            for name in ('CJ_LIO_FACT_BLOCKS','CJ_LIO_SAFETY_LINES'):
+                with patch.dict(os.environ,{name:'1'},clear=True),\
+                        pytest.raises(ValueError,match='persistent_container_secret_environment_refused'):
+                    configuration.load_secret_environment(role,root=root)
+
+
 def test_perf_switches_are_registered_per_reading_role_without_breaking_common_env(tmp_path):
     """#2210: performance switch names are optional keys of the role that reads them; absent stays the default;
     a name registered for the other role or not registered at all is still refused; and a leftover common.env
@@ -254,12 +286,14 @@ def test_perf_switches_are_registered_per_reading_role_without_breaking_common_e
     api,worker=configuration.PERF_SWITCHES_API,configuration.PERF_SWITCHES_WORKER
     assert api=={'CJ_LIO_TIMELINE_STATUS','CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE','CJ_API_PROCESSES',
                  'CJ_LIO_READ_LEASE','CJ_LIO_MEMORY_PREFILTER','CJ_BETA_DB_POOL_XLARGE','CJ_LIO_USER_MAX_PENDING',
-                 'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER','CJ_MESSAGE_DELIVERY_NOTIFY'}
+                 'CJ_API_MAX_INFLIGHT','CJ_API_ADMIT_WAIT_MS','CJ_API_BUSY_RETRY_AFTER','CJ_MESSAGE_DELIVERY_NOTIFY',
+                 'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'}
     assert worker=={'CJ_LIO_PERF_STREAM','CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
                     'CJ_CACHE_MIGRATION_VERSIONS','CJ_BETA_DB_POOL_SIZE','CJ_BETA_DB_POOL_LARGE',
                     'CJ_WORKER_IDLE_BACKOFF_SECONDS','CJ_WORKER_CONCURRENCY_LARGE','CJ_BETA_DB_POOL_SIZE_WORKER','CJ_BETA_DB_POOL_XLARGE',
                     'CJ_EXTERNAL_GUARD','CJ_EXTERNAL_CACHE','CJ_GUARD_AMAP_RATE','CJ_GUARD_AMAP_BURST','CJ_GUARD_AMAP_FAILURES',
-                    'CJ_GUARD_AMAP_OPEN_SECONDS','CJ_WORKER_DELIVERY_NOTIFY'}
+                    'CJ_GUARD_AMAP_OPEN_SECONDS','CJ_WORKER_DELIVERY_NOTIFY',
+                    'CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON','CJ_LIO_SKIP_INTAKE_LATER'}
     for role,mine,other in (('api',api,worker-api),('worker',worker,api-worker)):
         base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES[role][role]))
         path=tmp_path/(role+'.env')

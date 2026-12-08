@@ -2,7 +2,8 @@
 
 The worker owns the AMap key and the HK cash journal (M4 entry 12 item 4: `amap-transit.1`, route kind,
 separately counted, 30 a day per account, 1500 in all). The API's TransportService reaches it through
-`TransitRelayClient.trains(token, request_id, origin_id, destination_id, day)` with the caller's own bearer.
+`TransitRelayClient.trains(token, request_id, origin_id, destination_id, day, period)` with the caller's own bearer.
+A morning search (#1657 default) sends only the four original fields, which every earlier worker accepts.
 """
 
 from contextlib import contextmanager, ExitStack
@@ -22,6 +23,7 @@ import psycopg
 from cj_api.composition import CompositionUnavailable
 from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.local_app import scope_for
+from cj_api.lio_transport import DEFAULT_PERIOD
 from cj_api.lio_transport_rail import TransitRailService, transit_provider
 from cj_api.plugin_tools import PluginError, _authorize
 from cj_strict_json import reject_duplicates
@@ -41,6 +43,7 @@ MAX_RESPONSE = 128 * 1024
 RELAY_TIMEOUT = 20
 RESPONSE_STATUS = {200, 400, 401, 403, 409, 413, 429, 502, 503, 504}
 FIELDS = {'request_id', 'origin_id', 'destination_id', 'day'}
+PERIOD = 'depart_period'
 
 
 def transit_request(token, raw, *, path=SOCKET):
@@ -67,9 +70,11 @@ class TransitRelayClient:
     def __init__(self, send=transit_request):
         self.send = send
 
-    def trains(self, token, request_id, origin_id, destination_id, day):
-        raw = json.dumps(dict(request_id=request_id, origin_id=origin_id, destination_id=destination_id, day=day),
-                         separators=(',', ':')).encode()
+    def trains(self, token, request_id, origin_id, destination_id, day, period=DEFAULT_PERIOD):
+        document = dict(request_id=request_id, origin_id=origin_id, destination_id=destination_id, day=day)
+        if period != DEFAULT_PERIOD:
+            document[PERIOD] = period
+        raw = json.dumps(document, separators=(',', ':')).encode()
         status, body = self.send(token, raw)
         if status != 200:
             code = body.get('error')
@@ -108,10 +113,12 @@ def _dispatch(incoming, service, checker, roster, disabled):
         document = json.loads(raw, object_pairs_hook=reject_duplicates(ValueError, 'duplicate transit field'))
     except (ValueError, RecursionError):
         raise PluginError(400, 'invalid_request') from None
-    if type(document) is not dict or set(document) != FIELDS or any(type(document[k]) is not str for k in FIELDS):
+    if (type(document) is not dict or set(document) - {PERIOD} != FIELDS
+            or any(type(value) is not str for value in document.values())):
         raise PluginError(400, 'invalid_request')
     items = service.trains(scope_for(*owner), document['request_id'], document['origin_id'],
-                           document['destination_id'], document['day'], authorize)
+                           document['destination_id'], document['day'], authorize,
+                           period=document.get(PERIOD, DEFAULT_PERIOD))
     return dict(items=items)
 
 

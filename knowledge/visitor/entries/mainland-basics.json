@@ -16,8 +16,8 @@
     "source_urls": [
       "https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.rail-passport",
@@ -36,8 +36,8 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.transport-tickets",
@@ -56,8 +56,8 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.passport-sim",
@@ -116,8 +116,8 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.currency-exchange",
@@ -136,8 +136,8 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.ride-hailing",
@@ -156,8 +156,8 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.rail-change-refund",
@@ -176,8 +176,8 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.passport-loss",
@@ -196,8 +196,8 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   },
   {
     "id": "visitor.mainland.mobile-data",
@@ -216,7 +216,7 @@
     "source_urls": [
       "https://english.www.gov.cn/2025special/bizexpatsinchina2025"
     ],
-    "checked_on": "2026-11-26",
-    "expires_on": "2026-12-26"
+    "checked_on": "2026-12-07",
+    "expires_on": "2027-01-06"
   }
 ]

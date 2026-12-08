@@ -219,7 +219,10 @@ public struct LioSavedMemoryView: View {
                     .accessibilityAddTraits(.isHeader)
                 ForEach(examples.indices, id: \.self) { index in
                     Text(verbatim: "“\(examples[index])”")
-                        .font(LioTheme.display(.body))
+                        // #2441: as in #1869, SwiftUI sizes a Chinese line from the serif (Latin) font, shorter than the
+                        // glyphs need, and the iOS 18 audit reports the example as clipped. PingFang carries the CJK line
+                        // metrics; the serif face has no CJK glyphs, so the characters look the same. Same body size.
+                        .font(language == .chinese ? Font.custom("PingFangSC-Regular", size: 17, relativeTo: .body) : LioTheme.display(.body))
                         .padding(LioTheme.Spacing.sm)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .background(LioTheme.surfaceSunken, in: RoundedRectangle(cornerRadius: LioTheme.Radius.small))
@@ -241,6 +244,9 @@ public struct LioSavedMemoryView: View {
         .padding(LioTheme.Spacing.md)
         .background(LioTheme.surface, in: shape)
         .overlay { shape.stroke(LioTheme.hairline, lineWidth: 1).allowsHitTesting(false) }
+        // #2441: without `.contain` the card's identifier replaced every child's, so the examples and the usage note
+        // could not be found by their own identifiers.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("lio.memory.empty")
     }
 

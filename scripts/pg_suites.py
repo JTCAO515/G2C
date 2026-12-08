@@ -947,6 +947,24 @@ def group_formal_signin():
 GROUPS.update(formal_signin=group_formal_signin)
 
 
+def group_memory_sensitive_count():
+    # #2067: HK read-only count of health/religion memory items (counts only, READ ONLY, refuses an RLS-hidden role).
+    return _fresh_runtime_check('memory_sensitive_count',55891,'cj2067_count',
+        f'/tmp/cj2067-count-{os.getpid()}','backend/cj_api/tests/memory_sensitive_count_pg.py')
+
+
+GROUPS.update(memory_sensitive_count=group_memory_sensitive_count)
+
+
+def group_roadbook_cache():
+    # #1607: 0064 public place cache: runtime/cleanup boundary, PgRoadbookCache via LocalDatabase, retention, down.
+    return _fresh_runtime_check('roadbook_cache',55892,'cj1607_roadbook',
+        f'/tmp/cj1607-roadbook-{os.getpid()}','backend/cj_api/tests/roadbook_cache_pg.py')
+
+
+GROUPS.update(roadbook_cache=group_roadbook_cache)
+
+
 # CI minutes per group: median of ci runs 45380910374, 45390074551 and 45418513962 on
 # 2026-11-24 (ubuntu-latest, eatmydata; the last one with two lanes per runner). Groups under 0.2
 # minutes are left to DEFAULT_MINUTES. Used only to balance --shard; every group still runs on

@@ -63,17 +63,17 @@ struct LioAttractionReminderTests {
     }
 
     @Test func reminderThatWouldFireAfterTheRuleIsDueForReviewIsNotSet() {
-        // Checked 2026-11-25, due for review 30 days later; a February visit would remind in late January.
+        // Checked 2026-12-07, due for review 30 days later; a February visit would remind in late January.
         let palace = rule("beijing.palace-museum")
-        #expect(LioAttractionReminder.plan(for: palace, visit: beijing(2027, 2, 1), now: beijing(2026, 11, 25, 9)) == .stale)
-        #expect(LioAttractionReminder.request(for: palace, visit: beijing(2027, 2, 1), now: beijing(2026, 11, 25, 9),
+        #expect(LioAttractionReminder.plan(for: palace, visit: beijing(2027, 2, 1), now: beijing(2026, 12, 7, 9)) == .stale)
+        #expect(LioAttractionReminder.request(for: palace, visit: beijing(2027, 2, 1), now: beijing(2026, 12, 7, 9),
                                               language: .chinese, scope: scope) == nil)
     }
 
     @Test func firstDayReminderAfterTheReviewDateIsNotSetEither() {
         // Mao Memorial Hall: window only, no release time; a January visit would remind after the review date.
         #expect(LioAttractionReminder.plan(for: rule("beijing.mao-mausoleum"),
-                                           visit: beijing(2027, 1, 10), now: beijing(2026, 11, 25)) == .stale)
+                                           visit: beijing(2027, 1, 20), now: beijing(2026, 12, 7)) == .stale)
     }
 
     @Test func inTheTenMinutesBeforeReleaseItSaysTicketsOpenSoonNotAlreadyOpen() {

@@ -126,6 +126,11 @@ class BoundedJWKSProvider:
                 with self._lock:
                     if self._inflight is request: self._inflight = None
 
+    def has_fresh_keys(self) -> bool:
+        """True while a key set fetched inside its TTL is held (an expired set does not count)."""
+        with self._lock:
+            return bool(self._cache) and self._now() < self._expires_at
+
     def cancel_refresh(self):
         with self._lock:
             if self._inflight is not None: self._inflight.cancelled.set()

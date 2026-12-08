@@ -231,13 +231,20 @@ private struct DemoInviteView: View {
     let shell: ShellState
     let accounts: DevelopmentAccountHost
     @State private var triedRestore = false
+    /// Formal sign-in (#1883): only when the build says G2CFormalSignInEnabled = YES.
+    @State private var formal = FormalSignInHolder()
     private var language: ShellLanguage { shell.language }
 
     var body: some View {
         LioInvitationView(language: language.lio, isBusy: accounts.state == .checking, notice: notice,
-                          onInvite: signIn, onRestore: restore) {
+                          onInvite: signIn, onRestore: restore, formal: formalActions) {
             LioLanguagePicker(shell: shell)
         }
+    }
+
+    private var formalActions: LioFormalSignInActions? {
+        guard LioFormalSignInFeature.enabledInBuild else { return nil }
+        return formal.client(accounts: accounts, shell: shell).actions
     }
 
     private func signIn(_ code: String) {
@@ -265,6 +272,19 @@ private struct DemoInviteView: View {
             language.text("Enter an invitation code to sign in.", "请输入邀请码登录。")
         case .paused, .signedOut, .signedIn: nil
         }
+    }
+}
+/// Keeps one formal sign-in client per sign-in screen (it holds the Apple sheet and the Google web session while
+/// they are up). A plain reference, so creating it lazily never writes view state during a body update.
+@MainActor
+private final class FormalSignInHolder {
+    private var made: AccountSignInClient?
+
+    func client(accounts: DevelopmentAccountHost, shell: ShellState) -> AccountSignInClient {
+        if let made { return made }
+        let client = AccountSignInClient(accounts: accounts) { [weak shell] in shell?.language.lio ?? .english }
+        made = client
+        return client
     }
 }
 #endif

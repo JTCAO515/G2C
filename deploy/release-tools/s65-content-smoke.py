@@ -1,6 +1,9 @@
 """Step-65 content smoke (2026-12-07, from s63-tripfacts-smoke.py; same login, gate and runner): @88 only.
 
 idle5: five fresh questions, each after the previous one settles plus 12 s idle; prints status and answer_chars.
+idle5b: idle5 again under another name (same questions, same gaps), for a second baseline on an R whose idle5 is used
+  (12-07: after the step-15 cutover only -74 matches the running source, and its idle5 ran before #2239's switches).
+one1: one fresh question (the idle5 payment question); PASS when it completes with an answer (a short read-back).
 badaling: the C7 content-A Badaling question in Chinese and English; host-side keyword verdict and matched keys only.
 badaling_city: the same question naming Beijing (the city-less wording repeats a failing lookup until step 16); verdict
   from the Beijing visitor entry: passport and on-site required, Changcheng Neiwai and booking noted, the
@@ -76,13 +79,13 @@ IDLE=(
     ('exchange','在哪里可以换人民币？'),
     ('internet','在中国手机怎么上网？'),
 )
-def idle5():
+def idle5(label='idle5',questions=IDLE):
     bad=0
-    for tag,text in IDLE:
+    for tag,text in questions:
         status,answer=ask(text,'zh')
         bad+=status!='completed' or not answer
-        print(json.dumps(dict(kind='idle5_'+tag,status=status,answer_chars=len(answer))),flush=True)
-    print(json.dumps(dict(kind='idle5',status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
+        print(json.dumps(dict(kind=label+'_'+tag,status=status,answer_chars=len(answer))),flush=True)
+    print(json.dumps(dict(kind=label,status='PASS' if not bad else 'FAIL',failed=bad)),flush=True)
     if bad:raise SystemExit(3)
 
 def judge(kind,answer,status,required,forbidden,noted=()):
@@ -160,6 +163,7 @@ def fact_palace():
 
 try:
     dict(idle5=idle5,badaling=badaling,metro=metro,fact_palace=fact_palace,
+         idle5b=lambda:idle5('idle5b'),one1=lambda:idle5('one1',IDLE[:1]),
          **{'badaling_city':lambda:badaling(BADALING_CITY,'badaling_city',BADALING_CITY_REQUIRED,BADALING_CITY_NOTED,
                                          BADALING_CITY_FORBIDDEN)})[packet['feature']]()
 except SmokeResult as error:
@@ -171,7 +175,7 @@ except (AssertionError,AttributeError,KeyError,TypeError,ValueError) as error:
 """
 
 # idle5 needs five settled answers plus 12 s gaps; the deployment smoke window allows up to 30 minutes.
-MINUTES={'idle5':14,'badaling':9,'badaling_city':9,'metro':9,'fact_palace':9}
+MINUTES={'idle5':14,'idle5b':14,'one1':9,'badaling':9,'badaling_city':9,'metro':9,'fact_palace':9}
 # The Chengdu metro rule takes effect at 2026-12-10 00:00 Beijing time; earlier answers cannot show it.
 METRO_FROM=datetime(2026,12,10,tzinfo=timezone(timedelta(hours=8)))
 

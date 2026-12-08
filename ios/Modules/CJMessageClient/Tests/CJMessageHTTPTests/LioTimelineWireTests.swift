@@ -151,6 +151,19 @@ struct LioTimelineWireTests {
         #expect(message.followups[1].parameters == ["destination": "故宫博物院", "lat": "39.918058", "lng": "116.397026"])
     }
 
+    @Test func anArrivalButtonDecodesLikeAnyOtherTool() throws {
+        // #1595: the tool is a plain string, so a button this App has no page for still decodes; the page decides
+        // whether it opens. Builds 58 to 60 read the same way (`tool: String`, followups under `try?`).
+        let arrival = """
+            ,"layout":"split","followups":{"version":"LIO-answer-followups.1","actions":[
+            {"tool":"taxi","parameters":{},"label":"打车"},{"tool":"arrival","parameters":{},"label":"打开落地模式"}]}
+            """
+        let page = try LioTimelineWire.decodePage(v2Page(v2Row(extra: arrival)), for: conversation, version: .v2)
+        let message = try #require(page.messages.first)
+        #expect(message.answer == "One.\n\nTwo." && message.followups.map(\.tool) == ["taxi", "arrival"])
+        #expect(message.followups[1].parameters.isEmpty && message.followups[1].label == "打开落地模式")
+    }
+
     @Test func buttonsOnlyAppearOnACompletedSplitRow() throws {
         let answering = try LioTimelineWire.decodePage(v2Page(v2Row(status: "answering", extra: buttons)), for: conversation, version: .v2)
         #expect(answering.messages[0].layout == .split && answering.messages[0].followups.isEmpty)

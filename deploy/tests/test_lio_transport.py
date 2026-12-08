@@ -78,9 +78,11 @@ class FakeRail:
     def __init__(self, outcome=None):
         self.outcome = TRAINS if outcome is None else outcome
         self.calls = []
+        self.periods = []
 
-    def trains(self, token, request_id, origin, destination, day):
+    def trains(self, token, request_id, origin, destination, day, period='morning'):
         self.calls.append((token, request_id, origin, destination, day))
+        self.periods.append(period)
         if isinstance(self.outcome, Exception):
             raise self.outcome
         return self.outcome
@@ -148,6 +150,8 @@ def test_closed_by_default_and_internal_testers_only(tmp_path):
     dict(origin='hongkong'), dict(destination='shanghai'), dict(date='2026-11-24'), dict(date='2027-02-01'),
     dict(date='2026-12-3'), dict(modes=[]), dict(modes=['rail', 'rail']), dict(modes=['bus']),
     dict(locale='en'), dict(version='TRANSPORT.2'),
+    dict(depart_period='night'), dict(depart_period=''), dict(depart_period='Morning'), dict(depart_period='13:00'),
+    dict(depart_period=None), dict(depart_period=1), dict(depart_period=['morning']),
 ])
 def test_invalid_requests_never_reach_providers(tmp_path, change):
     rail = FakeRail()
@@ -173,6 +177,23 @@ def test_rail_goes_through_the_worker_relay_with_the_callers_own_bearer(tmp_path
     assert [(link['provider'], link['url']) for link in body['links']] == [
         ('12306', 'https://www.12306.cn/en/index.html'),
         ('trip.com', 'https://www.trip.com/trains/china/route/shanghai-to-beijing/')]
+
+
+@pytest.mark.parametrize('period', [None, 'morning', 'midday', 'evening'])
+def test_depart_period_defaults_to_morning_reaches_the_worker_and_is_echoed(tmp_path, period):
+    # #1657: optional, morning by default; only the train search uses it, flights and links stay as they were.
+    rail = FakeRail()
+    body = dict(BODY, modes=['rail', 'flight']) if period is None else dict(BODY, depart_period=period)
+    with make_client(tmp_path, rail=rail, flights=flight_reply(DEFAULT_FLIGHTS)) as client:
+        response = client.post(ROUTE, json=body, headers=HEADERS)
+        baseline = client.post(ROUTE, json=dict(BODY, modes=['rail', 'flight']), headers=HEADERS)
+    assert response.status_code == 200 and baseline.status_code == 200
+    expected = period or 'morning'
+    assert rail.periods == [expected, 'morning']
+    reply, original = response.json(), baseline.json()
+    assert reply['depart_period'] == expected and original['depart_period'] == 'morning'
+    assert {key: value for key, value in reply.items() if key != 'depart_period'} == {
+        key: value for key, value in original.items() if key != 'depart_period'}
 
 
 def test_non_rail_segments_with_an_empty_railway_object_are_skipped():

@@ -53,7 +53,7 @@
 | 8 batch smoke | `s-build53-batch-smoke.py $R` | 窗口剩余不到 145 秒时，改用 `s-build53-batch-smoke-late.py`。 |
 | 9 drain | `s-build52-drain.py $R drain $S <新镜像 ID>` | |
 | 10 quick-restore | `s-build52-quick-restore.py $R` | |
-| 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
+| 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | 每项最后一行 `status` 为 `PASS` 才算通过。**`QUOTA`（退出码 3）= 未验证，不能当 PASS**（#2536）：只在打车搜索或 link 返回 `429 {"error":"quota_exceeded"}` 时出现，说明 @88 这个账号当天（上海日）的打车次数已用完（每项每天 50 次；taxi 加 english 每轮用 5 次搜索、1 次 link）。执行记录里要写明「该项未验证」，等 00:00 Asia/Shanghai 配额重置后补跑这一项，补跑结果 PASS 才算完成；如果补跑不了（run 号或窗口限制），就在下一次发布里补，补上之前一直算未验证。其他 429、5xx 和结构错误仍然是 `FAIL`，按冒烟失败处理。执行单里每次都要写上这一条。 |
 | 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` | 接在 s55 后面。期望最后一行 `{"kind":"plan3","status":"PASS","trip_saved":true,"trip_read":true}`：@88 在日历路由规划北京 2 天，时间线报告已存入行程，再用 `GET /v3/lio/trip` 独立读回同一个行程（`trip_readback` 行只有版本、是否同一行程、天数）。FAIL 按冒烟失败处理；结果原样贴进本次发布记录。 |
 
 ### 第 5b 步细则（host-files.py，#2243）
@@ -70,10 +70,63 @@
 - **restore**：只在每个文件仍是 apply 写入的版本、且备份副本 sha256 等于原文件时才动手，否则什么都不写。apply 新建的文件移进备份目录，不删除。报告同样带 `needs`，按上面的办法执行（compose 改回后要 `compose up` 才生效）。发布回滚时一起跑。
 - **apply 报 FAIL**：工具已把动过的文件放回原样，报告里 `restored` 是放回的，`not_restored` 是没放回的。`not_restored` 里的文件按备份目录 `manifest.json` 手工放回：内容用备份副本，权限、属主照 manifest，读回 sha256 等于 `from`；新建的文件移走。restore 报 FAIL 时同样看 `not_restored`；这时报告里没有 `needs`，已放回的文件照上面的生效方式逐项处理（compose 放回后要 `compose up`）。**Caddyfile 在 `not_restored` 里，或 apply、restore 被中途打断时**，先不要 reload 或重启 caddy（磁盘上的文件可能是空的或半截），按备份放回、读回 sha256 后再处理。处理完先跑一次 `diff` 确认状态，再报总控。
 
-第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。`s60-lio-smoke.py $R status lio-dialogue-<另一个账号的会话 id>`（#2230，CJ_LIO_TIMELINE_STATUS=1 时）用 @88 的冒烟凭据跑 `deploy/hk/lio_status_smoke.py` 的带登录三项：自己的会话 200 且字段正好、别人的会话 400、连发 80 次出现 429 quota；约 85 次只读 GET，不发消息，接在第 12 步后（@88 要先有会话）。会话 id 在本机是命令行参数，到香港只经 stdin，不进输出和证据文件；要用另一个真实账号已有的会话 id（不存在的 id 也会得到 400，验证不到「别人的会话」）。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
-第十五步起另有 `s65-content-smoke.py $R idle5|badaling|badaling_city|metro`（@88；idle5 发 5 条基线、每条回答完再空闲 12 秒；badaling_city 是带「北京 / Beijing」的同一问法，不带城市的问法在第十六步修好前会重复查询失败；它按北京访客条目判定，必需护照、现场两项（现场含 on-site / onsite / in person / ticket office 等写法，不要求 badaling.cn），「长城内外」和预约 / 订票只记录不判定，出现「不能用护照」一类否定判 FAIL，条目 12-21 失效；badaling、badaling_city、metro 只在主机上做关键词判定，只输出命中项；metro 在 2026-12-10 00:00 北京时间前直接拒绝），依赖同 s63。`fact_palace`（#2435，s-step66 附节 F）中英各问一次「故宫要不要预约」：回答正文或该行 sources 的 URL 里有 `ticket.dpm.org.cn` 判 PASS，只输出 `in_answer`、`in_sources` 两个布尔和 sources 条数；它是 `CJ_LIO_FACT_BLOCKS=1` 的读回，开关关着时预期 FAIL。
+第 12 步之后按需跑其余 @88 冒烟：`s60-lio-smoke.py $R plan3plain|plan2d|lio|ask`、`s63-tripfacts-smoke.py $R facts`（只在 CJ_LIO_TRIP_FACTS 打开时）。它们和 s55 一样依赖 batch 与 quick-restore 的结果文件，必须串在后面。`plan3plain` 复用 plan3，同样要求读回通过。`s60-lio-smoke.py $R status lio-dialogue-<另一个账号的会话 id>`（#2230，CJ_LIO_TIMELINE_STATUS=1 时）用 @88 的冒烟凭据跑 `deploy/hk/lio_status_smoke.py` 的带登录三项：自己的会话 200 且字段正好、别人的会话 400、连发 80 次出现 429 quota；约 85 次只读 GET，不发消息，接在第 12 步后。注意：单跑 `status` 时 own_explicit 读的是 @88 的**默认**会话，而每次冒烟都开新会话，默认会话一直是空的（契约规定返回 null），所以 own_explicit 会以「no conversation yet」失败（12-08 第十六步就是这样；跑过 `richpre` 之后默认会话有了一行，own_explicit 就会通过）。要验证 own_explicit，改跑 `s60-lio-smoke.py $R plan3status lio-dialogue-<同上>`（#2230）：先跑一遍 plan3（同样要求读回通过），再在同一次登录里用它刚规划的会话做状态检查，多出一行 `own_planned`；只有「默认会话为空」这一项失败可以由 own_planned 代替，其他任何一项失败都判 FAIL。代价是多一次规划（模型和高德各一次规划的量）。会话 id 在本机是命令行参数，到香港只经 stdin，不进输出和证据文件；要用另一个真实账号已有的会话 id（不存在的 id 也会得到 400，验证不到「别人的会话」）。第 12 步只适用于 L 发布：s60 要求 `$R` 是本次 L 发布的 `b-smoke-20261118-NN`，并且 forward-gate、batch-chat-verdict、smoke-restore 都已产生；schema 升级（step 程序）发布不产生这些文件，规划冒烟按该次执行单另行安排，不要拿旧 run 号凑数。
 
-`s-worker-flag.sh`：worker.env 开关的唯一写入工具（12-18、12-19、12-20、12-21 各步共用；用法、顺序和 `lab-off` 见文件头注释）。从本机经 ssh 在香港执行，只重建 worker，失败时自动写回原文件并再重建；`rollback-check` 只读，回滚到第十六步之前的镜像前必须退出 0。
+v2 与日历路由的判定口径（#2510，12-08 定）：App 正式组装和 Demo 走 v2（`/v2/lio/messages`）。61 不切日历路由，切换另见 #2513。
+- **行程保存的主判是 `plan3` 和 `plan3plain`**，它们走日历路由（v3）。
+- **`plan2d`**：v2 上带日期、按天列景点的规划。
+  - 能不能存出行程，取决于 `CJ_LIO_FIXED_PARTIAL_SAVE_SUBJECTS_JSON`。S17 发布后的 0b 起，香港这个值是 `all`，对所有账号生效，所以 `trip_save` 要判：PASS 要求行程已存出，并且能从 `/v2/lio/trip` 读回同一个行程。
+  - 名单退回成具体账号时，只有名单内的账号能 PASS（@88 在名单里）。
+  - `sights` 只记录三个景点有几个出现在卡上，不判定。
+- **`lio`**：v2 上没写日期的规划。按设计走讨论回复，不保存行程。所以最后一行 `trip_saved=false`、`status=FAIL`、exit 3 都是预期结果，不算冒烟失败。只看 `followup_question` 行：`status=completed`，并且 actions 或 chips 不为空。App 切到日历路由（#2513）之后，再把 App 实际走的路由设为主判。
+- `s65-content-smoke.py` 没有规划模式，不受这一条影响。
+
+s-step68 第 2 步（api 开 `CJ_LIO_ANSWER_RICH=on` 并 unset `CJ_LIO_TRIP_AUTOSAVE`）的功能读回分两次跑，都不带参数、用同一个 `$R`：
+- **开关之前**跑 `s60-lio-smoke.py $R richpre`：不带 accepts、不带 conversation_id 读 @88 的 v2 时间线（默认会话），只留原始字节的 sha256 和长度（`rich_pre` 行），正文不进输出和证据文件。默认会话为空时（每次冒烟都开新会话，所以通常是空的），先往默认会话发一条普通问题（两个会话字段都不写），等它答完再读；代价是一次普通回答。要求每一行都已结束（completed 或 failed）。
+- **开关之后**（脚本 ok、进程读到 RICH=on、AUTOSAVE=null 之后）跑 `s60-lio-smoke.py $R richpost`：从这个 `$R` 最后一次 richpre（`richpre`，重跑过就是编号最大的 `richpreN`）的证据文件取 sha256 和长度（那次没有 PASS 就在登录前拒绝，见下面重跑一条），再用同样的请求读一次，逐字节相同才 PASS（`rich_post` 行 `same_bytes`）。不发消息。
+- 两次都检查：`accepts=LIO-answer-rich.1` 返回 200；`LIO-answer-rich.2`、逗号列表、重复的 accepts 参数都返回 400（`rich_accepts` 行列出 4 个状态码）；rich.1 那一页任何深度都没有 `trip_receipt` 键（`rich_receipt` 行，`rows_with_rich` 只是参考：开关后带 `rich` 的行数）。RICH 关着时 rich.1 也返回 200（读起来和 followups.1 一样），所以 pre 也必须全过。
+- pre 在读到之后等 15 秒再读一次，两次字节相同才 PASS（`stable`）：回答刚结束时记忆任务可能还在写这一行的 `memory`。`rows_with_memory` 是带 `memory` 的行数，只供判断失败原因。
+- 每个证据文件名只能用一次。某次失败（网络抖动、503、429 等）要重跑同一阶段时，用同一个 `$R` 跑 `richpre2`…`richpre5` 或 `richpost2`…`richpost5`（例如 `s60-lio-smoke.py $R richpost2`）。post 只认这个 `$R` 编号最大的那次 pre，它必须是 PASS，并且有输出（那次 ssh 断掉没留下输出时 post 拒绝，不回落到更早的 pre）；开关之后不能再补 pre，这个 `$R` 已经跑过任何一次 richpost 时 richpre 在登录前就拒绝。post 因记忆在 15 秒之后才写入而字节不同（`rows_with_memory` 变了）时，按执行单撤回该步。
+- **s-step68 第 3 步之后**（worker 读到 `CJ_LIO_PLAN_MEMORY=on`）跑 `s60-lio-smoke.py $R memplan`，这是 M-5 的行为抽查，用的是 @88。
+  - 怎么跑：先读 `/v2/memories`。@88 已有表示慢节奏的 active `travel.pace` 记忆时只读，不改；没有就手动写入一条「我喜欢慢节奏的旅行」。然后在 v2 问一次「帮我规划北京两天」。v2 上没写日期的规划走讨论回复，按设计不保存。最后把刚才写入的那条暂停。
+  - 输出两行：`memplan_state` 写 @88 记忆的变化；`memplan` 写 PASS 条件。
+  - `seat_memory` 的取值：`unchanged`；`added_then_paused`；`not_added`；`added_not_paused`，表示暂停被拒，这一条还是 active，要人工暂停；`unknown_check_by_hand`，表示时间不够、没能读回，要人工核对。
+  - 规划等到超时后，清理仍会尝试暂停，只要还剩一次短请求的时间。
+  - 写入的那条只暂停、不删除，因为香港的删除操作要先经批准。每跑一次、写入一次，@88 上就多一条 disabled 的节奏记忆。
+  - PASS 条件：completed、未保存行程、回复里提到节奏。只输出计数和布尔值。
+  - 不写任何健康或宗教类记忆。只有 @88 原本就有这类 active 记忆时，才检查回复。检查用的是服务端的整条敏感词规则，不只是已有的那几条，所以回复里出现「礼拜天」这类词也会判 FAIL。@88 没有这类记忆时，`sensitive_absent` 记 `not_applicable`。
+  - `mentions_pace` 是关键词匹配。普通规划回答里也常见「轻松」「慢慢」这类词，所以它只能说明回复没有和偏好相反，不能证明用了记忆。
+  - 这是抽查，模型不一定说出依据；FAIL 记进 #2010，不触发撤回。
+  - @88 原本已有别的节奏偏好时，不覆盖，直接 FAIL。
+- **s-step68 第 4 步**（worker 读到 `CJ_LIO_MEMORY_USED=on`，镜像含 #2521）跑 `s60-lio-smoke.py $R memused`。它既是开关的读回，也是 M-3 的行为抽查。只用 @88，只跑一次。
+  - 依赖的开关（都要读到要求值）：
+    - worker：`CJ_LIO_MEMORY_USED=on`（本步打开）、`CJ_LIO_PLAN_MEMORY=on`（第 3 步，规划回复只在它打开时写 used）、`CJ_LIO_MEMORY_GUARD=on`；
+    - api：`CJ_LIO_ANSWER_RICH=on`（第 2 步，关着时 rich.1 读起来和 followups.1 一样，没有 used）；
+    - `CJ_LIO_MEMORY_CONSENT_REQUIRED` 打开时，@88 的记忆同意必须是 granted。
+  - 前提：@88 在 api 的 `title_scopes` 里，也就是同时在 `CJ_BETA_DEMO_SUBJECTS_JSON` 和 typed 记忆策略的 profiles 里（#2519）。不在的话，标题恒为空，读回一定不过。
+  - 怎么跑：
+    1. 先读 `/v2/memories`。
+    2. @88 有可用的 active 节奏记忆（`travel.pace`，不是健康或宗教类）就直接用；只认节奏槽，因为 worker 只把香港策略选定槽位的记忆交给模型，M-5 读的就是节奏。没有的话，把以前 memplan 留下、已暂停的那条 `s68-memplan-*` 节奏记忆恢复成 active；连这条也没有，就像 memplan 那样写入一条「我喜欢慢节奏的旅行」。节奏槽里已有一条健康或宗教类的 active 记忆时，什么都不动，直接 FAIL。
+    3. 在 v2 问一次「帮我规划北京两天」，用 `accepts=LIO-answer-rich.1` 读这一行，数 `rich.memory.used` 里有几个标题。
+    4. 暂停其中一条，优先暂停第 2 步恢复或写入的那条，然后重读同一行：这一条的标题应当消失，其余标题照旧。
+    5. 收尾：每条动过的记忆都改回跑之前的状态。原本 active 的恢复，第 2 步恢复的那条重新暂停，新写入的那条保持暂停。不删除任何记忆。
+  - 输出两行：
+    - `memused_state`：`seed` 是 none、resumed、created 或 slot_holds_another_pace；`target` 是 seed、existing 或 none；`seat_memory`。
+    - `memused`：只有计数和布尔值，不输出 id、标题、记忆原文或回答原文。
+  - `seat_memory` 的取值：
+    - `restored`：都回到了原状；
+    - `created_then_paused`：新写入的那条已暂停，@88 多一条 disabled 的节奏记忆，和 memplan 一样；
+    - `created_not_found`：写入请求被拒，或者应答丢失，读回时没看到这一条。它可能稍后才落库，所以要人工再读一次 @88 的记忆，看到 `s68-memused-*` 是 active 就把它暂停；
+    - `unchanged`；
+    - `not_restored`：有一条没改回去，要人工按 `memused_state` 处理，原本 active 的就恢复，其余的就暂停；
+    - `unknown_check_by_hand`：时间不够，没能读回，要人工核对。
+  - 常见情形是 @88 只有种子那一条，`used_before=1`。这时 `target_gone`、`used_after`、`others_kept` 只能说明标题不见了：暂停会让标题消失，标题因为别的原因整体消失（比如读同意状态失败）也会这样。所以这一条是抽查，不是「暂停生效」的证明。
+  - PASS 条件：completed；`used_before` ≥ 1；`target_gone=true`；`used_after = used_before − 1`；`others_kept=true`；`sensitive_in_used` 为 0 或 not_applicable（@88 原本没有健康或宗教类 active 记忆时是 not_applicable）；`seat_memory` 是 restored、created_then_paused 或 unchanged。
+  - 读回不过（`used_before=0`）时，先把两行原样记下，再按执行单撤回 USED，原因由 C2 查。可能的原因有四种：开关没生效；@88 的记忆同意不是 granted；节奏槽不在香港记忆策略的选定槽位里；RICH 没开。其他 FAIL 记进 #2001 和 #2010。
+- 默认会话这一页只有普通问答，`trip_receipt` 检查在这里是附带的；「回执读出已关闭」按执行单靠代码证明，`/v4/lio/trip-undos` 404、进程环境和 api 日志不在本模式里，照执行单另查。
+第十五步起另有 `s65-content-smoke.py $R idle5|idle5b|one1|badaling|badaling_city|metro|fact_palace`（@88；idle5 发 5 条基线、每条回答完再空闲 12 秒；idle5b 是同样的 5 条换个名字，供 idle5 已用过的 R 再测一次基线；one1 只发 idle5 的第一条（手机付款），完成且有回答即 PASS；badaling_city 是带「北京 / Beijing」的同一问法，不带城市的问法在第十六步修好前会重复查询失败；它按北京访客条目判定，必需护照、现场两项（现场含 on-site / onsite / in person / ticket office 等写法，不要求 badaling.cn），「长城内外」和预约 / 订票只记录不判定，出现「不能用护照」一类否定判 FAIL，条目 12-21 失效；badaling、badaling_city、metro 只在主机上做关键词判定，只输出命中项；metro 在 2026-12-10 00:00 北京时间前直接拒绝），依赖同 s63。`fact_palace`（#2435，s-step66 附节 F）中英各问一次「故宫要不要预约」：回答正文或该行 sources 的 URL 里有 `ticket.dpm.org.cn` 判 PASS，只输出 `in_answer`、`in_sources` 两个布尔和 sources 条数；它是 `CJ_LIO_FACT_BLOCKS=1` 的读回，开关关着时预期 FAIL。
+
+`s-worker-flag.sh`：worker.env 开关的唯一写入工具（12-18、12-19、12-20、12-21 各步共用；用法、顺序和 `lab-off` 见文件头注释）。从本机经 ssh 在香港执行，只重建 worker，失败时自动写回原文件并再重建；`rollback-check` 只读，任何镜像回滚或 quick-restore 之前都要跑，必须退出 0（`CJ_LIO_ARRIVAL_BUTTON` 早于 bdbb25ca 的镜像都不认识，包括第十六步的 8c80b542；检查不看回滚目标，这一行在就拦；`CJ_LIO_SAFETY_LINES` 同理，#2529 之前构建的镜像都不认识）。`CJ_LIO_SAFETY_LINES`（#2527/#2529）只登记、默认关：`set` 只接受 `=1`，关闭用 `unset`，只写 worker.env，common.env 或 api.env 里有这个名字时 `set` 拒绝。
 
 2026-12-03 起状态目录里较新的改动已并回本目录，来源和对照见 `ALIGNMENT-20261203.md`。
 
@@ -83,10 +136,12 @@
 
 `deploy/hk/demo_schema.upgrade` 要求镜像的迁移正好是 `1..target`，库里是 `1..target-1`。所以**一个镜像只能带一个新迁移**，每升一级就单独发一次。
 
-- `step-release-program.py`：每次发布填好 `SOURCE`、`OLD`、`OLD_OPERATOR`、`FROM`、`TARGET`、`ADDED_COLUMNS`，按红线送审后使用。它在香港运行。
+- `step-release-program.py`：schema 发布程序，在香港运行，按红线送审后使用。现为第十六步版本：62 → 63，迁移 0063_formal_signin。每次发布要在程序里填好 `FROM`、`TARGET`、`ADDED_COLUMNS` 和本次迁移的预期。从 63 版起，`SOURCE`、`OLD`、`OLD_OPERATOR` 改由 gate 的 `source`、`previous_source`、`previous_operator_source` 给出：每个都必须是 40 位小写十六进制，新源不能等于后两个；每个镜像仍按 id 和 revision 标签核对。`OLD` 和 `OLD_OPERATOR` 以香港 `compose.env` 的两个选择器（`CJ_BETA_IMAGE`、`CJ_BETA_OPERATOR_IMAGE`）为准，**不是** `backup.image`：日备钉住的 operator 可能和选择器不同（12-07 读回：选择器是 9c2deba0，backup.image 是 86effffb），按 backup.image 填会在 preflight 失败（停服之前）。preflight 会把这三个值打印出来，执行人要和执行单逐字核对。
+  - 第十六步的源清单：程序常量 `SOURCE_CONTAINS` 就是 coord/reminders.md 12-16 那一行的 11 个合并（#2338 b61b19dc、#2442、#2445、#2434、#2450、#2454、#2457、#2460、#2440、#2463 e9d66963、#2473 9b18b62c）。gate 的 `source_contains` 必须恰好是这 11 项再加 `content_b`（C7 内容 B 的合并，40 位十六进制，不能和清单重复），否则拒绝。preflight 打印 `content_b`。
+  - 新 operator 镜像里的 `0063_formal_signin.sql` 和它的 down 文件，sha256 必须等于程序写死的审过版本（`MIGRATION_SHA256`），在停服前只读核对。
 - 不带 `--apply` 是只读 preflight，期望输出 `STEPnn_PREFLIGHT_PASS`。
 - 带 `--apply` 才切换，期望输出 `STEPnn_CUTOVER_PASS`，同样不能重跑。
-- `step-gate.sh` 和 `step-ledger.sh` 是 gate 和账本锚点的模板，每次发布要改目录名和镜像 ID。
+- `step-gate.sh` 和 `step-ledger.sh` 是 gate 和账本锚点的模板，每次发布要改目录名和镜像 ID。`step-gate.sh` 现为第十六步版本：`DIR`、四个身份（`SOURCE`、`OLD`、`OLD_OPERATOR`、`CONTENT_B`）、四个镜像 ID 和四项 audit 都是 `FILL` 占位，没填完直接退出、不连香港。填好后先在本机仓库（`G2C_REPO`，默认是脚本所在仓库，要先 fetch 到含 SOURCE）对程序 `SOURCE_CONTAINS` 的每一项和 `CONTENT_B` 跑 `git merge-base --is-ancestor <提交> SOURCE`，逐行打印 `in source:`，有一项不在就退出 2、什么都不写；全部通过才上传程序、写 gate。香港那边从已上传、已核 sha 的程序里取同一份清单写进 gate。另外，#2466（f0fdb46c）到 #2473（9b18b62c）之间构建的镜像在香港会拒启：SOURCE 必须含 9b18b62c，已由清单保证；`OLD`、`OLD_OPERATOR` 是失败时的回退目标，脚本也会拒绝落在这个区间里的值（含 f0fdb46c 而不含 9b18b62c）。
 - gate 的时间必须写成 `2026-11-27T17:00:00.000000+00:00` 这种格式，写成 `Z` 结尾会报 `ValueError`。
 - 回滚：先跑 `--check-rollback <target>`。新表里有一行数据就停下，转 JT。
 - **日备镜像跟着前移**：每日备份跑 `backup.image` 钉住的 operator 镜像。step 程序的 preflight 会检查新 operator 的迁移数正好等于目标 schema，并且日备没有在运行；切换时和选择器在同一阶段把 `backup.image` 改成新 operator，旧值留在本次目录的 `backup.image.before`。回滚到上一级 schema 时，要把它一起还原。2026-11-28 第三步升到 61 后，日备还钉在只认 55 的镜像上，03:00 的日备失败，停服 45 分钟。

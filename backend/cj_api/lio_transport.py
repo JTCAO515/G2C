@@ -31,6 +31,9 @@ RAIL_TOTAL_LIMIT = 1500               # M4 item 12 ④: all accounts together, s
 MAX_DAYS_AHEAD = 60
 MAX_ITEMS = 20
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
+# #1657: the AMap `time` of the one train search; AMap answers only a few plans near it (#1521 smoke).
+DEPART_PERIODS = {'morning': '08:00', 'midday': '13:00', 'evening': '18:00'}
+DEFAULT_PERIOD = 'morning'
 TRAIN = re.compile(r'[A-Z]{0,2}[0-9]{1,5}')
 CLOCK = re.compile(r'([01][0-9]|2[0-3]):?([0-5][0-9])')
 STAMP = re.compile(r'([0-9]{4}-[0-9]{2}-[0-9]{2})[ T]([01][0-9]|2[0-3]):([0-5][0-9])(:[0-5][0-9])?')
@@ -137,6 +140,7 @@ class TransportInput(WireModel):
     destination: str
     date: str
     modes: list[Literal['rail', 'flight']]
+    depart_period: Literal['morning', 'midday', 'evening'] = DEFAULT_PERIOD
 
     @field_validator('origin', 'destination')
     @classmethod
@@ -413,7 +417,7 @@ def _status(error):
 class TransportService:
     """`rail` is the worker relay client, `flights` the (payment-guarded) VariFlight relay; either may be absent.
 
-    The rail client is called as `trains(token, request_id, origin_id, destination_id, day)`; the worker
+    The rail client is called as `trains(token, request_id, origin_id, destination_id, day, period=...)`; the worker
     re-authorizes the caller's own bearer, meters AMap per person and in the shared cash ledger, and returns
     `rail_items` or raises PluginError.
     """
@@ -421,12 +425,12 @@ class TransportService:
     def __init__(self, *, rail=None, flights=None, wrap_link=lambda url: url):
         self.rail, self.flights, self.wrap_link = rail, flights, wrap_link
 
-    def _rail(self, origin, destination, day, token):
+    def _rail(self, origin, destination, day, token, period):
         result = dict(status='not_enabled', source='AMap', items=[], **RAIL_NOTE)
         if self.rail is None:
             return result
         try:
-            items = self.rail.trains(token, str(uuid4()), origin.id, destination.id, day)
+            items = self.rail.trains(token, str(uuid4()), origin.id, destination.id, day, period=period)
         except PluginError as error:
             return dict(result, status=_status(error))
         except (OSError, ValueError, KeyError, TypeError):
@@ -460,11 +464,11 @@ class TransportService:
 
     def query(self, request, reserve, token):
         origin, destination, day = CITIES[request.origin], CITIES[request.destination], request.date
-        body = dict(version=VERSION, date=day,
+        body = dict(version=VERSION, date=day, depart_period=request.depart_period,
                     origin=dict(id=origin.id, name_zh=origin.name_zh, name_en=origin.name_en),
                     destination=dict(id=destination.id, name_zh=destination.name_zh, name_en=destination.name_en))
         if 'rail' in request.modes:
-            body['rail'] = self._rail(origin, destination, day, token)
+            body['rail'] = self._rail(origin, destination, day, token, request.depart_period)
         if 'flight' in request.modes:
             body['flight'] = self._flight(origin, destination, day, reserve)
         body['links'] = links(origin, destination, day, request.modes, self.wrap_link)

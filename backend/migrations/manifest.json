@@ -506,6 +506,14 @@
       "sha256": "98f3372f76ad5bbe8a4c7f3a7ee734e0e94ea4aa50ae1263751e3bdbf53097bf",
       "down": "backend/migrations/down/0063_formal_signin.down.sql",
       "down_sha256": "876539363822c1b1ea912bdf26e5333c1d8bfd11fdf8d0bdb57b8dc13404f046"
+    },
+    {
+      "version": 64,
+      "name": "roadbook_place_cache",
+      "file": "backend/migrations/0064_roadbook_place_cache.sql",
+      "sha256": "9dfe265788e5950ce80c94540965c8d69f80210e44ba6f73ce6d64fd37121c88",
+      "down": "backend/migrations/down/0064_roadbook_place_cache.down.sql",
+      "down_sha256": "d35a37bf83edfd3b849cd3db6cdd7825e154c5e0fc139d5c04749c180e8d35ca"
     }
   ]
 }

@@ -395,3 +395,6 @@ Traveloka正常About及页脚实读，自述旅行平台，页脚TRAVELOKA SERVI
 | 广州市公安局 | https://gaj.gz.gov.cn/ | 中文 | 广州；广交会期间展馆周边的交通指引 |
 | 广州市人民政府 | https://www.gz.gov.cn/ | 英文 / 中文 | 广州；广交会期间的城市服务（付款、兑换）。第 137 届那篇是 2025-04 的发布稿，按短档复核 |
 
+## 2026-12-07 全国出行事实卡的来源（Lab ①，#2435）
+
+`knowledge/travel/` 的出行卡来源 hostname 单独登记在 [knowledge/travel/README.md](../travel/README.md) 的“已批准的来源 hostname”一节，这里不重复列出；它们只限该目录的出行卡。

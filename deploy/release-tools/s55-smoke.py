@@ -1,4 +1,11 @@
-"""Build 55 copy: spaced taxi search (DiDi rate limit) plus English place names (locale=en)."""
+"""Build 55 copy: spaced taxi search (DiDi rate limit) plus English place names (locale=en).
+
+#2536: taxi search has a per-account daily quota (taxi_tools.DAILY_LIMIT=50 per Shanghai day, route and
+didi:maps_textsearch each), and every run logs in as the same @88 seat. taxi and english together now use 5 searches
+(was 13), so about 10 runs fit in one day. A taxi search or link refused with exactly `429 {"error":"quota_exceeded"}` ends the
+feature with status QUOTA (exit 3): not verified, run it again after 00:00 Asia/Shanghai; it is never a PASS. Any
+other 429, 5xx or bad response stays FAIL.
+"""
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -17,22 +24,46 @@ STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-sm
 PROGRAM = """
 from datetime import datetime,timezone
 import json,sys,time
+from urllib.error import HTTPError
 from urllib.parse import parse_qs,urlsplit
 from uuid import uuid4
 from cj_api.nearby_tools import SEARCH as NEARBY, VERSION as NEAR_VERSION
 from cj_api.taxi_tools import LINK, SEARCH as TAXI, VERSION as TAXI_VERSION
+import deploy.hk.server_smoke as smoke
 from deploy.hk.server_smoke import request,SmokeResult
 
 packet=json.load(sys.stdin)
 deadline=datetime.fromisoformat(packet['ends_at'])
+refused={}
+class QuotaAware:
+    # #2536: keep the first bytes of a 429 body so a daily-quota refusal can be told apart. If the image's
+    # server_smoke stops opening through build_opener, nothing is kept and every 429 stays FAIL.
+    def __init__(self,opener):self.opener=opener
+    def open(self,*args,**kwargs):
+        try:return self.opener.open(*args,**kwargs)
+        except HTTPError as error:
+            if error.code==429:refused['body']=error.read(256)
+            raise
+_build_opener=smoke.build_opener
+smoke.build_opener=lambda *handlers:QuotaAware(_build_opener(*handlers))
+def quota_exceeded(raw):
+    try:return json.loads(raw)=={'error':'quota_exceeded'}
+    except (TypeError,ValueError,UnicodeError):return False
 def call(route,body):
     assert (deadline-datetime.now(timezone.utc)).total_seconds()>30
-    return request(packet['credential'],route,document=body,content_type='application/json',timeout=18)[0]
+    refused.clear()
+    try:
+        return request(packet['credential'],route,document=body,content_type='application/json',timeout=18)[0]
+    except SmokeResult as error:
+        if error.status=='FAIL' and error.reason=='http_429' and quota_exceeded(refused.get('body')):
+            raise SmokeResult('QUOTA','quota_exceeded') from None
+        raise
 
 def taxi():
-    cities=(('北京市',('天安门','故宫','北京西站')),
-            ('上海市',('外滩','东方明珠','上海虹桥站')),
-            ('成都市',('宽窄巷子','春熙路','成都东站')))
+    # #2536: 3 searches (was 9). Beijing twice: the two results are the link's origin and destination. Shanghai once:
+    # a city other than Beijing (rows must carry the city asked for).
+    cities=(('北京市',('天安门','故宫')),
+            ('上海市',('外滩',)))
     endpoints=[]
     for city,queries in cities:
         for query in queries:
@@ -43,7 +74,7 @@ def taxi():
                 assert row['city']==city and row['coordinate_system']=='GCJ-02'
                 assert row['name_zh'].strip()
                 assert type(row['lat']) in (int,float) and type(row['lng']) in (int,float)
-            if city=='北京市' and query!='北京西站':
+            if city=='北京市':
                 point=value['items'][0]
                 endpoints.append({k:point[k] for k in ('lat','lng','coordinate_system')})
             print(json.dumps(dict(case=query,items=len(value['items']),status='PASS'),ensure_ascii=False),flush=True)
@@ -53,10 +84,14 @@ def taxi():
     assert value['version']==TAXI_VERSION and parsed.scheme=='https' and parsed.hostname=='v.didi.cn'
     points=parse_qs(parsed.query)
     assert set(points)=={'slat','slng','dlat','dlng'}
-    print(json.dumps(dict(kind='taxi_search_to_link',status='PASS',checks=9)),flush=True)
+    print(json.dumps(dict(kind='taxi_search_to_link',status='PASS',checks=4)),flush=True)
 
 def english():
-    cases=(('广州市','Canton Tower'),('广州市','Tianhecheng'),('北京市','天安门'))
+    # #2536: 2 searches (was 4). An English query must come back with English names. The same query again reports
+    # how many English names came back and how many match the first answer (taxi_tools' English-name cache). It is
+    # informational, as before: the cache lives in each API process and a repeat may reach another one.
+    cases=(('广州市','Canton Tower'),)
+    first={}
     for city,query in cases:
         time.sleep(2)
         value=call(TAXI,dict(version=TAXI_VERSION,city=city,query=query,locale='en'))
@@ -64,6 +99,7 @@ def english():
         named=[row for row in value['items'] if 'name_en' in row]
         for row in value['items']:
             assert row['name_zh'].strip() and row['coordinate_system']=='GCJ-02'
+        first.update((row['name_zh'],row['name_en']) for row in named)
         sample=named[0] if named else None
         print(json.dumps(dict(case=query,items=len(value['items']),english=len(named),
             sample_zh=None if sample is None else sample['name_zh'],
@@ -73,8 +109,10 @@ def english():
         assert named
     time.sleep(2)
     again=call(TAXI,dict(version=TAXI_VERSION,city='广州市',query='Canton Tower',locale='en'))
-    print(json.dumps(dict(kind='english_cache_repeat',english=sum('name_en' in r for r in again['items']))),flush=True)
-    print(json.dumps(dict(kind='english',status='PASS',checks=3)),flush=True)
+    repeated={row['name_zh']:row['name_en'] for row in again['items'] if 'name_en' in row}
+    print(json.dumps(dict(kind='english_cache_repeat',english=len(repeated),
+        same=sum(first.get(name)==english for name,english in repeated.items()))),flush=True)
+    print(json.dumps(dict(kind='english',status='PASS',checks=2)),flush=True)
 
 def nearby():
     body=dict(version=NEAR_VERSION,request_id=str(uuid4()),
@@ -89,7 +127,7 @@ try:
     dict(taxi=taxi,nearby=nearby,english=english)[packet['feature']]()
 except SmokeResult as error:
     print(json.dumps(dict(kind=packet['feature'],status=error.status,reason=error.reason)),flush=True)
-    raise SystemExit(1) from None
+    raise SystemExit(3 if error.status=='QUOTA' else 1) from None
 except (AssertionError,KeyError,TypeError,ValueError):
     print(json.dumps(dict(kind=packet['feature'],status='FAIL',reason='response_structure')),flush=True)
     raise SystemExit(2) from None

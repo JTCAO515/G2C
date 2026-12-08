@@ -10,7 +10,7 @@ from uuid import UUID
 from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.transit_budget import OPERATIONS, TransitDuplicate, TransitLimit
 
-from .lio_transport import CITIES, DATE, rail_items
+from .lio_transport import CITIES, DATE, DEFAULT_PERIOD, DEPART_PERIODS, rail_items
 from .nearby_tools import GaodeNearby
 from .plugin_tools import PluginError
 
@@ -25,9 +25,9 @@ class TransitRailService:
         self.provider = provider
         self.budget = budget
 
-    def trains(self, scope, request_id, origin_id, destination_id, day, authorize):
+    def trains(self, scope, request_id, origin_id, destination_id, day, authorize, period=DEFAULT_PERIOD):
         origin, destination = CITIES.get(origin_id), CITIES.get(destination_id)
-        if type(request_id) is not str:
+        if type(request_id) is not str or type(period) is not str or period not in DEPART_PERIODS:
             raise PluginError(400, 'invalid_request')
         try:
             request = UUID(request_id)
@@ -37,7 +37,7 @@ class TransitRailService:
         if origin is None or destination is None or origin == destination or not valid_day:
             raise PluginError(400, 'invalid_request')
         params = dict(origin='%.6f,%.6f' % origin.centre, destination='%.6f,%.6f' % destination.centre,
-                      city=origin.name_zh, cityd=destination.name_zh, date=day, time='08:00',
+                      city=origin.name_zh, cityd=destination.name_zh, date=day, time=DEPART_PERIODS[period],
                       strategy='0', nightflag='1', extensions='base')
         reservation = None
 

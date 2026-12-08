@@ -11,7 +11,7 @@ from cj_fact.attraction import load_rules
 from cj_fact.business import load_catalogue
 from cj_fact.policy import FactFailure
 
-TODAY = date(2026, 11, 26)
+TODAY = date(2026, 12, 7)
 ON = Switches(scene_packs={'travel': True, 'business': True}, cities={'business': {'guangzhou': True}},
               human_service=False, payments=False, medical=False)
 OFF = Switches(scene_packs={'travel': True, 'business': False}, cities={'business': {'guangzhou': False}},
@@ -26,7 +26,9 @@ class Attraction(unittest.TestCase):
                 found, = blocks.attraction_blocks(question, locale, today=TODAY)
                 self.assertEqual(found.key, 'beijing.palace-museum')
                 self.assertIn('https://ticket.dpm.org.cn/', found.text)
-                self.assertIn('Checked on 2026-11-26', found.text)
+                # said as G2C's own check, not a date on the official page (replay fc-2454-1207)
+                self.assertIn('G2C checked this source on 2026-12-07.', found.text)
+                self.assertNotIn('Checked on', found.text)
                 self.assertEqual(found.sources[0][2], 'https://ticket.dpm.org.cn/')  # the official channel comes first
 
     def test_landmark_mentions_and_unknown_places_get_nothing(self):
@@ -36,7 +38,7 @@ class Attraction(unittest.TestCase):
 
     def test_a_rule_past_its_review_date_is_left_out(self):
         doc = load_rules()
-        late = date.fromisoformat('2026-11-26').fromordinal(date(2026, 11, 26).toordinal() + doc['review_days'] + 1)
+        late = date.fromisoformat('2026-12-07').fromordinal(date(2026, 12, 7).toordinal() + doc['review_days'] + 1)
         self.assertEqual(blocks.attraction_blocks('故宫要不要预约？', 'zh', today=late), [])
 
     def test_every_reviewed_rule_renders_without_a_crash_or_a_null(self):
@@ -126,8 +128,12 @@ class Business(unittest.TestCase):
                     self.assertIn(entry, [block.key for block in found])
                     self.assertTrue(all(block.sources and all(url.startswith('https://') for _, _, url in block.sources)
                                         for block in found))
+                    # The prompt asks for the official link the block carries, so the text carries every source.
+                    self.assertTrue(all(url in block.text for block in found for _, _, url in block.sources))
             visa, = blocks.business_blocks('去广州要签证吗', 'zh', today=TODAY)
             self.assertIn('免签以官方为准', visa.text)
+            self.assertIn('G2C checked these sources on', visa.text)   # two sources
+            self.assertNotIn('Checked on', visa.text)
             self.assertEqual({title.split('（')[1] for _, title, _ in visa.sources}, {'hk.cantonfair.org.cn）', 'www.nia.gov.cn）'})
 
     def test_an_expired_entry_is_not_returned(self):
@@ -155,15 +161,47 @@ class Travel(unittest.TestCase):
             ('免签能待多久？', 'zh', 'travel.visa-free-stay-periods'),
             ('30天免签和240小时过境能叠加吗', 'zh', 'travel.visa-free-stay-periods'),
             ('How long can I stay visa-free, and can I add the 240-hour transit on top?', 'en', 'travel.visa-free-stay-periods'),
+            # Lab replay questions the first rules missed (12-07): a "Tax Free" sign, a waiver counted in days, and a
+            # train and its suitcases further apart than 40 characters in one sentence.
+            ("I've noticed 'Tax Free' signs in China. For a tourist departure refund, how much do I need to spend?",
+             'en', 'travel.departure-tax-refund'),
+            ('Could I stay until January 17 by counting 30 days from the second entry under the waiver?',
+             'en', 'travel.visa-free-stay-periods'),
+            ("I'm taking the cross-border high-speed train from Shenzhen to Hong Kong with two large suitcases. Can I check them in?",
+             'en', 'travel.rail-luggage'),
+            ('从广州南坐高铁去香港西九龙，大件行李能不能托运', 'zh', 'travel.rail-luggage'),
+            # Lab 12-08: leaving and coming back, asked without a number of days.
+            ('过境免签期间出境去澳门，再入境还能用免签吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签入境后去香港，回来是重新算吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Can I re-enter mainland China on visa-free transit after a trip to Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('On visa-free transit, if I pop over to Macau and come back, does it reset?', 'en', 'travel.visa-free-stay-periods'),
+            # Opus review of #2525: the clock named the other way round, reset / restart / border run.
+            ('从澳门回来还能免签吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('香港算第三地吗？过境免签', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签30天快到了，去趟香港再进来能续上吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Does the 30-day visa-free clock restart if I go to Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('Can I do a border run to Hong Kong to reset my visa free days?', 'en', 'travel.visa-free-stay-periods'),
+            ('Does Hong Kong count as a third country for visa-free transit?', 'en', 'travel.visa-free-stay-periods'),
+            ('过境免签，香港算不算第三地', 'zh', 'travel.visa-free-stay-periods'),
+            ('出去一趟再回来免签时间重置吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('免签入境后去香港再重新入境可以吗', 'zh', 'travel.visa-free-stay-periods'),
+            ('Can I re-enter China without a visa after Macau?', 'en', 'travel.visa-free-stay-periods'),
+            ('If I go to Macau, does the visa-free period start over?', 'en', 'travel.visa-free-stay-periods'),
+            ('Is Hong Kong a third country for the 240 transit?', 'en', 'travel.visa-free-stay-periods'),
         )
         for question, locale, key in cases:
             with self.subTest(question=question):
                 found = blocks.travel_blocks(question, locale, today=TRAVEL_DAY)
                 self.assertIn(key, [block.key for block in found])
                 block = next(block for block in found if block.key == key)
-                self.assertIn('Checked on 2026-12-07', block.text)
+                # each card's own check day: the tax-refund and stay-period cards were re-read on 8 Dec (#2526)
+                checked = {'travel.departure-tax-refund': '2026-12-08', 'travel.visa-free-stay-periods': '2026-12-08'}.get(key, '2026-12-07')
+                self.assertRegex(block.text, r'G2C checked (this source|these sources) on ' + checked + r'; next G2C review by \d{4}-\d{2}-\d{2}\.')
+                self.assertNotIn('Checked on', block.text)
                 self.assertTrue(block.sources and all(url.startswith('https://') for _, _, url in block.sources))
                 self.assertTrue(all(source_key.startswith('travel:' + key + ':') for source_key, _, _ in block.sources))
+                self.assertTrue(all(url in block.text for _, _, url in block.sources))
+                self.assertLess(block.text.index('Official sources: https://'), block.text.index('G2C checked'))
         zh, = blocks.travel_blocks('离境退税最低要买多少钱？', 'zh', today=TRAVEL_DAY)
         en, = blocks.travel_blocks('departure tax refund threshold?', 'en', today=TRAVEL_DAY)
         self.assertIn('200元', zh.text)
@@ -172,12 +210,25 @@ class Travel(unittest.TestCase):
     def test_other_questions_get_no_card(self):
         for question, locale in (('我需要签证吗？', 'zh'), ('Do I need a visa for China?', 'en'), ('故宫要不要预约？', 'zh'),
                                  ('高铁票怎么买', 'zh'), ('Where can I store luggage near the hiking trail?', 'en'),
-                                 ('成都有什么好吃的', 'zh'), ('你好', 'zh')):
+                                 ('成都有什么好吃的', 'zh'), ('你好', 'zh'),
+                                 # one sentence about a train and the next about luggage; duty-free (免税) is not a tax refund
+                                 ('I took the train yesterday. My luggage was lost at the hotel.', 'en'),
+                                 ('Can I get a refund for my train ticket at the airport?', 'en'), ('海南免税店怎么买', 'zh'),
+                                 ('Which hotel should I stay in for 3 days in Beijing?', 'en'),
+                                 ('Which metro card is best for public transit?', 'en'), ('我想办签证再入境', 'zh'),
+                                 ('过境的时候行李要不要重新托运', 'zh'),
+                                 ('Do I need to re-enter my passport number in the app?', 'en'),
+                                 ('我从北京过境去第三国，机场怎么转机', 'zh'),
+                                 ('I came visa-free; how do I reset my Alipay password?', 'en'),
+                                 ('Re-entry permit for my residence card, and is Japan visa-free?', 'en'),
+                                 ('我回来再问你免签的事', 'zh'), ('玩完回来，免签城市推荐哪些？', 'zh'), ('回来的时候免签通道在哪', 'zh'),
+                                 ('我想第三地免签政策哪里查', 'zh'), ('免签入境后打车软件要重置吗', 'zh'),
+                                 ('third country passport holders visa-free list?', 'en')):
             with self.subTest(question=question):
                 self.assertEqual(self.keys(question, locale), [])
 
     def test_a_card_past_its_review_date_is_left_out(self):
-        self.assertEqual(self.keys('免签能待多久？', today=date(2026, 12, 21)), [])
+        self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 7)), [])
         self.assertEqual(self.keys('高铁行李能带多重？', today=date(2027, 1, 6)), [])
 
     def test_collect_adds_travel_cards_after_attraction_blocks_up_to_three(self):
@@ -280,7 +331,9 @@ class RealAnswerPath(unittest.TestCase):
         self.assertEqual([row.url for row in citations], [
             'https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html',
             'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html',
-            'https://www.gov.cn/zhengce/202504/content_7021401.htm'])
+            'https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm',
+            'https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm',
+            'https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html'])
 
     def test_switch_off_mistyped_or_no_match_changes_nothing(self):
         off_system, off_citations = self.run_answer('故宫要不要预约？', switch='0')
@@ -294,6 +347,71 @@ class RealAnswerPath(unittest.TestCase):
             self.assertNotIn('Reviewed facts', system)
             self.assertEqual(citations, [])
 
+
+
+class SourceKeys(unittest.TestCase):
+    def test_every_card_source_key_turns_on_the_link_check_of_the_answer(self):
+        # #2493: cj_message.lio_fact_urls recognises this turn's fact cards by these key prefixes.
+        from cj_message.lio_context import LioCitation
+        from cj_message.lio_fact_urls import FACT_SOURCE_PREFIXES, FactUrls
+        with patch.object(blocks, 'load_switches', return_value=ON):
+            found = [*blocks.collect('故宫要不要预约？', 'zh', today=TODAY),
+                     *blocks.collect('西九龙高铁在哪里过关？', 'zh', today=TODAY)]
+        self.assertEqual({block.kind for block in found}, {'attraction', 'travel'})
+        for block in found:
+            for key, title, url in block.sources:
+                self.assertTrue(key.startswith(FACT_SOURCE_PREFIXES), key)
+        urls = FactUrls('r')
+        chunks = [LioCitation(key, title, url, None) for block in found for key, title, url in block.sources]
+        text = ''.join(c for c in urls.wrap(iter([*chunks, '购票请上 https://ticket.dpm.gov.cn/ 。'])) if isinstance(c, str))
+        self.assertEqual(text, '购票请上 https://ticket.dpm.org.cn/ 。')
+
+
+    def test_no_card_source_host_is_one_swapped_suffix_from_another_site_named_in_the_repository(self):
+        # #2493 review of 288045c8: a link is only replaced by a card source when the two hosts are one organisation's
+        # own domains. Every card source host (attraction rules, business and travel catalogues) is paired with every
+        # host named in the repository's JSON data. Review of aa9f0c4f: www.shanghaimuseum.cn (west) and .net (east) are
+        # two museums' sites, so a different last label never counts. If this fails after adding data, look at each
+        # pair: two hosts of one organisation's same site may be added here; two different sites need a narrower rule.
+        import re
+        from pathlib import Path
+        from urllib.parse import urlsplit
+        from cj_fact import travel
+        from cj_message.lio_fact_urls import _suffix_swapped
+
+        def hosts_in(text):
+            found = set()
+            for url in re.findall(r'https?://[^\s"\'<>)\]]+', text):
+                try:
+                    host = urlsplit(url).hostname
+                except ValueError:
+                    continue
+                if host:
+                    found.add(host)
+            return found
+
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+            elif isinstance(value, (list, tuple)):
+                for item in value:
+                    yield from strings(item)
+
+        cards = set()
+        for doc in (load_rules(), load_catalogue(), travel.load_catalogue()):
+            for text in strings(doc):
+                cards |= hosts_in(text)
+        self.assertIn('ticket.dpm.org.cn', cards)
+        root = Path(__file__).resolve().parents[3]
+        named = set()
+        for path in [*root.glob('knowledge/**/*.json'), *root.glob('backend/**/*.json')]:
+            if '.venv' not in path.parts and 'node_modules' not in path.parts:
+                named |= hosts_in(path.read_text(encoding='utf-8', errors='replace'))
+        pairs = {(host, card) for card in cards for host in named if host != card and _suffix_swapped(host, card)}
+        self.assertEqual(pairs, set(), 'card source hosts the link check would substitute for another named host')
 
 if __name__ == '__main__':
     unittest.main()
