@@ -326,6 +326,7 @@ def restore(target,base,safety,source_control,target_control,*,schema_root=None)
                     or staging.state(connection,latest['tables'])!=latest['row_state']
                     or staging.sequence_state(connection,list(latest['sequences']))!=latest['sequences']):
                 raise ValueError('restored_fence_or_schema_mismatch')
+            schema.require_definer_functions(connection,set(latest['schema']))
             connection.execute('UPDATE cj.deployment_identity SET lineage=%s WHERE singleton',(latest['lineage'],))
             active=rotate(connection)
         atomic(source_control/'suspended.json',dict(version='g2c-beta-rehearsal.1',state='ISOLATED_RELEASED',

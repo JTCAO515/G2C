@@ -9,7 +9,7 @@ import psycopg
 from psycopg import sql
 
 import migrate
-from . import checkpoint,demo_period_extension,demo_quota,local_postgres,staging
+from . import checkpoint,demo_period_extension,demo_quota,local_postgres,schema,staging
 from .configuration import load_secret_environment,local_database_target
 
 
@@ -184,11 +184,16 @@ def _signin_admin_nologin(db,*,apply,control=None,lineage=None):
     """0066 creates cj_signin_admin LOGIN for local runtimes; Hong Kong keeps it NOLOGIN (#1883 user admin P1)
     until JT opens it and C9 writes its role-login marker (LOGIN_GATED_ROLES, same rule as cj_signin_worker).
 
-    cj_signin_email_match, owner of the email match function, is not gated: it is NOLOGIN everywhere, always.
+    cj_signin_email_match, owner of the email match function, is not gated: it is NOLOGIN everywhere, always; and the
+    function keeps that owner, its fixed search_path and EXECUTE for cj_signin_admin alone.
     """
     _gated_role_nologin(db,'cj_signin_admin',apply=apply,control=control,lineage=lineage)
     if db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_email_match'").fetchall()!=[(False,)]:
         raise ValueError('HK sign-in email match role must stay NOLOGIN')
+    if db.execute("SELECT count(*) FROM pg_auth_members WHERE roleid='cj_signin_email_match'::regrole "
+                  "OR member='cj_signin_email_match'::regrole").fetchall()!=[(0,)]:
+        raise ValueError('HK sign-in email match role must have no members')
+    schema.require_definer_functions(db,{SIGNIN_ADMIN_SCHEMA})
 
 
 # Tables created by 0056-0059. Reverting 59 -> 55 drops them, so the Hong Kong rollback runbook

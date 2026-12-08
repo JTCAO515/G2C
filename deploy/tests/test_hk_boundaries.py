@@ -1025,14 +1025,52 @@ def test_demo_schema_keeps_signin_admin_nologin():
         def execute(self,statement,*args):
             self.statements.append(statement)
             if statement.startswith('ALTER ROLE'):self.login=False
-            value=self.match if 'cj_signin_email_match' in statement else self.login
-            return SimpleNamespace(fetchall=lambda:[(value,)])
+            if 'pg_auth_members' in statement:rows=[(0,)]
+            elif 'aclexplode' in statement:rows=[('cj_signin_email_match',False,True,['search_path=pg_catalog, public, pg_temp'],
+                                                  ['cj_signin_admin'])]
+            else:rows=[(self.match if 'cj_signin_email_match' in statement else self.login,)]
+            return SimpleNamespace(fetchall=lambda:rows)
     db=Db(True);demo_schema._signin_admin_nologin(db,apply=True)
     assert db.statements[0]=='ALTER ROLE cj_signin_admin NOLOGIN' and db.login is False
     with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_admin_nologin(Db(True),apply=False)
     with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema._signin_admin_nologin(Db(True,True),apply=True)
     assert demo_schema.SIGNIN_ADMIN_SCHEMA==66 and demo_schema.LOGIN_GATED_ROLES['cj_signin_admin']==66
     assert 'cj_signin_email_match' not in demo_schema.LOGIN_GATED_ROLES  # never opened: NOLOGIN everywhere
+
+
+def test_restore_resets_and_proves_the_email_match_function_owner(tmp_path,monkeypatch):
+    # The image schema is a --no-owner dump: a restore would leave cj_signin_admin_find_email owned by the restoring
+    # superuser (ADR-0011 section 2 forbids that). apply_data resets owner and ACL after post-data, in the same
+    # psql --single-transaction, and require_definer_functions proves them.
+    from deploy.hk import schema
+    assert schema.definer_statements({65})==[]
+    assert schema.definer_statements({65,66})==[
+        'ALTER FUNCTION public.cj_signin_admin_find_email(text) OWNER TO cj_signin_email_match',
+        'REVOKE ALL ON FUNCTION public.cj_signin_admin_find_email(text) FROM cj_signin_email_match']
+    calls=[]
+    monkeypatch.setattr(schema,'load',lambda root:None)
+    monkeypatch.setattr(schema,'pg_environment',lambda target:{})
+    monkeypatch.setattr(schema.subprocess,'run',lambda command,**kw:calls.append(command))
+    schema.apply_data(dict(dbname='x'),tmp_path/'dump',tmp_path/'order',tmp_path)
+    psql=calls[-1]
+    assert psql[:3]==['psql','--no-psqlrc','--single-transaction']
+    post=psql.index('--file='+str(tmp_path/'post-data.sql'))
+    alter=psql.index('--command=ALTER FUNCTION public.cj_signin_admin_find_email(text) OWNER TO cj_signin_email_match')
+    revoke=psql.index('--command=REVOKE ALL ON FUNCTION public.cj_signin_admin_find_email(text) FROM cj_signin_email_match')
+    assert post<alter<revoke
+    good=('cj_signin_email_match',False,True,['search_path=pg_catalog, public, pg_temp'],['cj_signin_admin'])
+    class Db:
+        def __init__(self,row):self.row=row
+        def execute(self,statement,*args):return SimpleNamespace(fetchall=lambda:[self.row])
+    schema.require_definer_functions(Db(good),{66})
+    schema.require_definer_functions(Db(None),{65})  # before 0066 nothing is checked
+    for bad in (('postgres',True,True,good[3],['postgres','cj_signin_admin']),  # a --no-owner restore
+                (good[0],False,True,good[3],['cj_signin_email_match','cj_signin_admin']),
+                (good[0],False,True,good[3],['PUBLIC','cj_signin_admin']),
+                (good[0],False,True,None,good[4]),(good[0],False,False,good[3],good[4])):
+        with pytest.raises(ValueError,match='definer_function_owner_required'):schema.require_definer_functions(Db(bad),{66})
+    checkpoint_text=(Path(__file__).resolve().parents[1]/'hk/checkpoint.py').read_text()
+    assert "schema.require_definer_functions(connection,set(latest['schema']))" in checkpoint_text
 
 
 def test_demo_schema_keeps_signin_worker_nologin():

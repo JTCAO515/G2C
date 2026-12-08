@@ -112,7 +112,7 @@ class SigninAdmin:
             row = cur.execute(MATCH, (digest,)).fetchone()
             scope = None if row is None else row[0]
             # The audit row is written only if the match still holds when this statement holds the audit table:
-            # an account erasure (SigninIdentityHook, SHARE on the audit table) either commits first, and the match
+            # an account erasure (SigninIdentityHook, SHARE ROW EXCLUSIVE on the audit table) either commits first, and the match
             # is gone, or waits for this transaction and then clears the account from the row.
             if cur.execute("INSERT INTO cj_signin_staff_audit(staff_ref,action,scope) SELECT %s,'lookup',%s "
                            f'WHERE %s::text IS NOT DISTINCT FROM ({MATCH})',

@@ -19,6 +19,7 @@ import time
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import migrate  # noqa: E402
 from cj_auth.formal_signin import _mac  # noqa: E402
@@ -29,6 +30,7 @@ from cj_cleanup.core import digest, encode  # noqa: E402
 from cj_cleanup.hooks_v1_1 import Selection  # noqa: E402
 from cj_cleanup.registry import freeze  # noqa: E402
 from cj_cleanup.store import Store  # noqa: E402
+from deploy.hk import schema as hk_schema  # noqa: E402
 
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 KEY = b'i' * 32
@@ -74,6 +76,8 @@ def main(config):
         conn.execute('INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
                      ('apple', h('apple-sub'), bound))
         conn.execute('INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
+                     ('google', h('google-sub'), bound))
+        conn.execute('INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
                      ('email', _mac(KEY, 'email', 'held@example.com'), bound))
         conn.execute('INSERT INTO cj_signin_identity(provider,identity_digest,scope) VALUES (%s,%s,%s)',
                      ('google', h('gone-sub'), retired))
@@ -113,6 +117,21 @@ def main(config):
         assert match == {('cj_signin_identity', c, 'SELECT') for c in ('provider', 'identity_digest', 'scope')}, match
         assert conn.execute("SELECT count(*) FROM information_schema.role_table_grants "
                             "WHERE grantee='cj_signin_email_match'").fetchone() == (0,)
+        assert conn.execute("SELECT count(*) FROM pg_auth_members WHERE roleid='cj_signin_email_match'::regrole "
+                            "OR member='cj_signin_email_match'::regrole").fetchone() == (0,)  # nobody acts as the owner
+        # A Hong Kong restore replays a --no-owner dump: the function ends up owned by the restoring superuser.
+        # The restore's reset (deploy/hk/schema.py) puts owner and ACL back, and the readback proves them.
+        hk_schema.require_definer_functions(conn, {66})
+        conn.execute('ALTER FUNCTION cj_signin_admin_find_email(text) OWNER TO current_user')
+        try:
+            hk_schema.require_definer_functions(conn, {66})
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('superuser-owned definer function accepted')
+        for statement in hk_schema.definer_statements({66}):
+            conn.execute(statement)
+        hk_schema.require_definer_functions(conn, {66})
         # The audit table: only the admin inserts; only cleanup reads, deletes and clears the account column.
         others = conn.execute("SELECT grantee,privilege_type FROM information_schema.role_table_grants "
                               "WHERE table_name='cj_signin_staff_audit' AND grantee NOT IN (current_user) "
@@ -169,8 +188,14 @@ def main(config):
         find = 'SELECT * FROM cj_signin_admin_find_email(%s)'
         assert conn.execute(find, (_mac(KEY, 'email', 'held@example.com'),)).fetchall() == [(bound,)]
         assert conn.execute(find, (h('apple-sub'),)).fetchall() == []
-        assert conn.execute(find, (h('gone-sub'),)).fetchall() == []
+        assert conn.execute(find, (h('google-sub'),)).fetchall() == []  # a live Google identity of `bound`
         assert conn.execute(find, (None,)).fetchall() == []
+    # The owner's own RLS is the second layer: even without the function body's filter it sees verified emails only.
+    with owner() as conn:
+        conn.execute('SET ROLE cj_signin_email_match')
+        assert conn.execute("SELECT count(*) FROM cj_signin_identity WHERE provider<>'email'").fetchone() == (0,)
+        assert conn.execute("SELECT count(*) FROM cj_signin_identity").fetchone() == (1,)
+        conn.execute('RESET ROLE')
     print('PASS 0066 boundary: no digest column, no other column, no invitation row, no business table, no write but '
           'its own audit; the match function finds only verified-email digests and nobody else may call it')
 
@@ -180,7 +205,7 @@ def main(config):
     b, f, r = (accounts[s[len(PREFIX):]] for s in (bound, fresh, retired))
     assert b['state'] == 'bound' and b['bound_at'] and b['retired_at'] is None and b['suspended_at']
     assert b['sessions_since'] == '2025-12-06T05:46:40Z'
-    assert [m['provider'] for m in b['methods']] == ['apple', 'email']
+    assert [m['provider'] for m in b['methods']] == ['apple', 'email', 'google']
     assert all(m['since'] and m['last_signin_at'] for m in b['methods'])
     assert f == dict(account=fresh[len(PREFIX):], state='unbound', bound_at=None, retired_at=None, suspended_at=None,
                      sessions_since=None, methods=[])
@@ -290,29 +315,33 @@ def main(config):
         assert conn.execute('SELECT state FROM cj_signin_pool WHERE scope=%s', (racer,)).fetchone() == ('retired',)
     assert admin.lookup('jt', 'racer@example.com') is None
 
-    # A lookup that read the match while an erasure held the audit table: it waits, sees the match gone, and
-    # answers nothing (no row, no account).
-    eraser = owner()
-    eraser.execute('LOCK TABLE cj_signin_staff_audit IN SHARE MODE')
-    eraser.execute('DELETE FROM cj_signin_identity WHERE scope=%s', (lagger,))
-    answer = {}
+    # The real hook holds the audit lock (paused on the pool row) while the real lookup reads the match: the lookup
+    # waits for the erasure, sees the match gone and answers nothing (no row, no account).
+    pause = owner()
+    pause.execute('SELECT 1 FROM cj_signin_pool WHERE scope=%s FOR UPDATE', (lagger,))
+    erased, answer = {}, {}
 
     def late():
         try:
             answer['account'] = admin.lookup('jt', 'lagger@example.com')
         except Unavailable:
             answer['account'] = 'unavailable'
-    thread = threading.Thread(target=late)
-    thread.start()
+    hook = threading.Thread(target=lambda: erased.update(status=erase(SigninIdentityHook, lagger, 'erase-lagger')))
+    hook.start()
     time.sleep(0.5)
-    assert thread.is_alive()
-    eraser.commit()
-    eraser.close()
-    thread.join(30)
-    assert answer == {'account': 'unavailable'}, answer
+    lookup = threading.Thread(target=late)
+    lookup.start()
+    time.sleep(0.5)
+    assert hook.is_alive() and lookup.is_alive()  # erasure on the pool row, lookup on the audit lock
+    pause.commit()
+    pause.close()
+    hook.join(30)
+    lookup.join(30)
+    assert erased == {'status': 'complete'} and answer == {'account': 'unavailable'}, (erased, answer)
     with owner() as conn:
         assert conn.execute('SELECT count(*) FROM cj_signin_staff_audit').fetchone() == (5,)
-    print('PASS erasure: the account is cleared from the audit by either hook; a racing lookup is cleared or answers nothing')
+    print('PASS erasure: the account is cleared from the audit by either hook; a racing lookup (real hook, real lookup) '
+          'is cleared or answers nothing')
 
     # 8. No deadlock: erasure against the retention purge, and two erasures against each other.
     third, fourth, fifth = (PREFIX + f'{n}' * 12 for n in (4, 5, 6))

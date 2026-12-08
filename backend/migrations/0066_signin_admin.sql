@@ -18,6 +18,9 @@
 --    cj_signin_admin may call it, digest in and account out, and its owner cj_signin_email_match is NOLOGIN, not
 --    a superuser and reads (provider, identity_digest, scope) of provider='email' rows only. So digests cannot be
 --    exported in bulk nor an Apple or Google digest compared, even through the function.
+--    Applying 0066 needs a superuser (ALTER FUNCTION ... OWNER TO a role the migrator is not a member of), as both
+--    the local runtimes and Hong Kong do. A Hong Kong restore replays a --no-owner dump, so deploy/hk/schema.py
+--    resets this owner and ACL in the restore transaction and checks them (require_definer_functions).
 --  * cj_message_scope, bound pool accounts only (no invitation digest): suspension time and session floor.
 --    Invitation, unbound and retired accounts and every business table stay invisible.
 --  * cj_signin_staff_audit: INSERT one row per staff call (who, what, and for a lookup the bound account it

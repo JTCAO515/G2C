@@ -24,6 +24,31 @@ def migration_identity():return [dict(version=m['version'],sha256=m['sha256']) f
 HK_NOLOGIN_ROLES=('cj_ops_console','cj_signin_worker','cj_signin_admin')
 
 
+# SECURITY DEFINER functions whose owner must be a NOLOGIN non-superuser role (ADR-0011 section 2), by migration:
+# (function, owner, the one role that may execute it). The image schema is a --no-owner dump, so a restore would
+# leave the function owned by the restoring superuser (RLS bypassed, owner EXECUTE back): apply_data resets owner and
+# ACL in the same transaction and require_definer_functions proves them after every restore and upgrade.
+DEFINER_FUNCTIONS={66:('public.cj_signin_admin_find_email(text)','cj_signin_email_match','cj_signin_admin')}
+DEFINER_SEARCH_PATH=['search_path=pg_catalog, public, pg_temp']
+
+
+def definer_statements(versions):
+    out=[]
+    for version,(function,owner,_caller) in sorted(DEFINER_FUNCTIONS.items()):
+        if version in versions:  # ALTER OWNER moves the old owner's ACL entry to the new owner, so revoke after it
+            out+=[f'ALTER FUNCTION {function} OWNER TO {owner}',f'REVOKE ALL ON FUNCTION {function} FROM {owner}']
+    return out
+
+
+def require_definer_functions(db,versions):
+    for version,(function,owner,caller) in sorted(DEFINER_FUNCTIONS.items()):
+        if version not in versions:continue
+        found=db.execute("SELECT r.rolname,r.rolsuper,p.prosecdef,p.proconfig,(SELECT array_agg(CASE WHEN a.grantee=0 "
+            "THEN 'PUBLIC' ELSE a.grantee::regrole::text END ORDER BY a.grantee) FROM aclexplode(p.proacl) a) "
+            "FROM pg_proc p JOIN pg_roles r ON r.oid=p.proowner WHERE p.oid=%s::regprocedure",(function,)).fetchall()
+        if found!=[(owner,False,True,DEFINER_SEARCH_PATH,[caller])]:raise ValueError('definer_function_owner_required')
+
+
 def application_roles():
     """Committed CREATE ROLE lines; the HK_NOLOGIN_ROLES are NOLOGIN here.
 
@@ -92,6 +117,7 @@ def apply_data(target,archive,order,root):
         versions=','.join('('+str(m['version'])+')' for m in migrate.load())
         command=['psql','--no-psqlrc','--single-transaction','--set=ON_ERROR_STOP=1','--dbname='+target['dbname']]
         for file in (root/'roles.sql',root/'pre-data.sql',Path(data.name),root/'post-data.sql'):command+=['--file='+str(file)]
+        command+=['--command='+statement for statement in definer_statements({m['version'] for m in migrate.load()})]
         command+=['--command=INSERT INTO cj.schema_migrations(version) VALUES'+versions,
                   '--command=INSERT INTO cj.deployment_identity(singleton) VALUES(true)']
         subprocess.run(command,env=pg_environment(target),stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=300)
