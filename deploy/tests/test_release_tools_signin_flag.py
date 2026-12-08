@@ -132,6 +132,9 @@ def test_refused_whatever_the_change():
     assert 'worker only' in change(w, a + b'CJ_FORMAL_SIGNIN_ADMISSION=open\n', c)
     assert 'more than once' in change(w + b'CJ_SIGNIN_WORKER_URI=x\nCJ_SIGNIN_WORKER_URI=y\n', a, c)
     assert 'unexpected' in change(files('email,sms')[0], a, c)
+    assert 'CR line endings' in change(w.replace(b'\n', b'\r\n'), a, c)
+    unsorted = ('CJ_FORMAL_SIGNIN_ALLOWLIST_JSON=["%s","%s"]\n' % (D2, D1)).encode()
+    assert 'non-canonical' in change(w + unsorted, a, c)
     assert change(w, a, c) is None
 
 
@@ -162,18 +165,25 @@ def test_expectation_comes_from_the_file_not_the_running_container():
 def test_precheck_answer_must_show_the_candidate_was_read():
     candidate = b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email,password\n'
     ok = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
-    assert tool.precheck_result('noise\n' + ok, 0, candidate)['ok'] is True
-    assert tool.precheck_result(ok, 0, b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email\n') == dict(ok=False, error='candidate_not_read')
-    assert tool.precheck_result(ok, 1, candidate)['ok'] is False
-    assert tool.precheck_result(json.dumps(dict(ok=True, methods='email', worker_built=True, assumed=False)), 0, candidate)['ok'] is False
-    assert tool.precheck_result(json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, extra=1)), 0, b'')['ok'] is False
+    assert tool.precheck_result('noise\n' + ok, 0, candidate, 'worker')['ok'] is True
+    assert tool.precheck_result(ok, 0, b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email\n', 'worker') == dict(ok=False, error='candidate_not_read')
+    assert tool.precheck_result(ok, 1, candidate, 'worker')['ok'] is False
+    assert tool.precheck_result(json.dumps(dict(ok=True, methods='email', worker_built=True, assumed=False)), 0, candidate, 'worker')['ok'] is False
+    assert tool.precheck_result(json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, extra=1)), 0, b'', 'worker')['ok'] is False
     assumed = json.dumps(dict(ok=True, methods=['email'], worker_built=True, assumed=True))
-    assert tool.precheck_result(assumed, 0, b'X=1\n')['ok'] is True
+    assert tool.precheck_result(assumed, 0, b'X=1\n', 'worker')['ok'] is True
     leaked = json.dumps(dict(ok=False, error='ValueError', message='bad key Zm9vYmFy+/='))
-    assert tool.precheck_result(leaked, 1, candidate) == dict(ok=False, error='ValueError', message='masked')
-    assert tool.precheck_result('', 125, candidate) == dict(ok=False, error='no_answer', rc=125)
+    assert tool.precheck_result(leaked, 1, candidate, 'worker') == dict(ok=False, error='ValueError', message='masked')
+    assert tool.precheck_result('', 125, candidate, 'worker') == dict(ok=False, error='no_answer', rc=125)
+    api = json.dumps(dict(ok=True, methods=['email'], worker_built=None, assumed=False))
+    assert tool.precheck_result(api, 0, b'CJ_FORMAL_SIGNIN_METHODS=email\n', 'api')['ok'] is True
+    assert tool.precheck_result(api, 0, b'CJ_FORMAL_SIGNIN_METHODS=email\n', 'worker')['ok'] is False
+    unbuilt = json.dumps(dict(ok=True, methods=['email'], worker_built=False, assumed=False))
+    assert tool.precheck_result(unbuilt, 0, b'CJ_FORMAL_SIGNIN_METHODS=email\n', 'worker')['ok'] is False
+    reordered = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    assert tool.precheck_result(reordered, 0, b'CJ_FORMAL_SIGNIN_METHODS=password,email\n', 'worker')['ok'] is True
     loader = json.dumps(dict(ok=False, error='ValueError', message='explicit_secret_environment_fields_required'))
-    assert tool.precheck_result(loader, 1, candidate)['message'] == 'explicit_secret_environment_fields_required'
+    assert tool.precheck_result(loader, 1, candidate, 'worker')['message'] == 'explicit_secret_environment_fields_required'
     assert tool.safe_message('explicit formal sign-in key required') == 'explicit formal sign-in key required'
     assert tool.safe_message('explicit_secret_environment_fields_required') == 'explicit_secret_environment_fields_required'
     assert tool.safe_message('abc_def') == 'masked' and tool.safe_message('a_b_c1') == 'masked'

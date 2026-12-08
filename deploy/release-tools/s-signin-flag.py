@@ -166,6 +166,13 @@ def refusal(role,key,new,worker_raw,api_raw,common_raw):
     for k in ALL:
         if k!=METHODS and count(a,k):return k+' is in api.env: worker only'
         if count(w,k)>1 or count(a,k)>1:return k+' appears more than once'
+    # Opus R2 P3-a: read-backs are judged by the tool's own canonical forms, so a hand-written line the loader would
+    # still accept (an unsorted allowlist, CRLF endings) is refused before any write instead of failing the read-back.
+    for raw_file,where in ((w,'worker.env'),(a,'api.env')):
+        if b'\r' in raw_file:return where+' has CR line endings; rewrite it with LF only first'
+    for k in (ALLOWLIST,ADMISSION,MAILER,APPLE,GOOGLE):
+        v=value_of(w,k)
+        if v is not None and not valid(k,v):return 'worker.env holds a non-canonical '+k+' line; rewrite it with this tool first'
     wm,am=value_of(w,METHODS),value_of(a,METHODS)
     for raw_value,where in ((wm,'worker.env'),(am,'api.env')):
         if raw_value is not None and not valid(METHODS,raw_value):return where+' holds an unexpected '+METHODS+' value'
@@ -203,7 +210,7 @@ def expected_seen(raw):
     return out
 
 
-def precheck_result(stdout,returncode,candidate):
+def precheck_result(stdout,returncode,candidate,role):
     """Parse the pre-check's last stdout line; ok only when the container answered in the expected shape and read
     the candidate's own METHODS (proof that it read the candidate file, Opus P3-2)."""
     lines=(stdout or '').strip().splitlines()
@@ -217,9 +224,10 @@ def precheck_result(stdout,returncode,candidate):
     m,built,assumed=got.get('methods'),got.get('worker_built'),got.get('assumed')
     written=value_of(candidate,METHODS)
     shape=(set(got)=={'ok','methods','worker_built','assumed'} and type(m) is list and all(x in ORDER for x in m)
-           and built in (True,False,None) and type(assumed) is bool)
+           and type(assumed) is bool and built in ((bool(m),) if role=='worker' else (None,)))   # Opus R2 P3-c
     if not shape or returncode!=0:return dict(ok=False,error='unexpected_answer',rc=returncode)
-    if not assumed and m!=(written.split(',') if written else []):return dict(ok=False,error='candidate_not_read')
+    # Compared as sets (Opus R2 P3-b): the loader reorders a hand-written METHODS; set refuses such a value anyway.
+    if not assumed and set(m)!=set(written.split(',') if written else []):return dict(ok=False,error='candidate_not_read')
     return dict(ok=True,methods=m,worker_built=built,assumed=assumed)
 
 
@@ -327,7 +335,7 @@ def host(argv):
                           '--entrypoint','python',image,'-B','-c',CHECK,role,assume],
                          cwd=str(R),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
                          universal_newlines=True,timeout=180)
-        return precheck_result(r.stdout,r.returncode,content)
+        return precheck_result(r.stdout,r.returncode,content,role)
 
     def counts(raw):return {k:count(raw,k) for k in ALL if count(raw,k)}
 
