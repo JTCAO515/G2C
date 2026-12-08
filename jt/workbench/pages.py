@@ -38,6 +38,10 @@ ACTION_LABELS = {
     AuditAction.REVEAL: "揭示",
     AuditAction.DECIDE: "人工决策",
     AuditAction.BETA_ROSTER_EXPORT: "下载外测名单",
+    AuditAction.SIGNIN_USER_LOOKUP: "按邮箱查正式账号",
+    AuditAction.SIGNIN_SESSIONS_REVOKED: "让正式账号会话失效",
+    AuditAction.SIGNIN_ACCOUNT_SUSPENDED: "停用正式账号",
+    AuditAction.SIGNIN_ACCOUNT_RESUMED: "恢复正式账号",
 }
 RESULT_LABELS = {AuditResult.SUCCESS: "成功", AuditResult.DENIED: "拒绝"}
 CASE_ACTION_LABELS = {"claim": "认领", "advance": "推进", "confirm": "确认草稿", "reject": "驳回草稿"}
@@ -220,6 +224,10 @@ def audit_page(session: Session, events: tuple[AuditEvent, ...], filters: dict[s
         operations = event.operations_detail
         if operations is not None:
             action = f'演示操作 <code>{escape(operations.action)} · {escape(operations.reference)}</code>'
+        if event.signin_account is not None:
+            target = f'正式账号 <code>{escape(event.signin_account)}</code>'
+        if event.signin_reason is not None:
+            action = f'{action}<br>原因：{escape(event.signin_reason)}'
         rows.append(f'<tr><td><time>{timestamp}</time></td><td>{action}</td><td>{actor}</td>'
                     f'<td>{target}</td><td>{case_id}</td><td>{RESULT_LABELS[event.result]}</td></tr>')
     return page("审计日志", f'''
