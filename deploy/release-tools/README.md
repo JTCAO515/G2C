@@ -53,7 +53,7 @@
 | 8 batch smoke | `s-build53-batch-smoke.py $R` | 窗口剩余不到 145 秒时，改用 `s-build53-batch-smoke-late.py`。 |
 | 9 drain | `s-build52-drain.py $R drain $S <新镜像 ID>` | |
 | 10 quick-restore | `s-build52-quick-restore.py $R` | |
-| 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | |
+| 11 s55 功能冒烟 | `s55-smoke.py $R taxi\|nearby\|english` | 每项最后一行 `status` 为 `PASS` 才算通过。**`QUOTA`（退出码 3）= 未验证，不能当 PASS**（#2536）：只在打车搜索或 link 返回 `429 {"error":"quota_exceeded"}` 时出现，说明 @88 这个账号当天（上海日）的打车次数已用完（每项每天 50 次；taxi 加 english 每轮用 5 次搜索、1 次 link）。执行记录里要写明「该项未验证」，等 00:00 Asia/Shanghai 配额重置后补跑这一项，补跑结果 PASS 才算完成；如果补跑不了（run 号或窗口限制），就在下一次发布里补，补上之前一直算未验证。其他 429、5xx 和结构错误仍然是 `FAIL`，按冒烟失败处理。执行单里每次都要写上这一条。 |
 | 12 规划、保存、读回（**必跑**，#1726） | `s60-lio-smoke.py $R plan3` | 接在 s55 后面。期望最后一行 `{"kind":"plan3","status":"PASS","trip_saved":true,"trip_read":true}`：@88 在日历路由规划北京 2 天，时间线报告已存入行程，再用 `GET /v3/lio/trip` 独立读回同一个行程（`trip_readback` 行只有版本、是否同一行程、天数）。FAIL 按冒烟失败处理；结果原样贴进本次发布记录。 |
 
 ### 第 5b 步细则（host-files.py，#2243）
