@@ -1,5 +1,6 @@
 """Explicit flat data5 boundary, compiled into the existing checked data4 path."""
 import json
+import logging
 from pydantic import ValidationError
 from cj_agent.lio_intake_flat_schema import FlatIntake,FIXED_VALUES
 from cj_needs.domain import InvalidInput
@@ -32,10 +33,18 @@ def _paths_detail(scope,allowed,unknown,uncertain):
 
 def _observations(values,unknown,uncertain,scope='core'):
     allowed=set(values)
-    if len(set(unknown))!=len(unknown) or not set(unknown)<=allowed or not set(uncertain)<=allowed or set(unknown)&set(uncertain):
+    if len(set(unknown))!=len(unknown) or not set(unknown)<=allowed or not set(uncertain)<=allowed:
         error=InvalidInput('flat unknown/uncertain paths must be explicit and disjoint')
         error.detail=_paths_detail(scope,allowed,unknown,uncertain)
         raise error
+    # #2517: a path the model put in both lists is taken as uncertain (its note kept) instead of refusing the whole intake
+    # (S17 12-08 23:04Z, LIO_INTAKE_REJECTED code=unknown_paths detail=core:overlap). Only schema path names are logged,
+    # never a value or a note; a duplicate or a path outside the schema is still refused above.
+    overlap=set(unknown)&set(uncertain)
+    if overlap:
+        logging.getLogger('cj_usage.audit').info('LIO_INTAKE_PATH_OVERLAP scope=%s fields=%s count=%d',
+                                                 scope,'|'.join(sorted(overlap)),len(overlap))
+        unknown=[path for path in unknown if path not in overlap]
     if any(not note.strip() or len(note.encode())>4096 for note in uncertain.values()):
         raise InvalidInput('original uncertainty note required')
     result={}
