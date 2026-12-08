@@ -1,3 +1,4 @@
+import { roundMode } from '@/lib/models';
 import Link from 'next/link';
 import { LIVE_ID, SCENARIOS } from '@/lib/config';
 import { getSettings, q } from '@/lib/db';
@@ -20,14 +21,14 @@ export default async function TrialsPage() {
       `select id, label, model, depth, trial, baseline, enabled from contestants
        where grp = 'trial' or id in ('lio-flash-think', '${LIVE_ID}') or id in (select baseline from contestants where grp = 'trial')
        order by trial, created_at`),
-    q<PairRow>(FORMAT_DEPTH_PAIRS),
+    q<PairRow>(FORMAT_DEPTH_PAIRS, [roundMode()]),
     q<LengthRow>(
       `select qn.scenario, qn.locale, (a.format_stats->>'units')::int as units, a.composite,
          (select avg((s.dims->>'reading')::float) from answer_scores s where s.answer_id = a.id) as reading,
          (a.format_stats->>'headings')::int as headings, (a.format_stats->>'list_items')::int as lists,
          (a.format_stats->>'messages')::int as messages, (a.format_stats->>'links')::int as links
        from answers a join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-       where a.format_stats is not null and a.composite is not null and a.created_at > now() - interval '30 days' limit 20000`),
+       where r.data_mode = $1 and a.format_stats is not null and a.composite is not null and a.created_at > now() - interval '30 days' limit 20000`, [roundMode()]),
   ]);
 
   const notes = new Map(trialSeeds().map((t) => [t.id, t.note]));

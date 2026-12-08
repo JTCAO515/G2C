@@ -104,6 +104,9 @@ export const SUBJECTS = [
   { id: 'knowledge', name: '知识问答与记忆', status: 'planned' },
 ] as const;
 
+export const ROUND_SOURCES = { real: '真实模型', fake: '模拟模型', unknown: '来源未知' } as const;
+export type RoundSource = keyof typeof ROUND_SOURCES;
+
 export function envFlag(name: string): boolean {
   return process.env[name] === '1' || process.env[name] === 'true';
 }

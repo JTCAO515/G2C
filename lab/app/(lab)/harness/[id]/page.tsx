@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSettings, one, q } from '@/lib/db';
-import { comparisonFinding, exportMarkdown, harnessMap, isInjectChange, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
+import { comparisonFinding, exportMarkdown, harnessMap, reportMode, isInjectChange, isPromptChange, testLine, type HarnessItem, type HarnessReport } from '@/lib/harness';
 import { COMPARISON_REPEATS } from '@/lib/paired-evidence';
 import { describeInjection } from '@/lib/harness-change';
 import { HARNESS_AREAS } from '@/lib/prompts';
-import { LIVE_ID, SCENARIOS } from '@/lib/config';
+import { LIVE_ID, SCENARIOS, ROUND_SOURCES } from '@/lib/config';
 import { parseJsonObject } from '@/lib/models';
 import { AppReply } from '../../../app-reply';
 import { decideHarnessItem } from '../../../actions';
@@ -57,7 +57,7 @@ export default async function HarnessReportPage({ params }: { params: Promise<{ 
       <h1>{manualPrompt ? '提示词实验' : 'Harness 改进报告'}</h1>
       <p className="small muted">
         {when(report.created_at)} · {manualPrompt ? '手动实验' : `分析最近 ${report.window_rounds} 轮`} ·
-        分析师 {findings.filter((f) => f.count).map((f) => f.model).join('、') || '—'} · 汇总 {report.synthesizer ?? '—'} · 提示词基线 {harnessMap.source_commit.slice(0, 8)}
+        报告证据 {ROUND_SOURCES[reportMode(report)]} · 分析师 {findings.filter((f) => f.count).map((f) => f.model).join('、') || '—'} · 汇总 {report.synthesizer ?? '—'} · 提示词基线 {harnessMap.source_commit.slice(0, 8)}
       </p>
       {report.status === 'failed' && <div className="notice">报告失败：{report.error}</div>}
       {report.status !== 'ready' && report.status !== 'failed' && <div className="notice">{report.status === 'analyzing' ? '分析师正在写方案' : '分析完成，下一次运行时汇总'}，刷新页面看结果。</div>}

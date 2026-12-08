@@ -6,7 +6,7 @@ export const MODEL_EVIDENCE = `
   with recent as (
     select r.id, q.id as question_id, q.turns
     from rounds r join questions q on q.id = r.question_id
-    where r.status in ('done', 'failed')
+    where r.status in ('done', 'failed') and r.data_mode = $7
       and r.created_at > now() - make_interval(days => $2::int)
       and ($3::text is null or q.scenario = $3)
       and ($4::text is null or q.locale = $4)

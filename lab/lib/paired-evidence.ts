@@ -76,7 +76,7 @@ function harnessPairs(controlled: boolean) {
       and jury.judge_models @> $3::text[]
       and a.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'
       and b.format_stats->>'rubric' = '${CONVERSATION_RUBRIC}'` : 'a.contestant_id = $1'}
-      and c.model = base.model and ${FINISHED_PAIR}
+      and r.data_mode = ${controlled ? '$4' : '$3'} and c.model = base.model and ${FINISHED_PAIR}
       and b.prompt_id = case
         when c.harness_item is not null then p.parent_id
         when c.trial = 'depth' then a.prompt_id
@@ -90,7 +90,7 @@ function harnessPairs(controlled: boolean) {
   ), coverage as (
     select r.question_id, count(*)::int as attempts
     from answers a join rounds r on r.id = a.round_id
-    where a.contestant_id = $1 group by r.question_id
+    where a.contestant_id = $1 and r.data_mode = $4 group by r.question_id
   ), by_question as (
     select c.question_id, c.attempts, count(p.id)::int as n, avg(p.tc - p.bc) as delta,
       avg(p.accuracy_delta) as accuracy_delta, avg(p.format_delta) as format_delta,
@@ -127,7 +127,7 @@ export const FORMAT_DEPTH_PAIRS = `
   join answers b on b.round_id = r.id and b.contestant_id = c.baseline
   join contestants base on base.id = b.contestant_id
   ${MATCHED_JURY}
-  where ${FINISHED_PAIR}
+  where ${FINISHED_PAIR} and r.data_mode = $1
     and (c.trial is distinct from 'depth' or a.prompt_id = b.prompt_id)
     and (not c.enabled or (a.prompt_id = c.prompt_id and b.prompt_id = base.prompt_id))
   order by r.created_at desc, r.id desc, c.id

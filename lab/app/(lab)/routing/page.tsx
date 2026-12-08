@@ -5,7 +5,7 @@ import { answerQuality, JURY_WEIGHTS, MODEL_WEIGHTS, SCORECARD_LIMITS, SPEED_WEI
 import { costCny } from '@/lib/pricing';
 import { DIMENSIONS } from '@/lib/prompts';
 import { modelAllowed, thinkingMode, type Depth } from '@/lib/providers';
-import { available } from '@/lib/models';
+import { available, roundMode } from '@/lib/models';
 import { fmt } from '../../ui';
 
 type Filters = { days?: string; scenario?: string; locale?: string; mode?: string; anchor?: string };
@@ -52,7 +52,7 @@ export default async function ModelScorecards({ searchParams }: { searchParams: 
   const locale = filters.locale === 'zh' || filters.locale === 'en' ? filters.locale : null;
   const multi = filters.mode === 'multi';
   const evidence = anchor
-    ? await q<Evidence>(MODEL_EVIDENCE, [candidates.map((c) => c.id), days, scenario, locale, multi, anchor.id])
+    ? await q<Evidence>(MODEL_EVIDENCE, [candidates.map((c) => c.id), days, scenario, locale, multi, anchor.id, roundMode()])
     : [];
   const grouped = new Map<string, Observation[]>();
   for (const item of evidence) {

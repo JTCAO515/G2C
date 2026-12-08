@@ -16,7 +16,7 @@ import { answerQuality } from './model-scorecard';
 import { COMPARISON_MAX_ATTEMPTS, COMPARISON_REPEATS } from './paired-evidence';
 import { AUTHOR_MODELS, JUDGE_MODELS } from './model-policy';
 import { finishWork, publishWork } from './runtime-status';
-import { available, callModel, callsToday, chinaDates, fakeMode, parseJsonObject, pausedModels, vendorOf } from './models';
+import { available, callModel, callsToday, chinaDates, fakeMode, roundMode, parseJsonObject, pausedModels, vendorOf } from './models';
 import { contestantSystem, generatorSystem, generatorUser, judgeSystem, judgeUser, reflectorSystem, reflectorUser, scoreDims } from './prompts';
 
 export type Question = {
@@ -388,6 +388,7 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
   }
   if (plan.rounds.length >= plan.repeats) return { message: '没有剩余轮次' };
   if (plan.state === 'unknown') return { message: plan.message ?? '该实验需要复核' };
+  if (plan.fake !== fakeMode()) return { message: '该矩阵的模型模式与当前环境不同，请切回原模式继续。' };
 
   const question = plan.suite?.questions[plan.rounds.length] ?? plan.question;
   const [contestants, used, paused] = await Promise.all([
@@ -449,8 +450,8 @@ async function runMatrixRound(plan: Matrix, settings: Settings): Promise<{ round
 async function playEvaluationRound(
   question: Question, settings: Settings, contestants: Contestant[], judges: string[], roundId: string, matrix?: Matrix,
 ) {
-  await q(`insert into rounds (id, question_id, status) values ($1, $2, $3)`,
-    [roundId, question.id, matrix ? 'matrix_running' : 'running']);
+  await q(`insert into rounds (id, question_id, status, data_mode) values ($1, $2, $3, $4)`,
+    [roundId, question.id, matrix ? 'matrix_running' : 'running', roundMode()]);
   await publishWork('answering', contestants.map((contestant) => contestant.model), roundId);
   const labels = shuffle(LABELS.slice(0, contestants.length));
   const prompts = new Map((await q<Prompt>(`select id, text_zh, text_en from prompts where id = any($1::text[])`,
@@ -606,13 +607,13 @@ export async function leaderboard(windowRounds = 60) {
     protected: boolean; recommended: boolean; prompt_id: string; harness_item: string | null; n: number; errors: number; composite: number | null;
     jury: number | null; rules: number | null; wins: number; losses: number;
   }>(
-    `with recent as (select id from rounds where status = 'done' order by created_at desc limit $1)
+    `with recent as (select id from rounds where status = 'done' and data_mode = $2 order by created_at desc limit $1)
      select c.id, c.label, c.model, c.thinking, c.grp, c.generation, c.enabled, c.protected, c.recommended, c.prompt_id, c.harness_item,
        count(a.id)::int as n, count(a.error)::int as errors, avg(a.composite) as composite, avg(a.jury_score) as jury,
        avg(a.rule_rate) as rules, coalesce(sum(a.wins), 0)::int as wins, coalesce(sum(a.losses), 0)::int as losses
      from contestants c left join answers a on a.contestant_id = c.id and a.round_id in (select id from recent)
      group by c.id order by c.grp desc, avg(a.composite) desc nulls last`,
-    [windowRounds],
+    [windowRounds, roundMode()],
   );
 }
 
@@ -629,8 +630,8 @@ export async function evolve(settings: Settings): Promise<string | null> {
   const worst = await q<{ id: string; round_id: string; final_text: string; composite: number; turns: string[]; question_id: string }>(
     `select a.id, a.round_id, a.final_text, a.composite, qn.turns, qn.id as question_id from answers a
      join rounds r on r.id = a.round_id join questions qn on qn.id = r.question_id
-     where a.contestant_id = $1 and a.composite is not null order by a.created_at desc limit 40`,
-    [champion.id],
+     where a.contestant_id = $1 and r.data_mode = $2 and a.composite is not null order by a.created_at desc limit 40`,
+    [champion.id, roundMode()],
   );
   const lows = worst.sort((x, y) => x.composite - y.composite).slice(0, 6);
   const failures: string[] = [];

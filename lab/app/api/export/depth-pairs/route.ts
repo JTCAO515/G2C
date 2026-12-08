@@ -1,3 +1,4 @@
+import { roundMode } from '@/lib/models';
 // Questions from the thinking-depth trial with the paired low and max scores, for G2C to measure a targeted-max rule
 // (which questions a rule hits, and what max gains on hit and missed ones). Questions and scores only, no answers.
 import { randomBytes } from 'node:crypto';
@@ -33,6 +34,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   if (!(await isSignedIn()) && !(await tokenValid(url.searchParams.get('token')))) return new Response('unauthorized', { status: 401 });
   const trial = url.searchParams.get('trial') || 'trial-live-high';
+  const mode = roundMode();
   const rows = await q<Row>(
     `select qn.id as question_id, qn.locale, qn.scenario, qn.turns, ${PAIRED_SCORES}, a.latency_ms as tl, b.latency_ms as bl
      from answers a
@@ -41,7 +43,7 @@ export async function GET(request: Request) {
      join questions qn on qn.id = r.question_id
      join answers b on b.round_id = r.id and b.contestant_id = $2
      ${MATCHED_JURY}
-     where ${FINISHED_PAIR} and a.prompt_id = b.prompt_id`, [trial, LIVE_ID]);
+     where r.data_mode = $3 and ${FINISHED_PAIR} and a.prompt_id = b.prompt_id`, [trial, LIVE_ID, mode]);
   const byQuestion = new Map<string, { id: string; locale: string; scenario: string; turns: string[]; pairs: Row[] }>();
   for (const row of rows) {
     if (row.tc === null || row.bc === null) continue;
@@ -57,7 +59,7 @@ export async function GET(request: Request) {
   }));
   const offset = Number(url.searchParams.get('offset') || 0), limit = Number(url.searchParams.get('limit') || 100000);
   const body = {
-    trial, baseline: LIVE_ID, note: 'low = 现役（思考 low），max = 同一提示词思考 max；同一轮同裁判配对，同一题多次配对取均值。分数为 0–100 综合分。',
+    data_mode: mode, trial, baseline: LIVE_ID, note: 'low = 现役（思考 low），max = 同一提示词思考 max；同一轮同裁判配对，同一题多次配对取均值。分数为 0–100 综合分。',
     total: questions.length, offset, questions: questions.slice(offset, offset + limit),
   };
   return Response.json(body, { headers: { 'cache-control': 'no-store' } });

@@ -47,6 +47,10 @@ export function fakeMode(): boolean {
   return envFlag('LAB_FAKE_MODELS');
 }
 
+export function roundMode(): 'fake' | 'real' {
+  return fakeMode() ? 'fake' : 'real';
+}
+
 export function keyStatus() {
   const providers = providerStatus();
   return { providers, anyReady: providers.some((p) => p.ready), fake: fakeMode() };
