@@ -194,7 +194,9 @@ class Travel(unittest.TestCase):
                 found = blocks.travel_blocks(question, locale, today=TRAVEL_DAY)
                 self.assertIn(key, [block.key for block in found])
                 block = next(block for block in found if block.key == key)
-                self.assertRegex(block.text, r'G2C checked (this source|these sources) on 2026-12-07; next G2C review by \d{4}-\d{2}-\d{2}\.')
+                # each card's own check day: the tax-refund and stay-period cards were re-read on 8 Dec (#2526)
+                checked = {'travel.departure-tax-refund': '2026-12-08', 'travel.visa-free-stay-periods': '2026-12-08'}.get(key, '2026-12-07')
+                self.assertRegex(block.text, r'G2C checked (this source|these sources) on ' + checked + r'; next G2C review by \d{4}-\d{2}-\d{2}\.')
                 self.assertNotIn('Checked on', block.text)
                 self.assertTrue(block.sources and all(url.startswith('https://') for _, _, url in block.sources))
                 self.assertTrue(all(source_key.startswith('travel:' + key + ':') for source_key, _, _ in block.sources))
@@ -226,7 +228,7 @@ class Travel(unittest.TestCase):
                 self.assertEqual(self.keys(question, locale), [])
 
     def test_a_card_past_its_review_date_is_left_out(self):
-        self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 6)), [])
+        self.assertEqual(self.keys('免签能待多久？', today=date(2027, 1, 7)), [])
         self.assertEqual(self.keys('高铁行李能带多重？', today=date(2027, 1, 6)), [])
 
     def test_collect_adds_travel_cards_after_attraction_blocks_up_to_three(self):
@@ -329,7 +331,9 @@ class RealAnswerPath(unittest.TestCase):
         self.assertEqual([row.url for row in citations], [
             'https://fgk.chinatax.gov.cn/zcfgk/c100012/c5240071/content.html',
             'https://fgk.chinatax.gov.cn/zcfgk/c102416/c5236506/content.html',
-            'https://www.gov.cn/zhengce/202504/content_7021401.htm'])
+            'https://www.gov.cn/zhengce/zhengceku/202605/content_7069242.htm',
+            'https://www.gov.cn/zhengce/zhengceku/202607/content_7075798.htm',
+            'https://fgk.chinatax.gov.cn/zcfgk/c100012/c5239603/content.html'])
 
     def test_switch_off_mistyped_or_no_match_changes_nothing(self):
         off_system, off_citations = self.run_answer('故宫要不要预约？', switch='0')
