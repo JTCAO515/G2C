@@ -4,6 +4,7 @@ set -eu
 IMAGE=${1:?running app image id required}
 case $IMAGE in sha256:*) ;; *) echo "sha256 image id required" >&2; exit 2;; esac
 [ ${#IMAGE} -eq 71 ] || { echo "sha256 image id required" >&2; exit 2; }
+case ${IMAGE#sha256:} in *[!0-9a-f]*) echo "sha256 image id required" >&2; exit 2;; esac
 R=/srv/g2c-beta
 M=""
 for spec in "operator.env:/run/secrets/operator.env" "control:/control" "local-pg-socket:/run/g2c-pg" "backups:/backups" "budget:/budget" "probes/836-platform-release-proof-plan.json:/plan.json" "probes/836-release-export.py:/export.py" "836-platform-release-evidence:/evidence"; do
