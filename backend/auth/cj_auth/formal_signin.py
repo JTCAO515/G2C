@@ -96,10 +96,18 @@ class PasswordRejected(Exception):
 
 
 def normalize_password(value):
-    """NFKC; the hash input is its UTF-8. Never raises with the value in the message."""
+    """NFKC; the hash input is its UTF-8. Never raises with the value in the message.
+
+    A string that has no UTF-8 form (a lone surrogate such as \\ud800, valid in JSON) is not a password: ValueError,
+    so sign-in treats it as unusable (no count, the dummy hash, 401) and setup rejects it as `length` (review P2-1)."""
     if type(value) is not str:
         raise ValueError('password required')
-    return unicodedata.normalize('NFKC', value)
+    normalized = unicodedata.normalize('NFKC', value)
+    try:
+        normalized.encode('utf-8')
+    except UnicodeEncodeError:
+        raise ValueError('password has no UTF-8 form') from None
+    return normalized
 
 
 @functools.cache

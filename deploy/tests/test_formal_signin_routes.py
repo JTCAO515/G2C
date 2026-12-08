@@ -95,7 +95,26 @@ def claims(token):
     return json.loads(base64.urlsafe_b64decode(middle+'='*(-len(middle)%4)))
 
 
+class CountingQueue:
+    """The lane's work queue, counted: a test can wait until requests have really been queued."""
+    made=[]
+
+    def __init__(self):
+        import queue
+        self.inner,self.puts=queue.Queue(),0
+        CountingQueue.made.append(self)
+
+    def put(self,item):
+        if item is not None:self.puts+=1
+        self.inner.put(item)
+
+    def get(self):
+        return self.inner.get()
+
+
 def _world(tmp_path,monkeypatch,methods):
+    CountingQueue.made.clear()
+    monkeypatch.setattr(formal_signin,'queue',SimpleNamespace(Queue=CountingQueue))
     monkeypatch.setenv('CJ_ENV','local')
     monkeypatch.setenv('CJ_FORMAL_SIGNIN_METHODS',','.join(methods))
     auth=tmp_path/'auth'
@@ -486,9 +505,10 @@ def test_full_lane_answers_at_once_and_never_slows_the_signer(pworld):
     answers=[]
     held=[threading.Thread(target=lambda:answers.append(_lane_ask(line))) for _ in range(formal_signin.LANE_WORKERS+formal_signin.LANE_WAITING)]
     for thread in held:thread.start()
-    deadline=time.monotonic()+5
-    while sum(c[0]=='password' for c in pworld.core.calls)<1 and time.monotonic()<deadline:time.sleep(0.01)
-    time.sleep(1.0)  # the other four are accepted and holding their slots (generous on a busy machine)
+    lane,=CountingQueue.made
+    deadline=time.monotonic()+10
+    while lane.puts<len(held) and time.monotonic()<deadline:time.sleep(0.01)  # all five hold a slot
+    assert lane.puts==len(held)
     started=time.monotonic()
     assert _lane_ask(line)=={'outcome':'unavailable'}  # sixth: refused at once, not queued
     assert time.monotonic()-started<1
@@ -502,32 +522,35 @@ def test_full_lane_answers_at_once_and_never_slows_the_signer(pworld):
     assert [a['outcome'] for a in answers]==['grant']*len(held)
 
 
-def test_lane_drops_requests_that_waited_too_long(tmp_path):
+def test_lane_drops_requests_that_waited_too_long(monkeypatch):
     import socket as sockets
     import threading
     gate=threading.Event()
+
+    def slow(runtime,formal,value):  # a processed request answers "denied"; a dropped one never reaches here
+        gate.wait(10)
+        return dict(outcome='denied')
+    monkeypatch.setattr(formal_signin,'password_command',slow)
     fake=Core(('email','password'))
-    fake.gate=gate
-    runtime=SimpleNamespace(demo_subjects=frozenset())
     root=Path(tempfile.mkdtemp(prefix='g2c-lane-',dir='/tmp'))
     try:
-        with formal_signin.password_lane(runtime,fake,root,workers=1,waiting=2,max_wait=0.3) as path:
+        with formal_signin.password_lane(None,fake,root,workers=1,waiting=2,max_wait=0.3) as path:
             def ask():
                 with sockets.socket(sockets.AF_UNIX,sockets.SOCK_STREAM) as channel:
                     channel.settimeout(10)
                     channel.connect(str(path))
                     channel.sendall(json.dumps(password_body()).encode()+b'\n')
                     return json.loads(channel.makefile('rb').readline())
-            first=threading.Thread(target=ask)
+            answers={}
+            first=threading.Thread(target=lambda:answers.update(first=ask()))
             first.start()
             time.sleep(0.2)
-            waited={}
-            second=threading.Thread(target=lambda:waited.update(answer=ask()))
+            second=threading.Thread(target=lambda:answers.update(second=ask()))
             second.start()
-            time.sleep(0.6)
+            time.sleep(0.6)  # the second has now waited longer than max_wait
             gate.set()
             first.join(10);second.join(10)
-            assert waited['answer']=={'formal':{'outcome':'unavailable'}}
+            assert answers=={'first':{'formal':{'outcome':'denied'}},'second':{'formal':{'outcome':'unavailable'}}}
             assert stat_mode(path)==0o600
         assert not path.exists()
     finally:

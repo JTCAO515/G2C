@@ -33,6 +33,9 @@ def test_nfkc_makes_equivalent_forms_one_password():
     with pytest.raises(ValueError) as caught:
         core.normalize_password(12345678)
     assert '12345678' not in str(caught.value)
+    with pytest.raises(ValueError) as caught:  # no UTF-8 form: not a password (review P2-1)
+        core.normalize_password('\ud800secret-value')
+    assert 'secret-value' not in str(caught.value)
 
 
 @pytest.mark.parametrize('password,rule', (

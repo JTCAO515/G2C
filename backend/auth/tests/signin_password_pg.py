@@ -223,36 +223,41 @@ def main(config):
     assert svc.sign_in_password('Traveller@Example.invalid ', PASSWORD) == scope
     challenge, code = code_for(svc, 'codeonly@example.invalid')
     code_only = svc.sign_in_code('email', challenge, code)  # an account with no password
-    calls = []
     real = core.hashlib.scrypt
-
-    def counting(*args, **kw):
-        calls.append(1)
-        return real(*args, **kw)
-    core.hashlib.scrypt = counting
     sequences = {}
-    try:
-        for name, email, password in (('unknown', 'nobody@example.invalid', PASSWORD),
-                                      ('wrong', 'traveller@example.invalid', 'not the password'),
-                                      ('no password', 'codeonly@example.invalid', PASSWORD),
-                                      ('too short', 'traveller@example.invalid', 'short'),
-                                      ('right', 'traveller@example.invalid', PASSWORD)):
-            calls.clear()
-            Recording.log = []
+
+    def probe(name, email, password):
+        """One sign-in: its first transaction's statements, and exactly one scrypt whatever the outcome."""
+        calls = []
+
+        def counting(*args, **kw):
+            calls.append(1)
+            return real(*args, **kw)
+        core.hashlib.scrypt, Recording.log = counting, []
+        try:
             try:
-                svc.sign_in_password(email, password)
+                outcome = svc.sign_in_password(email, password)
             except Denied:
-                pass
+                outcome = 'denied'
             sequences[name] = Recording.log[:2]
-            assert len(calls) == 1, (name, len(calls))
-    finally:
-        core.hashlib.scrypt = real
-        Recording.log = None
+        finally:
+            core.hashlib.scrypt, Recording.log = real, None
+        assert len(calls) == 1, (name, len(calls))
+        return outcome
+    for name, email, password in (('unknown', 'nobody@example.invalid', PASSWORD),
+                                  ('wrong', 'traveller@example.invalid', 'not the password'),
+                                  ('no password', 'codeonly@example.invalid', PASSWORD),
+                                  ('too short', 'traveller@example.invalid', 'short'),
+                                  ('lone surrogate', 'traveller@example.invalid', '\ud800' + PASSWORD)):
+        assert probe(name, email, password) == 'denied', name
+    assert password_row(scope)[0] == 1  # only 'wrong' counted: unusable passwords count nothing (review P2-1)
+    assert probe('right', 'traveller@example.invalid', PASSWORD) == scope
     assert len({tuple(v) for v in sequences.values()}) == 1, sequences  # the success adds a second transaction after
     assert password_row(scope)[0] == 0  # the success cleared the one failure
     assert code_only.startswith(PREFIX)
-    print('PASS one answer: unknown email, wrong password, account without password, too short and the right password '
-          'run the same two statements and exactly one scrypt each; failures all Denied (401)')
+    print('PASS one answer: unknown email, wrong password, account without password, too short, a lone surrogate '
+          '(no UTF-8 form) and the right password run the same two statements and exactly one scrypt each; failures '
+          'all Denied (401); unusable passwords count nothing')
 
     # 5. Cooldown ladder: 5 failures -> 15 min; then 30 min, 1 h, 2 h, 4 h, 4 h; during it nothing counts.
     for _ in range(4):
@@ -271,7 +276,11 @@ def main(config):
             conn.execute("ALTER TABLE cj_signin_password ENABLE TRIGGER cj_signin_password_guard")
         raises(Denied, svc.sign_in_password, 'traveller@example.invalid', 'wrong wrong')
     assert ladder == [(5, 15), (6, 30), (7, 60), (8, 120), (9, 240), (10, 240)], ladder
-    print(f'PASS cooldown ladder {ladder}: the right password is refused while cooling down and nothing is counted')
+    count = password_row(scope)[0]
+    assert probe('cooling down', 'traveller@example.invalid', PASSWORD) == 'denied'  # review P3-3
+    assert sequences['cooling down'] == sequences['wrong'] and password_row(scope)[0] == count
+    print(f'PASS cooldown ladder {ladder}: the right password is refused while cooling down, nothing is counted, and '
+          'the cooldown path runs the same statements and one scrypt')
 
     # 6. Reset during a cooldown: the code can still be requested (limited only by the code quota); setup clears the
     #    cooldown, raises the floor past every older session, and the old password stops working.
@@ -293,7 +302,8 @@ def main(config):
     # 7. Rule order: length/common before the code (nothing counted), email only after a correct code.
     challenge, code = code_for(svc, 'rules@example.invalid')
     for password, rule in (('short', 'length'), ('x' * 129, 'length'), ('pass\x00word1', 'length'),
-                           ('password1', 'common'), ('PASSWORD1', 'common'), ('１２３４５６７８', 'common')):
+                           ('password1', 'common'), ('PASSWORD1', 'common'), ('１２３４５６７８', 'common'),
+                           ('\ud800' + PASSWORD, 'length')):
         assert raises(PasswordRejected, svc.password_setup, challenge, other(code), password).rule == rule, password
     raises(Denied, svc.password_setup, challenge, other(code), 'Rules@Example.invalid')  # wrong code: plain 401
     assert raises(PasswordRejected, svc.password_setup, challenge, code, ' RULES@example.invalid ').rule == 'email'
@@ -347,19 +357,22 @@ def main(config):
     print('PASS concurrent registration: one identity, one account, one password row; both requests answered')
 
     # 10. Bounded waits: SIGNER_LOCK held -> Unavailable after ~2 s; a locked floor row -> Unavailable after 500 ms.
+    started = time.monotonic()
+    core.hash_password('timing reference')
+    hashing = time.monotonic() - started  # each setup hashes before waiting: allow for it on a slow runner (P3-4)
     held = threading.Lock()
     held.acquire()
     busy = service(lock=held)
     challenge, code = code_for(busy, 'traveller@example.invalid')
     started = time.monotonic()
     raises(Unavailable, busy.password_setup, challenge, code, 'waiting for the lock')
-    assert 1.8 <= time.monotonic() - started < 4
+    assert 1.8 <= time.monotonic() - started < 2 * hashing + 3.5
     held.release()
     blocker = owner()
     blocker.execute('SELECT 1 FROM cj_message_scope WHERE scope=%s FOR UPDATE', (scope,))
     started = time.monotonic()
     raises(Unavailable, busy.password_setup, challenge, code, 'waiting for the row')
-    assert time.monotonic() - started < 2
+    assert time.monotonic() - started < 2 * hashing + 1.5
     blocker.rollback()
     blocker.close()
     with owner() as conn:  # rolled back: the code is still unused and the password unchanged
