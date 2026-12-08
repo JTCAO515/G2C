@@ -2,25 +2,25 @@
 # usage: step-gate.sh <starts_at> <ends_at> <ledger_count> <ledger_sha256>   (writes/replaces gate.json; uploads program once)
 # Template for one schema step; fill DIR, the identities, the image IDs and the audit below per release (see README.md).
 # Times must be written as 2026-12-17T14:00:00.000000+00:00; a trailing Z is rejected by the program.
-# Step 16 (62 -> 63): before anything reaches HK, every merge in the program's SOURCE_CONTAINS (the S16 list in
-# coord/reminders.md) and CONTENT_B must be an ancestor of SOURCE in a fetched local clone (G2C_REPO, default: this
-# checkout); the gate records that list, and the program refuses a gate without exactly that list plus content_b.
+# Step 21 (63 -> 67, one chain): before anything reaches HK, every merge in the program's SOURCE_CONTAINS (the S21
+# list) must be an ancestor of SOURCE in a fetched local clone (G2C_REPO, default: this checkout); the gate records
+# that list, and the program refuses a gate without exactly that list.
 set -euo pipefail
 SSH=(ssh -i "${G2C_RELEASE_SSH_KEY:-$HOME/.ssh/g2c-beta.pem}" -o BatchMode=yes root@47.83.147.176)
 P=$(cd "$(dirname "$0")" && pwd)/step-release-program.py
 REPO=${G2C_REPO:-$(cd "$(dirname "$0")" && git rev-parse --show-toplevel)}
 H=$(shasum -a 256 "$P" | cut -d' ' -f1)
-DIR=/srv/g2c-beta/probes/step63-release-2026MMDD
-SOURCE=FILL_40_HEX OLD=FILL_40_HEX OLD_OPERATOR=FILL_40_HEX CONTENT_B=FILL_40_HEX
+DIR=/srv/g2c-beta/probes/step67-release-2026MMDD
+SOURCE=FILL_40_HEX OLD=FILL_40_HEX OLD_OPERATOR=FILL_40_HEX
 IMAGE_ID=sha256:FILL OPERATOR_IMAGE_ID=sha256:FILL PREVIOUS_IMAGE_ID=sha256:FILL PREVIOUS_OPERATOR_IMAGE_ID=sha256:FILL
 AUDIT_REVIEWS='FILL' AUDIT_HK_VERIFY='FILL' AUDIT_RANGE_CHECK='FILL' AUDIT_SOURCE_CI='FILL'
-[[ $# -eq 4 && $DIR =~ ^/srv/g2c-beta/probes/step63-release-20261[12][0-9]{2}$ ]] || { echo "args or DIR not filled" >&2; exit 2; }
-for x in "$SOURCE" "$OLD" "$OLD_OPERATOR" "$CONTENT_B"; do [[ $x =~ ^[0-9a-f]{40}$ ]] || { echo "identity not filled: $x" >&2; exit 2; }; done
+[[ $# -eq 4 && $DIR =~ ^/srv/g2c-beta/probes/step67-release-20261[12][0-9]{2}$ ]] || { echo "args or DIR not filled" >&2; exit 2; }
+for x in "$SOURCE" "$OLD" "$OLD_OPERATOR"; do [[ $x =~ ^[0-9a-f]{40}$ ]] || { echo "identity not filled: $x" >&2; exit 2; }; done
 for x in "$IMAGE_ID" "$OPERATOR_IMAGE_ID" "$PREVIOUS_IMAGE_ID" "$PREVIOUS_OPERATOR_IMAGE_ID"; do
   [[ $x =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "image id not filled: $x" >&2; exit 2; }; done
 for x in "$AUDIT_REVIEWS" "$AUDIT_HK_VERIFY" "$AUDIT_RANGE_CHECK" "$AUDIT_SOURCE_CI"; do
   [[ -n $x && $x != FILL ]] || { echo "audit not filled" >&2; exit 2; }; done
-# The S16 list comes from the program itself (the reviewed, hashed copy), so this script and HK check one list.
+# The S21 list comes from the program itself (the reviewed, hashed copy), so this script and HK check one list.
 LIST=$(python3 - "$P" <<'PY'
 import ast,sys
 tree=ast.parse(open(sys.argv[1]).read())
@@ -28,19 +28,17 @@ tree=ast.parse(open(sys.argv[1]).read())
 for k,v in ast.literal_eval(value).items():print(v,k.replace(' ','_'))
 PY
 )
-[[ $(wc -l <<<"$LIST") -eq 11 ]] || { echo "S16 list must have 11 merges" >&2; exit 2; }
+[[ $(wc -l <<<"$LIST") -eq 15 ]] || { echo "S21 list must have 15 merges" >&2; exit 2; }
 git -C "$REPO" cat-file -e "$SOURCE^{commit}" || { echo "SOURCE $SOURCE not in $REPO (fetch first)" >&2; exit 2; }
 while read -r c name; do
-  if [[ $c == "$CONTENT_B" ]]; then echo "CONTENT_B repeats $name" >&2; exit 2; fi
   git -C "$REPO" merge-base --is-ancestor "$c" "$SOURCE" || { echo "NOT IN SOURCE: $name $c" >&2; exit 2; }
   echo "in source: $name $c"
 done <<<"$LIST"
-git -C "$REPO" merge-base --is-ancestor "$CONTENT_B" "$SOURCE" || { echo "NOT IN SOURCE: content_b $CONTENT_B" >&2; exit 2; }
-echo "in source: content_b $CONTENT_B"
 # Images built from #2466 (f0fdb46c) up to its fix #2473 (9b18b62c) refuse to start in HK (common.env carries the
-# skip-intake names that #2466 registered in LIO_SWITCHES). SOURCE is covered by the list above (it must contain
-# 9b18b62c); the two running identities must not be in that range either, since a failed step rolls back to them.
+# skip-intake names that #2466 registered in LIO_SWITCHES). SOURCE must contain 9b18b62c; the two running identities
+# must not be in that range either, since a failed step rolls back to them.
 BROKEN_FROM=f0fdb46ce26098df1abdc6898f4ca3446d39f05e FIXED_BY=9b18b62ccf0a0969fb7e12820985da5b7d78e441
+git -C "$REPO" merge-base --is-ancestor "$FIXED_BY" "$SOURCE" || { echo "SOURCE lacks #2473 $FIXED_BY" >&2; exit 2; }
 for x in "$OLD" "$OLD_OPERATOR"; do
   git -C "$REPO" cat-file -e "$x^{commit}" || { echo "previous identity $x not in $REPO (fetch first)" >&2; exit 2; }
   if git -C "$REPO" merge-base --is-ancestor "$BROKEN_FROM" "$x" && ! git -C "$REPO" merge-base --is-ancestor "$FIXED_BY" "$x"; then
@@ -49,12 +47,12 @@ done
 timeout 30 "${SSH[@]}" "test -d $DIR || mkdir -m 0700 $DIR; test -e $DIR/step-release-program.py || cat > $DIR/step-release-program.py; chmod 0600 $DIR/step-release-program.py; sha256sum $DIR/step-release-program.py | cut -d' ' -f1" < "$P" | grep -qx "$H"
 # All values travel as one base64 JSON argument, so audit text needs no shell quoting on either side.
 ARGS=$(python3 -c 'import base64,json,sys;print(base64.b64encode(json.dumps(sys.argv[1:]).encode()).decode())' \
-  "$1" "$2" "$3" "$4" "$H" "$DIR" "$SOURCE" "$OLD" "$OLD_OPERATOR" "$CONTENT_B" "$IMAGE_ID" "$OPERATOR_IMAGE_ID" \
+  "$1" "$2" "$3" "$4" "$H" "$DIR" "$SOURCE" "$OLD" "$OLD_OPERATOR" "$IMAGE_ID" "$OPERATOR_IMAGE_ID" \
   "$PREVIOUS_IMAGE_ID" "$PREVIOUS_OPERATOR_IMAGE_ID" "$AUDIT_REVIEWS" "$AUDIT_HK_VERIFY" "$AUDIT_RANGE_CHECK" "$AUDIT_SOURCE_CI")
 timeout 60 "${SSH[@]}" "python3 - '$ARGS'" <<'PY'
 import ast,base64,hashlib,json,os,sys
 from pathlib import Path
-(start,end,count,ledger,script,directory,source,old,old_operator,content_b,image,operator,previous,previous_operator,
+(start,end,count,ledger,script,directory,source,old,old_operator,image,operator,previous,previous_operator,
  reviews,hk_verify,range_check,source_ci)=json.loads(base64.b64decode(sys.argv[1]))
 R=Path('/srv/g2c-beta')
 program=Path(directory)/'step-release-program.py'
@@ -63,7 +61,7 @@ tree=ast.parse(program.read_text())
 [value]=[n.value for n in tree.body if isinstance(n,ast.Assign)and[t.id for t in n.targets if isinstance(t,ast.Name)]==['SOURCE_CONTAINS']]
 files=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
 gate=dict(source=source,previous_source=old,previous_operator_source=old_operator,script_sha256=script,starts_at=start,ends_at=end,
-  source_contains=dict(ast.literal_eval(value),content_b=content_b),
+  source_contains=ast.literal_eval(value),
   independent_review_approved=True,
   configuration_sha256={n:hashlib.sha256((R/n).read_bytes()).hexdigest() for n in files},
   selector_sha256=hashlib.sha256((R/'compose.env').read_bytes()).hexdigest(),
@@ -75,5 +73,5 @@ fd=os.open(str(tmp),os.O_WRONLY|os.O_CREAT|os.O_TRUNC|os.O_NOFOLLOW,0o600)
 with os.fdopen(fd,'w') as f:json.dump(gate,f,sort_keys=True);f.flush();os.fsync(f.fileno())
 tmp.replace(p)
 print(json.dumps(dict(gate_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),starts_at=start,ends_at=end,ledger=gate['ledger'],
-  source=source,content_b=content_b,source_contains=len(gate['source_contains']))))
+  source=source,source_contains=len(gate['source_contains']))))
 PY

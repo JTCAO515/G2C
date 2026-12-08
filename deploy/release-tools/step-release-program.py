@@ -1,6 +1,7 @@
-# Step 16 (schema 62 -> 63, 0063_formal_signin, #2338 b61b19dc; 12-17). The step-7 (62) Demo extension checks are
-# gone: 0063 provisions nothing. Plain L releases do not use this file. The three release identities come from
-# the gate (coordinator 12-03: the step-16 source is fixed only on 12-16, after this program is reviewed).
+# Step 21 (schema 63 -> 67 in one reviewed chain: 0064 #2534, 0065 #2545, 0066 #2551, 0067 #2573; coordinator
+# 12-08 option b). Every image accepts exactly its own migration chain, so the four migrations go in under the one
+# anchor demo-schema67 (from_version 63, deploy/hk/schema_chain.py) instead of four images and four downtimes.
+# Plain L releases do not use this file. The three release identities come from the gate.
 """B-only single-step schema cutover after the 59 chain (S line, generalized from first59-release-program).
 
 Preflight is read-only; apply is one-shot. Runs on the Hong Kong host as root from
@@ -11,9 +12,9 @@ Preflight is read-only; apply is one-shot. Runs on the Hong Kong host as root fr
 
 Order: close API (drain proof) -> stop worker -> original data snapshot and safety export
 with the old operator image (schema 1..FROM) -> `demo_schema.upgrade(target=TARGET)` with the
-new operator image (#2017: one migration, its own signed anchor) -> the original rows and
-sequences are unchanged, the tables the migration's down would drop are empty, cj_ops_console
-stays NOLOGIN, the 59 and every later anchor are COMPLETE -> both selectors switch atomically ->
+new operator image (the 63 -> 67 chain: 0064-0067 under one signed anchor) -> the original rows
+and sequences are unchanged, the tables the four downs would drop are empty, cj_ops_console and the
+gated roles stay NOLOGIN, the 59 and every later anchor are COMPLETE -> both selectors switch atomically ->
 API/worker start on the new image -> readiness and a final idle proof. Any failure after
 ingress closes leaves API/worker stopped for reconciliation: it never starts the FROM binary
 on TARGET and never rewinds data. Source CI, reviews, the release range and hk-verify are
@@ -24,38 +25,41 @@ from datetime import datetime,timezone
 from pathlib import Path
 
 ROOT=Path('/srv/g2c-beta')
-# Release identities, set from the gate by main() (40 hex each): SOURCE is the step-16 main head with C7-B and
-# #2338; OLD is the running app (step 15's source); OLD_OPERATOR is the operator that compose.env selects
+# Release identities, set from the gate by main() (40 hex each): SOURCE is the step-21 main head (L2's build-61
+# release merge, coordinator 12-08); OLD is the running app (step 15's source); OLD_OPERATOR is the operator that compose.env selects
 # (CJ_BETA_OPERATOR_IMAGE, checked below), NOT backup.image: the backup pin may name another operator (on 12-07 HK
 # the selector named 9c2deba0 while backup.image held 86effffb), and it is only saved and then moved, never compared.
 # Every image is still checked by id and by its revision label against them below; the new operator must know 63.
 SOURCE=OLD=OLD_OPERATOR=None
-# The S16 gate list (coord/reminders.md, 12-16 line; coordinator 12-07): the step-16 source must contain each of
-# these merges, and content B (C7, merged 12-16; its merge is named in the gate as 'content_b'). HK has no git:
-# step-gate.sh checks every one with `git merge-base --is-ancestor` before it writes the gate and records the
-# list there; this program refuses a gate whose list is not exactly this one plus content_b.
+# The S21 gate list (coord/reminders.md 12-08 lines 104, 107, 121, 125, 146, 164): the step-21 source must contain each
+# of these merges. HK has no git: step-gate.sh checks every one with `git merge-base --is-ancestor` before it writes
+# the gate and records the list there; this program refuses a gate whose list is not exactly this one.
 SOURCE_CONTAINS={
-    '#2338 0063_formal_signin':'b61b19dc90f32d4da0d05ed13d6ae5ae2b2730e5',
-    '#2442 CJ_LIO_PROMPT_V2':'6c05238c1dbe667fadcef10d0d63a900cb111c1e',
-    '#2445 CJ_LIO_TARGETED_MAX':'96051f3e2da242b1b3aaf884bf8adc151825d38f',
-    '#2434 tool-loop degrade':'782e2583a82eb2bdf702ed3f2b235ccdada7a9a6',
-    '#2450 FACT_BLOCKS prerequisites':'7aaeed02e68ad427561f7fe4bd287ba35d55c9bc',
-    '#2454 travel fact cards':'58dc93fbd7b87d3be7da099c300807fd87297fc3',
-    '#2457 answer length 800/500':'8da95a6130b3962c9bb99c9cafada9bad8ae47ec',
-    '#2460 red-line display filter':'59b745b582460b1405e121f68251e3515e21e2f3',
-    '#2440 visa-free 2028':'4d05ab36d45581b8abebb4713f4522bd92d8eaf1',
-    '#2463 red-line full-width prefix':'e9d669639b283123dd7e538c9ebd6206237d37ec',
-    '#2473 skip-intake names via common.env':'9b18b62ccf0a0969fb7e12820985da5b7d78e441',
+    '#2534 0064_roadbook_place_cache':'dbdb026d290d35394ab0e02113de6fcfc21d9ffa',
+    '#2545 0065_signin_password':'3ca95e3a31e073b4ad60d2fd40f388ac6a100918',
+    '#2551 0066_signin_admin':'e3fa152405df7b56c39584089cd4d38306742d9f',
+    '#2573 0067_signin_admin_actions':'d2c6932244ea18794cd4920afe2931fed6539ea8',
+    '#2537 access_log quota_exceeded':'bb55686b7436020f16866a5de65326f95a585098',
+    '#2538 s55 taxi quota':'7ac8c1f718149f9451852a910d4effcb0be1be88',
+    '#2542 sign-in retention':'eb4ca7bb41d940b03ac1ca4236d131f9c6a3b1ab',
+    '#2543 Google iOS client':'1edea9bf2d1121b64a433de593013e98ebc34902',
+    '#2544 verification mail':'cc58a20c8a139e73f114ae0a29be2a51923325a2',
+    '#2549 sign-in C8 follow-ups':'e3c8d71271c3e07394fce6cd080b489776e04728',
+    '#2571 cleanup confirmation digest':'798c5d39c0793f32b8d3bdbaba01efe8fd51c624',
+    '#2575 P0-C allergy tasting safety':'6bdacb26f68c3bb706c7252dfcbcf122bf01038f',
+    '#2578 P0-B entry rules':'190c0b817fdf9b8b2bafcdcdccf5e87ee2f6d887',
+    '#2580 P0-A dialogue history':'0e5951685e24547541f04c4094d503ff95e408dd',
+    '#2583 Apple revocation':'791c84e5c785f2f0f52fdc4eef4fdd4847ad5722',
 }
-FROM,TARGET=62,63
+FROM,TARGET=63,67
 FILES=('common.env','api.env','worker.env','operator.env','deploy/hk/compose.yaml','deploy/hk/compose.local-pg.yaml')
-# 0063 adds no column to an existing table, and writes no row: it creates cj_signin_worker and four new tables,
-# and on cj_message_scope only drops and re-adds cj_demo_invitation_shape (wider) and replaces
-# cj_demo_guard_invitation (C8 12-03, checked against the 0063 text in main). Every original row and sequence
-# must stay byte-identical; a later step that adds a column must list it here.
+# 0064-0067 add no column to an existing table and write no row: 0064 creates cj_roadbook_place_cache, 0065
+# cj_signin_password, 0066 two roles, cj_signin_staff_audit and an email match function, 0067 only changes 0066's
+# audit constraints and policies; on cj_message_scope they add a grant, a policy and replace cj_demo_guard_invitation
+# (0065, 0067). Every original row and sequence must stay byte-identical; a later step that adds a column lists it here.
 ADDED_COLUMNS={}
-# Pool accounts (0063: a Demo scope row with no invitation digest). None may exist at 62, none is written by
-# 0063, and the 63 down refuses while one exists; HK has no pool until formal sign-in opens (JT, later).
+# Pool accounts (0063: a Demo scope row with no invitation digest). None exists at 63 on HK (formal sign-in is not
+# open; JT, later) and 0064-0067 write none: checked at 63 below, and the byte-identical comparison covers the rest.
 POOL_ROWS="SELECT count(*) FROM public.cj_message_scope WHERE demo_invite_digest IS NULL AND demo_invite_expires_at IS NOT NULL"
 
 def command(arguments):
@@ -103,40 +107,59 @@ def snapshot_program(tables=None,sequences=None):
         "  print(json.dumps({'tables':tables,'data':data,'sequences':staging.sequence_state(db,names)},sort_keys=True))")
 
 QUALIFY=PREFIX+(
-    "from deploy.hk import demo_schema;import migrate\n"
+    "from deploy.hk import demo_schema,schema_chain;import migrate\n"
     "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
     "  db.execute('SET TRANSACTION READ ONLY')\n"
     "  assert migrate.applied(db)==list(range(1,"+str(TARGET+1)+"))\n"
-    "  demo_schema.rollback_rows(db,"+str(TARGET)+")\n"
+    # Every table a down of the chain would drop is empty (newest first: 0067, 0066, 0065, 0064).
+    "  demo_schema.rollback_step_rows(db,"+str(TARGET)+")\n"
     "  assert db.execute(\"SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_ops_console'\").fetchall()==[(False,)]\n"
     # Login-gated roles (cj_signin_worker, later ones too): NOLOGIN, or LOGIN with JT's signed marker for this lineage.
     "  demo_schema.require_login_gated_roles(db,Path('/control'),checkpoint.identity(db)[1])\n"
+    # 0066's email match owner: NOLOGIN, no members, the definer function as reviewed.
+    "  demo_schema._signin_email_match_guard(db)\n"
+    # cj_signin_admin (L3 12-08 readback 6): 18 column privileges, no table-level grant, so no DELETE anywhere.
+    "  assert db.execute(\"SELECT count(*) FROM information_schema.column_privileges WHERE grantee='cj_signin_admin'\").fetchone()==(18,)\n"
+    "  assert db.execute(\"SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_admin'\").fetchone()==(0,)\n"
     # Pool rows: none before formal sign-in opens; from then on the byte-identical row comparison covers them.
     +("  assert db.execute("+repr(POOL_ROWS)+").fetchone()==(0,)\n" if TARGET==63 else "")
     +"".join("  assert db.execute("+repr('SELECT count(*) FROM '+table+' WHERE NOT ('+predicate+')')+").fetchone()==(0,)\n"
              for table,(_,predicate) in ADDED_COLUMNS.items())+
     "  prior=checkpoint.verified(Path('/control/demo-schema59.json'))\n"
     "  assert prior['state']=='COMPLETE' and prior['from_version']==55\n"
-    "  for n in range(60,"+str(TARGET+1)+"):\n"
+    # 60..63 and 67: one anchor each, 67 recording its chain start; 64..66 have none (never a HK schema).
+    "  for n in schema_chain.signed_anchors("+str(TARGET)+"):\n"
     "   marker=checkpoint.verified(Path('/control/demo-schema%d.json'%n))\n"
-    "   assert marker['state']=='COMPLETE' and 'from_version' not in marker and marker['lineage']==prior['lineage']\n"
+    "   assert marker['state']=='COMPLETE' and marker.get('from_version')==schema_chain.CHAIN_FROM.get(n) and marker['lineage']==prior['lineage']\n"
+    "  assert not any(Path('/control/demo-schema%d.json'%n).exists() for n in range("+str(FROM+1)+","+str(TARGET)+"))\n"
     "  print('SCHEMA"+str(TARGET)+"_QUALIFIED')")
 
-# Read-only, at FROM: no pool account and no cj_signin_worker role yet (0063 has not run on HK).
+# Read-only, at FROM: no pool account; 0063's cj_signin_worker exists; nothing of 0064-0067 exists yet.
+NEW_TABLES=('cj_roadbook_place_cache','cj_signin_password','cj_signin_staff_audit')
 EXPECT=PREFIX+(
     "import migrate\n"
     "with checkpoint.operator()as pair:\n db=pair[0]\n with db.transaction():\n"
     "  db.execute('SET TRANSACTION READ ONLY')\n"
     "  assert migrate.applied(db)==list(range(1,"+str(FROM+1)+"))\n"
+    "  role=lambda name:db.execute('SELECT count(*) FROM pg_roles WHERE rolname=%s',(name,)).fetchone()[0]\n"
     "  print(json.dumps(dict(pool_rows=db.execute("+repr(POOL_ROWS)+").fetchone()[0],"
-    "signin_role=db.execute(\"SELECT count(*) FROM pg_roles WHERE rolname='cj_signin_worker'\").fetchone()[0])))")
-EXPECTED=dict(pool_rows=0,signin_role=0)
-# The reviewed 0063 text (#2338 b61b19dc). SOURCE comes from the gate, so the new operator must also carry exactly
-# this migration and its down; read from inside the image before anything stops (Opus P2 on ccd5a402).
-MIGRATION_SHA256={'backend/migrations/0063_formal_signin.sql':
-                      '98f3372f76ad5bbe8a4c7f3a7ee734e0e94ea4aa50ae1263751e3bdbf53097bf',
-                  'backend/migrations/down/0063_formal_signin.down.sql':
-                      '876539363822c1b1ea912bdf26e5333c1d8bfd11fdf8d0bdb57b8dc13404f046'}
+    "signin_role=role('cj_signin_worker'),admin_role=role('cj_signin_admin'),email_match_role=role('cj_signin_email_match'),"
+    "new_tables=[t for t in "+repr(NEW_TABLES)+" if db.execute('SELECT to_regclass(%s)',('public.'+t,)).fetchone()[0] is not None])))")
+EXPECTED=dict(pool_rows=0,signin_role=1,admin_role=0,email_match_role=0,new_tables=[])
+# The reviewed 0064-0067 texts and downs (main at d2c69322, unchanged since). SOURCE comes from the gate, so the new
+# operator must also carry exactly these; read from inside the image before anything stops (Opus P2 on ccd5a402).
+MIGRATION_SHA256={
+    'backend/migrations/0064_roadbook_place_cache.sql':'9dfe265788e5950ce80c94540965c8d69f80210e44ba6f73ce6d64fd37121c88',
+    'backend/migrations/0065_signin_password.sql':'6f74af4711db02552fcf183e98f00e18ab70153c03622150987819989a51e773',
+    'backend/migrations/0066_signin_admin.sql':'6e5e8187e351fd3d59b814d535afe8b29f0a5104ea8b6d6de2c23db25b3bb00b',
+    'backend/migrations/0067_signin_admin_actions.sql':'47c7d16435187ab3f13d6361e2dca1dfcbad3e51e7a439caae07050dd156e2c0',
+    'backend/migrations/down/0064_roadbook_place_cache.down.sql':'d35a37bf83edfd3b849cd3db6cdd7825e154c5e0fc139d5c04749c180e8d35ca',
+    'backend/migrations/down/0065_signin_password.down.sql':'d34748bed6737b002c1611c2c54a3cc929fee3432dda395780dbc3b535066270',
+    'backend/migrations/down/0066_signin_admin.down.sql':'a735e55f25826d7b292a490956ef4aee8c4f1ae579ba9ac4650655775fd584f9',
+    'backend/migrations/down/0067_signin_admin_actions.down.sql':'ab209580864191fa63d880855f2ff66c598db454a74310cc15f88d0756c7cabd',
+}
+# The new operator must apply 64..67 as one chain from 63 (deploy/hk/schema_chain.py).
+CHAIN_PROGRAM="from deploy.hk import schema_chain;print(schema_chain.CHAIN_FROM.get("+str(TARGET)+"))"
 MIGRATION_PROGRAM=("import hashlib,json,migrate;print(json.dumps({n:hashlib.sha256((migrate.ROOT/n).read_bytes()).hexdigest()"
                    "for n in "+repr(sorted(MIGRATION_SHA256))+"}))")
 IDENTITY=re.compile('[0-9a-f]{40}')
@@ -151,10 +174,7 @@ def main(arguments=None):
         raise ValueError('three exact release identities required, the new source differing from both')
     SOURCE,OLD,OLD_OPERATOR=identities
     contains=gate.get('source_contains')
-    if(type(contains)is not dict or {k:v for k,v in contains.items()if k!='content_b'}!=SOURCE_CONTAINS or
-            type(contains.get('content_b'))is not str or IDENTITY.fullmatch(contains['content_b'])is None or
-            contains['content_b']in SOURCE_CONTAINS.values()):
-        raise ValueError('gate must record the exact S16 source list and content B (step-gate.sh)')
+    if contains!=SOURCE_CONTAINS:raise ValueError('gate must record the exact S21 source list (step-gate.sh)')
     directory=gate_path.parent
     if re.fullmatch(r'step'+str(TARGET)+r'-release-20261[12][0-9]{2}',directory.name)is None or directory.parent!=ROOT/'probes':
         raise ValueError('fixed private release directory required')
@@ -232,7 +252,9 @@ def main(arguments=None):
         "from deploy.hk import checkpoint;print(len(checkpoint.versions()))").decode().strip())
     if pinned_versions!=TARGET:raise ValueError('new operator image must know exactly schema %d'%TARGET)
     if json.loads(run(gate['operator_image_id'],MIGRATION_PROGRAM))!=MIGRATION_SHA256:
-        raise ValueError('new operator image must carry the reviewed 0063 migration')
+        raise ValueError('new operator image must carry the reviewed 0064-0067 migrations')
+    if run(gate['operator_image_id'],CHAIN_PROGRAM).decode().strip()!=str(FROM):
+        raise ValueError('new operator image must apply %d..%d as one chain from %d'%(FROM+1,TARGET,FROM))
     def backup_idle():
         state=subprocess.run(['systemctl','is-active','g2c-beta-backup.service'],stdout=subprocess.PIPE,
             universal_newlines=True).stdout.strip()
@@ -242,9 +264,9 @@ def main(arguments=None):
     backup_idle()
     window();unchanged()
     expected=json.loads(run(gate['previous_operator_image_id'],EXPECT))
-    if expected!=EXPECTED:raise ValueError('schema%d with no pool account and no sign-in role required'%FROM)
+    if expected!=EXPECTED:raise ValueError('schema%d with no pool account and nothing of 0064-0067 required'%FROM)
     print(json.dumps(dict(stage='STEP%d_PREFLIGHT_PASS'%TARGET,ledger=before['ledger'],source=SOURCE,
-        previous_source=OLD,previous_operator_source=OLD_OPERATOR,content_b=contains['content_b'],schema=expected)),flush=True)
+        previous_source=OLD,previous_operator_source=OLD_OPERATOR,schema=expected)),flush=True)
     if '--apply'not in args:return
     save('intent.json',dict(source=SOURCE,gate_sha256=digest(gate_path),ledger=before['ledger'],
         original_selector_sha256=hashlib.sha256(selector).hexdigest(),configuration_sha256=static))
@@ -321,7 +343,7 @@ def main(arguments=None):
         if not idle(post)or post['ledger']!=before['ledger']:raise ValueError('post-cutover original work requires reconciliation')
         window();save('result.json',dict(stage='STEP%d_CUTOVER_PASS'%TARGET,source=SOURCE,ledger=post['ledger'],
             image_id=new_image,operator_image_id=gate['operator_image_id'],schema=TARGET,
-            rollback='check-rollback %d then down to %d and the %s image; no schema%d restart on %d'%(TARGET,FROM,OLD[:8],FROM,TARGET),
+            rollback='check-rollback %d (0067..0064 empty) then downs 0067..0064 to %d and the %s image; no schema%d restart on %d'%(TARGET,FROM,OLD[:8],FROM,TARGET),
             provider_calls=0))
         print('STEP%d_CUTOVER_PASS'%TARGET,flush=True)
     except BaseException:

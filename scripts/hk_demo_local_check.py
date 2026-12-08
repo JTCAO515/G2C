@@ -26,7 +26,7 @@ from cj_agent.provider import FakeProvider, ProviderFailed, ProviderUnknown
 from cj_api.local_run_context import load_run_context
 from cj_memory.typed_runtime import TypedRuntimeConfiguration
 from cj_message.travel import ABI
-from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,formal_signin,schema,staging
+from deploy.hk import checkpoint,demo_accounts,demo_login,demo_quota,demo_schema,entrypoint,formal_signin,schema,schema_chain,staging
 from deploy.hk.configuration import Runtime,beta_subjects,demo_chain,demo_later_periods,demo_periods
 from cj_run.step_usage import ledger_scope_for
 from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
@@ -344,7 +344,7 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
             if target>=54:reasons+=('HK exploration-origin cutover incomplete',)
             if target>=55:reasons+=('HK native4 accounting cutover incomplete',)
             if target>=59:reasons+=('HK service and chip cutover incomplete',)
-            if target>=60:reasons+=tuple(f'HK schema{n} cutover incomplete' for n in range(60,target+1))
+            if target>=60:reasons+=tuple(f'HK schema{n} cutover incomplete' for n in schema_chain.signed_anchors(target))
             assert not ready and str(exc) in reasons
         else:assert ready
     for quota in (dict(state='INTENT',lineage=lineage),dict(state='COMPLETE',lineage='foreign')):
@@ -383,10 +383,11 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
             assert not marker.exists()and not destination.exists()
             with operator() as (db,_):assert migrate.applied(db)==demo_schema._previous(target)
         checkpoint.atomic(native,original_native)
-    for prior_target in range(59,target):
+    if target in schema_chain.CHAIN_FROM and target>=demo_schema.FIRST_SINGLE:check_chain_start(control,backups,operator,schema_root,target)
+    for prior_target in demo_schema.prior_anchors(target):
         prior_marker=control/f'demo-schema{prior_target}.json';original_prior=checkpoint.verified(prior_marker)
         stale=[dict(original_prior,state='INTENT'),dict(original_prior,lineage='foreign')]
-        if prior_target==59:stale.append({k:v for k,v in original_prior.items() if k!='from_version'})
+        if prior_target in schema_chain.CHAIN_FROM:stale.append({k:v for k,v in original_prior.items() if k!='from_version'})
         for value in stale:
             checkpoint.atomic(prior_marker,value)
             try:demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
@@ -395,7 +396,14 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
             assert not marker.exists()and not destination.exists()
             with operator() as (db,_):assert migrate.applied(db)==demo_schema._previous(target)
         checkpoint.atomic(prior_marker,original_prior)
-    with patch.object(migrate,'up',side_effect=OSError('synthetic schema53 rollback')):
+    real_up=migrate.up
+    def partial_chain(db,migrations,version):
+        # A chain fails after its first migrations committed inside the upgrade transaction (64, 65 of 64..67).
+        real_up(db,migrations,schema_chain.CHAIN_FROM[version]+2)
+        assert migrate.applied(db)==list(range(1,schema_chain.CHAIN_FROM[version]+3))
+        raise OSError('synthetic schema53 rollback')
+    chain=target in schema_chain.CHAIN_FROM and target>=demo_schema.FIRST_SINGLE
+    with patch.object(migrate,'up',side_effect=partial_chain if chain else OSError('synthetic schema53 rollback')):
         try:demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
         except OSError as exc:assert str(exc)=='synthetic schema53 rollback'
         else:raise AssertionError('schema53 rollback hidden')
@@ -452,14 +460,45 @@ def check_schema53_resume(control,backups,operator,schema_root,*,target=53):
     with operator() as (db,_):
         checkpoint.require_release(db,control)
         if target==59:assert checkpoint.verified(marker)['from_version']==55
-        if target>=60:assert 'from_version' not in checkpoint.verified(marker)
+        if target>=60:assert checkpoint.verified(marker).get('from_version')==schema_chain.CHAIN_FROM.get(target)
+        assert not any((control/f'demo-schema{n}.json').exists() or (backups/f'demo-schema{n}').exists()
+                       for n in range(59,target) if schema_chain.inside_chain(n))
         if target>=59:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_ops_console'").fetchall()==[(False,)]
         if target>=demo_schema.SIGNIN_SCHEMA:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname='cj_signin_worker'").fetchall()==[(False,)]
         if target>=demo_schema.SIGNIN_ADMIN_SCHEMA:
             assert db.execute("SELECT rolcanlogin FROM pg_roles WHERE rolname IN ('cj_signin_admin','cj_signin_email_match')").fetchall()==[(False,),(False,)]
+        if target>=67:
+            # the step-21 QUALIFY readback (L3 12-08 point 6), as the HK operator sees it
+            assert db.execute("SELECT count(*) FROM information_schema.column_privileges WHERE grantee='cj_signin_admin'").fetchone()==(18,)
+            assert db.execute("SELECT count(*) FROM information_schema.role_table_grants WHERE grantee='cj_signin_admin'").fetchone()==(0,)
     print(f'PASS original schema{target} rollback/export/latest/release/marker interruptions reconciled without replay')
+
+
+def check_chain_start(control,backups,operator,schema_root,target):
+    """A chain image (1..67) refuses a database that is not exactly at the chain start (63): one at 64 (a partial
+    chain left by hand) or at 62. Nothing is written and no anchor appears."""
+    start=schema_chain.CHAIN_FROM[target];marker=control/f'demo-schema{target}.json'
+    for version in (start+1,start-1):
+        with operator() as (db,_),db.transaction():
+            demo_schema._migration_session(db)
+            (migrate.up if version>start else migrate.down)(db,migrate.load(),version)
+            assert migrate.applied(db)==list(range(1,version+1))
+        try:demo_schema.upgrade(control,backups,target=target,schema_root=schema_root)
+        except ValueError as exc:assert 'reconcile original Demo schema action' in str(exc)
+        else:raise AssertionError(f'schema{target} chain accepted a database at {version}')
+        assert not marker.exists() and not (backups/f'demo-schema{target}').exists()
+        with operator() as (db,_),db.transaction():
+            demo_schema._migration_session(db)
+            (migrate.down if version>start else migrate.up)(db,migrate.load(),start)
+            assert migrate.applied(db)==demo_schema._previous(target)
+            if version<start:
+                # 0063 re-created cj_signin_worker LOGIN; HK keeps it NOLOGIN (demo_schema, deploy/hk/schema.py)
+                db.execute('ALTER ROLE cj_signin_worker NOLOGIN')
+    for command in (['--target',str(target-1)],['--check-rollback',str(start+1)],['--resume-schema'+str(target-2)]):
+        assert demo_schema.single_command(command) is None
+    print(f'PASS schema{target} chain refused databases at {start+1} and {start-1}; inner versions are no command')
 
 
 def check_schema59_in_public(operator):
@@ -499,8 +538,52 @@ def check_schema59_rollback(operator):
     print('PASS schema59 rollback refused while a new table holds a row; empty 0056-0059 reverted to 55')
 
 
+CHAIN_ROWS={  # one row per table a 64..67 down drops, and the down that refuses it
+    64:("INSERT INTO public.cj_roadbook_place_cache(place_key,prompt_version,content) VALUES ('v1:name:x',1,'{}')",
+        'roadbook_place_cache down refused'),
+    65:("INSERT INTO public.cj_signin_pool(scope) VALUES ('local:https://local.g2c.invalid:m4-synthetic-demo-aaaaaaaaaaaa');"
+        "UPDATE public.cj_signin_pool SET state='bound' WHERE scope='local:https://local.g2c.invalid:m4-synthetic-demo-aaaaaaaaaaaa';"
+        "INSERT INTO public.cj_signin_password(scope,password_hash) VALUES ('local:https://local.g2c.invalid:m4-synthetic-demo-aaaaaaaaaaaa',"
+        "'$scrypt$ln=15,r=8,p=1$'||repeat('A',22)||'$'||repeat('B',43))",'signin_password down refused'),
+    66:("INSERT INTO public.cj_signin_staff_audit(staff_ref,action) VALUES ('jt','list')",'signin_admin down refused'),
+}
+WRITE_AUDIT=("INSERT INTO public.cj_signin_staff_audit(staff_ref,action) VALUES ('jt','suspend')",
+             'signin_admin_actions down refused')
+
+
+def check_chain_rollback(operator,target):
+    """Runbook rollback of the 63 -> 67 chain: `--check-rollback 67` lists 0067..0064, refuses while any table a down
+    drops holds a row; each down still refuses on its own guard; empty, the downs return the database to 63."""
+    start=schema_chain.CHAIN_FROM[target]
+    assert demo_schema.single_command(['--check-rollback',str(target)])==('check-rollback',target)
+    with operator() as (db,_):
+        counts=demo_schema.rollback_step_rows(db,target)
+        assert list(counts)==list(range(target,start,-1))
+        assert counts=={v:dict.fromkeys(demo_schema.rollback_tables(v),0) for v in range(start+1,target+1)}
+        for version,(insert,refusal) in sorted(CHAIN_ROWS.items())+[(target,WRITE_AUDIT)]:
+            with db.transaction():
+                db.execute(insert)
+                if version!=target:
+                    try:demo_schema.rollback_step_rows(db,target)
+                    except ValueError as exc:assert f'rollback{version}_tables_hold_rows' in str(exc)
+                    else:raise AssertionError(f'chain rollback check missed a {version} row')
+                try:migrate.down(db,migrate.load(),start)
+                except psycopg.Error as exc:assert refusal in str(exc),exc
+                else:raise AssertionError(f'down through {version} accepted a stored row')
+                raise psycopg.Rollback()
+            assert migrate.applied(db)==list(range(1,target+1))
+        demo_schema.rollback_step_rows(db,target)
+        migrate.down(db,migrate.load(),start)
+        assert migrate.applied(db)==demo_schema._previous(target)
+        assert all(db.execute('SELECT to_regclass(%s)',('public.'+name,)).fetchone()==(None,)
+                   for v in range(start+1,target+1) for name in demo_schema.rollback_tables(v))
+        assert db.execute("SELECT rolname FROM pg_roles WHERE rolname LIKE 'cj_signin%' ORDER BY 1").fetchall()==[('cj_signin_worker',)]
+    print(f'PASS schema{target} chain rollback check lists {target}..{start+1}; each down refuses its rows; empty chain reverted to {start}')
+
+
 def check_single_rollback(operator,target):
     """Runbook rollback target -> target-1: read-only emptiness of the tables its down drops, then that down."""
+    if target in schema_chain.CHAIN_FROM:return check_chain_rollback(operator,target)
     tables=demo_schema.rollback_tables(target)
     assert type(tables) is tuple and demo_schema.single_command(['--check-rollback',str(target)])==('check-rollback',target)
     with operator() as (db,_):
@@ -598,7 +681,7 @@ def verify_upgrade(root, blueprint, target):
                             native_schema=root/'native-schema'
                             schema.generate(native_blueprint,native_schema)
                         demo_schema.upgrade(control,backups,target=55,schema_root=native_schema)
-                for step in range(59,target):
+                for step in demo_schema.prior_anchors(target):
                     with patch.object(migrate,'load',return_value=migrations[:step]):
                         with pg_suites.cluster(f'step{step}-blueprint',port=55656,role=f'cj_step{step}_blueprint',
                                 root=root/f'step{step}-blueprint',socket=root/f'step{step}-blueprint-s')as step_blueprint:
@@ -2528,8 +2611,10 @@ if __name__=='__main__':
         with pg_suites.cluster('demo',port=55649,role='cj_demo_init',root=root/'pg',socket=root/'s') as conninfo:
             with psycopg.connect(**conninfo,autocommit=True) as connection:
                 migrations=migrate.load();migrate.up(connection,migrations,migrations[-1]['version'])
-            # Every single step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1.
-            for version in (50,51,52,53,54,55,59,*range(60,max(60,migrations[-1]['version'])+1)):
+            # Every step after the 59 chain on main (0060 #1973, 0061 #1994, ...) is rehearsed from N-1, and the 67
+            # chain from 63 (deploy/hk/schema_chain.py); 64..66 are never a HK schema.
+            for version in (50,51,52,53,54,55,59,*(v for v in range(60,max(60,migrations[-1]['version'])+1)
+                                                   if not schema_chain.inside_chain(v))):
                 chain=after59_migrations(root,migrations) if version==60 else migrations[:version]
                 with patch.object(migrate,'load',return_value=chain):
                     with pg_suites.cluster('old-blueprint',port=55651,role='cj_demo_blueprint',
