@@ -312,6 +312,27 @@ def test_precheck_program_builds_the_worker_with_assumed_methods(tmp_path, monke
     assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=True)
 
 
+def test_precheck_assumption_replaces_methods_already_in_the_file(tmp_path, monkeypatch, capsys):
+    # runbook step 4b: METHODS=email,password is on, --assume apple,email,password must still be applied (C9 12-08)
+    extra = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_METHODS='email', CJ_FORMAL_SIGNIN_MAILER='directmail')
+    got = in_container(tool.CHECK, ['worker', 'email,password'], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True)
+    # apple is really read: without its audience the assumed worker refuses with a fixed message
+    got = in_container(tool.CHECK, ['worker', 'apple,email'], tmp_path, monkeypatch, capsys, extra)
+    assert got['ok'] is False and tool.safe_message(got['message']) == got['message']
+    # without --assume the file's own value is what is checked
+    got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, extra)
+    assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=False)
+
+
+def test_precheck_reads_the_candidate_unless_assumed():
+    content = b'CJ_FORMAL_SIGNIN_METHODS=email\n'
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True))
+    assert tool.precheck_result(answer, 0, content, 'worker')['ok'] is True
+    answer = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    assert tool.precheck_result(answer, 0, content, 'worker') == dict(ok=False, error='candidate_not_read')
+
+
 def test_precheck_program_reports_a_fixed_message_only(tmp_path, monkeypatch, capsys):
     same = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_CODE_KEY_B64=FIXTURE_SECRETS['CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64'])
     got = in_container(tool.CHECK, ['worker', 'email'], tmp_path, monkeypatch, capsys, same)

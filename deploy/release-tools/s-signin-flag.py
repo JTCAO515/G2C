@@ -10,9 +10,12 @@ usage (from the operator Mac, through rel.sh):
       Offline pre-check of the files as they are now, no write and no recreate: in a throw-away container of the
       running image (--network=none, --read-only, --user 10001:10001, common.env, the role's env file mounted read-only,
       as deploy/hk/application_release_host.py does) run load_secret_environment, Runtime.load and, for the worker,
-      deploy.hk.formal_signin.load_worker(). With --assume, and only while worker.env holds no METHODS line, that
-      process alone sets METHODS=<methods> (and MAILER=directmail when email/password is among them and no MAILER
-      line exists), so the keys JT wrote in step 1 are checked before anything is switched on.
+      deploy.hk.formal_signin.load_worker(). With --assume, that process alone sets METHODS=<methods> for the worker,
+      in place of worker.env's METHODS line if there is one (and MAILER=directmail when email/password is among them
+      and no MAILER line exists): the keys a method needs are checked before it is switched on (step 1 with no
+      METHODS yet; step 4b `--assume apple,email,password` while METHODS=email,password, so the four Apple keys are
+      read). Nothing is written; the methods must be in the fixed order apple,google,email,password. The report says
+      assumed=true when the value was applied.
   s-signin-flag.py set worker KEY=VALUE
       KEY: CJ_FORMAL_SIGNIN_METHODS | _ADMISSION | _MAILER | _APPLE_AUDIENCE | _GOOGLE_AUDIENCE | _APPLE_TEAM_ID |
       _APPLE_KEY_ID (the last two from #2408: the running image must register them, as for every `set`)
@@ -289,7 +292,7 @@ CHECK=("import json,os,sys\n"
        " Runtime.load('/tmp/release-config',worker=role=='worker').close()\n"
        " from deploy.hk import formal_signin as f\n"
        " assumed=False\n"
-       " if assume and not os.environ.get(f.METHODS_ENV):\n"
+       " if assume:\n"
        "  os.environ[f.METHODS_ENV]=assume;assumed=True\n"
        "  if set(assume.split(','))&set(f.CODE_METHODS) and f.MAILER_ENV not in os.environ:os.environ[f.MAILER_ENV]='directmail'\n"
        " m=list(f.enabled_methods())\n"
