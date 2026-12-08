@@ -19,13 +19,21 @@ when the account signs in with Apple and the user completed that authorization; 
 authorization is not a reason to stop the deletion: the App then sends @1.
 
 Every @1 rule holds for @1.1: preparation, registry binding, the one explicit confirmation, blocked/prepared
-answers, restricted progress, the meaning of unknown outcomes. Confirmation still binds the exact original bytes,
-now including the code. After an unknown outcome the App first reads progress exactly as for @1 (progress token /
-GET). Only while that progress still shows `prepared` may it resend the same original bytes, which it keeps in
-memory for this one operation only; it never asks Apple for a new code and never switches that operation to @1: a
-different code, or @1, is different bytes and may be refused as a conflict like any other change. A resend after the
-code's 5-minute validity still deletes the account, but Apple is then not revoked. Responses are the @1
-responses, byte for byte (`version` stays `CLEANUP-API@1`); nothing in them says whether Apple was reached.
+answers, restricted progress, the meaning of unknown outcomes. What a confirmation binds:
+
+- @1 binds its exact original bytes, as before.
+- @1.1 binds the **canonical @1 bytes** of the same confirmation, never the code: compact JSON, keys sorted, no
+  whitespace, `{"confirmation":"DELETE_ACCOUNT","registry_digest":"<hex>","version":"CLEANUP-API@1"}`. The server
+  may already have bound a confirmation while progress still shows `prepared` (a `blocked` answer, or a crash
+  between steps), and the App may not keep the code past one attempt (see App guidance), so the code is left out.
+
+So for one operation, @1.1 with any code and @1 sent in exactly that canonical form are the same confirmation; @1
+in any other layout is different bytes and may be refused as a conflict. After an unknown outcome the App first
+reads progress exactly as for @1 (progress token / GET). Only while that progress still shows `prepared` does it
+confirm again: with the canonical @1 bytes it kept, or with @1.1 and a fresh Apple code (a new authorization, as
+for the first attempt). A resend after a code's 5-minute validity still deletes the account, but Apple is then not
+revoked. Responses are the @1 responses, byte for byte (`version` stays `CLEANUP-API@1`); nothing in them says
+whether Apple was reached.
 
 ## What the server does with the code
 
@@ -54,5 +62,6 @@ responses, byte for byte (`version` stays `CLEANUP-API@1`); nothing in them says
 - Ask for the fresh Apple authorization on the final confirmation screen, after the user chose to delete; use the
   code within its 5-minute validity, once.
 - Never log, persist, put in a URL or reuse the code outside this one confirmation operation; it travels only in
-  this operation's confirmation body (resent unchanged only as described above).
+  this operation's confirmation body and stays in memory only.
+- Keep (for crash recovery) and send @1 only in the canonical form above, never the @1.1 bytes: they hold the code.
 - The deletion result is read exactly as for @1.
