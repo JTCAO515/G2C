@@ -50,6 +50,35 @@ class Detection(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual(stated_nationality([text], RULES), expected)
 
+    def test_denied_or_unclear_passport_asks_for_issuer(self):
+        for locale, question, prior in (
+            ('en', "I don't have a Japanese passport. Do I need a visa?", []),
+            ('zh', '我没有美国护照，需要签证吗？', []),
+            ('en', 'I don’t hold a Japanese passport. Do I need a visa?', ['I have a Japanese passport.']),
+            ('zh', '我不持有美国护照，需要签证吗？', ['我持美国护照']),
+            ('en', "I'm not Canadian. Do I need a visa?", ['I am Canadian.']),
+            ('en', "My passport isn't Japanese. Do I need a visa?", ['I am Japanese.']),
+            ('en', 'I have both a US and a Japanese passport. Do I need a visa?', []),
+            ('zh', '我有日本和美国护照，需要签证吗？', []),
+            ('zh', '我不是美国人，需要签证吗？', ['我是美国人']),
+            ('en', 'I have a US passport and I have a Japanese passport. Do I need a visa?', []),
+            ('zh', '我持美国护照，也持日本护照，需要签证吗？', []),
+        ):
+            with self.subTest(question=question):
+                reply = entry_turn(question, prior, locale, TODAY, RULES)
+                self.assertIn('你持哪国护照' if locale == 'zh' else 'Which country issued your passport', reply.text)
+                self.assertEqual(reply.citations, ())
+
+    def test_correction_uses_the_passport_actually_held(self):
+        for locale, previous, question, expected in (
+            ('en', 'I am Japanese.', "I don't have a Japanese passport but I have a Canadian passport. Do I need a visa?", 'Canada'),
+            ('zh', '我持美国护照', '我没有美国护照，我持的是加拿大护照，需要签证吗？', '加拿大'),
+        ):
+            with self.subTest(question=question):
+                reply = entry_turn(question, [previous], locale, TODAY, RULES)
+                self.assertIn(expected, reply.text)
+                self.assertTrue(reply.citations)
+
     def test_the_latest_statement_wins(self):
         self.assertEqual(stated_nationality(['我是美国人', '更正一下，我持加拿大护照'], RULES), ('rules', 'CA'))
 

@@ -43,7 +43,6 @@ _PLAN = re.compile(r'规划|行程|攻略|(?:帮|给)(?:我|我们)[^。？?!！
 _STAY = re.compile(r'[0-9一二三四五六七八九十两]+\s*天|\b\d+\s*days?\b', re.I)
 _PASSPORT_SAID = re.compile(r'护照|国籍|我(?:们)?是[\u4e00-\u9fff]{2,6}人|\b[Pp]assports?\b|\b[Cc]itizens?\b|'
                             r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re)\s+(?:an?\s+)?[A-Z][a-z]+(?:an|ish|ese)\b")
-_NEGATED = re.compile(r'不是|并非|\bnot\b|\bno longer\b', re.I)
 
 # Demonyms and extra names for the countries in the rules file; the main names come from the file.
 _DEMONYMS = {'US': ('American',), 'GB': ('British',), 'CA': ('Canadian',), 'DE': ('German',), 'FR': ('French',),
@@ -74,23 +73,29 @@ _ZH_EXTRA = {'US': ('美利坚',), 'KR': ('南韩',), 'GB': ('英格兰', '苏�
              'KG': ('吉尔吉斯',), 'MK': ('马其顿',)}
 # Only an explicit nationality statement counts; "Japanese food" or "from the airport" do not.
 _NAME_ZH = r'([\u4e00-\u9fff]{2,6}?)'
-_NAME_EN = r"([A-Z][A-Za-z.]+(?: [A-Z][A-Za-z.]+){0,3})"
+# Periods belong to initials such as U.S., never to the start of the next sentence.
+_WORD_EN = r'(?:[A-Z](?:\.[A-Z])+\.?|[A-Z][A-Za-z]+)'
+_NAME_EN = rf'({_WORD_EN}(?: {_WORD_EN}){{0,3}})'
 _ZH_TAIL = r'(?=[，,。.!！?？；;\s的]|$)'
 # (pattern, accepts a country that is not in the rules file)
 _STATEMENTS = (
-    (re.compile(r'我(?:们)?是' + _NAME_ZH + r'人'), True),
+    (re.compile(r'我(?:们)?(?:是|不是|并非)' + _NAME_ZH + r'人'), True),
     (re.compile(r'持(?:有)?' + _NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
     (re.compile(_NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
     (re.compile(_NAME_ZH + r'国籍'), True),
+    # In "Japan or Canada passport" each mentioned issuer must be considered.
+    (re.compile(_NAME_ZH + r'(?:和|或|、)' + _NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
+    (re.compile(r'\b' + _NAME_EN + r'\s+(?:and|or)\s+(?:an?\s+)?' + _NAME_EN
+                + r'\s+(?:(?:ordinary|regular)\s+)?passports?\b'), True),
     (re.compile(r'我(?:们)?是' + r'([\u4e00-\u9fff]{1,3}籍)'), True),
     (re.compile(r'国籍(?:是|为|[:：])\s*([\u4e00-\u9fff]{2,6})' + _ZH_TAIL), True),
     (re.compile(r'我(?:们)?来自([\u4e00-\u9fff]{2,6})' + _ZH_TAIL), True),
     # "I'm Tom" is not a nationality: a bare "I am X" only counts for a known demonym or name.
-    (re.compile(r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re)\s+(?:an?\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), False),
+    (re.compile(r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re)\s+(?:not\s+)?(?:an?\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), False),
     (re.compile(r'\b' + _NAME_EN + r'\s+(?:(?:ordinary|regular)\s+)?(?:passport|citizen|national)s?\b'), True),
     (re.compile(r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re|I come|[Ww]e come)\s+from\s+(?:the\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
     (re.compile(r'\bcitizens? of\s+(?:the\s+)?' + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
-    (re.compile(r'\bpassport is\s+(?:an?\s+)?' + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
+    (re.compile(r"\bpassport (?:is(?: not)?|isn['’]t)\s+(?:an?\s+)?" + _NAME_EN + r'(?=$|[\s,.;!?])'), True),
 )
 _PLACE_WORDS = frozenset(('Airport', 'Station', 'Hotel', 'Street', 'Road', 'District', 'City', 'Province', 'Hostel',
                           'Terminal', 'Beijing', 'Shanghai', 'Chengdu', 'Guangzhou', 'Shenzhen', 'Hangzhou', "Xi'an",
@@ -102,7 +107,9 @@ _ZH_ABBREVIATION = {'美': 'US', '英': 'GB', '加': 'CA', '德': 'DE', '法': '
 _EN_WORDS = frozenset(('Chinese', 'China', 'Going', 'Planning', 'Travelling', 'Traveling', 'Visiting', 'Not',
                        'Here', 'Lio', 'Hello', 'Hi', 'Sorry', 'Ok', 'OK', 'Thanks', 'Ready', 'Back', 'New', 'Just',
                        'Also', 'Still', 'Staying', 'Arriving', 'Leaving', 'Flying', 'The', 'My', 'Our'))
-_NEGATED = re.compile(r'不是|并非|\bnot\b|\bno longer\b|\bisn[’\x27]t\b|\baren[’\x27]t\b', re.I)
+_NEGATED = re.compile(r"不是|并非|没有|并无|未持|不(?:再)?持|没拿|不拿|"
+                      r"\b(?:not|no|never|without)\b|\b(?:do|does|did|is|are|was|were|have|has|had)n['’]t\b", re.I)
+_CONTRAST = re.compile(r'\b(?:but|whereas)\b|但是|而是|不过', re.I)
 # Capitalised sentence words that run into a name: "Do Chilean citizens", "With Japanese passport".
 _LEAD_WORDS = frozenset(('Do', 'Does', 'Did', 'Are', 'Is', 'Am', 'Can', 'Could', 'Will', 'Would', 'Should', 'Shall', 'May',
                          'Might', 'Must', 'Have', 'Has', 'Had', 'For', 'With', 'On', 'Using', 'Use', 'As', 'If', 'When',
@@ -171,8 +178,11 @@ def _clause_before(text, start):
     return text[clause_start + 1:start]
 
 
-def _clause_negated(text, start):
-    return _NEGATED.search(_clause_before(text, start)) is not None
+def _clause_negated(text, match):
+    # A Chinese name capture can include its own negation (我没有美国). Stop at the name,
+    # so a denial later in the sentence cannot negate the passport already affirmed.
+    prefix = _clause_before(text, match.start(1)) + match.group(1)
+    return _NEGATED.search(_CONTRAST.split(prefix)[-1]) is not None
 
 
 def _someone_else(text, start, end):
@@ -222,16 +232,20 @@ def stated_nationality(texts, rules):
     latest = None
     names = _lookup(rules)
     for text in texts:
-        found = []
+        affirmed, denied = set(), set()
         for pattern, other in _STATEMENTS:
             for match in pattern.finditer(text):
-                if _clause_negated(text, match.start()) or _someone_else(text, match.start(), match.end()):
+                if _someone_else(text, match.start(), match.end()):
                     continue
-                value = _classify(match.group(1).strip(), names)
-                if value is not None and (other or value[0] == 'rules'):
-                    found.append((match.start(), value))
-        if found:
-            latest = max(found)[1]
+                statements = denied if _clause_negated(text, match) else affirmed
+                for name in match.groups():
+                    value = _classify(name.strip(), names)
+                    if value is not None and (other or value[0] == 'rules'):
+                        statements.add(value)
+        if affirmed:
+            latest = next(iter(affirmed)) if len(affirmed) == 1 and affirmed.isdisjoint(denied) else None
+        elif latest in denied:
+            latest = None
     return latest
 
 
