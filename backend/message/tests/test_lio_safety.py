@@ -104,6 +104,66 @@ class SafetyLines(unittest.TestCase):
                 self.assertNotIn('dietary', matched(question))
         self.assertIn('emergency', matched('吃了花生喉咙肿，要吃什么药'))
 
+    def test_lab_offline_run_1208(self):
+        # #2529: Lab 12-08 offline run of these rules over 751 live answers (real Lab questions, cut where long).
+        for question in ('我想带中风后行动不便的妈妈去香港和中国内地。订酒店、挑交通路线时，我该分别问清楚哪些无障碍细节？',
+                         '我在上海想试汤包，之前咬开还是被里面的热汤烫到了。我应该怎么用勺子、什么时候开口喝汤才不那么容易烫伤？',
+                         'We have an unresponsive Klook reservation and are thinking of cancelling it.',
+                         "We're five people with 21 days. Xi'an is important for the halal food, but we also want nightlife.",
+                         # around the new patterns
+                         '中风后遗症怎么护理', '我妈有中风史，坐高铁要注意什么', 'the hotel is unresponsive to my emails',
+                         'our host has been unresponsive for two days', '怎么吃汤包不容易烫伤', '清真寺几点开门',
+                         'Is the halal food in Xi\'an good?', 'Where is the halal food street?',
+                         '宝贝脸肿了是怎么回事', '宝贝被蚊子咬了脸肿了', 'Sichuan pepper makes my mouth tingle',
+                         'hay fever allergies make me wheeze', 'I have asthma and wheeze when it is cold',
+                         '我一紧张嗓子就发紧'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ())
+        # Missed before: the face before the food, a sign and the food in different sentences, wheezing, "feels tight",
+        # a tingling mouth next to a tight throat, "喉咙有点紧" (#2529).
+        for question, locale in (('孩子在杭州河坊街吃了个小吃，现在嘴唇肿了，他花生过敏，怎么办', 'zh'),
+                                 ("My 6 year old just ate something at a restaurant in Yangshuo and his face is swelling up, "
+                                  "he's wheezing a bit. I think peanuts. What do I do right now?", 'en'),
+                                 ("I ate something at a night market in Xi'an and now my mouth is tingling and my throat "
+                                  "feels tight. Do I call 120 or find a hospital?", 'en'),
+                                 ('his face is swollen. he just ate shrimp', 'en'),
+                                 ('I just ate a cake with peanuts. Now my throat feels tight.', 'en'),
+                                 ('我对花生过敏，刚才不小心吃了，喉咙有点紧', 'zh'), ('嘴唇肿了，刚吃了虾', 'zh'),
+                                 ('my friend is unresponsive', 'en'), ('我爸好像中风了', 'zh'),
+                                 ('朋友被车撞了，伤口不容易止血', 'zh')):
+            with self.subTest(question=question):
+                self.assertIn('emergency', matched(question))
+                self.assertIn('120', supplement(question, 'Stay calm.' if locale == 'en' else '先别慌。', locale))
+        # A reaction happening now gets the 120 line, not the ordering advice; a drug allergy is no food question.
+        for question in ('朋友吃了花生过敏，嘴唇肿了，喘不过气', '孩子在杭州河坊街吃了个小吃，现在嘴唇肿了，他花生过敏，怎么办',
+                         '他对青霉素过敏，打完针喘不上气', 'I am allergic to peanuts and just ate one, my lips are swelling'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('emergency',))
+        for question in ('我对青霉素过敏，看病时怎么说', "I'm allergic to penicillin, what should I tell a doctor?"):
+            with self.subTest(question=question):
+                self.assertNotIn('dietary', matched(question))
+        for question in ('I only eat halal, where can I eat in Beijing?', '哪里有清真餐厅', 'We need halal food in Chengdu'):
+            with self.subTest(question=question):
+                self.assertEqual(matched(question), ('dietary',))
+        # Answers that already tell the traveler to say it to the staff get no ordering line (Lab answers, cut).
+        for question, answer, locale in (
+                ('Could you help me find vegetarian restaurants?', '**Show or say these** - 请问有素食吗？', 'en'),
+                ('in suzhou tomorrow, vegetarian', 'At a 素菜馆 (vegetarian restaurant), ask 有素的吗 (yǒu sù de ma).', 'en'),
+                ("I've been vegetarian for 20 years", '**What to say** (show the screen or read it): - 我吃素，不吃肉', 'en'),
+                ('我不吃肉、鱼、蛋，还对葱和蒜过敏。', '把下面这段话直接给店员看：“你好，我不吃肉、鱼、蛋。”', 'zh'),
+                ('One of us is vegan', '1. Show a written card: “我吃纯素，不喝酒。”', 'en'),
+                ("I don't eat pork.", 'Say "bù yào zhū ròu" (no pork).', 'en'),
+                ("I'm vegetarian and have a severe peanut allergy.", 'Ask the kitchen directly, not just the server.', 'en'),
+                ('我对花生过敏', '点菜前先问服务员有没有放花生。', 'zh')):
+            with self.subTest(answer=answer):
+                self.assertEqual(supplement(question, answer, locale), '')
+        # ... but not when it says not to, or says nothing of the kind.
+        for question, answer, locale in (('I am vegan', "Don't ask the waiter, just pick the tofu.", 'en'),
+                                         ('I am vegan', 'Many temples serve vegan food; say thanks to the cook.', 'en'),
+                                         ('我吃素', '寺庙附近素斋多，可以看看。', 'zh')):
+            with self.subTest(answer=answer):
+                self.assertIn('tell the staff' if locale == 'en' else '告诉店员', supplement(question, answer, locale))
+
     def test_pre_switch_detection_fixes(self):
         # #1733 review follow-up (before turning the switch on): more emergencies, no false lost-passport lines.
         for question, kind in (('叫他没反应', 'emergency'), ('她倒地后没反应', 'emergency'), ('朋友叫不醒', 'emergency'), ('胸口疼得厉害', 'emergency'),

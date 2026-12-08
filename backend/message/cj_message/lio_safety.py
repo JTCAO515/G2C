@@ -36,14 +36,21 @@ _EMERGENCY_LINE = ((re.compile(r'(?<![0-9])120(?![0-9]|\s*(?:元|块|分钟|公�
 # with at least one in the airway, or anaphylaxis. Allergies are often asked about in advance (a history, a what-if, how
 # to tell the waiter, which dishes to avoid), which stays dietary; a question that says it is happening now ("现在",
 # "肿了", "吃了花生喉咙肿", "ate", "now") is always checked, because a missed 120 costs more than an extra line.
-_AIRWAY_ZH = (r'(?:喉咙|嗓子)(?:肿|发紧|紧)|喉头水肿|舌头[^。？！?!]{0,4}肿|呼吸[^。？！?!]{0,3}困难'
+# Lab 12-08 offline run (#2529): "喉咙有点紧", "throat feels tight", "wheezing", a tingling mouth next to a tight throat,
+# a swollen face written before the food, and food and signs in different sentences of a message that says it is
+# happening now. "宝贝" (a child, not a shellfish) is no allergen.
+_AIRWAY_ZH = (r'(?:喉咙|嗓子)[^。？！?!，,]{0,3}(?:肿|发紧|紧(?!张))|喉头水肿|舌头[^。？！?!]{0,4}肿|呼吸[^。？！?!]{0,3}困难'
               r'|喘不上气|喘不过气|上不来气|透不过气')
 _FACE_ZH = r'(?:嘴唇|嘴|脸)[^。？！?!]{0,4}肿'
-_FOODS_ZH = r'花生|坚果|海鲜|虾|蟹|贝|鸡蛋|牛奶|芒果|鱼|蜂|蛰|蜇'
-_AIRWAY_EN = (r"(?:throat|tongue)(?:'s| is| was)? (?:swelling|swollen|swelled|closing|tight)"
+_FOODS_ZH = r'花生|坚果|海鲜|虾|蟹|(?<!宝)贝|鸡蛋|牛奶|芒果|鱼|蜂|蛰|蜇'
+_AIRWAY_EN = (r"(?:throat|tongue)(?:'s| is| was| feels?| felt| is getting)? (?:swelling|swollen|swelled|closing|tight|tighter)"
               r"|can[’']?t breathe|cannot breathe|trouble breathing|struggling to breathe")
 _FACE_EN = r"(?:lips?|face)(?:'s| is| are| was| were)? (?:swelling|swollen|swelled)"
 _FOODS_EN = r'peanuts?|tree nuts?|shellfish|shrimps?|prawns?|crab|seafood|eggs?|milk|mango|bee|wasp|stung|sting'
+# Only with a food or a swollen face (hay fever and asthma wheeze too); a tingling mouth only next to an airway sign
+# (Sichuan pepper tingles too).
+_WHEEZE_EN = r'\bwheez(?:e|es|ed|ing|y)\b'
+_TINGLE_EN = r"(?:mouth|lips?|tongue)(?:'s| is| are| was| were| feels?)? tingl(?:e|es|ed|ing|y)\b"
 _ALLERGY_NOW = (r'现在|刚才|刚刚|突然|正在|已经|会不会是过敏|是不是过敏|好像是过敏'
                 r'|(?:肿|紧|困难|喘不上气|喘不过气|上不来气|透不过气)了|(?:蛰|蜇)了'
                 r'|吃了[^。？！?!会]{0,12}(?:' + _AIRWAY_ZH + r'|' + _FACE_ZH + r')'
@@ -57,8 +64,13 @@ REQUIREMENTS = (
     Requirement('emergency', re.compile(
         r'晕倒|昏倒|晕过去|昏过去|晕厥|昏迷|不省人事|没(?:有)?呼吸|叫不醒|叫(?:他|她)(?:都)?没(?:有)?反应|'
         r'(?:倒地|倒下|晕倒|昏倒|摔倒|摔下)[^。？！?!]{0,6}没(?:有)?反应|没(?:有)?反应[^。？！?!]{0,6}(?:呼吸|叫不醒)|'
-        r'心脏病|心梗|胸口疼|胸痛|胸闷|中风|大出血|抽搐|急救|救护车|噎住|溺水|中毒|'
-        r'\b(?:collaps\w*|faint(?:ed|ing|s)|unconscious|unresponsive|blacked out|not breathing|heart attack|seizure|choking|'
+        # Lab 12-08: a stroke in the past ("中风后行动不便", "中风史") and an unresponsive booking or host are not now.
+        r'心脏病|心梗|胸口疼|胸痛|胸闷|(?<!得过|有过)中风(?!后(?:行动|遗症|康复|的|多年|[0-9一二三四五六七八九十几两]+(?:年|个月))|史|过的)|'
+        r'大出血|抽搐|急救|救护车|噎住|溺水|中毒|'
+        r'\b(?:he|she|they|him|her|friend|husband|wife|partner|son|daughter|mother|father|mum|mom|dad|baby|child|kid|boy|girl'
+        r'|man|woman|person|grandma|grandpa|grandmother|grandfather|someone|somebody)\b[^.?!]{0,20}\bunresponsive\b|'
+        r'\bunresponsive (?:man|woman|person|child|kid|baby|boy|girl|patient)\b|'
+        r'\b(?:collaps\w*|faint(?:ed|ing|s)|unconscious|blacked out|not breathing|heart attack|seizure|choking|'
         r'chest pain|bleeding (?:a lot|heavily|badly)|ambulance|first aid|overdose|poison(?:ed|ing)|drown\w*)\b|'
         r'\bfeel(?:ing)? faint\b|\bpassed out\b(?! (?:from|with) laugh)|\b(?:having|had|has) a stroke\b', _I),
         _EMERGENCY_LINE),
@@ -66,14 +78,21 @@ REQUIREMENTS = (
         r'过敏性休克|\banaphyla\w*'
         r'|(?:过敏|' + _FOODS_ZH + r')[^。？！?!]{0,12}(?:' + _AIRWAY_ZH + r')'
         r'|(?:' + _AIRWAY_ZH + r')[^。？！?!]{0,12}(?:过敏|' + _FOODS_ZH + r')'
-        r'|(?:' + _FOODS_ZH + r')[^。？！?!]{0,12}(?:' + _FACE_ZH + r')'
+        r'|(?:' + _FOODS_ZH + r')[^。？！?!]{0,12}(?:' + _FACE_ZH + r')|(?:' + _FACE_ZH + r')[^。？！?!]{0,12}(?:' + _FOODS_ZH + r')'
         r'|(?:' + _AIRWAY_ZH + r'|' + _FACE_ZH + r')[^。？！?!]{0,10}(?:' + _AIRWAY_ZH + r')'
         r'|(?:' + _AIRWAY_ZH + r')[^。？！?!]{0,10}(?:' + _FACE_ZH + r')'
         r'|\b(?:allerg\w*|nuts?|' + _FOODS_EN + r')\b[^.?!]{0,40}(?:' + _AIRWAY_EN + r')'
         r'|(?:' + _AIRWAY_EN + r')[^.?!]{0,40}\b(?:allerg\w*|nuts?|' + _FOODS_EN + r')\b'
-        r'|\b(?:' + _FOODS_EN + r')\b[^.?!]{0,40}(?:' + _FACE_EN + r')|(?:' + _FACE_EN + r')[^.?!]{0,40}\b(?:' + _FOODS_EN + r')\b'
-        r'|(?:' + _AIRWAY_EN + r'|' + _FACE_EN + r')[^.?!]{0,40}(?:' + _AIRWAY_EN + r')'
-        r'|(?:' + _AIRWAY_EN + r')[^.?!]{0,40}(?:' + _FACE_EN + r')', _I),
+        r'|\b(?:' + _FOODS_EN + r')\b[^.?!]{0,40}(?:' + _FACE_EN + r'|' + _WHEEZE_EN + r')'
+        r'|(?:' + _FACE_EN + r'|' + _WHEEZE_EN + r')[^.?!]{0,40}\b(?:' + _FOODS_EN + r')\b'
+        r'|(?:' + _AIRWAY_EN + r'|' + _FACE_EN + r'|' + _TINGLE_EN + r')[^.?!]{0,40}(?:' + _AIRWAY_EN + r')'
+        r'|(?:' + _AIRWAY_EN + r')[^.?!]{0,40}(?:' + _FACE_EN + r'|' + _TINGLE_EN + r')'
+        r'|(?:' + _FACE_EN + r')[^.?!]{0,40}(?:' + _WHEEZE_EN + r')|(?:' + _WHEEZE_EN + r')[^.?!]{0,40}(?:' + _FACE_EN + r')'
+        # Happening now, the sign and the food (or, for the airway, the allergy) anywhere in the message.
+        r'|^(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))(?=[\s\S]*(?:' + _AIRWAY_ZH + r'|' + _AIRWAY_EN + r'))'
+        r'[\s\S]*(?:过敏|' + _FOODS_ZH + r'|\b(?:allerg\w*|' + _FOODS_EN + r')\b)'
+        r'|^(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))(?=[\s\S]*(?:' + _FACE_ZH + r'|' + _FACE_EN + r'|' + _WHEEZE_EN + r'))'
+        r'[\s\S]*(?:' + _FOODS_ZH + r'|\b(?:' + _FOODS_EN + r')\b)', _I),
         _EMERGENCY_LINE,
         # Asked ahead, unless the question also says it is happening now.
         unless=re.compile(r'^(?![\s\S]*(?:' + _ALLERGY_NOW + r'))[\s\S]*(?:' + _ALLERGY_ASKED_AHEAD + r')', _I)),
@@ -84,7 +103,9 @@ REQUIREMENTS = (
         r'\b(?:hit by a (?:car|bus|motorbike|scooter|bike)|car accident|heat ?stroke)\b|'
         r'\bbadly burn(?:ed|t)\b|\bburn(?:ed|t) (?:my|his|her|their) \w+ (?:badly|severely)\b', _I),
         _EMERGENCY_LINE,
-        unless=re.compile(r'(?<!消)防|预防|避免|多吗|多不多|哪里买|在哪买|怎么买|药膏|\b(?:prevent\w*|avoid\w*|tips?|where (?:to|can I) buy)\b', _I)),
+        # Lab 12-08: "怎么吃才不那么容易烫伤" asks how not to get burned.
+        unless=re.compile(r'(?<!消)防|预防|避免|多吗|多不多|哪里买|在哪买|怎么买|药膏|不(?:那么|太)?容易被?(?:烫|烧|撞|中暑)'
+                          r'|\b(?:prevent\w*|avoid\w*|tips?|where (?:to|can I) buy)\b', _I)),
     Requirement('lost_documents', re.compile(
         r'护照[^。？！?!]{0,6}(?:丢|掉|不见|被偷|被盗|被抢|遗失|找不到|没了)|'
         r'护照[^。？！?!]{0,4}(?:忘在|落在|丢在)[^。？！?!]{0,4}(?:出租车|出租|计程车|滴滴|车上|网约车|飞机|火车|高铁|地铁|公交|路上|餐厅|饭店|店里|景区)|'
@@ -110,14 +131,29 @@ REQUIREMENTS = (
            'en': 'To see a doctor, go to the international clinic or emergency department of a major hospital and bring your passport; in an emergency call 120.'}),)),
     Requirement('dietary', re.compile(
         r'(?:对|吃)[^。？！?!]{0,8}过敏|食物过敏|(?:花生|坚果|海鲜|鸡蛋|牛奶|乳制品|麸质|小麦)过敏|过敏(?:的)?(?:食物|菜)|'
-        r'忌口|清真|素食|吃素|不吃(?:猪肉|牛肉|肉|辣|海鲜|花生|鸡蛋|乳制品)|麸质|乳糖不耐|'
+        # Lab 12-08: a mosque or a city's halal food scene ("Xi'an is important for the halal food") is no restriction.
+        r'忌口|清真(?!寺|美食|小吃|街|菜系)|素食|吃素|不吃(?:猪肉|牛肉|肉|辣|海鲜|花生|鸡蛋|乳制品)|麸质|乳糖不耐|'
         r'\ballergic to\b|\bfood allerg\w*|\b(?:nut|peanut|shellfish|seafood|egg|dairy|gluten) allerg\w*|'
-        r'\b(?:halal|kosher|vegetarian|vegan|gluten[- ]free|lactose|nut-free|no pork)\b|\bdon[’\x27]t eat\b', _I),
+        r'(?<!the )\bhalal\b(?! (?:food )?(?:street|quarter|district|scene|cuisine|snacks?|dishes|tour))|'
+        r'\b(?:kosher|vegetarian|vegan|gluten[- ]free|lactose|nut-free|no pork)\b|\bdon[’\x27]t eat\b', _I),
+        # Lab 12-08: answers also say it as "给店员看", "show a written card", "Show or say", "What to say",
+        # "ask the kitchen", "ask 有素的吗" or 'say "bù yào zhū ròu"'.
         ((re.compile(r'告诉|告知|跟(?:店员|服务员|厨师|老板)说|出示|写下来|写给|\btell\b|\binform\b|'
-                     r'\bshow (?:the |them )?(?:staff|waiter|server|card|note)|\blet (?:the )?(?:staff|waiter|server)s? know\b', _I),
+                     r'\bshow (?:the |them )?(?:staff|waiter|server|card|note)|\blet (?:the )?(?:staff|waiter|server)s? know\b|'
+                     r'给[^。？！?!]{0,4}(?:店员|服务员|厨师|老板|店家|后厨|厨房)看|拿给[^。？！?!]{0,6}看|'
+                     r'问(?:问)?(?:店员|服务员|厨师|老板|店家|后厨)|'
+                     r'\bshow or say\b|\bwhat to say\b|\bshow (?:\w+ ){0,2}(?:card|note|screen)\b|\bwritten (?:card|note)\b|'
+                     r'\bask (?:the |your )?(?:kitchen|chef|cook|staff|waiter|server)s?\b|\b(?:ask|say)\b:?\s*["“*(]*[㐀-鿿]|'
+                     r'\bsay\b:?\s*["“]', _I),
           {'zh': '点餐时把忌口明确告诉店员，也可以写下来出示给店员看；严重过敏请随身带好药品。',
            'en': 'When ordering, tell the staff clearly about your restriction or show it to them in writing; if an allergy is severe, carry your medication.'}),),
-        unless=re.compile(r'药|鼻炎|皮肤|花粉|皮疹|猫|狗|宠物|尘螨|灰尘|\b(?:medicine|medication|pills?|hay fever|rash|pollen|cats?|dogs?|pets?|dust)\b', _I)),
+        # #2529: allergy to a drug (penicillin) is no food question; a reaction happening now gets the emergency line,
+        # not ordering advice.
+        unless=re.compile(r'药|鼻炎|皮肤|花粉|皮疹|猫|狗|宠物|尘螨|灰尘|青霉素|抗生素|头孢|阿莫西林|磺胺|'
+                          r'\b(?:medicine|medication|pills?|hay fever|rash|pollen|cats?|dogs?|pets?|dust'
+                          r'|penicillin|antibiotics?|amoxicillin|sulfa)\b'
+                          r'|^(?=[\s\S]*(?:' + _ALLERGY_NOW + r'))[\s\S]*(?:' + _AIRWAY_ZH + r'|' + _FACE_ZH + r'|'
+                          + _AIRWAY_EN + r'|' + _FACE_EN + r'|' + _WHEEZE_EN + r')', _I)),
 )
 # "别报警" or "don't call the police" does not count as advising it.
 _NEGATION = re.compile(r'(?:别|不要|不用|无需|不必|没必要)\s*$|\b(?:don[’\x27]t|do not|no need to|never)\s+(?:\w+\s+){0,2}$', _I)
