@@ -10,6 +10,7 @@ from psycopg import sql
 
 import migrate
 from . import checkpoint,demo_period_extension,demo_quota,local_postgres,schema,staging
+from .schema_chain import CHAIN_FROM,FIRST_SINGLE,chain_versions,inside_chain,prior_anchors
 from .configuration import load_secret_environment,local_database_target
 
 
@@ -59,10 +60,9 @@ def _require_original_schema54(control,lineage):
         raise ValueError('complete original exploration-origin upgrade before schema55')
 
 
-# One reviewed multi-step upgrade: the 58.1 release carries 0056-0059 (#1769 #1770 #1771 #1727)
-# on a host at 55, and every original image accepts exactly its own chain, so 56..59 are applied
-# together under one signed anchor instead of one image per migration.
-CHAIN_FROM={59:55}
+# Reviewed multi-step upgrades (schema_chain.CHAIN_FROM): the 58.1 release carries 0056-0059 (#1769 #1770 #1771
+# #1727) on a host at 55, and S21 carries 0064-0067 on a host at 63. Every original image accepts exactly its own
+# chain, so each chain is applied together under one signed anchor instead of one image per migration.
 
 
 def _require_original_schema55(control,lineage):
@@ -72,17 +72,17 @@ def _require_original_schema55(control,lineage):
         raise ValueError('complete original native4 accounting upgrade before schema59')
 
 
-# After the one reviewed 55 -> 59 chain, every later migration is appended one at a time
-# (0060 #1973, 0061 #1994, ...): one image, one signed anchor demo-schemaN, from N-1.
-FIRST_SINGLE=60
+# After the 55 -> 59 chain, every later migration is appended one at a time (0060 #1973, 0061 #1994, ...): one
+# image, one signed anchor demo-schemaN, from N-1 (schema_chain.FIRST_SINGLE), except a reviewed chain (63 -> 67).
 # 0062 relaxes the Demo invitation bound; the same step gives existing Demo accounts the extension period's ledger.
 EXTENSION_SCHEMA=62
 
 
 def _require_original_schema(control,lineage,target):
-    """Every original anchor below a target >= 60: 52..55, the 59 chain from 55, then 60..target-1."""
+    """Every original anchor below a target >= 60: 52..55, the 59 chain from 55, then each later anchor below
+    `target` (a version inside a chain has none: 64..66 for the 67 chain)."""
     _require_original_schema55(control,lineage)
-    for prior_target in range(59,target):
+    for prior_target in prior_anchors(target):
         prior=checkpoint.verified(control/(schema_anchor(prior_target)+'.json'))
         if (prior['state']!='COMPLETE' or prior['lineage']!=lineage
                 or prior.get('from_version')!=CHAIN_FROM.get(prior_target)):
@@ -90,7 +90,7 @@ def _require_original_schema(control,lineage,target):
 
 
 def _supported(target):
-    return target in (49,50,51,52,53,54,55,59) or target>=FIRST_SINGLE
+    return target in (49,50,51,52,53,54,55,59) or (target>=FIRST_SINGLE and not inside_chain(target))
 
 
 def _previous(target):
@@ -155,12 +155,14 @@ def _signin_worker_nologin(db,*,apply,control=None,lineage=None):
 
 
 def _login_gated_roles_nologin(db,target,*,applying,control,lineage):
-    """Every gated role whose migration is at or below `target`: forced NOLOGIN by the migration that creates it
-    (when `applying` it), otherwise NOLOGIN or LOGIN with its marker. Driven by LOGIN_GATED_ROLES only, so a new
-    gated role (L3's 0066 cj_signin_admin) needs one registry entry here (#2549 review P2-2)."""
+    """Every gated role whose migration is at or below `target`: forced NOLOGIN by the upgrade that applies the
+    migration creating it (when `applying`: the step itself, or any migration of a chain, so the 67 chain from 63
+    forces 0066's cj_signin_admin), otherwise NOLOGIN or LOGIN with its marker. Driven by LOGIN_GATED_ROLES only, so
+    a new gated role (L3's 0066 cj_signin_admin) needs one registry entry here (#2549 review P2-2)."""
+    applied=chain_versions(target)
     for role,created in sorted(LOGIN_GATED_ROLES.items()):
         if target>=created:
-            _gated_role_nologin(db,role,apply=applying and target==created,control=control,lineage=lineage)
+            _gated_role_nologin(db,role,apply=applying and created in applied,control=control,lineage=lineage)
 
 
 def require_login_gated_roles(db,control,lineage):
@@ -243,6 +245,13 @@ def rollback_rows(db,target):
             for name in rollback_tables(target)}
     if any(counts.values()):raise ValueError(f'rollback{target}_tables_hold_rows: stop and ask JT')
     return counts
+
+
+def rollback_step_rows(db,target):
+    """Read-only check for undoing one Hong Kong step (`--check-rollback N`): every migration the step applied,
+    newest first (67 -> 63: 0067, 0066, 0065, 0064), each through rollback_rows. A step's downs then run in that
+    order; each down still refuses on its own guard (0067: staff write audit rows; 0065: password hashes)."""
+    return {version:rollback_rows(db,version) for version in reversed(chain_versions(target))}
 
 
 def rollback59_rows(db):
@@ -515,7 +524,7 @@ def daily_base(control,root,previous):
 
 
 def single_command(arguments):
-    """`--target N`, `--resume-schemaN` or `--check-rollback N` for N >= 60, else None."""
+    """`--target N`, `--resume-schemaN` or `--check-rollback N` for N >= 60 and not inside a chain, else None."""
     number=r'[1-9][0-9]{1,3}'
     if len(arguments)==2 and arguments[0] in ('--target','--check-rollback') and re.fullmatch(number,arguments[1]):
         command,target=arguments[0][2:],int(arguments[1])
@@ -523,7 +532,7 @@ def single_command(arguments):
         command,target='resume-schema',int(match[1])
     else:
         return None
-    return (command,target) if target>=FIRST_SINGLE else None
+    return (command,target) if target>=FIRST_SINGLE and not inside_chain(target) else None
 
 
 if __name__=='__main__':
@@ -541,8 +550,9 @@ if __name__=='__main__':
             if not local_database_target():raise ValueError('HK local Demo rollback check required')
             with checkpoint.operator() as (db,_),db.transaction():
                 db.execute('SET TRANSACTION READ ONLY')
-                counts=rollback_rows(db,single[1])
-            print(f'PASS {len(counts)} table(s) dropped by migration {single[1]} hold no rows (columns are its down guard)')
+                counts=rollback_step_rows(db,single[1])
+            for version,tables in counts.items():
+                print(f'PASS {len(tables)} table(s) dropped by migration {version} hold no rows (columns are its down guard)')
         elif single is not None and single[0]=='resume-schema':
             resume_schema(control,Path('/backups'),target=single[1])
             print(f'PASS original HK schema{single[1]} backup resumed')
