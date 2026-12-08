@@ -8,14 +8,23 @@ from uuid import UUID
 from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
-    CNY_SCALE, LIMITS, MODEL_STOP_CNY, MODEL_TOTAL_CNY, authorization_usage, canonical,
+    CNY_SCALE, LIMITS, MODEL_STOP_CNY, MODEL_TOTAL_CNY, authorization_usage, canonical, m4_limit,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
 
 
 SERVICE = 'translation.1'
-SUBLIMIT = 300 * CNY_SCALE
+# #2565 (JT 2026-12-08): ¥1,000 (was ¥300); CJ_M4_LIMITS_JSON 'translation_cny' (whole yuan) overrides it.
+SUBLIMIT = 1000 * CNY_SCALE
+
+
+def translation_sublimit():
+    """The translation allowance in fixed point: CJ_M4_LIMITS_JSON 'translation_cny' when set, else SUBLIMIT."""
+    configured = m4_limit('translation_cny', None)
+    return SUBLIMIT if configured is None else configured * CNY_SCALE
+
+
 DAILY_LIMITS = {'text': 300, 'speech': 1800, 'image': 50, 'tts': 200}
 TEXT_MODEL = 'qwen-mt-flash'
 SPEECH_MODEL = 'qwen3-asr-flash'
@@ -120,14 +129,14 @@ class TranslationBudget:
             ).fetchone():
                 raise BudgetUnknown('original translation stage not settled')
             counts, estimates, holds = authorization_usage(db)
-            if (counts['model'] >= LIMITS['model'][0]
-                    or estimates['model'] + holds['model'] + reserve > min(MODEL_STOP_CNY, MODEL_TOTAL_CNY) * CNY_SCALE):
+            if (counts['model'] >= m4_limit('model_calls', LIMITS['model'][0])
+                    or estimates['model'] + holds['model'] + reserve > min(MODEL_STOP_CNY, m4_limit('model_cny', MODEL_TOTAL_CNY)) * CNY_SCALE):
                 raise TranslationLimit('shared model authorization ceiling')
             charged = 0
             for state, raw in db.execute("SELECT state,receipt FROM attempt WHERE id GLOB ?", (SERVICE + ':*',)):
                 price = translation_price(json.loads(raw)) if state == 'RECEIVED' else None
                 charged += reserve if price is None else price
-            if charged + reserve > SUBLIMIT:
+            if charged + reserve > translation_sublimit():
                 raise TranslationLimit('translation authorization ceiling')
             record = canonical(metadata)
             db.execute("INSERT INTO attempt VALUES(?,?,?,'INTENT',?)",

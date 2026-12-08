@@ -277,7 +277,7 @@ def test_hotel_receipts_are_priced_and_counted_apart_from_entry_3(ledger, monkey
     attempt = budget.begin('owner', uuid4(), 'subway')
     with ledger.connect() as db:
         counts, estimates, holds = authorization_usage(db)
-    assert counts['place'] == 1 and holds['place'] == LIMITS['place'][1] * CNY_SCALE
+    assert counts['place'] == 1 and holds['place'] == AMAP_PRICE  # #2565: an unsettled Gaode call holds its price
     budget.finish(attempt, b'original supplier fixture response')
     with ledger.connect() as db:
         counts, estimates, holds = authorization_usage(db)
@@ -312,6 +312,7 @@ def test_hotel_and_nearby_share_the_tool_cash_ceiling(ledger, monkeypatch):
 
     monkeypatch.setattr(authorization_budget, 'TOOL_TOTAL_CNY', 2)
     monkeypatch.setattr(authorization_budget, 'TOOL_STOP_CNY', 2)
+    monkeypatch.setattr(authorization_budget, 'AMAP_UNIT_HOLD', CNY_SCALE)  # each unsettled call holds ¥1 here
     from cj_usage import hotel_budget, nearby_budget
     monkeypatch.setattr(hotel_budget, 'TOOL_TOTAL_CNY', 2)
     monkeypatch.setattr(hotel_budget, 'TOOL_STOP_CNY', 2)

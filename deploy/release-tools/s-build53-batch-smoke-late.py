@@ -22,12 +22,13 @@ config = '''
 import os,stat,sys
 from pathlib import Path
 from deploy.hk.configuration import DIDI_MCP_KEY,TAXI_INTERNAL_SUBJECTS,TRANSLATION_INTERNAL_SUBJECTS,load_secret_environment
-from deploy.hk.plugin_roster import configured_plugin_subjects,configured_translation_subjects
+from deploy.hk.plugin_roster import configured_plugin_subjects,configured_translation_subjects,formal_pool
 role=sys.argv[1]
 load_secret_environment(role)
 assert os.getuid()==10001
+pool=formal_pool()   # #2565: formal pool subjects may stand beside the cohort; the cohort part is still exact
 if role=='api':
-    assert len(configured_plugin_subjects(os.environ[TAXI_INTERNAL_SUBJECTS]))==99
+    assert len(configured_plugin_subjects(os.environ[TAXI_INTERNAL_SUBJECTS],pool)-pool)==99
     assert os.environ.get(DIDI_MCP_KEY)
     from deploy.hk.taxi_runtime import COUNTS
     for path,kind,mode in ((COUNTS.parent,stat.S_ISDIR,0o700),(COUNTS,stat.S_ISREG,0o600)):
@@ -37,7 +38,7 @@ if role=='api':
 else:
     from deploy.hk.translation_relay import translation_state
     assert translation_state() is True
-    assert len(configured_translation_subjects(os.environ[TRANSLATION_INTERNAL_SUBJECTS]))==101
+    assert len(configured_translation_subjects(os.environ[TRANSLATION_INTERNAL_SUBJECTS],pool)-pool)==101
 '''
 for role in ('api','worker'):
     name='g2c-beta-'+role+'-1'

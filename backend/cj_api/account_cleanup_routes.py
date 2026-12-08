@@ -29,6 +29,15 @@ CONFIRMATION_FIELDS={'CLEANUP-API@1':('registry_digest','confirmation'),
 APPLE_CODE=re.compile(r'[A-Za-z0-9._-]{16,1024}')
 
 
+def confirmation_digest(value,raw):
+    """What a confirmation binds (#2408, CLEANUP-API@1.1). @1: its exact bytes, as before. @1.1: the canonical @1
+    bytes of the same confirmation (compact, keys sorted), never the code: the App may not keep the code past one
+    attempt, so after a crash it resends those @1 bytes, or a fresh code, and either is the same confirmation."""
+    if 'apple_authorization_code' not in value:return digest(raw)
+    return digest(compact(dict(version='CLEANUP-API@1',registry_digest=value['registry_digest'],
+                               confirmation=value['confirmation']),sort_keys=True))
+
+
 def _parse(raw,version,fields,alternatives=None):
     allowed={version:fields,**(alternatives or {})}
     try:
@@ -75,7 +84,8 @@ def register_account_cleanup_routes(app,gateway,*,apple_revocation=None):
         code=value.get('apple_authorization_code')
         if 'apple_authorization_code' in value and (type(code) is not str or APPLE_CODE.fullmatch(code) is None):
             raise Invalid('invalid cleanup request')
-        encoded=gateway.confirm(token,identifier(operation_id),value['registry_digest'],value['confirmation'],digest(raw),project)
+        encoded=gateway.confirm(token,identifier(operation_id),value['registry_digest'],value['confirmation'],
+                               confirmation_digest(value,raw),project)
         if code is not None and apple_revocation is not None and json.loads(encoded).get('phase') not in (None,'prepared'):
             try:apple_revocation(code)
             except Exception:pass  # noqa: BLE001 - revocation never changes the deletion outcome (ADR-0011)

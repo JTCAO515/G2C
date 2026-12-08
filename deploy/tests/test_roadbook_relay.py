@@ -17,6 +17,7 @@ from cj_api.lio_roadbook_cache import PgRoadbookCache
 from cj_auth.interfaces import AdmissionDecision, AdmissionReason, AdmissionStatus
 from cj_usage.authorization_budget import AuthorizationBudget
 from cj_usage.roadbook_budget import BEIJING, RoadbookBudget, RoadbookPlaceBudget
+from deploy.hk import plugin_roster
 from deploy.hk import roadbook_relay
 from deploy.hk.roadbook_relay import register_roadbook_routes, roadbook_request, roadbook_socket
 
@@ -156,7 +157,7 @@ def test_roadbook_accepts_the_authorized_cohort_with_both_budgets(monkeypatch):
 def test_roadbook_place_cache_follows_its_switch(monkeypatch, pg_cache):
     # #1607: '1' uses cj_roadbook_place_cache (0064) on the runtime database; '0' (like absent) keeps the
     # in-process cache, so a release before schema 64 changes nothing.
-    service = _roadbook_roster(monkeypatch, roadbook_relay.generate_plugin_subjects(), pg_cache)[0]
+    service = _roadbook_roster(monkeypatch, plugin_roster.generate_plugin_subjects(), pg_cache)[0]
     if pg_cache == '1':
         assert isinstance(service.cache, PgRoadbookCache) and not isinstance(service.cache, MemoryRoadbookCache)
     else:
@@ -165,7 +166,7 @@ def test_roadbook_place_cache_follows_its_switch(monkeypatch, pg_cache):
 
 @pytest.mark.parametrize('pg_cache', ['', 'on', 'true', '2', ' 1'])
 def test_roadbook_refuses_an_unknown_place_cache_switch(monkeypatch, capsys, pg_cache):
-    assert _roadbook_roster(monkeypatch, roadbook_relay.generate_plugin_subjects(), pg_cache)[:3] == (
+    assert _roadbook_roster(monkeypatch, plugin_roster.generate_plugin_subjects(), pg_cache)[:3] == (
         None, None, frozenset())
     assert 'ALERT roadbook_relay_configuration_unavailable' in capsys.readouterr().err
 
@@ -175,7 +176,7 @@ def test_roadbook_refuses_an_unknown_place_cache_switch(monkeypatch, capsys, pg_
 def test_roadbook_refuses_rosters_outside_the_authorized_cohort(monkeypatch, subjects):
     from deploy.hk.demo_login import invitation_subject
 
-    cohort = roadbook_relay.generate_plugin_subjects()
+    cohort = plugin_roster.generate_plugin_subjects()
     subjects = {'cohort+outside': [*cohort, invitation_subject('CJ_Tester@01')],
                 'cohort+duplicate': [*cohort, cohort[0]]}.get(subjects, subjects) if type(subjects) is str else subjects
 

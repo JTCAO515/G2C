@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from .authorization_budget import (
     CNY_SCALE, LIMITS, MODEL_INPUT_PRICE, MODEL_OUTPUT_PRICE, MODEL_STOP_CNY, MODEL_TOTAL_CNY, TOOL_STOP_CNY,
-    TOOL_TOTAL_CNY, authorization_usage, canonical,
+    TOOL_TOTAL_CNY, authorization_usage, canonical, m4_limit, unit_hold,
 )
 from .metered_exit import BudgetUnknown
 from .sublimits import scope_hash
@@ -33,12 +33,12 @@ BEIJING = ZoneInfo('Asia/Shanghai')
 
 # Gaode facts for the same places (M4 item 18, JT 2026-11-25 「单独计次，上限 2000 次」): per place one
 # identification (text search, or detail when the POI id is known) and one around search; counted
-# separately from entry 3's place allowance, at most M4_AMAP_LIMIT calls, sharing only the ¥500 tool cash.
+# separately from entry 3's place allowance, at most M4_AMAP_LIMIT calls, sharing only the shared tool cash.
 AMAP_SERVICE = 'amap-roadbook.1'
 AMAP_ORIGIN = 'https://restapi.amap.com'
 AMAP_OPERATIONS = {'text': '/v5/place/text', 'detail': '/v5/place/detail', 'around': '/v5/place/around'}
 AMAP_SLOTS = {'text': 'identify', 'detail': 'identify', 'around': 'around'}
-M4_AMAP_LIMIT = 2000
+M4_AMAP_LIMIT = 20000  # #2565: ten times the first allowance; CJ_M4_LIMITS_JSON 'roadbook_amap' overrides it
 AMAP_DAILY_CALLS = DAILY_PLACES * 2
 
 
@@ -110,8 +110,8 @@ def _refusal(db):
     """Why one more reserved call would not fit, or None."""
     reserve = LIMITS['model'][1] * CNY_SCALE
     counts, estimates, holds = authorization_usage(db)
-    if (counts['model'] >= LIMITS['model'][0]
-            or estimates['model'] + holds['model'] + reserve > min(MODEL_STOP_CNY, MODEL_TOTAL_CNY) * CNY_SCALE):
+    if (counts['model'] >= m4_limit('model_calls', LIMITS['model'][0])
+            or estimates['model'] + holds['model'] + reserve > min(MODEL_STOP_CNY, m4_limit('model_cny', MODEL_TOTAL_CNY)) * CNY_SCALE):
         return 'shared model authorization ceiling'
     if _charged(db) + reserve > cache_only_limit():
         return 'roadbook authorization ceiling (cache only)'
@@ -217,13 +217,13 @@ class RoadbookPlaceBudget:
                    FROM attempt WHERE kind='place' AND id GLOB ?""",
                 (f'{AMAP_SERVICE}:{owner}:*:*:*:{day}', f'{AMAP_SERVICE}:*'),
             ).fetchone()
-            if total >= M4_AMAP_LIMIT:
+            if total >= m4_limit('roadbook_amap', M4_AMAP_LIMIT):
                 raise RoadbookLimit('roadbook Gaode call count exhausted for M4')
             if (daily or 0) >= AMAP_DAILY_CALLS:
                 raise RoadbookLimit('daily roadbook Gaode call count exhausted')
             _, estimates, holds = authorization_usage(db)
             used = sum(estimates[kind] + holds[kind] for kind in LIMITS if kind != 'model')
-            if used + LIMITS['place'][1] * CNY_SCALE > min(TOOL_STOP_CNY, TOOL_TOTAL_CNY) * CNY_SCALE:
+            if used + unit_hold('place') > min(TOOL_STOP_CNY, m4_limit('tool_cny', TOOL_TOTAL_CNY)) * CNY_SCALE:
                 raise RoadbookLimit('original Gaode cash allowance exhausted')
             # Keep the original HK ledger's NULL receipt contract for unsettled attempts.
             db.execute("INSERT INTO attempt VALUES(?,?,?,'INTENT',NULL)",

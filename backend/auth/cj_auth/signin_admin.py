@@ -1,6 +1,6 @@
 """Staff read of formal sign-in accounts (#1883 user admin P1, coord/design-signin-A/USER-ADMIN-SCOPE.md).
 
-Runs in the Demo signing worker over its own role cj_signin_admin (migration 0066). Two calls:
+Runs in the Demo signing worker over its own role cj_signin_admin (migrations 0066, 0067). Read calls:
 
 * accounts(staff): every pool account with its state, the methods it holds and their times, and for a formal account
   the suspension time and the session floor (bound accounts only). A retired account shows only its number and
@@ -8,6 +8,15 @@ Runs in the Demo signing worker over its own role cj_signin_admin (migration 006
 * lookup(staff, email): the one account whose verified email is this address, or None. The digest is computed here
   with the worker's identity key and matched by cj_signin_admin_find_email (the role reads no digest); the address
   is not stored, logged or audited.
+
+Write calls (0067, user admin P3), each on one bound formal account, by account number:
+* revoke_sessions(staff, account): raise the session floor; every session issued before now stops working.
+* suspend(staff, account): set the suspension time (and raise the floor); issuance, renewal and business admission
+  refuse the account until it is resumed.
+* resume(staff, account): clear the suspension time and raise the floor, so no session from before comes back.
+The values themselves are set by 0067's guard (the clock), whatever this code writes. Each answers True when applied
+and raises Conflict when the account is not a bound formal account or is already in the asked state; then nothing,
+not even the audit row, is written.
 
 Each call writes one append-only staff audit row (who, what, which account) in the same transaction as its read; a
 call that cannot be audited answers nothing. Account erasure later clears the account from those rows
@@ -22,7 +31,7 @@ STAFF = re.compile(r'[a-z0-9][a-z0-9._-]{0,63}')
 PREFIX = 'local:https://local.g2c.invalid:m4-synthetic-demo-'
 ACCOUNT = re.compile(r'[a-z0-9]{12}')
 MAX_ACCOUNTS = 256
-PROVIDERS = ('apple', 'google', 'email')
+PROVIDERS = ('apple', 'google', 'email')  # identities; the password method (0065) is read from cj_signin_password
 STATES = ('unbound', 'bound', 'retired')
 # The role cannot read identity digests; 0066's definer function matches one verified email's digest.
 MATCH = 'SELECT match FROM cj_signin_admin_find_email(%s) AS match'
@@ -32,6 +41,29 @@ TIMEOUTS = ("SET LOCAL lock_timeout = '2s'", "SET LOCAL statement_timeout = '5s'
 
 class Unavailable(Exception):
     """The database or the audit refused; nothing is answered."""
+
+
+class Conflict(Exception):
+    """Not a bound formal account, or already in the asked state; nothing was written."""
+
+
+# Audit first, then the account row. The INSERT takes the audit table lock before its snapshot (read committed), so
+# an account erasure holding SHARE ROW EXCLUSIVE on the audit table (cj_auth.signin_cleanup) either commits first,
+# and the account is no longer bound here, or waits for this transaction; neither side then waits for the other.
+AUDIT_WRITE = ('INSERT INTO cj_signin_staff_audit(staff_ref,action,scope) SELECT %s,%s,p.scope FROM cj_signin_pool p '
+               "WHERE p.scope=%s AND p.state='bound'")
+WRITES = {
+    'revoke_sessions': 'UPDATE cj_message_scope SET demo_session_floor=demo_session_floor+1 WHERE scope=%s',
+    'suspend': ('UPDATE cj_message_scope SET demo_revoked_at=clock_timestamp(),demo_session_floor=demo_session_floor+1 '
+                'WHERE scope=%s AND demo_revoked_at IS NULL'),
+    'resume': 'UPDATE cj_message_scope SET demo_revoked_at=NULL WHERE scope=%s AND demo_revoked_at IS NOT NULL',
+}
+
+
+def _scope(account):
+    if type(account) is not str or not ACCOUNT.fullmatch(account):
+        raise ValueError('account number required')
+    return PREFIX + account
 
 
 def _staff(value):
@@ -70,7 +102,7 @@ class SigninAdmin:
                 result = body(cur, staff)
                 conn.commit()
                 return result
-        except Unavailable:
+        except (Unavailable, Conflict):  # the connection's context rolls the transaction back
             raise
         except Exception as exc:  # any database or driver failure: no answer without its audit row
             raise Unavailable(type(exc).__name__) from None
@@ -90,6 +122,9 @@ class SigninAdmin:
                 if provider not in PROVIDERS:
                     raise Unavailable('unexpected provider')
                 methods.setdefault(scope, []).append(dict(provider=provider, since=_iso(since), last_signin_at=_iso(last)))
+            # 0067: bound accounts' password rows (scope and time only); last sign-in is not kept for passwords.
+            for scope, since in cur.execute('SELECT scope,updated_at FROM cj_signin_password ORDER BY scope').fetchall():
+                methods.setdefault(scope, []).append(dict(provider='password', since=_iso(since), last_signin_at=None))
             out = []
             for scope, state, bound_at, retired_at, revoked_at, floor in rows:
                 if state not in STATES:
@@ -121,3 +156,23 @@ class SigninAdmin:
             return None if scope is None else _account(scope)
         # Read committed: the INSERT reads the match afresh after its table lock is granted.
         return self._call(staff, 'READ COMMITTED', read)
+
+    def _write(self, action, staff, account):
+        scope = _scope(account)
+
+        def write(cur, staff):
+            if cur.execute(AUDIT_WRITE, (staff, action, scope)).rowcount != 1:
+                raise Conflict('not a bound account')
+            if cur.execute(WRITES[action], (scope,)).rowcount != 1:
+                raise Conflict('not a formal account in that state')
+            return True
+        return self._call(staff, 'READ COMMITTED', write)
+
+    def revoke_sessions(self, staff, account):
+        return self._write('revoke_sessions', staff, account)
+
+    def suspend(self, staff, account):
+        return self._write('suspend', staff, account)
+
+    def resume(self, staff, account):
+        return self._write('resume', staff, account)

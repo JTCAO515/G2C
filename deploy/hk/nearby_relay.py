@@ -29,7 +29,7 @@ from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.nearby_budget import NearbyBudget
 
 from .configuration import NEARBY_INTERNAL_SUBJECTS
-from .plugin_roster import generate_plugin_subjects
+from .plugin_roster import allowed_plugin_subjects, formal_pool
 from .translation_relay import TOKEN_LIMIT, _token_valid
 
 
@@ -174,7 +174,8 @@ def active_nearby(runtime, authorization_guard):
                 raise ValueError('explicit Nearby roster required')
             selected = frozenset(values)
             # M4 entry 12 (JT 2026-11-24): any non-empty subset of the G2C@01-99 internal cohort.
-            if len(selected) != len(values) or not selected.issubset(generate_plugin_subjects()):
+            # #2565 (coordinator 12-08): or formal sign-in pool subjects, sharing the cohort's counts.
+            if len(selected) != len(values) or not selected.issubset(allowed_plugin_subjects(formal_pool())):
                 raise ValueError('invalid Nearby roster')
             provider = GaodeNearby(os.environ['CJ_AMAP_WEB_KEY'])
             journal = AuthorizationBudget(HK_JOURNAL_ROOT, authorization_guard=authorization_guard, demo=True)

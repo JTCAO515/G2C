@@ -24,6 +24,7 @@ from .local_lio_planning import InvalidDiscussionAnswer,PlanningDetails,register
 from .rejected_intake_capture import capture_rejected_intake
 from .lio_fixed_partial import followup_for,partial_save_enabled,strip_fixed_output
 from .lio_assistant_context import ASSISTANT_TURNS,assistant_context_enabled,interleave,read_replies
+from .lio_dialogue_history import dialogue_history_enabled
 
 CONTEXT='lio_planning_context.1:'
 CITY='lio_city_resolution.1:'
@@ -319,7 +320,13 @@ class NationalLioPlanning:
         from .lio_practical_question import practical_standalone
         if practical_standalone(current.text):return messages,()
         texts,refs,_=self.context(binding,current,answer_only=True)
-        if assistant_context_enabled():
+        if dialogue_history_enabled(binding):
+            # P0-A (five-traveler drill 12-08): every earlier original is followed by its reply or a fixed placeholder; the
+            # originals and refs are those of the switch-off context. A read failure keeps the switch-off context below.
+            from .lio_dialogue_history import answer_context
+            alternating=answer_context(self.database,binding,messages[:-1],texts,refs,current.text)
+            if alternating is not None:return alternating,refs
+        elif assistant_context_enabled():
             # W2-2 (#1728): replies to originals already referenced; refs are unchanged.
             replies=read_replies(self.database,binding,[ref['message_id']for ref in refs[-ASSISTANT_TURNS:]])
             return interleave(messages[:-1],texts,refs,replies),refs
@@ -564,6 +571,11 @@ class NationalLioPlanning:
                 day_count=read_only.duration_days,planning_window=window,destination=city['query'])
         if intake.publication_hold or publication_held(text) or not planning and intake.intent=='discuss':
             state=context(worker,binding,state,dict(authority='none',status='discussion'))
+            # P0-A: with CJ_LIO_DIALOGUE_HISTORY the answer model writes the reply, never the intake model. Memory is
+            # not extracted from this turn, exactly as the side reply below never did.
+            if dialogue_history_enabled(binding):
+                worker.lio_no_memory_extract=binding.run_id
+                return None
             return self._reply(worker,binding,state,intake.reply)
         if planning and not booking_unclear:
             missing=[]
@@ -590,6 +602,10 @@ class NationalLioPlanning:
             return None
         if not planning and not (intake.intent=='consult'and intake.needs_tools):
             state=context(worker,binding,state,previous if authority!='none'else dict(authority='none',status='consult'))
+            if dialogue_history_enabled(binding):
+                # P0-A: Memory only where the side reply extracted it (consult), never more.
+                if intake.intent!='consult':worker.lio_no_memory_extract=binding.run_id
+                return None
             return self._reply(worker,binding,state,intake.reply,collect_memory=intake.intent=='consult')
         if intake.city is None:
             state=context(worker,binding,state,dict(authority=authority,status='needs_city'))

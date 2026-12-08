@@ -173,6 +173,8 @@ class RunWorker:
         self.lio_planning = lio_planning
         self.lio_edit = lio_edit
         self.lio_memory = lio_memory
+        # P0-A: the run id whose read-only answer stands in for an intake side reply (no Memory extraction, as before).
+        self.lio_no_memory_extract = None
         self._lio_active = False
         self.runtime_reflection = runtime_reflection
         self.run_timing = None  # W2-3 (#1729): set per executed RUN by _one; logging only
@@ -787,7 +789,8 @@ class RunWorker:
                 state, proposal_id = self._draft(binding, state, text, stored)
             phase='memory_extract'
             publish_memory = (self.lio_memory.extract(self, binding)
-                              if locale is not None and self.lio_memory is not None else None)
+                              if locale is not None and self.lio_memory is not None
+                              and getattr(self, 'lio_no_memory_extract', None) != binding.run_id else None)
             phase='completion_event'
             state = self._event(binding, state, 'completed')
             if publish_memory is not None:
