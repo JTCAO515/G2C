@@ -68,6 +68,7 @@ ALL=SHOWN+(ALLOWLIST,)+SECRETS+TEST_ONLY                 # every name this tool 
 ORDER=('apple','google','email','password')             # deploy/hk/formal_signin.py ORDER
 CODE_METHODS=('email','password')
 HEX64=re.compile(r'[0-9a-f]{64}')
+MEMORY=805306368                                         # compose mem_limit 768m for api and worker
 ALLOWLIST_FILE=re.compile(r'allowlist-[0-9]{8}T[0-9]{6}Z\.json')
 WORD=re.compile(r'[A-Za-z0-9_=,.-]{1,200}')              # every argument shipped to the host matches this
 
@@ -187,25 +188,61 @@ def masked_seen(seen):
     return out
 
 
-def expected_seen(pre,key,value,removed):
-    want=dict(pre)
-    if removed:want[key]=None
-    elif key==ALLOWLIST:want[key]='n=%d'%len(json.loads(value))
-    else:want[key]=value
-    return want
+def expected_seen(raw):
+    """What a container created from env file `raw` reads, in masked_seen's terms. Derived from the file, not from
+    the container before the change: a single-file mount keeps reading the old inode after an editor, `sed -i` or a
+    failed earlier recreate replaced the file, so the running container may be stale (Opus P2-1)."""
+    out={}
+    for k in ALL:
+        if count(raw,k)!=1:out[k]=None if count(raw,k)==0 else 'unexpected'
+        elif k in SHOWN:
+            v=value_of(raw,k);out[k]=v if valid(k,v) else 'unexpected'
+        elif k==ALLOWLIST:
+            v=value_of(raw,k);out[k]='n=%d'%len(json.loads(v)) if valid(k,v) else 'unexpected'
+        else:out[k]='loaded'
+    return out
+
+
+def precheck_result(stdout,returncode,candidate):
+    """Parse the pre-check's last stdout line; ok only when the container answered in the expected shape and read
+    the candidate's own METHODS (proof that it read the candidate file, Opus P3-2)."""
+    lines=(stdout or '').strip().splitlines()
+    try:got=json.loads(lines[-1]) if lines else None
+    except ValueError:got=None
+    if type(got) is not dict or type(got.get('ok')) is not bool:return dict(ok=False,error='no_answer',rc=returncode)
+    if not got['ok']:
+        error=got.get('error')
+        return dict(ok=False,error=error if type(error) is str and re.fullmatch(r'[A-Za-z]{1,40}',error) else 'masked',
+                    message=safe_message(got.get('message')))
+    m,built,assumed=got.get('methods'),got.get('worker_built'),got.get('assumed')
+    written=value_of(candidate,METHODS)
+    shape=(set(got)=={'ok','methods','worker_built','assumed'} and type(m) is list and all(x in ORDER for x in m)
+           and built in (True,False,None) and type(assumed) is bool)
+    if not shape or returncode!=0:return dict(ok=False,error='unexpected_answer',rc=returncode)
+    if not assumed and m!=(written.split(',') if written else []):return dict(ok=False,error='candidate_not_read')
+    return dict(ok=True,methods=m,worker_built=built,assumed=assumed)
+
+
+def probe_program(role):
+    """Runs inside a container of the image (docker exec). One JSON line: the names this role's registration knows,
+    and what its loader reads; secrets become "loaded" inside the container, never printed."""
+    return PROBE%('FORMAL_SIGNIN_WORKER' if role=='worker' else 'FORMAL_SIGNIN_API',ALL,role,SHOWN,SECRETS+TEST_ONLY,
+                  ALLOWLIST,ALLOWLIST,ALLOWLIST)
 
 
 def safe_message(text):
     """Loader and formal sign-in errors are fixed phrases of plain words (at least two, no quotes, no '+/=@:'); anything
     else (it could quote a value: a key, a connection string, an address) is masked."""
     ok=(type(text) is str and len(text)<=120
-        and re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]*( [A-Za-z0-9_.-]+){1,15}',text) is not None)
+        and (re.fullmatch(r'[A-Za-z][A-Za-z0-9_.-]*( [A-Za-z0-9_.-]+){1,15}',text) is not None
+             # configuration.py's loader errors: one snake_case phrase of letters only (Opus P3-3)
+             or re.fullmatch(r'[a-z]+(_[a-z]+){2,12}',text) is not None))
     return text if ok else 'masked'
 
 
 # Runs inside a container of the image. Prints one JSON line; secrets become "loaded" there, never printed.
 PROBE=("import json,os\nimport deploy.hk.configuration as c\n"
-       "k=sorted((getattr(c,'FORMAL_SIGNIN_WORKER',frozenset())|getattr(c,'FORMAL_SIGNIN_API',frozenset()))&set(%r))\n"
+       "k=sorted(getattr(c,%r,frozenset())&set(%r))\n"
        "c.load_secret_environment(%r)\ne=os.environ\ns={x:e.get(x) for x in %r}\n"
        "s.update({x:('loaded' if e.get(x) else None) for x in %r})\n"
        "a=e.get(%r)\n"
@@ -260,8 +297,7 @@ def host(argv):
     def probe(role):
         """(names the running image registers, masked read-back) from a short-lived process in the running container.
         stderr is dropped: a loader error could otherwise echo more than names."""
-        code=PROBE%(ALL,role,SHOWN,SECRETS+TEST_ONLY,ALLOWLIST,ALLOWLIST,ALLOWLIST)
-        r=subprocess.run(['docker','exec',NAMES[role],'python','-B','-c',code],stdin=subprocess.DEVNULL,
+        r=subprocess.run(['docker','exec',NAMES[role],'python','-B','-c',probe_program(role)],stdin=subprocess.DEVNULL,
                          stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,universal_newlines=True,timeout=90)
         lines=(r.stdout or '').strip().splitlines()
         try:got=json.loads(lines[-1]) if r.returncode==0 and lines else None
@@ -282,30 +318,29 @@ def host(argv):
         common={l.split(b'=',1)[0].strip() for l in COMMON.read_bytes().split(b'\n') if l.strip() and not l.lstrip().startswith(b'#')}
         return dict(image_matches=image_matches,common_names_known=common<=created,image=s0['Image'])
 
-    def precheck(role,path,image,assume=''):
-        """Offline: the role's env file at `path`, read-only, in a throw-away container of `image`."""
+    def precheck(role,path,image,content,assume=''):
+        """Offline: the role's env file at `path` (bytes `content`), read-only, in a throw-away container of `image`,
+        with compose's memory limit (a password-enabled worker hashes once at start) and no container log (Opus P3-4)."""
         r=subprocess.run(['docker','run','--rm','--network=none','--read-only','--tmpfs','/tmp','--user','10001:10001',
+                          '--memory',str(MEMORY),'--log-driver','none',
                           '--env-file',str(COMMON),'-v',str(path)+':/run/secrets/'+role+'.env:ro',
                           '--entrypoint','python',image,'-B','-c',CHECK,role,assume],
                          cwd=str(R),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
                          universal_newlines=True,timeout=180)
-        lines=(r.stdout or '').strip().splitlines()
-        try:got=json.loads(lines[-1]) if lines else None
-        except ValueError:got=None
-        if type(got) is not dict or type(got.get('ok')) is not bool:return dict(ok=False,error='no_answer',rc=r.returncode)
-        if not got['ok']:return dict(ok=False,error=got.get('error') if re.fullmatch(r'[A-Za-z]{1,40}',str(got.get('error'))) else 'masked',
-                                     message=safe_message(got.get('message')))
-        m=got.get('methods')
-        return dict(ok=r.returncode==0 and type(m) is list and all(x in ORDER for x in m),methods=m,
-                    worker_built=got.get('worker_built'),assumed=got.get('assumed'))
+        return precheck_result(r.stdout,r.returncode,content)
 
     def counts(raw):return {k:count(raw,k) for k in ALL if count(raw,k)}
+
+    def leftover(role):
+        """A pre-check candidate (a full copy of the file) is left only if this program was killed mid-check."""
+        c=R/('.'+role+'.env.signin-check');return c.exists() or c.is_symlink()
 
     if mode=='show':
         out=dict()
         for role in ('worker','api'):
             raw=read(role);known,seen=probe(role)
-            out[role]=dict(sha256=digest(raw),present=counts(raw),seen=seen,registered=sorted(known),preflight=preflight(role))
+            out[role]=dict(sha256=digest(raw),present=counts(raw),seen=seen,registered=sorted(known),preflight=preflight(role),
+                           file_matches_container=seen==expected_seen(raw),leftover_candidate=leftover(role))
             out[role]['preflight'].pop('image')
         out['common.env']=counts(COMMON.read_bytes())
         print(json.dumps(out,sort_keys=True));return 0
@@ -313,7 +348,7 @@ def host(argv):
     if mode=='rollback-check':
         present={role:counts(read(role)) for role in ('worker','api')};present['common.env']=counts(COMMON.read_bytes())
         ready=not any(present.values())
-        print(json.dumps(dict(present=present,rollback_ready=ready),sort_keys=True))
+        print(json.dumps(dict(present=present,rollback_ready=ready,leftover_candidate={r:leftover(r) for r in ('worker','api')}),sort_keys=True))
         if not ready:
             print('a formal sign-in or DirectMail name is still in worker.env, api.env or common.env: close api METHODS, then worker '
                   'METHODS, then unset the rest (this tool) before rolling back to an image that does not register them',file=sys.stderr)
@@ -324,7 +359,7 @@ def host(argv):
         out={}
         for role in ('worker','api'):
             p=preflight(role)
-            out[role]=precheck(role,FILES[role],p['image'],(request['assume'] or '') if role=='worker' else '')
+            out[role]=precheck(role,FILES[role],p['image'],read(role),(request['assume'] or '') if role=='worker' else '')
         print(json.dumps(out,sort_keys=True))
         return 0 if all(v['ok'] for v in out.values()) else 1
 
@@ -347,9 +382,9 @@ def host(argv):
         assert valid(ALLOWLIST,value),'allowlist file is not the compact sorted JSON array of 1-50 lowercase hex64 digests'
     new=edit(raw,key,value)
     if new==raw:
-        print(json.dumps(dict(changed=False,mode=mode,role=role,key=key,sha256=before,
-                              matches=None if not removed or request['expect']=='unchecked' else before==request['expect']),sort_keys=True))
-        return 0
+        matches=None if not removed or request['expect']=='unchecked' else before==request['expect']
+        print(json.dumps(dict(changed=False,mode=mode,role=role,key=key,sha256=before,matches=matches),sort_keys=True))
+        return 1 if matches is False else 0   # Opus P3-7: nothing to remove, but not the file the caller expected
     if removed:assert request['expect']=='unchecked' or digest(new)==request['expect'],'removing the line does not give the expected file; nothing written'
     assert len(new)<=LIMIT,role+'.env would exceed the loader limit'
     worker_raw,api_raw=(raw,other_raw) if role=='worker' else (other_raw,raw)
@@ -362,12 +397,16 @@ def host(argv):
     assert checks['common_names_known'],'common.env has names the running '+role+' was not created with'
     known,pre=probe(role)
     assert pre is not None,'read-back before the change failed'
-    assert removed or key in known,'the running image does not register '+key
+    assert removed or key in known,'the running '+role+' image does not register '+key
+    if role=='api' and not removed:
+        # Opus P3-6: the order is checked on the files above; the running worker must also read them already.
+        worker_seen=probe('worker')[1]
+        assert worker_seen is not None and worker_seen[METHODS] not in (None,'unexpected') and \
+            methods_of(value)<=methods_of(worker_seen[METHODS]),'the running worker does not read these methods yet: recreate it (set worker) first'
+    mount_stale=pre!=expected_seen(raw)   # reported only: the recreate below resolves the mount again
     backup=sh(['systemctl','is-active','g2c-beta-backup.service'])[1]
     assert backup in ('inactive','failed'),'backup running'
     signal.signal(signal.SIGHUP,signal.SIG_IGN);signal.signal(signal.SIGTERM,signal.SIG_IGN)
-    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    B=R/'probes'/('signin-flag-'+stamp+'-'+str(os.getpid()));B.mkdir(mode=0o700)   # compose log and result only
 
     def put(path,content):
         fd=os.open(str(path),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
@@ -381,12 +420,14 @@ def host(argv):
     if candidate.exists() or candidate.is_symlink():candidate.unlink()
     try:
         put(candidate,new)
-        pre_check=precheck(role,candidate,checks['image'])
+        pre_check=precheck(role,candidate,checks['image'],new)
     finally:
         if candidate.exists() or candidate.is_symlink():candidate.unlink()
     if not pre_check['ok']:
         print(json.dumps(dict(changed=False,mode=mode,role=role,key=key,before=before,precheck=pre_check),sort_keys=True))
         raise SystemExit('offline pre-check failed: the '+role+' would not start with this change; nothing written, nothing recreated')
+    stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    B=R/'probes'/('signin-flag-'+stamp+'-'+str(os.getpid()));B.mkdir(mode=0o700)   # compose log and result only
     wrote=[]
 
     def write(content,current):
@@ -423,7 +464,7 @@ def host(argv):
         assert started[:19]>=written[:19],role+' did not start after the write'
         return started
 
-    report=dict(mode=mode,role=role,key=key,before=before,after=digest(new),probe=str(B),seen_before=pre,precheck=pre_check)
+    report=dict(mode=mode,role=role,key=key,before=before,after=digest(new),probe=str(B),seen_before=pre,precheck=pre_check,mount_stale=mount_stale)
 
     def save():
         try:
@@ -434,7 +475,7 @@ def host(argv):
         write(new,raw);written=datetime.now(timezone.utc).isoformat();report.update(written_at=written)
         report.update(started_at=recreate(written))
         got=probe(role)[1];report.update(seen=got)
-        assert got==expected_seen(pre,key,value,removed),role+' reads other values'
+        assert got==expected_seen(new),role+' reads other values than the new file holds'
         report.update(ok=True)
     except BaseException as error:
         report.update(ok=False,error=type(error).__name__+(': '+str(error) if isinstance(error,(AssertionError,RuntimeError)) else ''))
@@ -459,7 +500,7 @@ def host(argv):
         try:
             recreate(datetime.now(timezone.utc).isoformat())
             after=probe(role)[1];report.update(seen_after_restore=after)
-            report.update(restore='ok' if digest(read(role))==before and after==pre else
+            report.update(restore='ok' if digest(read(role))==before and after==expected_seen(raw) else
                           'sha differs' if digest(read(role))!=before else 'readback differs')
         except BaseException as again:report.update(restore='recreate '+type(again).__name__)
     save();print(json.dumps(report,sort_keys=True),flush=True)

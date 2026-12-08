@@ -43,8 +43,8 @@ def test_names_agree_with_the_registration():
 
 
 def test_shipped_programs_compile_and_use_existing_names():
-    compile(tool.PROBE % (tool.ALL, 'worker', tool.SHOWN, tool.SECRETS + tool.TEST_ONLY, tool.ALLOWLIST, tool.ALLOWLIST,
-                          tool.ALLOWLIST), 'probe', 'exec')
+    compile(tool.probe_program('worker'), 'probe', 'exec')
+    compile(tool.probe_program('api'), 'probe', 'exec')
     compile(tool.CHECK, 'check', 'exec')
     for name in ('METHODS_ENV', 'MAILER_ENV', 'CODE_METHODS', 'enabled_methods', 'load_worker'):
         assert hasattr(formal_signin, name)
@@ -143,9 +143,40 @@ def test_read_backs_are_masked():
     assert got[tool.METHODS] == 'email' and got[tool.ADMISSION] == 'unexpected' and got[tool.ALLOWLIST] == 'n=2'
     assert got['CJ_DIRECTMAIL_ACCESS_KEY_SECRET'] == 'loaded' and got['CJ_SIGNIN_WORKER_URI'] == 'unexpected'
     assert tool.masked_seen({tool.METHODS: 'email'}) is None
-    assert tool.expected_seen(got, tool.ALLOWLIST, json.dumps([D1], separators=(',', ':')), False)[tool.ALLOWLIST] == 'n=1'
-    assert tool.expected_seen(got, 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET', None, True)['CJ_DIRECTMAIL_ACCESS_KEY_SECRET'] is None
+
+
+def test_expectation_comes_from_the_file_not_the_running_container():
+    raw = (b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email\nCJ_FORMAL_SIGNIN_ADMISSION=sideways\nCJ_DIRECTMAIL_ACCESS_KEY_SECRET=s3cret\n'
+           b'CJ_FORMAL_SIGNIN_ALLOWLIST_JSON=' + json.dumps([D1], separators=(',', ':')).encode() + b'\n')
+    want = tool.expected_seen(raw)
+    assert set(want) == set(tool.ALL)
+    assert want[tool.METHODS] == 'email' and want[tool.ADMISSION] == 'unexpected' and want[tool.ALLOWLIST] == 'n=1'
+    assert want['CJ_DIRECTMAIL_ACCESS_KEY_SECRET'] == 'loaded' and want['CJ_SIGNIN_WORKER_URI'] is None
+    assert 's3cret' not in json.dumps(want)
+    # Opus P2-1: JT's six keys written by an editor, worker not recreated: the container reads None for them, the
+    # new file holds them; the expectation after the change is the file's, so a recreate that loads them is a pass.
+    stale = dict(want, **{'CJ_DIRECTMAIL_ACCESS_KEY_SECRET': None})
+    assert stale != want and tool.expected_seen(tool.edit(raw, tool.MAILER, 'directmail'))[tool.MAILER] == 'directmail'
+
+
+def test_precheck_answer_must_show_the_candidate_was_read():
+    candidate = b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email,password\n'
+    ok = json.dumps(dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=False))
+    assert tool.precheck_result('noise\n' + ok, 0, candidate)['ok'] is True
+    assert tool.precheck_result(ok, 0, b'X=1\nCJ_FORMAL_SIGNIN_METHODS=email\n') == dict(ok=False, error='candidate_not_read')
+    assert tool.precheck_result(ok, 1, candidate)['ok'] is False
+    assert tool.precheck_result(json.dumps(dict(ok=True, methods='email', worker_built=True, assumed=False)), 0, candidate)['ok'] is False
+    assert tool.precheck_result(json.dumps(dict(ok=True, methods=[], worker_built=False, assumed=False, extra=1)), 0, b'')['ok'] is False
+    assumed = json.dumps(dict(ok=True, methods=['email'], worker_built=True, assumed=True))
+    assert tool.precheck_result(assumed, 0, b'X=1\n')['ok'] is True
+    leaked = json.dumps(dict(ok=False, error='ValueError', message='bad key Zm9vYmFy+/='))
+    assert tool.precheck_result(leaked, 1, candidate) == dict(ok=False, error='ValueError', message='masked')
+    assert tool.precheck_result('', 125, candidate) == dict(ok=False, error='no_answer', rc=125)
+    loader = json.dumps(dict(ok=False, error='ValueError', message='explicit_secret_environment_fields_required'))
+    assert tool.precheck_result(loader, 1, candidate)['message'] == 'explicit_secret_environment_fields_required'
     assert tool.safe_message('explicit formal sign-in key required') == 'explicit formal sign-in key required'
+    assert tool.safe_message('explicit_secret_environment_fields_required') == 'explicit_secret_environment_fields_required'
+    assert tool.safe_message('abc_def') == 'masked' and tool.safe_message('a_b_c1') == 'masked'
     for leaky in ("'CJ_DIRECTMAIL_ACCOUNT_NAME'", 'bad value Ab+/=', 'sender a@b.example', 'uri postgresql://u:p@/x',
                   'oneTokenWithoutSpaces', 'x ' * 70, None):
         assert tool.safe_message(leaky) == 'masked'
@@ -202,6 +233,16 @@ FIXTURE_SECRETS = {
 REAL_LOADER = configuration.load_secret_environment
 
 
+@pytest.fixture(autouse=True)
+def restore_environment():
+    """Opus P2-2: the loader and the shipped programs write os.environ directly (not through monkeypatch): put the
+    whole environment back after every test so no fixture value reaches a later test file."""
+    saved = dict(os.environ)
+    yield
+    os.environ.clear()
+    os.environ.update(saved)
+
+
 def in_container(program, argv, tmp_path, monkeypatch, capsys, extra):
     base = ''.join(n + '=fixture-only\n' for n in sorted(configuration.SECRET_FILES['worker']['worker']))
     path = tmp_path / 'worker.env'
@@ -246,10 +287,16 @@ def test_precheck_program_with_methods_empty_and_no_assumption_builds_nothing(tm
 def test_probe_program_prints_secrets_only_as_loaded(tmp_path, monkeypatch, capsys):
     extra = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_METHODS='email', CJ_FORMAL_SIGNIN_MAILER='directmail',
                  CJ_FORMAL_SIGNIN_ALLOWLIST_JSON=json.dumps([D1, D2], separators=(',', ':')))
-    program = tool.PROBE % (tool.ALL, 'worker', tool.SHOWN, tool.SECRETS + tool.TEST_ONLY, tool.ALLOWLIST, tool.ALLOWLIST, tool.ALLOWLIST)
+    program = tool.probe_program('worker')
     got = in_container(program, [], tmp_path, monkeypatch, capsys, extra)
     assert D1 not in json.dumps(got)
     seen = tool.masked_seen(got['seen'])
     assert seen[tool.METHODS] == 'email' and seen[tool.MAILER] == 'directmail' and seen[tool.ALLOWLIST] == 'n=2'
     assert all(seen[k] == 'loaded' for k in tool.SECRETS) and seen[tool.ADMISSION] is None
     assert set(got['known']) == set(configuration.FORMAL_SIGNIN_WORKER)
+    assert seen == tool.expected_seen(Path(tmp_path / 'worker.env').read_bytes())
+
+
+def test_the_environment_is_clean_after_the_in_process_runs():
+    # Runs after the in-process tests in this file (pytest keeps file order): no fixture name is left behind.
+    assert not set(os.environ) & (set(tool.ALL) | set(configuration.SECRET_FILES['worker']['worker']))
