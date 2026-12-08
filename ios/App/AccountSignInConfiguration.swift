@@ -327,3 +327,40 @@ enum GoogleAuthorization {
             .replacingOccurrences(of: "=", with: "")
     }
 }
+
+/// Apple token revocation at account deletion (#2408, CLEANUP-API@1.1). Off unless the build says
+/// `G2CAppleRevocationEnabled = YES`: an older server answers a @1.1 confirmation with 400, so the switch goes on
+/// only for builds whose server already runs #2560 (18cab8da) and #2571 (798c5d39, which binds @1.1 to the @1
+/// bytes), with the Apple sign-in method and its four worker keys set (else the code is dropped). Off, every
+/// confirmation stays @1 as before.
+enum AppleRevocationFeature {
+    static let infoKey = "G2CAppleRevocationEnabled"
+    static func enabled(infoValue: Any?) -> Bool { infoValue as? String == "YES" }
+}
+
+/// The accounts that signed in with Apple on this device, so that only they are asked for a fresh Apple
+/// authorization when deleting (#2408); any other account deletes exactly as before. Each entry is the local
+/// account namespace (a SHA-256-derived UUID of the subject), not the subject, the email or any Apple identifier.
+/// Not a secret and not proof of anything: a missing entry only means no Apple sheet, so no revocation.
+struct AppleSignInAccounts {
+    static let key = "g2c.account.signin.apple.v1"
+    static let limit = 16
+    let defaults: UserDefaults
+
+    func contains(_ account: UUID) -> Bool { entries.contains(account.uuidString) }
+
+    func remember(_ account: UUID) {
+        var next = entries.filter { $0 != account.uuidString }
+        next.append(account.uuidString)
+        defaults.set(Array(next.suffix(Self.limit)), forKey: Self.key)
+    }
+
+    func forget(_ account: UUID) {
+        let next = entries.filter { $0 != account.uuidString }
+        if next.isEmpty { defaults.removeObject(forKey: Self.key) } else { defaults.set(next, forKey: Self.key) }
+    }
+
+    private var entries: [String] {
+        (defaults.array(forKey: Self.key) as? [String] ?? []).filter { UUID(uuidString: $0) != nil }
+    }
+}

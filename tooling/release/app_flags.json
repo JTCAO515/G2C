@@ -152,7 +152,8 @@
     { "setting": "G2C_FACE_TO_FACE_ENABLED", "plist": "G2CFaceToFaceEnabled" },
     { "setting": "G2C_REMINDERS_ENABLED", "plist": "G2CRemindersEnabled" },
     { "setting": "G2C_FORMAL_SIGNIN_ENABLED", "plist": "G2CFormalSignInEnabled" },
-    { "setting": "G2C_SIGN_IN_A_ENABLED", "plist": "G2CSignInAEnabled" }
+    { "setting": "G2C_SIGN_IN_A_ENABLED", "plist": "G2CSignInAEnabled" },
+    { "setting": "G2C_APPLE_REVOCATION_ENABLED", "plist": "G2CAppleRevocationEnabled" }
   ],
   "release": {
     "about": "The TestFlight build tooling/release/build_app.py makes. The coordinating thread updates build, previous and on before each release; turning a flag on for a build is JT's decision.",
