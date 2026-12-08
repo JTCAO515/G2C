@@ -40,11 +40,15 @@ struct LioFormalSignInTests {
     }
 
     @Test func refusalsHaveMessagesInBothLanguagesThatNeverSayWhetherACodeWasSent() {
-        let all: [LioFormalFailure] = [.denied, .notOpen, .unavailable, .invalidEmail, .invalidCode, .providerUnreachable]
+        let all: [LioFormalFailure] = [.denied, .notOpen, .unavailable, .invalidEmail, .invalidCode, .providerUnreachable,
+                                       .providerDenied]
         for failure in all {
             #expect(!failure.message(.english).isEmpty && !failure.message(.chinese).isEmpty)
             #expect(failure.message(.english) != failure.message(.chinese))
         }
+        // An Apple or Google refusal involved no code, so its message must not mention one (C8 review).
+        #expect(!LioFormalFailure.providerDenied.message(.chinese).contains("验证码"))
+        #expect(!LioFormalFailure.providerDenied.message(.english).lowercased().contains("code"))
     }
 
     /// Both button kinds (Apple's system button and the drawn Google / email ones, #1934) say "Coming soon" only
