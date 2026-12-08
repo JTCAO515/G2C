@@ -16,6 +16,10 @@ ENDPOINTS = {
     'google': ('https://accounts.google.com', 'https://www.googleapis.com/oauth2/v3/certs'),
 }
 MAX_BYTES = 64 * 1024
+# A fetch runs inside the single-threaded signer (SIGNER_LOCK); invitation clients give up after 5 s, so one fetch
+# must end well before that (C8 review). warm() keeps the set fresh from outside the lock.
+REQUEST_TIMEOUT = 3
+WARM_KID = 'g2c-warm-up'
 
 
 class ProviderKeys:
@@ -24,7 +28,7 @@ class ProviderKeys:
     def __init__(self, provider, audience, *, transport=None, clock=None):
         issuer, url = ENDPOINTS[provider]
         jwks = JWKSConfiguration(issuer=issuer, url=url, algorithm='RS256', cache_ttl_seconds=3600,
-                                 refresh_interval_seconds=300, request_timeout_seconds=5, max_response_bytes=MAX_BYTES,
+                                 refresh_interval_seconds=300, request_timeout_seconds=REQUEST_TIMEOUT, max_response_bytes=MAX_BYTES,
                                  max_chunks=64, max_keys=32, max_kid_bytes=128, max_rsa_bits=4096)
         if transport is None:
             transport = HTTPSJWKSTransport(HTTPSConfiguration(
@@ -34,6 +38,11 @@ class ProviderKeys:
         self.provider = BoundedJWKSProvider(
             verification=JWTConfiguration(issuer=issuer, audience=audience, algorithm='RS256', clock_skew_seconds=60),
             configuration=jwks, transport=transport, **options)
+
+    def warm(self):
+        """Fetch the key set if none is fresh (bounded, never raises); called off the signer lock."""
+        self.provider.resolve(WARM_KID)  # unknown kid: refreshes when due, otherwise a cache read
+        return self.provider.has_fresh_keys()
 
     def __call__(self, kid):
         key = self.provider.resolve(kid)

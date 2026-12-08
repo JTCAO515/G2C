@@ -183,7 +183,8 @@ def signing_socket(runtime):
             if not stat.S_ISSOCK(meta.st_mode) or meta.st_uid!=os.getuid():
                 raise ValueError('original demo socket required')
             SOCKET.unlink()
-        with UnixStreamServer(str(SOCKET),Handler) as server, formal_signin.password_lane(runtime,formal,root):
+        with (UnixStreamServer(str(SOCKET),Handler) as server, formal_signin.password_lane(runtime,formal,root),
+              formal_signin.provider_warmup(formal)):
             SOCKET.chmod(0o600)
             thread=threading.Thread(target=server.serve_forever,daemon=True)
             thread.start()

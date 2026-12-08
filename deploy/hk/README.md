@@ -483,6 +483,15 @@ Typed 保存、管理及既有 `/v1/memory-erasures` 不安装 V1 记忆写入�
 同一事务先核对当前发布检查点，再由数据库策略限制删除范围。日志只记录删除数量或固定失败码。
 开放正式登录前确认定时器有一次成功执行。回退到不含 0063 的版本前先停用定时器。
 
+## 需要 JT 开通登录的数据库角色（#1883）
+
+`demo_schema.LOGIN_GATED_ROLES` 里的角色（现为 `cj_signin_worker`）在香港默认 NOLOGIN，之后的每次迁移、
+发布程序（`require_login_gated_roles`）和恢复（`schema.HK_NOLOGIN_ROLES`）都按此检查。JT 本人开通某个角色的
+LOGIN 并配好 pg_hba 后，C9 用 operator 运行 `python -B -m deploy.hk.demo_schema --mark-role-login <role>`，在
+`/control` 写入绑定该角色和当前 lineage 的签名标记 `role-login-<role>.json`；此后的检查接受 LOGIN 或 NOLOGIN。
+没有标记、标记属于其他 lineage 时仍要求 NOLOGIN。恢复会把角色重建为 NOLOGIN，需 JT 重新开通、C9 重写标记。
+撤回开通时由 JT 改回 NOLOGIN，再删除该标记。步骤见 `coord/notes/signin-hk-runbook-open.md` 第 1 步。
+
 ## 验证
 
 ### 香港本机 PG17
