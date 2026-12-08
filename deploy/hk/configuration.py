@@ -462,8 +462,13 @@ class Runtime:
 
             lio_profile_epoch_reader=CurrentScopeEpochReader.for_api(database,self.typed_memory)
 
+            # #2519: M-3 titles (rich.memory.used) are read for the request's own scope, only for an account on both rosters
+            # the API collects for (demo and typed memory); without this set the reader returned no title at all.
+            title_scopes=frozenset(scope_for(ISSUER,subject) for subject in self.demo_subjects
+                                   if self.typed_memory is not None and subject in self.typed_memory.collection.profiles)
+
             def lio_memory_factory(boundary):
-                candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory)
+                candidates=lio_candidates(database,boundary,self.demo_subjects,self.typed_memory,scopes=title_scopes)
                 return LioMemoryCards(candidates.collection,candidates.current,read_present=candidates.messages_with_candidates)
 
         lio_undo_sources=None
