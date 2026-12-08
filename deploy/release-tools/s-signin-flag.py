@@ -168,14 +168,17 @@ def refusal(role,key,new,worker_raw,api_raw,common_raw):
         if count(w,k)>1 or count(a,k)>1:return k+' appears more than once'
     # Opus R2 P3-a: read-backs are judged by the tool's own canonical forms, so a hand-written line the loader would
     # still accept (an unsorted allowlist, CRLF endings) is refused before any write instead of failing the read-back.
-    for raw_file,where in ((w,'worker.env'),(a,'api.env')):
-        if b'\r' in raw_file:return where+' has CR line endings; rewrite it with LF only first'
-    for k in (ALLOWLIST,ADMISSION,MAILER,APPLE,GOOGLE):
-        v=value_of(w,k)
-        if v is not None and not valid(k,v):return 'worker.env holds a non-canonical '+k+' line; rewrite it with this tool first'
+    # Only the file this change writes (Opus R3 P3-f: a hand-written worker line must never block closing the api), and
+    # only the allowlist (R3 P3-e: the other values read back as 'unexpected' on both sides, and the pre-check decides
+    # whether they start; checking one key cannot lock two bad lines against each other).
+    if b'\r' in new:return role+'.env has CR line endings; rewrite it with LF only first'
+    if role=='worker' and value_of(w,ALLOWLIST) is not None and not valid(ALLOWLIST,value_of(w,ALLOWLIST)):
+        return 'worker.env holds a non-canonical '+ALLOWLIST+' line; rewrite it with set --from (or unset it) first'
     wm,am=value_of(w,METHODS),value_of(a,METHODS)
-    for raw_value,where in ((wm,'worker.env'),(am,'api.env')):
-        if raw_value is not None and not valid(METHODS,raw_value):return where+' holds an unexpected '+METHODS+' value'
+    # The api's METHODS must always be valid (it is checked on every change, and closing it is always possible); the
+    # worker's only matters when the api lists methods (R3 P3-f: closing the api never depends on worker.env).
+    if am is not None and not valid(METHODS,am):return 'api.env holds an unexpected '+METHODS+' value'
+    if (role=='worker' or am is not None) and wm is not None and not valid(METHODS,wm):return 'worker.env holds an unexpected '+METHODS+' value'
     if not methods_of(am)<=methods_of(wm):
         if role=='api':return 'api '+METHODS+' must be a subset of worker '+METHODS+' (open the worker first)'
         return 'api.env still lists a method this change takes off the worker: change api first (close the api first)'

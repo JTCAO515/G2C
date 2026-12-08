@@ -135,6 +135,15 @@ def test_refused_whatever_the_change():
     assert 'CR line endings' in change(w.replace(b'\n', b'\r\n'), a, c)
     unsorted = ('CJ_FORMAL_SIGNIN_ALLOWLIST_JSON=["%s","%s"]\n' % (D2, D1)).encode()
     assert 'non-canonical' in change(w + unsorted, a, c)
+    # R3 P3-f: a bad worker line never blocks closing the api
+    close_api = lambda w, a, c: tool.refusal('api', tool.METHODS, tool.edit(a, tool.METHODS, None), w, a, c)
+    wa, aa, ca = files('email', 'email')
+    assert close_api(wa + unsorted, aa, ca) is None and close_api(wa.replace(b'\n', b'\r\n'), aa, ca) is None
+    # R3 P3-e: two bad lines do not lock each other; each can be fixed
+    both = w + unsorted + b'CJ_FORMAL_SIGNIN_ADMISSION=Open\n'
+    assert tool.refusal('worker', tool.ALLOWLIST, tool.edit(both, tool.ALLOWLIST, None), both, a, c) is None
+    fixed = tool.edit(both, tool.ALLOWLIST, None)
+    assert tool.refusal('worker', tool.ADMISSION, tool.edit(fixed, tool.ADMISSION, 'open'), fixed, a, c) is None
     assert change(w, a, c) is None
 
 
