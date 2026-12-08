@@ -299,8 +299,10 @@ def _worker_loop(runtime,services,tools,database,lio_confirmation,bindings=None,
         if _WORKER_REEXEC.is_set():_worker_reexec_if_valid()
         # #2486: after a recent-accounts-first pass the next one must check everybody; do not wait for a notification.
         if listener is not None and status=='ready' and not outcomes and not scan.full_next:
+            # #2239: a wait that ended without a notification makes the next pass a one-at-a-time safety-net check.
             if delivery_listener.idle_wait(listener,pause,beat=_beat_ready,stop=_WORKER_REEXEC.is_set)=='notified':
                 scan.woken()
+            else:scan.quiet()
         else:time.sleep(pause)
 
 

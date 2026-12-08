@@ -162,6 +162,40 @@ class DeliveryScanTest(unittest.TestCase):
         self.assertEqual(scan.pending(database, self.auth), self.expected('subject-120'))
         self.assertEqual(len(database.checked), len(SUBJECTS))
 
+    def test_after_a_quiet_wait_the_safety_net_pass_checks_one_account_at_a_time(self):
+        # #2239: the pass after a wait that ended without a notification is only the safety net for a lost one; on an
+        # idle worker it runs every couple of seconds, so it must not open a thread pool and six connections each time.
+        scan = run_worker.DeliveryScan()
+        scan.quiet()
+        database = Database(pending=['subject-150', 'subject-007'], pool_max_size=42, delay=0.001)
+        with mock.patch.object(run_worker, 'ThreadPoolExecutor', side_effect=AssertionError('pool opened')):
+            self.assertEqual(scan.pending(database, self.auth), self.expected('subject-150', 'subject-007'))
+        self.assertEqual(database.peak, 1)
+        self.assertEqual(database.checked, [SCOPE[s] for s in SUBJECTS])   # everybody, in order, once
+        # Only that one pass: the next one (after work, say) is parallel again.
+        database = Database(pending=['subject-150'], pool_max_size=42, delay=0.002)
+        self.assertEqual(scan.pending(database, self.auth), self.expected('subject-150'))
+        self.assertGreater(database.peak, 1)
+
+    def test_a_notification_after_a_quiet_wait_keeps_the_parallel_check(self):
+        scan = run_worker.DeliveryScan()
+        scan.pending(Database(pending=['subject-120'], pool_max_size=42), self.auth)
+        scan.quiet()
+        scan.woken()
+        database = Database(pending=['subject-030'], pool_max_size=42, delay=0.002)
+        self.assertEqual(scan.pending(database, self.auth), self.expected('subject-030'))
+        self.assertGreater(database.peak, 1)
+
+    def test_a_quiet_wait_clears_an_unused_notification(self):
+        # woken() then quiet() (a later wait ended without one) must not take the recent-accounts-first path.
+        scan = run_worker.DeliveryScan()
+        scan.pending(Database(pending=['subject-120'], pool_max_size=42), self.auth)
+        scan.woken()
+        scan.quiet()
+        database = Database(pending=['subject-120', 'subject-030'], pool_max_size=42)
+        self.assertEqual(scan.pending(database, self.auth), self.expected('subject-030', 'subject-120'))
+        self.assertEqual(len(database.checked), len(SUBJECTS))
+
     def test_an_account_no_longer_invited_is_not_checked_first(self):
         scan = run_worker.DeliveryScan()
         scan.pending(Database(pending=['subject-120'], pool_max_size=42), self.auth)
