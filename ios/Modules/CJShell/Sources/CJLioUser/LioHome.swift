@@ -804,9 +804,11 @@ public struct LioHome<MenuContent: View>: View {
         }
         ForEach(conversation.turns) { turn in
             VStack(alignment: .leading, spacing: 22) {
-                if turn.id == earlierID { earlierMessages(scroll) }
+                // SPEC §10: earlier messages come in as one block with the greeting bubble (0.17); the greeting
+                // carries its own entrance, so it is left out here.
+                if turn.id == earlierID { earlierMessages(scroll).lioHandoffEntrance(.greetingBubble) }
                 if opening == .before(turn.id) { openingMessage }
-                turnView(turn, scroll: scroll)
+                turnView(turn, scroll: scroll).lioHandoffEntrance(.greetingBubble)
             }
         }
         if let memoryNotice { Text(memoryNotice).font(.footnote) }
