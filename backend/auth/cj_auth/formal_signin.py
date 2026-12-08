@@ -151,7 +151,7 @@ class ProviderProfile:
 
 
 class Mailer:
-    """Sends a 6-digit code. Implementations: LogMailer (local), DirectMail (later, keys from JT)."""
+    """Sends a 6-digit code. Implementations: LogMailer (local), cj_auth.directmail.DirectMail (behind a switch)."""
 
     def send_code(self, email, code, language):
         raise NotImplementedError
