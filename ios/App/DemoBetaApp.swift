@@ -107,6 +107,11 @@ struct DemoBetaRootView: View {
             Button(shell.language.text("OK", "好"), role: .cancel) {}
         }
         .lioScenePrivacy()
+        // SPEC §9: splash E plays only when the process opens on the sign-in page; after any other first screen a
+        // later sign-out lands there without it.
+        .onChange(of: showsSignIn, initial: true) { _, signIn in
+            if !signIn { LioSplashLaunch.otherScreenShown() }
+        }
         .onChange(of: phase) { _, current in
             guard !root.finishingDemoCleanup else { return }
             root.accounts.sceneChanged(current)
@@ -141,6 +146,11 @@ struct DemoBetaRootView: View {
     private var wakeCeremonyShows: Bool {
         guard LioRedesignFlags.current[.wake], let scope = root.lioWakeScope else { return false }
         return LioWakeReceipt().shouldPresent(for: scope, enabled: true)
+    }
+
+    /// The `else` branch of `body`: the sign-in page.
+    private var showsSignIn: Bool {
+        !root.finishingDemoCleanup && root.lioRetainedTrip == nil && !root.accounts.isResuming
     }
 
     private var sessionReady: Bool {

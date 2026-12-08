@@ -87,7 +87,8 @@ import XCTest
         app.terminate()
     }
 
-    /// After signing in, a cold start goes straight to Lio: no splash and no sign-in page.
+    /// After signing in, a cold start goes straight to Lio: no splash and no sign-in page; signing out then shows the
+    /// sign-in page without the splash.
     func testD_SignedInColdStartHasNoSplash() throws {
         continueAfterFailure = false
         var app = launch()
@@ -110,6 +111,17 @@ import XCTest
         XCTAssertTrue(answer.waitForExistence(timeout: 20))
         XCTAssertFalse(state(app).exists, "a signed-in cold start must not show the splash")
         XCTAssertFalse(app.buttons["lio.signin.invite"].exists)
+        // #2566 review P1: signing out later in this process lands on the sign-in page without the splash.
+        let me = app.buttons["person.crop.circle"]
+        if me.exists { me.tap() } else { app.buttons["lio.menu"].tap() }
+        let out = app.buttons.matching(NSPredicate(format: "label IN %@", ["Sign out", "退出登录"])).firstMatch
+        for _ in 0..<10 where !(out.exists && out.isHittable) { app.swipeUp() }
+        XCTAssertTrue(out.exists && out.isHittable, "no Sign out row")
+        out.tap()
+        let again = app.buttons["lio.signin.invite"]
+        XCTAssertTrue(again.waitForExistence(timeout: 20))
+        XCTAssertEqual(state(app).value as? String, "done", "signing out after a signed-in cold start played the splash")
+        XCTAssertTrue(again.isHittable)
         app.terminate()
     }
 }

@@ -141,9 +141,6 @@ enum LioSplashLaunchPicture {
 /// playing.
 @MainActor @Observable
 final class LioSplashDirector {
-    /// The splash plays at most once per process: signing out later lands on the sign-in page without it.
-    private static var played = false
-
     let mode: LioSplashMode
     private(set) var state: LioSplashState { didSet { if trail.last != state { trail.append(state) } } }
     /// Every state so far, for the DEBUG probe: XCTest reads too slowly to see a 0.35 s bridge on its own.
@@ -167,7 +164,7 @@ final class LioSplashDirector {
     /// Pure: SwiftUI may build and drop several of these; only `start()` on the kept one has effects.
     init(enabled: Bool) {
         let quiet = UIAccessibility.isReduceMotionEnabled || UIAccessibility.isVoiceOverRunning
-        mode = .choose(enabled: enabled, alreadyPlayed: Self.played, reduceMotion: quiet)
+        mode = LioSplashLaunch.once.mode(enabled: enabled, reduceMotion: quiet)
         state = mode == .full ? .bridge : .done
         trail = [mode == .full ? .bridge : .done]
         contentShown = mode != .fade
@@ -214,7 +211,7 @@ final class LioSplashDirector {
         guard !started else { return }
         started = true
         guard mode != .none else { return }
-        Self.played = true
+        LioSplashLaunch.once.played()
         switch mode {
         case .none: return
         case .fade:
@@ -302,6 +299,15 @@ final class LioSplashDirector {
         later(LioSplashTimeline.transition) { $0.finish() }
     }
 
+    /// The page went away before the splash ended (a session restored under it, say): drop the player and observers,
+    /// and give the audio category back, as `finish()` would have.
+    func stop() {
+        guard state != .done || !contentShown else { return }
+        contentShown = true
+        focusFirstField = false
+        finish()
+    }
+
     private func finish() {
         state = .done
         player?.pause()
@@ -348,6 +354,25 @@ struct LioSplashHost<Content: View>: View {
     private var director: LioSplashDirector { staged ?? own }
 
     var body: some View {
+        // No splash (switch off, already played, another first screen): the page as it is, nothing wrapped around it.
+        if director.mode == .none {
+            content.overlay(alignment: .topLeading) { probe }
+        } else {
+            splash
+        }
+    }
+
+    @ViewBuilder private var probe: some View {
+        if LioSplashDebug.probe {
+            Color.clear.frame(width: 1, height: 1)
+                .accessibilityElement()
+                .accessibilityLabel("splash")
+                .accessibilityValue(director.trail.map(\.rawValue).joined(separator: ">"))
+                .accessibilityIdentifier("lio.splash.state")
+        }
+    }
+
+    private var splash: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 60, paused: !director.animating)) { context in
             let p = director.progress(at: context.date)
             let t = director.bridgeTime(at: context.date)
@@ -401,16 +426,9 @@ struct LioSplashHost<Content: View>: View {
         .allowsHitTesting(director.state == .done)
         .onPreferenceChange(LioSplashAvatarFrameKey.self) { avatar = $0 }
         .preference(key: LioSplashChromeKey.self, value: director.chrome)
-        .overlay(alignment: .topLeading) {
-            if LioSplashDebug.probe {
-                Color.clear.frame(width: 1, height: 1)
-                    .accessibilityElement()
-                    .accessibilityLabel("splash")
-                    .accessibilityValue(director.trail.map(\.rawValue).joined(separator: ">"))
-                    .accessibilityIdentifier("lio.splash.state")
-            }
-        }
+        .overlay(alignment: .topLeading) { probe }
         .onAppear { director.start() }
+        .onDisappear { director.stop() }
         .onChange(of: phase) { _, now in if now == .active { director.resume() } }
     }
 }
