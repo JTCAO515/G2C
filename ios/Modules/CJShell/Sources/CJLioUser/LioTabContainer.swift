@@ -66,7 +66,8 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
         content
             .toolbar(.hidden, for: .tabBar)
             .background {
-                LioTabBarReservation(bottom: barShown ? reservedHeight : 0, tab: tab, reselection: reselection)
+                LioTabBarReservation(bottom: barShown ? reservedHeight : 0,
+                                     reselected: reselection.tab == tab ? reselection.count : 0)
                     .accessibilityHidden(true)
             }
             .background { LioAskLioBackground().ignoresSafeArea() }
@@ -146,15 +147,21 @@ struct LioTabContainer<Chat: View, Trips: View, Tools: View, Me: View>: View {
 /// It also returns the tab to its root page when its selected tab is tapped again.
 struct LioTabBarReservation: UIViewControllerRepresentable {
     let bottom: CGFloat
-    let tab: LioTab
-    let reselection: LioTabReselection
+    /// The reselection count when this tab was the last one tapped again, else 0. It is read in the container's body, so
+    /// a tap on the selected tab always updates this view; a rising count is a new tap.
+    let reselected: Int
 
-    func makeUIViewController(context: Context) -> Controller { Controller() }
+    func makeUIViewController(context: Context) -> Controller {
+        let controller = Controller()
+        // A page built again (the tools tab shown or hidden) takes the taps so far as handled.
+        controller.handledReselection = reselected
+        return controller
+    }
 
     func updateUIViewController(_ controller: Controller, context: Context) {
         controller.bottom = bottom
-        if reselection.tab == tab, reselection.count != controller.handledReselection {
-            controller.handledReselection = reselection.count
+        if reselected > controller.handledReselection {
+            controller.handledReselection = reselected
             controller.popToRoot()
         }
     }

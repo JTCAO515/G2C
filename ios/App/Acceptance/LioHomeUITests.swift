@@ -4329,13 +4329,13 @@ extension XCUIApplication {
         if !setAside.isEmpty { Self.keepEvidence(setAside, of: self, name: "contrast-under-tab-bar") }
         // The same at the top, as main already does for the status bar: content that runs under the navigation bar's lower
         // edge is blurred by the bar there, and the audit samples it unsteadily (a heading on a page scrolled to its end,
-        // or text the audit's own text-size pass left scrolled up). An element crossing that edge is set aside; the
-        // evidence is kept for review.
+        // or text the audit's own text-size pass left scrolled up). Only an element that crosses that edge is set aside;
+        // one that starts at the edge or below it is audited as usual. The evidence is kept for review.
         let barBottoms = navigationBars.allElementsBoundByIndex.filter(\.exists).map(\.frame.maxY)
         let touchesNavigationBar: (XCUIAccessibilityAuditIssue) -> Bool = { issue in
             guard let element = issue.element, element.exists else { return false }
             let frame = element.frame
-            return barBottoms.contains { frame.minY < $0 + 1 && frame.maxY > $0 }
+            return barBottoms.contains { frame.minY < $0 && frame.maxY > $0 }
         }
         let touching = secondSample.filter { !underTabBar($0) && touchesNavigationBar($0) }
         if !touching.isEmpty { Self.keepEvidence(touching, of: self, name: "contrast-touching-navigation-bar") }

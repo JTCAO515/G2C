@@ -20,7 +20,18 @@ import XCTest
             XCTAssertTrue(chat.isSelected)
             try audit(app, name: "four-tabs-\(language)")
             tools.tap()
-            XCTAssertTrue(app.buttons["lio.tools.translation"].waitForExistence(timeout: 5))
+            let translation = app.buttons["lio.tools.translation"]
+            XCTAssertTrue(translation.waitForExistence(timeout: 5))
+            // Tapping the selected tab again returns it to its root page, as the system tab bar did.
+            translation.tap()
+            let editor = app.descendants(matching: .any)["lio.translation.input"]
+            XCTAssertTrue(editor.waitForExistence(timeout: 6))
+            XCTAssertTrue(tools.isHittable)
+            tools.tap()
+            let popped = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in !editor.exists }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [popped], timeout: 8), .completed)
+            XCTAssertTrue(translation.waitForExistence(timeout: 5))
+            XCTAssertTrue(tools.isSelected)
             XCUIDevice.shared.press(.home)
             app.activate()
             XCTAssertTrue(tools.isSelected)
