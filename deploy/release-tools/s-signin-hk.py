@@ -182,7 +182,7 @@ if mode=='readback':
                 markers={r:(CONTROL/('role-login-'+r+'.json')).exists() for r in ROLES},
                 memory=memory(),retention_timer=timer(),image=image(),sockets=sockets(),worker_log=log_counts(),
                 # temporary files of an `open` that was killed (they may hold the connection line): names only
-                leftover=sorted(p.name for p in R.glob('.worker.env.signin*')))
+                leftover=sorted(p.name for g in ('.worker.env.signin*','.common.env.roster*','.api.env.roster*','.worker.env.roster*') for p in R.glob(g)))
     print(json.dumps(report,sort_keys=True));sys.exit(0)
 if mode=='egress':
     ok,got=egress();print(json.dumps(dict(ok=ok,hosts=got),sort_keys=True))

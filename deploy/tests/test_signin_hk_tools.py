@@ -406,4 +406,5 @@ def test_close_removes_a_line_written_with_spaces_and_reports_a_failure():
     assert "l.split(b'=',1)[0].strip()!=name.encode()" in close
     assert 'except BaseException as error:' in close and 'finish(1)' in close
     readback = HK['program']('readback')
-    assert "leftover=sorted(p.name for p in R.glob('.worker.env.signin*'))" in readback
+    assert ("leftover=sorted(p.name for g in ('.worker.env.signin*','.common.env.roster*','.api.env.roster*',"
+            "'.worker.env.roster*') for p in R.glob(g)))") in readback  # also s-signin-pool-roster's candidates

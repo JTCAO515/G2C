@@ -185,6 +185,9 @@ def restored(current,saved):
     return out
 
 MAIN=__name__=='__main__'
+# common.env reaches the containers through env_file, read only when a container is created: start with a recreate.
+START=('then start (never docker start): cd /srv/g2c-beta && docker compose --env-file compose.env -f deploy/hk/compose.yaml '
+       '-f deploy/hk/compose.local-pg.yaml up -d --no-deps --force-recreate worker, then the same for api')
 if MAIN:
     R=Path('/srv/g2c-beta');PATHS={'common':R/'common.env','api':R/'api.env','worker':R/'worker.env'}
     API_C='g2c-beta-api-1';WORKER_C='g2c-beta-worker-1';OWNER=(10001,10001)
@@ -203,8 +206,12 @@ if MAIN:
         assert len(raw)<=4*ENV_LIMIT,p.name+' too large'
         return raw
     def running(c):
-        code,out=sh(['docker','inspect','--format','{{.State.Running}}',c])
-        return code==0 and out.strip()==b'true'
+        # Only a missing container counts as stopped; any other inspect failure counts as running (nothing written).
+        r=subprocess.run(['docker','inspect','--format','{{.State.Running}}',c],cwd=str(R),stdin=subprocess.DEVNULL,
+                         stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60)
+        if r.returncode!=0:return b'No such object' not in r.stderr and b'No such container' not in r.stderr
+        return r.stdout.strip()!=b'false'
+    LEFTOVER=('.common.env.roster*','.api.env.roster*','.worker.env.roster*')
     def compose_image():
         tags=[l.split(b'=',1)[1].strip().decode() for l in (R/'compose.env').read_bytes().split(b'\n') if l.split(b'=',1)[0]==b'CJ_BETA_IMAGE']
         assert len(tags)==1,'one CJ_BETA_IMAGE in compose.env required'
@@ -240,7 +247,8 @@ if MAIN:
         assert p.read_bytes()==content,p.name+' read-back differs'
     files={f:read(f) for f in PATHS}
     if mode=='show':
-        out=dict(sha256={f:digest(b) for f,b in files.items()},api_running=running(API_C),worker_running=running(WORKER_C))
+        out=dict(sha256={f:digest(b) for f,b in files.items()},api_running=running(API_C),worker_running=running(WORKER_C),
+                 leftover=sorted(p.name for g in LEFTOVER for p in R.glob(g)))  # a killed run's candidates: delete them
         try:out.update(sizes(files))
         except Exception as e:out.update(sizes='unreadable: '+type(e).__name__)
         try:templates(files);out.update(one_shared_template=True)
@@ -300,9 +308,9 @@ if MAIN:
         for f in ('worker','api','common'):
             if f in changed:replace(f,new[f],files[f])
         report.update(ok=True,after={f:digest(new[f]) for f in PATHS},
-                      next={'add':'operator container, per subject: demo_accounts pool <subject> --expires-at <RFC3339>, then insert <subject>',
-                            'readd':'operator container, per subject (runbook orphan step): inspect first; insert where pool ran, pool then insert where it never ran',
-                            'restore':'start worker, then api'}[mode])
+                      next=('operator container, per subject: demo_accounts pool <subject> --expires-at <RFC3339>, then insert <subject>; ' if mode=='add'
+                            else 'operator container, per subject (runbook orphan step): inspect first; insert where pool ran, pool then insert where it never ran; ' if mode=='readd'
+                            else '')+START)
     except BaseException as error:
         report.update(ok=False,error=type(error).__name__+': '+(str(error)[:200] if isinstance(error,AssertionError) else ''))
         if new is not None:

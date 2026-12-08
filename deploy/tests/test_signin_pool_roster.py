@@ -261,3 +261,19 @@ def test_rosters_follow_the_configuration_names():
     assert set(keys['worker']) == {configuration.MEMORY_RUN_POLICY, configuration.MEMORY_RUN_POLICY_GZIP}
     assert HOST['MAX_DEMO'] == configuration.MAX_DEMO_SUBJECTS
     assert not any('ASSEMBLY' in k for ks in keys.values() for k in ks)
+
+
+def test_reports_say_to_start_with_a_recreate_of_both_compose_files():
+    # common.env reaches the containers through env_file, read only at creation (C9 review of #2558, P2).
+    source = TOOL['HOST']
+    assert ("docker compose --env-file compose.env -f deploy/hk/compose.yaml '\n"
+            "       '-f deploy/hk/compose.local-pg.yaml up -d --no-deps --force-recreate worker") in source
+    assert 'start worker, then api' not in source and source.count('+START)') == 1
+
+
+def test_a_failed_inspect_counts_as_running_and_show_lists_leftover_candidates():
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    assert "if r.returncode!=0:return b'No such object' not in r.stderr and b'No such container' not in r.stderr" in main
+    assert "return r.stdout.strip()!=b'false'" in main
+    assert "LEFTOVER=('.common.env.roster*','.api.env.roster*','.worker.env.roster*')" in main
+    assert "leftover=sorted(p.name for g in LEFTOVER for p in R.glob(g))" in main
