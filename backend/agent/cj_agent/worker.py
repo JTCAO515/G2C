@@ -135,6 +135,39 @@ class _Stopped(Exception):
 _NEVER_SWALLOWED = (_Stopped, Denied, LeaseUnavailable, BudgetUnknown)
 
 
+def _log_context_invalid(binding, error):
+    """#2614: why a RUN ended as context_invalid, without any message text (it could quote a value).
+
+    error / cause: class names (`other` if unusual); site / cause_site: sha256[:12] of the single string argument
+    of a code-owned (cj_*) exception, which is a code literal such as RuntimeDenied('memory capture unavailable');
+    map it back by hashing the candidate literals found with grep. A cause from outside cj_* (ValueError, ...) may
+    carry an input value, so its cause_site is `-`. phase: the `phase` of _execute when it raised (`-` before the
+    first one, e.g. Memory capture); line: the deepest worker.py line. A logging failure never changes the outcome."""
+    try:
+        from .run_unknown import _CLASS, site_of
+        cause = error.__cause__ if error.__cause__ is not None else (None if error.__suppress_context__ else error.__context__)
+        def name(value):
+            return '-' if value is None else type(value).__name__ if _CLASS.fullmatch(type(value).__name__) else 'other'
+        def site(value):
+            if value is None or not type(value).__module__.startswith('cj_'):
+                return '-'
+            return site_of(value.args[0] if len(value.args) == 1 and type(value.args[0]) is str else '')
+        phase, line, tb = '-', '-', error.__traceback__
+        while tb is not None:
+            frame = tb.tb_frame
+            if frame.f_code.co_filename == __file__:
+                line = tb.tb_lineno
+                if frame.f_code.co_name == '_execute':
+                    value = frame.f_locals.get('phase')
+                    phase = value if type(value) is str and value.replace('_', '').isalnum() and len(value) <= 40 else '-'
+            tb = tb.tb_next
+        logging.getLogger('cj_usage.audit').warning(
+            'LIO_CONTEXT_INVALID run_id=%s error=%s site=%s cause=%s cause_site=%s phase=%s line=%s', binding.run_id,
+            name(error), site(error), name(cause), site(cause), phase, line)
+    except Exception:
+        pass
+
+
 @dataclass(frozen=True)
 class Outcome:
     message_id: str
@@ -562,7 +595,8 @@ class RunWorker:
             if current.status not in TERMINAL:
                 current = self._event(binding, current, 'unknown')
             return self._finish(receipt, current)
-        except (Denied, NeedsDenied, RuntimeDenied):
+        except (Denied, NeedsDenied, RuntimeDenied) as error:
+            _log_context_invalid(binding, error)
             current = self.runs.snapshot(binding)
             if current.status not in TERMINAL:
                 current = self._event(binding, current, 'context_invalid')
