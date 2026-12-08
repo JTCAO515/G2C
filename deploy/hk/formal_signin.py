@@ -130,15 +130,15 @@ def load_worker(environ=os.environ,*,connect=None,mailer=None):
     profiles={}
     for provider in core.PROVIDERS:
         if provider not in methods:continue
+        audience=environ.get(AUDIENCE_ENV[provider],'')
         if TEST_JWKS_ENV in environ:
             if hk:raise ValueError('test provider refused on hk-beta')
             keys=_test_keys(environ[TEST_JWKS_ENV])
         else:
             from cj_auth.provider_keys import ProviderKeys
-            audience=environ.get(AUDIENCE_ENV[provider],'')
             if not audience:raise ValueError('explicit provider audience required')
-            keys=ProviderKeys(provider,audience)  # the provider's published key set, fetched lazily
-        profiles[provider]=core.ProviderProfile(provider,environ.get(AUDIENCE_ENV[provider],''),keys)
+            keys=ProviderKeys(provider,audience)  # the provider's published key set, warmed off the signer lock
+        profiles[provider]=core.ProviderProfile(provider,audience,keys)
     real_mail=environ.get(MAILER_ENV,'')
     if real_mail not in ('','directmail'):raise ValueError('explicit formal sign-in mailer required')
     # A configured mailer is built for every method set: Apple/Google need it for link codes (@1.1 Gate). Codes for
@@ -231,6 +231,35 @@ def password_command(runtime,formal,value):
 
 
 _BUSY=json.dumps(dict(formal=dict(outcome='unavailable')),separators=(',',':')).encode('ascii')+b'\n'
+
+
+WARM_EVERY=1800  # seconds; the key set lives 3600 s and may refresh after 300 s, so the signer rarely fetches
+
+
+@contextmanager
+def provider_warmup(formal,*,every=WARM_EVERY):
+    """Keeps Apple/Google key sets fresh from a daemon thread, so the single-threaded signer (SIGNER_LOCK) does not
+    wait on a fetch (C8 review). Nothing to do when formal sign-in is off or no provider method is enabled."""
+    profiles={} if formal is None else getattr(formal.c,'profiles',{})
+    keys=[p.keys for p in profiles.values() if hasattr(p.keys,'warm')]
+    if not keys:
+        yield
+        return
+    stop=threading.Event()
+
+    def loop():
+        while True:
+            for item in keys:
+                try:item.warm()
+                except Exception:pass  # bounded fetch; a failure leaves the signer's own refresh in place
+            if stop.wait(every):return
+
+    thread=threading.Thread(target=loop,name='provider-key-warmup',daemon=True)
+    thread.start()
+    try:yield
+    finally:
+        stop.set()
+        thread.join(timeout=5)
 
 
 @contextmanager
@@ -330,7 +359,10 @@ def _ask(line,*,password=False):
     with socket.socket(socket.AF_UNIX,socket.SOCK_STREAM) as channel:
         channel.settimeout(15)  # provider checks and pool claims take longer than an invitation lookup
         channel.connect(str(path))
-        channel.sendall(line.encode('ascii')+b'\n')
+        try:channel.sendall(line.encode('ascii')+b'\n')
+        except BrokenPipeError:
+            if not password:raise
+            # A full password lane answers "busy" and closes without reading: the answer is still there to read.
         with channel.makefile('rb') as response:
             raw=response.readline(MAX_RESPONSE+1)
     if len(raw)>MAX_RESPONSE or not raw.endswith(b'\n'):

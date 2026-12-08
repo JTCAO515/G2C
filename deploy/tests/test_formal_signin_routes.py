@@ -589,3 +589,35 @@ def test_hk_refuses_password_with_the_sample_list(monkeypatch):
     assert formal_signin.load_worker(local,connect=lambda:None).c.methods==('password',)
     with pytest.raises(ValueError):  # password needs codes for setup: a mailer is required
         formal_signin.load_worker(keys_env(CJ_FORMAL_SIGNIN_METHODS='password'),connect=lambda:None)
+
+
+def test_provider_keys_are_warmed_off_the_signer_lock():
+    """C8 review: Apple/Google key fetches happen in a daemon thread, not inside the single-threaded signer."""
+    import threading
+    class Keys:
+        def __init__(self):self.calls,self.done=0,threading.Event()
+        def warm(self):
+            self.calls+=1
+            assert not core.SIGNER_LOCK.locked()
+            self.done.set()
+            return True
+    apple,google=Keys(),Keys()
+    formal=SimpleNamespace(c=SimpleNamespace(profiles=dict(apple=SimpleNamespace(keys=apple),
+                                                           google=SimpleNamespace(keys=google))))
+    with formal_signin.provider_warmup(formal,every=0.01):
+        assert apple.done.wait(2) and google.done.wait(2)
+    seen=apple.calls
+    time.sleep(0.05)
+    assert apple.calls==seen  # stopped with the signer
+    with formal_signin.provider_warmup(None):pass  # formal sign-in off: no thread
+    with formal_signin.provider_warmup(SimpleNamespace(c=SimpleNamespace(profiles={}))):pass  # email/password only
+
+
+def test_provider_audience_is_read_once_per_provider():
+    jwks=json.dumps(dict(keys=[]))
+    env=keys_env(CJ_FORMAL_SIGNIN_METHODS='apple,google',CJ_FORMAL_SIGNIN_TEST_JWKS_JSON=jwks,
+                 CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app',
+                 CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE='client.apps.googleusercontent.com')
+    profiles=formal_signin.load_worker(env,connect=lambda:None).c.profiles
+    assert profiles['apple'].audience=='space.go2china.app'
+    assert profiles['google'].audience=='client.apps.googleusercontent.com'

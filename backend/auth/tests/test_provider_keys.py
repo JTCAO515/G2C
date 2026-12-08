@@ -91,3 +91,30 @@ def test_expired_key_set_with_failing_refresh_is_unavailable_not_denied():
     with pytest.raises(Unavailable):  # cool-down: still 503, no new request
         keys('k1')
     assert transport.calls == 2
+
+
+def test_fetch_ends_before_the_invitation_client_gives_up():
+    # The signer is single-threaded; invitation clients wait 5 s (deploy/hk/demo_login.py). C8 review.
+    from cj_auth import provider_keys
+    keys = ProviderKeys('apple', 'space.go2china.app', transport=Transport('apple'), clock=Clock())
+    assert provider_keys.REQUEST_TIMEOUT == 3
+    assert keys.provider._config.request_timeout_seconds == provider_keys.REQUEST_TIMEOUT
+
+
+def test_warm_fills_the_key_set_so_the_signer_never_fetches():
+    transport, clock = Transport('apple'), Clock()
+    keys = ProviderKeys('apple', 'space.go2china.app', transport=transport, clock=clock)
+    assert keys.warm() is True and transport.calls == 1
+    profile = ProviderProfile('apple', 'space.go2china.app', keys)
+    nonce = 'n' * 43
+    assert profile.verify(token(nonce), nonce).sub == 's' and transport.calls == 1  # served from the warm set
+    assert keys.warm() is True and transport.calls == 1  # inside the refresh interval: a cache read only
+    clock.now += 1800
+    assert keys.warm() is True and transport.calls == 2  # renewed long before the 3600 s set expires
+
+
+def test_warm_never_raises_when_the_provider_is_down():
+    transport = Transport('google')
+    transport.fail = True
+    keys = ProviderKeys('google', 'client.apps.googleusercontent.com', transport=transport, clock=Clock())
+    assert keys.warm() is False and transport.calls == 1

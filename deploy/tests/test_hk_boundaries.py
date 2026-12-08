@@ -1010,6 +1010,72 @@ def test_demo_schema_keeps_signin_worker_nologin():
     assert demo_schema.SIGNIN_SCHEMA==63
 
 
+def test_gated_role_login_is_accepted_only_with_a_signed_marker_for_this_role_and_lineage(tmp_path,monkeypatch):
+    """After JT's login step (runbook signin-hk-runbook-open, step 1) later upgrades accept LOGIN; nothing else does.
+    The marker is per role (cj_signin_worker now; later login-gated roles such as cj_signin_admin reuse it)."""
+    from deploy.hk import demo_schema
+    class Db:
+        def __init__(self,login):self.login,self.statements=login,[]
+        def execute(self,statement,*args):
+            self.statements.append(statement)
+            if statement.startswith('ALTER ROLE'):self.login=False
+            return SimpleNamespace(fetchall=lambda:[(self.login,)],fetchone=lambda:(1,))
+    markers={}
+    monkeypatch.setattr(demo_schema.checkpoint,'verified',lambda path:markers[Path(path).name])
+    role='cj_signin_worker'
+    marker=demo_schema.role_login_marker(tmp_path,role)
+    assert marker.name=='role-login-cj_signin_worker.json' and demo_schema.LOGIN_GATED_ROLES[role]==63
+    def write(**value):
+        markers[marker.name]=dict(dict(version=demo_schema.ROLE_LOGIN_VERSION,role=role,lineage='L1',
+                                       opened_at='2026-12-09T00:00:00Z'),**value);marker.write_text('{}')
+    check=lambda db,**kw:demo_schema._signin_worker_nologin(db,control=tmp_path,lineage='L1',**kw)
+    check(Db(False),apply=False)  # NOLOGIN is always fine
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):check(Db(True),apply=False)  # no marker
+    write(lineage='L0')
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):check(Db(True),apply=False)  # another lineage
+    write()
+    check(Db(True),apply=False)
+    check(Db(False),apply=False)  # rolled back to NOLOGIN: still fine
+    demo_schema.require_login_gated_roles(Db(True),tmp_path,'L1')  # the release-program check agrees
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):demo_schema.require_login_gated_roles(Db(True),tmp_path,'L2')
+    db=Db(True);check(db,apply=True)  # applying 0063 forces NOLOGIN whatever the marker says
+    assert db.statements[0]=='ALTER ROLE cj_signin_worker NOLOGIN' and db.login is False
+    for bad in (dict(version='other'),dict(role='cj_signin_admin')):
+        write(**bad)
+        with pytest.raises(ValueError,match='signed role login marker'):check(Db(True),apply=False)
+    with pytest.raises(ValueError,match='must stay NOLOGIN'):  # callers without the control directory stay strict
+        demo_schema._signin_worker_nologin(Db(True),apply=False)
+    with pytest.raises(ValueError,match='login-gated role'):
+        demo_schema._gated_role_nologin(Db(True),'cj_m1_runtime',apply=False,control=tmp_path,lineage='L1')
+    with pytest.raises(ValueError,match='login-gated role'):demo_schema.mark_role_login(tmp_path,'cj_m1_runtime')
+
+
+def test_restore_and_release_program_follow_the_login_gated_roles():
+    import re
+    from deploy.hk import demo_schema,schema
+    assert set(demo_schema.LOGIN_GATED_ROLES)<=set(schema.HK_NOLOGIN_ROLES)
+    program=(Path(__file__).resolve().parents[2]/'deploy/release-tools/step-release-program.py').read_text()
+    assert "demo_schema.require_login_gated_roles(db,Path('/control'),checkpoint.identity(db)[1])" in program
+    assert re.search(r"cj_signin_worker'[^\n]*fetchall\(\)==\[\(False,\)\]",program) is None  # no fixed NOLOGIN
+
+
+def test_formal_signin_worker_names_are_refused_in_api_env(tmp_path):
+    """The API reads only the method list; every other formal sign-in or DirectMail name is worker-only (C8 review)."""
+    assert configuration.FORMAL_SIGNIN_API=={'CJ_FORMAL_SIGNIN_METHODS'}
+    worker_only=sorted(configuration.FORMAL_SIGNIN_WORKER-configuration.FORMAL_SIGNIN_API)
+    assert 'CJ_SIGNIN_WORKER_URI' in worker_only and 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET' in worker_only
+    base=''.join(name+'=fixture-only\n'for name in sorted(configuration.SECRET_FILES['api']['api']))
+    path=tmp_path/'api.env'
+    path.write_text(base+'CJ_FORMAL_SIGNIN_METHODS=email\n');path.chmod(0o600)
+    with patch.dict(os.environ,{},clear=True):
+        configuration.load_secret_environment('api',root=tmp_path)
+        assert os.environ['CJ_FORMAL_SIGNIN_METHODS']=='email'
+    for name in worker_only:
+        path.write_text(base+name+'=fixture-only\n');path.chmod(0o600)
+        with patch.dict(os.environ,{},clear=True),pytest.raises(ValueError,match='explicit_secret_environment_fields'):
+            configuration.load_secret_environment('api',root=tmp_path)
+
+
 def test_hk_roles_before_0058_keep_exactly_two(monkeypatch):
     # Chains cut before 0058 (hk_demo_local_check stops at 0050..0055) generate the two original roles.
     from deploy.hk import schema
