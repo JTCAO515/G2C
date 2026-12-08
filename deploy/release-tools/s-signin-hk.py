@@ -12,6 +12,11 @@ usage: s-signin-hk.py readback                 read-only, no lock. Step 0 and ev
                                                v1), retention timer, the image's common-password list (source kind)
        s-signin-hk.py egress                   read-only: DNS, TCP and TLS from the running worker to the three
                                                sign-in hosts on 443
+       s-signin-hk.py keycheck                 read-only: a throw-away container of compose.env's image loads
+                                               worker.env and builds the sign-in worker (load_worker, no network, no
+                                               database) with METHODS and MAILER as written, or email/directmail
+                                               when absent, so keys, allowlist and DirectMail credentials are checked
+                                               before any switch; prints ok or the loader's fixed error text
        s-signin-hk.py hba-add ROLE             one `local postgres ROLE scram-sha-256` line right before
        s-signin-hk.py hba-remove ROLE          `local all all reject` (after the include and the base line), HUP,
                                                read back; on any failure the file is put back and PG reloaded
@@ -39,7 +44,7 @@ HERE = Path(__file__).resolve()
 TOOL = HERE.parents[1] / 'hk' / 'signin_db_tool.py'
 SSH = ['ssh', '-i', str(Path.home() / '.ssh' / 'g2c-beta.pem'), '-o', 'BatchMode=yes', 'root@47.83.147.176']
 ROLES = {'cj_signin_worker': 'CJ_SIGNIN_WORKER_URI', 'cj_signin_admin': 'CJ_SIGNIN_ADMIN_URI'}
-MODES = {'readback': 0, 'egress': 0, 'hba-add': 1, 'hba-remove': 1, 'open': 1, 'close': 1}
+MODES = {'readback': 0, 'egress': 0, 'keycheck': 0, 'hba-add': 1, 'hba-remove': 1, 'open': 1, 'close': 1}
 
 # Runs on the Hong Kong host (python3; kept to 3.6). TOOL_SOURCE is put in front by program().
 HOST = r'''
@@ -59,7 +64,7 @@ NAMES=%(names)r
 EGRESS=('appleid.apple.com','www.googleapis.com','dm.ap-southeast-1.aliyuncs.com')
 OWNER=(10001,10001);LIMIT=65536
 mode=sys.argv[1];role=sys.argv[2] if len(sys.argv)>2 else None
-assert (mode in('readback','egress') and role is None) or (mode in('hba-add','hba-remove','open','close') and role in ROLES),'bad argument'
+assert (mode in('readback','egress','keycheck') and role is None) or (mode in('hba-add','hba-remove','open','close') and role in ROLES),'bad argument'
 digest=lambda b:hashlib.sha256(b).hexdigest()
 def sh(argv,data=None,timeout=120):
     r=subprocess.run(argv,cwd=str(R),input=data,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=timeout)
@@ -153,6 +158,32 @@ if mode=='readback':
 if mode=='egress':
     ok,got=egress();print(json.dumps(dict(ok=ok,hosts=got),sort_keys=True))
     sys.exit(0 if ok else 'egress check failed')
+def compose_image():
+    tags=[l.split(b'=',1)[1].strip().decode() for l in (R/'compose.env').read_bytes().split(b'\n') if l.split(b'=',1)[0]==b'CJ_BETA_IMAGE']
+    assert len(tags)==1,'one CJ_BETA_IMAGE in compose.env required'
+    return tags[0]
+def throwaway(image,env_file,program,socket=False):
+    """The given image, no network, read-only, worker user; only the last stdout line is used (stderr dropped)."""
+    argv=['docker','run','--rm','--network=none','--read-only','--tmpfs','/tmp','--user','10001:10001',
+          '--env-file',str(COMMON),'-v',str(env_file)+':/run/secrets/worker.env:ro']
+    if socket:argv+=['-v',str(R/'local-pg-socket')+':/run/g2c-pg:ro']
+    c,out,_=sh(argv+['--entrypoint','python',image,'-B','-c',program],timeout=180)
+    return last_json(out) if c==0 else None
+# Runs in the throw-away container: the loader's own error texts are fixed words; anything else (a digit, a word over
+# 15 letters, any other character) is reduced to the class name, so no key, secret or address can be printed.
+KEYCHECK=("import json,os,re\nfrom deploy.hk.configuration import load_secret_environment\n"
+          "try:\n load_secret_environment('worker')\n import deploy.hk.formal_signin as f\n e=dict(os.environ)\n"
+          " e.setdefault('CJ_FORMAL_SIGNIN_METHODS','email');e.setdefault('CJ_FORMAL_SIGNIN_MAILER','directmail')\n"
+          " w=f.load_worker(e)\n out=dict(ok=w is not None,methods=list(f.enabled_methods(e)),"
+          "assumed=[k for k in ('CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_MAILER') if k not in os.environ])\n"
+          "except Exception as x:\n m=str(x) if isinstance(x,ValueError) else ''\n"
+          " out=dict(ok=False,error=m if re.fullmatch(r'[a-z][A-Za-z(),_-]{0,14}( [A-Za-z(),_-]{1,15}){0,12}',m) else type(x).__name__)\n"
+          "print(json.dumps(out))")
+if mode=='keycheck':
+    read_private(W)
+    got=throwaway(compose_image(),W,KEYCHECK)
+    print(json.dumps(dict(result=got if isinstance(got,dict) else 'no answer'),sort_keys=True))
+    sys.exit(0 if isinstance(got,dict) and got.get('ok') is True else 'keycheck failed')
 lockfile=open(str(R/'probes/common-flag.lock'),'a')   # one api/worker change at a time (s-worker-flag.sh's lock)
 try:fcntl.flock(lockfile,fcntl.LOCK_EX|fcntl.LOCK_NB)
 except OSError:raise SystemExit('another api/worker flag change is running')
@@ -244,10 +275,8 @@ for f,counts in env_counts().items():assert counts[name]==0,name+' already in '+
 state=db({'action':'readback'})
 assert state['roles'][role].get('exists') and state['roles'][role].get('login') is False,'role must exist and be NOLOGIN'
 assert state['hba']['rules'][role]==[dict(type='local',database=['postgres'],users=[role],method='scram-sha-256',before_reject=True)],'run hba-add first'
-s0=inspect(WORKER)
-tags=[l.split(b'=',1)[1].strip().decode() for l in (R/'compose.env').read_bytes().split(b'\n') if l.split(b'=',1)[0]==b'CJ_BETA_IMAGE']
-assert len(tags)==1 and s0 is not None and tags[0]==s0['Config']['Image'],'running worker image differs from compose.env CJ_BETA_IMAGE'
-IMAGE=tags[0]
+s0=inspect(WORKER);IMAGE=compose_image()
+assert s0 is not None and IMAGE==s0['Config']['Image'],'running worker image differs from compose.env CJ_BETA_IMAGE'
 password=secrets.token_urlsafe(32)
 assert re.fullmatch(r'[A-Za-z0-9_-]{43}',password)
 line=(name+'=postgresql://'+role+':'+password+'@/postgres?host=%%2Frun%%2Fg2c-pg&port=5432&sslmode=disable').encode()
@@ -256,13 +285,6 @@ assert len(new)<=LIMIT,'worker.env would exceed the loader limit'
 others=lambda b:[l for l in b.split(b'\n') if l.split(b'=',1)[0]!=name.encode()]
 assert others(new)==others(raw),'a line other than the role connection would change'
 report.update(before=digest(raw))
-def throwaway(env_file,program,socket=False):
-    """The running worker's image, no network, read-only, worker user; only the last stdout line is used."""
-    argv=['docker','run','--rm','--network=none','--read-only','--tmpfs','/tmp','--user','10001:10001',
-          '--env-file',str(COMMON),'-v',str(env_file)+':/run/secrets/worker.env:ro']
-    if socket:argv+=['-v',str(R/'local-pg-socket')+':/run/g2c-pg:ro']
-    c,out,_=sh(argv+['--entrypoint','python',IMAGE,'-B','-c',program],timeout=180)
-    return last_json(out) if c==0 else None
 LOADED=("import json,os\nfrom deploy.hk.configuration import load_secret_environment\nload_secret_environment('worker')\n"
         "print(json.dumps(dict(loaded=bool(os.environ.get(%%r)))))")%%(name,)
 LOGIN=("import json,os,psycopg\nfrom deploy.hk.configuration import load_secret_environment\nload_secret_environment('worker')\n"
@@ -274,13 +296,13 @@ try:
     fd=os.open(str(candidate),os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
     with os.fdopen(fd,'wb') as f:
         os.fchown(f.fileno(),*OWNER);os.fchmod(f.fileno(),0o600);f.write(new);f.flush();os.fsync(f.fileno())
-    pre=throwaway(candidate,LOADED)
+    pre=throwaway(IMAGE,candidate,LOADED)
     assert pre==dict(loaded=True),'the image loader refuses the candidate worker.env (an image that does not register '+name+'?)'
     candidate.unlink()
     opened=True   # from here on a failure closes the role again
     report.update(db=db({'action':'open','role':role,'password':password}))
     replace(W,new,raw,W);wrote=True;report.update(after=digest(new))
-    got=throwaway(W,LOGIN,socket=True)
+    got=throwaway(IMAGE,W,LOGIN,socket=True)
     assert got==dict(current_user=role),'login with the written worker.env line failed'
     after=db({'action':'readback'})['roles'][role]
     assert after.get('login') is True and count(read_private(W),name)==1,'read-back differs'

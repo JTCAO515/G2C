@@ -220,3 +220,57 @@ def test_smoke_off_wants_404_everywhere():
 def test_smoke_takes_only_known_methods(argv):
     with pytest.raises(SystemExit):
         SMOKE['parse'](argv)
+
+
+def container_program(name, **values):
+    """An embedded container program of the host script, as the host would send it."""
+    tree = ast.parse(HK['program']('keycheck'))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == name:
+            return eval(compile(ast.Expression(node.value), name, 'eval'), dict(values))
+    raise AssertionError(name)
+
+
+KEY_A, KEY_B = 'A' * 43 + '=', 'B' * 43 + '='
+GOOD_ENV = {'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64': KEY_A, 'CJ_FORMAL_SIGNIN_CODE_KEY_B64': KEY_B,
+            'CJ_SIGNIN_WORKER_URI': 'postgresql://cj_signin_worker:x@/postgres?host=%2Frun%2Fg2c-pg',
+            'CJ_DIRECTMAIL_ACCESS_KEY_ID': 'LTAIfixture01', 'CJ_DIRECTMAIL_ACCESS_KEY_SECRET': 'fixtureSecret0123456789',
+            'CJ_DIRECTMAIL_ACCOUNT_NAME': 'noreply@mail.example.com', 'CJ_DEPLOY_TARGET': 'hk-beta'}
+
+
+@pytest.mark.parametrize('change,expect', (
+    ({}, dict(ok=True, methods=['email'], assumed=['CJ_FORMAL_SIGNIN_METHODS', 'CJ_FORMAL_SIGNIN_MAILER'])),
+    ({'CJ_FORMAL_SIGNIN_CODE_KEY_B64': KEY_A}, dict(ok=False, error='explicit formal sign-in configuration required')),
+    ({'CJ_FORMAL_SIGNIN_CODE_KEY_B64': 'not-base64_url-safe!'}, dict(ok=False, error='explicit formal sign-in key required')),
+    ({'CJ_DIRECTMAIL_ACCOUNT_NAME': 'NoReply@Mail.example.com'},
+     dict(ok=False, error='explicit DirectMail sender address required')),
+    ({'CJ_DIRECTMAIL_ACCESS_KEY_SECRET': None}, dict(ok=False, error='explicit DirectMail credentials required')),
+    ({'CJ_SIGNIN_WORKER_URI': None}, dict(ok=False, error='explicit signin worker database required')),
+))
+def test_keycheck_builds_the_worker_and_prints_only_fixed_words(change, expect, monkeypatch, capsys):
+    """keycheck (runbook v4 step 1): what the loader put in the environment, with METHODS=email and MAILER=directmail
+    assumed while they are absent; a refusal prints the fixed error text, never a value."""
+    env = {k: v for k, v in dict(GOOD_ENV, **change).items() if v is not None}
+    monkeypatch.setattr(configuration, 'load_secret_environment', lambda role: None)
+    for name in list(HK['NAMES']) + ['CJ_DEPLOY_TARGET']:
+        monkeypatch.delenv(name, raising=False)
+    for name, value in env.items():
+        monkeypatch.setenv(name, value)
+    exec(compile(container_program('KEYCHECK'), 'keycheck', 'exec'), {'__name__': '__main__'})
+    out = capsys.readouterr().out
+    assert json.loads(out.strip().splitlines()[-1]) == expect
+    for value in env.values():
+        assert value in ('hk-beta',) or value not in out
+
+
+@pytest.mark.parametrize('message', ('bad key ' + 'Q' * 16, 'sender noreply@mail.example.com', 'id LTAIfixture01',
+                                     'Expecting value: line 1 column 1 (char 0)'))
+def test_keycheck_reduces_any_other_message_to_its_class(message, monkeypatch, capsys):
+    from deploy.hk import formal_signin as f
+
+    def refuse(environ):
+        raise ValueError(message)
+    monkeypatch.setattr(configuration, 'load_secret_environment', lambda role: None)
+    monkeypatch.setattr(f, 'load_worker', refuse)
+    exec(compile(container_program('KEYCHECK'), 'keycheck', 'exec'), {'__name__': '__main__'})
+    assert json.loads(capsys.readouterr().out) == dict(ok=False, error='ValueError')
