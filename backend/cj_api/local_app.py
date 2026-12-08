@@ -450,7 +450,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
                      cleanup_configuration=None,formal_memory_configuration=None,database=None,account_admission=False,message_subjects=None,
                      existing_display_reads=False,cleanup_subjects=None,demo_dialogue_subjects=None,
                      lio_dialogue_subjects=None,lio_memory_factory=None,lio_calendar_subjects=None,
-                     lio_exploration_subjects=None,lio_profile_epoch_reader=None,lio_rich_undo_sources=None):
+                     lio_exploration_subjects=None,lio_profile_epoch_reader=None,lio_rich_undo_sources=None,
+                     apple_revocation=None):
     if os.environ.get('CJ_ENV') != 'local':
         raise CompositionUnavailable('CJ_ENV must explicitly be local')
     if lio_rich_undo_sources is not None and (not lio_exploration_subjects or confirmation_signer is None):
@@ -753,7 +754,8 @@ def create_local_app(*, conninfo_path, auth_dir, confirmation_signer=None, histo
         register_scoped_result_routes(app,reader,history_configuration)
     from .account_cleanup_routes import register_account_cleanup_routes
     cleanup_access=base_access if cleanup_subjects is None else InvitedSubjects(auth_dir/'invited.json',cleanup_subjects)
-    register_account_cleanup_routes(app,None if cleanup_runtime is None else cleanup_runtime.gateway(config,keys,cleanup_access))
+    register_account_cleanup_routes(app,None if cleanup_runtime is None else cleanup_runtime.gateway(config,keys,cleanup_access),
+                                    apple_revocation=apple_revocation)
     return app
 
 

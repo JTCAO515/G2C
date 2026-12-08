@@ -96,7 +96,11 @@ FORMAL_SIGNIN_WORKER=frozenset({'CJ_FORMAL_SIGNIN_METHODS','CJ_FORMAL_SIGNIN_ADM
     'CJ_FORMAL_SIGNIN_APPLE_AUDIENCE','CJ_FORMAL_SIGNIN_GOOGLE_AUDIENCE','CJ_SIGNIN_WORKER_URI',
     'CJ_FORMAL_SIGNIN_IDENTITY_KEY_B64','CJ_FORMAL_SIGNIN_CODE_KEY_B64',
     # Real email codes (Aliyun DirectMail): the switch and the three credentials JT writes himself; worker only.
-    'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME'})
+    'CJ_FORMAL_SIGNIN_MAILER','CJ_DIRECTMAIL_ACCESS_KEY_ID','CJ_DIRECTMAIL_ACCESS_KEY_SECRET','CJ_DIRECTMAIL_ACCOUNT_NAME',
+    # #2408 Apple token revocation at deletion: Team ID and Key ID (JT gives the values), the Sign in with Apple
+    # private key and the 32-byte sealing key (JT writes both himself); all four or none, read only with `apple`.
+    'CJ_FORMAL_SIGNIN_APPLE_TEAM_ID','CJ_FORMAL_SIGNIN_APPLE_KEY_ID','CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64',
+    'CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64'})
 
 # 58.2 performance switches (#2210): non-secret, default-off knobs that today reach the containers through
 # common.env (a compose env_file, unchecked). Only the names are registered here; absent means the default and no
@@ -427,6 +431,12 @@ class Runtime:
                 pool_size=pool_size,local_socket=local)
         return self._database
 
+    def apple_revocation(self):
+        """#2408: the confirmed-deletion hook handing an Apple code to the signer, only while the API offers `apple`."""
+        from . import formal_signin
+        if not self.demo_subjects or 'apple' not in formal_signin.enabled_methods():return None
+        return formal_signin.forward_apple_revocation
+
     def app(self):
         import time
         key=decoded('CJ_BETA_HISTORY_B64',length=32)
@@ -491,7 +501,7 @@ class Runtime:
             lio_calendar_subjects=self.demo_subjects or None,
             lio_exploration_subjects=self.demo_subjects or None,
             lio_profile_epoch_reader=lio_profile_epoch_reader,
-            lio_rich_undo_sources=lio_undo_sources)
+            lio_rich_undo_sources=lio_undo_sources,apple_revocation=self.apple_revocation())
         if self.typed_memory is not None:
             from cj_memory.typed_api import register_typed_routes
             typed_memory=self.typed_memory
