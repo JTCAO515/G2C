@@ -46,7 +46,7 @@ def pilot_write_configuration(configuration, subjects):
     return replace(configuration, collection=collection)
 
 
-def lio_candidates(database, boundary, subjects, configuration, *, scope=None):
+def lio_candidates(database, boundary, subjects, configuration, *, scope=None, scopes=None):
     def repository(principal, scope):
         if principal.subject not in subjects:
             raise Unavailable('Lio memory owner unavailable')
@@ -76,7 +76,13 @@ def lio_candidates(database, boundary, subjects, configuration, *, scope=None):
         # answer used, and gets back only those that are still active with a valid source (`cj_memory.titles`).
         # #2077: the same roster as `repository()` above. This reader is built for the one scope whose memory configuration
         # the roster admitted (`scope`); a read for any other scope, or from a reader built without one, is refused.
-        if scope is None or read_scope != scope:
+        # #2519: the API's one reader serves every account's timeline, so it is built with the set of scopes its roster
+        # admits (`scopes`) and reads only a scope in that set. `read_scope` is the scope the server issued for the request
+        # (the history context), never a value from the request. Built with neither, it still reads nothing.
+        if scope is not None:
+            if scopes is not None or read_scope != scope:
+                return {}
+        elif scopes is None or read_scope not in scopes:
             return {}
         from cj_memory.titles import memory_titles
         return memory_titles(Repository(lambda: database.connect(read_scope), read_scope, typed_context=True,
