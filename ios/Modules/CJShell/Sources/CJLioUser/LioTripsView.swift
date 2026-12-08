@@ -259,8 +259,7 @@ struct LioTripsView: View {
             .lioPage()
             .navigationTitle(language.text("Trips", "行程"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(LioTheme.paper, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .lioNavigationBarBackground()
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar {
                 if let backToTripHome {
@@ -291,7 +290,7 @@ struct LioTripsView: View {
                             Text(itinerary.title)
                                 .font(LioTheme.display(.title).weight(.semibold))
                                 .foregroundColor(LioTheme.ink)
-                                .background(LioTheme.paper)
+                                .lioPaperPatch()
                                 .fixedSize(horizontal: false, vertical: true)
                                 .accessibilityAddTraits(.isHeader)
                             LioTripTimeline(itinerary: itinerary, language: language)
@@ -302,8 +301,7 @@ struct LioTripsView: View {
                         .navigationTitle("")
                         .navigationBarTitleDisplayMode(.inline)
                         .lioTripZoomDestination(route, in: zoomNamespace, reduceMotion: reduceMotion)
-                        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-                        .toolbarBackground(.visible, for: .navigationBar)
+                        .lioNavigationBarBackground()
                 }
             }
             .toolbar {
@@ -399,6 +397,7 @@ struct LioTripsView: View {
         }
         .multilineTextAlignment(.center)
         .padding(24)
+        .lioCanvasCard()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -421,7 +420,7 @@ private struct LioTripDetail: View {
                         VStack(alignment: .leading, spacing: 24) {
                             RunReadableText(text: record.title, style: .displayTitle,
                                             color: Color(LioTheme.ink.resolve(in: environment)))
-                                .background(LioTheme.paper)
+                                .lioPaperPatch()
                                 .fixedSize(horizontal: false, vertical: true)
                                 .accessibilityAddTraits(.isHeader)
                             switch record {
@@ -449,8 +448,7 @@ private struct LioTripDetail: View {
         .lioPage()
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .task(id: attempt) {
             record = nil
             unavailable = false

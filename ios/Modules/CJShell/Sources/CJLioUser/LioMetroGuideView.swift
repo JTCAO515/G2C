@@ -55,7 +55,7 @@ struct LioMetroGuideView: View {
             .padding(.horizontal, LioTheme.Spacing.md)
             .padding(.vertical, 18)
         }
-        .background(LioTheme.paper)
+        .lioPageCanvas()
         .modifier(LioMetroNavigationTitle(title: language.text("Metro Guide", "地铁指南"), colorScheme: colorScheme))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -153,8 +153,7 @@ private struct LioMetroNavigationTitle: ViewModifier {
         content
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(LioTheme.paper, for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
+            .lioNavigationBarBackground()
             .toolbarColorScheme(colorScheme, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .principal) {

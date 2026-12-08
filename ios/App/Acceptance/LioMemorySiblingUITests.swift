@@ -40,7 +40,7 @@ import XCTest
             let choices = app.buttons.matching(identifier: "lio.memory.remember")
             let two = XCTNSPredicateExpectation(predicate: NSPredicate(format: "count == 2"), object: choices)
             XCTAssertEqual(XCTWaiter.wait(for: [two], timeout: 10), .completed)
-            let chat = app.tabBars.buttons[chinese ? "聊天" : "Chat"]
+            let chat = app.tabBars.buttons[chinese ? "问 Lio" : "Ask Lio"]
             let hotel = app.buttons["lio.memory.card.luxury-hotel"]
             let museum = app.buttons["lio.memory.card.museum"]
             let suggestions = app.staticTexts["lio.memory.suggestions"]

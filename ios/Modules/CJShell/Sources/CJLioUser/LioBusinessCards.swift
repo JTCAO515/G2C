@@ -87,7 +87,7 @@ struct LioMeetingCardView: View {
         .foregroundStyle(LioTheme.ink)
         .navigationTitle(language.text("Meeting card", "会面卡"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar)
+        .lioHidesTabBar()
         .fullScreenCover(isPresented: $showing) {
             LioShowCardSheet(language: language, content: .meeting(input), title: language.text("Meeting card", "会面卡"),
                              identifierPrefix: "lio.business.meeting.sheet")

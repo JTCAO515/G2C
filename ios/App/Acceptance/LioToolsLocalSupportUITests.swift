@@ -529,9 +529,11 @@ import XCTest
             }
             XCTAssertTrue(sos.isEnabled)
             if hasNewChat {
-                let newChat = app.buttons["lio.chat.newShortcut"]
-                XCTAssertTrue(newChat.exists)
-                XCTAssertLessThan(sos.frame.midX, newChat.frame.midX)
+                // 2026-12-07 header: SOS alone on the right, level with the menu and as far from the edge.
+                XCTAssertFalse(app.buttons["lio.chat.newShortcut"].exists, "New chat is in the menu")
+                let menu = app.buttons["lio.menu"].frame, window = app.windows.firstMatch.frame
+                XCTAssertEqual(menu.midY, sos.frame.midY, accuracy: 1)
+                XCTAssertEqual(menu.minX - window.minX, window.maxX - sos.frame.maxX, accuracy: 1)
                 try app.performAccessibilityAudit(for: .all)
             }
             sos.tap()

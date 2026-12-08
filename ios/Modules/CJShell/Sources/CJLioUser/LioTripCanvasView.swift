@@ -32,7 +32,7 @@ struct LioTripCanvasScreen: View {
                                   memoryLabel: .make(for: plan, labelEnabled: memoryLabelEnabled, canvasEnabled: canvasEnabled),
                                   templateCity: plan?.templateCityID)
             } else {
-                LioTheme.paper.ignoresSafeArea()
+                LioPageCanvas()
             }
         }
         .task {
@@ -115,8 +115,7 @@ struct LioTripCanvasView: View {
         .lioPage()
         .navigationTitle(LioNaming.editTrip.text(language))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(LioTheme.paper, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
+        .lioNavigationBarBackground()
         .toolbarColorScheme(colorScheme, for: .navigationBar)
         .safeAreaInset(edge: .bottom) { undoBar }
         .sheet(item: $editing) { point in
