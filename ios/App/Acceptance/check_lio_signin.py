@@ -44,11 +44,21 @@ def main():
     parser.add_argument('--scenario', choices=('valid', 'malformed'), default='valid')
     parser.add_argument('--baseline-client', action='store_true')
     parser.add_argument('--new-signin', action='store_true', help='turn on G2CNewSignInScreenEnabled (#1891)')
+    parser.add_argument('--signin-a', action='store_true', help='also turn on G2CSignInAEnabled (design A, #1883)')
+    parser.add_argument('--signin-a-mock', action='store_true',
+                        help='design A with the DEBUG password mock (formal sign-in on, nothing sent)')
+    parser.add_argument('--reduce-motion', action='store_true', help='turn on Reduce Motion in the created simulator')
+    parser.add_argument('--device-type', default='iPhone-15-Pro', help='simulator device type, e.g. iPhone-SE-3rd-generation')
+    parser.add_argument('--runtime', default='iOS-17-5', help='simulator runtime, e.g. iOS-27-2')
     parser.add_argument('--wake-scenario', choices=('off', 'eyes', 'skip', 'voiceover', 'voiceover-gesture'), default='off')
     target = parser.add_mutually_exclusive_group()
     target.add_argument('--owned-simulator', help='UUID of a test-owned simulator; caller cleans it up')
     target.add_argument('--build-only', action='store_true', help='Compile the generated fixture without creating a simulator')
     args = parser.parse_args()
+    args.signin_a = args.signin_a or args.signin_a_mock
+    args.new_signin = args.new_signin or args.signin_a
+    if args.reduce_motion and (args.owned_simulator or args.build_only):
+        parser.error('Reduce Motion is set only on a simulator this run creates')
     if args.wake_scenario != 'off' and (args.scenario != 'valid' or not (args.owned_simulator or args.build_only)):
         parser.error('Wake acceptance needs a valid sign-in and an explicitly owned simulator')
     output, build = args.output.resolve(), args.build_dir.resolve()
@@ -59,10 +69,12 @@ def main():
     simulator = args.owned_simulator
     if simulator is None and not args.build_only:
         simulator = subprocess.check_output(['xcrun', 'simctl', 'create', 'G2C-A-SignIn-Local-' + output.name,
-            'com.apple.CoreSimulator.SimDeviceType.iPhone-15-Pro', 'com.apple.CoreSimulator.SimRuntime.iOS-17-5'], text=True).strip()
+            'com.apple.CoreSimulator.SimDeviceType.' + args.device_type, 'com.apple.CoreSimulator.SimRuntime.' + args.runtime],
+            text=True).strip()
     report = dict(layer='local actual invite client/Root + synthetic HTTP only', simulator=simulator,
                   language=args.language, appearance=args.appearance, scenario=args.scenario, baseline_client=args.baseline_client,
-                  new_signin=args.new_signin, wake_scenario=args.wake_scenario, build_only=args.build_only,
+                  new_signin=args.new_signin, signin_a=args.signin_a, signin_a_mock=args.signin_a_mock,
+                  reduce_motion=args.reduce_motion, device_type=args.device_type, runtime=args.runtime, wake_scenario=args.wake_scenario, build_only=args.build_only,
                   source=before, real_service='UNRUN', requests=[])
     lock = threading.Lock()
 
@@ -161,6 +173,13 @@ def main():
         tests = tests.replace('__SIGNIN_APPEARANCE__', args.appearance)
         tests = tests.replace('__SIGNIN_WAKE_SCENARIO__', args.wake_scenario)
         tests = tests.replace('__SIGNIN_NEW_SCREEN__', '1' if args.new_signin else '0')
+        tests = tests.replace('__SIGNIN_A__', '1' if args.signin_a else '0')
+        tests = tests.replace('__SIGNIN_A_MOCK__', '1' if args.signin_a_mock else '0')
+        tests = tests.replace('__SIGNIN_REDUCE_MOTION__', '1' if args.reduce_motion else '0')
+        zh = args.language == 'zh-Hans'
+        tests = tests.replace('__SIGNIN_PASSWORD_DENIED__', '邮箱或密码不对' if zh else 'Email or password is incorrect')
+        tests = tests.replace('__SIGNIN_WRONG_CODE__', '还可以再试 4 次' if zh else '4 tries left')
+        tests = tests.replace('__SIGNIN_SIGNING_IN__', '正在登录' if zh else 'Signing in')
         tests = tests.replace('__SIGNIN_OK__', '好' if args.language == 'zh-Hans' else 'OK')
         tests = tests.replace('__SIGNIN_SOON_TEXT__', '即将开放' if args.language == 'zh-Hans' else 'coming soon')
         tests = tests.replace('__SIGNIN_ERROR_TEXT__', '登录暂未完成' if args.language == 'zh-Hans' else 'Sign-in could not be completed')
@@ -198,6 +217,7 @@ def main():
         info = output / 'SignIn.Info.plist'; values = plistlib.loads((ROOT / 'ios/App/Info.plist').read_bytes())
         values.update(G2CDemoBeta=True, G2CB691LocalFixture=True)
         if args.new_signin: values['G2CNewSignInScreenEnabled'] = 'YES'
+        if args.signin_a: values['G2CSignInAEnabled'] = 'YES'
         if args.wake_scenario != 'off': values['G2CRDWakeEnabled'] = 'YES'
         info.write_bytes(plistlib.dumps(values))
         text = text.replace(json.dumps(str(ROOT / 'ios/App/Info.plist')), json.dumps(str(info)))
@@ -208,6 +228,12 @@ def main():
         report['sources'] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in (combined, generated_client, generated_host, output / 'G2CControl.swift')}
         report['baseline_commit'] = subprocess.check_output(['git', 'rev-parse', BASELINE], text=True).strip() if args.baseline_client else None
         save()
+        if args.reduce_motion:
+            # Reduce Motion lives in the simulator's accessibility defaults; set it before the App starts.
+            subprocess.run(['xcrun', 'simctl', 'boot', simulator], capture_output=True)
+            subprocess.run(['xcrun', 'simctl', 'bootstatus', simulator, '-b'], check=True, capture_output=True, timeout=300)
+            subprocess.run(['xcrun', 'simctl', 'spawn', simulator, 'defaults', 'write', 'com.apple.Accessibility',
+                            'ReduceMotionEnabled', '-bool', 'true'], check=True)
         destination = 'generic/platform=iOS Simulator' if args.build_only else 'platform=iOS Simulator,id=' + simulator
         action = 'build-for-testing' if args.build_only else 'test'
         cmd = ['xcodebuild', '-project', str(project), '-scheme', 'G2CControl', '-destination', destination,
@@ -225,12 +251,15 @@ def main():
             return
         summary = subprocess.check_output(['xcrun', 'xcresulttool', 'get', 'test-results', 'summary', '--path', str(output / 'signin.xcresult')])
         (output / 'summary.json').write_bytes(summary); value = json.loads(summary)
-        # The largest-text case runs only with --new-signin and is skipped otherwise.
-        assert value['passedTests'] == (2 if args.new_signin else 1) and value['failedTests'] == 0
-        assert value['skippedTests'] == (0 if args.new_signin else 1)
+        # Four tests: the largest-text case (--new-signin, not with the mock), the two password-page cases (mock only),
+        # and the sign-in itself (always).
+        passed = 1 + (1 if args.new_signin and not args.signin_a_mock else 0) + (2 if args.signin_a_mock else 0)
+        assert value['passedTests'] == passed and value['failedTests'] == 0, (value['passedTests'], value['failedTests'])
+        assert value['skippedTests'] == 4 - passed
         routes = [(r['method'], r['path']) for r in report['requests']]
         assert routes.count(('POST', '/v2/demo-invite-sessions')) == 1
-        # #1891: the placeholder channels send nothing, so the invitation is the first request.
+        # #1891: the placeholder channels send nothing, so the invitation is the first request (the design A mock
+        # sends nothing either).
         if args.new_signin: assert routes[0] == ('POST', '/v2/demo-invite-sessions'), routes[:3]
         assert not any(p.startswith(('/v1/conversations', '/v1/needs', '/v1/travel-context-actions')) for _, p in routes)
         assert not any(method == 'POST' and path not in ('/v2/demo-invite-sessions', '/v4/cleanup-devices') for method, path in routes)

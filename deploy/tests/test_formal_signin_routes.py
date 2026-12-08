@@ -621,3 +621,78 @@ def test_provider_audience_is_read_once_per_provider():
     profiles=formal_signin.load_worker(env,connect=lambda:None).c.profiles
     assert profiles['apple'].audience=='space.go2china.app'
     assert profiles['google'].audience=='client.apps.googleusercontent.com'
+
+
+# #2408 Apple token revocation (CLEANUP-API@1.1) -----------------------------------------------------------------
+def _apple_pem():
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    return ec.generate_private_key(ec.SECP256R1()).private_bytes(
+        serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption())
+
+
+REVOCATION=dict(CJ_FORMAL_SIGNIN_APPLE_TEAM_ID='A1B2C3D4E5',CJ_FORMAL_SIGNIN_APPLE_KEY_ID='K1L2M3N4P5',
+                CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64=base64.b64encode(_apple_pem()).decode(),
+                CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64=base64.b64encode(b'r'*32).decode())
+REVOCATION_CODE='c0123456789abcdef.0.rxyz.synthetic'
+
+
+def test_apple_revocation_loads_only_with_apple_and_all_four_names():
+    from cj_auth.apple_revocation import Revocation
+    connect=lambda:None
+    apple=keys_env(CJ_FORMAL_SIGNIN_METHODS='apple',CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
+    assert formal_signin.load_worker(apple,connect=connect).apple_revocation is None  # none of the four: off
+    service=formal_signin.load_worker(dict(apple,**REVOCATION),connect=connect).apple_revocation
+    assert isinstance(service,Revocation) and service.client.client_id=='space.go2china.app' and service.connect is connect
+    assert service.client.team_id=='A1B2C3D4E5' and service.client.key_id=='K1L2M3N4P5'
+    email=dict(keys_env(CJ_FORMAL_SIGNIN_METHODS='email',CJ_FORMAL_SIGNIN_TEST_MAILER='log'),**REVOCATION)
+    assert formal_signin.load_worker(email,connect=connect).apple_revocation is None  # not read without `apple`
+    refused=[{k:v for k,v in REVOCATION.items() if k!=name} for name in REVOCATION]
+    refused+=[dict(REVOCATION,CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64=base64.b64encode(b'i'*32).decode()),  # = HMAC key
+              dict(REVOCATION,CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64=base64.b64encode(b'c'*32).decode()),
+              dict(REVOCATION,CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64=base64.b64encode(b'r'*31).decode()),
+              dict(REVOCATION,CJ_FORMAL_SIGNIN_REVOCATION_KEY_B64='not base64!'),
+              dict(REVOCATION,CJ_FORMAL_SIGNIN_APPLE_PRIVATE_KEY_B64=base64.b64encode(b'-----BEGIN junk').decode()),
+              dict(REVOCATION,CJ_FORMAL_SIGNIN_APPLE_TEAM_ID='a1b2c3d4e5'),
+              dict(REVOCATION,CJ_FORMAL_SIGNIN_APPLE_KEY_ID='K1L2M3N4P5X')]
+    for extra in refused:
+        with pytest.raises(ValueError) as error:
+            formal_signin.load_worker(dict(apple,**extra),connect=connect)
+        assert not any(value in str(error.value) for value in extra.values())
+
+
+def test_revocation_names_are_worker_only_registered_keys():
+    from deploy.hk import configuration
+    assert set(formal_signin.REVOCATION_ENV)==set(REVOCATION)<=configuration.FORMAL_SIGNIN_WORKER
+    assert not set(REVOCATION)&configuration.FORMAL_SIGNIN_API and not set(REVOCATION)&configuration.COMMON_ENV_NAMES
+
+
+def test_the_signer_queues_a_code_and_never_waits_for_apple(world):
+    class Service:
+        def __init__(self):
+            self.codes,self.ok=[],True
+
+        def submit(self,code):
+            self.codes.append(code)
+            return self.ok
+    service=Service()
+    assert formal_signin.forward_apple_revocation(REVOCATION_CODE)=='unavailable'  # not configured
+    world.core.apple_revocation=service
+    assert formal_signin.forward_apple_revocation(REVOCATION_CODE)=='queued' and service.codes==[REVOCATION_CODE]
+    service.ok=False
+    assert formal_signin.forward_apple_revocation(REVOCATION_CODE)=='unavailable'
+    with pytest.raises(ValueError):  # a malformed command is a socket-level refusal, never queued
+        formal_signin._ask(json.dumps(dict(version=formal_signin.REVOCATION_VERSION,code=REVOCATION_CODE,extra=1)),
+                           timeout=formal_signin.REVOCATION_WAIT)
+    assert service.codes==[REVOCATION_CODE]*2
+
+
+def test_the_api_hands_codes_on_only_while_it_offers_apple(monkeypatch):
+    from deploy.hk import configuration
+    runtime=SimpleNamespace(demo_subjects=frozenset({POOL}))
+    monkeypatch.setenv('CJ_FORMAL_SIGNIN_METHODS','email,apple')
+    assert configuration.Runtime.apple_revocation(runtime) is formal_signin.forward_apple_revocation
+    for methods,subjects in (('email',frozenset({POOL})),('','frozenset'),('apple',frozenset())):
+        monkeypatch.setenv('CJ_FORMAL_SIGNIN_METHODS',methods)
+        assert configuration.Runtime.apple_revocation(SimpleNamespace(
+            demo_subjects=subjects if subjects!='frozenset' else frozenset({POOL}))) is None

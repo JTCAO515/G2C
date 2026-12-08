@@ -38,6 +38,7 @@ struct AccountSignInConfigurationTests {
         #expect(nonce.url?.absoluteString == "https://api-beta.go2china.space/v2/account-signin-nonces" && nonce.httpMethod == "POST")
         #expect(try body(nonce) == ["version": "ACCOUNT-signin-nonce.1", "method": "apple"])
         #expect(throws: AccountSignIn.Failure.invalidInput) { try AccountSignIn.nonceRequest(.email) }
+        #expect(throws: AccountSignIn.Failure.invalidInput) { try AccountSignIn.nonceRequest(.password) }
 
         let challenge = try AccountSignIn.challengeRequest(email: " Trip@Example.com ", language: "zh")
         #expect(try body(challenge) == ["version": "ACCOUNT-email-challenge.1", "email": "Trip@Example.com", "language": "zh"])
@@ -64,10 +65,17 @@ struct AccountSignInConfigurationTests {
     @Test func optionsAreTheServerListInFixedOrderAndOffServerMeansNone() throws {
         let ok = try data(["version": "ACCOUNT-signin-options.1", "methods": ["apple", "email"]])
         #expect(try AccountSignIn.verifyOptions(ok, status: 200, contentType: json) == [.apple, .email])
+        // ACCOUNT-SIGNIN@1.1: `password` comes last in the fixed order.
+        let all = try data(["version": "ACCOUNT-signin-options.1", "methods": ["apple", "google", "email", "password"]])
+        #expect(try AccountSignIn.verifyOptions(all, status: 200, contentType: json) == [.apple, .google, .email, .password])
+        let only = try data(["version": "ACCOUNT-signin-options.1", "methods": ["password"]])
+        #expect(try AccountSignIn.verifyOptions(only, status: 200, contentType: json) == [.password])
         #expect(try AccountSignIn.verifyOptions(Data("{}".utf8), status: 404, contentType: json) == [])
         let invalid: [[String: Any]] = [
             ["version": "ACCOUNT-signin-options.1", "methods": ["email", "apple"]],
             ["version": "ACCOUNT-signin-options.1", "methods": ["apple", "apple"]],
+            ["version": "ACCOUNT-signin-options.1", "methods": ["password", "email"]],
+            ["version": "ACCOUNT-signin-options.1", "methods": ["apple", "google", "email", "password", "password"]],
             ["version": "ACCOUNT-signin-options.1", "methods": ["facebook"]],
             ["version": "ACCOUNT-signin-options.2", "methods": []],
             ["version": "ACCOUNT-signin-options.1", "methods": [], "endpoint": "https://elsewhere.invalid"],
@@ -78,6 +86,58 @@ struct AccountSignInConfigurationTests {
             }
         }
         #expect(throws: AccountSignIn.Failure.invalidResponse) { try AccountSignIn.verifyOptions(ok, status: 200, contentType: "text/html") }
+    }
+
+    /// ACCOUNT-SIGNIN@1.1: the two password bodies, exact keys, the password unchanged, 1..256 code points.
+    @Test func passwordRequestsMatchTheContract() throws {
+        let signIn = try AccountSignIn.passwordSessionRequest(email: " Lin@Example.com ", password: " pass word ✓ ")
+        #expect(signIn.url?.absoluteString == "https://api-beta.go2china.space/v2/account-sessions" && signIn.httpMethod == "POST")
+        #expect(try body(signIn) == ["version": "ACCOUNT-signin.1", "method": "password", "email": "Lin@Example.com",
+                                     "password": " pass word ✓ "])
+        for bad in ["", "no-at-sign", "a@b", "a b@c.d"] {
+            #expect(throws: AccountSignIn.Failure.invalidInput) { try AccountSignIn.passwordSessionRequest(email: bad, password: "x") }
+        }
+        #expect(throws: AccountSignIn.Failure.invalidInput) { try AccountSignIn.passwordSessionRequest(email: "a@b.c", password: "") }
+        let longest = String(repeating: "密", count: 256)
+        #expect(try body(AccountSignIn.passwordSessionRequest(email: "a@b.c", password: longest))["password"] == longest)
+        #expect(throws: AccountSignIn.Failure.invalidInput) {
+            try AccountSignIn.passwordSessionRequest(email: "a@b.c", password: longest + "x")
+        }
+        // A fully escaped password still fits the 8192-byte body limit.
+        let escaped = String(repeating: "\u{0007}", count: 256)
+        #expect(throws: Never.self) { try AccountSignIn.passwordSessionRequest(email: "a@b.c", password: escaped) }
+
+        let setup = try AccountSignIn.passwordSetupRequest(challenge: .init(id: id, expiresAt: "x"), code: "012345", password: "lantern-river")
+        #expect(try body(setup) == ["version": "ACCOUNT-signin.1", "method": "password-setup", "challenge_id": id,
+                                    "code": "012345", "password": "lantern-river"])
+        #expect(throws: AccountSignIn.Failure.invalidInput) {
+            try AccountSignIn.passwordSetupRequest(challenge: .init(id: "short", expiresAt: "x"), code: "012345", password: "p")
+        }
+        #expect(throws: AccountSignIn.Failure.invalidInput) {
+            try AccountSignIn.passwordSetupRequest(challenge: .init(id: id, expiresAt: "x"), code: "12345", password: "p")
+        }
+        #expect(throws: AccountSignIn.Failure.invalidInput) {
+            try AccountSignIn.passwordSetupRequest(challenge: .init(id: id, expiresAt: "x"), code: "012345", password: "")
+        }
+    }
+
+    @Test func refusedPasswordsCarryTheirRule() throws {
+        for rule in ["length", "common", "email"] {
+            let refusal = try refusal("ACCOUNT_PASSWORD_REJECTED", extra: ["password_rule": rule])
+            #expect(throws: AccountSignIn.Failure.passwordRejected(AccountSignIn.PasswordRule(rawValue: rule)!)) {
+                try AccountSignIn.verifySession(refusal, status: 400, contentType: json, now: now)
+            }
+        }
+        for extra: [String: Any] in [[:], ["password_rule": "composition"], ["password_rule": 1]] {
+            let refusal = try refusal("ACCOUNT_PASSWORD_REJECTED", extra: extra)
+            #expect(throws: AccountSignIn.Failure.invalidResponse) {
+                try AccountSignIn.verifySession(refusal, status: 400, contentType: json, now: now)
+            }
+        }
+        #expect(throws: AccountSignIn.Failure.invalidResponse) {  // the code only means this with a 400
+            try AccountSignIn.verifySession(refusal("ACCOUNT_PASSWORD_REJECTED", extra: ["password_rule": "length"]),
+                                            status: 401, contentType: json, now: now)
+        }
     }
 
     @Test func nonceAndChallengeAnswersAreExact() throws {
