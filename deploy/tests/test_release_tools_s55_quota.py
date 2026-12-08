@@ -14,7 +14,10 @@ import pytest
 import deploy.hk.server_smoke as smoke
 from cj_api.taxi_tools import LINK, SEARCH
 from cj_api.currency_tools import ROUTE as CURRENCY, ecb_snapshot
-from deploy.hk.plugin_roster import configured_translation_subjects, generate_plugin_subjects
+from deploy.hk.plugin_roster import (EXTRA_TRANSLATION_SUBJECTS_SHA256, configured_translation_subjects,
+                                     generate_plugin_subjects)
+from hashlib import sha256
+from cj_strict_json import compact
 
 PROGRAM = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-tools/s55-smoke.py'))['PROGRAM']
 LINK_URL = 'https://v.didi.cn/XvYQEWe?slat=39.9&slng=116.4&dlat=39.9&dlng=116.4'
@@ -143,9 +146,11 @@ TOOL = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release-
 
 
 @pytest.mark.parametrize('feature', ['currency6', 'currency1', 'Currency', 'currency22', 'menu', 'taxi2'])
-def test_unknown_feature_is_refused_before_anything_runs(monkeypatch, feature):
-    monkeypatch.setattr(sys, 'argv', ['s55-smoke.py', 'b-smoke-20261118-83', feature])
-    with pytest.raises(ValueError):
+def test_unknown_feature_is_refused_before_anything_runs(monkeypatch, tmp_path, feature):
+    # Review P3-1: an empty state directory and an unused R, so a regression cannot reach Hong Kong.
+    monkeypatch.setitem(TOOL['main'].__globals__, 'STATE', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['s55-smoke.py', 'b-smoke-20261118-99', feature])
+    with pytest.raises(ValueError, match='feature must be'):
         TOOL['main']()
 
 
@@ -160,6 +165,22 @@ LOGIN = runpy.run_path(str(Path(__file__).resolve().parents[2] / 'deploy/release
     'login'].__globals__['LOGIN']
 
 
+def old_translation_subjects(raw):
+    """configured_translation_subjects as it was before #2565 (88b01d6b^, deploy/hk/plugin_roster.py:30-44): one
+    argument; beyond G2C@01-99 only the two fixed translation subjects, by digest."""
+    subjects = json.loads(raw)
+    expected = frozenset(generate_plugin_subjects())
+    if type(subjects) is not list or any(type(subject) is not str for subject in subjects):
+        raise ValueError('exact_internal_translation_roster_required')
+    supplied = frozenset(subjects)
+    extra = supplied - expected
+    if (len(subjects) != len(supplied) or not expected <= supplied or
+            extra and (len(extra) != 2 or
+                       sha256(compact(sorted(extra))).hexdigest() != EXTRA_TRANSLATION_SUBJECTS_SHA256)):
+        raise ValueError('exact_internal_translation_roster_required')
+    return supplied
+
+
 def roster_check(code, environ, monkeypatch, hide_pool=False):
     """Runs the rewritten LOGIN's roster lines (its plug-in imports and the roster line) against `environ`."""
     lines = code.splitlines()
@@ -169,9 +190,10 @@ def roster_check(code, environ, monkeypatch, hide_pool=False):
     for name, value in environ.items():
         monkeypatch.setenv(name, value)
     namespace = dict(os=__import__('os'), TRANSLATION_INTERNAL_SUBJECTS='CJ_TRANSLATION_INTERNAL_SUBJECTS_JSON')
-    if hide_pool:
+    if hide_pool:   # an image without #2565: no formal_pool, and the one-argument check (review P2-1)
         import deploy.hk.plugin_roster as module
         monkeypatch.delattr(module, 'formal_pool', raising=False)
+        monkeypatch.setattr(module, 'configured_translation_subjects', old_translation_subjects)
     exec(block, namespace)
     exec(roster, namespace)
     return namespace['roster']
