@@ -26,9 +26,9 @@ import sys
 CODE = Path(__file__).resolve().parent
 # Private state (gates, evidence, logs, tokens) stays outside the repository; see README.md.
 STATE = Path(os.environ.get('G2C_RELEASE_STATE', '~/.local/share/g2c/b-server-smoke-20261118')).expanduser().resolve()
-# The installed policy (step 16 rotation; accepted[1] = 8c80b542, the step-16 source with migration 0063).
-PREVIOUS = STATE / 'policy-86effffb-8c80b542-20261207.json'
-PREVIOUS_SHA = 'e706afd5804025f4c7b1600c8427a3d7b826bef3ac12afc942acbf0f180ec835'
+# The installed policy (step 21 rotation; accepted[1] = 64d6a23a, the step-21 source with migrations 0064-0067).
+PREVIOUS = STATE / 'policy-d3258b21-64d6a23a-20261208.json'
+PREVIOUS_SHA = '6ed2bd420255a9ff3ab89ddef2c2aa11b765967bfbceb98c88e022e7dcf877ee'
 
 
 def source_set(source, names):
