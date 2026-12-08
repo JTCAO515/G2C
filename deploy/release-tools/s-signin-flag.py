@@ -13,9 +13,10 @@ usage (from the operator Mac, through rel.sh):
       deploy.hk.formal_signin.load_worker(). With --assume, that process alone sets METHODS=<methods> for the worker,
       in place of worker.env's METHODS line if there is one (and MAILER=directmail when email/password is among them
       and no MAILER line exists): the keys a method needs are checked before it is switched on (step 1 with no
-      METHODS yet; step 4b `--assume apple,email,password` while METHODS=email,password, so the four Apple keys are
-      read). Nothing is written; the methods must be in the fixed order apple,google,email,password. The report says
-      assumed=true when the value was applied.
+      METHODS yet; step 4b `--assume apple,email,password` while METHODS=email,password). The four Apple revocation
+      keys (#2560) are read only when all four are present: none at all also passes, so count them first (`show`,
+      each 1). Nothing is written; the methods must be in the fixed order apple,google,email,password. The report
+      says assumed=true when the value was applied; its `methods` are then the assumed ones, not the file's.
   s-signin-flag.py set worker KEY=VALUE
       KEY: CJ_FORMAL_SIGNIN_METHODS | _ADMISSION | _MAILER | _APPLE_AUDIENCE | _GOOGLE_AUDIENCE | _APPLE_TEAM_ID |
       _APPLE_KEY_ID (the last two from #2408: the running image must register them, as for every `set`)

@@ -313,13 +313,17 @@ def test_precheck_program_builds_the_worker_with_assumed_methods(tmp_path, monke
 
 
 def test_precheck_assumption_replaces_methods_already_in_the_file(tmp_path, monkeypatch, capsys):
-    # runbook step 4b: METHODS=email,password is on, --assume apple,email,password must still be applied (C9 12-08)
+    # runbook step 4b: METHODS is already on in the file, --assume must still be applied (C9 12-08)
     extra = dict(FIXTURE_SECRETS, CJ_FORMAL_SIGNIN_METHODS='email', CJ_FORMAL_SIGNIN_MAILER='directmail')
     got = in_container(tool.CHECK, ['worker', 'email,password'], tmp_path, monkeypatch, capsys, extra)
     assert got == dict(ok=True, methods=['email', 'password'], worker_built=True, assumed=True)
-    # apple is really read: without its audience the assumed worker refuses with a fixed message
+    # apple is really read: without its audience the assumed worker refuses with that fixed message
     got = in_container(tool.CHECK, ['worker', 'apple,email'], tmp_path, monkeypatch, capsys, extra)
-    assert got['ok'] is False and tool.safe_message(got['message']) == got['message']
+    assert got == dict(ok=False, error='ValueError', message='explicit provider audience required')
+    # step 4b's own case: METHODS=email,password in the file, the audience written, apple assumed on top
+    ready = dict(extra, CJ_FORMAL_SIGNIN_METHODS='email,password', CJ_FORMAL_SIGNIN_APPLE_AUDIENCE='space.go2china.app')
+    got = in_container(tool.CHECK, ['worker', 'apple,email,password'], tmp_path, monkeypatch, capsys, ready)
+    assert got == dict(ok=True, methods=['apple', 'email', 'password'], worker_built=True, assumed=True)
     # without --assume the file's own value is what is checked
     got = in_container(tool.CHECK, ['worker', ''], tmp_path, monkeypatch, capsys, extra)
     assert got == dict(ok=True, methods=['email'], worker_built=True, assumed=False)
