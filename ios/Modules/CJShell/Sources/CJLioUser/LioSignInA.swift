@@ -365,9 +365,25 @@ enum LioPasswordInput {
         LioPasswordRule.allCases.allSatisfy { state($0, password: password, email: email, rejected: rejected) == .met }
     }
 
-    /// The digits of a typed or pasted code: spaces, dashes and other characters dropped, at most six kept, so a
-    /// pasted "123 456" or "Code: 123-456" fills the field.
-    static func codeDigits(_ raw: String) -> String {
-        String(raw.unicodeScalars.filter { (48...57).contains($0.value) }.prefix(6).map { Character($0) })
+    /// The code in typed, pasted or AutoFilled text, or nil when there is none to trust.
+    /// - One six-digit group, single spaces or dashes allowed inside, standing alone: "Go2China code 123 456" gives
+    ///   "123456", never the "2" of the brand name.
+    /// - Otherwise only digits, spaces and dashes: their digits, at most six ("01 2" gives "012", a 7th is dropped).
+    /// - Anything else ("Go2China", two different codes) is nil.
+    static func codeDigits(_ raw: String) -> String? {
+        let groups = codeGroup.matches(in: raw, range: NSRange(raw.startIndex..., in: raw)).compactMap { match in
+            Range(match.range, in: raw).map { asciiDigits(raw[$0]) }
+        }
+        if Set(groups).count == 1, let only = groups.first { return only }
+        guard groups.isEmpty,
+              raw.unicodeScalars.allSatisfy({ (48...57).contains($0.value) || $0 == "-" || $0.properties.isWhitespace })
+        else { return nil }
+        return String(asciiDigits(Substring(raw)).prefix(6))
+    }
+
+    private static let codeGroup = try! NSRegularExpression(pattern: "(?<![0-9])[0-9](?:[ -]?[0-9]){5}(?![0-9])")
+
+    private static func asciiDigits(_ text: Substring) -> String {
+        String(text.unicodeScalars.filter { (48...57).contains($0.value) }.map { Character($0) })
     }
 }

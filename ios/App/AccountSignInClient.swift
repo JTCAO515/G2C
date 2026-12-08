@@ -124,6 +124,9 @@ final class AccountSignInClient: NSObject {
             return try await finish(AccountSignIn.passwordSessionRequest(email: address, password: password), email: address)
         } catch AccountSignIn.Failure.denied, AccountSignIn.Failure.invalidInput {
             return .failed(.passwordDenied)
+        } catch AccountSignIn.Failure.linkRequired {
+            // @1.1 has no 409 for the password methods: fail closed rather than open a link-code page.
+            return .failed(.unavailable)
         } catch {
             return outcome(error, email: address, provider: nil)
         }
@@ -142,6 +145,8 @@ final class AccountSignInClient: NSObject {
             return .failed(.passwordRejected(LioPasswordRule(rawValue: rule.rawValue) ?? .common))
         } catch AccountSignIn.Failure.invalidInput {
             return .failed(.invalidCode)
+        } catch AccountSignIn.Failure.linkRequired {
+            return .failed(.unavailable)
         } catch {
             return outcome(error, email: request.email, provider: nil)
         }

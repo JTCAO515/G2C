@@ -32,7 +32,10 @@ enum LioSignInAMetrics {
     static let gradientStart: CGFloat = 0
     static let unitRadius: CGFloat = 1
     static let sparkleGlow: CGFloat = 6
-    static let avatarTop: CGFloat = 40
+    /// From the screen top, status bar included (SPEC §2, corrected 12-08 from 40). Small screens keep 40: there the
+    /// 160 pt avatar at 120 would push the legal line off a 667 pt screen.
+    static let avatarTop: CGFloat = 120
+    static let avatarTopSmall: CGFloat = 40
     static let floatHeight: CGFloat = 7
     static let floatPeriod: Double = 4.2
     static let sparkleRise: CGFloat = 46
@@ -657,6 +660,7 @@ struct LioSignInAPasswordField: View {
     @State private var revealed = false
     @ScaledMetric(relativeTo: .body) private var eye: CGFloat = 18
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.scenePhase) private var scenePhase
 
     /// At accessibility sizes the short word, so it fits beside the eye at full size ("Create a password" would not).
     private var shownPlaceholder: String {
@@ -686,6 +690,10 @@ struct LioSignInAPasswordField: View {
             .padding(.trailing, -10)
             .accessibilityLabel(revealed ? LioSignInACopy.hidePassword(language) : LioSignInACopy.showPassword(language))
             .accessibilityIdentifier("\(identifier).reveal")
+        }
+        // Hide a shown password before the app switcher takes its snapshot.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active, revealed { revealed = false; onReveal?(false) }
         }
     }
 }
@@ -723,6 +731,7 @@ struct LioSignInASecureField: UIViewRepresentable {
         field.spellCheckingType = .no
         field.smartQuotesType = .no
         field.smartDashesType = .no
+        field.smartInsertDeleteType = .no
         field.keyboardAppearance = .dark
         field.keyboardType = keyboard
         field.setContentHuggingPriority(.defaultLow, for: .horizontal)
