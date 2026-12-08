@@ -613,3 +613,33 @@ def test_wrapper_sends_memory_max_bytes_and_its_restore(monkeypatch):
     assert TOOL['main'](['memory-max-bytes', '4000']) == 0 and seen['argv'][-2:] == ['memory-max-bytes', '4000']
     assert TOOL['main'](['restore', 'roster-memory-20261209T010000Z-4242']) == 0
     assert TOOL['main'](['readd', 'roster-memory-20261209T010000Z-4242']) == 2
+
+
+def test_the_running_worker_readback_equals_the_planned_view():
+    """#2620 review P3-2: SEEN (run in the worker) and policy_view (the plan) must agree on the same file, or every
+    real run would fail its read-back and roll back."""
+    import re
+    import subprocess
+    import sys
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    seen_code = eval(re.search(r"\n    SEEN=(\(.*?\))\n    def seen\(\):", main, re.S).group(1))
+    view = re.search(r"\n    def policy_view\(raw\):\n(.*?)\n    files=", main, re.S).group(1)
+    namespace = dict(HOST)
+    exec('def policy_view(raw):\n' + view, namespace)
+    for raw in (files()['worker'], HOST['memory_max_bytes'](files(), 4000)['worker'],
+                HOST['memory_max_bytes'](files(gz=False), 32768)['worker']):
+        # Only the run-policy line enters the environment (the real loader also wants the whole secret file); what
+        # is compared is SEEN's own decoding and counting through configuration.memory_run_policy_bytes.
+        line = env_of(raw)
+        key = HOST['one_of'](raw, HOST['RUN'])
+        patch = ('import os\nimport deploy.hk.configuration as c\n'
+                 'c.load_secret_environment=lambda role:os.environ.update({%r:%r})\n' % (key, line[key]))
+        out = subprocess.run([sys.executable, '-B', '-c', patch + seen_code], capture_output=True, text=True, timeout=60,
+                             env=dict(PYTHONPATH=':'.join(sys.path)), stdin=subprocess.DEVNULL)
+        assert out.returncode == 0, out.stderr[-400:]
+        assert json.loads(out.stdout.strip().splitlines()[-1]) == namespace['policy_view'](raw)
+
+
+def test_a_failed_memory_change_reads_the_old_policy_back_after_the_second_recreate():
+    main = TOOL['HOST'].split('MAIN=__name__', 1)[1]
+    assert "try:back=seen();restore.update(seen=back,seen_ok=back==policy_view(files['worker']))" in main

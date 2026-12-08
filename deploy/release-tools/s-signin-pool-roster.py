@@ -68,7 +68,9 @@ usage: s-signin-pool-roster.py show            read-only: per file sha256 and ro
                                                policy (sha256). Probe roster-memory-...: `restore` puts the old line
                                                back the same way (worker recreated, API untouched). Report: sha256,
                                                selection count and the max_bytes distribution only. Confirm before
-                                               it that no run is in flight (s-signin-hk.py readback: runs 0)
+                                               it that no run is in flight (s-signin-hk.py readback: runs 0). Once
+                                               any of the three files changed again (add, plugins, a flag), that
+                                               restore is refused: set the old value with memory-max-bytes instead
 
 Each write: the lock of s-worker-flag.sh / s-signin-flag.py / s-signin-hk.py (probes/common-flag.lock); refused
 while the backup runs; files replaced atomically with their owner and mode; on any failure every file that holds
@@ -436,7 +438,7 @@ if MAIN:
         assert s['Config'].get('Image')==image and c==0 and o.decode().strip()==s.get('Image'),\
             'the running worker is not the compose.env image; nothing written'
         names={e.split('=',1)[0] for e in s['Config'].get('Env') or []}
-        common={name(l).decode('utf8','replace') for l in lines(files['common']) if l.strip() and not l.lstrip().startswith(b'#') and b'=' in l}
+        common={name(l).decode('utf8','replace') for l in lines(files['common']) if l.strip() and not l.lstrip().startswith(b'#')}   # a bare NAME line counts too (s-worker-flag.sh)
         assert common<=names,'common.env has names the running worker was not created with; nothing written'
     COMPOSE=['docker','compose','--env-file',str(R/'compose.env'),'-f',str(R/'deploy/hk/compose.yaml'),'-f',str(R/'deploy/hk/compose.local-pg.yaml')]
     def recreate(written):
@@ -588,6 +590,9 @@ if MAIN:
             if MEMORY and restore.get('worker')=='ok':
                 try:restore.update(worker_started_at=recreate(datetime.now(timezone.utc).isoformat()))
                 except BaseException as again:restore.update(worker_recreate='FAILED '+type(again).__name__)
+                else:   # #2620 review P3-1: the recreated worker's own loader must read the old policy again
+                    try:back=seen();restore.update(seen=back,seen_ok=back==policy_view(files['worker']))
+                    except BaseException as again:restore.update(seen_ok='FAILED '+type(again).__name__)
             report.update(restore=restore)
         finish(1)
     finally:
