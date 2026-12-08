@@ -23,7 +23,8 @@ answers, restricted progress, the meaning of unknown outcomes. Confirmation stil
 now including the code. After an unknown outcome the App first reads progress exactly as for @1 (progress token /
 GET). Only while that progress still shows `prepared` may it resend the same original bytes, which it keeps in
 memory for this one operation only; it never asks Apple for a new code and never switches that operation to @1: a
-different code, or @1, is different bytes and is refused as a conflict like any other change. Responses are the @1
+different code, or @1, is different bytes and may be refused as a conflict like any other change. A resend after the
+code's 5-minute validity still deletes the account, but Apple is then not revoked. Responses are the @1
 responses, byte for byte (`version` stays `CLEANUP-API@1`); nothing in them says whether Apple was reached.
 
 ## What the server does with the code
