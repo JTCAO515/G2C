@@ -3,6 +3,7 @@ import Testing
 import SwiftUI
 import CJSession
 @testable import CJShell
+@testable import CJLioUser
 
 @MainActor private final class DevelopmentStore: SessionPersistence {
     var value: SessionMaterial?
@@ -323,6 +324,65 @@ import CJSession
         for _ in 0..<30 { await Task.yield() }
         #expect(host.state == .signedOut && !host.isResuming && store.value == nil && store.clears == 1)
         #expect(activations == 1 && checks.replies.count == 1)
+    }
+
+    /// The network transport may finish even after cancellation. These are the same begin/finish methods
+    /// used by AccountSignInClient, with a local grant in place of the HTTP response.
+    @Test(arguments: [false, true])
+    func delayedFormalGrantNeverReplacesTheNextAccount(cancelOldPage: Bool) async throws {
+        let store = DevelopmentStore()
+        var installed: [String] = []
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            material: { _ in throw SessionFailure.invalidConfiguration },
+            verify: { body in .accepted(account: body.withBytes { String(decoding: $0, as: UTF8.self) }) },
+            activate: { body, _, _ in installed.append(body.withBytes { String(decoding: $0, as: UTF8.self) }) },
+            invalidate: {})
+        var pending: CheckedContinuation<String, Never>?
+        let attemptA = host.beginFormalSignInAttempt()
+        let first = Task {
+            try await host.finishFormalSignIn(attemptA, exchange: {
+                await withCheckedContinuation { pending = $0 }
+            }, material: { try SessionMaterial(trustedSDKBytes: Data($0.utf8)) })
+        }
+        await wait { pending != nil }
+        let attemptB = host.beginFormalSignInAttempt()
+        if cancelOldPage { first.cancel() } // a disappearing A must not cancel B
+        try await host.finishFormalSignIn(attemptB, exchange: { "B" },
+            material: { try SessionMaterial(trustedSDKBytes: Data($0.utf8)) })
+        await wait { host.state == .signedIn("B") }
+        try #require(pending).resume(returning: "A")
+        await #expect(throws: CancellationError.self) { try await first.value }
+        #expect(host.state == .signedIn("B"))
+        #expect(installed == ["B"])
+        #expect(store.value?.withBytes { String(decoding: $0, as: UTF8.self) } == "B")
+    }
+
+    @Test func leavingFormalLoginWhileWaitingCannotInstallAGrantEvenWithoutAnotherLogin() async throws {
+        let store = DevelopmentStore()
+        let host = DevelopmentAccountHost(shell: try makeShell(), choices: [], persistence: store, demoMode: true,
+            material: { _ in throw SessionFailure.invalidConfiguration }, verify: { _ in .accepted(account: "A") },
+            activate: { _, _, _ in Issue.record("abandoned grant activated") }, invalidate: {})
+        var pending: CheckedContinuation<Void, Never>?
+        let page = LioFormalSubmission()
+        var finished = false
+        page.start({
+            defer { finished = true }
+            let attempt = host.beginFormalSignInAttempt()
+            do {
+                try await host.finishFormalSignIn(attempt, exchange: { await withCheckedContinuation { pending = $0 } },
+                    material: { _ in try SessionMaterial(trustedSDKBytes: Data("A".utf8)) })
+                return .signedIn
+            } catch {
+                #expect(error is CancellationError)
+                return .cancelled
+            }
+        }, then: { _ in Issue.record("callback reached the page after leaving") })
+        await wait { pending != nil }
+        page.cancel()
+        try #require(pending).resume()
+        await wait { finished }
+        #expect(!page.busy)
+        #expect(host.state == .signedOut && store.value == nil)
     }
 
     @Test func demoRestoreRetiresAnExpiredSessionAndKeepsTheExpiryNotice() async throws {

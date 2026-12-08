@@ -40,6 +40,7 @@ public enum DevelopmentAccountState: Equatable, Sendable {
     @ObservationIgnored private let identityWillChange: (() -> Void)?
     @ObservationIgnored private let rejectedContext: ((SessionMaterial, SessionLifecycle, SessionOperation) async throws -> Void)?
     @ObservationIgnored private var request = UUID()
+    @ObservationIgnored private var formalSignInID: UUID?
     @ObservationIgnored private var task: Task<Void, Never>?
     @ObservationIgnored private var active: (SessionMaterial, SessionOperation)?
     @ObservationIgnored private var resuming: (material: SessionMaterial, operation: SessionOperation, generation: ShellGeneration, save: Bool)?
@@ -117,6 +118,34 @@ public enum DevelopmentAccountState: Equatable, Sendable {
         }
         guard request == id, shell.generation == generation else { return nil }
         return try session.beginTrustedSDKSave()
+    }
+
+    public struct FormalSignInAttempt {
+        fileprivate let id: UUID
+        fileprivate let generation: ShellGeneration
+    }
+
+    /// Capture the page's attempt before waiting for the provider or network response.
+    public func beginFormalSignInAttempt() -> FormalSignInAttempt {
+        let attempt = FormalSignInAttempt(id: UUID(), generation: shell.generation)
+        formalSignInID = attempt.id
+        return attempt
+    }
+
+    public func checkFormalSignIn(_ attempt: FormalSignInAttempt) throws {
+        try Task.checkCancellation()
+        guard formalSignInID == attempt.id, shell.generation == attempt.generation else { throw CancellationError() }
+    }
+
+    /// Check again on the main actor before accepting the response or handing a grant to the session host.
+    public func finishFormalSignIn<Response>(_ attempt: FormalSignInAttempt,
+                                             exchange: @MainActor () async throws -> Response,
+                                             material: @MainActor (Response) throws -> SessionMaterial) async throws {
+        try checkFormalSignIn(attempt)
+        let response = try await exchange()
+        try checkFormalSignIn(attempt)
+        let candidate = try material(response)
+        signIn { candidate }
     }
 
     /// A signed Beta obtains candidate bytes from the fixed-origin invite
