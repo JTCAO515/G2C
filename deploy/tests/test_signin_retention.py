@@ -64,12 +64,13 @@ def test_retention_runs_the_release_guard_with_bounded_waits_before_deleting(wir
         cursor = Cursor()
         before_transaction(cursor)
         calls.append((connect(), cursor.statements, FakeCleanup.instance.guarded == [cursor]))
-        return 3, 1
+        return 3, 1, 2
 
     wired.setattr(signin_retention, 'purge_expired', purge)
     assert signin_retention.main() == 0
     assert calls == [('connection', ["SET LOCAL lock_timeout = '3s'", "SET LOCAL statement_timeout = '10s'"], True)]
-    assert capsys.readouterr().out.strip() == '{"challenges_deleted": 3, "revocations_deleted": 1}'
+    assert capsys.readouterr().out.strip() == ('{"challenges_deleted": 3, "revocations_deleted": 1, '
+                                               '"staff_audit_deleted": 2}')
     assert FakeRuntime.closed
 
 
@@ -77,7 +78,7 @@ def test_retention_runs_the_release_guard_with_bounded_waits_before_deleting(wir
 def test_any_refusal_prints_only_the_fixed_failure_code(wired, capsys, failure):
     def purge(connect, *, before_transaction):
         before_transaction(Cursor())
-        return 0, 0
+        return 0, 0, 0
 
     wired.setattr(signin_retention, 'purge_expired', purge)
     if failure == 'remote-database':
