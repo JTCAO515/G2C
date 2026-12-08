@@ -10,7 +10,7 @@ from cj_api.local_account_admission_v2 import account_checker_for
 from cj_api.plugin_tools import PluginCalls
 
 from .configuration import ECB_INTERNAL_SUBJECTS
-from .plugin_roster import generate_plugin_subjects
+from .plugin_roster import allowed_plugin_subjects, formal_pool
 
 
 STATE = Path('/plugin-state/ecb.sqlite')
@@ -21,7 +21,8 @@ def configured_reference_subjects(raw):
     if type(values) is not list or not values or any(type(subject) is not str for subject in values):
         raise ValueError('explicit internal currency roster required')
     roster = frozenset(values)
-    if len(roster) != len(values) or not roster.issubset(generate_plugin_subjects()):
+    # #2565 (coordinator 12-08): G2C@01-99 or formal sign-in pool subjects; reference rates have no per-call cost.
+    if len(roster) != len(values) or not roster.issubset(allowed_plugin_subjects(formal_pool())):
         raise ValueError('currency roster must use original internal subjects')
     return roster
 

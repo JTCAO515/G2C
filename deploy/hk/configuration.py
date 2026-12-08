@@ -19,7 +19,8 @@ from cj_api.local_run_context import LocalRunContext,load_run_context
 from cj_api.supabase_test_database import SupabaseTestDatabase
 from cj_strict_json import reject_duplicates
 from cj_trip.confirmation import ConfirmationSigner
-from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END
+from cj_usage.authorization_budget import DEADLINE,DEMO_DEADLINE,DEMO_FIRST_END,M4_LIMITS_ENV,m4_limit_overrides
+from cj_usage.metered_exit import BudgetUnknown
 from cj_usage.authorization_deadlines import deadline
 
 
@@ -62,6 +63,12 @@ DIDI_MCP_KEY='CJ_DIDI_MCP_KEY'
 QWEATHER_KEY='CJ_QWEATHER_KEY'
 VARIFLIGHT_MCP_KEY='CJ_VARIFLIGHT_MCP_KEY'
 ECB_INTERNAL_SUBJECTS='CJ_ECB_INTERNAL_SUBJECTS_JSON'
+# #2565 (coordinator 12-08): common.env, both roles. The formal sign-in pool subjects (s-signin-pool-roster.py writes
+# them with the demo roster) that plug-in rosters may name besides G2C@01-99; read by deploy/hk/plugin_roster.py only.
+SIGNIN_POOL_SUBJECTS='CJ_SIGNIN_POOL_SUBJECTS_JSON'
+# #2565 (JT 12-08): overrides of the shared M4 allowances (cj_usage.authorization_budget.M4_LIMIT_BOUNDS); absent
+# keeps the code's values. Checked by Runtime.load and read again by every budget check.
+M4_LIMITS=M4_LIMITS_ENV
 ASSEMBLY_CLEANUP={'CJ_SUPABASE_CLEANUP_URI','CJ_BETA_CLEANUP_B64'}
 # JT 2026-12-03 (#2299): optional worker keys for Lio's model supplier. Absent means DashScope
 # (CJ_MODEL_API_KEY, unchanged); CJ_MODEL_PROVIDER=deepseek also needs CJ_DEEPSEEK_API_KEY, which only
@@ -149,7 +156,9 @@ COMMON_ENV_NAMES=frozenset({
     'CJ_LIO_PERF_STREAM_SUBJECTS_JSON','CJ_LIO_PROMPT_TEMPLATE','CJ_LIO_SKIP_INTAKE','CJ_LIO_SKIP_INTAKE_SUBJECTS_JSON',
     'CJ_LIO_TIMELINE_STATUS','CJ_LIO_TRIP_FACTS','CJ_LIO_USER_MAX_PENDING','CJ_MESSAGE_DELIVERY_NOTIFY',
     'CJ_WORKER_CONCURRENCY_LARGE','CJ_WORKER_DELIVERY_NOTIFY','CJ_WORKER_IDLE_BACKOFF_SECONDS',
-    'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY'})
+    'CJ_WORKER_ISOLATE_SCOPE_FAILURES','CJ_WORKER_SCOPE_CONCURRENCY',
+    # #2565: the formal pool roster and the shared M4 allowance overrides (see SIGNIN_POOL_SUBJECTS, M4_LIMITS).
+    SIGNIN_POOL_SUBJECTS,M4_LIMITS})
 
 
 def load_secret_environment(role,*,root=Path('/run/secrets')):
@@ -322,6 +331,8 @@ class Runtime:
     @classmethod
     def load(cls,root,*,worker=False):
         authorization();root=Path(root)
+        try:m4_limit_overrides()
+        except BudgetUnknown:raise ValueError('explicit_m4_limits_required') from None
         root.mkdir(mode=0o700,parents=True,exist_ok=True)
         subjects,demo_subjects=beta_subjects()
         assembly_subjects=frozenset()

@@ -2334,7 +2334,9 @@ class Boundaries(unittest.TestCase):
 
     def test_jt_model_total_and_stop_10000_keep_m1_and_all_old_intents(self):
         from cj_usage.authorization_budget import MODEL_STOP_CNY,MODEL_TOTAL_CNY,MODEL_M1_HOLD_CNY,LIMITS
-        self.assertEqual((MODEL_STOP_CNY,MODEL_TOTAL_CNY,MODEL_M1_HOLD_CNY,LIMITS['model']),(10000,10000,13,(9987,1)))
+        self.assertEqual((MODEL_STOP_CNY,MODEL_TOTAL_CNY,MODEL_M1_HOLD_CNY,LIMITS['model']),(10000,10000,13,(99870,1)))  # #2565: ten times 10000-13
+        # The boundary below keeps the first count (10000-13); #2565 raised it tenfold (pinned just above).
+        self.enterContext(patch.dict('cj_usage.authorization_budget.LIMITS',{'model':(9987,1)}))
         with patch.dict('cj_usage.authorization_budget.LIMITS',{'model':(387,1)}):
             for i in range(387):self.budget.begin(str(i),'model',b'synthetic old intent')
             previous=self.budget.inspect()
@@ -2361,6 +2363,7 @@ class Boundaries(unittest.TestCase):
         with self.assertRaises(BudgetUnknown):self.budget.begin('late-model','model',b'synthetic')
         self.assertEqual(self.budget.inspect(),at_total)
         self.assertEqual(self.sent,[])
+    @patch('cj_usage.authorization_budget.AMAP_UNIT_HOLD',10_000_000)  # #2565: these boundaries were written for a ¥1 Gaode hold
     @patch('cj_usage.authorization_budget.TOOL_STOP_CNY',160)
     def test_tool_holds_shared_across_categories(self):
         for i in range(80):self.budget.begin(str(i),'route' if i%2 else 'place',b'synthetic')
@@ -2373,6 +2376,7 @@ class Boundaries(unittest.TestCase):
         for i in range(240):self.budget.begin('free-page-'+str(i),'fact',b'synthetic')
         with self.assertRaises(BudgetUnknown):self.budget.begin('next-free-page','fact',b'synthetic')
 
+    @patch('cj_usage.authorization_budget.AMAP_UNIT_HOLD',10_000_000)  # #2565: these boundaries were written for a ¥1 Gaode hold
     @patch('cj_usage.authorization_budget.TOOL_TOTAL_CNY',200)
     def test_historical_tool_stop_10000_does_not_raise_the_200_total_or_release_old_unknowns(self):
         from cj_usage.authorization_budget import TOOL_STOP_CNY,TOOL_TOTAL_CNY
@@ -2399,7 +2403,7 @@ class Boundaries(unittest.TestCase):
         from cj_usage.authorization_budget import (
             CNY_SCALE,M1_ESTIMATED,TOOL_TOTAL_CNY,authorization_usage,
         )
-        self.assertEqual(TOOL_TOTAL_CNY,500)
+        self.assertEqual(TOOL_TOTAL_CNY,2000)  # #2565 (JT 12-08)
         for attempt,kind in (
             ('complete-model','model'),('unknown-model','model'),('bad-usage','model'),
             ('complete-place','place'),('unknown-route','route'),('wrong-weather','weather'),
@@ -2419,7 +2423,8 @@ class Boundaries(unittest.TestCase):
             counts,estimates,holds=authorization_usage(db)
         self.assertEqual(counts,dict(model=3,place=1,route=1,weather=1,fact=0))
         self.assertEqual(estimates,dict(model=M1_ESTIMATED+15_800,place=30_000,route=0,weather=0,fact=0))
-        self.assertEqual(holds,dict(model=7*CNY_SCALE,place=0,route=CNY_SCALE,weather=CNY_SCALE,fact=0))
+        # #2565: an unresolved or unpriced Gaode attempt holds the Gaode list price, a model attempt still ¥1.
+        self.assertEqual(holds,dict(model=7*CNY_SCALE,place=0,route=30_000,weather=30_000,fact=0))
         self.assertEqual(self.budget.inspect(),before)
         self.assertEqual(self.sent,[])
 
@@ -2448,11 +2453,13 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(counts,dict(model=0,place=9,route=2,weather=0,fact=0))
         # Three v5 place receipts, one district receipt and one transit receipt price at 0.003 CNY each.
         self.assertEqual(estimates,dict(model=M1_ESTIMATED,place=4*30_000,route=30_000,weather=0,fact=0))
-        # No hash, a bad hash, an unlisted path, a path of another kind and the INTENT keep 1 CNY each.
-        self.assertEqual(holds,dict(model=5*CNY_SCALE,place=5*CNY_SCALE,route=CNY_SCALE,weather=0,fact=0))
+        # No hash, a bad hash, an unlisted path, a path of another kind and the INTENT each hold the Gaode list
+        # price (#2565; was 1 CNY).
+        self.assertEqual(holds,dict(model=5*CNY_SCALE,place=5*30_000,route=30_000,weather=0,fact=0))
         self.assertEqual(self.budget.inspect(),before)
         self.assertEqual(self.sent,[])
 
+    @patch('cj_usage.authorization_budget.AMAP_UNIT_HOLD',10_000_000)  # #2565: these boundaries were written for a ¥1 Gaode hold
     @patch('cj_usage.authorization_budget.TOOL_TOTAL_CNY',2)
     def test_estimated_total_still_reserves_full_next_send(self):
         for attempt in ('first','second'):
@@ -2476,6 +2483,7 @@ class Boundaries(unittest.TestCase):
         self.assertEqual(self.budget.inspect(),[])
         self.assertEqual(self.sent,[])
 
+    @patch('cj_usage.authorization_budget.AMAP_UNIT_HOLD',10_000_000)  # #2565: these boundaries were written for a ¥1 Gaode hold
     @patch('cj_usage.authorization_budget.TOOL_TOTAL_CNY',1)
     def test_concurrent_candidates_cannot_share_one_reservation(self):
         from concurrent.futures import ThreadPoolExecutor
