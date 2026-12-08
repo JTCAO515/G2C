@@ -84,8 +84,9 @@ _STATEMENTS = (
     (re.compile(_NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
     (re.compile(_NAME_ZH + r'国籍'), True),
     # In "Japan or Canada passport" each mentioned issuer must be considered.
-    (re.compile(_NAME_ZH + r'(?:和|或|、)' + _NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
-    (re.compile(r'\b' + _NAME_EN + r'\s+(?:and|or)\s+(?:an?\s+)?' + _NAME_EN
+    # A visa or ticket before the conjunction is a separate item, not a second passport issuer.
+    (re.compile(_NAME_ZH + r'(?<!证)(?<!票)\s*(?:和|或|以及|及|与|、|[/／])\s*' + _NAME_ZH + r'(?:的)?(?:普通)?护照'), True),
+    (re.compile(r'\b' + _NAME_EN + r'(?:\s+(?:and|or)\s+|\s*[/／&]\s*)(?:an?\s+)?' + _NAME_EN
                 + r'\s+(?:(?:ordinary|regular)\s+)?passports?\b'), True),
     (re.compile(r'我(?:们)?是' + r'([\u4e00-\u9fff]{1,3}籍)'), True),
     (re.compile(r'国籍(?:是|为|[:：])\s*([\u4e00-\u9fff]{2,6})' + _ZH_TAIL), True),
@@ -109,7 +110,12 @@ _EN_WORDS = frozenset(('Chinese', 'China', 'Going', 'Planning', 'Travelling', 'T
                        'Also', 'Still', 'Staying', 'Arriving', 'Leaving', 'Flying', 'The', 'My', 'Our'))
 _NEGATED = re.compile(r"不是|并非|没有|并无|未持|不(?:再)?持|没拿|不拿|"
                       r"\b(?:not|no|never|without)\b|\b(?:do|does|did|is|are|was|were|have|has|had)n['’]t\b", re.I)
-_CONTRAST = re.compile(r'\b(?:but|whereas)\b|但是|而是|不过', re.I)
+_CONTRAST = re.compile(r'\b(?:but|whereas)\b|但(?:是)?|而是|不过', re.I)
+# Only an ownership predicate after the passport counts. "My passport isn't expired" still affirms it.
+_DENIED_AFTER = re.compile(r"\s*(?:[，,]\s*)?(?:(?:我(?:们)?)?(?:没(?:有)?(?:持有|拿到|拿|带)?|不持有)"
+                           r"(?=\s*(?:$|[，,。.!！?？;；]|但|而是))|"
+                           r"(?:is not|isn['’]t) (?:mine|ours)\b|(?:I|we) (?:do not|don['’]t) (?:have|hold|own)"
+                           r"(?: (?:one|it))?(?=$|[,.!?;]|\s+(?:but|and)\b))", re.I)
 # Capitalised sentence words that run into a name: "Do Chilean citizens", "With Japanese passport".
 _LEAD_WORDS = frozenset(('Do', 'Does', 'Did', 'Are', 'Is', 'Am', 'Can', 'Could', 'Will', 'Would', 'Should', 'Shall', 'May',
                          'Might', 'Must', 'Have', 'Has', 'Had', 'For', 'With', 'On', 'Using', 'Use', 'As', 'If', 'When',
@@ -178,11 +184,12 @@ def _clause_before(text, start):
     return text[clause_start + 1:start]
 
 
-def _clause_negated(text, match):
-    # A Chinese name capture can include its own negation (我没有美国). Stop at the name,
-    # so a denial later in the sentence cannot negate the passport already affirmed.
-    prefix = _clause_before(text, match.start(1)) + match.group(1)
-    return _NEGATED.search(_CONTRAST.split(prefix)[-1]) is not None
+def _clause_negated(text, match, names):
+    prefix = _CONTRAST.split(_clause_before(text, match.start(1)) + match.group(1))[-1]
+    # 没 can stand directly before an issuer (我没美国护照). A different object, e.g. 没签证, is unrelated.
+    _, bare_no, issuer = prefix.rpartition('没')
+    return (_NEGATED.search(prefix) is not None or (bare_no == '没' and (issuer in names or issuer in _UNLISTED))
+            or _DENIED_AFTER.match(text, match.end()) is not None)
 
 
 def _someone_else(text, start, end):
@@ -231,13 +238,21 @@ def stated_nationality(texts, rules):
     """The last nationality the traveler stated: ('rules', code), ('other', name) or None."""
     latest = None
     names = _lookup(rules)
+    previous = ''
     for text in texts:
+        responds_to_visa = latest is None and entry_question(previous) == 'visa'
+        previous = text
+        if responds_to_visa:
+            selected = nationality_reply(text, rules)
+            if selected is not None:
+                latest = selected
+                continue
         affirmed, denied = set(), set()
         for pattern, other in _STATEMENTS:
             for match in pattern.finditer(text):
                 if _someone_else(text, match.start(), match.end()):
                     continue
-                statements = denied if _clause_negated(text, match) else affirmed
+                statements = denied if _clause_negated(text, match, names) else affirmed
                 for name in match.groups():
                     value = _classify(name.strip(), names)
                     if value is not None and (other or value[0] == 'rules'):
@@ -249,7 +264,9 @@ def stated_nationality(texts, rules):
     return latest
 
 
-_REPLY_PREFIX = re.compile(r'^(?:我(?:们)?(?:是|持|持有|用|拿|拿的是)?\s*|(?:I am|I\'m|I’m|I hold|I have|We are|We\'re|We’re|we are|we\'re)\s+(?:an?\s+)?|an?\s+)', re.I)
+_REPLY_PREFIX = re.compile(r"^(?:我(?:们)?(?:这次|本次)?(?:是|持有|持|用|拿的是|拿)?\s*|"
+                           r"(?:I am|I['’]m|I hold|I have|We are|We['’]re|(?:I|we)(?:['’]ll| will) use)"
+                           r"\s+(?:(?:an?|the)\s+)?|an?\s+)", re.I)
 _REPLY_SUFFIX = re.compile(r'(?:的)?(?:普通)?(?:人|护照|国籍)$|(?:\s+(?:ordinary|regular))?\s+(?:passport|citizen|national)s?$', re.I)
 _ASK_EMBASSY = {'zh': '请向中国驻该国使领馆确认，或拨打国家移民管理局热线 12367。',
                 'en': 'Please confirm with the Chinese embassy or consulate in that country, or call the National '
@@ -277,16 +294,16 @@ def entry_turn(question, prior_texts, locale, today, rules=None):
     if entry_question(question) is not None:
         return entry_reply(question, prior_texts, locale, today, rules)
     rules = load_rules() if rules is None else rules
-    if not prior_texts or entry_question(prior_texts[-1]) != 'visa' or nationality_reply(question, rules) is None:
+    if not prior_texts or entry_question(prior_texts[-1]) != 'visa':
         return None
     nationality = nationality_reply(question, rules)
-    if nationality[0] == 'rules':
-        statement = '我是' + next(row['name']['zh'] for row in rules['countries'] if row['code'] == nationality[1]) + '人'
-    elif re.fullmatch(r'[\u4e00-\u9fff]+', nationality[1]):
-        statement = '我是' + nationality[1] + '人'
-    else:
-        statement = nationality[1].title() + ' passport'
-    return entry_reply(prior_texts[-1], (*prior_texts[:-1], statement), locale, today, rules)
+    if nationality is None:
+        return None
+    # After an already-answered question a bare country may be a destination. An explicit
+    # passport statement can still correct it; a bare choice only fills a missing issuer.
+    if stated_nationality([question], rules) is None and stated_nationality(prior_texts, rules) is not None:
+        return None
+    return entry_reply(prior_texts[-1], prior_texts[:-1], locale, today, rules, selected_passport=nationality)
 
 
 def _active(policy, today):
@@ -306,7 +323,7 @@ def _official(rules, locale, lead):
     return EntryReply(text, _sources(rules['official_fallback'], locale, 'entry-official'))
 
 
-def entry_reply(question, prior_texts, locale, today, rules=None):
+def entry_reply(question, prior_texts, locale, today, rules=None, *, selected_passport=None):
     """The code answer for an entry question, or None when it is not one."""
     kind = entry_question(question)
     if kind is None:
@@ -321,7 +338,7 @@ def entry_reply(question, prior_texts, locale, today, rules=None):
         tail = (f'（核对日 {card["checked_at"]}，以官方为准）' if locale == 'zh'
                 else f' (checked {card["checked_at"]}; the official channel decides.)')
         return EntryReply(card['summary'][locale] + tail, _sources(card['sources'], locale, 'entry-card'))
-    nationality = stated_nationality((*prior_texts, question), rules)
+    nationality = selected_passport or stated_nationality((*prior_texts, question), rules)
     if nationality is None:
         return EntryReply('入境免签和过境政策按护照国家不同。你持哪国护照？' if locale == 'zh' else
                           'Visa-free entry and transit rules depend on your passport. Which country issued your passport?', ())
