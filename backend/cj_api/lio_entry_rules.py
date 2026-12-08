@@ -36,9 +36,13 @@ _TRANSIT_ENTRY = re.compile(r'签|入境|出机场|出关|\bvisa|\bimmigration\b
 _PAYMENT_VISA = re.compile(r'\bVisa\b\s*(?:card|credit|debit|or Mastercard)|\b(?:pay|paying|paid|accept\w*|use|using|with)\b[^.?!]{0,15}\bVisa\b|'
                            r'\bMastercard\b|\bAmex\b', re.I)
 _CARD = re.compile(r'入境卡|入境登记卡|\barrival card\b|\bentry card\b|\blanding card\b', re.I)
-_PLAN = re.compile(r'规划|行程|攻略|玩\s*[0-9一二三四五六七八九十两]+\s*天|(?:帮|给)(?:我|我们)[^。？?!！]{0,15}(?:安排|路线)|'
+_PLAN = re.compile(r'规划|行程|攻略|(?:帮|给)(?:我|我们)[^。？?!！]{0,15}(?:安排|路线)|'
                    r'安排[^，,。？?!！]{0,10}[0-9一二三四五六七八九十两]+\s*天|\bitinerar\w*|\bplan\b(?!\s+(?:to|on)\b)|'
                    r'\b(?:make|build|suggest|draft|arrange)\b[^.?!]{0,30}\b\d+[- ]days?\b', re.I)
+# A stay length reads as a plan request unless the traveler also says whose passport it is.
+_STAY = re.compile(r'[0-9一二三四五六七八九十两]+\s*天|\b\d+\s*days?\b', re.I)
+_PASSPORT_SAID = re.compile(r'护照|国籍|我(?:们)?是[\u4e00-\u9fff]{2,6}人|\b[Pp]assports?\b|\b[Cc]itizens?\b|'
+                            r"\b(?:I am|I'm|I’m|[Ww]e are|[Ww]e're|[Ww]e’re)\s+(?:an?\s+)?[A-Z][a-z]+(?:an|ish|ese)\b")
 _NEGATED = re.compile(r'不是|并非|\bnot\b|\bno longer\b', re.I)
 
 # Demonyms and extra names for the countries in the rules file; the main names come from the file.
@@ -99,6 +103,25 @@ _EN_WORDS = frozenset(('Chinese', 'China', 'Going', 'Planning', 'Travelling', 'T
                        'Here', 'Lio', 'Hello', 'Hi', 'Sorry', 'Ok', 'OK', 'Thanks', 'Ready', 'Back', 'New', 'Just',
                        'Also', 'Still', 'Staying', 'Arriving', 'Leaving', 'Flying', 'The', 'My', 'Our'))
 _NEGATED = re.compile(r'不是|并非|\bnot\b|\bno longer\b|\bisn[’\x27]t\b|\baren[’\x27]t\b', re.I)
+# Capitalised sentence words that run into a name: "Do Chilean citizens", "With Japanese passport".
+_LEAD_WORDS = frozenset(('Do', 'Does', 'Did', 'Are', 'Is', 'Am', 'Can', 'Could', 'Will', 'Would', 'Should', 'Shall', 'May',
+                         'Might', 'Must', 'Have', 'Has', 'Had', 'For', 'With', 'On', 'Using', 'Use', 'As', 'If', 'When',
+                         'Since', 'Because', 'And', 'But', 'So', 'Also', 'Just', 'Only', 'Both', 'All', 'Any', 'Most',
+                         'Some', 'What', 'Which', 'Why', 'How', 'Where', 'Hi', 'Hello', 'Hey', 'Ok', 'OK', 'Please',
+                         'The', 'A', 'An', 'My', 'Our', 'Your', 'This', 'That', 'Holding', 'Hold', 'Carrying', 'Got',
+                         'Traveling', 'Travelling', 'Visiting', 'Arriving', 'Entering', 'Flying', 'Bring', 'Show',
+                         'Need', 'Take', 'Check', 'Scan', 'Renew', 'Valid', 'Ordinary', 'Regular', 'Original',
+                         'Foreign', 'Dear', 'We', 'You'))
+# Passports that only look like a listed country's: American Samoa, British Virgin Islands, British National (Overseas).
+_NOT_THE_COUNTRY = frozenset(('Samoa', 'Virgin', 'Island', 'Islands', 'Overseas'))
+# Passports not in the rules file that count when a message gives nothing but the country.
+_UNLISTED = frozenset(('印度', '泰国', '马来西亚', '菲律宾', '巴基斯坦', '哥伦比亚', '以色列', '土耳其', '南非', '埃及',
+                       '尼日利亚', '哈萨克斯坦', '蒙古', '缅甸', '柬埔寨', '尼泊尔', '孟加拉国', '斯里兰卡', '伊朗', '摩洛哥',
+                       'india', 'indian', 'thailand', 'thai', 'malaysia', 'malaysian', 'philippines', 'filipino',
+                       'pakistan', 'pakistani', 'colombia', 'colombian', 'israel', 'israeli', 'turkey', 'turkish',
+                       'south africa', 'south african', 'egypt', 'egyptian', 'nigeria', 'nigerian', 'kazakhstan',
+                       'mongolia', 'myanmar', 'cambodia', 'cambodian', 'nepal', 'nepali', 'bangladesh', 'sri lanka',
+                       'iran', 'iranian', 'morocco', 'moroccan'))
 # Somebody else's nationality never stands in for the traveler's own.
 _OTHER_PERSON = re.compile(r'朋友|同事|同伴|家人|妻子|老婆|丈夫|老公|太太|先生|孩子|儿子|女儿|父母|爸爸|妈妈|父亲|母亲|他们|她们|他|她|'
                            r'\b(?:my|our) (?:friend|wife|husband|partner|colleague|son|daughter|child|children|kids?|parents?|'
@@ -121,7 +144,7 @@ class EntryReply:
 
 def entry_question(text):
     """'card', 'visa' or None. A plan request goes to the planning path."""
-    if _PLAN.search(text):
+    if _PLAN.search(text) or (_STAY.search(text) and not _PASSPORT_SAID.search(text)):
         return None
     if _CARD.search(text):
         return 'card'
@@ -175,10 +198,16 @@ def _classify(name, names):
             if len(known) >= 2 and re.fullmatch(r'[\u4e00-\u9fff]+', known) and (name.startswith(known) or name.endswith(known)):
                 return 'rules', code
         return None if _ZH_NOT_COUNTRY.search(name) else ('other', name)
-    name = name.rstrip('.')
-    words = name.split()
-    if any(word in _EN_WORDS or word in _PLACE_WORDS for word in words):
+    words = name.rstrip('.').split()
+    while words and words[0] in _LEAD_WORDS:
+        words = words[1:]
+    name = ' '.join(words)
+    if name.casefold() in names:
+        return 'rules', names[name.casefold()]
+    if not words or any(word in _EN_WORDS or word in _PLACE_WORDS for word in words):
         return None
+    if _NOT_THE_COUNTRY.intersection(words):
+        return 'other', name
     if len(words) == 1 and words[0].endswith('s') and words[0][:-1].casefold() in names:
         return 'rules', names[words[0][:-1].casefold()]
     for size in range(len(words), 0, -1):
@@ -224,6 +253,8 @@ def nationality_reply(text, rules):
         return 'rules', names[value.casefold()]
     if value.endswith('s') and value[:-1].casefold() in names:
         return 'rules', names[value[:-1].casefold()]
+    if value.casefold() in _UNLISTED:
+        return 'other', value
     return None
 
 
@@ -235,8 +266,12 @@ def entry_turn(question, prior_texts, locale, today, rules=None):
     if not prior_texts or entry_question(prior_texts[-1]) != 'visa' or nationality_reply(question, rules) is None:
         return None
     nationality = nationality_reply(question, rules)
-    statement = ('我是' + next(row['name']['zh'] for row in rules['countries'] if row['code'] == nationality[1]) + '人'
-                 if nationality[0] == 'rules' else question)
+    if nationality[0] == 'rules':
+        statement = '我是' + next(row['name']['zh'] for row in rules['countries'] if row['code'] == nationality[1]) + '人'
+    elif re.fullmatch(r'[\u4e00-\u9fff]+', nationality[1]):
+        statement = '我是' + nationality[1] + '人'
+    else:
+        statement = nationality[1].title() + ' passport'
     return entry_reply(prior_texts[-1], (*prior_texts[:-1], statement), locale, today, rules)
 
 

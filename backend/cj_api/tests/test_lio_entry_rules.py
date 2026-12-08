@@ -105,6 +105,11 @@ class Answers(unittest.TestCase):
     def test_unlisted_nationality_points_to_official_sources(self):
         reply = entry_reply('Do I need a visa?', ["I'm from India"], 'en', TODAY, RULES)
         self.assertIn('India', reply.text)
+        self.assertIn('does not cover your passport', reply.text)
+        self.assertIn('embassy or consulate', reply.text)
+        self.assertIn('12367', reply.text)
+        for word in ('transit', '240', 'third country'):
+            self.assertNotIn(word, reply.text)
         self.assertEqual({url for _, _, url in reply.citations}, {row['url'] for row in RULES['official_fallback']})
 
     def test_arrival_card_needs_no_nationality(self):
@@ -192,12 +197,44 @@ class FullTables(unittest.TestCase):
                 self.assertNotIn(forbidden, reply.text)
 
     def test_a_stay_length_alone_is_not_a_plan_request(self):
-        for text, kind in (('我持智利护照停留 12 天需要签证吗', 'visa'), ('I plan to stay 12 days, do I need a visa?', 'visa'),
+        for text, kind in (('我持智利护照停留 12 天需要签证吗', 'visa'), ('我持日本护照，去中国玩12天，需要签证吗？', 'visa'),
+                           ("I'm Chilean and staying 12 days, do I need a visa?", 'visa'),
+                           ('拿到签证了，北京待5天，有什么好吃的', None), ('I have a visa now, give me 5 days in Shanghai', None),
                            ('帮我安排成都5天，需要签证吗', None), ('给我一条北京路线，另外要签证吗', None),
                            ('Make me a 5 day Beijing route and tell me about the visa', None),
                            ('去北京玩3天需要签证吗', None)):
             with self.subTest(text=text):
                 self.assertEqual(entry_question(text), kind)
+
+    def test_sentence_words_before_a_nationality_are_not_part_of_it(self):
+        for lead, code in (('Do Chilean citizens need a visa for a 12-day trip?', 'CL'),
+                           ('Do Japanese citizens need a visa?', 'JP'), ('Are Chilean passport holders visa-free?', 'CL'),
+                           ('For Japanese passport holders, is a visa needed?', 'JP'), ('With Japanese passport do I need a visa?', 'JP'),
+                           ('As Japanese citizens, do we need a visa?', 'JP'),
+                           ('Can Japanese passport holders visit China visa-free for 12 days?', 'JP'),
+                           ('The Chilean passport: visa needed?', 'CL')):
+            with self.subTest(text=lead):
+                self.assertEqual(entry_question(lead), 'visa')
+                self.assertEqual(stated_nationality([lead], RULES), ('rules', code))
+        self.assertEqual(stated_nationality(['Do Indian citizens need a visa?'], RULES), ('other', 'Indian'))
+        self.assertEqual(stated_nationality(['With New Zealand passport do I need a visa?'], RULES), ('rules', 'NZ'))
+        for text in ('Which passport do I need for a visa?', 'Do foreign citizens need a visa?', 'I got a New passport'):
+            self.assertIsNone(stated_nationality([text], RULES))
+
+    def test_look_alike_territories_are_not_the_listed_country(self):
+        for text in ('I have a British Virgin Islands passport', 'I have an American Samoa passport',
+                     'I hold a British National Overseas passport'):
+            with self.subTest(text=text):
+                self.assertEqual(stated_nationality([text], RULES)[0], 'other')
+
+    def test_a_bare_unlisted_country_after_the_passport_question_says_not_covered(self):
+        for reply, locale, question, phrase in (('印度', 'zh', '我需要签证吗？', '名单没有覆盖'),
+                                                ('India', 'en', 'Do I need a visa?', 'does not cover your passport'),
+                                                ('Indian passport', 'en', 'Do I need a visa?', 'does not cover your passport')):
+            with self.subTest(reply=reply):
+                answer = entry_turn(reply, [question], locale, TODAY, RULES)
+                self.assertIn(phrase, answer.text)
+                self.assertIn('12367', answer.text)
 
 
 class FollowUp(unittest.TestCase):
