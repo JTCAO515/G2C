@@ -51,10 +51,13 @@ struct LioSignInAWelcome: View {
                         .padding(.top, typeSize.isAccessibilitySize ? 8 : LioSignInAMetrics.avatarTop)
                     Spacer(minLength: 24)
                     controls
-                    invite
-                    legal
-                        .padding(.top, 6)
-                        .padding(.bottom, 30)
+                    Group {
+                        invite
+                        legal
+                            .padding(.top, 6)
+                            .padding(.bottom, 30)
+                    }
+                    .lioSignInEntrance(.legal)
                 }
                 .padding(.horizontal, LioSignInAMetrics.side)
                 .frame(maxWidth: 480)
@@ -70,7 +73,7 @@ struct LioSignInAWelcome: View {
                 }
             }
         }
-        .background(LioSignInABackdrop())
+        .background { if !backdropHosted { LioSignInABackdrop() } }
         // The same in light and dark mode (SPEC §1): materials, menus and the keyboard draw dark.
         .environment(\.colorScheme, .dark)
         .toolbar(.hidden, for: .navigationBar)
