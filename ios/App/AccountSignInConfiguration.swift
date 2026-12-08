@@ -228,15 +228,21 @@ enum GoogleAuthorization {
         return Attempt(url: components.url!, callbackScheme: scheme, redirect: redirect, state: state, verifier: verifier)
     }
 
-    /// The callback must come back on our redirect with our state and exactly one code; an `error` is a cancel.
+    /// Success and error callbacks must both match the redirect and the current attempt.
     static func code(from callback: URL, attempt: Attempt) throws -> String {
         guard callback.absoluteString.hasPrefix(attempt.redirect + "?"),
               let items = URLComponents(url: callback, resolvingAgainstBaseURL: false)?.queryItems else {
             throw AccountSignIn.Failure.invalidResponse
         }
-        if items.contains(where: { $0.name == "error" }) { throw AccountSignIn.Failure.cancelled }
         let states = items.filter { $0.name == "state" }, codes = items.filter { $0.name == "code" }
-        guard states.count == 1, states[0].value == attempt.state, codes.count == 1,
+        guard states.count == 1, states[0].value == attempt.state else { throw AccountSignIn.Failure.invalidResponse }
+        let errors = items.filter { $0.name == "error" }
+        if !errors.isEmpty {
+            guard errors.count == 1, codes.isEmpty else { throw AccountSignIn.Failure.invalidResponse }
+            if errors[0].value == "access_denied" { throw AccountSignIn.Failure.cancelled }
+            throw AccountSignIn.Failure.unavailable
+        }
+        guard codes.count == 1,
               let code = codes[0].value, (1...2048).contains(code.utf8.count) else { throw AccountSignIn.Failure.invalidResponse }
         return code
     }

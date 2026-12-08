@@ -10,6 +10,14 @@
 <key>CFBundleShortVersionString</key><string>$(MARKETING_VERSION)</string>
 <key>CFBundleVersion</key><string>$(CURRENT_PROJECT_VERSION)</string>
 <key>G2CDemoBeta</key><true/>
+<key>G2CGoogleIOSClientID</key><string>$(G2C_GOOGLE_IOS_CLIENT).apps.googleusercontent.com</string>
+<key>CFBundleURLTypes</key>
+<array>
+<dict>
+<key>CFBundleTypeRole</key><string>Editor</string>
+<key>CFBundleURLSchemes</key><array><string>com.googleusercontent.apps.$(G2C_GOOGLE_IOS_CLIENT)</string></array>
+</dict>
+</array>
 <key>G2CTaxiEnabled</key><string>$(G2C_TAXI_ENABLED)</string>
 <key>G2CImageLayoutEnabled</key><string>$(G2C_IMAGE_LAYOUT_ENABLED)</string>
 <key>G2CCurrencyEnabled</key><string>$(G2C_CURRENCY_ENABLED)</string>
